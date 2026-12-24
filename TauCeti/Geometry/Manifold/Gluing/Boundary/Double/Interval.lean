@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.Gluing.Boundary.Double
 public import TauCeti.Analysis.Complex.Circle.Path
 public import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double of a compact interval is the circle
 
-For `a < b`, the double `D([a, b])` of the compact interval, two copies of `[a, b]` glued along
-their endpoints, is homeomorphic to the circle. The parameter `x = 1 - 2 (t - a) / (b - a)`, which
-runs from `1` at `a` to `-1` at `b`, is sent to the point `x + √(1 - x²) I` of the upper unit
-semicircle on the first copy and to its conjugate on the second copy. The two semicircles meet at
-`±1`, the images of the two endpoints.
+For $`a < b`, the double $`D([a, b])` of the compact interval, two copies of $`[a, b]` glued along
+their endpoints, is homeomorphic to the circle. The parameter $`x = 1 - 2 (t - a) / (b - a)`, which
+runs from $`1` at $`a` to $`-1` at $`b`, is sent to the point $`x + \sqrt{1 - x^2} I` of the upper
+unit semicircle on the first copy and to its conjugate on the second copy. The two semicircles meet
+at $`\pm1`, the images of the two endpoints.
 
 ## Main declarations
 
-* `TauCeti.BoundaryDouble.iccHomeomorphCircle`: the double of `[a, b]` is the circle.
-* `TauCeti.BoundaryDouble.coe_iccHomeomorphCircle_inl`: the first copy goes to the upper unit
-  semicircle.
-* `TauCeti.BoundaryDouble.iccHomeomorphCircle_inr`: the second copy goes to the conjugate, the
-  lower unit semicircle.
-* `TauCeti.BoundaryDouble.iccHomeomorphCircle_inl_bot`,
-  `TauCeti.BoundaryDouble.iccHomeomorphCircle_inl_top`: the endpoints go to `1` and `-1`.
+* {forward}`TauCeti.BoundaryDouble.iccHomeomorphCircle`: the double of $`[a, b]` is the circle.
+* {forward}`TauCeti.BoundaryDouble.coe_iccHomeomorphCircle_inl`: the first copy goes to the upper
+  unit semicircle.
+* {forward}`TauCeti.BoundaryDouble.iccHomeomorphCircle_inr`: the second copy goes to the conjugate,
+  the lower unit semicircle.
+* {forward}`TauCeti.BoundaryDouble.iccHomeomorphCircle_inl_bot`,
+  {forward}`TauCeti.BoundaryDouble.iccHomeomorphCircle_inl_top`: the endpoints go to $`1` and $`-1`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Example 9.32 (doubles).
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Example 9.32 (doubles).
 -/
 
 public section
@@ -42,8 +45,10 @@ namespace TauCeti.BoundaryDouble
 
 variable {a b : ℝ} [Fact (a < b)]
 
-/-- The parameter `1 - 2 (t - a) / (b - a)` of `[a, b]`, running from `1` at `a` to `-1` at
-`b`: the affine homeomorphism `[a, b] ≃ₜ [0, 1]` followed by `TauCeti.semicircleCoord`. -/
+/-- The parameter $`1 - 2 (t - a) / (b - a)` of $`[a, b]`, running from $`1` at {lean}`a` to $`-1`
+at {lean}`b`: the affine homeomorphism {lean}`Icc a b ≃ₜ Icc (0 : ℝ) 1` followed by
+{name}`TauCeti.semicircleCoord`.
+-/
 private noncomputable def height : Icc a b ≃ₜ Icc (-1 : ℝ) 1 :=
   (iccHomeoI a b Fact.out).trans semicircleCoord
 
@@ -119,8 +124,8 @@ private theorem doubleMap_surjective : Surjective (doubleMap (a := a) (b := b)) 
   · exact ⟨DoubleAlong.inr _ t, by rw [doubleMap_inr, hv]⟩
 
 variable (a b) in
-/-- **The double of a compact interval is the circle.** For `a < b`, the double of `[a, b]` is
-homeomorphic to the circle: the parameter `x = 1 - 2 (t - a) / (b - a)` goes to the upper unit
+/-- *The double of a compact interval is the circle.* For $`a < b`, the double of $`[a, b]` is
+homeomorphic to the circle: the parameter $`x = 1 - 2 (t - a) / (b - a)` goes to the upper unit
 semicircle on the first copy and to the lower one on the second. -/
 noncomputable def iccHomeomorphCircle : BoundaryDouble 0 (Icc a b) ≃ₜ Circle :=
   (homeomorphDoubleAlong 0 (Icc a b)).trans <|
@@ -131,8 +136,8 @@ private theorem iccHomeomorphCircle_apply (p : BoundaryDouble 0 (Icc a b)) :
     iccHomeomorphCircle a b p = doubleMap (homeomorphDoubleAlong 0 (Icc a b) p) := by
   rw [iccHomeomorphCircle, Homeomorph.trans_apply, IsHomeomorph.homeomorph_apply]
 
-/-- The first copy of `[a, b]` goes to the upper unit semicircle, with real part
-`x = 1 - 2 (t - a) / (b - a)`. -/
+/-- The first copy of $`[a, b]` goes to the upper unit semicircle, with real part
+$`x = 1 - 2 (t - a) / (b - a)`. -/
 theorem coe_iccHomeomorphCircle_inl (t : Icc a b) :
     (iccHomeomorphCircle a b (inl t) : ℂ) =
       ((1 - 2 * ((t : ℝ) - a) / (b - a) : ℝ) : ℂ) +
@@ -140,7 +145,7 @@ theorem coe_iccHomeomorphCircle_inl (t : Icc a b) :
   rw [iccHomeomorphCircle_apply, homeomorphDoubleAlong_inl, doubleMap_inl, coe_upperSemicircle,
     coe_height]
 
-/-- The second copy of `[a, b]` goes to the lower unit semicircle: its image is the inverse, that
+/-- The second copy of $`[a, b]` goes to the lower unit semicircle: its image is the inverse, that
 is the conjugate, of the image of the same point of the first copy. -/
 @[simp]
 theorem iccHomeomorphCircle_inr (t : Icc a b) :
@@ -148,14 +153,14 @@ theorem iccHomeomorphCircle_inr (t : Icc a b) :
   rw [iccHomeomorphCircle_apply, iccHomeomorphCircle_apply, homeomorphDoubleAlong_inl,
     homeomorphDoubleAlong_inr, doubleMap_inl, doubleMap_inr]
 
-/-- The left endpoint `a` goes to `1`. -/
+/-- The left endpoint {lean}`a` goes to $`1`. -/
 @[simp]
 theorem iccHomeomorphCircle_inl_bot : iccHomeomorphCircle a b (inl ⊥) = 1 := by
   refine Circle.ext ?_
   rw [coe_iccHomeomorphCircle_inl]
   simp
 
-/-- The right endpoint `b` goes to `-1`. -/
+/-- The right endpoint {lean}`b` goes to $`-1`. -/
 @[simp]
 theorem iccHomeomorphCircle_inl_top : iccHomeomorphCircle a b (inl ⊤) = -1 := by
   have hab : b - a ≠ 0 := (sub_pos.2 Fact.out).ne'

@@ -7,57 +7,74 @@ module
 
 public import TauCeti.Geometry.Manifold.Groupoid.Basic
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Source and target fibres and translation diffeomorphisms of a Lie groupoid
 
-For a Lie groupoid `C` with object model `I` (dimension `m`) and arrow model `J` (dimension `d`),
-every object `x : C` is a regular value of both the source projection `Quiver.Total.left` and the
-target projection `Quiver.Total.right`. Applying `TauCeti.regularFiberChartedSpace` equips every
-source fibre `{a : Quiver.Total C // a.left = x}` and every target fibre
-`{a : Quiver.Total C // a.right = x}` with an embedded smooth submanifold structure of dimension
-`d - m` whose tangent space inside `TangentSpace J a` is `ker(ds_a)` or `ker(dt_a)`; these kernels
-have dimension `d - m` (`IsLieGroupoid.finrank_ker_mfderiv_source_add`,
-`IsLieGroupoid.finrank_ker_mfderiv_target_add`).
+For a Lie groupoid $`C` with object model $`I` (dimension $`m`) and arrow model $`J` (dimension
+$`d`), every object $`x : C` is a regular value of both the source projection
+{name}`Quiver.Total.left` and the target projection {name}`Quiver.Total.right`. Applying
+{name}`TauCeti.regularFiberChartedSpace` equips every source fibre
+$`\{a \in \operatorname{Total}(C) \mid \operatorname{left}(a) = x\}` and every target fibre
+$`\{a \in \operatorname{Total}(C) \mid \operatorname{right}(a) = x\}` with an embedded smooth
+submanifold structure of dimension $`d - m` whose tangent space inside
+$`\operatorname{TangentSpace}(J, a)` is $`\ker(ds_a)` or $`\ker(dt_a)`; these kernels have dimension
+$`d - m`
+({forward (full := TauCeti.IsLieGroupoid.finrank_ker_mfderiv_source_add)}`IsLieGroupoid.finrank_ker_mfderiv_source_add`,
+{forward (full := TauCeti.IsLieGroupoid.finrank_ker_mfderiv_target_add)}`IsLieGroupoid.finrank_ker_mfderiv_target_add`).
 
-Even when the total-arrow manifold `Quiver.Total C` is non-Hausdorff:
+Even when the total-arrow manifold $`\operatorname{Total}(C)` ({name}`Quiver.Total`) is
+non-Hausdorff:
 
-* every source fibre and every target fibre is closed in `Quiver.Total C` because `C` is Hausdorff
-  (`IsLieGroupoid.isClosed_sourceFiber`, `IsLieGroupoid.isClosed_targetFiber`);
-* groupoid inversion restricts to a diffeomorphism between the source fibre over `x` and the target
-  fibre over `x` (`IsLieGroupoid.inverseSourceTargetDiffeomorph`), making every target fibre
-  Hausdorff and second-countable (`IsLieGroupoid.t2Space_targetFiber`,
-  `IsLieGroupoid.secondCountableTopology_targetFiber`).
+* every source fibre and every target fibre is closed in $`\operatorname{Total}(C)` because $`C` is
+  Hausdorff
+  ({forward (full := TauCeti.IsLieGroupoid.isClosed_sourceFiber)}`IsLieGroupoid.isClosed_sourceFiber`,
+  {forward (full := TauCeti.IsLieGroupoid.isClosed_targetFiber)}`IsLieGroupoid.isClosed_targetFiber`);
+* groupoid inversion restricts to a diffeomorphism between the source fibre over $`x` and the target
+  fibre over $`x`
+  ({forward (full := TauCeti.IsLieGroupoid.inverseSourceTargetDiffeomorph)}`IsLieGroupoid.inverseSourceTargetDiffeomorph`),
+  making every target fibre Hausdorff and second-countable
+  ({forward (full := TauCeti.IsLieGroupoid.t2Space_targetFiber)}`IsLieGroupoid.t2Space_targetFiber`,
+  {forward (full := TauCeti.IsLieGroupoid.secondCountableTopology_targetFiber)}`IsLieGroupoid.secondCountableTopology_targetFiber`).
 
-Each arrow `g : Quiver.Total C` induces smooth translation diffeomorphisms between fibres (following
-the categorical composition convention where `a.comp b _` traverses `a` then `b`, i.e. the
-geometric product `b · a`):
+Each arrow $`g \in \operatorname{Total}(C)` induces smooth translation diffeomorphisms between
+fibres (following the categorical composition convention where
+$`\operatorname{comp}(a, b, \_)` traverses $`a` then $`b`, i.e. the geometric product $`b \cdot a`):
 
-* **left multiplication** (`IsLieGroupoid.leftMulDiffeomorph`) sends `h` with `h.right = g.left` to
-  `h ≫ g` with `(h ≫ g).right = g.right`, giving a diffeomorphism between target fibres
-  `t⁻¹(s(g)) ≃ₘ^∞ t⁻¹(t(g))` that carries the identity arrow `1_{s(g)}` to `g`;
-* **right multiplication** (`IsLieGroupoid.rightMulDiffeomorph`) sends `h` with `h.left = g.right`
-  to `g ≫ h` with `(g ≫ h).left = g.left`, giving a diffeomorphism between source fibres
-  `s⁻¹(t(g)) ≃ₘ^∞ s⁻¹(s(g))` that carries the identity arrow `1_{t(g)}` to `g`.
+* *left multiplication*
+  ({forward (full := TauCeti.IsLieGroupoid.leftMulDiffeomorph)}`IsLieGroupoid.leftMulDiffeomorph`)
+  sends $`h` with $`\operatorname{right}(h) = \operatorname{left}(g)` to $`h \gg g` with
+  $`\operatorname{right}(h \gg g) = \operatorname{right}(g)`, giving a diffeomorphism between target
+  fibres $`t^{-1}(s(g)) \simeq_{m}^{\infty} t^{-1}(t(g))` that carries the identity arrow
+  $`1_{s(g)}` to $`g`;
+* *right multiplication*
+  ({forward (full := TauCeti.IsLieGroupoid.rightMulDiffeomorph)}`IsLieGroupoid.rightMulDiffeomorph`)
+  sends $`h` with $`\operatorname{left}(h) = \operatorname{right}(g)` to $`g \gg h` with
+  $`\operatorname{left}(g \gg h) = \operatorname{left}(g)`, giving a diffeomorphism between source
+  fibres $`s^{-1}(t(g)) \simeq_{m}^{\infty} s^{-1}(s(g))` that carries the identity arrow
+  $`1_{t(g)}` to $`g`.
 
 ## Main definitions
 
-* `TauCeti.IsLieGroupoid.sourceFiberChartedSpace`: regular-fibre smooth atlas on
-  `{a : Quiver.Total C // a.left = x}`.
-* `TauCeti.IsLieGroupoid.targetFiberChartedSpace`: regular-fibre smooth atlas on
-  `{a : Quiver.Total C // a.right = x}`.
-* `TauCeti.IsLieGroupoid.inverseSourceTargetDiffeomorph`: inversion diffeomorphism
-  `s⁻¹(x) ≃ₘ^∞ t⁻¹(x)`.
-* `TauCeti.IsLieGroupoid.leftMulDiffeomorph`: left-translation diffeomorphism
-  `t⁻¹(s(g)) ≃ₘ^∞ t⁻¹(t(g))`.
-* `TauCeti.IsLieGroupoid.rightMulDiffeomorph`: right-translation diffeomorphism
-  `s⁻¹(t(g)) ≃ₘ^∞ s⁻¹(s(g))`.
+* {forward}`TauCeti.IsLieGroupoid.sourceFiberChartedSpace`: regular-fibre smooth atlas on
+  $`\{a \in \operatorname{Total}(C) \mid \operatorname{left}(a) = x\}`.
+* {forward}`TauCeti.IsLieGroupoid.targetFiberChartedSpace`: regular-fibre smooth atlas on
+  $`\{a \in \operatorname{Total}(C) \mid \operatorname{right}(a) = x\}`.
+* {forward}`TauCeti.IsLieGroupoid.inverseSourceTargetDiffeomorph`: inversion diffeomorphism
+  $`s^{-1}(x) \simeq_{m}^{\infty} t^{-1}(x)`.
+* {forward}`TauCeti.IsLieGroupoid.leftMulDiffeomorph`: left-translation diffeomorphism
+  $`t^{-1}(s(g)) \simeq_{m}^{\infty} t^{-1}(t(g))`.
+* {forward}`TauCeti.IsLieGroupoid.rightMulDiffeomorph`: right-translation diffeomorphism
+  $`s^{-1}(t(g)) \simeq_{m}^{\infty} s^{-1}(s(g))`.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Proposition 1.1.4 and Section 3.5.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.1.
 -/
 
@@ -92,8 +109,8 @@ theorem isRegularValue_source (x : C) :
     isRegularPoint_iff.2 ((isSubmersion_source (I := I) (J := J) (C := C)).surjective_mfderiv
       (by simp) a)
 
-/-- The smooth manifold atlas on the source fibre `{a : Quiver.Total C // a.left = x}`, constructed
-by `TauCeti.regularFiberChartedSpace`. -/
+/-- The smooth manifold atlas on the source fibre {lean}`{a : Quiver.Total C // a.left = x}`,
+constructed by {name}`TauCeti.regularFiberChartedSpace`. -/
 @[expose, instance_reducible]
 def sourceFiberChartedSpace (x : C) :
     ChartedSpace (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) {a : Quiver.Total C // a.left = x} :=
@@ -101,7 +118,7 @@ def sourceFiberChartedSpace (x : C) :
     BoundarylessManifold.isInteriorPoint (isRegularValue_source I J x)
 
 /-- Every source fibre of a Lie groupoid is a smooth manifold of dimension
-`dim(arrows) - dim(objects)`. -/
+$`\dim(\text{arrows}) - \dim(\text{objects})`. -/
 theorem isManifold_sourceFiber (x : C) :
     letI := sourceFiberChartedSpace I J x
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ) ∞ {a : Quiver.Total C // a.left = x} :=
@@ -116,7 +133,8 @@ theorem isSmoothEmbedding_coe_sourceFiber (x : C) :
   isSmoothEmbedding_coe_regularFiber (m := ∞) (by simp) (contMDiff_source I J C)
     BoundarylessManifold.isInteriorPoint (isRegularValue_source I J x)
 
-/-- The tangent image of the source-fibre inclusion at `a` is `ker(mfderiv J I left a)`. -/
+/-- The tangent image of the source-fibre inclusion at {lean}`a` is
+$`\ker(\operatorname{mfderiv}(J, I, \operatorname{left}, a))`. -/
 theorem range_mfderiv_coe_sourceFiber (x : C) :
     letI := sourceFiberChartedSpace I J x
     ∀ a : {a : Quiver.Total C // a.left = x},
@@ -133,14 +151,16 @@ theorem contMDiff_target_sourceFiber (x : C) :
   letI := sourceFiberChartedSpace I J x
   (contMDiff_target I J C).comp (isSmoothEmbedding_coe_sourceFiber I J x).contMDiff
 
-/-- The source kernel `ker ds_a` of a Lie groupoid has dimension `dim(arrows) - dim(objects)`. -/
+/-- The source kernel $`\ker ds_a` of a Lie groupoid has dimension
+$`\dim(\text{arrows}) - \dim(\text{objects})`. -/
 theorem finrank_ker_mfderiv_source_add (a : Quiver.Total C) :
     finrank ℝ (mfderiv J I (Quiver.Total.left : Quiver.Total C → C) a).ker + finrank ℝ E =
       finrank ℝ E' :=
   (isRegularPoint_iff.2 (surjective_mfderiv_source I J C a)).finrank_ker_mfderiv_add_finrank
 
 include I J in
-/-- Every source fibre of a Lie groupoid is closed in `Quiver.Total C`, since `C` is Hausdorff. -/
+/-- Every source fibre of a Lie groupoid is closed in {lean}`Quiver.Total C`, since {lean}`C` is
+Hausdorff. -/
 theorem isClosed_sourceFiber (x : C) : IsClosed {a : Quiver.Total C | a.left = x} :=
   have := t2Space_objects (I := I) (J := J) (C := C)
   isClosed_singleton.preimage (contMDiff_source I J C).continuous
@@ -160,8 +180,8 @@ theorem isRegularValue_target (x : C) :
   isRegularValue_iff.2 fun a _ ↦
     isRegularPoint_iff.2 ((isSubmersion_target I J C).surjective_mfderiv (by simp) a)
 
-/-- The smooth manifold atlas on the target fibre `{a : Quiver.Total C // a.right = x}`,
-constructed by `TauCeti.regularFiberChartedSpace`. -/
+/-- The smooth manifold atlas on the target fibre {lean}`{a : Quiver.Total C // a.right = x}`,
+constructed by {name}`TauCeti.regularFiberChartedSpace`. -/
 @[expose, instance_reducible]
 def targetFiberChartedSpace (x : C) :
     ChartedSpace (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) {a : Quiver.Total C // a.right = x} :=
@@ -169,7 +189,7 @@ def targetFiberChartedSpace (x : C) :
     BoundarylessManifold.isInteriorPoint (isRegularValue_target I J x)
 
 /-- Every target fibre of a Lie groupoid is a smooth manifold of dimension
-`dim(arrows) - dim(objects)`. -/
+$`\dim(\text{arrows}) - \dim(\text{objects})`. -/
 theorem isManifold_targetFiber (x : C) :
     letI := targetFiberChartedSpace I J x
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ) ∞ {a : Quiver.Total C // a.right = x} :=
@@ -184,7 +204,8 @@ theorem isSmoothEmbedding_coe_targetFiber (x : C) :
   isSmoothEmbedding_coe_regularFiber (m := ∞) (by simp) (contMDiff_target I J C)
     BoundarylessManifold.isInteriorPoint (isRegularValue_target I J x)
 
-/-- The tangent image of the target-fibre inclusion at `a` is `ker(mfderiv J I right a)`. -/
+/-- The tangent image of the target-fibre inclusion at {lean}`a` is
+$`\ker(\operatorname{mfderiv}(J, I, \operatorname{right}, a))`. -/
 theorem range_mfderiv_coe_targetFiber (x : C) :
     letI := targetFiberChartedSpace I J x
     ∀ a : {a : Quiver.Total C // a.right = x},
@@ -193,14 +214,16 @@ theorem range_mfderiv_coe_targetFiber (x : C) :
   range_mfderiv_coe_regularFiber (m := ∞) (by simp) (contMDiff_target I J C)
     BoundarylessManifold.isInteriorPoint (isRegularValue_target I J x)
 
-/-- The target kernel `ker dt_a` of a Lie groupoid has dimension `dim(arrows) - dim(objects)`. -/
+/-- The target kernel $`\ker dt_a` of a Lie groupoid has dimension
+$`\dim(\text{arrows}) - \dim(\text{objects})`. -/
 theorem finrank_ker_mfderiv_target_add (a : Quiver.Total C) :
     finrank ℝ (mfderiv J I (Quiver.Total.right : Quiver.Total C → C) a).ker + finrank ℝ E =
       finrank ℝ E' :=
   (isRegularPoint_iff.2 (surjective_mfderiv_target I J C a)).finrank_ker_mfderiv_add_finrank
 
 include I J in
-/-- Every target fibre of a Lie groupoid is closed in `Quiver.Total C`, since `C` is Hausdorff. -/
+/-- Every target fibre of a Lie groupoid is closed in {lean}`Quiver.Total C`, since {lean}`C` is
+Hausdorff. -/
 theorem isClosed_targetFiber (x : C) : IsClosed {a : Quiver.Total C | a.right = x} :=
   have := t2Space_objects (I := I) (J := J) (C := C)
   isClosed_singleton.preimage (contMDiff_target I J C).continuous
@@ -212,8 +235,8 @@ theorem secondCountableTopology_targetFiber (x : C) :
   have := secondCountableTopology_arrows (I := I) (J := J) (C := C)
   Topology.IsEmbedding.subtypeVal.secondCountableTopology
 
-/-- Groupoid inversion restricts to a `C^∞` diffeomorphism from the source fibre over `x` onto the
-target fibre over `x`. -/
+/-- Groupoid inversion restricts to a $`C^{\infty}` diffeomorphism from the source fibre over
+{lean}`x` onto the target fibre over {lean}`x`. -/
 def inverseSourceTargetDiffeomorph (x : C) :
     letI := sourceFiberChartedSpace I J x
     letI := targetFiberChartedSpace I J x
@@ -275,7 +298,7 @@ theorem t2Space_targetFiber (x : C) : T2Space {a : Quiver.Total C // a.right = x
 
 /-! ### Smooth left and right translations between fibres -/
 
-/-- Postcomposing with a fixed arrow `g` is smooth on the target fibre over `g.left`. -/
+/-- Postcomposing with a fixed arrow {lean}`g` is smooth on the target fibre over {lean}`g.left`. -/
 theorem contMDiff_comp_const_right (g : Quiver.Total C) :
     letI := targetFiberChartedSpace I J g.left
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ) J ∞
@@ -293,7 +316,7 @@ theorem contMDiff_comp_const_right (g : Quiver.Total C) :
       ((isSmoothEmbedding_coe_targetFiber I J g.left).contMDiff.prodMk contMDiff_const)
   exact (contMDiff_comp_composablePairs I J C).comp hins
 
-/-- Precomposing with a fixed arrow `g` is smooth on the source fibre over `g.right`. -/
+/-- Precomposing with a fixed arrow {lean}`g` is smooth on the source fibre over {lean}`g.right`. -/
 theorem contMDiff_comp_const_left (g : Quiver.Total C) :
     letI := sourceFiberChartedSpace I J g.right
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ) J ∞
@@ -311,9 +334,9 @@ theorem contMDiff_comp_const_left (g : Quiver.Total C) :
       (contMDiff_const.prodMk (isSmoothEmbedding_coe_sourceFiber I J g.right).contMDiff)
   exact (contMDiff_comp_composablePairs I J C).comp hins
 
-/-- **Left translation** by an arrow `g : Quiver.Total C` (`h ↦ h ≫ g`, the geometric left product
-`g · h`) is a `C^∞` diffeomorphism from the target fibre `t⁻¹(s(g))` onto `t⁻¹(t(g))`, with
-inverse given by left translation by `g⁻¹`. -/
+/-- *Left translation* by an arrow {lean}`g : Quiver.Total C` ($`h \mapsto h \gg g`, the geometric
+left product $`g \cdot h`) is a $`C^{\infty}` diffeomorphism from the target fibre $`t^{-1}(s(g))`
+onto $`t^{-1}(t(g))`, with inverse given by left translation by $`g^{-1}`. -/
 def leftMulDiffeomorph (g : Quiver.Total C) :
     letI := targetFiberChartedSpace I J g.left
     letI := targetFiberChartedSpace I J g.right
@@ -386,9 +409,9 @@ theorem leftMulDiffeomorph_unit (x : C) :
   subst ha
   exact Subtype.ext a.comp_unit
 
-/-- **Right translation** by an arrow `g : Quiver.Total C` (`h ↦ g ≫ h`, the geometric right
-product `h · g`) is a `C^∞` diffeomorphism from the source fibre `s⁻¹(t(g))` onto `s⁻¹(s(g))`, with
-inverse given by right translation by `g⁻¹`. -/
+/-- *Right translation* by an arrow {lean}`g : Quiver.Total C` ($`h \mapsto g \gg h`, the geometric
+right product $`h \cdot g`) is a $`C^{\infty}` diffeomorphism from the source fibre $`s^{-1}(t(g))`
+onto $`s^{-1}(s(g))`, with inverse given by right translation by $`g^{-1}`. -/
 def rightMulDiffeomorph (g : Quiver.Total C) :
     letI := sourceFiberChartedSpace I J g.right
     letI := sourceFiberChartedSpace I J g.left

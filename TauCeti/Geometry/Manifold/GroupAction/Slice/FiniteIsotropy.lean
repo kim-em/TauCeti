@@ -18,67 +18,76 @@ import TauCeti.RepresentationTheory.Continuous.InvariantNeighborhood
 import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 import TauCeti.Topology.Algebra.GroupAction.SliceChart
 import TauCeti.Topology.Algebra.ProperAction.TransverseSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices with finite isotropy for locally free proper actions
 
-Let a finite-dimensional real Lie group `G` act smoothly and properly on a finite-dimensional
-Hausdorff manifold `M` without boundary, and let `x` be a point at which the action is locally
-free: its isotropy algebra `𝔤_x = {ξ | ξ_M(x) = 0}` is trivial. The stabilizer `K = G_x` is then
-discrete and compact, hence finite (`ProperSMul.finite_stabilizer_of_isotropy_eq_bot`). This file
-constructs the local model of the orbit space `M ⧸ G` near the orbit of `x`: a slice on which `K`
-acts linearly, and whose points on a common orbit differ exactly by an element of `K`.
+Let a finite-dimensional real Lie group $`G` act smoothly and properly on a finite-dimensional
+Hausdorff manifold $`M` without boundary, and let $`x` be a point at which the action is locally
+free: its isotropy algebra $`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` is trivial. The stabilizer
+$`K = G_x` is then discrete and compact, hence finite
+({forward}`ProperSMul.finite_stabilizer_of_isotropy_eq_bot`). This file constructs the local model
+of the orbit space $`M / G` near the orbit of $`x`: a slice on which $`K` acts linearly, and whose
+points on a common orbit differ exactly by an element of $`K`.
 
-**The slice.** Let `V ⊆ T_x M` be a `K`-invariant complement of the orbit tangent space `𝔤 · x`,
-and `σ : V → M` the slice through `x` given by a `K`-equivariant chart at `x`
-(`ProperSMul.exists_equivariant_slice`), so that `σ (dk_x v) = k • σ v` for `k ∈ K`. Since
-`𝔤_x = 0`, the differential `(ξ, v) ↦ ξ_M(x) + v` of the slice map `(g, v) ↦ g • σ v` at `(1, 0)`
-is bijective, so the slice map is a local diffeomorphism there, and along whole orbits. Properness
-then makes it injective modulo `K` on small tubes
-(`ProperSMul.exists_mem_nhds_smul_slice_eq_iff`). After shrinking, there is a `K`-invariant open
-neighbourhood `U` of `0` in `V` such that
-(`ProperSMul.exists_slice_of_isotropy_eq_bot`):
+*The slice.* Let $`V \subseteq T_x M` be a $`K`-invariant complement of the orbit tangent space
+$`\mathfrak{g} \cdot x`, and $`\sigma : V \to M` the slice through $`x` given by a $`K`-equivariant
+chart at $`x` ({name}`ProperSMul.exists_equivariant_slice`), so that
+$`\sigma(dk_x v) = k \cdot \sigma(v)` for $`k \in K`. Since $`\mathfrak{g}_x = 0`, the differential
+$`(\xi, v) \mapsto \xi_M(x) + v` of the slice map $`(g, v) \mapsto g \cdot \sigma v` at $`(1, 0)` is
+bijective, so the slice map is a local diffeomorphism there, and along whole orbits. Properness then
+makes it injective modulo $`K` on small tubes
+({name}`ProperSMul.exists_mem_nhds_smul_slice_eq_iff`). After shrinking, there is a $`K`-invariant
+open neighbourhood $`U` of $`0` in $`V` such that
+({forward}`ProperSMul.exists_slice_of_isotropy_eq_bot`):
 
-* the slice map is a local diffeomorphism on `G × U`;
-* `K` acts on `U` by the restriction `ρ` to `V` of its tangent representation `k ↦ dk_x`
-  (`TauCeti.tangentRepresentation`), and `σ` is `K`-equivariant;
-* for `v, w ∈ U`, an element `g ∈ G` carries `σ v` to `σ w` exactly when `g ∈ K` and
-  `w = ρ g v`.
+* the slice map is a local diffeomorphism on $`G \times U`;
+* $`K` acts on $`U` by the restriction $`\rho` to $`V` of its tangent representation
+  $`k \mapsto dk_x` ({name}`TauCeti.tangentRepresentation`), and $`\sigma` is $`K`-equivariant;
+* for $`v, w \in U`, an element $`g \in G` carries $`\sigma v` to $`\sigma w` exactly when
+  $`g \in K` and $`w = \rho g v`.
 
-So the slice map is a local diffeomorphism `G × U → M` whose fibres are the orbits of `K` acting
-by `k • (g, v) = (g k⁻¹, dk_x v)`: near the orbit of `x`, `M` is modelled on `G ×_K U`. Every
-element of `K` is retained, including those acting trivially near `x`; for the circle acting on
-`ℂ²` by `λ • (z, w) = (λ² z, λ² w)` the element `-1` fixes every point and is kept.
+So the slice map is a local diffeomorphism $`G \times U \to M` whose fibres are the orbits of $`K`
+acting by $`k \cdot (g, v) = (g k^{-1}, dk_x v)`: near the orbit of $`x`, $`M` is modelled on
+$`G \times_K U`. Every element of $`K` is retained, including those acting trivially near $`x`; for
+the circle acting on $`\mathbb{C}^2` by $`\lambda \cdot (z, w) = (\lambda^2 z, \lambda^2 w)` the
+element $`-1` fixes every point and is kept.
 
-**The orbit-space chart.** For such a slice, the map `v ↦ [σ v]` from `U` to `M ⧸ G` is continuous
-and open, and two points of `U` lie on one orbit of `G` exactly when they lie on one orbit of `K`
-(`ProperSMul.exists_isOpenMap_quotientMk_slice_of_isotropy_eq_bot`, which constructs a slice, a
-representation and a neighbourhood with these properties). So it identifies `U ⧸ K` with
-an open subset of `M ⧸ G`: this is the finite quotient chart `[U / K]` of the orbifold `M ⧸ G`.
+*The orbit-space chart.* For such a slice, the map $`v \mapsto [\sigma v]` from $`U` to $`M / G` is
+continuous and open, and two points of $`U` lie on one orbit of $`G` exactly when they lie on one
+orbit of $`K` ({forward}`ProperSMul.exists_isOpenMap_quotientMk_slice_of_isotropy_eq_bot`, which
+constructs a slice, a representation and a neighbourhood with these properties). So it identifies
+$`U / K` with an open subset of $`M / G`: this is the finite quotient chart $`[U / K]` of the
+orbifold $`M / G`.
 
-**Transitions.** Let `σ₂ : V₂ → M`, `ρ₂` and `U₂` be a second slice of this kind, at a point `x₂`
-with stabilizer `K₂`, and let `g • τ v₁ = σ₂ v₂` for a map `τ`, such as the slice of the first
-chart, smooth at `v₁`. The last property of `ProperSMul.exists_slice_of_isotropy_eq_bot` is the
-hypothesis of `TauCeti.exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff`, for the set `K₂`
-and its action `ρ₂` on `V₂`. So near `v₁` there are smooth maps `γ` to `G` and `φ` to `U₂`, with
-`γ v₁ = g` and `φ v₁ = v₂`, such that `γ v • τ v = σ₂ (φ v)`, and these are the transitions up to
-`K₂`: `h • τ v = σ₂ w` with `w ∈ U₂` holds exactly when `h (γ v)⁻¹ ∈ K₂` and
-`w = ρ₂ (h (γ v)⁻¹) (φ v)`. The group elements relating the two charts are retained, not only the
-induced maps of slices.
+*Transitions.* Let $`\sigma_2 : V_2 \to M`, $`\rho_2` and $`U_2` be a second slice of this kind, at
+a point $`x_2` with stabilizer $`K_2`, and let $`g \cdot \tau v_1 = \sigma_2 v_2` for a map $`\tau`,
+such as the slice of the first chart, smooth at $`v_1`. The last property of
+{forward}`ProperSMul.exists_slice_of_isotropy_eq_bot` is the hypothesis of
+{name (scope := "TauCeti.Geometry.Manifold.GroupAction.Slice.Chart")}`TauCeti.exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff`,
+for the set $`K_2` and its action $`\rho_2` on $`V_2`. So near $`v_1` there are smooth maps
+$`\gamma` to $`G` and $`\varphi` to $`U_2`, with $`\gamma v_1 = g` and $`\varphi v_1 = v_2`, such
+that $`\gamma(v) \cdot \tau(v) = \sigma_2(\varphi(v))`, and these are the transitions up to $`K_2`:
+$`h \cdot \tau v = \sigma_2 w` with $`w \in U_2` holds exactly when $`h (\gamma v)^{-1} \in K_2` and
+$`w = \rho_2 (h (\gamma v)^{-1}) (\varphi v)`. The group elements relating the two charts are
+retained, not only the induced maps of slices.
 
 ## Main results
 
-* `ProperSMul.finite_stabilizer_of_isotropy_eq_bot`: at a locally free point of a proper action,
-  the stabilizer is finite.
-* `ProperSMul.exists_slice_of_isotropy_eq_bot`: a slice with finite isotropy at a locally free
-  point.
-* `ProperSMul.exists_isOpenMap_quotientMk_slice_of_isotropy_eq_bot`: its orbit-space chart.
+* {forward}`ProperSMul.finite_stabilizer_of_isotropy_eq_bot`: at a locally free point of a proper
+  action, the stabilizer is finite.
+* {forward}`ProperSMul.exists_slice_of_isotropy_eq_bot`: a slice with finite isotropy at a locally
+  free point.
+* {forward}`ProperSMul.exists_isOpenMap_quotientMk_slice_of_isotropy_eq_bot`: its orbit-space chart.
 
 ## References
 
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.25 and Section 1.6 (locally free actions and orbifold charts).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2, for orbifold charts of locally
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2, for orbifold charts of locally
   free proper actions keeping the isotropy groups.
 -/
 
@@ -108,9 +117,9 @@ variable [TopologicalSpace G] [ChartedSpace H G] [LieGroup I ∞ G] [FiniteDimen
 variable [I'.Boundaryless] [T2Space M] [ProperSMul G M]
 
 variable (I) in
-/-- **Locally free points of proper actions have finite stabilizers.** If the isotropy algebra
-`𝔤_x` is trivial, the stabilizer of `x` is discrete, and it is compact since the action is
-proper, so it is finite. -/
+/-- *Locally free points of proper actions have finite stabilizers.* If the isotropy algebra
+$`\mathfrak{g}_x` is trivial, the stabilizer of {lean}`x` is discrete, and it is compact since the
+action is proper, so it is finite. -/
 theorem _root_.ProperSMul.finite_stabilizer_of_isotropy_eq_bot {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥) :
     (stabilizer G x : Set G).Finite := by
@@ -119,19 +128,22 @@ theorem _root_.ProperSMul.finite_stabilizer_of_isotropy_eq_bot {x : M}
     (Lie.discreteTopology_stabilizer_iff_isotropy_eq_bot.2 hx))
 
 variable (I) in
-/-- **Slices with finite isotropy at locally free points.** Let `G` act properly, and let the
-isotropy algebra `𝔤_x` of `x` be trivial, so that the stabilizer `K = G_x` is finite. There are a
-complement `V` of the orbit tangent space `𝔤 · x` in `T_x M`, preserved by the tangent
-representation of `K`, the restriction `ρ` of that representation to `V`, so that `ρ k` is the
-differential `dk_x` on `V`, a slice `σ : V → M` with `σ 0 = x` and derivative the inclusion of `V`
-at `0`, and an open neighbourhood `U` of `0` in `V`, such that
+/-- *Slices with finite isotropy at locally free points.* Let {lean}`G` act properly, and let the
+isotropy algebra $`\mathfrak{g}_x` of {lean}`x` be trivial, so that the stabilizer $`K = G_x` is
+finite. There are a complement $`V` of the orbit tangent space $`\mathfrak{g} \cdot x` in $`T_x M`,
+preserved by the tangent representation of $`K`, the restriction $`\rho` of that representation to
+$`V`, so that $`\rho k` is the differential $`dk_x` on $`V`, a slice $`\sigma : V \to M` with
+$`\sigma 0 = x` and derivative the inclusion of $`V` at $`0`, and an open neighbourhood $`U` of $`0`
+in $`V`, such that
 
-* `σ` is smooth on `U`, and the slice map `(g, v) ↦ g • σ v` is a local diffeomorphism on `G × U`;
-* each `k ∈ K` maps `U` to itself by `ρ k`, and `σ (ρ k v) = k • σ v`;
-* for `v, w ∈ U`, an element `g` carries `σ v` to `σ w` exactly when `g ∈ K` and `ρ g v = w`.
+* $`\sigma` is smooth on $`U`, and the slice map $`(g, v) \mapsto g \cdot \sigma v` is a local
+  diffeomorphism on $`G \times U`;
+* each $`k \in K` maps $`U` to itself by $`\rho k`, and $`\sigma(\rho(k, v)) = k \cdot \sigma(v)`;
+* for $`v, w \in U`, an element $`g` carries $`\sigma v` to $`\sigma w` exactly when $`g \in K` and
+  $`\rho g v = w`.
 
-So near the orbit of `x` the action is modelled on `G ×_K U`, and the points of `U` on one orbit of
-`G` form one orbit of the finite group `K`. -/
+So near the orbit of {lean}`x` the action is modelled on $`G \times_K U`, and the points of $`U` on
+one orbit of {lean}`G` form one orbit of the finite group $`K`. -/
 theorem _root_.ProperSMul.exists_slice_of_isotropy_eq_bot {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥) :
     ∃ (V : Submodule ℝ E') (ρ : ContRepresentation ℝ (stabilizer G x) V) (σ : V → M)
@@ -196,13 +208,14 @@ theorem _root_.ProperSMul.exists_slice_of_isotropy_eq_bot {x : M}
   exact ⟨fun ⟨hg, h⟩ ↦ ⟨hσ0 ▸ hg, h⟩, fun ⟨hg, h⟩ ↦ ⟨hσ0 ▸ hg, h⟩⟩
 
 variable (I) in
-/-- **Orbit-space charts at locally free points.** Let `G` act properly, and let the isotropy
-algebra `𝔤_x` of `x` be trivial. There are a subspace `V` of `T_x M` on which the finite stabilizer
-`K` of `x` acts by a representation `ρ`, through its differentials `dk_x`, a slice `σ : V → M`
-through `σ 0 = x` and a `K`-invariant open neighbourhood `U` of `0` in `V`, such that the map
-`v ↦ [σ v]` from `U` to the orbit space `M ⧸ G` is continuous and open, and two points `v, w ∈ U`
-lie on one orbit of `G` exactly when `w = ρ k v` for some `k ∈ K`. So it identifies the quotient of
-`U` by `K` with an open neighbourhood of the orbit of `x` in `M ⧸ G`. -/
+/-- *Orbit-space charts at locally free points.* Let {lean}`G` act properly, and let the isotropy
+algebra $`\mathfrak{g}_x` of {lean}`x` be trivial. There are a subspace $`V` of $`T_x M` on which
+the finite stabilizer $`K` of {lean}`x` acts by a representation $`\rho`, through its differentials
+$`dk_x`, a slice $`\sigma : V \to M` through $`\sigma 0 = x` and a $`K`-invariant open neighbourhood
+$`U` of $`0` in $`V`, such that the map $`v \mapsto [\sigma v]` from $`U` to the orbit space
+$`M / G` is continuous and open, and two points $`v, w \in U` lie on one orbit of {lean}`G` exactly
+when $`w = \rho k v` for some $`k \in K`. So it identifies the quotient of $`U` by $`K` with an open
+neighbourhood of the orbit of {lean}`x` in $`M / G`. -/
 theorem _root_.ProperSMul.exists_isOpenMap_quotientMk_slice_of_isotropy_eq_bot {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥) :
     ∃ (V : Submodule ℝ E') (ρ : ContRepresentation ℝ (stabilizer G x) V) (σ : V → M)

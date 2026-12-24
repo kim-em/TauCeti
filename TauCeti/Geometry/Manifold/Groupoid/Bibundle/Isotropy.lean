@@ -8,47 +8,52 @@ module
 public import TauCeti.CategoryTheory.Groupoid.Bibundle.Morita
 public import TauCeti.Geometry.Manifold.Groupoid.Bibundle
 public import TauCeti.Geometry.Manifold.Groupoid.Isotropy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy Lie groups of a smooth biprincipal bibundle
 
-Let Lie groupoids `C` and `D` act smoothly on smooth maps `p : X → C` and `q : X → D` from a
-manifold `X`, by commuting actions (`TauCeti.GroupoidAction.IsBibundle p q`), such that the
-action of `C` is smoothly principal over `q` and the action of `D` is smoothly principal over `p`
-(`TauCeti.IsPrincipalLieGroupoidAction`): a smooth Morita equivalence between `C` and `D`.
+Let Lie groupoids $`C` and $`D` act smoothly on smooth maps $`p : X \to C` and $`q : X \to D` from a
+manifold $`X`, by commuting actions ({name}`TauCeti.GroupoidAction.IsBibundle` of $`p` and $`q`),
+such that the action of $`C` is smoothly principal over $`q` and the action of $`D` is smoothly
+principal over $`p` ({name}`TauCeti.IsPrincipalLieGroupoidAction`): a smooth Morita equivalence
+between $`C` and $`D`.
 
-At every point `x` of `X` the bibundle identifies the isotropy group of `C` at `p x` with the
-isotropy group of `D` at `q x`, an isotropy arrow `g` corresponding to the unique isotropy arrow
-`k` with `k · (g · x) = x` (`TauCeti.GroupoidAction.IsBibundle.isotropyMulEquiv`). Both isotropy
-groups are Lie groups, with the constant-rank level atlases
-`TauCeti.IsLieGroupoid.isotropyChartedSpace`. This file shows that the identification is smooth
-(`TauCeti.GroupoidAction.IsBibundle.contMDiff_isotropyMulEquiv`): the arrow `k` is the division
-map of the principal action of `D`, applied to the points `g · x` and `x`, and the division map of
-a smooth principal action depends smoothly on smooth families of points
-(`TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`). Its inverse is the identification of
-the bibundle read in the opposite order, smooth for the same reason. So the identification is an
+At every point $`x` of $`X` the bibundle identifies the isotropy group of $`C` at $`p(x)` with the
+isotropy group of $`D` at $`q(x)`, an isotropy arrow $`g` corresponding to the unique isotropy arrow
+$`k` with $`k \cdot (g \cdot x) = x` ({name}`TauCeti.GroupoidAction.IsBibundle.isotropyMulEquiv`).
+Both isotropy groups are Lie groups, with the constant-rank level atlases
+{name}`TauCeti.IsLieGroupoid.isotropyChartedSpace`. This file shows that the identification is
+smooth ({forward}`TauCeti.GroupoidAction.IsBibundle.contMDiff_isotropyMulEquiv`): the arrow $`k` is
+the division map of the principal action of $`D`, applied to the points $`g \cdot x` and $`x`, and
+the division map of a smooth principal action depends smoothly on smooth families of points
+({name}`TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`). Its inverse is the identification
+of the bibundle read in the opposite order, smooth for the same reason. So the identification is an
 isomorphism of Lie groups, a diffeomorphism which is a group isomorphism
-(`TauCeti.GroupoidAction.IsBibundle.isotropyDiffeomorph`): Morita equivalent Lie groupoids have
-isomorphic isotropy Lie groups at corresponding points.
+({forward}`TauCeti.GroupoidAction.IsBibundle.isotropyDiffeomorph`): Morita equivalent Lie groupoids
+have isomorphic isotropy Lie groups at corresponding points.
 
-The orbit spaces correspond as well. The base maps `p` and `q` of the two principal actions are
+The orbit spaces correspond as well. The base maps $`p` and $`q` of the two principal actions are
 surjective submersions, hence open quotient maps
-(`TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`), so the coarse spaces of `C` and `D`
-are homeomorphic by `TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`.
+({name}`TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`), so the coarse spaces of $`C` and
+$`D` are homeomorphic by
+{name (scope := "TauCeti.Topology.CategoryTheory.Groupoid.Bibundle")}`TauCeti.GroupoidAction.IsBibundle.isomorphismClassesHomeomorph`.
 
 ## Main definitions
 
-* `TauCeti.GroupoidAction.IsBibundle.isotropyDiffeomorph`: the isomorphism of isotropy Lie groups
-  at corresponding points of a smooth biprincipal bibundle.
+* {forward}`TauCeti.GroupoidAction.IsBibundle.isotropyDiffeomorph`: the isomorphism of isotropy Lie
+  groups at corresponding points of a smooth biprincipal bibundle.
 
 ## Main results
 
-* `TauCeti.GroupoidAction.IsBibundle.contMDiff_isotropyMulEquiv`: the isomorphism of isotropy
-  groups of a smooth biprincipal bibundle is smooth.
+* {forward}`TauCeti.GroupoidAction.IsBibundle.contMDiff_isotropyMulEquiv`: the isomorphism of
+  isotropy groups of a smooth biprincipal bibundle is smooth.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Studies in
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Studies in
   Advanced Mathematics 91, Cambridge University Press, 2003, Section 5.4 (Morita equivalent Lie
   groupoids have isomorphic isotropy Lie groups).
 -/
@@ -90,9 +95,9 @@ variable {E H E' H' F G F' G' EX HX : Type*}
   (hb : IsBibundle p q)
 include hb
 
-/-- **The isomorphism of isotropy groups of a smooth biprincipal bibundle is smooth**, for the
-constant-rank level atlases of the isotropy groups at `p x` and at `q x`. Only the action of `D`
-needs to be smoothly principal. -/
+/-- *The isomorphism of isotropy groups of a smooth biprincipal bibundle is smooth*, for the
+constant-rank level atlases of the isotropy groups at $`p(x)` and at $`q(x)`. Only the action of
+{lean}`D` needs to be smoothly principal. -/
 theorem contMDiff_isotropyMulEquiv (hC : IsPrincipal p q)
     (hD : IsPrincipalLieGroupoidAction J' K I q p) (x : X) [IsLieGroupoidAction I J K p] :
     letI := IsLieGroupoid.isotropyChartedSpace I J (p x)
@@ -115,10 +120,10 @@ theorem contMDiff_isotropyMulEquiv (hC : IsPrincipal p q)
 variable (hC : IsPrincipalLieGroupoidAction J K I' p q)
   (hD : IsPrincipalLieGroupoidAction J' K I q p) (x : X)
 
-/-- **A smooth biprincipal bibundle identifies the isotropy Lie groups.** At every point `x`, the
-isomorphism of isotropy groups `TauCeti.GroupoidAction.IsBibundle.isotropyMulEquiv` from `C` at
-`p x` to `D` at `q x` is a diffeomorphism for their constant-rank level atlases
-(`TauCeti.GroupoidAction.IsBibundle.coe_isotropyDiffeomorph`). -/
+/-- *A smooth biprincipal bibundle identifies the isotropy Lie groups.* At every point {lean}`x`,
+the isomorphism of isotropy groups {name}`TauCeti.GroupoidAction.IsBibundle.isotropyMulEquiv` from
+{lean}`C` at {lean}`p x` to {lean}`D` at {lean}`q x` is a diffeomorphism for their constant-rank
+level atlases ({forward}`TauCeti.GroupoidAction.IsBibundle.coe_isotropyDiffeomorph`). -/
 def isotropyDiffeomorph [IsLieGroupoidAction I J K p] [IsLieGroupoidAction I' J' K q] :
     letI := IsLieGroupoid.isotropyChartedSpace I J (p x)
     letI := IsLieGroupoid.isotropyChartedSpace I' J' (q x)

@@ -12,72 +12,77 @@ public import TauCeti.Geometry.Manifold.Foliation.Taut
 public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 public import TauCeti.Topology.VectorBundle.EulerClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of a foliation and Thurston's Euler class one conjecture
 
-The tangent field of a foliation `F` of rank `k` of a real manifold `M` is a real vector bundle of
-rank `k` (`TauCeti.IsContMDiffDistribution.vectorBundle`). An orientation of it is a Thom class
-`u ∈ Hᵏ(TF, TF₀)` (`TauCeti.Foliation.IsThomClass`), and its Euler class is the class
-`e(u) ∈ Hᵏ(M)` of `TauCeti.eulerClass` (`TauCeti.Foliation.eulerClass`). A class `e ∈ Hᵏ(M)` is
-*an Euler class of `F`* (`TauCeti.Foliation.IsEulerClass`) when it is `e(u)` for some orientation
-`u` of the tangent field. Reversing the orientation negates the Euler class, and a tangent field
-with a nowhere-vanishing continuous section has Euler class zero.
+The tangent field of a foliation $`F` of rank $`k` of a real manifold $`M` is a real vector bundle
+of rank $`k` ({name}`TauCeti.IsContMDiffDistribution.vectorBundle`). An orientation of it is a Thom
+class $`u \in H^k(TF, TF_0)` ({forward}`TauCeti.Foliation.IsThomClass`), and its Euler class is the
+class $`e(u) \in H^k(M)` of {name}`TauCeti.eulerClass` ({forward}`TauCeti.Foliation.eulerClass`). A
+class $`e \in H^k(M)` is _an Euler class of $`F`_ ({forward}`TauCeti.Foliation.IsEulerClass`) when
+it is $`e(u)` for some orientation $`u` of the tangent field. Reversing the orientation negates the
+Euler class, and a tangent field with a nowhere-vanishing continuous section has Euler class zero.
 
-For a codimension-one foliation of a closed `3`-manifold the tangent field is a plane field, with
-an Euler class in `H²(M; ℤ)`, and evaluating it on embedded surfaces bounds the topology of the
-leaves. A class `e ∈ H²(X; ℤ)` satisfies the *Euler class inequality*
-(`TauCeti.EulerClassBounded`) when `|⟨e, f_*[S]⟩| ≤ -χ(S)` for every closed connected oriented
-surface `S` with `χ(S) ≤ 0` and every embedding `f : S → X`; here `⟨e, f_*[S]⟩` is the evaluation
-`TauCeti.HomologicalOrientation.evalFundamentalClass` of `e` on the image of the fundamental
-class. The inequality is *sharp* for `e` (`TauCeti.EulerClassNormOne`) when moreover equality
-holds on some such surface with `χ(S) < 0`. On a closed hyperbolic `3`-manifold these two
-conditions say that `e` has dual Thurston norm at most one, respectively exactly one: the Thurston
-norm of a class is the least `-χ` of an embedded surface without sphere components representing
-it, and by Gabai it is also the least `-χ` of a singular surface representing it, so merely
-topological embeddings may be allowed. That equivalence is not formalized here; the two
+For a codimension-one foliation of a closed $`3`-manifold the tangent field is a plane field, with
+an Euler class in $`H^2(M; \mathbb{Z})`, and evaluating it on embedded surfaces bounds the topology
+of the leaves. A class $`e \in H^2(X; \mathbb{Z})` satisfies the _Euler class inequality_
+({forward}`TauCeti.EulerClassBounded`) when $`|\langle e, f_*[S] \rangle| \le -\chi(S)` for every
+closed connected oriented surface $`S` with $`\chi(S) \le 0` and every embedding $`f : S \to X`;
+here $`\langle e, f_*[S] \rangle` is the evaluation
+{name}`TauCeti.HomologicalOrientation.evalFundamentalClass` of $`e` on the image of the fundamental
+class. The inequality is _sharp_ for $`e` ({forward}`TauCeti.EulerClassNormOne`) when moreover
+equality holds on some such surface with $`\chi(S) < 0`. On a closed hyperbolic $`3`-manifold these
+two conditions say that $`e` has dual Thurston norm at most one, respectively exactly one: the
+Thurston norm of a class is the least $`-\chi` of an embedded surface without sphere components
+representing it, and by Gabai it is also the least $`-\chi` of a singular surface representing it,
+so merely topological embeddings may be allowed. That equivalence is not formalized here; the two
 predicates are the surface conditions themselves.
 
-Thurston proved that the Euler class of a taut foliation of a closed hyperbolic `3`-manifold
-satisfies the Euler class inequality (`TauCeti.ThurstonEulerClassInequality`), and conjectured
-conversely that every even integral class for which the inequality is sharp is the Euler class of
-a taut foliation (`TauCeti.EulerClassOneConjecture`). Evenness is necessary: the Euler class of an
-oriented plane field `ξ` on a closed orientable `3`-manifold reduces mod `2` to
-`w₂(ξ) = w₂(M) = 0`, so it is divisible by `2`. Yazdi found even counterexamples
-(`TauCeti.YazdiEulerClassOneTheorem`), refuting the conjecture
-(`TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`). These statements are
-recorded, not proved; foliations in them are smooth, so the counterexample statement is the
-weakest form of Yazdi's theorem.
+Thurston proved that the Euler class of a taut foliation of a closed hyperbolic $`3`-manifold
+satisfies the Euler class inequality ({forward}`TauCeti.ThurstonEulerClassInequality`), and
+conjectured conversely that every even integral class for which the inequality is sharp is the Euler
+class of a taut foliation ({forward}`TauCeti.EulerClassOneConjecture`). Evenness is necessary: the
+Euler class of an oriented plane field $`\xi` on a closed orientable $`3`-manifold reduces mod $`2`
+to $`w_2(\xi) = w_2(M) = 0`, so it is divisible by $`2`. Yazdi found even counterexamples
+({forward}`TauCeti.YazdiEulerClassOneTheorem`), refuting the conjecture
+({forward}`TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`). These statements are
+recorded, not proved; foliations in them are smooth, so the counterexample statement is the weakest
+form of Yazdi's theorem.
 
 ## Main definitions
 
-* `TauCeti.Foliation.thomPair`: the Thom pair `(TF, TF₀)` of the tangent field of a foliation.
-* `TauCeti.Foliation.IsThomClass`: an orientation of the tangent field, as a Thom class.
-* `TauCeti.Foliation.eulerClass`: the Euler class `Hᵏ(TF, TF₀) ⟶ Hᵏ(M)`.
-* `TauCeti.Foliation.IsEulerClass`: a class is the Euler class of some orientation of the
+* {forward}`TauCeti.Foliation.thomPair`: the Thom pair $`(TF, TF_0)` of the tangent field of a
+  foliation.
+* {forward}`TauCeti.Foliation.IsThomClass`: an orientation of the tangent field, as a Thom class.
+* {forward}`TauCeti.Foliation.eulerClass`: the Euler class $`H^k(TF, TF_0) \to H^k(M)`.
+* {forward}`TauCeti.Foliation.IsEulerClass`: a class is the Euler class of some orientation of the
   tangent field.
-* `TauCeti.EulerClassBounded`, `TauCeti.EulerClassNormOne`: the Euler class inequality on
-  embedded surfaces, and its sharpness.
-* `TauCeti.ThurstonEulerClassInequality`, `TauCeti.EulerClassOneConjecture`,
-  `TauCeti.YazdiEulerClassOneTheorem`: Thurston's inequality, his Euler class one conjecture, and
-  Yazdi's counterexample.
+* {forward}`TauCeti.EulerClassBounded`, {forward}`TauCeti.EulerClassNormOne`: the Euler class
+  inequality on embedded surfaces, and its sharpness.
+* {forward}`TauCeti.ThurstonEulerClassInequality`, {forward}`TauCeti.EulerClassOneConjecture`,
+  {forward}`TauCeti.YazdiEulerClassOneTheorem`: Thurston's inequality, his Euler class one
+  conjecture, and Yazdi's counterexample.
 
 ## Main results
 
-* `TauCeti.Foliation.IsEulerClass.neg`: the negative of an Euler class is an Euler class.
-* `TauCeti.Foliation.eulerClass_eq_zero_of_forall_ne_zero`: a nowhere-vanishing continuous
+* {forward}`TauCeti.Foliation.IsEulerClass.neg`: the negative of an Euler class is an Euler class.
+* {forward}`TauCeti.Foliation.eulerClass_eq_zero_of_forall_ne_zero`: a nowhere-vanishing continuous
   tangent vector field kills the Euler class.
-* `TauCeti.not_eulerClassNormOne_zero`: the inequality is never sharp for the zero class.
-* `TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`: Yazdi's theorem refutes the
-  Euler class one conjecture.
+* {forward}`TauCeti.not_eulerClassNormOne_zero`: the inequality is never sharp for the zero class.
+* {forward}`TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`: Yazdi's theorem refutes
+  the Euler class one conjecture.
 
 ## References
 
-* W. P. Thurston, *A norm for the homology of 3-manifolds*, Mem. Amer. Math. Soc. 59 (1986),
+* W. P. Thurston, _A norm for the homology of 3-manifolds_, Mem. Amer. Math. Soc. 59 (1986),
   no. 339 (the Thurston norm, the Euler class inequality and the Euler class one conjecture).
-* D. Gabai, *Foliations and the topology of 3-manifolds*, J. Differential Geom. 18 (1983),
+* D. Gabai, _Foliations and the topology of 3-manifolds_, J. Differential Geom. 18 (1983),
   445–503, Section 6 (the Thurston norm is computed by singular surfaces).
-* M. Yazdi, *On Thurston's Euler class-one conjecture*, Acta Math. 225 (2020), 313–368.
+* M. Yazdi, _On Thurston's Euler class-one conjecture_, Acta Math. 225 (2020), 313–368.
 -/
 
 public section
@@ -98,7 +103,7 @@ variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type w} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ} [IsManifold I (n + 1) M]
   (F : Foliation I n M k)
 
-/-- The Thom pair `(TF, TF₀)` of the tangent field `TF` of a foliation: the total space of the
+/-- The Thom pair $`(TF, TF_0)` of the tangent field $`TF` of a foliation: the total space of the
 tangent field, as a subspace of the tangent bundle, relative to its nonzero vectors. -/
 abbrev thomPair : TopPair.{w} :=
   letI : IsManifold I 1 M := .of_le (n := n + 1) le_add_self
@@ -107,18 +112,18 @@ abbrev thomPair : TopPair.{w} :=
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R : C}
   {K : Type*} [Ring K] [Linear K C] {N : C}
 
-/-- An orientation of the tangent field of a foliation of rank `k`, recorded as a Thom class
-`u ∈ Hᵏ(TF, TF₀)` (`TauCeti.IsThomClass`): a relative class restricting to a generator of the
-cohomology of every fibre pair. -/
+/-- An orientation of the tangent field of a foliation of rank {lean}`k`, recorded as a Thom class
+$`u \in H^k(TF, TF_0)` ({name}`TauCeti.IsThomClass`): a relative class restricting to a generator of
+the cohomology of every fibre pair. -/
 def IsThomClass (u : F.thomPair.singularCohomology R K N (finrank ℝ (Fin k → ℝ))) : Prop :=
   letI : IsManifold I 1 M := .of_le (n := n + 1) le_add_self
   letI := F.isContMDiffDistribution.fiberBundle
   TauCeti.IsThomClass (Fin k → ℝ) (fun x ↦ F.distribution x) u
 
 variable (R K N) in
-/-- The Euler class `Hᵏ(TF, TF₀) ⟶ Hᵏ(M)` of the tangent field of a foliation of rank `k`:
-`TauCeti.eulerClass`, restriction to the total space followed by pullback along the zero
-section, read in degree `k`. -/
+/-- The Euler class $`H^k(TF, TF_0) \to H^k(M)` of the tangent field of a foliation of rank
+{lean}`k`: {name}`TauCeti.eulerClass`, restriction to the total space followed by pullback along the
+zero section, read in degree {lean}`k`. -/
 def eulerClass :
     F.thomPair.singularCohomology R K N (finrank ℝ (Fin k → ℝ)) ⟶
       (TopCat.of M).singularCohomology R K N k :=
@@ -128,8 +133,8 @@ def eulerClass :
   TauCeti.eulerClass R K N (Fin k → ℝ) (fun x ↦ F.distribution x) _ ≫
     eqToHom (by rw [finrank_fin_fun])
 
-/-- A class `e ∈ Hᵏ(M)` is an Euler class of the foliation `F` of rank `k` when it is the Euler
-class of some orientation of the tangent field of `F`. -/
+/-- A class $`e \in H^k(M)` is an Euler class of the foliation {lean}`F` of rank {lean}`k` when it
+is the Euler class of some orientation of the tangent field of {lean}`F`. -/
 def IsEulerClass (e : (TopCat.of M).singularCohomology R K N k) : Prop :=
   ∃ u : F.thomPair.singularCohomology R K N (finrank ℝ (Fin k → ℝ)),
     F.IsThomClass u ∧ F.eulerClass R K N u = e
@@ -142,7 +147,7 @@ theorem isThomClass_iff {u : F.thomPair.singularCohomology R K N (finrank ℝ (F
       TauCeti.IsThomClass (Fin k → ℝ) (fun x ↦ F.distribution x) u :=
   Iff.rfl
 
-/-- The Euler class of a foliation is that of its tangent field, read in degree `k`. -/
+/-- The Euler class of a foliation is that of its tangent field, read in degree {lean}`k`. -/
 theorem eulerClass_def [IsManifold I 1 M] :
     F.eulerClass R K N =
       letI := F.isContMDiffDistribution.fiberBundle
@@ -179,11 +184,11 @@ theorem IsEulerClass.neg {e : (TopCat.of M).singularCohomology R K N k} (he : F.
   exact ⟨-u, hu.neg, map_neg _ u⟩
 
 variable (F R K N) in
-/-- **A nowhere-vanishing tangent vector field kills the Euler class.** If the tangent field of
-`F` has a section `s` that is continuous as a vector field on `M` and vanishes nowhere, then the
-Euler class map of `F` is zero, so `0` is the only possible Euler class of `F`. The instance
-`IsManifold I 1 M`, implied by the `C^(n + 1)` structure, gives the tangent bundle its
-topology. -/
+/-- *A nowhere-vanishing tangent vector field kills the Euler class.* If the tangent field of
+{lean}`F` has a section {lean}`s` that is continuous as a vector field on {lean}`M` and vanishes
+nowhere, then the Euler class map of {lean}`F` is zero, so $`0` is the only possible Euler class of
+{lean}`F`. The instance {lean}`IsManifold I 1 M`, implied by the $`C^{n + 1}` structure, gives the
+tangent bundle its topology. -/
 theorem eulerClass_eq_zero_of_forall_ne_zero [IsManifold I 1 M] {s : ∀ x, F.distribution x}
     (hs : Continuous fun x ↦ (⟨x, s x⟩ : TangentBundle I M)) (hs₀ : ∀ x, s x ≠ 0) :
     F.eulerClass R K N = 0 := by
@@ -192,8 +197,8 @@ theorem eulerClass_eq_zero_of_forall_ne_zero [IsManifold I 1 M] {s : ∀ x, F.di
   rw [eulerClass_def, TauCeti.eulerClass_eq_zero_of_forall_ne_zero (Fin k → ℝ) _
     ((isEmbedding_totalSpace_subbundle E _ F.distribution).continuous_iff.2 hs) hs₀, zero_comp]
 
-/-- If the tangent field of `F` has a continuous nowhere-vanishing section, then every Euler
-class of `F` is zero. -/
+/-- If the tangent field of {lean}`F` has a continuous nowhere-vanishing section, then every Euler
+class of {lean}`F` is zero. -/
 theorem IsEulerClass.eq_zero_of_forall_ne_zero [IsManifold I 1 M]
     {e : (TopCat.of M).singularCohomology R K N k} (he : F.IsEulerClass e)
     {s : ∀ x, F.distribution x} (hs : Continuous fun x ↦ (⟨x, s x⟩ : TangentBundle I M))
@@ -210,11 +215,12 @@ section Inequality
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- The **Euler class inequality** for an integral class `e ∈ H²(X; ℤ)`: for every closed
-connected oriented surface `S` of Euler characteristic `χ(S) ≤ 0` and every embedding
-`f : S → X`, the evaluation of `e` on `f_*[S]` satisfies `|⟨e, f_*[S]⟩| ≤ -χ(S)`. Closed
-surfaces have finite CW type, which makes `χ(S)` defined. On a closed hyperbolic `3`-manifold
-this says that `e` has dual Thurston norm at most one. -/
+/-- The *Euler class inequality* for an integral class $`e \in H^2(X; \mathbb{Z})`: for every closed
+connected oriented surface $`S` of Euler characteristic $`\chi(S) \le 0` and every embedding
+$`f : S \to X`, the evaluation of {lean}`e` on $`f_*[S]` satisfies
+$`|\langle e, f_*[S] \rangle| \le -\chi(S)`. Closed surfaces have finite CW type, which makes
+$`\chi(S)` defined. On a closed hyperbolic $`3`-manifold this says that {lean}`e` has dual Thurston
+norm at most one. -/
 def EulerClassBounded
     (e : (TopCat.of X).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) 2) :
     Prop :=
@@ -224,10 +230,10 @@ def EulerClassBounded
     IsEmbedding f → eulerChar S ≤ 0 →
       |o.evalFundamentalClass finrank_euclideanSpace_fin (ModuleCat.of ℤ ℤ) f e| ≤ -eulerChar S
 
-/-- The Euler class inequality is **sharp** for an integral class `e ∈ H²(X; ℤ)` when `e`
-satisfies it and some closed connected oriented surface `S` with `χ(S) < 0` embeds in `X` by an
-`f` with `|⟨e, f_*[S]⟩| = -χ(S)`. On a closed hyperbolic `3`-manifold this says that `e` has
-dual Thurston norm exactly one. -/
+/-- The Euler class inequality is *sharp* for an integral class $`e \in H^2(X; \mathbb{Z})` when
+{lean}`e` satisfies it and some closed connected oriented surface $`S` with $`\chi(S) < 0` embeds in
+{lean}`X` by an $`f` with $`|\langle e, f_*[S] \rangle| = -\chi(S)`. On a closed hyperbolic
+$`3`-manifold this says that {lean}`e` has dual Thurston norm exactly one. -/
 def EulerClassNormOne
     (e : (TopCat.of X).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) 2) :
     Prop :=
@@ -242,8 +248,9 @@ def EulerClassNormOne
 variable {e : (TopCat.of X).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
   (ModuleCat.of ℤ ℤ) 2}
 
-/-- A class satisfying the Euler class inequality obeys the bound `|⟨e, f_*[S]⟩| ≤ -χ(S)` on
-every embedded closed connected oriented surface `S` with `χ(S) ≤ 0`. -/
+/-- A class satisfying the Euler class inequality obeys the bound
+$`|\langle e, f_*[S] \rangle| \le -\chi(S)` on every embedded closed connected oriented surface
+{lean}`S` with $`\chi(S) \le 0`. -/
 theorem EulerClassBounded.abs_le (he : EulerClassBounded e) (S : Type) [TopologicalSpace S]
     [T2Space S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [CompactSpace S] [ConnectedSpace S]
     [FiniteCWType S] (o : HomologicalOrientation S (EuclideanSpace ℝ (Fin 2)) 2) {f : C(S, X)}
@@ -276,7 +283,8 @@ theorem EulerClassBounded.evalFundamentalClass_eq_zero (he : EulerClassBounded e
   abs_nonpos_iff.mp ((he.abs_le S o hf hS.le).trans (by rw [hS, neg_zero]))
 
 /-- A class satisfying the Euler class inequality is sharp for it once some embedded closed
-connected oriented surface `S` with `χ(S) < 0` has `|⟨e, f_*[S]⟩| = -χ(S)`. -/
+connected oriented surface {lean}`S` with $`\chi(S) < 0` has
+$`|\langle e, f_*[S] \rangle| = -\chi(S)`. -/
 theorem EulerClassBounded.eulerClassNormOne (he : EulerClassBounded e) (S : Type)
     [TopologicalSpace S] [T2Space S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     [CompactSpace S] [ConnectedSpace S] [FiniteCWType S]
@@ -293,7 +301,8 @@ theorem EulerClassNormOne.eulerClassBounded (he : EulerClassNormOne e) : EulerCl
   he.1
 
 /-- A class for which the Euler class inequality is sharp has a sharpness witness: an embedded
-closed connected oriented surface `S` with `χ(S) < 0` and `|⟨e, f_*[S]⟩| = -χ(S)`. -/
+closed connected oriented surface $`S` with $`\chi(S) < 0` and
+$`|\langle e, f_*[S] \rangle| = -\chi(S)`. -/
 theorem EulerClassNormOne.exists_abs_eq (he : EulerClassNormOne e) :
     ∃ (S : Type) (_ : TopologicalSpace S) (_ : T2Space S)
       (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) S) (_ : CompactSpace S) (_ : ConnectedSpace S)
@@ -323,9 +332,9 @@ end Inequality
 
 /-! ### Thurston's Euler class one conjecture -/
 
-/-- **Thurston's Euler class inequality**: on a closed orientable hyperbolic `3`-manifold `M`,
-that is a compact connected orientable smooth `3`-manifold without boundary admitting a complete
-Riemannian metric of constant curvature `-1`, every Euler class of a smooth taut codimension-one
+/-- *Thurston's Euler class inequality*: on a closed orientable hyperbolic $`3`-manifold $`M`,
+that is a compact connected orientable smooth $`3`-manifold without boundary admitting a complete
+Riemannian metric of constant curvature $`-1`, every Euler class of a smooth taut codimension-one
 foliation satisfies the Euler class inequality. -/
 def ThurstonEulerClassInequality : Prop :=
   ∀ (M : Type) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -336,13 +345,13 @@ def ThurstonEulerClassInequality : Prop :=
         ∀ e : (TopCat.of M).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
           (ModuleCat.of ℤ ℤ) 2, F.IsEulerClass e → EulerClassBounded e
 
-/-- **Thurston's Euler class one conjecture**: on a closed orientable hyperbolic `3`-manifold `M`,
-every even integral class `e ∈ H²(M; ℤ)` for which the Euler class inequality is sharp is an
-Euler class of a smooth taut codimension-one foliation of `M`. Evenness is necessary, since the
-Euler class of an oriented plane field on `M` reduces mod `2` to `w₂(M) = 0`.
+/-- *Thurston's Euler class one conjecture*: on a closed orientable hyperbolic $`3`-manifold $`M`,
+every even integral class $`e \in H^2(M; \mathbb{Z})` for which the Euler class inequality is sharp
+is an Euler class of a smooth taut codimension-one foliation of $`M`. Evenness is necessary, since
+the Euler class of an oriented plane field on $`M` reduces mod $`2` to $`w_2(M) = 0`.
 
 The conjecture is false, by Yazdi
-(`TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`). -/
+({forward}`TauCeti.YazdiEulerClassOneTheorem.not_eulerClassOneConjecture`). -/
 def EulerClassOneConjecture : Prop :=
   ∀ (M : Type) [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [CompactSpace M] [ConnectedSpace M] [Orientable (𝓡 3) M],
@@ -358,7 +367,7 @@ variable {M : Type} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M
   [IsManifold (𝓡 3) ∞ M] [CompactSpace M] [ConnectedSpace M] [Orientable (𝓡 3) M]
 
 /-- Under Thurston's Euler class inequality, every Euler class of a smooth taut codimension-one
-foliation of a closed orientable hyperbolic `3`-manifold satisfies the Euler class
+foliation of a closed orientable hyperbolic $`3`-manifold satisfies the Euler class
 inequality. -/
 theorem ThurstonEulerClassInequality.eulerClassBounded (h : ThurstonEulerClassInequality)
     (hM : IsHyperbolic (I := 𝓡 3) (M := M)) :
@@ -369,7 +378,7 @@ theorem ThurstonEulerClassInequality.eulerClassBounded (h : ThurstonEulerClassIn
   h M hM
 
 /-- Under the Euler class one conjecture, every even integral class of a closed orientable
-hyperbolic `3`-manifold for which the Euler class inequality is sharp is an Euler class of a
+hyperbolic $`3`-manifold for which the Euler class inequality is sharp is an Euler class of a
 smooth taut codimension-one foliation. -/
 theorem EulerClassOneConjecture.exists_taut_isEulerClass (h : EulerClassOneConjecture)
     (hM : IsHyperbolic (I := 𝓡 3) (M := M))
@@ -381,9 +390,9 @@ theorem EulerClassOneConjecture.exists_taut_isEulerClass (h : EulerClassOneConje
 
 end ClosedHyperbolic
 
-/-- **Yazdi's theorem**: some closed orientable hyperbolic `3`-manifold `M` carries an even
-integral class `e ∈ H²(M; ℤ)` for which the Euler class inequality is sharp, but which is not an
-Euler class of any smooth taut codimension-one foliation of `M`. -/
+/-- *Yazdi's theorem*: some closed orientable hyperbolic $`3`-manifold $`M` carries an even integral
+class $`e \in H^2(M; \mathbb{Z})` for which the Euler class inequality is sharp, but which is not an
+Euler class of any smooth taut codimension-one foliation of $`M`. -/
 def YazdiEulerClassOneTheorem : Prop :=
   ∃ (M : Type) (_ : MetricSpace M) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M)
     (_ : IsManifold (𝓡 3) ∞ M) (_ : CompactSpace M) (_ : ConnectedSpace M)
@@ -393,7 +402,7 @@ def YazdiEulerClassOneTheorem : Prop :=
         (ModuleCat.of ℤ ℤ) 2, Even e ∧ EulerClassNormOne e ∧
           ∀ F : Foliation (𝓡 3) ∞ M 2, F.Taut → ¬ F.IsEulerClass e
 
-/-- **Yazdi's theorem refutes the Euler class one conjecture.** -/
+/-- *Yazdi's theorem refutes the Euler class one conjecture.* -/
 theorem YazdiEulerClassOneTheorem.not_eulerClassOneConjecture (h : YazdiEulerClassOneTheorem) :
     ¬ EulerClassOneConjecture := by
   intro hc

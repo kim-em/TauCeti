@@ -11,54 +11,58 @@ public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import TauCeti.Geometry.Manifold.GroupAction.GermKernel
 import Mathlib.Dynamics.FixedPoints.Topology
 import TauCeti.Geometry.Lie.Subgroup.Torus.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective actions of compact commutative Lie groups are generically locally free
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly and effectively on a
-connected Hausdorff manifold `M` without boundary. This file proves that the action is locally
-free on a dense open set of points: there is a dense open `U ⊆ M` such that the isotropy algebra
-`𝔤_x = {ξ | ξ_M(x) = 0}` is trivial, equivalently the stabilizer `G_x` is discrete, at every
-`x ∈ U` (`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`). In particular a nonempty such
-`M` has a point at which the action is locally free.
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly and effectively on a
+connected Hausdorff manifold $`M` without boundary. This file proves that the action is locally free
+on a dense open set of points: there is a dense open $`U \subseteq M` such that the isotropy algebra
+$`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` is trivial, equivalently the stabilizer $`G_x` is
+discrete, at every $`x \in U` ({forward}`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`).
+In particular a nonempty such $`M` has a point at which the action is locally free.
 
-The proof uses the elements of order two. In a compact commutative Lie group the elements `g` with
-`g ^ n = 1`, for `n ≠ 0`, form a closed subgroup whose Lie algebra is trivial, since
-`exp (t ξ / n) ^ n = exp (t ξ)`; so it is discrete and compact, hence finite
-(`TauCeti.Lie.finite_setOf_pow_eq_one`). If `ξ ∈ 𝔤_x` is nonzero, the closed
-one-parameter subgroup `T_ξ`, the closure of `{exp (t ξ) | t ∈ ℝ}`, fixes `x`; it is a torus of
-positive dimension, a product of at least one circle, so it contains an element `g ≠ 1` with
-`g ^ 2 = 1` (`TauCeti.Lie.IsTorus.exists_sq_eq_one_ne_one`,
-`TauCeti.Lie.exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot`). So every point
-that is not locally free lies in the fixed set of one of the finitely many involutions of `G`. By
-the identity principle for elements of finite order (`TauCeti.isClopen_interior_fixedBy`), the
-fixed set of an involution has clopen interior, which on the connected manifold `M` is empty
-unless the involution acts trivially, that is, unless it is `1`, by effectiveness. The fixed sets
-are closed, so their finite union is a closed nowhere dense set, and its complement is the dense
-open set `U`.
+The proof uses the elements of order two. In a compact commutative Lie group the elements $`g` with
+$`g^n = 1`, for $`n \ne 0`, form a closed subgroup whose Lie algebra is trivial, since
+$`\exp (t \xi / n)^n = \exp (t \xi)`; so it is discrete and compact, hence finite
+({name}`TauCeti.Lie.finite_setOf_pow_eq_one`). If $`\xi \in \mathfrak{g}_x` is nonzero, the closed
+one-parameter subgroup $`T_{\xi}`, the closure of $`\{\exp(t \xi) \mid t \in \mathbb{R}\}`, fixes
+$`x`; it is a torus of positive dimension, a product of at least one circle, so it contains an
+element $`g \ne 1` with $`g^2 = 1` ({name}`TauCeti.Lie.IsTorus.exists_sq_eq_one_ne_one`,
+{forward}`TauCeti.Lie.exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot`). So every point that is
+not locally free lies in the fixed set of one of the finitely many involutions of $`G`. By the
+identity principle for elements of finite order ({name}`TauCeti.isClopen_interior_fixedBy`), the
+fixed set of an involution has clopen interior, which on the connected manifold $`M` is empty unless
+the involution acts trivially, that is, unless it is $`1`, by effectiveness. The fixed sets are
+closed, so their finite union is a closed nowhere dense set, and its complement is the dense open
+set $`U`.
 
-Commutativity cannot be dropped: `SO(3)` acts effectively on the sphere `S²`, and every
-stabilizer is a circle.
+Commutativity cannot be dropped: $`\operatorname{SO}(3)` acts effectively on the sphere $`S^2`, and
+every stabilizer is a circle.
 
 ## Main results
 
-* `TauCeti.Lie.exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot`: for a smooth action of a
-  compact Lie group, a point with nontrivial isotropy algebra is fixed by an element `g ≠ 1` with
-  `g ^ 2 = 1`.
-* `TauCeti.Lie.exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy`: for a smooth action
-  of a compact Lie group, a point whose isotropy algebra contains an element `ξ` with `ξ_M ≠ 0` is
-  fixed by an element of finite order that moves some point of `M`.
-* `TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`: an effective smooth action of a
+* {forward}`TauCeti.Lie.exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot`: for a smooth action of
+  a compact Lie group, a point with nontrivial isotropy algebra is fixed by an element $`g \ne 1`
+  with $`g^2 = 1`.
+* {forward}`TauCeti.Lie.exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy`: for a smooth
+  action of a compact Lie group, a point whose isotropy algebra contains an element $`\xi` with
+  $`\xi_M \ne 0` is fixed by an element of finite order that moves some point of $`M`.
+* {forward}`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`: an effective smooth action of a
   compact commutative Lie group on a connected manifold is locally free on a dense open set.
-* `TauCeti.Lie.dense_setOf_isotropy_eq_bot`, `TauCeti.Lie.exists_isotropy_eq_bot`: the locally
-  free points are dense, and there is one when `M` is nonempty.
+* {forward}`TauCeti.Lie.dense_setOf_isotropy_eq_bot`, {forward}`TauCeti.Lie.exists_isotropy_eq_bot`:
+  the locally free points are dense, and there is one when $`M` is nonempty.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972, Chapter IV,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972, Chapter IV,
   § 3 (principal orbits), whose principal orbit theorem implies this statement.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 27 (effective torus actions and the bound `dim T ≤ ½ dim M`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 27 (effective torus actions and the bound
+  $`\dim T \le \frac{1}{2} \dim M`).
 -/
 
 public section
@@ -85,10 +89,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpac
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [T2Space M]
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
-/-- **A point with nontrivial isotropy is fixed by an involution.** For a smooth action of a
-compact Lie group, if `ξ_M(x) = 0` for some `ξ ≠ 0`, then the closed one-parameter subgroup
-`T_ξ` fixes `x`. It is a torus of positive dimension, so it contains an element `g ≠ 1` with
-`g ^ 2 = 1`, and this element fixes `x`. -/
+/-- *A point with nontrivial isotropy is fixed by an involution.* For a smooth action of a compact
+Lie group, if $`\xi_M(x) = 0` for some $`\xi \ne 0`, then the closed one-parameter subgroup
+$`T_{\xi}` fixes {lean}`x`. It is a torus of positive dimension, so it contains an element
+$`g \ne 1` with $`g^2 = 1`, and this element fixes {lean}`x`. -/
 theorem exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot [CompactSpace G] {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x ≠ ⊥) :
     ∃ g : G, g ^ 2 = 1 ∧ g ≠ 1 ∧ g • x = x := by
@@ -109,10 +113,10 @@ theorem exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot [CompactSpace G] {x :
   obtain ⟨g, hg, hg2, hg1⟩ := (isTorus_closedOneParameterSubgroup ξ).exists_sq_eq_one_ne_one I hne
   exact ⟨g, hg2, hg1, hle hg⟩
 
-/-- **A point with isotropy beyond the kernel is fixed by a nontrivially acting element of finite
-order.** For a smooth action of a compact Lie group, if `ξ_M(x) = 0` for some `ξ` whose vector
-field `ξ_M` does not vanish identically, then some element `g` of finite order fixes `x` and moves
-some point of `M`. -/
+/-- *A point with isotropy beyond the kernel is fixed by a nontrivially acting element of finite
+order.* For a smooth action of a compact Lie group, if $`\xi_M(x) = 0` for some {lean}`ξ` whose
+vector field $`\xi_M` does not vanish identically, then some element $`g` of finite order fixes
+{lean}`x` and moves some point of {lean}`M`. -/
 theorem exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy [CompactSpace G]
     {x : M} {ξ : GroupLieAlgebra I G}
     (hξ : ξ ∈ (InfinitesimalAction.fundamental I G I' M).isotropy x)
@@ -138,11 +142,11 @@ theorem exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy [CompactSpace
     (InfinitesimalAction.mem_ker_toLinearMap_fundamental_iff.2 fun t ↦
       hsub (mulInvariantExp_smul_mem_closedOneParameterSubgroup ξ t))
 
-/-- **Effective actions of compact commutative Lie groups are generically locally free.** For an
+/-- *Effective actions of compact commutative Lie groups are generically locally free.* For an
 effective smooth action of a compact commutative Lie group, such as a torus, on a connected
-Hausdorff manifold without boundary, the isotropy algebra `𝔤_x` is trivial on a dense open set of
-points `x`. The complement of the union of the fixed sets of the finitely many involutions `g ≠ 1`
-is such a set. -/
+Hausdorff manifold without boundary, the isotropy algebra $`\mathfrak{g}_x` is trivial on a dense
+open set of points $`x`. The complement of the union of the fixed sets of the finitely many
+involutions $`g \ne 1` is such a set. -/
 theorem exists_isOpen_dense_forall_isotropy_eq_bot [CompactSpace G] [IsMulCommutative G]
     [FaithfulSMul G M] [PreconnectedSpace M] :
     ∃ U : Set M, IsOpen U ∧ Dense U ∧
@@ -168,8 +172,8 @@ theorem exists_isOpen_dense_forall_isotropy_eq_bot [CompactSpace G] [IsMulCommut
     obtain ⟨g, hg2, hg1, hgx⟩ := exists_sq_eq_one_ne_one_smul_eq_of_isotropy_ne_bot h
     exact hx (mem_iUnion.2 ⟨⟨g, hg2, hg1⟩, hgx⟩)
 
-/-- **The locally free points of an effective action of a compact commutative Lie group are
-dense.** -/
+/-- *The locally free points of an effective action of a compact commutative Lie group are
+dense.* -/
 theorem dense_setOf_isotropy_eq_bot [CompactSpace G] [IsMulCommutative G] [FaithfulSMul G M]
     [PreconnectedSpace M] :
     Dense {x : M | (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥} := by
@@ -177,7 +181,7 @@ theorem dense_setOf_isotropy_eq_bot [CompactSpace G] [IsMulCommutative G] [Faith
     (G := G) (M := M)
   exact hU.mono hUx
 
-/-- **An effective action of a compact commutative Lie group has a locally free point.** -/
+/-- *An effective action of a compact commutative Lie group has a locally free point.* -/
 theorem exists_isotropy_eq_bot [CompactSpace G] [IsMulCommutative G] [FaithfulSMul G M]
     [PreconnectedSpace M] [Nonempty M] :
     ∃ x : M, (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥ :=

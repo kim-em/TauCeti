@@ -10,68 +10,74 @@ public import TauCeti.LinearAlgebra.Orientation.Dual
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.VectorBundle.Orientation.Comap
 import TauCeti.Topology.VectorBundle.Orientation.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coorientations as orientations of the quotient line
 
-Let `D` be a smooth hyperplane field on a manifold `M`, with quotient line bundle `L = TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`). For a contact structure this is the contact
-line, in which the Levi form takes its values. A coorientation of `D` (`TauCeti.IsCoorientation`) is
-a continuous choice of orientations of the annihilator lines `D⁰_x ⊆ T*_x M`. This file shows that
-the coorientations of `D` are exactly the orientations of the line bundle `L`, that is, continuous
-choices of a positive side of each hyperplane `D x`.
+Let $`D` be a smooth hyperplane field on a manifold $`M`, with quotient line bundle $`L = TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`). For a contact structure this is the
+contact line, in which the Levi form takes its values. A coorientation of $`D`
+({name}`TauCeti.IsCoorientation`) is a continuous choice of orientations of the annihilator lines
+$`D^0_x \subseteq T^*_x M`. This file shows that the coorientations of $`D` are exactly the
+orientations of the line bundle $`L`, that is, continuous choices of a positive side of each
+hyperplane $`D x`.
 
-At a point, `D⁰_x` is the dual of the line `L_x = T_x M ⧸ D x`
-(`TauCeti.CotangentBundle.annihilatorSpaceLinearEquivDualQuotient`), so an orientation of `L_x`
-determines the dual orientation of `D⁰_x` (`Orientation.dual`): a covector is positive exactly when
-it is positive on the positive vectors of `L_x`
-(`TauCeti.IsContMDiffDistribution.orientation_eq_orientationQuotientEquivAnnihilator_iff`). This
-is a bijection `TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator` between the
-orientations of `L_x` and those of `D⁰_x`. A family `o` of orientations of the fibres of `L` is an
-orientation of the bundle `L` exactly when the corresponding orientations of `D⁰` form a
-coorientation (`isCoorientation_orientationQuotientEquivAnnihilator_iff`, in the namespace
-`TauCeti.IsContMDiffDistribution`), so every coorientation corresponds to exactly one
-orientation of `L`
-(`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`).
-The proof transports orientations along the bundle isomorphism `D⁰ ≅ L*`
-(`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`) and compares orientations of
-a line bundle with those of its dual (`TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`).
+At a point, $`D^0_x` is the dual of the line $`L_x = T_x M / D x`
+({name}`TauCeti.CotangentBundle.annihilatorSpaceLinearEquivDualQuotient`), so an orientation of
+$`L_x` determines the dual orientation of $`D^0_x` ({name}`Orientation.dual`): a covector is
+positive exactly when it is positive on the positive vectors of $`L_x`
+({forward}`TauCeti.IsContMDiffDistribution.orientation_eq_orientationQuotientEquivAnnihilator_iff`).
+This is a bijection {forward}`TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator`
+between the orientations of $`L_x` and those of $`D^0_x`. A family $`o` of orientations of the
+fibres of $`L` is an orientation of the bundle $`L` exactly when the corresponding orientations of
+$`D^0` form a coorientation
+({forward (full := TauCeti.IsContMDiffDistribution.isCoorientation_orientationQuotientEquivAnnihilator_iff)}`isCoorientation_orientationQuotientEquivAnnihilator_iff`,
+in the namespace {name}`TauCeti.IsContMDiffDistribution`), so every coorientation corresponds to
+exactly one orientation of $`L`
+({forward}`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`).
+The proof transports orientations along the bundle isomorphism $`D^0 \cong L^*`
+({name}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`) and compares
+orientations of a line bundle with those of its dual
+({name}`TauCeti.VectorBundleOrientation.exists_coe_eq_iff_dual`).
 
-A one-form `α` vanishing nowhere with kernel `D` descends to a nonzero functional on every `L_x`,
-and defines the orientation of `L` in which this functional is positive
-(`TauCeti.SmoothForm.quotientOrientation`,
-`TauCeti.SmoothForm.orientation_eq_quotientOrientation_iff`): a vector `[v]` is positive exactly
-when `α v > 0`. It is the orientation of `L` corresponding to the coorientation of `α`. Rescaling
-`α` by `c` keeps this orientation where `c > 0` and reverses it where `c < 0`
-(`TauCeti.SmoothForm.quotientOrientation_eq_iff_pos`,
-`TauCeti.SmoothForm.quotientOrientation_eq_neg_iff_neg`). On a Hausdorff σ-compact manifold `D` is
-the kernel of a global nowhere-zero one-form exactly when the line bundle `L` is orientable
-(`exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient`, in the namespace
-`TauCeti.IsContMDiffDistribution`).
+A one-form $`\alpha` vanishing nowhere with kernel $`D` descends to a nonzero functional on every
+$`L_x`, and defines the orientation of $`L` in which this functional is positive
+({forward}`TauCeti.SmoothForm.quotientOrientation`,
+{forward}`TauCeti.SmoothForm.orientation_eq_quotientOrientation_iff`): a vector $`[v]` is positive
+exactly when $`\alpha v > 0`. It is the orientation of $`L` corresponding to the coorientation of
+$`\alpha`. Rescaling $`\alpha` by $`c` keeps this orientation where $`c > 0` and reverses it where
+$`c < 0` ({forward}`TauCeti.SmoothForm.quotientOrientation_eq_iff_pos`,
+{forward}`TauCeti.SmoothForm.quotientOrientation_eq_neg_iff_neg`). On a Hausdorff σ-compact manifold
+$`D` is the kernel of a global nowhere-zero one-form exactly when the line bundle $`L` is orientable
+({forward (full := TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient)}`exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient`,
+in the namespace {name}`TauCeti.IsContMDiffDistribution`).
 
 ## Main definitions
 
-* `TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator`: orientations of the
-  quotient line `T_x M ⧸ D x` correspond to orientations of the annihilator line `D⁰_x`.
-* `TauCeti.SmoothForm.quotientOrientation`: the orientation of `TM ⧸ D` in which a defining form
-  is positive.
+* {forward}`TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator`: orientations of
+  the quotient line $`T_x M / D x` correspond to orientations of the annihilator line $`D^0_x`.
+* {forward}`TauCeti.SmoothForm.quotientOrientation`: the orientation of $`TM / D` in which a
+  defining form is positive.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.isCoorientation_orientationQuotientEquivAnnihilator_iff`:
-  fibre orientations of `TM ⧸ D` form an orientation of the bundle exactly when the corresponding
-  orientations of `D⁰` form a coorientation.
-* `TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`:
-  the coorientations of `D` are exactly the orientations of `TM ⧸ D`.
-* `TauCeti.SmoothForm.exists_vectorBundleOrientation_quotientOrientation`: the orientation of
-  `TM ⧸ D` defined by a defining form is an orientation of the bundle.
-* `exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient`, in the namespace
-  `TauCeti.IsContMDiffDistribution`: a hyperplane field is the kernel of a global nowhere-zero
-  one-form exactly when its quotient line is orientable.
+* {forward}`TauCeti.IsContMDiffDistribution.isCoorientation_orientationQuotientEquivAnnihilator_iff`:
+  fibre orientations of $`TM / D` form an orientation of the bundle exactly when the corresponding
+  orientations of $`D^0` form a coorientation.
+* {forward}`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`:
+  the coorientations of $`D` are exactly the orientations of $`TM / D`.
+* {forward}`TauCeti.SmoothForm.exists_vectorBundleOrientation_quotientOrientation`: the orientation
+  of $`TM / D` defined by a defining form is an orientation of the bundle.
+* {forward (full := TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient)}`exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient`,
+  in the namespace {name}`TauCeti.IsContMDiffDistribution`: a hyperplane field is the kernel of a
+  global nowhere-zero one-form exactly when its quotient line is orientable.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (coorientations of hyperplane fields).
 -/
 
@@ -95,10 +101,11 @@ namespace IsContMDiffDistribution
 
 variable [IsManifold I ∞ M] (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E)
 
-/-- **Orientations of the quotient line and of the annihilator line correspond.** An orientation
-of the line `T_x M ⧸ D x` determines the dual orientation of the annihilator line `D⁰_x`, its dual:
+/-- *Orientations of the quotient line and of the annihilator line correspond.* An orientation of
+the line $`T_x M / D x` determines the dual orientation of the annihilator line $`D^0_x`, its dual:
 the orientation in which a covector is positive when it is positive on the positive vectors of the
-quotient (`TauCeti.IsContMDiffDistribution.orientation_eq_orientationQuotientEquivAnnihilator_iff`).
+quotient
+({forward}`TauCeti.IsContMDiffDistribution.orientation_eq_orientationQuotientEquivAnnihilator_iff`).
 -/
 def orientationQuotientEquivAnnihilator (x : M) :
     Orientation ℝ (TangentSpace I x ⧸ D x) (Fin 1) ≃
@@ -106,9 +113,9 @@ def orientationQuotientEquivAnnihilator (x : M) :
   (Orientation.dualEquiv (by rw [Fintype.card_fin, hD.finrank_quotient hk x])).trans
     (Orientation.map (Fin 1) (annihilatorSpaceLinearEquivDualQuotient I D x).symm)
 
-/-- **The coorientation corresponding to an orientation of the quotient line.** A one-covector
-basis `(β₀)` of `D⁰_x` has the orientation corresponding to that of a one-vector basis `(b₀)` of
-`T_x M ⧸ D x` exactly when `β₀` takes a positive value on `b₀`. -/
+/-- *The coorientation corresponding to an orientation of the quotient line.* A one-covector basis
+$`(\beta_0)` of $`D^0_x` has the orientation corresponding to that of a one-vector basis $`(b_0)` of
+$`T_x M / D x` exactly when $`\beta_0` takes a positive value on $`b_0`. -/
 theorem orientation_eq_orientationQuotientEquivAnnihilator_iff {x : M}
     (b : Basis (Fin 1) ℝ (TangentSpace I x ⧸ D x)) (β : Basis (Fin 1) ℝ (annihilatorSpace I D x)) :
     β.orientation = hD.orientationQuotientEquivAnnihilator hk x b.orientation ↔
@@ -128,10 +135,10 @@ theorem orientationQuotientEquivAnnihilator_neg (x : M)
   simp only [orientationQuotientEquivAnnihilator, Equiv.trans_apply, Orientation.dualEquiv_apply,
     Orientation.dual_neg, Orientation.map_neg]
 
-/-- **Coorientations are orientations of the quotient line.** For a smooth hyperplane field `D`,
-a family `o` of orientations of the lines `T_x M ⧸ D x` is an orientation of the line bundle
-`TM ⧸ D` exactly when the corresponding orientations of the annihilator lines `D⁰_x` form a
-coorientation of `D`. -/
+/-- *Coorientations are orientations of the quotient line.* For a smooth hyperplane field {lean}`D`,
+a family {lean}`o` of orientations of the lines $`T_x M / D x` is an orientation of the line bundle
+$`TM / D` exactly when the corresponding orientations of the annihilator lines $`D^0_x` form a
+coorientation of {lean}`D`. -/
 theorem isCoorientation_orientationQuotientEquivAnnihilator_iff
     (o : Π x : M, Orientation ℝ (TangentSpace I x ⧸ D x) (Fin 1)) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -186,10 +193,11 @@ theorem isCoorientation_orientationQuotientEquivAnnihilator_iff
     rw [ContinuousLinearEquiv.toLinearEquiv_symm, ← Orientation.map_symm]
     exact Equiv.symm_apply_apply _ _
 
-/-- **The coorientations of a hyperplane field are the orientations of its quotient line.** A
-family `c` of orientations of the annihilator lines of a smooth hyperplane field `D` is a
-coorientation of `D` exactly when it corresponds to an orientation of the line bundle `TM ⧸ D`. That
-orientation is unique, since `orientationQuotientEquivAnnihilator` is a bijection at every point. -/
+/-- *The coorientations of a hyperplane field are the orientations of its quotient line.* A family
+{lean}`c` of orientations of the annihilator lines of a smooth hyperplane field {lean}`D` is a
+coorientation of {lean}`D` exactly when it corresponds to an orientation of the line bundle
+$`TM / D`. That orientation is unique, since {name}`orientationQuotientEquivAnnihilator` is a
+bijection at every point. -/
 theorem isCoorientation_iff_exists_vectorBundleOrientation_quotient
     (c : Π x : M, Orientation ℝ (annihilatorSpace I D x) (Fin 1)) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -208,9 +216,9 @@ theorem isCoorientation_iff_exists_vectorBundleOrientation_quotient
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **A hyperplane field is the kernel of a global one-form exactly when its quotient line is
-orientable.** On a Hausdorff σ-compact manifold, a smooth hyperplane field `D` is the kernel of a
-smooth one-form vanishing nowhere exactly when the line bundle `TM ⧸ D` has an orientation. -/
+/-- *A hyperplane field is the kernel of a global one-form exactly when its quotient line is
+orientable.* On a Hausdorff σ-compact manifold, a smooth hyperplane field {lean}`D` is the kernel of
+a smooth one-form vanishing nowhere exactly when the line bundle $`TM / D` has an orientation. -/
 theorem exists_smoothForm_ker_eq_iff_nonempty_vectorBundleOrientation_quotient :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
     letI := (hD.quotientPrebundle hk).totalSpaceTopology
@@ -234,16 +242,17 @@ namespace SmoothForm
 variable [IsManifold I ∞ M] (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E)
   {α β : SmoothForm I M ℝ 1}
 
-/-- The **orientation of the quotient line defined by a defining form.** For a one-form `α`
-vanishing nowhere with kernel a smooth hyperplane field `D`, the orientation of the line
-`T_x M ⧸ D x` in which the functional `[v] ↦ α v` is positive
-(`TauCeti.SmoothForm.orientation_eq_quotientOrientation_iff`). It corresponds to the coorientation
-of `α`. -/
+/-- The *orientation of the quotient line defined by a defining form.* For a one-form {lean}`α`
+vanishing nowhere with kernel a smooth hyperplane field {lean}`D`, the orientation of the line
+$`T_x M / D x` in which the functional $`[v] \mapsto \alpha v` is positive
+({forward}`TauCeti.SmoothForm.orientation_eq_quotientOrientation_iff`). It corresponds to the
+coorientation of {lean}`α`. -/
 def quotientOrientation (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) (x : M) :
     Orientation ℝ (TangentSpace I x ⧸ D x) (Fin 1) :=
   (hD.orientationQuotientEquivAnnihilator hk x).symm (α.coorientation hα x)
 
-/-- The orientation of the quotient line defined by `α` corresponds to the coorientation of `α`. -/
+/-- The orientation of the quotient line defined by {lean}`α` corresponds to the coorientation of
+{lean}`α`. -/
 @[simp]
 theorem orientationQuotientEquivAnnihilator_quotientOrientation
     (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) (x : M) :
@@ -251,8 +260,8 @@ theorem orientationQuotientEquivAnnihilator_quotientOrientation
       α.coorientation hα x :=
   Equiv.apply_symm_apply _ _
 
-/-- **A defining form is positive on the quotient line.** A one-vector basis `([v])` of
-`T_x M ⧸ D x` has the orientation defined by `α` exactly when `α v > 0`. -/
+/-- *A defining form is positive on the quotient line.* A one-vector basis $`([v])` of
+$`T_x M / D x` has the orientation defined by {lean}`α` exactly when $`\alpha v > 0`. -/
 theorem orientation_eq_quotientOrientation_iff
     (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) {x : M}
     (b : Basis (Fin 1) ℝ (TangentSpace I x ⧸ D x)) {v : TangentSpace I x}
@@ -271,7 +280,7 @@ theorem orientation_eq_quotientOrientation_iff
   simp [β]
 
 /-- The orientation of the quotient line defined by a defining form is an orientation of the line
-bundle `TM ⧸ D`. -/
+bundle $`TM / D`. -/
 theorem exists_vectorBundleOrientation_quotientOrientation
     (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -283,9 +292,9 @@ theorem exists_vectorBundleOrientation_quotientOrientation
   rw [← hD.isCoorientation_orientationQuotientEquivAnnihilator_iff hk]
   simpa using isCoorientation_coorientation hα
 
-/-- **Rescaling by a positive function keeps the orientation of the quotient line.** If `β = c α`
-at `x`, the two defining forms define the same orientation of `T_x M ⧸ D x` exactly when
-`c > 0`. -/
+/-- *Rescaling by a positive function keeps the orientation of the quotient line.* If
+$`\beta = c \alpha` at {lean}`x`, the two defining forms define the same orientation of
+$`T_x M / D x` exactly when $`c > 0`. -/
 theorem quotientOrientation_eq_iff_pos (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (hβ : ∀ x, β.val x ≠ 0 ∧ RoughForm.ker β.val x = D x) {x : M} {c : ℝ}
     (h : β.val x = c • α.val x) :
@@ -293,7 +302,8 @@ theorem quotientOrientation_eq_iff_pos (hα : ∀ x, α.val x ≠ 0 ∧ RoughFor
   rw [quotientOrientation, quotientOrientation, (Equiv.injective _).eq_iff,
     coorientation_eq_iff_pos hα hβ h]
 
-/-- The orientation of the quotient line defined by `-α` is opposite to that defined by `α`. -/
+/-- The orientation of the quotient line defined by $`-\alpha` is opposite to that defined by
+{lean}`α`. -/
 @[simp]
 theorem quotientOrientation_neg (hα : ∀ x, (-α).val x ≠ 0 ∧ RoughForm.ker (-α).val x = D x) :
     (-α).quotientOrientation hD hk hα =
@@ -303,9 +313,9 @@ theorem quotientOrientation_neg (hα : ∀ x, (-α).val x ≠ 0 ∧ RoughForm.ke
     IsContMDiffDistribution.orientationQuotientEquivAnnihilator_neg,
     orientationQuotientEquivAnnihilator_quotientOrientation, coorientation_neg, Pi.neg_apply]
 
-/-- **Rescaling by a negative function reverses the orientation of the quotient line.** If
-`β = c α` at `x`, the defining form `β` defines at `x` the orientation of `T_x M ⧸ D x` opposite to
-that defined by `α` exactly when `c < 0`. -/
+/-- *Rescaling by a negative function reverses the orientation of the quotient line.* If
+$`\beta = c \alpha` at {lean}`x`, the defining form {lean}`β` defines at {lean}`x` the orientation
+of $`T_x M / D x` opposite to that defined by {lean}`α` exactly when $`c < 0`. -/
 theorem quotientOrientation_eq_neg_iff_neg
     (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (hβ : ∀ x, β.val x ≠ 0 ∧ RoughForm.ker β.val x = D x) {x : M} {c : ℝ}

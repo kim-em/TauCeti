@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended charts on punctured neighbourhoods
 
-The extended chart at `x` maps the punctured neighbourhoods of `x` into the punctured
-neighbourhoods of `extChartAt I x x` within the range of the model with corners
-(`TauCeti.tendsto_extChartAt_nhdsWithin_range_sdiff_singleton`). This is the specialization of
-Mathlib's `map_extChartAt_nhdsWithin` to the punctured neighbourhood `𝓝[≠] x`, stated as the
-filter bound that isolation arguments use. This is the chart step of isolation arguments: a
-property holding at the points of `range I` other than `extChartAt I x x` near it, such as the
-non-vanishing of a coordinate expression with injective derivative within `range I`, then holds at
-the points other than `x` near `x`. It refines `ModelWithCorners.tendsto_extChartAt_nhdsNE`, whose
-target filter does not record the range of the model, and it needs only the Mathlib extended
+The extended chart at $`x` maps the punctured neighbourhoods of $`x` into the punctured
+neighbourhoods of $`\operatorname{extChartAt}(I, x, x)` within the range of the model with corners
+({forward}`TauCeti.tendsto_extChartAt_nhdsWithin_range_sdiff_singleton`). This is the specialization
+of Mathlib's {name}`map_extChartAt_nhdsWithin` to the punctured neighbourhood $`\mathcal{N}[\ne] x`,
+stated as the filter bound that isolation arguments use. This is the chart step of isolation
+arguments: a property holding at the points of $`\operatorname{range}(I)` other than
+$`\operatorname{extChartAt}(I, x, x)` near it, such as the non-vanishing of a coordinate expression
+with injective derivative within $`\operatorname{range}(I)`, then holds at the points other than
+$`x` near $`x`. It refines
+{name (scope := "TauCeti.Geometry.Manifold.ExtChartAt")}`ModelWithCorners.tendsto_extChartAt_nhdsNE`,
+whose target filter does not record the range of the model, and it needs only the Mathlib extended
 charts, so isolation arguments can use it without the rest of
-`TauCeti.Geometry.Manifold.ExtChartAt`.
+{module -checked}`TauCeti.Geometry.Manifold.ExtChartAt`.
 -/
 
 public section
@@ -34,8 +39,8 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- The extended chart at `x` maps the punctured neighbourhoods of `x` into the punctured
-neighbourhoods of `extChartAt I x x` within the range of the model with corners. -/
+/-- The extended chart at {lean}`x` maps the punctured neighbourhoods of {lean}`x` into the
+punctured neighbourhoods of {lean}`extChartAt I x x` within the range of the model with corners. -/
 theorem tendsto_extChartAt_nhdsWithin_range_sdiff_singleton (x : M) :
     Tendsto (extChartAt I x) (𝓝[≠] x) (𝓝[range I \ {extChartAt I x x}] extChartAt I x x) :=
   (map_extChartAt_nhdsWithin x).le.trans <|

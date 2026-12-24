@@ -8,67 +8,85 @@ module
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Geometry.Manifold.ContMDiff.Pullback
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting glued manifold atlases along homeomorphisms
 
-This file relates open-embedding gluing (`TauCeti.chartedSpaceOfIsOpenEmbedding`) and compatible
-`TopCat.GlueData` gluing (`TopCat.GlueData.chartedSpace`) to atlas pullback along homeomorphisms
-(`Homeomorph.pullbackChartedSpace`).
+This file relates open-embedding gluing ({name}`TauCeti.chartedSpaceOfIsOpenEmbedding`) and
+compatible {name}`TopCat.GlueData` gluing ({name}`TopCat.GlueData.chartedSpace`) to atlas pullback
+along homeomorphisms ({name}`Homeomorph.pullbackChartedSpace`).
 
-First, pulling back the glued atlas along a homeomorphism `e : N ≃ₜ M` onto the glued carrier
-makes `N` a `C^n` manifold for which the transported inclusions `e.symm ∘ φ j` are `C^n` local
-diffeomorphisms, so the pulled-back glued atlas has the same maximal atlas as gluing the pieces
-directly along `e.symm ∘ φ j`. By `TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`, any
-charted-space structure on `N` with local-diffeomorphism inclusions `e.symm ∘ φ j` is `C^n`
-diffeomorphic to the glued manifold via `e`
-(`TopCat.GlueData.IsCompatible.pullbackGluedDiffeomorph`).
+First, pulling back the glued atlas along a homeomorphism
+{forward_lean (ns := TauCeti)}`fun (N M : Type) [TopologicalSpace N] [TopologicalSpace M] (e : N ≃ₜ M) => e`
+onto the glued carrier makes $`N` a $`C^n` manifold for which the transported inclusions
+$`e^{-1} \circ \varphi(j)` are $`C^n` local diffeomorphisms, so the pulled-back glued atlas has the
+same maximal atlas as gluing the pieces directly along $`e^{-1} \circ \varphi(j)`. By
+{name}`TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`, any charted-space structure on $`N` with
+local-diffeomorphism inclusions $`e^{-1} \circ \varphi(j)` is $`C^n` diffeomorphic to the glued
+manifold via $`e` ({forward}`TopCat.GlueData.IsCompatible.pullbackGluedDiffeomorph`).
 
-Second, transporting charts onto the pieces `D.U i` (and overlaps `D.V ij`) of `D : TopCat.GlueData`
-along homeomorphisms `eU i : D.U i ≃ₜ M i` produces a named glued atlas
-`TopCat.GlueData.pullbackPieceChartedSpace` on `D.toGlueData.glued`, without installing competing
-global instances. Overlap compatibility translates to local diffeomorphy of the conjugated overlap
-maps between the model pieces and model overlaps
-(`TopCat.GlueData.isCompatible_pullbackChartedSpace_iff`), and two piece-transported atlases whose
-piecewise coordinate changes are local diffeomorphisms are canonically related on
-`D.toGlueData.glued` by the identity `C^n` diffeomorphism
-(`TopCat.GlueData.pullbackPieceComparisonDiffeomorph`,
-`TopCat.GlueData.IsCompatible.pullbackPieceDiffeomorph`).
+Second, transporting charts onto the pieces {name}`CategoryTheory.GlueData.U` $`i` of $`D` (and
+overlaps {name}`CategoryTheory.GlueData.V` $`ij` of $`D`) of a {name}`TopCat.GlueData` $`D`
+along homeomorphisms $`\operatorname{eU}(i)` from {name}`CategoryTheory.GlueData.U` $`i` of $`D`
+to $`M(i)` produces a named glued atlas
+{forward}`TopCat.GlueData.pullbackPieceChartedSpace` on {name}`CategoryTheory.GlueData.glued` of
+$`D` (via {name}`TopCat.GlueData.toGlueData`), without installing competing global instances.
+Overlap compatibility translates to local diffeomorphy of the conjugated overlap maps between the
+model pieces and model overlaps ({forward}`TopCat.GlueData.isCompatible_pullbackChartedSpace_iff`),
+and two piece-transported atlases whose piecewise coordinate changes are local diffeomorphisms are
+canonically related on {name}`CategoryTheory.GlueData.glued` of $`D` (via
+{name}`TopCat.GlueData.toGlueData`) by the identity $`C^n` diffeomorphism
+({forward}`TopCat.GlueData.pullbackPieceComparisonDiffeomorph`,
+{forward}`TopCat.GlueData.IsCompatible.pullbackPieceDiffeomorph`).
 
-For `𝕜 = ℂ` all results apply without change to holomorphic gluings and biholomorphisms.
+For $`\mathbb{k} = \mathbb{C}` all results apply without change to holomorphic gluings and
+biholomorphisms.
 
 ## Main definitions
 
-* `TopCat.GlueData.IsCompatible.pullbackGluedDiffeomorph`: upgrading `e : M ≃ₜ D.toGlueData.glued`
-  to a `C^n` diffeomorphism when every `e.symm ∘ D.toGlueData.ι i` is a local diffeomorphism.
-* `TopCat.GlueData.pullbackPieceChartedSpace`: named atlas on `D.toGlueData.glued` glued from piece
-  atlases pulled back along `eU : ∀ i, D.U i ≃ₜ M i`.
-* `TopCat.GlueData.pullbackPieceComparisonDiffeomorph`,
-  `TopCat.GlueData.IsCompatible.pullbackPieceDiffeomorph`: identity `C^n` diffeomorphisms between
-  piece-transported atlases on `D.toGlueData.glued`.
+* {forward}`TopCat.GlueData.IsCompatible.pullbackGluedDiffeomorph`: upgrading a homeomorphism $`e`
+  from $`M` onto {name}`CategoryTheory.GlueData.glued` of $`D` (via
+  {name}`TopCat.GlueData.toGlueData`) to a $`C^n` diffeomorphism when every $`e^{-1} \circ \iota(i)`
+  (with $`\iota` the map {name}`CategoryTheory.GlueData.ι` of {name}`TopCat.GlueData.toGlueData`
+  $`D`) is a local diffeomorphism.
+* {forward}`TopCat.GlueData.pullbackPieceChartedSpace`: named atlas on
+  {name}`CategoryTheory.GlueData.glued` of $`D` (via {name}`TopCat.GlueData.toGlueData`) glued from
+  piece atlases pulled back along a family $`\operatorname{eU}` of homeomorphisms from
+  {name}`CategoryTheory.GlueData.U` $`i` of $`D` to $`M(i)`.
+* {forward}`TopCat.GlueData.pullbackPieceComparisonDiffeomorph`,
+  {forward}`TopCat.GlueData.IsCompatible.pullbackPieceDiffeomorph`: identity $`C^n` diffeomorphisms
+  between piece-transported atlases on {name}`CategoryTheory.GlueData.glued` of $`D` (via
+  {name}`TopCat.GlueData.toGlueData`).
 
 ## Main results
 
-* `TauCeti.maximalAtlas_pullbackChartedSpace_eq_chartedSpaceOfIsOpenEmbedding`: pulling back an
-  open-embedding glued atlas along `e : N ≃ₜ M` gives the same maximal atlas as gluing along
-  `e.symm ∘ φ j`.
-* `TopCat.GlueData.isCompatible_pullbackChartedSpace_iff`,
-  `TopCat.GlueData.isCompatible_pullbackPieceChartedSpace_iff`: overlap compatibility for
+* {forward}`TauCeti.maximalAtlas_pullbackChartedSpace_eq_chartedSpaceOfIsOpenEmbedding`: pulling
+  back an open-embedding glued atlas along
+  {forward_lean (ns := TauCeti)}`fun (N M : Type) [TopologicalSpace N] [TopologicalSpace M] (e : N ≃ₜ M) => e`
+  gives the same maximal atlas as gluing along $`e^{-1} \circ \varphi(j)`.
+* {forward}`TopCat.GlueData.isCompatible_pullbackChartedSpace_iff`,
+  {forward}`TopCat.GlueData.isCompatible_pullbackPieceChartedSpace_iff`: overlap compatibility for
   pulled-back piece and overlap atlases.
-* `TopCat.GlueData.isCompatible_diffeomorph_pullbackChartedSpace_iff`: recharting pieces and
-  overlaps along `C^n` diffeomorphisms preserves `IsCompatible`.
-* `TopCat.GlueData.isManifold_pullbackPieceChartedSpace`,
-  `TopCat.GlueData.IsCompatible.isManifold_pullbackPieceChartedSpace`: manifold structure on
-  `D.toGlueData.glued` for piece-transported atlases.
-* `TopCat.GlueData.maximalAtlas_pullbackPieceChartedSpace_eq_of_isLocalDiffeomorph`,
-  `TopCat.GlueData.IsCompatible.maximalAtlas_pullbackPieceChartedSpace_eq`: equality of maximal
-  atlases on `D.toGlueData.glued` under piecewise diffeomorphic recharting.
+* {forward}`TopCat.GlueData.isCompatible_diffeomorph_pullbackChartedSpace_iff`: recharting pieces
+  and overlaps along $`C^n` diffeomorphisms preserves
+  {forward_lean (ns := TopCat.GlueData.IsCompatible)}`IsCompatible`.
+* {forward}`TopCat.GlueData.isManifold_pullbackPieceChartedSpace`,
+  {forward}`TopCat.GlueData.IsCompatible.isManifold_pullbackPieceChartedSpace`: manifold structure
+  on {name}`CategoryTheory.GlueData.glued` of $`D` (via {name}`TopCat.GlueData.toGlueData`) for
+  piece-transported atlases.
+* {forward}`TopCat.GlueData.maximalAtlas_pullbackPieceChartedSpace_eq_of_isLocalDiffeomorph`,
+  {forward}`TopCat.GlueData.IsCompatible.maximalAtlas_pullbackPieceChartedSpace_eq`: equality of
+  maximal atlases on {name}`CategoryTheory.GlueData.glued` of $`D` (via
+  {name}`TopCat.GlueData.toGlueData`) under piecewise diffeomorphic recharting.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 1 (the smooth manifold chart lemma).
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry*, Volume I,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry_, Volume I,
   Chapter I, Section 1 (atlases compatible with a pseudogroup).
 -/
 
@@ -91,7 +109,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
     ∃ T : U j → U k, ContMDiffAt I I n T x ∧ φ k ∘ T =ᶠ[𝓝 x] φ j)
 
 include hdeck in
-/-- Pulling back `chartedSpaceOfIsOpenEmbedding` along `e : N ≃ₜ M` makes `N` a `C^n` manifold. -/
+/-- Pulling back {name}`chartedSpaceOfIsOpenEmbedding` along {lean}`e : N ≃ₜ M` makes {lean}`N` a
+$`C^n` manifold. -/
 theorem isManifold_pullbackChartedSpace_chartedSpaceOfIsOpenEmbedding (e : N ≃ₜ M) :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
     letI := e.pullbackChartedSpace (H := H)
@@ -101,8 +120,9 @@ theorem isManifold_pullbackChartedSpace_chartedSpaceOfIsOpenEmbedding (e : N ≃
   exact e.pullback_isManifold I n
 
 include hdeck in
-/-- For the atlas on `N` pulled back from `chartedSpaceOfIsOpenEmbedding` along `e : N ≃ₜ M`,
-each transported embedding `e.symm ∘ φ j` is a `C^n` local diffeomorphism. -/
+/-- For the atlas on {lean}`N` pulled back from {name}`chartedSpaceOfIsOpenEmbedding` along
+{lean}`e : N ≃ₜ M`, each transported embedding {lean}`e.symm ∘ φ j` is a $`C^n` local
+diffeomorphism. -/
 theorem isLocalDiffeomorph_symm_comp_chartedSpaceOfIsOpenEmbedding (e : N ≃ₜ M) (j : J) :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
     letI := e.pullbackChartedSpace (H := H)
@@ -112,9 +132,9 @@ theorem isLocalDiffeomorph_symm_comp_chartedSpaceOfIsOpenEmbedding (e : N ≃ₜ
     (isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding hφ hcover hdeck j)
 
 include hdeck in
-/-- Any `C^n` manifold structure on `N` making every `e.symm ∘ φ j` a `C^n` local diffeomorphism
-has the same maximal atlas as the structure pulled back from `chartedSpaceOfIsOpenEmbedding` along
-`e : N ≃ₜ M`. -/
+/-- Any $`C^n` manifold structure on {lean}`N` making every $`e^{-1} \circ \varphi(j)` a $`C^n`
+local diffeomorphism has the same maximal atlas as the structure pulled back from
+{name}`chartedSpaceOfIsOpenEmbedding` along {lean}`e : N ≃ₜ M`. -/
 theorem maximalAtlas_pullbackChartedSpace_chartedSpaceOfIsOpenEmbedding_eq (e : N ≃ₜ M)
     {cN : ChartedSpace H N} (hcN : letI := cN; IsManifold I n N)
     (hφN : ∀ j, letI := cN; IsLocalDiffeomorph I I n (e.symm ∘ φ j)) :
@@ -130,9 +150,10 @@ theorem maximalAtlas_pullbackChartedSpace_chartedSpaceOfIsOpenEmbedding_eq (e : 
     (isLocalDiffeomorph_symm_comp_chartedSpaceOfIsOpenEmbedding hφ hcover hdeck e) hφN
 
 include hdeck in
-/-- **Pulling back a glued atlas vs. gluing along pulled-back embeddings.** Pulling back
-`chartedSpaceOfIsOpenEmbedding hφ hcover` along `e : N ≃ₜ M` produces the same maximal `C^n` atlas
-on `N` as `chartedSpaceOfIsOpenEmbedding` built directly from `e.symm ∘ φ j`. -/
+/-- *Pulling back a glued atlas vs. gluing along pulled-back embeddings.* Pulling back
+{lean}`chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover` along {lean}`e : N ≃ₜ M` produces the same
+maximal $`C^n` atlas on {lean}`N` as {name}`chartedSpaceOfIsOpenEmbedding` built directly from
+$`e^{-1} \circ \varphi(j)`. -/
 theorem maximalAtlas_pullbackChartedSpace_eq_chartedSpaceOfIsOpenEmbedding (e : N ≃ₜ M) :
     (letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
      letI := e.pullbackChartedSpace (H := H)
@@ -174,8 +195,8 @@ variable {D : TopCat.GlueData.{u}} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace IsCompatible
 
-/-- Pulling back the glued atlas of a compatible gluing along `e : M ≃ₜ D.toGlueData.glued` makes
-`M` a `C^n` manifold. -/
+/-- Pulling back the glued atlas of a compatible gluing along {lean}`e : M ≃ₜ D.toGlueData.glued`
+makes {lean}`M` a $`C^n` manifold. -/
 theorem isManifold_pullbackChartedSpace (h : D.IsCompatible I n) {M : Type*} [TopologicalSpace M]
     (e : M ≃ₜ D.toGlueData.glued) :
     letI := D.chartedSpace H
@@ -185,8 +206,9 @@ theorem isManifold_pullbackChartedSpace (h : D.IsCompatible I n) {M : Type*} [To
     D.ι_isOpenEmbedding D.ι_jointly_surjective
     (fun _ _ _ _ ↦ h.exists_contMDiffAt_transition) e
 
-/-- For the atlas on `M` pulled back from `D.chartedSpace H` along `e : M ≃ₜ D.toGlueData.glued`,
-every transported canonical map `e.symm ∘ D.toGlueData.ι i` is a `C^n` local diffeomorphism. -/
+/-- For the atlas on {lean}`M` pulled back from {lean}`D.chartedSpace H` along
+{lean}`e : M ≃ₜ D.toGlueData.glued`, every transported canonical map
+{lean}`e.symm ∘ D.toGlueData.ι i` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_symm_comp_ι (h : D.IsCompatible I n) {M : Type*} [TopologicalSpace M]
     (e : M ≃ₜ D.toGlueData.glued) (i : D.J) :
     letI := D.chartedSpace H
@@ -196,9 +218,9 @@ theorem isLocalDiffeomorph_symm_comp_ι (h : D.IsCompatible I n) {M : Type*} [To
     D.ι_isOpenEmbedding D.ι_jointly_surjective
     (fun _ _ _ _ ↦ h.exists_contMDiffAt_transition) e i
 
-/-- For `m ≤ n`, a map out of `M` equipped with the glued atlas pulled back along
-`e : M ≃ₜ D.toGlueData.glued` is `C^m` if and only if its composite with every transported
-canonical map `e.symm ∘ D.toGlueData.ι i` is `C^m`. -/
+/-- For $`m \le n`, a map out of {lean}`M` equipped with the glued atlas pulled back along
+{lean}`e : M ≃ₜ D.toGlueData.glued` is $`C^m` if and only if its composite with each of the
+transported canonical maps {lean}`fun i ↦ e.symm ∘ D.toGlueData.ι i` is $`C^m`. -/
 theorem contMDiff_iff_pullbackChartedSpace (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] (e : M ≃ₜ D.toGlueData.glued) {N : Type*} [TopologicalSpace N]
     [ChartedSpace H' N] {m : ℕ∞ω} (hm : m ≤ n) {g : M → N} :
@@ -210,9 +232,9 @@ theorem contMDiff_iff_pullbackChartedSpace (h : D.IsCompatible I n) {M : Type*}
   rw [e.contMDiff_pullbackChartedSpace_left_iff, h.contMDiff_iff hm]
   rfl
 
-/-- A map out of `M` equipped with the glued atlas pulled back along `e : M ≃ₜ D.toGlueData.glued`
-is a `C^n` local diffeomorphism if and only if its composite with every transported canonical map
-`e.symm ∘ D.toGlueData.ι i` is one. -/
+/-- A map out of {lean}`M` equipped with the glued atlas pulled back along
+{lean}`e : M ≃ₜ D.toGlueData.glued` is a $`C^n` local diffeomorphism if and only if its composite
+with each of the transported canonical maps {lean}`fun i ↦ e.symm ∘ D.toGlueData.ι i` is one. -/
 theorem isLocalDiffeomorph_iff_pullbackChartedSpace (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] (e : M ≃ₜ D.toGlueData.glued) {N : Type*} [TopologicalSpace N]
     [ChartedSpace H' N] {g : M → N} :
@@ -225,9 +247,10 @@ theorem isLocalDiffeomorph_iff_pullbackChartedSpace (h : D.IsCompatible I n) {M 
   rw [e.isLocalDiffeomorph_pullbackChartedSpace_left_iff, h.isLocalDiffeomorph_iff]
   rfl
 
-/-- Any `C^n` manifold structure `cM` on `M` making every `e.symm ∘ D.toGlueData.ι i` a `C^n`
-local diffeomorphism has the same maximal atlas as the glued atlas pulled back along
-`e : M ≃ₜ D.toGlueData.glued`. -/
+/-- Any $`C^n` manifold structure {lean}`cM` on {lean}`M` making every $`e^{-1} \circ \iota(i)`
+(with $`\iota` the map {name}`CategoryTheory.GlueData.ι` of {name}`TopCat.GlueData.toGlueData` $`D`)
+a $`C^n` local diffeomorphism has the same maximal atlas as the glued atlas pulled back along
+{lean}`e : M ≃ₜ D.toGlueData.glued`. -/
 theorem maximalAtlas_pullbackChartedSpace_eq (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] (e : M ≃ₜ D.toGlueData.glued) {cM : ChartedSpace H M}
     (hcM : letI := cM; IsManifold I n M)
@@ -240,10 +263,11 @@ theorem maximalAtlas_pullbackChartedSpace_eq (h : D.IsCompatible I n) {M : Type*
     D.ι_isOpenEmbedding D.ι_jointly_surjective
     (fun _ _ _ _ ↦ h.exists_contMDiffAt_transition) e hcM hιM
 
-/-- **Upgrading a homeomorphism onto a compatible gluing to a diffeomorphism.** If `M` carries a
-charted-space structure for which every `e.symm ∘ D.toGlueData.ι i` is a `C^n` local
-diffeomorphism, then `e : M ≃ₜ D.toGlueData.glued` upgrades to a `C^n` diffeomorphism
-`M ≃ₘ^n⟮I', I⟯ D.toGlueData.glued`. -/
+/-- *Upgrading a homeomorphism onto a compatible gluing to a diffeomorphism.* If {lean}`M` carries a
+charted-space structure for which every $`e^{-1} \circ \iota(i)` (with $`\iota` the map
+{name}`CategoryTheory.GlueData.ι` of {name}`TopCat.GlueData.toGlueData` $`D`) is a $`C^n` local
+diffeomorphism, then {lean}`e : M ≃ₜ D.toGlueData.glued` upgrades to a $`C^n` diffeomorphism
+{lean}`letI := D.chartedSpace H; M ≃ₘ^n⟮I', I⟯ D.toGlueData.glued`. -/
 noncomputable def pullbackGluedDiffeomorph (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
     (hιM : ∀ i, IsLocalDiffeomorph I I' n (e.symm ∘ D.toGlueData.ι i)) :
@@ -253,7 +277,7 @@ noncomputable def pullbackGluedDiffeomorph (h : D.IsCompatible I n) {M : Type*}
   TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv D.ι_jointly_surjective
     e.toEquiv (fun i ↦ h.isLocalDiffeomorph_ι i) hιM
 
-/-- The forward map of `pullbackGluedDiffeomorph` is `e`. -/
+/-- The forward map of {name}`pullbackGluedDiffeomorph` is {lean}`e`. -/
 @[simp]
 theorem coe_pullbackGluedDiffeomorph (h : D.IsCompatible I n) {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
@@ -263,7 +287,7 @@ theorem coe_pullbackGluedDiffeomorph (h : D.IsCompatible I n) {M : Type*} [Topol
   letI := D.chartedSpace H
   TauCeti.coe_diffeomorphOfForallIsLocalDiffeomorphEquiv ..
 
-/-- The inverse map of `pullbackGluedDiffeomorph` is `e.symm`. -/
+/-- The inverse map of {name}`pullbackGluedDiffeomorph` is {lean}`e.symm`. -/
 @[simp]
 theorem coe_pullbackGluedDiffeomorph_symm (h : D.IsCompatible I n) {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
@@ -273,7 +297,7 @@ theorem coe_pullbackGluedDiffeomorph_symm (h : D.IsCompatible I n) {M : Type*} [
   letI := D.chartedSpace H
   TauCeti.coe_diffeomorphOfForallIsLocalDiffeomorphEquiv_symm ..
 
-/-- Evaluating `pullbackGluedDiffeomorph` at `z` gives `e z`. -/
+/-- Evaluating {name}`pullbackGluedDiffeomorph` at {lean}`z` gives {lean}`e z`. -/
 @[simp]
 theorem pullbackGluedDiffeomorph_apply (h : D.IsCompatible I n) {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
@@ -283,7 +307,8 @@ theorem pullbackGluedDiffeomorph_apply (h : D.IsCompatible I n) {M : Type*} [Top
   letI := D.chartedSpace H
   TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv_apply ..
 
-/-- Evaluating the inverse of `pullbackGluedDiffeomorph` at `x` gives `e.symm x`. -/
+/-- Evaluating the inverse of {name}`pullbackGluedDiffeomorph` at {lean}`x` gives {lean}`e.symm x`.
+-/
 @[simp]
 theorem pullbackGluedDiffeomorph_symm_apply (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
@@ -293,7 +318,7 @@ theorem pullbackGluedDiffeomorph_symm_apply (h : D.IsCompatible I n) {M : Type*}
   letI := D.chartedSpace H
   TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv_symm_apply ..
 
-/-- The underlying homeomorphism of `pullbackGluedDiffeomorph` is `e`. -/
+/-- The underlying homeomorphism of {name}`pullbackGluedDiffeomorph` is {lean}`e`. -/
 @[simp]
 theorem pullbackGluedDiffeomorph_toHomeomorph (h : D.IsCompatible I n) {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] (e : M ≃ₜ D.toGlueData.glued)
@@ -317,10 +342,12 @@ variable (D : TopCat.GlueData.{u}) {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'} {n : ℕ∞ω}
 
 variable (H) in
-/-- **Glued atlas from transported piece charts.** Given homeomorphisms `eU i : D.U i ≃ₜ M i` onto
-charted spaces `M i`, pulling back the charts of each `M i` to `D.U i` and gluing along `D` produces
-a named `ChartedSpace H D.toGlueData.glued` structure, without installing competing global
-instances on either `D.U i` or `D.toGlueData.glued`. -/
+/-- *Glued atlas from transported piece charts.* Given homeomorphisms $`\operatorname{eU}(i)` from
+{name}`CategoryTheory.GlueData.U` $`i` of $`D` to $`M(i)` onto charted spaces $`M(i)`, pulling back
+the charts of each $`M(i)` to {name}`CategoryTheory.GlueData.U` $`i` of $`D` and gluing along
+{lean}`D` produces a named {lean}`ChartedSpace H D.toGlueData.glued` structure, without installing
+competing global instances on either {name}`CategoryTheory.GlueData.U` $`i` of $`D` or
+{lean}`D.toGlueData.glued`. -/
 @[instance_reducible]
 noncomputable def pullbackPieceChartedSpace
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -328,8 +355,9 @@ noncomputable def pullbackPieceChartedSpace
   letI : ∀ i, ChartedSpace H (D.U i) := fun i ↦ (eU i).pullbackChartedSpace
   D.chartedSpace H
 
-/-- Every chart of `D.pullbackPieceChartedSpace H eU` is the inverse of the canonical inclusion of
-a piece containing the point, followed by `eU i` and the chart of `M i` at `eU i y`. -/
+/-- Every chart of {lean}`D.pullbackPieceChartedSpace H eU` is the inverse of the canonical
+inclusion of a piece containing the point, followed by $`\operatorname{eU}(i)` and the chart of
+$`M(i)` at $`\operatorname{eU}(i, y)`. -/
 theorem exists_chartAt_pullbackPieceChartedSpace_eq
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     (eU : ∀ i, D.U i ≃ₜ M i) (x : D.toGlueData.glued) :
@@ -341,7 +369,7 @@ theorem exists_chartAt_pullbackPieceChartedSpace_eq
   let : ∀ i, ChartedSpace H (D.U i) := fun i ↦ (eU i).pullbackChartedSpace
   exact D.exists_chartAt_chartedSpace_eq x
 
-/-- Pulling back piece charts along `Homeomorph.refl` returns `D.chartedSpace H`. -/
+/-- Pulling back piece charts along {name}`Homeomorph.refl` returns {lean}`D.chartedSpace H`. -/
 @[simp]
 theorem pullbackPieceChartedSpace_refl [inst : ∀ i, ChartedSpace H (D.U i)] :
     D.pullbackPieceChartedSpace H (fun i ↦ Homeomorph.refl (D.U i)) = D.chartedSpace H := by
@@ -349,8 +377,9 @@ theorem pullbackPieceChartedSpace_refl [inst : ∀ i, ChartedSpace H (D.U i)] :
     funext fun i ↦ Homeomorph.pullbackChartedSpace_refl
   exact congrArg (fun c ↦ @TopCat.GlueData.chartedSpace D H _ c) heq
 
-/-- Pulling back piece charts along a composite `fun i ↦ (e₁ i).trans (e₂ i)` is pulling back the
-charts of `M' i` to `M i` along `e₂` and then to `D.U i` along `e₁`. -/
+/-- Pulling back piece charts along a composite {lean}`fun i ↦ (e₁ i).trans (e₂ i)` is pulling back
+the charts of $`M'(i)` to $`M(i)` along {lean}`e₂` and then to {name}`CategoryTheory.GlueData.U`
+$`i` of $`D` along {lean}`e₁`. -/
 theorem pullbackPieceChartedSpace_trans
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)]
     {M' : D.J → Type*} [∀ i, TopologicalSpace (M' i)] [∀ i, ChartedSpace H (M' i)]
@@ -366,9 +395,11 @@ theorem pullbackPieceChartedSpace_trans
 
 variable {D}
 
-/-- **Compatibility under transported piece and overlap atlases.** Equipping `D.U i` with
-`(eU i).pullbackChartedSpace` and `D.V ij` with `(eV ij).pullbackChartedSpace` makes `D`
-`C^n` compatible if and only if the conjugated overlap maps into `M i` and `M j` are `C^n` local
+/-- *Compatibility under transported piece and overlap atlases.* Equipping
+{name}`CategoryTheory.GlueData.U` $`i` of $`D` with {name}`Homeomorph.pullbackChartedSpace` of
+$`\operatorname{eU}(i)` and {name}`CategoryTheory.GlueData.V` $`ij` of $`D` with
+{name}`Homeomorph.pullbackChartedSpace` of $`\operatorname{eV}(ij)` makes {lean}`D` $`C^n`
+compatible if and only if the conjugated overlap maps into $`M(i)` and $`M(j)` are $`C^n` local
 diffeomorphisms. -/
 theorem isCompatible_pullbackChartedSpace_iff
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -395,9 +426,12 @@ theorem isCompatible_pullbackChartedSpace_iff
         isLocalDiffeomorph_f_comp_t := fun i j ↦
           ((eV (i, j)).isLocalDiffeomorph_pullbackChartedSpace_iff (eU j)).2 (hft i j) }
 
-/-- **Compatibility under transported piece atlases.** When the overlaps `D.V ij` already carry
-charted-space structures, equipping `D.U i` with `(eU i).pullbackChartedSpace` makes `D` `C^n`
-compatible if and only if `eU i ∘ D.f i j` and `eU j ∘ (D.f j i ∘ D.t i j)` are `C^n` local
+/-- *Compatibility under transported piece atlases.* When the overlaps
+{name}`CategoryTheory.GlueData.V` $`ij` of $`D` already carry charted-space structures, equipping
+{name}`CategoryTheory.GlueData.U` $`i` of $`D` with {name}`Homeomorph.pullbackChartedSpace` of
+$`\operatorname{eU}(i)` makes {lean}`D` $`C^n` compatible if and only if
+$`\operatorname{eU}(i) \circ f(i, j)` and
+$`\operatorname{eU}(j) \circ (f(j, i) \circ t(i, j))` are $`C^n` local
 diffeomorphisms. -/
 theorem isCompatible_pullbackPieceChartedSpace_iff [∀ ij, ChartedSpace H (D.V ij)]
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -420,9 +454,10 @@ theorem isCompatible_pullbackPieceChartedSpace_iff [∀ ij, ChartedSpace H (D.V 
         isLocalDiffeomorph_f_comp_t := fun i j ↦
           ((eU j).isLocalDiffeomorph_pullbackChartedSpace_right_iff (I := I)).2 (hft i j) }
 
-/-- If `M i` are `C^n` manifolds and `D` is `C^n` compatible for the piece atlases pulled back
-along `eU i : D.U i ≃ₜ M i` (for some overlap atlases `cV`), then
-`D.pullbackPieceChartedSpace H eU` makes `D.toGlueData.glued` a `C^n` manifold. -/
+/-- If $`M(i)` are $`C^n` manifolds and {lean}`D` is $`C^n` compatible for the piece atlases pulled
+back along $`\operatorname{eU}(i)` from {name}`CategoryTheory.GlueData.U` $`i` of $`D` to $`M(i)`
+(for some overlap atlases {lean}`cV`), then {lean}`D.pullbackPieceChartedSpace H eU` makes
+{lean}`D.toGlueData.glued` a $`C^n` manifold. -/
 theorem isManifold_pullbackPieceChartedSpace
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I n (M i)] (eU : ∀ i, D.U i ≃ₜ M i)
@@ -437,8 +472,9 @@ theorem isManifold_pullbackPieceChartedSpace
   have : ∀ i, IsManifold I n (D.U i) := fun i ↦ (eU i).pullback_isManifold I n
   exact h.isManifold
 
-/-- Under `D.pullbackPieceChartedSpace H eU`, the parametrisation `D.toGlueData.ι i ∘ (eU i).symm`
-from each model piece `M i` into `D.toGlueData.glued` is a `C^n` local diffeomorphism. -/
+/-- Under {lean}`D.pullbackPieceChartedSpace H eU`, the parametrisation
+{lean}`D.toGlueData.ι i ∘ (eU i).symm` from each model piece {lean}`M i` into
+{lean}`D.toGlueData.glued` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_ι_comp_symm_pullbackPieceChartedSpace
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
     [∀ i, IsManifold I n (M i)] (eU : ∀ i, D.U i ≃ₜ M i)
@@ -455,12 +491,14 @@ theorem isLocalDiffeomorph_ι_comp_symm_pullbackPieceChartedSpace
   exact ((eU i).isLocalDiffeomorph_pullbackChartedSpace_left_iff (I := I) (I' := I)).1
     (h.isLocalDiffeomorph_ι i)
 
-/-- **Comparing two piece-transported atlases on `D.toGlueData.glued`.** Suppose `eU₁` and `eU₂`
-transport compatible manifold atlases from two model families `M₁` and `M₂` onto `D.U`, giving two
-named atlases `D.pullbackPieceChartedSpace H eU₁` and `D.pullbackPieceChartedSpace H' eU₂` on the
-same carrier `D.toGlueData.glued`. If every piecewise coordinate change `eU₂ i ∘ (eU₁ i).symm` is
-a `C^n` local diffeomorphism, then the identity map on `D.toGlueData.glued` is a `C^n`
-diffeomorphism between the two glued atlases. -/
+/-- *Comparing two piece-transported atlases on {lean}`D.toGlueData.glued`.* Suppose {lean}`eU₁` and
+{lean}`eU₂` transport compatible manifold atlases from two model families {lean}`M₁` and {lean}`M₂`
+onto {lean}`D.U`, giving two named atlases {lean}`D.pullbackPieceChartedSpace H eU₁` and
+{lean}`D.pullbackPieceChartedSpace H' eU₂` on the same carrier {lean}`D.toGlueData.glued`. If every
+piecewise coordinate change $`\operatorname{eU}_2(i) \circ \operatorname{eU}_1(i)^{-1}` is a $`C^n`
+local diffeomorphism, then the identity map on {lean}`D.toGlueData.glued` is a $`C^n` diffeomorphism
+between the two glued atlases.
+-/
 noncomputable def pullbackPieceComparisonDiffeomorph
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
     [∀ i, IsManifold I n (M₁ i)]
@@ -495,7 +533,7 @@ noncomputable def pullbackPieceComparisonDiffeomorph
         funext fun w ↦ by simp only [Function.comp_apply, Homeomorph.symm_apply_apply]
       rwa [heq] at hcomp)
 
-/-- The underlying map of `pullbackPieceComparisonDiffeomorph` is the identity. -/
+/-- The underlying map of {name}`pullbackPieceComparisonDiffeomorph` is the identity. -/
 @[simp]
 theorem coe_pullbackPieceComparisonDiffeomorph
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
@@ -514,7 +552,7 @@ theorem coe_pullbackPieceComparisonDiffeomorph
     ⇑(pullbackPieceComparisonDiffeomorph eU₁ eU₂ h₁ h₂ hchange) = id :=
   TauCeti.coe_diffeomorphOfForallIsLocalDiffeomorph ..
 
-/-- `pullbackPieceComparisonDiffeomorph` fixes every point of `D.toGlueData.glued`. -/
+/-- {name}`pullbackPieceComparisonDiffeomorph` fixes every point of {lean}`D.toGlueData.glued`. -/
 @[simp]
 theorem pullbackPieceComparisonDiffeomorph_apply
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
@@ -534,8 +572,8 @@ theorem pullbackPieceComparisonDiffeomorph_apply
     pullbackPieceComparisonDiffeomorph eU₁ eU₂ h₁ h₂ hchange x = x :=
   TauCeti.diffeomorphOfForallIsLocalDiffeomorph_apply ..
 
-/-- The inverse of `pullbackPieceComparisonDiffeomorph` fixes every point of
-`D.toGlueData.glued`. -/
+/-- The inverse of {name}`pullbackPieceComparisonDiffeomorph` fixes every point of
+{lean}`D.toGlueData.glued`. -/
 @[simp]
 theorem pullbackPieceComparisonDiffeomorph_symm_apply
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
@@ -558,7 +596,8 @@ theorem pullbackPieceComparisonDiffeomorph_symm_apply
       (pullbackPieceComparisonDiffeomorph eU₁ eU₂ h₁ h₂ hchange) x = x :=
   TauCeti.diffeomorphOfForallIsLocalDiffeomorph_symm_apply ..
 
-/-- Forgetting smoothness of `pullbackPieceComparisonDiffeomorph` gives `Equiv.refl _`. -/
+/-- Forgetting smoothness of {name}`pullbackPieceComparisonDiffeomorph` gives {lean}`Equiv.refl _`.
+-/
 @[simp]
 theorem pullbackPieceComparisonDiffeomorph_toEquiv
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
@@ -580,8 +619,8 @@ theorem pullbackPieceComparisonDiffeomorph_toEquiv
       (pullbackPieceComparisonDiffeomorph eU₁ eU₂ h₁ h₂ hchange) = Equiv.refl D.toGlueData.glued :=
   TauCeti.diffeomorphOfForallIsLocalDiffeomorph_toEquiv ..
 
-/-- Two piece-transported atlases on `D.toGlueData.glued` with the same model `I` and `C^n`
-local-diffeomorphism piecewise coordinate changes have the same maximal `C^n` atlas. -/
+/-- Two piece-transported atlases on {lean}`D.toGlueData.glued` with the same model {lean}`I` and
+$`C^n` local-diffeomorphism piecewise coordinate changes have the same maximal $`C^n` atlas. -/
 theorem maximalAtlas_pullbackPieceChartedSpace_eq_of_isLocalDiffeomorph
     {M₁ : D.J → Type*} [∀ i, TopologicalSpace (M₁ i)] [∀ i, ChartedSpace H (M₁ i)]
     [∀ i, IsManifold I n (M₁ i)]
@@ -622,8 +661,8 @@ section DiffeomorphRecharting
 
 variable [∀ i, ChartedSpace H (D.U i)] [∀ ij, ChartedSpace H (D.V ij)]
 
-/-- Recharting both pieces and overlaps of `D` by pulling back atlases along `C^n` diffeomorphisms
-into spaces modelled on `I'` preserves `IsCompatible`. -/
+/-- Recharting both pieces and overlaps of {lean}`D` by pulling back atlases along $`C^n`
+diffeomorphisms into spaces modelled on {lean}`I'` preserves {name}`IsCompatible`. -/
 @[simp]
 theorem isCompatible_diffeomorph_pullbackChartedSpace_iff
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H' (M i)]
@@ -639,8 +678,8 @@ theorem isCompatible_diffeomorph_pullbackChartedSpace_iff
     Diffeomorph.isLocalDiffeomorph_comp_diffeomorph_iff _ le_rfl]
   exact ⟨fun ⟨hf, hft⟩ ↦ ⟨hf, hft⟩, fun h ↦ ⟨h.isLocalDiffeomorph_f, h.isLocalDiffeomorph_f_comp_t⟩⟩
 
-/-- Recharting the pieces of `D` by pulling back atlases along `C^n` diffeomorphisms (with the same
-model `I` as the overlaps) preserves `IsCompatible`. -/
+/-- Recharting the pieces of {lean}`D` by pulling back atlases along $`C^n` diffeomorphisms (with
+the same model {lean}`I` as the overlaps) preserves {name}`IsCompatible`. -/
 @[simp]
 theorem isCompatible_diffeomorph_pullbackPieceChartedSpace_iff
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -668,10 +707,12 @@ private theorem exists_contMDiffAt_transition_diffeomorph
     ContMDiffAt.comp _ (by simpa only [hx] using hT) (dU i).symm.contMDiff.contMDiffAt
   exact (dU j).contMDiff.contMDiffAt.comp _ h1
 
-/-- Recharting the pieces of a compatible gluing along `C^n` diffeomorphisms
-`dU i : D.U i ≃ₘ^n⟮I, I'⟯ M i` into `C^n` manifolds `M i` makes `D.toGlueData.glued` a `C^n`
-manifold modelled on `I'` under `D.pullbackPieceChartedSpace H' (fun i ↦ (dU i).toHomeomorph)`,
-without needing new charts on the overlaps. -/
+/-- Recharting the pieces of a compatible gluing along $`C^n` diffeomorphisms
+$`\operatorname{dU}(i)` from {name}`CategoryTheory.GlueData.U` $`i` of $`D` to $`M(i)` (with respect
+to {lean}`I` and {lean}`I'`) into $`C^n` manifolds $`M(i)` makes {lean}`D.toGlueData.glued` a $`C^n`
+manifold modelled on {lean}`I'` under
+{lean}`D.pullbackPieceChartedSpace H' (fun i ↦ (dU i).toHomeomorph)`, without needing new charts on
+the overlaps. -/
 theorem IsCompatible.isManifold_pullbackPieceChartedSpace
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H' (M i)]
     [∀ i, IsManifold I' n (M i)]
@@ -684,8 +725,8 @@ theorem IsCompatible.isManifold_pullbackPieceChartedSpace
     D.ι_isOpenEmbedding D.ι_jointly_surjective
     (exists_contMDiffAt_transition_diffeomorph h dU)
 
-/-- Recharting the pieces of a compatible gluing along `C^n` diffeomorphisms `dU i` leaves the
-maximal `C^n` atlas of `D.toGlueData.glued` unchanged. -/
+/-- Recharting the pieces of a compatible gluing along $`C^n` diffeomorphisms
+$`\operatorname{dU}(i)` leaves the maximal $`C^n` atlas of {lean}`D.toGlueData.glued` unchanged. -/
 theorem IsCompatible.maximalAtlas_pullbackPieceChartedSpace_eq
     [∀ i, IsManifold I n (D.U i)]
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
@@ -702,10 +743,12 @@ theorem IsCompatible.maximalAtlas_pullbackPieceChartedSpace_eq
       (fun i ↦ Diffeomorph.refl I (D.U i) n)).2 h)
     fun i ↦ (dU i).symm.isLocalDiffeomorph
 
-/-- **Identity diffeomorphism after recharting pieces along diffeomorphisms.** Recharting the
-pieces of a compatible gluing along `C^n` diffeomorphisms `dU i : D.U i ≃ₘ^n⟮I, I'⟯ M i` yields a
-named atlas `D.pullbackPieceChartedSpace H' (fun i ↦ (dU i).toHomeomorph)` that is `C^n`
-diffeomorphic to `D.chartedSpace H` via the identity map on `D.toGlueData.glued`. -/
+/-- *Identity diffeomorphism after recharting pieces along diffeomorphisms.* Recharting the pieces
+of a compatible gluing along $`C^n` diffeomorphisms $`\operatorname{dU}(i)` from
+{name}`CategoryTheory.GlueData.U` $`i` of $`D` to $`M(i)` (with respect to {lean}`I` and {lean}`I'`)
+yields a named atlas {lean}`D.pullbackPieceChartedSpace H' (fun i ↦ (dU i).toHomeomorph)` that is
+$`C^n` diffeomorphic to {lean}`D.chartedSpace H` via the identity map on {lean}`D.toGlueData.glued`.
+-/
 noncomputable def IsCompatible.pullbackPieceDiffeomorph
     [∀ i, IsManifold I n (D.U i)]
     {M : D.J → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H' (M i)]
@@ -738,7 +781,7 @@ noncomputable def IsCompatible.pullbackPieceDiffeomorph
       exact ((dU i).isLocalDiffeomorph_comp_diffeomorph_iff le_rfl).2 hsymm)
     (fun i ↦ by let := D.chartedSpace H; exact h.isLocalDiffeomorph_ι i)
 
-/-- The underlying map of `IsCompatible.pullbackPieceDiffeomorph` is the identity. -/
+/-- The underlying map of {name}`IsCompatible.pullbackPieceDiffeomorph` is the identity. -/
 @[simp]
 theorem IsCompatible.coe_pullbackPieceDiffeomorph
     [∀ i, IsManifold I n (D.U i)]
@@ -748,7 +791,8 @@ theorem IsCompatible.coe_pullbackPieceDiffeomorph
     ⇑(h.pullbackPieceDiffeomorph dU) = id :=
   TauCeti.coe_diffeomorphOfForallIsLocalDiffeomorph ..
 
-/-- `IsCompatible.pullbackPieceDiffeomorph` fixes every point of `D.toGlueData.glued`. -/
+/-- {name}`IsCompatible.pullbackPieceDiffeomorph` fixes every point of {lean}`D.toGlueData.glued`.
+-/
 @[simp]
 theorem IsCompatible.pullbackPieceDiffeomorph_apply
     [∀ i, IsManifold I n (D.U i)]
@@ -758,8 +802,8 @@ theorem IsCompatible.pullbackPieceDiffeomorph_apply
     h.pullbackPieceDiffeomorph dU x = x :=
   TauCeti.diffeomorphOfForallIsLocalDiffeomorph_apply ..
 
-/-- The inverse of `IsCompatible.pullbackPieceDiffeomorph` fixes every point of
-`D.toGlueData.glued`. -/
+/-- The inverse of {name}`IsCompatible.pullbackPieceDiffeomorph` fixes every point of
+{lean}`D.toGlueData.glued`. -/
 @[simp]
 theorem IsCompatible.pullbackPieceDiffeomorph_symm_apply
     [∀ i, IsManifold I n (D.U i)]
@@ -772,7 +816,8 @@ theorem IsCompatible.pullbackPieceDiffeomorph_symm_apply
       (h.pullbackPieceDiffeomorph dU) x = x :=
   TauCeti.diffeomorphOfForallIsLocalDiffeomorph_symm_apply ..
 
-/-- Forgetting smoothness of `IsCompatible.pullbackPieceDiffeomorph` gives `Equiv.refl _`. -/
+/-- Forgetting smoothness of {name}`IsCompatible.pullbackPieceDiffeomorph` gives
+{lean}`Equiv.refl _`. -/
 @[simp]
 theorem IsCompatible.pullbackPieceDiffeomorph_toEquiv
     [∀ i, IsManifold I n (D.U i)]

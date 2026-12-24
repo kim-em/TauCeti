@@ -8,54 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.Coorientation
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator.Pullback
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling coorientations back along local diffeomorphisms
 
-Let `f : M → N` be a smooth local diffeomorphism, for instance a diffeomorphism or the inclusion
-of an open subset, and let `D'` be a hyperplane field on `N`. Its pullback `D = f^* D'`, with
-`D x = (df_x)⁻¹ (D' (f x))`, is a hyperplane field on `M`, and the coorientation data of `D'`
-pull back to those of `D`. This is the naturality of coorientations under diffeomorphisms
+Let $`f : M \to N` be a smooth local diffeomorphism, for instance a diffeomorphism or the inclusion
+of an open subset, and let $`D'` be a hyperplane field on $`N`. Its pullback $`D = f^* D'`, with
+$`D x = (df_x)^{-1} (D' (f x))`, is a hyperplane field on $`M`, and the coorientation data of $`D'`
+pull back to those of $`D`. This is the naturality of coorientations under diffeomorphisms
 preserving the hyperplane fields and under restriction to open subsets.
 
-* **Annihilator lines.** Composing with `df_x` identifies the annihilator line `D'⁰_(f x)` with
-  `D⁰_x` (`IsLocalDiffeomorphAt.annihilatorPullback`, from
-  `TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator.Pullback`).
-* **Coorientations.** Transporting the fibre orientations along these identifications pulls a
-  family `o'` of orientations of the lines `D'⁰` back to a family
-  `IsLocalDiffeomorph.pullbackCoorientation hf hD o'` of orientations of the lines `D⁰`. The
-  pullback of a coorientation is a coorientation (`TauCeti.IsCoorientation.pullback`): pulling a
-  continuous positive annihilating covector field back along `f` gives a continuous one
-  (`TauCeti.CotangentBundle.continuousAt_mk_comp_mfderiv`).
-* **Defining forms.** If a one-form `β` vanishes nowhere and has kernel `D'`, then its pullback
-  `f^* β` vanishes nowhere and has kernel `D`
-  (`TauCeti.SmoothForm.mpullback_val_ne_zero_and_ker_eq`), and the coorientation of `f^* β` is
-  the pullback of the coorientation of `β` (`TauCeti.SmoothForm.coorientation_mpullback`).
-* **Functoriality.** Pulling back commutes with passing to the opposite fibre orientations
-  (`IsLocalDiffeomorph.pullbackCoorientation_neg`), is the identity along the identity map
-  (`IsLocalDiffeomorph.pullbackCoorientation_id`), and pulling back along a composite `g ∘ f` is
-  pulling back along `g` and then along `f` (`IsLocalDiffeomorph.pullbackCoorientation_comp`).
+* *Annihilator lines.* Composing with $`df_x` identifies the annihilator line $`D'^0_{f x}` with
+  $`D^0_x` ({name}`IsLocalDiffeomorphAt.annihilatorPullback`, from
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator.Pullback`).
+* *Coorientations.* Transporting the fibre orientations along these identifications pulls a family
+  $`o'` of orientations of the lines $`D'^0` back to a family
+  {forward}`IsLocalDiffeomorph.pullbackCoorientation` applied to hf, hD and $`o'` of orientations of
+  the lines $`D^0`. The pullback of a coorientation is a coorientation
+  ({forward}`TauCeti.IsCoorientation.pullback`): pulling a continuous positive annihilating covector
+  field back along $`f` gives a continuous one
+  ({name}`TauCeti.CotangentBundle.continuousAt_mk_comp_mfderiv`).
+* *Defining forms.* If a one-form $`\beta` vanishes nowhere and has kernel $`D'`, then its pullback
+  $`f^* \beta` vanishes nowhere and has kernel $`D`
+  ({forward}`TauCeti.SmoothForm.mpullback_val_ne_zero_and_ker_eq`), and the coorientation of
+  $`f^* \beta` is the pullback of the coorientation of $`\beta`
+  ({forward}`TauCeti.SmoothForm.coorientation_mpullback`).
+* *Functoriality.* Pulling back commutes with passing to the opposite fibre orientations
+  ({forward}`IsLocalDiffeomorph.pullbackCoorientation_neg`), is the identity along the identity map
+  ({forward}`IsLocalDiffeomorph.pullbackCoorientation_id`), and pulling back along a composite
+  $`g \circ f` is pulling back along $`g` and then along $`f`
+  ({forward}`IsLocalDiffeomorph.pullbackCoorientation_comp`).
 
-For a diffeomorphism `e` these apply to `e.isLocalDiffeomorph`. For an open subset `U ⊆ M` they
-apply to the inclusion, a local diffeomorphism by `TauCeti.isLocalDiffeomorph_subtype_val`; its
-differentials are identities, so the pulled-back field is the restriction of `D` to `U`.
+For a diffeomorphism $`e` these apply to {name}`Diffeomorph.isLocalDiffeomorph` of $`e`. For an open
+subset $`U \subseteq M` they apply to the inclusion, a local diffeomorphism by
+{name}`TauCeti.isLocalDiffeomorph_subtype_val`; its differentials are identities, so the pulled-back
+field is the restriction of $`D` to $`U`.
 
 ## Main definitions
 
-* `IsLocalDiffeomorph.pullbackCoorientation`: the pullback of fibre orientations of the
+* {forward}`IsLocalDiffeomorph.pullbackCoorientation`: the pullback of fibre orientations of the
   annihilator lines.
 
 ## Main results
 
-* `TauCeti.IsCoorientation.pullback`: the pullback of a coorientation is a coorientation.
-* `TauCeti.SmoothForm.coorientation_mpullback`: the coorientation of a pulled-back defining form
-  is the pulled-back coorientation.
-* `IsLocalDiffeomorph.pullbackCoorientation_id`, `IsLocalDiffeomorph.pullbackCoorientation_comp`:
-  functoriality.
+* {forward}`TauCeti.IsCoorientation.pullback`: the pullback of a coorientation is a coorientation.
+* {forward}`TauCeti.SmoothForm.coorientation_mpullback`: the coorientation of a pulled-back defining
+  form is the pulled-back coorientation.
+* {forward}`IsLocalDiffeomorph.pullbackCoorientation_id`,
+  {forward}`IsLocalDiffeomorph.pullbackCoorientation_comp`: functoriality.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (coorientations of hyperplane fields).
 -/
 
@@ -77,17 +84,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsLocalDiffeomorph
 
-/-- The **pullback of fibre orientations** of the annihilator lines of `D'` along a local
-diffeomorphism `f` with `D = f^* D'`: at `x`, the orientation of `D⁰_x` obtained by transporting
-`o' (f x)` along `IsLocalDiffeomorphAt.annihilatorPullback`. A covector `p ∘ df_x` is positive for
-it exactly when `p` is positive for `o' (f x)`. -/
+/-- The *pullback of fibre orientations* of the annihilator lines of {lean}`D'` along a local
+diffeomorphism {lean}`f` with $`D = f^* D'`: at {lean}`x`, the orientation of $`D^0_x` obtained by
+transporting {lean}`o' (f x)` along {name}`IsLocalDiffeomorphAt.annihilatorPullback`. A covector
+$`p \circ df_x` is positive for it exactly when $`p` is positive for {lean}`o' (f x)`. -/
 def pullbackCoorientation (hf : IsLocalDiffeomorph I J ∞ f)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (o' : Π y : N, Orientation ℝ (annihilatorSpace J D' y) (Fin 1)) (x : M) :
     Orientation ℝ (annihilatorSpace I D x) (Fin 1) :=
   Orientation.map (Fin 1) ((hf x).annihilatorPullback (by simp) (hD x)) (o' (f x))
 
-/-- Unfolding `IsLocalDiffeomorph.pullbackCoorientation`. -/
+/-- Unfolding {name}`IsLocalDiffeomorph.pullbackCoorientation`. -/
 theorem pullbackCoorientation_apply (hf : IsLocalDiffeomorph I J ∞ f)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (o' : Π y : N, Orientation ℝ (annihilatorSpace J D' y) (Fin 1)) (x : M) :
@@ -103,7 +110,7 @@ theorem pullbackCoorientation_neg (hf : IsLocalDiffeomorph I J ∞ f)
     hf.pullbackCoorientation hD (-o') = -hf.pullbackCoorientation hD o' :=
   funext fun x ↦ Orientation.map_neg _ (o' (f x))
 
-/-- **Pulling back along the identity.** Pulling fibre orientations back along the identity map
+/-- *Pulling back along the identity.* Pulling fibre orientations back along the identity map
 does not change them. -/
 @[simp]
 theorem pullbackCoorientation_id (hf : IsLocalDiffeomorph I I ∞ (id : M → M))
@@ -119,8 +126,8 @@ theorem pullbackCoorientation_id (hf : IsLocalDiffeomorph I I ∞ (id : M → M)
       exact congrArg Subtype.val (LinearEquiv.refl_apply (R := ℝ) p).symm
   simp [pullbackCoorientation_apply, he]
 
-/-- **Pulling back along a composite.** Pulling fibre orientations back along `g ∘ f` is pulling
-them back along `g` and then along `f`. -/
+/-- *Pulling back along a composite.* Pulling fibre orientations back along $`g \circ f` is pulling
+them back along {lean}`g` and then along {lean}`f`. -/
 theorem pullbackCoorientation_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℝ G H''}
     {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
@@ -152,9 +159,9 @@ namespace TauCeti
 
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- **The pullback of a coorientation is a coorientation.** If `o'` is a coorientation of a
-hyperplane field `D'` on `N` and `f` is a local diffeomorphism with `D = f^* D'`, then the
-pulled-back fibre orientations form a coorientation of `D`. -/
+/-- *The pullback of a coorientation is a coorientation.* If {lean}`o'` is a coorientation of a
+hyperplane field {lean}`D'` on {lean}`N` and {lean}`f` is a local diffeomorphism with $`D = f^* D'`,
+then the pulled-back fibre orientations form a coorientation of {lean}`D`. -/
 theorem IsCoorientation.pullback {o' : Π y : N, Orientation ℝ (annihilatorSpace J D' y) (Fin 1)}
     (ho : IsCoorientation J D' o') (hf : IsLocalDiffeomorph I J ∞ f)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x) :
@@ -184,8 +191,8 @@ namespace SmoothForm
 
 variable {β : SmoothForm J N ℝ 1}
 
-/-- **Pulling back a defining form.** If `β` vanishes nowhere and has kernel `D'`, its pullback
-along a local diffeomorphism `f` vanishes nowhere and has kernel `D = f^* D'`. -/
+/-- *Pulling back a defining form.* If {lean}`β` vanishes nowhere and has kernel {lean}`D'`, its
+pullback along a local diffeomorphism {lean}`f` vanishes nowhere and has kernel $`D = f^* D'`. -/
 theorem mpullback_val_ne_zero_and_ker_eq (hf : IsLocalDiffeomorph I J ∞ f)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (hβ : ∀ y, β.val y ≠ 0 ∧ RoughForm.ker β.val y = D' y) (x : M) :
@@ -206,9 +213,9 @@ theorem mpullback_val_ne_zero_and_ker_eq (hf : IsLocalDiffeomorph I J ∞ f)
     simp only [RoughForm.ker_eq_ker_eval, eval_val]
     simp [degreeOneEquiv_mpullback, LinearMap.ker_comp]
 
-/-- **The coorientation of a pulled-back defining form.** If `β` vanishes nowhere and has kernel
-`D'`, the coorientation of its pullback along a local diffeomorphism `f` is the pullback of the
-coorientation of `β`. -/
+/-- *The coorientation of a pulled-back defining form.* If {lean}`β` vanishes nowhere and has kernel
+{lean}`D'`, the coorientation of its pullback along a local diffeomorphism {lean}`f` is the pullback
+of the coorientation of {lean}`β`. -/
 theorem coorientation_mpullback (hf : IsLocalDiffeomorph I J ∞ f)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (hβ : ∀ y, β.val y ≠ 0 ∧ RoughForm.ker β.val y = D' y) :

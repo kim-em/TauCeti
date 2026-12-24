@@ -13,45 +13,47 @@ import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse fibre products of manifolds
 
-For transverse smooth maps `f : X → N` and `g : Y → N`, the subtype
-`{p : X × Y // f p.1 = g p.2}` is an embedded manifold with its inherited topology and
-model dimension `dim X + dim Y - dim N`. Its tangent vectors are exactly the pairs with
-equal images under the differentials of `f` and `g`.
+For transverse smooth maps $`f : X \to N` and $`g : Y \to N`, the subtype
+$`\{(x, y) \in X \times Y \mid f(x) = g(y)\}` is an embedded manifold with its inherited topology
+and model dimension $`\dim X + \dim Y - \dim N`. Its tangent vectors are exactly the pairs with
+equal images under the differentials of $`f` and $`g`.
 
-`TauCeti.transverseFiberProductChartedSpace` glues the coordinate-patch fibre products of
-`PartialDiffeomorph.exists_isManifold_localFiberProduct_isSmoothEmbedding`. It is a named,
-non-instance atlas, characterized by `TauCeti.isManifold_transverseFiberProduct`,
-`TauCeti.isSmoothEmbedding_coe_transverseFiberProduct`, and
-`TauCeti.mem_range_mfderiv_coe_transverseFiberProduct_iff`. In terms of the two projections, a
-tangent vector of the fibre product is determined by its two components
-(`TauCeti.eq_zero_of_mfderiv_transverseFiberProduct`), these components `(u, w)` satisfy
-`df u = dg w`
-(`TauCeti.mfderiv_comp_mfderiv_fst_eq_mfderiv_comp_mfderiv_snd_transverseFiberProduct`), and
-every such pair arises (`TauCeti.exists_mfderiv_eq_of_transverseFiberProduct`).
-The existence-only form is
-`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`.
+{forward}`TauCeti.transverseFiberProductChartedSpace` glues the coordinate-patch fibre products of
+{name}`PartialDiffeomorph.exists_isManifold_localFiberProduct_isSmoothEmbedding`. It is a named,
+non-instance atlas, characterized by {forward}`TauCeti.isManifold_transverseFiberProduct`,
+{forward}`TauCeti.isSmoothEmbedding_coe_transverseFiberProduct`, and
+{forward}`TauCeti.mem_range_mfderiv_coe_transverseFiberProduct_iff`. In terms of the two
+projections, a tangent vector of the fibre product is determined by its two components
+({forward}`TauCeti.eq_zero_of_mfderiv_transverseFiberProduct`), these components $`(u, w)` satisfy
+$`\operatorname{df}(u) = \operatorname{dg}(w)`
+({forward}`TauCeti.mfderiv_comp_mfderiv_fst_eq_mfderiv_comp_mfderiv_snd_transverseFiberProduct`),
+and every such pair arises ({forward}`TauCeti.exists_mfderiv_eq_of_transverseFiberProduct`). The
+existence-only form is
+{forward}`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`.
 
-Transversality at a single pair already forces `dim N ≤ dim X + dim Y`
-(`TauCeti.finrank_le_add_finrank_of_transverse`), so on a nonempty fibre product the model
-dimension `dim X + dim Y - dim N` is an exact difference and is the dimension of each tangent
-image (`TauCeti.finrank_range_mfderiv_coe_transverseFiberProduct_add_finrank`). The smooth
+Transversality at a single pair already forces $`\dim N \le \dim X + \dim Y`
+({forward}`TauCeti.finrank_le_add_finrank_of_transverse`), so on a nonempty fibre product the model
+dimension $`\dim X + \dim Y - \dim N` is an exact difference and is the dimension of each tangent
+image ({forward}`TauCeti.finrank_range_mfderiv_coe_transverseFiberProduct_add_finrank`). The smooth
 structure is unique: any atlas, with any model, for which the inclusion is an immersion is
 diffeomorphic to the chosen one by the identity
-(`TauCeti.exists_diffeomorph_transverseFiberProduct_apply_eq_self`). In particular it does not
-depend on the target charts used to build it.
-The embedding gives the smooth universal property via
-`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map into the fibre product is smooth
-exactly when both component maps are smooth. In particular both projections are smooth.
-No Hausdorff or countability assumptions are used, and the fibre product may be empty.
+({forward}`TauCeti.exists_diffeomorph_transverseFiberProduct_apply_eq_self`). In particular it does
+not depend on the target charts used to build it. The embedding gives the smooth universal property
+via {name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map into the fibre product is smooth
+exactly when both component maps are smooth. In particular both projections are smooth. No Hausdorff
+or countability assumptions are used, and the fibre product may be empty.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013),
-  Theorem 6.30 (transverse preimages), applied to the diagonal in `N × N`, and
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013),
+  Theorem 6.30 (transverse preimages), applied to the diagonal in $`N \times N`, and
   Theorem 5.31 (uniqueness of the smooth structure on an embedded submanifold).
 -/
 
@@ -95,8 +97,9 @@ private theorem isOpenEmbedding_fiberProductPatchInclusion (hf : Continuous f) (
       continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
   exact hU.isOpenEmbedding_subtypeVal.comp e.isOpenEmbedding
 
-/-- Transversality of `f` and `g` at a single pair forces `dim N ≤ dim X + dim Y`: the
-tangent space of `N` is the sum of two images of dimensions at most `dim X` and `dim Y`. -/
+/-- Transversality of {lean}`f` and {lean}`g` at a single pair forces $`\dim N \le \dim X + \dim Y`:
+the tangent space of {lean}`N` is the sum of two images of dimensions at most $`\dim X` and
+$`\dim Y`. -/
 theorem finrank_le_add_finrank_of_transverse [FiniteDimensional ℝ EX] [FiniteDimensional ℝ EY]
     {p : X × Y}
     (h : (mfderiv IX IN f p.1).range ⊔
@@ -118,8 +121,8 @@ variable [IsManifold IX n X] [IsManifold IY n Y]
   [IX.Boundaryless] [IY.Boundaryless] [IN.Boundaryless]
   [FiniteDimensional ℝ EX] [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EN]
 
-/-- **The transverse fibre-product theorem.** The actual equal-value subtype of two transverse
-`C^n` maps, `n ≥ 1`, is a `C^n` manifold of dimension `dim X + dim Y - dim N` with its
+/-- *The transverse fibre-product theorem.* The actual equal-value subtype of two transverse
+$`C^n` maps, $`n \ge 1`, is a $`C^n` manifold of dimension $`\dim X + \dim Y - \dim N` with its
 subspace topology. Its inclusion is a smooth embedding, and its tangent image consists of
 pairs whose images under the two differentials agree. Empty fibre products are allowed;
 no separation or countability hypotheses are needed. -/
@@ -203,7 +206,7 @@ noncomputable def transverseFiberProductChartedSpace :
       {p : X × Y // f p.1 = g p.2} :=
   (exists_isManifold_transverseFiberProduct_isSmoothEmbedding hn hf hg htrans).choose
 
-/-- The transverse fibre product with its chosen atlas is a `C^n` manifold. -/
+/-- The transverse fibre product with its chosen atlas is a $`C^n` manifold. -/
 theorem isManifold_transverseFiberProduct :
     letI := transverseFiberProductChartedSpace hn hf hg htrans
     IsManifold 𝓘(ℝ, Fin (finrank ℝ EX + finrank ℝ EY - finrank ℝ EN) → ℝ) n
@@ -231,8 +234,9 @@ theorem mem_range_mfderiv_coe_transverseFiberProduct_iff :
   (exists_isManifold_transverseFiberProduct_isSmoothEmbedding hn hf hg htrans).choose_spec.2.2
 
 
-/-- A pair `(u, w)` of tangent vectors with `df u = dg w` is the pair of differentials of the two
-projections of the transverse fibre product at some tangent vector `ξ`. -/
+/-- A pair $`(u, w)` of tangent vectors with $`\operatorname{df}(u) = \operatorname{dg}(w)` is the
+pair of differentials of the two projections of the transverse fibre product at some tangent vector
+$`\xi`. -/
 theorem exists_mfderiv_eq_of_transverseFiberProduct :
     letI := transverseFiberProductChartedSpace hn hf hg htrans
     ∀ (p : {p : X × Y // f p.1 = g p.2}) (u : TangentSpace IX p.val.1)
@@ -253,7 +257,7 @@ theorem exists_mfderiv_eq_of_transverseFiberProduct :
     by rw [hval.mfderiv_snd_apply]; exact congrArg Prod.snd hξ⟩
 
 /-- The differentials of the two projections of the transverse fibre product carry a tangent
-vector `ξ` to a pair `(u, w)` with `df u = dg w`. -/
+vector {lean}`ξ` to a pair $`(u, w)` with $`\operatorname{df}(u) = \operatorname{dg}(w)`. -/
 theorem mfderiv_comp_mfderiv_fst_eq_mfderiv_comp_mfderiv_snd_transverseFiberProduct :
     letI := transverseFiberProductChartedSpace hn hf hg htrans
     ∀ (p : {p : X × Y // f p.1 = g p.2})
@@ -294,7 +298,8 @@ theorem eq_zero_of_mfderiv_transverseFiberProduct :
   exact Prod.ext h₁ h₂
 
 /-- The tangent image of the transverse fibre product at each point has dimension
-`dim X + dim Y - dim N`, and the subtraction is exact: adding `dim N` gives `dim X + dim Y`. -/
+$`\dim X + \dim Y - \dim N`, and the subtraction is exact: adding $`\dim N` gives
+$`\dim X + \dim Y`. -/
 theorem finrank_range_mfderiv_coe_transverseFiberProduct_add_finrank :
     letI := transverseFiberProductChartedSpace hn hf hg htrans
     ∀ p : {p : X × Y // f p.1 = g p.2},
@@ -309,11 +314,11 @@ theorem finrank_range_mfderiv_coe_transverseFiberProduct_add_finrank :
   have := finrank_le_add_finrank_of_transverse (htrans p.val p.property)
   omega
 
-/-- **Uniqueness of the fibre-product structure.** Any atlas on the transverse fibre product,
-with any model, for which the inclusion into `X × Y` is a `C^n` immersion is `C^n`
-diffeomorphic to `TauCeti.transverseFiberProductChartedSpace` by the identity. In particular
+/-- *Uniqueness of the fibre-product structure.* Any atlas on the transverse fibre product,
+with any model, for which the inclusion into $`X \times Y` is a $`C^n` immersion is $`C^n`
+diffeomorphic to {name}`TauCeti.transverseFiberProductChartedSpace` by the identity. In particular
 the smooth structure does not depend on the target charts used to construct it. The competing
-atlas `cs` is passed explicitly, so that both structures sit on the same subtype without a
+atlas {lean}`cs` is passed explicitly, so that both structures sit on the same subtype without a
 competing global instance. -/
 theorem exists_diffeomorph_transverseFiberProduct_apply_eq_self
     {EP HP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]

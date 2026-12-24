@@ -9,14 +9,16 @@ public import TauCeti.Geometry.Manifold.Etale.Basic
 public import TauCeti.Geometry.Manifold.GroupAction.GermKernel
 public import TauCeti.Topology.CategoryTheory.Groupoid.IneffectiveCovering
 
+set_option doc.verso true
+
 /-!
 # Locally constant ineffective isotropy
 
-In a proper étale groupoid with Hausdorff arrow space, boundaryless object charts over a
-complete `RCLike` normed space, and `C^n` source and target local diffeomorphisms (`1 ≤ n`),
-the ineffective arrows are closed as well as open. In a retained-arrow
-isotropy chart, this is the identity principle for a finite-order smooth transformation: the
-interior of its fixed-point set is closed.
+In a proper étale groupoid with Hausdorff arrow space, boundaryless object charts over a complete
+{name}`RCLike` normed space, and $`C^n` source and target local diffeomorphisms ($`1 \le n`), the
+ineffective arrows are closed as well as open. In a retained-arrow isotropy chart, this is the
+identity principle for a finite-order smooth transformation: the interior of its fixed-point set is
+closed.
 
 Consequently the source map on ineffective arrows is a proper finite-fibre covering, and its
 degree is the ineffective-kernel order. This order is locally constant both on objects and on
@@ -25,8 +27,8 @@ assumes that the isotropy acts faithfully.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -46,8 +48,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [T2Space (Quiver.Total C)] {n : ℕ∞ω}
 
 /-- In a groupoid with Hausdorff arrow space, continuous units and composition, and boundaryless
-object charts over a complete `RCLike` normed space, ineffective arrows are closed if source-target
-is proper and source and target are `C^n` local diffeomorphisms with `1 ≤ n`. -/
+object charts over a complete {name}`RCLike` normed space, ineffective arrows are closed if
+source-target is proper and source and target are $`C^n` local diffeomorphisms with $`1 \le n`. -/
 theorem isClosed_ineffectiveArrows
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
@@ -99,9 +101,9 @@ theorem isClosed_ineffectiveArrows
 
 variable [IsTopologicalGroupoid C]
 
-/-- In a topological groupoid with Hausdorff arrow space and boundaryless object charts over
-a complete `RCLike` normed space, the ineffective-kernel order on objects is locally constant
-if source-target is proper and source and target are `C^n` local diffeomorphisms with `1 ≤ n`. -/
+/-- In a topological groupoid with Hausdorff arrow space and boundaryless object charts over a
+complete {name}`RCLike` normed space, the ineffective-kernel order on objects is locally constant if
+source-target is proper and source and target are $`C^n` local diffeomorphisms with $`1 \le n`. -/
 theorem isLocallyConstant_card_ineffectiveKernel
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
@@ -112,8 +114,8 @@ theorem isLocallyConstant_card_ineffectiveKernel
       IsTopologicalGroupoid.continuous_unit IsTopologicalGroupoid.continuous_comp hn)
 
 /-- In a topological groupoid with Hausdorff arrow space and boundaryless object charts over
-a complete `RCLike` normed space, the coarse ineffective-kernel order is locally constant if
-source-target is proper and source and target are `C^n` local diffeomorphisms with `1 ≤ n`. -/
+a complete {name}`RCLike` normed space, the coarse ineffective-kernel order is locally constant if
+source-target is proper and source and target are $`C^n` local diffeomorphisms with $`1 \le n`. -/
 theorem isLocallyConstant_coarseCardIneffectiveKernel
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))

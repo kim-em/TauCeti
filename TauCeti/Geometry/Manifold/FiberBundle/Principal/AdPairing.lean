@@ -10,58 +10,70 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm
 public import TauCeti.Geometry.Manifold.FiberBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant pairings of tensorial forms
 
-Let `P → B` be a smooth principal `G`-bundle with Lie algebra `𝔤`, and let
-`κ : 𝔤 × 𝔤 → ℝ` be a bilinear form invariant under the adjoint action,
-`κ(Ad_g u, Ad_g v) = κ(u, v)`, such as an `Ad`-invariant inner product of a compact group. The
-tensorial forms of type `Ad` on the total space (`TauCeti.PrincipalBundle.IsAdTensorialForm`)
-correspond to the forms on `B` with values in the adjoint bundle `ad P`, and `κ` pairs them to real
-forms on `B`.
-This file constructs that pairing without building `ad P`: for tensorial forms `η` and `η'` of
-degrees `k` and `l`, the real `(k + l)`-form `κ(η ∧ η')` on the total space
-(`TauCeti.SmoothForm.wedgeWith`) is basic for the bundle projection `π`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_wedgeWith`). It vanishes on vertical vectors,
-because each factor does, and it is invariant under the right action, because
-`R_g^* η = Ad(g⁻¹) ∘ η`, `R_g^* η' = Ad(g⁻¹) ∘ η'` and `κ` is invariant. So it is the pullback
-`π^* κ(η ∧ η')_B` of exactly one smooth form on the base
-(`TauCeti.PrincipalBundle.adPairing`, `TauCeti.PrincipalBundle.eq_adPairing_iff`), and the
-pairing is bilinear.
+Let $`P \to B` be a smooth principal $`G`-bundle with Lie algebra $`\mathfrak{g}`, and let
+$`\kappa : \mathfrak{g} \times \mathfrak{g} \to \mathbb{R}` be a bilinear form invariant under the
+adjoint action, $`\kappa(\operatorname{Ad}_g u, \operatorname{Ad}_g v) = \kappa(u, v)`, such as an
+{name}`TauCeti.Lie.Ad`-invariant inner product of a compact group. The tensorial forms of type
+{name}`TauCeti.Lie.Ad` on the total space ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`)
+correspond to the forms on $`B` with values in the adjoint bundle $`\operatorname{ad}(P)`, and
+$`\kappa` pairs them to real forms on $`B`. This file constructs that pairing without building
+$`\operatorname{ad}(P)`: for tensorial forms $`\eta` and $`\eta'` of degrees $`k` and $`l`, the real
+$`(k + l)`-form $`\kappa(\eta \land \eta')` on the total space
+({name}`TauCeti.SmoothForm.wedgeWith`) is basic for the bundle projection $`\pi`
+({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_wedgeWith`). It vanishes on vertical
+vectors, because each factor does, and it is invariant under the right action, because
+$`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`,
+$`R_g^* \eta' = \operatorname{Ad}(g^{-1}) \circ \eta'` and $`\kappa` is invariant. So it is the
+pullback $`\pi^* \kappa(\eta \land \eta')_B` of exactly one smooth form on the base
+({forward}`TauCeti.PrincipalBundle.adPairing`, {forward}`TauCeti.PrincipalBundle.eq_adPairing_iff`),
+and the pairing is bilinear.
 
 The gauge group acts on tensorial forms by pullback along the automorphisms
-`Φ_u : x ↦ x · u(x)` (`TauCeti.PrincipalBundle.gaugePullback u`). The pairing is gauge invariant,
-`κ(Φ_u^* η ∧ Φ_u^* η')_B = κ(η ∧ η')_B`
-(`TauCeti.PrincipalBundle.adPairing_gaugePullback`): pulled back to the total space the left side
-is `Φ_u^* π^* κ(η ∧ η')_B = (π ∘ Φ_u)^* κ(η ∧ η')_B`, and `π ∘ Φ_u = π`.
+$`\Phi_u : x \mapsto x \cdot u(x)` ({name}`TauCeti.PrincipalBundle.gaugePullback` applied to u). The
+pairing is gauge invariant,
+$`\kappa(\Phi_u^* \eta \land \Phi_u^* \eta')_B = \kappa(\eta \land \eta')_B`
+({forward}`TauCeti.PrincipalBundle.adPairing_gaugePullback`): pulled back to the total space the
+left side is
+$`\Phi_u^* \pi^* \kappa(\eta \land \eta')_B = (\pi \circ \Phi_u)^* \kappa(\eta \land \eta')_B`, and
+$`\pi \circ \Phi_u = \pi`.
 
-For a symmetric `κ` and one-forms the pairing is antisymmetric
-(`TauCeti.PrincipalBundle.adPairing_swap`); integrated over a closed oriented surface it is the
-Atiyah–Bott form of the space of connections of `P`. A section of `ad P` commutes with every
-tensorial form under the pairing (`TauCeti.PrincipalBundle.adPairing_swap_zero`).
+For a symmetric $`\kappa` and one-forms the pairing is antisymmetric
+({forward}`TauCeti.PrincipalBundle.adPairing_swap`); integrated over a closed oriented surface it is
+the Atiyah–Bott form of the space of connections of $`P`. A section of $`\operatorname{ad}(P)`
+commutes with every tensorial form under the pairing
+({forward}`TauCeti.PrincipalBundle.adPairing_swap_zero`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adPairing κ hκ`: the bilinear pairing `(η, η') ↦ κ(η ∧ η')_B` of
-  tensorial forms into forms on the base.
+* {forward}`TauCeti.PrincipalBundle.adPairing`, applied to $`\kappa` and its invariance proof: the
+  bilinear pairing $`(\eta, \eta') \mapsto \kappa(\eta \land \eta')_B` of tensorial forms into
+  forms on the base.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_wedgeWith`: the pairing of two tensorial forms
-  by an invariant bilinear form is basic for the bundle projection.
-* `TauCeti.PrincipalBundle.eq_adPairing_iff`: `κ(η ∧ η')_B` is the unique form on the base pulling
-  back to `κ(η ∧ η')`.
-* `TauCeti.PrincipalBundle.adPairing_gaugePullback`: the pairing is gauge invariant.
-* `TauCeti.PrincipalBundle.adPairing_eq_wedgeWith_adTensorialFormsEquiv`: for a commutative
-  structure group, the pairing is the paired wedge of the `𝔤`-valued forms on the base.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_wedgeWith`: the pairing of two
+  tensorial forms by an invariant bilinear form is basic for the bundle projection.
+* {forward}`TauCeti.PrincipalBundle.eq_adPairing_iff`: $`\kappa(\eta \land \eta')_B` is the unique
+  form on the base pulling back to $`\kappa(\eta \land \eta')`.
+* {forward}`TauCeti.PrincipalBundle.adPairing_gaugePullback`: the pairing is gauge invariant.
+* {forward}`TauCeti.PrincipalBundle.adPairing_eq_wedgeWith_adTensorialFormsEquiv`: for a commutative
+  structure group, the pairing is the paired wedge of the $`\mathfrak{g}`-valued forms on the base.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
-  Chapter II, §5 (tensorial forms of type `Ad` as forms with values in the adjoint bundle).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615 (the invariant pairing of `ad P`-valued forms).
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
+  Chapter II, §5 (tensorial forms of type {name}`TauCeti.Lie.Ad` as forms with values in the adjoint
+  bundle).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans. Roy.
+  Soc. London Ser. A 308 (1983), 523–615 (the invariant pairing of $`\operatorname{ad}(P)`-valued
+  forms).
 -/
 
 public section
@@ -93,9 +105,9 @@ namespace IsAdTensorialForm
 variable {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
   {η' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG l}
 
-/-- **Paired wedges of tensorial forms are horizontal.** For any bilinear map `μ` on the Lie
-algebra, `μ(η ∧ η')` vanishes as soon as one of its arguments is vertical: in every term of the
-wedge that argument is an argument of `η` or of `η'`. -/
+/-- *Paired wedges of tensorial forms are horizontal.* For any bilinear map {lean}`μ` on the Lie
+algebra, $`\mu(\eta \land \eta')` vanishes as soon as one of its arguments is vertical: in every
+term of the wedge that argument is an argument of {lean}`η` or of {lean}`η'`. -/
 theorem wedgeWith_apply_eq_zero_of_mfderiv_proj_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (μ : EG →L[ℝ] EG →L[ℝ] F) (hη : IsAdTensorialForm η)
     (hη' : IsAdTensorialForm η') {x : ManifoldTotalSpace G P}
@@ -112,10 +124,10 @@ theorem wedgeWith_apply_eq_zero_of_mfderiv_proj_eq_zero {F : Type*} [NormedAddCo
     simp
   · rw [hη'.apply_eq_zero_of_mfderiv_proj_eq_zero _ (j := i) (by rwa [hi]), map_zero, smul_zero]
 
-/-- **Invariant pairings of tensorial forms are basic.** For a bilinear form `κ` on the Lie algebra
-invariant under the adjoint action, the real form `κ(η ∧ η')` of two tensorial forms of type `Ad` is
-basic for the bundle projection: it vanishes on vertical vectors and is invariant under the right
-action. -/
+/-- *Invariant pairings of tensorial forms are basic.* For a bilinear form {lean}`κ` on the Lie
+algebra invariant under the adjoint action, the real form $`\kappa(\eta \land \eta')` of two
+tensorial forms of type {name}`TauCeti.Lie.Ad` is basic for the bundle projection: it vanishes on
+vertical vectors and is invariant under the right action. -/
 theorem isBasic_wedgeWith
     (hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v)
@@ -136,8 +148,8 @@ section Pairing
 
 variable [IB.Boundaryless] [IG.Boundaryless]
 
-/-- The form `κ(η ∧ η')_B` on the base of two tensorial forms: the descent of the basic form
-`κ(η ∧ η')` along the bundle projection. -/
+/-- The form $`\kappa(\eta \land \eta')_B` on the base of two tensorial forms: the descent of the
+basic form $`\kappa(\eta \land \eta')` along the bundle projection. -/
 private def adPairingForm
     (hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v)
@@ -158,11 +170,12 @@ private theorem eq_adPairingForm_iff
   SmoothForm.eq_descendedForm_iff
 
 variable (κ) in
-/-- The **invariant pairing of tensorial forms**, `(η, η') ↦ κ(η ∧ η')_B`, for a bilinear form `κ`
-on the Lie algebra invariant under the adjoint action: the unique form on the base whose pullback
-along the bundle projection is `κ(η ∧ η')` (`TauCeti.PrincipalBundle.eq_adPairing_iff`). Reading
-tensorial forms as forms with values in the adjoint bundle `ad P`, it is the wedge product paired by
-the fibrewise bilinear pairing that `κ` induces on `ad P`. -/
+/-- The *invariant pairing of tensorial forms*, $`(\eta, \eta') \mapsto \kappa(\eta \land \eta')_B`,
+for a bilinear form {lean}`κ` on the Lie algebra invariant under the adjoint action: the unique form
+on the base whose pullback along the bundle projection is $`\kappa(\eta \land \eta')`
+({forward}`TauCeti.PrincipalBundle.eq_adPairing_iff`). Reading tensorial forms as forms with values
+in the adjoint bundle $`\operatorname{ad}(P)`, it is the wedge product paired by the fibrewise
+bilinear pairing that {lean}`κ` induces on $`\operatorname{ad}(P)`. -/
 def adPairing
     (hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v) :
@@ -185,12 +198,12 @@ variable {hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I :=
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v}
   {η : adTensorialForms G P IB IG k} {η' : adTensorialForms G P IB IG l}
 
-/-- The bundled pairing evaluates to the descended form `adPairingForm`. -/
+/-- The bundled pairing evaluates to the descended form {name}`adPairingForm`. -/
 private theorem adPairing_apply : adPairing κ hκ η η' = adPairingForm hκ η η' :=
   LinearMap.mk₂_apply ..
 
-/-- **The characterization of the pairing**: `κ(η ∧ η')_B` is the unique form on the base whose
-pullback along the bundle projection is `κ(η ∧ η')`. -/
+/-- *The characterization of the pairing*: $`\kappa(\eta \land \eta')_B` is the unique form on the
+base whose pullback along the bundle projection is $`\kappa(\eta \land \eta')`. -/
 theorem eq_adPairing_iff {β : SmoothForm IB B ℝ (k + l)} :
     β = adPairing κ hκ η η' ↔
       SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG) β =
@@ -198,7 +211,8 @@ theorem eq_adPairing_iff {β : SmoothForm IB B ℝ (k + l)} :
   rw [adPairing_apply]
   exact eq_adPairingForm_iff
 
-/-- The pullback of the pairing `κ(η ∧ η')_B` along the bundle projection is `κ(η ∧ η')`. -/
+/-- The pullback of the pairing $`\kappa(\eta \land \eta')_B` along the bundle projection is
+$`\kappa(\eta \land \eta')`. -/
 @[simp]
 theorem mpullback_proj_adPairing :
     SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG)
@@ -206,7 +220,8 @@ theorem mpullback_proj_adPairing :
       SmoothForm.wedgeWith κ (η : SmoothForm _ _ EG k) η' :=
   eq_adPairing_iff.1 rfl
 
-/-- The pairing evaluates on images under the derivative of the projection as `κ(η ∧ η')`. -/
+/-- The pairing evaluates on images under the derivative of the projection as
+$`\kappa(\eta \land \eta')`. -/
 theorem adPairing_apply_mfderiv (x : ManifoldTotalSpace G P)
     (v : Fin (k + l) → TangentSpace (IB.prod IG) x) :
     (adPairing κ hκ η η').val (proj G P x) (fun i ↦ mfderiv (IB.prod IG) IB (proj G P) x (v i)) =
@@ -214,15 +229,15 @@ theorem adPairing_apply_mfderiv (x : ManifoldTotalSpace G P)
   rw [adPairing_apply, adPairingForm]
   exact SmoothForm.descendedForm_apply_mfderiv x v
 
-/-- For a symmetric `κ`, the pairing of two tensorial one-forms is antisymmetric. -/
+/-- For a symmetric {lean}`κ`, the pairing of two tensorial one-forms is antisymmetric. -/
 theorem adPairing_swap (hκs : ∀ u v, κ u v = κ v u) (η η' : adTensorialForms G P IB IG 1) :
     adPairing κ hκ η' η = -adPairing κ hκ η η' := by
   refine (eq_adPairing_iff.2 ?_).symm
   rw [map_neg, mpullback_proj_adPairing, SmoothForm.wedgeWith_comm_one_one κ hκs, neg_neg]
 
-/-- For a symmetric `κ`, a section `ξ` of the adjoint bundle may be moved past any tensorial form
-`η` in the pairing: `κ(ξ ∧ η)_B = κ(η ∧ ξ)_B`, up to the identification of the degrees
-`0 + k = k`. -/
+/-- For a symmetric {lean}`κ`, a section {lean}`ξ` of the adjoint bundle may be moved past any
+tensorial form {lean}`η` in the pairing: $`\kappa(\xi \land \eta)_B = \kappa(\eta \land \xi)_B`, up
+to the identification of the degrees $`0 + k = k`. -/
 theorem adPairing_swap_zero (hκs : ∀ u v, κ u v = κ v u) (ξ : adTensorialForms G P IB IG 0)
     (η : adTensorialForms G P IB IG k) :
     adPairing κ hκ ξ η =
@@ -236,9 +251,10 @@ theorem adPairing_swap_zero (hκs : ∀ u v, κ u v = κ v u) (ξ : adTensorialF
   rw [SmoothForm.cast_apply, SmoothForm.wedgeWith_comm κ hκs _ _ x v, zero_mul, pow_zero,
     one_smul]
 
-/-- **For a commutative structure group the pairing is the wedge of the forms on the base**:
-`κ(η ∧ η')_B = κ(a ∧ a')` for the `𝔤`-valued forms `a`, `a'` on the base to which `η`, `η'`
-descend (`TauCeti.PrincipalBundle.adTensorialFormsEquiv`). -/
+/-- *For a commutative structure group the pairing is the wedge of the forms on the base*:
+$`\kappa(\eta \land \eta')_B = \kappa(a \land a')` for the $`\mathfrak{g}`-valued forms $`a`, $`a'`
+on the base to which {lean}`η`, {lean}`η'` descend
+({name}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`). -/
 theorem adPairing_eq_wedgeWith_adTensorialFormsEquiv [IsMulCommutative G] :
     adPairing κ hκ η η' =
       SmoothForm.wedgeWith κ (adTensorialFormsEquiv G P IB IG k η)
@@ -251,9 +267,10 @@ end Pairing
 
 /-! ### Gauge invariance -/
 
-/-- **The invariant pairing is gauge invariant**: `κ(Φ_u^* η ∧ Φ_u^* η')_B = κ(η ∧ η')_B`. Pulled
-back to the total space, the left side is `Φ_u^* κ(η ∧ η')`, the pullback of `κ(η ∧ η')_B` along
-`π ∘ Φ_u = π`. -/
+/-- *The invariant pairing is gauge invariant*:
+$`\kappa(\Phi_u^* \eta \land \Phi_u^* \eta')_B = \kappa(\eta \land \eta')_B`. Pulled back to the
+total space, the left side is $`\Phi_u^* \kappa(\eta \land \eta')`, the pullback of
+$`\kappa(\eta \land \eta')_B` along $`\pi \circ \Phi_u = \pi`. -/
 theorem adPairing_gaugePullback [IB.Boundaryless] [IG.Boundaryless]
     {hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v}

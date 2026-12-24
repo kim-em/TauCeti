@@ -10,92 +10,101 @@ public import TauCeti.Geometry.Manifold.Groupoid.Examples
 public import TauCeti.Geometry.Manifold.Groupoid.Fibers
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth actions of Lie groupoids
 
-Let `Γ ⇉ M` be a Lie groupoid (`TauCeti.IsLieGroupoid I J C`, with objects `C` and total arrows
-`Γ = Quiver.Total C`), with source `s` and target `t`, and let `p : X → C` be a smooth map from a
-finite-dimensional boundaryless manifold, the *anchor* (or moment map). An algebraic left action
-of `C` on `p` (`TauCeti.GroupoidAction C p`) lets an arrow `g` act on the points `x` with
-`s(g) = p(x)`, so it is a map on the fibre product
+Let $`\Gamma \rightrightarrows M` be a Lie groupoid ({name}`TauCeti.IsLieGroupoid` applied to $`I`,
+$`J` and $`C`, with objects $`C` and total arrows $`\Gamma =` {name}`Quiver.Total` $`C`), with
+source $`s` and target $`t`, and let $`p : X \to C` be a smooth map from a finite-dimensional
+boundaryless manifold, the _anchor_ (or moment map). An algebraic left action of $`C` on $`p`
+({name}`TauCeti.GroupoidAction` of $`C` and $`p`) lets an arrow $`g` act on the points $`x` with
+$`s(g) = p(x)`, so it is a map on the fibre product
 
-`Γ ×_{s, p} X = {(g, x) | s(g) = p(x)}`.
+$`\Gamma \times_{s, p} X = \{(g, x) \mid s(g) = p(x)\}`.
 
-Since `s` is a submersion, it is transverse to `p` whether or not `p` is a submersion, and this
-**action domain** is an embedded submanifold of `Γ × X` of dimension `dim Γ + dim X - dim M`
-(`TauCeti.IsLieGroupoid.actionDomainChartedSpace`), with the universal property of the fibre
-product (`TauCeti.IsLieGroupoid.contMDiff_actionDomain_iff`). Its projection to `X` is a
-submersion (`TauCeti.IsLieGroupoid.isSubmersion_snd_actionDomain`), and so is its projection to
-`Γ` when `p` is a submersion (`TauCeti.IsLieGroupoid.isSubmersion_fst_actionDomain`).
+Since $`s` is a submersion, it is transverse to $`p` whether or not $`p` is a submersion, and this
+*action domain* is an embedded submanifold of $`\Gamma \times X` of dimension
+$`\dim \Gamma + \dim X - \dim M` ({forward}`TauCeti.IsLieGroupoid.actionDomainChartedSpace`), with
+the universal property of the fibre product
+({forward}`TauCeti.IsLieGroupoid.contMDiff_actionDomain_iff`). Its projection to $`X` is a
+submersion ({forward}`TauCeti.IsLieGroupoid.isSubmersion_snd_actionDomain`), and so is its
+projection to $`\Gamma` when $`p` is a submersion
+({forward}`TauCeti.IsLieGroupoid.isSubmersion_fst_actionDomain`).
 
-The action is **smooth** (`TauCeti.IsLieGroupoidAction I J K p`) when its anchor is smooth and
-the action map `(g, x) ↦ g · x` is smooth on the action domain. Then acting by arrows that
-depend smoothly on a parameter on points that depend smoothly on it gives points that depend
-smoothly on it (`ContMDiff.groupoidAct`, `ContMDiffOn.groupoidAct`). In particular the orbit map
-`g ↦ g · x` is smooth on the source fibre `s⁻¹(p(x))`
-(`TauCeti.IsLieGroupoidAction.contMDiff_act_sourceFiber`); its differential at the unit is the
-infinitesimal action `a ↦ a_X(x)` of the Lie algebroid
-(`TauCeti.IsLieGroupoidAction.infinitesimalAction`), which the anchor `p` carries to the image
-`dt(a)` of `a` under the anchor of the Lie algebroid
-(`TauCeti.IsLieGroupoidAction.mfderiv_infinitesimalAction`). The fibres of the anchor over its
-regular values are embedded submanifolds, and an arrow `f : m ⟶ n` between two regular values, for
-instance any arrow when the anchor is a submersion, transports the fibre over `m` to the fibre
-over `n` by a diffeomorphism, with inverse the transport along `f⁻¹`
-(`TauCeti.IsLieGroupoidAction.fiberDiffeomorph`).
+The action is *smooth* ({forward}`TauCeti.IsLieGroupoidAction` applied to $`I`, $`J`, $`K` and $`p`)
+when its anchor is smooth and the action map $`(g, x) \mapsto g \cdot x` is smooth on the action
+domain. Then acting by arrows that depend smoothly on a parameter on points that depend smoothly on
+it gives points that depend smoothly on it ({forward}`ContMDiff.groupoidAct`,
+{forward}`ContMDiffOn.groupoidAct`). In particular the orbit map $`g \mapsto g \cdot x` is smooth on
+the source fibre $`s^{-1}(p(x))` ({forward}`TauCeti.IsLieGroupoidAction.contMDiff_act_sourceFiber`);
+its differential at the unit is the infinitesimal action $`a \mapsto a_X(x)` of the Lie algebroid
+({forward}`TauCeti.IsLieGroupoidAction.infinitesimalAction`), which the anchor $`p` carries to the
+image $`\operatorname{dt}(a)` of $`a` under the anchor of the Lie algebroid
+({forward}`TauCeti.IsLieGroupoidAction.mfderiv_infinitesimalAction`). The fibres of the anchor over
+its regular values are embedded submanifolds, and an arrow $`f : m \longrightarrow n` between two
+regular values, for instance any arrow when the anchor is a submersion, transports the fibre over
+$`m` to the fibre over $`n` by a diffeomorphism, with inverse the transport along $`f^{-1}`
+({forward}`TauCeti.IsLieGroupoidAction.fiberDiffeomorph`).
 
 The basic examples:
 
 * a Lie groupoid acts smoothly on its target map by composition
-  (`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`), the action whose isotropy quotients
-  are the orbits of the groupoid;
+  ({forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`), the action whose isotropy
+  quotients are the orbits of the groupoid;
 * a Lie groupoid acts smoothly on its source map by composing before an arrow with the inverse
-  (`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`);
+  ({forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`);
 * a Lie groupoid acts smoothly on its objects along the identity map, an arrow sending its source
-  to its target (`TauCeti.IsLieGroupoid.isLieGroupoidAction_id`);
-* an action of a Lie group `G` on a manifold is an action of the one-object Lie groupoid
-  `SingleObj G` on the constant map to its object, and it is smooth as a groupoid action exactly
-  when it is smooth as a group action
-  (`TauCeti.OneObjectGroupoid.isLieGroupoidAction_iff_contMDiffSMul`).
+  to its target ({forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_id`);
+* an action of a Lie group $`G` on a manifold is an action of the one-object Lie groupoid
+  {forward_lean}`CategoryTheory.SingleObj G` on the constant map to its object, and it is smooth as
+  a groupoid action exactly when it is smooth as a group action
+  ({forward}`TauCeti.OneObjectGroupoid.isLieGroupoidAction_iff_contMDiffSMul`).
 
-These are the actions along whose moment maps symplectic groupoids act, and whose isotropy
-quotients `p⁻¹(ξ) / Γ_ξ` (`TauCeti.GroupoidAction.IsotropyQuotient`) carry the reduced spaces of
-groupoid reduction.
+These are the actions along whose moment maps symplectic groupoids act, and whose isotropy quotients
+$`p^{-1}(\xi) / \Gamma_{\xi}` ({name}`TauCeti.GroupoidAction.IsotropyQuotient`) carry the reduced
+spaces of groupoid reduction.
 
 ## Main definitions
 
-* `TauCeti.IsLieGroupoid.actionDomainChartedSpace`: the manifold structure on the action domain
-  `Γ ×_{s, p} X`.
-* `TauCeti.IsLieGroupoidAction`: a smooth action of a Lie groupoid on a smooth map.
-* `TauCeti.IsLieGroupoidAction.infinitesimalAction`: the infinitesimal action of the Lie
+* {forward}`TauCeti.IsLieGroupoid.actionDomainChartedSpace`: the manifold structure on the action
+  domain $`\Gamma \times_{s, p} X`.
+* {forward}`TauCeti.IsLieGroupoidAction`: a smooth action of a Lie groupoid on a smooth map.
+* {forward}`TauCeti.IsLieGroupoidAction.infinitesimalAction`: the infinitesimal action of the Lie
   algebroid at a point.
-* `TauCeti.IsLieGroupoidAction.fiberDiffeomorph`: the diffeomorphism between two regular fibres
-  of the anchor induced by an arrow.
+* {forward}`TauCeti.IsLieGroupoidAction.fiberDiffeomorph`: the diffeomorphism between two regular
+  fibres of the anchor induced by an arrow.
 
 ## Main results
 
-* `TauCeti.IsLieGroupoid.contMDiff_actionDomain_iff`: the universal property of the action domain.
-* `ContMDiff.groupoidAct`: smooth families of arrows act smoothly on smooth families of points.
-* `TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`: a Lie groupoid acts smoothly on its
-  target map.
-* `TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`: a Lie groupoid acts smoothly on its
-  source map.
-* `TauCeti.IsLieGroupoid.isLieGroupoidAction_id`: a Lie groupoid acts smoothly on its objects.
-* `TauCeti.IsLieGroupoidAction.isSmoothEmbedding_graph`: the graph `(g, x) ↦ (g, x, g · x)` of a
-  smooth action is a smooth embedding.
-* `TauCeti.IsLieGroupoidAction.mfderiv_infinitesimalAction`: `dp(a_X(x)) = dt(a)`.
-* `TauCeti.IsLieGroupoidAction.range_mfderiv_coe_fiber`: the tangent space of a regular fibre of
-  the anchor is the kernel of its differential.
-* `TauCeti.OneObjectGroupoid.isLieGroupoidAction_iff_contMDiffSMul`: smooth actions of `SingleObj G`
-  are the smooth actions of the Lie group `G`.
+* {forward}`TauCeti.IsLieGroupoid.contMDiff_actionDomain_iff`: the universal property of the action
+  domain.
+* {forward}`ContMDiff.groupoidAct`: smooth families of arrows act smoothly on smooth families of
+  points.
+* {forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`: a Lie groupoid acts smoothly on
+  its target map.
+* {forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`: a Lie groupoid acts smoothly on
+  its source map.
+* {forward}`TauCeti.IsLieGroupoid.isLieGroupoidAction_id`: a Lie groupoid acts smoothly on its
+  objects.
+* {forward}`TauCeti.IsLieGroupoidAction.isSmoothEmbedding_graph`: the graph
+  $`(g, x) \mapsto (g, x, g \cdot x)` of a smooth action is a smooth embedding.
+* {forward}`TauCeti.IsLieGroupoidAction.mfderiv_infinitesimalAction`: $`dp(a_X(x)) = dt(a)`.
+* {forward}`TauCeti.IsLieGroupoidAction.range_mfderiv_coe_fiber`: the tangent space of a regular
+  fibre of the anchor is the kernel of its differential.
+* {forward}`TauCeti.OneObjectGroupoid.isLieGroupoidAction_iff_contMDiffSMul`: smooth actions of
+  {forward_lean}`CategoryTheory.SingleObj G` are the smooth actions of the Lie group $`G`.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.6.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.3.
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Section 14.4.
 -/
 
@@ -128,7 +137,7 @@ namespace IsLieGroupoid
 variable {p : X → C} (hp : ContMDiff K I ∞ p)
 
 omit [FiniteDimensional ℝ EX] [K.Boundaryless] [IsManifold K ∞ X] in
-/-- The source map, a submersion, is transverse to every map `p : X → C`; this is the
+/-- The source map, a submersion, is transverse to every map $`p : X \to C`; this is the
 transversality behind the manifold structure on the action domain. -/
 theorem transverse_source_anchor (q : Quiver.Total C × X) :
     (mfderiv J I (Quiver.Total.left : Quiver.Total C → C) q.1).range ⊔
@@ -136,9 +145,9 @@ theorem transverse_source_anchor (q : Quiver.Total C × X) :
         (mfderiv K I p q.2)).range = ⊤ :=
   transverse_of_isSubmersion_left (by simp) (isSubmersion_source (I := I) (J := J) (C := C)) q
 
-/-- The smooth manifold atlas on the **action domain** `Γ ×_{s, p} X`, the pairs `(g, x)` of an
-arrow and a point over its source, constructed as the transverse fibre product of the source map,
-a submersion, and the smooth map `p`. -/
+/-- The smooth manifold atlas on the *action domain* $`\Gamma \times_{s, p} X`, the pairs $`(g, x)`
+of an arrow and a point over its source, constructed as the transverse fibre product of the source
+map, a submersion, and the smooth map {lean}`p`. -/
 @[expose, instance_reducible]
 def actionDomainChartedSpace :
     ChartedSpace (Fin (finrank ℝ E' + finrank ℝ EX - finrank ℝ E) → ℝ)
@@ -146,7 +155,7 @@ def actionDomainChartedSpace :
   transverseFiberProductChartedSpace (n := ∞) (by simp) (contMDiff_source I J C) hp
     (fun q _ ↦ transverse_source_anchor I J q)
 
-/-- The action domain is a smooth manifold of dimension `dim Γ + dim X - dim M`. -/
+/-- The action domain is a smooth manifold of dimension $`\dim \Gamma + \dim X - \dim M`. -/
 theorem isManifold_actionDomain :
     letI := actionDomainChartedSpace I J hp
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ EX - finrank ℝ E) → ℝ) ∞
@@ -154,7 +163,7 @@ theorem isManifold_actionDomain :
   isManifold_transverseFiberProduct (n := ∞) (by simp) (contMDiff_source I J C) hp
     (fun q _ ↦ transverse_source_anchor I J q)
 
-/-- The inclusion of the action domain into `Γ × X` is a smooth embedding. -/
+/-- The inclusion of the action domain into $`\Gamma \times X` is a smooth embedding. -/
 theorem isSmoothEmbedding_coe_actionDomain :
     letI := actionDomainChartedSpace I J hp
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ EX - finrank ℝ E) → ℝ)
@@ -163,8 +172,8 @@ theorem isSmoothEmbedding_coe_actionDomain :
   isSmoothEmbedding_coe_transverseFiberProduct (n := ∞) (by simp) (contMDiff_source I J C) hp
     (fun q _ ↦ transverse_source_anchor I J q)
 
-/-- The projection from the action domain to `X` is a smooth submersion, since the source map is
-one. -/
+/-- The projection from the action domain to {lean}`X` is a smooth submersion, since the source map
+is one. -/
 theorem isSubmersion_snd_actionDomain :
     letI := actionDomainChartedSpace I J hp
     Manifold.IsSubmersion 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ EX - finrank ℝ E) → ℝ) K ∞
@@ -174,7 +183,7 @@ theorem isSubmersion_snd_actionDomain :
     (isSubmersion_source (I := I) (J := J) (C := C))
 
 /-- The projection from the action domain to the arrows is a smooth submersion when the anchor
-`p` is one. -/
+{lean}`p` is one. -/
 theorem isSubmersion_fst_actionDomain (hps : Manifold.IsSubmersion K I ∞ p) :
     letI := actionDomainChartedSpace I J hp
     Manifold.IsSubmersion 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ EX - finrank ℝ E) → ℝ) J ∞
@@ -182,8 +191,8 @@ theorem isSubmersion_fst_actionDomain (hps : Manifold.IsSubmersion K I ∞ p) :
   isSubmersion_fst_transverseFiberProduct (n := ∞) (by simp) (contMDiff_source I J C) hp
     (fun q _ ↦ transverse_source_anchor I J q) hps
 
-/-- **The universal property of the action domain, on a set.** A map into the action domain is
-`C^n` on a set, for `n ≤ ∞`, exactly when its arrow and its point are `C^n` functions of the
+/-- *The universal property of the action domain, on a set.* A map into the action domain is $`C^n`
+on a set, for $`n \le \infty`, exactly when its arrow and its point are $`C^n` functions of the
 parameter on that set. -/
 theorem contMDiffOn_actionDomain_iff {EY HY Y : Type*} [NormedAddCommGroup EY]
     [NormedSpace ℝ EY] [TopologicalSpace HY] {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y]
@@ -198,8 +207,8 @@ theorem contMDiffOn_actionDomain_iff {EY HY Y : Type*} [NormedAddCommGroup EY]
     contMDiffOn_prod_iff]
   rfl
 
-/-- **The universal property of the action domain.** A map into the action domain is `C^n`, for
-`n ≤ ∞`, exactly when its arrow and its point are `C^n` functions of the parameter. -/
+/-- *The universal property of the action domain.* A map into the action domain is $`C^n`, for
+$`n \le \infty`, exactly when its arrow and its point are $`C^n` functions of the parameter. -/
 theorem contMDiff_actionDomain_iff {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
     [TopologicalSpace HY] {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
     {n : ℕ∞ω} (hn : n ≤ ∞) {f : Y → {q : Quiver.Total C × X // q.1.left = p q.2}} :
@@ -215,10 +224,10 @@ end IsLieGroupoid
 /-! ### Smooth actions -/
 
 variable (K) in
-/-- A **smooth action** of the Lie groupoid `C` on the map `p : X → C`: an algebraic action
-(`TauCeti.GroupoidAction C p`) whose anchor `p` is smooth and whose action map
-`(g, x) ↦ g · x` is smooth on the action domain `Γ ×_{s, p} X`, with its fibre-product manifold
-structure `TauCeti.IsLieGroupoid.actionDomainChartedSpace`. -/
+/-- A *smooth action* of the Lie groupoid {lean}`C` on the map $`p : X \to C`: an algebraic action
+({lean}`TauCeti.GroupoidAction C p`) whose anchor {lean}`p` is smooth and whose action map
+$`(g, x) \mapsto g \cdot x` is smooth on the action domain $`\Gamma \times_{s, p} X`, with its
+fibre-product manifold structure {name}`TauCeti.IsLieGroupoid.actionDomainChartedSpace`. -/
 class IsLieGroupoidAction (p : X → C) [GroupoidAction C p] : Prop where
   /-- The anchor of a smooth action is smooth. -/
   contMDiff_anchor : ContMDiff K I ∞ p
@@ -230,7 +239,7 @@ class IsLieGroupoidAction (p : X → C) [GroupoidAction C p] : Prop where
         GroupoidAction.act q.val.1 q.val.2 q.property
 
 /-- An action is smooth as soon as its anchor is smooth and its action map is the restriction to
-the action domain of a smooth map on `Γ × X`. -/
+the action domain of a smooth map on $`\Gamma \times X`. -/
 theorem isLieGroupoidAction_of_eq {p : X → C} [GroupoidAction C p] (hp : ContMDiff K I ∞ p)
     {Φ : Quiver.Total C × X → X} (hΦ : ContMDiff (J.prod K) K ∞ Φ)
     (h : ∀ q : {q : Quiver.Total C × X // q.1.left = p q.2},
@@ -242,9 +251,9 @@ theorem isLieGroupoidAction_of_eq {p : X → C} [GroupoidAction C p] (hp : ContM
     simp only [h]
     exact hΦ.comp (IsLieGroupoid.isSmoothEmbedding_coe_actionDomain I J hp).contMDiff
 
-/-- **Smooth families act smoothly, on a set.** For a smooth action, if the arrows `a y` and the
-points `x y` with `s(a y) = p(x y)` are `C^n` functions of the parameter `y` on a set, for
-`n ≤ ∞`, then so is `a y · x y`. -/
+/-- *Smooth families act smoothly, on a set.* For a smooth action, if the arrows $`a(y)` and the
+points $`x(y)` with $`s(a(y)) = p(x(y))` are $`C^n` functions of the parameter $`y` on a set, for
+$`n \le \infty`, then so is $`a y \cdot x y`. -/
 theorem _root_.ContMDiffOn.groupoidAct {p : X → C} [GroupoidAction C p]
     [IsLieGroupoidAction I J K p] {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
     [TopologicalSpace HY] {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
@@ -258,9 +267,9 @@ theorem _root_.ContMDiffOn.groupoidAct {p : X → C} [GroupoidAction C p]
   exact ((IsLieGroupoidAction.contMDiff_act (I := I) (J := J) (K := K) (p := p)).of_le
     hn).comp_contMDiffOn hq
 
-/-- **Smooth families act smoothly.** For a smooth action, if the arrows `a y` and the points
-`x y` with `s(a y) = p(x y)` are `C^n` functions of the parameter `y`, for `n ≤ ∞`, then so is
-`a y · x y`. -/
+/-- *Smooth families act smoothly.* For a smooth action, if the arrows $`a(y)` and the points
+$`x(y)` with $`s(a(y)) = p(x(y))` are $`C^n` functions of the parameter $`y`, for $`n \le \infty`,
+then so is $`a y \cdot x y`. -/
 theorem _root_.ContMDiff.groupoidAct {p : X → C} [GroupoidAction C p]
     [IsLieGroupoidAction I J K p] {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
     [TopologicalSpace HY] {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
@@ -273,8 +282,9 @@ namespace IsLieGroupoidAction
 
 variable {p : X → C} [GroupoidAction C p] [IsLieGroupoidAction I J K p]
 
-/-- **The orbit map on a source fibre is smooth.** For a point `x`, the map `g ↦ g · x` is smooth
-on the source fibre `s⁻¹(p(x))`, with its regular-fibre manifold structure. -/
+/-- *The orbit map on a source fibre is smooth.* For a point {lean}`x`, the map
+$`g \mapsto g \cdot x` is smooth on the source fibre $`s^{-1}(p(x))`, with its regular-fibre
+manifold structure. -/
 theorem contMDiff_act_sourceFiber (x : X) :
     letI := IsLieGroupoid.sourceFiberChartedSpace I J (p x)
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ) K ∞
@@ -283,7 +293,8 @@ theorem contMDiff_act_sourceFiber (x : X) :
   exact (IsLieGroupoid.isSmoothEmbedding_coe_sourceFiber I J (p x)).contMDiff.groupoidAct I J
     le_rfl contMDiff_const _
 
-/-- The graph `(g, x) ↦ (g, x, g · x)` of a smooth action is smooth on the action domain. -/
+/-- The graph $`(g, x) \mapsto (g, x, g \cdot x)` of a smooth action is smooth on the action domain.
+-/
 theorem contMDiff_graph :
     letI := IsLieGroupoid.actionDomainChartedSpace I J (contMDiff_anchor (I := I) (J := J) (K := K)
       (p := p))
@@ -295,9 +306,9 @@ theorem contMDiff_graph :
   rw [funext GroupoidAction.graph_apply]
   exact hemb.fst.prodMk (hemb.snd.prodMk (contMDiff_act (I := I) (J := J) (K := K) (p := p)))
 
-/-- **The graph of a smooth action is a smooth embedding** `(g, x) ↦ (g, x, g · x)` of the action
-domain into `Γ × X × X`: followed by the projection to `Γ × X`, it is the inclusion of the action
-domain. -/
+/-- *The graph of a smooth action is a smooth embedding* $`(g, x) \mapsto (g, x, g \cdot x)` of the
+action domain into $`\Gamma \times X \times X`: followed by the projection to $`\Gamma \times X`, it
+is the inclusion of the action domain. -/
 theorem isSmoothEmbedding_graph :
     letI := IsLieGroupoid.actionDomainChartedSpace I J (contMDiff_anchor (I := I) (J := J) (K := K)
       (p := p))
@@ -324,13 +335,14 @@ theorem isSmoothEmbedding_graph :
 /-! ### The infinitesimal action -/
 
 variable (K p) in
-/-- The **infinitesimal action** at `x` of the Lie algebroid at `p x`: the differential at the unit
-`1_{p x}` of the orbit map `g ↦ g · x` on the source fibre `s⁻¹(p x)`. The tangent space of the
-source fibre at the unit is the fibre `ker ds` of the Lie algebroid at `p x`
-(`TauCeti.IsLieGroupoid.range_mfderiv_coe_sourceFiber`), and the orbit map sends the unit to
-`1_{p x} · x = x` (`TauCeti.GroupoidAction.act_unit`), so the differential is read in `T_x X`.
-The value at `a` is the velocity at `ε = 0` of `g_ε · x` for every smooth path `g_ε` in the
-source fibre with `g_0 = 1_{p x}` and velocity `a`. -/
+/-- The *infinitesimal action* at {lean}`x` of the Lie algebroid at {lean}`p x`: the differential at
+the unit $`1_{p x}` of the orbit map $`g \mapsto g \cdot x` on the source fibre $`s^{-1}(p x)`. The
+tangent space of the source fibre at the unit is the fibre $`\ker ds` of the Lie algebroid at
+{lean}`p x` ({name}`TauCeti.IsLieGroupoid.range_mfderiv_coe_sourceFiber`), and the orbit map sends
+the unit to $`1_{p x} \cdot x = x` ({name}`TauCeti.GroupoidAction.act_unit`), so the differential is
+read in $`T_x X`. The value at $`a` is the velocity at $`\varepsilon = 0` of
+$`g_{\varepsilon} \cdot x` for every smooth path $`g_{\varepsilon}` in the source fibre with
+$`g_0 = 1_{p x}` and velocity $`a`. -/
 def infinitesimalAction (x : X) :
     letI := IsLieGroupoid.sourceFiberChartedSpace I J (p x)
     TangentSpace 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -345,7 +357,7 @@ def infinitesimalAction (x : X) :
 
 omit [FiniteDimensional ℝ EX] [K.Boundaryless] [IsManifold K ∞ X] [IsLieGroupoidAction I J K p] in
 /-- The infinitesimal action is the differential of the orbit map at the unit, moved from the
-tangent space at `1_{p x} · x` to the equal tangent space at `x`. -/
+tangent space at $`1_{p x} \cdot x` to the equal tangent space at {lean}`x`. -/
 theorem infinitesimalAction_apply (x : X)
     (v : letI := IsLieGroupoid.sourceFiberChartedSpace I J (p x)
       TangentSpace 𝓘(ℝ, Fin (finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -358,10 +370,10 @@ theorem infinitesimalAction_apply (x : X)
           ⟨⟨p x, p x, 𝟙 (p x)⟩, rfl⟩ v) :=
   (rfl)
 
-/-- **The infinitesimal action covers the anchor.** The anchor `p` carries the infinitesimal
-action of `a` at `x` to the image `dt(a)` of `a` under the anchor of the Lie algebroid, the
-differential of the target map on the source fibre: `dp(a_X(x)) = dt(a)`. This is the
-differential of `p(g · x) = t(g)`. -/
+/-- *The infinitesimal action covers the anchor.* The anchor {lean}`p` carries the infinitesimal
+action of $`a` at {lean}`x` to the image $`\operatorname{dt}(a)` of $`a` under the anchor of the Lie
+algebroid, the differential of the target map on the source fibre: $`dp(a_X(x)) = dt(a)`. This is
+the differential of $`p(g \cdot x) = t(g)`. -/
 @[simp]
 theorem mfderiv_infinitesimalAction (x : X)
     (v : letI := IsLieGroupoid.sourceFiberChartedSpace I J (p x)
@@ -394,8 +406,8 @@ theorem mfderiv_infinitesimalAction (x : X)
 
 /-! ### Transport between regular fibres -/
 
-/-- The smooth manifold atlas on the fibre `{x | p x = m}` of the anchor over a regular value
-`m`, constructed by `TauCeti.regularFiberChartedSpace`. -/
+/-- The smooth manifold atlas on the fibre {lean}`{x | p x = m}` of the anchor over a regular value
+{lean}`m`, constructed by {name}`TauCeti.regularFiberChartedSpace`. -/
 @[expose, instance_reducible]
 def fiberChartedSpace {m : C} (hm : IsRegularValue K I p m) :
     ChartedSpace (Fin (finrank ℝ EX - finrank ℝ E) → ℝ) {x : X // p x = m} :=
@@ -404,7 +416,7 @@ def fiberChartedSpace {m : C} (hm : IsRegularValue K I p m) :
     BoundarylessManifold.isInteriorPoint hm
 
 /-- The fibre of the anchor over a regular value is a smooth manifold of dimension
-`dim X - dim M`. -/
+$`\dim X - \dim M`. -/
 theorem isManifold_fiber {m : C} (hm : IsRegularValue K I p m) :
     letI := fiberChartedSpace I J hm
     IsManifold 𝓘(ℝ, Fin (finrank ℝ EX - finrank ℝ E) → ℝ) ∞ {x : X // p x = m} :=
@@ -422,7 +434,7 @@ theorem isSmoothEmbedding_coe_fiber {m : C} (hm : IsRegularValue K I p m) :
     BoundarylessManifold.isInteriorPoint hm
 
 /-- The tangent image of the inclusion of the fibre of the anchor over a regular value is the
-kernel of the differential of the anchor: `T_x(p⁻¹(m)) = ker dp_x`. -/
+kernel of the differential of the anchor: $`T_x(p^{-1}(m)) = \ker dp_x`. -/
 theorem range_mfderiv_coe_fiber {m : C} (hm : IsRegularValue K I p m) (x : {x : X // p x = m}) :
     letI := fiberChartedSpace I J hm
     (mfderiv 𝓘(ℝ, Fin (finrank ℝ EX - finrank ℝ E) → ℝ) K Subtype.val x).range =
@@ -431,8 +443,8 @@ theorem range_mfderiv_coe_fiber {m : C} (hm : IsRegularValue K I p m) (x : {x : 
     (contMDiff_anchor (I := I) (J := J) (K := K) (p := p))
     BoundarylessManifold.isInteriorPoint hm x
 
-/-- The transport `x ↦ f · x` along an arrow `f : m ⟶ n` is smooth between the fibres of the
-anchor over two regular values `m` and `n`. -/
+/-- The transport $`x \mapsto f \cdot x` along an arrow $`f : m \longrightarrow n` is smooth between
+the fibres of the anchor over two regular values {lean}`m` and {lean}`n`. -/
 theorem contMDiff_fiberMap {m n : C} (f : m ⟶ n) (hm : IsRegularValue K I p m)
     (hn : IsRegularValue K I p n) :
     letI := fiberChartedSpace I J hm
@@ -451,10 +463,11 @@ theorem contMDiff_fiberMap {m n : C} (f : m ⟶ n) (hm : IsRegularValue K I p m)
   rw [h]
   exact contMDiff_const.groupoidAct I J le_rfl (isSmoothEmbedding_coe_fiber I J hm).contMDiff _
 
-/-- **Arrows act by diffeomorphisms between regular fibres.** For a smooth action, the transport
-`x ↦ f · x` along an arrow `f : m ⟶ n` between two regular values of the anchor `p` is a
-diffeomorphism from the fibre of `p` over `m` onto the fibre over `n`; its inverse is the
-transport along `f⁻¹`. Every value of a submersive anchor is regular. -/
+/-- *Arrows act by diffeomorphisms between regular fibres.* For a smooth action, the transport
+$`x \mapsto f \cdot x` along an arrow $`f : m \longrightarrow n` between two regular values of the
+anchor {lean}`p` is a diffeomorphism from the fibre of {lean}`p` over {lean}`m` onto the fibre over
+{lean}`n`; its inverse is the transport along $`f^{-1}`. Every value of a submersive anchor is
+regular. -/
 def fiberDiffeomorph {m n : C} (f : m ⟶ n) (hm : IsRegularValue K I p m)
     (hn : IsRegularValue K I p n) :
     letI := fiberChartedSpace I J hm
@@ -492,8 +505,8 @@ end IsLieGroupoidAction
 
 namespace IsLieGroupoid
 
-/-- **A Lie groupoid acts smoothly on its target map** by composition: the arrow `g` sends an
-arrow `a` with target `s(g)` to `a ≫ g`. -/
+/-- *A Lie groupoid acts smoothly on its target map* by composition: the arrow $`g` sends an
+arrow $`a` with target $`s(g)` to $`a \gg g`. -/
 instance isLieGroupoidAction_totalRight :
     IsLieGroupoidAction I J J (Quiver.Total.right : Quiver.Total C → C) where
   contMDiff_anchor := contMDiff_target I J C
@@ -503,8 +516,8 @@ instance isLieGroupoidAction_totalRight :
     simpa only [GroupoidAction.act_totalRight] using
       hemb.snd.totalComp I J C le_rfl hemb.fst fun q ↦ q.property.symm
 
-/-- **A Lie groupoid acts smoothly on the sources of its arrows** by composing before them with
-the inverse: the arrow `k` sends an arrow `a` with source `s(k)` to `k⁻¹ ≫ a`. -/
+/-- *A Lie groupoid acts smoothly on the sources of its arrows* by composing before them with
+the inverse: the arrow $`k` sends an arrow $`a` with source $`s(k)` to $`k^{-1} \gg a`. -/
 instance isLieGroupoidAction_totalLeft :
     IsLieGroupoidAction I J J (Quiver.Total.left : Quiver.Total C → C) where
   contMDiff_anchor := contMDiff_source I J C
@@ -518,7 +531,7 @@ instance isLieGroupoidAction_totalLeft :
     simpa only [GroupoidAction.act_totalLeft] using
       hinv.totalComp I J C le_rfl hemb.snd fun q ↦ q.property
 
-/-- **A Lie groupoid acts smoothly on its objects** along the identity map: an arrow sends its
+/-- *A Lie groupoid acts smoothly on its objects* along the identity map: an arrow sends its
 source to its target. -/
 instance isLieGroupoidAction_id : IsLieGroupoidAction I J I (id : C → C) :=
   isLieGroupoidAction_of_eq I J contMDiff_id ((contMDiff_target I J C).comp contMDiff_fst)
@@ -534,9 +547,10 @@ variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDim
   [SecondCountableTopology G] (Z : Type*) [TopologicalSpace Z] [ChartedSpace HX Z]
   [IsManifold K ∞ Z] [MulAction G Z]
 
-/-- **Smooth actions of a one-object Lie groupoid are smooth group actions.** An action of a Lie
-group `G` on a manifold `Z` is smooth as an action of the one-object Lie groupoid `SingleObj G` on
-the constant map to its object exactly when `(g, z) ↦ g • z` is smooth. -/
+/-- *Smooth actions of a one-object Lie groupoid are smooth group actions.* An action of a Lie group
+{lean}`G` on a manifold {lean}`Z` is smooth as an action of the one-object Lie groupoid
+{lean}`SingleObj G` on the constant map to its object exactly when $`(g, z) \mapsto g \cdot z` is
+smooth. -/
 theorem isLieGroupoidAction_iff_contMDiffSMul :
     IsLieGroupoidAction 𝓘(ℝ, Unit) IG K (fun _ : Z ↦ SingleObj.star G) ↔
       ContMDiffSMul IG K ∞ G Z := by
@@ -558,8 +572,8 @@ theorem isLieGroupoidAction_iff_contMDiffSMul :
       (((arrowDiffeomorph IG ∞ G).contMDiff.comp contMDiff_fst).smul contMDiff_snd) fun q ↦ ?_
     simp
 
-/-- A smooth action of a Lie group `G` is a smooth action of the one-object Lie groupoid
-`SingleObj G` on the constant map to its object. -/
+/-- A smooth action of a Lie group {lean}`G` is a smooth action of the one-object Lie groupoid
+{lean}`SingleObj G` on the constant map to its object. -/
 instance isLieGroupoidAction [ContMDiffSMul IG K ∞ G Z] :
     IsLieGroupoidAction 𝓘(ℝ, Unit) IG K (fun _ : Z ↦ SingleObj.star G) :=
   (isLieGroupoidAction_iff_contMDiffSMul IG G Z).2 inferInstance

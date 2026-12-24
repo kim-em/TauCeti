@@ -10,47 +10,52 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting the velocity of a curve through a map with injective differential
 
-Let `e : M → F` be a map from a manifold into a normed space whose differential at `γ t` has a
-continuous left inverse, and let `γ` be a curve in `M` which is continuous at `t` within a
-parameter set `s`. If the image curve `e ∘ γ` is differentiable at `t` within `s` with derivative
-`d e (γ t) w`, then `γ` itself is differentiable at `t` within `s`, with velocity `w`
-(`ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`). When `F` is
+Let $`e : M \to F` be a map from a manifold into a normed space whose differential at $`\gamma t`
+has a continuous left inverse, and let $`\gamma` be a curve in $`M` which is continuous at $`t`
+within a parameter set $`s`. If the image curve $`e \circ \gamma` is differentiable at $`t` within
+$`s` with derivative $`d e(\gamma t)(w)`, then $`\gamma` itself is differentiable at $`t` within
+$`s`, with velocity $`w`
+({forward}`ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`). When $`F` is
 finite-dimensional over a complete field, an injective differential has a continuous left inverse
-(`ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`).
+({forward}`ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`).
 
 The first result is the special case, for a curve and a map into a normed space, of
-`HasMFDerivWithinAt.of_comp_of_leftInverse`, which lifts a manifold derivative through any map
-whose differential has a continuous linear left inverse; that lemma reads both maps in the
-extended charts and applies Mathlib's easy half of the inverse function theorem,
-`HasFDerivWithinAt.of_comp_of_leftInverse`.
+{name}`HasMFDerivWithinAt.of_comp_of_leftInverse`, which lifts a manifold derivative through any map
+whose differential has a continuous linear left inverse; that lemma reads both maps in the extended
+charts and applies Mathlib's easy half of the inverse function theorem,
+{name (scope := "Mathlib.Analysis.Calculus.FDeriv.OfCompLeft")}`HasFDerivWithinAt.of_comp_of_leftInverse`.
 
 This is the converse of the chain rule along a curve,
-`TauCeti.Manifold.hasDerivWithinAt_comp_curve`. It is how a curve in a manifold is recognized as
-an integral curve from its image in an ambient vector space, for instance after an embedding of a
-compact manifold into Euclidean space: there the curve is obtained as a limit, and only its image
-is known to be differentiable. Mathlib's `ContMDiffAt.iff_comp_isImmersionAt` lifts `C^n`
-regularity of `e ∘ γ` on a neighbourhood of `t` through an immersion `e` near `γ t`; here only
-differentiability of `e ∘ γ` at the single parameter `t`, and a left inverse of the differential
-of `e` at the single point `γ t`, are used. Continuity of `γ` cannot be dropped, since without it
-`γ` could jump between points with the same image near `e (γ t)`, which an injective differential
-only excludes locally.
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.Curve")}`TauCeti.Manifold.hasDerivWithinAt_comp_curve`.
+It is how a curve in a manifold is recognized as an integral curve from its image in an ambient
+vector space, for instance after an embedding of a compact manifold into Euclidean space: there the
+curve is obtained as a limit, and only its image is known to be differentiable. Mathlib's
+{name}`ContMDiffAt.iff_comp_isImmersionAt` lifts $`C^n` regularity of $`e \circ \gamma` on a
+neighbourhood of $`t` through an immersion $`e` near $`\gamma t`; here only differentiability of
+$`e \circ \gamma` at the single parameter $`t`, and a left inverse of the differential of $`e` at
+the single point $`\gamma t`, are used. Continuity of $`\gamma` cannot be dropped, since without it
+$`\gamma` could jump between points with the same image near $`e(\gamma t)`, which an injective
+differential only excludes locally.
 
 ## Main results
 
-* `ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`: the velocity of a continuous
-  curve is determined by the derivative of its image under a map whose differential has a
+* {forward}`ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp`: the velocity of a
+  continuous curve is determined by the derivative of its image under a map whose differential has a
   continuous left inverse.
-* `ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`: the unrestricted case, for a map with injective
-  differential into a finite-dimensional space.
-* `Manifold.IsImmersionAt.range_le_range_mfderiv_of_hasMFDerivAt_comp`: the `C^n` version for a
-  map `i` that is an immersion at `γ x`, where the curve may be replaced by any map `γ` continuous
-  at `x` with `i ∘ γ` of class `C^n` at `x`. Every derivative of `i ∘ γ` at `x` takes values in the
-  tangent image of `i`, because `γ` is `C^n` at `x` by Mathlib's
-  `ContMDiffAt.iff_comp_isImmersionAt`.
+* {forward}`ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp`: the unrestricted case, for a map with
+  injective differential into a finite-dimensional space.
+* {forward}`Manifold.IsImmersionAt.range_le_range_mfderiv_of_hasMFDerivAt_comp`: the $`C^n` version
+  for a map $`i` that is an immersion at $`\gamma x`, where the curve may be replaced by any map
+  $`\gamma` continuous at $`x` with $`i \circ \gamma` of class $`C^n` at $`x`. Every derivative of
+  $`i \circ \gamma` at $`x` takes values in the tangent image of $`i`, because $`\gamma` is $`C^n`
+  at $`x` by Mathlib's {name}`ContMDiffAt.iff_comp_isImmersionAt`.
 -/
 
 public section
@@ -67,10 +72,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {e : M → F} {γ : 𝕜 → M} {s : Set 𝕜} {t : 𝕜} {w : TangentSpace I (γ t)}
 
-/-- **Lifting a velocity through a map whose differential has a continuous left inverse.** Let
-`e : M → F` be a map into a normed space whose differential at `γ t` has a continuous left
-inverse. If the curve `γ` is continuous at `t` within `s` and `e ∘ γ` has derivative
-`d e (γ t) w` at `t` within `s`, then `γ` has velocity `w` at `t` within `s`. -/
+/-- *Lifting a velocity through a map whose differential has a continuous left inverse.* Let
+$`e : M \to F` be a map into a normed space whose differential at {lean}`γ t` has a continuous left
+inverse. If the curve {lean}`γ` is continuous at {lean}`t` within {lean}`s` and $`e \circ \gamma`
+has derivative $`d e(\gamma t)(w)` at {lean}`t` within {lean}`s`, then {lean}`γ` has velocity
+{lean}`w` at {lean}`t` within {lean}`s`. -/
 theorem ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp
     (hγ : ContinuousWithinAt γ s t) (he : (mvfderiv I e (γ t)).HasLeftInverse)
     (h : HasDerivWithinAt (e ∘ γ) (mvfderiv I e (γ t) w) s t) :
@@ -93,10 +99,10 @@ theorem ContinuousWithinAt.hasMFDerivWithinAt_of_hasDerivWithinAt_comp
   rw [one_smul, one_smul]
   exact hL w
 
-/-- **Lifting a velocity through a map with injective differential.** Let `e : M → F` be a map
-into a finite-dimensional normed space over a complete field, with injective differential at
-`γ t`. If the curve `γ` is continuous at `t` and `e ∘ γ` has derivative `d e (γ t) w` at `t`,
-then `γ` has velocity `w` at `t`. -/
+/-- *Lifting a velocity through a map with injective differential.* Let $`e : M \to F` be a map into
+a finite-dimensional normed space over a complete field, with injective differential at {lean}`γ t`.
+If the curve {lean}`γ` is continuous at {lean}`t` and $`e \circ \gamma` has derivative
+$`d e(\gamma t)(w)` at {lean}`t`, then {lean}`γ` has velocity {lean}`w` at {lean}`t`. -/
 theorem ContinuousAt.hasMFDerivAt_of_hasDerivAt_comp [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     (hγ : ContinuousAt γ t) (hinj : Injective (mvfderiv I e (γ t)))
     (h : HasDerivAt (e ∘ γ) (mvfderiv I e (γ t) w) t) :
@@ -114,12 +120,13 @@ variable {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace 𝕜 E₀]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}
 
-/-- **Derivatives through an immersion lie in its tangent image.** Let `i : M → N` be a `C^n`
-immersion at `γ x`, `n ≠ 0`, and let `γ : M₀ → M` be continuous at `x` with `i ∘ γ` of class `C^n`
-at `x`, for instance a curve. Then every derivative `D` of `i ∘ γ` at `x` takes values in the image
-of the differential of `i` at `γ x`: `γ` is `C^n` at `x` by the lifting property of immersions
-(`ContMDiffAt.iff_comp_isImmersionAt`), so `D` factors through the differential of `i` by the
-chain rule. -/
+/-- *Derivatives through an immersion lie in its tangent image.* Let $`i : M \to N` be a $`C^n`
+immersion at $`\gamma x`, $`n \ne 0`, and let $`\gamma : M_0 \to M` be continuous at {lean}`x` with
+$`i \circ \gamma` of class $`C^n` at {lean}`x`, for instance a curve. Then every derivative
+{lean}`D` of $`i \circ \gamma` at {lean}`x` takes values in the image of the differential of
+{lean}`i` at $`\gamma x`: {lean}`γ` is $`C^n` at {lean}`x` by the lifting property of immersions
+({name}`ContMDiffAt.iff_comp_isImmersionAt`), so {lean}`D` factors through the differential of
+{lean}`i` by the chain rule. -/
 theorem Manifold.IsImmersionAt.range_le_range_mfderiv_of_hasMFDerivAt_comp {i : M → N}
     {γ : M₀ → M} {x : M₀} (hi : Manifold.IsImmersionAt I J n i (γ x)) (hn : n ≠ 0)
     (hγ : ContinuousAt γ x) (hiγ : ContMDiffAt I₀ J n (i ∘ γ) x)

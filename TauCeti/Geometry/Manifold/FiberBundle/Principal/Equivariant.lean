@@ -10,23 +10,25 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Logic.Function.Conjugate
 import TauCeti.Topology.FiberBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Equivariant equivalences of principal bundles
 
 A fibrewise equivariant equivalence of principal bundles over the same base has a smooth inverse
 as soon as its forward map is smooth. Thus one can construct principal-bundle isomorphisms without
-separately checking inverse smoothness. We package the result as a native `Diffeomorph` on the
+separately checking inverse smoothness. We package the result as a native {name}`Diffeomorph` on the
 total spaces charted through the group, so that identity, composition and inverse use the existing
 diffeomorphism API.
 
-The inverse is locally expressed using a section `σ` of the source bundle and division in the
-target bundle: `q ↦ σ(π(q)) · division(f(σ(π(q))), q)`.
+The inverse is locally expressed using a section $`\sigma` of the source bundle and division in the
+target bundle: $`q \mapsto \sigma(\pi(q)) \cdot \operatorname{division}(f(\sigma(\pi(q))), q)`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.2 (principal bundle morphisms).
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Chapter I, §5.
 -/
 
@@ -51,8 +53,8 @@ variable {n : ℕ∞ω} {𝕜 B G : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (TotalSpace G Q)] [∀ b, TopologicalSpace (Q b)] [FiberBundle G Q]
   [∀ b, MulAction Gᵐᵒᵖ (Q b)] [PrincipalBundle G Q]
 
-/-- A fibrewise equivariant equivalence of principal bundles with a `C^n` forward map has a
-`C^n` inverse. Both total spaces carry their charts through the structure group. -/
+/-- A fibrewise equivariant equivalence of principal bundles with a $`C^n` forward map has a
+$`C^n` inverse. Both total spaces carry their charts through the structure group. -/
 theorem contMDiff_symm_of_equivariant [LieGroup IG n G]
     (e : ∀ b, P b ≃ Q b)
     (he : ∀ b (g : G) (p : P b), e b (op g • p) = op g • e b p)
@@ -163,8 +165,8 @@ theorem diffeomorphOfEquivariant_symm_proj (y : ManifoldTotalSpace G Q) :
       ((ManifoldTotalSpace.homeomorph G Q).symm y).proj := by
   rw [homeomorph_symm_diffeomorphOfEquivariant_symm_apply]
 
-/-- `diffeomorphOfEquivariant` is equivariant for the right `G`-actions on the charted total
-spaces. -/
+/-- {name}`diffeomorphOfEquivariant` is equivariant for the right {lean}`G`-actions on the charted
+total spaces. -/
 theorem diffeomorphOfEquivariant_op_smul (g : G) (x : ManifoldTotalSpace G P) :
     diffeomorphOfEquivariant G e he hf (op g • x) =
       op g • diffeomorphOfEquivariant G e he hf x := by

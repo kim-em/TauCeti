@@ -9,73 +9,90 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Adjoint
 public import Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 import TauCeti.Topology.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensorial forms as forms with values in the adjoint bundle
 
-Let `P → B` be a smooth principal `G`-bundle, with Lie algebra `𝔤` of `G` and adjoint bundle
-`ad(P) = P ×_G 𝔤` (`TauCeti.AdjointBundle`). A `𝔤`-valued `k`-form `η` on the total space is
-tensorial of type `Ad` (`TauCeti.PrincipalBundle.IsAdTensorialForm`) when it vanishes on vertical
-vectors and `R_g^* η = Ad(g⁻¹) ∘ η`. This file identifies these forms with the smooth `k`-forms on
-the base with values in `ad(P)` (Kobayashi–Nomizu I, Chapter II, Example 5.2): the linear
-equivalence
+Let $`P \to B` be a smooth principal $`G`-bundle, with Lie algebra $`\mathfrak{g}` of $`G` and
+adjoint bundle $`\operatorname{ad}(P) = P \times_G \mathfrak{g}` ({name}`TauCeti.AdjointBundle`). A
+$`\mathfrak{g}`-valued $`k`-form $`\eta` on the total space is tensorial of type
+{name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`) when it vanishes on vertical vectors and
+$`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`. This file identifies these forms with the
+smooth $`k`-forms on the base with values in $`\operatorname{ad}(P)` (Kobayashi–Nomizu I, Chapter
+II, Example 5.2): the linear equivalence
 
-`Ω^k_{Ad}(P; 𝔤) ≃ Ω^k(B; ad(P))`
+$`\Omega^k_{\operatorname{Ad}}(P; \mathfrak{g}) \simeq \Omega^k(B; \operatorname{ad}(P))`
 
-(`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`) is characterized by
+({forward}`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`) is characterized by
 
-`α_{π x}(dπ v₁, …, dπ v_k) = [x, η_x(v₁, …, v_k)]`
+$`\alpha_{\pi x}(d\pi\, v_1, \ldots, d\pi\, v_k) = [x, \eta_x(v_1, \ldots, v_k)]`
 
-for every point `x` of the total space and tangent vectors `vᵢ` at `x`, where `[x, X]` is the
-class in `ad(P)` of `X ∈ 𝔤` in the frame `x`. Connection forms differ by tensorial one-forms and
-curvature forms are tensorial two-forms, so through this equivalence they give sections of
-`T*B ⊗ ad(P)` and `ad(P)`-valued two-forms on the base, the form in which the analysis of gauge
-theory (Sobolev completions, elliptic estimates) treats them.
+for every point $`x` of the total space and tangent vectors $`v_i` at $`x`, where $`[x, X]` is the
+class in $`\operatorname{ad}(P)` of $`X \in \mathfrak{g}` in the frame $`x`. Connection forms differ
+by tensorial one-forms and curvature forms are tensorial two-forms, so through this equivalence they
+give sections of $`T\cdot B \otimes ad(P)` and $`\operatorname{ad}(P)`-valued two-forms on the base,
+the form in which the analysis of gauge theory (Sobolev completions, elliptic estimates) treats
+them.
 
-* **Independence of choices.** A tensorial form only depends on the images of its arguments under
-  `dπ` (`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_apply_of_mfderiv_proj_eq`), and
-  changing the frame `x` to `x · g` changes its value by `Ad(g⁻¹)`
-  (`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_adjointContinuousLinearMap_apply`), which
-  the class `[x, ·]` absorbs (`TauCeti.PrincipalBundle.IsAdTensorialForm.mk_apply_eq_mk_apply`).
-  Since `dπ` is onto, this defines `α` (`TauCeti.PrincipalBundle.adjointBundleForm`), computed with
-  the preferred local sections of `P` (`TauCeti.PrincipalBundle.adjointBundleForm_apply`), with
-  `α_{π x}(dπ v) = [x, η_x(v)]` for every point `x`
-  (`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`).
-* **Smoothness.** In the chart of `ad(P)` at `b₀`, `α` reads as the pullback of `η` along the
-  preferred section at `b₀` (`TauCeti.PrincipalBundle.adjointBundleForm_apply_of_mem_baseSet`),
-  so it is smooth (`TauCeti.PrincipalBundle.isSmoothBundleForm_adjointBundleForm`).
-* **The inverse.** An `ad(P)`-valued form `α` defines `η_x(v) = [x, ·]⁻¹ (α(dπ v))`
-  (`TauCeti.PrincipalBundle.ofAdjointBundleForm`). Over the base set of the chart at `b₀` it is
-  `Ad(g⁻¹)` applied to the pullback along `π` of the coordinate form of `α`, where `g` is the fibre
-  coordinate (`TauCeti.PrincipalBundle.ofAdjointBundleForm_apply_of_mem_baseSet`); hence it is
-  smooth (`TauCeti.PrincipalBundle.isSmoothBundleForm_ofAdjointBundleForm`) and tensorial
-  (`TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`).
+* *Independence of choices.* A tensorial form only depends on the images of its arguments under
+  $`d\pi` ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_apply_of_mfderiv_proj_eq`), and
+  changing the frame $`x` to $`x \cdot g` changes its value by $`\operatorname{Ad}(g^{-1})`
+  ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_adjointContinuousLinearMap_apply`),
+  which the class $`[x, \cdot]` absorbs
+  ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mk_apply_eq_mk_apply`). Since $`d\pi` is
+  onto, this defines $`\alpha` ({forward}`TauCeti.PrincipalBundle.adjointBundleForm`), computed with
+  the preferred local sections of $`P` ({forward}`TauCeti.PrincipalBundle.adjointBundleForm_apply`),
+  with $`\alpha_{\pi x}(d\pi\, v) = [x, \eta_x(v)]` for every point $`x`
+  ({forward}`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`).
+* *Smoothness.* In the chart of $`\operatorname{ad}(P)` at $`b_0`, $`\alpha` reads as the pullback
+  of $`\eta` along the preferred section at $`b_0`
+  ({forward}`TauCeti.PrincipalBundle.adjointBundleForm_apply_of_mem_baseSet`), so it is smooth
+  ({forward}`TauCeti.PrincipalBundle.isSmoothBundleForm_adjointBundleForm`).
+* *The inverse.* An $`\operatorname{ad}(P)`-valued form $`\alpha` defines
+  $`\eta_x(v) = [x, \cdot]^{-1} (\alpha(d\pi\, v))`
+  ({forward}`TauCeti.PrincipalBundle.ofAdjointBundleForm`). Over the base set of the chart at $`b_0`
+  it is $`\operatorname{Ad}(g^{-1})` applied to the pullback along $`\pi` of the coordinate form of
+  $`\alpha`, where $`g` is the fibre coordinate
+  ({forward}`TauCeti.PrincipalBundle.ofAdjointBundleForm_apply_of_mem_baseSet`); hence it is smooth
+  ({forward}`TauCeti.PrincipalBundle.isSmoothBundleForm_ofAdjointBundleForm`) and tensorial
+  ({forward}`TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`).
 
-No compactness, connectedness of `G` or invariant metric is used. For a commutative structure
-group the adjoint bundle is trivial and the corresponding statement for `𝔤`-valued forms on the
-base is `TauCeti.PrincipalBundle.adTensorialFormsEquiv`.
+No compactness, connectedness of $`G` or invariant metric is used. For a commutative structure group
+the adjoint bundle is trivial and the corresponding statement for $`\mathfrak{g}`-valued forms on
+the base is {name}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adjointBundleForm`: the `ad(P)`-valued form of a form on the total space.
-* `TauCeti.PrincipalBundle.ofAdjointBundleForm`: the form on the total space of an `ad(P)`-valued
-  form on the base.
-* `TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`: the linear equivalence of the
-  tensorial `k`-forms of type `Ad` with the smooth `ad(P)`-valued `k`-forms on the base.
+* {forward}`TauCeti.PrincipalBundle.adjointBundleForm`: the $`\operatorname{ad}(P)`-valued form of a
+  form on the total space.
+* {forward}`TauCeti.PrincipalBundle.ofAdjointBundleForm`: the form on the total space of an
+  $`\operatorname{ad}(P)`-valued form on the base.
+* {forward}`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`: the linear equivalence
+  of the tensorial $`k`-forms of type
+  {name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad` with the smooth
+  $`\operatorname{ad}(P)`-valued $`k`-forms on the base.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`: `α(dπ v) = [x, η_x(v)]`.
-* `TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply`: `[x, η_x(v)] = α(dπ v)` for the inverse.
-* `TauCeti.PrincipalBundle.isSmoothBundleForm_adjointBundleForm`,
-  `TauCeti.PrincipalBundle.isSmoothBundleForm_ofAdjointBundleForm`,
-  `TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`: smoothness and tensoriality.
+* {forward}`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`:
+  $`\alpha(d\pi\, v) = [x, \eta_x(v)]`.
+* {forward}`TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply`:
+  $`[x, \eta_x(v)] = \alpha(d\pi\, v)` for the inverse.
+* {forward}`TauCeti.PrincipalBundle.isSmoothBundleForm_adjointBundleForm`,
+  {forward}`TauCeti.PrincipalBundle.isSmoothBundleForm_ofAdjointBundleForm`,
+  {forward}`TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`: smoothness and
+  tensoriality.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
-  Chapter II, §5 (Example 5.2: tensorial forms of type `Ad` as forms with values in the adjoint
-  bundle).
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
+  Chapter II, §5 (Example 5.2: tensorial forms of type
+  {name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad` as forms with values
+  in the adjoint bundle).
 -/
 
 public section
@@ -107,8 +124,8 @@ namespace IsAdTensorialForm
 
 variable {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
 
-/-- The class `[p, η(v)]` in the adjoint bundle only depends on the images of the arguments under
-the derivative of the projection, not on the frame `p` over the base point. -/
+/-- The class $`[p, \eta(v)]` in the adjoint bundle only depends on the images of the arguments
+under the derivative of the projection, not on the frame {lean}`p` over the base point. -/
 theorem mk_apply_eq_mk_apply (hη : IsAdTensorialForm η) {b : B} (p q : P b)
     (v : Fin k → TangentSpace (IB.prod IG) (homeomorph G P ⟨b, p⟩))
     (w : Fin k → TangentSpace (IB.prod IG) (homeomorph G P ⟨b, q⟩))
@@ -124,12 +141,13 @@ theorem mk_apply_eq_mk_apply (hη : IsAdTensorialForm η) {b : B} (p q : P b)
 
 end IsAdTensorialForm
 
-/-! ### The `ad(P)`-valued form of a tensorial form -/
+/-! ### The $`\operatorname{ad}(P)`-valued form of a tensorial form -/
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] [IsManifold IB ∞ B] [LieGroup IG ∞ G] in
-/-- `TauCeti.PrincipalBundle.mfderiv_proj_mfderiv_preferredSection` with the preferred section
-written out, as in `TauCeti.PrincipalBundle.adjointBundleForm`: the body of `preferredSection` is
-not exposed outside its module, so the two forms are not interchangeable here. -/
+/-- {name}`TauCeti.PrincipalBundle.mfderiv_proj_mfderiv_preferredSection` with the preferred section
+written out, as in {forward}`TauCeti.PrincipalBundle.adjointBundleForm`: the body of
+{name}`preferredSection` is not exposed outside its module, so the two forms are not interchangeable
+here. -/
 private theorem mfderiv_proj_mfderiv_trivializationAt_symm_one [∀ b, Nonempty (P b)] {b₀ y : B}
     (hy : y ∈ (trivializationAt G P b₀).baseSet) (u : TangentSpace IB y) :
     mfderiv (IB.prod IG) IB (proj G P) (homeomorph G P ⟨y, (trivializationAt G P b₀).symm y 1⟩)
@@ -139,11 +157,12 @@ private theorem mfderiv_proj_mfderiv_trivializationAt_symm_one [∀ b, Nonempty 
   rwa [preferredSection_def] at h
 
 variable (IB) in
-/-- The `ad(P)`-valued form `α` on the base of a `𝔤`-valued form `η` on the total space:
-`α_b(u) = [p₀, η_{p₀}(ds u)]`, where `p₀` is the point over `b` with coordinate `1` in the preferred
-trivialization at `b` and `s` the preferred local section through it. For a tensorial `η` it does
-not depend on these choices: `α_{π x}(dπ v) = [x, η_x(v)]` for every point `x` of the total space
-(`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`). -/
+/-- The $`\operatorname{ad}(P)`-valued form $`\alpha` on the base of a $`\mathfrak{g}`-valued form
+{lean}`η` on the total space: $`\alpha_b(u) = [p_0, \eta_{p_0}(ds u)]`, where $`p_0` is the point
+over $`b` with coordinate $`1` in the preferred trivialization at $`b` and $`s` the preferred local
+section through it. For a tensorial {lean}`η` it does not depend on these choices:
+$`\alpha_{\pi x}(d\pi\, v) = [x, \eta_x(v)]` for every point {lean}`x` of the total space
+({forward}`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`). -/
 def adjointBundleForm (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) :
     RoughBundleForm IB B (AdjointBundle IG G P) k := fun b ↦
   letI := fun b ↦ nonempty_fiber_of_nonempty G P b
@@ -153,8 +172,8 @@ def adjointBundleForm (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 
     ((η.val (homeomorph G P ⟨b, (trivializationAt G P b).symm b 1⟩)).compContinuousLinearMap
       (mfderiv IB (IB.prod IG) (fun y ↦ homeomorph G P ⟨y, (trivializationAt G P b).symm y 1⟩) b))
 
-/-- The defining formula of `adjointBundleForm`, through the preferred section at the base point
-and the frame `p₀` with coordinate `1` there. -/
+/-- The defining formula of {name}`adjointBundleForm`, through the preferred section at the base
+point and the frame $`p_0` with coordinate $`1` there. -/
 theorem adjointBundleForm_apply [∀ b, Nonempty (P b)]
     (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) (b : B)
     (u : Fin k → TangentSpace IB b) :
@@ -171,9 +190,10 @@ theorem adjointBundleForm_apply [∀ b, Nonempty (P b)]
     (rfl)
   rw [h, AssociatedBundle.mkContinuousLinearEquiv_apply]
 
-/-- **The `ad(P)`-valued form of a tensorial form.** For a tensorial form `η` of type `Ad`, a point
-`p` of the fibre over `b` and tangent vectors `v` of the total space at `p`,
-`α_b(dπ v) = [p, η_p(v)]`, where `α` is `adjointBundleForm IB η`. -/
+/-- *The $`\operatorname{ad}(P)`-valued form of a tensorial form.* For a tensorial form {lean}`η` of
+type {name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad`, a point {lean}`p`
+of the fibre over {lean}`b` and tangent vectors {lean}`v` of the total space at {lean}`p`,
+$`\alpha_b(d\pi\, v) = [p, \eta_p(v)]`, where $`\alpha` is {lean}`adjointBundleForm IB η`. -/
 theorem adjointBundleForm_apply_mfderiv {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
     (hη : IsAdTensorialForm η) {b : B} (p : P b)
     (v : Fin k → TangentSpace (IB.prod IG) (homeomorph G P ⟨b, p⟩)) :
@@ -184,9 +204,10 @@ theorem adjointBundleForm_apply_mfderiv {η : SmoothForm (IB.prod IG) (ManifoldT
   exact (adjointBundleForm_apply η b _).trans (hη.mk_apply_eq_mk_apply _ p _ v fun i ↦
     mfderiv_proj_mfderiv_trivializationAt_symm_one (mem_baseSet_trivializationAt G P b) _)
 
-/-- **`adjointBundleForm` in a preferred chart.** Over the base set of the preferred trivialization
-of `P` at `b₀`, the `ad(P)`-valued form of a tensorial form `η` is read along the preferred section
-`s₀` at `b₀`: `α_y(u) = [s₀ y, η_{s₀ y}(ds₀ u)]`. -/
+/-- *{name}`adjointBundleForm` in a preferred chart.* Over the base set of the preferred
+trivialization of {lean}`P` at {lean}`b₀`, the $`\operatorname{ad}(P)`-valued form of a tensorial
+form {lean}`η` is read along the preferred section $`s_0` at {lean}`b₀`:
+$`\alpha_y(u) = [s_0 y, \eta_{s_0 y}(ds_0 u)]`. -/
 theorem adjointBundleForm_apply_of_mem_baseSet
     {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k} (hη : IsAdTensorialForm η)
     [∀ b, Nonempty (P b)] {b₀ y : B} (hy : y ∈ (trivializationAt G P b₀).baseSet)
@@ -203,12 +224,14 @@ theorem adjointBundleForm_apply_of_mem_baseSet
   exact (congrArg (adjointBundleForm IB η y) hlift).symm.trans
     (adjointBundleForm_apply_mfderiv hη _ _)
 
-/-! ### The tensorial form of an `ad(P)`-valued form -/
+/-! ### The tensorial form of an $`\operatorname{ad}(P)`-valued form -/
 
 variable (IB) in
-/-- The `𝔤`-valued form on the total space of an `ad(P)`-valued form `α` on the base:
-`η_x(v) = X`, where `[x, X] = α(dπ v)`. For a smooth `α` it is a smooth tensorial form of type
-`Ad` (`TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`). -/
+/-- The $`\mathfrak{g}`-valued form on the total space of an $`\operatorname{ad}(P)`-valued form
+{lean}`α` on the base: $`\eta_x(v) = X`, where $`[x, X] = \alpha(d\pi\, v)`. For a smooth {lean}`α`
+it is a smooth tensorial form of type
+{name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad`
+({forward}`TauCeti.PrincipalBundle.isAdTensorialForm_ofAdjointBundleForm`). -/
 def ofAdjointBundleForm (α : RoughBundleForm IB B (AdjointBundle IG G P) k) :
     RoughForm (IB.prod IG) (ManifoldTotalSpace G P) EG k := fun x ↦
   ((((AdjointModule.of (I := IG) (G := G)).trans (AssociatedBundle.mkContinuousLinearEquiv ℝ G
@@ -217,8 +240,8 @@ def ofAdjointBundleForm (α : RoughBundleForm IB B (AdjointBundle IG G P) k) :
     ((α (proj G P x)).compContinuousLinearMap (mfderiv (IB.prod IG) IB (proj G P) x))
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- The defining formula of `ofAdjointBundleForm`: `η_x(v)` is the model vector of `α(dπ v)` in the
-frame `x`. -/
+/-- The defining formula of {name}`ofAdjointBundleForm`: $`\eta_x(v)` is the model vector of
+$`\alpha(d\pi\, v)` in the frame {lean}`x`. -/
 theorem ofAdjointBundleForm_apply (α : RoughBundleForm IB B (AdjointBundle IG G P) k)
     (x : ManifoldTotalSpace G P) (v : Fin k → TangentSpace (IB.prod IG) x) :
     ofAdjointBundleForm IB α x v = (AdjointModule.of (I := IG) (G := G)).symm
@@ -229,8 +252,9 @@ theorem ofAdjointBundleForm_apply (α : RoughBundleForm IB B (AdjointBundle IG G
   (rfl)
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- **The tensorial form of an `ad(P)`-valued form.** For a point `x` of the total space and
-tangent vectors `v` at `x`, `[x, η_x(v)] = α(dπ v)`, where `η` is `ofAdjointBundleForm IB α`. -/
+/-- *The tensorial form of an $`\operatorname{ad}(P)`-valued form.* For a point {lean}`x` of the
+total space and tangent vectors {lean}`v` at {lean}`x`, $`[x, \eta_x(v)] = \alpha(d\pi\, v)`, where
+$`\eta` is {lean}`ofAdjointBundleForm IB α`. -/
 theorem mk_ofAdjointBundleForm_apply (α : RoughBundleForm IB B (AdjointBundle IG G P) k)
     (x : ManifoldTotalSpace G P) (v : Fin k → TangentSpace (IB.prod IG) x) :
     AssociatedBundle.mk G ((homeomorph G P).symm x).snd (AdjointModule.of (I := IG) (G := G)
@@ -243,8 +267,8 @@ theorem mk_ofAdjointBundleForm_apply (α : RoughBundleForm IB B (AdjointBundle I
   exact h
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- `TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply` at the point of the total space given by
-a point `p` of the fibre over `b`. -/
+/-- {name}`TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply` at the point of the total space
+given by a point {lean}`p` of the fibre over {lean}`b`. -/
 theorem mk_ofAdjointBundleForm_apply_homeomorph
     (α : RoughBundleForm IB B (AdjointBundle IG G P) k) {b : B} (p : P b)
     (v : Fin k → TangentSpace (IB.prod IG) (homeomorph G P ⟨b, p⟩)) :
@@ -259,10 +283,11 @@ theorem mk_ofAdjointBundleForm_apply_homeomorph
 variable [FiniteDimensional ℝ EG]
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- **`ofAdjointBundleForm` in a preferred chart.** Over the base set of the preferred
-trivialization of `P` at `b₀`, the form on the total space of an `ad(P)`-valued form `α` is
-`η_x(v) = Ad(g⁻¹) Y`, where `g` is the fibre coordinate of `x` and `Y` the coordinate of `α(dπ v)`
-in the charts at `b₀`. -/
+/-- *{name}`ofAdjointBundleForm` in a preferred chart.* Over the base set of the preferred
+trivialization of {lean}`P` at {lean}`b₀`, the form on the total space of an
+$`\operatorname{ad}(P)`-valued form {lean}`α` is $`\eta_x(v) = \operatorname{Ad}(g^{-1}) Y`, where
+$`g` is the fibre coordinate of {lean}`x` and $`Y` the coordinate of $`\alpha(d\pi\, v)` in the
+charts at {lean}`b₀`. -/
 theorem ofAdjointBundleForm_apply_of_mem_baseSet
     (α : RoughBundleForm IB B (AdjointBundle IG G P) k) {b₀ : B} {x : ManifoldTotalSpace G P}
     (hx : proj G P x ∈ (trivializationAt G P b₀).baseSet)
@@ -281,7 +306,7 @@ theorem ofAdjointBundleForm_apply_of_mem_baseSet
 
 /-! ### Smoothness and the equivalence -/
 
-/-- **The `ad(P)`-valued form of a tensorial form is smooth.** -/
+/-- *The $`\operatorname{ad}(P)`-valued form of a tensorial form is smooth.* -/
 theorem isSmoothBundleForm_adjointBundleForm
     {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k} (hη : IsAdTensorialForm η) :
     IsSmoothBundleForm IB (AdjointModule IG G) (AdjointBundle IG G P) ∞
@@ -322,7 +347,7 @@ theorem isSmoothBundleForm_adjointBundleForm
   exact congrArg (AdjointModule.of (I := IG) (G := G)) ((mpullback_apply s₀ η.val y _).symm.trans
     (Trivial.continuousLinearMapAt_trivializationAt_apply (F := EG) b₀ y _).symm)
 
-/-- **The form on the total space of a smooth `ad(P)`-valued form is smooth.** -/
+/-- *The form on the total space of a smooth $`\operatorname{ad}(P)`-valued form is smooth.* -/
 theorem isSmoothBundleForm_ofAdjointBundleForm
     {α : RoughBundleForm IB B (AdjointBundle IG G P) k}
     (hα : IsSmoothBundleForm IB (AdjointModule IG G) (AdjointBundle IG G P) ∞ α) :
@@ -370,8 +395,9 @@ theorem isSmoothBundleForm_ofAdjointBundleForm
         ((Trivial.continuousLinearMapAt_trivializationAt_apply (F := AdjointModule IG G) x₀ x
           _).trans (mpullback_apply _ β x _)).symm)
 
-/-- **Smooth `ad(P)`-valued forms give tensorial forms.** The `𝔤`-valued form on the total space
-of a smooth `ad(P)`-valued form is tensorial of type `Ad`. -/
+/-- *Smooth $`\operatorname{ad}(P)`-valued forms give tensorial forms.* The $`\mathfrak{g}`-valued
+form on the total space of a smooth $`\operatorname{ad}(P)`-valued form is tensorial of type
+{name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad`. -/
 theorem isAdTensorialForm_ofAdjointBundleForm
     (α : SmoothBundleForm IB (AdjointModule IG G) (AdjointBundle IG G P) k) :
     IsAdTensorialForm (⟨ofAdjointBundleForm IB α.val, mem_smoothBundleForms.mpr
@@ -414,11 +440,14 @@ theorem isAdTensorialForm_ofAdjointBundleForm
       (congrArg _ h')
 
 variable (G P IB IG k) in
-/-- **Tensorial forms are the forms with values in the adjoint bundle.** The tensorial `k`-forms of
-type `Ad` on the total space of `P` are linearly equivalent to the smooth `k`-forms on the base with
-values in `ad(P) = P ×_G 𝔤`, by `η ↦ α` with `α_{π x}(dπ v) = [x, η_x(v)]`
-(`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`). The inverse sends `α` to
-`η_x(v) = X` where `[x, X] = α(dπ v)` (`TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply`). -/
+/-- *Tensorial forms are the forms with values in the adjoint bundle.* The tensorial {lean}`k`-forms
+of type {name (scope := "TauCeti.Geometry.Lie.Adjoint.Derivation")}`TauCeti.Lie.Ad` on the total
+space of {lean}`P` are linearly equivalent to the smooth {lean}`k`-forms on the base with values in
+$`\operatorname{ad}(P) = P \times_G \mathfrak{g}`, by $`\eta \mapsto \alpha` with
+$`\alpha_{\pi x}(d\pi\, v) = [x, \eta_x(v)]`
+({name}`TauCeti.PrincipalBundle.adjointBundleForm_apply_mfderiv`). The inverse sends $`\alpha` to
+$`\eta_x(v) = X` where $`[x, X] = \alpha(d\pi\, v)`
+({name}`TauCeti.PrincipalBundle.mk_ofAdjointBundleForm_apply`). -/
 def adTensorialFormsEquivAdjointBundleForms :
     adTensorialForms G P IB IG k ≃ₗ[ℝ]
       SmoothBundleForm IB (AdjointModule IG G) (AdjointBundle IG G P) k where
@@ -456,7 +485,8 @@ def adTensorialFormsEquivAdjointBundleForms :
           mfderiv_proj_mfderiv_trivializationAt_symm_one (mem_baseSet_trivializationAt G P b)
             (u i))))
 
-/-- The equivalence sends a tensorial form `η` to `adjointBundleForm IB η`. -/
+/-- The equivalence sends a tensorial form {lean}`η` to
+{lean}`adjointBundleForm IB (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k)`. -/
 @[simp]
 theorem coe_adTensorialFormsEquivAdjointBundleForms (η : adTensorialForms G P IB IG k) :
     ((adTensorialFormsEquivAdjointBundleForms G P IB IG k η :
@@ -465,7 +495,8 @@ theorem coe_adTensorialFormsEquivAdjointBundleForms (η : adTensorialForms G P I
       adjointBundleForm IB (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) :=
   (rfl)
 
-/-- The inverse equivalence sends an `ad(P)`-valued form `α` to `ofAdjointBundleForm IB α`. -/
+/-- The inverse equivalence sends an $`\operatorname{ad}(P)`-valued form {lean}`α` to
+{lean}`ofAdjointBundleForm IB (α : RoughBundleForm IB B (AdjointBundle IG G P) k)`. -/
 @[simp]
 theorem coe_adTensorialFormsEquivAdjointBundleForms_symm
     (α : SmoothBundleForm IB (AdjointModule IG G) (AdjointBundle IG G P) k) :

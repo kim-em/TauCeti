@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right action on the trivial principal bundle
 
-On the trivial principal `G`-bundle `Bundle.Trivial B G` over a space `B`, the unit section
-`TauCeti.ManifoldTotalSpace.unitSection` and the fibre coordinate
-`TauCeti.ManifoldTotalSpace.trivialFiberCoord` are defined at the fibre-bundle layer in
-`TauCeti.Geometry.Manifold.FiberBundle.Basic`.
-Every point `x` of `Bundle.Trivial B G` is the right translate
-`op (trivialFiberCoord B G x) • unitSection B G (proj x)`
-(`TauCeti.PrincipalBundle.op_trivialFiberCoord_smul_unitSection`).
+On the trivial principal $`G`-bundle {forward_lean}`Bundle.Trivial B G` over a space $`B`, the unit
+section {name}`TauCeti.ManifoldTotalSpace.unitSection` and the fibre coordinate
+{name}`TauCeti.ManifoldTotalSpace.trivialFiberCoord` are defined at the fibre-bundle layer in
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Basic`. Every point $`x` of
+{forward_lean}`Bundle.Trivial B G` is the right translate
+$`op(\operatorname{trivialFiberCoord}(B, G, x)) \cdot \operatorname{unitSection}(B, G, \operatorname{proj}(x))`
+({forward}`TauCeti.PrincipalBundle.op_trivialFiberCoord_smul_unitSection`).
 
-Connection forms and gauge transformations on `Bundle.Trivial B G` are built on top of this layer
-in `TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial` and
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Trivial`.
+Connection forms and gauge transformations on {forward_lean}`Bundle.Trivial B G` are built on top of
+this layer in {module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial`
+and {module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Trivial`.
 -/
 
 public section
@@ -37,7 +40,7 @@ section Basic
 
 variable {B G : Type*} [TopologicalSpace B] [TopologicalSpace G]
 
-/-- Every point of `Bundle.Trivial B G` is the right translate of the unit section at its base
+/-- Every point of {lean}`Bundle.Trivial B G` is the right translate of the unit section at its base
 point by its fibre coordinate. -/
 theorem op_trivialFiberCoord_smul_unitSection [Monoid G]
     (x : ManifoldTotalSpace G (Bundle.Trivial B G)) :
@@ -45,8 +48,8 @@ theorem op_trivialFiberCoord_smul_unitSection [Monoid G]
   rw [unitSection_def, ManifoldTotalSpace.smul_homeomorph, op_smul_eq_mul, one_mul]
   exact homeomorph_proj_trivialFiberCoord x
 
-/-- The fibre coordinate `(b, g) ↦ g` of the trivial bundle `B × G` turns the right action into
-right multiplication. -/
+/-- The fibre coordinate $`(b, g) \mapsto g` of the trivial bundle $`B \times G` turns the right
+action into right multiplication. -/
 @[simp]
 theorem trivialFiberCoord_op_smul [Monoid G]
     (x : ManifoldTotalSpace G (Bundle.Trivial B G)) (g : G) :

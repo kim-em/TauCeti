@@ -12,30 +12,33 @@ import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse fibre products in a target-coordinate patch
 
-For smooth maps `f : X → N` and `g : Y → N` transverse along their fibre product, a target
-coordinate patch `φ` gives an embedded manifold on the actual subtype
-`{p : X × Y // f p.1 = g p.2 ∧ f p.1 ∈ φ.source}`. Its topology is the subspace topology and
-its dimension is `dim X + dim Y - dim N`. Its tangent image consists exactly of pairs of
-vectors with equal images under `df` and `dg`.
+For smooth maps $`f : X \to N` and $`g : Y \to N` transverse along their fibre product, a target
+coordinate patch $`\varphi` gives an embedded manifold on the actual subtype
+$`\{p \in X \times Y \mid f(p_1) = g(p_2),\ f(p_1) \in \operatorname{source}(\varphi)\}`. Its
+topology is the subspace topology and its dimension is $`\dim X + \dim Y - \dim N`. Its tangent
+image consists exactly of pairs of vectors with equal images under $`df` and $`dg`.
 
-`PartialDiffeomorph.exists_isManifold_localFiberProduct_isSmoothEmbedding` constructs this
+{forward}`PartialDiffeomorph.exists_isManifold_localFiberProduct_isSmoothEmbedding` constructs this
 structure by applying the regular-level theorem to the coordinate-difference equation on the
-open subset where both maps take values in `φ.source`. This local construction allows
+open subset where both maps take values in the source of $`\varphi`. This local construction allows
 fibre-product charts to be glued over different target-coordinate patches. No Hausdorff or
 countability hypotheses are used, and the local fibre product may be empty.
 
 The smooth universal property is supplied by the returned embedding and
-`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map to this subtype is smooth exactly when
-its composite with the inclusion into `X × Y` is smooth.
+{name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: a map to this subtype is smooth exactly when
+its composite with the inclusion into $`X \times Y` is smooth.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013),
-  Theorem 6.30 (transverse preimages), applied to the diagonal in `N × N`.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013),
+  Theorem 6.30 (transverse preimages), applied to the diagonal in $`N \times N`.
 -/
 
 public section
@@ -118,13 +121,13 @@ variable [IsManifold IX n X] [IsManifold IY n Y] [IX.Boundaryless] [IY.Boundaryl
   [FiniteDimensional ℝ EX] [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EN]
 
 include hn hf hg in
-/-- **A transverse fibre product in a target-coordinate patch is an embedded submanifold.**
+/-- *A transverse fibre product in a target-coordinate patch is an embedded submanifold.*
 The topology is the inherited subspace topology, the model dimension is
-`dim X + dim Y - dim N`, and the tangent image is the space of pairs with equal derivative
+$`\dim X + \dim Y - \dim N`, and the tangent image is the space of pairs with equal derivative
 images. Transversality is required only at equal-value pairs in the chosen patch.
 
 The returned smooth embedding also gives the smooth universal property through
-`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`, without a separate continuity hypothesis. -/
+{name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`, without a separate continuity hypothesis. -/
 theorem exists_isManifold_localFiberProduct_isSmoothEmbedding
     (htrans : ∀ p : X × Y, f p.1 = g p.2 → f p.1 ∈ φ.source →
       (mfderiv IX IN f p.1).range ⊔

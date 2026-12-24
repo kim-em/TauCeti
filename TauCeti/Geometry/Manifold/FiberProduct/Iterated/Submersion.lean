@@ -16,52 +16,62 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated fibre products of submersions
 
-For a `C^n` submersion `π : Y → M` (`1 ≤ n`) between finite-dimensional boundaryless real
-manifolds, the `k`-fold fibre product `Y^[k]` (`k = m + 1 ≥ 1`) is the subtype
-`TauCeti.IteratedFiberProduct π k` defined in
-`TauCeti.Geometry.Manifold.FiberProduct.Iterated.Basic` (together with its manifold-free
-set-theoretic and topological API, including `TauCeti.isClosedEmbedding_coe_iteratedFiberProduct`).
+For a $`C^n` submersion $`\pi : Y \to M` ($`1 \le n`) between finite-dimensional boundaryless real
+manifolds, the $`k`-fold fibre product $`Y^k` ($`k = m + 1 \ge 1`) is the subtype
+{forward_lean}`TauCeti.IteratedFiberProduct π k` defined in
+{module}`TauCeti.Geometry.Manifold.FiberProduct.Iterated.Basic` (together with its manifold-free
+set-theoretic and topological API, including
+{name}`TauCeti.isClosedEmbedding_coe_iteratedFiberProduct`).
 
-`TauCeti.iteratedFiberProductChartedSpace` constructs a `C^n` manifold structure on
-`IteratedFiberProduct π (m + 1)` of dimension `(m + 1) * dim Y - m * dim M` by iterating the
-binary transverse fibre-product atlas `TauCeti.transverseFiberProductChartedSpace`: the base case
-`k = 1` pulls back the identity base change `{p : M × Y // id p.1 = π p.2}`, and the step from
-`k` to `k + 1` forms the transverse fibre product of `IteratedFiberProduct.baseProj` with `π`.
-Because `π` is a submersion, transversality holds unconditionally at every step, even when `Y` or
-`M` is empty, and no separation or countability assumption is required for the manifold,
+{forward}`TauCeti.iteratedFiberProductChartedSpace` constructs a $`C^n` manifold structure on
+{forward_lean (ns := TauCeti)}`IteratedFiberProduct π (m + 1)` of dimension
+$`(m + 1) \cdot \dim Y - m \cdot \dim M` by iterating the binary transverse fibre-product atlas
+{name}`TauCeti.transverseFiberProductChartedSpace`: the base case $`k = 1` pulls back the identity
+base change $`\{p : M \times Y \mid \operatorname{id}(p_1) = \pi(p_2)\}`, and the step from $`k` to
+$`k + 1` forms the transverse fibre product of
+{name (full := TauCeti.IteratedFiberProduct.baseProj)}`IteratedFiberProduct.baseProj` with $`\pi`.
+Because $`\pi` is a submersion, transversality holds unconditionally at every step, even when $`Y`
+or $`M` is empty, and no separation or countability assumption is required for the manifold,
 embedding, normal-form, or submersion assertions.
 
 With this atlas:
-* the subtype inclusion into `Fin (m + 1) → Y` is a `C^n` smooth embedding whose tangent image
-  consists of tuples of tangent vectors with equal images under `mfderiv IY IM π`
-  (`TauCeti.isSmoothEmbedding_coe_iteratedFiberProduct`,
-  `TauCeti.mem_range_mfderiv_coe_iteratedFiberProduct_iff`), and the diagonal inclusion
-  `IteratedFiberProduct.const (m + 1) : Y → Y^[m + 1]` is a `C^n` smooth embedding
-  (`TauCeti.isSmoothEmbedding_const`);
-* around every point of `IteratedFiberProduct π (m + 1)` there is a product of maximal-atlas
-  submersion charts of `Y` over the preferred target chart of `M` in which the submanifold is cut
-  out by equality of the base-projection coordinates
-  (`TauCeti.exists_submersionCharts_iteratedFiberProduct`);
-* each step `Y^[m + 2] ≃ₘ^n Y^[m + 1] ×_M Y` is a canonical `C^n` diffeomorphism with the binary
-  transverse fibre product over `M` (`TauCeti.iteratedFiberProductStepDiffeomorph`), and the
-  smooth structure is independent of the order of iteration: splitting `k₁ + k₂` factors
-  (`k₁ = m₁ + 1`, `k₂ = m₂ + 1`) gives a canonical `C^n` diffeomorphism with the transverse fibre
-  product of `Y^[k₁]` and `Y^[k₂]` over `M`
-  (`TauCeti.iteratedFiberProductSplitDiffeomorph`), alongside the identifications for `k = 1`,
-  `k = 2`, and `π = id` (`TauCeti.iteratedFiberProductOneDiffeomorph`,
-  `TauCeti.iteratedFiberProductTwoDiffeomorph`, `TauCeti.iteratedFiberProductIdDiffeomorph`);
-* the common projection `IteratedFiberProduct.baseProj` to `M` is a `C^n` submersion (surjective
-  if and only if `π` is surjective), and every factor projection `IteratedFiberProduct.eval i` to
-  `Y` is a surjective `C^n` submersion (`TauCeti.isSubmersion_baseProj`,
-  `TauCeti.isSubmersion_eval`).
+* the subtype inclusion into {forward_lean}`Fin (m + 1) → Y` is a $`C^n` smooth embedding whose
+  tangent image consists of tuples of tangent vectors with equal images under
+  $`\operatorname{mfderiv}(IY, IM, \pi)`
+  ({forward}`TauCeti.isSmoothEmbedding_coe_iteratedFiberProduct`,
+  {forward}`TauCeti.mem_range_mfderiv_coe_iteratedFiberProduct_iff`), and the diagonal inclusion
+  {name}`TauCeti.IteratedFiberProduct.const` $`(m + 1) : Y \to Y^{[m + 1]}` is a $`C^n` smooth
+  embedding ({forward}`TauCeti.isSmoothEmbedding_const`);
+* around every point of {forward_lean (ns := TauCeti)}`IteratedFiberProduct π (m + 1)` there is a
+  product of maximal-atlas submersion charts of $`Y` over the preferred target chart of $`M` in
+  which the submanifold is cut out by equality of the base-projection coordinates
+  ({forward}`TauCeti.exists_submersionCharts_iteratedFiberProduct`);
+* each step $`Y^{[m + 2]} \simeq_{\mathrm{m}}^{n} Y^{[m + 1]} \times_M Y` is a canonical $`C^n`
+  diffeomorphism with the binary transverse fibre product over $`M`
+  ({forward}`TauCeti.iteratedFiberProductStepDiffeomorph`), and the smooth structure is independent
+  of the order of iteration: splitting $`k_1 + k_2` factors ($`k_1 = m_1 + 1`, $`k_2 = m_2 + 1`)
+  gives a canonical $`C^n` diffeomorphism with the transverse fibre product of
+  {forward_lean}`Y^[k₁]` and {forward_lean}`Y^[k₂]` over $`M`
+  ({forward}`TauCeti.iteratedFiberProductSplitDiffeomorph`), alongside the identifications for
+  $`k = 1`, $`k = 2`, and $`\pi = id` ({forward}`TauCeti.iteratedFiberProductOneDiffeomorph`,
+  {forward}`TauCeti.iteratedFiberProductTwoDiffeomorph`,
+  {forward}`TauCeti.iteratedFiberProductIdDiffeomorph`);
+* the common projection
+  {name (full := TauCeti.IteratedFiberProduct.baseProj)}`IteratedFiberProduct.baseProj` to $`M` is a
+  $`C^n` submersion (surjective if and only if $`\pi` is surjective), and every factor projection
+  {forward_lean (ns := TauCeti)}`IteratedFiberProduct.eval i` to $`Y` is a surjective $`C^n`
+  submersion ({forward}`TauCeti.isSubmersion_baseProj`, {forward}`TauCeti.isSubmersion_eval`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 4.12 (rank theorem for submersions), Theorem 4.26 (local sections of submersions),
   and Theorem 6.30 (transverse preimages).
 -/
@@ -132,10 +142,11 @@ private def iteratedStepHomeomorph {π : Y → M} (m : ℕ) :
         fun p ↦ IteratedFiberProduct.eval_apply k p.val.1
 
 omit [ChartedSpace HY Y] [ChartedSpace HM M] in
-/-- On a product chart domain `∏ i, (φ i).source` over a codomain chart `ψ` where `ψ.extend IM ∘ π`
-reads as `(L i ∘ (φ i).extend IY ·).1`, a tuple `w : ι → Y` satisfies the equal-fibre
-matching condition `∀ i j, π (w i) = π (w j)` if and only if all base-projection coordinates
-`(L i ((φ i).extend IY (w i))).1` agree. -/
+/-- On a product chart domain {lean}`Set.univ.pi fun i => (φ i).source` over a codomain chart
+{lean}`ψ` where {lean}`ψ.extend IM ∘ π` reads as {lean}`fun i w => (L i ((φ i).extend IY w)).1`, a
+tuple $`w : \iota \to Y` satisfies the equal-fibre matching condition
+{lean}`∀ i j, π (w i) = π (w j)` if and only if all base-projection coordinates
+{lean}`fun (w : ι → Y) (i : ι) => (L i ((φ i).extend IY (w i))).1` agree. -/
 theorem forall_apply_eq_iff_fst_extend_eq {π : Y → M} {ι F : Type*}
     {ψ : OpenPartialHomeomorph M HM}
     {φ : ι → OpenPartialHomeomorph Y HY}
@@ -156,13 +167,16 @@ variable [IsManifold IY n Y] [IsManifold IM n M]
   [IY.Boundaryless]
   [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EM]
 
-/-- **Local projection normal form for `IteratedFiberProduct`.** Around every point
-`y : IteratedFiberProduct π (m + 1)`, there exist maximal-atlas charts `φ i` of `Y` around `y.1 i`
-(whose product `OpenPartialHomeomorph.pi φ` belongs to the maximal atlas of `Fin (m + 1) → Y`) and
-linear splittings `L i : EY ≃L[ℝ] EM × (Fin (dim Y - dim M) → ℝ)` over `extChartAt IM (baseProj y)`
-such that, on `(OpenPartialHomeomorph.pi φ).source`, a tuple `z : Fin (m + 1) → Y` belongs to
-`IteratedFiberProduct π (m + 1)` if and only if all its base-projection coordinates
-`(L i ((φ i).extend IY (z i))).1` agree. The base `M` is not required to be boundaryless. -/
+/-- *Local projection normal form for {name}`IteratedFiberProduct`.* Around every point
+{lean}`y : IteratedFiberProduct π (m + 1)`, there exist maximal-atlas charts $`\varphi i` of
+{lean}`Y` around $`y_1(i)` (whose product $`\prod_i \varphi_i` belongs to the maximal atlas of
+{lean}`Fin (m + 1) → Y`) and linear splittings $`L_i` (continuous $`\mathbb{R}`-linear equivalences
+from $`EY` to $`EM \times (\operatorname{Fin}(\dim Y - \dim M) \to \mathbb{R})`) over
+{lean}`extChartAt IM (IteratedFiberProduct.baseProj y)` such that, on the source of
+{name}`OpenPartialHomeomorph.pi` $`\varphi`, a tuple $`z : \operatorname{Fin}(m + 1) \to Y` belongs
+to {lean}`IteratedFiberProduct π (m + 1)` if and only if all its base-projection coordinates
+$`\left(L_i(\operatorname{extend}_{IY}(\varphi_i)(z_i))\right)_1` agree. The base {lean}`M` is not
+required to be boundaryless. -/
 theorem exists_submersionCharts_iteratedFiberProduct {π : Y → M} (hn : 1 ≤ n)
     (hπ : Manifold.IsSubmersion IY IM n π) {m : ℕ}
     (y : IteratedFiberProduct π (m + 1)) :
@@ -190,12 +204,12 @@ theorem exists_submersionCharts_iteratedFiberProduct {π : Y → M} (hn : 1 ≤ 
 
 variable [IM.Boundaryless]
 
-/-- **Manifold structure and smooth embedding of iterated submersion fibre products.** For a `C^n`
-submersion `π : Y → M` (`1 ≤ n`) between finite-dimensional boundaryless real manifolds, the
-`(m + 1)`-fold fibre product `IteratedFiberProduct π (m + 1)` carries a `C^n` manifold structure
-of dimension `(m + 1) * dim Y - m * dim M` with its subspace topology, smoothly embedded into
-`Fin (m + 1) → Y`, whose tangent image consists of tuples of tangent vectors with equal images
-under `mfderiv IY IM π`. -/
+/-- *Manifold structure and smooth embedding of iterated submersion fibre products.* For a $`C^n`
+submersion $`\pi : Y \to M` ($`1 \le n`) between finite-dimensional boundaryless real manifolds, the
+$`(m + 1)`-fold fibre product {lean}`IteratedFiberProduct π (m + 1)` carries a $`C^n` manifold
+structure of dimension $`(m + 1) \cdot \dim Y - m \cdot \dim M` with its subspace topology, smoothly
+embedded into {lean}`Fin (m + 1) → Y`, whose tangent image consists of tuples of tangent vectors
+with equal images under {lean}`mfderiv IY IM π`. -/
 theorem exists_isManifold_iteratedFiberProduct_isSmoothEmbedding {π : Y → M}
     (hn : 1 ≤ n) (hπ : Manifold.IsSubmersion IY IM n π) (m : ℕ) :
     ∃ cs : ChartedSpace (Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ)
@@ -401,26 +415,26 @@ section ChosenAtlas
 
 variable {π : Y → M} (hn : 1 ≤ n) (hπ : Manifold.IsSubmersion IY IM n π)
 
-/-- The canonical `C^n` atlas on `IteratedFiberProduct π (m + 1)`, constructed by iterating
-`TauCeti.transverseFiberProductChartedSpace` along `IteratedFiberProduct.baseProj` and `π`. It uses
-the subspace topology inherited from `Fin (m + 1) → Y` and is a named definition rather than a
-global instance. -/
+/-- The canonical $`C^n` atlas on {lean}`IteratedFiberProduct π (m + 1)`, constructed by iterating
+{name}`TauCeti.transverseFiberProductChartedSpace` along {name}`IteratedFiberProduct.baseProj` and
+{lean}`π`. It uses the subspace topology inherited from {lean}`Fin (m + 1) → Y` and is a named
+definition rather than a global instance. -/
 @[instance_reducible]
 noncomputable def iteratedFiberProductChartedSpace (m : ℕ) :
     ChartedSpace (Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ)
       (IteratedFiberProduct π (m + 1)) :=
   (exists_isManifold_iteratedFiberProduct_isSmoothEmbedding hn hπ m).choose
 
-/-- With its chosen atlas, `IteratedFiberProduct π (m + 1)` is a `C^n` manifold of dimension
-`(m + 1) * dim Y - m * dim M`. -/
+/-- With its chosen atlas, {lean}`IteratedFiberProduct π (m + 1)` is a $`C^n` manifold of dimension
+$`(m + 1) \cdot \dim Y - m \cdot \dim M`. -/
 theorem isManifold_iteratedFiberProduct (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     IsManifold 𝓘(ℝ, Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ) n
       (IteratedFiberProduct π (m + 1)) :=
   (exists_isManifold_iteratedFiberProduct_isSmoothEmbedding hn hπ m).choose_spec.1
 
-/-- With its chosen atlas, the inclusion of `IteratedFiberProduct π (m + 1)` into `Fin (m + 1) → Y`
-is a `C^n` smooth embedding. -/
+/-- With its chosen atlas, the inclusion of {lean}`IteratedFiberProduct π (m + 1)` into
+{lean}`Fin (m + 1) → Y` is a $`C^n` smooth embedding. -/
 theorem isSmoothEmbedding_coe_iteratedFiberProduct (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     Manifold.IsSmoothEmbedding
@@ -429,9 +443,9 @@ theorem isSmoothEmbedding_coe_iteratedFiberProduct (m : ℕ) :
       (Subtype.val : IteratedFiberProduct π (m + 1) → (Fin (m + 1) → Y)) :=
   (exists_isManifold_iteratedFiberProduct_isSmoothEmbedding hn hπ m).choose_spec.2.1
 
-/-- A tangent tuple in `Fin (m + 1) → Y` lies in the tangent image of
-`IteratedFiberProduct π (m + 1)` if and only if all its coordinates have equal images under
-`mfderiv IY IM π`. -/
+/-- A tangent tuple in {lean}`Fin (m + 1) → Y` lies in the tangent image of
+{lean}`IteratedFiberProduct π (m + 1)` if and only if all its coordinates have equal images under
+{lean}`mfderiv IY IM π`. -/
 theorem mem_range_mfderiv_coe_iteratedFiberProduct_iff (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     ∀ (y : IteratedFiberProduct π (m + 1))
@@ -445,9 +459,9 @@ theorem mem_range_mfderiv_coe_iteratedFiberProduct_iff (m : ℕ) :
           tangentSpaceCast IM (π (y.val j)) (π (y.val i)) (mfderiv IY IM π (y.val j) (v j)) :=
   (exists_isManifold_iteratedFiberProduct_isSmoothEmbedding hn hπ m).choose_spec.2.2
 
-/-- **Pointwise smooth universal property of `IteratedFiberProduct`.** For `m' ≤ n`, a map into
-`IteratedFiberProduct π (m + 1)` is `C^{m'}` at `x` if and only if each coordinate map into `Y` is
-`C^{m'}` at `x`. No separate continuity assumption is required. -/
+/-- *Pointwise smooth universal property of {name}`IteratedFiberProduct`.* For $`m' \le n`, a map
+into {lean}`IteratedFiberProduct π (m + 1)` is $`C^{m'}` at {lean}`x` if and only if each coordinate
+map into {lean}`Y` is $`C^{m'}` at {lean}`x`. No separate continuity assumption is required. -/
 theorem contMDiffAt_iteratedFiberProduct_iff {EX HX X : Type*}
     [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
     {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X]
@@ -460,9 +474,9 @@ theorem contMDiffAt_iteratedFiberProduct_iff {EX HX X : Type*}
     contMDiffAt_pi_iff]
   simp only [Function.comp_apply, IteratedFiberProduct.eval_apply]
 
-/-- **Smooth universal property of `IteratedFiberProduct`.** For `m' ≤ n`, a map into
-`IteratedFiberProduct π (m + 1)` is `C^{m'}` if and only if each coordinate map into `Y` is
-`C^{m'}`. No separate continuity assumption is required. -/
+/-- *Smooth universal property of {name}`IteratedFiberProduct`.* For $`m' \le n`, a map into
+{lean}`IteratedFiberProduct π (m + 1)` is $`C^{m'}` if and only if each coordinate map into
+{lean}`Y` is $`C^{m'}`. No separate continuity assumption is required. -/
 theorem contMDiff_iteratedFiberProduct_iff {EX HX X : Type*}
     [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
     {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X]
@@ -473,7 +487,9 @@ theorem contMDiff_iteratedFiberProduct_iff {EX HX X : Type*}
   let := iteratedFiberProductChartedSpace hn hπ m
   exact (forall_congr' fun _ ↦ contMDiffAt_iteratedFiberProduct_iff hn hπ hm').trans forall_comm
 
-/-- Every factor projection `eval i : Y^[m + 1] → Y` is `C^{m'}` for `m' ≤ n`. -/
+/-- Every factor projection
+{lean}`(IteratedFiberProduct.eval i : IteratedFiberProduct π (m + 1) → Y)` is $`C^{m'}` for
+$`m' \le n`. -/
 theorem contMDiff_eval {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     ContMDiff 𝓘(ℝ, Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ) IY m'
@@ -483,7 +499,9 @@ theorem contMDiff_eval {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin (m + 
     ((isSmoothEmbedding_coe_iteratedFiberProduct hn hπ m).contMDiff.of_le hm')).congr
     fun y ↦ IteratedFiberProduct.eval_apply i y
 
-/-- The diagonal map `const (m + 1) : Y → Y^[m + 1]` is `C^{m'}` for `m' ≤ n`. -/
+/-- The diagonal map
+{lean}`(IteratedFiberProduct.const (π := π) (m + 1) : Y → IteratedFiberProduct π (m + 1))` is
+$`C^{m'}` for $`m' \le n`. -/
 theorem contMDiff_const {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     ContMDiff IY 𝓘(ℝ, Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ) m'
@@ -492,8 +510,9 @@ theorem contMDiff_const {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) :
   exact (contMDiff_iteratedFiberProduct_iff hn hπ hm').2 fun i ↦
     contMDiff_id.congr fun z ↦ IteratedFiberProduct.eval_const i z
 
-/-- **The diagonal inclusion is a smooth embedding.** On `IteratedFiberProduct π (m + 1)`,
-`const (m + 1) : Y → Y^[m + 1]` is a `C^n` smooth embedding, split by `eval 0`. -/
+/-- *The diagonal inclusion is a smooth embedding.* On {lean}`IteratedFiberProduct π (m + 1)`,
+{lean}`(IteratedFiberProduct.const (π := π) (m + 1) : Y → IteratedFiberProduct π (m + 1))` is a
+$`C^n` smooth embedding, split by {lean}`eval 0`. -/
 theorem isSmoothEmbedding_const (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     Manifold.IsSmoothEmbedding IY
@@ -504,7 +523,8 @@ theorem isSmoothEmbedding_const (m : ℕ) :
   exact (contMDiff_const hn hπ le_rfl).isSmoothEmbedding_of_leftInverse hn
     (contMDiff_eval hn hπ hn 0) (fun z ↦ IteratedFiberProduct.eval_const 0 z)
 
-/-- The base projection `baseProj : Y^[m + 1] → M` is `C^{m'}` for `m' ≤ n`. -/
+/-- The base projection {name}`TauCeti.IteratedFiberProduct.baseProj` $`: Y^{[m + 1]} \to M` is
+$`C^{m'}` for $`m' \le n`. -/
 theorem contMDiff_baseProj {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     ContMDiff 𝓘(ℝ, Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ) IM m'
@@ -513,8 +533,8 @@ theorem contMDiff_baseProj {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) :
   exact ((hπ.contMDiff.of_le hm').comp (contMDiff_eval hn hπ hm' 0)).congr
     fun y ↦ (IteratedFiberProduct.map_eval_eq_baseProj y 0).symm
 
-/-- The differential of `eval i` at `y` is the `i`-th coordinate of the differential of
-`Subtype.val`. -/
+/-- The differential of {lean}`eval i` at {lean}`y` is the {lean}`i`-th coordinate of the
+differential of {name}`Subtype.val`. -/
 theorem mfderiv_eval_apply {m : ℕ} (y : IteratedFiberProduct π (m + 1)) (i : Fin (m + 1))
     (ξ : letI := iteratedFiberProductChartedSpace hn hπ m
       TangentSpace 𝓘(ℝ, Fin ((m + 1) * finrank ℝ EY - m * finrank ℝ EM) → ℝ) y) :
@@ -534,9 +554,9 @@ theorem mfderiv_eval_apply {m : ℕ} (y : IteratedFiberProduct π (m + 1)) (i : 
   rw [TauCeti.mfderiv_apply] at hcomp
   exact DFunLike.congr_fun hcomp ξ
 
-/-- Every family of tangent vectors `(v i)` along `y : IteratedFiberProduct π (m + 1)` with equal
-images under `mfderiv IY IM π` arises from a tangent vector `ξ` of `IteratedFiberProduct π (m + 1)`
-under the differentials of `eval i`. -/
+/-- Every family of tangent vectors $`(v_i)` along {lean}`y : IteratedFiberProduct π (m + 1)` with
+equal images under {lean}`mfderiv IY IM π` arises from a tangent vector $`\xi` of
+{lean}`IteratedFiberProduct π (m + 1)` under the differentials of {forward_lean}`eval i`. -/
 theorem exists_mfderiv_eval_eq_of_iteratedFiberProduct {m : ℕ}
     (y : IteratedFiberProduct π (m + 1)) (v : ∀ i : Fin (m + 1), TangentSpace IY (y.val i))
     (hv : ∀ i j : Fin (m + 1),
@@ -550,8 +570,8 @@ theorem exists_mfderiv_eval_eq_of_iteratedFiberProduct {m : ℕ}
   obtain ⟨ξ, hξ⟩ := (mem_range_mfderiv_coe_iteratedFiberProduct_iff hn hπ m y v).2 hv
   exact ⟨ξ, fun i ↦ (mfderiv_eval_apply hn hπ y i ξ).trans (congrFun hξ i)⟩
 
-/-- A tangent vector of `IteratedFiberProduct π (m + 1)` is zero when the differentials of all
-factor projections `eval i` vanish on it. -/
+/-- A tangent vector of {lean}`IteratedFiberProduct π (m + 1)` is zero when the differentials of all
+factor projections {forward_lean}`eval i` vanish on it. -/
 theorem eq_zero_of_mfderiv_eval_iteratedFiberProduct {m : ℕ}
     (y : IteratedFiberProduct π (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
@@ -568,8 +588,8 @@ theorem eq_zero_of_mfderiv_eval_iteratedFiberProduct {m : ℕ}
     ξ (funext fun i ↦ ?_)
   exact (mfderiv_eval_apply hn hπ y i ξ).symm.trans (hξ i)
 
-/-- **The composite base projection is a submersion.** On `IteratedFiberProduct π (m + 1)`,
-`IteratedFiberProduct.baseProj : Y^[m + 1] → M` is a `C^n` submersion. -/
+/-- *The composite base projection is a submersion.* On {lean}`IteratedFiberProduct π (m + 1)`,
+{name}`TauCeti.IteratedFiberProduct.baseProj` $`: Y^{[m + 1]} \to M` is a $`C^n` submersion. -/
 theorem isSubmersion_baseProj (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     Manifold.IsSubmersion
@@ -599,8 +619,10 @@ theorem isSubmersion_baseProj (m : ℕ) :
   rw [hbase_eq]
   exact hc.trans (by rw [hξ 0, IteratedFiberProduct.eval_apply]; exact hv 0)
 
-/-- **Every factor projection is a surjective submersion.** On `IteratedFiberProduct π (m + 1)`,
-each coordinate projection `eval i : Y^[m + 1] → Y` is a `C^n` submersion. -/
+/-- *Every factor projection is a surjective submersion.* On {lean}`IteratedFiberProduct π (m + 1)`,
+each coordinate projection
+{lean}`(IteratedFiberProduct.eval i : IteratedFiberProduct π (m + 1) → Y)` is a $`C^n` submersion.
+-/
 theorem isSubmersion_eval {m : ℕ} (i : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     Manifold.IsSubmersion
@@ -631,10 +653,10 @@ theorem isSubmersion_eval {m : ℕ} (i : Fin (m + 1)) :
   obtain ⟨ξ, hξ⟩ := exists_mfderiv_eval_eq_of_iteratedFiberProduct hn hπ y v hcompat
   exact ⟨ξ, (hξ i).trans (hv_eq i rfl)⟩
 
-/-! ### Canonical diffeomorphisms for `k = 1`, `k = 2`, and arbitrary splittings -/
+/-! ### Canonical diffeomorphisms for $`k = 1`, $`k = 2`, and arbitrary splittings -/
 
-/-- The one-fold fibre product `IteratedFiberProduct π 1` is `C^n` diffeomorphic to `Y` via
-evaluation at `0`, with inverse `const 1`. -/
+/-- The one-fold fibre product {lean}`IteratedFiberProduct π 1` is $`C^n` diffeomorphic to {lean}`Y`
+via evaluation at $`0`, with inverse {lean}`IteratedFiberProduct.const (π := π) 1`. -/
 noncomputable def iteratedFiberProductOneDiffeomorph :
     letI := iteratedFiberProductChartedSpace hn hπ 0
     IteratedFiberProduct π 1 ≃ₘ^n⟮
@@ -649,20 +671,21 @@ noncomputable def iteratedFiberProductOneDiffeomorph :
       contMDiff_toFun := contMDiff_eval hn hπ le_rfl 0
       contMDiff_invFun := contMDiff_const hn hπ le_rfl }
 
-/-- `iteratedFiberProductOneDiffeomorph` evaluates at coordinate `0`. -/
+/-- {name}`iteratedFiberProductOneDiffeomorph` evaluates at coordinate $`0`. -/
 @[simp]
 theorem iteratedFiberProductOneDiffeomorph_apply (y : IteratedFiberProduct π 1) :
     letI := iteratedFiberProductChartedSpace hn hπ 0
     iteratedFiberProductOneDiffeomorph hn hπ y = IteratedFiberProduct.eval 0 y := (rfl)
 
-/-- The inverse of `iteratedFiberProductOneDiffeomorph` is the diagonal `const 1`. -/
+/-- The inverse of {name}`iteratedFiberProductOneDiffeomorph` is the diagonal
+{lean}`IteratedFiberProduct.const (π := π) 1`. -/
 @[simp]
 theorem iteratedFiberProductOneDiffeomorph_symm_apply (z : Y) :
     letI := iteratedFiberProductChartedSpace hn hπ 0
     (iteratedFiberProductOneDiffeomorph hn hπ).symm z = IteratedFiberProduct.const 1 z := (rfl)
 
-/-- The two-fold fibre product `IteratedFiberProduct π 2` is `C^n` diffeomorphic to the binary
-transverse fibre product `{p : Y × Y // π p.1 = π p.2}` via `y ↦ (y₀, y₁)`. -/
+/-- The two-fold fibre product {lean}`IteratedFiberProduct π 2` is $`C^n` diffeomorphic to the
+binary transverse fibre product {lean}`{p : Y × Y // π p.1 = π p.2}` via $`y \mapsto (y_0, y_1)`. -/
 noncomputable def iteratedFiberProductTwoDiffeomorph :
     letI := iteratedFiberProductChartedSpace hn hπ 1
     letI := hπ.fiberPairsChartedSpace hn
@@ -689,7 +712,8 @@ noncomputable def iteratedFiberProductTwoDiffeomorph :
         fin_cases i
         exacts [hemb.contMDiff.fst, hemb.contMDiff.snd] }
 
-/-- `iteratedFiberProductTwoDiffeomorph` sends `y` to the pair `(eval 0 y, eval 1 y)`. -/
+/-- {name}`iteratedFiberProductTwoDiffeomorph` sends {lean}`y` to the pair
+{forward_lean}`(eval 0 y, eval 1 y)`. -/
 @[simp]
 theorem coe_iteratedFiberProductTwoDiffeomorph_apply (y : IteratedFiberProduct π 2) :
     letI := iteratedFiberProductChartedSpace hn hπ 1
@@ -697,8 +721,8 @@ theorem coe_iteratedFiberProductTwoDiffeomorph_apply (y : IteratedFiberProduct �
     (iteratedFiberProductTwoDiffeomorph hn hπ y : Y × Y) =
       (IteratedFiberProduct.eval 0 y, IteratedFiberProduct.eval 1 y) := (rfl)
 
-/-- The inverse of `iteratedFiberProductTwoDiffeomorph` sends `p` to the two-tuple
-`![p.1.1, p.1.2]`. -/
+/-- The inverse of {name}`iteratedFiberProductTwoDiffeomorph` sends {lean}`p` to the two-tuple
+{lean}`![p.1.1, p.1.2]`. -/
 @[simp]
 theorem coe_iteratedFiberProductTwoDiffeomorph_symm_apply
     (p : {p : Y × Y // π p.1 = π p.2}) :
@@ -706,8 +730,9 @@ theorem coe_iteratedFiberProductTwoDiffeomorph_symm_apply
     letI := hπ.fiberPairsChartedSpace hn
     ((iteratedFiberProductTwoDiffeomorph hn hπ).symm p : Fin 2 → Y) = ![p.val.1, p.val.2] := (rfl)
 
-/-- Canonical `C^n` diffeomorphism `Y^[m + 2] ≃ₘ^n Y^[m + 1] ×_M Y` identifying the
-`(m + 2)`-fold iterated fibre product with one binary transverse fibre-product step over `M`. -/
+/-- Canonical $`C^n` diffeomorphism $`Y^{[m + 2]} \simeq_{\mathrm{m}}^{n} Y^{[m + 1]} \times_M Y`
+identifying the $`(m + 2)`-fold iterated fibre product with one binary transverse fibre-product step
+over {lean}`M`. -/
 noncomputable def iteratedFiberProductStepDiffeomorph (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
     letI := iteratedFiberProductChartedSpace hn hπ m
@@ -754,8 +779,8 @@ noncomputable def iteratedFiberProductStepDiffeomorph (m : ℕ) :
             rw [IteratedFiberProduct.eval_apply]
             exact Fin.snoc_castSucc (α := fun _ ↦ Y) x.val.2 x.val.1.val j }
 
-/-- The underlying tuple of the first factor of `iteratedFiberProductStepDiffeomorph` is
-`Fin.init y.val`. -/
+/-- The underlying tuple of the first factor of {name}`iteratedFiberProductStepDiffeomorph` is
+{lean}`Fin.init y.val`. -/
 @[simp]
 theorem coe_fst_iteratedFiberProductStepDiffeomorph (m : ℕ)
     (y : IteratedFiberProduct π (m + 2)) :
@@ -768,7 +793,8 @@ theorem coe_fst_iteratedFiberProductStepDiffeomorph (m : ℕ)
     ((iteratedFiberProductStepDiffeomorph hn hπ m y).val.1 : Fin (m + 1) → Y) =
       Fin.init y.val := (rfl)
 
-/-- The first factor of `iteratedFiberProductStepDiffeomorph` evaluates at `j.castSucc`. -/
+/-- The first factor of {name}`iteratedFiberProductStepDiffeomorph` evaluates at {lean}`j.castSucc`.
+-/
 theorem eval_fst_iteratedFiberProductStepDiffeomorph (m : ℕ)
     (y : IteratedFiberProduct π (m + 2)) (j : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
@@ -783,7 +809,7 @@ theorem eval_fst_iteratedFiberProductStepDiffeomorph (m : ℕ)
     coe_fst_iteratedFiberProductStepDiffeomorph]
   rfl
 
-/-- The second factor of `iteratedFiberProductStepDiffeomorph` is the last coordinate. -/
+/-- The second factor of {name}`iteratedFiberProductStepDiffeomorph` is the last coordinate. -/
 @[simp]
 theorem snd_iteratedFiberProductStepDiffeomorph (m : ℕ)
     (y : IteratedFiberProduct π (m + 2)) :
@@ -797,8 +823,8 @@ theorem snd_iteratedFiberProductStepDiffeomorph (m : ℕ)
       IteratedFiberProduct.eval (Fin.last (m + 1)) y := by
   rw [IteratedFiberProduct.eval_apply]; rfl
 
-/-- The underlying tuple of `(iteratedFiberProductStepDiffeomorph hn hπ m).symm p` appends `p.1.2`
-to `p.1.1` via `Fin.snoc`. -/
+/-- The underlying tuple of the inverse of {name}`iteratedFiberProductStepDiffeomorph` applied to
+{lean}`p` appends {lean}`p.1.2` to {lean}`p.1.1` via {name}`Fin.snoc`. -/
 @[simp]
 theorem coe_iteratedFiberProductStepDiffeomorph_symm (m : ℕ)
     (p : {p : IteratedFiberProduct π (m + 1) × Y // IteratedFiberProduct.baseProj p.1 = π p.2}) :
@@ -811,7 +837,7 @@ theorem coe_iteratedFiberProductStepDiffeomorph_symm (m : ℕ)
     ((iteratedFiberProductStepDiffeomorph hn hπ m).symm p : Fin (m + 2) → Y) =
       Fin.snoc p.val.1.val p.val.2 := (rfl)
 
-/-- The inverse of `iteratedFiberProductStepDiffeomorph` evaluates via `Fin.snoc`. -/
+/-- The inverse of {name}`iteratedFiberProductStepDiffeomorph` evaluates via {name}`Fin.snoc`. -/
 theorem eval_iteratedFiberProductStepDiffeomorph_symm (m : ℕ)
     (p : {p : IteratedFiberProduct π (m + 1) × Y // IteratedFiberProduct.baseProj p.1 = π p.2})
     (i : Fin (m + 2)) :
@@ -825,12 +851,12 @@ theorem eval_iteratedFiberProductStepDiffeomorph_symm (m : ℕ)
       Fin.snoc (α := fun _ ↦ Y) p.val.1.val p.val.2 i := by
   simp [IteratedFiberProduct.eval_apply]
 
-/-- **Independence of the order of iteration.** Splitting an `(m₁ + m₂ + 2)`-tuple into its first
-`m₁ + 1` and last `m₂ + 1` coordinates defines a `C^n` diffeomorphism from
-`IteratedFiberProduct π (m₁ + m₂ + 2)` onto the binary transverse fibre product of
-`IteratedFiberProduct π (m₁ + 1)` and `IteratedFiberProduct π (m₂ + 1)` over `M`. In particular,
-left iteration (`m₁ = 0`), right iteration (`m₂ = 0`), and arbitrary parenthesizations produce
-canonically diffeomorphic manifolds. -/
+/-- *Independence of the order of iteration.* Splitting an $`(m_1 + m_2 + 2)`-tuple into its first
+$`m_1 + 1` and last $`m_2 + 1` coordinates defines a $`C^n` diffeomorphism from
+{lean}`IteratedFiberProduct π (m₁ + m₂ + 2)` onto the binary transverse fibre product of
+{lean}`IteratedFiberProduct π (m₁ + 1)` and {lean}`IteratedFiberProduct π (m₂ + 1)` over {lean}`M`.
+In particular, left iteration ($`m_1 = 0`), right iteration ($`m_2 = 0`), and arbitrary
+parenthesizations produce canonically diffeomorphic manifolds. -/
 noncomputable def iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ) :
     letI := iteratedFiberProductChartedSpace hn hπ m₁
     letI := iteratedFiberProductChartedSpace hn hπ m₂
@@ -910,8 +936,8 @@ noncomputable def iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ) :
           exact ((contMDiff_eval hn hπ le_rfl j).comp hemb.contMDiff.snd).congr fun p ↦
             (IteratedFiberProduct.eval_apply j p.val.2).symm }
 
-/-- The underlying tuple of the first factor of `iteratedFiberProductSplitDiffeomorph` reads the
-left block of indices. -/
+/-- The underlying tuple of the first factor of {name}`iteratedFiberProductSplitDiffeomorph` reads
+the left block of indices. -/
 @[simp]
 theorem coe_fst_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     (y : IteratedFiberProduct π (m₁ + m₂ + 2)) :
@@ -926,7 +952,7 @@ theorem coe_fst_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     ((iteratedFiberProductSplitDiffeomorph hn hπ m₁ m₂ y).val.1 : Fin (m₁ + 1) → Y) =
       fun i ↦ y.val (finCongr (by omega) (Fin.castAdd (m₂ + 1) i)) := (rfl)
 
-/-- The first factor of `iteratedFiberProductSplitDiffeomorph` evaluates at the left block of
+/-- The first factor of {name}`iteratedFiberProductSplitDiffeomorph` evaluates at the left block of
 indices. -/
 theorem eval_fst_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     (y : IteratedFiberProduct π (m₁ + m₂ + 2)) (i : Fin (m₁ + 1)) :
@@ -942,8 +968,8 @@ theorem eval_fst_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
       IteratedFiberProduct.eval (finCongr (by omega) (Fin.castAdd (m₂ + 1) i)) y := by
   simp [IteratedFiberProduct.eval_apply]
 
-/-- The underlying tuple of the second factor of `iteratedFiberProductSplitDiffeomorph` reads the
-right block of indices. -/
+/-- The underlying tuple of the second factor of {name}`iteratedFiberProductSplitDiffeomorph` reads
+the right block of indices. -/
 @[simp]
 theorem coe_snd_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     (y : IteratedFiberProduct π (m₁ + m₂ + 2)) :
@@ -958,8 +984,8 @@ theorem coe_snd_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     ((iteratedFiberProductSplitDiffeomorph hn hπ m₁ m₂ y).val.2 : Fin (m₂ + 1) → Y) =
       fun j ↦ y.val (finCongr (by omega) (Fin.natAdd (m₁ + 1) j)) := (rfl)
 
-/-- The second factor of `iteratedFiberProductSplitDiffeomorph` evaluates at the right block of
-indices. -/
+/-- The second factor of {name}`iteratedFiberProductSplitDiffeomorph` evaluates at the right block
+of indices. -/
 theorem eval_snd_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
     (y : IteratedFiberProduct π (m₁ + m₂ + 2)) (j : Fin (m₂ + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m₁
@@ -974,8 +1000,8 @@ theorem eval_snd_iteratedFiberProductSplitDiffeomorph (m₁ m₂ : ℕ)
       IteratedFiberProduct.eval (finCongr (by omega) (Fin.natAdd (m₁ + 1) j)) y := by
   simp [IteratedFiberProduct.eval_apply]
 
-/-- The underlying tuple of `(iteratedFiberProductSplitDiffeomorph hn hπ m₁ m₂).symm p`
-concatenates the two tuples via `Fin.append`. -/
+/-- The underlying tuple of the inverse of {name}`iteratedFiberProductSplitDiffeomorph` applied to
+{lean}`p` concatenates the two tuples via {name}`Fin.append`. -/
 @[simp]
 theorem coe_iteratedFiberProductSplitDiffeomorph_symm (m₁ m₂ : ℕ)
     (p : {p : IteratedFiberProduct π (m₁ + 1) × IteratedFiberProduct π (m₂ + 1) //
@@ -991,8 +1017,8 @@ theorem coe_iteratedFiberProductSplitDiffeomorph_symm (m₁ m₂ : ℕ)
     ((iteratedFiberProductSplitDiffeomorph hn hπ m₁ m₂).symm p : Fin (m₁ + m₂ + 2) → Y) =
       fun k ↦ Fin.append p.val.1.val p.val.2.val ((finCongr (by omega)).symm k) := (rfl)
 
-/-- The inverse of `iteratedFiberProductSplitDiffeomorph` concatenates the two tuples via
-`Fin.append`. -/
+/-- The inverse of {name}`iteratedFiberProductSplitDiffeomorph` concatenates the two tuples via
+{name}`Fin.append`. -/
 theorem eval_iteratedFiberProductSplitDiffeomorph_symm (m₁ m₂ : ℕ)
     (p : {p : IteratedFiberProduct π (m₁ + 1) × IteratedFiberProduct π (m₂ + 1) //
       IteratedFiberProduct.baseProj p.1 = IteratedFiberProduct.baseProj p.2})
@@ -1011,9 +1037,9 @@ theorem eval_iteratedFiberProductSplitDiffeomorph_symm (m₁ m₂ : ℕ)
 
 end ChosenAtlas
 
-/-- For the identity submersion `id : M → M`, every iterated fibre product
-`IteratedFiberProduct id (m + 1)` is `C^n` diffeomorphic to `M` of dimension
-`(m + 1) * dim M - m * dim M = dim M`. -/
+/-- For the identity submersion $`id : M \to M`, every iterated fibre product
+{lean}`IteratedFiberProduct id (m + 1)` is $`C^n` diffeomorphic to {lean}`M` of dimension
+$`(m + 1) \cdot \dim M - m \cdot \dim M = \dim M`. -/
 noncomputable def iteratedFiberProductIdDiffeomorph (hn : 1 ≤ n) (m : ℕ) :
     letI := iteratedFiberProductChartedSpace hn
       (Manifold.IsSubmersion.id (I := IM) (n := n) (M := M)) m
@@ -1031,7 +1057,7 @@ noncomputable def iteratedFiberProductIdDiffeomorph (hn : 1 ≤ n) (m : ℕ) :
       contMDiff_toFun := contMDiff_baseProj hn h_id le_rfl
       contMDiff_invFun := contMDiff_const hn h_id le_rfl }
 
-/-- `iteratedFiberProductIdDiffeomorph` acts by `IteratedFiberProduct.baseProj`. -/
+/-- {name}`iteratedFiberProductIdDiffeomorph` acts by {name}`IteratedFiberProduct.baseProj`. -/
 @[simp]
 theorem iteratedFiberProductIdDiffeomorph_apply (hn : 1 ≤ n) (m : ℕ)
     (y : IteratedFiberProduct (id : M → M) (m + 1)) :
@@ -1039,7 +1065,8 @@ theorem iteratedFiberProductIdDiffeomorph_apply (hn : 1 ≤ n) (m : ℕ)
       (Manifold.IsSubmersion.id (I := IM) (n := n) (M := M)) m
     iteratedFiberProductIdDiffeomorph (IM := IM) hn m y = IteratedFiberProduct.baseProj y := (rfl)
 
-/-- The inverse of `iteratedFiberProductIdDiffeomorph` is the constant diagonal `const (m + 1)`. -/
+/-- The inverse of {name}`iteratedFiberProductIdDiffeomorph` is the constant diagonal
+{lean}`IteratedFiberProduct.const (π := (id : M → M)) (m + 1)`. -/
 @[simp]
 theorem iteratedFiberProductIdDiffeomorph_symm_apply (hn : 1 ≤ n) (m : ℕ) (x : M) :
     letI := iteratedFiberProductChartedSpace hn

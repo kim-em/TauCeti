@@ -10,44 +10,48 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Topology.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defining forms of a hyperplane field near a subset
 
-Let `D` be a smooth hyperplane field on a Hausdorff second-countable manifold `M` modelled on a
-finite-dimensional space. A global one-form vanishing nowhere with kernel `D` exists exactly when
-the annihilator line `D⁰ ⊆ T*M` has a continuous section vanishing nowhere
-(`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`). This file
-proves the relative statement: it is enough to trivialize `D⁰` along a subset to get a defining
+Let $`D` be a smooth hyperplane field on a Hausdorff second-countable manifold $`M` modelled on a
+finite-dimensional space. A global one-form vanishing nowhere with kernel $`D` exists exactly when
+the annihilator line $`D^0 \subseteq T\cdot M` has a continuous section vanishing nowhere
+({name}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`). This file
+proves the relative statement: it is enough to trivialize $`D^0` along a subset to get a defining
 form near it.
 
-Let `ι : X → M` be an inducing map, for instance the inclusion of a subset or a topological
-embedding of a submanifold, and let `σ q ∈ D⁰_(ι q)` be nonzero annihilating covectors depending
-continuously on `q`. Then there are an open neighbourhood `W` of the image of `ι` and a smooth
-one-form `α` on `W`, vanishing nowhere with kernel `D`, which at every point `ι q` is a positive
-multiple of `σ q` (`TauCeti.IsContMDiffDistribution.exists_opens_smoothForm_pos_smul`). The image
-of `ι` need not be closed, and `D` need not be the kernel of any one-form on all of `M`: the
-annihilator line may be nontrivial away from the image.
+Let $`\iota : X \to M` be an inducing map, for instance the inclusion of a subset or a topological
+embedding of a submanifold, and let $`\sigma q \in D^0_{\iota q}` be nonzero annihilating covectors
+depending continuously on $`q`. Then there are an open neighbourhood $`W` of the image of $`\iota`
+and a smooth one-form $`\alpha` on $`W`, vanishing nowhere with kernel $`D`, which at every point
+$`\iota q` is a positive multiple of $`\sigma q`
+({forward}`TauCeti.IsContMDiffDistribution.exists_opens_smoothForm_pos_smul`). The image of $`\iota`
+need not be closed, and $`D` need not be the kernel of any one-form on all of $`M`: the annihilator
+line may be nontrivial away from the image.
 
-The proof glues local defining forms. Near each point `ι q` a local defining form, multiplied by
-a constant, is a positive multiple of `σ` at every point of the image close to `ι q`, since the
-sign of the proportionality factor is read off continuously by pairing both with a vector field.
-These neighbourhoods cover an open set `O` containing the image, and Mathlib's convex gluing
-`exists_contMDiffSection_forall_mem_convex_of_local` assembles a smooth section of `T*O` which
-annihilates `D` and is a positive multiple of `σ` along the image: both conditions cut out convex
-subsets of each fibre. Such a section may vanish away from the image, where local forms of
-opposite signs can cancel; it does not vanish on an open neighbourhood `W` of the image, and on
-`W` its kernel is `D`.
+The proof glues local defining forms. Near each point $`\iota q` a local defining form, multiplied
+by a constant, is a positive multiple of $`\sigma` at every point of the image close to $`\iota q`,
+since the sign of the proportionality factor is read off continuously by pairing both with a vector
+field. These neighbourhoods cover an open set $`O` containing the image, and Mathlib's convex gluing
+{name}`exists_contMDiffSection_forall_mem_convex_of_local` assembles a smooth section of $`T\cdot O`
+which annihilates $`D` and is a positive multiple of $`\sigma` along the image: both conditions cut
+out convex subsets of each fibre. Such a section may vanish away from the image, where local forms
+of opposite signs can cancel; it does not vanish on an open neighbourhood $`W` of the image, and on
+$`W` its kernel is $`D`.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.exists_opens_smoothForm_pos_smul`: a continuous nowhere-zero
-  section of the annihilator line along an inducing map is, along the map, a positive multiple of
-  a smooth defining form on an open neighbourhood of its image.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_opens_smoothForm_pos_smul`: a continuous
+  nowhere-zero section of the annihilator line along an inducing map is, along the map, a positive
+  multiple of a smooth defining form on an open neighbourhood of its image.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218, 2013,
   Chapter 13 (partitions of unity) and Chapter 19 (local defining forms).
 -/
 
@@ -67,9 +71,10 @@ variable {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsContMDiffDistribution
 
-/-- Near a point `ι q`, a local defining form of a smooth hyperplane field, multiplied by a
+/-- Near a point {lean}`ι q`, a local defining form of a smooth hyperplane field, multiplied by a
 constant, annihilates the hyperplanes and is a positive multiple of a continuous nowhere-zero
-annihilating covector field `σ` along `ι` at every point of `ι` close to `ι q`. -/
+annihilating covector field {lean}`σ` along {lean}`ι` at every point of {lean}`ι` close to
+{lean}`ι q`. -/
 private theorem exists_smoothForm_pos_smul_near (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) {ι : X → M} (hι : IsInducing ι)
     {σ : Π q : X, TangentSpace I (ι q) →L[ℝ] ℝ}
@@ -132,8 +137,9 @@ private theorem exists_smoothForm_pos_smul_near (hD : IsContMDiffDistribution I 
 
 variable [SecondCountableTopology M]
 
-/-- The local defining forms near the points of `ι` glue, on the open set `O` they cover, to a
-smooth section of `T^* O` which annihilates `D` and is a positive multiple of `σ` along `ι`. -/
+/-- The local defining forms near the points of {lean}`ι` glue, on the open set $`O` they cover, to
+a smooth section of $`T^* O` which annihilates {lean}`D` and is a positive multiple of {lean}`σ`
+along {lean}`ι`. -/
 private theorem exists_opens_contMDiffSection_pos_smul (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) {ι : X → M} (hι : IsInducing ι)
     {σ : Π q : X, TangentSpace I (ι q) →L[ℝ] ℝ}
@@ -191,12 +197,12 @@ private theorem exists_opens_contMDiffSection_pos_smul (hD : IsContMDiffDistribu
   rw [e]
   exact hαpos q q' hy
 
-/-- **A hyperplane field with a trivial annihilator line along a subset is defined by a one-form
-near it.** Let `D` be a smooth hyperplane field on a Hausdorff second-countable manifold,
-`ι : X → M` an inducing map, and `σ q` a nonzero covector annihilating `D (ι q)`, depending
-continuously on `q`. Then on some open neighbourhood `W` of the image of `ι` there is a smooth
-one-form vanishing nowhere with kernel `D`, which at every point `ι q` is a positive multiple of
-`σ q`. -/
+/-- *A hyperplane field with a trivial annihilator line along a subset is defined by a one-form near
+it.* Let {lean}`D` be a smooth hyperplane field on a Hausdorff second-countable manifold,
+$`\iota : X \to M` an inducing map, and $`\sigma q` a nonzero covector annihilating $`D(\iota(q))`,
+depending continuously on $`q`. Then on some open neighbourhood $`W` of the image of {lean}`ι` there
+is a smooth one-form vanishing nowhere with kernel {lean}`D`, which at every point $`\iota q` is a
+positive multiple of $`\sigma q`. -/
 theorem exists_opens_smoothForm_pos_smul (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) {ι : X → M} (hι : IsInducing ι)
     {σ : Π q : X, TangentSpace I (ι q) →L[ℝ] ℝ}

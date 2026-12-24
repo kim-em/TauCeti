@@ -16,47 +16,52 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Section
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transport equation near a transverse hypersurface
 
-Let `Z` be a smooth vector field and `g` a smooth function on a finite-dimensional boundaryless
-manifold `N`, and let `ι : S → N` be a smooth embedding of a boundaryless manifold of one dimension
-less, to which `Z` is transverse: `Z (ι s)` never lies in the image of the differential of `ι`. The
-**transport equation** `Z h = g`, that is `dh (Z) = g`, has a smooth solution `h` on an open
-neighbourhood of the image of `ι` which vanishes on that image
-(`TauCeti.exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong`). Neither `Z` nor `S` need be
-complete or compact. When `N` is σ-compact and the image of `ι` is closed, the solution extends
-to a smooth function on all of `N`, still solving the equation near the image of `ι`
-(`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`).
+Let $`Z` be a smooth vector field and $`g` a smooth function on a finite-dimensional boundaryless
+manifold $`N`, and let $`\iota : S \to N` be a smooth embedding of a boundaryless manifold of one
+dimension less, to which $`Z` is transverse: $`Z(\iota(s))` never lies in the image of the
+differential of $`\iota`. The *transport equation* $`Z h = g`, that is $`\operatorname{dh}(Z) = g`,
+has a smooth solution $`h` on an open neighbourhood of the image of $`\iota` which vanishes on that
+image ({forward}`TauCeti.exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong`). Neither $`Z` nor
+$`S` need be complete or compact. When $`N` is σ-compact and the image of $`\iota` is closed, the
+solution extends to a smooth function on all of $`N`, still solving the equation near the image of
+$`\iota` ({forward}`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`).
 
-The solution is given by the method of characteristics: along the trajectory `φ_t (ι s)` of `Z`,
-`h (φ_t (ι s)) = ∫₀ᵗ g (φ_u (ι s)) du`. Rather than integrating, the proof adjoins this integral as
-a coordinate. On `ℝ × N`, the trajectories of the vector field `(y, x) ↦ (g x, Z x)` starting at
-`(0, ι s)` follow the trajectories of `Z` in the second component, while their first component is
-the integral of `g` along them. Write `F (t, s)` for the point at time `t` on the trajectory
-through `(0, ι s)`. Its spatial part `(t, s) ↦ (F (t, s)).2` has differential
-`(a, w) ↦ a Z (ι s) + dι w` at `(0, s)`, which is invertible by transversality, and it restricts to
-`ι` on `{0} × S`. Since `ι` is an embedding, the spatial part is therefore a diffeomorphism `Ψ`
-from an open neighbourhood of `{0} × S` onto an open neighbourhood `U` of the image of `ι`
-(`IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section`), and `h = (F ∘ Ψ⁻¹).1` solves the
-equation on `U`.
+The solution is given by the method of characteristics: along the trajectory $`\varphi_t(\iota(s))`
+of $`Z`, $`h(\varphi_t(\iota(s))) = \int_0^t g(\varphi_u(\iota(s)))\,du`. Rather than integrating,
+the proof adjoins this integral as a coordinate. On $`\mathbb{R} \times N`, the trajectories of the
+vector field $`(y, x) \mapsto (g x, Z x)` starting at $`(0, \iota s)` follow the trajectories of
+$`Z` in the second component, while their first component is the integral of $`g` along them. Write
+$`F(t, s)` for the point at time $`t` on the trajectory through $`(0, \iota s)`. Its spatial part
+$`(t, s) \mapsto F(t, s)_2` has differential $`(a, w) \mapsto a\, Z(\iota(s)) + d\iota(w)` at
+$`(0, s)`, which is invertible by transversality, and it restricts to $`\iota` on $`\{0\} \times S`.
+Since $`\iota` is an embedding, the spatial part is therefore a diffeomorphism $`\Psi` from an open
+neighbourhood of $`\{0\} \times S` onto an open neighbourhood $`U` of the image of $`\iota`
+({name}`IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section`), and
+$`h = (F \circ \Psi^{-1})_1` solves the equation on $`U`.
 
-The equation is the Reeb-direction equation `R_α h = β (R_α)` of the strict contact-Moser method,
-in which `Z` is a Reeb vector field.
+The equation is the Reeb-direction equation $`R_{\alpha} h = \beta (R_{\alpha})` of the strict
+contact-Moser method, in which $`Z` is a Reeb vector field.
 
 ## Main results
 
-* `TauCeti.isOpen_setOf_notMem_range_mfderiv_of_finrank_add_one_eq`: the points of an immersed
-  hypersurface at which a smooth vector field is transverse to it form an open set.
-* `TauCeti.exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong`: a smooth solution of `Z h = g`
-  on an open neighbourhood of a transverse embedded hypersurface, vanishing on the hypersurface.
-* `TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`: for a closed hypersurface in a
-  σ-compact manifold, a solution which is smooth on the whole manifold.
+* {forward}`TauCeti.isOpen_setOf_notMem_range_mfderiv_of_finrank_add_one_eq`: the points of an
+  immersed hypersurface at which a smooth vector field is transverse to it form an open set.
+* {forward}`TauCeti.exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong`: a smooth solution of
+  $`Z h = g` on an open neighbourhood of a transverse embedded hypersurface, vanishing on the
+  hypersurface.
+* {forward}`TauCeti.exists_contMDiff_mvfderiv_eq_of_isTransverseAlong`: for a closed hypersurface in
+  a σ-compact manifold, a solution which is smooth on the whole manifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 9 (flowouts, and the method of characteristics for first-order
   partial differential equations).
 -/
@@ -73,8 +78,9 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ N] [T2Space N] [BoundarylessManifold I N]
   {Z : (x : N) → TangentSpace I x} {g : N → ℝ}
 
-/-- The vector field `(y, x) ↦ (g x, Z x)` on `ℝ × N`. Its trajectories follow those of `Z` in the
-second component, while the first component integrates `g` along them. -/
+/-- The vector field $`(y, x) \mapsto (g x, Z x)` on $`\mathbb{R} \times N`. Its trajectories follow
+those of {lean}`Z` in the second component, while the first component integrates {lean}`g` along
+them. -/
 private def integralField (Z : (x : N) → TangentSpace I x) (g : N → ℝ) :
     (p : ℝ × N) → TangentSpace (𝓘(ℝ).prod I) p :=
   fun p ↦ (g p.2, Z p.2)
@@ -98,8 +104,9 @@ private theorem contMDiff_integralField :
     (h1.prodMk (hZ.comp contMDiff_snd))
 
 omit [FiniteDimensional ℝ E] in
-/-- If `h` read along the trajectory of `(g, Z)` through `p` agrees, near the time `t`, with the
-first component of that trajectory, then `Z h = g` at the trajectory's point at time `t`. -/
+/-- If {lean}`h` read along the trajectory of $`(g, Z)` through {lean}`p` agrees, near the time
+{lean}`t`, with the first component of that trajectory, then $`Z h = g` at the trajectory's point at
+time {lean}`t`. -/
 private theorem mvfderiv_apply_eq_of_eventuallyEq_flowOf {p : ℝ × N} {t : ℝ}
     (ht : (t, p) ∈ flowDomain (integralField Z g)) {h : N → ℝ}
     (hh : MDifferentiableAt I 𝓘(ℝ) h (flowOf (integralField Z g) t p).2)
@@ -126,8 +133,8 @@ variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   (hι : ContMDiff J I ∞ ι)
 include hι
 
-/-- The trajectories of `(g, Z)` through the points `(0, ι s)` depend smoothly on time and on `s`
-wherever they are defined. -/
+/-- The trajectories of $`(g, Z)` through the points $`(0, \iota s)` depend smoothly on time and on
+$`s` wherever they are defined. -/
 private theorem contMDiffOn_flowOf_integralField :
     ContMDiffOn (𝓘(ℝ).prod J) (𝓘(ℝ).prod I) ∞
       (fun q : ℝ × S ↦ flowOf (integralField Z g) q.1 ((0 : ℝ), ι q.2))
@@ -136,15 +143,15 @@ private theorem contMDiffOn_flowOf_integralField :
     (f := fun q : ℝ × S ↦ ((0 : ℝ), ι q.2)) contMDiffAt_fst
     (contMDiffAt_const.prodMk (hι.contMDiffAt.comp _ contMDiffAt_snd)) hq).contMDiffWithinAt
 
-/-- The parameters `(t, s)` for which the trajectory of `(g, Z)` through `(0, ι s)` is defined at
-time `t` form an open set. -/
+/-- The parameters $`(t, s)` for which the trajectory of $`(g, Z)` through $`(0, \iota s)` is
+defined at time $`t` form an open set. -/
 private theorem isOpen_setOf_mem_flowDomain_integralField :
     IsOpen {q : ℝ × S | (q.1, ((0 : ℝ), ι q.2)) ∈ flowDomain (integralField Z g)} :=
   isOpen_setOf_mem_flowDomain ((contMDiff_integralField hZ hg).of_le (by simp)) continuous_fst
     (continuous_const.prodMk (hι.continuous.comp continuous_snd))
 
-/-- At time zero, the spatial part of the trajectories of `(g, Z)` through the points `(0, ι s)` has
-differential `v ↦ v.1 Z (ι s) + dι v.2`. -/
+/-- At time zero, the spatial part of the trajectories of $`(g, Z)` through the points
+{lean}`(0, ι s)` has differential $`v \mapsto v_1\, Z(\iota(s)) + d\iota(v_2)`. -/
 private theorem mfderiv_snd_flowOf_integralField_zero_apply (s : S)
     (v : TangentSpace (𝓘(ℝ).prod J) ((0 : ℝ), s)) :
     mfderiv (𝓘(ℝ).prod J) I (fun q : ℝ × S ↦ (flowOf (integralField Z g) q.1 (0, ι q.2)).2)
@@ -172,9 +179,9 @@ private theorem mfderiv_snd_flowOf_integralField_zero_apply (s : S)
 
 variable [BoundarylessManifold J S]
 
-/-- If `Z` is transverse to the immersion `ι` at `s`, and `S` has one dimension less than `N`,
-the spatial part of the trajectories of `(g, Z)` through the points `(0, ι s)` is a local
-diffeomorphism at `(0, s)`. -/
+/-- If {lean}`Z` is transverse to the immersion {lean}`ι` at {lean}`s`, and {lean}`S` has one
+dimension less than {lean}`N`, the spatial part of the trajectories of $`(g, Z)` through the points
+{lean}`(0, ι s)` is a local diffeomorphism at $`(0, s)`. -/
 private theorem isLocalDiffeomorphAt_snd_flowOf_integralField [IsManifold J ∞ S] {s : S}
     (himm : Injective (mfderiv J I ι s)) (htr : Z (ι s) ∉ (mfderiv J I ι s).range)
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) :
@@ -198,13 +205,14 @@ private theorem isLocalDiffeomorphAt_snd_flowOf_integralField [IsManifold J ∞ 
     (by rw [Module.finrank_prod, finrank_self, ← hdim, add_comm])
 
 omit hg in
-/-- **Transversality to a hypersurface is an open condition.** Let `Z` be a smooth vector field on
-a finite-dimensional boundaryless manifold `N`, and let `ι : S → N` be a smooth immersion of a
-boundaryless manifold of one dimension less. Then the points `s` at which `Z (ι s)` is transverse
-to `ι`, that is, not in the range of `dι_s`, form an open subset of `S`.
+/-- *Transversality to a hypersurface is an open condition.* Let {lean}`Z` be a smooth vector field
+on a finite-dimensional boundaryless manifold {lean}`N`, and let $`\iota : S \to N` be a smooth
+immersion of a boundaryless manifold of one dimension less. Then the points $`s` at which
+$`Z(\iota(s))` is transverse to {lean}`ι`, that is, not in the range of $`d\iota_s`, form an open
+subset of {lean}`S`.
 
-This is the codimension-one case, read off from the flow-out of `Z` along `ι`: at a transverse
-point the flow-out is a local diffeomorphism, hence so it is nearby. -/
+This is the codimension-one case, read off from the flow-out of {lean}`Z` along {lean}`ι`: at a
+transverse point the flow-out is a local diffeomorphism, hence so it is nearby. -/
 theorem isOpen_setOf_notMem_range_mfderiv_of_finrank_add_one_eq [IsManifold J ∞ S]
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hdim : finrank ℝ E' + 1 = finrank ℝ E) :
     IsOpen {s | Z (ι s) ∉ (mfderiv J I ι s).range} := by
@@ -224,12 +232,13 @@ variable [IsManifold J ∞ S] [TopologicalSpace.PseudoMetrizableSpace N]
   [TopologicalSpace.PseudoMetrizableSpace S]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The transport equation near a transverse hypersurface.** Let `Z` be a smooth vector field and
-`g` a smooth function on a finite-dimensional boundaryless manifold `N`, and let `ι : S → N` be a
-smooth embedding of a boundaryless manifold of one dimension less, to which `Z` is transverse. Then
-there are an open neighbourhood `U` of the image of `ι` and a function `h`, smooth on `U` and
-vanishing on the image of `ι`, with `Z h = g` on `U`. No completeness of `Z` and no compactness of
-`S` is needed; `S` and `N` are pseudometrizable, as second countable Hausdorff manifolds are. -/
+/-- *The transport equation near a transverse hypersurface.* Let {lean}`Z` be a smooth vector field
+and {lean}`g` a smooth function on a finite-dimensional boundaryless manifold {lean}`N`, and let
+$`\iota : S \to N` be a smooth embedding of a boundaryless manifold of one dimension less, to which
+{lean}`Z` is transverse. Then there are an open neighbourhood $`U` of the image of {lean}`ι` and a
+function $`h`, smooth on $`U` and vanishing on the image of {lean}`ι`, with $`Z h = g` on $`U`. No
+completeness of {lean}`Z` and no compactness of {lean}`S` is needed; {lean}`S` and {lean}`N` are
+pseudometrizable, as second countable Hausdorff manifolds are. -/
 theorem exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hind : Topology.IsInducing ι)
     (htr : IsTransverseAlong J Z ι) (hdim : finrank ℝ E' + 1 = finrank ℝ E) :
@@ -286,11 +295,12 @@ theorem exists_contMDiffOn_mvfderiv_eq_of_isTransverseAlong
   rwa [← hxq]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The transport equation near a closed transverse hypersurface.** Let `Z` be a smooth vector
-field and `g` a smooth function on a finite-dimensional boundaryless σ-compact manifold `N`, and
-let `ι : S → N` be a smooth embedding with closed image of a boundaryless manifold of one dimension
-less, to which `Z` is transverse. Then there is a smooth function `h` on `N`, vanishing on the image
-of `ι`, with `Z h = g` on an open neighbourhood of that image. -/
+/-- *The transport equation near a closed transverse hypersurface.* Let {lean}`Z` be a smooth vector
+field and {lean}`g` a smooth function on a finite-dimensional boundaryless σ-compact manifold
+{lean}`N`, and let $`\iota : S \to N` be a smooth embedding with closed image of a boundaryless
+manifold of one dimension less, to which {lean}`Z` is transverse. Then there is a smooth function
+$`h` on {lean}`N`, vanishing on the image of {lean}`ι`, with $`Z h = g` on an open neighbourhood of
+that image. -/
 theorem exists_contMDiff_mvfderiv_eq_of_isTransverseAlong [SigmaCompactSpace N]
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hind : Topology.IsInducing ι)
     (hclosed : IsClosed (range ι)) (htr : IsTransverseAlong J Z ι)

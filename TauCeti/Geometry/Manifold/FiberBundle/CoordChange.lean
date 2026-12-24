@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate changes of a smooth fibre bundle at a point
 
-The coordinate change `(b, v) ↦ e.coordChange e' b v` between two trivializations of the atlas of
-a `C^n` fibre bundle (`TauCeti.ContMDiffFiberBundle`) is `C^n` on the product of the overlap of
-their base sets with the model fibre. Since this product is open, the coordinate change is `C^n` at
-each of its points (`Bundle.Trivialization.contMDiffAt_coordChange`), which is the form used
-to compose it with other maps.
+The coordinate change $`(b, v) \mapsto` {name}`Bundle.Trivialization.coordChange` applied to $`e`,
+$`e'`, $`b`, $`v` between two trivializations of the atlas of a $`C^n` fibre bundle
+({name}`TauCeti.ContMDiffFiberBundle`) is $`C^n` on the product of the overlap of their base sets
+with the model fibre. Since this product is open, the coordinate change is $`C^n` at each of its
+points ({forward}`Bundle.Trivialization.contMDiffAt_coordChange`), which is the form used to compose
+it with other maps.
 -/
 
 public section
@@ -34,9 +38,9 @@ variable {n : ℕ∞ω} {𝕜 B F : Type*} {E : B → Type*} [NontriviallyNormed
   [TopologicalSpace HF] {IF : ModelWithCorners 𝕜 EF HF} [TopologicalSpace F] [ChartedSpace HF F]
   [FiberBundle F E] [ContMDiffFiberBundle n F E IB IF]
 
-/-- The coordinate change between two trivializations of the atlas of a `C^n` fibre bundle is
-`C^n` at every point over the overlap of their base sets, as a map of the product manifold
-`B × F`. -/
+/-- The coordinate change between two trivializations of the atlas of a $`C^n` fibre bundle is
+$`C^n` at every point over the overlap of their base sets, as a map of the product manifold
+$`B \times F`. -/
 theorem contMDiffAt_coordChange (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e]
     [MemTrivializationAtlas e'] {b : B} (hb : b ∈ e.baseSet ∩ e'.baseSet) (v : F) :
     ContMDiffAt (IB.prod IF) IF n (fun p : B × F ↦ e.coordChange e' p.1 p.2) (b, v) :=

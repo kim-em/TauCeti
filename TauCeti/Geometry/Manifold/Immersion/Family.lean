@@ -9,11 +9,13 @@ public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 
+set_option doc.verso true
+
 /-!
-# Stability of injective differentials in `C¹` families
+# Stability of injective differentials in $`C^1` families
 
 For a source manifold with finite-dimensional model space over a complete nontrivially normed
-field, injectivity of the source differential persists in jointly `C¹` families. The target
+field, injectivity of the source differential persists in jointly $`C^1` families. The target
 model space may be infinite-dimensional, and the parameter may range over a manifold.
 
 The results give uniform stability on compact subsets and for families fixed off a closed
@@ -40,7 +42,7 @@ variable
   {F : P → M → N} {t₀ : P} {x : M} {n : ℕ∞ω}
 
 /-- For a source with finite-dimensional model space, injectivity of the source differential
-persists near a point where the family is jointly `Cⁿ`, with `1 ≤ n`. -/
+persists near a point where the family is jointly $`C^n`, with $`1 \le n`. -/
 theorem ContMDiffAt.eventually_injective_mfderiv
     (hF : ContMDiffAt (IP.prod I) J n (uncurry F) (t₀, x)) (hn : 1 ≤ n)
     (hinj : Injective (mfderiv I J (F t₀) x)) :
@@ -72,8 +74,8 @@ theorem ContMDiffAt.eventually_injective_mfderiv
   exact (hcoord p hx hy).mp hp
 
 /-- For a source with finite-dimensional model space, injectivity of the differential of a single
-`Cⁿ` map, with `1 ≤ n`, persists near the point. This is the constant-family case of
-`ContMDiffAt.eventually_injective_mfderiv`. -/
+$`C^n` map, with $`1 \le n`, persists near the point. This is the constant-family case of
+{name}`ContMDiffAt.eventually_injective_mfderiv`. -/
 theorem ContMDiffAt.eventually_injective_mfderiv_of_injective {f : M → N}
     (hf : ContMDiffAt I J n f x) (hn : 1 ≤ n) (hinj : Injective (mfderiv I J f x)) :
     ∀ᶠ y in 𝓝 x, Injective (mfderiv I J f y) :=
@@ -81,7 +83,7 @@ theorem ContMDiffAt.eventually_injective_mfderiv_of_injective {f : M → N}
     (ContMDiffAt.eventually_injective_mfderiv (IP := I) (F := fun _ ↦ f)
       (hf.comp (x, x) contMDiffAt_snd) hn hinj)
 
-/-- The injective-differential locus of a `Cⁿ` map on an open set is open, for `1 ≤ n`. -/
+/-- The injective-differential locus of a $`C^n` map on an open set is open, for $`1 \le n`. -/
 theorem ContMDiffOn.isOpen_injective_mfderiv {s : Set M} {f : M → N}
     (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hn : 1 ≤ n) :
     IsOpen {x | x ∈ s ∧ Injective (mfderiv I J f x)} := by
@@ -93,8 +95,8 @@ theorem ContMDiffOn.isOpen_injective_mfderiv {s : Set M} {f : M → N}
 namespace TauCeti
 
 /-- For a source with finite-dimensional model space, injectivity of the source differentials
-on a compact set persists uniformly near the base parameter. Joint `Cⁿ` regularity, with
-`1 ≤ n`, is needed only at base-parameter points of the compact set. -/
+on a compact set persists uniformly near the base parameter. Joint $`C^n` regularity, with
+$`1 \le n`, is needed only at base-parameter points of the compact set. -/
 theorem eventually_forall_injective_mfderiv_of_isCompact {K : Set M}
     (hF : ∀ x ∈ K, ContMDiffAt (IP.prod I) J n (uncurry F) (t₀, x))
     (hn : 1 ≤ n) (hK : IsCompact K)
@@ -104,7 +106,7 @@ theorem eventually_forall_injective_mfderiv_of_isCompact {K : Set M}
     (fun x hx ↦ (hF x hx).eventually_injective_mfderiv hn (hinj x hx))
 
 /-- For a compact source with finite-dimensional model space, injective source differentials
-persist uniformly in a family that is jointly `Cⁿ`, with `1 ≤ n`, at the base parameter. -/
+persist uniformly in a family that is jointly $`C^n`, with $`1 \le n`, at the base parameter. -/
 theorem eventually_forall_injective_mfderiv [CompactSpace M]
     (hF : ∀ x, ContMDiffAt (IP.prod I) J n (uncurry F) (t₀, x))
     (hn : 1 ≤ n) (hinj : ∀ x, Injective (mfderiv I J (F t₀) x)) :
@@ -114,8 +116,8 @@ theorem eventually_forall_injective_mfderiv [CompactSpace M]
       (fun x _ ↦ hF x) hn isCompact_univ (fun x _ ↦ hinj x)
 
 /-- For a source with finite-dimensional model space, injective source differentials persist
-everywhere if the family agrees with its base map off a closed compact set near the base
-parameter. Joint `Cⁿ` regularity, with `1 ≤ n`, is needed only at `(t₀, x)` for `x ∈ K`. -/
+everywhere if the family agrees with its base map off a closed compact set near the base parameter.
+Joint $`C^n` regularity, with $`1 \le n`, is needed only at $`(t_0, x)` for $`x \in K`. -/
 theorem eventually_forall_injective_mfderiv_of_isCompact_of_eventually_eq {K : Set M}
     (hF : ∀ x ∈ K, ContMDiffAt (IP.prod I) J n (uncurry F) (t₀, x))
     (hn : 1 ≤ n) (hinj : ∀ x, Injective (mfderiv I J (F t₀) x))

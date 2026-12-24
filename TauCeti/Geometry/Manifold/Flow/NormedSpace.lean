@@ -10,21 +10,25 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Translation, dilation and rotation as maximal flows
 
-The maximal flow of a constant field on a real normed space is translation, and the maximal flow
-of the multiple `x ↦ c • x` of the position field is the dilation `x ↦ e^(c t) • x`. On the real
-plane `ℝ × ℝ`, the field `(x, y) ↦ (-ω y, ω x)` generates counterclockwise rotation through angle
-`ω t`. All three fields are complete, so these formulas describe the actual maximal flows at every
-time, not just locally or at points where their totalized values happen to be defined.
+The maximal flow of a constant field on a real normed space is translation, and the maximal flow of
+the multiple $`x \mapsto c \cdot x` of the position field is the dilation
+$`x \mapsto e^{c t} \cdot x`. On the real plane $`\mathbb{R} \times \mathbb{R}`, the field
+$`(x, y) \mapsto (-\omega y, \omega x)` generates counterclockwise rotation through angle
+$`\omega t`. All three fields are complete, so these formulas describe the actual maximal flows at
+every time, not just locally or at points where their totalized values happen to be defined.
 
-The statements use the standard model `𝓘(ℝ, E)`, identifying its tangent fibers with `E`.
-No completeness or finite-dimensionality assumption is needed for translation and dilation.
+The statements use the standard model $`\mathcal{I}(\mathbb{R}, E)`, identifying its tangent fibers
+with $`E`. No completeness or finite-dimensionality assumption is needed for translation and
+dilation.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 9 (integral curves and flows).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 9 (integral curves and flows).
 -/
 
 public section
@@ -38,7 +42,7 @@ section Translation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A line with velocity `v` is an integral curve of the constant field `v`. -/
+/-- A line with velocity {lean}`v` is an integral curve of the constant field {lean}`v`. -/
 theorem isMIntegralCurve_translation (v x : E) :
     IsMIntegralCurve (I := 𝓘(ℝ, E)) (fun t : ℝ ↦ x + t • v) (fun _ ↦ v) := by
   intro t
@@ -67,7 +71,8 @@ section Dilation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The curve `t ↦ e^(c t) • x` is an integral curve of the field `x ↦ c • x`. -/
+/-- The curve $`t \mapsto e^{c t} \cdot x` is an integral curve of the field $`x \mapsto c \cdot x`.
+-/
 theorem isMIntegralCurve_dilation (c : ℝ) (x : E) :
     IsMIntegralCurve (I := 𝓘(ℝ, E)) (fun t : ℝ ↦ Real.exp (c * t) • x) (fun y ↦ c • y) := by
   intro t
@@ -76,20 +81,21 @@ theorem isMIntegralCurve_dilation (c : ℝ) (x : E) :
       (((hasDerivAt_id t).const_mul c).exp).smul_const x
   exact h.hasFDerivAt.hasMFDerivAt
 
-/-- The multiple `x ↦ c • x` of the position field is a smooth tangent section, at every
+/-- The multiple $`x \mapsto c \cdot x` of the position field is a smooth tangent section, at every
 regularity. -/
 theorem contMDiff_dilation (c : ℝ) (n : WithTop ENat) :
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent n
       (fun y : E ↦ (⟨y, c • y⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
   contMDiff_vectorSpace_iff_contDiff.mpr (contDiff_const.smul contDiff_id)
 
-/-- Every multiple `x ↦ c • x` of the position field on a real normed space is complete. -/
+/-- Every multiple $`x \mapsto c \cdot x` of the position field on a real normed space is complete.
+-/
 theorem isCompleteVectorField_dilation (c : ℝ) :
     IsCompleteVectorField (I := 𝓘(ℝ, E)) (fun y : E ↦ c • y) := by
   refine (isCompleteVectorField_iff_exists_isMIntegralCurve (contMDiff_dilation c 1)).mpr
     fun x ↦ ⟨_, by simp, isMIntegralCurve_dilation c x⟩
 
-/-- The maximal flow of the field `x ↦ c • x` is the dilation by `e^(c t)`. -/
+/-- The maximal flow of the field $`x \mapsto c \cdot x` is the dilation by $`e^{c t}`. -/
 @[simp]
 theorem flowOf_dilation (c t : ℝ) (x : E) :
     flowOf (I := 𝓘(ℝ, E)) (fun y : E ↦ c • y) t x = Real.exp (c * t) • x := by
@@ -101,7 +107,8 @@ end Dilation
 section Rotation
 
 /-- The standard trigonometric parametrization of a rotating point is an integral curve of
-`(x, y) ↦ (-ω y, ω x)`. Positive angular velocity gives counterclockwise rotation. -/
+$`(x, y) \mapsto (-\omega y, \omega x)`. Positive angular velocity gives counterclockwise rotation.
+-/
 theorem isMIntegralCurve_planarRotation (ω : ℝ) (p : ℝ × ℝ) :
     IsMIntegralCurve (I := 𝓘(ℝ, ℝ × ℝ))
       (fun t : ℝ ↦ (Real.cos (ω * t) * p.1 - Real.sin (ω * t) * p.2,
@@ -130,7 +137,7 @@ theorem isCompleteVectorField_planarRotation (ω : ℝ) :
     (contMDiff_planarRotation ω 1)).mpr fun p ↦ ?_
   exact ⟨_, by simp, isMIntegralCurve_planarRotation ω p⟩
 
-/-- The maximal flow of the planar rotation field is rotation through angle `ω t`. -/
+/-- The maximal flow of the planar rotation field is rotation through angle $`\omega t`. -/
 @[simp]
 theorem flowOf_planarRotation (ω t : ℝ) (p : ℝ × ℝ) :
     flowOf (I := 𝓘(ℝ, ℝ × ℝ)) (fun q : ℝ × ℝ ↦ (-(ω * q.2), ω * q.1)) t p =
@@ -141,7 +148,7 @@ theorem flowOf_planarRotation (ω t : ℝ) (p : ℝ × ℝ) :
     flowOf_eq_of_isMIntegralCurve (contMDiff_planarRotation ω 1)
       (isMIntegralCurve_planarRotation ω p) t
 
-/-- At angular velocity one, the point `(1, 0)` reaches `(0, 1)` at time `π / 2`, fixing the
+/-- At angular velocity one, the point $`(1, 0)` reaches $`(0, 1)` at time $`\pi / 2`, fixing the
 orientation and time normalization of the rotation formula. -/
 theorem flowOf_planarRotation_pi_div_two :
     flowOf (I := 𝓘(ℝ, ℝ × ℝ)) (fun q : ℝ × ℝ ↦ (-q.2, q.1)) (Real.pi / 2) (1, 0) =

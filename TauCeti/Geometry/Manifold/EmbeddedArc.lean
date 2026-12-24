@@ -12,46 +12,50 @@ public import TauCeti.Topology.Homotopy.Extension.Basic
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Configuration
 import TauCeti.Topology.Homotopy.Extension.Segment
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An embedded arc through finitely many points of a manifold
 
-Let `M` be a nonempty preconnected Hausdorff `C^n` manifold, `n ≥ 2`, without boundary, modelled
-on a finite-dimensional real normed space of dimension at least two. Every finite set `S` of points
-of `M` lies on an embedded arc `γ : [0, 1] → M` whose image has the homotopy extension property
-(`TauCeti.exists_isClosedEmbedding_hasHomotopyExtensionProperty_range`). The image is an embedded
-tree joining the points of `S`: it is contractible and closed, so collapsing it to a point is a
-homotopy equivalence (`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`). This is how,
-in Morse homology with local or differential graded coefficients, the critical points are joined
-to a basepoint, so that after the collapse the paths between critical points become loops at the
-basepoint (Barraud–Cornea); the basepoint is then one of the points of `S`.
+Let $`M` be a nonempty preconnected Hausdorff $`C^n` manifold, $`n \ge 2`, without boundary,
+modelled on a finite-dimensional real normed space of dimension at least two. Every finite set $`S`
+of points of $`M` lies on an embedded arc $`\gamma : [0, 1] \to M` whose image has the homotopy
+extension property ({forward}`TauCeti.exists_isClosedEmbedding_hasHomotopyExtensionProperty_range`).
+The image is an embedded tree joining the points of $`S`: it is contractible and closed, so
+collapsing it to a point is a homotopy equivalence
+({name (scope := "TauCeti.Topology.Homotopy.Extension.Collapse")}`TauCeti.HasHomotopyExtensionProperty.collapseHomotopyEquiv`).
+This is how, in Morse homology with local or differential graded coefficients, the critical points
+are joined to a basepoint, so that after the collapse the paths between critical points become loops
+at the basepoint (Barraud–Cornea); the basepoint is then one of the points of $`S`.
 
 The arc is a straight segment in a chart, moved into place by a diffeomorphism.
 
-* **The segment.** A short segment in the target of a chart has an image `α` in `M` with the
+* *The segment.* A short segment in the target of a chart has an image $`\alpha` in $`M` with the
   homotopy extension property
-  (`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`).
-* **Moving the points.** Choose distinct points of `α`, one for each point of `S`. In dimension
-  at least two the configuration `S` can be carried onto them by a diffeomorphism `Ψ`
-  (`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`), and the arc is `Ψ⁻¹ ∘ α`. The
-  homotopy extension property transports along `Ψ⁻¹`
-  (`TauCeti.HasHomotopyExtensionProperty.image`).
+  ({name}`OpenPartialHomeomorph.hasHomotopyExtensionProperty_symm_image_segment`).
+* *Moving the points.* Choose distinct points of $`\alpha`, one for each point of $`S`. In dimension
+  at least two the configuration $`S` can be carried onto them by a diffeomorphism $`\Psi`
+  ({name}`TauCeti.exists_diffeotopy_final_comp_eq_of_isPreconnected`), and the arc is
+  $`\Psi^{-1} \circ \alpha`. The homotopy extension property transports along $`\Psi^{-1}`
+  ({name}`TauCeti.HasHomotopyExtensionProperty.image`).
 
 The dimension hypothesis is used only to move finitely many points at once; a connected manifold
 of dimension one (a line or a circle) also contains such arcs, but they are not produced here.
 
 ## Main results
 
-* `TauCeti.exists_isClosedEmbedding_hasHomotopyExtensionProperty_range`: an embedded arc through
-  a finite set, with contractible image having the homotopy extension property.
+* {forward}`TauCeti.exists_isClosedEmbedding_hasHomotopyExtensionProperty_range`: an embedded arc
+  through a finite set, with contractible image having the homotopy extension property.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025.
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §4, Homogeneity Lemma.
 -/
 
@@ -66,8 +70,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **A straight arc in a chart.** In a manifold modelled on a nontrivial real normed space, the
-chart at any point `b` contains a straight segment, whose image is an injective path `α`. -/
+/-- *A straight arc in a chart.* In a manifold modelled on a nontrivial real normed space, the chart
+at any point {lean}`b` contains a straight segment, whose image is an injective path $`\alpha`. -/
 private theorem exists_injective_chart_arc [Nontrivial E] (b : M) :
     ∃ α : C(I, M), Function.Injective α ∧
       ∃ x y : E, segment ℝ x y ⊆ (chartAt E b).target ∧
@@ -98,11 +102,11 @@ private theorem exists_injective_chart_arc [Nontrivial E] (b : M) :
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n M]
 
-/-- **An embedded arc through finitely many points.** In a nonempty preconnected Hausdorff `C^n`
-manifold, `n ≥ 2`, modelled on a finite-dimensional real normed space of dimension at least two,
-every finite set `S` of points lies on an embedded arc `γ`. The image of `γ` is contractible and
-has the homotopy extension property: it is an embedded tree joining the points of `S`, which can
-be collapsed to a point up to homotopy equivalence. -/
+/-- *An embedded arc through finitely many points.* In a nonempty preconnected Hausdorff $`C^n`
+manifold, $`n \ge 2`, modelled on a finite-dimensional real normed space of dimension at least two,
+every finite set {lean}`S` of points lies on an embedded arc $`\gamma`. The image of $`\gamma` is
+contractible and has the homotopy extension property: it is an embedded tree joining the points of
+{lean}`S`, which can be collapsed to a point up to homotopy equivalence. -/
 theorem exists_isClosedEmbedding_hasHomotopyExtensionProperty_range [Nonempty M]
     [PreconnectedSpace M] (hdim : 1 < Module.rank ℝ E) (hn : 2 ≤ n) {S : Set M} (hS : S.Finite) :
     ∃ γ : C(I, M), IsClosedEmbedding γ ∧ S ⊆ range γ ∧

@@ -15,63 +15,70 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow near a rest point
 
-Let `v` be a vector field on a boundaryless manifold modelled on a Banach space and `p` a rest
-point, `v p = 0`. The trajectory through `p` is constant, so `p` lies in the flow domain at every
-time and every time-`t` map of the flow fixes it (`TauCeti.flowOf_eq_self_of_eq_zero`). The
-differentials `dφ_t(p) : T_p M → T_p M` of these maps form a one-parameter family of operators on
-the single tangent space `T_p M`.
+Let $`v` be a vector field on a boundaryless manifold modelled on a Banach space and $`p` a rest
+point, $`v(p) = 0`. The trajectory through $`p` is constant, so $`p` lies in the flow domain at
+every time and every time-$`t` map of the flow fixes it
+({forward}`TauCeti.flowOf_eq_self_of_eq_zero`). The differentials $`d\varphi_t(p) : T_p M \to T_p M`
+of these maps form a one-parameter family of operators on the single tangent space $`T_p M`.
 
-Read `v` in the preferred chart at `p`, as the inverse-chart pullback
-`V = VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I p).symm v (range I)`. Its derivative
-`L = DV` at the chart image of `p` is the linearization of `v` at the rest point. For a `C²` field
-the family `dφ_t(p)` has derivative `L` at `t = 0`
-(`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero`), so `dφ_t(p) = 1 + t L + o(t)`. The flow is
-jointly `C²`, so in the chart it is a `C²` function `Ψ(t, z)` of time and position whose time
-derivative at `t = 0` is `V`; the symmetry of its second derivative exchanges the time derivative
-of the spatial derivative `D_z Ψ (t, ·)` with the spatial derivative `DV` of the time derivative.
+Read $`v` in the preferred chart at $`p`, as the inverse-chart pullback
+$`V` of $`v` along the inverse of {name}`extChartAt` $`(I, p)` within $`\operatorname{range} I`
+({name}`VectorField.mpullbackWithin`). Its derivative
+$`L = DV` at the chart image of $`p` is the linearization of $`v` at the rest point. For a $`C^2`
+field the family $`d\varphi_t(p)` has derivative $`L` at $`t = 0`
+({forward}`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero`), so $`d\varphi_t(p) = 1 + t L + o(t)`. The
+flow is jointly $`C^2`, so in the chart it is a $`C^2` function $`\Psi(t, z)` of time and position
+whose time derivative at $`t = 0` is $`V`; the symmetry of its second derivative exchanges the time
+derivative of the spatial derivative $`D_z \Psi (t, \cdot)` with the spatial derivative $`DV` of the
+time derivative.
 
-On a finite-dimensional model the variational equation, which needs only a `C¹` field, gives
-`dφ_t(p) = 1 + t L + o(t)` again
-(`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional`). Consequently, if `L` is
-injective, then for `t ≠ 0` close to `0` the rest point is a nondegenerate fixed point of the
-time-`t` map (`TauCeti.eventually_isNondegenerateFixedPt_flowOf`): `1` is not an eigenvalue of
-`dφ_t(p)`. For the Hamiltonian vector field of a Morse function this makes the critical points
-nondegenerate constant orbits of `ε F` for small `ε > 0`.
+On a finite-dimensional model the variational equation, which needs only a $`C^1` field, gives
+$`d\varphi_t(p) = 1 + t L + o(t)` again
+({forward}`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional`). Consequently, if
+$`L` is injective, then for $`t \ne 0` close to $`0` the rest point is a nondegenerate fixed point
+of the time-$`t` map ({forward}`TauCeti.eventually_isNondegenerateFixedPt_flowOf`): $`1` is not an
+eigenvalue of $`d\varphi_t(p)`. For the Hamiltonian vector field of a Morse function this makes the
+critical points nondegenerate constant orbits of $`\varepsilon F` for small $`\varepsilon > 0`.
 
-The comparison with the index of a zero is finite-dimensional too. If `p` is a nondegenerate zero,
-`TauCeti.zeroDet I v p = det L ≠ 0`, then the Lefschetz sign `sgn det (1 - dφ_t(p))` of the rest
-point is that of `(-t) ^ Module.finrank ℝ E * det L`
-(`TauCeti.eventually_sign_fixedPointDet_flowOf`); for small `t < 0` it is the index
-`TauCeti.zeroSign I v p = sgn det L` of the zero, and `p` is a nondegenerate fixed point of the
-time-`t` map (`TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`). On an infinite-dimensional
-model every determinant is `1` by Mathlib's convention, so `det L ≠ 0` would not certify
+The comparison with the index of a zero is finite-dimensional too. If $`p` is a nondegenerate zero,
+{name}`TauCeti.zeroDet` $`(I, v, p) = \det L \ne 0`, then the Lefschetz sign
+$`\operatorname{sgn} \det(1 - d\varphi_t(p))` of the rest point is that of
+$`(-t)^{\dim_{\mathbb{R}} E} \det L` ({forward}`TauCeti.eventually_sign_fixedPointDet_flowOf`); for
+small $`t < 0` it is the index {name}`TauCeti.zeroSign` $`(I, v, p) = \operatorname{sgn} \det L` of
+the zero, and $`p` is a nondegenerate fixed point of the time-$`t` map
+({forward}`TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`). On an infinite-dimensional model
+every determinant is $`1` by Mathlib's convention, so $`\det L \ne 0` would not certify
 nondegeneracy there.
 
 ## Main results
 
-* `TauCeti.mem_flowDomain_of_eq_zero`, `TauCeti.flowOf_eq_self_of_eq_zero`: the flow is defined at
-  a rest point for all time and fixes it.
-* `TauCeti.apply_ne_zero_of_forall_flowOf_ne`: a closed orbit of positive least period is not a
+* {forward}`TauCeti.mem_flowDomain_of_eq_zero`, {forward}`TauCeti.flowOf_eq_self_of_eq_zero`: the
+  flow is defined at a rest point for all time and fixes it.
+* {forward}`TauCeti.apply_ne_zero_of_forall_flowOf_ne`: a closed orbit of positive least period is
+  not a rest point.
+* {forward}`TauCeti.mdifferentiableAt_flowOf_of_eq_zero`: the time-$`t` maps are differentiable at a
   rest point.
-* `TauCeti.mdifferentiableAt_flowOf_of_eq_zero`: the time-`t` maps are differentiable at a rest
-  point.
-* `TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero`: the differentials of the time-`t` maps at a rest
-  point have derivative the linearization of the field at `t = 0`.
-* `TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional`: the same linearization for
-  a `C¹` field on a manifold modelled on a finite-dimensional space.
-* `TauCeti.eventually_isNondegenerateFixedPt_flowOf`: on a finite-dimensional manifold, a rest
-  point of a `C¹` field with injective linearization is a nondegenerate fixed point of the time-`t`
-  maps for small `t ≠ 0`.
-* `TauCeti.eventually_sign_fixedPointDet_flowOf`: on a finite-dimensional manifold, at a zero `p`
-  of a `C¹` field with `zeroDet I v p ≠ 0`, `det (1 - dφ_t(p))` has the sign of
-  `(-t) ^ Module.finrank ℝ E * zeroDet I v p` for small `t ≠ 0`.
-* `TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`: on a finite-dimensional manifold, a
-  nondegenerate zero of a `C¹` field is, for small `t < 0`, a nondegenerate fixed point of the
-  time-`t` map of the flow, whose Lefschetz sign is the index of the zero.
+* {forward}`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero`: the differentials of the time-$`t` maps
+  at a rest point have derivative the linearization of the field at $`t = 0`.
+* {forward}`TauCeti.hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional`: the same
+  linearization for a $`C^1` field on a manifold modelled on a finite-dimensional space.
+* {forward}`TauCeti.eventually_isNondegenerateFixedPt_flowOf`: on a finite-dimensional manifold, a
+  rest point of a $`C^1` field with injective linearization is a nondegenerate fixed point of the
+  time-$`t` maps for small $`t \ne 0`.
+* {forward}`TauCeti.eventually_sign_fixedPointDet_flowOf`: on a finite-dimensional manifold, at a
+  zero $`p` of a $`C^1` field with $`\operatorname{zeroDet}(I, v, p) \ne 0`,
+  $`\det(1 - d\varphi_t(p))` has the sign of
+  $`(-t)^{\dim_{\mathbb{R}} E} \operatorname{zeroDet}(I, v, p)` for small $`t \ne 0`.
+* {forward}`TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`: on a finite-dimensional manifold,
+  a nondegenerate zero of a $`C^1` field is, for small $`t < 0`, a nondegenerate fixed point of the
+  time-$`t` map of the flow, whose Lefschetz sign is the index of the zero.
 
 ## References
 
@@ -91,31 +98,31 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {v : (x : M) → TangentSpace I x} {p : M}
 
-/-- **The flow is defined at a rest point for all time.** -/
+/-- *The flow is defined at a rest point for all time.* -/
 theorem mem_flowDomain_of_eq_zero (hp : v p = 0) (t : ℝ) : (t, p) ∈ flowDomain v :=
   mem_flowDomain.2 ((isMIntegralCurve_const hp).maximalIntegralCurveInterval_eq_univ rfl ▸
     mem_univ t)
 
 variable [T2Space M]
 
-/-- **The flow fixes a rest point.** Every time-`t` map of the flow of a `C¹` field fixes a point
-at which the field vanishes. -/
+/-- *The flow fixes a rest point.* Every time-{lean}`t` map of the flow of a $`C^1` field fixes a
+point at which the field vanishes. -/
 theorem flowOf_eq_self_of_eq_zero [IsManifold I 1 M] [BoundarylessManifold I M]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hp : v p = 0) (t : ℝ) :
     flowOf v t p = p :=
   flowOf_eq_of_isMIntegralCurve hv (isMIntegralCurve_const hp) t
 
-/-- **A closed orbit of positive least period is not a rest point.** If the flow of a `C¹` field
-does not return to `p` at any time in `(0, T₀)`, with `T₀ > 0`, then the field does not vanish at
-`p`. -/
+/-- *A closed orbit of positive least period is not a rest point.* If the flow of a $`C^1` field
+does not return to {lean}`p` at any time in $`(0, T_0)`, with $`T_0 > 0`, then the field does not
+vanish at {lean}`p`. -/
 theorem apply_ne_zero_of_forall_flowOf_ne [IsManifold I 1 M] [BoundarylessManifold I M]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {T₀ : ℝ} (hT₀ : 0 < T₀)
     (hmin : ∀ t ∈ Ioo 0 T₀, flowOf v t p ≠ p) : v p ≠ 0 := fun h0 ↦
   hmin (T₀ / 2) ⟨by positivity, by linarith⟩ (flowOf_eq_self_of_eq_zero hv h0 _)
 
-/-- **The time-`t` maps of the flow are differentiable at a rest point.** For a `C¹` field `v` on a
-boundaryless manifold modelled on a Banach space, every time-`t` map of the flow is differentiable
-at a point where `v` vanishes. -/
+/-- *The time-{lean}`t` maps of the flow are differentiable at a rest point.* For a $`C^1` field
+{lean}`v` on a boundaryless manifold modelled on a Banach space, every time-{lean}`t` map of the
+flow is differentiable at a point where {lean}`v` vanishes. -/
 theorem mdifferentiableAt_flowOf_of_eq_zero [CompleteSpace E] [IsManifold I 1 M]
     [BoundarylessManifold I M] (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hp : v p = 0) (t : ℝ) : MDifferentiableAt I I (flowOf v t) p :=
@@ -124,10 +131,10 @@ theorem mdifferentiableAt_flowOf_of_eq_zero [CompleteSpace E] [IsManifold I 1 M]
 
 variable [CompleteSpace E] [I.Boundaryless] [IsManifold I 2 M]
 
-/-- **Linearization of the flow at a rest point.** For a `C²` vector field `v` vanishing at `p`, the
-differentials `dφ_t(p) : T_p M → T_p M` of the time-`t` maps of the flow have derivative at
-`t = 0` the derivative `L` of the coordinate expression of `v` in the preferred chart at `p`, so
-`dφ_t(p) = 1 + t L + o(t)`. -/
+/-- *Linearization of the flow at a rest point.* For a $`C^2` vector field {lean}`v` vanishing at
+{lean}`p`, the differentials $`d\varphi_t(p) : T_p M \to T_p M` of the time-$`t` maps of the flow
+have derivative at $`t = 0` the derivative $`L` of the coordinate expression of {lean}`v` in the
+preferred chart at {lean}`p`, so $`d\varphi_t(p) = 1 + t L + o(t)`. -/
 theorem hasDerivAt_mfderiv_flowOf_of_eq_zero
     (hv : CMDiff 2 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hp : v p = 0) :
     HasDerivAt (fun t ↦ (mfderiv I I (flowOf v t) p : E →L[ℝ] E))
@@ -153,12 +160,12 @@ theorem hasDerivAt_mfderiv_flowOf_of_eq_zero
     (flowOf_eq_self_of_eq_zero hv1 hp t)
 
 omit [CompleteSpace E] in
-/-- **Linearization of the flow of a `C¹` field at a rest point.** On a boundaryless manifold
-modelled on a finite-dimensional space, for a `C¹` vector field `v` vanishing at `p`, the
-differentials `dφ_t(p) : T_p M → T_p M` of the time-`t` maps of the flow have derivative at `t = 0`
-the derivative `L` of the coordinate expression of `v` in the preferred chart at `p`, so
-`dφ_t(p) = 1 + t L + o(t)`. This is the variational equation
-`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf` at the rest point. -/
+/-- *Linearization of the flow of a $`C^1` field at a rest point.* On a boundaryless manifold
+modelled on a finite-dimensional space, for a $`C^1` vector field {lean}`v` vanishing at {lean}`p`,
+the differentials $`d\varphi_t(p) : T_p M \to T_p M` of the time-$`t` maps of the flow have
+derivative at $`t = 0` the derivative $`L` of the coordinate expression of {lean}`v` in the
+preferred chart at {lean}`p`, so $`d\varphi_t(p) = 1 + t L + o(t)`. This is the variational equation
+{name}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf` at the rest point. -/
 theorem hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hp : v p = 0) :
     HasDerivAt (fun t ↦ (mfderiv I I (flowOf v t) p : E →L[ℝ] E))
@@ -181,11 +188,11 @@ theorem hasDerivAt_mfderiv_flowOf_of_eq_zero_of_finiteDimensional [FiniteDimensi
   exact h.congr_deriv (ContinuousLinearMap.comp_id _)
 
 omit [CompleteSpace E] in
-/-- **A rest point with injective linearization is a nondegenerate fixed point of the short-time
-maps.** On a boundaryless manifold modelled on a finite-dimensional space, let `v` be a `C¹` vector
-field vanishing at `p` whose coordinate expression in the preferred chart at `p` has injective
-derivative at the chart image of `p`. Then for every `t ≠ 0` close to `0`, the point `p` is a
-nondegenerate fixed point of the time-`t` map of the flow. -/
+/-- *A rest point with injective linearization is a nondegenerate fixed point of the short-time
+maps.* On a boundaryless manifold modelled on a finite-dimensional space, let {lean}`v` be a $`C^1`
+vector field vanishing at {lean}`p` whose coordinate expression in the preferred chart at {lean}`p`
+has injective derivative at the chart image of {lean}`p`. Then for every $`t \ne 0` close to $`0`,
+the point {lean}`p` is a nondegenerate fixed point of the time-$`t` map of the flow. -/
 theorem eventually_isNondegenerateFixedPt_flowOf [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hp : v p = 0)
     (hL : Injective (fderiv ℝ
@@ -201,13 +208,13 @@ theorem eventually_isNondegenerateFixedPt_flowOf [FiniteDimensional ℝ E]
     mdifferentiableAt_flowOf_of_eq_zero hv hp t, ht⟩
 
 omit [CompleteSpace E] in
-/-- **The Lefschetz sign of a rest point for the short-time maps.** On a boundaryless manifold
-modelled on a finite-dimensional space, let `p` be a zero of a `C¹` vector field `v` with
-`zeroDet I v p ≠ 0`. Then for every `t ≠ 0` close to `0`, the fixed-point determinant
-`det (1 - dφ_t(p))` of the time-`t` map of the flow has the sign of
-`(-t) ^ Module.finrank ℝ E * zeroDet I v p`. (The statement is finite-dimensional: on an
-infinite-dimensional model every determinant is `1` by Mathlib's convention, so it would carry no
-information there.) -/
+/-- *The Lefschetz sign of a rest point for the short-time maps.* On a boundaryless manifold
+modelled on a finite-dimensional space, let {lean}`p` be a zero of a $`C^1` vector field {lean}`v`
+with {lean}`zeroDet I v p ≠ 0`. Then for every $`t \ne 0` close to $`0`, the fixed-point determinant
+$`\det(1 - d\varphi_t(p))` of the time-$`t` map of the flow has the sign of
+$`(-t)^{\dim_{\mathbb{R}} E} \operatorname{zeroDet}(I, v, p)`. (The statement is
+finite-dimensional: on an infinite-dimensional model every determinant is $`1` by Mathlib's
+convention, so it would carry no information there.) -/
 theorem eventually_sign_fixedPointDet_flowOf [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hp : v p = 0)
     (hdet : zeroDet I v p ≠ 0) :
@@ -226,11 +233,11 @@ theorem eventually_sign_fixedPointDet_flowOf [FiniteDimensional ℝ E]
     (mdifferentiableAt_flowOf_of_eq_zero hv hp t).hasMFDerivAt.fixedPointDet_eq_det_one_sub]
 
 omit [CompleteSpace E] in
-/-- **The Lefschetz sign of a zero for the short-time maps of the flow.** On a boundaryless manifold
-modelled on a finite-dimensional space, let `p` be a zero of a `C¹` vector field `v` with
-`zeroDet I v p ≠ 0`. Then for every `t < 0` close to `0`, `p` is a nondegenerate fixed point of the
-time-`t` map of the flow of `v`, and its Lefschetz sign `sgn det (1 - dφ_t(p))` is the index
-`zeroSign I v p` of the zero. -/
+/-- *The Lefschetz sign of a zero for the short-time maps of the flow.* On a boundaryless manifold
+modelled on a finite-dimensional space, let {lean}`p` be a zero of a $`C^1` vector field {lean}`v`
+with {lean}`zeroDet I v p ≠ 0`. Then for every $`t < 0` close to $`0`, {lean}`p` is a nondegenerate
+fixed point of the time-$`t` map of the flow of {lean}`v`, and its Lefschetz sign
+$`\operatorname{sgn} \det(1 - d\varphi_t(p))` is the index {lean}`zeroSign I v p` of the zero. -/
 theorem eventually_fixedPointSign_flowOf_eq_zeroSign [FiniteDimensional ℝ E]
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) (hp : v p = 0)
     (hdet : zeroDet I v p ≠ 0) :

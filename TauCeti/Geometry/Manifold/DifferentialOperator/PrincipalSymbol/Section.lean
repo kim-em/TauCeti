@@ -29,19 +29,20 @@ $`([\cdots[P, f_1], \ldots, f_m] s)(x)` depends only on $`s(x)`
 differentials $`(df_1)_x, \ldots, (df_m)_x`, and is real-multilinear and symmetric in them. This
 gives the *commutator symbol* of $`P` at $`x`,
 
-`TauCeti.sectionCommutatorSymbol I hx P : T_x*M × ⋯ × T_x*M → Hom(V_x, W_x)`,
+{forward}`TauCeti.sectionCommutatorSymbol` $`I` $`hx` $`P` :
+$`T_x^*M \times \cdots \times T_x^*M \to \operatorname{Hom}(V_x, W_x)`,
 $`(df_1(x), \ldots, df_m(x)) \mapsto (s(x) \mapsto ([\cdots[P, f_1], \ldots, f_m] s)(x))`
 ({forward}`TauCeti.sectionCommutatorSymbol_mvfderiv`),
 
 and the *principal symbol* of $`P` at $`x`, in the geometric convention without factors of $`i`,
 
-`TauCeti.sectionPrincipalSymbol I hx P ξ = (1 / m!) σ(ξ, …, ξ) : V_x → W_x`,
+$`\operatorname{sectionPrincipalSymbol}(I, hx, P, \xi) = \frac{1}{m!} \sigma(\xi, \ldots, \xi) : V_x \to W_x`,
 
-so that `σ_geom(P)(df_x) s(x) = (1 / m!) ([⋯[P, f], …, f] s)(x)` with $`m` copies of $`f`
-({forward}`TauCeti.sectionPrincipalSymbol_mvfderiv`). This is the vector bundle version of
-{name}`TauCeti.smoothPrincipalSymbol`, which treats operators on the smooth functions. In the
-Fourier convention of pseudodifferential operators, where `∂ⱼ` has symbol $`i \xi_j`, the principal
-symbol of an operator of order $`m` is $`i^m` times this one.
+so that $`\sigma_{\mathrm{geom}}(P)(df_x)\, s(x) = \frac{1}{m!} ([\cdots[P, f], \ldots, f]\, s)(x)`
+with $`m` copies of $`f` ({forward}`TauCeti.sectionPrincipalSymbol_mvfderiv`). This is the vector
+bundle version of {name}`TauCeti.smoothPrincipalSymbol`, which treats operators on the smooth
+functions. In the Fourier convention of pseudodifferential operators, where $`\partial_j` has symbol
+$`i \xi_j`, the principal symbol of an operator of order $`m` is $`i^m` times this one.
 
 The principal symbol is homogeneous of degree $`m` in the covector, vanishes on operators of lower
 order, and is multiplicative: $`\sigma(P \circ Q) = \sigma(P) \circ \sigma(Q)` when the intermediate
@@ -51,21 +52,22 @@ most $`m + 1` vanishes identically exactly when the operator has order at most $
 polarization so does its principal symbol. An operator of order zero is a $`C^{\infty}(M)`-linear
 map, and its principal symbol is its fibre map.
 
-The principal symbol of the commutator `⁅P, Q⁆ = P ∘ Q - Q ∘ P` of operators on $`\Gamma(V)` of
-orders at most $`m` and $`k` is the commutator of their principal symbols. Unlike the scalar symbols
-of operators on functions, these are endomorphisms of the fibres of $`V` and need not commute. On a
-boundaryless manifold and for $`1 \le m + k`, `⁅P, Q⁆` has order at most $`m + k - 1` exactly when
-they commute at every covector.
+The principal symbol of the commutator $`[P, Q] = P \circ Q - Q \circ P` of operators on
+$`\Gamma(V)` of orders at most $`m` and $`k` is the commutator of their principal symbols. Unlike
+the scalar symbols of operators on functions, these are endomorphisms of the fibres of $`V` and need
+not commute. On a boundaryless manifold and for $`1 \le m + k`, $`[P, Q]` has order at most
+$`m + k - 1` exactly when they commute at every covector.
 
 ## Main definitions
 
-* `TauCeti.sectionCommutatorSymbol I hx`: the commutator symbol at an interior point $`x`, a real
-  multilinear map on the cotangent space $`T_x\cdot M` with values in
+* {forward}`TauCeti.sectionCommutatorSymbol` $`I` $`hx`: the commutator symbol at an interior point
+  $`x`, a real multilinear map on the cotangent space $`T_x\cdot M` with values in
   $`\operatorname{Hom}(V_x, W_x)`, linear in the operator.
-* `TauCeti.sectionPrincipalSymbol I hx P`: the principal symbol of $`P` at $`x`, a homogeneous
-  function of degree $`m` on $`T_x\cdot M` with values in $`\operatorname{Hom}(V_x, W_x)`.
-* `TauCeti.sectionPrincipalSymbolₗ I hx P`: for $`P` of order at most one, the principal symbol at
-  $`x` as a linear map on $`T_x\cdot M`.
+* {forward}`TauCeti.sectionPrincipalSymbol` $`I` $`hx` $`P`: the principal symbol of $`P` at $`x`, a
+  homogeneous function of degree $`m` on $`T_x\cdot M` with values in
+  $`\operatorname{Hom}(V_x, W_x)`.
+* {forward}`TauCeti.sectionPrincipalSymbolₗ` $`I` $`hx` $`P`: for $`P` of order at most one, the
+  principal symbol at $`x` as a linear map on $`T_x\cdot M`.
 
 ## Main results
 
@@ -104,20 +106,20 @@ they commute at every covector.
 * {forward}`TauCeti.sectionPrincipalSymbol_mk_smul`: multiplying the values of an operator by a
   smooth function $`g` multiplies its principal symbol at $`x` by $`g(x)`.
 * {forward}`TauCeti.sectionPrincipalSymbol_mvfderiv_of_order_one`: a first-order operator has
-  `σ_geom(P)(df_x) s(x) = P(f s)(x) - f(x) (P s)(x)`.
+  $`\sigma_{\mathrm{geom}}(P)(df_x)\, s(x) = P(f s)(x) - f(x) (P s)(x)`.
 * {forward}`TauCeti.sectionCommutatorSymbol_mvfderiv_pair`: an operator of order at most two has
   $`[[P, df_x], dg_x] s(x) = ([[P, f], g] s)(x)`.
 * {forward}`TauCeti.sectionCommutatorSymbol_mvfderiv_of_order_two`: a second-order operator has
   $`[[P, df_x], dg_x] s(x) = P(f g s)(x) - f(x) P(g s)(x) - g(x) P(f s)(x) + f(x) g(x) (P s)(x)`.
 * {forward}`TauCeti.sectionPrincipalSymbol_eq_inv_two_smul_sectionCommutatorSymbol`: an operator of
-  order at most two has `σ_geom(P)(ξ) = ½ [[P, ξ], ξ]`.
+  order at most two has $`\sigma_{\mathrm{geom}}(P)(\xi) = \frac{1}{2} [[P, \xi], \xi]`.
 * {forward}`TauCeti.sectionPrincipalSymbol_comp`: principal symbols multiply under composition.
 * {forward}`TauCeti.sectionPrincipalSymbol_comp_sectionPrincipalSymbol_eq_zero`: the principal
   symbols of a complex of differential operators form a complex.
-* {forward}`TauCeti.sectionPrincipalSymbol_lie`: the principal symbol of `⁅P, Q⁆`, of order at most
+* {forward}`TauCeti.sectionPrincipalSymbol_lie`: the principal symbol of $`[P, Q]`, of order at most
   $`m + k`, is the commutator of the principal symbols.
 * {forward}`TauCeti.lie_mem_differentialOperators_iff_forall_commute`: on a boundaryless manifold,
-  `⁅P, Q⁆` has order at most $`n`, where $`m + k = n + 1`, exactly when the principal symbols of
+  $`[P, Q]` has order at most $`n`, where $`m + k = n + 1`, exactly when the principal symbols of
   $`P` and $`Q` commute at every covector; one direction holds at each interior point
   ({forward}`TauCeti.commute_sectionPrincipalSymbol_of_lie_mem_differentialOperators`).
 * {forward}`TauCeti.lie_mem_differentialOperators_of_forall_sectionPrincipalSymbol_eq_smul_id`:
@@ -190,9 +192,10 @@ variable (I) in
 /-- The principal symbol of a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most
 {lean}`m` at an interior point {lean}`x`, in the geometric convention: the homogeneous function of
 degree {lean}`m` on the cotangent space $`T_x\cdot M` with values in $`\operatorname{Hom}(V_x, W_x)`
-given by `σ_geom(P)(df_x) s(x) = (1 / m!) ([⋯[P, f], …, f] s)(x)`, with {lean}`m` copies of $`f`
-({forward}`TauCeti.sectionPrincipalSymbol_mvfderiv`). Its polarization is $`1 / m!` times the
-commutator symbol {name}`TauCeti.sectionCommutatorSymbol`. -/
+given by
+$`\sigma_{\mathrm{geom}}(P)(df_x)\, s(x) = \frac{1}{m!} ([\cdots[P, f], \ldots, f]\, s)(x)`, with
+{lean}`m` copies of $`f` ({forward}`TauCeti.sectionPrincipalSymbol_mvfderiv`). Its polarization is
+$`1 / m!` times the commutator symbol {name}`TauCeti.sectionCommutatorSymbol`. -/
 def sectionPrincipalSymbol (hx : I.IsInteriorPoint x) {m : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (ξ : TangentSpace I x →L[ℝ] ℝ) : V x →ₗ[ℝ] W x :=
@@ -337,7 +340,7 @@ theorem sectionCommutatorSymbol_mvfderiv_of_forall_apply_eq_zero (hx : I.IsInter
 
 /-- The commutator symbol at {lean}`x` in two covectors, evaluated on the differentials at {lean}`x`
 of smooth functions {lean}`f` and {lean}`g` and on the value at {lean}`x` of a smooth section
-{lean}`s`, is the value at {lean}`x` of the double commutator `[[P, f], g] s`. -/
+{lean}`s`, is the value at {lean}`x` of the double commutator $`[[P, f], g]\, s`. -/
 theorem sectionCommutatorSymbol_mvfderiv_pair (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (f g : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) :
@@ -465,7 +468,7 @@ theorem sectionPrincipalSymbol_mk_smul (hx : I.IsInteriorPoint x) {m : ℕ}
   exact smul_comm _ _ _
 
 /-- *The principal symbol of a first-order operator.* For an operator {lean}`P` of order at most
-one, `σ_geom(P)(df_x) s(x) = P(f s)(x) - f(x) (P s)(x)`. -/
+one, $`\sigma_{\mathrm{geom}}(P)(df_x)\, s(x) = P(f s)(x) - f(x) (P s)(x)`. -/
 theorem sectionPrincipalSymbol_mvfderiv_of_order_one (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 1)
     (f : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) :
@@ -494,7 +497,7 @@ theorem sectionCommutatorSymbol_mvfderiv_of_order_two (hx : I.IsInteriorPoint x)
   module
 
 /-- The principal symbol of an operator of order at most two is half its commutator symbol on the
-diagonal: `σ_geom(P)(ξ) = ½ [[P, ξ], ξ]`. -/
+diagonal: $`\sigma_{\mathrm{geom}}(P)(\xi) = \frac{1}{2} [[P, \xi], \xi]`. -/
 theorem sectionPrincipalSymbol_eq_inv_two_smul_sectionCommutatorSymbol (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 2)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -618,7 +621,7 @@ theorem sectionPrincipalSymbol_comp (hx : I.IsInteriorPoint x) {m k : ℕ}
     ContMDiffSection.coe_smul, Pi.smul_apply, smul_smul, hc]
 
 /-- *The symbols of a complex form a complex.* If the differential operators
-$`P : \Gamma(W) \to \Gamma(U)` and $`Q : \Gamma(V) \to \Gamma(W)` satisfy `P Q = 0`, then their
+$`P : \Gamma(W) \to \Gamma(U)` and $`Q : \Gamma(V) \to \Gamma(W)` satisfy $`P Q = 0`, then their
 principal symbols satisfy $`\sigma(P)(\xi) \sigma(Q)(\xi) = 0` at every covector {lean}`ξ`. -/
 theorem sectionPrincipalSymbol_comp_sectionPrincipalSymbol_eq_zero (hx : I.IsInteriorPoint x)
     {m k : ℕ} {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F'', U⟯ m}
@@ -634,8 +637,8 @@ theorem sectionPrincipalSymbol_comp_sectionPrincipalSymbol_eq_zero (hx : I.IsInt
 
 /-- *The principal symbol of a commutator.* For operators {lean}`P` and {lean}`Q` on the smooth
 sections of {lean}`V`, of orders at most {lean}`m` and {lean}`k`, the principal symbol of
-`⁅P, Q⁆ = P ∘ Q - Q ∘ P`, as an operator of order at most $`m + k`, is the commutator of the
-principal symbols. -/
+$`[P, Q] = P \circ Q - Q \circ P`, as an operator of order at most $`m + k`, is the commutator of
+the principal symbols. -/
 theorem sectionPrincipalSymbol_lie (hx : I.IsInteriorPoint x) {m k : ℕ}
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ m)
     (Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ k)
@@ -663,7 +666,7 @@ theorem sectionPrincipalSymbol_lie (hx : I.IsInteriorPoint x) {m k : ℕ}
 
 /-- *Commutators that lose one order have commuting principal symbols.* If operators {lean}`P` and
 {lean}`Q` on the smooth sections of {lean}`V`, of orders at most {lean}`m` and {lean}`k` with
-$`m + k = n + 1`, have a commutator `⁅P, Q⁆` of order at most {lean}`n`, then their principal
+$`m + k = n + 1`, have a commutator $`[P, Q]` of order at most {lean}`n`, then their principal
 symbols commute at every covector at every interior point. -/
 theorem commute_sectionPrincipalSymbol_of_lie_mem_differentialOperators
     (hx : I.IsInteriorPoint x) {m k n : ℕ} (h : m + k = n + 1)
@@ -681,10 +684,10 @@ theorem commute_sectionPrincipalSymbol_of_lie_mem_differentialOperators
 
 /-- *Commutators lose one order exactly when the principal symbols commute.* On a boundaryless
 manifold, for operators {lean}`P` and {lean}`Q` on the smooth sections of {lean}`V`, of orders at
-most {lean}`m` and {lean}`k` with $`m + k = n + 1`, the commutator `⁅P, Q⁆` has order at most
+most {lean}`m` and {lean}`k` with $`m + k = n + 1`, the commutator $`[P, Q]` has order at most
 {lean}`n` if and only if the principal symbols of {lean}`P` and {lean}`Q` commute at every covector.
 For operators between bundles of rank at least two the principal symbols, which are matrices, need
-not commute, and then `⁅P, Q⁆` keeps the order $`m + k`. -/
+not commute, and then $`[P, Q]` keeps the order $`m + k`. -/
 theorem lie_mem_differentialOperators_iff_forall_commute [BoundarylessManifold I M] {m k n : ℕ}
     (h : m + k = n + 1)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F, V⟯ m)
@@ -707,7 +710,7 @@ theorem lie_mem_differentialOperators_iff_forall_commute [BoundarylessManifold I
 /-- *Commutators with an operator of scalar principal symbol lose one order.* On a boundaryless
 manifold, if the principal symbol of {lean}`P`, of order at most {lean}`m`, is a multiple of the
 identity at every covector, then for every operator {lean}`Q` of order at most {lean}`k` on the
-smooth sections of {lean}`V`, with $`m + k = n + 1`, the commutator `⁅P, Q⁆` has order at most
+smooth sections of {lean}`V`, with $`m + k = n + 1`, the commutator $`[P, Q]` has order at most
 {lean}`n`. -/
 theorem lie_mem_differentialOperators_of_forall_sectionPrincipalSymbol_eq_smul_id
     [BoundarylessManifold I M] {m k n : ℕ} (h : m + k = n + 1)

@@ -9,6 +9,8 @@ import TauCeti.Geometry.Manifold.FiberBundle.Pullback.Basic
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullbacks of smooth fibrewise maps
 

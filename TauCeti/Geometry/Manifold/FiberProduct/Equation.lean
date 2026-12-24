@@ -10,26 +10,28 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.RegularValue
 
+set_option doc.verso true
+
 /-!
 # Local equations for transverse fibre products
 
-For maps `f : X → N` and `g : Y → N`, coordinates `φ` on their common target give the
-local equation `φ(f x) - φ(g y) = 0`. On the preimage of the coordinate domain this equation
-cuts out exactly the fibre product. At a pair with `f x = g y`, its derivative is the
-invertible coordinate derivative applied to `df u - dg v`.
+For maps $`f : X \to N` and $`g : Y \to N`, coordinates $`\varphi` on their common target give the
+local equation $`\varphi(f x) - \varphi(g y) = 0`. On the preimage of the coordinate domain this
+equation cuts out exactly the fibre product. At a pair with $`f(x) = g(y)`, its derivative is the
+invertible coordinate derivative applied to $`\operatorname{df}(u) - \operatorname{dg}(v)`.
 
 Consequently the equation is regular exactly when the two derivative ranges span the target
 tangent space. Its kernel is the space of pairs with equal images under the two derivatives,
-with dimension `dim X + dim Y - dim N` in finite dimension at a transverse pair.
+with dimension $`\dim X + \dim Y - \dim N` in finite dimension at a transverse pair.
 These are the local equations and tangent spaces used in the regular-level construction of a
 transverse fibre product. The equal target tangent spaces are identified explicitly by
-`tangentSpaceCast`; no identification of tangent spaces at distinct points is used.
+{name}`tangentSpaceCast`; no identification of tangent spaces at distinct points is used.
 No separation or countability hypotheses on the manifolds are needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013),
-  Theorem 6.30 (transverse preimages), applied to the diagonal in `N × N`.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013),
+  Theorem 6.30 (transverse preimages), applied to the diagonal in $`N \times N`.
 -/
 
 public section
@@ -52,8 +54,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω}
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-/-- The difference of target coordinates, whose zero set locally defines a fibre product.
-Only on the preimage of `φ.source` in both factors does its vanishing characterize equality. -/
+/-- The difference of target coordinates, whose zero set locally defines a fibre product. Only on
+the preimage of {lean}`φ.source` in both factors does its vanishing characterize equality. -/
 def fiberProductEquation (φ : PartialDiffeomorph IN 𝓘(𝕜, EN) N EN n)
     (f : X → N) (g : Y → N) (p : X × Y) : EN :=
   φ (f p.1) - φ (g p.2)
@@ -141,7 +143,8 @@ theorem mem_ker_mvfderiv_fiberProductEquation_iff
   exact (hi.eq_iff' (map_zero _)).trans sub_eq_zero
 
 /-- Transversality is exactly regularity of the local fibre-product equation. The range of
-`dg` is transported to the equal tangent space at `f p.1` before taking the supremum. -/
+$`\operatorname{dg}` is transported to the equal tangent space at {lean}`f p.1` before taking the
+supremum. -/
 theorem isRegularPoint_fiberProductEquation_iff
     (φ : PartialDiffeomorph IN 𝓘(𝕜, EN) N EN n) (hn : n ≠ 0)
     {f : X → N} {g : Y → N} {p : X × Y}

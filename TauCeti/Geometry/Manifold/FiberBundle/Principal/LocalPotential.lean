@@ -10,101 +10,112 @@ import TauCeti.Geometry.Lie.Adjoint.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Smooth.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local potentials of connection forms
 
-Let `A` be a connection form on a smooth principal `G`-bundle `P → B`
-(`TauCeti.PrincipalBundle.IsConnectionForm`), a one-form on the charted total space
-`TauCeti.ManifoldTotalSpace G P` with values in the Lie algebra `𝔤`. Pulled back along a local
-section `s` of `P`, it becomes the **local potential** `s^* A`, a `𝔤`-valued one-form on the base.
-This file proves how the local potential changes with the section, that the potential along
-one section through a point determines the connection over that point, and that conversely local
-potentials which transform correctly glue to a unique connection form.
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`P \to B`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm`), a one-form on the charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P` with values in the Lie algebra $`\mathfrak{g}`.
+Pulled back along a local section $`s` of $`P`, it becomes the *local potential* $`s^* A`, a
+$`\mathfrak{g}`-valued one-form on the base. This file proves how the local potential changes with
+the section, that the potential along one section through a point determines the connection over
+that point, and that conversely local potentials which transform correctly glue to a unique
+connection form.
 
-**The transformation law.** If the section `s` is changed to `s · g` by a map `g` into `G`, the
-potential changes by
+*The transformation law.* If the section $`s` is changed to $`s \cdot g` by a map $`g` into $`G`,
+the potential changes by
 
-`(s · g)^* A = Ad(g⁻¹) (s^* A) + g^* θ`,
+$`(s \cdot g)^* A = \operatorname{Ad}(g^{-1})(s^* A) + g^* \theta`,
 
-where `θ` is the left Maurer–Cartan form of `G` (`TauCeti.leftMaurerCartanForm`), so that
-`g^* θ = g⁻¹ dg` for a matrix group
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`). The
-law holds for maps `s` and `g` defined on any manifold, not only for sections over the base. The
-derivative of `y ↦ s y · g y` is `d(R_g) (ds v) + (θ (dg v))♯` by the Leibniz rule for a right
-action (`TauCeti.mfderiv_op_smul_apply`); equivariance of `A` turns the first term into
-`Ad(g⁻¹) (A (ds v))`, and reproduction `A(ξ♯) = ξ` evaluates the second. For a commutative group
-the adjoint action is trivial and the law reads `(s · g)^* A = s^* A + g^* θ`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_of_isMulCommutative`); for the
-circle and `g = exp (i φ)` this is the familiar change `A + i dφ` of an abelian gauge potential.
-Applied with `s` the identity of the total space and `g` a smooth map `u : P → G`, the same
-theorem computes the pullback of `A` by the map `p ↦ p · u(p)`, which for an equivariant `u` is
-a gauge transformation. Since the pullback at a point depends only on the map near that point
-(`Filter.EventuallyEq.mpullback_eq`), the law holds as well for any second map `s'` equal to `s · g`
-near the point, which is how it is read for two local sections over overlapping open sets.
+where $`\theta` is the left Maurer–Cartan form of $`G` ({name}`TauCeti.leftMaurerCartanForm`), so
+that $`g^* \theta = g^{-1}\, dg` for a matrix group
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`).
+The law holds for maps $`s` and $`g` defined on any manifold, not only for sections over the base.
+The derivative of $`y \mapsto s y \cdot g y` is $`d(R_g)(ds(v)) + (\theta(dg(v)))^\sharp` by the
+Leibniz rule for a right action ({name}`TauCeti.mfderiv_op_smul_apply`); equivariance of $`A` turns
+the first term into $`\operatorname{Ad}(g^{-1})(A(ds(v)))`, and reproduction $`A(\xi^\sharp) = \xi`
+evaluates the second. For a commutative group the adjoint action is trivial and the law reads
+$`(s \cdot g)^* A = s^* A + g^* \theta`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_of_isMulCommutative`);
+for the circle and $`g = \exp(i(\varphi))` this is the familiar change $`A + i\, d\varphi` of an
+abelian gauge potential. Applied with $`s` the identity of the total space and $`g` a smooth map
+$`u : P \to G`, the same theorem computes the pullback of $`A` by the map $`p \mapsto p \cdot u(p)`,
+which for an equivariant $`u` is a gauge transformation. Since the pullback at a point depends only
+on the map near that point ({name}`Filter.EventuallyEq.mpullback_eq`), the law holds as well for any
+second map $`s'` equal to $`s \cdot g` near the point, which is how it is read for two local
+sections over overlapping open sets.
 
-**Uniqueness.** A connection form is determined over a point `b` of the base by its local
-potential at `b` along one section through `b`. At the point `s b` every tangent vector `w` is
-`ds (dπ w)` plus a vertical vector `ξ♯`, since `π ∘ s = id` near `b`
-(`TauCeti.PrincipalBundle.exists_eq_mfderiv_add_rightFundamentalVectorField`), so
-`A (w) = (s^* A)(dπ w) + ξ`, and equivariance carries this to the whole fibre over `b`, which is
-the orbit of `s b`. Hence two connection forms whose potentials along `s` agree at `b` agree at
-every point of the fibre over `b`
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mpullback_apply_eq`).
+*Uniqueness.* A connection form is determined over a point $`b` of the base by its local potential
+at $`b` along one section through $`b`. At the point $`s(b)` every tangent vector $`w` is
+$`ds(d\pi(w))` plus a vertical vector $`\xi^\sharp`, since $`\pi \circ s = id` near $`b`
+({name}`TauCeti.PrincipalBundle.exists_eq_mfderiv_add_rightFundamentalVectorField`), so
+$`A(w) = (s^* A)(d\pi(w)) + \xi`, and equivariance carries this to the whole fibre over $`b`, which
+is the orbit of $`s(b)`. Hence two connection forms whose potentials along $`s` agree at $`b` agree
+at every point of the fibre over $`b`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mpullback_apply_eq`).
 
-**Gluing.** Conversely, let `σ i` be sections, smooth over open sets `U i` covering the base, and
-`a i` smooth `𝔤`-valued one-forms on `U i` with `a j - g^* θ = Ad(g⁻¹) (a i)` wherever
-`σ j = σ i · g`. Then there is exactly one connection form with local potential `a i` along each
-`σ i` (`TauCeti.PrincipalBundle.existsUnique_isConnectionForm_mpullback_eq`). Over `U i`, a point
-is `x = σ i (π x) · h(x)` for the relative fibre coordinate `h`, the division map
-`TauCeti.PrincipalBundle.division` from `σ i (π x)` to `x`, which is smooth, and
+*Gluing.* Conversely, let $`\sigma i` be sections, smooth over open sets $`U i` covering the base,
+and $`a i` smooth $`\mathfrak{g}`-valued one-forms on $`U i` with
+$`a j - g^* \theta = \operatorname{Ad}(g^{-1})(a i)` wherever $`\sigma j = \sigma i \cdot g`. Then
+there is exactly one connection form with local potential $`a i` along each $`\sigma i`
+({forward}`TauCeti.PrincipalBundle.existsUnique_isConnectionForm_mpullback_eq`). Over $`U i`, a
+point is $`x = \sigma i (\pi(x)) \cdot h(x)` for the relative fibre coordinate $`h`, the division
+map {name}`TauCeti.PrincipalBundle.division` from $`\sigma i (\pi(x))` to $`x`, which is smooth, and
 
-`A_i = Ad(h⁻¹) (π^* a i) + h^* θ`
+$`A_i = \operatorname{Ad}(h^{-1})(\pi^* a i) + h^* \theta`
 
-is a connection form there, by the same computation as for the transformation law: `dπ` kills
-fundamental vector fields, `h` carries them to left-invariant vector fields and intertwines the
-right actions. Its pullback along `σ j` at a point `b` of `U i ∩ U j` is
-`Ad(g⁻¹) (a i) + g^* θ = a j`, where `g = h ∘ σ j` is the transition from `σ i` to `σ j`.
-A smooth partition of unity on the base, subordinate to the sets `U i`, glues the forms `A_i` as in
-the existence of connection forms
-(`TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul` and
-`TauCeti.isSmoothForm_sum_finsupport_smul`): the weights add up to `1`, so reproduction and the
-prescribed potentials survive, and they are invariant under the action, so equivariance does.
-Uniqueness is the previous paragraph. For the abelian group `U(1)` these are the local potentials
-`a i` of a Hermitian connection with `a j = a i + i dφ_ij` on overlaps.
+is a connection form there, by the same computation as for the transformation law: $`d\pi` kills
+fundamental vector fields, $`h` carries them to left-invariant vector fields and intertwines the
+right actions. Its pullback along $`\sigma j` at a point $`b` of $`U i \cap U j` is
+$`\operatorname{Ad}(g^{-1})(a i) + g^* \theta = a j`, where $`g = h \circ \sigma j` is the
+transition from $`\sigma i` to $`\sigma j`. A smooth partition of unity on the base, subordinate to
+the sets $`U i`, glues the forms $`A_i` as in the existence of connection forms
+({name}`TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul` and
+{name}`TauCeti.isSmoothForm_sum_finsupport_smul`): the weights add up to $`1`, so reproduction and
+the prescribed potentials survive, and they are invariant under the action, so equivariance does.
+Uniqueness is the previous paragraph. For the abelian group $`U(1)` these are the local potentials
+$`a i` of a Hermitian connection with $`a j = a i + i\, d\varphi_{ij}` on overlaps.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.relCoord`: the fibre coordinate `h(x) = division G (σ (π x)) x` of `x`
-  relative to a section `σ`.
-* `TauCeti.PrincipalBundle.roughSectionConnectionForm`: the rough one-form
-  `Ad(h⁻¹) (π^* a) + h^* θ` associated to a section `σ` and base one-form `a`.
-* `TauCeti.PrincipalBundle.sectionConnectionForm`: for a globally smooth section `σ` and smooth
-  base one-form `a`, `roughSectionConnectionForm` packaged as a `SmoothForm`.
+* {forward}`TauCeti.PrincipalBundle.relCoord`: the fibre coordinate
+  $`h(x) = \operatorname{division}(G, \sigma(\pi(x)), x)` of $`x` relative to a section $`\sigma`.
+* {forward}`TauCeti.PrincipalBundle.roughSectionConnectionForm`: the rough one-form
+  $`\operatorname{Ad}(h^{-1})(\pi^* a) + h^* \theta` associated to a section $`\sigma` and base
+  one-form $`a`.
+* {forward}`TauCeti.PrincipalBundle.sectionConnectionForm`: for a globally smooth section $`\sigma`
+  and smooth base one-form $`a`,
+  {forward (full := TauCeti.PrincipalBundle.roughSectionConnectionForm)}`roughSectionConnectionForm`
+  packaged as a {name (full := TauCeti.SmoothForm)}`SmoothForm`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`: the
-  transformation law `(s · g)^* A = Ad(g⁻¹) (s^* A) + g^* θ`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_sub_mpullback_apply`: the same law for
-  a local section `s = s₀ g` written in the preferred section `s₀`
-  (`TauCeti.PrincipalBundle.preferredSection`), the point with coordinate `1` in the preferred
-  trivialization.
-* `TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mpullback_apply_eq`: a connection form is
-  determined over a point by its local potential there.
-* `TauCeti.PrincipalBundle.isConnectionForm_sectionConnectionForm`,
-  `TauCeti.PrincipalBundle.mpullback_sectionConnectionForm`, and
-  `TauCeti.PrincipalBundle.IsConnectionForm.eq_sectionConnectionForm_of_mpullback_eq`: for a
-  globally smooth section `σ`, `sectionConnectionForm` is the unique connection form with local
-  potential `a` along `σ`.
-* `TauCeti.PrincipalBundle.existsUnique_isConnectionForm_mpullback_eq`: local potentials which
-  transform correctly glue to a unique connection form.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`:
+  the transformation law $`(s \cdot g)^* A = \operatorname{Ad}(g^{-1})(s^* A) + g^* \theta`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_sub_mpullback_apply`: the same
+  law for a local section $`s = s_0 g` written in the preferred section $`s_0`
+  ({name}`TauCeti.PrincipalBundle.preferredSection`), the point with coordinate $`1` in the
+  preferred trivialization.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mpullback_apply_eq`: a connection
+  form is determined over a point by its local potential there.
+* {forward}`TauCeti.PrincipalBundle.isConnectionForm_sectionConnectionForm`,
+  {forward}`TauCeti.PrincipalBundle.mpullback_sectionConnectionForm`, and
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_sectionConnectionForm_of_mpullback_eq`: for
+  a globally smooth section $`\sigma`,
+  {forward (full := TauCeti.PrincipalBundle.sectionConnectionForm)}`sectionConnectionForm` is the
+  unique connection form with local potential $`a` along $`\sigma`.
+* {forward}`TauCeti.PrincipalBundle.existsUnique_isConnectionForm_mpullback_eq`: local potentials
+  which transform correctly glue to a unique connection form.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1, Proposition 1.4 (the local form of a connection and its transformation law).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.4 (local descriptions of principal connections, and their gluing).
 -/
 
@@ -138,15 +149,16 @@ variable {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 /-! ### The transformation law -/
 
-/-- **The transformation law of local potentials.** Let `A` be a connection form, and `s` and `g`
-maps from a manifold into the total space and into the structure group, differentiable at `x`.
-The pullback of `A` along `y ↦ s y · g y` satisfies
+/-- *The transformation law of local potentials.* Let {lean}`A` be a connection form, and {lean}`s`
+and {lean}`g` maps from a manifold into the total space and into the structure group, differentiable
+at {lean}`x`. The pullback of {lean}`A` along $`y \mapsto s y \cdot g y` satisfies
 
-`(s · g)^* A - g^* θ = Ad(g⁻¹) (s^* A)`
+$`(s \cdot g)^* A - g^* \theta = \operatorname{Ad}(g^{-1})(s^* A)`
 
-at `x`, where `θ` is the left Maurer–Cartan form, so `g^* θ = g⁻¹ dg` for a matrix group. For a
-local section `s` of the bundle this is the change `(s · g)^* A = Ad(g⁻¹) (s^* A) + g^* θ` of the
-local potential `s^* A` under the change of section `s ↦ s · g`. -/
+at {lean}`x`, where $`\theta` is the left Maurer–Cartan form, so $`g^* \theta = g^{-1}\, dg` for a
+matrix group. For a local section {lean}`s` of the bundle this is the change
+$`(s \cdot g)^* A = \operatorname{Ad}(g^{-1})(s^* A) + g^* \theta` of the local potential $`s^* A`
+under the change of section $`s \mapsto s \cdot g`. -/
 theorem mpullback_op_smul_apply_sub_mpullback_apply (hA : IsConnectionForm A)
     {s : M → ManifoldTotalSpace G P} {g : M → G} {x : M}
     (hs : MDifferentiableAt IM (IB.prod IG) s x) (hg : MDifferentiableAt IM IG g x)
@@ -169,9 +181,9 @@ theorem mpullback_op_smul_apply_sub_mpullback_apply (hA : IsConnectionForm A)
   rw [hθ]
   exact add_sub_cancel_right _ _
 
-/-- **The transformation law for a commutative structure group.** When `G` is commutative its
-adjoint action is trivial, and the pullback of a connection form `A` along `y ↦ s y · g y` is
-`(s · g)^* A = s^* A + g^* θ`. -/
+/-- *The transformation law for a commutative structure group.* When {lean}`G` is commutative its
+adjoint action is trivial, and the pullback of a connection form {lean}`A` along
+$`y \mapsto s y \cdot g y` is $`(s \cdot g)^* A = s^* A + g^* \theta`. -/
 theorem mpullback_op_smul_apply_of_isMulCommutative [IsMulCommutative G]
     (hA : IsConnectionForm A) {s : M → ManifoldTotalSpace G P} {g : M → G} {x : M}
     (hs : MDifferentiableAt IM (IB.prod IG) s x) (hg : MDifferentiableAt IM IG g x)
@@ -184,11 +196,11 @@ theorem mpullback_op_smul_apply_of_isMulCommutative [IsMulCommutative G]
   -- The identity of the Lie algebra applied to a value in the model space `EG`.
   rfl
 
-/-- **The local potential along a local section.** Let `A` be a connection form, and `s` a local
-section of `P` differentiable at `x`, so that near `x` it is `s = s₀ g` with `s₀` the preferred
-section at `x` and `g` the coordinate of `s` in the preferred trivialization at `x`
-(`TauCeti.PrincipalBundle.eventuallyEq_op_smul_preferredSection`). Then at `x`,
-`s^* A - g^* θ = Ad(g⁻¹) (s₀^* A)`. -/
+/-- *The local potential along a local section.* Let {lean}`A` be a connection form, and {lean}`s` a
+local section of {lean}`P` differentiable at {lean}`x`, so that near {lean}`x` it is $`s = s_0 g`
+with $`s_0` the preferred section at {lean}`x` and $`g` the coordinate of {lean}`s` in the preferred
+trivialization at {lean}`x` ({name}`TauCeti.PrincipalBundle.eventuallyEq_op_smul_preferredSection`).
+Then at {lean}`x`, $`s^* A - g^* \theta = \operatorname{Ad}(g^{-1})(s_0^* A)`. -/
 theorem mpullback_apply_sub_mpullback_apply (hA : IsConnectionForm A) {s : ∀ y, P y} {x : B}
     (hs : MDifferentiableAt IB (IB.prod IG)
       (fun y ↦ ManifoldTotalSpace.homeomorph G P ⟨y, s y⟩) x) (v : TangentSpace IB x) :
@@ -205,10 +217,10 @@ theorem mpullback_apply_sub_mpullback_apply (hA : IsConnectionForm A) {s : ∀ y
 
 /-! ### Uniqueness -/
 
-/-- **A connection form is determined by a local potential.** Let `s` be a map from the base into
-the total space which is a section near `b` and differentiable at `b`. If two connection forms
-have the same local potential `s^* A = s^* A'` at `b`, they agree at every point of the fibre over
-`b`. -/
+/-- *A connection form is determined by a local potential.* Let {lean}`s` be a map from the base
+into the total space which is a section near {lean}`b` and differentiable at {lean}`b`. If two
+connection forms have the same local potential $`s^* A = s^* A'` at {lean}`b`, they agree at every
+point of the fibre over {lean}`b`. -/
 theorem apply_eq_of_mpullback_apply_eq (hA : IsConnectionForm A) (hA' : IsConnectionForm A')
     {s : B → ManifoldTotalSpace G P} {b : B} (hs : MDifferentiableAt IB (IB.prod IG) s b)
     (hsec : (fun y ↦ ((ManifoldTotalSpace.homeomorph G P).symm (s y)).proj) =ᶠ[𝓝 b] id)
@@ -246,14 +258,14 @@ end IsConnectionForm
 
 section Gluing
 
-/-- The fibre coordinate of `x` relative to the section `σ`: the element `h` of the group with
-`x = σ (π x) · h`, the division map from `σ (π x)` to `x`. -/
+/-- The fibre coordinate of {lean}`x` relative to the section {lean}`σ`: the element $`h` of the
+group with $`x = \sigma(\pi(x)) \cdot h`, the division map from $`\sigma(\pi(x))` to {lean}`x`. -/
 def relCoord (σ : ∀ b, P b) (x : ManifoldTotalSpace G P) : G :=
   division G (σ ((ManifoldTotalSpace.homeomorph G P).symm x).proj)
     ((ManifoldTotalSpace.homeomorph G P).symm x).snd
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- Evaluating `relCoord σ` on `(b, p)` gives `division G (σ b) p`. -/
+/-- Evaluating {lean}`relCoord (G := G) σ` on $`(b, p)` gives {lean}`division G (σ b) p`. -/
 @[simp]
 theorem relCoord_homeomorph (σ : ∀ b, P b) (b : B) (p : P b) :
     relCoord σ (ManifoldTotalSpace.homeomorph G P ⟨b, p⟩) = division G (σ b) p := by
@@ -269,8 +281,8 @@ theorem relCoord_op_smul (σ : ∀ b, P b) (x : ManifoldTotalSpace G P) (g : G) 
 variable {σ : ∀ b, P b} {U : Set B}
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- Over an open set `U` on which the section `σ` is smooth, the relative fibre coordinate is
-smooth. -/
+/-- Over an open set {lean}`U` on which the section {lean}`σ` is smooth, the relative fibre
+coordinate is smooth. -/
 theorem contMDiffAt_relCoord (hU : IsOpen U)
     (hσ : ContMDiffOn IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩) U)
     {x : ManifoldTotalSpace G P} (hx : proj G P x ∈ U) :
@@ -279,10 +291,11 @@ theorem contMDiffAt_relCoord (hU : IsOpen U)
     ((hU.preimage (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG).continuous).mem_nhds hx)
 
 variable (IG) in
-/-- The rough candidate connection form `Ad(h⁻¹) (π^* a) + h^* θ` associated to a section `σ` and
-base one-form `a`, where `h = relCoord σ` is the relative fibre coordinate. For a globally smooth
-section `σ` and smooth `a`, `sectionConnectionForm` packages this as a smooth connection form with
-local potential `a`. -/
+/-- The rough candidate connection form $`\operatorname{Ad}(h^{-1})(\pi^* a) + h^* \theta`
+associated to a section {lean}`σ` and base one-form {lean}`a`, where
+$`h = \operatorname{relCoord}(\sigma)` is the relative fibre coordinate. For a globally smooth
+section {lean}`σ` and smooth {lean}`a`, {forward}`sectionConnectionForm` packages this as a smooth
+connection form with local potential {lean}`a`. -/
 def roughSectionConnectionForm (σ : ∀ b, P b) (a : RoughForm IB B EG 1) :
     RoughForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1 :=
   RoughForm.wedgeWith (ContinuousLinearMap.id ℝ (EG →L[ℝ] EG))
@@ -294,8 +307,8 @@ def roughSectionConnectionForm (σ : ∀ b, P b) (a : RoughForm IB B EG 1) :
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] [IsManifold IB ∞ B]
   [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- Pointwise evaluation of `roughSectionConnectionForm`: at `x` with relative fibre coordinate `h`,
-`ω_x v = Ad(h⁻¹) ((π^* a)_x v) + (h^* θ)_x v`. -/
+/-- Pointwise evaluation of {name}`roughSectionConnectionForm`: at {lean}`x` with relative fibre
+coordinate $`h`, $`\omega_x(v) = \operatorname{Ad}(h^{-1})((\pi^* a)_x(v)) + (h^* \theta)_x(v)`. -/
 theorem roughSectionConnectionForm_apply (a : RoughForm IB B EG 1)
     (x : ManifoldTotalSpace G P) (v : TangentSpace (IB.prod IG) x) :
     roughSectionConnectionForm IG σ a x ![v] =
@@ -313,8 +326,8 @@ theorem roughSectionConnectionForm_apply (a : RoughForm IB B EG 1)
   -- Both sides agree in the model space `EG`, which is definitionally `GroupLieAlgebra IG G`.
   rfl
 
-/-- Over an open set `U` on which the section `σ` and the form `a` are smooth, the local
-connection form is smooth. -/
+/-- Over an open set {lean}`U` on which the section {lean}`σ` and the form {lean}`a` are smooth, the
+local connection form is smooth. -/
 theorem contMDiffAt_roughSectionConnectionForm (hU : IsOpen U)
     (hσ : ContMDiffOn IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩) U)
     {a : RoughForm IB B EG 1}
@@ -338,8 +351,8 @@ theorem contMDiffAt_roughSectionConnectionForm (hU : IsOpen U)
   exact ((contMDiffAt_ofFunction_iff.2 hAd).wedgeWith_form _ hpot).add_section hθ
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- At a point `x` where `relCoord σ` is differentiable, `roughSectionConnectionForm` reproduces the
-generators of fundamental vector fields. -/
+/-- At a point {lean}`x` where {lean}`relCoord (G := G) σ` is differentiable,
+{name}`roughSectionConnectionForm` reproduces the generators of fundamental vector fields. -/
 theorem roughSectionConnectionForm_apply_rightFundamentalVectorField (a : RoughForm IB B EG 1)
     {x : ManifoldTotalSpace G P} (hd : MDifferentiableAt (IB.prod IG) IG (relCoord σ) x)
     (ξ : GroupLieAlgebra IG G) :
@@ -355,8 +368,8 @@ theorem roughSectionConnectionForm_apply_rightFundamentalVectorField (a : RoughF
   exact key _ ξ
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- When `relCoord σ` is differentiable at both `x` and `op g • x`, `roughSectionConnectionForm` is
-equivariant under right translation by `g`. -/
+/-- When {lean}`relCoord (G := G) σ` is differentiable at both {lean}`x` and {lean}`op g • x`,
+{name}`roughSectionConnectionForm` is equivariant under right translation by {lean}`g`. -/
 theorem roughSectionConnectionForm_apply_mfderiv_op_smul (a : RoughForm IB B EG 1)
     {x : ManifoldTotalSpace G P} (g : G) (hd : MDifferentiableAt (IB.prod IG) IG (relCoord σ) x)
     (hd' : MDifferentiableAt (IB.prod IG) IG (relCoord σ) (op g • x))
@@ -394,10 +407,10 @@ theorem roughSectionConnectionForm_apply_mfderiv_op_smul (a : RoughForm IB B EG 
   exact key _ _ _ _ _ _ hpot' hθ
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- **The local connection form has the prescribed potentials.** Let `σ` and `σ'` be sections,
-smooth over open sets `U` and `U'`, and `a` and `a'` one-forms satisfying the transformation law
-at `b ∈ U ∩ U'`. Then the pullback along `σ'` of the local connection form with potential `a`
-along `σ` is `a'` at `b`. -/
+/-- *The local connection form has the prescribed potentials.* Let {lean}`σ` and {lean}`σ'` be
+sections, smooth over open sets {lean}`U` and {lean}`U'`, and {lean}`a` and {lean}`a'` one-forms
+satisfying the transformation law at $`b \in U \cap U'`. Then the pullback along {lean}`σ'` of the
+local connection form with potential {lean}`a` along {lean}`σ` is {lean}`a'` at {lean}`b`. -/
 theorem roughSectionConnectionForm_apply_mfderiv_of_sub_eq (hU : IsOpen U)
     (hσ : ContMDiffOn IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩) U)
     {U' : Set B} {σ' : ∀ b, P b} (hU' : IsOpen U')
@@ -434,8 +447,9 @@ theorem roughSectionConnectionForm_apply_mfderiv_of_sub_eq (hU : IsOpen U)
     v)).symm
 
 variable (IG) in
-/-- **The global connection form determined by a smooth global section `σ` and base one-form `a`**,
-packaging `roughSectionConnectionForm IG σ a.val` as a `SmoothForm`. -/
+/-- *The global connection form determined by a smooth global section {lean}`σ` and base one-form
+{lean}`a`*, packaging $`\operatorname{roughSectionConnectionForm}(IG, \sigma, a)` as a
+{name}`SmoothForm`. -/
 def sectionConnectionForm (σ : ∀ b, P b)
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
     (a : SmoothForm IB B EG 1) :
@@ -448,15 +462,16 @@ def sectionConnectionForm (σ : ∀ b, P b)
         a.contMDiff.contMDiffOn (mem_univ (proj G P x))
     exact his.mem_smoothBundleForms⟩
 
-/-- The underlying rough form of `sectionConnectionForm` is `roughSectionConnectionForm`. -/
+/-- The underlying rough form of {name}`sectionConnectionForm` is
+{name}`roughSectionConnectionForm`. -/
 theorem sectionConnectionForm_val
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
     (a : SmoothForm IB B EG 1) :
     (sectionConnectionForm IG σ hσ a).val = roughSectionConnectionForm IG σ a.val :=
   (rfl)
 
-/-- Pointwise evaluation of `sectionConnectionForm`: at `x` with relative fibre coordinate `h`,
-`ω_x v = Ad(h⁻¹) ((π^* a)_x v) + (h^* θ)_x v`. -/
+/-- Pointwise evaluation of {name}`sectionConnectionForm`: at {lean}`x` with relative fibre
+coordinate $`h`, $`\omega_x(v) = \operatorname{Ad}(h^{-1})((\pi^* a)_x(v)) + (h^* \theta)_x(v)`. -/
 theorem sectionConnectionForm_apply
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
     (a : SmoothForm IB B EG 1) (x : ManifoldTotalSpace G P) (v : TangentSpace (IB.prod IG) x) :
@@ -468,7 +483,7 @@ theorem sectionConnectionForm_apply
           (leftMaurerCartanForm IG G).val x ![v]) :=
   roughSectionConnectionForm_apply a.val x v
 
-/-- `sectionConnectionForm IG σ hσ a` is a principal connection form on `P`. -/
+/-- {lean}`sectionConnectionForm IG σ hσ a` is a principal connection form on {lean}`P`. -/
 theorem isConnectionForm_sectionConnectionForm
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
     (a : SmoothForm IB B EG 1) :
@@ -483,7 +498,7 @@ theorem isConnectionForm_sectionConnectionForm
       ((contMDiffAt_relCoord isOpen_univ hσ.contMDiffOn (mem_univ _)).mdifferentiableAt (by simp))
       v
 
-/-- The pullback of `sectionConnectionForm IG σ hσ a` along `σ` is `a`. -/
+/-- The pullback of {lean}`sectionConnectionForm IG σ hσ a` along {lean}`σ` is {lean}`a`. -/
 @[simp]
 theorem mpullback_sectionConnectionForm
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
@@ -503,8 +518,8 @@ theorem mpullback_sectionConnectionForm
     sub_zero, hgb, inv_one, Lie.adjointContinuousLinearMap_one]
   exact (ContinuousLinearMap.id_apply (R₁ := ℝ) (a.val b ![w])).symm
 
-/-- **Every connection form is determined by its local potential along a smooth global section**:
-`A = sectionConnectionForm IG σ hσ (σ^* A)`. -/
+/-- *Every connection form is determined by its local potential along a smooth global section*:
+$`A = \operatorname{sectionConnectionForm}(IG, \sigma, h\sigma, \sigma^* A)`. -/
 theorem IsConnectionForm.eq_sectionConnectionForm_mpullback
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} (hA : IsConnectionForm A)
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩)) :
@@ -523,8 +538,9 @@ theorem IsConnectionForm.eq_sectionConnectionForm_mpullback
     rfl
   exact congrArg (fun φ ↦ φ ![w]) h
 
-/-- **Uniqueness of `sectionConnectionForm`**: a connection form on `P` whose local potential
-along a smooth global section `σ` is `a` equals `sectionConnectionForm IG σ hσ a`. -/
+/-- *Uniqueness of {name}`sectionConnectionForm`*: a connection form on {lean}`P` whose local
+potential along a smooth global section {lean}`σ` is {lean}`a` equals
+{lean}`sectionConnectionForm IG σ hσ a`. -/
 theorem IsConnectionForm.eq_sectionConnectionForm_of_mpullback_eq
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} (hA : IsConnectionForm A)
     (hσ : ContMDiff IB (IB.prod IG) ∞ (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ b⟩))
@@ -539,14 +555,16 @@ variable {ι : Type*} {U : ι → Set B} {σ : ι → ∀ b, P b}
   {a : ι → RoughForm IB B EG 1} {ρ : SmoothPartitionOfUnity ι IB B}
 
 variable (IG) in
-/-- The local connection forms with potentials `a i` along `σ i`, glued by a partition of unity
-`ρ` on the base. -/
+/-- The local connection forms with potentials $`a i` along $`\sigma i`, glued by a partition of
+unity {lean}`ρ` on the base. -/
 private def gluedForm (ρ : SmoothPartitionOfUnity ι IB B) (σ : ι → ∀ b, P b)
     (a : ι → RoughForm IB B EG 1) : RoughForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1 :=
   fun x ↦ ∑ i ∈ ρ.finsupport (proj G P x),
     ρ i (proj G P x) • roughSectionConnectionForm IG (σ i) (a i) x
 
-/-- The glued form is a connection form, given sections `σ i` smooth over the open sets `U i`. -/
+/-- The glued form is a connection form, given sections $`\sigma i` smooth over the open sets
+$`U i`.
+-/
 private theorem isConnectionForm_gluedForm (hU : ∀ i, IsOpen (U i))
     (hσ : ∀ i, ContMDiffOn IB (IB.prod IG) ∞
       (fun b ↦ ManifoldTotalSpace.homeomorph G P ⟨b, σ i b⟩) (U i))
@@ -581,22 +599,22 @@ private theorem mpullback_gluedForm (hU : ∀ i, IsOpen (U i))
 
 end Glued
 
-/-- **Gluing local potentials.** Let `σ i` be local sections of a smooth principal bundle, smooth
-over open sets `U i` covering the base, and `a i` one-forms on the base with values in the Lie
-algebra, smooth over `U i`, which transform like local potentials: wherever `σ j = σ i · g` near a
-point `b` of `U i ∩ U j`,
+/-- *Gluing local potentials.* Let $`\sigma i` be local sections of a smooth principal bundle,
+smooth over open sets $`U i` covering the base, and $`a i` one-forms on the base with values in the
+Lie algebra, smooth over $`U i`, which transform like local potentials: wherever
+$`\sigma j = \sigma i \cdot g` near a point $`b` of $`U i \cap U j`,
 
-`a j - g^* θ = Ad(g⁻¹) (a i)`
+$`a j - g^* \theta = \operatorname{Ad}(g^{-1})(a i)`
 
-at `b`, with `θ` the left Maurer–Cartan form. Then there is exactly one connection form `A` whose
-local potential along each `σ i` is `a i` over `U i`. The local potentials of every connection form
-transform in this way, by the transformation law
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`) and
-locality of pullbacks (`Filter.EventuallyEq.mpullback_eq`), so connection forms are the same as
-compatible families of local potentials.
+at $`b`, with $`\theta` the left Maurer–Cartan form. Then there is exactly one connection form $`A`
+whose local potential along each $`\sigma i` is $`a i` over $`U i`. The local potentials of every
+connection form transform in this way, by the transformation law
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`) and
+locality of pullbacks ({name}`Filter.EventuallyEq.mpullback_eq`), so connection forms are the same
+as compatible families of local potentials.
 
 The base is assumed Hausdorff, σ-compact and finite-dimensional, as for the existence of connection
-forms (`TauCeti.PrincipalBundle.exists_isConnectionForm`): the connection form is glued with a
+forms ({name}`TauCeti.PrincipalBundle.exists_isConnectionForm`): the connection form is glued with a
 smooth partition of unity. -/
 theorem existsUnique_isConnectionForm_mpullback_eq [FiniteDimensional ℝ EB] [T2Space B]
     [SigmaCompactSpace B] {ι : Type*} {U : ι → Set B} (hU : ∀ i, IsOpen (U i))

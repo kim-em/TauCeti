@@ -21,14 +21,14 @@ with $`V` of finite rank, and let $`P : \Gamma(V) \to \Gamma(W)` be a differenti
 at most $`m` in Grothendieck's sense ({name}`TauCeti.differentialOperators`). Its *leading
 coefficient* at an interior point $`x` is the linear map
 
-`A_x : Mult^m(T_xM, V_x) → W_x`,
+$`A_x : \operatorname{Mult}^m(T_xM, V_x) \to W_x`,
 $`A_x(T) = (1 / m!) \sum_k [\cdots[P, e^{k_1}], \ldots, e^{k_m}] (T(e_{k_1}, \ldots, e_{k_m}))`
 
 ({forward}`TauCeti.sectionLeadingCoefficient`), contracting a continuous multilinear map
-`T : T_xM × ⋯ × T_xM → V_x` with the commutator symbol of $`P`
-({name}`TauCeti.sectionCommutatorSymbol`) along a basis $`(e_k)` of `T_xM` and its dual basis
-$`(e^k)`; the sum runs over all `k : Fin m → Fin (dim M)`. It does not depend on the basis: it is
-the unique linear map with
+$`T : T_xM \times \cdots \times T_xM \to V_x` with the commutator symbol of $`P`
+({name}`TauCeti.sectionCommutatorSymbol`) along a basis $`(e_k)` of $`T_xM` and its dual basis
+$`(e^k)`; the sum runs over all $`k : \operatorname{Fin}(m) \to \operatorname{Fin}(\dim M)`. It does
+not depend on the basis: it is the unique linear map with
 
 $`A_x(\xi_1 \otimes \cdots \otimes \xi_m \otimes v) = (1 / m!) [\cdots[P, \xi_1], \ldots, \xi_m] v`,
 
@@ -45,31 +45,39 @@ jets of top order
 vanishes when $`P` has order at most $`m - 1`
 ({forward}`TauCeti.sectionLeadingCoefficient_eq_zero_of_mem_differentialOperators`), and near each
 point it is given by iterated commutators of $`P` with cut-off coordinate functions, so it sends
-smooth sections of `Mult^m(TM, V)` to smooth sections of $`W`
+smooth sections of $`\operatorname{Mult}^m(TM, V)` to smooth sections of $`W`
 ({forward}`TauCeti.contMDiff_sectionLeadingCoefficient`).
 
 The leading coefficient is meant as the top coefficient $`A_m` of the expansion
-`P σ = ∑_{j ≤ m} A_j(∇ʲσ)` of $`P` through a connection on $`V` and one on `TM`, in which the
-iterated covariant derivative `∇ʲσ` is a section of `Mult^j(TM, V)`. It is defined from the
-commutator symbol alone, without connections. For $`m = 1` and $`m = 2` this expansion is
-`CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient` and
-`CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`, whose leading coefficients
-`TauCeti.sectionPrincipalCoefficient` and `TauCeti.sectionSecondOrderCoefficient` act on
-`Hom(TM, V)` and `Hom(TM, Hom(TM, V))` rather than on `Mult^m(TM, V)`.
+$`P \sigma = \sum_{j \le m} A_j(\nabla^j \sigma)` of $`P` through a connection on $`V` and one on
+$`TM`, in which the iterated covariant derivative $`\nabla^j \sigma` is a section of
+$`\operatorname{Mult}^j(TM, V)`. It is defined from the commutator symbol alone, without
+connections. For $`m = 1` and $`m = 2` this expansion is
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion")}`TauCeti.CovariantDerivative.apply_eq_sectionPrincipalCoefficient_add_zerothCoefficient`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.SecondOrder")}`TauCeti.CovariantDerivative.apply_eq_sectionSecondOrderCoefficient_add`,
+whose leading coefficients
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion")}`TauCeti.sectionPrincipalCoefficient`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.ConnectionExpansion.SecondOrder")}`TauCeti.sectionSecondOrderCoefficient`
+act on $`\operatorname{Hom}(TM, V)` and $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` rather
+than on $`\operatorname{Mult}^m(TM, V)`.
 
 ## Implementation notes
 
 The leading coefficient is defined by the contraction with the commutator symbol rather than as the
 jet factor composed with {name}`TauCeti.JetBundle.ofTop`. The contraction makes sense at interior
-points of manifolds with boundary, and its form for an arbitrary family with `∑ⱼ ξ(eⱼ) cⱼ = ξ`
-({forward}`TauCeti.sectionLeadingCoefficient_apply_eq_sum`), applied to the differentials of cut-off
-coordinate functions and a coordinate frame, is the local formula that proves smoothness.
+points of manifolds with boundary, and its form for an arbitrary family with
+$`\sum_j \xi(e_j) c_j = \xi` ({forward}`TauCeti.sectionLeadingCoefficient_apply_eq_sum`), applied to
+the differentials of cut-off coordinate functions and a coordinate frame, is the local formula that
+proves smoothness.
 
 ## Main definitions
 
-* `TauCeti.sectionLeadingCoefficient I hx P`: the leading coefficient $`A_x` of an operator of
-  order at most $`m` at an interior point $`x`, a linear map from
-  `ContinuousMultilinearMap ℝ (fun _ : Fin m ↦ T_xM) V_x` to $`W_x`.
+* {forward}`TauCeti.sectionLeadingCoefficient` applied to $`I`, $`hx` and $`P`: the leading
+  coefficient $`A_x` of an operator of order at most $`m` at an interior point $`x`, a linear map
+  from the space of continuous multilinear maps $`T_xM \times \cdots \times T_xM \to V_x` in $`m`
+  variables ({name}`ContinuousMultilinearMap`) to $`W_x`.
 
 ## Main results
 
@@ -79,7 +87,7 @@ coordinate functions and a coordinate frame, is the local formula that proves sm
 * {forward}`TauCeti.sectionLeadingCoefficient_add`,
   {forward}`TauCeti.sectionLeadingCoefficient_smul`: linearity in the operator.
 * {forward}`TauCeti.sectionLeadingCoefficient_apply_eq_sum`: the contraction formula for any finite
-  family of covectors $`c_j` and vectors $`e_j` with `∑ⱼ ξ(eⱼ) cⱼ = ξ`.
+  family of covectors $`c_j` and vectors $`e_j` with $`\sum_j \xi(e_j) c_j = \xi`.
 * {forward}`TauCeti.sectionLeadingCoefficient_domDomCongr`: symmetry.
 * {forward}`TauCeti.sectionLeadingCoefficient_mkPiRing_compContinuousLinearMap_const`: the principal
   symbol on the diagonal.
@@ -122,8 +130,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The contraction with the commutator symbol -/
 
-/-- The linear map `T ↦ (1 / m!) ∑ₖ [⋯[P, c_{k₁}], …, c_{kₘ}] (T(e_{k₁}, …, e_{kₘ}))` attached
-to a family of covectors $`c_j` and vectors $`e_j`. -/
+/-- The linear map
+$`T \mapsto (1 / m!) \sum_k [\cdots[P, c_{k_1}], \ldots, c_{k_m}] (T(e_{k_1}, \ldots, e_{k_m}))`
+attached to a family of covectors $`c_j` and vectors $`e_j`. -/
 private def sectionLeadingContraction (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x) :
@@ -134,8 +143,9 @@ private def sectionLeadingContraction (hx : I.IsInteriorPoint x)
   map_smul' a T := by simp [Finset.smul_sum, smul_comm _ a]
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- For a family of covectors $`c_j` and vectors $`e_j` with `∑ⱼ ξ(eⱼ) cⱼ = ξ` for every covector
-{lean}`ξ`, the contraction `∑ₖ [⋯[P, c_{k₁}], …, c_{kₘ}] (ξ₁(e_{k₁}) ⋯ ξₘ(e_{kₘ}) v)` is
+/-- For a family of covectors $`c_j` and vectors $`e_j` with $`\sum_j \xi(e_j) c_j = \xi` for every
+covector {lean}`ξ`, the contraction
+$`\sum_k [\cdots[P, c_{k_1}], \ldots, c_{k_m}] (\xi_1(e_{k_1}) \cdots \xi_m(e_{k_m}) v)` is
 $`[\cdots[P, \xi_1], \ldots, \xi_m] v`. -/
 private theorem sum_sectionCommutatorSymbol_prod_smul (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -149,7 +159,7 @@ private theorem sum_sectionCommutatorSymbol_prod_smul (hx : I.IsInteriorPoint x)
   simp only [MultilinearMap.map_smul_univ, LinearMap.sum_apply, LinearMap.smul_apply, map_smul,
     RingHom.id_apply]
 
-/-- The contraction along a family with `∑ⱼ ξ(eⱼ) cⱼ = ξ` sends
+/-- The contraction along a family with $`\sum_j \xi(e_j) c_j = \xi` sends
 $`\xi_1 \otimes \cdots \otimes \xi_m \otimes v` to $`(1 / m!) [\cdots[P, \xi_1], \ldots, \xi_m] v`.
 -/
 private theorem sectionLeadingContraction_mkPiRing_compContinuousLinearMap
@@ -168,11 +178,11 @@ private theorem sectionLeadingContraction_mkPiRing_compContinuousLinearMap
 
 variable (I) in
 /-- *The leading coefficient of an operator of order {lean}`m`* at an interior point {lean}`x`: the
-linear map `A_x : Mult^m(T_xM, V_x) → W_x`,
-`A_x(T) = (1 / m!) ∑ₖ [⋯[P, e^{k₁}], …, e^{kₘ}] (T(e_{k₁}, …, e_{kₘ}))`, contracting a $`V_x`-valued
-continuous multilinear map $`T` on `T_xM` with the commutator symbol of an operator
-$`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m`, for a basis $`(e_k)` of `T_xM` with dual
-basis $`(e^k)`. It does not depend on the basis: it is the unique linear map with
+linear map $`A_x : \operatorname{Mult}^m(T_xM, V_x) \to W_x`,
+$`A_x(T) = (1 / m!) \sum_k [\cdots[P, e^{k_1}], \ldots, e^{k_m}] (T(e_{k_1}, \ldots, e_{k_m}))`,
+contracting a $`V_x`-valued continuous multilinear map $`T` on $`T_xM` with the commutator symbol of
+an operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m`, for a basis $`(e_k)` of
+$`T_xM` with dual basis $`(e^k)`. It does not depend on the basis: it is the unique linear map with
 $`A_x(\xi_1 \otimes \cdots \otimes \xi_m \otimes v) = (1 / m!) [\cdots[P, \xi_1], \ldots, \xi_m] v`
 ({forward}`TauCeti.eq_sectionLeadingCoefficient_iff`), and on
 $`\xi \otimes \cdots \otimes \xi \otimes v` it is the principal symbol
@@ -198,8 +208,9 @@ theorem sectionLeadingCoefficient_mkPiRing_compContinuousLinearMap (hx : I.IsInt
     (Module.finBasis ℝ _).sum_apply_smul_coord_toContinuousLinearMap ξ v
 
 /-- *Characterization of the leading coefficient.* It is the unique linear map on
-`Mult^m(T_xM, V_x)` sending each rank-one map $`\xi_1 \otimes \cdots \otimes \xi_m \otimes v` to
-$`(1 / m!) [\cdots[P, \xi_1], \ldots, \xi_m] v`. -/
+$`\operatorname{Mult}^m(T_xM, V_x)` sending each rank-one map
+$`\xi_1 \otimes \cdots \otimes \xi_m \otimes v` to $`(1 / m!) [\cdots[P, \xi_1], \ldots, \xi_m] v`.
+-/
 theorem eq_sectionLeadingCoefficient_iff (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin m ↦ TangentSpace I x) (V x) →ₗ[ℝ] W x) :
@@ -211,9 +222,10 @@ theorem eq_sectionLeadingCoefficient_iff (hx : I.IsInteriorPoint x)
     fun h ↦ LinearMap.ext_mkPiRing_compContinuousLinearMap fun ξ v ↦ by
       rw [h, sectionLeadingCoefficient_mkPiRing_compContinuousLinearMap]⟩
 
-/-- For finitely many covectors $`c_j` and vectors $`e_j` at {lean}`x` with `∑ⱼ ξ(eⱼ) cⱼ = ξ` for
-every covector $`\xi`, for instance dual bases, the leading coefficient is
-`A_x(T) = (1 / m!) ∑ₖ [⋯[P, c_{k₁}], …, c_{kₘ}] (T(e_{k₁}, …, e_{kₘ}))`. -/
+/-- For finitely many covectors $`c_j` and vectors $`e_j` at {lean}`x` with
+$`\sum_j \xi(e_j) c_j = \xi` for every covector $`\xi`, for instance dual bases, the leading
+coefficient is
+$`A_x(T) = (1 / m!) \sum_k [\cdots[P, c_{k_1}], \ldots, c_{k_m}] (T(e_{k_1}, \ldots, e_{k_m}))`. -/
 theorem sectionLeadingCoefficient_apply_eq_sum (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {ι : Type*} [Fintype ι] (c : ι → TangentSpace I x →L[ℝ] ℝ) (e : ι → TangentSpace I x)
@@ -312,7 +324,7 @@ theorem sectionLeadingCoefficient_sub (hx : I.IsInteriorPoint x)
 /-- *The leading coefficient through jets.* On a boundaryless manifold, the leading coefficient of
 an operator {lean}`P` of order at most {lean}`m` at {lean}`x` is its jet factor at {lean}`x`
 ({name}`LinearMap.jetFactorOfMemDifferentialOperators`) restricted to the jets of top order, the
-image of the inclusion {name}`TauCeti.JetBundle.ofTop` of `Mult^m(T_xM, V_x)`. -/
+image of the inclusion {name}`TauCeti.JetBundle.ofTop` of $`\operatorname{Mult}^m(T_xM, V_x)`. -/
 theorem sectionLeadingCoefficient_eq_jetFactorOfMemDifferentialOperators_comp_ofTop
     [I.Boundaryless] (hx : I.IsInteriorPoint x)
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
@@ -329,8 +341,9 @@ theorem sectionLeadingCoefficient_eq_jetFactorOfMemDifferentialOperators_comp_of
 
 /-- *The leading coefficient sends smooth sections to smooth sections.* On a boundaryless manifold,
 the leading coefficient of an operator of order at most {lean}`m` sends a smooth section {lean}`θ`
-of the bundle `Mult^m(TM, V)` of continuous multilinear maps `T_xM × ⋯ × T_xM → V_x` to the smooth
-section $`x \mapsto A_x(\theta x)` of {lean}`W`. -/
+of the bundle $`\operatorname{Mult}^m(TM, V)` of continuous multilinear maps
+$`T_xM \times \cdots \times T_xM \to V_x` to the smooth section $`x \mapsto A_x(\theta x)` of
+{lean}`W`. -/
 theorem contMDiff_sectionLeadingCoefficient [BoundarylessManifold I M]
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {θ : Π x : M, ContinuousMultilinearMap ℝ (fun _ : Fin m ↦ TangentSpace I x) (V x)}

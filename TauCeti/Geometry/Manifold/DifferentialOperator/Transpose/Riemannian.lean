@@ -12,67 +12,76 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Exp
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal transposes with respect to the Riemannian volume
 
-On a Riemannian manifold `M` without boundary, the Riemannian volume `dV`
-(`TauCeti.riemannianVolume`) is the canonical density, and the formal transpose of an operator
-`D` on `C^∞(M)` is taken with respect to it: `∫ (D f) g dV = ∫ f (Dᵗ g) dV` whenever `f` or `g`
-has compact support (`LinearMap.IsFormalTranspose`). For real functions this is also the formal
-adjoint for the `L²(dV)` inner product.
+On a Riemannian manifold $`M` without boundary, the Riemannian volume $`dV`
+({name}`TauCeti.riemannianVolume`) is the canonical density, and the formal transpose of an operator
+$`D` on $`C^{\infty}(M)` is taken with respect to it:
+$`\int D(f)\, g \, dV = \int f \, D^t(g) \, dV` whenever $`f` or $`g` has compact support
+({name}`LinearMap.IsFormalTranspose`). For real functions this is also the formal adjoint for the
+$`L^2(dV)` inner product.
 
 The divergence theorem computes these transposes for operators of order at most one. Writing
-`X f = df(X)` for differentiation along a smooth vector field `X`, the product rule
-`div (g X) = g div X + X g` gives
+$`X(f) = \operatorname{df}(X)` for differentiation along a smooth vector field $`X`, the product
+rule $`\operatorname{div}(g X) = g \operatorname{div}(X) + X(g)` gives
 
-`∫ (X f) g dV = -∫ f (X g + (div X) g) dV`
+$`\int X(f)\, g \, dV = -\int f \, (X(g) + \operatorname{div}(X)\, g) \, dV`
 
-(`TauCeti.Manifold.integral_mvfderiv_mul`), so the transpose of `X + c` is
-`-X + (c - div X)` (`LinearMap.isFormalTranspose_vectorFieldDerivation_add_mulLeft`). The
-zeroth-order term `-div X` is what distinguishes the transpose from the naive `-X + c`; it vanishes
+({name}`TauCeti.Manifold.integral_mvfderiv_mul`), so the transpose of $`X + c` is
+$`-X + (c - \operatorname{div}(X))`
+({forward}`LinearMap.isFormalTranspose_vectorFieldDerivation_add_mulLeft`). The zeroth-order term
+$`-\operatorname{div}(X)` is what distinguishes the transpose from the naive $`-X + c`; it vanishes
 exactly for divergence-free fields. Since vector fields have transposes of order at most one, every
-differential operator of order at most `m` has a formal transpose of order at most `m`
-(`LinearMap.formalTranspose_riemannianVolume_mem_differentialOperators`, from
-`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). Green's second identity
+differential operator of order at most $`m` has a formal transpose of order at most $`m`
+({forward}`LinearMap.formalTranspose_riemannianVolume_mem_differentialOperators`, from
+{name}`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). Green's second identity
 says that the Laplace–Beltrami operator is its own transpose
-(`LinearMap.formalTranspose_smoothLaplaceBeltrami`).
+({forward}`LinearMap.formalTranspose_smoothLaplaceBeltrami`).
 
-The transpose depends on the density. Every smooth positive density is `e^φ dV` for a smooth
-function `φ`, and with respect to it the transpose of `X` acquires the extra term `-(X φ)`
-(`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`). On the real line with its
-Euclidean metric, where `dV = dx` and `div ∂ₓ = 0`, taking `φ = sin` gives the transpose
-`-∂ₓ - cos x` of `∂ₓ` for the density `e^(sin x) dx`.
+The transpose depends on the density. Every smooth positive density is $`e^{\varphi} dV` for a
+smooth function $`\varphi`, and with respect to it the transpose of $`X` acquires the extra term
+$`-(X \varphi)` ({forward}`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`). On
+the real line with its Euclidean metric, where $`dV = dx` and $`\operatorname{div}(\partial_x) = 0`,
+taking $`\varphi = \sin` gives the transpose $`-\partial_x - \cos x` of $`\partial_x` for the
+density $`e^{\sin x} dx`.
 
 ## Main results
 
-* `LinearMap.isFormalTranspose_vectorFieldDerivation`,
-  `LinearMap.formalTranspose_vectorFieldDerivation`: the transpose of `X` is `-X - div X`.
-* `LinearMap.isFormalTranspose_vectorFieldDerivation_add_mulLeft`,
-  `LinearMap.formalTranspose_vectorFieldDerivation_add_mulLeft`: the transpose of `X + c` is
-  `-X + (c - div X)`.
-* `LinearMap.exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume`: with respect to
-  `dV`, differentiation along a vector field has a formal transpose of order at most one.
-* `LinearMap.isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOperators`,
-  `LinearMap.formalTranspose_riemannianVolume_mem_differentialOperators`: a differential operator
-  of order at most `m` has a formal transpose with respect to `dV`, again of order at most `m`.
-* `LinearMap.formalTranspose_formalTranspose_riemannianVolume`,
-  `LinearMap.formalTranspose_riemannianVolume_add`,
-  `LinearMap.formalTranspose_riemannianVolume_sub`,
-  `LinearMap.formalTranspose_riemannianVolume_comp`: on differential operators, transposition with
-  respect to `dV` is an additive involution that reverses composition, `(D₁ ∘ D₂)ᵗ = D₂ᵗ ∘ D₁ᵗ`.
-* `LinearMap.isFormalTranspose_smoothLaplaceBeltrami`,
-  `LinearMap.formalTranspose_smoothLaplaceBeltrami`: the Laplace–Beltrami operator is formally
-  self-transpose.
-* `LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`,
-  `LinearMap.formalTranspose_vectorFieldDerivation_withDensity_exp`: the transpose of `X` with
-  respect to `e^φ dV` is `-X - (div X + X φ)`.
+* {forward}`LinearMap.isFormalTranspose_vectorFieldDerivation`,
+  {forward}`LinearMap.formalTranspose_vectorFieldDerivation`: the transpose of $`X` is
+  $`-X - \operatorname{div}(X)`.
+* {forward}`LinearMap.isFormalTranspose_vectorFieldDerivation_add_mulLeft`,
+  {forward}`LinearMap.formalTranspose_vectorFieldDerivation_add_mulLeft`: the transpose of $`X + c`
+  is $`-X + (c - \operatorname{div}(X))`.
+* {forward}`LinearMap.exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume`: with respect
+  to $`dV`, differentiation along a vector field has a formal transpose of order at most one.
+* {forward}`LinearMap.isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOperators`,
+  {forward}`LinearMap.formalTranspose_riemannianVolume_mem_differentialOperators`: a differential
+  operator of order at most $`m` has a formal transpose with respect to $`dV`, again of order at
+  most $`m`.
+* {forward}`LinearMap.formalTranspose_formalTranspose_riemannianVolume`,
+  {forward}`LinearMap.formalTranspose_riemannianVolume_add`,
+  {forward}`LinearMap.formalTranspose_riemannianVolume_sub`,
+  {forward}`LinearMap.formalTranspose_riemannianVolume_comp`: on differential operators,
+  transposition with respect to $`dV` is an additive involution that reverses composition,
+  $`(D_1 \circ D_2)^t = D_2^t \circ D_1^t`.
+* {forward}`LinearMap.isFormalTranspose_smoothLaplaceBeltrami`,
+  {forward}`LinearMap.formalTranspose_smoothLaplaceBeltrami`: the Laplace–Beltrami operator is
+  formally self-transpose.
+* {forward}`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`,
+  {forward}`LinearMap.formalTranspose_vectorFieldDerivation_withDensity_exp`: the transpose of $`X`
+  with respect to $`e^{\varphi} dV` is $`-X - (\operatorname{div}(X) + X(\varphi))`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 16 (the divergence theorem and Green's identities).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence and the Riemannian density).
 -/
 
@@ -98,8 +107,9 @@ variable [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
 /-! ### Vector fields and differential operators -/
 
-/-- **The transpose of a vector field.** With respect to the Riemannian volume, the formal
-transpose of differentiation along a smooth vector field `X` is `g ↦ -X g - (div X) g`. -/
+/-- *The transpose of a vector field.* With respect to the Riemannian volume, the formal transpose
+of differentiation along a smooth vector field {lean}`X` is
+$`g \mapsto -X(g) - \operatorname{div}(X)\, g`. -/
 theorem isFormalTranspose_vectorFieldDerivation
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     (vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯).IsFormalTranspose
@@ -118,8 +128,8 @@ theorem isFormalTranspose_vectorFieldDerivation
     smoothDivergence_apply]
   ring
 
-/-- The formal transpose of `X + c`, for a smooth vector field `X` and a smooth function `c`, is
-`-X + (c - div X)` with respect to the Riemannian volume. -/
+/-- The formal transpose of $`X + c`, for a smooth vector field {lean}`X` and a smooth function
+{lean}`c`, is $`-X + (c - \operatorname{div}(X))` with respect to the Riemannian volume. -/
 theorem isFormalTranspose_vectorFieldDerivation_add_mulLeft
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (c : C^∞⟮I, M; ℝ⟯) :
     ((vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) + mulLeft ℝ c).IsFormalTranspose
@@ -141,7 +151,7 @@ theorem isFormalTranspose_vectorFieldDerivation_add_mulLeft
   ring
 
 /-- With respect to the Riemannian volume, the formal transpose of differentiation along a smooth
-vector field `X` is `-X - div X`. -/
+vector field {lean}`X` is $`-X - \operatorname{div}(X)`. -/
 @[simp]
 theorem formalTranspose_vectorFieldDerivation (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     (vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯).formalTranspose
@@ -150,7 +160,8 @@ theorem formalTranspose_vectorFieldDerivation (X : Cₛ^∞⟮I; E, (TangentSpac
         mulLeft ℝ (smoothDivergence I M X) :=
   (isFormalTranspose_vectorFieldDerivation X).formalTranspose_eq
 
-/-- With respect to the Riemannian volume, the formal transpose of `X + c` is `-X + (c - div X)`.
+/-- With respect to the Riemannian volume, the formal transpose of $`X + c` is
+$`-X + (c - \operatorname{div}(X))`.
 -/
 @[simp]
 theorem formalTranspose_vectorFieldDerivation_add_mulLeft
@@ -174,8 +185,8 @@ theorem exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume
     (differentialOperators_le_succ 0 (mulLeft_mem_differentialOperators_zero _)),
     isFormalTranspose_vectorFieldDerivation X⟩
 
-/-- **Transposes of differential operators.** With respect to the Riemannian volume, every
-differential operator on `C^∞(M)` has a formal transpose. -/
+/-- *Transposes of differential operators.* With respect to the Riemannian volume, every
+differential operator on $`C^{\infty}(M)` has a formal transpose. -/
 theorem isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOperators {m : ℕ}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     D.IsFormalTranspose (D.formalTranspose (riemannianVolume I M)) (riemannianVolume I M) :=
@@ -183,7 +194,7 @@ theorem isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOp
     exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume hD
 
 /-- With respect to the Riemannian volume, the formal transpose of a differential operator of
-order at most `m` has order at most `m`. -/
+order at most {lean}`m` has order at most {lean}`m`. -/
 theorem formalTranspose_riemannianVolume_mem_differentialOperators {m : ℕ}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     D.formalTranspose (riemannianVolume I M) ∈
@@ -223,7 +234,7 @@ theorem formalTranspose_riemannianVolume_sub
   formalTranspose_sub_of_forall_vectorFieldDerivation
     exists_isFormalTranspose_vectorFieldDerivation_riemannianVolume hD₁ hD₂
 
-/-- **Transposition reverses composition.** With respect to the Riemannian volume, the formal
+/-- *Transposition reverses composition.* With respect to the Riemannian volume, the formal
 transpose of a composition of differential operators is the composition of their formal transposes
 in the reverse order. -/
 theorem formalTranspose_riemannianVolume_comp
@@ -236,7 +247,7 @@ theorem formalTranspose_riemannianVolume_comp
 
 /-! ### The Laplace–Beltrami operator -/
 
-/-- **Green's second identity** as a transpose: the Laplace–Beltrami operator is its own formal
+/-- *Green's second identity* as a transpose: the Laplace–Beltrami operator is its own formal
 transpose with respect to the Riemannian volume. -/
 theorem isFormalTranspose_smoothLaplaceBeltrami :
     (smoothLaplaceBeltrami I M).IsFormalTranspose (smoothLaplaceBeltrami I M)
@@ -261,9 +272,9 @@ theorem formalTranspose_smoothLaplaceBeltrami :
 
 /-! ### Weighted densities -/
 
-/-- **The transpose for a weighted density.** With respect to the density `e^φ dV`, for a smooth
-function `φ`, the formal transpose of differentiation along a smooth vector field `X` is
-`-X - (div X + X φ)`. -/
+/-- *The transpose for a weighted density.* With respect to the density $`e^{\varphi} dV`, for a
+smooth function {lean}`φ`, the formal transpose of differentiation along a smooth vector field
+{lean}`X` is $`-X - (\operatorname{div}(X) + X(\varphi))`. -/
 theorem isFormalTranspose_vectorFieldDerivation_withDensity_exp
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (φ : C^∞⟮I, M; ℝ⟯) :
     (vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯).IsFormalTranspose
@@ -290,8 +301,8 @@ theorem isFormalTranspose_vectorFieldDerivation_withDensity_exp
     smul_eq_mul]
   ring
 
-/-- With respect to the density `e^φ dV`, the formal transpose of differentiation along a smooth
-vector field `X` is `-X - (div X + X φ)`. -/
+/-- With respect to the density $`e^{\varphi} dV`, the formal transpose of differentiation along a
+smooth vector field {lean}`X` is $`-X - (\operatorname{div}(X) + X(\varphi))`. -/
 @[simp]
 theorem formalTranspose_vectorFieldDerivation_withDensity_exp
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (φ : C^∞⟮I, M; ℝ⟯) :

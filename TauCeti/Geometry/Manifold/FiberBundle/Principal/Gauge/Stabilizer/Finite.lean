@@ -10,66 +10,78 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivativ
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Holonomy
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Residual
 import TauCeti.Geometry.Lie.Adjoint.Representation.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the residual stabilizer of a connection
 
-Let `P → B` be a smooth principal `K`-bundle over a connected finite-dimensional base of positive
-dimension, whose structure group `K` is a compact Lie group, possibly disconnected, with Lie
-algebra `𝔨 = 𝔷 ⊕ 𝔨_ss`, and let `A` be a connection form on `P`. The stabilizer `Stab(A)` of `A`
-in the gauge group (`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the ineffective kernel
-`I_P` of the gauge action on connections (`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`), and
-the *residual stabilizer* is the quotient `Stab(A) / I_P`. This file proves that
+Let $`P \to B` be a smooth principal $`K`-bundle over a connected finite-dimensional base of
+positive dimension, whose structure group $`K` is a compact Lie group, possibly disconnected, with
+Lie algebra $`\mathfrak{k} = \mathfrak{z} \oplus \mathfrak{k}_{ss}`, and let $`A` be a connection
+form on $`P`. The stabilizer $`\operatorname{Stab}(A)` of $`A` in the gauge group
+({name}`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the ineffective kernel $`I_P` of the
+gauge action on connections ({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`), and the
+_residual stabilizer_ is the quotient $`\operatorname{Stab}(A) / I_P`. This file proves that
 
-`Stab(A) / I_P` is finite `↔ H⁰_A(𝔨_ss, P) = 0`
+$`\operatorname{Stab}(A) / I_P` is finite $`\iff H^0_A(\mathfrak{k}_{ss}, P) = 0`
 
-(`TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_iff`), where
-`H⁰_A(𝔨_ss, P)` is the space of parallel sections of `P ×_Ad 𝔨_ss`
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero`). So on the regular semisimple locus, where
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_iff`),
+where $`H^0_A(\mathfrak{k}_{ss}, P)` is the space of parallel sections of
+$`P \times_{\operatorname{Ad}} \mathfrak{k}_{ss}`
+({name}`TauCeti.PrincipalBundle.adDerivedCohomologyZero`). So on the regular semisimple locus, where
 these sections vanish, the residual stabilizer is a finite group, and only there. For an abelian
-`𝔨`, for instance for a torus, every connection lies in this locus
-(`TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian`).
+$`\mathfrak{k}`, for instance for a torus, every connection lies in this locus
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian`).
 
-**Reading both groups in `K`.** Fix a point `x₀` of the total space. Evaluation at `x₀` is an
-isomorphism of `Stab(A)` onto the centralizer `C_K(Hol)` of the holonomies of `A` based at `x₀`
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeStabilizerEquivCentralizer`), and of `I_P` onto
-the centralizer `C_K(S)` of the component stabilizer `S` of `x₀`
-(`TauCeti.PrincipalBundle.gaugeIneffectiveKernelEquivCentralizer`). An element of `Stab(A)` lies in
-`I_P` exactly when its value at `x₀` lies in `C_K(S)`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer`),
-so `Stab(A) / I_P` is finite exactly when `C_K(Hol) / (C_K(S) ∩ C_K(Hol))` is.
+*Reading both groups in $`K`.* Fix a point $`x_0` of the total space. Evaluation at $`x_0` is an
+isomorphism of $`\operatorname{Stab}(A)` onto the centralizer $`C_K(\operatorname{Hol})` of the
+holonomies of $`A` based at $`x_0`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeStabilizerEquivCentralizer`), and of $`I_P`
+onto the centralizer $`C_K(S)` of the component stabilizer $`S` of $`x_0`
+({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernelEquivCentralizer`). An element of
+$`\operatorname{Stab}(A)` lies in $`I_P` exactly when its value at $`x_0` lies in $`C_K(S)`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer`),
+so $`\operatorname{Stab}(A) / I_P` is finite exactly when
+$`C_K(\operatorname{Hol}) / (C_K(S) \cap C_K(\operatorname{Hol}))` is.
 
-**The Lie algebras.** Both centralizers are closed in the compact group `K`, so by the
-closed-subgroup theorem the quotient is finite exactly when `Lie(C_K(Hol)) ⊆ Lie(C_K(S))`
-(`TauCeti.Lie.finite_quotient_subgroupOf_iff_lieSubalgebraOfSubgroup_le`). An element `v` of `𝔨`
-generates a one-parameter subgroup of `C_K(Hol)` exactly when it is fixed by the adjoint action of
-the holonomies (`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer`), that is, when it is
-the value at `x₀` of a parallel section `ξ` of the adjoint bundle
-(`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`), and then the gauge
-transformations `exp(t ξ)` fix `A`. The inclusion of Lie algebras therefore says that every such
-one-parameter group `exp(t ξ)` lies in `I_P`, which is the characterization
-`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff` of `H⁰_A(𝔨_ss, P) = 0`
-(`TauCeti.PrincipalBundle.IsConnectionForm.lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff`).
+*The Lie algebras.* Both centralizers are closed in the compact group $`K`, so by the
+closed-subgroup theorem the quotient is finite exactly when
+$`\operatorname{Lie}(C_K(\operatorname{Hol})) \subseteq \operatorname{Lie}(C_K(S))`
+({name}`TauCeti.Lie.finite_quotient_subgroupOf_iff_lieSubalgebraOfSubgroup_le`). An element $`v` of
+$`\mathfrak{k}` generates a one-parameter subgroup of $`C_K(\operatorname{Hol})` exactly when it is
+fixed by the adjoint action of the holonomies
+({name}`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer`), that is, when it is the value
+at $`x_0` of a parallel section $`\xi` of the adjoint bundle
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`), and then the gauge
+transformations $`\exp(t \xi)` fix $`A`. The inclusion of Lie algebras therefore says that every
+such one-parameter group $`\exp(t \xi)` lies in $`I_P`, which is the characterization
+{name}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff` of
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.PrincipalBundle.IsConnectionForm`.
+All declarations are in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`.
 
-* `mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer`: an element of `Stab(A)` lies in `I_P`
-  exactly when its value at `x₀` centralizes the component stabilizer of `x₀`.
-* `lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff`: `Lie(C_K(Hol)) ⊆ Lie(C_K(S))` exactly
-  when `H⁰_A(𝔨_ss, P) = 0`.
-* `finite_quotient_gaugeIneffectiveKernel_iff`: `Stab(A) / I_P` is finite exactly when
-  `H⁰_A(𝔨_ss, P) = 0`.
-* `finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian`: for an abelian Lie algebra
-  `Stab(A) / I_P` is always finite.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer)}`mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer`:
+  an element of $`\operatorname{Stab}(A)` lies in $`I_P` exactly when its value at $`x_0`
+  centralizes the component stabilizer of $`x_0`.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff)}`lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff`:
+  $`\operatorname{Lie}(C_K(\operatorname{Hol})) \subseteq \operatorname{Lie}(C_K(S))` exactly when
+  $`H^0_A(\mathfrak{k}_{ss}, P) = 0`.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_iff)}`finite_quotient_gaugeIneffectiveKernel_iff`:
+  $`\operatorname{Stab}(A) / I_P` is finite exactly when $`H^0_A(\mathfrak{k}_{ss}, P) = 0`.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian)}`finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian`:
+  for an abelian Lie algebra $`\operatorname{Stab}(A) / I_P` is always finite.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2 (the stabilizer of a
-  connection as the centralizer of its holonomy, with Lie algebra `H⁰_A(ad P)`).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+  connection as the centralizer of its holonomy, with Lie algebra $`H^0_A(ad P)`).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers in the gauge group and
   their Lie algebras).
 -/
@@ -101,13 +113,14 @@ variable {B G : Type*} {P : B → Type*}
 
 namespace IsConnectionForm
 
-/-- **An element of the stabilizer of a connection lies in the ineffective kernel exactly when its
-value at one point centralizes the component stabilizer of that point.** Values of the
-ineffective kernel at `x₀` always do
-(`TauCeti.PrincipalBundle.apply_mem_centralizer_componentStabilizer_of_mem_gaugeIneffectiveKernel`).
-Conversely, every element of that centralizer is the value at `x₀` of an element of the
-ineffective kernel, which fixes `A`, and elements of the stabilizer of `A` are determined by their
-value at `x₀` (`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_gaugeStabilizer_of_apply_eq`). -/
+/-- *An element of the stabilizer of a connection lies in the ineffective kernel exactly when its
+value at one point centralizes the component stabilizer of that point.* Values of the ineffective
+kernel at {lean}`x₀` always do
+({name}`TauCeti.PrincipalBundle.apply_mem_centralizer_componentStabilizer_of_mem_gaugeIneffectiveKernel`).
+Conversely, every element of that centralizer is the value at {lean}`x₀` of an element of the
+ineffective kernel, which fixes {lean}`A`, and elements of the stabilizer of {lean}`A` are
+determined by their value at {lean}`x₀`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_gaugeStabilizer_of_apply_eq`). -/
 theorem mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer (hA : IsConnectionForm A)
     {u : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A) (x₀ : ManifoldTotalSpace G P) :
     u ∈ gaugeIneffectiveKernel G P IB IG ↔
@@ -122,11 +135,11 @@ theorem mem_gaugeIneffectiveKernel_iff_apply_mem_centralizer (hA : IsConnectionF
 variable [IB.Boundaryless] [CompactSpace G]
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
 
-/-- **The Lie algebra of the centralizer of the holonomy lies in that of the centralizer of the
-component stabilizer exactly when `H⁰_A(𝔨_ss, P) = 0`.** Through evaluation at `x₀`, the two
-centralizers are the stabilizer of `A` and the ineffective kernel, and their one-parameter
-subgroups are the gauge transformations `exp(t ξ)` for the parallel sections `ξ` of the adjoint
-bundle and for those in `H⁰(B; 𝔷_P)` respectively. -/
+/-- *The Lie algebra of the centralizer of the holonomy lies in that of the centralizer of the
+component stabilizer exactly when $`H^0_A(\mathfrak{k}_{ss}, P) = 0`.* Through evaluation at
+{lean}`x₀`, the two centralizers are the stabilizer of {lean}`A` and the ineffective kernel, and
+their one-parameter subgroups are the gauge transformations $`\exp(t \xi)` for the parallel sections
+$`\xi` of the adjoint bundle and for those in $`H^0(B; \mathfrak{z}_P)` respectively. -/
 theorem lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) :
     Lie.lieSubalgebraOfSubgroup (I := IG) (Subgroup.centralizer (holonomySet A x₀)) ≤
@@ -179,13 +192,13 @@ theorem lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff (hA : IsConnectio
     exact apply_mem_centralizer_componentStabilizer_of_mem_gaugeIneffectiveKernel
       (h _ hstab t) x₀
 
-/-- **The residual stabilizer `Stab(A) / I_P` of a connection is finite exactly when
-`H⁰_A(𝔨_ss, P) = 0`**, for a compact structure group over a connected Hausdorff σ-compact
-finite-dimensional base of positive dimension without boundary. Evaluation at a point identifies
-the quotient with that of the centralizer of the holonomy by the centralizer of the component
-stabilizer, two closed subgroups of the compact group `K`, and such a quotient is finite exactly
-when the Lie algebra of the first lies in that of the second
-(`TauCeti.Lie.finite_quotient_subgroupOf_iff_lieSubalgebraOfSubgroup_le`). -/
+/-- *The residual stabilizer $`\operatorname{Stab}(A) / I_P` of a connection is finite exactly when
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0`*, for a compact structure group over a connected Hausdorff
+σ-compact finite-dimensional base of positive dimension without boundary. Evaluation at a point
+identifies the quotient with that of the centralizer of the holonomy by the centralizer of the
+component stabilizer, two closed subgroups of the compact group $`K`, and such a quotient is finite
+exactly when the Lie algebra of the first lies in that of the second
+({name}`TauCeti.Lie.finite_quotient_subgroupOf_iff_lieSubalgebraOfSubgroup_le`). -/
 theorem finite_quotient_gaugeIneffectiveKernel_iff (hA : IsConnectionForm A) :
     Finite (gaugeStabilizer A ⧸
         (gaugeIneffectiveKernel G P IB IG).subgroupOf (gaugeStabilizer A)) ↔
@@ -212,10 +225,11 @@ theorem finite_quotient_gaugeIneffectiveKernel_iff (hA : IsConnectionForm A) :
       (Set.isClosed_centralizer _) hS.isCompact]
   exact hA.lieSubalgebraOfSubgroup_centralizer_holonomySet_le_iff hβ x₀
 
-/-- **For an abelian Lie algebra the residual stabilizer of every connection is finite**, for a
-compact structure group such as a torus over a connected Hausdorff σ-compact finite-dimensional
-base of positive dimension without boundary: then `𝔨_ss = 0`, so `H⁰_A(𝔨_ss, P) = 0`
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot`). -/
+/-- *For an abelian Lie algebra the residual stabilizer of every connection is finite*, for a
+compact structure group such as a torus over a connected Hausdorff σ-compact finite-dimensional base
+of positive dimension without boundary: then $`\mathfrak{k}_{ss} = 0`, so
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0` ({name}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot`).
+-/
 theorem finite_quotient_gaugeIneffectiveKernel_of_isLieAbelian
     [IsLieAbelian (GroupLieAlgebra IG G)] (hA : IsConnectionForm A) :
     Finite (gaugeStabilizer A ⧸

@@ -8,40 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Topology.Category.TopCat.GlueData.Map
 public import Mathlib.Geometry.Manifold.ContMDiffMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps out of an open gluing
 
-A compatible family of smooth maps on the pieces of `TopCat.GlueData` descends uniquely to a
-smooth map on its glued manifold. `TopCat.GlueData.IsCompatible.descContMDiffMap` uses the
+A compatible family of smooth maps on the pieces of {name}`TopCat.GlueData` descends uniquely to a
+smooth map on its glued manifold. {forward}`TopCat.GlueData.IsCompatible.descContMDiffMap` uses the
 existing topological colimit, not a new quotient or a choice of representatives.
-`TopCat.GlueData.IsCompatible.contMDiffMapEquiv` expresses its universal property as an
-equivalence with families agreeing on the overlaps. Descent commutes with postcomposition.
-Descent and this equivalence require target manifolds in the same universe as the glue data,
-since they use the colimit in `TopCat.{u}`. Extensionality has no target-universe restriction.
-`TopCat.GlueData.IsCompatible.mapContMDiffMap` constructs maps between compatible gluings
-piecewise, with identity and composition laws. Map regularity `m` may be any `m ≤ n`, where
-`n` is the regularity of the compatible gluing and its piece manifolds. For maps between
-gluings, each gluing may have its own regularity, with `m` bounded by each one. Its underlying
-continuous map is the topological glued map `TopCat.GlueData.gluedMap`.
+{forward}`TopCat.GlueData.IsCompatible.contMDiffMapEquiv` expresses its universal property as an
+equivalence with families agreeing on the overlaps. Descent commutes with postcomposition. Descent
+and this equivalence require target manifolds in the same universe as the glue data, since they use
+the colimit in {forward_lean}`TopCat.{u}`. Extensionality has no target-universe restriction.
+{forward}`TopCat.GlueData.IsCompatible.mapContMDiffMap` constructs maps between compatible gluings
+piecewise, with identity and composition laws. Map regularity $`m` may be any $`m \le n`, where $`n`
+is the regularity of the compatible gluing and its piece manifolds. For maps between gluings, each
+gluing may have its own regularity, with $`m` bounded by each one. Its underlying continuous map is
+the topological glued map {name}`TopCat.GlueData.gluedMap`.
 
 Piece maps glue to a local diffeomorphism of the glued manifolds exactly when they are local
-diffeomorphisms (`TopCat.GlueData.IsCompatible.isLocalDiffeomorph_gluedMap_iff`). Hence an
+diffeomorphisms ({forward}`TopCat.GlueData.IsCompatible.isLocalDiffeomorph_gluedMap_iff`). Hence an
 isomorphism of compatible gluings, given by a map of indices whose pieces cover the target and
-diffeomorphisms of the pieces under which two points are identified exactly when their images
-are, induces a diffeomorphism of the glued manifolds,
-`TopCat.GlueData.IsCompatible.gluedDiffeomorph`. Its underlying map is the glued map of the
-pieces (`TopCat.GlueData.IsCompatible.coe_gluedDiffeomorph`), its underlying homeomorphism is
-`TopCat.GlueData.gluedHomeomorph`, and its underlying smooth map is `mapContMDiffMap`.
+diffeomorphisms of the pieces under which two points are identified exactly when their images are,
+induces a diffeomorphism of the glued manifolds,
+{forward}`TopCat.GlueData.IsCompatible.gluedDiffeomorph`. Its underlying map is the glued map of the
+pieces ({forward}`TopCat.GlueData.IsCompatible.coe_gluedDiffeomorph`), its underlying homeomorphism
+is {name}`TopCat.GlueData.gluedHomeomorph`, and its underlying smooth map is
+{forward (full := TopCat.GlueData.IsCompatible.mapContMDiffMap)}`mapContMDiffMap`.
 
 No separation, countability, or nonemptiness hypothesis is needed. Taking the scalar field
-to be `ℂ` gives the holomorphic universal property on exactly the same carrier and atlas.
+to be $`\mathbb{C}` gives the holomorphic universal property on exactly the same carrier and atlas.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 2,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 2,
   Corollary 2.8 (Gluing Lemma for Smooth Maps).
-* The topological descent is Mathlib's `CategoryTheory.Limits.Multicoequalizer.desc`.
+* The topological descent is Mathlib's {name}`CategoryTheory.Limits.Multicoequalizer.desc`.
 -/
 
 public section
@@ -97,7 +101,7 @@ private theorem descContinuous_ι
       (by rintro ⟨i, j⟩; ext x; exact hf i j x) i) x
 
 /-- Descend smooth maps on the pieces which agree on every overlap to a map from the glued
-manifold into a manifold in the same universe as `D`.
+manifold into a manifold in the same universe as {lean}`D`.
 The underlying continuous map is supplied by the topological colimit. -/
 noncomputable def descContMDiffMap
     (f : ∀ i, C^m⟮I, D.U i; I', N⟯)
@@ -122,7 +126,7 @@ theorem descContMDiffMap_ι
   exact descContinuous_ι f hf i x
 
 /-- The smooth universal property of compatible open gluing: smooth maps from the glued
-manifold into a manifold in the same universe as `D` are equivalent to smooth maps on the
+manifold into a manifold in the same universe as {lean}`D` are equivalent to smooth maps on the
 pieces agreeing on overlaps. -/
 noncomputable def contMDiffMapEquiv :
     letI := D.chartedSpace H
@@ -166,7 +170,7 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
 
 /-- Descent is natural in the target: postcomposing the descended map is the same as
 postcomposing all its piece maps and then descending. Both targets lie in the same universe
-as `D`. -/
+as {lean}`D`. -/
 @[simp]
 theorem comp_descContMDiffMap (g : C^m⟮I', N; I'', P⟯)
     (f : ∀ i, C^m⟮I, D.U i; I', N⟯)

@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.Distribution.VectorBundle
 public import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Euler class of an oriented distribution
 
-A continuous distribution `D` of rank `k` on a real manifold `M`, with the topology of a subspace
-of the tangent bundle, is a vector bundle with model fibre `Fin k → ℝ`
-(`TauCeti.IsContMDiffDistribution.fiberBundle`), so an orientation of it has an Euler class. This
-file shows that the Euler class is natural under `C¹` maps whose differential matches two oriented
-distributions. Let `f : M → N` be `C¹`, let `D` and `D'` be distributions on `M` and `N`, and let
-`L x : D x ≃ D' (f x)` be linear isomorphisms which are restrictions of the differentials,
-`L x v = df_x v`, carrying the orientation of `D` at `x` to that of `D'` at `f x`. Then `f` pulls
-the Euler class of `D'` back to the Euler class of `D`
-(`TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`), in
+A continuous distribution $`D` of rank $`k` on a real manifold $`M`, with the topology of a subspace
+of the tangent bundle, is a vector bundle with model fibre {forward_lean}`Fin k → ℝ`
+({name}`TauCeti.IsContMDiffDistribution.fiberBundle`), so an orientation of it has an Euler class.
+This file shows that the Euler class is natural under $`C^1` maps whose differential matches two
+oriented distributions. Let $`f : M \to N` be $`C^1`, let $`D` and $`D'` be distributions on $`M`
+and $`N`, and let $`L(x) : D(x) \simeq D'(f(x))` be linear isomorphisms which are restrictions of
+the differentials, $`L x v = df_x v`, carrying the orientation of $`D` at $`x` to that of $`D'` at
+$`f(x)`. Then $`f` pulls the Euler class of $`D'` back to the Euler class of $`D`
+({forward}`TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`), in
 singular cohomology with integral coefficients, every torsion class kept.
 
-The maps `L x` form a continuous bundle map `D → D'` over `f`: read in the tangent bundles, which
-contain the distributions as subspaces, it is the tangent map of `f`, which is continuous because
-`f` is `C¹`. So the naturality of the Euler class under orientation-preserving bundle maps
-(`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyMap_of_fiberwise`) applies. This
-is how the Euler class of the vertical bundle of a mapping torus is transported along a map of
-mapping tori over the circle.
+The maps $`L(x)` form a continuous bundle map $`D \to D'` over $`f`: read in the tangent bundles,
+which contain the distributions as subspaces, it is the tangent map of $`f`, which is continuous
+because $`f` is $`C^1`. So the naturality of the Euler class under orientation-preserving bundle
+maps ({name}`TauCeti.VectorBundleOrientation.eulerClass_eq_singularCohomologyMap_of_fiberwise`)
+applies. This is how the Euler class of the vertical bundle of a mapping torus is transported along
+a map of mapping tori over the circle.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`: a `C¹` map
-  whose differential restricts to orientation-preserving isomorphisms between two oriented
-  distributions pulls the Euler class of the second back to the Euler class of the first.
+* {forward}`TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`: a
+  $`C^1` map whose differential restricts to orientation-preserving isomorphisms between two
+  oriented distributions pulls the Euler class of the second back to the Euler class of the first.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (naturality of the Euler class).
 -/
 
@@ -61,11 +64,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {n n' : ℕ∞ω} {k k' m : ℕ}
   {D : Π x : M, Submodule ℝ (TangentSpace I x)} {D' : Π y : N, Submodule ℝ (TangentSpace J y)}
 
-/-- **Naturality of the Euler class of an oriented distribution.** Let `f : M → N` be `C¹`, and
-let `L x : D x ≃ D' (f x)` be linear isomorphisms between the fibres of two continuous
-distributions which are restrictions of the differentials of `f`, carrying the orientation `o` of
-`D` to the orientation `o'` of `D'`. Then the Euler class of `(D, o)` is the pull-back along `f` of
-the Euler class of `(D', o')`. -/
+/-- *Naturality of the Euler class of an oriented distribution.* Let $`f : M \to N` be $`C^1`, and
+let $`L(x) : D(x) \simeq D'(f(x))` be linear isomorphisms between the fibres of two continuous
+distributions which are restrictions of the differentials of {lean}`f`, carrying the orientation
+{lean}`o` of {lean}`D` to the orientation {lean}`o'` of {lean}`D'`. Then the Euler class of
+$`(D, o)` is the pull-back along {lean}`f` of the Euler class of $`(D', o')`. -/
 theorem eulerClass_eq_singularCohomologyMap_of_mfderiv (hD : IsContMDiffDistribution I n k D)
     (hD' : IsContMDiffDistribution J n' k' D') {f : M → N} (hf : ContMDiff I J 1 f)
     (L : ∀ x, D x ≃ₗ[ℝ] D' (f x))

@@ -9,34 +9,38 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.SmoothDensity
 import TauCeti.Geometry.Manifold.ContMDiffMap.Integrable
 import TauCeti.Geometry.Manifold.ContMDiffMap.Integrable.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of complex differential operators for a smooth positive density
 
-Let `M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
-normed space, and let `μ` be a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. For a complex differential
-operator `D` of order at most `m` on the complex-valued smooth functions, in Grothendieck's sense
-for commutators with multiplication by complex-valued smooth functions, there is a smooth
-complex-valued function `h` with
+Let $`M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
+normed space, and let $`\mu` be a measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. For a complex
+differential operator $`D` of order at most $`m` on the complex-valued smooth functions, in
+Grothendieck's sense for commutators with multiplication by complex-valued smooth functions, there
+is a smooth complex-valued function $`h` with
 
-`∫ D g dμ = ∫ g h dμ`
+$`\int D(g)\,d\mu = \int g h\,d\mu`
 
-for every compactly supported smooth complex-valued `g`
-(`LinearMap.exists_forall_integral_apply_eq_integral_mul_of_hasSmoothPositiveDensity`). This is
-the first step towards transposes of operators between complex vector bundles.
+for every compactly supported smooth complex-valued $`g`
+({forward}`LinearMap.exists_forall_integral_apply_eq_integral_mul_of_hasSmoothPositiveDensity`).
+This is the first step towards transposes of operators between complex vector bundles.
 
-On real-valued functions, `D` is `A + i B` for the real differential operators
-`A = Re ∘ D ∘ ofReal` and `B = Im ∘ D ∘ ofReal`
-(`TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`), which have formal
-transposes `Aᵗ` and `Bᵗ` for `μ`
-(`LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`), and
-`h = Aᵗ 1 + i Bᵗ 1`. A complex-valued `g` is `Re g + i Im g`, and `D` is complex-linear
-(`ContMDiffMap.integral_apply_eq_integral_mul_of_forall_ofReal`).
+On real-valued functions, $`D` is $`A + i B` for the real differential operators
+$`A = \operatorname{Re} \circ D \circ \operatorname{ofReal}` and
+$`B = \operatorname{Im} \circ D \circ \operatorname{ofReal}`
+({name}`TauCeti.re_comp_restrictScalars_comp_ofReal_mem_differentialOperators`), which have formal
+transposes $`A^t` and $`B^t` for $`\mu`
+({name}`LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`), and
+$`h = A^t 1 + i B^t 1`. A complex-valued $`g` is $`\operatorname{Re}(g) + i \operatorname{Im}(g)`,
+and $`D` is complex-linear ({name}`ContMDiffMap.integral_apply_eq_integral_mul_of_forall_ofReal`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.1 (transposes of differential operators).
 -/
 
@@ -57,9 +61,10 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
 
 omit [MeasureSpace EM] [BorelSpace EM] [(volume : Measure EM).IsAddHaarMeasure]
   [SigmaCompactSpace M] in
-/-- On real-valued functions, let `D u = A u + i B u` for real differential operators `A` and `B`
-with formal transposes `A'` and `B'`. Then `∫ D u dμ = ∫ u (A' 1 + i B' 1) dμ` for compactly
-supported `u`, and `D u` is integrable. -/
+/-- On real-valued functions, let $`D(u) = A(u) + i B(u)` for real differential operators {lean}`A`
+and {lean}`B` with formal transposes {lean}`A'` and {lean}`B'`. Then
+$`\int D(u)\,d\mu = \int u\,(A'(1) + i B'(1))\,d\mu` for compactly supported {lean}`u`, and $`D(u)`
+is integrable. -/
 private theorem integral_apply_ofReal_eq {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, EM), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^∞⟮𝓘(ℝ, EM), M; 𝓘(ℝ, ℂ), ℂ⟯}
     {A B A' B' : C^∞⟮𝓘(ℝ, EM), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, EM), M; ℝ⟯}
@@ -98,10 +103,10 @@ private theorem integral_apply_ofReal_eq {m : ℕ}
         push_cast
         ring
 
-/-- **Integrals of complex differential operators.** With respect to a measure with a smooth
-positive density, for a complex differential operator `D` of order at most `m` on the
-complex-valued smooth functions there is a smooth function `h` with `∫ D g dμ = ∫ g h dμ` for every
-compactly supported `g`. -/
+/-- *Integrals of complex differential operators.* With respect to a measure with a smooth positive
+density, for a complex differential operator {lean}`D` of order at most {lean}`m` on the
+complex-valued smooth functions there is a smooth function $`h` with
+$`\int D(g)\,d\mu = \int g h\,d\mu` for every compactly supported $`g`. -/
 theorem exists_forall_integral_apply_eq_integral_mul_of_hasSmoothPositiveDensity {m : ℕ}
     (hμ : HasSmoothPositiveDensity EM μ)
     {D : C^∞⟮𝓘(ℝ, EM), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] C^∞⟮𝓘(ℝ, EM), M; 𝓘(ℝ, ℂ), ℂ⟯}

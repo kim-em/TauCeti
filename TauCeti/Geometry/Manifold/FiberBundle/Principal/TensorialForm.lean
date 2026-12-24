@@ -11,92 +11,102 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.FundamentalVectorField
 public import TauCeti.Geometry.Manifold.FiberBundle.Submersion
 import TauCeti.LinearAlgebra.Multilinear.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensorial forms of type `Ad` on a principal bundle
+# Tensorial forms of type $`\operatorname{Ad}` on a principal bundle
 
-Let `P` be a smooth principal `G`-bundle over `B`, with charted total space
-`TauCeti.ManifoldTotalSpace G P` and Lie algebra `𝔤` of `G`. A `𝔤`-valued `k`-form `η` on the total
-space is **tensorial of type `Ad`** (`TauCeti.PrincipalBundle.IsAdTensorialForm`) when
+Let $`P` be a smooth principal $`G`-bundle over $`B`, with charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P` and Lie algebra $`\mathfrak{g}` of $`G`. A
+$`\mathfrak{g}`-valued $`k`-form $`\eta` on the total space is *tensorial of type
+$`\operatorname{Ad}`* ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm`) when
 
-* it is horizontal: it vanishes as soon as one of its arguments is a fundamental vector `ξ♯`, and
-* it is equivariant: `R_g^* η = Ad(g⁻¹) ∘ η` for every `g ∈ G`.
+* it is horizontal: it vanishes as soon as one of its arguments is a fundamental vector
+  $`\xi^\sharp`, and
+* it is equivariant: $`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta` for every $`g \in G`.
 
-These are the forms on `P` that correspond to `k`-forms on `B` with values in the adjoint bundle
-`ad(P) = P ×_G 𝔤` (Kobayashi–Nomizu I, Example II.5.2); that correspondence is
-`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`, in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.AdjointBundle`. They form a real
-vector space: sums, negatives and multiples of tensorial forms are tensorial. So is the image
-`L ∘ η` of a tensorial form under a continuous linear map `L` of `𝔤` commuting with the adjoint
-action (`TauCeti.PrincipalBundle.IsAdTensorialForm.mapCoeff`), such as the projection onto the
-centre for a compact group. A tensorial form vanishes on every vertical
-tangent vector (`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_zero_of_mfderiv_proj_eq_zero`),
-so it only depends on the images of its arguments under the derivative of the projection
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_apply_of_mfderiv_proj_eq`), and changing the
-point `x` to `x · g` changes its value by `Ad(g⁻¹)`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_adjointContinuousLinearMap_apply`).
+These are the forms on $`P` that correspond to $`k`-forms on $`B` with values in the adjoint bundle
+$`\operatorname{ad}(P) = P \times_G \mathfrak{g}` (Kobayashi–Nomizu I, Example II.5.2); that
+correspondence is
+{name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.AdjointBundle")}`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`,
+in {module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.AdjointBundle`.
+They form a real vector space: sums, negatives and multiples of tensorial forms are tensorial. So is
+the image $`L \circ \eta` of a tensorial form under a continuous linear map $`L` of $`\mathfrak{g}`
+commuting with the adjoint action ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mapCoeff`),
+such as the projection onto the centre for a compact group. A tensorial form vanishes on every
+vertical tangent vector
+({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_zero_of_mfderiv_proj_eq_zero`), so it
+only depends on the images of its arguments under the derivative of the projection
+({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_apply_of_mfderiv_proj_eq`), and
+changing the point $`x` to $`x \cdot g` changes its value by $`\operatorname{Ad}(g^{-1})`
+({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.apply_eq_adjointContinuousLinearMap_apply`).
 
-**Invariant images of tensorial forms descend.** Let `L : 𝔤 → F` be a continuous linear map
-invariant under the adjoint action, `L ∘ Ad(g) = L` for every `g ∈ G`; for instance a covector
-fixed by the coadjoint action. For a tensorial form `η` the `F`-valued form `L ∘ η` is horizontal
-and invariant under the action, so it is basic for the bundle projection `π`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_mapCoeff`), and it is the pullback of a unique
-form `⟨L, η⟩_B` on the base (`TauCeti.PrincipalBundle.descendedPairing`,
-`TauCeti.PrincipalBundle.eq_descendedPairing_iff`), linear in `η`. No connectedness of `G` is
-needed, as `L` is invariant under the whole group.
+*Invariant images of tensorial forms descend.* Let $`L : \mathfrak{g} \to F` be a continuous linear
+map invariant under the adjoint action, $`L \circ \operatorname{Ad}(g) = L` for every $`g \in G`;
+for instance a covector fixed by the coadjoint action. For a tensorial form $`\eta` the $`F`-valued
+form $`L \circ \eta` is horizontal and invariant under the action, so it is basic for the bundle
+projection $`\pi` ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_mapCoeff`), and it is
+the pullback of a unique form $`\langle L, \eta\rangle_B` on the base
+({forward}`TauCeti.PrincipalBundle.descendedPairing`,
+{forward}`TauCeti.PrincipalBundle.eq_descendedPairing_iff`), linear in $`\eta`. No connectedness of
+$`G` is needed, as $`L` is invariant under the whole group.
 
-**Commutative structure groups.** When `G` is commutative its adjoint action is trivial, so every
+*Commutative structure groups.* When $`G` is commutative its adjoint action is trivial, so every
 tensorial form is invariant under the action. Being horizontal as well, it is basic for the bundle
-projection `π` (`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`), so it descends to `B`.
-Conversely, the pullback `π^* a` of every `𝔤`-valued form `a` on the base is tensorial
-(`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`). For any structure group this holds
-for forms whose values are fixed by the adjoint action, such as forms with values in the Lie algebra
-of a central subgroup
-(`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj_of_forall_adjoint`). So for a
-commutative structure group, pullback along `π` identifies the `𝔤`-valued forms on the base with
-the tensorial forms (`TauCeti.PrincipalBundle.adTensorialFormsEquiv`).
+projection $`\pi` ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`), so it descends to
+$`B`. Conversely, the pullback $`\pi^* a` of every $`\mathfrak{g}`-valued form $`a` on the base is
+tensorial ({forward}`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`). For any structure
+group this holds for forms whose values are fixed by the adjoint action, such as forms with values
+in the Lie algebra of a central subgroup
+({forward}`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj_of_forall_adjoint`). So for a
+commutative structure group, pullback along $`\pi` identifies the $`\mathfrak{g}`-valued forms on
+the base with the tensorial forms ({forward}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`).
 
 The connection forms form an affine space over the tensorial one-forms; that is proved in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Affine`.
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Affine`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.IsAdTensorialForm η`: the `𝔤`-valued form `η` on the total space is
-  horizontal and `Ad`-equivariant.
-* `TauCeti.PrincipalBundle.descendedPairing`: the linear map `η ↦ ⟨L, η⟩_B` sending a tensorial
-  form `η` to the form on the base whose pullback is its image `L ∘ η` under an `Ad`-invariant
-  map `L`.
-* `TauCeti.PrincipalBundle.adTensorialForms G P IB IG k`: the vector space of tensorial `k`-forms.
-* `TauCeti.PrincipalBundle.adTensorialFormsEquiv`: for a commutative structure group, the linear
-  equivalence of the tensorial `k`-forms with the `𝔤`-valued `k`-forms on the base.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm` η: the $`\mathfrak{g}`-valued form $`\eta` on
+  the total space is horizontal and $`\operatorname{Ad}`-equivariant.
+* {forward}`TauCeti.PrincipalBundle.descendedPairing`: the linear map
+  $`\eta \mapsto \langle L, \eta\rangle_B` sending a tensorial form $`\eta` to the form on the base
+  whose pullback is its image $`L \circ \eta` under an $`\operatorname{Ad}`-invariant map $`L`.
+* {forward}`TauCeti.PrincipalBundle.adTensorialForms` applied to G, P, IB, IG and k: the vector
+  space of tensorial $`k`-forms.
+* {forward}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`: for a commutative structure group, the
+  linear equivalence of the tensorial $`k`-forms with the $`\mathfrak{g}`-valued $`k`-forms on the
+  base.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.mpullback_op_smul`: equivariance as the pullback
-  identity `R_g^* η = Ad(g⁻¹) ∘ η`, with converse
-  `TauCeti.PrincipalBundle.IsAdTensorialForm.of_mpullback_op_smul`.
-* `TauCeti.PrincipalBundle.isAdTensorialForm_one_iff`: the two laws for one-forms.
-* `TauCeti.PrincipalBundle.isBasic_proj_of_mpullback_eq`: a form on the total space that vanishes
-  on vertical vectors and is invariant under the action is basic for the bundle projection.
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.mapCoeff`: the image of a tensorial form under an
-  `Ad`-equivariant map is tensorial.
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_mapCoeff`: the image of a tensorial form under
-  an `Ad`-invariant map is basic for the bundle projection.
-* `TauCeti.PrincipalBundle.isClosed_descendedPairing`,
-  `TauCeti.PrincipalBundle.descendedPairing_eq_mextDerivₗ`: the descended pairing of a tensorial
-  form closed on the total space is closed, and that of `db` is `d` of that of `b`.
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`: for a commutative structure group, a
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mpullback_op_smul`: equivariance as the
+  pullback identity $`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`, with converse
+  {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.of_mpullback_op_smul`.
+* {forward}`TauCeti.PrincipalBundle.isAdTensorialForm_one_iff`: the two laws for one-forms.
+* {forward}`TauCeti.PrincipalBundle.isBasic_proj_of_mpullback_eq`: a form on the total space that
+  vanishes on vertical vectors and is invariant under the action is basic for the bundle projection.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mapCoeff`: the image of a tensorial form under
+  an $`\operatorname{Ad}`-equivariant map is tensorial.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic_mapCoeff`: the image of a tensorial
+  form under an $`\operatorname{Ad}`-invariant map is basic for the bundle projection.
+* {forward}`TauCeti.PrincipalBundle.isClosed_descendedPairing`,
+  {forward}`TauCeti.PrincipalBundle.descendedPairing_eq_mextDerivₗ`: the descended pairing of a
+  tensorial form closed on the total space is closed, and that of $`db` is $`d` of that of $`b`.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`: for a commutative structure group, a
   tensorial form is basic for the bundle projection.
-* `TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj_of_forall_adjoint`: the pullback of a
-  form on the base with `Ad`-invariant values is tensorial.
-* `TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`: for a commutative structure group,
-  the pullback of every form on the base is tensorial.
-* `TauCeti.PrincipalBundle.adTensorialFormsEquiv`: for a commutative structure group, the
-  tensorial forms are the `𝔤`-valued forms on the base.
+* {forward}`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj_of_forall_adjoint`: the
+  pullback of a form on the base with $`\operatorname{Ad}`-invariant values is tensorial.
+* {forward}`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`: for a commutative structure
+  group, the pullback of every form on the base is tensorial.
+* {forward}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`: for a commutative structure group, the
+  tensorial forms are the $`\mathfrak{g}`-valued forms on the base.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (tensorial forms).
 -/
 
@@ -121,22 +131,27 @@ variable {B G : Type*} {P : B → Type*}
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)]
   [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG] {k : ℕ}
 
-/-- A **tensorial form of type `Ad`** on a smooth principal bundle: a smooth `k`-form `η` on the
-total space with values in the Lie algebra `GroupLieAlgebra IG G` (the model space `EG`) which is
+/-- A *tensorial form of type $`\operatorname{Ad}`* on a smooth principal bundle: a smooth
+{lean}`k`-form {lean}`η` on the total space with values in the Lie algebra
+{lean}`GroupLieAlgebra IG G` (the model space {lean}`EG`) which is
 
-* horizontal, vanishing as soon as one of its arguments is a fundamental vector `ξ♯`, and
-* equivariant, `η_{x · g}(d(R_g)_x v₁, …, d(R_g)_x v_k) = Ad(g⁻¹) (η_x(v₁, …, v_k))`, that is
-  `R_g^* η = Ad(g⁻¹) ∘ η`.
+* horizontal, vanishing as soon as one of its arguments is a fundamental vector $`\xi^\sharp`, and
+* equivariant,
+  $`\eta_{x \cdot g}(d(R_g)_x v_1, \ldots, d(R_g)_x v_k) = \operatorname{Ad}(g^{-1}) (\eta_x(v_1, \ldots, v_k))`,
+  that is $`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`.
 
-These correspond to the `k`-forms on the base with values in the adjoint bundle `ad(P)`
-(`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`). -/
+These correspond to the {lean}`k`-forms on the base with values in the adjoint bundle
+$`\operatorname{ad}(P)`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.AdjointBundle")}`TauCeti.PrincipalBundle.adTensorialFormsEquivAdjointBundleForms`).
+-/
 structure IsAdTensorialForm (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) :
     Prop where
   /-- A tensorial form vanishes as soon as one of its arguments is a fundamental vector. -/
   apply_update_rightFundamentalVectorField (x : ManifoldTotalSpace G P)
     (v : Fin k → TangentSpace (IB.prod IG) x) (i : Fin k) (ξ : GroupLieAlgebra IG G) :
     η.val x (update v i (rightFundamentalVectorField (IB.prod IG) ξ x)) = 0
-  /-- A tensorial form is equivariant: right translation by `g` transforms it by `Ad(g⁻¹)`. -/
+  /-- A tensorial form is equivariant: right translation by {lean}`g` transforms it by
+  $`\operatorname{Ad}(g^{-1})`. -/
   apply_mfderiv_op_smul (g : G) (x : ManifoldTotalSpace G P)
     (v : Fin k → TangentSpace (IB.prod IG) x) :
     η.val (op g • x) (fun i ↦ mfderiv (IB.prod IG) (IB.prod IG) (fun y ↦ op g • y) x (v i)) =
@@ -191,9 +206,10 @@ theorem sub (hη : IsAdTensorialForm η) (hη' : IsAdTensorialForm η') :
     IsAdTensorialForm (η - η') := by
   simpa only [sub_eq_add_neg] using hη.add hη'.neg
 
-/-- **Equivariant images of tensorial forms are tensorial.** For a continuous linear map `L` of
-the Lie algebra commuting with the adjoint action, `L ∘ Ad(g) = Ad(g) ∘ L`, the form `L ∘ η` is
-tensorial of type `Ad` whenever `η` is. -/
+/-- *Equivariant images of tensorial forms are tensorial.* For a continuous linear map {lean}`L` of
+the Lie algebra commuting with the adjoint action,
+$`L \circ \operatorname{Ad}(g) = \operatorname{Ad}(g) \circ L`, the form $`L \circ \eta` is
+tensorial of type $`\operatorname{Ad}` whenever {lean}`η` is. -/
 theorem mapCoeff (hη : IsAdTensorialForm η) {L : EG →L[ℝ] EG}
     (hL : ∀ (g : G) (X : EG), L (Lie.adjointContinuousLinearMap (I := IG) g X) =
       Lie.adjointContinuousLinearMap (I := IG) g (L X)) :
@@ -207,8 +223,9 @@ theorem mapCoeff (hη : IsAdTensorialForm η) {L : EG →L[ℝ] EG}
 
 /-! ### Horizontality and equivariance -/
 
-/-- **Equivariance of a tensorial form as a pullback identity**: right translation by `g` pulls a
-tensorial form back to its image under `Ad(g⁻¹)`, `R_g^* η = Ad(g⁻¹) ∘ η`. -/
+/-- *Equivariance of a tensorial form as a pullback identity*: right translation by {lean}`g` pulls
+a tensorial form back to its image under $`\operatorname{Ad}(g^{-1})`,
+$`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`. -/
 theorem mpullback_op_smul [PrincipalBundle G P] (hη : IsAdTensorialForm η) (g : G) :
     SmoothForm.mpullback (fun x : ManifoldTotalSpace G P ↦ op g • x) (contMDiff_const_smul (op g))
         η =
@@ -220,8 +237,8 @@ theorem mpullback_op_smul [PrincipalBundle G P] (hη : IsAdTensorialForm η) (g 
     η.val x v).symm
 
 /-- A form that vanishes on fundamental vectors and satisfies the pullback identity
-`R_g^* η = Ad(g⁻¹) ∘ η` for every `g` is tensorial; this is the converse of
-`TauCeti.PrincipalBundle.IsAdTensorialForm.mpullback_op_smul`. -/
+$`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta` for every $`g` is tensorial; this is the
+converse of {name}`TauCeti.PrincipalBundle.IsAdTensorialForm.mpullback_op_smul`. -/
 theorem of_mpullback_op_smul [PrincipalBundle G P]
     (h₁ : ∀ (x : ManifoldTotalSpace G P) (v : Fin k → TangentSpace (IB.prod IG) x) (i : Fin k)
       (ξ : GroupLieAlgebra IG G),
@@ -239,7 +256,7 @@ theorem of_mpullback_op_smul [PrincipalBundle G P]
       RoughForm.mapCoeff_apply (F := EG) (G := EG) (Lie.adjointContinuousLinearMap (I := IG) g⁻¹)]
       at h
 
-/-- **Tensorial forms are horizontal**: a tensorial form vanishes as soon as one of its arguments is
+/-- *Tensorial forms are horizontal*: a tensorial form vanishes as soon as one of its arguments is
 vertical, that is, lies in the kernel of the derivative of the bundle projection. -/
 theorem apply_eq_zero_of_mfderiv_proj_eq_zero [PrincipalBundle G P] (hη : IsAdTensorialForm η)
     {x : ManifoldTotalSpace G P} (v : Fin k → TangentSpace (IB.prod IG) x) {j : Fin k}
@@ -261,8 +278,9 @@ theorem apply_eq_apply_of_mfderiv_proj_eq [PrincipalBundle G P] (hη : IsAdTenso
     (fun u j t ht ↦ hη.apply_eq_zero_of_mfderiv_proj_eq_zero _ (j := j) (by simpa using ht))
     fun j ↦ (Submodule.Quotient.eq _).2 (by simp [h j])
 
-/-- **Change of frame.** If `z = x · g` and the arguments `w` at `z` and `v` at `x` have the same
-images under the derivative of the projection, then `η_z(w) = Ad(g⁻¹) η_x(v)`. -/
+/-- *Change of frame.* If $`z = x \cdot g` and the arguments {lean}`w` at {lean}`z` and {lean}`v` at
+{lean}`x` have the same images under the derivative of the projection, then
+$`\eta_z(w) = \operatorname{Ad}(g^{-1}) \eta_x(v)`. -/
 theorem apply_eq_adjointContinuousLinearMap_apply [PrincipalBundle G P] (hη : IsAdTensorialForm η)
     (g : G) {x z : ManifoldTotalSpace G P} (hz : op g • x = z)
     (v : Fin k → TangentSpace (IB.prod IG) x) (w : Fin k → TangentSpace (IB.prod IG) z)
@@ -275,8 +293,8 @@ theorem apply_eq_adjointContinuousLinearMap_apply [PrincipalBundle G P] (hη : I
     fun i ↦ by rw [h i, mfderiv_proj_mfderiv_op_smul]]
   exact hη.apply_mfderiv_op_smul g x v
 
-/-- **Equivariance of a tensorial zero-form**: an `Ad`-tensorial zero-form, a map `ξ : P → 𝔤`,
-satisfies `ξ(x · g) = Ad(g⁻¹) ξ(x)`. -/
+/-- *Equivariance of a tensorial zero-form*: an $`\operatorname{Ad}`-tensorial zero-form, a map
+$`\xi : P \to \mathfrak{g}`, satisfies $`\xi(x \cdot g) = \operatorname{Ad}(g^{-1}) \xi(x)`. -/
 theorem apply_op_smul_zero {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0}
     (hξ : IsAdTensorialForm ξ) (g : G) (x : ManifoldTotalSpace G P) :
     ξ.val (op g • x) 0 = Lie.adjointContinuousLinearMap (I := IG) g⁻¹ (ξ.val x 0) := by
@@ -286,18 +304,18 @@ theorem apply_op_smul_zero {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P
 end IsAdTensorialForm
 
 variable (G P IB IG k) in
-/-- The real vector space `Ω^k(B; ad P)` of the tensorial `k`-forms of type `Ad`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm`), as a subspace of the `𝔤`-valued `k`-forms on the
-total space. -/
+/-- The real vector space $`\Omega^k(B; \operatorname{ad} P)` of the tensorial {lean}`k`-forms of
+type $`\operatorname{Ad}` ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`), as a subspace of the
+$`\mathfrak{g}`-valued {lean}`k`-forms on the total space. -/
 def adTensorialForms : Submodule ℝ (SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) where
   carrier := {η | IsAdTensorialForm η}
   add_mem' := IsAdTensorialForm.add
   zero_mem' := IsAdTensorialForm.zero
   smul_mem' c _ hη := hη.smul c
 
-/-- The additive group structure of `Ω^k(B; ad P)`, the one of a submodule. Recorded as an
-instance because finding it through the generic submodule and form instances exhausts the
-typeclass budget inside larger problems, such as the quotient of the kernel of a covariant
+/-- The additive group structure of $`\Omega^k(B; \operatorname{ad} P)`, the one of a submodule.
+Recorded as an instance because finding it through the generic submodule and form instances exhausts
+the typeclass budget inside larger problems, such as the quotient of the kernel of a covariant
 derivative by the image of another one. -/
 instance : AddCommGroup (adTensorialForms G P IB IG k) :=
   Submodule.addCommGroup _
@@ -307,8 +325,9 @@ theorem mem_adTensorialForms {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G
     η ∈ adTensorialForms G P IB IG k ↔ IsAdTensorialForm η :=
   Iff.rfl
 
-/-- A one-form is tensorial of type `Ad` exactly when it vanishes on fundamental vectors and is
-equivariant, `η_{x · g}(d(R_g)_x v) = Ad(g⁻¹) (η_x v)`. -/
+/-- A one-form is tensorial of type $`\operatorname{Ad}` exactly when it vanishes on fundamental
+vectors and is equivariant, $`\eta_{x \cdot g}(d(R_g)_x v) = \operatorname{Ad}(g^{-1}) (\eta_x(v))`.
+-/
 theorem isAdTensorialForm_one_iff {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} :
     IsAdTensorialForm η ↔
       (∀ (x : ManifoldTotalSpace G P) (ξ : GroupLieAlgebra IG G),
@@ -335,8 +354,8 @@ variable [PrincipalBundle G P] {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   {L : EG →L[ℝ] F}
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- **Horizontal invariant forms are basic.** A form on the total space that vanishes as soon as
-one of its arguments is vertical, and that is invariant under the right action of every `g ∈ G`, is
+/-- *Horizontal invariant forms are basic.* A form on the total space that vanishes as soon as one
+of its arguments is vertical, and that is invariant under the right action of every $`g \in G`, is
 basic for the bundle projection. -/
 theorem isBasic_proj_of_mpullback_eq {α : RoughForm (IB.prod IG) (ManifoldTotalSpace G P) F k}
     (hvert : ∀ x (v : Fin k → TangentSpace (IB.prod IG) x) j,
@@ -353,9 +372,10 @@ namespace IsAdTensorialForm
 
 variable {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
 
-/-- **Invariant images of tensorial forms are basic.** For a tensorial form `η` of type `Ad` and a
-continuous linear map `L` invariant under the adjoint action, `L ∘ Ad(g) = L`, the form `L ∘ η` is
-horizontal and invariant under the action, so it is basic for the bundle projection. -/
+/-- *Invariant images of tensorial forms are basic.* For a tensorial form {lean}`η` of type
+$`\operatorname{Ad}` and a continuous linear map {lean}`L` invariant under the adjoint action,
+$`L \circ \operatorname{Ad}(g) = L`, the form $`L \circ \eta` is horizontal and invariant under the
+action, so it is basic for the bundle projection. -/
 theorem isBasic_mapCoeff (hη : IsAdTensorialForm η)
     (hL : ∀ (g : G) (X : EG), L (Lie.adjointContinuousLinearMap (I := IG) g X) = L X) :
     RoughForm.IsBasic (V := F) IB (proj G P) (SmoothForm.mapCoeff L η).val := by
@@ -371,10 +391,11 @@ end IsAdTensorialForm
 
 variable [IB.Boundaryless] [IG.Boundaryless]
 
-/-- The **descended pairing** `η ↦ ⟨L, η⟩_B` of tensorial forms of type `Ad` with a continuous
-linear map `L` invariant under the adjoint action: `⟨L, η⟩_B` is the unique form on the base whose
-pullback along the bundle projection is `L ∘ η`
-(`TauCeti.PrincipalBundle.eq_descendedPairing_iff`). It is linear in `η`. -/
+/-- The *descended pairing* $`\eta \mapsto \langle L, \eta\rangle_B` of tensorial forms of type
+$`\operatorname{Ad}` with a continuous linear map {lean}`L` invariant under the adjoint action:
+$`\langle L, \eta\rangle_B` is the unique form on the base whose pullback along the bundle
+projection is $`L \circ \eta` ({forward}`TauCeti.PrincipalBundle.eq_descendedPairing_iff`). It is
+linear in $`\eta`. -/
 def descendedPairing
     (hL : ∀ (g : G) (X : EG), L (Lie.adjointContinuousLinearMap (I := IG) g X) = L X) :
     adTensorialForms G P IB IG k →ₗ[ℝ] SmoothForm IB B F k where
@@ -391,15 +412,15 @@ def descendedPairing
 variable {hL : ∀ (g : G) (X : EG), L (Lie.adjointContinuousLinearMap (I := IG) g X) = L X}
   {η : adTensorialForms G P IB IG k}
 
-/-- The descended pairing of a tensorial form `η` is the unique form on the base pulling back to
-`L ∘ η`. -/
+/-- The descended pairing of a tensorial form {lean}`η` is the unique form on the base pulling back
+to $`L \circ \eta`. -/
 theorem eq_descendedPairing_iff {β : SmoothForm IB B F k} :
     β = descendedPairing hL η ↔
       SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG) β =
         SmoothForm.mapCoeff L (η : SmoothForm _ _ EG k) :=
   SmoothForm.eq_descendedForm_iff
 
-/-- The descended pairing of a tensorial form pulls back to `L ∘ η` on the total space. -/
+/-- The descended pairing of a tensorial form pulls back to $`L \circ \eta` on the total space. -/
 @[simp]
 theorem mpullback_proj_descendedPairing :
     SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG)
@@ -408,7 +429,7 @@ theorem mpullback_proj_descendedPairing :
   eq_descendedPairing_iff.1 rfl
 
 /-- The descended pairing of a tensorial form, evaluated on images of tangent vectors of the total
-space under the derivative of the projection, is `L ∘ η`. -/
+space under the derivative of the projection, is $`L \circ \eta`. -/
 theorem descendedPairing_apply_mfderiv (x : ManifoldTotalSpace G P)
     (v : Fin k → TangentSpace (IB.prod IG) x) :
     (descendedPairing hL η).val (proj G P x)
@@ -417,8 +438,9 @@ theorem descendedPairing_apply_mfderiv (x : ManifoldTotalSpace G P)
   rw [← RoughForm.mapCoeff_apply, ← SmoothForm.coe_mapCoeff]
   exact SmoothForm.descendedForm_apply_mfderiv x v
 
-/-- The descended pairing of a tensorial form `η` with `dη = 0` on the total space is closed: its
-pullback `L ∘ η` is closed, and the bundle projection is a surjective submersion. -/
+/-- The descended pairing of a tensorial form {lean}`η` with $`d\eta = 0` on the total space is
+closed: its pullback $`L \circ \eta` is closed, and the bundle projection is a surjective
+submersion. -/
 theorem isClosed_descendedPairing
     (hη : mextDerivₗ (IB.prod IG) k
       (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k) = 0) :
@@ -427,9 +449,9 @@ theorem isClosed_descendedPairing
       (ManifoldTotalSpace.proj_surjective G P), mpullback_proj_descendedPairing,
     SmoothForm.isClosed_iff_mextDerivₗ_eq_zero, SmoothForm.mextDerivₗ_mapCoeff, hη, map_zero]
 
-/-- If a tensorial form `η` is the exterior derivative `db` of a tensorial form `b` on the total
-space, then its descended pairing is the exterior derivative of that of `b`:
-`⟨L, db⟩_B = d ⟨L, b⟩_B`. -/
+/-- If a tensorial form {lean}`η` is the exterior derivative $`db` of a tensorial form {lean}`b` on
+the total space, then its descended pairing is the exterior derivative of that of {lean}`b`:
+$`\langle L, db\rangle_B = d \langle L, b\rangle_B`. -/
 theorem descendedPairing_eq_mextDerivₗ {b : adTensorialForms G P IB IG k}
     {η : adTensorialForms G P IB IG (k + 1)}
     (h : (η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG (k + 1)) =
@@ -446,10 +468,10 @@ section Pullback
 
 variable [PrincipalBundle G P]
 
-/-- **Forms on the base with `Ad`-invariant values pull back to tensorial forms.** If a `𝔤`-valued
-form `a` on the base takes values fixed by the adjoint action of `G`, such as values in the Lie
-algebra of a central subgroup, then its pullback `π^* a` along the bundle projection is tensorial
-of type `Ad`. -/
+/-- *Forms on the base with $`\operatorname{Ad}`-invariant values pull back to tensorial forms.* If
+a $`\mathfrak{g}`-valued form {lean}`a` on the base takes values fixed by the adjoint action of
+{lean}`G`, such as values in the Lie algebra of a central subgroup, then its pullback $`\pi^* a`
+along the bundle projection is tensorial of type $`\operatorname{Ad}`. -/
 theorem isAdTensorialForm_mpullback_proj_of_forall_adjoint (a : SmoothForm IB B EG k)
     (ha : ∀ (g : G) (x : B) (v : Fin k → TangentSpace IB x),
       Lie.adjointContinuousLinearMap (I := IG) g (a.val x v) = a.val x v) :
@@ -485,7 +507,7 @@ namespace IsAdTensorialForm
 
 variable {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
 
-/-- **Tensorial forms for a commutative group are basic.** When `G` is commutative its adjoint
+/-- *Tensorial forms for a commutative group are basic.* When {lean}`G` is commutative its adjoint
 action is trivial, so a tensorial form is invariant under the action; being horizontal, it is basic
 for the bundle projection, and so descends to the base. -/
 theorem isBasic (hη : IsAdTensorialForm η) : RoughForm.IsBasic (V := EG) IB (proj G P) η.val := by
@@ -495,9 +517,9 @@ theorem isBasic (hη : IsAdTensorialForm η) : RoughForm.IsBasic (V := EG) IB (p
 
 end IsAdTensorialForm
 
-/-- **Forms on the base pull back to tensorial forms.** For a commutative structure group, the
-pullback `π^* a` along the bundle projection of a `𝔤`-valued form `a` on the base is tensorial of
-type `Ad`. -/
+/-- *Forms on the base pull back to tensorial forms.* For a commutative structure group, the
+pullback $`\pi^* a` along the bundle projection of a $`\mathfrak{g}`-valued form {lean}`a` on the
+base is tensorial of type $`\operatorname{Ad}`. -/
 theorem isAdTensorialForm_mpullback_proj (a : SmoothForm IB B EG k) :
     IsAdTensorialForm
       (SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG) a) :=
@@ -507,10 +529,10 @@ theorem isAdTensorialForm_mpullback_proj (a : SmoothForm IB B EG k) :
 variable [IB.Boundaryless] [IG.Boundaryless]
 
 variable (G P IB IG k) in
-/-- **The tensorial forms of a commutative structure group are the forms on the base.** When `G`
-is commutative, sending a tensorial `k`-form to the `𝔤`-valued form on the base that it descends
-to is a linear equivalence, with inverse the pullback `a ↦ π^* a` along the bundle projection
-(`TauCeti.PrincipalBundle.coe_adTensorialFormsEquiv_symm`). -/
+/-- *The tensorial forms of a commutative structure group are the forms on the base.* When {lean}`G`
+is commutative, sending a tensorial {lean}`k`-form to the $`\mathfrak{g}`-valued form on the base
+that it descends to is a linear equivalence, with inverse the pullback $`a \mapsto \pi^* a` along
+the bundle projection ({forward}`TauCeti.PrincipalBundle.coe_adTensorialFormsEquiv_symm`). -/
 def adTensorialFormsEquiv : adTensorialForms G P IB IG k ≃ₗ[ℝ] SmoothForm IB B EG k :=
   have hid : ∀ (g : G) (X : EG),
       ContinuousLinearMap.id ℝ EG (Lie.adjointContinuousLinearMap (I := IG) g X) =
@@ -525,7 +547,7 @@ def adTensorialFormsEquiv : adTensorialForms G P IB IG k ≃ₗ[ℝ] SmoothForm 
     right_inv a := (eq_descendedPairing_iff.2 (by
       rw [SmoothForm.mapCoeff_id, LinearMap.id_apply])).symm }
 
-/-- The tensorial form corresponding to a form `a` on the base is its pullback `π^* a`. -/
+/-- The tensorial form corresponding to a form {lean}`a` on the base is its pullback $`\pi^* a`. -/
 @[simp]
 theorem coe_adTensorialFormsEquiv_symm (a : SmoothForm IB B EG k) :
     ((adTensorialFormsEquiv G P IB IG k).symm a : SmoothForm _ _ EG k) =
@@ -540,8 +562,8 @@ theorem mpullback_proj_adTensorialFormsEquiv (η : adTensorialForms G P IB IG k)
       (η : SmoothForm _ _ EG k) := by
   rw [← coe_adTensorialFormsEquiv_symm, LinearEquiv.symm_apply_apply]
 
-/-- The form on the base corresponding to a tensorial form `η` is the unique form whose pullback
-along the bundle projection is `η`. -/
+/-- The form on the base corresponding to a tensorial form {lean}`η` is the unique form whose
+pullback along the bundle projection is {lean}`η`. -/
 theorem eq_adTensorialFormsEquiv_iff {η : adTensorialForms G P IB IG k}
     {a : SmoothForm IB B EG k} :
     a = adTensorialFormsEquiv G P IB IG k η ↔

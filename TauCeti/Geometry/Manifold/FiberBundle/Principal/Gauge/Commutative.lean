@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Action
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge group of a commutative structure group
 
-Let `P → B` be a smooth principal `G`-bundle whose structure group `G` is commutative, such as a
-circle or a torus. A gauge function `u : P → G` satisfies `u (x · g) = g⁻¹ u(x) g = u(x)`, so it
-is constant along the fibres, and it descends along the bundle projection `π` to a smooth map
-`B → G` (`Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`). Conversely every smooth map
-`f : B → G` gives the gauge function `f ∘ π`. So the gauge group is the group of smooth maps from
-the base to the structure group,
+Let $`P \to B` be a smooth principal $`G`-bundle whose structure group $`G` is commutative, such as
+a circle or a torus. A gauge function $`u : P \to G` satisfies
+$`u (x \cdot g) = g^{-1} u(x) g = u(x)`, so it is constant along the fibres, and it descends along
+the bundle projection $`\pi` to a smooth map $`B \to G`
+({name}`Manifold.IsSubmersion.existsUnique_contMDiff_comp_eq`). Conversely every smooth map
+$`f : B \to G` gives the gauge function $`f \circ \pi`. So the gauge group is the group of smooth
+maps from the base to the structure group,
 
-`𝒢 ≃* C^∞(B, G)`
+$`\mathcal{G} \simeq_{*} C^\infty(B, G)`
 
-(`TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`), whatever the topology of `P`. In
-particular the gauge group of a principal circle bundle is the group of smooth circle-valued maps
-on the base, for nontrivial bundles as well as for the trivial one. For a noncommutative group the
+({forward}`TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`), whatever the topology of $`P`. In
+particular the gauge group of a principal circle bundle is the group of smooth circle-valued maps on
+the base, for nontrivial bundles as well as for the trivial one. For a noncommutative group the
 gauge functions are not constant along the fibres, and such an identification holds only for the
-trivial bundle, through `u(b, g) = g⁻¹ f(b) g` (`TauCeti.PrincipalBundle.trivialGaugeEquiv`).
+trivial bundle, through $`u(b, g) = g^{-1} f(b) g`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Trivial")}`TauCeti.PrincipalBundle.trivialGaugeEquiv`).
 
-Through this identification the gauge action on connection forms is a translation by a form from
-the base: for the left action `u • A = (Φ_{u⁻¹})^* A` of
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Action` and the map `ū : B → G` of `u`,
+Through this identification the gauge action on connection forms is a translation by a form from the
+base: for the left action $`u \cdot A = (\Phi_{u^{-1}})^* A` of
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Action` and the map
+$`\bar{u} : B \to G` of $`u`,
 
-`u • A = A + π^* ((ū⁻¹)^* θ)`
+$`u \cdot A = A + \pi^* ((\bar{u}^{-1})^* \theta)`
 
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeGroup_smul_eq_add_mpullback_proj`), where `θ` is
-the left Maurer–Cartan form of `G`. For the circle, `(ū⁻¹)^* θ` is minus the logarithmic
-derivative of `ū`, which identifies the gauge action on the connections of a principal circle
-bundle with the gauge action on the connections of the trivial bundle.
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeGroup_smul_eq_add_mpullback_proj`), where
+$`\theta` is the left Maurer–Cartan form of $`G`. For the circle, $`(\bar{u}^{-1})^* \theta` is
+minus the logarithmic derivative of {forward_lean}`ū`, which identifies the gauge action on the
+connections of a principal circle bundle with the gauge action on the connections of the trivial
+bundle.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`: for a commutative structure group, the
-  gauge group is the group of smooth maps from the base to the structure group.
+* {forward}`TauCeti.PrincipalBundle.gaugeGroupEquivContMDiffMap`: for a commutative structure group,
+  the gauge group is the group of smooth maps from the base to the structure group.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.gaugeGroup_smul_eq_add_mpullback_proj`: the gauge
-  action on connection forms is the translation by the pullback of `(ū⁻¹)^* θ`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeGroup_smul_eq_add_mpullback_proj`: the
+  gauge action on connection forms is the translation by the pullback of $`(\bar{u}^{-1})^* \theta`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the gauge group of a principal bundle with
   abelian structure group as the maps from the base to the group).
 -/
@@ -73,7 +80,7 @@ variable {B G : Type*} [Group G] {P : B → Type*} [TopologicalSpace (TotalSpace
   {HG : Type*} [TopologicalSpace HG] {IG : ModelWithCorners ℝ EG HG} [ChartedSpace HG G]
   [LieGroup IG ∞ G] [IsMulCommutative G]
 
-/-- A smooth map `f : B → G`, composed with the bundle projection, is a gauge function of a
+/-- A smooth map $`f : B \to G`, composed with the bundle projection, is a gauge function of a
 commutative structure group. -/
 private theorem comp_proj_mem_gaugeGroup_of_isMulCommutative (f : C^∞⟮IB, B; IG, G⟯) :
     f ∘ proj G P ∈ gaugeGroup G P IB IG :=
@@ -98,7 +105,7 @@ variable [PrincipalBundle G P] [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G
 
 /-- A gauge function of a commutative structure group is the composition of a smooth map on the
 base with the bundle projection: it is constant along the fibres, which are the orbits of the
-right action, and smooth maps constant on the fibres of the surjective submersion `π` descend. -/
+right action, and smooth maps constant on the fibres of the surjective submersion $`\pi` descend. -/
 private theorem compProjMonoidHom_surjective :
     Surjective (compProjMonoidHom G P IB IG) := by
   rintro ⟨u, hu⟩
@@ -111,15 +118,16 @@ private theorem compProjMonoidHom_surjective :
   exact ⟨⟨f, hf⟩, Subtype.ext hfu⟩
 
 variable (G P IB IG) in
-/-- **The gauge group of a commutative structure group is the group of smooth maps from the base
-to the structure group.** A gauge function `u` is constant along the fibres, since
-`u (x · g) = g⁻¹ u(x) g = u(x)`, so it is `ū ∘ π` for a unique smooth `ū : B → G`; conversely every
-such composition is a gauge function. This holds for every principal bundle, trivial or not. -/
+/-- *The gauge group of a commutative structure group is the group of smooth maps from the base to
+the structure group.* A gauge function $`u` is constant along the fibres, since
+$`u (x \cdot g) = g^{-1} u(x) g = u(x)`, so it is $`\bar{u} \circ \pi` for a unique smooth
+$`\bar{u} : B \to G`; conversely every such composition is a gauge function. This holds for every
+principal bundle, trivial or not. -/
 def gaugeGroupEquivContMDiffMap : gaugeGroup G P IB IG ≃* C^∞⟮IB, B; IG, G⟯ :=
   (MulEquiv.ofBijective (compProjMonoidHom G P IB IG)
     ⟨compProjMonoidHom_injective, compProjMonoidHom_surjective⟩).symm
 
-/-- The gauge function of a smooth map `f : B → G` is `f ∘ π`. -/
+/-- The gauge function of a smooth map $`f : B \to G` is $`f \circ \pi`. -/
 @[simp]
 theorem coe_gaugeGroupEquivContMDiffMap_symm (f : C^∞⟮IB, B; IG, G⟯) :
     (((gaugeGroupEquivContMDiffMap G P IB IG).symm f : gaugeGroup G P IB IG) :
@@ -127,8 +135,8 @@ theorem coe_gaugeGroupEquivContMDiffMap_symm (f : C^∞⟮IB, B; IG, G⟯) :
       f ∘ proj G P :=
   (rfl)
 
-/-- The smooth map on the base of a gauge function `u` takes the value `u(x)` at the projection of
-`x`. -/
+/-- The smooth map on the base of a gauge function {lean}`u` takes the value $`u(x)` at the
+projection of {lean}`x`. -/
 @[simp]
 theorem gaugeGroupEquivContMDiffMap_apply_proj (u : gaugeGroup G P IB IG)
     (x : ManifoldTotalSpace G P) :
@@ -147,9 +155,10 @@ namespace IsConnectionForm
 
 variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **The gauge action of a commutative structure group is a translation by a form from the
-base.** For a connection form `A` and a gauge function `u` with smooth map `ū : B → G` on the base,
-`u • A = A + π^* ((ū⁻¹)^* θ)`, where `θ` is the left Maurer–Cartan form of `G`. -/
+/-- *The gauge action of a commutative structure group is a translation by a form from the base.*
+For a connection form {lean}`A` and a gauge function {lean}`u` with smooth map $`\bar{u} : B \to G`
+on the base, $`u \cdot A = A + \pi^* ((\bar{u}^{-1})^* \theta)`, where $`\theta` is the left
+Maurer–Cartan form of {lean}`G`. -/
 theorem gaugeGroup_smul_eq_add_mpullback_proj (hA : IsConnectionForm A) (u : gaugeGroup G P IB IG) :
     u • A = A + SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG)
       (SmoothForm.mpullback (gaugeGroupEquivContMDiffMap G P IB IG u⁻¹)

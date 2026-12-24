@@ -20,7 +20,7 @@ set_option doc.verso true
 Let $`M` be a finite-dimensional Hausdorff smooth manifold and $`U \subseteq M` an open subset. A
 differential operator $`D` of order at most $`m` on $`C^{\infty}(M)`, in Grothendieck's sense of
 iterated commutators with multiplication operators ({name}`TauCeti.differentialOperators`), is
-local: `(D g)(x)` only depends on the germ of $`g` at $`x`
+local: $`(D g)(x)` only depends on the germ of $`g` at $`x`
 ({name}`TauCeti.differentialOperators_apply_eq_of_eventuallyEq`). Every smooth function $`f` on $`U`
 agrees near each point $`x \in U` with the restriction of a smooth function $`g` on $`M`, so
 
@@ -44,15 +44,17 @@ vector field of the restricted derivation is the restriction of its vector field
 
 Restriction is how the global algebraic operators on $`M` are compared with local coordinate
 expressions: on a chart domain $`U` the restriction is transported to the chart image, where
-differential operators are the finite coordinate expressions `∑_{|α| ≤ m} c_α ∂^α`.
+differential operators are the finite coordinate expressions
+$`\sum_{|\alpha| \le m} c_\alpha \partial^\alpha`.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.restrictDifferentialOperators U m`: restriction $`D \mapsto D|_U` of the
-  differential operators of order at most $`m` on $`C^{\infty}(M)` to the open subset $`U`, as a
+* {forward}`TopologicalSpace.Opens.restrictDifferentialOperators` applied to $`U` and $`m`:
+  restriction $`D \mapsto D|_U` of the differential operators of order at most $`m` on
+  $`C^{\infty}(M)` to the open subset $`U`, as a linear map.
+* {forward}`TopologicalSpace.Opens.restrictDerivation` applied to $`U`: restriction
+  $`\delta \mapsto \delta|_U` of the derivations of $`C^{\infty}(M)` to the open subset $`U`, as a
   linear map.
-* `TopologicalSpace.Opens.restrictDerivation U`: restriction $`\delta \mapsto \delta|_U` of the
-  derivations of $`C^{\infty}(M)` to the open subset $`U`, as a linear map.
 
 ## Main results
 
@@ -179,7 +181,7 @@ variable (U m) in
 /-- *Restriction of differential operators to an open subset.* For a differential operator $`D` of
 order at most {lean}`m` on $`C^{\infty}(M)` and an open subset {lean}`U`, the restriction $`D|_U` is
 the differential operator of order at most {lean}`m` on $`C^{\infty}(U)` whose value on $`f` at
-$`x \in U` is `(D g)(x)` for any smooth $`g` on {lean}`M` agreeing with $`f` near $`x`
+$`x \in U` is $`(D g)(x)` for any smooth $`g` on {lean}`M` agreeing with $`f` near $`x`
 ({forward}`TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eventuallyEq`). It is
 characterized by $`D|_U (g|_U) = (D g)|_U`
 ({forward}`TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators`). -/
@@ -209,7 +211,8 @@ theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_of_eve
       (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) g x :=
   restrictValue_eq D.property hg
 
-/-- The restriction of {lean}`D` sends the restriction of {lean}`g` to the restriction of `D g`. -/
+/-- The restriction of {lean}`D` sends the restriction of {lean}`g` to the restriction of $`D(g)`.
+-/
 @[simp]
 theorem _root_.TopologicalSpace.Opens.restrictDifferentialOperators_apply_restrict
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) (g : C^∞⟮I, M; ℝ⟯) :
@@ -238,7 +241,7 @@ theorem _root_.TopologicalSpace.Opens.eq_coe_restrictDifferentialOperators
     ContMDiffMap.restrict_apply]
 
 /-- A differential operator on $`C^{\infty}(U)` is the restriction of {lean}`D` exactly when it
-sends the restriction of every $`g \in C^{\infty}(M)` to the restriction of `D g`. -/
+sends the restriction of every $`g \in C^{\infty}(M)` to the restriction of $`D(g)`. -/
 theorem _root_.TopologicalSpace.Opens.eq_restrictDifferentialOperators_iff
     {P : differentialOperators ℝ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ C^∞⟮I, U; ℝ⟯ m}
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m} :

@@ -12,82 +12,93 @@ public import TauCeti.Geometry.Manifold.Etale.Proper.Slice.PrincipalBundle
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on the slice presentation of a locally free action
 
-Let a Lie group `G` act smoothly on a manifold `M`, and let `σ : X → M` be a smooth map whose
-slice map `(h, y) ↦ h • σ y` is a local diffeomorphism `G × X → M`. The pullback of the action
-groupoid `G ⋉ M` along `σ`, the induced category
-`CategoryTheory.InducedCategory (ActionCategory G M) σ`, has the points of `X` as objects and the
-elements `g ∈ G` with `g • σ x = σ y` as arrows from `x` to `y`; with the charts of `X` pulled back
-along the source it is an étale Lie groupoid, proper when the action is
-(`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`). A form on
-the orbit space `M ⧸ G` is presented by a form on its objects whose pullbacks along the source and
-the target of the arrows agree (`TauCeti.Quiver.invariantForms`).
+Let a Lie group $`G` act smoothly on a manifold $`M`, and let $`\sigma : X \to M` be a smooth map
+whose slice map $`(h, y) \mapsto h \cdot \sigma y` is a local diffeomorphism $`G \times X \to M`.
+The pullback of the action groupoid $`G \ltimes M` along $`\sigma`, the induced category
+$`\operatorname{InducedCategory}(\operatorname{ActionCategory}(G, M), \sigma)`, has the points of
+$`X` as objects and the elements $`g \in G` with $`g \cdot \sigma x = \sigma y` as arrows from $`x`
+to $`y`; with the charts of $`X` pulled back along the source it is an étale Lie groupoid, proper
+when the action is
+({name}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`). A form on
+the orbit space $`M / G` is presented by a form on its objects whose pullbacks along the source and
+the target of the arrows agree ({name}`TauCeti.Quiver.invariantForms`).
 
-This file shows how such forms arise from `M`. If a form `α` on `M` is invariant under every
-element of `G` and vanishes as soon as one of its arguments is an orbit direction `ξ_M(y)`, then
-its pullback `σ^* α` to the objects is an invariant form of the slice presentation
-(`CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`). These
-are the two conditions under which `α` is an invariant form of the action groupoid `G ⋉ M` itself
-(`mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`, in the
-namespace `TauCeti.ActionGroupoid`).
+This file shows how such forms arise from $`M`. If a form $`\alpha` on $`M` is invariant under every
+element of $`G` and vanishes as soon as one of its arguments is an orbit direction $`\xi_M(y)`, then
+its pullback $`\sigma^* \alpha` to the objects is an invariant form of the slice presentation
+({forward}`CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`).
+These are the two conditions under which $`\alpha` is an invariant form of the action groupoid
+$`G \ltimes M` itself
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.InvariantForm")}`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
+in the namespace TauCeti.ActionGroupoid).
 
-The labels of the arrows are not constant: an arrow from `x'` to `y'` has a label `γ` with
-`σ y' = γ • σ x'`, and this label depends smoothly on the arrow
-(`CategoryTheory.InducedCategory.contMDiff_label_of_isLocalDiffeomorph_smul`). The form
-`α` does not see the varying label: the derivative of the arrow's `γ • σ x'` is a translate of the
-derivative of `σ` along the source plus orbit directions, which `α` kills, and the translate is
-undone by the invariance of `α` (`TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`).
+The labels of the arrows are not constant: an arrow from $`x'` to $`y'` has a label $`\gamma` with
+$`\sigma y' = \gamma \cdot \sigma x'`, and this label depends smoothly on the arrow
+({name}`CategoryTheory.InducedCategory.contMDiff_label_of_isLocalDiffeomorph_smul`). The form
+$`\alpha` does not see the varying label: the derivative of the arrow's $`\gamma \cdot \sigma x'` is
+a translate of the derivative of $`\sigma` along the source plus orbit directions, which $`\alpha`
+kills, and the translate is undone by the invariance of $`\alpha`
+({name}`TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`).
 
 When the slices meet every orbit, every invariant form of the slice presentation arises this way,
-from exactly one such `α` (in the namespace `IsLocalDiffeomorph`,
-`existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul`).
+from exactly one such $`\alpha` (in the namespace {name}`IsLocalDiffeomorph`,
+{forward (full := IsLocalDiffeomorph.existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul)}`existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul`).
 This is the descent of forms along the Morita equivalence between the slice presentation and
-`G ⋉ M`: restriction along `σ` identifies their invariant forms. The form `α` is found on the
-principal bundle `X × G` of the slice presentation. Pull `φ` back to `X × G` along the first
-projection. The arrows act on `X × G`, an arrow `h : x ⟶ y` sending `(x, t)` to `(y, h t)`; this
-action preserves the pulled-back form, because `φ` is invariant, and is transitive on the fibres
-of the local diffeomorphism `π : (x, t) ↦ t⁻¹ • σ x` (`TauCeti.sliceBundleMap`), which is onto.
-So the pulled-back form descends along `π`
-(`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`) to a form `α` on
-`M`, which restricts to `φ` along the unit section `x ↦ (x, 1)`. It is invariant and vanishes on
-orbit directions because its pullback to `X × G` does not depend on the group coordinate. Two such
-forms with the same restriction along `σ` have the same pullback along `π`, which only sees the
-restriction (`ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst`), so they are equal
-(`IsLocalDiffeomorph.smoothForm_eq_of_mpullback_eq_of_isLocalDiffeomorph_smul`). On the side of
-`X`, pullback along the first projection is injective, the unit section being a right inverse,
-so `σ^* α` is the only form on `X` whose pullback along the first projection is the pullback of
-`α` along `π` (`ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff`); this uses neither that
-`π` is a local diffeomorphism nor that the slices meet every orbit.
+$`G \ltimes M`: restriction along $`\sigma` identifies their invariant forms. The form $`\alpha` is
+found on the principal bundle $`X \times G` of the slice presentation. Pull $`\varphi` back to
+$`X \times G` along the first projection. The arrows act on $`X \times G`, an arrow
+$`h : x \longrightarrow y` sending $`(x, t)` to $`(y, h t)`; this action preserves the pulled-back
+form, because $`\varphi` is invariant, and is transitive on the fibres of the local diffeomorphism
+$`\pi : (x, t) \mapsto t^{-1} \cdot \sigma x` ({name}`TauCeti.sliceBundleMap`), which is onto. So
+the pulled-back form descends along $`\pi`
+({name}`IsLocalDiffeomorph.exists_smoothForm_mpullback_eq_iff_mpullback_eq_mpullback`) to a form
+$`\alpha` on $`M`, which restricts to $`\varphi` along the unit section $`x \mapsto (x, 1)`. It is
+invariant and vanishes on orbit directions because its pullback to $`X \times G` does not depend on
+the group coordinate. Two such forms with the same restriction along $`\sigma` have the same
+pullback along $`\pi`, which only sees the restriction
+({forward}`ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst`), so they are equal
+({forward}`IsLocalDiffeomorph.smoothForm_eq_of_mpullback_eq_of_isLocalDiffeomorph_smul`). On the
+side of $`X`, pullback along the first projection is injective, the unit section being a right
+inverse, so $`\sigma^* \alpha` is the only form on $`X` whose pullback along the first projection is
+the pullback of $`\alpha` along $`\pi`
+({forward}`ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff`); this uses neither that $`\pi`
+is a local diffeomorphism nor that the slices meet every orbit.
 
 ## Main results
 
-* `CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`: the
-  pullback along a slice of an invariant form vanishing on the orbit directions is an invariant
+* {forward}`CategoryTheory.InducedCategory.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`:
+  the pullback along a slice of an invariant form vanishing on the orbit directions is an invariant
   form of the slice presentation.
-* `ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst`: the pullback of such a form to the
-  principal bundle `X × G` does not see the group coordinate.
-* `ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff`: the slice form `σ^* α` is the only
-  form on the objects whose pullback to `X × G` is the pullback of such a form.
-* `IsLocalDiffeomorph.smoothForm_eq_of_mpullback_eq_of_isLocalDiffeomorph_smul`: for slices
+* {forward}`ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst`: the pullback of such a form
+  to the principal bundle $`X \times G` does not see the group coordinate.
+* {forward}`ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff`: the slice form
+  $`\sigma^* \alpha` is the only form on the objects whose pullback to $`X \times G` is the pullback
+  of such a form.
+* {forward}`IsLocalDiffeomorph.smoothForm_eq_of_mpullback_eq_of_isLocalDiffeomorph_smul`: for slices
   meeting every orbit, such a form is determined by its pullback along the slices.
-* `exists_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul` and
-  `mem_invariantForms_iff_exists_mpullback_eq_of_isLocalDiffeomorph_smul`, in the namespace
-  `IsLocalDiffeomorph`: for slices meeting every orbit, the invariant forms of the
-  slice presentation are exactly these pullbacks.
-* `existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul`, in the namespace
-  `IsLocalDiffeomorph`: each invariant form of the slice presentation is the pullback
-  of exactly one such form.
+* {forward (full := IsLocalDiffeomorph.exists_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul)}`exists_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul`
+  and
+  {forward (full := IsLocalDiffeomorph.mem_invariantForms_iff_exists_mpullback_eq_of_isLocalDiffeomorph_smul)}`mem_invariantForms_iff_exists_mpullback_eq_of_isLocalDiffeomorph_smul`,
+  in the namespace {name}`IsLocalDiffeomorph`: for slices meeting every orbit, the invariant forms
+  of the slice presentation are exactly these pullbacks.
+* {forward (full := IsLocalDiffeomorph.existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul)}`existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul`,
+  in the namespace {name}`IsLocalDiffeomorph`: each invariant form of the slice presentation is the
+  pullback of exactly one such form.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Cambridge Tracts in
-  Mathematics 171, Cambridge University Press, 2007, Chapter 2 (differential forms on a presenting
-  groupoid as the forms on objects with `s^* φ = t^* φ`, and their invariance under Morita
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Cambridge Tracts in Mathematics
+  171, Cambridge University Press, 2007, Chapter 2 (differential forms on a presenting groupoid as
+  the forms on objects with $`s^* \varphi = t^* \varphi`, and their invariance under Morita
   equivalence).
 -/
 
@@ -111,12 +122,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [ContMDiffSMul I I' ∞ G M]
   [TopologicalSpace X] [ChartedSpace K X] [IsManifold J ∞ X] {σ : X → M}
 
-/-- **Invariant forms on the slice presentation.** Let the slice map `(h, y) ↦ h • σ y` be a
-smooth local diffeomorphism `G × X → M`, and give the total arrows of the pullback of `G ⋉ M`
-along `σ` the charts of `X` pulled back along the source. If a form `α` on `M` is invariant under
-every element of `G` and vanishes at each point `y` as soon as one of its arguments lies in the
-orbit tangent space `𝔤 · y`, then its pullback `σ^* α` is an invariant form of the slice
-presentation: its pullbacks along the source and the target of the arrows agree. -/
+/-- *Invariant forms on the slice presentation.* Let the slice map
+$`(h, y) \mapsto h \cdot \sigma y` be a smooth local diffeomorphism $`G \times X \to M`, and give
+the total arrows of the pullback of $`G \ltimes M` along {lean}`σ` the charts of {lean}`X` pulled
+back along the source. If a form {lean}`α` on {lean}`M` is invariant under every element of
+{lean}`G` and vanishes at each point $`y` as soon as one of its arguments lies in the orbit tangent
+space $`\mathfrak{g} \cdot y`, then its pullback $`\sigma^* \alpha` is an invariant form of the
+slice presentation: its pullbacks along the source and the target of the arrows agree. -/
 theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ} {α : SmoothForm I' M V k}
@@ -155,11 +167,11 @@ theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul
     (Eventually.of_forall fun b ↦ ActionCategory.hom_smul b.hom.hom)).symm
 
 omit [CompleteSpace E] [CompleteSpace E'] [IsManifold I' ∞ M] [ContMDiffSMul I I' ∞ G M] in
-/-- The arrows of the slice presentation, each with a point of the principal bundle over its
-source, map to the principal bundle `X × G` by the source `(a, t) ↦ (x, t)` and by the action
-`(a, t) ↦ (y, h t)` of the arrow `a : x ⟶ y` labelled `h`. A form `φ` on `X`, pulled back to
-`X × G` along the first projection, has the same pullbacks along these two maps when `φ` is an
-invariant form of the slice presentation. -/
+/-- The arrows of the slice presentation, each with a point of the principal bundle over its source,
+map to the principal bundle $`X \times G` by the source $`(a, t) \mapsto (x, t)` and by the action
+$`(a, t) \mapsto (y, h t)` of the arrow $`a : x \longrightarrow y` labelled $`h`. A form {lean}`φ`
+on {lean}`X`, pulled back to $`X \times G` along the first projection, has the same pullbacks along
+these two maps when {lean}`φ` is an invariant form of the slice presentation. -/
 private theorem _root_.IsLocalDiffeomorph.mpullback_fst_mpullback_eq_of_mem_invariantForms
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ} {φ : SmoothForm J X V k} :
@@ -211,10 +223,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [TopologicalSpace X] [ChartedSpace K X] [IsManifold J ∞ X] {σ : X → M}
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ}
 
-/-- **Basic forms pulled back to the principal bundle of a slice presentation.** Let `α` be a form
-on `M` invariant under every element of `G` and vanishing as soon as one of its arguments is an
-orbit direction. Its pullback along the map `(x, t) ↦ t⁻¹ • σ x` from `X × G` to `M` is its pullback
-along `(x, t) ↦ σ x`: the group coordinate is not seen. -/
+/-- *Basic forms pulled back to the principal bundle of a slice presentation.* Let {lean}`α` be a
+form on {lean}`M` invariant under every element of {lean}`G` and vanishing as soon as one of its
+arguments is an orbit direction. Its pullback along the map $`(x, t) \mapsto t^{-1} \cdot \sigma x`
+from $`X \times G` to {lean}`M` is its pullback along $`(x, t) \mapsto \sigma x`: the group
+coordinate is not seen. -/
 theorem _root_.ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst (hσ : ContMDiff J I' ∞ σ)
     (hπ : ContMDiff (J.prod I) I' ∞ (sliceBundleMap σ : X × G → M)) {α : SmoothForm I' M V k}
     (hinv : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y)
@@ -227,10 +240,11 @@ theorem _root_.ContMDiff.mpullback_sliceBundleMap_eq_mpullback_comp_fst (hσ : C
     (SmoothForm.mpullback_smul_eq_mpullback ((contMDiff_inv I ∞).comp contMDiff_snd)
       (hσ.comp contMDiff_fst) hinv hvert)
 
-/-- **A form on the objects is determined by its pullback to the principal bundle.** Let `α` be a
-form on `M` invariant under every element of `G` and vanishing as soon as one of its arguments is
-an orbit direction. A form `β` on `X` pulls back along the first projection `X × G → X` to the
-pullback of `α` along `(x, t) ↦ t⁻¹ • σ x` exactly when `β = σ^* α`. -/
+/-- *A form on the objects is determined by its pullback to the principal bundle.* Let {lean}`α` be
+a form on {lean}`M` invariant under every element of {lean}`G` and vanishing as soon as one of its
+arguments is an orbit direction. A form {lean}`β` on {lean}`X` pulls back along the first projection
+$`X \times G \to X` to the pullback of {lean}`α` along $`(x, t) \mapsto t^{-1} \cdot \sigma x`
+exactly when $`\beta = \sigma^* \alpha`. -/
 theorem _root_.ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff (hσ : ContMDiff J I' ∞ σ)
     (hπ : ContMDiff (J.prod I) I' ∞ (sliceBundleMap σ : X × G → M)) {α : SmoothForm I' M V k}
     (hinv : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y)
@@ -248,9 +262,9 @@ theorem _root_.ContMDiff.mpullback_fst_eq_mpullback_sliceBundleMap_iff (hσ : Co
     (contMDiff_id.prodMk (contMDiff_const (c := (1 : G)))) fun _ ↦ rfl).eq_iff
 
 omit [CompleteSpace E] [CompleteSpace E'] [ContMDiffSMul I I' ∞ G M] in
-/-- A form on `M` whose pullback along `(x, t) ↦ t⁻¹ • σ x` is the pullback of `φ` along the first
-projection restricts to `φ` along `σ`, the composite of that map with the unit section
-`x ↦ (x, 1)`. -/
+/-- A form on {lean}`M` whose pullback along $`(x, t) \mapsto t^{-1} \cdot \sigma x` is the pullback
+of {lean}`φ` along the first projection restricts to {lean}`φ` along {lean}`σ`, the composite of
+that map with the unit section $`x \mapsto (x, 1)`. -/
 private theorem _root_.ContMDiff.mpullback_eq_of_mpullback_sliceBundleMap_eq
     (hσ : ContMDiff J I' ∞ σ)
     (hπ : ContMDiff (J.prod I) I' ∞ (sliceBundleMap σ : X × G → M)) {α : SmoothForm I' M V k}
@@ -266,10 +280,10 @@ private theorem _root_.ContMDiff.mpullback_eq_of_mpullback_sliceBundleMap_eq
         exact (SmoothForm.mpullback_congr _ contMDiff_id rfl φ).trans
           (LinearMap.congr_fun SmoothForm.mpullback_id φ)
 
-/-- **Basic forms are determined by their restriction to a covering slice.** Let the slice map
-`(h, x) ↦ h • σ x` be a smooth local diffeomorphism `G × X → M` whose image meets every orbit.
-Two forms on `M`, each invariant under every element of `G` and vanishing on the orbit directions,
-that have the same pullback along `σ` are equal. -/
+/-- *Basic forms are determined by their restriction to a covering slice.* Let the slice map
+$`(h, x) \mapsto h \cdot \sigma x` be a smooth local diffeomorphism $`G \times X \to M` whose image
+meets every orbit. Two forms on {lean}`M`, each invariant under every element of {lean}`G` and
+vanishing on the orbit directions, that have the same pullback along {lean}`σ` are equal. -/
 theorem _root_.IsLocalDiffeomorph.smoothForm_eq_of_mpullback_eq_of_isLocalDiffeomorph_smul
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hcov : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) {α β : SmoothForm I' M V k}
@@ -316,12 +330,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ}
 
 omit [ContinuousInv G] in
-/-- A form on `M` whose pullback along the surjective local diffeomorphism
-`(x, t) ↦ t⁻¹ • σ x` is the pullback of a form on `X` along the first projection is invariant under
-every element of `G` and vanishes on the orbit directions. It suffices to compare its pullbacks
-along the projection and the action map `G × M → M` after pulling back to `G × (X × G)`, where
-both become the pullback of `φ` along `(g, (x, t)) ↦ x`, because `g • t⁻¹ • σ x` is the image of
-`(x, t g⁻¹)`. -/
+/-- A form on {lean}`M` whose pullback along the surjective local diffeomorphism
+$`(x, t) \mapsto t^{-1} \cdot \sigma x` is the pullback of a form on {lean}`X` along the first
+projection is invariant under every element of {lean}`G` and vanishes on the orbit directions. It
+suffices to compare its pullbacks along the projection and the action map $`G \times M \to M` after
+pulling back to $`G \times (X \times G)`, where both become the pullback of {lean}`φ` along
+$`(g, (x, t)) \mapsto x`, because $`g \cdot t^{-1} \cdot \sigma x` is the image of $`(x, t g^{-1})`.
+-/
 private theorem forall_mpullback_smul_eq_and_apply_eq_zero_of_mpullback_sliceBundleMap_eq
     (hπ : IsLocalDiffeomorph (J.prod I) I' ∞ (sliceBundleMap σ : X × G → M))
     (hsurj : Function.Surjective (sliceBundleMap σ : X × G → M)) {α : SmoothForm I' M V k}
@@ -353,13 +368,14 @@ private theorem forall_mpullback_smul_eq_and_apply_eq_zero_of_mpullback_sliceBun
       hπ.contMDiff hact, h,
     SmoothForm.mpullback_mpullback_of_comp_eq contMDiff_snd contMDiff_fst hρ contMDiff_fst rfl]
 
-/-- **Invariant forms of the slice presentation descend to `M`.** Let the slice map
-`(h, x) ↦ h • σ x` be a smooth local diffeomorphism `G × X → M` whose image meets every orbit. Every
-invariant form `φ` of the slice presentation, the pullback of `G ⋉ M` along `σ`, is the pullback
-along `σ` of a form on `M` invariant under every element of `G` and vanishing on the orbit
-directions. This form is the descent of the pullback of `φ` to `X × G` along the map
-`(x, t) ↦ t⁻¹ • σ x` (`TauCeti.sliceBundleMap`): that pullback is basic, because the arrows of the
-slice presentation, acting on `X × G`, preserve it and are transitive on the fibres of that map. -/
+/-- *Invariant forms of the slice presentation descend to {lean}`M`.* Let the slice map
+$`(h, x) \mapsto h \cdot \sigma x` be a smooth local diffeomorphism $`G \times X \to M` whose image
+meets every orbit. Every invariant form {lean}`φ` of the slice presentation, the pullback of
+$`G \ltimes M` along {lean}`σ`, is the pullback along {lean}`σ` of a form on {lean}`M` invariant
+under every element of {lean}`G` and vanishing on the orbit directions. This form is the descent of
+the pullback of {lean}`φ` to $`X \times G` along the map $`(x, t) \mapsto t^{-1} \cdot \sigma x`
+({name}`TauCeti.sliceBundleMap`): that pullback is basic, because the arrows of the slice
+presentation, acting on $`X \times G`, preserve it and are transitive on the fibres of that map. -/
 theorem exists_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hcov : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) {φ : SmoothForm J X V k} :
@@ -419,11 +435,12 @@ theorem exists_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul
       hsurj hα,
     ContMDiff.mpullback_eq_of_mpullback_sliceBundleMap_eq _ hπ.contMDiff hα⟩
 
-/-- **Invariant forms of the slice presentation are the restrictions of basic forms.** Let the
-slice map `(h, x) ↦ h • σ x` be a smooth local diffeomorphism `G × X → M` whose image meets every
-orbit. A form `φ` on `X` is an invariant form of the slice presentation, the pullback of `G ⋉ M`
-along `σ`, exactly when it is the pullback along `σ` of a form on `M` invariant under every element
-of `G` and vanishing on the orbit directions. -/
+/-- *Invariant forms of the slice presentation are the restrictions of basic forms.* Let the slice
+map $`(h, x) \mapsto h \cdot \sigma x` be a smooth local diffeomorphism $`G \times X \to M` whose
+image meets every orbit. A form {lean}`φ` on {lean}`X` is an invariant form of the slice
+presentation, the pullback of $`G \ltimes M` along {lean}`σ`, exactly when it is the pullback along
+{lean}`σ` of a form on {lean}`M` invariant under every element of {lean}`G` and vanishing on the
+orbit directions. -/
 theorem mem_invariantForms_iff_exists_mpullback_eq_of_isLocalDiffeomorph_smul
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hcov : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) {φ : SmoothForm J X V k} :
@@ -447,14 +464,15 @@ theorem mem_invariantForms_iff_exists_mpullback_eq_of_isLocalDiffeomorph_smul
   rintro ⟨α, ⟨hinv, hvert⟩, rfl⟩
   exact mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul hΦ hinv hvert
 
-/-- **Morita descent of forms for the slice presentation.** Let the slice map `(h, x) ↦ h • σ x`
-be a smooth local diffeomorphism `G × X → M` whose image meets every orbit. Every invariant form `φ`
-of the slice presentation, the pullback of `G ⋉ M` along `σ`, is the pullback along `σ` of exactly
-one form on `M` invariant under every element of `G` and vanishing on the orbit directions. These
-are the invariant forms of the action groupoid `G ⋉ M`
-(`mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`, in the
-namespace `TauCeti.ActionGroupoid`), so restriction along `σ` identifies the invariant forms of
-the two presentations. -/
+/-- *Morita descent of forms for the slice presentation.* Let the slice map
+$`(h, x) \mapsto h \cdot \sigma x` be a smooth local diffeomorphism $`G \times X \to M` whose image
+meets every orbit. Every invariant form {lean}`φ` of the slice presentation, the pullback of
+$`G \ltimes M` along {lean}`σ`, is the pullback along {lean}`σ` of exactly one form on {lean}`M`
+invariant under every element of {lean}`G` and vanishing on the orbit directions. These are the
+invariant forms of the action groupoid $`G \ltimes M`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.InvariantForm")}`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
+in the namespace TauCeti.ActionGroupoid), so restriction along {lean}`σ` identifies the invariant
+forms of the two presentations. -/
 theorem existsUnique_mpullback_eq_of_mem_invariantForms_of_isLocalDiffeomorph_smul
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hcov : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) {φ : SmoothForm J X V k} :

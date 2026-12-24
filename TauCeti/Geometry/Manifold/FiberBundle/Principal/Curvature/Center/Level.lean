@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Center.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central-curvature level of a principal bundle
 
-Let `P → B` be a smooth principal `K`-bundle whose structure group `K` is a compact Lie group,
-possibly disconnected, with Lie algebra `𝔨 = 𝔷 ⊕ [𝔨, 𝔨]`, and let `p_𝔷` be the projection onto
-the centre `𝔷` along the derived algebra. The central part `F^𝔷_A = p_𝔷 ∘ F_A` of the curvature of
-a connection form `A` changes by the exact central two-form `d^𝔷 (A' - A)_𝔷` when `A` changes to
-`A'` (`TauCeti.PrincipalBundle.adCenterProjection_adCurvature_eq_add`). This file fixes the
-corresponding level of the curvature.
+Let $`P \to B` be a smooth principal $`K`-bundle whose structure group $`K` is a compact Lie group,
+possibly disconnected, with Lie algebra
+$`\mathfrak{k} = \mathfrak{z} \oplus [\mathfrak{k}, \mathfrak{k}]`, and let $`p_{\mathfrak{z}}` be
+the projection onto the centre $`\mathfrak{z}` along the derived algebra. The central part
+$`F^{\mathfrak{z}}_A = p_{\mathfrak{z}} \circ F_A` of the curvature of a connection form $`A`
+changes by the exact central two-form $`d^{\mathfrak{z}} (A' - A)_{\mathfrak{z}}` when $`A` changes
+to $`A'` ({name}`TauCeti.PrincipalBundle.adCenterProjection_adCurvature_eq_add`). This file fixes
+the corresponding level of the curvature.
 
-The **central-curvature level** through `A` (`TauCeti.PrincipalBundle.adCenterCurvatureLevel`)
-consists of the tensorial two-forms `η` whose central part differs from `F^𝔷_A` by an exact central
-two-form, with arbitrary part in the derived algebra. It is the coset of `F_A` modulo the two-forms
-with exact central part (`TauCeti.PrincipalBundle.mem_adCenterCurvatureLevel_iff_sub_mem`). It
+The *central-curvature level* through $`A`
+({forward}`TauCeti.PrincipalBundle.adCenterCurvatureLevel`) consists of the tensorial two-forms
+$`\eta` whose central part differs from $`F^{\mathfrak{z}}_A` by an exact central two-form, with
+arbitrary part in the derived algebra. It is the coset of $`F_A` modulo the two-forms with exact
+central part ({forward}`TauCeti.PrincipalBundle.mem_adCenterCurvatureLevel_iff_sub_mem`). It
 contains the curvature of every connection form
-(`TauCeti.PrincipalBundle.adCurvature_mem_adCenterCurvatureLevel`), so it does not depend on `A`
-(`TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`), and gauge transformations preserve it
-(`TauCeti.PrincipalBundle.gaugePullback_mem_adCenterCurvatureLevel_iff`), connected or not. The
-central parts of the curvatures fill out its central part: they are exactly the forms `F^𝔷_A + η`
-with `η` an exact central two-form
-(`TauCeti.PrincipalBundle.exists_adCenterProjection_adCurvature_eq_add_iff`).
+({forward}`TauCeti.PrincipalBundle.adCurvature_mem_adCenterCurvatureLevel`), so it does not depend
+on $`A` ({forward}`TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`), and gauge transformations
+preserve it ({forward}`TauCeti.PrincipalBundle.gaugePullback_mem_adCenterCurvatureLevel_iff`),
+connected or not. The central parts of the curvatures fill out its central part: they are exactly
+the forms $`F^{\mathfrak{z}}_A + \eta` with $`\eta` an exact central two-form
+({name}`TauCeti.PrincipalBundle.exists_adCenterProjection_adCurvature_eq_add_iff`).
 
-The level is a set rather than an `AffineSubspace`: instance search for the torsor structure on a
-submodule of tensorial forms does not terminate in reasonable time.
+The level is a set rather than an {name}`AffineSubspace`: instance search for the torsor structure
+on a submodule of tensorial forms does not terminate in reasonable time.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adCenterCurvatureLevel`: the tensorial two-forms whose central part lies
-  in `F^𝔷_A + d^𝔷 Ω¹(B; 𝔷_P)`.
+* {forward}`TauCeti.PrincipalBundle.adCenterCurvatureLevel`: the tensorial two-forms whose central
+  part lies in $`F^{\mathfrak{z}}_A + d^{\mathfrak{z}} \Omega^1(B; \mathfrak{z}_P)`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.adCurvature_mem_adCenterCurvatureLevel`,
-  `TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`: the level contains every curvature and does
-  not depend on the connection.
-* `TauCeti.PrincipalBundle.gaugePullback_mem_adCenterCurvatureLevel_iff`: gauge transformations
-  preserve the level.
+* {forward}`TauCeti.PrincipalBundle.adCurvature_mem_adCenterCurvatureLevel`,
+  {forward}`TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`: the level contains every curvature
+  and does not depend on the connection.
+* {forward}`TauCeti.PrincipalBundle.gaugePullback_mem_adCenterCurvatureLevel_iff`: gauge
+  transformations preserve the level.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (the central part of the curvature fixed
   by the topology of the bundle).
 -/
@@ -77,16 +83,18 @@ variable {B G : Type*}
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
   {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- The **central-curvature level** through a connection form `A`: the tensorial two-forms `η`
-whose central part `p_𝔷 η` differs from the central curvature `F^𝔷_A` by an exact central two-form,
-with arbitrary part in the derived algebra. It is the coset of `F_A` modulo the tensorial two-forms
-with exact central part (`TauCeti.PrincipalBundle.mem_adCenterCurvatureLevel_iff_sub_mem`), and it
-does not depend on `A` (`TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`). -/
+/-- The *central-curvature level* through a connection form {lean}`A`: the tensorial two-forms
+$`\eta` whose central part $`p_{\mathfrak{z}} \eta` differs from the central curvature
+$`F^{\mathfrak{z}}_A` by an exact central two-form, with arbitrary part in the derived algebra. It
+is the coset of $`F_A` modulo the tensorial two-forms with exact central part
+({forward}`TauCeti.PrincipalBundle.mem_adCenterCurvatureLevel_iff_sub_mem`), and it does not depend
+on {lean}`A` ({forward}`TauCeti.PrincipalBundle.adCenterCurvatureLevel_eq`). -/
 def adCenterCurvatureLevel (hA : IsConnectionForm A) : Set (adTensorialForms G P IB IG 2) :=
   {η | adCenterProjection G P IB IG 2 η - adCenterProjection G P IB IG 2 (adCurvature hβ hA) ∈
     adCenterExactForms G P IB IG 2}
 
-/-- Membership in the central-curvature level: `p_𝔷 η - F^𝔷_A` is an exact central two-form. -/
+/-- Membership in the central-curvature level: $`p_{\mathfrak{z}} \eta - F^{\mathfrak{z}}_A` is an
+exact central two-form. -/
 theorem mem_adCenterCurvatureLevel_iff (hA : IsConnectionForm A)
     {η : adTensorialForms G P IB IG 2} :
     η ∈ adCenterCurvatureLevel hβ hA ↔
@@ -94,9 +102,9 @@ theorem mem_adCenterCurvatureLevel_iff (hA : IsConnectionForm A)
         adCenterExactForms G P IB IG 2 :=
   Iff.rfl
 
-/-- **The central-curvature level is a coset of `F_A`**: `η` lies in it exactly when `η - F_A` has
-exact central part. On forms with central values this direction is the space of exact central
-two-forms. -/
+/-- *The central-curvature level is a coset of $`F_A`*: {lean}`η` lies in it exactly when
+$`\eta - F_A` has exact central part. On forms with central values this direction is the space of
+exact central two-forms. -/
 theorem mem_adCenterCurvatureLevel_iff_sub_mem (hA : IsConnectionForm A)
     {η : adTensorialForms G P IB IG 2} :
     η ∈ adCenterCurvatureLevel hβ hA ↔
@@ -104,8 +112,8 @@ theorem mem_adCenterCurvatureLevel_iff_sub_mem (hA : IsConnectionForm A)
         (adCenterExactForms G P IB IG 2).comap (adCenterProjection G P IB IG 2) := by
   rw [mem_adCenterCurvatureLevel_iff, Submodule.mem_comap, map_sub]
 
-/-- **The curvature of every connection lies in the central-curvature level**: `F_A'` lies in the
-level through `A` for any two connection forms `A` and `A'`. -/
+/-- *The curvature of every connection lies in the central-curvature level*: $`F_A'` lies in the
+level through {lean}`A` for any two connection forms {lean}`A` and {lean}`A'`. -/
 @[simp]
 theorem adCurvature_mem_adCenterCurvatureLevel (hA : IsConnectionForm A)
     (hA' : IsConnectionForm A') : adCurvature hβ hA' ∈ adCenterCurvatureLevel hβ hA := by
@@ -113,7 +121,7 @@ theorem adCurvature_mem_adCenterCurvatureLevel (hA : IsConnectionForm A)
     add_sub_cancel_left, mem_adCenterExactForms_iff_adCovariantExtDeriv hβ hA]
   exact ⟨_, rfl⟩
 
-/-- **The central-curvature level does not depend on the connection**: the levels through any two
+/-- *The central-curvature level does not depend on the connection*: the levels through any two
 connection forms agree. -/
 theorem adCenterCurvatureLevel_eq (hA : IsConnectionForm A) (hA' : IsConnectionForm A') :
     adCenterCurvatureLevel hβ hA' = adCenterCurvatureLevel hβ hA :=
@@ -123,8 +131,8 @@ theorem adCenterCurvatureLevel_eq (hA : IsConnectionForm A) (hA' : IsConnectionF
       Submodule.sub_mem_iff_left _
         ((mem_adCenterExactForms_iff_adCovariantExtDeriv hβ hA).2 ⟨_, rfl⟩)]
 
-/-- **Gauge transformations preserve the central-curvature level**: `Φ_u^* η` lies in the level
-exactly when `η` does, for every gauge transformation `u`. -/
+/-- *Gauge transformations preserve the central-curvature level*: $`\Phi_u^* \eta` lies in the level
+exactly when {lean}`η` does, for every gauge transformation {lean}`u`. -/
 @[simp]
 theorem gaugePullback_mem_adCenterCurvatureLevel_iff (hA : IsConnectionForm A)
     (u : gaugeGroup G P IB IG) {η : adTensorialForms G P IB IG 2} :

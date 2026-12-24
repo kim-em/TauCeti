@@ -11,84 +11,96 @@ import TauCeti.Geometry.Lie.Exponential.LocallyConstant
 import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 import TauCeti.Geometry.Manifold.FiberBundle.LocallyConnected
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the ineffective kernel of the gauge action
 
-Let `P → B` be a smooth principal `G`-bundle with Lie algebra `𝔤` and centre `𝔷 ⊆ 𝔤`. The
-sections of the adjoint bundle `ad P` are the tensorial zero-forms, the maps `ξ : P → 𝔤` with
-`ξ(x · g) = Ad(g⁻¹) ξ(x)` (`TauCeti.PrincipalBundle.IsAdTensorialForm`), and each generates the
-one-parameter group of gauge functions `x ↦ exp(t ξ(x))`
-(`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`). This file computes which of them lie
-in the ineffective kernel `I_P` of the gauge action on connections
-(`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`): the Lie algebra of `I_P` is the space
-`H⁰(𝔷_P)` of parallel sections of the flat bundle `𝔷_P = P ×_Ad 𝔷`.
+Let $`P \to B` be a smooth principal $`G`-bundle with Lie algebra $`\mathfrak{g}` and centre
+$`\mathfrak{z} \subseteq \mathfrak{g}`. The sections of the adjoint bundle $`\operatorname{ad}(P)`
+are the tensorial zero-forms, the maps $`\xi : P \to \mathfrak{g}` with
+$`\xi(x \cdot g) = \operatorname{Ad}(g^{-1})\, \xi(x)`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`), and each generates the one-parameter group of
+gauge functions $`x \mapsto \exp(t \xi(x))`
+({name}`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`). This file computes which of them
+lie in the ineffective kernel $`I_P` of the gauge action on connections
+({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`): the Lie algebra of $`I_P` is the space
+$`H^0(\mathfrak{z}_P)` of parallel sections of the flat bundle
+$`\mathfrak{z}_P = P \times_{\operatorname{Ad}} \mathfrak{z}`.
 
-* **Locally constant sections are central.** The derivative of a tensorial zero-form along the
-  fundamental vector field of `ζ` is `dξ(ζ♯) = -[ζ, ξ]`
-  (`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`). If `ξ`
-  is locally constant this vanishes for every `ζ`, and `ξ(x) ∈ 𝔷`
-  (`TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`).
-* **They are the parallel sections of `𝔷_P`.** For a `𝔷`-valued `ξ` and any `𝔤`-valued
-  one-form `A`, the covariant derivative is `d_A ξ = dξ + [A, ξ] = dξ`
-  (`TauCeti.PrincipalBundle.gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center`). So a tensorial
-  zero-form is locally constant exactly when it takes values in `𝔷` and is parallel for a
-  connection `A`, `d_A ξ = 0`, and then it is parallel for every connection
-  (`isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero`, in the namespace
-  `TauCeti.PrincipalBundle.IsAdTensorialForm`).
-* **The Lie algebra of the ineffective kernel.** Over a Hausdorff σ-compact finite-dimensional
-  base of positive dimension, `I_P` consists of the locally constant gauge functions
-  (`TauCeti.PrincipalBundle.mem_gaugeIneffectiveKernel_iff_isLocallyConstant`). The exponential
-  lines `t ↦ exp(t ξ(x))` determine `ξ(x)`, so `x ↦ exp(t ξ(x))` is locally constant for every `t`
-  exactly when `ξ` is (`forall_isLocallyConstant_mulInvariantExp_smul_iff`). Hence `exp(t ξ)`
-  lies in `I_P` for every `t` exactly when `ξ` is locally constant
-  (`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant`, in the
-  namespace `TauCeti.PrincipalBundle`), that is, when `ξ ∈ H⁰(𝔷_P)`
-  (`TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`).
+* *Locally constant sections are central.* The derivative of a tensorial zero-form along the
+  fundamental vector field of $`\zeta` is $`d\xi(\zeta^\sharp) = -[\zeta, \xi]`
+  ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`).
+  If $`\xi` is locally constant this vanishes for every $`\zeta`, and $`\xi(x) \in \mathfrak{z}`
+  ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`).
+* *They are the parallel sections of $`\mathfrak{z}_P`.* For a $`\mathfrak{z}`-valued $`\xi` and any
+  $`\mathfrak{g}`-valued one-form $`A`, the covariant derivative is
+  $`d_A \xi = d\xi + [A, \xi] = d\xi`
+  ({forward}`TauCeti.PrincipalBundle.gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center`). So a
+  tensorial zero-form is locally constant exactly when it takes values in $`\mathfrak{z}` and is
+  parallel for a connection $`A`, $`d_A \xi = 0`, and then it is parallel for every connection
+  ({forward (full := TauCeti.PrincipalBundle.IsAdTensorialForm.isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero)}`isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsAdTensorialForm`).
+* *The Lie algebra of the ineffective kernel.* Over a Hausdorff σ-compact finite-dimensional base of
+  positive dimension, $`I_P` consists of the locally constant gauge functions
+  ({name}`TauCeti.PrincipalBundle.mem_gaugeIneffectiveKernel_iff_isLocallyConstant`). The
+  exponential lines $`t \mapsto \exp(t \xi(x))` determine $`\xi(x)`, so $`x \mapsto \exp(t \xi(x))`
+  is locally constant for every $`t` exactly when $`\xi` is
+  ({name}`forall_isLocallyConstant_mulInvariantExp_smul_iff`). Hence $`\exp(t \xi)` lies in $`I_P`
+  for every $`t` exactly when $`\xi` is locally constant
+  ({forward (full := TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant)}`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant`,
+  in the namespace {name}`TauCeti.PrincipalBundle`), that is, when $`\xi \in H^0(\mathfrak{z}_P)`
+  ({forward}`TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`).
 
-**Evaluation at a point.** Let `S ⊆ G` be the component stabilizer of a point `x₀` of the total
-space (`TauCeti.componentStabilizer`), so that evaluation at `x₀` identifies `I_P` with the
-centralizer `C_G(S)` (`TauCeti.PrincipalBundle.gaugeIneffectiveKernelEquivCentralizer`). On Lie
-algebras, evaluation at `x₀` identifies `H⁰(𝔷_P)` with the vectors of `𝔤` fixed by `Ad(S)`, the
-Lie algebra of `C_G(S)`:
+*Evaluation at a point.* Let $`S \subseteq G` be the component stabilizer of a point $`x_0` of the
+total space ({name}`TauCeti.componentStabilizer`), so that evaluation at $`x_0` identifies $`I_P`
+with the centralizer $`C_G(S)`
+({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernelEquivCentralizer`). On Lie algebras,
+evaluation at $`x_0` identifies $`H^0(\mathfrak{z}_P)` with the vectors of $`\mathfrak{g}` fixed by
+$`\operatorname{Ad}(S)`, the Lie algebra of $`C_G(S)`:
 
-* the value at `x₀` of a locally constant tensorial zero-form is fixed by `Ad(s)` for `s ∈ S`,
-  since `x₀ · s` lies in the component of `x₀`
-  (`adjointContinuousLinearMap_apply_eq_self_of_isLocallyConstant`, in the namespace
-  `TauCeti.PrincipalBundle.IsAdTensorialForm`);
-* over a preconnected base, every point `y` has a right translate `y · a` in the component of
-  `x₀`, so a locally constant tensorial zero-form is `ξ(y) = Ad(a) ξ(x₀)` and is determined by its
-  value at `x₀` (`TauCeti.PrincipalBundle.IsAdTensorialForm.eq_of_isLocallyConstant_of_apply_eq`);
-* conversely, for `X` fixed by `Ad(S)` the formula `ξ(y) = Ad(a) X` defines a locally constant
-  tensorial zero-form with `ξ(x₀) = X`
-  (`TauCeti.PrincipalBundle.exists_isAdTensorialForm_isLocallyConstant_apply_eq_iff`).
+* the value at $`x_0` of a locally constant tensorial zero-form is fixed by $`\operatorname{Ad}(s)`
+  for $`s \in S`, since $`x_0 \cdot s` lies in the component of $`x_0`
+  ({forward (full := TauCeti.PrincipalBundle.IsAdTensorialForm.adjointContinuousLinearMap_apply_eq_self_of_isLocallyConstant)}`adjointContinuousLinearMap_apply_eq_self_of_isLocallyConstant`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsAdTensorialForm`);
+* over a preconnected base, every point $`y` has a right translate $`y \cdot a` in the component of
+  $`x_0`, so a locally constant tensorial zero-form is $`\xi(y) = \operatorname{Ad}(a)\, \xi(x_0)`
+  and is determined by its value at $`x_0`
+  ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.eq_of_isLocallyConstant_of_apply_eq`);
+* conversely, for $`X` fixed by $`\operatorname{Ad}(S)` the formula
+  $`\xi(y) = \operatorname{Ad}(a)\, X` defines a locally constant tensorial zero-form with
+  $`\xi(x_0) = X`
+  ({forward}`TauCeti.PrincipalBundle.exists_isAdTensorialForm_isLocallyConstant_apply_eq_iff`).
 
-For a connected total space `S = G` and `H⁰(𝔷_P)` is the `Ad(G)`-fixed part of `𝔷`; for the
-trivial bundle over a connected base `S = G⁰` and it is all of `𝔷`.
+For a connected total space $`S = G` and $`H^0(\mathfrak{z}_P)` is the $`\operatorname{Ad}(G)`-fixed
+part of $`\mathfrak{z}`; for the trivial bundle over a connected base $`S = G^0` and it is all of
+$`\mathfrak{z}`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`: locally constant
-  sections of the adjoint bundle take values in the centre of the Lie algebra.
-* `TauCeti.PrincipalBundle.gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center`: the covariant
-  derivative of a central section is its exterior derivative.
-* `isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero`, in the namespace
-  `TauCeti.PrincipalBundle.IsAdTensorialForm`: they are the central sections parallel for a
-  connection.
-* `TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`:
-  `Lie(I_P) = H⁰(𝔷_P)`.
-* `TauCeti.PrincipalBundle.exists_isAdTensorialForm_isLocallyConstant_apply_eq_iff` and
-  `TauCeti.PrincipalBundle.IsAdTensorialForm.eq_of_isLocallyConstant_of_apply_eq`: evaluation at
-  `x₀` identifies `H⁰(𝔷_P)` with the vectors fixed by the adjoint action of the component
-  stabilizer.
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`: locally
+  constant sections of the adjoint bundle take values in the centre of the Lie algebra.
+* {forward}`TauCeti.PrincipalBundle.gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center`: the
+  covariant derivative of a central section is its exterior derivative.
+* {forward (full := TauCeti.PrincipalBundle.IsAdTensorialForm.isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero)}`isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsAdTensorialForm`: they are the central sections
+  parallel for a connection.
+* {forward}`TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`:
+  $`\operatorname{Lie}(I_P) = H^0(\mathfrak{z}_P)`.
+* {forward}`TauCeti.PrincipalBundle.exists_isAdTensorialForm_isLocallyConstant_apply_eq_iff` and
+  {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.eq_of_isLocallyConstant_of_apply_eq`:
+  evaluation at $`x_0` identifies $`H^0(\mathfrak{z}_P)` with the vectors fixed by the adjoint
+  action of the component stabilizer.
 
 ## References
 
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces I*, Duke Math. J.
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces I_, Duke Math. J.
   80 (1995), 737–756, §1 (the subgroup of the gauge group acting trivially on connections).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers in the gauge group and
-  their Lie algebras `H⁰`).
+  their Lie algebras $`H^0`).
 -/
 
 public section
@@ -118,10 +130,11 @@ variable {B G : Type*}
 variable {β : EG →L[ℝ] EG →L[ℝ] EG}
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] [IG.Boundaryless] in
-/-- **The covariant derivative of a central section is its exterior derivative**: for a zero-form
-`ξ` with values in the centre `𝔷` of the Lie algebra and any `𝔤`-valued one-form `A`, the bracket
-term of `d_A ξ = dξ + [A, ξ]` vanishes. This is the case of central values of
-`TauCeti.gaugeCovariantDeriv_val_eq_mextDeriv`. -/
+/-- *The covariant derivative of a central section is its exterior derivative*: for a zero-form
+{lean}`ξ` with values in the centre $`\mathfrak{z}` of the Lie algebra and any
+$`\mathfrak{g}`-valued one-form {lean}`A`, the bracket term of $`d_A \xi = d\xi + [A, \xi]`
+vanishes. This is the case of central values of
+{name}`TauCeti.gaugeCovariantDeriv_val_eq_mextDeriv`. -/
 theorem gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hz : ∀ x, ξ.val x 0 ∈ LieAlgebra.center ℝ (GroupLieAlgebra IG G))
@@ -132,12 +145,14 @@ theorem gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center
 
 namespace IsAdTensorialForm
 
-/-- **Locally constant sections of the adjoint bundle are the parallel sections of `𝔷_P`.** For
-any `𝔤`-valued one-form `A`, for instance a connection form, a tensorial zero-form `ξ` is locally
-constant exactly when it takes values in the centre `𝔷` of the Lie algebra and is parallel,
-`d_A ξ = dξ + [A, ξ] = 0`: on `𝔷`-valued forms the bracket term vanishes. A locally constant `ξ` is
-central because its derivative `dξ(ζ♯) = -[ζ, ξ]` along the fundamental vector field of `ζ`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`)
+/-- *Locally constant sections of the adjoint bundle are the parallel sections of
+$`\mathfrak{z}_P`.* For any $`\mathfrak{g}`-valued one-form {lean}`A`, for instance a connection
+form, a tensorial zero-form {lean}`ξ` is locally constant exactly when it takes values in the centre
+$`\mathfrak{z}` of the Lie algebra and is parallel, $`d_A \xi = d\xi + [A, \xi] = 0`: on
+$`\mathfrak{z}`-valued forms the bracket term vanishes. A locally constant {lean}`ξ` is central
+because its derivative $`d\xi(\zeta^\sharp) = -[\zeta, \xi]` along the fundamental vector field of
+$`\zeta`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`)
 vanishes. -/
 theorem isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hξ : IsAdTensorialForm ξ)
@@ -162,9 +177,10 @@ theorem isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero
     rw [gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center hβ hz, hd.1 hc, ZeroMemClass.coe_zero]
   · rw [← gaugeCovariantDeriv_val_eq_mextDeriv_of_mem_center hβ hz A, hA, ZeroMemClass.coe_zero]
 
-/-- **Locally constant sections of the adjoint bundle are central.** A locally constant tensorial
-zero-form `ξ`, an equivariant map `ξ : P → 𝔤`, takes its values in the centre `𝔷` of the Lie
-algebra: its derivative `dξ(ζ♯) = -[ζ, ξ]` along the fundamental vector field of `ζ` vanishes. -/
+/-- *Locally constant sections of the adjoint bundle are central.* A locally constant tensorial
+zero-form {lean}`ξ`, an equivariant map $`\xi : P \to \mathfrak{g}`, takes its values in the centre
+$`\mathfrak{z}` of the Lie algebra: its derivative $`d\xi(\zeta^\sharp) = -[\zeta, \xi]` along the
+fundamental vector field of $`\zeta` vanishes. -/
 theorem mem_center_of_isLocallyConstant (hξ : IsAdTensorialForm ξ)
     (hc : IsLocallyConstant fun x ↦ ξ.val x 0) (x : ManifoldTotalSpace G P) :
     ξ.val x 0 ∈ LieAlgebra.center ℝ (GroupLieAlgebra IG G) := by
@@ -177,8 +193,8 @@ theorem mem_center_of_isLocallyConstant (hξ : IsAdTensorialForm ξ)
   exact ((isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero hβ hξ 0).1
     hc).1 x
 
-/-- **Locally constant sections of the adjoint bundle are parallel for every connection**:
-`d_A ξ = 0` for every `𝔤`-valued one-form `A`. -/
+/-- *Locally constant sections of the adjoint bundle are parallel for every connection*:
+$`d_A \xi = 0` for every $`\mathfrak{g}`-valued one-form {lean}`A`. -/
 theorem gaugeCovariantDeriv_eq_zero_of_isLocallyConstant
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hξ : IsAdTensorialForm ξ)
     (hc : IsLocallyConstant fun x ↦ ξ.val x 0)
@@ -187,9 +203,10 @@ theorem gaugeCovariantDeriv_eq_zero_of_isLocallyConstant
   ((isLocallyConstant_iff_forall_mem_center_and_gaugeCovariantDeriv_eq_zero hβ hξ A).1 hc).2
 
 omit [FiniteDimensional ℝ EG] [IG.Boundaryless] in
-/-- **The value at a point of a locally constant section is fixed by the component stabilizer**:
-if `x · s` lies in the connected component of `x`, then `Ad(s⁻¹) ξ(x) = ξ(x · s) = ξ(x)`, so
-`Ad(s) ξ(x) = ξ(x)`. -/
+/-- *The value at a point of a locally constant section is fixed by the component stabilizer*: if
+$`x \cdot s` lies in the connected component of {lean}`x`, then
+$`\operatorname{Ad}(s^{-1})\, \xi(x) = \xi(x \cdot s) = \xi(x)`, so
+$`\operatorname{Ad}(s)\, \xi(x) = \xi(x)`. -/
 theorem adjointContinuousLinearMap_apply_eq_self_of_isLocallyConstant [ContinuousMul G]
     (hξ : IsAdTensorialForm ξ) (hc : IsLocallyConstant fun x ↦ ξ.val x 0)
     {x : ManifoldTotalSpace G P} {s : G} (hs : s ∈ componentStabilizer G x) :
@@ -200,8 +217,9 @@ theorem adjointContinuousLinearMap_apply_eq_self_of_isLocallyConstant [Continuou
   exact h
 
 omit [FiniteDimensional ℝ EG] [IG.Boundaryless] [PrincipalBundle G P] in
-/-- **A locally constant section is the adjoint translate of its value at `x₀`**: if `y · a` lies
-in the connected component of `x₀`, then `ξ(y) = Ad(a) ξ(y · a) = Ad(a) ξ(x₀)`. -/
+/-- *A locally constant section is the adjoint translate of its value at {lean}`x₀`*: if
+$`y \cdot a` lies in the connected component of {lean}`x₀`, then
+$`\xi(y) = \operatorname{Ad}(a)\, \xi(y \cdot a) = \operatorname{Ad}(a)\, \xi(x_0)`. -/
 theorem apply_eq_adjointContinuousLinearMap_apply_of_isLocallyConstant (hξ : IsAdTensorialForm ξ)
     (hc : IsLocallyConstant fun x ↦ ξ.val x 0) {x₀ y : ManifoldTotalSpace G P} {a : G}
     (ha : op a • y ∈ connectedComponent x₀) :
@@ -213,9 +231,9 @@ theorem apply_eq_adjointContinuousLinearMap_apply_of_isLocallyConstant (hξ : Is
   exact (Lie.adjointContinuousLinearMap_adjointContinuousLinearMap_inv a _).symm
 
 omit [FiniteDimensional ℝ EG] [IG.Boundaryless] in
-/-- **A locally constant section is determined by its value at one point**, over a preconnected
-base: every point `y` has a right translate `y · a` in the component of `x₀`, and
-`ξ(y) = Ad(a) ξ(x₀)`. -/
+/-- *A locally constant section is determined by its value at one point*, over a preconnected
+base: every point $`y` has a right translate $`y \cdot a` in the component of {lean}`x₀`, and
+$`\xi(y) = \operatorname{Ad}(a)\, \xi(x_0)`. -/
 theorem eq_of_isLocallyConstant_of_apply_eq [PreconnectedSpace B]
     {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0} (hξ : IsAdTensorialForm ξ)
     (hη : IsAdTensorialForm η) (hξc : IsLocallyConstant fun x ↦ ξ.val x 0)
@@ -234,11 +252,12 @@ theorem eq_of_isLocallyConstant_of_apply_eq [PreconnectedSpace B]
 end IsAdTensorialForm
 
 omit [FiniteDimensional ℝ EG] [IG.Boundaryless] in
-/-- **The values at `x₀` of the locally constant sections of the adjoint bundle**, over a
+/-- *The values at {lean}`x₀` of the locally constant sections of the adjoint bundle*, over a
 preconnected base, are exactly the vectors fixed by the adjoint action of the component stabilizer
-`S` of `x₀`, the Lie algebra of the centralizer `C_G(S)`. For such a vector `X`, every point `y` has
-a right translate `y · a` in the component of `x₀`, and `ξ(y) = Ad(a) X` does not depend on the
-choice of `a`, because two choices differ by an element of `S`. -/
+$`S` of {lean}`x₀`, the Lie algebra of the centralizer $`C_G(S)`. For such a vector {lean}`X`, every
+point $`y` has a right translate $`y \cdot a` in the component of {lean}`x₀`, and
+$`\xi(y) = \operatorname{Ad}(a)\, X` does not depend on the choice of $`a`, because two choices
+differ by an element of $`S`. -/
 theorem exists_isAdTensorialForm_isLocallyConstant_apply_eq_iff [ContinuousMul G]
     [PreconnectedSpace B] {x₀ : ManifoldTotalSpace G P} {X : GroupLieAlgebra IG G} :
     (∃ ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0, IsAdTensorialForm ξ ∧
@@ -272,10 +291,10 @@ section PositiveDimension
 
 variable [T2Space G] [Nontrivial EB] [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B]
 
-/-- **The one-parameter groups in the ineffective kernel**, over a Hausdorff σ-compact
-finite-dimensional base of positive dimension: for a section `ξ` of the adjoint bundle, the gauge
-functions `exp(t ξ)` lie in the ineffective kernel for every `t` exactly when `ξ` is locally
-constant. -/
+/-- *The one-parameter groups in the ineffective kernel*, over a Hausdorff σ-compact
+finite-dimensional base of positive dimension: for a section {lean}`ξ` of the adjoint bundle, the
+gauge functions $`\exp(t \xi)` lie in the ineffective kernel for every $`t` exactly when {lean}`ξ`
+is locally constant. -/
 theorem forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant
     (hξ : IsAdTensorialForm ξ) :
     (∀ t : ℝ, (⟨fun x ↦ mulInvariantExp (I := IG) (G := G) (t • ξ.val x 0 : GroupLieAlgebra IG G),
@@ -285,11 +304,11 @@ theorem forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyCons
   simp only [mem_gaugeIneffectiveKernel_iff_isLocallyConstant]
   exact forall_isLocallyConstant_mulInvariantExp_smul_iff
 
-/-- **The Lie algebra of the ineffective kernel is `H⁰(𝔷_P)`**, over a Hausdorff σ-compact
-finite-dimensional base of positive dimension: for a section `ξ` of the adjoint bundle and any
-`𝔤`-valued one-form `A`, for instance a connection form, the gauge functions `exp(t ξ)` lie in
-the ineffective kernel for every `t` exactly when `ξ` takes values in the centre `𝔷` of the Lie
-algebra and is parallel, `d_A ξ = 0`. -/
+/-- *The Lie algebra of the ineffective kernel is $`H^0(\mathfrak{z}_P)`*, over a Hausdorff
+σ-compact finite-dimensional base of positive dimension: for a section {lean}`ξ` of the adjoint
+bundle and any $`\mathfrak{g}`-valued one-form {lean}`A`, for instance a connection form, the gauge
+functions $`\exp(t \xi)` lie in the ineffective kernel for every $`t` exactly when {lean}`ξ` takes
+values in the centre $`\mathfrak{z}` of the Lie algebra and is parallel, $`d_A \xi = 0`. -/
 theorem forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff
     {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hξ : IsAdTensorialForm ξ) (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) :

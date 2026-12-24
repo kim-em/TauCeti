@@ -9,24 +9,28 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Basic
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Topology.Algebra.Support.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal adjoints of complexified operators
 
-Let `D` and `D'` be real-linear operators on the real-valued smooth functions on a manifold `M`
-with `D'` a formal transpose of `D` for a measure `μ` (`LinearMap.IsFormalTranspose`):
-`∫ (D f) g dμ = ∫ f (D' g) dμ` whenever `f` or `g` has compact support. Their complexifications
-(`ContMDiffMap.complexifyLinearMap`), which act on complex-valued functions by `D` and `D'` on
-real and imaginary parts, are then formally adjoint for the Hermitian pairing
-`⟪u, v⟫_ℂ = conj u * v`:
+Let $`D` and $`D'` be real-linear operators on the real-valued smooth functions on a manifold $`M`
+with $`D'` a formal transpose of $`D` for a measure $`\mu` ({name}`LinearMap.IsFormalTranspose`):
+$`\int D(f)\, g \, d\mu = \int f \, D'(g) \, d\mu` whenever $`f` or $`g` has compact support. Their
+complexifications ({name}`ContMDiffMap.complexifyLinearMap`), which act on complex-valued functions
+by $`D` and $`D'` on real and imaginary parts, are then formally adjoint for the Hermitian pairing
+$`\langle u, v \rangle_{\mathbb{C}} = \operatorname{conj}(u) \cdot v`:
 
-`∫ ⟪D u, v⟫_ℂ dμ = ∫ ⟪u, D' v⟫_ℂ dμ`
+$`\int \langle D(u), v \rangle_{\mathbb{C}} \, d\mu = \int \langle u, D'(v) \rangle_{\mathbb{C}} \, d\mu`
 
-whenever `u` or `v` has compact support
-(`LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`), provided `D` and `D'` do not
-enlarge supports, as differential operators do. Expanding `u = u₁ + i u₂` and `v = v₁ + i v₂`, the
-real part of `conj (D u) * v` is `D u₁ v₁ + D u₂ v₂` and its imaginary part is
-`D u₁ v₂ - D u₂ v₁`, so the identity follows from four real ones.
+whenever $`u` or $`v` has compact support
+({forward}`LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`), provided $`D` and $`D'`
+do not enlarge supports, as differential operators do. Expanding $`u = u_1 + i u_2` and
+$`v = v_1 + i v_2`, the real part of $`\operatorname{conj}(D(u)) \cdot v` is
+$`D u_1 v_1 + D u_2 v_2` and its imaginary part is $`D u_1 v_2 - D u_2 v_1`, so the identity follows
+from four real ones.
 
 This is how formal adjoints for the Hermitian pairing, which the pseudodifferential operators on
 the complex-valued functions use, are computed from the real formal transposes of differential
@@ -34,8 +38,8 @@ operators.
 
 ## Main results
 
-* `LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`: complexifications of formally
-  transposed support-preserving operators are formally adjoint for the Hermitian pairing.
+* {forward}`LinearMap.IsFormalTranspose.integral_inner_complexifyLinearMap`: complexifications of
+  formally transposed support-preserving operators are formally adjoint for the Hermitian pairing.
 -/
 
 public section
@@ -53,10 +57,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
   {D D' : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
 
-/-- **Complexified formal transposes are formal adjoints.** Let `D'` be a formal transpose of `D`
-for `μ`, both not enlarging supports. Then the complexifications of `D` and `D'` are formally
-adjoint for the Hermitian pairing: `∫ ⟪D u, v⟫_ℂ dμ = ∫ ⟪u, D' v⟫_ℂ dμ` whenever the complex-valued
-smooth function `u` or `v` has compact support. -/
+/-- *Complexified formal transposes are formal adjoints.* Let {lean}`D'` be a formal transpose of
+{lean}`D` for {lean}`μ`, both not enlarging supports. Then the complexifications of {lean}`D` and
+{lean}`D'` are formally adjoint for the Hermitian pairing:
+$`\int \langle D(u), v \rangle_{\mathbb{C}} \, d\mu = \int \langle u, D'(v) \rangle_{\mathbb{C}} \, d\mu`
+whenever the complex-valued smooth function {lean}`u` or {lean}`v` has compact support. -/
 theorem IsFormalTranspose.integral_inner_complexifyLinearMap (h : D.IsFormalTranspose D' μ)
     (hD : ∀ f, tsupport (D f) ⊆ tsupport f) (hD' : ∀ g, tsupport (D' g) ⊆ tsupport g)
     {u v : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯} (huv : HasCompactSupport u ∨ HasCompactSupport v) :

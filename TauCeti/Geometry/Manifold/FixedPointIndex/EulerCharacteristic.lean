@@ -12,33 +12,37 @@ import TauCeti.Geometry.Manifold.Morse.Generic.Basic
 import TauCeti.Geometry.Manifold.Morse.PoincareHopf
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorField.FixedPointIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-point index of the identity of a compact manifold
 
-Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
-space. The fixed-point index `ContinuousMap.globalFixedPointIndex` of the identity of `M` is its
-Euler characteristic `TauCeti.eulerChar M`, for the finite CW type of `M` given by
-`TauCeti.FiniteCWType.of_isManifold` (`TauCeti.globalFixedPointIndex_id_eq_eulerChar`).
+Let $`M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
+space. The fixed-point index {name}`ContinuousMap.globalFixedPointIndex` of the identity of $`M` is
+its Euler characteristic {name}`TauCeti.eulerChar` of $`M`, for the finite CW type of $`M` given by
+{name}`TauCeti.FiniteCWType.of_isManifold`
+({forward}`TauCeti.globalFixedPointIndex_id_eq_eulerChar`).
 
 Both sides are the index sum of a vector field with nondegenerate zeros. Every such field has the
 fixed-point index of the identity as its index sum
-(`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`). For the gradient of a Morse function, for
-a smooth Riemannian metric, the zeros are the critical points and the index of each is `(-1)` to its
-Morse index (`TauCeti.IsMorse.zeroSign_mgradient`), so the index sum is the signed count
-`∑ᵢ (-1)ⁱ cᵢ` of the critical points by index, which is the Euler characteristic
-(`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`).
+({name}`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`). For the gradient of a Morse function,
+for a smooth Riemannian metric, the zeros are the critical points and the index of each is $`(-1)`
+to its Morse index ({name}`TauCeti.IsMorse.zeroSign_mgradient`), so the index sum is the signed
+count $`\sum_i (-1)^i c_i` of the critical points by index, which is the Euler characteristic
+({name}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`).
 
 ## Main results
 
-* `TauCeti.globalFixedPointIndex_id_eq_eulerChar`: the fixed-point index of the identity of a
-  compact manifold is its Euler characteristic.
+* {forward}`TauCeti.globalFixedPointIndex_id_eq_eulerChar`: the fixed-point index of the identity of
+  a compact manifold is its Euler characteristic.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §6 (the index of the
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §6 (the index of the
   identity).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the Poincaré–Hopf theorem).
 -/
 
@@ -51,12 +55,13 @@ universe u
 
 namespace TauCeti
 
-/-! The fixed-point index `ContinuousMap.globalFixedPointIndex` is defined for any space; the
-model space below is in `Type` only because of the proof. It moves the identity by homotopy to a
-short-time map of a flow with finitely many nondegenerate fixed points
-(`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`), and computes the index of that map by the
-chart-local formula `TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`, which reads local degrees
-in charts for a model space in `Type`. -/
+/-! The fixed-point index {name}`ContinuousMap.globalFixedPointIndex` is defined for any space; the
+model space below is in {lean}`Type` only because of the proof. It moves the identity by homotopy to
+a short-time map of a flow with finitely many nondegenerate fixed points
+({name}`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`), and computes the index of that map by
+the chart-local formula
+{name (scope := "TauCeti.Geometry.Manifold.FixedPointIndex.Basic")}`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`,
+which reads local degrees in charts for a model space in {lean}`Type`. -/
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -64,11 +69,12 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [CompactSpace M]
 
 include I in
-/-- **The fixed-point index of the identity is the Euler characteristic.** On a compact Hausdorff
-boundaryless smooth manifold `M` modelled on a finite-dimensional space, the fixed-point index
-`ContinuousMap.globalFixedPointIndex` of the identity is the Euler characteristic `eulerChar M`,
-for the finite CW type of `M` given by `FiniteCWType.of_isManifold`. Both are the index sum of the
-gradient of a Morse function for a smooth Riemannian metric. -/
+/-- *The fixed-point index of the identity is the Euler characteristic.* On a compact Hausdorff
+boundaryless smooth manifold {lean}`M` modelled on a finite-dimensional space, the fixed-point index
+{name}`ContinuousMap.globalFixedPointIndex` of the identity is the Euler characteristic
+$`\operatorname{eulerChar}(M)`, for the finite CW type of {lean}`M` given by
+{name}`FiniteCWType.of_isManifold`. Both are the index sum of the gradient of a Morse function for a
+smooth Riemannian metric. -/
 theorem globalFixedPointIndex_id_eq_eulerChar :
     haveI := FiniteCWType.of_isManifold M I
     (ContinuousMap.id M).globalFixedPointIndex = eulerChar M := by

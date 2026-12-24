@@ -13,83 +13,92 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Quotient
 
 import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection forms of free proper quotients
 
-Let a finite-dimensional real Lie group `G` act smoothly, freely and properly on the left on a
-finite-dimensional boundaryless manifold `M`. The orbit projection `M → M ⧸ G` is a smooth
-principal `G`-bundle for the right action `x · g = g⁻¹ • x`
-(`ProperSMul.principalBundle_orbitRelFiber`), whose charted total space is identified with `M` by
-the diffeomorphism `φ = ProperSMul.orbitRelFiberDiffeomorph`. This file reads the connection forms
-of that principal bundle on `M` itself.
+Let a finite-dimensional real Lie group $`G` act smoothly, freely and properly on the left on a
+finite-dimensional boundaryless manifold $`M`. The orbit projection $`M \to M / G` is a smooth
+principal $`G`-bundle for the right action $`x \cdot g = g^{-1} \cdot x`
+({name}`ProperSMul.principalBundle_orbitRelFiber`), whose charted total space is identified with
+$`M` by the diffeomorphism $`\varphi` = {name}`ProperSMul.orbitRelFiberDiffeomorph`. This file reads
+the connection forms of that principal bundle on $`M` itself.
 
-Since `φ(x · g) = g⁻¹ • φ(x)`, the differential of `φ` carries the fundamental vector field `ξ♯` of
-the right action to the **negative** of the fundamental vector field `ξ_M` of the left action
-(`ProperSMul.mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField`). So a connection form
-`A` of the bundle of orbits, transported to the `𝔤`-valued one-form `A_M = (φ⁻¹)^* A` on `M`
-(`ProperSMul.orbitConnectionForm`), satisfies
+Since $`\varphi(x \cdot g) = g^{-1} \cdot \varphi(x)`, the differential of $`\varphi` carries the
+fundamental vector field $`\xi^\sharp` of the right action to the *negative* of the fundamental
+vector field $`\xi_M` of the left action
+({forward}`ProperSMul.mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField`). So a
+connection form $`A` of the bundle of orbits, transported to the $`\mathfrak{g}`-valued one-form
+$`A_M = (\varphi^{-1})^* A` on $`M` ({forward}`ProperSMul.orbitConnectionForm`), satisfies
 
-* `A_M(ξ_M) = -ξ`
-  (`ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`), and
-* `(g • ·)^* A_M = Ad(g) ∘ A_M`
-  (`ProperSMul.mpullback_smul_orbitConnectionForm`),
+* $`A_M(\xi_M) = -\xi`
+  ({forward}`ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`), and
+* $`(g \cdot)^* A_M = \operatorname{Ad}(g) \circ A_M`
+  ({forward}`ProperSMul.mpullback_smul_orbitConnectionForm`),
 
-the left-action form of the two laws `A(ξ♯) = ξ` and `R_g^* A = Ad(g⁻¹) ∘ A` of a connection form.
+the left-action form of the two laws $`A(\xi^\sharp) = \xi` and
+$`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A` of a connection form.
 
-Pairing with a covector `ν ∈ 𝔤*` gives the real one-form `⟨ν, A_M⟩`
-(`TauCeti.SmoothForm.mapCoeff`), with `⟨ν, A_M⟩(ξ_M) = -ν(ξ)`
-(`ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`). The action of `g` pulls
-it back to the pairing `⟨Ad*_(g⁻¹) ν, A_M⟩` with the moved covector
-(`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`), so it is
-invariant under every `g` with `Ad*_g ν = ν`
-(`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm`); for `ν` fixed by the coadjoint action
-it is `G`-invariant. These are the two properties asked of the one-form that shifts the
-level `μ⁻¹(ν)` of the cotangent moment map to its zero level in magnetic cotangent reduction at a
-coadjoint-fixed value. Since connection forms exist when `M` is σ-compact, so does, for every `ν`,
-a one-form invariant under the coadjoint stabilizer of `ν` and pairing every `ξ_M` with `-ν(ξ)`
-(`ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`).
+Pairing with a covector $`\nu \in \mathfrak{g}^*` gives the real one-form $`\langle\nu, A_M\rangle`
+({name}`TauCeti.SmoothForm.mapCoeff`), with $`\langle\nu, A_M\rangle(\xi_M) = -\nu(\xi)`
+({forward}`ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`). The action of
+$`g` pulls it back to the pairing $`\langle \operatorname{Ad}^*_{g^{-1}} \nu, A_M\rangle` with the
+moved covector
+({forward}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`), so
+it is invariant under every $`g` with $`\operatorname{Ad}^*_g \nu = \nu`
+({forward}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm`); for $`\nu` fixed by the
+coadjoint action it is $`G`-invariant. These are the two properties asked of the one-form that
+shifts the level $`\mu^{-1}(\nu)` of the cotangent moment map to its zero level in magnetic
+cotangent reduction at a coadjoint-fixed value. Since connection forms exist when $`M` is σ-compact,
+so does, for every $`\nu`, a one-form invariant under the coadjoint stabilizer of $`\nu` and pairing
+every $`\xi_M` with $`-\nu(\xi)`
+({forward}`ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`).
 
-The curvature `F_A = dA + ½ [A ∧ A]` of `A` is read on `M` as the curvature of `A_M`
-(`TauCeti.gaugeCurvature`, which commutes with the pullback along `φ⁻¹` by
-`TauCeti.mpullback_gaugeCurvature`). For `ν` fixed by the coadjoint action, `ν` vanishes on all
-brackets (`TauCeti.apply_lie_eq_zero_of_lieAnnihilator_eq_top`), so the real
-two-form `⟨ν, F_(A_M)⟩` is the exact form `d⟨ν, A_M⟩`
-(`TauCeti.Lie.mapCoeff_gaugeCurvature_eq_mextDerivₗ`). As `⟨ν, A_M⟩` is invariant and pairs the
-fundamental vector fields with constants, `⟨ν, F_(A_M)⟩` is the pullback along the orbit projection
-of a unique two-form on `M ⧸ G`, which is closed
-(`ProperSMul.existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`,
-`ProperSMul.isClosed_of_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`). This two-form is the
-magnetic term of cotangent reduction at `ν` for the connection `A`.
+The curvature $`F_A = dA + \tfrac{1}{2} [A \wedge A]` of $`A` is read on $`M` as the curvature of
+$`A_M` ({name}`TauCeti.gaugeCurvature`, which commutes with the pullback along $`\varphi^{-1}` by
+{name}`TauCeti.mpullback_gaugeCurvature`). For $`\nu` fixed by the coadjoint action, $`\nu` vanishes
+on all brackets ({name}`TauCeti.apply_lie_eq_zero_of_lieAnnihilator_eq_top`), so the real two-form
+$`\langle\nu, F_{A_M}\rangle` is the exact form $`d\langle\nu, A_M\rangle`
+({name}`TauCeti.Lie.mapCoeff_gaugeCurvature_eq_mextDerivₗ`). As $`\langle\nu, A_M\rangle` is
+invariant and pairs the fundamental vector fields with constants, $`\langle\nu, F_{A_M}\rangle` is
+the pullback along the orbit projection of a unique two-form on $`M / G`, which is closed
+({forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`,
+{forward}`ProperSMul.isClosed_of_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`). This two-form is
+the magnetic term of cotangent reduction at $`\nu` for the connection $`A`.
 
 ## Main definitions
 
-* `ProperSMul.orbitConnectionForm A`: a connection form `A` of the bundle of orbits, read on `M`.
+* {forward}`ProperSMul.orbitConnectionForm` applied to $`A`: a connection form $`A` of the bundle of
+  orbits, read on $`M`.
 
 ## Main results
 
-* `ProperSMul.mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField`: the identification of
-  the total space with `M` negates fundamental vector fields.
-* `ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`: `A_M(ξ_M) = -ξ`.
-* `ProperSMul.mpullback_smul_orbitConnectionForm`: `(g • ·)^* A_M = Ad(g) ∘ A_M`.
-* `ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`:
-  `⟨ν, A_M⟩(ξ_M) = -ν(ξ)`.
-* `ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`:
-  `(g • ·)^* ⟨ν, A_M⟩ = ⟨Ad*_(g⁻¹) ν, A_M⟩`.
-* `ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm`: the one-form `⟨ν, A_M⟩` is invariant
-  under every `g` fixing `ν`.
-* `ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`: on a σ-compact
-  `M`, a one-form invariant under the coadjoint stabilizer of `ν` and pairing every fundamental
-  vector field with `-ν` exists.
-* `ProperSMul.existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`,
-  `ProperSMul.isClosed_of_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`: the curvature pairing
-  `⟨ν, F_(A_M)⟩` descends to a unique two-form on `M ⧸ G`, which is closed.
+* {forward}`ProperSMul.mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField`: the
+  identification of the total space with $`M` negates fundamental vector fields.
+* {forward}`ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`: $`A_M(\xi_M) = -\xi`.
+* {forward}`ProperSMul.mpullback_smul_orbitConnectionForm`:
+  $`(g \cdot)^* A_M = \operatorname{Ad}(g) \circ A_M`.
+* {forward}`ProperSMul.mapCoeff_orbitConnectionForm_apply_fundamentalVectorField`:
+  $`\langle\nu, A_M\rangle(\xi_M) = -\nu(\xi)`.
+* {forward}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation`:
+  $`(g \cdot)^* \langle\nu, A_M\rangle = \langle \operatorname{Ad}^*_{g^{-1}} \nu, A_M\rangle`.
+* {forward}`ProperSMul.mpullback_smul_mapCoeff_orbitConnectionForm`: the one-form
+  $`\langle\nu, A_M\rangle` is invariant under every $`g` fixing $`\nu`.
+* {forward}`ProperSMul.exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg`: on a
+  σ-compact $`M`, a one-form invariant under the coadjoint stabilizer of $`\nu` and pairing every
+  fundamental vector field with $`-\nu` exists.
+* {forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`,
+  {forward}`ProperSMul.isClosed_of_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature`: the curvature
+  pairing $`\langle\nu, F_{A_M}\rangle` descends to a unique two-form on $`M / G`, which is closed.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1 (connection forms) and §5 (curvature forms and the structure equation).
-* Juan-Pablo Ortega and Tudor S. Ratiu, *Cotangent bundle reduction*, in *Encyclopedia of
+* Juan-Pablo Ortega and Tudor S. Ratiu, _Cotangent bundle reduction_, in *Encyclopedia of
   Mathematical Physics*, Elsevier, 2006 (principal connections of free actions and their pairings
   with coadjoint-fixed values).
 -/
@@ -114,10 +123,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [MulAction G M]
   [ContMDiffSMul I I' ∞ G M] [ProperSMul G M] [IsCancelSMul G M]
 
-/-- **The identification of the bundle of orbits with `M` negates fundamental vector fields.** The
-diffeomorphism `φ` from the charted total space of the bundle of orbits onto `M` carries the
-fundamental vector field `ξ♯` of the right action `x · g = g⁻¹ • x` to the negative of the
-fundamental vector field `ξ_M` of the left action. -/
+/-- *The identification of the bundle of orbits with {lean}`M` negates fundamental vector fields.*
+The diffeomorphism $`\varphi` from the charted total space of the bundle of orbits onto {lean}`M`
+carries the fundamental vector field $`\xi^\sharp` of the right action $`x \cdot g = g^{-1} \cdot x`
+to the negative of the fundamental vector field $`\xi_M` of the left action. -/
 theorem mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField (ξ : GroupLieAlgebra I G)
     (x : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -136,9 +145,9 @@ theorem mfderiv_orbitRelFiberDiffeomorph_rightFundamentalVectorField (ξ : Group
     ((ContMDiffSMul.contMDiff_smul_const (n := ∞) (I := I) _ _).mdifferentiableAt (by simp))
     (fun g ↦ orbitRelFiberDiffeomorph_op_smul g x) ξ
 
-/-- The inverse of the identification of the bundle of orbits with `M` carries the fundamental
-vector field `ξ_M` of the left action to the negative of the fundamental vector field `ξ♯` of the
-right action `x · g = g⁻¹ • x`. -/
+/-- The inverse of the identification of the bundle of orbits with {lean}`M` carries the fundamental
+vector field $`\xi_M` of the left action to the negative of the fundamental vector field
+$`\xi^\sharp` of the right action $`x \cdot g = g^{-1} \cdot x`. -/
 theorem mfderiv_orbitRelFiberDiffeomorph_symm_fundamentalVectorField (ξ : GroupLieAlgebra I G)
     (x : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -159,14 +168,15 @@ theorem mfderiv_orbitRelFiberDiffeomorph_symm_fundamentalVectorField (ξ : Group
   exact congrArg (fun z ↦ (-rightFundamentalVectorField (𝓘(ℝ, QuotientModelSpace E E').prod I) ξ z :
     QuotientModelSpace E E' × E)) (Diffeomorph.symm_apply_apply _ y).symm
 
-/-! ### Connection forms read on `M` -/
+/-! ### Connection forms read on $`M` -/
 
-/-- A connection form `A` of the bundle of orbits of a free proper action, read on `M`: the
-`𝔤`-valued one-form `(φ⁻¹)^* A` for the identification `φ` of the charted total space with `M`
-(`ProperSMul.orbitRelFiberDiffeomorph`). When `A` is a connection form, it takes the value `-ξ` on
-the fundamental vector field `ξ_M` (`ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`)
-and is transformed by `Ad(g)` under the action of `g`
-(`ProperSMul.mpullback_smul_orbitConnectionForm`). -/
+/-- A connection form {lean}`A` of the bundle of orbits of a free proper action, read on {lean}`M`:
+the $`\mathfrak{g}`-valued one-form $`(\varphi^{-1})^* A` for the identification $`\varphi` of the
+charted total space with {lean}`M` ({name}`ProperSMul.orbitRelFiberDiffeomorph`). When {lean}`A` is
+a connection form, it takes the value $`-\xi` on the fundamental vector field $`\xi_M`
+({forward}`ProperSMul.orbitConnectionForm_apply_fundamentalVectorField`) and is transformed by
+$`\operatorname{Ad}(g)` under the action of $`g`
+({forward}`ProperSMul.mpullback_smul_orbitConnectionForm`). -/
 def orbitConnectionForm
     (A : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -187,8 +197,9 @@ variable {A : letI := orbitRelQuotientChartedSpace I G I' M
   haveI := contMDiffFiberBundle_orbitRelFiber (I := I) (G := G) (I' := I') (M := M)
   SmoothForm (𝓘(ℝ, QuotientModelSpace E E').prod I) (ManifoldTotalSpace G (orbitRelFiber G M)) E 1}
 
-/-- The value of a connection form read on `M` on a tangent vector `v` at `x` is the value of the
-connection form on the image of `v` in the total space of the bundle of orbits. -/
+/-- The value of a connection form read on {lean}`M` on a tangent vector {lean}`v` at {lean}`x` is
+the value of the connection form on the image of {lean}`v` in the total space of the bundle of
+orbits. -/
 theorem orbitConnectionForm_apply (x : M) (v : TangentSpace I' x) :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := orbitRelFiberBundle I G I' M
@@ -202,10 +213,10 @@ theorem orbitConnectionForm_apply (x : M) (v : TangentSpace I' x) :
   have := contMDiffFiberBundle_orbitRelFiber (I := I) (G := G) (I' := I') (M := M)
   exact SmoothForm.mpullback_apply_one _ _ A x v
 
-/-- **A connection form read on `M` takes the value `-ξ` on the fundamental vector field `ξ_M`** of
-the left action, since the identification of the bundle of orbits with `M` carries the
-fundamental vector field `ξ♯` of the right action, on which a connection form takes the value `ξ`,
-to `-ξ_M`. -/
+/-- *A connection form read on {lean}`M` takes the value $`-\xi` on the fundamental vector field
+$`\xi_M`* of the left action, since the identification of the bundle of orbits with {lean}`M`
+carries the fundamental vector field $`\xi^\sharp` of the right action, on which a connection form
+takes the value {lean}`ξ`, to $`-\xi_M`. -/
 theorem orbitConnectionForm_apply_fundamentalVectorField
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -222,9 +233,10 @@ theorem orbitConnectionForm_apply_fundamentalVectorField
   -- The value `-ξ` is read in the model space `E`, which is the Lie algebra.
   exact neg_one_smul ℝ (ξ : E)
 
-/-- **A connection form read on `M` is transformed by `Ad(g)` under the action of `g`**:
-`(g • ·)^* A_M = Ad(g) ∘ A_M`. This is the equivariance `R_g^* A = Ad(g⁻¹) ∘ A` of the connection
-form, since the action of `g` on `M` is the right action of `g⁻¹` on the bundle of orbits. -/
+/-- *A connection form read on {lean}`M` is transformed by $`\operatorname{Ad}(g)` under the action
+of {lean}`g`*: $`(g \cdot)^* A_M = \operatorname{Ad}(g) \circ A_M`. This is the equivariance
+$`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A` of the connection form, since the action of {lean}`g`
+on {lean}`M` is the right action of $`g^{-1}` on the bundle of orbits. -/
 theorem mpullback_smul_orbitConnectionForm
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -250,8 +262,9 @@ theorem mpullback_smul_orbitConnectionForm
     φ.symm.contMDiff (contMDiff_const_smul (op g⁻¹)) hcomp, hA.mpullback_op_smul, inv_inv,
     SmoothForm.mpullback_mapCoeff (F := E) (G := E) (Lie.adjointContinuousLinearMap (I := I) g)]
 
-/-- **Pairing a connection form read on `M` with a covector.** For `ν ∈ 𝔤*`, the real one-form
-`⟨ν, A_M⟩` takes the value `-ν(ξ)` on the fundamental vector field `ξ_M`. -/
+/-- *Pairing a connection form read on {lean}`M` with a covector.* For $`\nu \in \mathfrak{g}^*`,
+the real one-form $`\langle\nu, A_M\rangle` takes the value $`-\nu(\xi)` on the fundamental vector
+field $`\xi_M`. -/
 theorem mapCoeff_orbitConnectionForm_apply_fundamentalVectorField
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -263,9 +276,11 @@ theorem mapCoeff_orbitConnectionForm_apply_fundamentalVectorField
   Lie.mapCoeff_apply_eq_neg_of_apply_eq_neg
     (orbitConnectionForm_apply_fundamentalVectorField hA x ξ) ν
 
-/-- **The action moves the covector paired with a connection form read on `M`.** Since
-`(g • ·)^* A_M = Ad(g) ∘ A_M`, the action of `g` pulls the real one-form `⟨ν, A_M⟩` back to
-`⟨ν ∘ Ad(g), A_M⟩ = ⟨Ad*_(g⁻¹) ν, A_M⟩`. -/
+/-- *The action moves the covector paired with a connection form read on {lean}`M`.* Since
+$`(g \cdot)^* A_M = \operatorname{Ad}(g) \circ A_M`, the action of {lean}`g` pulls the real one-form
+$`\langle\nu, A_M\rangle` back to
+$`\langle \nu \circ \operatorname{Ad}(g), A_M\rangle = \langle \operatorname{Ad}^*_{g^{-1}} \nu, A_M\rangle`.
+-/
 theorem mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -280,10 +295,11 @@ theorem mpullback_smul_mapCoeff_orbitConnectionForm_eq_coadjointRepresentation
         (orbitConnectionForm A) :=
   Lie.mpullback_mapCoeff_eq_coadjointRepresentation (mpullback_smul_orbitConnectionForm hA g) ν
 
-/-- **The pairing `⟨ν, A_M⟩` is invariant under every `g` fixing the covector `ν`.** Since
-`(g • ·)^* A_M = Ad(g) ∘ A_M` and `ν ∘ Ad(g) = ν` when `Ad*_g ν = ν`, the action of `g` preserves
-the real one-form `⟨ν, A_M⟩`. In particular, for a coadjoint-fixed `ν` this one-form is
-`G`-invariant. -/
+/-- *The pairing $`\langle\nu, A_M\rangle` is invariant under every {lean}`g` fixing the covector
+{lean}`ν`.* Since $`(g \cdot)^* A_M = \operatorname{Ad}(g) \circ A_M` and
+$`\nu \circ \operatorname{Ad}(g) = \nu` when $`\operatorname{Ad}^*_g \nu = \nu`, the action of
+{lean}`g` preserves the real one-form $`\langle\nu, A_M\rangle`. In particular, for a
+coadjoint-fixed {lean}`ν` this one-form is {lean}`G`-invariant. -/
 theorem mpullback_smul_mapCoeff_orbitConnectionForm
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -298,12 +314,13 @@ theorem mpullback_smul_mapCoeff_orbitConnectionForm
   Lie.mpullback_mapCoeff_eq_self_of_coadjointRepresentation_eq
     (mpullback_smul_orbitConnectionForm hA g) hν
 
-/-- **A stabilizer-invariant one-form pairing the fundamental vector fields with `-ν` exists.** On
-a σ-compact manifold `M` and for any `ν ∈ 𝔤*`, some one-form `α` on `M` is invariant under the
-coadjoint stabilizer `G_ν` of `ν` and pairs every fundamental vector field with `-ν`. It is the
-pairing `α = ⟨ν, A_M⟩` with a connection form `A` of the bundle of orbits, read on `M`
-(`ProperSMul.orbitConnectionForm`), which exists by
-`TauCeti.PrincipalBundle.exists_isConnectionForm`. -/
+/-- *A stabilizer-invariant one-form pairing the fundamental vector fields with $`-\nu` exists.* On
+a σ-compact manifold {lean}`M` and for any $`\nu \in \mathfrak{g}^*`, some one-form $`\alpha` on
+{lean}`M` is invariant under the coadjoint stabilizer $`G_{\nu}` of {lean}`ν` and pairs every
+fundamental vector field with $`-\nu`. It is the pairing $`\alpha = \langle\nu, A_M\rangle` with a
+connection form $`A` of the bundle of orbits, read on {lean}`M`
+({name}`ProperSMul.orbitConnectionForm`), which exists by
+{name}`TauCeti.PrincipalBundle.exists_isConnectionForm`. -/
 theorem exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg [SigmaCompactSpace M]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     ∃ α : SmoothForm I' M ℝ 1,
@@ -329,10 +346,11 @@ theorem exists_mpullback_smul_eq_and_apply_fundamentalVectorField_eq_neg [SigmaC
 
 variable {β : E →L[ℝ] E →L[ℝ] E} {ν : Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The curvature pairing descends to the orbit space.** For a connection form `A` of the
-bundle of orbits, read on `M` as `A_M`, and a covector `ν ∈ 𝔤*` fixed by the coadjoint action,
-the real two-form `⟨ν, F⟩`, the pairing of `ν` with the curvature `F` of `A_M`, is the pullback
-along the orbit projection `M → M ⧸ G` of a unique two-form on `M ⧸ G`. -/
+/-- *The curvature pairing descends to the orbit space.* For a connection form {lean}`A` of the
+bundle of orbits, read on {lean}`M` as $`A_M`, and a covector $`\nu \in \mathfrak{g}^*` fixed by the
+coadjoint action, the real two-form $`\langle\nu, F\rangle`, the pairing of {lean}`ν` with the
+curvature $`F` of $`A_M`, is the pullback along the orbit projection $`M \to M / G` of a unique
+two-form on $`M / G`. -/
 theorem existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature
     (hA : letI := orbitRelQuotientChartedSpace I G I' M
       letI := orbitRelFiberBundle I G I' M
@@ -351,9 +369,10 @@ theorem existsUnique_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature
     (fun g ↦ mpullback_smul_mapCoeff_orbitConnectionForm hA (hν g)) (c := -ν)
     (mapCoeff_orbitConnectionForm_apply_fundamentalVectorField hA ν)
 
-/-- **The descended curvature pairing is closed.** A two-form on `M ⧸ G` whose pullback along the
-orbit projection is the pairing `⟨ν, F_α⟩` of a coadjoint-fixed `ν` with the curvature `F_α` of a
-`𝔤`-valued one-form `α` on `M` is closed. -/
+/-- *The descended curvature pairing is closed.* A two-form on $`M / G` whose pullback along the
+orbit projection is the pairing $`\langle\nu, F_{\alpha}\rangle` of a coadjoint-fixed {lean}`ν` with
+the curvature $`F_{\alpha}` of a $`\mathfrak{g}`-valued one-form {lean}`α` on {lean}`M` is closed.
+-/
 theorem isClosed_of_mpullback_quotientMk_eq_mapCoeff_gaugeCurvature
     (hβ : ∀ a b : GroupLieAlgebra I G, β a b = ⁅a, b⁆)
     (hν : ∀ g : G, Lie.coadjointRepresentation ℝ I G g ν = ν) {α : SmoothForm I' M E 1} :

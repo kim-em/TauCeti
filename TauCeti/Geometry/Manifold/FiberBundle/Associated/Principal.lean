@@ -8,30 +8,38 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.FiberBundle.Associated.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth transitivity and equivariant comparison for associated bundles
 
 This file upgrades the transitivity and equivariant-comparison homeomorphisms of
-`TauCeti.Topology.FiberBundle.Associated.Principal` to `C^n` diffeomorphisms in the charts through
-the fibre (`TauCeti.ManifoldTotalSpace`):
+{module}`TauCeti.Topology.FiberBundle.Associated.Principal` to $`C^n` diffeomorphisms in the charts
+through the fibre ({name}`TauCeti.ManifoldTotalSpace`):
 
-* **Smooth transitivity (`assocDiffeomorph`)**: `(P ×_G H) ×_H F ≃ₘ^n P ×_G F` under
-  `[IsScalarTower G H F]`.
-* **Smooth equivariant comparison (`diffeomorphOfEquivariant`)**: `P ×_G F ≃ₘ^n Q ×_H F` along a
-  `C^n` `ρ`-equivariant map `φ : P → Q` of principal bundles when `H` is a `C^n` Lie group acting
-  `C^n`-smoothly on `F` and `G` acts on `F` through `ρ`.
+* *Smooth transitivity
+  ({forward (full := TauCeti.AssociatedBundle.assocDiffeomorph)}`assocDiffeomorph`)*: a $`C^n`
+  diffeomorphism $`(P \times_G H) \times_H F \to P \times_G F` under the instance
+  {name}`IsScalarTower` for $`G`, $`H`, $`F`.
+* *Smooth equivariant comparison*
+  ({forward (full := TauCeti.AssociatedBundle.diffeomorphOfEquivariant)}`diffeomorphOfEquivariant`):
+  a $`C^n` diffeomorphism $`P \times_G F \to Q \times_H F` along a $`C^n` $`\rho`-equivariant map
+  $`\varphi : P \to Q` of principal bundles when $`H` is a $`C^n` Lie group acting $`C^n`-smoothly
+  on $`F` and $`G` acts on $`F` through $`\rho`.
 
-These statements do not require `ContMDiffFiberBundle` or `IsManifold` on the associated total
-spaces, because they work directly in preferred fibre charts; when a caller needs `IsManifold` on
-`ManifoldTotalSpace F (AssociatedBundle G P F)`, install
-`TauCeti.AssociatedBundle.contMDiffFiberBundle` locally as an instance (matching
-`TauCeti.Geometry.Manifold.FiberBundle.Associated.Pullback`).
+These statements do not require
+{forward_lean (ns := TauCeti.AssociatedBundle)}`ContMDiffFiberBundle` or {name}`IsManifold` on the
+associated total spaces, because they work directly in preferred fibre charts; when a caller needs
+{name}`IsManifold` on {name}`TauCeti.ManifoldTotalSpace` $`F` of {name}`TauCeti.AssociatedBundle`
+$`G`, $`P`, $`F`, install {name}`TauCeti.AssociatedBundle.contMDiffFiberBundle` locally as an
+instance (matching {module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Associated.Pullback`).
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963, Ch. I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963, Ch. I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §§10.7 and 10.12.
 -/
 
@@ -63,8 +71,8 @@ section Transitivity
 variable [MulAction G H] [ContinuousSMul G H] [SMulCommClass G Hᵐᵒᵖ H]
   [MulAction H F] [ContinuousSMul H F] [MulAction G F] [ContinuousSMul G F] [IsScalarTower G H F]
 
-/-- A family in `(P ×_G H) ×_H F` is `C^n` within a set at a point if and only if its image under
-`assocHomeomorph` in `P ×_G F` is `C^n` there. -/
+/-- A family in $`(P \times_G H) \times_H F` is $`C^n` within a set at a point if and only if its
+image under {name}`assocHomeomorph` in $`P \times_G F` is $`C^n` there. -/
 theorem contMDiffWithinAt_assocHomeomorph_iff
     {q : M → TotalSpace F (AssociatedBundle H (AssociatedBundle G P H) F)} {s : Set M} {x₀ : M} :
     ContMDiffWithinAt IM (IB.prod IF) n (fun x ↦ homeomorph F _ (q x)) s x₀ ↔
@@ -77,7 +85,8 @@ theorem contMDiffWithinAt_assocHomeomorph_iff
     (mem_baseSet_trivializationAt G P (q x₀).proj))] with x hx
   exact trivializationAt_assocEquiv_snd hx _
 
-/-- A family in `(P ×_G H) ×_H F` is `C^n` if and only if its image under `assocHomeomorph` is. -/
+/-- A family in $`(P \times_G H) \times_H F` is $`C^n` if and only if its image under
+{name}`assocHomeomorph` is. -/
 theorem contMDiff_assocHomeomorph_iff
     {q : M → TotalSpace F (AssociatedBundle H (AssociatedBundle G P H) F)} :
     ContMDiff IM (IB.prod IF) n (fun x ↦ homeomorph F _ (q x)) ↔
@@ -85,8 +94,8 @@ theorem contMDiff_assocHomeomorph_iff
   simp only [ContMDiff, ← contMDiffWithinAt_univ,
     contMDiffWithinAt_assocHomeomorph_iff (IB := IB) (IF := IF)]
 
-/-- **Smooth transitivity of associated bundles.** `(P ×_G H) ×_H F` is canonically `C^n`
-diffeomorphic to `P ×_G F` in the charts through the fibre. -/
+/-- *Smooth transitivity of associated bundles.* $`(P \times_G H) \times_H F` is canonically $`C^n`
+diffeomorphic to $`P \times_G F` in the charts through the fibre. -/
 def assocDiffeomorph :
     ManifoldTotalSpace F (AssociatedBundle H (AssociatedBundle G P H) F)
       ≃ₘ^n⟮IB.prod IF, IB.prod IF⟯ ManifoldTotalSpace F (AssociatedBundle G P F) :=
@@ -136,10 +145,12 @@ variable [ChartedSpace HG G] [ChartedSpace HH H]
       ⟨((homeomorph G P).symm x).proj, φ _ ((homeomorph G P).symm x).snd⟩))
   (hF : ∀ (g : G) (v : F), g • v = ρ g • v)
 
-/-- **Smooth comparison of associated bundles along an equivariant map.** If `φ : ∀ b, P b → Q b` is
-a `C^n` `ρ`-equivariant map of principal bundles over `B`, `G` acts on `F` through `ρ`, `H` is a
-`C^n` Lie group, and `H` acts `C^n`-smoothly on `F`, then `[p, v] ↦ [φ b p, v]` is a `C^n`
-diffeomorphism `P ×_G F ≃ₘ^n Q ×_H F` in the charts through the fibre. -/
+/-- *Smooth comparison of associated bundles along an equivariant map.* If
+{lean}`φ : ∀ b, P b → Q b` is a $`C^n` {lean}`ρ`-equivariant map of principal bundles over
+{lean}`B`, {lean}`G` acts on {lean}`F` through {lean}`ρ`, {lean}`H` is a $`C^n` Lie group, and
+{lean}`H` acts $`C^n`-smoothly on {lean}`F`, then $`[p, v] \mapsto [\varphi b p, v]` is a $`C^n`
+diffeomorphism $`P \times_G F \simeq_{\mathrm{m}}^{n} Q \times_H F` in the charts through the fibre.
+-/
 def diffeomorphOfEquivariant :
     ManifoldTotalSpace F (AssociatedBundle G P F) ≃ₘ^n⟮IB.prod IF, IB.prod IF⟯
       ManifoldTotalSpace F (AssociatedBundle H Q F) where

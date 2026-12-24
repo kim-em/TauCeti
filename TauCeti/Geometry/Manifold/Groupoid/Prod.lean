@@ -9,28 +9,32 @@ public import TauCeti.Geometry.Manifold.Groupoid.Basic
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
 public import TauCeti.Topology.CategoryTheory.Prod
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Lie groupoids
 
-Let `C` and `D` be categories whose total arrows carry charted-space structures. A total arrow of
-the product category `C × D` is a pair of total arrows of `C` and `D`, and
-`TauCeti.totalProdHomeomorph` identifies `Quiver.Total (C × D)` with
-`Quiver.Total C × Quiver.Total D`. Pulling the product charts back along this homeomorphism makes
-`Quiver.Total (C × D)` a `C^n` manifold diffeomorphic to the product of the arrow manifolds
-(`TauCeti.totalProdDiffeomorph`). A map into it is `C^n` exactly when both of its components are
-(`TauCeti.contMDiff_totalProd_iff`).
+Let $`C` and $`D` be categories whose total arrows carry charted-space structures. A total arrow of
+the product category $`C \times D` is a pair of total arrows of $`C` and $`D`, and
+{name}`TauCeti.totalProdHomeomorph` identifies {name}`Quiver.Total` of $`C \times D` with the
+product of {name}`Quiver.Total` of $`C` and {name}`Quiver.Total` of $`D`. Pulling the product charts
+back along this homeomorphism makes {name}`Quiver.Total` of $`C \times D` a $`C^n` manifold
+diffeomorphic to the product of the arrow manifolds ({forward}`TauCeti.totalProdDiffeomorph`). A map
+into it is $`C^n` exactly when both of its components are
+({forward}`TauCeti.contMDiff_totalProd_iff`).
 
 With the product charts on objects, the product of two Lie groupoids is a Lie groupoid
-(`TauCeti.IsLieGroupoid.prod`): its source, target, units, inversion and composition are computed
-componentwise. Every arrow of both factors is retained, so isotropy groups of the product are
-products of the isotropy groups of the factors.
+({forward}`TauCeti.IsLieGroupoid.prod`): its source, target, units, inversion and composition are
+computed componentwise. Every arrow of both factors is retained, so isotropy groups of the product
+are products of the isotropy groups of the factors.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.1.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.1.
 -/
 
@@ -54,11 +58,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (Quiver.Total D)] [ChartedSpace G (Quiver.Total D)]
 
 /-- The total arrows of a product category carry the product charts of the pairs of total arrows
-of the factors, pulled back along `TauCeti.totalProdHomeomorph`. -/
+of the factors, pulled back along {name}`TauCeti.totalProdHomeomorph`. -/
 instance instChartedSpaceTotalProd : ChartedSpace (ModelProd H G) (Quiver.Total (C × D)) :=
   (totalProdHomeomorph C D).pullbackChartedSpace
 
-/-- The total arrows of a product of categories with `C^n` arrow manifolds form a `C^n` manifold.
+/-- The total arrows of a product of categories with $`C^n` arrow manifolds form a $`C^n` manifold.
 -/
 instance instIsManifoldTotalProd (J : ModelWithCorners 𝕜 E H) (K : ModelWithCorners 𝕜 F G)
     (n : ℕ∞ω) [IsManifold J n (Quiver.Total C)] [IsManifold K n (Quiver.Total D)] :
@@ -66,7 +70,7 @@ instance instIsManifoldTotalProd (J : ModelWithCorners 𝕜 E H) (K : ModelWithC
   (totalProdHomeomorph C D).pullback_isManifold (J.prod K) n
 
 variable (C D) in
-/-- The total arrows of a product category are `C^n` diffeomorphic to pairs of total arrows of the
+/-- The total arrows of a product category are $`C^n` diffeomorphic to pairs of total arrows of the
 factors. -/
 def totalProdDiffeomorph (J : ModelWithCorners 𝕜 E H) (K : ModelWithCorners 𝕜 F G) (n : ℕ∞ω) :
     Quiver.Total (C × D) ≃ₘ^n⟮J.prod K, J.prod K⟯ Quiver.Total C × Quiver.Total D :=
@@ -86,7 +90,7 @@ theorem coe_totalProdDiffeomorph_symm :
     ⇑(totalProdDiffeomorph C D J K n).symm = (totalProdHomeomorph C D).symm :=
   Homeomorph.coe_pullbackDiffeomorph_symm _ _ _
 
-/-- A map into the total arrows of a product category is `C^n` exactly when both of its components
+/-- A map into the total arrows of a product category is $`C^n` exactly when both of its components
 are. -/
 theorem contMDiff_totalProd_iff {I : ModelWithCorners 𝕜 E' H'} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H' M] {f : M → Quiver.Total (C × D)} :
@@ -205,7 +209,7 @@ private theorem t2Space_sourceFiber_prod (x : C × D) :
     simp only [Function.comp_def, totalProdHomeomorph_apply] at he
     exact ((continuous_fst.comp he).subtype_mk _).prodMk ((continuous_snd.comp he).subtype_mk _)
 
-/-- **The product of two Lie groupoids is a Lie groupoid**, with the product charts on objects and
+/-- *The product of two Lie groupoids is a Lie groupoid*, with the product charts on objects and
 on total arrows, and source, target, units, inversion and composition computed componentwise. -/
 instance prod : IsLieGroupoid (I.prod I') (J.prod J') (C × D) where
   t2Space_objects :=

@@ -17,76 +17,86 @@ import TauCeti.Geometry.Manifold.Flow.RestPoint
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Chart.PartialDiffeomorph
 import TauCeti.Topology.Algebra.Module.AddSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making every cover of a closed orbit nondegenerate by a flow-box dilation
 
-Let `v` be a `C¹` vector field on a finite-dimensional real normed space `E` with a closed orbit
-through `0` of least period `T₀ > 0`, and suppose that near `0` the field is a constant `u`: the
-orbit runs through a flow box along the axis `ℝ • u`. This file perturbs `v` near a short segment
-of the axis so that, for all but countably many values of the perturbation parameter, the closed
-orbit and all its covers become nondegenerate.
+Let $`v` be a $`C^1` vector field on a finite-dimensional real normed space $`E` with a closed orbit
+through $`0` of least period $`T_0 > 0`, and suppose that near $`0` the field is a constant $`u`:
+the orbit runs through a flow box along the axis $`\mathbb{R} \cdot u`. This file perturbs $`v` near
+a short segment of the axis so that, for all but countably many values of the perturbation
+parameter, the closed orbit and all its covers become nondegenerate.
 
-**The perturbation.** Fix `ℓ` with `ℓ u = 1`. The transverse dilation fields of
-`TauCeti.Geometry.Manifold.Flow.Transverse.Dilation` give a smooth field `Z` supported in a slab
-`s₀ < ℓ z < s₁` and vanishing on the axis, such that `u + a • Z` dilates the directions of `ker ℓ`
-by `exp a` across the slab. Cut off away from a compact segment of the axis, `W = χ • Z` is a
-smooth compactly supported field, supported in any prescribed neighbourhood of `0`, and vanishing
-along the closed orbit (`TauCeti.exists_contDiff_returnDerivative_add_smul_eq_exp_smul`):
+*The perturbation.* Fix $`\mathcal{l}` with $`\mathcal{l} u = 1`. The transverse dilation fields of
+{module}`TauCeti.Geometry.Manifold.Flow.Transverse.Dilation` give a smooth field $`Z` supported in a
+slab $`s_0 < \mathcal{l} z < s_1` and vanishing on the axis, such that $`u + a \cdot Z` dilates the
+directions of $`\ker \mathcal{l}` by $`\exp a` across the slab. Cut off away from a compact segment
+of the axis, $`W = \chi \cdot Z` is a smooth compactly supported field, supported in any prescribed
+neighbourhood of $`0`, and vanishing along the closed orbit
+({forward}`TauCeti.exists_contDiff_returnDerivative_add_smul_eq_exp_smul`):
 
-* the closed orbit of `v` through `0` is a closed orbit of every `v + a • W`, with the same period;
-* the monodromy of `v + a • W` is that of `v` composed with `w ↦ w + (exp a - 1) • (w - ℓ w • u)`,
-  which is multiplication by `exp a` modulo the flow line `ℝ ∙ u`. Hence the linearized return map
-  of every transverse section is multiplied by `exp a`
-  (`TauCeti.returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span`).
+* the closed orbit of $`v` through $`0` is a closed orbit of every $`v + a \cdot W`, with the same
+  period;
+* the monodromy of $`v + a \cdot W` is that of $`v` composed with
+  $`w \mapsto w + (\exp a - 1) \cdot (w - \mathcal{l} w \cdot u)`, which is multiplication by
+  $`\exp a` modulo the flow line $`\mathbb{R} \cdot u`. Hence the linearized return map of every
+  transverse section is multiplied by $`\exp a`
+  ({name}`TauCeti.returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span`).
 
-Since the orbit has least period `T₀`, it crosses the box only once in each period: the rest of the
-orbit stays away from the segment where `W` is supported, which is where the leastness of the
-period enters. The comparison of the two return maps, for any field agreeing with `v` off a closed
+Since the orbit has least period $`T_0`, it crosses the box only once in each period: the rest of
+the orbit stays away from the segment where $`W` is supported, which is where the leastness of the
+period enters. The comparison of the two return maps, for any field agreeing with $`v` off a closed
 set avoided by the rest of the orbit, holds on every manifold
-(`TauCeti.returnDerivative_eq_smul_of_eqOn_compl` in `TauCeti.Geometry.Manifold.Flow.Monodromy`).
+({name}`TauCeti.returnDerivative_eq_smul_of_eqOn_compl` in
+{module}`TauCeti.Geometry.Manifold.Flow.Monodromy`).
 
-**Nondegeneracy of every cover.** The linearized return map at time `m * T₀` is the `m`-th power of
-the one at time `T₀` (`TauCeti.returnDerivative_natCast_mul`), so the `m`-fold cover of the orbit
-of `v + a • W` is nondegenerate when `(exp a • DP)ᵐ` has no eigenvalue `1`, for `DP` the linearized
-return map of `v`. By `Module.End.countable_setOf_exists_hasEigenvalue_one_pow_smul` this fails
-for only countably many `a` (`TauCeti.exists_contDiff_countable_setOf_hasEigenvalue_one_pow`). The
-resonant case is included: for `DP = -1` the orbit itself is nondegenerate but its double cover is
-not, while the rescalings `exp a • DP` with `a ≠ 0` have no power with the eigenvalue `1`.
+*Nondegeneracy of every cover.* The linearized return map at time $`m \cdot T_0` is the $`m`-th
+power of the one at time $`T_0` ({name}`TauCeti.returnDerivative_natCast_mul`), so the $`m`-fold
+cover of the orbit of $`v + a \cdot W` is nondegenerate when $`(\exp a \cdot DP)^m` has no
+eigenvalue $`1`, for $`DP` the linearized return map of $`v`. By
+{name}`Module.End.countable_setOf_exists_hasEigenvalue_one_pow_smul` this fails for only countably
+many $`a` ({forward}`TauCeti.exists_contDiff_countable_setOf_hasEigenvalue_one_pow`). The resonant
+case is included: for $`DP = -1` the orbit itself is nondegenerate but its double cover is not,
+while the rescalings $`\exp a \cdot DP` with $`a \ne 0` have no power with the eigenvalue $`1`.
 
-**Closed orbits on a manifold.** This is the flow-box perturbation step of the Kupka–Smale theorem
-for closed orbits. Let `v` be a smooth vector field on a smooth manifold with
-finite-dimensional boundaryless model, with a closed orbit through `p` of least period `T₀ > 0`.
-A partial diffeomorphism `φ` centred at `p` straightens `v` to a constant field `u`
-(`TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`), so that up to a short time `σ` the orbit is
-the image under `φ⁻¹` of the axis segment `[0, σ] • u`. The cut-off dilation field `χ • Z` is
-transplanted through `φ` to a smooth field `W` on the manifold
-(`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`), and the flow of `v + a • W` near the
-orbit is read off the flow of `u + a • (χ • Z)` through `φ`
-(`PartialDiffeomorph.hasMFDerivAt_flowOf`). The derivative of its time-`σ` map at `p` is that of
-`v` composed with the dilation conjugated by `dφ_p`, which again acts as multiplication by `exp a`
-modulo the flow line `ℝ ∙ v p`. Hence the same two conclusions hold on the manifold
-(`TauCeti.exists_contMDiff_returnDerivative_add_smul_eq_exp_smul`,
-`TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow`), with `W` vanishing outside a
-compact subset of any prescribed neighbourhood of `p`. The field `v` is taken smooth, so that the
-straightening chart and the transplanted field `W` are smooth.
+*Closed orbits on a manifold.* This is the flow-box perturbation step of the Kupka–Smale theorem for
+closed orbits. Let $`v` be a smooth vector field on a smooth manifold with finite-dimensional
+boundaryless model, with a closed orbit through $`p` of least period $`T_0 > 0`. A partial
+diffeomorphism $`\varphi` centred at $`p` straightens $`v` to a constant field $`u`
+({name (scope := "TauCeti.Geometry.Manifold.Flow.Straightening")}`TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`),
+so that up to a short time $`\sigma` the orbit is the image under $`\varphi^{-1}` of the axis
+segment $`[0, \sigma] \cdot u`. The cut-off dilation field $`\chi \cdot Z` is transplanted through
+$`\varphi` to a smooth field $`W` on the manifold
+({name}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`), and the flow of $`v + a \cdot W`
+near the orbit is read off the flow of $`u + a \cdot (\chi \cdot Z)` through $`\varphi`
+({name}`PartialDiffeomorph.hasMFDerivAt_flowOf`). The derivative of its time-$`\sigma` map at $`p`
+is that of $`v` composed with the dilation conjugated by $`d\varphi_p`, which again acts as
+multiplication by $`\exp a` modulo the flow line $`\mathbb{R} \cdot v p`. Hence the same two
+conclusions hold on the manifold
+({forward}`TauCeti.exists_contMDiff_returnDerivative_add_smul_eq_exp_smul`,
+{forward}`TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow`), with $`W` vanishing
+outside a compact subset of any prescribed neighbourhood of $`p`. The field $`v` is taken smooth, so
+that the straightening chart and the transplanted field $`W` are smooth.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_returnDerivative_add_smul_eq_exp_smul`: a smooth compactly supported
-  field `W`, supported near `0` and vanishing on the orbit, such that `v + a • W` keeps the closed
-  orbit and has linearized return map `exp a • DP`.
-* `TauCeti.exists_contDiff_countable_setOf_hasEigenvalue_one_pow`: for all but countably many
-  `a`, no power of the linearized return map of `v + a • W` has the eigenvalue `1`.
-* `TauCeti.exists_contMDiff_returnDerivative_add_smul_eq_exp_smul`,
-  `TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow`: the same for a closed orbit of
-  a smooth vector field on a manifold.
+* {forward}`TauCeti.exists_contDiff_returnDerivative_add_smul_eq_exp_smul`: a smooth compactly
+  supported field $`W`, supported near $`0` and vanishing on the orbit, such that $`v + a \cdot W`
+  keeps the closed orbit and has linearized return map $`\exp a \cdot DP`.
+* {forward}`TauCeti.exists_contDiff_countable_setOf_hasEigenvalue_one_pow`: for all but countably
+  many $`a`, no power of the linearized return map of $`v + a \cdot W` has the eigenvalue $`1`.
+* {forward}`TauCeti.exists_contMDiff_returnDerivative_add_smul_eq_exp_smul`,
+  {forward}`TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow`: the same for a closed
+  orbit of a smooth vector field on a manifold.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2 (local perturbations of closed orbits in flow boxes).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -103,9 +113,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {v : E → E} {T₀ : ℝ} {u : E}
 
 omit [FiniteDimensional ℝ E] in
-/-- On an orbit without returns to `0` on `(0, T₀)` that runs along `ℝ • u` on `[s₀, s₁]` with
-`0 < s₀` and `s₁ < σ`, the segment `[s₀, s₁] • u` is disjoint from the trajectory tail on
-`[σ, T₀]`. -/
+/-- On an orbit without returns to $`0` on $`(0, T_0)` that runs along $`\mathbb{R} \cdot u` on
+$`[s_0, s_1]` with $`0 < s_0` and $`s_1 < \sigma`, the segment $`[s_0, s_1] \cdot u` is disjoint
+from the trajectory tail on $`[\sigma, T_0]`. -/
 private theorem disjoint_image_smul_image_flowOf
     (hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1 (fun z : E ↦ (⟨z, v z⟩ : TangentBundle 𝓘(ℝ, E) E)))
     (hmin : ∀ t ∈ Ioo 0 T₀, flowOf (I := 𝓘(ℝ, E)) v t 0 ≠ 0) {σ s₀ s₁ : ℝ}
@@ -120,10 +130,10 @@ private theorem disjoint_image_smul_image_flowOf
   rw [haxis s hs]
   exact hst.symm
 
-/-- On an orbit without returns to `0` on `(0, T₀)` that runs along `ℝ • u` inside `ball 0 r` on
-`[s₀, s₁]` with `0 < s₀` and `s₁ < σ`, there is a smooth compactly supported cutoff equal to `1`
-near `[s₀, s₁] • u`, supported in `ball 0 r`, and vanishing on the trajectory tail over
-`[σ, T₀]`. -/
+/-- On an orbit without returns to $`0` on $`(0, T_0)` that runs along $`\mathbb{R} \cdot u` inside
+{lean}`ball 0 r` on $`[s_0, s_1]` with $`0 < s_0` and $`s_1 < \sigma`, there is a smooth compactly
+supported cutoff equal to $`1` near $`[s_0, s_1] \cdot u`, supported in {lean}`ball 0 r`, and
+vanishing on the trajectory tail over $`[\sigma, T_0]`. -/
 private theorem exists_contDiff_cutoff_axis
     (hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1 (fun z : E ↦ (⟨z, v z⟩ : TangentBundle 𝓘(ℝ, E) E)))
     (hmin : ∀ t ∈ Ioo 0 T₀, flowOf (I := 𝓘(ℝ, E)) v t 0 ≠ 0) {σ s₀ s₁ r : ℝ}
@@ -183,9 +193,10 @@ private theorem exists_contDiff_cutoff_axis
     fun s hs ↦ hχ1 ⟨s, hs, rfl⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- If `v = u` on `B`, `Z` vanishes outside the slab `s₀ < ℓ z < s₁` and the dilation field of a
-profile `Φ` is `u + a • Z`, then `v + a • (χ • Z)` is that dilation field on the points of `B` where
-`χ = 1` nearby or outside the closed slab. -/
+/-- If $`v = u` on {lean}`B`, {lean}`Z` vanishes outside the slab $`s_0 < \mathcal{l} z < s_1` and
+the dilation field of a profile {lean}`Φ` is $`u + a \cdot Z`, then $`v + a \cdot (\chi \cdot Z)` is
+that dilation field on the points of {lean}`B` where $`\chi = 1` nearby or outside the closed slab.
+-/
 private theorem eqOn_add_smul_transverseDilationField {ℓ : StrongDual ℝ E} {Φ : ℝ → ℝ}
     {Z : E → E} {χ : E → ℝ} {a s₀ s₁ : ℝ} {B : Set E} (hvB : ∀ z ∈ B, v z = u)
     (hΦ : ∀ z, transverseDilationField u ℓ Φ z = u + a • Z z)
@@ -199,12 +210,14 @@ private theorem eqOn_add_smul_transverseDilationField {ℓ : StrongDual ℝ E} {
   · rw [hZ z fun h ↦ hz (Ioo_subset_Icc_self h), smul_zero, smul_zero]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The cut-off dilation along the axis.** Let `v` be a `C¹` field equal to `u` on a ball
-`ball 0 r` containing the axis segment `[0, σ] • u`, let `u + a • Z` be the transverse dilation
-fields of the profiles `s ↦ a * Ψ s` of a step `Ψ` from `0` to `1` across `[s₀, s₁] ⊆ [0, σ]`,
-with `Z` vanishing outside the slab `s₀ < ℓ z < s₁`, and let `χ` be a smooth cutoff equal to `1`
-near `[s₀, s₁] • u`. Then `v + a • (χ • Z)` is `C¹`, keeps the axis as a trajectory up to time
-`σ`, and its time-`σ` map has derivative `1 + (exp a - 1) • (1 - ℓ.smulRight u)` at `0`. -/
+/-- *The cut-off dilation along the axis.* Let {lean}`v` be a $`C^1` field equal to {lean}`u` on a
+ball {lean}`ball 0 r` containing the axis segment $`[0, \sigma] \cdot u`, let $`u + a \cdot Z` be
+the transverse dilation fields of the profiles $`s \mapsto a \cdot \Psi(s)` of a step {lean}`Ψ` from
+$`0` to $`1` across $`[s_0, s_1] \subseteq [0, \sigma]`, with {lean}`Z` vanishing outside the slab
+$`s_0 < \mathcal{l} z < s_1`, and let {lean}`χ` be a smooth cutoff equal to $`1` near
+$`[s_0, s_1] \cdot u`. Then $`v + a \cdot (\chi \cdot Z)` is $`C^1`, keeps the axis as a trajectory
+up to time {lean}`σ`, and its time-{lean}`σ` map has derivative $`1 + (\exp a - 1) \cdot (1 - P)`,
+where $`P` is {lean}`ℓ.smulRight u` at $`0`. -/
 private theorem axis_add_smul_cutoff [CompleteSpace E] {ℓ : StrongDual ℝ E} (hℓ : ℓ u = 1)
     {Ψ : ℝ → ℝ} (hΨ : ContDiff ℝ ∞ Ψ) {s₀ s₁ σ r : ℝ} (hs₀ : 0 ≤ s₀) (hs₁ : s₁ ≤ σ)
     (hσ : 0 ≤ σ) (hΨ₀ : ∀ s ≤ s₀, Ψ s = 0) (hΨ₁ : ∀ s, s₁ ≤ s → Ψ s = 1) {Z : E → E}
@@ -246,20 +259,20 @@ private theorem axis_add_smul_cutoff [CompleteSpace E] {ℓ : StrongDual ℝ E} 
     rwa [zero_add, zero_smul, hΨ₁ σ hs₁, hΨ₀ 0 hs₀, mul_one, mul_zero, sub_zero] at h
 
 omit [FiniteDimensional ℝ E] in
-/-- The transverse dilation `1 + (c - 1) • (1 - ℓ.smulRight u)` differs from multiplication by `c`
-by a multiple of `u`. -/
+/-- The transverse dilation {lean}`1 + (c - 1) • (1 - ℓ.smulRight u)` differs from multiplication by
+{lean}`c` by a multiple of {lean}`u`. -/
 private theorem dilation_apply_sub_smul (ℓ : StrongDual ℝ E) (c : ℝ) (ζ : E) :
     (1 + (c - 1) • (1 - ℓ.smulRight u) : E →L[ℝ] E) ζ - c • ζ = ((1 - c) * ℓ ζ) • u := by
   simp only [add_apply, smul_apply, sub_apply, ContinuousLinearMap.smulRight_apply,
     one_apply_eq_self]
   module
 
-/-- **The flow-box dilation of a closed orbit.** Let `v` be a `C¹` field on `E` with a closed
-orbit through `0` of least period `T₀ > 0`, equal to a constant field `u` near `0`. For every
-neighbourhood `N` of `0` there is a smooth compactly supported field `W`, supported in `N` and
-vanishing along the orbit, such that for every `a` the closed orbit of `v` through `0` is a closed
-orbit of `v + a • W` of the same period, and the linearized return map of every section `{g = g 0}`
-transverse to `v` is multiplied by `exp a`. -/
+/-- *The flow-box dilation of a closed orbit.* Let {lean}`v` be a $`C^1` field on {lean}`E` with a
+closed orbit through $`0` of least period $`T_0 > 0`, equal to a constant field {lean}`u` near $`0`.
+For every neighbourhood {lean}`N` of $`0` there is a smooth compactly supported field $`W`,
+supported in {lean}`N` and vanishing along the orbit, such that for every $`a` the closed orbit of
+{lean}`v` through $`0` is a closed orbit of $`v + a \cdot W` of the same period, and the linearized
+return map of every section $`\{g = g(0)\}` transverse to {lean}`v` is multiplied by $`\exp a`. -/
 theorem exists_contDiff_returnDerivative_add_smul_eq_exp_smul
     (hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1 (fun z : E ↦ (⟨z, v z⟩ : TangentBundle 𝓘(ℝ, E) E)))
     (hT₀ : 0 < T₀) (hP : (T₀, (0 : E)) ∈ flowDomain (I := 𝓘(ℝ, E)) v)
@@ -324,8 +337,8 @@ theorem exists_contDiff_returnDerivative_add_smul_eq_exp_smul
       (v + a • W) z = v z))
     fun t ht hW ↦ hχR t (by rwa [uIcc_of_le hσT.le] at ht) (htsW hW)
 
-/-- If `R a = exp a • R₀` for every `a`, only countably many `a` give a positive power of `R a` the
-eigenvalue `1`. -/
+/-- If $`R a = \exp a \cdot R_0` for every $`a`, only countably many $`a` give a positive power of
+$`R(a)` the eigenvalue $`1`. -/
 private theorem countable_setOf_hasEigenvalue_one_pow_of_eq_exp_smul {V : Type*}
     [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {R : ℝ → Module.End ℝ V}
     (R₀ : Module.End ℝ V) (hR : ∀ a, R a = Real.exp a • R₀) :
@@ -333,15 +346,16 @@ private theorem countable_setOf_hasEigenvalue_one_pow_of_eq_exp_smul {V : Type*}
   ((Module.End.countable_setOf_exists_hasEigenvalue_one_pow_smul R₀).preimage
     Real.exp_injective).mono fun a ha ↦ by rwa [Set.mem_ofPred_eq, hR] at ha
 
-/-- **Every cover of a closed orbit becomes nondegenerate under a flow-box dilation.** Let `v` be
-a `C¹` field on `E` with a closed orbit through `0` of least period `T₀ > 0`, equal to a constant
-field `u` near `0`. For every neighbourhood `N` of `0` there is a smooth compactly supported
-field `W`, supported in `N` and vanishing along the orbit, such that the closed orbit of `v`
-through `0` is a closed orbit of every `v + a • W` of the same period and, for every section
-`{g = g 0}` transverse to `v`, only countably many `a` give a positive power of the linearized
-return map of `v + a • W` the eigenvalue `1`. Since the linearized return map at time `m * T₀` is
-the `m`-th power of the one at time `T₀` (`TauCeti.returnDerivative_natCast_mul`), for all other
-`a` the closed orbit and all its covers are nondegenerate. -/
+/-- *Every cover of a closed orbit becomes nondegenerate under a flow-box dilation.* Let {lean}`v`
+be a $`C^1` field on {lean}`E` with a closed orbit through $`0` of least period $`T_0 > 0`, equal to
+a constant field {lean}`u` near $`0`. For every neighbourhood {lean}`N` of $`0` there is a smooth
+compactly supported field $`W`, supported in {lean}`N` and vanishing along the orbit, such that the
+closed orbit of {lean}`v` through $`0` is a closed orbit of every $`v + a \cdot W` of the same
+period and, for every section $`\{g = g(0)\}` transverse to {lean}`v`, only countably many $`a` give
+a positive power of the linearized return map of $`v + a \cdot W` the eigenvalue $`1`. Since the
+linearized return map at time $`m \cdot T_0` is the $`m`-th power of the one at time {lean}`T₀`
+({name}`TauCeti.returnDerivative_natCast_mul`), for all other $`a` the closed orbit and all its
+covers are nondegenerate. -/
 theorem exists_contDiff_countable_setOf_hasEigenvalue_one_pow
     (hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1 (fun z : E ↦ (⟨z, v z⟩ : TangentBundle 𝓘(ℝ, E) E)))
     (hT₀ : 0 < T₀) (hP : (T₀, (0 : E)) ∈ flowDomain (I := 𝓘(ℝ, E)) v)
@@ -363,8 +377,9 @@ theorem exists_contDiff_countable_setOf_hasEigenvalue_one_pow
 section Manifold
 
 omit [FiniteDimensional ℝ E] in
-/-- Conjugating the transverse dilation `1 + (c - 1) • (1 - ℓ.smulRight u)` by an isomorphism `A`
-with `A x = u` gives a map acting as multiplication by `c` modulo the line `ℝ ∙ x`. -/
+/-- Conjugating the transverse dilation {lean}`1 + (c - 1) • (1 - ℓ.smulRight u)` by an isomorphism
+{lean}`A` with {lean}`A x = u` gives a map acting as multiplication by {lean}`c` modulo the line
+$`\mathbb{R} \cdot x`. -/
 private theorem inverse_dilation_sub_smul_mem_span {X : Type*} [AddCommGroup X] [Module ℝ X]
     [TopologicalSpace X] {A : X →L[ℝ] E} (hA : A.IsInvertible) {x : X} (hx : A x = u)
     (ℓ : StrongDual ℝ E) (c : ℝ) (ξ : X) :
@@ -376,12 +391,13 @@ private theorem inverse_dilation_sub_smul_mem_span {X : Type*} [AddCommGroup X] 
 variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
 
-/-- **The cut-off field transplanted to the manifold.** Let `φ` be a smooth partial diffeomorphism
-whose target contains a ball `ball 0 r` mapped by `φ⁻¹` into `N`, and let `R` be a compact subset
-of `M` avoided by `φ⁻¹ (s • u)` for `s ∈ [s₀, s₁]`, where `[s₀, s₁] • u` lies in the ball. For a
-smooth field `Z` on `E` there are a smooth cutoff `χ`, equal to `1` near `[s₀, s₁] • u`, and a
-smooth field `W` on `M`, carried by `φ` to `χ • Z` and vanishing outside a compact subset of `N`
-which avoids `R`. -/
+/-- *The cut-off field transplanted to the manifold.* Let {lean}`φ` be a smooth partial
+diffeomorphism whose target contains a ball {lean}`ball 0 r` mapped by $`\varphi^{-1}` into
+{lean}`N`, and let {lean}`R` be a compact subset of {lean}`M` avoided by $`\varphi^{-1} (s \cdot u)`
+for $`s \in [s_0, s_1]`, where $`[s_0, s_1] \cdot u` lies in the ball. For a smooth field {lean}`Z`
+on {lean}`E` there are a smooth cutoff $`\chi`, equal to $`1` near $`[s_0, s_1] \cdot u`, and a
+smooth field $`W` on {lean}`M`, carried by {lean}`φ` to $`\chi \cdot Z` and vanishing outside a
+compact subset of {lean}`N` which avoids {lean}`R`. -/
 private theorem exists_contMDiff_cutoff_transplant [IsManifold I ∞ M]
     (φ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞) {N R : Set M} {r s₀ s₁ : ℝ}
     (hrN : ball (0 : E) r ⊆ φ.target ∩ φ.symm ⁻¹' N) (hR : IsCompact R)
@@ -423,12 +439,13 @@ private theorem exists_contMDiff_cutoff_transplant [IsManifold I ∞ M]
 
 variable [I.Boundaryless] [IsManifold I ∞ M]
 
-/-- **The flow-box dilation of a closed orbit on a manifold.** Let `v` be a smooth vector field on
-a smooth manifold with finite-dimensional boundaryless model, with a closed orbit through `p` of
-least period `T₀ > 0`. For every neighbourhood `N` of `p` there is a smooth vector field `W`,
-vanishing outside a compact subset of `N` and along the orbit, such that for every `a` the closed
-orbit of `v` through `p` is a closed orbit of `v + a • W` of the same period, and the linearized
-return map of every section `{g = g p}` transverse to `v` is multiplied by `exp a`. -/
+/-- *The flow-box dilation of a closed orbit on a manifold.* Let {lean}`v` be a smooth vector field
+on a smooth manifold with finite-dimensional boundaryless model, with a closed orbit through
+{lean}`p` of least period $`T_0 > 0`. For every neighbourhood {lean}`N` of {lean}`p` there is a
+smooth vector field $`W`, vanishing outside a compact subset of {lean}`N` and along the orbit, such
+that for every $`a` the closed orbit of {lean}`v` through {lean}`p` is a closed orbit of
+$`v + a \cdot W` of the same period, and the linearized return map of every section $`\{g = g(p)\}`
+transverse to {lean}`v` is multiplied by $`\exp a`. -/
 theorem exists_contMDiff_returnDerivative_add_smul_eq_exp_smul {v : (x : M) → TangentSpace I x}
     {p : M} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hT₀ : 0 < T₀) (hP : (T₀, p) ∈ flowDomain v) (hp : flowOf v T₀ p = p)
@@ -488,16 +505,16 @@ theorem exists_contMDiff_returnDerivative_add_smul_eq_exp_smul {v : (x : M) → 
       (v + a • W) x = v x))
     fun t ht hK' ↦ hKR _ hK' ⟨t, by rwa [uIcc_of_le hσT.le] at ht, rfl⟩
 
-/-- **Every cover of a closed orbit on a manifold becomes nondegenerate under a flow-box
-dilation.** Let `v` be a smooth vector field on a smooth manifold with finite-dimensional
-boundaryless model, with a closed orbit through `p` of least period `T₀ > 0`. For every
-neighbourhood `N` of `p` there is a smooth vector field `W`, vanishing outside a compact subset of
-`N` and along the orbit, such that the closed orbit of `v` through `p` is a closed orbit of every
-`v + a • W` of the same period and, for every section `{g = g p}` transverse to `v`, only countably
-many `a` give a positive power of the linearized return map of `v + a • W` the eigenvalue `1`.
-Since the linearized return map at time `m * T₀` is the `m`-th power of the one at time `T₀`
-(`TauCeti.returnDerivative_natCast_mul`), for all other `a` the closed orbit and all its covers are
-nondegenerate. -/
+/-- *Every cover of a closed orbit on a manifold becomes nondegenerate under a flow-box dilation.*
+Let {lean}`v` be a smooth vector field on a smooth manifold with finite-dimensional boundaryless
+model, with a closed orbit through {lean}`p` of least period $`T_0 > 0`. For every neighbourhood
+{lean}`N` of {lean}`p` there is a smooth vector field $`W`, vanishing outside a compact subset of
+{lean}`N` and along the orbit, such that the closed orbit of {lean}`v` through {lean}`p` is a closed
+orbit of every $`v + a \cdot W` of the same period and, for every section $`\{g = g(p)\}` transverse
+to {lean}`v`, only countably many $`a` give a positive power of the linearized return map of
+$`v + a \cdot W` the eigenvalue $`1`. Since the linearized return map at time $`m \cdot T_0` is the
+$`m`-th power of the one at time {lean}`T₀` ({name}`TauCeti.returnDerivative_natCast_mul`), for all
+other $`a` the closed orbit and all its covers are nondegenerate. -/
 theorem exists_contMDiff_countable_setOf_hasEigenvalue_one_pow {v : (x : M) → TangentSpace I x}
     {p : M} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hT₀ : 0 < T₀) (hP : (T₀, p) ∈ flowDomain v) (hp : flowOf v T₀ p = p)

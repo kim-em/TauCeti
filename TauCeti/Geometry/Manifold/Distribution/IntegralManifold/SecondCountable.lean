@@ -9,15 +9,19 @@ public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.WeakEmbedd
 
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second countability of connected integral manifolds
 
-In a second-countable boundaryless finite-dimensional real `C^r` manifold, every preconnected
-boundaryless `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`, `m + 1 ≤ r`) of an involutive `C^m`
-constant-rank distribution with an injective parametrization is second countable. Consequently,
-every `C^n` map (`n ≤ m`) into the image of such an integral manifold factors as a `C^n` map
-through its intrinsic carrier without assuming second countability of the carrier in advance.
+In a second-countable boundaryless finite-dimensional real $`C^r` manifold, every preconnected
+boundaryless $`C^m` integral manifold ({forward_lean (ns := TauCeti)}`(m : ℕ∞)`, $`1 \le m`,
+$`m + 1 \le r`) of an involutive $`C^m` constant-rank distribution with an injective parametrization
+is second countable. Consequently, every $`C^n` map ($`n \le m`) into the image of such an integral
+manifold factors as a $`C^n` map through its intrinsic carrier without assuming second countability
+of the carrier in advance.
 
 Global leaves obtained by gluing all local integral plaques carry a fine intrinsic manifold topology
 rather than the subspace topology of the ambient manifold, so second countability is not immediate
@@ -27,21 +31,22 @@ embedded.
 
 ## Main results
 
-* `TauCeti.IsIntegralManifold.secondCountableTopology`: an injectively parametrized preconnected
-  boundaryless `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m` constant-rank
-  distribution on a second-countable boundaryless finite-dimensional real `C^r` manifold
-  (`m + 1 ≤ r`) is second countable.
-* `TauCeti.IsIntegralManifold.continuous_of_comp_eq_of_preconnectedSpace`: continuity of lifts
-  into such an integral manifold from a locally connected space.
-* `TauCeti.IsIntegralManifold.exists_contMDiff_factor_of_preconnectedSpace`: `C^n` factorization
-  (`n ≤ m`) into such an integral manifold without a prior carrier second-countability hypothesis.
-* `TauCeti.IntegralManifold.secondCountableTopology` and
-  `TauCeti.IntegralManifold.exists_contMDiff_factor_of_preconnectedSpace`: corresponding results
-  for `C^m` packaged integral manifolds.
+* {forward}`TauCeti.IsIntegralManifold.secondCountableTopology`: an injectively parametrized
+  preconnected boundaryless $`C^m` integral manifold ({forward_lean (ns := TauCeti)}`(m : ℕ∞)`,
+  $`1 \le m`) of an involutive $`C^m` constant-rank distribution on a second-countable boundaryless
+  finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) is second countable.
+* {forward}`TauCeti.IsIntegralManifold.continuous_of_comp_eq_of_preconnectedSpace`: continuity of
+  lifts into such an integral manifold from a locally connected space.
+* {forward}`TauCeti.IsIntegralManifold.exists_contMDiff_factor_of_preconnectedSpace`: $`C^n`
+  factorization ($`n \le m`) into such an integral manifold without a prior carrier
+  second-countability hypothesis.
+* {forward}`TauCeti.IntegralManifold.secondCountableTopology` and
+  {forward}`TauCeti.IntegralManifold.exists_contMDiff_factor_of_preconnectedSpace`: corresponding
+  results for $`C^m` packaged integral manifolds.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Lemma 19.23,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Lemma 19.23,
   pp. 504–505 (every connected integral manifold of an involutive distribution is second
   countable), and Theorem 19.17, p. 501 (weak embeddedness).
 -/
@@ -155,9 +160,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [BoundarylessManifold J N] [PreconnectedSpace N]
   {D : ∀ x : M, Submodule ℝ (TangentSpace I x)} {f : N → M}
 
-/-- Every preconnected boundaryless `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`) with injective
-parametrization of an involutive `C^m` constant-rank distribution on a second-countable
-boundaryless finite-dimensional real `C^r` manifold (`m + 1 ≤ r`) is second countable. -/
+/-- Every preconnected boundaryless $`C^m` integral manifold ({lean}`m : ℕ∞`, $`1 \le m`) with
+injective parametrization of an involutive $`C^m` constant-rank distribution on a second-countable
+boundaryless finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) is second countable. -/
 theorem IsIntegralManifold.secondCountableTopology
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : let _ : IsManifold I 1 M :=
@@ -182,9 +187,9 @@ theorem IsIntegralManifold.secondCountableTopology
     (fun x y hy ↦ mem_iUnion.mpr ⟨Submodule.Quotient.mk (Φ x (f y)), hy, rfl⟩)
 
 /-- A lift of a continuous map from a locally connected space into an injectively parametrized
-preconnected boundaryless `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m`
-constant-rank distribution on a second-countable boundaryless finite-dimensional real `C^r`
-manifold (`m + 1 ≤ r`) is continuous. -/
+preconnected boundaryless $`C^m` integral manifold ({lean}`m : ℕ∞`, $`1 \le m`) of an involutive
+$`C^m` constant-rank distribution on a second-countable boundaryless finite-dimensional real $`C^r`
+manifold ($`m + 1 \le r`) is continuous. -/
 theorem IsIntegralManifold.continuous_of_comp_eq_of_preconnectedSpace
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hinj : Injective f)
     (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -199,11 +204,11 @@ theorem IsIntegralManifold.continuous_of_comp_eq_of_preconnectedSpace
   have := hf.secondCountableTopology hm hmr hinv hD hinj
   exact hf.continuous_of_comp_eq hm hinj hmr hinv hD hg hcomp
 
-/-- Every `C^n` map (`n ≤ m`) into the image of an injectively parametrized preconnected
-boundaryless `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m` constant-rank
-distribution on a second-countable boundaryless finite-dimensional real `C^r` manifold
-(`m + 1 ≤ r`) factors as a `C^n` map through its intrinsic carrier. The test source may use any
-real model with corners. -/
+/-- Every $`C^n` map ($`n \le m`) into the image of an injectively parametrized preconnected
+boundaryless $`C^m` integral manifold ({lean}`m : ℕ∞`, $`1 \le m`) of an involutive $`C^m`
+constant-rank distribution on a second-countable boundaryless finite-dimensional real $`C^r`
+manifold ($`m + 1 \le r`) factors as a $`C^n` map through its intrinsic carrier. The test source may
+use any real model with corners. -/
 theorem IsIntegralManifold.exists_contMDiff_factor_of_preconnectedSpace
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hinj : Injective f)
     (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -222,9 +227,10 @@ theorem IsIntegralManifold.exists_contMDiff_factor_of_preconnectedSpace
   have := hf.secondCountableTopology hm hmr hinv hD hinj
   exact hf.exists_contMDiff_factor hm hinj hmr hinv hD hnm hg hr
 
-/-- A preconnected `C^m` packaged integral manifold (`m : ℕ∞`, `1 ≤ m`) with injective
-parametrization of an involutive `C^m` constant-rank distribution on a second-countable
-boundaryless finite-dimensional real `C^r` manifold (`m + 1 ≤ r`) has a second-countable carrier. -/
+/-- A preconnected $`C^m` packaged integral manifold ({lean}`m : ℕ∞`, $`1 \le m`) with injective
+parametrization of an involutive $`C^m` constant-rank distribution on a second-countable
+boundaryless finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) has a second-countable
+carrier. -/
 theorem IntegralManifold.secondCountableTopology {k : ℕ}
     (L : IntegralManifold (I := I) m D k) [PreconnectedSpace L.carrier]
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -237,10 +243,11 @@ theorem IntegralManifold.secondCountableTopology {k : ℕ}
     (hinj : Injective L.map) : SecondCountableTopology L.carrier :=
   L.isIntegralManifold.secondCountableTopology hm hmr hinv hD hinj
 
-/-- Every `C^n` map (`n ≤ m`) into the image of an injectively parametrized preconnected `C^m`
-packaged integral manifold (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m` constant-rank distribution on
-a second-countable boundaryless finite-dimensional real `C^r` manifold (`m + 1 ≤ r`) factors as a
-`C^n` map through its carrier. The test source may use any real model with corners. -/
+/-- Every $`C^n` map ($`n \le m`) into the image of an injectively parametrized preconnected $`C^m`
+packaged integral manifold ({lean}`m : ℕ∞`, $`1 \le m`) of an involutive $`C^m` constant-rank
+distribution on a second-countable boundaryless finite-dimensional real $`C^r` manifold
+($`m + 1 \le r`) factors as a $`C^n` map through its carrier. The test source may use any real model
+with corners. -/
 theorem IntegralManifold.exists_contMDiff_factor_of_preconnectedSpace {k : ℕ}
     (L : IntegralManifold (I := I) m D k) [PreconnectedSpace L.carrier]
     (hm : 1 ≤ m) (hinj : Injective L.map) (hmr : (m : ℕ∞ω) + 1 ≤ r)

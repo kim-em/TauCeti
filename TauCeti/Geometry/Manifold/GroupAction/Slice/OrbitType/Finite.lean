@@ -15,48 +15,51 @@ import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.Algebra.ProperAction.Basic
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linear action of a compact Lie group has finitely many orbit types
 
-Let a compact Lie group `K` act smoothly and linearly on a finite-dimensional real vector space
-`V`. The **orbit type** of a vector `v` is the conjugacy class of its stabilizer `K_v`. This file
-proves that only finitely many orbit types occur: there is a finite set of subgroups of `K` such
-that every vector has a translate `k • v` whose stabilizer lies in it
-(`TauCeti.exists_finite_forall_exists_stabilizer_smul_mem`).
+Let a compact Lie group $`K` act smoothly and linearly on a finite-dimensional real vector space
+$`V`. The *orbit type* of a vector $`v` is the conjugacy class of its stabilizer $`K_v`. This file
+proves that only finitely many orbit types occur: there is a finite set of subgroups of $`K` such
+that every vector has a translate $`k \cdot v` whose stabilizer lies in it
+({forward}`TauCeti.exists_finite_forall_exists_stabilizer_smul_mem`).
 
-This is the linear model of the local finiteness of the decomposition by orbit types. For a
-proper Hamiltonian action and a point `p` with stabilizer `K`, the singular reduced space is
-modelled near the orbit of `p` on the reduction at zero, `μ⁻¹(0) / K`, of the symplectic slice `V`
-at `p`, and the orbit-type pieces of that model are cut out by the orbit types of the linear action
-of `K` on `V`, of which there are finitely many.
+This is the linear model of the local finiteness of the decomposition by orbit types. For a proper
+Hamiltonian action and a point $`p` with stabilizer $`K`, the singular reduced space is modelled
+near the orbit of $`p` on the reduction at zero, $`\mu^{-1}(0) / K`, of the symplectic slice $`V` at
+$`p`, and the orbit-type pieces of that model are cut out by the orbit types of the linear action of
+$`K` on $`V`, of which there are finitely many.
 
-**Proof.** By induction on `K` among the compact subgroups of `K`, which are well-founded
-(`ModelWithCorners.wellFoundedLT_isCompact`); the statement for a compact subgroup `L` concerns
-the stabilizers `L ⊓ K_v` of the restricted action. Let `W` be a linear complement of the fixed
-vectors `V^L`. For `u ∈ V^L` and `w ∈ W` the stabilizer in `L` of `u + w` is that of `w`
-(`MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`), and scaling does not change stabilizers
-(`MulAction.stabilizer_smul_eq_right₀`). So apart from `L` itself every orbit type of `L` is that
-of a vector of the unit sphere `S` of `W`, which is compact. A point `s ∈ S` is not fixed by `L`,
-so its stabilizer `L_s` is a smaller compact subgroup. Near `s` the stabilizer of every point is
-conjugate in `L` to a subgroup of `L_s`
-(`ProperSMul.exists_isOpen_forall_exists_stabilizer_smul_le`), hence it is the stabilizer in `L_s`
-of a translate, and by induction there are finitely many of those. Finitely many such
-neighbourhoods cover `S` (`IsCompact.exists_forall_of_forall_exists_eventually`).
+*Proof.* By induction on $`K` among the compact subgroups of $`K`, which are well-founded
+({name}`ModelWithCorners.wellFoundedLT_isCompact`); the statement for a compact subgroup $`L`
+concerns the stabilizers $`L \sqcap K_v` of the restricted action. Let $`W` be a linear complement
+of the fixed vectors $`V^L`. For $`u \in V^L` and $`w \in W` the stabilizer in $`L` of $`u + w` is
+that of $`w` ({name}`MulAction.stabilizer_add_eq_right_of_mem_fixedPoints`), and scaling does not
+change stabilizers ({name}`MulAction.stabilizer_smul_eq_right₀`). So apart from $`L` itself every
+orbit type of $`L` is that of a vector of the unit sphere $`S` of $`W`, which is compact. A point
+$`s \in S` is not fixed by $`L`, so its stabilizer $`L_s` is a smaller compact subgroup. Near $`s`
+the stabilizer of every point is conjugate in $`L` to a subgroup of $`L_s`
+({name}`ProperSMul.exists_isOpen_forall_exists_stabilizer_smul_le`), hence it is the stabilizer in
+$`L_s` of a translate, and by induction there are finitely many of those. Finitely many such
+neighbourhoods cover $`S` ({name}`IsCompact.exists_forall_of_forall_exists_eventually`).
 
-The action is only assumed to be by continuous additive maps; these are automatically `ℝ`-linear
-(`ContinuousConstSMul.smulCommClass_real`).
+The action is only assumed to be by continuous additive maps; these are automatically
+$`\mathbb{R}`-linear ({name}`ContinuousConstSMul.smulCommClass_real`).
 
 ## Main results
 
-* `TauCeti.exists_finite_forall_exists_stabilizer_smul_mem`: a smooth linear action of a compact
-  Lie group on a finite-dimensional real vector space has finitely many orbit types.
+* {forward}`TauCeti.exists_finite_forall_exists_stabilizer_smul_mem`: a smooth linear action of a
+  compact Lie group on a finite-dimensional real vector space has finitely many orbit types.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972, Chapter IV,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972, Chapter IV,
   Theorem 10.2 (finiteness of orbit types, by induction on compact subgroups and slices).
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2 (local finiteness of the orbit type decomposition of a reduced
   space).
 -/
@@ -75,8 +78,8 @@ section Linear
 variable {K V : Type*} [Group K] [AddCommGroup V] [Module ℝ V] [DistribMulAction K V]
   [SMulCommClass K ℝ V]
 
-/-- For a vector `u` fixed by `L`, an element `l ∈ L` and `c ≠ 0`, the stabilizers in `L` of
-`l • (u + w)` and of `l • (c • w)` agree. -/
+/-- For a vector {lean}`u` fixed by {lean}`L`, an element $`l \in L` and $`c \ne 0`, the stabilizers
+in {lean}`L` of $`l \cdot (u + w)` and of $`l \cdot (c \cdot w)` agree. -/
 private theorem inf_stabilizer_smul_add_eq {L : Subgroup K} {u : V} (hu : u ∈ fixedPoints L V)
     (l : L) (w : V) {c : ℝ} (hc : c ≠ 0) :
     L ⊓ stabilizer K ((l : K) • (u + w)) = L ⊓ stabilizer K ((l : K) • c • w) := by
@@ -94,10 +97,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [DistribMulAction K V] [ContMDiffSMul I 𝓘(ℝ, V) ∞ K V]
 
 include I in
-/-- **The inductive step near a point.** Let `L` be a compact subgroup and `s ∈ V`, and suppose the
-stabilizer `L_s = L ⊓ K_s` has only finitely many orbit types. Then the points near `s` have only
-finitely many orbit types for `L`: near `s` every stabilizer is conjugate in `L` to a subgroup of
-`L_s`, hence equal to the stabilizer in `L_s` of a translate. -/
+/-- *The inductive step near a point.* Let {lean}`L` be a compact subgroup and $`s \in V`, and
+suppose the stabilizer $`L_s = L \sqcap K_s` has only finitely many orbit types. Then the points
+near {lean}`s` have only finitely many orbit types for {lean}`L`: near {lean}`s` every stabilizer is
+conjugate in {lean}`L` to a subgroup of $`L_s`, hence equal to the stabilizer in $`L_s` of a
+translate. -/
 private theorem exists_finset_eventually (L : Subgroup K) (hL : IsCompact (L : Set K)) (s : V)
     (ih : ∃ t : Set (Subgroup K), t.Finite ∧ ∀ v : V,
       ∃ l : (L ⊓ stabilizer K s : Subgroup K),
@@ -140,9 +144,9 @@ private theorem exists_finset_eventually (L : Subgroup K) (hL : IsCompact (L : S
   rwa [inf_right_comm, inf_eq_left.2 (hle'.trans inf_le_right)] at hl'
 
 include I in
-/-- **Finitely many orbit types for a compact subgroup.** For every compact subgroup `L` of `K`
-there is a finite set of subgroups of `K` containing, for every `v ∈ V`, the stabilizer `L ⊓ K_w`
-in `L` of some translate `w = l • v`, `l ∈ L`. -/
+/-- *Finitely many orbit types for a compact subgroup.* For every compact subgroup {lean}`L` of
+{lean}`K` there is a finite set of subgroups of {lean}`K` containing, for every $`v \in V`, the
+stabilizer $`L \sqcap K_w` in {lean}`L` of some translate $`w = l \cdot v`, $`l \in L`. -/
 private theorem exists_finite_inf_stabilizer (L : Subgroup K) (hL : IsCompact (L : Set K)) :
     ∃ t : Set (Subgroup K), t.Finite ∧ ∀ v : V, ∃ l : L, L ⊓ stabilizer K ((l : K) • v) ∈ t := by
   classical
@@ -196,11 +200,11 @@ private theorem exists_finite_inf_stabilizer (L : Subgroup K) (hL : IsCompact (L
   rwa [inf_stabilizer_smul_add_eq hu l w (inv_ne_zero (norm_ne_zero_iff.2 hw0))]
 
 include I in
-/-- **A linear action of a compact Lie group has finitely many orbit types.** Let a compact Lie
-group `K` act smoothly by additive, hence linear, maps on a finite-dimensional real vector space
-`V`. There is a
-finite set of subgroups of `K` such that every orbit contains a point whose stabilizer lies in
-it. So the stabilizers `K_v`, `v ∈ V`, fall into finitely many conjugacy classes. -/
+/-- *A linear action of a compact Lie group has finitely many orbit types.* Let a compact Lie group
+{lean}`K` act smoothly by additive, hence linear, maps on a finite-dimensional real vector space
+{lean}`V`. There is a finite set of subgroups of {lean}`K` such that every orbit contains a point
+whose stabilizer lies in it. So the stabilizers $`K_v`, $`v \in V`, fall into finitely many
+conjugacy classes. -/
 theorem exists_finite_forall_exists_stabilizer_smul_mem [CompactSpace K] :
     ∃ t : Set (Subgroup K), t.Finite ∧ ∀ v : V, ∃ k : K, stabilizer K (k • v) ∈ t := by
   obtain ⟨t, ht, h⟩ := exists_finite_inf_stabilizer (I := I) (V := V) (⊤ : Subgroup K)

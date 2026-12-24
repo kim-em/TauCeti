@@ -12,59 +12,72 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm
 public import TauCeti.Geometry.Lie.Adjoint.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Tensoriality
 import TauCeti.Geometry.Manifold.FiberBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products with forms on the base and values of sections of the adjoint bundle
 
-Let `P → B` be a smooth principal `G`-bundle with Lie algebra `𝔤`. The tensorial zero-forms of
-type `Ad` (`TauCeti.PrincipalBundle.IsAdTensorialForm`) are the smooth maps `ξ : P → 𝔤` with
-`ξ(x · g) = Ad(g⁻¹) ξ(x)`, that is the sections of the adjoint bundle `ad P`, and the tensorial
-`l`-forms are the `ad P`-valued `l`-forms on `B`. This file provides two operations on them that
-are needed to test tensorial forms against each other.
+Let $`P \to B` be a smooth principal $`G`-bundle with Lie algebra $`\mathfrak{g}`. The tensorial
+zero-forms of type $`\operatorname{Ad}` ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`) are the
+smooth maps $`\xi : P \to \mathfrak{g}` with $`\xi(x \cdot g) = \operatorname{Ad}(g^{-1}) \xi(x)`,
+that is the sections of the adjoint bundle $`\operatorname{ad}(P)`, and the tensorial $`l`-forms are
+the $`\operatorname{ad}(P)`-valued $`l`-forms on $`B`. This file provides two operations on them
+that are needed to test tensorial forms against each other.
 
-* **Products with forms on the base.** For a real `l`-form `c` on `B` and a tensorial zero-form
-  `ξ`, the `𝔤`-valued form `(π^* c) ξ` on the total space, `v ↦ c(dπ v) ξ(x)`
-  (`TauCeti.PrincipalBundle.baseFormSMul`), is tensorial of degree `l`: `π^* c` vanishes on
-  vertical vectors and is invariant under the right action, while `ξ` transforms by `Ad(g⁻¹)`. It
-  is the product of the real form `c` with the section `ξ` of `ad P`.
-* **Sections of `ad P` take every value.** For every point `x₀` of the total space and every
-  `z ∈ 𝔤` there is a tensorial zero-form `ξ` with `ξ(x₀) = z`, which vanishes outside the preimage
-  of a compact subset of the base (`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`).
-  Over the base set `U` of the trivialization at `b₀ = π x₀`, with fibre coordinate `h`, the map
-  `x ↦ ψ(π x) Ad(h(x)⁻¹) z₀` is equivariant because `h(x · g) = h(x) g`; for a smooth bump function
-  `ψ` at `b₀` supported in `U` it extends by zero to the whole total space, and
-  `z₀ = Ad(h(x₀)) z` gives the value `z` at `x₀`.
-* **Tensorial one-forms take every value.** Over a base of positive dimension, for every point `x`
-  of the total space and every `z ∈ 𝔤` there are a tensorial one-form `η` and a tangent vector `v`
-  at `x` with `η_x(v) = z` (`TauCeti.PrincipalBundle.exists_adTensorialForms_one_apply_eq`): take
-  `η = (π^* c) ξ` for a section `ξ` of `ad P` with `ξ(x) = z` and a real one-form `c` on the base
-  with `c(dπ v) = 1`.
-* **Evaluation at a point.** Evaluation of sections of `ad P` at a point `x₀` of the total space
-  is a linear map `Ω⁰(B; ad P) → 𝔤` (`TauCeti.PrincipalBundle.evalAdTensorialForms`), surjective
-  because sections of `ad P` take every value
-  (`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`,
-  `TauCeti.PrincipalBundle.evalAdTensorialForms_surjective`). Its kernel, the sections vanishing at
-  `x₀`, is the Lie algebra of the gauge transformations equal to `1` at `x₀`.
+* *Products with forms on the base.* For a real $`l`-form $`c` on $`B` and a tensorial zero-form
+  $`\xi`, the $`\mathfrak{g}`-valued form $`(\pi^* c) \xi` on the total space,
+  $`v \mapsto c(d\pi\, v) \xi(x)` ({forward}`TauCeti.PrincipalBundle.baseFormSMul`), is tensorial of
+  degree $`l`: $`\pi^* c` vanishes on vertical vectors and is invariant under the right action,
+  while $`\xi` transforms by $`\operatorname{Ad}(g^{-1})`. It is the product of the real form $`c`
+  with the section $`\xi` of $`\operatorname{ad}(P)`.
+* *Sections of $`\operatorname{ad}(P)` take every value.* For every point $`x_0` of the total space
+  and every $`z \in \mathfrak{g}` there is a tensorial zero-form $`\xi` with $`\xi(x_0) = z`, which
+  vanishes outside the preimage of a compact subset of the base
+  ({forward}`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`). Over the base set $`U`
+  of the trivialization at $`b_0 = \pi x_0`, with fibre coordinate $`h`, the map
+  $`x \mapsto \psi(\pi(x)) \operatorname{Ad}(h(x)^{-1}) z_0` is equivariant because
+  $`h(x \cdot g) = h(x) g`; for a smooth bump function $`\psi` at $`b_0` supported in $`U` it
+  extends by zero to the whole total space, and $`z_0 = \operatorname{Ad}(h(x_0)) z` gives the value
+  $`z` at $`x_0`.
+* *Tensorial one-forms take every value.* Over a base of positive dimension, for every point $`x` of
+  the total space and every $`z \in \mathfrak{g}` there are a tensorial one-form $`\eta` and a
+  tangent vector $`v` at $`x` with $`\eta_x(v) = z`
+  ({forward}`TauCeti.PrincipalBundle.exists_adTensorialForms_one_apply_eq`): take
+  $`\eta = (\pi^* c) \xi` for a section $`\xi` of $`\operatorname{ad}(P)` with $`\xi(x) = z` and a
+  real one-form $`c` on the base with $`c(d\pi\, v) = 1`.
+* *Evaluation at a point.* Evaluation of sections of $`\operatorname{ad}(P)` at a point $`x_0` of
+  the total space is a linear map $`\Omega^0(B; \operatorname{ad}(P)) \to \mathfrak{g}`
+  ({forward}`TauCeti.PrincipalBundle.evalAdTensorialForms`), surjective because sections of
+  $`\operatorname{ad}(P)` take every value
+  ({forward}`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`,
+  {forward}`TauCeti.PrincipalBundle.evalAdTensorialForms_surjective`). Its kernel, the sections
+  vanishing at $`x_0`, is the Lie algebra of the gauge transformations equal to $`1` at $`x_0`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.baseFormSMul c ξ`: the tensorial form `(π^* c) ξ`.
-* `TauCeti.PrincipalBundle.evalAdTensorialForms x₀`: evaluation of sections of `ad P` at `x₀`.
+* {forward}`TauCeti.PrincipalBundle.baseFormSMul`: the tensorial form $`(\pi^* c) \xi` of a form
+  $`c` on the base and a section $`\xi` of $`\operatorname{ad}(P)`.
+* {forward}`TauCeti.PrincipalBundle.evalAdTensorialForms`: evaluation of sections of
+  $`\operatorname{ad}(P)` at a point $`x_0`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.baseFormSMul_apply`: `(π^* c) ξ` evaluates as `c(dπ v) ξ(x)`.
-* `TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`: a section of the adjoint
+* {forward}`TauCeti.PrincipalBundle.baseFormSMul_apply`: $`(\pi^* c) \xi` evaluates as
+  $`c(d\pi\, v) \xi(x)`.
+* {forward}`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`: a section of the adjoint
   bundle with a prescribed value at a point and compact support on the base.
-* `TauCeti.PrincipalBundle.exists_adTensorialForms_one_apply_eq`: over a base of positive
+* {forward}`TauCeti.PrincipalBundle.exists_adTensorialForms_one_apply_eq`: over a base of positive
   dimension, a tensorial one-form takes a prescribed value on some tangent vector at a point.
-* `TauCeti.PrincipalBundle.evalAdTensorialForms_surjective`: evaluation of sections of `ad P` at a
-  point is surjective.
+* {forward}`TauCeti.PrincipalBundle.evalAdTensorialForms_surjective`: evaluation of sections of
+  $`\operatorname{ad}(P)` at a point is surjective.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
-  Chapter II, §5 (tensorial forms of type `Ad` as forms with values in the adjoint bundle).
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
+  Chapter II, §5 (tensorial forms of type $`\operatorname{Ad}` as forms with values in the adjoint
+  bundle).
 -/
 
 public section
@@ -91,8 +104,9 @@ variable {B G : Type*}
 
 /-! ### Products with forms on the base -/
 
-/-- The `𝔤`-valued form `(π^* c) ξ` of a real form `c` on the base and a tensorial zero-form `ξ`,
-the paired wedge of `π^* c` and `ξ` by scalar multiplication, is tensorial. -/
+/-- The $`\mathfrak{g}`-valued form $`(\pi^* c) \xi` of a real form {lean}`c` on the base and a
+tensorial zero-form {lean}`ξ`, the paired wedge of $`\pi^* c` and {lean}`ξ` by scalar
+multiplication, is tensorial. -/
 private theorem isAdTensorialForm_wedgeWith_lsmul (c : SmoothForm IB B ℝ l)
     {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0} (hξ : IsAdTensorialForm ξ) :
     IsAdTensorialForm (SmoothForm.wedgeWith (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] EG →L[ℝ] EG)
@@ -120,11 +134,12 @@ private theorem isAdTensorialForm_wedgeWith_lsmul (c : SmoothForm IB B ℝ l)
     -- The adjoint action is read as a linear map of the model space.
     exact (map_smul (Lie.adjointContinuousLinearMap (I := IG) g⁻¹ : EG →L[ℝ] EG) _ _).symm
 
-/-- The **product of a form on the base with a section of the adjoint bundle**: for a real
-`l`-form `c` on the base and a tensorial zero-form `ξ`, an equivariant map `P → 𝔤`, the tensorial
-`l`-form `(π^* c) ξ`, which takes `(v₁, …, v_l)` at `x` to `c(dπ v₁, …, dπ v_l) ξ(x)`
-(`TauCeti.PrincipalBundle.baseFormSMul_apply`). Reading tensorial forms as forms with values in
-`ad P`, it is the product of `c` with the section `ξ`. -/
+/-- The *product of a form on the base with a section of the adjoint bundle*: for a real
+{lean}`l`-form {lean}`c` on the base and a tensorial zero-form {lean}`ξ`, an equivariant map
+$`P \to \mathfrak{g}`, the tensorial {lean}`l`-form $`(\pi^* c) \xi`, which takes
+$`(v_1, \ldots, v_l)` at $`x` to $`c(d\pi\, v_1, \ldots, d\pi\, v_l) \xi(x)`
+({forward}`TauCeti.PrincipalBundle.baseFormSMul_apply`). Reading tensorial forms as forms with
+values in $`\operatorname{ad}(P)`, it is the product of {lean}`c` with the section {lean}`ξ`. -/
 def baseFormSMul (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G P IB IG 0) :
     adTensorialForms G P IB IG l :=
   ⟨SmoothForm.wedgeWith (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] EG →L[ℝ] EG)
@@ -133,7 +148,9 @@ def baseFormSMul (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G P IB IG 0)
     mem_adTensorialForms.2
       (isAdTensorialForm_wedgeWith_lsmul c (mem_adTensorialForms.1 ξ.property))⟩
 
-/-- The product `(π^* c) ξ` is the paired wedge of `π^* c` and `ξ` by scalar multiplication. -/
+/-- The product $`(\pi^* c) \xi` is the paired wedge of $`\pi^* c` and {lean}`ξ` by scalar
+multiplication.
+-/
 theorem coe_baseFormSMul (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G P IB IG 0) :
     (baseFormSMul c ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG l) =
       SmoothForm.wedgeWith (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] EG →L[ℝ] EG)
@@ -141,7 +158,7 @@ theorem coe_baseFormSMul (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G P 
         (ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0) :=
   (rfl)
 
-/-- The product `(π^* c) ξ` evaluates as `c(dπ v₁, …, dπ v_l) ξ(x)`. -/
+/-- The product $`(\pi^* c) \xi` evaluates as $`c(d\pi\, v_1, \ldots, d\pi\, v_l) \xi(x)`. -/
 @[simp]
 theorem baseFormSMul_apply (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G P IB IG 0)
     (x : ManifoldTotalSpace G P) (v : Fin l → TangentSpace (IB.prod IG) x) :
@@ -156,19 +173,21 @@ theorem baseFormSMul_apply (c : SmoothForm IB B ℝ l) (ξ : adTensorialForms G 
 section BumpSection
 
 variable (IG) in
-/-- The adjoint action of `g`, retyped as a linear map of the model space `EG` of the Lie algebra,
-where the values of tensorial forms live. A type ascription does not change the type
-`GroupLieAlgebra IG G` that Lean infers for `Lie.adjointContinuousLinearMap g`, so without this
-retyping the smoothness and scalar multiplication instances below are sought on
-`GroupLieAlgebra IG G` rather than `EG`. -/
+/-- The adjoint action of {lean}`g`, retyped as a linear map of the model space {lean}`EG` of the
+Lie algebra, where the values of tensorial forms live. A type ascription does not change the type
+{lean}`GroupLieAlgebra IG G` that Lean infers for
+{lean}`Lie.adjointContinuousLinearMap (I := IG) g`, so without this retyping the smoothness and
+scalar multiplication instances below are sought on {lean}`GroupLieAlgebra IG G` rather than
+{lean}`EG`. -/
 private def adEnd (g : G) : EG →L[ℝ] EG :=
   Lie.adjointContinuousLinearMap (I := IG) g
 
 variable {b₀ : B} {ψ : B → ℝ} {z₀ : EG}
 
 variable (IG) in
-/-- The map `x ↦ ψ(π x) Ad(h(x)⁻¹) z₀` on the total space, for a function `ψ` on the base, where
-`h` is the fibre coordinate in the trivialization at `b₀`. -/
+/-- The map $`x \mapsto \psi(\pi(x)) \operatorname{Ad}(h(x)^{-1}) z_0` on the total space, for a
+function {lean}`ψ` on the base, where $`h` is the fibre coordinate in the trivialization at
+{lean}`b₀`. -/
 private def bumpSection (b₀ : B) (ψ : B → ℝ) (z₀ : EG) (x : ManifoldTotalSpace G P) : EG :=
   ψ (proj G P x) • adEnd IG (fiberCoord G P b₀ x)⁻¹ z₀
 
@@ -179,9 +198,9 @@ private theorem bumpSection_eq_zero {x : ManifoldTotalSpace G P}
   rw [bumpSection, image_eq_zero_of_notMem_tsupport hx, zero_smul]
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [IsManifold IB ∞ B] [PrincipalBundle G P] in
-/-- The map `x ↦ ψ(π x) Ad(h(x)⁻¹) z₀` is smooth when `ψ` is smooth with closed support in the base
-set of the trivialization at `b₀`: it is smooth over that base set and vanishes off the preimage of
-the support of `ψ`. -/
+/-- The map $`x \mapsto \psi(\pi(x)) \operatorname{Ad}(h(x)^{-1}) z_0` is smooth when {lean}`ψ` is
+smooth with closed support in the base set of the trivialization at {lean}`b₀`: it is smooth over
+that base set and vanishes off the preimage of the support of {lean}`ψ`. -/
 private theorem contMDiff_bumpSection (hψ : ContMDiff IB 𝓘(ℝ) ∞ ψ)
     (hψU : tsupport ψ ⊆ (trivializationAt G P b₀).baseSet) :
     ContMDiff (IB.prod IG) 𝓘(ℝ, EG) ∞ (bumpSection (G := G) (P := P) IG b₀ ψ z₀) := by
@@ -197,8 +216,9 @@ private theorem contMDiff_bumpSection (hψ : ContMDiff IB 𝓘(ℝ) ∞ ψ)
     (hAd.clm_apply contMDiffAt_const)
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- The map `x ↦ ψ(π x) Ad(h(x)⁻¹) z₀` is equivariant when the support of `ψ` lies in the base set
-of the trivialization at `b₀`, since `h(x · g) = h(x) g` there. -/
+/-- The map $`x \mapsto \psi(\pi(x)) \operatorname{Ad}(h(x)^{-1}) z_0` is equivariant when the
+support of {lean}`ψ` lies in the base set of the trivialization at {lean}`b₀`, since
+$`h(x \cdot g) = h(x) g` there. -/
 private theorem bumpSection_op_smul (hψU : tsupport ψ ⊆ (trivializationAt G P b₀).baseSet)
     (g : G) (x : ManifoldTotalSpace G P) :
     bumpSection IG b₀ ψ z₀ (op g • x) = adEnd IG g⁻¹ (bumpSection IG b₀ ψ z₀ x) := by
@@ -211,10 +231,10 @@ private theorem bumpSection_op_smul (hψU : tsupport ψ ⊆ (trivializationAt G 
 
 end BumpSection
 
-/-- **Sections of the adjoint bundle take every value.** For every point `x₀` of the total space
-and every `z ∈ 𝔤` there is a tensorial zero-form `ξ`, an equivariant smooth map `P → 𝔤`, with
-`ξ(x₀) = z`. It can be chosen to vanish at every point whose base point lies outside a compact
-set `K`. -/
+/-- *Sections of the adjoint bundle take every value.* For every point {lean}`x₀` of the total space
+and every $`z \in \mathfrak{g}` there is a tensorial zero-form $`\xi`, an equivariant smooth map
+$`P \to \mathfrak{g}`, with $`\xi(x_0) = z`. It can be chosen to vanish at every point whose base
+point lies outside a compact set $`K`. -/
 theorem exists_adTensorialForms_zero_apply_eq [FiniteDimensional ℝ EB] [T2Space B]
     (x₀ : ManifoldTotalSpace G P) (z : EG) :
     ∃ (ξ : adTensorialForms G P IB IG 0) (K : Set B), IsCompact K ∧
@@ -242,10 +262,11 @@ theorem exists_adTensorialForms_zero_apply_eq [FiniteDimensional ℝ EB] [T2Spac
   rw [hξ, bumpSection, ψ.eq_one, one_smul]
   exact Lie.adjointContinuousLinearMap_inv_adjointContinuousLinearMap _ z
 
-/-- **Tensorial one-forms take every value.** At a point `x` of the total space of a principal
-bundle over a base of positive dimension, for every `z` in the Lie algebra there are a tensorial
-one-form `η` and a tangent vector `v` at `x` with `η_x(v) = z`: take `η = (π^* c) ξ` for a section
-`ξ` of the adjoint bundle with `ξ(x) = z` and a real one-form `c` on the base with `c(dπ v) = 1`. -/
+/-- *Tensorial one-forms take every value.* At a point {lean}`x` of the total space of a principal
+bundle over a base of positive dimension, for every {lean}`z` in the Lie algebra there are a
+tensorial one-form $`\eta` and a tangent vector $`v` at {lean}`x` with $`\eta_x(v) = z`: take
+$`\eta = (\pi^* c) \xi` for a section $`\xi` of the adjoint bundle with $`\xi(x) = z` and a real
+one-form $`c` on the base with $`c(d\pi\, v) = 1`. -/
 theorem exists_adTensorialForms_one_apply_eq [FiniteDimensional ℝ EB] [T2Space B] [Nontrivial EB]
     (x : ManifoldTotalSpace G P) (z : EG) :
     ∃ (η : adTensorialForms G P IB IG 1) (v : TangentSpace (IB.prod IG) x),
@@ -268,9 +289,9 @@ theorem exists_adTensorialForms_one_apply_eq [FiniteDimensional ℝ EB] [T2Space
 
 omit [PrincipalBundle G P] in
 variable (IB IG) in
-/-- **Evaluation at a point** `x₀` of the total space of the sections of the adjoint bundle, the
-tensorial zero-forms `ξ : P → 𝔤`: the linear map `ξ ↦ ξ(x₀)`. Its kernel is the Lie algebra of the
-gauge transformations equal to `1` at `x₀`. -/
+/-- *Evaluation at a point* {lean}`x₀` of the total space of the sections of the adjoint bundle, the
+tensorial zero-forms $`\xi : P \to \mathfrak{g}`: the linear map $`\xi \mapsto \xi(x_0)`. Its kernel
+is the Lie algebra of the gauge transformations equal to $`1` at {lean}`x₀`. -/
 def evalAdTensorialForms (x₀ : ManifoldTotalSpace G P) :
     adTensorialForms G P IB IG 0 →ₗ[ℝ] EG where
   toFun ξ := (ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0).val x₀ 0
@@ -285,7 +306,7 @@ theorem evalAdTensorialForms_apply (x₀ : ManifoldTotalSpace G P)
       (ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0).val x₀ 0 :=
   (rfl)
 
-/-- **Sections of the adjoint bundle take every value at a point**: evaluation at `x₀` is
+/-- *Sections of the adjoint bundle take every value at a point*: evaluation at {lean}`x₀` is
 surjective. -/
 theorem evalAdTensorialForms_surjective [FiniteDimensional ℝ EB] [T2Space B]
     (x₀ : ManifoldTotalSpace G P) : Surjective (evalAdTensorialForms IB IG x₀) := fun z ↦ by

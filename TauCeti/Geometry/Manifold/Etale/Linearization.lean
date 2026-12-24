@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.GroupAction.Linearization
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear-ball charts of proper étale groupoids
@@ -20,14 +23,14 @@ fully faithful, its object map is an open embedding and a local diffeomorphism, 
 labelled arrow section is also an open embedding and a local diffeomorphism. The object
 image can be chosen inside any prescribed neighbourhood.
 
-`TauCeti.exists_linear_ball_isotropy_chart` combines the smooth local isotropy action with
+{forward}`TauCeti.exists_linear_ball_isotropy_chart` combines the smooth local isotropy action with
 smooth Bochner linearization. It retains the original isotropy labels at the centre, even
 when their linear actions coincide. No effectiveness hypothesis is imposed.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46
   (1945), 372–381.
 -/
 
@@ -45,10 +48,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace C] [ChartedSpace H C] [IsManifold I n C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
 
-/-- **Retained-arrow linear-ball charts.** Every object of a proper étale real groupoid has,
+/-- *Retained-arrow linear-ball charts.* Every object of a proper étale real groupoid has,
 inside any prescribed neighbourhood, a fully faithful linear-ball action chart of its full
 finite isotropy group. The object and labelled-arrow maps are open embeddings and local
-`C^n` diffeomorphisms. At the origin the arrow labelled `g` is the original arrow `g`,
+$`C^n` diffeomorphisms. At the origin the arrow labelled $`g` is the original arrow $`g`,
 including ineffective isotropy. The squared radius is measured with the orbit-sum inner
 product. -/
 theorem exists_linear_ball_isotropy_chart [T2Space (Quiver.Total C)]

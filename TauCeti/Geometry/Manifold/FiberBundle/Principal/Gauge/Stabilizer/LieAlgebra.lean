@@ -8,58 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer
 import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lie algebra of the stabilizer of a connection: `H⁰_A(ad P)`
+# The Lie algebra of the stabilizer of a connection: $`H^0_A(ad P)`
 
-Let `P → B` be a smooth principal `G`-bundle and `A` a connection form on `P`. Its stabilizer in
-the gauge group (`TauCeti.PrincipalBundle.gaugeStabilizer`) is the group of `A`-parallel gauge
-functions. This file shows that its Lie algebra is the space `H⁰_A(ad P)` of parallel sections
-of the adjoint bundle.
+Let $`P \to B` be a smooth principal $`G`-bundle and $`A` a connection form on $`P`. Its stabilizer
+in the gauge group ({name}`TauCeti.PrincipalBundle.gaugeStabilizer`) is the group of $`A`-parallel
+gauge functions. This file shows that its Lie algebra is the space $`H^0_A(ad P)` of parallel
+sections of the adjoint bundle.
 
-For a section `ξ` of the adjoint bundle, a tensorial zero-form, the gauge functions `exp(t ξ)` fix
-`A` for every `t` exactly when `ξ` is parallel, `d_A ξ = dξ + [A, ξ] = 0`
-(`TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`),
-that is, when `ξ` lies in the kernel of the covariant derivative on sections of the adjoint
-bundle (`forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`, in the
-same namespace). If `exp(t ξ)` fixes `A` for every `t`, the velocity `d_A ξ` of
-`t ↦ Φ_{exp(t ξ)}^* A` at `t = 0`
-(`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`) vanishes.
-Conversely, `Φ_{exp((t + s) ξ)} = Φ_{exp(t ξ)} ∘ Φ_{exp(s ξ)}`, so the same formula at the
-connection form `A_t = Φ_{exp(t ξ)}^* A` shows that at each point `x` and tangent vector `v` the
-curve `a(t) = A_t(v)` solves the linear differential equation
+For a section $`\xi` of the adjoint bundle, a tensorial zero-form, the gauge functions
+$`\exp(t \xi)` fix $`A` for every $`t` exactly when $`\xi` is parallel,
+$`d_A \xi = d\xi + [A, \xi] = 0`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`),
+that is, when $`\xi` lies in the kernel of the covariant derivative on sections of the adjoint
+bundle
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv)}`forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`,
+in the same namespace). If $`\exp(t \xi)` fixes $`A` for every $`t`, the velocity $`d_A \xi` of
+$`t \mapsto \Phi_{\exp(t \xi)}^* A` at $`t = 0`
+({name}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`) vanishes.
+Conversely, $`\Phi_{\exp((t + s) \xi)} = \Phi_{\exp(t \xi)} \circ \Phi_{\exp(s \xi)}`, so the same
+formula at the connection form $`A_t = \Phi_{\exp(t \xi)}^* A` shows that at each point $`x` and
+tangent vector $`v` the curve $`a(t) = A_t(v)` solves the linear differential equation
 
-`a'(t) = dξ(v) + [a(t), ξ(x)]`.
+$`a'(t) = d\xi(v) + [a(t), \xi(x)]`.
 
-If `d_A ξ = 0`, the constant `A(v)` solves the same equation, and both start at `A(v)`, so they
-agree for all `t` by uniqueness of solutions of Lipschitz differential equations. This needs no
-closed formula for the differential of the exponential of `G`, no flatness of `A` and no
-assumption on the base. The central parallel sections `H⁰(𝔷_P)`, the Lie algebra of the
-ineffective kernel `I_P` of the gauge action, a subgroup of the stabilizer
-(`TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`), are
-among these parallel sections.
+If $`d_A \xi = 0`, the constant $`A(v)` solves the same equation, and both start at $`A(v)`, so they
+agree for all $`t` by uniqueness of solutions of Lipschitz differential equations. This needs no
+closed formula for the differential of the exponential of $`G`, no flatness of $`A` and no
+assumption on the base. The central parallel sections $`H^0(\mathfrak{z}_P)`, the Lie algebra of the
+ineffective kernel $`I_P` of the gauge action, a subgroup of the stabilizer
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.IneffectiveKernel.LieAlgebra")}`TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff`),
+are among these parallel sections.
 
-For the trivial bundle whose gauge group is the group of units of the smooth functions into a
-normed algebra, the same statements are `TauCeti.mgaugeAction_eq_self_iff` and
-`TauCeti.forall_mgaugeAction_gaugeExp_smul_eq_self_iff`.
+For the trivial bundle whose gauge group is the group of units of the smooth functions into a normed
+algebra, the same statements are
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Stabilizer")}`TauCeti.mgaugeAction_eq_self_iff`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Stabilizer")}`TauCeti.forall_mgaugeAction_gaugeExp_smul_eq_self_iff`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`:
-  the one-parameter groups `exp(t ξ)` in the stabilizer of `A` are those of the sections `ξ` with
-  `d_A ξ = 0`, so the Lie algebra of the stabilizer is `H⁰_A(ad P)`.
-* `forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`, in the namespace
-  `TauCeti.PrincipalBundle.IsConnectionForm`: the same, with `H⁰_A(ad P)` the kernel of the
-  covariant derivative on sections of the adjoint bundle.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`:
+  the one-parameter groups $`\exp(t \xi)` in the stabilizer of $`A` are those of the sections $`\xi`
+  with $`d_A \xi = 0`, so the Lie algebra of the stabilizer is $`H^0_A(ad P)`.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv)}`forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`: the same, with $`H^0_A(ad P)`
+  the kernel of the covariant derivative on sections of the adjoint bundle.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers in the gauge group and
-  their Lie algebras `H⁰`).
+  their Lie algebras $`H^0`).
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2, p. 5 (the stabilizer of
-  a connection and its Lie algebra `H⁰_A(ad P)`).
+  a connection and its Lie algebra $`H^0_A(ad P)`).
 -/
 
 public section
@@ -95,14 +102,15 @@ variable [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless] [T2Space
 
 omit [PrincipalBundle G P] [IB.Boundaryless] in
 variable (A ξ) in
-/-- The curve `t ↦ Φ_{exp(t ξ)}^* A` of forms through `A`, for the maps `x ↦ x · exp(t ξ(x))`. -/
+/-- The curve $`t \mapsto \Phi_{\exp(t \xi)}^* A` of forms through {lean}`A`, for the maps
+$`x \mapsto x \cdot \exp(t \xi(x))`. -/
 private def expGaugeOrbit (t : ℝ) : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1 :=
   SmoothForm.mpullback
     (gaugeMap fun y ↦ mulInvariantExp (I := IG) (G := G) (t • ξ.val y 0 : GroupLieAlgebra IG G))
     (contMDiff_gaugeMap (t • ξ).contMDiff_apply_zero.mulInvariantExp) A
 
 omit [IB.Boundaryless] in
-/-- The curve `t ↦ Φ_{exp(t ξ)}^* A` starts at `A`. -/
+/-- The curve $`t \mapsto \Phi_{\exp(t \xi)}^* A` starts at {lean}`A`. -/
 private theorem expGaugeOrbit_zero : expGaugeOrbit A ξ 0 = A := by
   rw [expGaugeOrbit, SmoothForm.mpullback_congr _ contMDiff_id
     ((congrArg gaugeMap (funext fun y ↦ ?_)).trans gaugeMap_one) A, SmoothForm.mpullback_id,
@@ -112,9 +120,9 @@ private theorem expGaugeOrbit_zero : expGaugeOrbit A ξ 0 = A := by
   exact (congrArg _ (zero_smul ℝ (ξ.val y 0 : GroupLieAlgebra IG G))).trans mulInvariantExp_zero
 
 omit [IB.Boundaryless] in
-/-- The curve `t ↦ Φ_{exp(t ξ)}^* A` is the orbit of a one-parameter group: by the law
-`exp((t + s) X) = exp(t X) exp(s X)`, its value at `t + s` is `Φ_{exp(s ξ)}^*` of its value at
-`t`. -/
+/-- The curve $`t \mapsto \Phi_{\exp(t \xi)}^* A` is the orbit of a one-parameter group: by the law
+$`\exp((t + s) X) = \exp(t X) \exp(s X)`, its value at $`t + s` is $`\Phi_{\exp(s \xi)}^*` of its
+value at {lean}`t`. -/
 private theorem expGaugeOrbit_add (hξ : IsAdTensorialForm ξ) (t s : ℝ) :
     expGaugeOrbit A ξ (t + s) = expGaugeOrbit (expGaugeOrbit A ξ t) ξ s := by
   refine (SmoothForm.mpullback_congr _ (contMDiff_gaugeMap
@@ -126,9 +134,9 @@ private theorem expGaugeOrbit_add (hξ : IsAdTensorialForm ξ) (t s : ℝ) :
   exact mulInvariantExp_add_smul (I := IG) (G := G) (ξ.val y 0 : GroupLieAlgebra IG G) t s
 
 omit [IB.Boundaryless] in
-/-- **The velocity of the gauge orbit along `exp(t ξ)` at every time**: the curve
-`t ↦ (Φ_{exp(t ξ)}^* A)(v)` has derivative `d_{A_t} ξ (v)` at `t`, for the connection form
-`A_t = Φ_{exp(t ξ)}^* A`. -/
+/-- *The velocity of the gauge orbit along $`\exp(t \xi)` at every time*: the curve
+$`t \mapsto (\Phi_{\exp(t \xi)}^* A)(v)` has derivative $`d_{A_t} \xi (v)` at {lean}`t`, for the
+connection form $`A_t = \Phi_{\exp(t \xi)}^* A`. -/
 private theorem hasDerivAt_expGaugeOrbit (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hA : IsConnectionForm A) (hξ : IsAdTensorialForm ξ) (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) (t : ℝ) :
@@ -149,9 +157,9 @@ private theorem hasDerivAt_expGaugeOrbit (hβ : ∀ a b : GroupLieAlgebra IG G, 
     (.of_forall fun r ↦ by simp only [add_sub_cancel])
 
 omit [IB.Boundaryless] in
-/-- **The Lie algebra of the stabilizer of a connection form is `H⁰_A(ad P)`**: for a section `ξ`
-of the adjoint bundle, the gauge functions `exp(t ξ)` fix the connection form `A` for every `t`
-exactly when `ξ` is parallel, `d_A ξ = dξ + [A, ξ] = 0`. -/
+/-- *The Lie algebra of the stabilizer of a connection form is $`H^0_A(ad P)`*: for a section
+{lean}`ξ` of the adjoint bundle, the gauge functions $`\exp(t \xi)` fix the connection form
+{lean}`A` for every $`t` exactly when {lean}`ξ` is parallel, $`d_A \xi = d\xi + [A, \xi] = 0`. -/
 theorem forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (hξ : IsAdTensorialForm ξ) :
@@ -180,9 +188,9 @@ theorem forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff
   exact congrFun hode t
 
 omit [IB.Boundaryless] in
-/-- **The Lie algebra of the stabilizer of a connection form is the kernel of its covariant
-derivative** on sections of the adjoint bundle: `exp(t ξ)` fixes `A` for every `t` exactly when
-`ξ ∈ ker (d_A : Ω⁰(ad P) → Ω¹(ad P)) = H⁰_A(ad P)`. -/
+/-- *The Lie algebra of the stabilizer of a connection form is the kernel of its covariant
+derivative* on sections of the adjoint bundle: $`\exp(t \xi)` fixes {lean}`A` for every $`t` exactly
+when $`\xi \in \ker (d_A : \Omega^0(ad P) \to \Omega^1(ad P)) = H^0_A(ad P)`. -/
 theorem forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (ξ : adTensorialForms G P IB IG 0) :

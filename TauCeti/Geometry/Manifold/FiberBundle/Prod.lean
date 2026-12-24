@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Topology.FiberBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibrewise products of bundles
 
-`Bundle.Prod.instContMDiffFiberBundle` constructs the smooth product atlas using
-`Trivialization.coordChange_prod`. The component criteria `Bundle.Prod.contMDiffWithinAt_iff`
-and `Bundle.Prod.contMDiff_iff` give the smooth lifting property
-`Bundle.Prod.existsUnique_contMDiff_of_proj_eq`.
+{forward}`Bundle.Prod.instContMDiffFiberBundle` constructs the smooth product atlas using
+{name}`Trivialization.coordChange_prod`. The component criteria
+{forward}`Bundle.Prod.contMDiffWithinAt_iff` and {forward}`Bundle.Prod.contMDiff_iff` give the
+smooth lifting property {forward}`Bundle.Prod.existsUnique_contMDiff_of_proj_eq`.
 
-See D. Husemoller, *Fibre Bundles*, 3rd ed., Chapter 4, §4.
+See D. Husemoller, _Fibre Bundles_, 3rd ed., Chapter 4, §4.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace Bundle.Prod
 
 variable [∀ b, Zero (P b)] [∀ b, Zero (Q b)]
 
-/-- The product atlas of two `C^n` fibre bundles is `C^n`, for any off-domain values. -/
+/-- The product atlas of two $`C^n` fibre bundles is $`C^n`, for any off-domain values. -/
 instance instContMDiffFiberBundle
     [ContMDiffFiberBundle n F₁ P IB IF₁] [ContMDiffFiberBundle n F₂ Q IB IF₂] :
     ContMDiffFiberBundle n (F₁ × F₂) (P ×ᵇ Q) IB (IF₁.prod IF₂) := by
@@ -68,8 +71,8 @@ variable {M EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
 
 open ManifoldTotalSpace
 
-/-- A map is `C^n` within a set at a point into the fibre product exactly when both total-space
-components are `C^n` there. This uses the charts through the fibre. -/
+/-- A map is $`C^n` within a set at a point into the fibre product exactly when both total-space
+components are $`C^n` there. This uses the charts through the fibre. -/
 theorem contMDiffWithinAt_iff {f : M → TotalSpace (F₁ × F₂) (P ×ᵇ Q)} {s : Set M} {x : M} :
     ContMDiffWithinAt IM (IB.prod (IF₁.prod IF₂)) n
         (fun y ↦ homeomorph (F₁ × F₂) (P ×ᵇ Q) (f y)) s x ↔
@@ -81,8 +84,8 @@ theorem contMDiffWithinAt_iff {f : M → TotalSpace (F₁ × F₂) (P ×ᵇ Q)} 
   rw [contMDiffWithinAt_prod_iff]
   tauto
 
-/-- A map into the fibre product is `C^n` exactly when both of its total-space components
-are `C^n`. -/
+/-- A map into the fibre product is $`C^n` exactly when both of its total-space components
+are $`C^n`. -/
 theorem contMDiff_iff {f : M → TotalSpace (F₁ × F₂) (P ×ᵇ Q)} :
     ContMDiff IM (IB.prod (IF₁.prod IF₂)) n
         (fun y ↦ homeomorph (F₁ × F₂) (P ×ᵇ Q) (f y)) ↔
@@ -149,7 +152,7 @@ theorem _root_.ContMDiff.totalSpaceMk_prodMk
       (fun x ↦ homeomorph (F₁ × F₂) (P ×ᵇ Q) ⟨f x, (p x, q x)⟩) :=
   contMDiff_iff.2 ⟨hp, hq⟩
 
-/-- Two `C^n` maps with the same base projection have a unique `C^n` lift to the fibrewise product
+/-- Two $`C^n` maps with the same base projection have a unique $`C^n` lift to the fibrewise product
 whose components are the given maps. -/
 theorem existsUnique_contMDiff_of_proj_eq {f : M → TotalSpace F₁ P} {g : M → TotalSpace F₂ Q}
     (hfg : ∀ x, (f x).proj = (g x).proj)

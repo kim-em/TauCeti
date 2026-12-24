@@ -10,50 +10,56 @@ public import TauCeti.Geometry.Manifold.FiberProduct.Manifold
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.MFDeriv.Graph
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composites over transverse fibre products
 
-Let `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` be smooth maps, viewed as correspondences
-`M₁ ⇝ M₂` and `M₂ ⇝ M₃`. Their relational composite is parametrized by the fibre product
+Let $`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3` be smooth maps, viewed as
+correspondences $`M_1 \rightsquigarrow M_2` and $`M_2 \rightsquigarrow M_3`. Their relational
+composite is parametrized by the fibre product
 
-`L₁ ×_{M₂} L₂ = {(x, y) | (f x).2 = (g y).1}`
+$`L_1 \times_{M_2} L_2 = \{(x, y) \mid (f(x))_2 = (g(y))_1\}`
 
-through the map `(x, y) ↦ ((f x).1, (g y).2)` into `M₁ × M₃`. When `x ↦ (f x).2` and
-`y ↦ (g y).1` are transverse, the fibre product carries the manifold structure
-`TauCeti.transverseFiberProductChartedSpace`, and the composite is smooth on it.
+through the map $`(x, y) \mapsto ((f(x))_1, (g(y))_2)` into $`M_1 \times M_3`. When
+$`x \mapsto (f(x))_2` and $`y \mapsto (g(y))_1` are transverse, the fibre product carries the
+manifold structure {name}`TauCeti.transverseFiberProductChartedSpace`, and the composite is smooth
+on it.
 
-The composite need not be an immersion. Its differential at `(x, y)` sends a tangent pair
-`(u, w)` to `((df u).1, (dg w).2)`, so it is injective exactly when there is no **excess**: the
-only matching pair `(u, w)` with `(df u).1 = 0` and `(dg w).2 = 0` is zero.
-When `f` and `g` have injective differentials, the excess at `(x, y)` is the space of vectors
-`v ∈ T M₂` with `(0, v)` tangent to `f` and `(v, 0)` tangent to `g`.
+The composite need not be an immersion. Its differential at $`(x, y)` sends a tangent pair
+$`(u, w)` to $`((df(u))_1, (dg(w))_2)`, so it is injective exactly when there is no *excess*: the
+only matching pair $`(u, w)` with $`(df(u))_1 = 0` and $`(dg(w))_2 = 0` is zero.
+When $`f` and $`g` have injective differentials, the excess at $`(x, y)` is the space of vectors
+$`v \in T M_2` with $`(0, v)` tangent to $`f` and $`(v, 0)` tangent to $`g`.
 
-Every correspondence composes transversally with the graph `y ↦ (y, ψ y)` of a map `ψ : M₂ → M₃`,
-since the first coordinate of the graph is the identity of `M₂`. In particular the graphs of maps
-`φ : M₁ → M₂` and `ψ` compose transversally. Their fibre product consists of the pairs `(x, φ x)`,
-so the composite is the graph of `ψ ∘ φ` read through the projection of the fibre product onto
-`M₁`. For smooth `φ` and `ψ` it has no excess, and it is a smooth embedding of the transverse fibre
-product onto the graph of `ψ ∘ φ`.
+Every correspondence composes transversally with the graph $`y \mapsto (y, \psi y)` of a map
+$`\psi : M_2 \to M_3`, since the first coordinate of the graph is the identity of $`M_2`. In
+particular the graphs of maps $`\varphi : M_1 \to M_2` and $`\psi` compose transversally. Their
+fibre product consists of the pairs $`(x, \varphi x)`, so the composite is the graph of
+$`\psi \circ \varphi` read through the projection of the fibre product onto $`M_1`. For smooth
+$`\varphi` and $`\psi` it has no excess, and it is a smooth embedding of the transverse fibre
+product onto the graph of $`\psi \circ \varphi`.
 
 ## Main results
 
-* `TauCeti.contMDiff_relComp_transverseFiberProduct`: the composite is smooth on the transverse
-  fibre product.
-* `TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff`: the composite has injective
-  differential exactly where the composition has no excess.
-* `TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff_of_injective`: for maps with
-  injective differentials, the excess is measured by vectors of `T M₂`.
-* `TauCeti.graphTransverseFiberProductChartedSpace`: the atlas on the transverse fibre product of
-  two graphs.
-* `TauCeti.relComp_graph_eq_comp_fst`, `TauCeti.range_relComp_graph`: the composite of the graphs of
-  `φ` and `ψ` is the graph of `ψ ∘ φ`.
-* `TauCeti.isSmoothEmbedding_relComp_graph_transverseFiberProduct`: on the transverse fibre product,
-  the composite of the graphs of smooth maps is a smooth embedding.
+* {forward}`TauCeti.contMDiff_relComp_transverseFiberProduct`: the composite is smooth on the
+  transverse fibre product.
+* {forward}`TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff`: the composite has
+  injective differential exactly where the composition has no excess.
+* {forward}`TauCeti.injective_mfderiv_relComp_transverseFiberProduct_iff_of_injective`: for maps
+  with injective differentials, the excess is measured by vectors of $`T M_2`.
+* {forward}`TauCeti.graphTransverseFiberProductChartedSpace`: the atlas on the transverse fibre
+  product of two graphs.
+* {forward}`TauCeti.relComp_graph_eq_comp_fst`, {forward}`TauCeti.range_relComp_graph`: the
+  composite of the graphs of $`\varphi` and $`\psi` is the graph of $`\psi \circ \varphi`.
+* {forward}`TauCeti.isSmoothEmbedding_relComp_graph_transverseFiberProduct`: on the transverse fibre
+  product, the composite of the graphs of smooth maps is a smooth embedding.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278.
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278.
 -/
 
 public section
@@ -97,8 +103,8 @@ variable (hf : ContMDiff K₁ (I₁.prod I₂) ∞ f) (hg : ContMDiff K₂ (I₂
 
 include hf hg htrans
 
-/-- The composite `(x, y) ↦ ((f x).1, (g y).2)` is smooth on the transverse fibre product
-`L₁ ×_{M₂} L₂`. -/
+/-- The composite $`(x, y) \mapsto ((f(x))_1, (g(y))_2)` is smooth on the transverse fibre product
+$`L_1 \times_{M_2} L_2`. -/
 theorem contMDiff_relComp_transverseFiberProduct :
     letI := transverseFiberProductChartedSpace (by simp) hf.snd hg.fst htrans
     ContMDiff KF (I₁.prod I₃) ∞
@@ -108,10 +114,10 @@ theorem contMDiff_relComp_transverseFiberProduct :
     htrans).contMDiff
   exact (hf.comp hval.fst).fst.prodMk (hg.comp hval.snd).snd
 
-/-- **The excess of a transverse composition.** The differential at `p = (x, y)` of the composite
-`(x, y) ↦ ((f x).1, (g y).2)` on the transverse fibre product is injective exactly when the
-composition has no excess at `p`: every tangent pair `(u, w)` with `(df u).2 = (dg w).1`,
-`(df u).1 = 0` and `(dg w).2 = 0` is zero. No Lagrangian condition is needed. -/
+/-- *The excess of a transverse composition.* The differential at $`p = (x, y)` of the composite
+$`(x, y) \mapsto ((f(x))_1, (g(y))_2)` on the transverse fibre product is injective exactly when the
+composition has no excess at {lean}`p`: every tangent pair $`(u, w)` with $`(df(u))_2 = (dg(w))_1`,
+$`(df(u))_1 = 0` and $`(dg(w))_2 = 0` is zero. No Lagrangian condition is needed. -/
 theorem injective_mfderiv_relComp_transverseFiberProduct_iff
     (p : {p : L₁ × L₂ // (f p.1).2 = (g p.2).1}) :
     letI := transverseFiberProductChartedSpace (by simp) hf.snd hg.fst htrans
@@ -144,10 +150,10 @@ theorem injective_mfderiv_relComp_transverseFiberProduct_iff
       (congrArg Prod.fst hξ0) (congrArg Prod.snd hξ0)
     exact eq_zero_of_mfderiv_transverseFiberProduct (by simp) hf.snd hg.fst htrans p ξ h₁ h₂
 
-/-- **The excess of a transverse composition of immersions.** If `f` and `g` have injective
-differentials at `x` and `y`, the composite `(x, y) ↦ ((f x).1, (g y).2)` on the transverse fibre
-product has injective differential at `(x, y)` exactly when no nonzero `v ∈ T M₂` has `(0, v)`
-tangent to `f` and `(v, 0)` tangent to `g`. -/
+/-- *The excess of a transverse composition of immersions.* If {lean}`f` and {lean}`g` have
+injective differentials at $`x` and $`y`, the composite $`(x, y) \mapsto ((f(x))_1, (g(y))_2)` on
+the transverse fibre product has injective differential at $`(x, y)` exactly when no nonzero
+$`v \in T M_2` has $`(0, v)` tangent to {lean}`f` and $`(v, 0)` tangent to {lean}`g`. -/
 theorem injective_mfderiv_relComp_transverseFiberProduct_iff_of_injective
     (p : {p : L₁ × L₂ // (f p.1).2 = (g p.2).1})
     (hfi : Function.Injective (mfderiv K₁ (I₁.prod I₂) f p.val.1))
@@ -179,8 +185,9 @@ section Set
 
 variable {M₁ M₂ M₃ : Type*} {φ : M₁ → M₂} {ψ : M₂ → M₃}
 
-/-- The composite `(x, y) ↦ (x, ψ y)` of the graphs of `φ` and `ψ`, on their fibre product
-`{(x, y) | φ x = y}`, is the graph of `ψ ∘ φ` composed with the projection to `M₁`. -/
+/-- The composite $`(x, y) \mapsto (x, \psi y)` of the graphs of {lean}`φ` and {lean}`ψ`, on their
+fibre product {lean}`{(x, y) | φ x = y}`, is the graph of $`\psi \circ \varphi` composed with the
+projection to {lean}`M₁`. -/
 theorem relComp_graph_eq_comp_fst :
     (fun p : {p : M₁ × M₂ // (p.1, φ p.1).2 = (p.2, ψ p.2).1} ↦
         ((p.val.1, φ p.val.1).1, (p.val.2, ψ p.val.2).2)) =
@@ -189,8 +196,9 @@ theorem relComp_graph_eq_comp_fst :
   · rfl
   · simpa using congrArg ψ p.property.symm
 
-/-- **The composite of two graphs is the graph of the composite.** The relational composite of the
-graphs of `φ : M₁ → M₂` and `ψ : M₂ → M₃` is the graph of `ψ ∘ φ`. -/
+/-- *The composite of two graphs is the graph of the composite.* The relational composite of the
+graphs of $`\varphi : M_1 \to M_2` and $`\psi : M_2 \to M_3` is the graph of $`\psi \circ \varphi`.
+-/
 theorem range_relComp_graph :
     Set.range (fun p : {p : M₁ × M₂ // (p.1, φ p.1).2 = (p.2, ψ p.2).1} ↦
         ((p.val.1, φ p.val.1).1, (p.val.2, ψ p.val.2).2)) =
@@ -204,9 +212,9 @@ theorem range_relComp_graph :
 
 variable [TopologicalSpace M₁] [TopologicalSpace M₂] [TopologicalSpace M₃]
 
-/-- For continuous `φ` and `ψ`, the composite `(x, y) ↦ (x, ψ y)` of their graphs is a
-topological embedding of their fibre product, with continuous left inverse
-`(x, z) ↦ (x, φ x)`. -/
+/-- For continuous {lean}`φ` and {lean}`ψ`, the composite $`(x, y) \mapsto (x, \psi y)` of their
+graphs is a topological embedding of their fibre product, with continuous left inverse
+$`(x, z) \mapsto (x, \varphi x)`. -/
 theorem isEmbedding_relComp_graph (hφ : Continuous φ) (hψ : Continuous ψ) :
     IsEmbedding (fun p : {p : M₁ × M₂ // (p.1, φ p.1).2 = (p.2, ψ p.2).1} ↦
       ((p.val.1, φ p.val.1).1, (p.val.2, ψ p.val.2).2)) :=
@@ -236,10 +244,10 @@ variable [FiniteDimensional ℝ E₁] [I₁.Boundaryless] [IsManifold I₁ ∞ M
 of dimension `dim M₁ + dim M₂ - dim M₂`. -/
 local notation "KG" => 𝓘(ℝ, Fin (finrank ℝ E₁ + finrank ℝ E₂ - finrank ℝ E₂) → ℝ)
 
-/-- The chosen atlas on the transverse fibre product `{(x, y) | φ x = y}` of the graphs of a
-smooth map `φ : M₁ → M₂` and a map `ψ : M₂ → M₃`. Every pair of points is transverse, because the
-first coordinate of the graph of `ψ` is the identity of `M₂` (`TauCeti.transverse_id_right`). It
-is not a global instance. -/
+/-- The chosen atlas on the transverse fibre product {lean}`{(x, y) | φ x = y}` of the graphs of a
+smooth map $`\varphi : M_1 \to M_2` and a map $`\psi : M_2 \to M_3`. Every pair of points is
+transverse, because the first coordinate of the graph of {lean}`ψ` is the identity of {lean}`M₂`
+({name}`TauCeti.transverse_id_right`). It is not a global instance. -/
 @[expose, instance_reducible]
 noncomputable def graphTransverseFiberProductChartedSpace (hφ : ContMDiff I₁ I₂ ∞ φ)
     (ψ : M₂ → M₃) :
@@ -248,8 +256,8 @@ noncomputable def graphTransverseFiberProductChartedSpace (hφ : ContMDiff I₁ 
   transverseFiberProductChartedSpace (f := fun x ↦ (x, φ x).2) (g := fun y ↦ (y, ψ y).1)
     (by simp) hφ contMDiff_id fun p _ ↦ transverse_id_right (fun x ↦ (x, φ x).2) p
 
-/-- The transverse fibre product of the graphs of `φ` and `ψ`, with its chosen atlas
-`TauCeti.graphTransverseFiberProductChartedSpace`, is a smooth manifold. -/
+/-- The transverse fibre product of the graphs of {lean}`φ` and {lean}`ψ`, with its chosen atlas
+{name}`TauCeti.graphTransverseFiberProductChartedSpace`, is a smooth manifold. -/
 theorem isManifold_graphTransverseFiberProduct (hφ : ContMDiff I₁ I₂ ∞ φ) (ψ : M₂ → M₃) :
     letI := graphTransverseFiberProductChartedSpace hφ ψ
     IsManifold KG ∞ {p : M₁ × M₂ // (p.1, φ p.1).2 = (p.2, ψ p.2).1} :=
@@ -260,11 +268,11 @@ variable {E₃ H₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [F
   [TopologicalSpace H₃] {I₃ : ModelWithCorners ℝ E₃ H₃} [I₃.Boundaryless]
   [TopologicalSpace M₃] [ChartedSpace H₃ M₃] [IsManifold I₃ ∞ M₃]
 
-/-- **The transverse composite of graphs.** For a smooth map `φ : M₁ → M₂` and a smooth map
-`ψ : M₂ → M₃` into a finite-dimensional boundaryless manifold, the composite `(x, y) ↦ (x, ψ y)` of
-their graphs is a smooth embedding of the transverse fibre product of the graphs
-(`TauCeti.graphTransverseFiberProductChartedSpace`). Its image is the graph of `ψ ∘ φ`
-(`TauCeti.range_relComp_graph`). -/
+/-- *The transverse composite of graphs.* For a smooth map $`\varphi : M_1 \to M_2` and a smooth map
+$`\psi : M_2 \to M_3` into a finite-dimensional boundaryless manifold, the composite
+$`(x, y) \mapsto (x, \psi y)` of their graphs is a smooth embedding of the transverse fibre product
+of the graphs ({name}`TauCeti.graphTransverseFiberProductChartedSpace`). Its image is the graph of
+$`\psi \circ \varphi` ({name}`TauCeti.range_relComp_graph`). -/
 theorem isSmoothEmbedding_relComp_graph_transverseFiberProduct (hφ : ContMDiff I₁ I₂ ∞ φ)
     (hψ : ContMDiff I₂ I₃ ∞ ψ) :
     letI := graphTransverseFiberProductChartedSpace hφ ψ

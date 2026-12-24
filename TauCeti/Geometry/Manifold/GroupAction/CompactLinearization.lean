@@ -20,55 +20,61 @@ import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.RepresentationTheory.Continuous.Average
 import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.OpenPartialHomeomorph.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth linearization of compact group actions at fixed points
 
-Let a compact group `G`, itself a manifold without boundary, act on a manifold `M` without
-boundary by a jointly `C^n` map `G × M → M` (`ContMDiffSMul`), `1 ≤ n`, and let `x` be a fixed
-point of the action. This file proves **Bochner's linearization theorem**: there is a `C^n` chart
-`e` around `x`, with `C^n` inverse, `G`-invariant domain, `e x = 0` and derivative the identity at
-`x`, in which `G` acts linearly (`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`).
-The linear action is the isotropy representation `σ g = mfderiv I I (g • ·) x` of `G` on
-`T_x M = E`, which is `TauCeti.tangentRepresentation` since the stabilizer of `x` is all of `G`.
+Let a compact group $`G`, itself a manifold without boundary, act on a manifold $`M` without
+boundary by a jointly $`C^n` map $`G \times M \to M` ({name}`ContMDiffSMul`), $`1 \le n`, and let
+$`x` be a fixed point of the action. This file proves *Bochner's linearization theorem*: there is a
+$`C^n` chart $`e` around $`x`, with $`C^n` inverse, $`G`-invariant domain, $`e(x) = 0` and
+derivative the identity at $`x`, in which $`G` acts linearly
+({forward}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`). The linear action is the
+isotropy representation $`\sigma(g) = \operatorname{mfderiv}(I, I, g \cdot \cdot, x)` of $`G` on
+$`T_x M = E`, which is {name}`TauCeti.tangentRepresentation` since the stabilizer of $`x` is all of
+$`G`.
 
-Consequently the fixed locus `M^G` is, near each of its points, a linear subspace in a smooth
-chart: in an equivariant chart `e` as above, a point `z` of the domain of `e` is fixed by `G`
-exactly when `e z` lies in the subspace of vectors fixed by the tangent representation at `x`
-(`TauCeti.exists_contMDiff_chart_fixedPoints`). This is the local model for a submanifold
-structure on `M^G` with tangent space the invariant vectors at `x`; that structure is not
+Consequently the fixed locus $`M^G` is, near each of its points, a linear subspace in a smooth
+chart: in an equivariant chart $`e` as above, a point $`z` of the domain of $`e` is fixed by $`G`
+exactly when $`e(z)` lies in the subspace of vectors fixed by the tangent representation at $`x`
+({forward}`TauCeti.exists_contMDiff_chart_fixedPoints`). This is the local model for a submanifold
+structure on $`M^G` with tangent space the invariant vectors at $`x`; that structure is not
 constructed here.
 
-The chart is constructed as for a finite group (`TauCeti.exists_equivariant_contMDiff_chart`),
+The chart is constructed as for a finite group
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.Linearization")}`TauCeti.exists_equivariant_contMDiff_chart`),
 with the sum over the group replaced by an integral against the normalized Haar measure
-`TauCeti.haarProb G`. Writing `χ = extChartAt I x`, the average
+{name}`TauCeti.haarProb` of $`G`. Writing $`\chi = \operatorname{extChartAt}(I, x)`, the average
 
-`A y = ∫ g, σ g (χ (g⁻¹ • y) - χ x) dg`
+$`A(y) = \int_G \sigma(g)(\chi(g^{-1} \cdot y) - \chi(x)) \, dg`
 
-is `G`-equivariant by left invariance of Haar measure
-(`ContRepresentation.integral_apply_inv_smul_smul`), and has derivative the identity at `x`
-because the derivative of `χ (g⁻¹ • ·)` at `x` is `σ g⁻¹`. The inverse function theorem makes it
-a chart. Its smoothness is differentiation under the integral sign
-(`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`): the partial derivatives in
-the chart variable of the integrand are jointly continuous in the chart variable and the group
-element (`ContMDiffOn.continuousOn_iteratedFDeriv_partial`), since the action is jointly
-smooth. Compactness of `G` makes the largest `G`-invariant subset of the domain open
-(`TauCeti.isOpen_setOf_forall_smul_mem`).
+is $`G`-equivariant by left invariance of Haar measure
+({name}`ContRepresentation.integral_apply_inv_smul_smul`), and has derivative the identity at $`x`
+because the derivative of $`\chi (g^{-1} \cdot \cdot)` at $`x` is $`\sigma g^{-1}`. The inverse
+function theorem makes it a chart. Its smoothness is differentiation under the integral sign
+({name}`TauCeti.contDiffOn_integral_smul_of_continuousOn_iteratedFDeriv`): the partial derivatives
+in the chart variable of the integrand are jointly continuous in the chart variable and the group
+element ({name}`ContMDiffOn.continuousOn_iteratedFDeriv_partial`), since the action is jointly
+smooth. Compactness of $`G` makes the largest $`G`-invariant subset of the domain open
+({name}`TauCeti.isOpen_setOf_forall_smul_mem`).
 
 ## Main results
 
-* `TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`: smooth Bochner linearization of
-  a compact group action at a fixed point.
-* `TauCeti.exists_contMDiff_chart_fixedPoints`: near a fixed point, the fixed locus of a compact
-  group action is the preimage of the invariant subspace of the tangent representation under a
-  smooth chart in which the action is the tangent representation.
+* {forward}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`: smooth Bochner
+  linearization of a compact group action at a fixed point.
+* {forward}`TauCeti.exists_contMDiff_chart_fixedPoints`: near a fixed point, the fixed locus of a
+  compact group action is the preimage of the invariant subspace of the tangent representation under
+  a smooth chart in which the action is the tangent representation.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381.
-* J. J. Duistermaat and J. A. C. Kolk, *Lie Groups*, Universitext, Springer, 2000, Section 2.2.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* J. J. Duistermaat and J. A. C. Kolk, _Lie Groups_, Universitext, Springer, 2000, Section 2.2.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, where the fixed loci of torus actions are the critical submanifolds of
   moment-map components.
 -/
@@ -91,10 +97,11 @@ variable {E H M EG HG G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Com
 
 omit [I.Boundaryless] [IsManifold I n M] in
 variable (IG) in
-/-- **The Bochner average in a chart.** Let `χ` be a chart at a fixed point `x` in which `g • ·`
-has derivative `σ g` at `x`, for a continuous representation `σ`. On the open set `U` of chart
-points whose whole orbit stays in the source of `χ`, the average
-`w ↦ ∫ g, σ g (χ (g⁻¹ • χ.symm w) - χ x)` is `C^n`, with derivative the identity at `χ x`. -/
+/-- *The Bochner average in a chart.* Let {lean}`χ` be a chart at a fixed point {lean}`x` in which
+$`g \cdot \cdot` has derivative $`\sigma g` at {lean}`x`, for a continuous representation {lean}`σ`.
+On the open set $`U` of chart points whose whole orbit stays in the source of {lean}`χ`, the average
+$`w \mapsto \int_G \sigma(g)(\chi(g^{-1} \cdot \chi^{-1}(w)) - \chi(x)) \, dg` is $`C^n`, with
+derivative the identity at {lean}`χ x`. -/
 private theorem contDiffOn_and_hasFDerivAt_chart_average [MeasurableSpace G] [BorelSpace G]
     [ContMDiffSMul IG I n G M] (hn : 1 ≤ n) {χ : OpenPartialHomeomorph M E}
     (hχ : ContMDiffOn I 𝓘(ℝ, E) n χ χ.source) (hχs : ContMDiffOn 𝓘(ℝ, E) I n χ.symm χ.target)
@@ -154,12 +161,13 @@ private theorem contDiffOn_and_hasFDerivAt_chart_average [MeasurableSpace G] [Bo
   simpa only [one_smul, hΦfd, integral_const, probReal_univ] using h
 
 variable (IG) in
-/-- **Smooth Bochner linearization for compact groups.** Let a compact group `G`, a manifold
-without boundary, act on a manifold `M` without boundary by a jointly `C^n` map, `1 ≤ n`, fixing
-`x`. Then there is a chart `e` at `x` with `G`-invariant domain, sending `x` to `0`, with `C^n`
-inverse and derivative the identity at `x`, in which `g` acts linearly by `σ g`. Here `σ` is the
-continuous isotropy representation `σ g = mfderiv I I (g • ·) x` of `G` on `T_x M = E`, that is,
-`TauCeti.tangentRepresentation` of the stabilizer `G` of `x`. -/
+/-- *Smooth Bochner linearization for compact groups.* Let a compact group {lean}`G`, a manifold
+without boundary, act on a manifold {lean}`M` without boundary by a jointly $`C^n` map, $`1 \le n`,
+fixing {lean}`x`. Then there is a chart $`e` at {lean}`x` with {lean}`G`-invariant domain, sending
+{lean}`x` to $`0`, with $`C^n` inverse and derivative the identity at {lean}`x`, in which $`g` acts
+linearly by $`\sigma g`. Here $`\sigma` is the continuous isotropy representation
+$`\sigma(g) = \operatorname{mfderiv}(I, I, g \cdot \cdot, x)` of {lean}`G` on $`T_x M = E`, that is,
+{name}`TauCeti.tangentRepresentation` of the stabilizer {lean}`G` of {lean}`x`. -/
 theorem exists_equivariant_contMDiff_chart_of_compactSpace [ContMDiffSMul IG I n G M]
     (hn : 1 ≤ n) {x : M} (hx : ∀ g : G, g • x = x) :
     ∃ (σ : ContRepresentation ℝ G E) (e : OpenPartialHomeomorph M E),
@@ -253,12 +261,13 @@ theorem exists_equivariant_contMDiff_chart_of_compactSpace [ContMDiffSMul IG I n
     rw [comp_apply, hee₀, he₀ (hSsource hwS), ← hA'A (χ.map_target hw), χ.right_inv hw]
 
 variable (IG) in
-/-- **Fixed loci of compact group actions are locally linear.** Under the hypotheses of
-`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`, there is a `C^n` chart `e` at the
-fixed point `x`, with `C^n` inverse, `G`-invariant domain, `e x = 0` and derivative the identity
-at `x`, in which `g` acts by the tangent representation `TauCeti.tangentRepresentation` of the
-stabilizer `G` of `x`. The same chart carries the fixed points of `G` in its domain exactly to the
-tangent vectors at `x` fixed by this representation. -/
+/-- *Fixed loci of compact group actions are locally linear.* Under the hypotheses of
+{name}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`, there is a $`C^n` chart $`e` at
+the fixed point {lean}`x`, with $`C^n` inverse, {lean}`G`-invariant domain, $`e(x) = 0` and
+derivative the identity at {lean}`x`, in which $`g` acts by the tangent representation
+{name}`TauCeti.tangentRepresentation` of the stabilizer {lean}`G` of {lean}`x`. The same chart
+carries the fixed points of {lean}`G` in its domain exactly to the tangent vectors at {lean}`x`
+fixed by this representation. -/
 theorem exists_contMDiff_chart_fixedPoints [ContMDiffSMul IG I n G M] (hn : 1 ≤ n) {x : M}
     (hx : ∀ g : G, g • x = x)
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x) :

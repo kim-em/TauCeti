@@ -8,31 +8,44 @@ module
 public import TauCeti.Dynamics.Flow.ClosedOrbit
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle parametrizations of periodic trajectories on manifolds
 
-Let `ϕ` be a continuous flow by `ℝ` on a manifold `M`, and let `c : Flow.PeriodicTrajectory ϕ` be a
-periodic trajectory of period `c.period`. Because the quotient map `ℝ → AddCircle c.period` is a
-surjective local diffeomorphism (`AddCircle.isLocalDiffeomorph_coe`), the circle parametrization
-`c.circleMap : AddCircle c.period → M` has the same `C^n` regularity as its real lift
-`s ↦ ϕ s c.point`, and when that lift is an integral curve of a vector field `v` its velocity at
-each `θ : AddCircle c.period` is `v (c.circleMap θ)`. Specializing to the global flow of a complete
-vector field yields `C^n` regularity and velocity equal to the vector field along periodic
-trajectories of `TauCeti.globalFlow`.
+Let $`\phi` be a continuous flow by $`\mathbb{R}` on a manifold $`M`, and let $`c`, a
+{name}`Flow.PeriodicTrajectory` of $`\phi`, be a periodic trajectory of period
+{name}`Flow.PeriodicTrajectory.period` of $`c`. Because the quotient map
+$`\mathbb{R} \to \operatorname{AddCircle}(\operatorname{period}(c))` is a surjective local
+diffeomorphism ({name}`AddCircle.isLocalDiffeomorph_coe`), the circle parametrization
+{name}`Flow.PeriodicTrajectory.circleMap` of $`c`, a map
+$`\operatorname{AddCircle}(\operatorname{period}(c)) \to M`, has the same $`C^n` regularity as its
+real lift $`s \mapsto \phi(s, \operatorname{point}(c))`, and when that lift is an integral curve of
+a vector field $`v` its velocity at each
+$`\theta \in \operatorname{AddCircle}(\operatorname{period}(c))` is
+$`v(\operatorname{circleMap}(c, \theta))`. Specializing to the global flow of a complete vector
+field yields $`C^n` regularity and velocity equal to the vector field along periodic trajectories of
+{name}`TauCeti.globalFlow`.
 
 ## Main results
 
-* `Flow.PeriodicTrajectory.contMDiff_circleMap_iff`: `c.circleMap` is `C^n` (`n : ℕ∞ω`) if and only
-  if `s ↦ ϕ s c.point` is `C^n`.
-* `Flow.PeriodicTrajectory.hasMFDerivAt_circleMap`: when `s ↦ ϕ s c.point` is an integral curve of
-  `v`, `c.circleMap` has manifold derivative `r ↦ r • v (c.circleMap θ)` at every `θ`.
-* `TauCeti.contMDiff_circleMap_globalFlow`, `TauCeti.hasMFDerivAt_circleMap_globalFlow`:
-  specialization to periodic trajectories of `TauCeti.globalFlow`.
+* {forward}`Flow.PeriodicTrajectory.contMDiff_circleMap_iff`:
+  {name}`Flow.PeriodicTrajectory.circleMap` of $`c` is $`C^n`
+  ($`n \in \mathbb{N} \cup \{\infty, \omega\}`) if and only if
+  $`s \mapsto \phi(s, \operatorname{point}(c))` is $`C^n`.
+* {forward}`Flow.PeriodicTrajectory.hasMFDerivAt_circleMap`: when
+  $`s \mapsto \phi(s, \operatorname{point}(c))` is an integral curve of $`v`,
+  $`\operatorname{circleMap}(c)` has manifold derivative
+  $`r \mapsto r \cdot v(\operatorname{circleMap}(c, \theta))` at every $`\theta`.
+* {forward}`TauCeti.contMDiff_circleMap_globalFlow`,
+  {forward}`TauCeti.hasMFDerivAt_circleMap_globalFlow`: specialization to periodic trajectories of
+  {name}`TauCeti.globalFlow`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Chapter 9.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Chapter 9.
 -/
 
 public section
@@ -44,8 +57,9 @@ namespace Flow.PeriodicTrajectory
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {ϕ : Flow ℝ M}
 
-/-- The circle parametrization `c.circleMap` of a periodic trajectory is `C^n` (`n : ℕ∞ω`) if and
-only if its real lift `s ↦ ϕ s c.point` is `C^n`. -/
+/-- The circle parametrization {lean}`c.circleMap` of a periodic trajectory is $`C^n`
+({lean}`n : ℕ∞ω`) if and only if its real lift $`s \mapsto \phi(s, \operatorname{point}(c))` is
+$`C^n`. -/
 theorem contMDiff_circleMap_iff (c : Flow.PeriodicTrajectory ϕ) {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ) I n c.circleMap ↔ ContMDiff 𝓘(ℝ) I n (fun s ↦ ϕ s c.point) := by
   have hcomp : c.circleMap ∘ ((↑) : ℝ → AddCircle c.period) = fun s ↦ ϕ s c.point :=
@@ -53,8 +67,8 @@ theorem contMDiff_circleMap_iff (c : Flow.PeriodicTrajectory ϕ) {n : ℕ∞ω} 
   rw [← (AddCircle.isLocalDiffeomorph_coe c.period n).contMDiff_comp_iff
     QuotientAddGroup.mk_surjective le_rfl, hcomp]
 
-/-- If `s ↦ ϕ s c.point` is an integral curve of `v`, then `c.circleMap` is differentiable at `θ`
-with velocity `v (c.circleMap θ)`. -/
+/-- If $`s \mapsto \phi(s, \operatorname{point}(c))` is an integral curve of {lean}`v`, then
+{lean}`c.circleMap` is differentiable at {lean}`θ` with velocity {lean}`v (c.circleMap θ)`. -/
 theorem hasMFDerivAt_circleMap (c : Flow.PeriodicTrajectory ϕ)
     {v : (x : M) → TangentSpace I x} (h : IsMIntegralCurve (fun s ↦ ϕ s c.point) v)
     (θ : AddCircle c.period) :
@@ -86,8 +100,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
   (hcomplete : IsCompleteVectorField v)
 
-/-- For a complete `C^n` vector field (`1 ≤ n`), the circle parametrization `c.circleMap` of any
-periodic trajectory of `globalFlow` is `C^n`. -/
+/-- For a complete $`C^n` vector field ($`1 \le n`), the circle parametrization {lean}`c.circleMap`
+of any periodic trajectory of {name}`globalFlow` is $`C^n`. -/
 theorem contMDiff_circleMap_globalFlow {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (c : Flow.PeriodicTrajectory
@@ -97,8 +111,9 @@ theorem contMDiff_circleMap_globalFlow {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I
     (contMDiff_globalFlow_uncurry hcomplete hn hvn).comp (contMDiff_id.prodMk contMDiff_const)
 
 include hv hcomplete in
-/-- For a complete `C¹` vector field `v`, the circle parametrization `c.circleMap` of any periodic
-trajectory of `globalFlow` is differentiable at `θ` with velocity `v (c.circleMap θ)`. -/
+/-- For a complete $`C^1` vector field {lean}`v`, the circle parametrization {lean}`c.circleMap` of
+any periodic trajectory of {name}`globalFlow` is differentiable at {lean}`θ` with velocity
+{lean}`v (c.circleMap θ)`. -/
 theorem hasMFDerivAt_circleMap_globalFlow
     (c : Flow.PeriodicTrajectory (globalFlow v hv hcomplete)) (θ : AddCircle c.period) :
     HasMFDerivAt 𝓘(ℝ) I c.circleMap θ

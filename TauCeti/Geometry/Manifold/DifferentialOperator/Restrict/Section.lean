@@ -12,62 +12,67 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting differential operators between sections to open subsets
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff smooth manifold
-`M`, with `W` of finite rank, and let `U ⊆ M` be open. The restrictions `V|_U` and `W|_U` are the
-pullbacks of `V` and `W` along the inclusion of `U`, whose fibres over `x ∈ U` are those of `V`
-and `W` over `x`. A differential operator `P : Γ(V) → Γ(W)` of order at most `m`, in Grothendieck's
-sense (`TauCeti.differentialOperators`), is local
-(`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`), and every smooth section
-`s` of `V|_U` agrees near each point `x ∈ U` with a global smooth section `t` of `V`
-(`ContMDiffSection.exists_eventually_eq_of_opens`), so
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff smooth manifold
+$`M`, with $`W` of finite rank, and let $`U \subseteq M` be open. The restrictions $`V|_U` and
+$`W|_U` are the pullbacks of $`V` and $`W` along the inclusion of $`U`, whose fibres over $`x \in U`
+are those of $`V` and $`W` over $`x`. A differential operator $`P : \Gamma(V) \to \Gamma(W)` of
+order at most $`m`, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), is local
+({name}`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`), and every smooth
+section $`s` of $`V|_U` agrees near each point $`x \in U` with a global smooth section $`t` of $`V`
+({name}`ContMDiffSection.exists_eventually_eq_of_opens`), so
 
-`(P|_U s)(x) = (P t)(x)`
+$`(P|_U s)(x) = (P t)(x)`
 
-is well defined. This gives the restriction `P|_U : Γ(V|_U) → Γ(W|_U)`, a differential operator of
-order at most `m` over `C^∞(U)` (`TopologicalSpace.Opens.restrictSectionDifferentialOperators`).
-It is the unique operator on `U` with `P|_U (t|_U) = (P t)|_U` for every global section `t`
-(`TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`). No continuity of `P` is
-assumed, and boundary points are allowed.
+is well defined. This gives the restriction $`P|_U : \Gamma(V|_U) \to \Gamma(W|_U)`, a differential
+operator of order at most $`m` over $`C^{\infty}(U)`
+({forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators`). It is the unique operator
+on $`U` with $`P|_U (t|_U) = (P t)|_U` for every global section $`t`
+({forward}`TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`). No continuity of
+$`P` is assumed, and boundary points are allowed.
 
 Restriction commutes with composition and with commutators by multiplication operators, and it
-preserves the principal symbol: at an interior point `x ∈ U` the principal symbol of `P|_U` at
-`ξ ∘ ι` is that of `P` at `ξ`, where `ι : T_x U ≃ T_x M` is the identification of the tangent
-spaces (`TauCeti.Manifold.tangentSpaceOpenEquiv`). This is the bundle version of
-`TopologicalSpace.Opens.restrictDifferentialOperators` for operators on smooth functions. It is
-how properties of an operator defined by its principal symbol, such as ellipticity and being of
-Laplace type, pass to open subsets, and how a global operator is compared with its expressions in
-charts and local frames.
+preserves the principal symbol: at an interior point $`x \in U` the principal symbol of $`P|_U` at
+$`\xi \circ \iota` is that of $`P` at $`\xi`, where $`\iota : T_x U \simeq T_x M` is the
+identification of the tangent spaces ({name}`TauCeti.Manifold.tangentSpaceOpenEquiv`). This is the
+bundle version of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Restrict.Basic")}`TopologicalSpace.Opens.restrictDifferentialOperators`
+for operators on smooth functions. It is how properties of an operator defined by its principal
+symbol, such as ellipticity and being of Laplace type, pass to open subsets, and how a global
+operator is compared with its expressions in charts and local frames.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.restrictSectionDifferentialOperators U m`: restriction `P ↦ P|_U` of the
-  differential operators of order at most `m` between sections to the open subset `U`, as a linear
-  map.
+* {forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators` $`U` $`m`: restriction
+  $`P \mapsto P|_U` of the differential operators of order at most $`m` between sections to the open
+  subset $`U`, as a linear map.
 
 ## Main results
 
-* `TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq`:
-  `(P|_U s)(x) = (P t)(x)` for any global section `t` agreeing with `s` near `x`.
-* `TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_restrict`:
-  `P|_U (t|_U) = (P t)|_U`.
-* `TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`: uniqueness of the
+* {forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq`:
+  $`(P|_U s)(x) = (P t)(x)` for any global section $`t` agreeing with $`s` near $`x`.
+* {forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_restrict`:
+  $`P|_U (t|_U) = (P t)|_U`.
+* {forward}`TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`: uniqueness of the
   restriction.
-* `TopologicalSpace.Opens.restrictSectionDifferentialOperators_comp`: restriction commutes with
-  composition.
-* `TauCeti.smulCommutator_restrictSectionDifferentialOperators`: restriction commutes with
+* {forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators_comp`: restriction commutes
+  with composition.
+* {forward}`TauCeti.smulCommutator_restrictSectionDifferentialOperators`: restriction commutes with
   commutators.
-* `TauCeti.sectionPrincipalSymbol_restrictSectionDifferentialOperators`: restriction preserves the
-  principal symbol.
+* {forward}`TauCeti.sectionPrincipalSymbol_restrictSectionDifferentialOperators`: restriction
+  preserves the principal symbol.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (linear differential operators between vector bundles and their locality).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -96,16 +101,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Values of the restriction -/
 
-/-- The value at `x ∈ U` of the restriction of `P` to `U` on `s`: the value at `x` of `P` on a
-global smooth section agreeing with `s` near `x`. -/
+/-- The value at $`x \in U` of the restriction of {lean}`P` to {lean}`U` on {lean}`s`: the value at
+{lean}`x` of {lean}`P` on a global smooth section agreeing with {lean}`s` near {lean}`x`. -/
 private def restrictValue (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (s : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯) (x : U) : W x :=
   P (extendAt s x) x
 
 variable {U} {m k : ℕ}
 
-/-- Two global sections agreeing near `x ∈ U` with the same section of `V|_U` have the same value
-under a differential operator at `x`. -/
+/-- Two global sections agreeing near $`x \in U` with the same section of $`V|_U` have the same
+value under a differential operator at {lean}`x`. -/
 private theorem apply_eq_of_eventuallyEq {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {s : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
@@ -127,8 +132,8 @@ private theorem restrictValue_eq {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞
     restrictValue U P s x = P t x :=
   apply_eq_of_eventuallyEq hP (eventually_extendAt s x) ht
 
-/-- The restriction of `P` applied to `s`, as a smooth section of `W|_U`: near each point it is the
-restriction of `P t` for a global section `t` agreeing with `s` there. -/
+/-- The restriction of {lean}`P` applied to {lean}`s`, as a smooth section of $`W|_U`: near each
+point it is the restriction of $`P(t)` for a global section $`t` agreeing with {lean}`s` there. -/
 private def restrictSection {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (s : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯) :
@@ -145,8 +150,8 @@ private theorem restrictSection_apply {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C�
     restrictSection hP s x = restrictValue U P s x :=
   (rfl)
 
-/-- The restriction of a differential operator as a linear map between the sections of `V|_U` and
-`W|_U`. -/
+/-- The restriction of a differential operator as a linear map between the sections of $`V|_U` and
+$`W|_U`. -/
 private def restrictLinearMap {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ →ₗ[ℝ]
@@ -176,9 +181,9 @@ private theorem restrictLinearMap_apply {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C
 
 variable [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
 
-/-- The restriction of a differential operator of order at most `m` has order at most `m`: a
-section of `V|_U` in `I_x ^ (m + 1) Γ(V|_U)` agrees near `x` with a global section in
-`I_x ^ (m + 1) Γ(V)`, which `P` sends to a section vanishing at `x`. -/
+/-- The restriction of a differential operator of order at most {lean}`m` has order at most
+{lean}`m`: a section of $`V|_U` in $`I_x^{m + 1} \Gamma(V|_U)` agrees near $`x` with a global
+section in $`I_x^{m + 1} \Gamma(V)`, which {lean}`P` sends to a section vanishing at $`x`. -/
 private theorem restrictLinearMap_mem {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     restrictLinearMap (U := U) hP ∈
@@ -205,14 +210,14 @@ private theorem restrictLinearMap_mem {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C�
 /-! ### Restriction of differential operators -/
 
 variable (U m) in
-/-- **Restriction of differential operators between sections to an open subset.** For a
-differential operator `P : Γ(V) → Γ(W)` of order at most `m` and an open subset `U`, the
-restriction `P|_U : Γ(V|_U) → Γ(W|_U)` is the differential operator of order at most `m` over
-`C^∞(U)` whose value on `s` at `x ∈ U` is `(P t)(x)` for any global smooth section `t` agreeing
-with `s` near `x`
-(`TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq`). It is
-characterized by `P|_U (t|_U) = (P t)|_U`
-(`TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`). -/
+/-- *Restriction of differential operators between sections to an open subset.* For a differential
+operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m` and an open subset {lean}`U`, the
+restriction $`P|_U : \Gamma(V|_U) \to \Gamma(W|_U)` is the differential operator of order at most
+{lean}`m` over $`C^{\infty}(U)` whose value on $`s` at $`x \in U` is $`(P(t))(x)` for any global
+smooth section $`t` agreeing with $`s` near $`x`
+({forward}`TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq`). It
+is characterized by $`P|_U (t|_U) = (P t)|_U`
+({forward}`TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff`). -/
 def _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators :
     differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m →ₗ[ℝ]
       differentialOperators ℝ C^∞⟮I, U; ℝ⟯
@@ -236,8 +241,8 @@ def _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators :
     -- The scalar action on the fibre of `W` over `x` is that on the fibre of `W|_U`.
     rfl
 
-/-- **The values of a restricted operator.** If a global section `t` agrees with the section `s`
-of `V|_U` near `x`, then `(P|_U s)(x) = (P t)(x)`. -/
+/-- *The values of a restricted operator.* If a global section {lean}`t` agrees with the section
+{lean}`s` of $`V|_U` near {lean}`x`, then $`(P|_U s)(x) = (P t)(x)`. -/
 theorem _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     {s : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
@@ -248,8 +253,8 @@ theorem _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply
       (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) t x :=
   restrictValue_eq P.property ht
 
-/-- The restriction of `P` sends the restriction of `t` to the restriction of `P t`, with the
-inclusion of `U` left bundled in the pullback-bundle types. -/
+/-- The restriction of {lean}`P` sends the restriction of {lean}`t` to the restriction of $`P(t)`,
+with the inclusion of {lean}`U` left bundled in the pullback-bundle types. -/
 private theorem restrict_apply_restrict
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (t : Cₛ^∞⟮I; F, V⟯) :
@@ -262,7 +267,8 @@ private theorem restrict_apply_restrict
     exact Opens.restrictSectionDifferentialOperators_apply_of_eventuallyEq P
       (.of_forall fun y ↦ (ContMDiffSection.restrict_apply t U y).symm)
 
-/-- The restriction of `P` sends the restriction of `t` to the restriction of `P t`. -/
+/-- The restriction of {lean}`P` sends the restriction of {lean}`t` to the restriction of $`P(t)`.
+-/
 -- As for `ContMDiffSection.restrict_apply`, normalize the inclusion in the implicit pullback-bundle
 -- types for simplification.
 @[simp]
@@ -276,8 +282,9 @@ theorem _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators_apply
         ((P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) t).restrict U) :=
   restrict_apply_restrict P t
 
-/-- **Uniqueness of the restriction.** A differential operator `Q : Γ(V|_U) → Γ(W|_U)` of any order
-with `Q (t|_U) = (P t)|_U` for every global section `t` is the restriction of `P`. -/
+/-- *Uniqueness of the restriction.* A differential operator $`Q : \Gamma(V|_U) \to \Gamma(W|_U)` of
+any order with $`Q (t|_U) = (P t)|_U` for every global section $`t` is the restriction of {lean}`P`.
+-/
 theorem _root_.TopologicalSpace.Opens.eq_coe_restrictSectionDifferentialOperators
     {Q : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F', (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ W⟯}
@@ -299,8 +306,8 @@ theorem _root_.TopologicalSpace.Opens.eq_coe_restrictSectionDifferentialOperator
   -- The fibre of `V|_U` over `y` is the fibre of `V` over `y`.
   exact sub_eq_zero.2 hy.symm
 
-/-- A differential operator `Q : Γ(V|_U) → Γ(W|_U)` is the restriction of `P` exactly when it sends
-the restriction of every global section `t` to the restriction of `P t`. -/
+/-- A differential operator $`Q : \Gamma(V|_U) \to \Gamma(W|_U)` is the restriction of {lean}`P`
+exactly when it sends the restriction of every global section $`t` to the restriction of $`P(t)`. -/
 theorem _root_.TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_iff
     {Q : differentialOperators ℝ C^∞⟮I, U; ℝ⟯
       Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯
@@ -316,9 +323,10 @@ theorem _root_.TopologicalSpace.Opens.eq_restrictSectionDifferentialOperators_if
   rintro rfl t
   exact restrict_apply_restrict P t
 
-/-- **Restriction commutes with composition.** For differential operators `P : Γ(W) → Γ(X)` and
-`Q : Γ(V) → Γ(W)` of orders at most `m` and `k`, the restriction of `P ∘ Q`, an operator of order
-at most `m + k`, is the composition of the restrictions. -/
+/-- *Restriction commutes with composition.* For differential operators
+$`P : \Gamma(W) \to \Gamma(X)` and $`Q : \Gamma(V) \to \Gamma(W)` of orders at most {lean}`m` and
+{lean}`k`, the restriction of $`P \circ Q`, an operator of order at most $`m + k`, is the
+composition of the restrictions. -/
 theorem _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators_comp
     {F'' : Type*} [NormedAddCommGroup F''] [NormedSpace ℝ F''] [FiniteDimensional ℝ F'']
     {X : M → Type*} [TopologicalSpace (TotalSpace F'' X)]
@@ -345,8 +353,9 @@ theorem _root_.TopologicalSpace.Opens.restrictSectionDifferentialOperators_comp
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F']
   [ContMDiffVectorBundle ∞ F' W I] in
-/-- If `Q'` on `U` sends restrictions of global sections to restrictions of their images under
-`Q`, then so do the iterated commutators of `Q'` with the restriction of `f` and of `Q` with `f`. -/
+/-- If {lean}`Q'` on {lean}`U` sends restrictions of global sections to restrictions of their images
+under {lean}`Q`, then so do the iterated commutators of {lean}`Q'` with the restriction of {lean}`f`
+and of {lean}`Q` with {lean}`f`. -/
 private theorem smulCommutator_pow_apply_restrict {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     {Q' : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F', (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ W⟯}
@@ -365,8 +374,8 @@ private theorem smulCommutator_pow_apply_restrict {Q : Cₛ^∞⟮I; F, V⟯ →
       ← ContMDiffSection.restrict_smul_function, h, h, ContMDiffSection.restrict_sub,
       ContMDiffSection.restrict_smul_function]
 
-/-- **Restriction commutes with commutators.** The commutator of `P|_U` with multiplication by the
-restriction of `f` is the restriction of the commutator `[P, f]`. -/
+/-- *Restriction commutes with commutators.* The commutator of $`P|_U` with multiplication by the
+restriction of {lean}`f` is the restriction of the commutator $`[P, f]`. -/
 theorem smulCommutator_restrictSectionDifferentialOperators
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ (m + 1))
     (f : C^∞⟮I, M; ℝ⟯) :
@@ -387,10 +396,10 @@ theorem smulCommutator_restrictSectionDifferentialOperators
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- **Restriction preserves the principal symbol.** At an interior point `x ∈ U`, the principal
-symbol of `P|_U` at `ξ ∘ ι` is the principal symbol of `P` at `ξ`, where `ι : T_x U ≃ T_x M` is the
-identification of the tangent spaces; the fibres of `V|_U` and `W|_U` over `x` are those of `V`
-and `W`. -/
+/-- *Restriction preserves the principal symbol.* At an interior point $`x \in U`, the principal
+symbol of $`P|_U` at $`\xi \circ \iota` is the principal symbol of {lean}`P` at {lean}`ξ`, where
+$`\iota : T_x U \simeq T_x M` is the identification of the tangent spaces; the fibres of $`V|_U` and
+$`W|_U` over {lean}`x` are those of {lean}`V` and {lean}`W`. -/
 theorem sectionPrincipalSymbol_restrictSectionDifferentialOperators {x : U}
     (hx : I.IsInteriorPoint (x : M))
     (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)

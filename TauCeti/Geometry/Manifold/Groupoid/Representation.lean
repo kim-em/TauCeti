@@ -9,55 +9,60 @@ public import TauCeti.CategoryTheory.Groupoid.Representation
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Groupoid.Action
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representations of Lie groupoids on vector bundles
 
-Let `C` be a Lie groupoid (`TauCeti.IsLieGroupoid I J C`) and `V` a smooth real vector bundle with
-fibre `F` over its objects. A representation `ρ` of `C` on the fibres of `V`
-(`TauCeti.GroupoidRepresentation`) acts on the total space `Bundle.TotalSpace F V` along the
-bundle projection (`TauCeti.GroupoidRepresentation.toGroupoidAction`). The representation is
-**smooth** (`TauCeti.GroupoidRepresentation.IsSmooth`) when this is a smooth groupoid action
-(`TauCeti.IsLieGroupoidAction`): the map `(g, v) ↦ g · v`, from the pairs of an arrow and a vector
-over its source to the total space, is smooth. On a proper étale presentation of an orbifold
-(`TauCeti.IsProperEtaleGroupoid`), a smooth vector bundle on the objects with a smooth
-representation of the arrows is a vector orbibundle: the fibres may carry nontrivial
-representations of the isotropy, including of its ineffective part, and the invariant sections
-need not contain a local frame
-(`TauCeti.GroupoidRepresentation.invariants_ofRepresentation_sign_eq_bot`).
+Let $`C` be a Lie groupoid ({name}`TauCeti.IsLieGroupoid`) and $`V` a smooth real vector bundle with
+fibre $`F` over its objects. A representation $`\rho` of $`C` on the fibres of $`V`
+({name}`TauCeti.GroupoidRepresentation`) acts on the total space
+{forward_lean}`Bundle.TotalSpace F V` along the bundle projection
+({name}`TauCeti.GroupoidRepresentation.toGroupoidAction`). The representation is *smooth*
+({forward}`TauCeti.GroupoidRepresentation.IsSmooth`) when this is a smooth groupoid action
+({name}`TauCeti.IsLieGroupoidAction`): the map $`(g, v) \mapsto g \cdot v`, from the pairs of an
+arrow and a vector over its source to the total space, is smooth. On a proper étale presentation of
+an orbifold
+({name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Basic")}`TauCeti.IsProperEtaleGroupoid`), a
+smooth vector bundle on the objects with a smooth representation of the arrows is a vector
+orbibundle: the fibres may carry nontrivial representations of the isotropy, including of its
+ineffective part, and the invariant sections need not contain a local frame
+({name}`TauCeti.GroupoidRepresentation.invariants_ofRepresentation_sign_eq_bot`).
 
 A smooth representation is recognized from a smooth map on all pairs of arrows and vectors that
-restricts to the action (`TauCeti.GroupoidRepresentation.isSmooth_of_contMDiff`), and then smooth
-families of arrows act smoothly on smooth families of vectors over their sources
-(`TauCeti.GroupoidRepresentation.IsSmooth.contMDiff_act`).
+restricts to the action ({forward}`TauCeti.GroupoidRepresentation.isSmooth_of_contMDiff`), and then
+smooth families of arrows act smoothly on smooth families of vectors over their sources
+({forward}`TauCeti.GroupoidRepresentation.IsSmooth.contMDiff_act`).
 
-The basic examples are the global quotients. For a discrete group `G` acting smoothly on a
-manifold `Y`, with the étale Lie groupoid structure on the action groupoid `G ⋉ Y`, every
-representation `σ` of `G` on a finite-dimensional space `F` gives a smooth representation of
-`G ⋉ Y` on the trivial bundle `Y × F`, the arrow labelled `g` acting on fibres by `σ g`
-(`TauCeti.GroupoidRepresentation.isSmooth_ofRepresentation`). For a finite group acting on a
-chart this is the local model `[U/G]` of a vector orbibundle; elements of `G` acting trivially on
-`U` may still act nontrivially on the fibres.
+The basic examples are the global quotients. For a discrete group $`G` acting smoothly on a manifold
+$`Y`, with the étale Lie groupoid structure on the action groupoid $`G \ltimes Y`, every
+representation $`\sigma` of $`G` on a finite-dimensional space $`F` gives a smooth representation of
+$`G \ltimes Y` on the trivial bundle $`Y \times F`, the arrow labelled $`g` acting on fibres by
+$`\sigma g` ({forward}`TauCeti.GroupoidRepresentation.isSmooth_ofRepresentation`). For a finite
+group acting on a chart this is the local model $`[U/G]` of a vector orbibundle; elements of $`G`
+acting trivially on $`U` may still act nontrivially on the fibres.
 
 ## Main definitions
 
-* `TauCeti.GroupoidRepresentation.IsSmooth`: a representation on a smooth vector bundle is smooth
-  when its action on the total space is a smooth groupoid action.
+* {forward}`TauCeti.GroupoidRepresentation.IsSmooth`: a representation on a smooth vector bundle is
+  smooth when its action on the total space is a smooth groupoid action.
 
 ## Main results
 
-* `TauCeti.GroupoidRepresentation.isSmooth_of_contMDiff`: a representation is smooth when its
-  action is the restriction of a smooth map.
-* `TauCeti.GroupoidRepresentation.IsSmooth.contMDiff_act`: smooth families of arrows act smoothly
-  on smooth families of vectors.
-* `TauCeti.GroupoidRepresentation.isSmooth_ofRepresentation`: a representation of a discrete group
-  gives a smooth representation of its action groupoid on a trivial bundle.
+* {forward}`TauCeti.GroupoidRepresentation.isSmooth_of_contMDiff`: a representation is smooth when
+  its action is the restriction of a smooth map.
+* {forward}`TauCeti.GroupoidRepresentation.IsSmooth.contMDiff_act`: smooth families of arrows act
+  smoothly on smooth families of vectors.
+* {forward}`TauCeti.GroupoidRepresentation.isSmooth_ofRepresentation`: a representation of a
+  discrete group gives a smooth representation of its action groupoid on a trivial bundle.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.3 (representations of Lie groupoids).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Cambridge Tracts in Math. 171,
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Cambridge Tracts in Math. 171,
   Cambridge University Press (2007), Section 2.1 (orbifold vector bundles).
 -/
 
@@ -87,11 +92,11 @@ variable {C : Type*} [Category C] [IsGroupoid C]
   {R : Type*} [Semiring R] [∀ m, Module R (V m)]
 
 variable (F) in
-/-- **Smooth representations.** A representation of the Lie groupoid `C` on the fibres of the
-smooth vector bundle `V` is smooth when its action on the total space is a smooth groupoid action:
-the map `(g, v) ↦ g · v` on the pairs of an arrow `g` and a vector `v` over its source is smooth.
-On a proper étale presentation of an orbifold, such a representation makes `V` a vector
-orbibundle. -/
+/-- *Smooth representations.* A representation of the Lie groupoid {lean}`C` on the fibres of the
+smooth vector bundle {lean}`V` is smooth when its action on the total space is a smooth groupoid
+action: the map $`(g, v) \mapsto g \cdot v` on the pairs of an arrow $`g` and a vector $`v` over its
+source is smooth. On a proper étale presentation of an orbifold, such a representation makes
+{lean}`V` a vector orbibundle. -/
 def IsSmooth (ρ : GroupoidRepresentation R C V) : Prop :=
   letI := ρ.toGroupoidAction F
   IsLieGroupoidAction I J (I.prod 𝓘(ℝ, F)) (TotalSpace.proj : TotalSpace F V → C)
@@ -104,7 +109,7 @@ theorem isSmooth_iff (ρ : GroupoidRepresentation R C V) :
   Iff.rfl
 
 /-- A representation is smooth when its action on the pairs of an arrow and a vector over its
-source is the restriction of a smooth map `Φ` on all pairs of an arrow and a vector. -/
+source is the restriction of a smooth map {lean}`Φ` on all pairs of an arrow and a vector. -/
 theorem isSmooth_of_contMDiff (ρ : GroupoidRepresentation R C V)
     {Φ : Quiver.Total C × TotalSpace F V → TotalSpace F V}
     (hΦ : ContMDiff (J.prod (I.prod 𝓘(ℝ, F))) (I.prod 𝓘(ℝ, F)) ∞ Φ)
@@ -115,9 +120,9 @@ theorem isSmooth_of_contMDiff (ρ : GroupoidRepresentation R C V)
   isLieGroupoidAction_of_eq I J (contMDiff_proj (E := V)) hΦ fun q ↦
     (ρ.act_toGroupoidAction F q.val.1 q.val.2 q.property).trans (h _ _ q.property)
 
-/-- **Smooth families act smoothly.** For a smooth representation, if the arrows `a y` and the
-vectors `x y` over their sources depend `C^n` on a parameter `y`, for `n ≤ ∞`, then so do the
-vectors `a y · x y`. -/
+/-- *Smooth families act smoothly.* For a smooth representation, if the arrows $`a(y)` and the
+vectors $`x(y)` over their sources depend $`C^n` on a parameter $`y`, for $`n \le \infty`, then so
+do the vectors $`a y \cdot x y`. -/
 theorem IsSmooth.contMDiff_act {ρ : GroupoidRepresentation R C V} (hρ : ρ.IsSmooth I J F)
     {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
     {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y] {n : ℕ∞ω}
@@ -140,10 +145,10 @@ variable {G Y : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G] [MulA
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [ContMDiffConstSMul I ∞ G Y]
   [IsLieGroupoid I I (ActionCategory G Y)]
 
-/-- **Representations of a discrete group give smooth representations of its action groupoid.**
-For a discrete group `G` acting smoothly on `Y`, a representation `σ` of `G` on `F` gives a smooth
-representation of the étale action groupoid `G ⋉ Y` on the trivial bundle with fibre `F`, the
-arrow labelled `g` acting on fibres by `σ g`. -/
+/-- *Representations of a discrete group give smooth representations of its action groupoid.* For a
+discrete group {lean}`G` acting smoothly on {lean}`Y`, a representation {lean}`σ` of {lean}`G` on
+{lean}`F` gives a smooth representation of the étale action groupoid $`G \ltimes Y` on the trivial
+bundle with fibre {lean}`F`, the arrow labelled $`g` acting on fibres by $`\sigma g`. -/
 theorem isSmooth_ofRepresentation (σ : Representation ℝ G F) :
     (ofRepresentation (Y := Y) σ).IsSmooth I I F := by
   refine isSmooth_of_contMDiff I I _

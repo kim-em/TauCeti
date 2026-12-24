@@ -10,46 +10,52 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.TopForm
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.AdPairing
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.Pointwise
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the integrated pairing of tensorial forms
 
-Let `P → B` be a smooth principal `G`-bundle over an oriented manifold `B` of dimension `m`, and
-let `κ` be a nondegenerate bilinear form on the Lie algebra `𝔤`, invariant under the adjoint
-action. Tensorial forms of type `Ad` are the forms on `B` with values in the adjoint bundle
-`ad P`, and `κ` pairs a tensorial `k`-form `η` and a tensorial `l`-form `η'` to the real form
-`κ(η ∧ η')_B` on the base (`TauCeti.PrincipalBundle.adPairing`). This file proves that the
-integrated pairing `(η, η') ↦ ∫_B κ(η ∧ η')_B` is nondegenerate for `k + l = m`: every nonzero
-tensorial `k`-form `η` has a tensorial `l`-form `η'` with `∫_B κ(η ∧ η')_B ≠ 0`
-(`TauCeti.PrincipalBundle.exists_integralTopForm_adPairing_ne_zero`). This is the nondegeneracy
-behind the Atiyah–Bott form of the connections of a principal bundle and behind the
+Let $`P \to B` be a smooth principal $`G`-bundle over an oriented manifold $`B` of dimension $`m`,
+and let $`\kappa` be a nondegenerate bilinear form on the Lie algebra $`\mathfrak{g}`, invariant
+under the adjoint action. Tensorial forms of type {name}`TauCeti.Lie.Ad` are the forms on $`B` with
+values in the adjoint bundle $`\operatorname{ad}(P)`, and $`\kappa` pairs a tensorial $`k`-form
+$`\eta` and a tensorial $`l`-form $`\eta'` to the real form $`\kappa(\eta \land \eta')_B` on the
+base ({name}`TauCeti.PrincipalBundle.adPairing`). This file proves that the integrated pairing
+$`(\eta, \eta') \mapsto \int_B \kappa(\eta \land \eta')_B` is nondegenerate for $`k + l = m`: every
+nonzero tensorial $`k`-form $`\eta` has a tensorial $`l`-form $`\eta'` with
+$`\int_B \kappa(\eta \land \eta')_B \ne 0`
+({forward}`TauCeti.PrincipalBundle.exists_integralTopForm_adPairing_ne_zero`). This is the
+nondegeneracy behind the Atiyah–Bott form of the connections of a principal bundle and behind the
 identification of the zero level of its curvature moment map with the flat connections.
 
-The test forms are products `(π^* c) ξ` of real forms `c` on the base with sections `ξ` of `ad P`
-(`TauCeti.PrincipalBundle.baseFormSMul`), for which
+The test forms are products $`(\pi^* c)\, \xi` of real forms $`c` on the base with sections $`\xi`
+of $`\operatorname{ad}(P)` ({name}`TauCeti.PrincipalBundle.baseFormSMul`), for which
 
-`κ(η ∧ (π^* c) ξ)_B = κ(η, ξ)_B ∧ c`
+$`\kappa(\eta \land (\pi^* c)\, \xi)_B = \kappa(\eta, \xi)_B \land c`
 
-(`TauCeti.PrincipalBundle.adPairing_baseFormSMul`). If `η` takes a nonzero value `w` at a point
-`x` of the total space, choose `z ∈ 𝔤` with `κ(w, z) ≠ 0` and a section `ξ` of `ad P` with
-`ξ(x) = z` and compact support on the base
-(`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`). Then the real `k`-form
-`κ(η, ξ)_B` on the base is nonzero and compactly supported, so by the nondegeneracy of the
-integrated wedge of real forms (`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`) some
-real `l`-form `c` has `∫_B κ(η, ξ)_B ∧ c ≠ 0`, and `η' = (π^* c) ξ` works. No compactness of the
-base is needed.
+({forward}`TauCeti.PrincipalBundle.adPairing_baseFormSMul`). If $`\eta` takes a nonzero value $`w`
+at a point $`x` of the total space, choose $`z \in \mathfrak{g}` with $`\kappa(w, z) \ne 0` and a
+section $`\xi` of $`\operatorname{ad}(P)` with $`\xi(x) = z` and compact support on the base
+({name}`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`). Then the real $`k`-form
+$`\kappa(\eta, \xi)_B` on the base is nonzero and compactly supported, so by the nondegeneracy of
+the integrated wedge of real forms ({name}`TauCeti.SmoothForm.exists_integralTopForm_wedge_ne_zero`)
+some real $`l`-form $`c` has $`\int_B \kappa(\eta, \xi)_B \land c \ne 0`, and
+$`\eta' = (\pi^* c)\, \xi` works. No compactness of the base is needed.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.adPairing_baseFormSMul`: the pairing with a product `(π^* c) ξ`.
-* `TauCeti.PrincipalBundle.exists_integralTopForm_adPairing_ne_zero`: the integrated pairing of
-  tensorial forms of complementary degrees is nondegenerate.
+* {forward}`TauCeti.PrincipalBundle.adPairing_baseFormSMul`: the pairing with a product
+  $`(\pi^* c)\, \xi`.
+* {forward}`TauCeti.PrincipalBundle.exists_integralTopForm_adPairing_ne_zero`: the integrated
+  pairing of tensorial forms of complementary degrees is nondegenerate.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615 (the invariant pairing of `ad P`-valued forms and
-  the nondegeneracy of the symplectic form on the space of connections).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans. Roy.
+  Soc. London Ser. A 308 (1983), 523–615 (the invariant pairing of $`\operatorname{ad}(P)`-valued
+  forms and the nondegeneracy of the symplectic form on the space of connections).
 -/
 
 public section
@@ -77,8 +83,9 @@ variable {B G : Type*}
   {hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
     (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v}
 
-/-- **The pairing with a product by a form on the base**: for a tensorial form `η`, a real form
-`c` on the base and a section `ξ` of the adjoint bundle, `κ(η ∧ (π^* c) ξ)_B = κ(η, ξ)_B ∧ c`. -/
+/-- *The pairing with a product by a form on the base*: for a tensorial form {lean}`η`, a real form
+{lean}`c` on the base and a section {lean}`ξ` of the adjoint bundle,
+$`\kappa(\eta \land (\pi^* c)\, \xi)_B = \kappa(\eta, \xi)_B \land c`. -/
 theorem adPairing_baseFormSMul (η : adTensorialForms G P IB IG k) (c : SmoothForm IB B ℝ l)
     (ξ : adTensorialForms G P IB IG 0) :
     adPairing κ hκ η (baseFormSMul c ξ) = SmoothForm.wedge (adPairing κ hκ η ξ) c := by
@@ -92,8 +99,8 @@ theorem adPairing_baseFormSMul (η : adTensorialForms G P IB IG k) (c : SmoothFo
     SmoothForm.wedgeWith_apply_zero_right, ContinuousLinearMap.mul_apply',
     ContinuousLinearMap.lsmul_apply, map_smul, smul_eq_mul, mul_comm]
 
-/-- A pairing `κ(η, ξ)_B` with a section `ξ` of the adjoint bundle vanishes at every base point
-over which `ξ` vanishes. -/
+/-- A pairing $`\kappa(\eta, \xi)_B` with a section {lean}`ξ` of the adjoint bundle vanishes at
+every base point over which {lean}`ξ` vanishes. -/
 private theorem adPairing_val_eq_zero (η : adTensorialForms G P IB IG k)
     (ξ : adTensorialForms G P IB IG 0) {b : B}
     (hξ : ∀ x, proj G P x = b →
@@ -109,10 +116,11 @@ private theorem adPairing_val_eq_zero (η : adTensorialForms G P IB IG k)
   rw [show w = fun i ↦ mfderiv (IB.prod IG) IB (proj G P) x (v i) from funext fun i ↦ (hv i).symm,
     h, zero_apply]
 
-/-- **The integrated pairing of tensorial forms is nondegenerate.** Over an oriented manifold `B`
-of positive dimension `m = k + l`, for a nondegenerate bilinear form `κ` on the Lie algebra
-invariant under the adjoint action, every nonzero tensorial `k`-form `η` pairs nontrivially with
-some tensorial `l`-form `η'`: `∫_B κ(η ∧ η')_B ≠ 0`. -/
+/-- *The integrated pairing of tensorial forms is nondegenerate.* Over an oriented manifold
+{lean}`B` of positive dimension $`m = k + l`, for a nondegenerate bilinear form {lean}`κ` on the Lie
+algebra invariant under the adjoint action, every nonzero tensorial {lean}`k`-form {lean}`η` pairs
+nontrivially with some tensorial {lean}`l`-form $`\eta'`:
+$`\int_B \kappa(\eta \land \eta')_B \ne 0`. -/
 theorem exists_integralTopForm_adPairing_ne_zero [FiniteDimensional ℝ EB] [T2Space B]
     [SigmaCompactSpace B] {m : ℕ} [NeZero m] (o : Manifold.Orientation IB B (Fin m))
     (hkl : k + l = m) (hκ' : ∀ u, (∀ z, κ u z = 0) → u = 0) {η : adTensorialForms G P IB IG k}

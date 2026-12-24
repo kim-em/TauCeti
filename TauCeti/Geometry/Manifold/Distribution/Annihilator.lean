@@ -15,6 +15,9 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Annihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilating covectors of distributions and the involutivity criterion
@@ -27,41 +30,44 @@ smooth covector field. No global coorientation is assumed: the section is constr
 neighborhood of the chosen point.
 
 Both statements are read off the local annihilating coframes of
-`TauCeti.IsContMDiffDistribution.exists_local_annihilating_coframe`: the distribution is locally
-the common kernel of independent covector fields, so one of them detects a vector outside it, and
-for a hyperplane field the coframe is a single nowhere-zero covector field with kernel `D`.
+{name}`TauCeti.IsContMDiffDistribution.exists_local_annihilating_coframe`: the distribution is
+locally the common kernel of independent covector fields, so one of them detects a vector outside
+it, and for a hyperplane field the coframe is a single nowhere-zero covector field with kernel $`D`.
 
 On a Hausdorff manifold a bump function extends these local one-forms to global smooth one-forms
 annihilating the distribution everywhere. Together with the invariant formula
-`dα(V, W) = V(α W) - W(α V) - α [V, W]`, this gives the dual description of involutivity: a
-smooth distribution `D` is involutive exactly when `dα` vanishes on `D` for every smooth one-form
-`α` annihilating `D` (`TauCeti.isInvolutiveDistribution_iff_forall_mextDeriv`).
+$`d\alpha(V, W) = V(\alpha(W)) - W(\alpha(V)) - \alpha([V, W])`, this gives the dual description of
+involutivity: a smooth distribution $`D` is involutive exactly when $`d\alpha` vanishes on $`D` for
+every smooth one-form $`\alpha` annihilating $`D`
+({forward}`TauCeti.isInvolutiveDistribution_iff_forall_mextDeriv`).
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.exists_local_annihilator_apply_ne_zero`: a vector outside a
-  `C^n` distribution is detected by a local `C^n` covector field annihilating the distribution.
-* `TauCeti.IsContMDiffDistribution.exists_local_annihilator`: a `C^n` hyperplane distribution is
-  locally the kernel of a nowhere-zero `C^n` covector field.
-* `TauCeti.IsContMDiffDistribution.exists_roughForm_apply_ne_zero` and
-  `TauCeti.IsContMDiffDistribution.exists_roughForm_ker_eq`: the same statements for local
+* {forward}`TauCeti.IsContMDiffDistribution.exists_local_annihilator_apply_ne_zero`: a vector
+  outside a $`C^n` distribution is detected by a local $`C^n` covector field annihilating the
+  distribution.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_local_annihilator`: a $`C^n` hyperplane
+  distribution is locally the kernel of a nowhere-zero $`C^n` covector field.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_roughForm_apply_ne_zero` and
+  {forward}`TauCeti.IsContMDiffDistribution.exists_roughForm_ker_eq`: the same statements for local
   real one-forms.
-* `TauCeti.IsContMDiffDistribution.exists_isSmoothForm_apply_ne_zero`: on a Hausdorff manifold,
-  a vector outside a smooth distribution is detected by a global smooth one-form annihilating it.
-* `TauCeti.IsContMDiffDistribution.exists_isSmoothForm_ker_eq`: on a Hausdorff manifold, a smooth
-  hyperplane distribution is near each point the kernel of a global smooth one-form.
-* `TauCeti.IsInvolutiveDistribution.mextDeriv_apply_eq_zero`: for an involutive `C¹` distribution,
-  the exterior derivative of a (vector-valued) one-form vanishing on it near a point vanishes on it
-  there.
-* `TauCeti.isInvolutiveDistribution_iff_forall_mextDeriv`: a smooth distribution on a Hausdorff
-  manifold is involutive exactly when the exterior derivative of every smooth one-form
+* {forward}`TauCeti.IsContMDiffDistribution.exists_isSmoothForm_apply_ne_zero`: on a Hausdorff
+  manifold, a vector outside a smooth distribution is detected by a global smooth one-form
+  annihilating it.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_isSmoothForm_ker_eq`: on a Hausdorff manifold, a
+  smooth hyperplane distribution is near each point the kernel of a global smooth one-form.
+* {forward}`TauCeti.IsInvolutiveDistribution.mextDeriv_apply_eq_zero`: for an involutive $`C^1`
+  distribution, the exterior derivative of a (vector-valued) one-form vanishing on it near a point
+  vanishes on it there.
+* {forward}`TauCeti.isInvolutiveDistribution_iff_forall_mextDeriv`: a smooth distribution on a
+  Hausdorff manifold is involutive exactly when the exterior derivative of every smooth one-form
   annihilating it vanishes on it.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 19 (local defining
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 19 (local defining
   forms for distributions, and the characterization of involutivity by annihilating one-forms).
-* H. Geiges, *An Introduction to Contact Topology*, Section 1.1 (local contact forms).
+* H. Geiges, _An Introduction to Contact Topology_, Section 1.1 (local contact forms).
 -/
 
 public section
@@ -82,10 +88,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {n : ℕ∞ω} [IsManifold I 1 M] [IsManifold I (n + 1) M]
   {k : ℕ} {D : Π x : M, Submodule 𝕜 (TangentSpace I x)}
 
-/-- A tangent vector `u` outside a `C^n` distribution `D` is detected by a covector field which,
-on an open neighborhood of the base point, is `C^n`, vanishes nowhere and annihilates `D`. The
-covector is a section of the usual hom bundle; its regularity, nonvanishing and annihilation are
-asserted only on the open neighborhood, not outside it. -/
+/-- A tangent vector {lean}`u` outside a $`C^n` distribution {lean}`D` is detected by a covector
+field which, on an open neighborhood of the base point, is $`C^n`, vanishes nowhere and annihilates
+{lean}`D`. The covector is a section of the usual hom bundle; its regularity, nonvanishing and
+annihilation are asserted only on the open neighborhood, not outside it. -/
 theorem IsContMDiffDistribution.exists_local_annihilator_apply_ne_zero
     (hD : IsContMDiffDistribution I n k D) {x : M} {u : TangentSpace I x} (hu : u ∉ D x) :
     ∃ (U : Set M) (α : Π y : M, TangentSpace I y →L[𝕜] 𝕜),
@@ -106,10 +112,10 @@ theorem IsContMDiffDistribution.exists_local_annihilator_apply_ne_zero
     fun v hv ↦ LinearMap.mem_ker.mpr (((hαU y hy).2 v).mp hv j)⟩⟩
 
 omit [FiniteDimensional 𝕜 E] in
-/-- A `C^n` hyperplane distribution is locally the kernel of a nowhere-zero `C^n` covector
+/-- A $`C^n` hyperplane distribution is locally the kernel of a nowhere-zero $`C^n` covector
 field. The covector is a section of the usual hom bundle; its regularity and nonvanishing
 are asserted only on the open neighborhood, not outside it.
-Finite-dimensionality of `E` follows from the rank condition `k + 1 = finrank 𝕜 E`. -/
+Finite-dimensionality of {lean}`E` follows from the rank condition {lean}`k + 1 = finrank 𝕜 E`. -/
 theorem IsContMDiffDistribution.exists_local_annihilator
     (hD : IsContMDiffDistribution I n k D) (hk : k + 1 = finrank 𝕜 E) (x : M) :
     ∃ (U : Set M) (α : Π y : M, TangentSpace I y →L[𝕜] 𝕜),
@@ -136,10 +142,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ∞ω} [IsManifold I 1 M] [IsManifold I (n + 1) M]
   {k : ℕ} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- **A vector outside a distribution is detected by a local annihilating one-form.** For a
-tangent vector `u` outside a `C^n` distribution `D`, the base point has an open neighbourhood `U`
-carrying a one-form `α` of class `C^n` on `U` which vanishes nowhere on `U`, annihilates `D` on
-`U`, and does not vanish on `u`. -/
+/-- *A vector outside a distribution is detected by a local annihilating one-form.* For a tangent
+vector {lean}`u` outside a $`C^n` distribution {lean}`D`, the base point has an open neighbourhood
+$`U` carrying a one-form $`\alpha` of class $`C^n` on $`U` which vanishes nowhere on $`U`,
+annihilates {lean}`D` on $`U`, and does not vanish on {lean}`u`. -/
 theorem IsContMDiffDistribution.exists_roughForm_apply_ne_zero
     (hD : IsContMDiffDistribution I n k D) {x : M} {u : TangentSpace I x} (hu : u ∉ D x) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ α : RoughForm I M ℝ 1,
@@ -159,10 +165,10 @@ theorem IsContMDiffDistribution.exists_roughForm_apply_ne_zero
     exact (haD y hy).2 hv
 
 omit [FiniteDimensional ℝ E] in
-/-- **A hyperplane field is locally the kernel of a one-form.** Every point of a `C^n` distribution
-`D` of rank `k` with `k + 1 = dim E` has an open neighbourhood `U` on which `D` is the kernel of a
-one-form `α` of class `C^n` on `U` which vanishes nowhere on `U`. No coorientation is assumed: the
-form is only defined near the chosen point. -/
+/-- *A hyperplane field is locally the kernel of a one-form.* Every point of a $`C^n` distribution
+{lean}`D` of rank {lean}`k` with $`k + 1 = \dim E` has an open neighbourhood $`U` on which {lean}`D`
+is the kernel of a one-form $`\alpha` of class $`C^n` on $`U` which vanishes nowhere on $`U`. No
+coorientation is assumed: the form is only defined near the chosen point. -/
 theorem IsContMDiffDistribution.exists_roughForm_ker_eq
     (hD : IsContMDiffDistribution I n k D) (hk : k + 1 = finrank ℝ E) (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ α : RoughForm I M ℝ 1,
@@ -194,9 +200,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {k : ℕ} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- **A vector outside a distribution is detected by a global annihilating one-form.** On a
-Hausdorff manifold, for a tangent vector `u` outside a smooth distribution `D`, some smooth
-one-form annihilates `D` at every point and does not vanish on `u`. -/
+/-- *A vector outside a distribution is detected by a global annihilating one-form.* On a Hausdorff
+manifold, for a tangent vector {lean}`u` outside a smooth distribution {lean}`D`, some smooth
+one-form annihilates {lean}`D` at every point and does not vanish on {lean}`u`. -/
 theorem IsContMDiffDistribution.exists_isSmoothForm_apply_ne_zero [T2Space M] [IsManifold I ∞ M]
     (hD : IsContMDiffDistribution I ∞ k D) {x : M} {u : TangentSpace I x} (hu : u ∉ D x) :
     ∃ α : RoughForm I M ℝ 1, IsSmoothForm I ∞ α ∧ α x ![u] ≠ 0 ∧ ∀ y, D y ≤ α.ker y := by
@@ -214,10 +220,11 @@ theorem IsContMDiffDistribution.exists_isSmoothForm_apply_ne_zero [T2Space M] [I
     · simp [RoughForm.mem_ker.mp ((hαD y hy).2 hv)]
     · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hy (hρU h)]
 
-/-- **A hyperplane field is near each point the kernel of a global one-form.** On a Hausdorff
-manifold, every point of a smooth distribution `D` of rank `k` with `k + 1 = dim E` has an open
-neighbourhood `W` on which `D` is the kernel of a smooth one-form `α` on all of `M`, nonvanishing
-on `W`. No coorientation of `D` is assumed: away from `W` the form need not define `D`. -/
+/-- *A hyperplane field is near each point the kernel of a global one-form.* On a Hausdorff
+manifold, every point of a smooth distribution {lean}`D` of rank {lean}`k` with $`k + 1 = \dim E`
+has an open neighbourhood $`W` on which {lean}`D` is the kernel of a smooth one-form $`\alpha` on
+all of {lean}`M`, nonvanishing on $`W`. No coorientation of {lean}`D` is assumed: away from $`W` the
+form need not define {lean}`D`. -/
 theorem IsContMDiffDistribution.exists_isSmoothForm_ker_eq [T2Space M] [IsManifold I ∞ M]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E) (x : M) :
     ∃ W : Set M, IsOpen W ∧ x ∈ W ∧ ∃ α : RoughForm I M ℝ 1, IsSmoothForm I ∞ α ∧
@@ -241,10 +248,11 @@ section Local
 variable {n : ℕ∞ω} [IsManifold I 1 M]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Involutive distributions are annihilated by the exterior derivatives of their annihilators.**
-If a `C^n` distribution `D`, with `n ≠ 0`, is involutive and a one-form `φ` with values in a normed
-space `F`, differentiable at `x`, vanishes on `D` near `x`, then `dφ_x (v, w) = 0` for all `v` and
-`w` in `D x`. No finite-dimensionality is needed. -/
+/-- *Involutive distributions are annihilated by the exterior derivatives of their annihilators.* If
+a $`C^n` distribution {lean}`D`, with $`n \ne 0`, is involutive and a one-form {lean}`φ` with values
+in a normed space {lean}`F`, differentiable at {lean}`x`, vanishes on {lean}`D` near {lean}`x`, then
+$`d\varphi_x(v, w) = 0` for all {lean}`v` and {lean}`w` in {lean}`D x`. No finite-dimensionality is
+needed. -/
 theorem IsInvolutiveDistribution.mextDeriv_apply_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hDi : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I n k D)
     (hn : n ≠ 0) {φ : RoughForm I M F 1} {x : M}
@@ -273,9 +281,9 @@ theorem IsInvolutiveDistribution.mextDeriv_apply_eq_zero {F : Type*} [NormedAddC
 
 end Local
 
-/-- **Involutivity through annihilating one-forms.** A smooth distribution `D` on a Hausdorff
-manifold is involutive exactly when, for every smooth one-form `α` annihilating `D`, the
-exterior derivative `dα` vanishes on pairs of vectors of `D`. -/
+/-- *Involutivity through annihilating one-forms.* A smooth distribution {lean}`D` on a Hausdorff
+manifold is involutive exactly when, for every smooth one-form $`\alpha` annihilating {lean}`D`, the
+exterior derivative $`d\alpha` vanishes on pairs of vectors of {lean}`D`. -/
 theorem isInvolutiveDistribution_iff_forall_mextDeriv [T2Space M] [IsManifold I ∞ M]
     (hD : IsContMDiffDistribution I ∞ k D) :
     IsInvolutiveDistribution I D ↔ ∀ α : RoughForm I M ℝ 1, IsSmoothForm I ∞ α →

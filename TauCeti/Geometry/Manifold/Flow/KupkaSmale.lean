@@ -13,93 +13,101 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.Geometry.Manifold.Flow.Monodromy
 import TauCeti.Geometry.Manifold.Flow.Parametric
 import TauCeti.Geometry.Manifold.Flow.ShiftPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic perturbations make closed orbits nondegenerate
 
-Let `v` be a smooth vector field on a smooth manifold `M` with finite-dimensional boundaryless
-model `E`, and let `p` lie on a closed orbit of `v` of least period `T₀ > 0`. This file shows that
-the flow-box translations of `TauCeti.Geometry.Manifold.Flow.ShiftPerturbation` make the closed
-orbits near this one nondegenerate for almost every value of the parameter: this is the density
-step of the Kupka–Smale theorem for one closed orbit. It then extends this to a compact family `S`
-of closed orbits of least period: a single finite sum of flow-box translation families makes, for
-almost every (and so for a dense set of) parameters, every closed orbit near `S` nondegenerate.
+Let $`v` be a smooth vector field on a smooth manifold $`M` with finite-dimensional boundaryless
+model $`E`, and let $`p` lie on a closed orbit of $`v` of least period $`T_0 > 0`. This file shows
+that the flow-box translations of {module}`TauCeti.Geometry.Manifold.Flow.ShiftPerturbation` make
+the closed orbits near this one nondegenerate for almost every value of the parameter: this is the
+density step of the Kupka–Smale theorem for one closed orbit. It then extends this to a compact
+family $`S` of closed orbits of least period: a single finite sum of flow-box translation families
+makes, for almost every (and so for a dense set of) parameters, every closed orbit near $`S`
+nondegenerate.
 
-**The family.** For every neighbourhood `N` of `p`,
-`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top` supplies a linear family `W` of
-smooth vector fields, vanishing outside a compact subset of `N`, such that the derivative `D` at
-`w = 0` of `w ↦ Φ^{v + W · w}_{T₀}(p)` satisfies `range D + ℝ ∙ v p = T_p M`. The fields
-`v + W · w`, `w ∈ E`, form a smooth family (`ContMDiff.add_clm_apply_param`).
+*The family.* For every neighbourhood $`N` of $`p`,
+{name}`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top` supplies a linear family $`W`
+of smooth vector fields, vanishing outside a compact subset of $`N`, such that the derivative $`D`
+at $`w = 0` of $`w \mapsto \Phi^{v + W \cdot w}_{T_0}(p)` satisfies
+$`\operatorname{range} D + \mathbb{R} \cdot v(p) = T_p M`. The fields $`v + W \cdot w`, $`w \in E`,
+form a smooth family ({name}`ContMDiff.add_clm_apply_param`).
 
-**The closed-orbit equation.** Read in the chart `φ` at `p`, the closed orbits of the family are
-the zeros of
+*The closed-orbit equation.* Read in the chart $`\varphi` at $`p`, the closed orbits of the family
+are the zeros of
 
-`F((t, y), w) = φ (Φ^{v + W · w}_t (φ⁻¹ y)) - y`.
+$`F((t, y), w) = \varphi(\Phi^{v + W \cdot w}_t(\varphi^{-1}(y))) - y`.
 
-Its derivative in the directions of `t` and `w` at `((T₀, φ p), 0)` is `(τ, w') ↦ τ • v p + D w'`
-in the chart, which is onto by the choice of `W`. Its derivative in `(t, y)` at a solution
-`((t, φ x), w)` is `(τ, η) ↦ τ • v x + (DΦ_t - 1) ξ` read in the chart, with `η` the chart image
-of `ξ`; when it is onto, the closed orbit through `x` is nondegenerate
-(`TauCeti.not_hasEigenvalue_returnDerivative_of_surjective`). Time translation is not removed:
+Its derivative in the directions of $`t` and $`w` at $`((T_0, \varphi p), 0)` is
+$`(\tau, w') \mapsto \tau \cdot v p + D w'` in the chart, which is onto by the choice of $`W`. Its
+derivative in $`(t, y)` at a solution $`((t, \varphi x), w)` is
+$`(\tau, \eta) \mapsto \tau \cdot v(x) + (D\Phi_t - 1)\xi` read in the chart, with $`\eta` the chart
+image of $`\xi`; when it is onto, the closed orbit through $`x` is nondegenerate
+({name}`TauCeti.not_hasEigenvalue_returnDerivative_of_surjective`). Time translation is not removed:
 the closed-orbit equation has one more unknown than equations, and when its fixed-parameter
-linearization is onto, the eigenvalue `1` of the monodromy is simple, which is nondegeneracy.
+linearization is onto, the eigenvalue $`1` of the monodromy is simple, which is nondegeneracy.
 
-**Parametric transversality.** The local measure form of the parametric transversality theorem,
-`TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`, then puts
-the parameters `w` near `0` that carry a nearby solution with non-surjective fixed-parameter
-linearization in a set of Haar measure zero. This holds for every smooth family `V` of fields
-indexed by a finite-dimensional space whose parameter derivative `D` satisfies
-`range D + ℝ ∙ V 0 p = T_p M`
-(`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`), and in
-particular for the flow-box family
-(`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`). The good parameters of the
-flow-box family are dense (`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add`).
+*Parametric transversality.* The local measure form of the parametric transversality theorem,
+{name}`TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`, then
+puts the parameters $`w` near $`0` that carry a nearby solution with non-surjective fixed-parameter
+linearization in a set of Haar measure zero. This holds for every smooth family $`V` of fields
+indexed by a finite-dimensional space whose parameter derivative $`D` satisfies
+$`\operatorname{range} D + \mathbb{R} \cdot V(0)(p) = T_p M`
+({forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`),
+and in particular for the flow-box family
+({forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`). The good parameters of
+the flow-box family are dense
+({forward}`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add`).
 
-**Compact families of closed orbits.** Closed orbits need not be isolated: a field may have a
-whole continuum of degenerate closed orbits, such as the rotation of a sphere. Let `S` be a compact
-set of pairs `(T, x)`, each a closed orbit of `v` through `x` of least period `T > 0`. The closed
-orbits near all of `S` are made nondegenerate by a single finite-dimensional family
-(`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`), the sum
-`v + ∑ᵢ Wᵢ · wᵢ` of flow-box translation families at finitely many closed orbits `(Tᵢ, pᵢ)` of `S`.
-The point is that the derivative of the closed-orbit equation of the family at `pᵢ`, read in the
-chart at `pᵢ`, stays onto at every point `((T, φ x), 0)` near `((Tᵢ, φ pᵢ), 0)`, since surjective
-linear maps form an open set (`TauCeti.isOpen_setOf_surjective`); so each `(Tᵢ, pᵢ)` controls a
-neighbourhood of itself in `S`, and finitely many of them cover `S`. Adding further parameters
-keeps the derivative onto, so the summed family has an onto derivative at every closed orbit of
-`S`, and the local theorem at the finitely many points of a cover of `{0} × S` gives a
-neighbourhood of `{0} × S` on which, for almost every parameter, every closed orbit is
-nondegenerate. The good parameters are dense
-(`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`). Since there
-are almost no bad parameters for every additive Haar measure, the statement does not depend on a
-choice of measure on the parameter space, whose dimension depends on the cover.
+*Compact families of closed orbits.* Closed orbits need not be isolated: a field may have a whole
+continuum of degenerate closed orbits, such as the rotation of a sphere. Let $`S` be a compact set
+of pairs $`(T, x)`, each a closed orbit of $`v` through $`x` of least period $`T > 0`. The closed
+orbits near all of $`S` are made nondegenerate by a single finite-dimensional family
+({forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`), the sum
+$`v + \sum_i W_i \cdot w_i` of flow-box translation families at finitely many closed orbits
+$`(T_i, p_i)` of $`S`. The point is that the derivative of the closed-orbit equation of the family
+at $`p_i`, read in the chart at $`p_i`, stays onto at every point $`((T, \varphi x), 0)` near
+$`((T_i, \varphi p_i), 0)`, since surjective linear maps form an open set
+({name}`TauCeti.isOpen_setOf_surjective`); so each $`(T_i, p_i)` controls a neighbourhood of itself
+in $`S`, and finitely many of them cover $`S`. Adding further parameters keeps the derivative onto,
+so the summed family has an onto derivative at every closed orbit of $`S`, and the local theorem at
+the finitely many points of a cover of $`\{0\} \times S` gives a neighbourhood of $`\{0\} \times S`
+on which, for almost every parameter, every closed orbit is nondegenerate. The good parameters are
+dense ({forward}`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`).
+Since there are almost no bad parameters for every additive Haar measure, the statement does not
+depend on a choice of measure on the parameter space, whose dimension depends on the cover.
 
-The statements concern the closed orbits with period near the least periods of `S`; covers of
-these orbits, with periods near multiples of the least periods, and the passage to all closed
-orbits of bounded period in a compact window are not treated here. Openness of nondegeneracy is
-`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`.
+The statements concern the closed orbits with period near the least periods of $`S`; covers of these
+orbits, with periods near multiples of the least periods, and the passage to all closed orbits of
+bounded period in a compact window are not treated here. Openness of nondegeneracy is
+{name (scope := "TauCeti.Geometry.Manifold.Flow.VectorFieldSpace")}`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`.
 
 ## Main results
 
-* `TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`: for a
-  smooth family `V` of fields whose parameter derivative at a closed orbit of `V 0` spans `T_p M`
-  together with the field, for almost every small `w`, every closed orbit of `V w` through a point
-  near `p` with period near `T₀` is nondegenerate.
-* `TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`: for almost every small `w`,
-  every closed orbit of `v + W · w` through a point near `p` with period near `T₀` is
+* {forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`:
+  for a smooth family $`V` of fields whose parameter derivative at a closed orbit of $`V(0)` spans
+  $`T_p M` together with the field, for almost every small $`w`, every closed orbit of $`V(w)`
+  through a point near $`p` with period near $`T_0` is nondegenerate.
+* {forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`: for almost every small
+  $`w`, every closed orbit of $`v + W \cdot w` through a point near $`p` with period near $`T_0` is
   nondegenerate.
-* `TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add`: the parameters with this
-  property are dense.
-* `TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`: for a compact
-  set `S` of closed orbits of least period, a finite-dimensional linear family `W` such that for
-  almost every small `w`, every closed orbit of `v + W · w` near `S` is nondegenerate.
-* `TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`: the
+* {forward}`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add`: the parameters with
+  this property are dense.
+* {forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`: for a
+  compact set $`S` of closed orbits of least period, a finite-dimensional linear family $`W` such
+  that for almost every small $`w`, every closed orbit of $`v + W \cdot w` near $`S` is
+  nondegenerate.
+* {forward}`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`: the
   parameters with this property are dense.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -121,8 +129,8 @@ section ChartOrbitEquation
 variable {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ]
   {V : Λ → (x : M) → TangentSpace I x}
 
-/-- The closed-orbit equation `φ (Φ^{V w}_t (φ⁻¹ y)) - y` of a family of vector fields, read in the
-chart `φ` at `p`. -/
+/-- The closed-orbit equation $`\varphi(\Phi^{V(w)}_t(\varphi^{-1}(y))) - y` of a family of vector
+fields, read in the chart $`\varphi` at {lean}`p`. -/
 private def chartOrbitEquation (V : Λ → (x : M) → TangentSpace I x) (p : M) :
     (ℝ × E) × Λ → E :=
   fun z ↦ extChartAt I p (flowOf (V z.2) z.1.1 ((extChartAt I p).symm z.1.2)) - z.1.2
@@ -154,9 +162,9 @@ private theorem contDiffAt_chartOrbitEquation {w : Λ} {t : ℝ} {x : M}
   rw [contMDiffAt_iff_contDiffAt] at h
   exact h.sub contDiff_fst.snd.contDiffAt
 
-/-- The derivative of the closed-orbit equation in `(t, y)` at a solution `((t, φ x), w)`: the
-vector `(τ, η)` is sent to `τ • V w x + (DΦ_t - 1) ξ` read in the chart, where `ξ` is the tangent
-vector at `x` read as `η` in the chart. -/
+/-- The derivative of the closed-orbit equation in $`(t, y)` at a solution $`((t, \varphi x), w)`:
+the vector $`(\tau, \eta)` is sent to $`\tau \cdot V(w)(x) + (D\Phi_t - 1)\xi` read in the chart,
+where $`\xi` is the tangent vector at {lean}`x` read as {lean}`η` in the chart. -/
 private theorem fderiv_chartOrbitEquation_add {w : Λ} {t : ℝ} {x : M}
     (hx : x ∈ (extChartAt I p).source) (hdom : (t, x) ∈ flowDomain (V w))
     (hfx : flowOf (V w) t x = x) (τ : ℝ) (η : E) :
@@ -203,8 +211,8 @@ private theorem fderiv_chartOrbitEquation_add {w : Λ} {t : ℝ} {x : M}
   refine (congrArg (mfderiv I 𝓘(ℝ, E) φ (flowOf (V w) t (φ.symm (φ x)))) hval).trans ?_
   rw [hx', hfx, map_add, map_smul]
 
-/-- At a solution `((t, φ x), w)` of the closed-orbit equation, if its derivative in `(t, y)` is
-onto, the closed orbit of `V w` through `x` is nondegenerate. -/
+/-- At a solution $`((t, \varphi x), w)` of the closed-orbit equation, if its derivative in
+$`(t, y)` is onto, the closed orbit of {lean}`V w` through {lean}`x` is nondegenerate. -/
 private theorem not_hasEigenvalue_returnDerivative_of_surjective_fderiv_chartOrbitEquation
     {w : Λ} {t : ℝ} {x : M} {g : M → ℝ} (hx : x ∈ (extChartAt I p).source)
     (hdom : (t, x) ∈ flowDomain (V w)) (hfx : flowOf (V w) t x = x)
@@ -240,8 +248,8 @@ private theorem not_hasEigenvalue_returnDerivative_of_surjective_fderiv_chartOrb
   change A (Φ (B η)) = A (u' + B η - τ • v')
   rw [map_sub, map_add, hAB, map_smul, eq_sub_iff_add_eq, ← hτη', key, map_smul, add_comm]
 
-/-- At a solution `((T₀, φ p), 0)`, the derivative of the closed-orbit equation in the parameter
-is the derivative `D` of `w ↦ Φ^{V w}_{T₀}(p)` read in the chart. -/
+/-- At a solution $`((T_0, \varphi p), 0)`, the derivative of the closed-orbit equation in the
+parameter is the derivative {lean}`D` of $`w \mapsto \Phi^{V w}_{T_0}(p)` read in the chart. -/
 private theorem fderiv_chartOrbitEquation_param {T₀ : ℝ}
     (hP : (T₀, p) ∈ flowDomain (V 0)) (hp : flowOf (V 0) T₀ p = p)
     {D : Λ →L[ℝ] TangentSpace I (flowOf (V 0) T₀ p)}
@@ -268,9 +276,9 @@ private theorem fderiv_chartOrbitEquation_param {T₀ : ℝ}
       (Eventually.of_forall fun w ↦ by simp [chartOrbitEquation, φ])
   exact congrArg (· w') (h2.unique h3)
 
-/-- At a closed orbit of `V 0` through `p` of period `T₀`, if the derivative `D` in the parameter
-of the time-`T₀` image `w ↦ Φ^{V w}_{T₀}(p)` and the field span `T_p M`, the derivative of the
-closed-orbit equation in `(t, w)` is onto. -/
+/-- At a closed orbit of {lean}`V 0` through {lean}`p` of period {lean}`T₀`, if the derivative
+{lean}`D` in the parameter of the time-{lean}`T₀` image $`w \mapsto \Phi^{V w}_{T_0}(p)` and the
+field span $`T_p M`, the derivative of the closed-orbit equation in $`(t, w)` is onto. -/
 private theorem surjective_fderiv_chartOrbitEquation {T₀ : ℝ}
     (hP : (T₀, p) ∈ flowDomain (V 0)) (hp : flowOf (V 0) T₀ p = p)
     {D : Λ →L[ℝ] TangentSpace I (flowOf (V 0) T₀ p)}
@@ -317,11 +325,12 @@ private theorem surjective_fderiv_chartOrbitEquation {T₀ : ℝ}
   -- `TangentSpace` to the model space `E`.
   rfl
 
-/-- **Parametric transversality at a submersive point of the closed-orbit equation.** Let `x` lie
-in the chart at `p` on a closed orbit of `V 0` of period `T`. If the derivative of the closed-orbit
-equation, read in the chart at `p`, is onto at `((T, φ x), 0)`, there is a neighbourhood `U` of
-`(0, T, x)` such that for almost every `w`, every closed orbit of `V w` through a point `y` with
-period `t` and `(w, t, y) ∈ U` is nondegenerate. -/
+/-- *Parametric transversality at a submersive point of the closed-orbit equation.* Let {lean}`x`
+lie in the chart at {lean}`p` on a closed orbit of {lean}`V 0` of period {lean}`T`. If the
+derivative of the closed-orbit equation, read in the chart at {lean}`p`, is onto at
+$`((T, \varphi x), 0)`, there is a neighbourhood $`U` of $`(0, T, x)` such that for almost every
+$`w`, every closed orbit of $`V(w)` through a point $`y` with period $`t` and $`(w, t, y) \in U` is
+nondegenerate. -/
 private theorem exists_ae_not_hasEigenvalue_returnDerivative_of_surjective_fderiv
     [MeasurableSpace Λ] [BorelSpace Λ] (μ : Measure Λ) [μ.IsAddHaarMeasure] {T : ℝ} {x : M}
     (hx : x ∈ (extChartAt I p).source) (hdom : (T, x) ∈ flowDomain (V 0))
@@ -357,10 +366,10 @@ private theorem exists_ae_not_hasEigenvalue_returnDerivative_of_surjective_fderi
     fun hsurj ↦ h1 (not_hasEigenvalue_returnDerivative_of_surjective_fderiv_chartOrbitEquation
       hV hy hdom' hfy hg hgv hsurj)⟩
 
-/-- **The closed-orbit equation stays submersive nearby.** If the derivative of the closed-orbit
-equation, read in the chart at `p`, is onto at `((T, φ x), 0)`, it is onto at `((t, φ y), 0)` for
-all `(t, y)` near `(T, x)`, since surjective linear maps onto the finite-dimensional model form an
-open set. -/
+/-- *The closed-orbit equation stays submersive nearby.* If the derivative of the closed-orbit
+equation, read in the chart at {lean}`p`, is onto at $`((T, \varphi x), 0)`, it is onto at
+$`((t, \varphi y), 0)` for all $`(t, y)` near $`(T, x)`, since surjective linear maps onto the
+finite-dimensional model form an open set. -/
 private theorem eventually_surjective_fderiv_chartOrbitEquation {T : ℝ} {x : M}
     (hx : x ∈ (extChartAt I p).source) (hdom : (T, x) ∈ flowDomain (V 0))
     (hfx : flowOf (V 0) T x ∈ (extChartAt I p).source)
@@ -377,10 +386,11 @@ private theorem eventually_surjective_fderiv_chartOrbitEquation {T : ℝ} {x : M
     with z hz hz'
   exact ⟨hz, hz'⟩
 
-/-- **More parameters keep the closed-orbit equation submersive.** If the family `u ↦ V (L u)`,
-for a continuous linear map `L`, has an onto derivative of its closed-orbit equation at
-`((t, φ x), 0)`, so does the family `V`: the closed-orbit equation of `u ↦ V (L u)` is that of `V`
-composed with `L` in the parameter. -/
+/-- *More parameters keep the closed-orbit equation submersive.* If the family
+{lean}`fun u ↦ V (L u)`, for a continuous linear map {lean}`L`, has an onto derivative of its
+closed-orbit equation at $`((t, \varphi x), 0)`, so does the family {lean}`V`: the closed-orbit
+equation of {lean}`fun u ↦ V (L u)` is that of {lean}`V` composed with {lean}`L` in the parameter.
+-/
 private theorem surjective_fderiv_chartOrbitEquation_of_comp {Λ' : Type*}
     [NormedAddCommGroup Λ'] [NormedSpace ℝ Λ'] (L : Λ' →L[ℝ] Λ) {t : ℝ} {x : M}
     (hx : x ∈ (extChartAt I p).source) (hdom : (t, x) ∈ flowDomain (V 0))
@@ -399,13 +409,14 @@ private theorem surjective_fderiv_chartOrbitEquation_of_comp {Λ' : Type*}
   rw [hG, fderiv_comp _ hd G.differentiableAt, G.fderiv, hG0] at hsurj
   exact Function.Surjective.of_comp (g := G) hsurj
 
-/-- **Generic parameters make a closed orbit nondegenerate.** Let `V` be a smooth family of
-vector fields indexed by a finite-dimensional space `Λ`, and let `p` lie on a closed orbit of
-`V 0` of period `T₀`. If the derivative `D` at `w = 0` of `w ↦ Φ^{V w}_{T₀}(p)` and the field
-span `T_p M`, there is a neighbourhood `U` of `(0, T₀, p)` in `Λ × ℝ × M` such that for almost
-every `w`, for additive Haar measure on `Λ`, every closed orbit of `V w` through a point `x` with
-period `t` and `(w, t, x) ∈ U` is nondegenerate: `1` is not an eigenvalue of the linearized return
-map of any section through `x` transverse to the field. -/
+/-- *Generic parameters make a closed orbit nondegenerate.* Let {lean}`V` be a smooth family of
+vector fields indexed by a finite-dimensional space {lean}`Λ`, and let {lean}`p` lie on a closed
+orbit of {lean}`V 0` of period {lean}`T₀`. If the derivative {lean}`D` at $`w = 0` of
+$`w \mapsto \Phi^{V w}_{T_0}(p)` and the field span $`T_p M`, there is a neighbourhood $`U` of
+$`(0, T_0, p)` in $`\Lambda \times \mathbb{R} \times M` such that for almost every $`w`, for
+additive Haar measure on {lean}`Λ`, every closed orbit of $`V(w)` through a point $`x` with period
+$`t` and $`(w, t, x) \in U` is nondegenerate: $`1` is not an eigenvalue of the linearized return map
+of any section through $`x` transverse to the field. -/
 theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top
     [MeasurableSpace Λ] [BorelSpace Λ] (μ : Measure Λ) [μ.IsAddHaarMeasure] {T₀ : ℝ}
     (hP : (T₀, p) ∈ flowDomain (V 0)) (hp : flowOf (V 0) T₀ p = p)
@@ -422,14 +433,15 @@ theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq
 
 end ChartOrbitEquation
 
-/-- **Generic flow-box perturbations make a closed orbit nondegenerate.** Let `v` be a smooth
-vector field on a smooth manifold with finite-dimensional boundaryless model `E`, and let `p` lie
-on a closed orbit of `v` of least period `T₀ > 0`. For every neighbourhood `N` of `p` there is a
-linear family `W` of smooth vector fields, vanishing outside a compact subset of `N`, and a
-neighbourhood `U` of `(0, T₀, p)` in `E × ℝ × M`, such that for almost every `w`, for additive Haar
-measure on `E`, every closed orbit of `v + W · w` through a point `x` with period `t` and
-`(w, t, x) ∈ U` is nondegenerate: `1` is not an eigenvalue of the linearized return map of any
-section through `x` transverse to the field. -/
+/-- *Generic flow-box perturbations make a closed orbit nondegenerate.* Let {lean}`v` be a smooth
+vector field on a smooth manifold with finite-dimensional boundaryless model {lean}`E`, and let
+{lean}`p` lie on a closed orbit of {lean}`v` of least period $`T_0 > 0`. For every neighbourhood
+{lean}`N` of {lean}`p` there is a linear family $`W` of smooth vector fields, vanishing outside a
+compact subset of {lean}`N`, and a neighbourhood $`U` of $`(0, T_0, p)` in
+$`E \times \mathbb{R} \times M`, such that for almost every $`w`, for additive Haar measure on
+{lean}`E`, every closed orbit of $`v + W \cdot w` through a point $`x` with period $`t` and
+$`(w, t, x) \in U` is nondegenerate: $`1` is not an eigenvalue of the linearized return map of any
+section through $`x` transverse to the field. -/
 theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add [MeasurableSpace E]
     [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {v : (x : M) → TangentSpace I x}
     {T₀ : ℝ} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -457,10 +469,10 @@ theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add [MeasurableSpace
     hVs μ (by rwa [hV0]) (by rwa [hV0]) hD ?_
   rwa [hV0]
 
-/-- **Nondegenerating parameters are dense.** In the situation of
-`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`, the parameters `w` for which
-every closed orbit of `v + W · w` through a point `x` with period `t` and `(w, t, x) ∈ U` is
-nondegenerate form a dense subset of `E`. -/
+/-- *Nondegenerating parameters are dense.* In the situation of
+{name}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add`, the parameters $`w` for
+which every closed orbit of $`v + W \cdot w` through a point $`x` with period $`t` and
+$`(w, t, x) \in U` is nondegenerate form a dense subset of {lean}`E`. -/
 theorem exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add {v : (x : M) → TangentSpace I x}
     {T₀ : ℝ} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hT₀ : 0 < T₀) (hP : (T₀, p) ∈ flowDomain v) (hp : flowOf v T₀ p = p)
@@ -477,10 +489,10 @@ theorem exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add {v : (x : M) 
     exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add Measure.addHaar hv hT₀ hP hp hmin hN
   exact ⟨W, hW, hK, U, hU, Measure.dense_of_ae hae⟩
 
-/-- At a closed orbit through `p` of least period `T₀`, the flow-box translation family of
-`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top` has an onto derivative of its
-closed-orbit equation, read in the chart at `p`, at every point `((t, φ x), 0)` with `(t, x)` near
-`(T₀, p)`. -/
+/-- At a closed orbit through {lean}`p` of least period {lean}`T₀`, the flow-box translation family
+of {name}`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top` has an onto derivative of
+its closed-orbit equation, read in the chart at {lean}`p`, at every point $`((t, \varphi x), 0)`
+with $`(t, x)` near $`(T_0, p)`. -/
 private theorem exists_eventually_surjective_fderiv_chartOrbitEquation_add
     {v : (x : M) → TangentSpace I x} {T₀ : ℝ}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -507,12 +519,12 @@ private theorem exists_eventually_surjective_fderiv_chartOrbitEquation_add
     (by rwa [hV0, hp])
     (surjective_fderiv_chartOrbitEquation hVs (by rwa [hV0]) (by rwa [hV0]) hD (by rwa [hV0]))
 
-/-- **A summed family transverse along a compact family of closed orbits.** For a compact set `S`
-of closed orbits of least period, there is a linear family `W` of smooth vector fields indexed by
-some `Fin n → E`, vanishing outside a compact subset of `N`, such that at every closed orbit
-`(T, x)` of `S` the closed-orbit equation of `v + W · w`, read in the chart at some point `p`, has
-an onto derivative at `((T, φ x), 0)`. It is the sum of the flow-box translation families at
-finitely many closed orbits of `S`. -/
+/-- *A summed family transverse along a compact family of closed orbits.* For a compact set
+{lean}`S` of closed orbits of least period, there is a linear family $`W` of smooth vector fields
+indexed by some {forward_lean}`Fin n → E`, vanishing outside a compact subset of {lean}`N`, such
+that at every closed orbit $`(T, x)` of {lean}`S` the closed-orbit equation of $`v + W \cdot w`,
+read in the chart at some point $`p`, has an onto derivative at $`((T, \varphi x), 0)`. It is the
+sum of the flow-box translation families at finitely many closed orbits of {lean}`S`. -/
 private theorem exists_forall_surjective_fderiv_chartOrbitEquation_add
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -572,15 +584,16 @@ private theorem exists_forall_surjective_fderiv_chartOrbitEquation_add
   exact ⟨(σ i).2, hzi, surjective_fderiv_chartOrbitEquation_of_comp
     (hv.add_clm_apply_param hW) _ hzi (by rwa [hV0]) (by rwa [hV0, hzp]) hsurj⟩
 
-/-- **Generic flow-box perturbations make a compact family of closed orbits nondegenerate.** Let
-`v` be a smooth vector field on a smooth manifold with finite-dimensional boundaryless model `E`,
-and let `S` be a compact set of pairs `(T, x)`, each a closed orbit of `v` through `x` of least
-period `T > 0`. For every neighbourhood `N` of the points `x` of `S` there is a linear family `W`
-of smooth vector fields indexed by some `Fin n → E`, vanishing outside a compact subset of `N`,
-and a neighbourhood `U` of `{0} × S` in `(Fin n → E) × ℝ × M`, such that for almost every `w`, for
-every additive Haar measure, every closed orbit of `v + W · w` through a point `x` with period `t`
-and `(w, t, x) ∈ U` is nondegenerate: `1` is not an eigenvalue of the linearized return map of any
-section through `x` transverse to the field. -/
+/-- *Generic flow-box perturbations make a compact family of closed orbits nondegenerate.* Let
+{lean}`v` be a smooth vector field on a smooth manifold with finite-dimensional boundaryless model
+{lean}`E`, and let {lean}`S` be a compact set of pairs $`(T, x)`, each a closed orbit of {lean}`v`
+through $`x` of least period $`T > 0`. For every neighbourhood {lean}`N` of the points $`x` of
+{lean}`S` there is a linear family $`W` of smooth vector fields indexed by some
+{forward_lean}`Fin n → E`, vanishing outside a compact subset of {lean}`N`, and a neighbourhood $`U`
+of $`\{0\} \times S` in {forward_lean}`(Fin n → E) × ℝ × M`, such that for almost every $`w`, for
+every additive Haar measure, every closed orbit of $`v + W \cdot w` through a point $`x` with period
+$`t` and $`(w, t, x) \in U` is nondegenerate: $`1` is not an eigenvalue of the linearized return map
+of any section through $`x` transverse to the field. -/
 theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact
     [MeasurableSpace E] [BorelSpace E] {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -627,10 +640,10 @@ theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact
   obtain ⟨a, ha, hwa⟩ := mem_iUnion₂.1 hU'
   exact hw a ha t x hwa hdom hfx g hg hgv
 
-/-- **Nondegenerating parameters for a compact family are dense.** In the situation of
-`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`, the parameters `w`
-for which every closed orbit of `v + W · w` through a point `x` with period `t` and
-`(w, t, x) ∈ U` is nondegenerate form a dense subset of `Fin n → E`. -/
+/-- *Nondegenerating parameters for a compact family are dense.* In the situation of
+{name}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`, the parameters
+$`w` for which every closed orbit of $`v + W \cdot w` through a point $`x` with period $`t` and
+$`(w, t, x) \in U` is nondegenerate form a dense subset of {forward_lean}`Fin n → E`. -/
 theorem exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))

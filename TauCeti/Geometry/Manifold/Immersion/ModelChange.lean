@@ -10,42 +10,46 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 public import TauCeti.Geometry.Manifold.ModelWithCorners.ModelHomeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions and diffeomorphisms across a linear change of models
 
-Mathlib's `Manifold.IsImmersionAtOfComplement.comp_diffeomorph`, and Tau Ceti's
-`TauCeti.isImmersionAtOfComplement_comp_diffeomorph`, compose an immersion with a diffeomorphism
-for a *single* model with corners. A diffeomorphism between manifolds modelled on different
-models gives no map between their model spaces, so its charts cannot be transported in general.
+Mathlib's {name}`Manifold.IsImmersionAtOfComplement.comp_diffeomorph`, and Tau Ceti's
+{name (scope := "TauCeti.Geometry.Manifold.Immersion.Basic")}`TauCeti.isImmersionAtOfComplement_comp_diffeomorph`,
+compose an immersion with a diffeomorphism for a _single_ model with corners. A diffeomorphism
+between manifolds modelled on different models gives no map between their model spaces, so its
+charts cannot be transported in general.
 
-They can when the two models are related by a continuous linear equivalence `A : E₁ ≃L E` of
+They can when the two models are related by a continuous linear equivalence $`A : E_1 \simeq L E` of
 their vector spaces carrying the range of one model onto the range of the other: then
-`h ↦ I.symm (A (I₁ h))` is a homeomorphism of the model spaces, read linearly through the models
-(`ContinuousLinearEquiv.modelHomeomorph`).
-A chart of the old manifold, followed by this homeomorphism and pulled back along the
-diffeomorphism, is a chart of the new one, and a normal form `u ↦ (u, 0)` read in the old charts
-becomes the normal form for the conjugated linear equivalence in the new ones. The basic example
-is the product of a boundaryless model with the half-line, which is linearly the half-space one
-dimension up: a diffeomorphism from a product with an interval onto a manifold with boundary
-modelled on a half-space moves immersions between the two models.
+$`h \mapsto I^{-1}(A(I_1(h)))` is a homeomorphism of the model spaces, read linearly through the
+models ({name}`ContinuousLinearEquiv.modelHomeomorph`). A chart of the old manifold, followed by
+this homeomorphism and pulled back along the diffeomorphism, is a chart of the new one, and a normal
+form $`u \mapsto (u, 0)` read in the old charts becomes the normal form for the conjugated linear
+equivalence in the new ones. The basic example is the product of a boundaryless model with the
+half-line, which is linearly the half-space one dimension up: a diffeomorphism from a product with
+an interval onto a manifold with boundary modelled on a half-space moves immersions between the two
+models.
 
 ## Main results
 
-* `TauCeti.isImmersionAtOfComplement_comp_diffeomorph_of_image_range_eq` and
-  `TauCeti.isImmersionAt_comp_diffeomorph_of_image_range_eq`: precomposing with a diffeomorphism
-  whose source model is linearly related to the old one preserves immersions.
-* `TauCeti.isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq` and
-  `TauCeti.isImmersionAt_diffeomorph_comp_of_image_range_eq`: the same for postcomposing.
-* `Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp`,
-  `Diffeomorph.isImmersionAt_chartedSpaceComp` and
-  `Diffeomorph.isSmoothEmbedding_chartedSpaceComp`: following the charts of the source with a
-  diffeomorphism of models `Φ` (`Homeomorph.chartedSpaceComp`), whose model is linearly related to
-  the old one, preserves immersions and embeddings.
+* {forward}`TauCeti.isImmersionAtOfComplement_comp_diffeomorph_of_image_range_eq` and
+  {forward}`TauCeti.isImmersionAt_comp_diffeomorph_of_image_range_eq`: precomposing with a
+  diffeomorphism whose source model is linearly related to the old one preserves immersions.
+* {forward}`TauCeti.isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq` and
+  {forward}`TauCeti.isImmersionAt_diffeomorph_comp_of_image_range_eq`: the same for postcomposing.
+* {forward}`Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp`,
+  {forward}`Diffeomorph.isImmersionAt_chartedSpaceComp` and
+  {forward}`Diffeomorph.isSmoothEmbedding_chartedSpaceComp`: following the charts of the source with
+  a diffeomorphism of models $`\Phi` ({name}`Homeomorph.chartedSpaceComp`), whose model is linearly
+  related to the old one, preserves immersions and embeddings.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, for immersions of
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, for immersions of
   manifolds with boundary and their behaviour under composition.
 -/
 
@@ -76,11 +80,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Precomposing with a diffeomorphism -/
 
-/-- Precomposing a `C^n` immersion with a `C^m` diffeomorphism `e : M₁ ≃ₘ M`, `n ≤ m`, preserves
-the immersion normal form at a point, when the model of `M₁` is related to that of `M` by a
-continuous linear equivalence `A : E₁ ≃L E` carrying the range of one model onto the range of the
-other. The complement stays the same, and the linear equivalence of the normal form is precomposed
-with `A × id`. -/
+/-- Precomposing a $`C^n` immersion with a $`C^m` diffeomorphism `e : M₁ ≃ₘ M`, $`n \le m`,
+preserves the immersion normal form at a point, when the model of {lean}`M₁` is related to that of
+{lean}`M` by a continuous linear equivalence $`A : E_1 \simeq L E` carrying the range of one model
+onto the range of the other. The complement stays the same, and the linear equivalence of the normal
+form is precomposed with $`A \times id`. -/
 theorem isImmersionAtOfComplement_comp_diffeomorph_of_image_range_eq [IsManifold I₁ n M₁]
     (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (e : M₁ ≃ₘ^m⟮I₁, I⟯ M) (hnm : n ≤ m)
     {x : M₁}
@@ -124,8 +128,8 @@ theorem isImmersionAtOfComplement_comp_diffeomorph_of_image_range_eq [IsManifold
     h.equiv (A (I₁ w), 0) from h.writtenInCharts hv]
   simp
 
-/-- Precomposing a `C^n` immersion at a point with a `C^m` diffeomorphism, `n ≤ m`, whose source
-model is linearly related to the old one gives an immersion at the corresponding point. -/
+/-- Precomposing a $`C^n` immersion at a point with a $`C^m` diffeomorphism, $`n \le m`, whose
+source model is linearly related to the old one gives an immersion at the corresponding point. -/
 theorem isImmersionAt_comp_diffeomorph_of_image_range_eq [IsManifold I₁ n M₁]
     (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (e : M₁ ≃ₘ^m⟮I₁, I⟯ M) (hnm : n ≤ m)
     {x : M₁} (h : IsImmersionAt I J n f (e x)) : IsImmersionAt I₁ J n (f ∘ e) x :=
@@ -134,11 +138,11 @@ theorem isImmersionAt_comp_diffeomorph_of_image_range_eq [IsManifold I₁ n M₁
 
 /-! ### Postcomposing with a diffeomorphism -/
 
-/-- Postcomposing a `C^n` immersion with a `C^m` diffeomorphism `e : N ≃ₘ N₁`, `n ≤ m`, preserves
-the immersion normal form at a point, when the model of `N₁` is related to that of `N` by a
-continuous linear equivalence `B : E' ≃L E₁'` carrying the range of one model onto the range of
-the other. The complement stays the same, and the linear equivalence of the normal form is
-followed by `B`. -/
+/-- Postcomposing a $`C^n` immersion with a $`C^m` diffeomorphism `e : N ≃ₘ N₁`, $`n \le m`,
+preserves the immersion normal form at a point, when the model of {lean}`N₁` is related to that of
+{lean}`N` by a continuous linear equivalence $`B : E' \simeq L E_1'` carrying the range of one model
+onto the range of the other. The complement stays the same, and the linear equivalence of the normal
+form is followed by {lean}`B`. -/
 theorem isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁]
     (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m)
     {x : M}
@@ -167,8 +171,8 @@ theorem isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq [IsManifold
     congr 1
     simpa using h.writtenInCharts hu
 
-/-- Postcomposing a `C^n` immersion at a point with a `C^m` diffeomorphism, `n ≤ m`, whose target
-model is linearly related to the old one gives an immersion at that point. -/
+/-- Postcomposing a $`C^n` immersion at a point with a $`C^m` diffeomorphism, $`n \le m`, whose
+target model is linearly related to the old one gives an immersion at that point. -/
 theorem isImmersionAt_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁]
     (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m)
     {x : M} (h : IsImmersionAt I J n f x) : IsImmersionAt I J₁ n (e ∘ f) x :=
@@ -177,10 +181,10 @@ theorem isImmersionAt_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁
 
 /-! ### Changing the charts of the source -/
 
-/-- Following the charts of `M` with a `C^m` diffeomorphism of models `Φ : H ≃ₘ H₁`, `n ≤ m`,
-preserves the immersion normal form at a point, when the new model is related to the old one by a
-continuous linear equivalence `A : E₁ ≃L E` carrying the range of one model onto the range of the
-other. The complement stays the same. -/
+/-- Following the charts of {lean}`M` with a $`C^m` diffeomorphism of models `Φ : H ≃ₘ H₁`,
+$`n \le m`, preserves the immersion normal form at a point, when the new model is related to the old
+one by a continuous linear equivalence $`A : E_1 \simeq L E` carrying the range of one model onto
+the range of the other. The complement stays the same. -/
 theorem _root_.Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp [IsManifold I m M]
     (Φ : H ≃ₘ^m⟮I, I₁⟯ H₁) (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (hnm : n ≤ m)
     {x : M} (h : IsImmersionAtOfComplement F I J n f x) :
@@ -195,8 +199,8 @@ theorem _root_.Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp [IsManifol
     (by rwa [Diffeomorph.coe_chartedSpaceCompDiffeomorph])
   rwa [Diffeomorph.coe_chartedSpaceCompDiffeomorph, Function.comp_id] at h'
 
-/-- Following the charts of `M` with a `C^m` diffeomorphism of models `Φ`, `n ≤ m`, whose model is
-linearly related to the old one preserves `C^n` immersions at a point. -/
+/-- Following the charts of {lean}`M` with a $`C^m` diffeomorphism of models {lean}`Φ`, $`n \le m`,
+whose model is linearly related to the old one preserves $`C^n` immersions at a point. -/
 theorem _root_.Diffeomorph.isImmersionAt_chartedSpaceComp [IsManifold I m M]
     (Φ : H ≃ₘ^m⟮I, I₁⟯ H₁) (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (hnm : n ≤ m)
     {x : M} (h : IsImmersionAt I J n f x) :
@@ -206,8 +210,8 @@ theorem _root_.Diffeomorph.isImmersionAt_chartedSpaceComp [IsManifold I m M]
   (Φ.isImmersionAtOfComplement_chartedSpaceComp A hA hnm
     h.isImmersionAtOfComplement_complement).isImmersionAt
 
-/-- Following the charts of `M` with a `C^m` diffeomorphism of models `Φ`, `n ≤ m`, whose model is
-linearly related to the old one preserves `C^n` embeddings. -/
+/-- Following the charts of {lean}`M` with a $`C^m` diffeomorphism of models {lean}`Φ`, $`n \le m`,
+whose model is linearly related to the old one preserves $`C^n` embeddings. -/
 theorem _root_.Diffeomorph.isSmoothEmbedding_chartedSpaceComp [IsManifold I m M]
     (Φ : H ≃ₘ^m⟮I, I₁⟯ H₁) (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (hnm : n ≤ m)
     (h : IsSmoothEmbedding I J n f) :

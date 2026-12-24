@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.Basic
 public import TauCeti.Geometry.Manifold.Foliation.Leaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of vector fields tangent to a foliation
 
-Let `F` be a foliation of a Hausdorff boundaryless manifold modelled on a Banach space, and let
-`v` be a `C¹` vector field tangent to `F`: `v y` lies in the tangent space `F.distribution y` of
-`F` at every point `y`. Every trajectory of `v` is then a curve tangent to `F`, so its maximal
-local flow `φ` (`TauCeti.flowOf`) moves points within their leaves: `φₜ x` lies on the leaf of `F`
-through `x` whenever it is defined (`TauCeti.Foliation.sameLeaf_flowOf`,
-`TauCeti.Foliation.flowOf_mem_leaf`). The field need not be complete.
+Let $`F` be a foliation of a Hausdorff boundaryless manifold modelled on a Banach space, and let
+$`v` be a $`C^1` vector field tangent to $`F`: $`v(y)` lies in the tangent space
+$`\operatorname{distribution}_F(y)` of $`F` at every point $`y`. Every trajectory of $`v` is then a
+curve tangent to $`F`, so its maximal local flow $`\varphi` ({name}`TauCeti.flowOf`) moves points
+within their leaves: $`\varphi_t x` lies on the leaf of $`F` through $`x` whenever it is defined
+({forward}`TauCeti.Foliation.sameLeaf_flowOf`, {forward}`TauCeti.Foliation.flowOf_mem_leaf`). The
+field need not be complete.
 
 Fields tangent to a foliation are how one moves along its leaves: for the characteristic
 foliation of a presymplectic form, the flows of such fields also preserve the form.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19
   (integral manifolds and leaves of foliations).
 -/
 
@@ -40,9 +44,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {k : ℕ} [IsManifold I (n + 1) M] [IsManifold I 1 M] {F : Foliation I n M k}
   {v : (x : M) → TangentSpace I x} {t : ℝ} {x : M}
 
-/-- **Flows of fields tangent to a foliation stay in the leaves.** If a `C¹` vector field `v` is
-tangent to the foliation `F`, then the time-`t` map of its maximal flow carries `x` to a point on
-the same leaf of `F`, wherever it is defined. -/
+/-- *Flows of fields tangent to a foliation stay in the leaves.* If a $`C^1` vector field {lean}`v`
+is tangent to the foliation {lean}`F`, then the time-{lean}`t` map of its maximal flow carries
+{lean}`x` to a point on the same leaf of {lean}`F`, wherever it is defined. -/
 theorem sameLeaf_flowOf (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hvF : ∀ y, v y ∈ F.distribution y) (ht : (t, x) ∈ flowDomain v) :
     F.SameLeaf x (flowOf v t x) := by
@@ -67,8 +71,8 @@ theorem sameLeaf_flowOf (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle 
   simpa only [flowOf_zero] using
     sameLeaf_of_contMDiffOn_of_tangent hγ htan left_mem_uIcc right_mem_uIcc
 
-/-- The flow of a `C¹` vector field tangent to the foliation `F` carries `x` into the leaf of `F`
-through `x`, wherever it is defined. -/
+/-- The flow of a $`C^1` vector field tangent to the foliation {lean}`F` carries {lean}`x` into the
+leaf of {lean}`F` through {lean}`x`, wherever it is defined. -/
 theorem flowOf_mem_leaf (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hvF : ∀ y, v y ∈ F.distribution y) (ht : (t, x) ∈ flowDomain v) :
     flowOf v t x ∈ F.leaf x :=

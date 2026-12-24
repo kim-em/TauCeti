@@ -7,43 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.Incompressible
 public import TauCeti.Geometry.Manifold.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact surfaces and Haken embeddings
 
-This file packages the manifold hypotheses used for the Haken condition in dimension three.
-The relation `IsHakenSurfaceEmbedding` combines the standard surface and three-manifold
-specializations from `Geometry.Manifold.Basic` with
-boundary preservation, a bicollar, and Tau Ceti's dimension-independent `IsIncompressible`
-predicate.  A boundary-bearing witness may be a disk; a boundaryless witness must have infinite
-fundamental group, excluding spherical and projective-plane witnesses.  The closed specialization
-`IsClosedHakenSurfaceEmbedding` uses boundaryless Euclidean-space models and omits the
-boundary-preservation conjunct.
+This file packages the manifold hypotheses used for the Haken condition in dimension three. The
+relation {forward (full := TauCeti.IsHakenSurfaceEmbedding)}`IsHakenSurfaceEmbedding` combines the
+standard surface and three-manifold specializations from {module}`TauCeti.Geometry.Manifold.Basic`
+with boundary preservation, a bicollar, and Tau Ceti's dimension-independent
+{name (full := TauCeti.IsIncompressible)}`IsIncompressible` predicate. A boundary-bearing witness
+may be a disk; a boundaryless witness must have infinite fundamental group, excluding spherical and
+projective-plane witnesses. The closed specialization
+{forward (full := TauCeti.IsClosedHakenSurfaceEmbedding)}`IsClosedHakenSurfaceEmbedding` uses
+boundaryless Euclidean-space models and omits the boundary-preservation conjunct.
 
 The imported incompressible-surface API includes the basic product-slice witness: a continuous
 retraction onto the first factor makes the inclusion of a surface as a slice incompressible. The
-imported irreducibility API supplies `IsSphereBoundsBall`. These are the standard ingredients used
-when introducing Haken manifolds; the definitions here follow Hatcher, *Notes on Basic 3-Manifold
-Topology*, Sections 1.1--1.2, and Jaco, *Lectures on Three-Manifold Topology*, Chapter II.
+imported irreducibility API supplies
+{forward_lean (ns := TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold)}`IsSphereBoundsBall`.
+These are the standard ingredients used when introducing Haken manifolds; the definitions here
+follow Hatcher, *Notes on Basic 3-Manifold Topology*, Sections 1.1--1.2, and Jaco, _Lectures on
+Three-Manifold Topology_, Chapter II.
 
 ## Main definitions
 
-* `TauCeti.IsHakenSurfaceEmbedding`: a proper, incompressible witness with either nonempty
+* {forward}`TauCeti.IsHakenSurfaceEmbedding`: a proper, incompressible witness with either nonempty
   boundary or infinite fundamental group for Haken-ness, allowing boundary.
-* `TauCeti.IsClosedHakenSurfaceEmbedding`: the closed, bicollared specialization.
-* `TauCeti.IsPossiblyNonorientableHakenThreeManifold` and
-  `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`: the corresponding irreducible
+* {forward}`TauCeti.IsClosedHakenSurfaceEmbedding`: the closed, bicollared specialization.
+* {forward}`TauCeti.IsPossiblyNonorientableHakenThreeManifold` and
+  {forward}`TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`: the corresponding irreducible
   existential Haken predicates for ambient 3-manifolds. They record no orientability hypothesis,
   allowing results that require orientability to impose it separately.
 
 ## Main results
 
-* `TauCeti.isHakenSurfaceEmbedding_iff` exposes the additional Haken-witness conditions.
-* `TauCeti.isClosedHakenSurfaceEmbedding_iff` characterizes the closed specialization.
-* `TauCeti.IsPossiblyNonorientableHakenThreeManifold.exists_isOpen_sdiff_range_eq_union` and its
-  closed analogue expose the two-sided complement supplied by the existential surface witness.
-* `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold.isClosedConnectedThreeManifold`: a
-  closed Haken 3-manifold is a closed connected 3-manifold.
+* {forward}`TauCeti.isHakenSurfaceEmbedding_iff` exposes the additional Haken-witness conditions.
+* {forward}`TauCeti.isClosedHakenSurfaceEmbedding_iff` characterizes the closed specialization.
+* {forward}`TauCeti.IsPossiblyNonorientableHakenThreeManifold.exists_isOpen_sdiff_range_eq_union`
+  and its closed analogue expose the two-sided complement supplied by the existential surface
+  witness.
+* {forward}`TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold.isClosedConnectedThreeManifold`:
+  a closed Haken 3-manifold is a closed connected 3-manifold.
 -/
 
 public section
@@ -65,9 +72,9 @@ section BoundaryAware
 variable [ChartedSpace (EuclideanHalfSpace 2) S]
   [ChartedSpace (EuclideanHalfSpace 3) M]
 
-/-- A **Haken surface embedding** allows the standard properly embedded, boundary-bearing witness.
+/-- A *Haken surface embedding* allows the standard properly embedded, boundary-bearing witness.
 It preserves the manifold boundary exactly and is bicollared in the relative model
-`EuclideanHalfSpace 2 × ℝ`, hence is locally flat and a closed embedding. Thus interior points
+{lean}`EuclideanHalfSpace 2 × ℝ`, hence is locally flat and a closed embedding. Thus interior points
 cannot land on the ambient boundary, boundary points cannot land in the interior, and the surface
 has two sides even where it meets the boundary. It is also incompressible, and either has
 nonempty boundary or has infinite fundamental group. -/
@@ -78,7 +85,7 @@ def IsHakenSurfaceEmbedding (f : C(S, M)) : Prop :=
         (((𝓡∂ 2).boundary S).Nonempty ∨ ∃ s : S, Infinite (FundamentalGroup S s))
 
 /-- The defining compact, boundary-preserving, bicollared, incompressible, and non-spherical
-conditions of `IsHakenSurfaceEmbedding`. -/
+conditions of {name}`IsHakenSurfaceEmbedding`. -/
 @[simp]
 theorem isHakenSurfaceEmbedding_iff {f : C(S, M)} :
     IsHakenSurfaceEmbedding f ↔
@@ -172,19 +179,19 @@ section ClosedEmbeddings
 variable [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
-/-- A **closed Haken surface embedding** is a closed incompressible embedding with the geometric
+/-- A *closed Haken surface embedding* is a closed incompressible embedding with the geometric
 conditions needed for the usual Haken witness: it is globally bicollared (hence locally flat and
 two-sided), and its source has an infinite fundamental group, excluding spherical and
 projective-plane cases. The
-dimension-independent topological core is `IsIncompressible`; the separate
-`IsClosedIncompressibleSurfaceEmbedding` package combines it with dimension-specific closed
+dimension-independent topological core is {name}`IsIncompressible`; the separate
+{name}`IsClosedIncompressibleSurfaceEmbedding` package combines it with dimension-specific closed
 surface and ambient-manifold predicates. A Haken predicate may existentially quantify this
 stronger relation without admitting wild, one-sided, or spherical surfaces. -/
 def IsClosedHakenSurfaceEmbedding (f : C(S, M)) : Prop :=
   IsClosedIncompressibleSurfaceEmbedding f ∧
     IsBicollared f ∧ ∃ s : S, Infinite (FundamentalGroup S s)
 
-/-- The defining conditions of `IsClosedHakenSurfaceEmbedding`. -/
+/-- The defining conditions of {name}`IsClosedHakenSurfaceEmbedding`. -/
 @[simp]
 theorem isClosedHakenSurfaceEmbedding_iff {f : C(S, M)} :
     IsClosedHakenSurfaceEmbedding f ↔

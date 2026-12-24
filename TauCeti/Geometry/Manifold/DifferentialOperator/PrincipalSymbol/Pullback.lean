@@ -33,13 +33,13 @@ image $`g(y)` is interior, the commutator symbols satisfy
 
 $`\sigma(P')_y(\eta_1 \circ dg_y, \ldots, \eta_m \circ dg_y) = \sigma(P)_{g y}(\eta_1, \ldots, \eta_m) : V_{g y} \to W_{g y}`
 
-for all covectors $`\eta_i` at $`g(y)`, the fibres of $`g\cdot V` and $`g\cdot W` at $`y` being those
-of $`V` and $`W` at $`g(y)` ({forward}`TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`),
-and likewise for the principal symbols
-({forward}`TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`). No condition on $`g` is
-needed. When $`g` is a local diffeomorphism at $`y`, for instance a diffeomorphism or the inclusion
-of an open subset, every covector at $`y` is of the form $`\eta \circ dg_y`, so the principal symbol
-of $`P'` at $`y` is determined:
+for all covectors $`\eta_i` at $`g(y)`, the fibres of $`g\cdot V` and $`g\cdot W` at $`y` being
+those of $`V` and $`W` at $`g(y)`
+({forward}`TauCeti.sectionCommutatorSymbol_comp_mfderiv_of_intertwining`), and likewise for the
+principal symbols ({forward}`TauCeti.sectionPrincipalSymbol_comp_mfderiv_of_intertwining`). No
+condition on $`g` is needed. When $`g` is a local diffeomorphism at $`y`, for instance a
+diffeomorphism or the inclusion of an open subset, every covector at $`y` is of the form
+$`\eta \circ dg_y`, so the principal symbol of $`P'` at $`y` is determined:
 
 $`\sigma(P')_y(\xi) = \sigma(P)_{g y}(\xi \circ (dg_y)^{-1})`
 

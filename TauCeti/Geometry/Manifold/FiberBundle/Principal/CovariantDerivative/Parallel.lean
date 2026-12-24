@@ -7,78 +7,87 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel sections of the adjoint bundle are determined by one value
 
-Let `P → B` be a smooth principal `G`-bundle with connection form `A`. A section of the adjoint
-bundle is a tensorial zero-form, an equivariant map `ξ : P → 𝔤`, `ξ(x · g) = Ad(g⁻¹) ξ(x)`, and it
-is parallel when `d_A ξ = dξ + [A, ξ] = 0`. The parallel sections form the space
-`H⁰_A(ad P) = ker (d_A : Ω⁰(B; ad P) → Ω¹(B; ad P))`, the Lie algebra of the stabilizer of `A` in
-the gauge group. This file shows that evaluation at a point of `P` embeds `H⁰_A(ad P)` into the
-subspace of `𝔤` fixed by the holonomy of `A` at that point, over a preconnected base. It is the
-infinitesimal counterpart of the embedding of the stabilizer of `A` into `G` in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Evaluation`.
+Let $`P \to B` be a smooth principal $`G`-bundle with connection form $`A`. A section of the adjoint
+bundle is a tensorial zero-form, an equivariant map $`\xi : P \to \mathfrak{g}`,
+$`\xi(x \cdot g) = \operatorname{Ad}(g^{-1}) \xi(x)`, and it is parallel when
+$`d_A \xi = d\xi + [A, \xi] = 0`. The parallel sections form the space
+$`H^0_A(\operatorname{ad} P) = \ker (d_A : \Omega^0(B; \operatorname{ad} P) \to \Omega^1(B; \operatorname{ad} P))`,
+the Lie algebra of the stabilizer of $`A` in the gauge group. This file shows that evaluation at a
+point of $`P` embeds $`H^0_A(ad P)` into the subspace of $`\mathfrak{g}` fixed by the holonomy of
+$`A` at that point, over a preconnected base. It is the infinitesimal counterpart of the embedding
+of the stabilizer of $`A` into $`G` in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Evaluation`.
 
-**Horizontally constant sections.** On a horizontal vector `v`, one with `A(v) = 0`, the bracket
-term of `d_A ξ (v) = dξ(v) + [A(v), ξ]` vanishes, so a parallel section has `dξ(v) = 0`
-(`TauCeti.PrincipalBundle.mfderiv_apply_eq_zero_of_gaugeCovariantDeriv_eq_zero`). Conversely, for
-a connection form `A` and a tensorial `ξ`, `d_A ξ` is tensorial and vanishes on vertical vectors,
-so a section whose derivative kills the horizontal vectors is parallel
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`). Hence a parallel
-section is constant along horizontal curves
-(`TauCeti.PrincipalBundle.apply_eq_of_gaugeCovariantDeriv_eq_zero_of_isHorizontalMap`), and in
-particular invariant under parallel transport
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero`).
+*Horizontally constant sections.* On a horizontal vector $`v`, one with $`A(v) = 0`, the bracket
+term of $`d_A \xi (v) = d\xi(v) + [A(v), \xi]` vanishes, so a parallel section has $`d\xi(v) = 0`
+({forward}`TauCeti.PrincipalBundle.mfderiv_apply_eq_zero_of_gaugeCovariantDeriv_eq_zero`).
+Conversely, for a connection form $`A` and a tensorial $`\xi`, $`d_A \xi` is tensorial and vanishes
+on vertical vectors, so a section whose derivative kills the horizontal vectors is parallel
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`). Hence a
+parallel section is constant along horizontal curves
+({forward}`TauCeti.PrincipalBundle.apply_eq_of_gaugeCovariantDeriv_eq_zero_of_isHorizontalMap`), and
+in particular invariant under parallel transport
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero`).
 
-**Holonomy.** Transport around a loop based at `γ s` takes `p` to `p · hol_p(γ)`, so
-`ξ(p) = ξ(p · hol_p(γ)) = Ad(hol_p(γ)⁻¹) ξ(p)`: the value of a parallel section at `p` is fixed by
-the adjoint action of every holonomy based at `p`
-(`IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero`, in
-the namespace `TauCeti.PrincipalBundle`).
+*Holonomy.* Transport around a loop based at $`\gamma s` takes $`p` to
+$`p \cdot \operatorname{hol}_p(\gamma)`, so
+$`\xi(p) = \xi(p \cdot \operatorname{hol}_p(\gamma)) = \operatorname{Ad}(\operatorname{hol}_p(\gamma)^{-1}) \xi(p)`:
+the value of a parallel section at $`p` is fixed by the adjoint action of every holonomy based at
+$`p`
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero)}`IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero`,
+in the namespace {name}`TauCeti.PrincipalBundle`).
 
-**Evaluation.** Over a preconnected base every point `y` of `P` is a right translate `z · g` of the
-parallel transport `z` of a fixed point `x₀` along a smooth path
-(`TauCeti.PrincipalBundle.IsConnectionForm.exists_op_smul_horizontalLift_eq`), so a parallel
-section satisfies `ξ(y) = Ad(g⁻¹) ξ(x₀)`. A parallel section vanishing at `x₀` therefore vanishes
-(`IsConnectionForm.eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero`, in the same
-namespace), and evaluation at `x₀`, a linear map `H⁰_A(ad P) → 𝔤`
-(`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`), is injective
-(`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`). So `H⁰_A(ad P)` is
-finite-dimensional, of dimension at most `dim 𝔤`
-(`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_le`). No flatness of `A`,
-no compactness of `G` or of the base, and no hypothesis on the dimension of the base is used; the
-Lie algebra `𝔤` is finite-dimensional.
+*Evaluation.* Over a preconnected base every point $`y` of $`P` is a right translate $`z \cdot g` of
+the parallel transport $`z` of a fixed point $`x_0` along a smooth path
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.exists_op_smul_horizontalLift_eq`), so a parallel
+section satisfies $`\xi(y) = \operatorname{Ad}(g^{-1}) \xi(x_0)`. A parallel section vanishing at
+$`x_0` therefore vanishes
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero)}`IsConnectionForm.eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero`,
+in the same namespace), and evaluation at $`x_0`, a linear map $`H^0_A(ad P) \to \mathfrak{g}`
+({forward}`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`), is injective
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`). So
+$`H^0_A(ad P)` is finite-dimensional, of dimension at most $`\dim \mathfrak{g}`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_le`). No flatness
+of $`A`, no compactness of $`G` or of the base, and no hypothesis on the dimension of the base is
+used; the Lie algebra $`\mathfrak{g}` is finite-dimensional.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.evalKerAdCovariantDeriv hβ hA x₀`: evaluation of the parallel sections
-  of the adjoint bundle at a point `x₀` of the total space, a linear map `H⁰_A(ad P) → 𝔤`.
+* {forward}`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv` applied to hβ, hA and x₀: evaluation of
+  the parallel sections of the adjoint bundle at a point $`x_0` of the total space, a linear map
+  $`H^0_A(ad P) \to \mathfrak{g}`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`: a section of the
-  adjoint bundle is parallel exactly when its derivative vanishes on horizontal vectors.
-* `TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero`:
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`: a section of
+  the adjoint bundle is parallel exactly when its derivative vanishes on horizontal vectors.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero`:
   parallel sections are invariant under parallel transport.
-* `IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero`, in
-  the namespace `TauCeti.PrincipalBundle`: the value of a parallel section at `p` is fixed by every
-  holonomy based at `p`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero`
-  and `TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`: over a
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero)}`IsConnectionForm.adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle`: the value of a parallel section at $`p` is fixed
+  by every holonomy based at $`p`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero`
+  and {forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`: over a
   preconnected base, a parallel section is determined by its value at one point.
-* `TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_le`: over a preconnected
-  base, `dim H⁰_A(ad P) ≤ dim 𝔤`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_le`: over a
+  preconnected base, $`\dim H^0_A(ad P) \le \dim \mathfrak{g}`.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2 and §2 (the Lie algebra
-  `H⁰_A(ad P)` of the stabilizer and the based gauge group).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+  $`H^0_A(ad P)` of the stabilizer and the based gauge group).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (parallel sections of the adjoint bundle
   and the holonomy).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §§3–4 (parallel displacement of fibres and the holonomy group).
 -/
 
@@ -108,8 +117,8 @@ variable {B G : Type*}
 /-! ### Horizontally constant sections -/
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- On a horizontal vector `v`, `A(v) = 0`, the covariant derivative `d_A ξ = dξ + [A, ξ]` is the
-derivative of `ξ`. -/
+/-- On a horizontal vector {lean}`v`, $`A(v) = 0`, the covariant derivative
+$`d_A \xi = d\xi + [A, \xi]` is the derivative of {lean}`ξ`. -/
 theorem gaugeCovariantDeriv_val_eq_mfderiv_of_mem_horizontalDistribution
     {x : ManifoldTotalSpace G P} {v : TangentSpace (IB.prod IG) x}
     (hv : v ∈ horizontalDistribution A x) :
@@ -123,8 +132,8 @@ theorem gaugeCovariantDeriv_val_eq_mfderiv_of_mem_horizontalDistribution
   rfl
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- **A parallel section has zero derivative on horizontal vectors**: if `d_A ξ = 0`, then
-`dξ(v) = d_A ξ (v) - [A(v), ξ] = 0` on a vector `v` with `A(v) = 0`. -/
+/-- *A parallel section has zero derivative on horizontal vectors*: if $`d_A \xi = 0`, then
+$`d\xi(v) = d_A \xi (v) - [A(v), \xi] = 0` on a vector {lean}`v` with $`A(v) = 0`. -/
 theorem mfderiv_apply_eq_zero_of_gaugeCovariantDeriv_eq_zero (hd : gaugeCovariantDeriv β A ξ = 0)
     {x : ManifoldTotalSpace G P} {v : TangentSpace (IB.prod IG) x}
     (hv : v ∈ horizontalDistribution A x) :
@@ -133,9 +142,9 @@ theorem mfderiv_apply_eq_zero_of_gaugeCovariantDeriv_eq_zero (hd : gaugeCovarian
   exact SmoothBundleForm.val_zero_apply x ![v]
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- **A parallel section is constant along horizontal curves**: if `c : N → P` is a differentiable
-map from a preconnected real manifold all of whose tangent vectors are horizontal for `A`, then
-`ξ ∘ c` is constant. -/
+/-- *A parallel section is constant along horizontal curves*: if $`c : N \to P` is a differentiable
+map from a preconnected real manifold all of whose tangent vectors are horizontal for {lean}`A`,
+then $`\xi \circ c` is constant. -/
 theorem apply_eq_of_gaugeCovariantDeriv_eq_zero_of_isHorizontalMap
     (hd : gaugeCovariantDeriv β A ξ = 0)
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
@@ -151,10 +160,10 @@ namespace IsConnectionForm
 
 variable [FiniteDimensional ℝ EG] [IG.Boundaryless]
 
-/-- **The parallel sections of the adjoint bundle are the horizontally constant ones**: for a
-connection form `A`, a tensorial zero-form `ξ` has `d_A ξ = 0` exactly when its derivative vanishes
-on every horizontal vector. The one-form `d_A ξ` is tensorial, so it vanishes on vertical vectors,
-and on horizontal vectors it is `dξ`. -/
+/-- *The parallel sections of the adjoint bundle are the horizontally constant ones*: for a
+connection form {lean}`A`, a tensorial zero-form {lean}`ξ` has $`d_A \xi = 0` exactly when its
+derivative vanishes on every horizontal vector. The one-form $`d_A \xi` is tensorial, so it vanishes
+on vertical vectors, and on horizontal vectors it is $`d\xi`. -/
 theorem gaugeCovariantDeriv_eq_zero_iff (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hA : IsConnectionForm A) (hξ : IsAdTensorialForm ξ) :
     gaugeCovariantDeriv β A ξ = 0 ↔ ∀ (x : ManifoldTotalSpace G P),
@@ -177,8 +186,8 @@ variable [CompleteSpace EG] [T2Space G] [BoundarylessManifold IG G]
 
 namespace IsConnectionForm
 
-/-- **A parallel section of the adjoint bundle is invariant under parallel transport**: its value
-at the horizontal lift through `p₀` of a `C²` path is its value at `p₀`. -/
+/-- *A parallel section of the adjoint bundle is invariant under parallel transport*: its value
+at the horizontal lift through {lean}`p₀` of a $`C^2` path is its value at {lean}`p₀`. -/
 theorem apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero (hA : IsConnectionForm A)
     (hd : gaugeCovariantDeriv β A ξ = 0) {γ : ℝ → B} (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) {s : ℝ}
     {p₀ : ManifoldTotalSpace G P} (hp₀ : proj G P p₀ = γ s) (t : ℝ) :
@@ -187,10 +196,11 @@ theorem apply_horizontalLift_of_gaugeCovariantDeriv_eq_zero (hA : IsConnectionFo
     (f := fun y ↦ ξ.val y 0) (ξ.contMDiff_apply_zero.mdifferentiable (by simp))
     (fun _ _ ↦ mfderiv_apply_eq_zero_of_gaugeCovariantDeriv_eq_zero hd) hγ hp₀ t
 
-/-- **The value of a parallel section is fixed by the holonomy**: for a parallel section `ξ` of
-the adjoint bundle, a `C²` loop `γ` with `γ t = γ s` and a point `p` over `γ s`,
-`Ad(hol_p(γ)) ξ(p) = ξ(p)`. Transport around the loop takes `p` to `p · hol_p(γ)`, where `ξ` takes
-the value `Ad(hol_p(γ)⁻¹) ξ(p)`. -/
+/-- *The value of a parallel section is fixed by the holonomy*: for a parallel section {lean}`ξ` of
+the adjoint bundle, a $`C^2` loop {lean}`γ` with {lean}`γ t = γ s` and a point {lean}`p` over
+{lean}`γ s`, $`\operatorname{Ad}(\operatorname{hol}_p(\gamma)) \xi(p) = \xi(p)`. Transport around
+the loop takes {lean}`p` to $`p \cdot \operatorname{hol}_p(\gamma)`, where {lean}`ξ` takes the value
+$`\operatorname{Ad}(\operatorname{hol}_p(\gamma)^{-1}) \xi(p)`. -/
 theorem adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero
     (hA : IsConnectionForm A) (hξ : IsAdTensorialForm ξ) (hd : gaugeCovariantDeriv β A ξ = 0)
     {γ : ℝ → B} (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) {s t : ℝ} {p : ManifoldTotalSpace G P}
@@ -202,10 +212,10 @@ theorem adjointContinuousLinearMap_holonomy_apply_of_gaugeCovariantDeriv_eq_zero
   conv_lhs => rw [← h]
   exact Lie.adjointContinuousLinearMap_adjointContinuousLinearMap_inv _ _
 
-/-- **A parallel section vanishing at one point vanishes.** Over a preconnected base, a parallel
-section `ξ` of the adjoint bundle with `ξ(x₀) = 0` at one point `x₀` of the total space is zero:
-every point is `z · g` for a parallel transport `z` of `x₀`, where `ξ` takes the value
-`Ad(g⁻¹) ξ(x₀)`. -/
+/-- *A parallel section vanishing at one point vanishes.* Over a preconnected base, a parallel
+section {lean}`ξ` of the adjoint bundle with $`\xi(x_0) = 0` at one point {lean}`x₀` of the total
+space is zero: every point is $`z \cdot g` for a parallel transport $`z` of {lean}`x₀`, where
+{lean}`ξ` takes the value $`\operatorname{Ad}(g^{-1}) \xi(x_0)`. -/
 theorem eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero [PreconnectedSpace B]
     (hA : IsConnectionForm A) (hξ : IsAdTensorialForm ξ) (hd : gaugeCovariantDeriv β A ξ = 0)
     {x₀ : ManifoldTotalSpace G P} (h : ξ.val x₀ 0 = 0) : ξ = 0 := by
@@ -217,7 +227,7 @@ theorem eq_zero_of_gaugeCovariantDeriv_eq_zero_of_apply_eq_zero [PreconnectedSpa
     h]
   exact map_zero _
 
-/-- **A parallel section is determined by its value at one point**, over a preconnected base. -/
+/-- *A parallel section is determined by its value at one point*, over a preconnected base. -/
 theorem eq_of_gaugeCovariantDeriv_eq_zero_of_apply_eq [PreconnectedSpace B]
     (hA : IsConnectionForm A) {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0}
     (hξ : IsAdTensorialForm ξ) (hη : IsAdTensorialForm η) (hdξ : gaugeCovariantDeriv β A ξ = 0)
@@ -229,7 +239,7 @@ theorem eq_of_gaugeCovariantDeriv_eq_zero_of_apply_eq [PreconnectedSpace B]
 
 end IsConnectionForm
 
-/-! ### Evaluation of `H⁰_A(ad P)` at a point -/
+/-! ### Evaluation of $`H^0_A(ad P)` at a point -/
 
 section Evaluation
 
@@ -239,12 +249,12 @@ variable [FiniteDimensional ℝ EG] [IG.Boundaryless]
   (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
 
 omit [T2Space G] in
-/-- **Evaluation of the parallel sections of the adjoint bundle at a point** `x₀` of the total
-space, a linear map `H⁰_A(ad P) → 𝔤`. Over a preconnected base it is injective
-(`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`) and its values are
-fixed by the holonomy based at `x₀`
-(`IsConnectionForm.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv`, in the same
-namespace). -/
+/-- *Evaluation of the parallel sections of the adjoint bundle at a point* {lean}`x₀` of the total
+space, a linear map $`H^0_A(ad P) \to \mathfrak{g}`. Over a preconnected base it is injective
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`) and its
+values are fixed by the holonomy based at {lean}`x₀`
+({forward}`IsConnectionForm.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv`, in the
+same namespace). -/
 def evalKerAdCovariantDeriv (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P) :
     LinearMap.ker (adCovariantDeriv hβ hA) →ₗ[ℝ] GroupLieAlgebra IG G where
   toFun ξ :=
@@ -254,7 +264,7 @@ def evalKerAdCovariantDeriv (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace
   map_smul' _ _ := rfl
 
 omit [T2Space G] in
-/-- Evaluation of `H⁰_A(ad P)` at `x₀` is the value of the section at `x₀`. -/
+/-- Evaluation of $`H^0_A(ad P)` at {lean}`x₀` is the value of the section at {lean}`x₀`. -/
 @[simp]
 theorem evalKerAdCovariantDeriv_apply (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P)
     (ξ : LinearMap.ker (adCovariantDeriv hβ hA)) :
@@ -266,9 +276,9 @@ theorem evalKerAdCovariantDeriv_apply (hA : IsConnectionForm A) (x₀ : Manifold
 namespace IsConnectionForm
 
 variable {hβ} in
-/-- **Evaluation of `H⁰_A(ad P)` lands in the holonomy invariants**: the value at `x₀` of a
+/-- *Evaluation of $`H^0_A(ad P)` lands in the holonomy invariants*: the value at {lean}`x₀` of a
 parallel section of the adjoint bundle is fixed by the adjoint action of every holonomy based at
-`x₀`. -/
+{lean}`x₀`. -/
 theorem adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv (hA : IsConnectionForm A)
     {γ : ℝ → B} (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) {s t : ℝ} {x₀ : ManifoldTotalSpace G P}
     (hx₀ : proj G P x₀ = γ s) (hts : γ t = γ s) (ξ : LinearMap.ker (adCovariantDeriv hβ hA)) :
@@ -278,7 +288,7 @@ theorem adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv (hA : IsConn
     (mem_adTensorialForms.mp (ξ : adTensorialForms G P IB IG 0).property)
     ((mem_ker_adCovariantDeriv_iff hβ hA).mp ξ.property) hγ hx₀ hts
 
-/-- **Evaluation at a point is injective on `H⁰_A(ad P)`**, over a preconnected base: a parallel
+/-- *Evaluation at a point is injective on $`H^0_A(ad P)`*, over a preconnected base: a parallel
 section of the adjoint bundle is determined by its value at one point of the total space. -/
 theorem evalKerAdCovariantDeriv_injective [PreconnectedSpace B] (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) : Injective (evalKerAdCovariantDeriv hβ hA x₀) := by
@@ -289,12 +299,12 @@ theorem evalKerAdCovariantDeriv_injective [PreconnectedSpace B] (hA : IsConnecti
     ((mem_ker_adCovariantDeriv_iff hβ hA).mp ξ.property) hξ))
 
 omit [T2Space G] in
-/-- Over an empty base the total space is empty, so `H⁰_A(ad P)` has only the zero section. -/
+/-- Over an empty base the total space is empty, so $`H^0_A(ad P)` has only the zero section. -/
 private theorem subsingleton_ker_adCovariantDeriv [IsEmpty B] (hA : IsConnectionForm A) :
     Subsingleton (LinearMap.ker (adCovariantDeriv hβ hA)) :=
   ⟨fun _ _ ↦ Subtype.ext (Subtype.ext (Subtype.ext (funext fun x ↦ isEmptyElim (proj G P x))))⟩
 
-/-- **`H⁰_A(ad P)` is finite-dimensional** over a preconnected base, since it embeds in the Lie
+/-- *$`H^0_A(ad P)` is finite-dimensional* over a preconnected base, since it embeds in the Lie
 algebra by evaluation at a point. -/
 theorem finiteDimensional_ker_adCovariantDeriv [PreconnectedSpace B] (hA : IsConnectionForm A) :
     FiniteDimensional ℝ (LinearMap.ker (adCovariantDeriv hβ hA)) := by
@@ -304,8 +314,8 @@ theorem finiteDimensional_ker_adCovariantDeriv [PreconnectedSpace B] (hA : IsCon
   · exact Module.Finite.of_injective _
       (hA.evalKerAdCovariantDeriv_injective hβ (preferredSection G P b b))
 
-/-- **`dim H⁰_A(ad P) ≤ dim 𝔤`** over a preconnected base, since `H⁰_A(ad P)` embeds in the Lie
-algebra by evaluation at a point. -/
+/-- *$`\dim H^0_A(ad P) \le \dim \mathfrak{g}`* over a preconnected base, since $`H^0_A(ad P)`
+embeds in the Lie algebra by evaluation at a point. -/
 theorem finrank_ker_adCovariantDeriv_le [PreconnectedSpace B] (hA : IsConnectionForm A) :
     Module.finrank ℝ (LinearMap.ker (adCovariantDeriv hβ hA)) ≤ Module.finrank ℝ EG := by
   rcases isEmpty_or_nonempty B with hB | ⟨⟨b⟩⟩

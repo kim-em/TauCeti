@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Foliation.Leaf
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 
+set_option doc.verso true
+
 /-!
 # Transversals and taut foliations
 
@@ -22,7 +24,7 @@ space by the affine cosets of the kernel of a continuous linear functional has a
 integral.  Rolle's theorem forces every closed C¹ curve to have velocity in that kernel
 somewhere, so this foliation is not taut.
 
-The terminology follows Calegari, *Foliations and the Geometry of 3-Manifolds*, Chapter 4.
+The terminology follows Calegari, _Foliations and the Geometry of 3-Manifolds_, Chapter 4.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {k : ℕ} [IsManifold I (n + 1) M]
   (F : Foliation I n M k)
 
-/-- A C¹ closed curve is transverse to `F` when its velocity and the leaf tangent space are
+/-- A C¹ closed curve is transverse to {lean}`F` when its velocity and the leaf tangent space are
 complementary at every parameter value. -/
 def IsClosedTransversal (γ : ℝ → M) : Prop :=
   ContMDiff 𝓘(ℝ, ℝ) I 1 γ ∧ Function.Periodic γ 1 ∧

@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.GroupAction.GermKernel
 public import TauCeti.GroupTheory.GroupAction.Effective
 
+set_option doc.verso true
+
 /-!
 # Effective reduction of a connected smooth torsion action
 
-The faithful quotient of a torsion group acting by `C¹` maps on a preconnected Hausdorff
+The faithful quotient of a torsion group acting by $`C^1` maps on a preconnected Hausdorff
 boundaryless manifold has trivial germ kernel at every point. Thus quotienting by the global
 action kernel really gives an effective chart, rather than just a faithful action. The
 identity principle for finite-order smooth actions is essential here.
@@ -22,7 +24,7 @@ isotropy there. The original action keeps the kernel in every stabilizer.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -61,9 +63,10 @@ theorem germKernel_quotientKerToPermHom_eq_bot [I.Boundaryless] [CompleteSpace E
     fun _ ↦ (hG.of_surjective (QuotientGroup.mk'_surjective _)).subgroup _]
   exact MulAction.ker_toPermHom_eq_bot _ _
 
-/-- The faithful quotient of a finite group acting by `C¹` maps on a preconnected Hausdorff
+/-- The faithful quotient of a finite group acting by $`C^1` maps on a preconnected Hausdorff
 boundaryless manifold acts freely on a dense set of points. The set is also open, by
-`TauCeti.isOpen_setOf_stabilizer_eq_ker` and `MulAction.ker_toPermHom_eq_bot`. -/
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.GenericStabilizer")}`TauCeti.isOpen_setOf_stabilizer_eq_ker`
+and {name}`MulAction.ker_toPermHom_eq_bot`. -/
 theorem dense_setOf_stabilizer_quotientKerToPermHom_eq_bot [Finite G] [I.Boundaryless]
     [CompleteSpace E] [T2Space M] [PreconnectedSpace M]
     (hsmooth : ∀ g : G, ContMDiff I I 1 fun x : M ↦ g • x) :

@@ -14,42 +14,51 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Geometry.Manifold.Submersion.PartitionOfUnity
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The alternating pullback complex of forms on the Čech nerve of a submersion
 
-Let `π : Y → M` be a smooth submersion between finite-dimensional boundaryless real manifolds, with
-Čech nerve `Y^[m + 1] = IteratedFiberProduct π (m + 1)`. Smooth `F`-valued `k`-forms on the
-`Y^[m + 1]` form a cosimplicial real vector space `TauCeti.iteratedFiberProductForms` under pullback
-along the reindexing maps. The differential of its alternating coface map complex
-(`AlgebraicTopology.AlternatingCofaceMapComplex`) is the alternating pullback
-`δ = ∑ᵢ (-1)ⁱ (face i)^*` (`TauCeti.iteratedFiberProductForms_objD_hom_apply`); on `Y^[1]` it is
-`(face 0)^* - (face 1)^*`, the difference of the pullbacks along the two projections
-`Y^[2] → Y^[1]`. Pullback along `baseProj : Y^[1] → M` augments it by the forms on `M`
-(`TauCeti.iteratedFiberProductForms_objD_zero_mpullback_baseProj`).
+Let $`\pi : Y \to M` be a smooth submersion between finite-dimensional boundaryless real manifolds,
+with Čech nerve $`Y^{[m + 1]} = \operatorname{IteratedFiberProduct}(\pi, m + 1)`. Smooth $`F`-valued
+$`k`-forms on the {forward_lean}`Y^[m + 1]` form a cosimplicial real vector space
+{forward}`TauCeti.iteratedFiberProductForms` under pullback along the reindexing maps. The
+differential of its alternating coface map complex
+({name}`AlgebraicTopology.AlternatingCofaceMapComplex.obj`) is the alternating pullback
+$`\delta = \sum_i (-1)^i (\operatorname{face}(i))^*`
+({forward}`TauCeti.iteratedFiberProductForms_objD_hom_apply`); on {forward_lean}`Y^[1]` it is
+$`(\operatorname{face}(0))^* - (\operatorname{face}(1))^*`, the difference of the pullbacks along
+the two projections $`Y^{[2]} \to Y^{[1]}`. Pullback along
+$`\operatorname{baseProj} : Y^{[1]} \to M` augments it by the forms on $`M`
+({forward}`TauCeti.iteratedFiberProductForms_objD_zero_mpullback_baseProj`).
 
-When `π` is surjective and `M` is Hausdorff and `σ`-compact, the augmented complex
-`0 → Ω^k(M) → Ω^k(Y^[1]) → Ω^k(Y^[2]) → ⋯` is exact:
+When $`\pi` is surjective and $`M` is Hausdorff and $`\sigma`-compact, the augmented complex
+$`0 \to \Omega^k(M) \to \Omega^k(Y^{[1]}) \to \Omega^k(Y^{[2]}) \to \cdots` is exact:
 
-* `TauCeti.iteratedFiberProductForms_existsUnique_mpullback_baseProj_eq_iff`: a form on `Y^[1]`
-  descends to `M`, uniquely, exactly when its `δ` vanishes;
-* `TauCeti.iteratedFiberProductForms_exists_objD_eq_iff` and
-  `TauCeti.exactAt_alternatingCofaceMapComplex_iteratedFiberProductForms`: in every positive degree
-  the `δ`-closed forms are the `δ`-exact ones.
+* {forward}`TauCeti.iteratedFiberProductForms_existsUnique_mpullback_baseProj_eq_iff`: a form on
+  {forward_lean}`Y^[1]` descends to $`M`, uniquely, exactly when its $`\delta` vanishes;
+* {forward}`TauCeti.iteratedFiberProductForms_exists_objD_eq_iff` and
+  {forward}`TauCeti.exactAt_alternatingCofaceMapComplex_iteratedFiberProductForms`: in every
+  positive degree the $`\delta`-closed forms are the $`\delta`-exact ones.
 
 This is the exactness of the fundamental complex of a surjective submersion, on which descent of
 forms and connections for bundle gerbes rests. The proof constructs a contracting homotopy: local
-smooth sections `s i` of `π` over the members `U i` of an open cover, glued by a subordinate smooth
-partition of unity `ρ`, give `K φ = ∑ᵢ (ρ i ∘ baseProj) • (prepend (s i))^* φ`, where
-`prepend (s i)` sends `y` to `(s i (baseProj y), y₀, …, y_m)` (`IteratedFiberProduct.cons`). It is
-the argument for the generalized Mayer–Vietoris principle of Bott–Tu, with the Čech nerve of an
-open cover replaced by that of a submersion.
+smooth sections $`s(i)` of $`\pi` over the members $`U(i)` of an open cover, glued by a subordinate
+smooth partition of unity $`\rho`, give
+$`K(\varphi) = \sum_i (\rho(i) \circ \operatorname{baseProj}) \cdot (\operatorname{prepend}(s(i)))^* \varphi`,
+where $`\operatorname{prepend}(s(i))` sends $`y` to
+$`(s(i, \operatorname{baseProj}(y)), y_0, \ldots, y_m)`
+({name (full := TauCeti.IteratedFiberProduct.cons)}`IteratedFiberProduct.cons`). It is the argument
+for the generalized Mayer–Vietoris principle of Bott–Tu, with the Čech nerve of an open cover
+replaced by that of a submersion.
 
 ## References
 
-* M. K. Murray, *Bundle gerbes*, J. London Math. Soc. (2) **54** (1996), 403–416 (the fundamental
+* M. K. Murray, _Bundle gerbes_, J. London Math. Soc. (2) *54* (1996), 403–416 (the fundamental
   complex of a surjective submersion).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82 (1982), §8
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82 (1982), §8
   (the generalized Mayer–Vietoris principle).
 -/
 
@@ -76,9 +85,10 @@ variable {EY HY EM HM M : Type*} {Y : Type uY}
   {π : Y → M} (hπ : Manifold.IsSubmersion IY IM ∞ π)
   (F : Type uF) [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ)
 
-/-- The cosimplicial real vector space of smooth `F`-valued `k`-forms on the Čech nerve of a smooth
-submersion `π : Y → M`: in degree `m` it is the space of smooth `k`-forms on `Y^[m + 1]`, and a
-monotone map `α : [m₁] → [m₂]` acts by pullback along `reindex α : Y^[m₂ + 1] → Y^[m₁ + 1]`. -/
+/-- The cosimplicial real vector space of smooth {lean}`F`-valued {lean}`k`-forms on the Čech nerve
+of a smooth submersion $`\pi : Y \to M`: in degree $`m` it is the space of smooth {lean}`k`-forms on
+{forward_lean}`Y^[m + 1]`, and a monotone map $`\alpha : [m_1] \to [m_2]` acts by pullback along
+$`\operatorname{reindex}(\alpha) : Y^{[m_2 + 1]} \to Y^{[m_1 + 1]}`. -/
 @[expose] noncomputable def iteratedFiberProductForms :
     CosimplicialObject (ModuleCat.{max uY uF} ℝ) where
   obj n :=
@@ -112,8 +122,8 @@ monotone map `α : [m₁] → [m₂]` acts by pullback along `reindex α : Y^[m�
       SmoothForm.mpullback_mpullback, SimplexCategory.comp_toOrderHom, OrderHom.comp_coe,
       ← IteratedFiberProduct.reindex_comp]
 
-/-- A monotone map `α : [m₁] → [m₂]` acts on `iteratedFiberProductForms` by pullback along
-`reindex α : Y^[m₂ + 1] → Y^[m₁ + 1]`. -/
+/-- A monotone map $`\alpha : [m_1] \to [m_2]` acts on {name}`iteratedFiberProductForms` by pullback
+along $`\operatorname{reindex}(\alpha) : Y^{[m_2 + 1]} \to Y^{[m_1 + 1]}`. -/
 @[simp]
 theorem iteratedFiberProductForms_map_hom_apply {m₁ m₂ : ℕ} (α : ⦋m₁⦌ ⟶ ⦋m₂⦌)
     (φ : (iteratedFiberProductForms hπ F k).obj ⦋m₁⦌) :
@@ -126,8 +136,8 @@ theorem iteratedFiberProductForms_map_hom_apply {m₁ m₂ : ℕ} (α : ⦋m₁�
         (contMDiff_reindex ENat.LEInfty.out hπ le_rfl α.toOrderHom) φ :=
   (rfl)
 
-/-- The coface map `δ i` of `iteratedFiberProductForms` is pullback along the face map
-`face i : Y^[m + 2] → Y^[m + 1]`. -/
+/-- The coface map $`\delta i` of {name}`iteratedFiberProductForms` is pullback along the face map
+$`\operatorname{face}(i) : Y^{[m + 2]} \to Y^{[m + 1]}`. -/
 @[simp]
 theorem iteratedFiberProductForms_δ_hom_apply {m : ℕ} (i : Fin (m + 2))
     (φ : (iteratedFiberProductForms hπ F k).obj ⦋m⦌) :
@@ -146,8 +156,8 @@ theorem iteratedFiberProductForms_δ_hom_apply {m : ℕ} (i : Fin (m + 2))
   -- rewrite in instance arguments; this holds by definition.
   rfl
 
-/-- The differential of the alternating coface map complex of `iteratedFiberProductForms` is the
-alternating sum `∑ᵢ (-1)ⁱ (face i)^*` of pullbacks along the face maps. -/
+/-- The differential of the alternating coface map complex of {name}`iteratedFiberProductForms` is
+the alternating sum $`\sum_i (-1)^i (\operatorname{face}(i))^*` of pullbacks along the face maps. -/
 theorem iteratedFiberProductForms_objD_hom_apply {m : ℕ}
     (φ : (iteratedFiberProductForms hπ F k).obj ⦋m⦌) :
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ m
@@ -171,19 +181,23 @@ section Homotopy
 
 /-! ### The contracting homotopy
 
-Fix a smooth partition of unity `ρ` on `M` subordinate to open sets `U i` carrying smooth sections
-`s i` of `π`, extended to global set-theoretic sections. Prepending `s i (baseProj y)` to `y` gives
-maps `Y^[m + 1] → Y^[m + 2]`, smooth over `U i`, and the operator
-`K φ = ∑ᵢ (ρ i ∘ baseProj) • (prepend (s i))^* φ` lowers the degree of the Čech nerve by one. It
-satisfies `K ∘ (face 0)^* = id` and `K ∘ (face (j + 1))^* = (face j)^* ∘ K`, the identities of an
-extra codegeneracy, from which `δ K + K δ = id` follows. -/
+Fix a smooth partition of unity $`\rho` on $`M` subordinate to open sets $`U(i)` carrying smooth
+sections $`s(i)` of $`\pi`, extended to global set-theoretic sections. Prepending
+$`s(i, \operatorname{baseProj}(y))` to $`y` gives maps $`Y^{[m + 1]} \to Y^{[m + 2]}`, smooth over
+$`U(i)`, and the operator
+$`K(\varphi) = \sum_i (\rho(i) \circ \operatorname{baseProj}) \cdot (\operatorname{prepend}(s(i)))^* \varphi`
+lowers the degree of the Čech nerve by one. It satisfies
+$`K \circ (\operatorname{face}(0))^* = \operatorname{id}` and
+$`K \circ (\operatorname{face}(j + 1))^* = (\operatorname{face}(j))^* \circ K`, the identities of an
+extra codegeneracy, from which $`\delta K + K \delta = id` follows. -/
 
 variable {ι : Type*} {ρ : SmoothPartitionOfUnity ι IM M univ} {U : ι → Set M}
   (hρ : ρ.IsSubordinate U) (hU : ∀ i, IsOpen (U i)) {s : ι → M → Y}
   (hs : ∀ i x, π (s i x) = x) (hsU : ∀ i, ContMDiffOn IM IY ∞ (s i) (U i))
 
 include hU hsU in
-/-- Prepending `s i (baseProj y)` is smooth at every point of `Y^[m + 1]` lying over `U i`. -/
+/-- Prepending $`s(i, \operatorname{baseProj}(y))` is smooth at every point of
+{forward_lean}`Y^[m + 1]` lying over {lean}`U i`. -/
 private theorem contMDiffAt_cons_section_of_mem {m : ℕ} {i : ι}
     {y : IteratedFiberProduct π (m + 1)} (hy : IteratedFiberProduct.baseProj y ∈ U i) :
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ m
@@ -194,7 +208,7 @@ private theorem contMDiffAt_cons_section_of_mem {m : ℕ} {i : ι}
   contMDiffAt_cons_section ENat.LEInfty.out hπ le_rfl (hs i)
     ((hsU i).contMDiffAt ((hU i).mem_nhds hy))
 
-/-- The contracting homotopy `Ω(Y^[m + 2]) → Ω(Y^[m + 1])`. -/
+/-- The contracting homotopy $`\Omega(Y^{[m + 2]}) \to \Omega(Y^{[m + 1]})`. -/
 private noncomputable def homotopy (m : ℕ) :
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ m
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ (m + 1)
@@ -239,7 +253,8 @@ private theorem coe_homotopy (m : ℕ)
             (s i (IteratedFiberProduct.baseProj y)) y (hs i _)) φ.val y :=
   (rfl)
 
-/-- `K ∘ (face 0)^* = id`: omitting the prepended point undoes the prepending. -/
+/-- $`K \circ (\operatorname{face}(0))^* = \operatorname{id}`: omitting the prepended point undoes
+the prepending. -/
 private theorem homotopy_mpullback_face_zero (m : ℕ)
     (φ : letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ m
       haveI := isManifold_iteratedFiberProduct ENat.LEInfty.out hπ m
@@ -267,8 +282,8 @@ private theorem homotopy_mpullback_face_zero (m : ℕ)
     ((contMDiff_face ENat.LEInfty.out hπ le_rfl 0 _).mdifferentiableAt (by simp)),
     hcomp, mpullback_id]
 
-/-- `K ∘ (face (j + 1))^* = (face j)^* ∘ K`: prepending a point commutes with omitting a later
-coordinate. -/
+/-- $`K \circ (\operatorname{face}(j + 1))^* = (\operatorname{face}(j))^* \circ K`: prepending a
+point commutes with omitting a later coordinate. -/
 private theorem homotopy_mpullback_face_succ (m : ℕ) (j : Fin (m + 2))
     (φ : letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ (m + 1)
       haveI := isManifold_iteratedFiberProduct ENat.LEInfty.out hπ (m + 1)
@@ -312,8 +327,9 @@ private theorem homotopy_mpullback_face_succ (m : ℕ) (j : Fin (m + 2))
     ((contMDiff_face ENat.LEInfty.out hπ le_rfl j _).mdifferentiableAt (by simp))
     ((contMDiffAt_cons_section_of_mem hπ hU hs hsU hy').mdifferentiableAt (by simp))]
 
-/-- The homotopy identity `δ K + K δ = id` in positive degrees, with `δ = ∑ᵢ (-1)ⁱ (face i)^*`,
-applied to a `δ`-closed form: `δ (K φ) = φ` whenever `δ φ = 0`. -/
+/-- The homotopy identity $`\delta K + K \delta = id` in positive degrees, with
+$`\delta = \sum_i (-1)^i (\operatorname{face}(i))^*`, applied to a $`\delta`-closed form:
+$`\delta(K(\varphi)) = \varphi` whenever $`\delta \varphi = 0`. -/
 private theorem sum_mpullback_face_homotopy_of_sum_mpullback_face_eq_zero (m : ℕ)
     (φ : letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ (m + 1)
       haveI := isManifold_iteratedFiberProduct ENat.LEInfty.out hπ (m + 1)
@@ -340,8 +356,11 @@ private theorem sum_mpullback_face_homotopy_of_sum_mpullback_face_eq_zero (m : �
   exact (add_neg_eq_zero.1 h).symm
 
 include hρ hU hs hsU in
-/-- **Descent in degree zero.** If `(face 0)^* φ = (face 1)^* φ` on `Y^[2]`, then `φ` is the
-pullback along `baseProj : Y^[1] → M` of the form `∑ᵢ ρᵢ • (s i)^* φ` on `M`. -/
+/-- *Descent in degree zero.* If
+$`(\operatorname{face}(0))^* \varphi = (\operatorname{face}(1))^* \varphi` on {forward_lean}`Y^[2]`,
+then {lean}`φ` is the pullback along $`\operatorname{baseProj} : Y^{[1]} \to M` of the form
+$`\sum_i \rho_i \cdot (s(i))^* \varphi` on {lean}`M`.
+-/
 private theorem exists_mpullback_baseProj_eq_of_mpullback_face_eq
     (φ : letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ 0
       haveI := isManifold_iteratedFiberProduct ENat.LEInfty.out hπ 0
@@ -399,10 +418,10 @@ private theorem exists_mpullback_baseProj_eq_of_mpullback_face_eq
 
 end Homotopy
 
-/-- **Exactness of the alternating pullback complex in positive degrees.** For a surjective smooth
-submersion `π : Y → M` over a Hausdorff `σ`-compact base, a smooth form `φ` on `Y^[m + 2]` is
-`δ η` for a smooth form `η` on `Y^[m + 1]`, where `δ = ∑ᵢ (-1)ⁱ (face i)^*`, if and only if
-`δ φ = 0`. -/
+/-- *Exactness of the alternating pullback complex in positive degrees.* For a surjective smooth
+submersion $`\pi : Y \to M` over a Hausdorff $`\sigma`-compact base, a smooth form {lean}`φ` on
+{forward_lean}`Y^[m + 2]` is $`\delta \eta` for a smooth form $`\eta` on {forward_lean}`Y^[m + 1]`,
+where $`\delta = \sum_i (-1)^i (\operatorname{face}(i))^*`, if and only if $`\delta \varphi = 0`. -/
 theorem iteratedFiberProductForms_exists_objD_eq_iff [T2Space M] [SigmaCompactSpace M]
     (hsurj : Surjective π) {m : ℕ} (φ : (iteratedFiberProductForms hπ F k).obj ⦋m + 1⦌) :
     (∃ η, (AlgebraicTopology.AlternatingCofaceMapComplex.objD
@@ -420,9 +439,9 @@ theorem iteratedFiberProductForms_exists_objD_eq_iff [T2Space M] [SigmaCompactSp
     rw [iteratedFiberProductForms_objD_hom_apply hπ F k (homotopy hπ F k hρ hU hs hsU m φ)]
     exact sum_mpullback_face_homotopy_of_sum_mpullback_face_eq_zero hπ F k hρ hU hs hsU m φ hφ
 
-/-- **Exactness of the alternating pullback complex.** For a surjective smooth submersion
-`π : Y → M` over a Hausdorff `σ`-compact base, the alternating coface map complex of
-`iteratedFiberProductForms` is exact in every positive degree. -/
+/-- *Exactness of the alternating pullback complex.* For a surjective smooth submersion
+$`\pi : Y \to M` over a Hausdorff $`\sigma`-compact base, the alternating coface map complex of
+{name}`iteratedFiberProductForms` is exact in every positive degree. -/
 theorem exactAt_alternatingCofaceMapComplex_iteratedFiberProductForms [T2Space M]
     [SigmaCompactSpace M] (hsurj : Surjective π) (m : ℕ) :
     (AlgebraicTopology.AlternatingCofaceMapComplex.obj
@@ -435,8 +454,9 @@ theorem exactAt_alternatingCofaceMapComplex_iteratedFiberProductForms [T2Space M
     CochainComplex.of_d] at hφ ⊢
   exact (iteratedFiberProductForms_exists_objD_eq_iff hπ F k hsurj φ).2 hφ
 
-/-- The augmentation `baseProj^* : Ω(M) → Ω(Y^[1])` composed with the first differential vanishes:
-`(face 0)^*` and `(face 1)^*` agree on forms pulled back from `M`. -/
+/-- The augmentation $`\operatorname{baseProj}^* : \Omega(M) \to \Omega(Y^{[1]})` composed with the
+first differential vanishes: $`(\operatorname{face}(0))^*` and $`(\operatorname{face}(1))^*` agree
+on forms pulled back from {lean}`M`. -/
 theorem iteratedFiberProductForms_objD_zero_mpullback_baseProj (β : SmoothForm IM M F k) :
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ 0
     haveI := isManifold_iteratedFiberProduct ENat.LEInfty.out hπ 0
@@ -462,10 +482,12 @@ theorem iteratedFiberProductForms_objD_zero_mpullback_baseProj (β : SmoothForm 
   -- where it cannot be rewritten.
   rfl
 
-/-- **Exactness of the augmented alternating pullback complex in degree zero.** For a surjective
-smooth submersion `π : Y → M` over a Hausdorff `σ`-compact base, a smooth form `φ` on `Y^[1]` is the
-pullback along `baseProj : Y^[1] → M` of a unique smooth form on `M` if and only if
-`δ φ = (face 0)^* φ - (face 1)^* φ` vanishes on `Y^[2]`. -/
+/-- *Exactness of the augmented alternating pullback complex in degree zero.* For a surjective
+smooth submersion $`\pi : Y \to M` over a Hausdorff $`\sigma`-compact base, a smooth form {lean}`φ`
+on {forward_lean}`Y^[1]` is the pullback along $`\operatorname{baseProj} : Y^{[1]} \to M` of a
+unique smooth form on {lean}`M` if and only if
+$`\delta \varphi = (\operatorname{face}(0))^* \varphi - (\operatorname{face}(1))^* \varphi` vanishes
+on {forward_lean}`Y^[2]`. -/
 theorem iteratedFiberProductForms_existsUnique_mpullback_baseProj_eq_iff [T2Space M]
     [SigmaCompactSpace M] (hsurj : Surjective π) (φ : (iteratedFiberProductForms hπ F k).obj ⦋0⦌) :
     letI := iteratedFiberProductChartedSpace ENat.LEInfty.out hπ 0

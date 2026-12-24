@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Regularity
 import TauCeti.Geometry.Manifold.Gluing.Boundary.Diffeomorph
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Attaching smooth ball caps
 
@@ -27,7 +29,7 @@ with the cap inclusion restricted to its labelled summand.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §13.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §13.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

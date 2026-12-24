@@ -10,55 +10,62 @@ public import TauCeti.Geometry.Manifold.Gluing.PartialDiffeomorph
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Topology.MetricSpace.SublevelImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting out a closed set and regluing
 
-Let `M` be a manifold containing a manifold `Y` through a map `ι : Y → M`, a local diffeomorphism
-injective on an open subset `U` of `Y`, and let `C ⊆ M` be a closed set which `ι` maps `U` away
-from; typically `ι` is an open embedding and `C` is the image of `Y \ U`. Let `Q` be a manifold
-containing an open subset `V` diffeomorphic to `U` by `G : V ≃ U`. *Regluing* `Q` into `M` along
-`G` means removing `C` from `M` and gluing in `Q` by identifying each `q ∈ V` with `ι (G q)`. This
-is the gluing of `M \ C` and `Q` along the partial diffeomorphism
-`TauCeti.regluingPartialDiffeomorph`, `q ↦ ι (G q)` with source `V`
-(`TauCeti.regluingPartialDiffeomorph_source`, `TauCeti.coe_regluingPartialDiffeomorph_apply`): the
-lift `PartialDiffeomorph.liftOpens` of `G` to `Q ⇀ Y`, followed by `ι` on `U`.
-By `PartialDiffeomorph.isManifold_glueData` the glued space is a `C^n` manifold for the glued
-atlas, and the canonical maps of `M \ C` and of `Q` into it are `C^n` local diffeomorphisms; for
-`𝕜 = ℂ` and `n = ω` it is a complex manifold. The logarithmic transforms of Kodaira are of this
-kind: `C` is a fibre of a family of tori in `M`, and `Q` a cyclic quotient with the same punctured
-neighbourhood.
+Let $`M` be a manifold containing a manifold $`Y` through a map $`\iota : Y \to M`, a local
+diffeomorphism injective on an open subset $`U` of $`Y`, and let $`C \subseteq M` be a closed set
+which $`\iota` maps $`U` away from; typically $`\iota` is an open embedding and $`C` is the image of
+$`Y \setminus U`. Let $`Q` be a manifold containing an open subset $`V` diffeomorphic to $`U` by
+$`G : V \simeq U`. _Regluing_ $`Q` into $`M` along $`G` means removing $`C` from $`M` and gluing in
+$`Q` by identifying each $`q \in V` with $`\iota(G(q))`. This is the gluing of $`M \setminus C` and
+$`Q` along the partial diffeomorphism {forward}`TauCeti.regluingPartialDiffeomorph`,
+$`q \mapsto \iota(G(q))` with source $`V` ({forward}`TauCeti.regluingPartialDiffeomorph_source`,
+{forward}`TauCeti.coe_regluingPartialDiffeomorph_apply`): the lift
+{name}`PartialDiffeomorph.liftOpens` of $`G` to $`Q \rightharpoonup Y`, followed by $`\iota` on
+$`U`. By {name}`PartialDiffeomorph.isManifold_glueData` the glued space is a $`C^n` manifold for the
+glued atlas, and the canonical maps of $`M \setminus C` and of $`Q` into it are $`C^n` local
+diffeomorphisms; for $`\mathbb{k} = \mathbb{C}` and $`n = \omega` it is a complex manifold. The
+logarithmic transforms of Kodaira are of this kind: $`C` is a fibre of a family of tori in $`M`, and
+$`Q` a cyclic quotient with the same punctured neighbourhood.
 
-The glued space need not be Hausdorff, even when `M` and `Q` are: a point of `Q \ V` and a point
-of `M \ C` must not be limits of the same identified pairs. A radius function rules this out
-(`TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`,
-`TauCeti.t2Space_glueData_regluingPartialDiffeomorph`). Suppose `p : Y → B` and `p_Q : Q → B`
-are continuous maps to a metric space with `p ∘ G = p_Q`, that `p_Q` takes the value `b₀` off
-`V`, that `ι` sends the zeros `p⁻¹(b₀)` into `C`, and that some closed sublevel
-`{dist (p y) b₀ ≤ ε}` is compact. Then points of `Q` near `Q \ V` are identified only with
-points of `M` near the compact set `ι(p⁻¹(b₀)) ⊆ C`, which lies outside `M \ C`, and the glued
-space is Hausdorff when `M` and `Q` are. For a family of tori over a disc, `p` is the projection
-to the disc, `b₀ = 0`, and the compactness of the sublevels is the properness of the projection.
+The glued space need not be Hausdorff, even when $`M` and $`Q` are: a point of $`Q \setminus V` and
+a point of $`M \setminus C` must not be limits of the same identified pairs. A radius function rules
+this out ({forward}`TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`,
+{forward}`TauCeti.t2Space_glueData_regluingPartialDiffeomorph`). Suppose $`p : Y \to B` and
+$`p_Q : Q \to B` are continuous maps to a metric space with $`p \circ G = p_Q`, that $`p_Q` takes
+the value $`b_0` off $`V`, that $`\iota` sends the zeros $`p^{-1}(b_0)` into $`C`, and that some
+closed sublevel $`\{\operatorname{dist}(p(y), b_0) \le \varepsilon\}` is compact. Then points of
+$`Q` near $`Q \setminus V` are identified only with points of $`M` near the compact set
+$`\iota(p^{-1}(b_0)) \subseteq C`, which lies outside $`M \setminus C`, and the glued space is
+Hausdorff when $`M` and $`Q` are. For a family of tori over a disc, $`p` is the projection to the
+disc, $`b_0 = 0`, and the compactness of the sublevels is the properness of the projection.
 
 ## Main definitions
 
-* `TauCeti.regluingPartialDiffeomorph`: the partial diffeomorphism `q ↦ ι (G q)` from `Q` to
-  `M \ C`, with source `V`; its glue data glue `Q` into `M \ C`.
+* {forward}`TauCeti.regluingPartialDiffeomorph`: the partial diffeomorphism $`q \mapsto \iota(G(q))`
+  from $`Q` to $`M \setminus C`, with source $`V`; its glue data glue $`Q` into $`M \setminus C`.
 
 ## Main results
 
-* `TauCeti.regluingPartialDiffeomorph_source`, `TauCeti.regluingPartialDiffeomorph_target`,
-  `TauCeti.coe_regluingPartialDiffeomorph_apply`,
-  `TauCeti.coe_regluingPartialDiffeomorph_symm_apply`: its source `V`, its target `ι(U)`, its
-  values and those of its inverse.
-* `TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`: its graph is closed, under a radius
-  function with a compact sublevel.
-* `TauCeti.t2Space_glueData_regluingPartialDiffeomorph`: the reglued manifold is then Hausdorff.
+* {forward}`TauCeti.regluingPartialDiffeomorph_source`,
+  {forward}`TauCeti.regluingPartialDiffeomorph_target`,
+  {forward}`TauCeti.coe_regluingPartialDiffeomorph_apply`,
+  {forward}`TauCeti.coe_regluingPartialDiffeomorph_symm_apply`: its source $`V`, its target
+  $`\iota(U)`, its values and those of its inverse.
+* {forward}`TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`: its graph is closed, under a
+  radius function with a compact sublevel.
+* {forward}`TauCeti.t2Space_glueData_regluingPartialDiffeomorph`: the reglued manifold is then
+  Hausdorff.
 
 ## References
 
-* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, *Compact Complex Surfaces*, second
-  edition, Springer (2004), Chapter V, section *Logarithmic transformations*, for the regluing
+* W. P. Barth, K. Hulek, C. A. M. Peters, A. Van de Ven, _Compact Complex Surfaces_, second
+  edition, Springer (2004), Chapter V, section _Logarithmic transformations_, for the regluing
   of a cyclic quotient along a punctured neighbourhood of a fibre.
 -/
 
@@ -77,12 +84,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y]
   {ι : Y → M} {U : Opens Y} {V : Opens Q} [Nonempty V]
 
-/-- **Regluing a manifold `Q` into `M \ C`.** Let `ι : Y → M` be a `C^n` local diffeomorphism
-injective on the open subset `U` of `Y`, let `C` be a closed subset of `M` missed by `ι(U)`, and
-let `G : V ≃ U` be a `C^n` diffeomorphism from a nonempty open subset `V` of `Q`. This is the
-partial diffeomorphism `q ↦ ι (G q)` from `Q` to `M \ C`, with source `V` and target `ι(U)`.
-Gluing along it (`OpenPartialHomeomorph.glueData` of its underlying open partial homeomorphism)
-removes `C` from `M` and glues in `Q`, each `q ∈ V` identified with `ι (G q)`. -/
+/-- *Regluing a manifold {lean}`Q` into $`M \setminus C`.* Let $`\iota : Y \to M` be a $`C^n` local
+diffeomorphism injective on the open subset {lean}`U` of {lean}`Y`, let {lean}`C` be a closed subset
+of {lean}`M` missed by $`\iota(U)`, and let $`G : V \simeq U` be a $`C^n` diffeomorphism from a
+nonempty open subset {lean}`V` of {lean}`Q`. This is the partial diffeomorphism
+$`q \mapsto \iota(G(q))` from {lean}`Q` to $`M \setminus C`, with source {lean}`V` and target
+$`\iota(U)`. Gluing along it ({name}`OpenPartialHomeomorph.glueData` of its underlying open partial
+homeomorphism) removes {lean}`C` from {lean}`M` and glues in {lean}`Q`, each $`q \in V` identified
+with $`\iota(G(q))`. -/
 noncomputable def regluingPartialDiffeomorph (hι : IsLocalDiffeomorphOn I I n ι U)
     (hιinj : InjOn ι U) (G : V ≃ₘ^n⟮I, I⟯ U) (C : Closeds M) (hUC : ∀ y ∈ U, ι y ∉ C) :
     PartialDiffeomorph I I Q C.compl n :=
@@ -97,7 +106,7 @@ noncomputable def regluingPartialDiffeomorph (hι : IsLocalDiffeomorphOn I I n �
 variable (hι : IsLocalDiffeomorphOn I I n ι U) (hιinj : InjOn ι U) (G : V ≃ₘ^n⟮I, I⟯ U)
   (C : Closeds M) (hUC : ∀ y ∈ U, ι y ∉ C)
 
-/-- The regluing map sends a point `q` of `V` to `ι (G q)`. -/
+/-- The regluing map sends a point {lean}`q` of {lean}`V` to {lean}`ι (G q)`. -/
 @[simp]
 theorem coe_regluingPartialDiffeomorph_apply (q : V) :
     (regluingPartialDiffeomorph hι hιinj G C hUC q : M) = ι (G q) := by
@@ -108,7 +117,7 @@ theorem coe_regluingPartialDiffeomorph_apply (q : V) :
   exact congrArg Subtype.val
     (PartialDiffeomorph.subtypeVal_symm_apply C.compl _ (hUC _ (G q).property))
 
-/-- The regluing map is defined exactly on `V`. -/
+/-- The regluing map is defined exactly on {lean}`V`. -/
 @[simp]
 theorem regluingPartialDiffeomorph_source :
     (regluingPartialDiffeomorph hι hιinj G C hUC).source = V := by
@@ -129,7 +138,7 @@ theorem regluingPartialDiffeomorph_source :
       IsLocalDiffeomorphOn.coe_partialDiffeomorphOfInjOn, PartialDiffeomorph.subtypeVal_target]
       using hUC _ (G.toPartialDiffeomorph q).property
 
-/-- The regluing map takes values exactly in `ι(U)`. -/
+/-- The regluing map takes values exactly in $`\iota(U)`. -/
 @[simp]
 theorem regluingPartialDiffeomorph_target :
     (regluingPartialDiffeomorph hι hιinj G C hUC).target = Subtype.val ⁻¹' (ι '' U) := by
@@ -145,8 +154,8 @@ theorem regluingPartialDiffeomorph_target :
     rw [← hyx]
     exact (coe_regluingPartialDiffeomorph_apply hι hιinj G C hUC _).trans (by simp)
 
-/-- On `ι(U)`, the inverse of the regluing map is the inverse of `G`: it sends `ι y`, for `y ∈ U`,
-to `G⁻¹ y`. -/
+/-- On $`\iota(U)`, the inverse of the regluing map is the inverse of {lean}`G`: it sends
+{lean}`ι y`, for $`y \in U`, to $`G^{-1} y`. -/
 @[simp]
 theorem coe_regluingPartialDiffeomorph_symm_apply {y : Y} (hy : y ∈ U) :
     ((regluingPartialDiffeomorph hι hιinj G C hUC).toPartialEquiv.symm ⟨ι y, hUC y hy⟩ : Q) =
@@ -160,11 +169,12 @@ theorem coe_regluingPartialDiffeomorph_symm_apply {y : Y} (hy : y ∈ U) :
   rw [← he]
   exact e.left_inv hq
 
-/-- **The regluing map has closed graph.** Let `p : Y → B` and `p_Q : Q → B` be continuous maps to
-a metric space with `p (G q) = p_Q q` on `V`, such that `p_Q` takes the value `b₀` off `V` and `ι`
-sends the zeros of `p` into `C`. If `M` is Hausdorff, `ι` is continuous, and some closed sublevel
-`{dist (p y) b₀ ≤ ε}`, `ε > 0`, is compact, then the graph of the regluing map on its source `V`
-is closed in `Q × (M \ C)`. -/
+/-- *The regluing map has closed graph.* Let $`p : Y \to B` and $`p_Q : Q \to B` be continuous maps
+to a metric space with $`p(G(q)) = p_Q(q)` on {lean}`V`, such that $`p_Q` takes the value {lean}`b₀`
+off {lean}`V` and {lean}`ι` sends the zeros of {lean}`p` into {lean}`C`. If {lean}`M` is Hausdorff,
+{lean}`ι` is continuous, and some closed sublevel
+$`\{\operatorname{dist}(p(y), b_0) \le \varepsilon\}`, $`\varepsilon > 0`, is compact, then the
+graph of the regluing map on its source {lean}`V` is closed in $`Q \times (M \setminus C)`. -/
 theorem isClosed_graphOn_regluingPartialDiffeomorph [T2Space M] (hιc : Continuous ι)
     {B : Type*} [MetricSpace B] {b₀ : B} {p : Y → B} (hp : Continuous p) {pQ : Q → B}
     (hpQ : Continuous pQ) (hV : ∀ q ∉ V, pQ q = b₀) (hG : ∀ q : V, p (G q) = pQ q)
@@ -205,9 +215,9 @@ theorem isClosed_graphOn_regluingPartialDiffeomorph [T2Space M] (hιc : Continuo
     rw [mem_preimage, mem_closedBall, hG]
     exact (mem_ball.1 hq').le
 
-/-- **The reglued manifold is Hausdorff.** Under the hypotheses of
-`TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`, if moreover `Q` is Hausdorff, then gluing
-`Q` into `M \ C` along the regluing map gives a Hausdorff space. -/
+/-- *The reglued manifold is Hausdorff.* Under the hypotheses of
+{name}`TauCeti.isClosed_graphOn_regluingPartialDiffeomorph`, if moreover {lean}`Q` is Hausdorff,
+then gluing {lean}`Q` into $`M \setminus C` along the regluing map gives a Hausdorff space. -/
 theorem t2Space_glueData_regluingPartialDiffeomorph [T2Space M] [T2Space Q] (hιc : Continuous ι)
     {B : Type*} [MetricSpace B] {b₀ : B} {p : Y → B} (hp : Continuous p) {pQ : Q → B}
     (hpQ : Continuous pQ) (hV : ∀ q ∉ V, pQ q = b₀) (hG : ∀ q : V, p (G q) = pQ q)

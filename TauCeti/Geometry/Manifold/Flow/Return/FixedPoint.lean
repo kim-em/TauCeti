@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.Return.Derivative
 public import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of a return branch
 
 A closed return gives a fixed point of the transition map.
-* `TauCeti.isNondegenerateFixedPt_flowTransition_iff` characterizes nondegeneracy of this fixed
-  point by the absence of eigenvalue one in the return derivative.
-* `TauCeti.transverse_of_not_hasEigenvalue_returnDerivative` shows that at a nonstationary
+* {forward}`TauCeti.isNondegenerateFixedPt_flowTransition_iff` characterizes nondegeneracy of this
+  fixed point by the absence of eigenvalue one in the return derivative.
+* {forward}`TauCeti.transverse_of_not_hasEigenvalue_returnDerivative` shows that at a nonstationary
   return this condition also makes the level function transverse.
 
 These criteria work on Banach manifolds and apply to each field in a family before
@@ -39,9 +42,9 @@ include hv
 variable (hP : (T₀, p) ∈ flowDomain v) (hp : flowOf v T₀ p = p)
 include hP hp
 
-/-- **Nondegenerate return branches.** If `p` returns to itself at time `T₀`, the transition for
-any level function has a nondegenerate fixed point at `p` exactly when `1` is not an eigenvalue
-of its derivative. -/
+/-- *Nondegenerate return branches.* If {lean}`p` returns to itself at time {lean}`T₀`, the
+transition for any level function has a nondegenerate fixed point at {lean}`p` exactly when $`1` is
+not an eigenvalue of its derivative. -/
 theorem isNondegenerateFixedPt_flowTransition_iff [CompleteSpace E] :
     IsNondegenerateFixedPt I (flowTransition v g T₀ p) p ↔
       ¬(returnDerivative v g T₀ p).HasEigenvalue 1 := by

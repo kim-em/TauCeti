@@ -19,7 +19,8 @@ Let $`D : \Gamma(V) \to \Gamma(W)` be a real differential operator of order at m
 smooth real vector bundles, and $`P : \Gamma(\mathbb{C} \otimes V) \to \Gamma(\mathbb{C} \otimes W)`
 a differential operator of order at most $`m` between the complexified bundles which agrees with
 $`D` on the real sections: $`P (1 \otimes s) = 1 \otimes D s` (for instance the complexification
-{name}`ContMDiffSection.complexifyLinearMap` of $`D`). Since the real inclusion $`s \mapsto 1 \otimes s`
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Section")}`ContMDiffSection.complexifyLinearMap`
+of $`D`). Since the real inclusion $`s \mapsto 1 \otimes s`
 commutes with multiplication by real functions, it intertwines the iterated commutators of $`P` and
 of $`D` with any real function, hence their geometric principal symbols:
 

@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Geometry.Manifold.Distribution.Preserving.LieSubalgebra
 public import TauCeti.Geometry.Manifold.VectorField.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting vector fields that preserve a distribution to an open subset
 
-Let `D` be a distribution on a manifold `M` and `U` an open subset of `M`, with inclusion
-`ι : U → M`. The restriction of `D` to `U` is its pullback `D|_U : x ↦ (dι_x)⁻¹ (D x)`, which is
-`D x` read in the tangent space of `U`. A vector field `X` preserving `D` and `C¹` on `U`
-(`TauCeti.PreservesDistribution`) restricts to a vector field `X|_U` preserving `D|_U`
-(`TauCeti.PreservesDistribution.comap_mfderiv_subtypeVal`).
+Let $`D` be a distribution on a manifold $`M` and $`U` an open subset of $`M`, with inclusion
+$`\iota : U \to M`. The restriction of $`D` to $`U` is its pullback
+$`D|_U : x \mapsto (d\iota_x)^{-1}(D(x))`, which is $`D(x)` read in the tangent space of $`U`. A
+vector field $`X` preserving $`D` and $`C^1` on $`U` ({name}`TauCeti.PreservesDistribution`)
+restricts to a vector field $`X|_U` preserving $`D|_U`
+({forward}`TauCeti.PreservesDistribution.comap_mfderiv_subtypeVal`).
 
-The test fields of `D|_U` live on open subsets `W` of `U` only. Such a field `V`, smooth and tangent
-to `D|_U` on `W`, is read as a field `V'` on `M` by extending it by zero off `U`. The extension is
-smooth and tangent to `D` on the open subset `W` of `M`, since `U` is open, so `[X, V']` is tangent
-to `D` on `W`; and `[X|_U, V] = [X, V']|_U` because the Lie bracket commutes with restriction to
-open subsets (`TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`).
+The test fields of $`D|_U` live on open subsets $`W` of $`U` only. Such a field $`V`, smooth and
+tangent to $`D|_U` on $`W`, is read as a field $`V'` on $`M` by extending it by zero off $`U`. The
+extension is smooth and tangent to $`D` on the open subset $`W` of $`M`, since $`U` is open, so
+$`[X, V']` is tangent to $`D` on $`W`; and $`[X|_U, V] = [X, V']|_U` because the Lie bracket
+commutes with restriction to open subsets
+({name}`TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`).
 
 So restriction of smooth vector fields, a morphism of Lie algebras
-(`TopologicalSpace.Opens.restrictVectorFieldLieHom`), maps the Lie algebra of vector fields
-preserving `D` into the Lie algebra of vector fields preserving `D|_U`
-(`TopologicalSpace.Opens.restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra`,
-`TopologicalSpace.Opens.restrictPreservesDistributionLieHom`). For a
+({name}`TopologicalSpace.Opens.restrictVectorFieldLieHom`), maps the Lie algebra of vector fields
+preserving $`D` into the Lie algebra of vector fields preserving $`D|_U`
+({forward}`TopologicalSpace.Opens.restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra`,
+{forward}`TopologicalSpace.Opens.restrictPreservesDistributionLieHom`). For a
 contact structure these are the contact vector fields, and this is how the contact vector fields,
 and the Lie algebra of sections of the contact line built from them, restrict to open subsets.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.restrictPreservesDistributionLieHom`: restriction from the Lie algebra
-  of smooth vector fields preserving `D` to that of smooth vector fields preserving `D|_U`.
+* {forward}`TopologicalSpace.Opens.restrictPreservesDistributionLieHom`: restriction from the Lie
+  algebra of smooth vector fields preserving $`D` to that of smooth vector fields preserving
+  $`D|_U`.
 
 ## Main results
 
-* `TauCeti.PreservesDistribution.comap_mfderiv_subtypeVal`: a vector field preserving `D`, `C¹` on
-  `U`, restricts to one preserving `D|_U`.
-* `TopologicalSpace.Opens.restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra`: the
-  restriction of a smooth vector field preserving `D` preserves `D|_U`.
+* {forward}`TauCeti.PreservesDistribution.comap_mfderiv_subtypeVal`: a vector field preserving $`D`,
+  $`C^1` on $`U`, restricts to one preserving $`D|_U`.
+* {forward}`TopologicalSpace.Opens.restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra`:
+  the restriction of a smooth vector field preserving $`D` preserves $`D|_U`.
 
 ## References
 
-* P. Libermann, C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, D. Reidel, 1987,
+* P. Libermann, C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, D. Reidel, 1987,
   Chapter V, Section 13 (infinitesimal automorphisms of a contact structure).
 -/
 
@@ -63,9 +69,10 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
   {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {X : Π x : M, TangentSpace I x}
 
 open _root_.TauCeti.Manifold in
-/-- **Restriction of a vector field preserving a distribution.** If a vector field `X` preserves
-the distribution `D` and is `C¹` on an open subset `U`, then its restriction `X|_U` preserves the
-restriction `D|_U : x ↦ (dι_x)⁻¹ (D x)` of `D` along the inclusion `ι : U → M`. -/
+/-- *Restriction of a vector field preserving a distribution.* If a vector field {lean}`X` preserves
+the distribution {lean}`D` and is $`C^1` on an open subset {lean}`U`, then its restriction $`X|_U`
+preserves the restriction $`D|_U : x \mapsto (d\iota_x)^{-1}(D(x))` of {lean}`D` along the inclusion
+$`\iota : U \to M`. -/
 theorem PreservesDistribution.comap_mfderiv_subtypeVal (hX : PreservesDistribution I D X)
     {U : Opens M} (hX₁ : ContMDiffOn I I.tangent 1 (T% X) U) :
     PreservesDistribution I
@@ -111,9 +118,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] {D : Π x : M, Submodule ℝ (TangentSpace I x)} (U : Opens M)
 
-/-- **Restriction of the vector fields preserving a distribution.** The restriction to an open
-subset `U` of a smooth vector field preserving a distribution `D` preserves the restriction
-`D|_U : x ↦ (dι_x)⁻¹ (D x)` of `D` along the inclusion `ι : U → M`. -/
+/-- *Restriction of the vector fields preserving a distribution.* The restriction to an open subset
+{lean}`U` of a smooth vector field preserving a distribution {lean}`D` preserves the restriction
+$`D|_U : x \mapsto (d\iota_x)^{-1}(D(x))` of {lean}`D` along the inclusion $`\iota : U \to M`. -/
 theorem restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra
     {X : (LieAlgebroid.tangent I M).Sections} (hX : X ∈ preservesDistributionLieSubalgebra I D) :
     U.restrictVectorFieldLieHom X ∈ preservesDistributionLieSubalgebra I
@@ -125,9 +132,10 @@ theorem restrictVectorFieldLieHom_mem_preservesDistributionLieSubalgebra
   convert h using 1
   exact funext (sectionsEquiv_restrictVectorFieldLieHom_apply U X)
 
-/-- **Restriction of the Lie algebra of vector fields preserving a distribution.** Restriction to an
-open subset `U` maps the smooth vector fields preserving `D` to the smooth vector fields preserving
-the restriction `D|_U : x ↦ (dι_x)⁻¹ (D x)`, as a morphism of Lie algebras. -/
+/-- *Restriction of the Lie algebra of vector fields preserving a distribution.* Restriction to an
+open subset {lean}`U` maps the smooth vector fields preserving {lean}`D` to the smooth vector fields
+preserving the restriction $`D|_U : x \mapsto (d\iota_x)^{-1}(D(x))`, as a morphism of Lie algebras.
+-/
 noncomputable def restrictPreservesDistributionLieHom :
     preservesDistributionLieSubalgebra I D →ₗ⁅ℝ⁆ preservesDistributionLieSubalgebra I
       (fun x : U ↦ (D x).comap (mfderiv I I (Subtype.val : U → M) x).toLinearMap) where
@@ -137,7 +145,7 @@ noncomputable def restrictPreservesDistributionLieHom :
   map_smul' c X := Subtype.ext (by simp only [SetLike.val_smul, map_smul, RingHom.id_apply])
   map_lie' {X Y} := Subtype.ext (by simp only [LieSubalgebra.coe_bracket, LieHom.map_lie])
 
-/-- The restriction of a vector field preserving `D` is its restriction as a vector field. -/
+/-- The restriction of a vector field preserving {lean}`D` is its restriction as a vector field. -/
 @[simp]
 theorem coe_restrictPreservesDistributionLieHom_apply (X : preservesDistributionLieSubalgebra I D) :
     (U.restrictPreservesDistributionLieHom X : (LieAlgebroid.tangent I U).Sections) =

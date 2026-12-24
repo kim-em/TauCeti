@@ -13,73 +13,80 @@ import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Involutive
 import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Overlap
 import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Topology
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global leaves of involutive distributions
 
-Every point of a finite-dimensional real `C^r` manifold with boundaryless model lies on a global
-leaf of an involutive `C^m` distribution of constant rank `k`, for `1 ≤ m` (`m : ℕ∞`) and
-`m + 1 ≤ r`: a connected `k`-dimensional `C^m` integral manifold with its own intrinsic manifold
-topology whose parametrization is injective and whose image contains the image of every horizontal
-differentiable map from a preconnected `C¹` manifold meeting it. Consequently, the images of the
-leaves partition the ambient manifold, any inclusion-maximal connected injectively parametrized
-`C^m` integral manifold through a point is `C^m` diffeomorphic to the canonical leaf over the
-ambient manifold, and when `2 ≤ m` a `C^m` constant-rank distribution is involutive if and only if
-every point lies on a `C^m` integral manifold (or global leaf).
+Every point of a finite-dimensional real $`C^r` manifold with boundaryless model lies on a global
+leaf of an involutive $`C^m` distribution of constant rank $`k`, for $`1 \le m`
+($`m \in \mathbb{N}_\infty`) and $`m + 1 \le r`: a connected $`k`-dimensional $`C^m` integral
+manifold with its own intrinsic manifold topology whose parametrization is injective and whose image
+contains the image of every horizontal differentiable map from a preconnected $`C^1` manifold
+meeting it. Consequently, the images of the leaves partition the ambient manifold, any
+inclusion-maximal connected injectively parametrized $`C^m` integral manifold through a point is
+$`C^m` diffeomorphic to the canonical leaf over the ambient manifold, and when $`2 \le m` a $`C^m`
+constant-rank distribution is involutive if and only if every point lies on a $`C^m` integral
+manifold (or global leaf).
 
-A global leaf need not be an embedded submanifold of `M`, as illustrated by dense irrational-slope
+A global leaf need not be an embedded submanifold of $`M`, as illustrated by dense irrational-slope
 lines on a torus, so its ambient image with the subspace topology need not be a manifold. Equipping
-each leaf with an intrinsic `k`-dimensional `C^m` manifold carrier preserves smooth factorization,
-as needed for foliation leaf manifolds and immersed Lie subgroups: horizontal `C^n` maps (`1 ≤ n`,
-`n ≤ m`) from `C¹` manifolds into a leaf factor uniquely through its carrier without topological
-hypotheses on `M`, and arbitrary `C^n` maps (`n ≤ m`) into a leaf factor uniquely when `M` is
-second countable. No Hausdorff or second-countability hypothesis on `M` is needed for existence,
-connectedness, injectivity, or maximality; Hausdorffness and second countability of `M` each pass to
-the leaf carrier as typeclass instances when present. Boundarylessness of the model `I` cannot be
-weakened to `BoundarylessManifold I M` uniformly in `k`: for `k = 0`, Mathlib's immersion normal
-form sends the unique chart coordinate `0` of `ℝ⁰` to `0` in the extended target chart, whereas
-interior points of an open subset of the half-space model `𝓡∂ 1` have strictly positive chart
+each leaf with an intrinsic $`k`-dimensional $`C^m` manifold carrier preserves smooth factorization,
+as needed for foliation leaf manifolds and immersed Lie subgroups: horizontal $`C^n` maps
+($`1 \le n`, $`n \le m`) from $`C^1` manifolds into a leaf factor uniquely through its carrier
+without topological hypotheses on $`M`, and arbitrary $`C^n` maps ($`n \le m`) into a leaf factor
+uniquely when $`M` is second countable. No Hausdorff or second-countability hypothesis on $`M` is
+needed for existence, connectedness, injectivity, or maximality; Hausdorffness and second
+countability of $`M` each pass to the leaf carrier as typeclass instances when present.
+Boundarylessness of the model $`I` cannot be weakened to {name}`BoundarylessManifold` for $`I` and
+$`M` uniformly in $`k`: for $`k = 0`, Mathlib's immersion normal form sends the unique chart
+coordinate $`0` of $`\mathbb{R}^0` to $`0` in the extended target chart, whereas interior points of
+an open subset of the half-space model $`\mathcal{R}\partial 1` have strictly positive chart
 coordinates.
 
 ## Main definitions
 
-* `TauCeti.IsInvolutiveDistribution.leaf`: the canonical global `C^m` leaf of an involutive
-  distribution through a point `x : M`, as a packaged `IntegralManifold` in the same universe as
-  `M`.
+* {forward}`TauCeti.IsInvolutiveDistribution.leaf`: the canonical global $`C^m` leaf of an
+  involutive distribution through a point $`x : M`, as a packaged {name}`TauCeti.IntegralManifold`
+  in the same universe as $`M`.
 
 ## Main results
 
-* `TauCeti.IsInvolutiveDistribution.mem_range_leaf_self`,
-  `TauCeti.IsInvolutiveDistribution.connectedSpace_leaf`,
-  `TauCeti.IsInvolutiveDistribution.map_leaf_injective`: base-point membership, connectedness, and
-  injectivity of the canonical leaf.
-* `TauCeti.IsInvolutiveDistribution.t2Space_leaf` and
-  `TauCeti.IsInvolutiveDistribution.secondCountableTopology_leaf`: separation and second
+* {forward}`TauCeti.IsInvolutiveDistribution.mem_range_leaf_self`,
+  {forward}`TauCeti.IsInvolutiveDistribution.connectedSpace_leaf`,
+  {forward}`TauCeti.IsInvolutiveDistribution.map_leaf_injective`: base-point membership,
+  connectedness, and injectivity of the canonical leaf.
+* {forward}`TauCeti.IsInvolutiveDistribution.t2Space_leaf` and
+  {forward}`TauCeti.IsInvolutiveDistribution.secondCountableTopology_leaf`: separation and second
   countability instances inherited from the ambient manifold.
-* `TauCeti.IsInvolutiveDistribution.range_subset_leaf_of_isHorizontalMap`,
-  `TauCeti.IsInvolutiveDistribution.range_subset_leaf_of_isIntegralManifold`, and
-  `TauCeti.IsInvolutiveDistribution.range_subset_leaf`: maximality of the leaf among preconnected
-  horizontal maps and integral manifolds meeting it.
-* `TauCeti.IsInvolutiveDistribution.range_leaf_eq_range_leaf`: independence of the ambient leaf
-  image from the chosen leaf and ambient regularities.
-* `TauCeti.IsInvolutiveDistribution.range_leaf_eq_iff` and
-  `TauCeti.IsInvolutiveDistribution.disjoint_range_leaf_iff`: the leaf images partition `M`.
-* `TauCeti.IsInvolutiveDistribution.range_eq_range_leaf_of_maximal` and
-  `TauCeti.IsInvolutiveDistribution.exists_diffeomorph_leaf_of_maximal`: ambient-image equality and
-  uniqueness of inclusion-maximal preconnected `C^m` integral manifolds up to `C^m` diffeomorphism
-  over `M`.
-* `TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf_of_isHorizontalMap` and
-  `TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf`: unique `C^n` (`n ≤ m`)
-  factorization into a leaf for horizontal maps without `SecondCountableTopology M`, and for all
-  maps over a second-countable ambient manifold.
-* `TauCeti.IsInvolutiveDistribution.exists_leaf`: packaged global Frobenius leaf existence.
-* `TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_integralManifold`
-  and `TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_leaf`: the global
-  Frobenius integrability theorem (`2 ≤ m`).
+* {forward}`TauCeti.IsInvolutiveDistribution.range_subset_leaf_of_isHorizontalMap`,
+  {forward}`TauCeti.IsInvolutiveDistribution.range_subset_leaf_of_isIntegralManifold`, and
+  {forward}`TauCeti.IsInvolutiveDistribution.range_subset_leaf`: maximality of the leaf among
+  preconnected horizontal maps and integral manifolds meeting it.
+* {forward}`TauCeti.IsInvolutiveDistribution.range_leaf_eq_range_leaf`: independence of the ambient
+  leaf image from the chosen leaf and ambient regularities.
+* {forward}`TauCeti.IsInvolutiveDistribution.range_leaf_eq_iff` and
+  {forward}`TauCeti.IsInvolutiveDistribution.disjoint_range_leaf_iff`: the leaf images partition
+  $`M`.
+* {forward}`TauCeti.IsInvolutiveDistribution.range_eq_range_leaf_of_maximal` and
+  {forward}`TauCeti.IsInvolutiveDistribution.exists_diffeomorph_leaf_of_maximal`: ambient-image
+  equality and uniqueness of inclusion-maximal preconnected $`C^m` integral manifolds up to $`C^m`
+  diffeomorphism over $`M`.
+* {forward}`TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf_of_isHorizontalMap`
+  and {forward}`TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf`: unique $`C^n`
+  ($`n \le m`) factorization into a leaf for horizontal maps without
+  {name}`SecondCountableTopology` on $`M`,
+  and for all maps over a second-countable ambient manifold.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_leaf`: packaged global Frobenius leaf existence.
+* {forward}`TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_integralManifold`
+  and {forward}`TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_leaf`:
+  the global Frobenius integrability theorem ($`2 \le m`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Theorem 19.21 and
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Theorem 19.21 and
   Lemmas 19.22–19.23, pp. 502–505 (the global Frobenius theorem and maximal integral manifolds).
 -/
 
@@ -100,9 +107,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [tM : TopologicalSpace M] [ChartedSpace H M]
 
-/-- An injective Euclidean-modelled `C^m` integral plaque of `D` in `M`. Because
-`Opens (EuclideanSpace ℝ (Fin k))` lives in `Type`, the type of all such plaques lives in the same
-universe `u` as `M`. -/
+/-- An injective Euclidean-modelled $`C^m` integral plaque of {lean}`D` in {lean}`M`. Because
+{lean}`Opens (EuclideanSpace ℝ (Fin k))` lives in {lean}`Type`, the type of all such plaques lives
+in the same universe $`u` as {lean}`M`. -/
 private structure Plaque (m : ℕ∞) (k : ℕ) (D : ∀ x : M, Submodule ℝ (TangentSpace I x)) :
     Type u where
   dom : Opens (EuclideanSpace ℝ (Fin k))
@@ -110,7 +117,8 @@ private structure Plaque (m : ℕ∞) (k : ℕ) (D : ∀ x : M, Submodule ℝ (T
   injective : Injective map
   isIntegralManifold : IsIntegralManifold (𝓡 k) m D map
 
-/-- The intrinsic leaf topology on `M`, coinduced by all injective Euclidean integral plaques. -/
+/-- The intrinsic leaf topology on {lean}`M`, coinduced by all injective Euclidean integral plaques.
+-/
 private abbrev leafTop (m : ℕ∞) (k : ℕ) (D : ∀ x : M, Submodule ℝ (TangentSpace I x)) :
     TopologicalSpace M :=
   ⨆ p : Plaque (I := I) m k D, TopologicalSpace.coinduced p.map inferInstance
@@ -124,7 +132,8 @@ private theorem plaque_cover {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hmr : (
     hinv.exists_isIntegralManifold_euclidean hm hmr hD x
   exact ⟨⟨V, g, hemb.injective, hg⟩, v, hgv⟩
 
-/-- The intrinsic `k`-dimensional charted-space structure on `M` glued from its integral plaques. -/
+/-- The intrinsic {lean}`k`-dimensional charted-space structure on {lean}`M` glued from its integral
+plaques. -/
 @[instance_reducible]
 private def leafChartedSpace {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r)
     [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
@@ -144,8 +153,8 @@ private theorem isManifold_leafChartedSpace {m : ℕ∞} (hm : 1 ≤ m)
     (fun p : Plaque (I := I) m k D ↦ p.isIntegralManifold)
     hm hmr hinv hD (fun p ↦ p.injective) (plaque_cover hm hmr hinv hD)
 
-/-- The connected component of `x` in the intrinsic leaf topology is open, since `M` with its
-intrinsic leaf atlas is locally path-connected. -/
+/-- The connected component of {lean}`x` in the intrinsic leaf topology is open, since {lean}`M`
+with its intrinsic leaf atlas is locally path-connected. -/
 private def leafOpen {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r)
     [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
     {D : ∀ x : M, Submodule ℝ (TangentSpace I x)}
@@ -159,8 +168,9 @@ private def leafOpen {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hmr : (m : ℕ�
       (𝓡 k).locallyPathConnectedSpace_of_chartedSpace _
     exact isOpen_connectedComponent
 
-/-- The canonical global `C^m` leaf of an involutive `C^m` distribution `D` of rank `k` through
-`x`, on a finite-dimensional real `C^r` manifold with boundaryless model (`1 ≤ m`, `m + 1 ≤ r`). -/
+/-- The canonical global $`C^m` leaf of an involutive $`C^m` distribution {lean}`D` of rank
+{lean}`k` through {lean}`x`, on a finite-dimensional real $`C^r` manifold with boundaryless model
+($`1 \le m`, $`m + 1 \le r`). -/
 def IsInvolutiveDistribution.leaf {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r)
     [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
     {D : ∀ x : M, Submodule ℝ (TangentSpace I x)}
@@ -188,8 +198,8 @@ def IsInvolutiveDistribution.leaf {m : ℕ∞} (hm : 1 ≤ m) {r : ℕ∞ω} (hm
     isImmersion := hL.isImmersion
     range_mfderiv := hL.range_mfderiv }
 
-/-- Every horizontal differentiable map from a `C¹` manifold (possibly with boundary or corners)
-into `M` is continuous into the intrinsic leaf topology on `M`. -/
+/-- Every horizontal differentiable map from a $`C^1` manifold (possibly with boundary or corners)
+into {lean}`M` is continuous into the intrinsic leaf topology on {lean}`M`. -/
 private theorem continuous_toTopology_comp_of_isHorizontalMap {m : ℕ∞} (hm : 1 ≤ m)
     {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r) [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
     {D : ∀ x : M, Submodule ℝ (TangentSpace I x)}
@@ -225,8 +235,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {m : ℕ∞} {r : ℕ∞ω} [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
   {D : ∀ x : M, Submodule ℝ (TangentSpace I x)}
 
-/-- A point belongs to the image of the canonical leaf through `x` precisely when its intrinsic
-connected component equals that of `x`. -/
+/-- A point belongs to the image of the canonical leaf through {lean}`x` precisely when its
+intrinsic connected component equals that of {lean}`x`. -/
 private theorem mem_range_leaf_iff_mem_connectedComponent (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x y : M} :
     y ∈ range (hinv.leaf hm hmr hD x).map ↔
@@ -273,7 +283,7 @@ instance IsInvolutiveDistribution.secondCountableTopology_leaf [SecondCountableT
   (hinv.leaf hm hmr hD x).secondCountableTopology hm hmr hinv hD
     (hinv.map_leaf_injective hm hmr hD x)
 
-/-- Every horizontal differentiable map from a preconnected `C¹` manifold whose image meets a
+/-- Every horizontal differentiable map from a preconnected $`C^1` manifold whose image meets a
 canonical leaf has its entire image contained in that leaf. -/
 theorem IsInvolutiveDistribution.range_subset_leaf_of_isHorizontalMap
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -298,7 +308,7 @@ theorem IsInvolutiveDistribution.range_subset_leaf_of_isHorizontalMap
   rintro _ ⟨q, rfl⟩
   exact (mem_range_leaf_iff_mem_connectedComponent hm hmr hinv hD).mpr (hsub (mem_range_self q))
 
-/-- Every preconnected integral manifold of regularity at least `C¹` whose image meets a canonical
+/-- Every preconnected integral manifold of regularity at least $`C^1` whose image meets a canonical
 leaf has its entire image contained in that leaf. -/
 theorem IsInvolutiveDistribution.range_subset_leaf_of_isIntegralManifold
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -316,7 +326,7 @@ theorem IsInvolutiveDistribution.range_subset_leaf_of_isIntegralManifold
     (isHorizontalMap_iff_range_mfderiv_le.mpr fun z ↦ (hg.range_mfderiv z).le)
     (hg.contMDiff.mdifferentiable hm'0) hmeet
 
-/-- Every preconnected packaged integral manifold of regularity at least `C¹` whose image meets a
+/-- Every preconnected packaged integral manifold of regularity at least $`C^1` whose image meets a
 canonical leaf has its entire image contained in that leaf. -/
 theorem IsInvolutiveDistribution.range_subset_leaf
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -329,9 +339,9 @@ theorem IsInvolutiveDistribution.range_subset_leaf
 
 omit [IsManifold I r M] in
 /-- For an involutive constant-rank distribution on a finite-dimensional real manifold with
-boundaryless model, the ambient point-set image of the canonical global leaf through `x` is
-independent of the chosen leaf regularities `m₁, m₂ : ℕ∞` (`1 ≤ m₁`, `1 ≤ m₂`) and ambient
-regularities `r₁, r₂` (`m₁ + 1 ≤ r₁`, `m₂ + 1 ≤ r₂`). -/
+boundaryless model, the ambient point-set image of the canonical global leaf through {lean}`x` is
+independent of the chosen leaf regularities {lean}`m₁`, {lean}`m₂` of type {lean}`ℕ∞` ($`1 \le m_1`,
+$`1 \le m_2`) and ambient regularities $`r_1, r_2` ($`m_1 + 1 \le r_1`, $`m_2 + 1 \le r_2`). -/
 theorem IsInvolutiveDistribution.range_leaf_eq_range_leaf
     {m₁ m₂ : ℕ∞} {r₁ r₂ : ℕ∞ω} [IsManifold I r₁ M] [IsManifold I r₂ M] {k₁ k₂ : ℕ}
     (hinv : IsInvolutiveDistribution I D)
@@ -380,7 +390,7 @@ theorem IsInvolutiveDistribution.range_leaf_eq_iff (hm : 1 ≤ m) (hmr : (m : �
   ⟨fun h ↦ h ▸ hinv.mem_range_leaf_self hm hmr hD x, hinv.range_leaf_eq_of_mem hm hmr hD⟩
 
 /-- Two canonical leaves have disjoint ambient images if and only if neither base point lies in the
-image of the other leaf; thus the leaf images partition `M`. -/
+image of the other leaf; thus the leaf images partition {lean}`M`. -/
 @[simp]
 theorem IsInvolutiveDistribution.disjoint_range_leaf_iff (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x y : M} :
@@ -391,8 +401,8 @@ theorem IsInvolutiveDistribution.disjoint_range_leaf_iff (hm : 1 ≤ m) (hmr : (
   rw [← hinv.range_leaf_eq_of_mem hm hmr hD hzy, hinv.range_leaf_eq_of_mem hm hmr hD hzx]
   exact hinv.mem_range_leaf_self hm hmr hD x
 
-/-- For any point `y` in the ambient image of the leaf through `x`, the intrinsic carriers of the
-leaves through `y` and `x` are `C^m` diffeomorphic over `M`. -/
+/-- For any point {lean}`y` in the ambient image of the leaf through {lean}`x`, the intrinsic
+carriers of the leaves through {lean}`y` and {lean}`x` are $`C^m` diffeomorphic over {lean}`M`. -/
 theorem IsInvolutiveDistribution.exists_diffeomorph_leaf_of_mem
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x y : M}
@@ -405,10 +415,11 @@ theorem IsInvolutiveDistribution.exists_diffeomorph_leaf_of_mem
     (hinv.map_leaf_injective hm hmr hD y) (hinv.map_leaf_injective hm hmr hD x)
     (hinv.range_leaf_eq_of_mem hm hmr hD hy)
 
-/-- On a finite-dimensional real `C^r` manifold with boundaryless model, any preconnected `C^m`
-integral manifold (`m : ℕ∞`, `1 ≤ m`, `m + 1 ≤ r`) of an involutive `C^m` distribution `D` of rank
-`k` through `x` whose ambient image is inclusion-maximal among connected injectively parametrized
-`C^m` integral manifolds has the same ambient image as the canonical leaf through `x`. -/
+/-- On a finite-dimensional real $`C^r` manifold with boundaryless model, any preconnected $`C^m`
+integral manifold ({lean}`m : ℕ∞`, $`1 \le m`, $`m + 1 \le r`) of an involutive $`C^m` distribution
+{lean}`D` of rank {lean}`k` through {lean}`x` whose ambient image is inclusion-maximal among
+connected injectively parametrized $`C^m` integral manifolds has the same ambient image as the
+canonical leaf through {lean}`x`. -/
 theorem IsInvolutiveDistribution.range_eq_range_leaf_of_maximal
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x : M}
@@ -422,11 +433,11 @@ theorem IsInvolutiveDistribution.range_eq_range_leaf_of_maximal
   exact Subset.antisymm hsub
     (hmax (hinv.leaf hm hmr hD x) inferInstance (hinv.map_leaf_injective hm hmr hD x) hsub)
 
-/-- On a finite-dimensional real `C^r` manifold with boundaryless model, any preconnected
-injectively parametrized `C^m` integral manifold (`m : ℕ∞`, `1 ≤ m`, `m + 1 ≤ r`) of an involutive
-`C^m` distribution `D` of rank `k` through `x` whose ambient image is inclusion-maximal among
-connected injectively parametrized `C^m` integral manifolds is `C^m` diffeomorphic over `M` to the
-canonical leaf through `x`. -/
+/-- On a finite-dimensional real $`C^r` manifold with boundaryless model, any preconnected
+injectively parametrized $`C^m` integral manifold ({lean}`m : ℕ∞`, $`1 \le m`, $`m + 1 \le r`) of an
+involutive $`C^m` distribution {lean}`D` of rank {lean}`k` through {lean}`x` whose ambient image is
+inclusion-maximal among connected injectively parametrized $`C^m` integral manifolds is $`C^m`
+diffeomorphic over {lean}`M` to the canonical leaf through {lean}`x`. -/
 theorem IsInvolutiveDistribution.exists_diffeomorph_leaf_of_maximal
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x : M}
@@ -441,10 +452,11 @@ theorem IsInvolutiveDistribution.exists_diffeomorph_leaf_of_maximal
     hinj (hinv.map_leaf_injective hm hmr hD x)
     (hinv.range_eq_range_leaf_of_maximal hm hmr hD L hx hmax)
 
-/-- On a finite-dimensional real `C^r` manifold with boundaryless model (`1 ≤ m`, `m + 1 ≤ r`),
-every horizontal `C^n` map (`1 ≤ n`, `n ≤ m`) from a `C¹` manifold into the ambient image of a
-canonical `C^m` leaf of an involutive `C^m` distribution of rank `k` factors uniquely as a `C^n` map
-through the leaf's intrinsic carrier, without assuming second countability of `M`. -/
+/-- On a finite-dimensional real $`C^r` manifold with boundaryless model ($`1 \le m`,
+$`m + 1 \le r`), every horizontal $`C^n` map ($`1 \le n`, $`n \le m`) from a $`C^1` manifold into
+the ambient image of a canonical $`C^m` leaf of an involutive $`C^m` distribution of rank {lean}`k`
+factors uniquely as a $`C^n` map through the leaf's intrinsic carrier, without assuming second
+countability of {lean}`M`. -/
 theorem IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf_of_isHorizontalMap
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x : M}
@@ -462,10 +474,10 @@ theorem IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf_of_isHorizon
   refine ⟨h, ⟨hh, hcomp⟩, fun h' ⟨_, hcomp'⟩ ↦ funext fun p ↦ ?_⟩
   exact hinv.map_leaf_injective hm hmr hD x (congrFun (hcomp'.trans hcomp.symm) p)
 
-/-- Over a second-countable finite-dimensional real `C^r` manifold with boundaryless model (`1 ≤ m`,
-`m + 1 ≤ r`), every `C^n` map (`n ≤ m`) into the ambient image of a canonical `C^m` leaf of an
-involutive `C^m` distribution of rank `k` factors uniquely as a `C^n` map through the leaf's
-intrinsic carrier. -/
+/-- Over a second-countable finite-dimensional real $`C^r` manifold with boundaryless model
+($`1 \le m`, $`m + 1 \le r`), every $`C^n` map ($`n \le m`) into the ambient image of a canonical
+$`C^m` leaf of an involutive $`C^m` distribution of rank {lean}`k` factors uniquely as a $`C^n` map
+through the leaf's intrinsic carrier. -/
 theorem IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf [SecondCountableTopology M]
     (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) {x : M}
@@ -482,11 +494,11 @@ theorem IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf [SecondCount
   refine ⟨h, ⟨hh, hcomp⟩, fun h' ⟨_, hcomp'⟩ ↦ funext fun p ↦ ?_⟩
   exact hinv.map_leaf_injective hm hmr hD x (congrFun (hcomp'.trans hcomp.symm) p)
 
-/-- **Global Frobenius leaf existence.** Through every point `x` of a finite-dimensional real `C^r`
-manifold with boundaryless model, an involutive `C^m` distribution of rank `k` (`1 ≤ m`,
-`m + 1 ≤ r`) admits a connected, injectively parametrized `C^m` integral manifold containing `x`,
-containing the image of every connected `C^m` integral manifold meeting it, and inheriting second
-countability from `M`. -/
+/-- *Global Frobenius leaf existence.* Through every point {lean}`x` of a finite-dimensional real
+$`C^r` manifold with boundaryless model, an involutive $`C^m` distribution of rank {lean}`k`
+($`1 \le m`, $`m + 1 \le r`) admits a connected, injectively parametrized $`C^m` integral manifold
+containing {lean}`x`, containing the image of every connected $`C^m` integral manifold meeting it,
+and inheriting second countability from {lean}`M`. -/
 theorem IsInvolutiveDistribution.exists_leaf (hm : 1 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r)
     (hinv : IsInvolutiveDistribution I D) (hD : IsContMDiffDistribution I m k D) (x : M) :
     ∃ N : IntegralManifold.{u, u} (I := I) m D k,
@@ -499,9 +511,10 @@ theorem IsInvolutiveDistribution.exists_leaf (hm : 1 ≤ m) (hmr : (m : ℕ∞ω
     fun N' _ hmeet ↦ hinv.range_subset_leaf hm hmr hD (by exact_mod_cast hm) N' hmeet,
     fun _ ↦ inferInstance⟩
 
-/-- **Global Frobenius integrability theorem.** For `2 ≤ m` and `m + 1 ≤ r`, a `C^m` distribution
-of constant rank `k` on a finite-dimensional real `C^r` manifold with boundaryless model is
-involutive if and only if every point lies in the image of a `C^m` integral manifold. -/
+/-- *Global Frobenius integrability theorem.* For $`2 \le m` and $`m + 1 \le r`, a $`C^m`
+distribution of constant rank {lean}`k` on a finite-dimensional real $`C^r` manifold with
+boundaryless model is involutive if and only if every point lies in the image of a $`C^m` integral
+manifold. -/
 theorem IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_integralManifold
     (hm : 2 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r) (hD : IsContMDiffDistribution I m k D) :
     IsInvolutiveDistribution I D ↔
@@ -514,10 +527,10 @@ theorem IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_integ
     hD.isInvolutiveDistribution_of_forall_exists_integralManifold
       (WithTop.coe_le_coe.mpr hm1) hm2⟩
 
-/-- **Global Frobenius theorem in leaf form.** For `2 ≤ m` and `m + 1 ≤ r`, a `C^m` distribution of
-constant rank `k` on a finite-dimensional real `C^r` manifold with boundaryless model is involutive
-if and only if every point lies on a connected, injectively parametrized, maximal `C^m` integral
-manifold inheriting second countability from `M`. -/
+/-- *Global Frobenius theorem in leaf form.* For $`2 \le m` and $`m + 1 \le r`, a $`C^m`
+distribution of constant rank {lean}`k` on a finite-dimensional real $`C^r` manifold with
+boundaryless model is involutive if and only if every point lies on a connected, injectively
+parametrized, maximal $`C^m` integral manifold inheriting second countability from {lean}`M`. -/
 theorem IsContMDiffDistribution.isInvolutiveDistribution_iff_forall_exists_leaf
     (hm : 2 ≤ m) (hmr : (m : ℕ∞ω) + 1 ≤ r) (hD : IsContMDiffDistribution I m k D) :
     IsInvolutiveDistribution I D ↔

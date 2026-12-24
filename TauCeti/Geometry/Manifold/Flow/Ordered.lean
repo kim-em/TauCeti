@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered compositions of flows
 
-Let `v₀, …, v_(k-1)` be vector fields on a manifold `M`, with flows `ψ^(v i)`. For times
-`s = (s₀, …, s_(k-1))` the **ordered flow**
+Let $`v_0, \ldots, v_{k-1}` be vector fields on a manifold $`M`, with flows $`\psi^{v i}`. For times
+$`s = (s_0, \ldots, s_{k-1})` the *ordered flow*
 
-`orderedFlowOf v s = ψ^(v 0)_(s 0) ∘ ψ^(v 1)_(s 1) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))`
+$`\operatorname{orderedFlowOf}(v, s) = \psi^{v(0)}_{s(0)} \circ \psi^{v(1)}_{s(1)} \circ \cdots \circ \psi^{v(k-1)}_{s(k-1)}`
 
-(`TauCeti.orderedFlowOf`) runs the last field first. When every field is complete and `C^n`,
-`1 ≤ n`, it is jointly `C^n` in the times and the point
-(`TauCeti.contMDiff_orderedFlowOf_uncurry`), and all times zero give the identity
-(`TauCeti.orderedFlowOf_zero`). Running the fields in the reverse order for the negated times,
-`ψ^(v (k-1))_(-s (k-1)) ∘ ⋯ ∘ ψ^(v 0)_(-s 0)`, inverts the ordered flow
-(`TauCeti.orderedFlowOf_rev_neg_orderedFlowOf`, `TauCeti.orderedFlowOf_orderedFlowOf_rev_neg`), so
-the ordered flows of complete smooth fields are diffeomorphisms
-(`TauCeti.orderedFlowDiffeomorph`) depending smoothly on the times, with inverses depending
-smoothly on the times as well. An ordered flow of `C¹` fields fixes every
-point at which all the fields vanish (`TauCeti.orderedFlowOf_eq_self_of_forall_eq_zero`), so
-ordered flows of fields vanishing outside a set `L` are the identity outside `L`.
+({forward}`TauCeti.orderedFlowOf`) runs the last field first. When every field is complete and
+$`C^n`, $`1 \le n`, it is jointly $`C^n` in the times and the point
+({forward}`TauCeti.contMDiff_orderedFlowOf_uncurry`), and all times zero give the identity
+({forward}`TauCeti.orderedFlowOf_zero`). Running the fields in the reverse order for the negated
+times, $`\psi^{v (k-1)}_{-s (k-1)} \circ \cdots \circ \psi^{v 0}_{-s 0}`, inverts the ordered flow
+({forward}`TauCeti.orderedFlowOf_rev_neg_orderedFlowOf`,
+{forward}`TauCeti.orderedFlowOf_orderedFlowOf_rev_neg`), so the ordered flows of complete smooth
+fields are diffeomorphisms ({forward}`TauCeti.orderedFlowDiffeomorph`) depending smoothly on the
+times, with inverses depending smoothly on the times as well. An ordered flow of $`C^1` fields fixes
+every point at which all the fields vanish
+({forward}`TauCeti.orderedFlowOf_eq_self_of_forall_eq_zero`), so ordered flows of fields vanishing
+outside a set $`L` are the identity outside $`L`.
 
-At the times zero, the derivative of `s ↦ orderedFlowOf v s x` sends `τ` to `∑ i, τ i • v i x`
-(`TauCeti.mfderiv_orderedFlowOf_zero_apply`): each flow moves `x` along its own field, and the
-others are the identity there. So, for complete `C¹` fields, the ordered flows move `x` in every
-direction when the values `v i x` span the tangent space at `x`
-(`TauCeti.surjective_mfderiv_orderedFlowOf_zero`).
+At the times zero, the derivative of $`s \mapsto \operatorname{orderedFlowOf}(v, s, x)` sends
+$`\tau` to $`\sum_i \tau(i) \cdot v(i, x)` ({forward}`TauCeti.mfderiv_orderedFlowOf_zero_apply`):
+each flow moves $`x` along its own field, and the others are the identity there. So, for complete
+$`C^1` fields, the ordered flows move $`x` in every direction when the values $`v(i, x)` span the
+tangent space at $`x` ({forward}`TauCeti.surjective_mfderiv_orderedFlowOf_zero`).
 
 ## Main definitions
 
-* `TauCeti.orderedFlowOf`: the ordered composite of the flows of finitely many fields.
-* `TauCeti.orderedFlowDiffeomorph`: for complete `C^n` fields, the ordered flow as a `C^n`
-  diffeomorphism.
+* {forward}`TauCeti.orderedFlowOf`: the ordered composite of the flows of finitely many fields.
+* {forward}`TauCeti.orderedFlowDiffeomorph`: for complete $`C^n` fields, the ordered flow as a
+  $`C^n` diffeomorphism.
 
 ## Main results
 
-* `TauCeti.orderedFlowOf_zero`: all times zero give the identity.
-* `TauCeti.contMDiff_orderedFlowOf_uncurry`: joint smoothness in the times and the point.
-* `TauCeti.orderedFlowOf_rev_neg_orderedFlowOf`, `TauCeti.orderedFlowOf_orderedFlowOf_rev_neg`:
-  the reversed ordered flow for the negated times is the inverse of the ordered flow.
-* `TauCeti.orderedFlowOf_eq_self_of_forall_eq_zero`: ordered flows fix the common zeros of the
-  fields.
-* `TauCeti.mfderiv_orderedFlowOf_zero_apply`: the derivative in the times at the times zero.
-* `TauCeti.surjective_mfderiv_orderedFlowOf_zero`: it is onto where the fields span.
+* {forward}`TauCeti.orderedFlowOf_zero`: all times zero give the identity.
+* {forward}`TauCeti.contMDiff_orderedFlowOf_uncurry`: joint smoothness in the times and the point.
+* {forward}`TauCeti.orderedFlowOf_rev_neg_orderedFlowOf`,
+  {forward}`TauCeti.orderedFlowOf_orderedFlowOf_rev_neg`: the reversed ordered flow for the negated
+  times is the inverse of the ordered flow.
+* {forward}`TauCeti.orderedFlowOf_eq_self_of_forall_eq_zero`: ordered flows fix the common zeros of
+  the fields.
+* {forward}`TauCeti.mfderiv_orderedFlowOf_zero_apply`: the derivative in the times at the times
+  zero.
+* {forward}`TauCeti.surjective_mfderiv_orderedFlowOf_zero`: it is onto where the fields span.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 10.2 (the proof of Theorem 10.2.5).
-* Augustin Banyaga, *The Structure of Classical Diffeomorphism Groups*, Kluwer, 1997,
+* Augustin Banyaga, _The Structure of Classical Diffeomorphism Groups_, Kluwer, 1997,
   Section 3.1.
 -/
 
@@ -69,9 +75,10 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The **ordered flow** of finitely many vector fields `v 0, …, v (k - 1)` for the times
-`s 0, …, s (k - 1)`: the composite `ψ^(v 0)_(s 0) ∘ ψ^(v 1)_(s 1) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))` of
-their maximal flows, in which the last field runs first. -/
+/-- The *ordered flow* of finitely many vector fields $`v 0, \ldots, v (k - 1)` for the times
+$`s 0, \ldots, s (k - 1)`: the composite
+$`\psi^{v 0}_{s 0} \circ \psi^{v 1}_{s 1} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)}` of their
+maximal flows, in which the last field runs first. -/
 def orderedFlowOf : {k : ℕ} → (Fin k → (x : M) → TangentSpace I x) → (Fin k → ℝ) → M → M
   | 0, _, _ => id
   | _ + 1, v, s => flowOf (v 0) (s 0) ∘ orderedFlowOf (fun i ↦ v i.succ) (fun i ↦ s i.succ)
@@ -82,7 +89,7 @@ theorem orderedFlowOf_of_fin_zero (v : Fin 0 → (x : M) → TangentSpace I x) (
     orderedFlowOf v s = id :=
   (rfl)
 
-/-- The ordered flow of `k + 1` fields runs the last `k` fields first, in order, and then the
+/-- The ordered flow of $`k + 1` fields runs the last {lean}`k` fields first, in order, and then the
 first field. -/
 theorem orderedFlowOf_succ {k : ℕ} (v : Fin (k + 1) → (x : M) → TangentSpace I x)
     (s : Fin (k + 1) → ℝ) :
@@ -90,8 +97,8 @@ theorem orderedFlowOf_succ {k : ℕ} (v : Fin (k + 1) → (x : M) → TangentSpa
       flowOf (v 0) (s 0) ∘ orderedFlowOf (fun i ↦ v i.succ) (fun i ↦ s i.succ) :=
   (rfl)
 
-/-- The ordered flow of `k + 1` fields runs the last field first, and then the first `k` fields,
-in order. -/
+/-- The ordered flow of $`k + 1` fields runs the last field first, and then the first {lean}`k`
+fields, in order. -/
 theorem orderedFlowOf_eq_comp_flowOf_last {k : ℕ} (v : Fin (k + 1) → (x : M) → TangentSpace I x)
     (s : Fin (k + 1) → ℝ) :
     orderedFlowOf v s = orderedFlowOf (fun i ↦ v i.castSucc) (fun i ↦ s i.castSucc) ∘
@@ -114,9 +121,9 @@ theorem orderedFlowOf_zero {k : ℕ} (v : Fin k → (x : M) → TangentSpace I x
     rw [orderedFlowOf_succ]
     exact (congrArg (flowOf (v 0) 0) (congrFun (ih fun i ↦ v i.succ) x)).trans (flowOf_zero _ _)
 
-/-- **Ordered flows are jointly smooth.** For complete `C^n` vector fields, `1 ≤ n`, the ordered
-flow `(s, x) ↦ ψ^(v 0)_(s 0) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1)) x` is jointly `C^n` in the times and the
-point. -/
+/-- *Ordered flows are jointly smooth.* For complete $`C^n` vector fields, $`1 \le n`, the ordered
+flow $`(s, x) \mapsto \psi^{v 0}_{s 0} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)} x` is jointly
+$`C^n` in the times and the point. -/
 theorem contMDiff_orderedFlowOf_uncurry [CompleteSpace E] [T2Space M] [BoundarylessManifold I M]
     [IsManifold I 1 M] {n : ℕ∞} [IsManifold I n M] (hn : 1 ≤ n) {k : ℕ}
     {v : Fin k → (x : M) → TangentSpace I x}
@@ -146,10 +153,10 @@ section Inverse
 variable [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] {k : ℕ}
   {v : Fin k → (x : M) → TangentSpace I x}
 
-/-- **The reversed ordered flow undoes the ordered flow.** For complete `C¹` vector fields, running
+/-- *The reversed ordered flow undoes the ordered flow.* For complete $`C^1` vector fields, running
 the fields in the reverse order for the negated times,
-`ψ^(v (k-1))_(-s (k-1)) ∘ ⋯ ∘ ψ^(v 0)_(-s 0)`, undoes the ordered flow
-`ψ^(v 0)_(s 0) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))`. -/
+$`\psi^{v (k-1)}_{-s (k-1)} \circ \cdots \circ \psi^{v 0}_{-s 0}`, undoes the ordered flow
+$`\psi^{v 0}_{s 0} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)}`. -/
 theorem orderedFlowOf_rev_neg_orderedFlowOf
     (hv : ∀ i, CMDiff 1 (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
     (hc : ∀ i, IsCompleteVectorField (v i)) (s : Fin k → ℝ) (x : M) :
@@ -162,9 +169,9 @@ theorem orderedFlowOf_rev_neg_orderedFlowOf
     rw [flowOf_neg_flowOf (hv 0) ((hc 0).mem_flowDomain _ _)]
     exact ih (fun i ↦ hv i.succ) (fun i ↦ hc i.succ) (fun i ↦ s i.succ) _
 
-/-- **The ordered flow undoes the reversed ordered flow.** For complete `C¹` vector fields, the
-ordered flow `ψ^(v 0)_(s 0) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))` undoes the reversed ordered flow
-`ψ^(v (k-1))_(-s (k-1)) ∘ ⋯ ∘ ψ^(v 0)_(-s 0)`. -/
+/-- *The ordered flow undoes the reversed ordered flow.* For complete $`C^1` vector fields, the
+ordered flow $`\psi^{v 0}_{s 0} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)}` undoes the reversed
+ordered flow $`\psi^{v (k-1)}_{-s (k-1)} \circ \cdots \circ \psi^{v 0}_{-s 0}`. -/
 theorem orderedFlowOf_orderedFlowOf_rev_neg
     (hv : ∀ i, CMDiff 1 (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
     (hc : ∀ i, IsCompleteVectorField (v i)) (s : Fin k → ℝ) (x : M) :
@@ -177,8 +184,9 @@ theorem orderedFlowOf_orderedFlowOf_rev_neg
     rw [ih (fun i ↦ hv i.succ) (fun i ↦ hc i.succ) (fun i ↦ s i.succ)]
     exact flowOf_flowOf_neg (hv 0) (hc 0) (s 0) _
 
-/-- **Ordered flows fix common zeros.** For `C¹` vector fields, the ordered flow
-`ψ^(v 0)_(s 0) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))` fixes every point at which all the fields vanish. -/
+/-- *Ordered flows fix common zeros.* For $`C^1` vector fields, the ordered flow
+$`\psi^{v 0}_{s 0} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)}` fixes every point at which all the
+fields vanish. -/
 theorem orderedFlowOf_eq_self_of_forall_eq_zero
     (hv : ∀ i, CMDiff 1 (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M))) {x : M}
     (hx : ∀ i, v i x = 0) (s : Fin k → ℝ) : orderedFlowOf v s x = x := by
@@ -196,9 +204,9 @@ section Diffeomorph
 variable [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] {n : ℕ∞}
   [IsManifold I n M] {k : ℕ} {v : Fin k → (x : M) → TangentSpace I x}
 
-/-- The ordered flow `ψ^(v 0)_(s 0) ∘ ⋯ ∘ ψ^(v (k-1))_(s (k-1))` of complete `C^n` vector fields,
-`1 ≤ n`, as a `C^n` diffeomorphism. Its inverse is the reversed ordered flow for the negated times
-(`TauCeti.orderedFlowDiffeomorph_symm_apply`). -/
+/-- The ordered flow $`\psi^{v 0}_{s 0} \circ \cdots \circ \psi^{v (k-1)}_{s (k-1)}` of complete
+$`C^n` vector fields, $`1 \le n`, as a $`C^n` diffeomorphism. Its inverse is the reversed ordered
+flow for the negated times ({forward}`TauCeti.orderedFlowDiffeomorph_symm_apply`). -/
 def orderedFlowDiffeomorph (hn : 1 ≤ n)
     (hv : ∀ i, CMDiff n (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
     (hc : ∀ i, IsCompleteVectorField (v i)) (s : Fin k → ℝ) : M ≃ₘ^n⟮I, I⟯ M where
@@ -215,7 +223,7 @@ def orderedFlowDiffeomorph (hn : 1 ≤ n)
 variable (hn : 1 ≤ n) (hv : ∀ i, CMDiff n (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
   (hc : ∀ i, IsCompleteVectorField (v i))
 
-/-- The diffeomorphism `TauCeti.orderedFlowDiffeomorph` is the ordered flow. -/
+/-- The diffeomorphism {name}`TauCeti.orderedFlowDiffeomorph` is the ordered flow. -/
 @[simp]
 theorem orderedFlowDiffeomorph_apply (s : Fin k → ℝ) (x : M) :
     orderedFlowDiffeomorph hn hv hc s x = orderedFlowOf v s x :=
@@ -240,8 +248,9 @@ section Derivative
 variable [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M] {k : ℕ}
   {v : Fin k → (x : M) → TangentSpace I x}
 
-/-- **The derivative of the ordered flow in the times.** For complete `C¹` fields, the derivative
-of `t ↦ orderedFlowOf v t x` at the times zero sends `τ` to `∑ i, τ i • v i x`. -/
+/-- *The derivative of the ordered flow in the times.* For complete $`C^1` fields, the derivative of
+{lean}`fun t ↦ orderedFlowOf v t x` at the times zero sends {lean}`τ` to {lean}`∑ i, τ i • v i x`.
+-/
 theorem mfderiv_orderedFlowOf_zero_apply
     (hv : ∀ i, CMDiff 1 (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
     (hc : ∀ i, IsCompleteVectorField (v i)) (x : M) (τ : Fin k → ℝ) :
@@ -287,9 +296,9 @@ theorem mfderiv_orderedFlowOf_zero_apply
     simp only [p₁, ContinuousLinearMap.pi_apply, ContinuousLinearMap.proj_apply]
     exact (Fin.sum_univ_succ fun i ↦ (τ i • v i x : E)).symm
 
-/-- **The ordered flow moves a point in every spanned direction.** For complete `C¹` fields whose
-values at `x` span its tangent space, the derivative of `t ↦ orderedFlowOf v t x` at the times zero
-is onto. -/
+/-- *The ordered flow moves a point in every spanned direction.* For complete $`C^1` fields whose
+values at {lean}`x` span its tangent space, the derivative of {lean}`fun t ↦ orderedFlowOf v t x` at
+the times zero is onto. -/
 theorem surjective_mfderiv_orderedFlowOf_zero
     (hv : ∀ i, CMDiff 1 (fun y ↦ (⟨y, v i y⟩ : TangentBundle I M)))
     (hc : ∀ i, IsCompleteVectorField (v i)) {x : M}

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Group.AutomorphyFactor.Basic
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 
+set_option doc.verso true
+
 /-!
 # Regularity of changes of frame for automorphy factors
 
@@ -26,8 +28,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {IE : ModelWithCorners 𝕜 EE HE} {E G : Type*} [TopologicalSpace E] [ChartedSpace HE E]
   [Monoid G] [MulAction G E] {n : ℕ∞ω}
 
-/-- If the factor `J` and the invertible frame `u` are `C^n`, then each component of
-`J.changeFrame u` is `C^n`. -/
+/-- If the factor {lean}`J` and the invertible frame {lean}`u` are $`C^n`, then each component of
+{lean}`J.changeFrame u` is $`C^n`. -/
 theorem contMDiff_changeFrame [ContMDiffConstSMul IE n G E]
     {ι : Type*} [Fintype ι] (J : AutomorphyFactor G E ((ι → 𝕜) →L[𝕜] ι → 𝕜)ˣ)
     (hJ : ∀ g, ContMDiff IE 𝓘(𝕜, (ι → 𝕜) →L[𝕜] ι → 𝕜) n fun y ↦ (J g y).val)

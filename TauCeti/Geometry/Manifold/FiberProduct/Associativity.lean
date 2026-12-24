@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
+set_option doc.verso true
+
 /-!
 # Associativity of embedded fibre products
 
-For maps `f : X → B`, `g : Y → B`, `h : Y → C` and `k : Z → C`, the two iterated fibre
-products `(X ×_B Y) ×_C Z` and `X ×_B (Y ×_C Z)` parametrize the same matching triples.
-This file constructs their canonical diffeomorphism, sending `((x, y), z)` to `(x, (y, z))`.
+For maps $`f : X \to B`, $`g : Y \to B`, $`h : Y \to C` and $`k : Z \to C`, the two iterated fibre
+products $`(X \times_B Y) \times_C Z` and $`X \times_B (Y \times_C Z)` parametrize the same matching
+triples. This file constructs their canonical diffeomorphism, sending $`((x, y), z)` to
+$`(x, (y, z))`.
 
 The four fibre products carry their subspace topologies and any charted structures for which
-inclusion into the corresponding product is a smooth embedding. In particular these hypotheses
-are supplied by `TauCeti.isSmoothEmbedding_coe_transverseFiberProduct` for transverse fibre
-products. They also allow clean embedded fibre products. Smoothness of the associator follows
-from the smooth universal property of each embedded fibre product; it requires no new choice
-of charts and no dimension arithmetic. The maps into `B` and `C` need no additional regularity
-once these embedded structures have been supplied.
+inclusion into the corresponding product is a smooth embedding. In particular these hypotheses are
+supplied by
+{name (scope := "TauCeti.Geometry.Manifold.FiberProduct.Manifold")}`TauCeti.isSmoothEmbedding_coe_transverseFiberProduct`
+for transverse fibre products. They also allow clean embedded fibre products. Smoothness of the
+associator follows from the smooth universal property of each embedded fibre product; it requires no
+new choice of charts and no dimension arithmetic. The maps into $`B` and $`C` need no additional
+regularity once these embedded structures have been supplied.
 
 The component formulas show that the endpoint map of a composite of three correspondences is
 unchanged by regrouping. This is the geometric associator before any excess quotient; it makes
@@ -28,9 +32,9 @@ no assertion that an arbitrary relational composite is embedded or that a clean 
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278
   (admissible composition of canonical relations).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 6.30
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 6.30
   (embedded transverse fibre products).
 -/
 

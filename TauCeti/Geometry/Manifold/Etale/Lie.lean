@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Topology.SeparatedMap
 
+set_option doc.verso true
+
 /-!
 # Étale topological groupoids as Lie groupoids
 

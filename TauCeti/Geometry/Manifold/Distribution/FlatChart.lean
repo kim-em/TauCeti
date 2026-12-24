@@ -14,44 +14,48 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Projection.ProdEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat charts of an involutive distribution
 
-The **local Frobenius theorem** on a manifold: an involutive `C^m` distribution `D` of rank `k` on
-a manifold modelled on a finite-dimensional real space has a *flat chart* around every interior
-point, a chart `e` of the `C^m` maximal atlas in which `D` is constant. That is, the differential of
-`I ∘ e` carries the fibre of `D` at every point of the domain onto one fixed `k`-dimensional
-subspace `W` of the model space. The slices of `I ∘ e` in the direction of `W` are therefore
-integral manifolds of `D`, and these are the plaques from which the leaves of `D` are built.
+The *local Frobenius theorem* on a manifold: an involutive $`C^m` distribution $`D` of rank $`k` on
+a manifold modelled on a finite-dimensional real space has a _flat chart_ around every interior
+point, a chart $`e` of the $`C^m` maximal atlas in which $`D` is constant. That is, the differential
+of $`I \circ e` carries the fibre of $`D` at every point of the domain onto one fixed
+$`k`-dimensional subspace $`W` of the model space. The slices of $`I \circ e` in the direction of
+$`W` are therefore integral manifolds of $`D`, and these are the plaques from which the leaves of
+$`D` are built.
 
-The manifold is `C^n` with `m + 1 ≤ n`, because reading a vector field in a chart loses one
-derivative of the chart's regularity. This covers a `C¹` distribution on a `C²` manifold, the lowest
-regularity at which involutivity constrains the distribution. At a boundary point the statement
-fails: a chart preserves the boundary, while a distribution may be tangent to the boundary at one
-boundary point and transverse to it at nearby ones. The model `I` itself may have a boundary, since
-only the base point has to be interior, and on a boundaryless manifold
-`BoundarylessManifold.isInteriorPoint` supplies this at every point. No Hausdorff or
+The manifold is $`C^n` with $`m + 1 \le n`, because reading a vector field in a chart loses one
+derivative of the chart's regularity. This covers a $`C^1` distribution on a $`C^2` manifold, the
+lowest regularity at which involutivity constrains the distribution. At a boundary point the
+statement fails: a chart preserves the boundary, while a distribution may be tangent to the boundary
+at one boundary point and transverse to it at nearby ones. The model $`I` itself may have a
+boundary, since only the base point has to be interior, and on a boundaryless manifold
+{name}`BoundarylessManifold.isInteriorPoint` supplies this at every point. No Hausdorff or
 second-countability assumption on the manifold is used.
 
-The proof reads `D` near `x` in the chart `TauCeti.extChartPartialDiffeomorph`, followed by a linear
-splitting `E ≃ W × T` with `W` the fibre of `D` at `x` read in that chart. The distribution is
-transverse to the vertical factor at the base point, so
-`TauCeti.IsDistributionFrameOn.exists_openPartialHomeomorph_map_fderiv_eq_ker_snd` applies.
+The proof reads $`D` near $`x` in the chart {name}`TauCeti.extChartPartialDiffeomorph`, followed by
+a linear splitting $`E \simeq W \times T` with $`W` the fibre of $`D` at $`x` read in that chart.
+The distribution is transverse to the vertical factor at the base point, so
+{name}`TauCeti.IsDistributionFrameOn.exists_openPartialHomeomorph_map_fderiv_eq_ker_snd` applies.
 
 ## Main results
 
-* `TauCeti.IsInvolutiveDistribution.exists_flatChart`: the local Frobenius theorem.
-* `TauCeti.IsInvolutiveDistribution.exists_flatChart_extend`: flat extended coordinates with
-  open source and injective differential.
-* `TauCeti.IsInvolutiveDistribution.exists_flatChart_eventually_sub_mem`: a horizontal
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_flatChart`: the local Frobenius theorem.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_flatChart_extend`: flat extended coordinates
+  with open source and injective differential.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_flatChart_eventually_sub_mem`: a horizontal
   differentiable map stays locally in a single affine slice of a Frobenius chart.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 19.12 and Proposition 19.16 (local containment in a slice).
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191 (1999), Chapter VI, §1.
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191 (1999), Chapter VI, §1.
 -/
 
 public section
@@ -73,8 +77,8 @@ section SplitChart
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] {n : ℕ∞ω}
   (A : P ≃L[ℝ] E) [IsManifold I n M] (x : M)
 
-/-- The partial diffeomorphism from `M` to `P` given by the extended chart at `x` followed by the
-inverse of a linear equivalence `A : P ≃ E`. -/
+/-- The partial diffeomorphism from {lean}`M` to {lean}`P` given by the extended chart at {lean}`x`
+followed by the inverse of a linear equivalence $`A : P \simeq E`. -/
 private def splitChart : PartialDiffeomorph I 𝓘(ℝ, P) M P n :=
   (extChartPartialDiffeomorph I n x).trans A.symm.toPartialDiffeomorph
 
@@ -92,8 +96,9 @@ section Splitting
 
 variable {W T : Submodule ℝ E} (hT : IsCompl W T)
 
-/-- If `W` is the image of `D x` under the differential of the chart at `x` and `A : W × T ≃ E` is
-the splitting along a complement of `W`, then in the split coordinates `D x` is horizontal. -/
+/-- If {lean}`W` is the image of $`D(x)` under the differential of the chart at {lean}`x` and
+$`A : W \times T \simeq E` is the splitting along a complement of {lean}`W`, then in the split
+coordinates $`D(x)` is horizontal. -/
 private theorem map_mfderiv_splitChart_eq_ker_snd [FiniteDimensional ℝ E] [IsManifold I 1 M]
     {n : ℕ∞ω} [IsManifold I n M] {x : M} {S : Submodule ℝ (TangentSpace I x)}
     (hW : W = S.map (mfderiv I 𝓘(ℝ, E) (extChartAt I x) x).toLinearMap) :
@@ -113,9 +118,10 @@ private theorem map_mfderiv_splitChart_eq_ker_snd [FiniteDimensional ℝ E] [IsM
 
 end Splitting
 
-/-- A coordinate change `φ` of `P`, fixing the image of `x` under a partial diffeomorphism `Ψ`,
-gives a chart of the maximal atlas of `M` that reads as `A ∘ φ ∘ Ψ`, when `A` carries the image of
-`x` to the interior of the range of `I`. -/
+/-- A coordinate change {lean}`φ` of {lean}`P`, fixing the image of {lean}`x` under a partial
+diffeomorphism {lean}`Ψ`, gives a chart of the maximal atlas of {lean}`M` that reads as
+$`A \circ \varphi \circ \Psi`, when {lean}`A` carries the image of {lean}`x` to the interior of the
+range of {lean}`I`. -/
 private theorem exists_mem_maximalAtlas_eventuallyEq {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] (A : P ≃L[ℝ] E) {m n : ℕ∞ω} (hmn : m ≤ n) [IsManifold I n M]
     (Ψ : PartialDiffeomorph I 𝓘(ℝ, P) M P n) {x : M} (hx : x ∈ Ψ.source)
@@ -148,8 +154,9 @@ private theorem exists_mem_maximalAtlas_eventuallyEq {P : Type*} [NormedAddCommG
       ModelWithCorners.interiorChart_coe_symm, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph,
       hΘ] using h
 
-/-- The local Frobenius theorem in the coordinates of a partial diffeomorphism `Ψ` to a product, in
-which the involutive distribution `D` is transverse to the vertical factor at `x`. -/
+/-- The local Frobenius theorem in the coordinates of a partial diffeomorphism {lean}`Ψ` to a
+product, in which the involutive distribution {lean}`D` is transverse to the vertical factor at
+{lean}`x`. -/
 private theorem exists_flat_coordinates {F₁ F₂ : Type u} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
     [FiniteDimensional ℝ F₁] [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [FiniteDimensional ℝ F₂]
     [IsManifold I 1 M] [CompleteSpace E] {m : ℕ∞} {n : ℕ∞ω} (hmn : (m : ℕ∞ω) + 1 + 1 ≤ n)
@@ -192,12 +199,13 @@ private theorem exists_flat_coordinates {F₁ F₂ : Type u} [NormedAddCommGroup
         (hinv.isInvolutiveDistributionOn _) h2n').mono inter_subset_left) ha₀ (hDP x hx ▸ hbase)
   exact ⟨φ, hsrc, hfix, hφ, hφ', fun y hy hyφ ↦ by rw [hDP y hy]; exact hmap _ hyφ⟩
 
-/-- **The local Frobenius theorem.** An involutive `C^m` distribution `D` of rank `k`, for `1 ≤ m`,
-on a `C^n` manifold with `m + 1 ≤ n`, modelled on a finite-dimensional real space, is constant in a
-suitable chart around any interior point `x`: there are a chart `e` of the `C^m` maximal atlas whose
-domain contains `x` and a `k`-dimensional subspace `W` of the model space such that the differential
-of `I ∘ e` carries `D y` onto `W` at every point `y` of the domain of `e`. On a boundaryless
-manifold `BoundarylessManifold.isInteriorPoint` gives the interior hypothesis at every point. -/
+/-- *The local Frobenius theorem.* An involutive $`C^m` distribution {lean}`D` of rank {lean}`k`,
+for $`1 \le m`, on a $`C^n` manifold with $`m + 1 \le n`, modelled on a finite-dimensional real
+space, is constant in a suitable chart around any interior point {lean}`x`: there are a chart $`e`
+of the $`C^m` maximal atlas whose domain contains {lean}`x` and a {lean}`k`-dimensional subspace
+$`W` of the model space such that the differential of $`I \circ e` carries $`D(y)` onto $`W` at
+every point $`y` of the domain of $`e`. On a boundaryless manifold
+{name}`BoundarylessManifold.isInteriorPoint` gives the interior hypothesis at every point. -/
 theorem IsInvolutiveDistribution.exists_flatChart [FiniteDimensional ℝ E] [IsManifold I 1 M]
     {m : ℕ∞} (hm : 1 ≤ m) {n : ℕ∞ω} (hmn : (m : ℕ∞ω) + 1 ≤ n)
     [IsManifold I n M] {k : ℕ} {D : Π x : M, Submodule ℝ (TangentSpace I x)}
@@ -258,9 +266,9 @@ theorem IsInvolutiveDistribution.exists_flatChart [FiniteDimensional ℝ E] [IsM
     ((congrArg _ hL).trans (Submodule.map_ker_snd_prodEquivOfIsCompl W T hT)))
 
 
-/-- An involutive `C^m` distribution admits extended flat coordinates near each interior point,
-for `1 ≤ m` and ambient regularity `n ≥ m + 1`. The coordinate source is open, its differential
-is injective there, and it carries the distribution onto a fixed rank-`k` subspace. -/
+/-- An involutive $`C^m` distribution admits extended flat coordinates near each interior point, for
+$`1 \le m` and ambient regularity $`n \ge m + 1`. The coordinate source is open, its differential is
+injective there, and it carries the distribution onto a fixed rank-{lean}`k` subspace. -/
 theorem IsInvolutiveDistribution.exists_flatChart_extend [FiniteDimensional ℝ E]
     [IsManifold I 1 M] {m : ℕ∞} (hm : 1 ≤ m) {n : ℕ∞ω}
     (hmn : (m : ℕ∞ω) + 1 ≤ n) [IsManifold I n M]

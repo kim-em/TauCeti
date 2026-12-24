@@ -13,82 +13,114 @@ public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie groupoids
 
-`TauCeti.IsLieGroupoid I J C` equips a categorical groupoid `C`, carrying finite-dimensional
-boundaryless smooth manifold structures on its object type `C` (modelled on `I`) and its total-arrow
-type `Quiver.Total C` (modelled on `J`), with smooth groupoid structure maps:
+{forward}`TauCeti.IsLieGroupoid` $`I` $`J` $`C` equips a categorical groupoid $`C`, carrying
+finite-dimensional boundaryless smooth manifold structures on its object type $`C` (modelled on
+$`I`) and its total-arrow type {name}`Quiver.Total` $`C` (modelled on $`J`), with smooth groupoid
+structure maps:
 
-* the object manifold `C` is Hausdorff (`t2Space_objects`), while the arrow manifold
-  `Quiver.Total C` is second-countable (`secondCountableTopology_arrows`) and need not be globally
-  Hausdorff;
-* the source map `Quiver.Total.left : Quiver.Total C → C` is a smooth submersion
-  (`isSubmersion_source`);
-* the unit section `x ↦ ⟨x, x, 𝟙 x⟩` and inversion `a ↦ ⟨a.right, a.left, inv a.hom⟩` are smooth
-  (`contMDiff_unit`, `contMDiff_inverse`);
-* composition is smooth (`contMDiff_comp`) on the composable-pair subtype
-  `{p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left}` equipped with its transverse
-  fibre-product manifold structure `TauCeti.transverseFiberProductChartedSpace`;
-* every source fibre `{a : Quiver.Total C // a.left = x}` is Hausdorff in the subspace topology
-  (`t2Space_sourceFiber`).
+* the object manifold $`C` is Hausdorff
+  ({forward (full := TauCeti.IsLieGroupoid.t2Space_objects)}`t2Space_objects`), while the arrow
+  manifold {name}`Quiver.Total` $`C` is second-countable
+  ({forward (full := TauCeti.IsLieGroupoid.secondCountableTopology_arrows)}`secondCountableTopology_arrows`)
+  and need not be globally Hausdorff;
+* the source map {name}`Quiver.Total.left` (from the arrows of $`C` to $`C`) is a smooth submersion
+  ({forward (full := TauCeti.IsLieGroupoid.isSubmersion_source)}`isSubmersion_source`);
+* the unit section $`x \mapsto \langle x, x, 𝟙 x\rangle` and inversion $`a \mapsto` the arrow from
+  the target of $`a` to its source given by {name}`CategoryTheory.inv` of its morphism are smooth
+  ({forward (full := TauCeti.IsLieGroupoid.contMDiff_unit)}`contMDiff_unit`,
+  {forward (full := TauCeti.IsLieGroupoid.contMDiff_inverse)}`contMDiff_inverse`);
+* composition is smooth ({forward (full := TauCeti.IsLieGroupoid.contMDiff_comp)}`contMDiff_comp`)
+  on the composable-pair subtype
+  $`\{p \in \operatorname{Quiver.Total}(C) \times \operatorname{Quiver.Total}(C) \mid p_1.\mathrm{right} = p_2.\mathrm{left}\}`
+  equipped with its transverse fibre-product manifold structure
+  {name}`TauCeti.transverseFiberProductChartedSpace`;
+* every source fibre the subtype of arrows $`a` of $`C` with {name}`Quiver.Total.left` of $`a` equal
+  to $`x` is Hausdorff in the subspace topology
+  ({forward (full := TauCeti.IsLieGroupoid.t2Space_sourceFiber)}`t2Space_sourceFiber`).
 
 Allowing non-Hausdorff total-arrow manifolds with Hausdorff object manifolds and Hausdorff source
 fibres accommodates holonomy and monodromy groupoids of foliations while retaining unique manifold
-structures on fibres and second-countability of `C`
-(`IsLieGroupoid.secondCountableTopology_objects`).
+structures on fibres and second-countability of $`C`
+({forward (full := TauCeti.IsLieGroupoid.secondCountableTopology_objects)}`IsLieGroupoid.secondCountableTopology_objects`).
 
 From these axioms this file derives:
 
-* inversion is an involutive diffeomorphism (`IsLieGroupoid.inverseDiffeomorph`), so the target map
-  `Quiver.Total.right` is also a smooth submersion (`IsLieGroupoid.isSubmersion_target`), both
-  source and target are open maps with surjective differentials
-  (`IsLieGroupoid.isOpenMap_source`, `IsLieGroupoid.isOpenMap_target`,
-  `IsLieGroupoid.surjective_mfderiv_source`, `IsLieGroupoid.surjective_mfderiv_target`), and
-  forgetting smoothness yields a topological groupoid (`IsLieGroupoid.isTopologicalGroupoid`);
-* the unit map is a smooth embedding (`IsLieGroupoid.isSmoothEmbedding_unit`), forcing `C` to be
-  second-countable (`IsLieGroupoid.secondCountableTopology_objects`) and bounding the base
-  dimension by the arrow dimension when `C` is nonempty (`IsLieGroupoid.finrank_le_finrank`);
+* inversion is an involutive diffeomorphism
+  ({forward (full := TauCeti.IsLieGroupoid.inverseDiffeomorph)}`IsLieGroupoid.inverseDiffeomorph`),
+  so the target map {name}`Quiver.Total.right` is also a smooth submersion
+  ({forward (full := TauCeti.IsLieGroupoid.isSubmersion_target)}`IsLieGroupoid.isSubmersion_target`),
+  both source and target are open maps with surjective differentials
+  ({forward (full := TauCeti.IsLieGroupoid.isOpenMap_source)}`IsLieGroupoid.isOpenMap_source`,
+  {forward (full := TauCeti.IsLieGroupoid.isOpenMap_target)}`IsLieGroupoid.isOpenMap_target`,
+  {forward (full := TauCeti.IsLieGroupoid.surjective_mfderiv_source)}`IsLieGroupoid.surjective_mfderiv_source`,
+  {forward (full := TauCeti.IsLieGroupoid.surjective_mfderiv_target)}`IsLieGroupoid.surjective_mfderiv_target`),
+  and forgetting smoothness yields a topological groupoid
+  ({forward (full := TauCeti.IsLieGroupoid.isTopologicalGroupoid)}`IsLieGroupoid.isTopologicalGroupoid`);
+* the unit map is a smooth embedding
+  ({forward (full := TauCeti.IsLieGroupoid.isSmoothEmbedding_unit)}`IsLieGroupoid.isSmoothEmbedding_unit`),
+  forcing $`C` to be second-countable
+  ({forward (full := TauCeti.IsLieGroupoid.secondCountableTopology_objects)}`IsLieGroupoid.secondCountableTopology_objects`)
+  and bounding the base dimension by the arrow dimension when $`C` is nonempty
+  ({forward (full := TauCeti.IsLieGroupoid.finrank_le_finrank)}`IsLieGroupoid.finrank_le_finrank`);
 * étale characterization: on a nonempty base, the source map is a local diffeomorphism if and only
   if arrow and object models have equal dimension
-  (`IsLieGroupoid.isLocalDiffeomorph_source_iff_finrank_eq`), and source is a local diffeomorphism
-  if and only if target is (`IsLieGroupoid.isLocalDiffeomorph_source_iff_target`);
+  ({forward (full := TauCeti.IsLieGroupoid.isLocalDiffeomorph_source_iff_finrank_eq)}`IsLieGroupoid.isLocalDiffeomorph_source_iff_finrank_eq`),
+  and source is a local diffeomorphism if and only if target is
+  ({forward (full := TauCeti.IsLieGroupoid.isLocalDiffeomorph_source_iff_target)}`IsLieGroupoid.isLocalDiffeomorph_source_iff_target`);
 * composable pairs form a smooth manifold with the universal property of the fibre product
-  (`IsLieGroupoid.contMDiff_composablePairs_iff`, and on a set
-  `IsLieGroupoid.contMDiffOn_composablePairs_iff`), so composing arrows that depend smoothly on a
-  point gives an arrow that depends smoothly on the point (`ContMDiff.totalComp`, and on a set
-  `ContMDiffOn.totalComp`); conversely, composition is smooth on composable pairs as soon as it is
-  the restriction of a smooth map on `Quiver.Total C × Quiver.Total C`
-  (`TauCeti.contMDiff_composablePairs_comp_of_eq`, which is how
-  the examples verify the composition axiom), or as soon as composing smooth families of
-  composable arrows gives a smooth family (`TauCeti.contMDiff_composablePairs_comp_of_contMDiff`,
-  which is how the product and action Lie groupoids `TauCeti.IsLieGroupoid.prod` and
-  `TauCeti.ActionGroupoid.isLieGroupoid_of_discreteTopology` verify it);
-* the left-shear diffeomorphism (`IsLieGroupoid.shearLeftDiffeomorph`) from composable pairs to
-  same-source pairs `{q : Quiver.Total C × Quiver.Total C // q.1.left = q.2.left}`, from which
-  groupoid composition is a smooth submersion (`IsLieGroupoid.isSubmersion_comp`);
+  ({forward (full := TauCeti.IsLieGroupoid.contMDiff_composablePairs_iff)}`IsLieGroupoid.contMDiff_composablePairs_iff`,
+  and on a set
+  {forward (full := TauCeti.IsLieGroupoid.contMDiffOn_composablePairs_iff)}`IsLieGroupoid.contMDiffOn_composablePairs_iff`),
+  so composing arrows that depend smoothly on a point gives an arrow that depends smoothly on the
+  point ({forward}`ContMDiff.totalComp`, and on a set {forward}`ContMDiffOn.totalComp`); conversely,
+  composition is smooth on composable pairs as soon as it is the restriction of a smooth map on the
+  product of {name}`Quiver.Total` $`C` with itself
+  ({forward}`TauCeti.contMDiff_composablePairs_comp_of_eq`, which is how the examples verify the
+  composition axiom), or as soon as composing smooth families of composable arrows gives a smooth
+  family ({forward}`TauCeti.contMDiff_composablePairs_comp_of_contMDiff`, which is how the product
+  and action Lie groupoids
+  {name (scope := "TauCeti.Geometry.Manifold.Groupoid.Prod")}`TauCeti.IsLieGroupoid.prod` and
+  {name (scope := "TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.Discrete")}`TauCeti.ActionGroupoid.isLieGroupoid_of_discreteTopology`
+  verify it);
+* the left-shear diffeomorphism
+  ({forward (full := TauCeti.IsLieGroupoid.shearLeftDiffeomorph)}`IsLieGroupoid.shearLeftDiffeomorph`)
+  from composable pairs to same-source pairs
+  $`\{q \in \operatorname{Quiver.Total}(C) \times \operatorname{Quiver.Total}(C) \mid q_1.\mathrm{left} = q_2.\mathrm{left}\}`,
+  from which groupoid composition is
+  a smooth submersion
+  ({forward (full := TauCeti.IsLieGroupoid.isSubmersion_comp)}`IsLieGroupoid.isSubmersion_comp`);
 * the differential of composition and inversion along the unit section
-  (`IsLieGroupoid.mfderiv_comp_unit`, `IsLieGroupoid.mfderiv_inverse_unit`), specializing on the
-  source-vertical tangent kernel to `d(inv)_{1_x}(v) = d1_x(dt(v)) - v`
-  (`IsLieGroupoid.mfderiv_inverse_unit_of_mem_ker_source`).
+  ({forward (full := TauCeti.IsLieGroupoid.mfderiv_comp_unit)}`IsLieGroupoid.mfderiv_comp_unit`,
+  {forward (full := TauCeti.IsLieGroupoid.mfderiv_inverse_unit)}`IsLieGroupoid.mfderiv_inverse_unit`),
+  specializing on the source-vertical tangent kernel to
+  $`d(\operatorname{inv})_{1_x}(v) = d1_x(\operatorname{dt}(v)) - v`
+  ({forward (full := TauCeti.IsLieGroupoid.mfderiv_inverse_unit_of_mem_ker_source)}`IsLieGroupoid.mfderiv_inverse_unit_of_mem_ker_source`).
 
 ## Main definitions
 
-* `TauCeti.IsLieGroupoid`: smooth Lie groupoid predicate on `C` and `Quiver.Total C`.
-* `TauCeti.IsLieGroupoid.inverseDiffeomorph`: groupoid inversion as a `C^∞` diffeomorphism.
-* `TauCeti.IsLieGroupoid.composablePairsChartedSpace`: transverse fibre-product manifold atlas on
-  composable pairs.
-* `TauCeti.IsLieGroupoid.shearLeftDiffeomorph`: left-division diffeomorphism `(a, b) ↦ (a, a ≫ b)`
-  from composable pairs onto same-source pairs.
+* {forward}`TauCeti.IsLieGroupoid`: smooth Lie groupoid predicate on $`C` and {name}`Quiver.Total`
+  $`C`.
+* {forward}`TauCeti.IsLieGroupoid.inverseDiffeomorph`: groupoid inversion as a $`C^{\infty}`
+  diffeomorphism.
+* {forward}`TauCeti.IsLieGroupoid.composablePairsChartedSpace`: transverse fibre-product manifold
+  atlas on composable pairs.
+* {forward}`TauCeti.IsLieGroupoid.shearLeftDiffeomorph`: left-division diffeomorphism
+  $`(a, b) \mapsto (a, a \gg b)` from composable pairs onto same-source pairs.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.1.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.1.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), Definition 1.1.
 -/
 
@@ -101,11 +133,12 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- A **Lie groupoid** on a categorical groupoid `C`, equipped with finite-dimensional boundaryless
-smooth manifold structures on objects `C` (model `I`) and total arrows `Quiver.Total C` (model `J`):
-`C` is Hausdorff, `Quiver.Total C` is second-countable, the source projection is a smooth
-submersion, units and inversion are smooth, composition is smooth on the transverse fibre product of
-target and source, and every source fibre is Hausdorff. -/
+/-- A *Lie groupoid* on a categorical groupoid {lean}`C`, equipped with finite-dimensional
+boundaryless smooth manifold structures on objects {lean}`C` (model {lean}`I`) and total arrows
+{lean}`Quiver.Total C` (model {lean}`J`): {lean}`C` is Hausdorff, {lean}`Quiver.Total C` is
+second-countable, the source projection is a smooth submersion, units and inversion are smooth,
+composition is smooth on the transverse fibre product of target and source, and every source fibre
+is Hausdorff. -/
 class IsLieGroupoid {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -118,11 +151,12 @@ class IsLieGroupoid {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fini
   t2Space_objects : T2Space C := by infer_instance
   /-- The total-arrow manifold is second-countable. -/
   secondCountableTopology_arrows : SecondCountableTopology (Quiver.Total C) := by infer_instance
-  /-- The source projection `a ↦ a.left` is a smooth submersion. -/
+  /-- The source projection {lean}`fun a : Quiver.Total C ↦ a.left` is a smooth submersion. -/
   isSubmersion_source : Manifold.IsSubmersion J I ∞ (Quiver.Total.left : Quiver.Total C → C)
-  /-- The unit section `x ↦ ⟨x, x, 𝟙 x⟩` is smooth. -/
+  /-- The unit section $`x \mapsto \langle x, x, 𝟙 x\rangle` is smooth. -/
   contMDiff_unit : ContMDiff I J ∞ fun x : C ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total C)
-  /-- Groupoid inversion `a ↦ ⟨a.right, a.left, inv a.hom⟩` is smooth. -/
+  /-- Groupoid inversion
+  {lean}`fun a : Quiver.Total C ↦ (⟨a.right, a.left, inv a.hom⟩ : Quiver.Total C)` is smooth. -/
   contMDiff_inverse : ContMDiff J J ∞ fun a : Quiver.Total C ↦
     (⟨a.right, a.left, inv a.hom⟩ : Quiver.Total C)
   /-- Groupoid composition is smooth on the transverse fibre product of target and source. -/
@@ -153,7 +187,8 @@ variable {E H E' H' : Type*}
   [IsManifold J ∞ (Quiver.Total C)]
 
 /-- Composition is smooth on the transverse fibre product of target and source, the condition
-`IsLieGroupoid.contMDiff_comp`, as soon as it is the restriction of a smooth map on `Γ × Γ`. -/
+{name}`IsLieGroupoid.contMDiff_comp`, as soon as it is the restriction of a smooth map on
+$`\Gamma \times \Gamma`. -/
 theorem contMDiff_composablePairs_comp_of_eq
     (hs : Manifold.IsSubmersion J I ∞ (Quiver.Total.left : Quiver.Total C → C))
     (hi : ContMDiff J J ∞ fun a : Quiver.Total C ↦
@@ -182,7 +217,7 @@ theorem contMDiff_composablePairs_comp_of_eq
     (fun p _ ↦ transverse_of_isSubmersion_right (by simp) hs p)).contMDiff
 
 /-- Composition is smooth on the transverse fibre product of target and source, the condition
-`IsLieGroupoid.contMDiff_comp`, as soon as composing two smooth families of composable arrows
+{name}`IsLieGroupoid.contMDiff_comp`, as soon as composing two smooth families of composable arrows
 parametrised by the composable pairs gives a smooth family. The hypothesis is asked for every chart
 structure on the composable pairs, so that a composition lemma for smooth families supplies it. -/
 theorem contMDiff_composablePairs_comp_of_contMDiff
@@ -241,7 +276,7 @@ theorem contMDiff_source : ContMDiff J I ∞ (Quiver.Total.left : Quiver.Total C
   (isSubmersion_source (I := I) (J := J) (C := C)).contMDiff
 
 include I in
-/-- Groupoid inversion is an involutive `C^∞` diffeomorphism of the total-arrow manifold. -/
+/-- Groupoid inversion is an involutive $`C^{\infty}` diffeomorphism of the total-arrow manifold. -/
 def inverseDiffeomorph : Quiver.Total C ≃ₘ^∞⟮J, J⟯ Quiver.Total C where
   toFun a := ⟨a.right, a.left, inv a.hom⟩
   invFun a := ⟨a.right, a.left, inv a.hom⟩
@@ -291,8 +326,8 @@ include I J in
 theorem isOpenMap_target : IsOpenMap (Quiver.Total.right : Quiver.Total C → C) :=
   (isSubmersion_target I J C).isOpenMap
 
-/-- The unit map `x ↦ ⟨x, x, 𝟙 x⟩` is a smooth embedding of the object manifold into the arrow
-manifold, because the source projection is a smooth left inverse. -/
+/-- The unit map $`x \mapsto \langle x, x, 𝟙 x\rangle` is a smooth embedding of the object manifold
+into the arrow manifold, because the source projection is a smooth left inverse. -/
 theorem isSmoothEmbedding_unit :
     Manifold.IsSmoothEmbedding I J ∞ (fun x : C ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total C)) :=
   (contMDiff_unit (I := I) (J := J) (C := C)).isSmoothEmbedding_of_leftInverse (by simp)
@@ -307,7 +342,8 @@ theorem secondCountableTopology_objects : SecondCountableTopology C :=
 
 include I J in
 /-- Every Lie groupoid is a topological groupoid when its smooth structure is forgotten. This is a
-theorem rather than an instance because `I` and `J` do not appear in `IsTopologicalGroupoid C`. -/
+theorem rather than an instance because {lean}`I` and {lean}`J` do not appear in
+{lean}`IsTopologicalGroupoid C`. -/
 theorem isTopologicalGroupoid : IsTopologicalGroupoid C where
   continuous_source := (contMDiff_source I J C).continuous
   continuous_target := (contMDiff_target I J C).continuous
@@ -356,9 +392,9 @@ theorem isLocalDiffeomorph_source_iff_target :
 
 /-! ### Composable pairs, same-source pairs, left shear, and submersion property of composition -/
 
-/-- The smooth manifold atlas on composable pairs `{p : Quiver.Total C × Quiver.Total C //
-p.1.right = p.2.left}` of a Lie groupoid, constructed as the transverse fibre product of target
-and source. -/
+/-- The smooth manifold atlas on composable pairs
+{lean}`{p : Quiver.Total C × Quiver.Total C // p.1.right = p.2.left}` of a Lie groupoid, constructed
+as the transverse fibre product of target and source. -/
 @[expose, instance_reducible]
 def composablePairsChartedSpace :
     ChartedSpace (Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -368,7 +404,7 @@ def composablePairsChartedSpace :
     (fun p _ ↦ transverse_of_isSubmersion_right (by simp)
       (isSubmersion_source (I := I) (J := J) (C := C)) p)
 
-/-- Groupoid composition is smooth with respect to `composablePairsChartedSpace`. -/
+/-- Groupoid composition is smooth with respect to {name}`composablePairsChartedSpace`. -/
 theorem contMDiff_comp_composablePairs :
     letI := composablePairsChartedSpace I J C
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ) J ∞
@@ -377,7 +413,7 @@ theorem contMDiff_comp_composablePairs :
   contMDiff_comp (I := I) (J := J) (C := C)
 
 /-- Composable pairs of a Lie groupoid form a smooth manifold of dimension
-`2 * dim(arrows) - dim(objects)`. -/
+$`2 \cdot \dim(\text{arrows}) - \dim(\text{objects})`. -/
 theorem isManifold_composablePairs :
     letI := composablePairsChartedSpace I J C
     IsManifold 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ) ∞
@@ -387,7 +423,7 @@ theorem isManifold_composablePairs :
     (fun p _ ↦ transverse_of_isSubmersion_right (by simp)
       (isSubmersion_source (I := I) (J := J) (C := C)) p)
 
-/-- The inclusion of composable pairs into `Quiver.Total C × Quiver.Total C` is a smooth
+/-- The inclusion of composable pairs into {lean}`Quiver.Total C × Quiver.Total C` is a smooth
 embedding. -/
 theorem isSmoothEmbedding_coe_composablePairs :
     letI := composablePairsChartedSpace I J C
@@ -425,9 +461,9 @@ theorem isSubmersion_snd_composablePairs :
       (isSubmersion_source (I := I) (J := J) (C := C)) p)
     (isSubmersion_target I J C)
 
-/-- **The universal property of the composable pairs, on a set.** A map into the manifold of
-composable pairs is `C^n` on a set, for `n ≤ ∞`, exactly when both of its arrows are `C^n` functions
-of the point on that set. -/
+/-- *The universal property of the composable pairs, on a set.* A map into the manifold of
+composable pairs is $`C^n` on a set, for $`n \le \infty`, exactly when both of its arrows are $`C^n`
+functions of the point on that set. -/
 theorem contMDiffOn_composablePairs_iff {F G X : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace G] {K : ModelWithCorners ℝ F G} [TopologicalSpace X]
     [ChartedSpace G X] {n : ℕ∞ω} (hn : n ≤ ∞)
@@ -441,8 +477,8 @@ theorem contMDiffOn_composablePairs_iff {F G X : Type*} [NormedAddCommGroup F]
     contMDiffOn_prod_iff]
   rfl
 
-/-- **The universal property of the composable pairs.** A map into the manifold of composable
-pairs is `C^n`, for `n ≤ ∞`, exactly when both of its arrows are `C^n` functions of the point. -/
+/-- *The universal property of the composable pairs.* A map into the manifold of composable pairs is
+$`C^n`, for $`n \le \infty`, exactly when both of its arrows are $`C^n` functions of the point. -/
 theorem contMDiff_composablePairs_iff {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {K : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {n : ℕ∞ω} (hn : n ≤ ∞)
@@ -455,8 +491,8 @@ theorem contMDiff_composablePairs_iff {F G X : Type*} [NormedAddCommGroup F] [No
   rw [← contMDiffOn_univ, contMDiffOn_composablePairs_iff I J C hn, contMDiffOn_univ,
     contMDiffOn_univ]
 
-/-- The **left-shear diffeomorphism** `(a, b) ↦ (a, a ≫ b)` from composable pairs onto pairs of
-arrows with equal source, with smooth inverse `(a, c) ↦ (a, a⁻¹ ≫ c)`. -/
+/-- The *left-shear diffeomorphism* $`(a, b) \mapsto (a, a \gg b)` from composable pairs onto pairs
+of arrows with equal source, with smooth inverse $`(a, c) \mapsto (a, a^{-1} \gg c)`. -/
 def shearLeftDiffeomorph :
     letI := composablePairsChartedSpace I J C
     letI := (isSubmersion_source (I := I) (J := J) (C := C)).fiberPairsChartedSpace (by simp)
@@ -592,8 +628,8 @@ theorem mfderiv_target_mfderiv_unit (x : C) (v : TangentSpace I x) :
   rw [hid, mfderiv_id, ContinuousLinearMap.id_apply] at hcomp
   exact hcomp.symm
 
-/-- The three canonical sections `a ↦ (a, 1_{t(a)})`, `b ↦ (1_{s(b)}, b)`, and `y ↦ (1_y, 1_y)`
-into composable pairs are differentiable at identity arrows. -/
+/-- The three canonical sections $`a \mapsto (a, 1_{t(a)})`, $`b \mapsto (1_{s(b)}, b)`, and
+$`y \mapsto (1_y, 1_y)` into composable pairs are differentiable at identity arrows. -/
 private theorem mdifferentiableAt_composablePairs_sections (x : C) :
     letI := composablePairsChartedSpace I J C
     let K := 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -616,8 +652,8 @@ private theorem mdifferentiableAt_composablePairs_sections (x : C) :
       ((hu.comp (contMDiff_source I J C)).prodMk contMDiff_id)) _).mdifferentiableAt (by simp),
     (((hemb.contMDiff_iff_comp).2 (hu.prodMk hu)) _).mdifferentiableAt (by simp)⟩
 
-/-- Every tangent vector to composable pairs at `(1_x, 1_x)` decomposes along the sections
-`a ↦ (a, 1_{t(a)})`, `b ↦ (1_{s(b)}, b)`, and `y ↦ (1_y, 1_y)`. -/
+/-- Every tangent vector to composable pairs at $`(1_x, 1_x)` decomposes along the sections
+$`a \mapsto (a, 1_{t(a)})`, $`b \mapsto (1_{s(b)}, b)`, and $`y \mapsto (1_y, 1_y)`. -/
 private theorem eq_linear_comb_mfderiv_composablePairs_unit (x : C) :
     letI := composablePairsChartedSpace I J C
     ∀ ξ : TangentSpace 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -688,8 +724,9 @@ private theorem eq_linear_comb_mfderiv_composablePairs_unit (x : C) :
     simp only [Function.comp_def, ContinuousLinearMap.comp_apply] at h1 h3 h4
     rw [map_sub, map_sub, map_add, ← h1, ← h3, ← h4]; dsimp only [w, e]; abel
 
-/-- At a unit composable pair `(1_x, 1_x)`, the differential of composition sends a tangent vector
-`ξ` with projections `(u, w)` (satisfying `dt(u) = ds(w)`) to `u + w - d1_x(dt(u))`. -/
+/-- At a unit composable pair $`(1_x, 1_x)`, the differential of composition sends a tangent vector
+{lean}`ξ` with projections $`(u, w)` (satisfying $`\operatorname{dt}(u) = \operatorname{ds}(w)`) to
+$`u + w - d1_x(\operatorname{dt}(u))`. -/
 theorem mfderiv_comp_unit (x : C) :
     letI := composablePairsChartedSpace I J C
     ∀ ξ : TangentSpace 𝓘(ℝ, Fin (finrank ℝ E' + finrank ℝ E' - finrank ℝ E) → ℝ)
@@ -745,8 +782,9 @@ theorem mfderiv_comp_unit (x : C) :
   rw [map_sub, map_add]
   exact congrArg₂ Sub.sub (congrArg₂ Add.add hc1 hc2) hc3
 
-/-- At an identity arrow `⟨x, x, 𝟙 x⟩`, the differential of inversion satisfies
-`d(inv)(v) = d1_x(ds(v)) + d1_x(dt(v)) - v` for every tangent vector `v`. -/
+/-- At an identity arrow $`\langle x, x, 𝟙 x\rangle`, the differential of inversion satisfies
+$`d(\operatorname{inv})(v) = d1_x(\operatorname{ds}(v)) + d1_x(\operatorname{dt}(v)) - v` for every
+tangent vector {lean}`v`. -/
 theorem mfderiv_inverse_unit (x : C)
     (v : TangentSpace J (⟨x, x, 𝟙 x⟩ : Quiver.Total C)) :
     mfderiv J J (fun a : Quiver.Total C ↦ (⟨a.right, a.left, inv a.hom⟩ : Quiver.Total C))
@@ -798,9 +836,9 @@ theorem mfderiv_inverse_unit (x : C)
   simp only [Function.comp_def, ContinuousLinearMap.comp_apply] at hlin
   exact eq_sub_of_add_eq ((add_comm _ _).trans (eq_add_of_sub_eq hlin.symm))
 
-/-- **Unit-tangent inversion identity on the source kernel.** For a source-vertical tangent vector
-`v` at `⟨x, x, 𝟙 x⟩` (`ds(v) = 0`), the differential of groupoid inversion is
-`d(inv)(v) = d1_x(dt(v)) - v`. -/
+/-- *Unit-tangent inversion identity on the source kernel.* For a source-vertical tangent vector
+{lean}`v` at $`\langle x, x, 𝟙 x\rangle` ($`\operatorname{ds}(v) = 0`), the differential of groupoid
+inversion is $`d(\operatorname{inv})(v) = d1_x(\operatorname{dt}(v)) - v`. -/
 theorem mfderiv_inverse_unit_of_mem_ker_source (x : C)
     {v : TangentSpace J (⟨x, x, 𝟙 x⟩ : Quiver.Total C)}
     (hv : mfderiv J I (Quiver.Total.left : Quiver.Total C → C) ⟨x, x, 𝟙 x⟩ v = 0) :
@@ -814,8 +852,8 @@ end UnitDifferentials
 
 end IsLieGroupoid
 
-/-- In a Lie groupoid, composing arrows which depend `C^n` (`n ≤ ∞`) on a point of a set gives an
-arrow which depends `C^n` on the point of that set. -/
+/-- In a Lie groupoid, composing arrows which depend $`C^n` ($`n \le \infty`) on a point of a set
+gives an arrow which depends $`C^n` on the point of that set. -/
 theorem _root_.ContMDiffOn.totalComp {E H E' H' : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -835,8 +873,8 @@ theorem _root_.ContMDiffOn.totalComp {E H E' H' : Type*}
     (f := fun x ↦ ⟨(a x, b x), h x⟩)).2 ⟨ha, hb⟩
   exact ((IsLieGroupoid.contMDiff_comp_composablePairs I J C).of_le hn).comp_contMDiffOn hp
 
-/-- In a Lie groupoid, composing arrows which depend `C^n` (`n ≤ ∞`) on a point gives an arrow
-which depends `C^n` on the point. -/
+/-- In a Lie groupoid, composing arrows which depend $`C^n` ($`n \le \infty`) on a point gives an
+arrow which depends $`C^n` on the point. -/
 theorem _root_.ContMDiff.totalComp {E H E' H' : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]

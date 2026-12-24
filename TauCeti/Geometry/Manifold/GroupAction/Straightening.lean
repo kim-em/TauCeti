@@ -11,29 +11,33 @@ public import TauCeti.Geometry.Manifold.GroupAction.Linearization
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Calculus.GroupAction.Submersion
 import TauCeti.Geometry.Manifold.MFDeriv.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant straightened charts
 
-Let a finite group `G` act by `C^n` maps, `1 ≤ n`, on a manifold `M` without boundary, modelled
-on a real Banach space, and let `x` be a common fixed point. Finitely many locally invariant
-functions `ρ i`, vanishing at `x`, `C¹` at `x` and with linearly independent differentials at `x`,
-are the linear coordinates of a chart at `x` in which the action is linear
-(`TauCeti.exists_equivariant_straightened_chart`). Such a chart is `C¹` in both directions.
+Let a finite group $`G` act by $`C^n` maps, $`1 \le n`, on a manifold $`M` without boundary,
+modelled on a real Banach space, and let $`x` be a common fixed point. Finitely many locally
+invariant functions $`\rho i`, vanishing at $`x`, $`C^1` at $`x` and with linearly independent
+differentials at $`x`, are the linear coordinates of a chart at $`x` in which the action is linear
+({forward}`TauCeti.exists_equivariant_straightened_chart`). Such a chart is $`C^1` in both
+directions.
 
-The chart composes smooth Bochner linearization (`TauCeti.exists_equivariant_contMDiff_chart`)
+The chart composes smooth Bochner linearization ({name}`TauCeti.exists_equivariant_contMDiff_chart`)
 with equivariant straightening of the defining functions read in the linear chart
-(`ContRepresentation.exists_equivariant_straightening`).
+({name}`ContRepresentation.exists_equivariant_straightening`).
 
 ## Main results
 
-* `TauCeti.exists_equivariant_straightened_chart`: invariant functions vanishing at `x` with
-  linearly independent differentials are linear coordinates of a chart at `x` in which the action
-  is linear.
+* {forward}`TauCeti.exists_equivariant_straightened_chart`: invariant functions vanishing at $`x`
+  with linearly independent differentials are linear coordinates of a chart at $`x` in which the
+  action is linear.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46
   (1945), 372–381.
 -/
 
@@ -49,12 +53,12 @@ variable {E H M G ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Comple
   [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞} [IsManifold I n M]
   [Group G] [Finite G] [MulAction G M] [Finite ι]
 
-/-- **Equivariant straightened charts.** Let a finite group act by `C^n` maps, `1 ≤ n`, fixing
-`x`, and let the functions `ρ i` vanish at `x`, be locally invariant and `C¹` at `x`, with
-linearly independent differentials at `x`. Then some chart `χ` centred at `x`, `C¹` in both
-directions and with invariant source, makes the action linear through a representation `σ` and
-the functions `ρ i` linear coordinates: they are the components of a surjective continuous linear
-map `q`, which is invariant under `σ`. -/
+/-- *Equivariant straightened charts.* Let a finite group act by $`C^n` maps, $`1 \le n`, fixing
+{lean}`x`, and let the functions $`\rho i` vanish at {lean}`x`, be locally invariant and $`C^1` at
+{lean}`x`, with linearly independent differentials at {lean}`x`. Then some chart $`\chi` centred at
+{lean}`x`, $`C^1` in both directions and with invariant source, makes the action linear through a
+representation $`\sigma` and the functions $`\rho i` linear coordinates: they are the components of
+a surjective continuous linear map $`q`, which is invariant under $`\sigma`. -/
 theorem exists_equivariant_straightened_chart
     (hsmooth : ∀ g : G, ContMDiff I I n fun y : M ↦ g • y) (hn : 1 ≤ n)
     {x : M} (hx : ∀ g : G, g • x = x) {ρ : ι → M → ℝ} (h0 : ∀ i, ρ i x = 0)

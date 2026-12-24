@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Pullback
 import TauCeti.Topology.CategoryTheory.Functor.Groupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of proper étale Lie groupoids
@@ -28,19 +31,20 @@ and total-arrow maps are local diffeomorphisms, out of a topological groupoid wi
 second-countable total arrows and a proper source-target map; the full restriction is proper étale
 by this criterion.
 
-Among Hausdorff étale Lie groupoids, proper étaleness is invariant under essential equivalences.
-If `F : D ⥤ C` is topologically full and `C` is proper étale, then so is `D`
-(`CategoryTheory.Functor.isProperEtaleGroupoid_of_isTopologicallyFull`). If `F : C ⥤ D` is full,
-continuous on arrows and topologically essentially surjective, and `C` is proper étale, then so is
-`D` (`CategoryTheory.Functor.isProperEtaleGroupoid_of_isTopologicallyEssSurj`).
-Applying the two in turn along a span `C ← E → D` of such functors between Hausdorff étale Lie
-groupoids carries proper étaleness from `C` to `E` and then to `D`. Étaleness is a hypothesis, not
-a conclusion: the pair groupoid of `ℝ` is equivalent to a point without being étale.
+Among Hausdorff étale Lie groupoids, proper étaleness is invariant under essential equivalences. If
+a functor $`F : D \to C` is topologically full and $`C` is proper étale, then so is $`D`
+({forward}`CategoryTheory.Functor.isProperEtaleGroupoid_of_isTopologicallyFull`). If a functor
+$`F : C \to D` is full, continuous on arrows and topologically essentially surjective, and $`C` is
+proper étale, then so is $`D`
+({forward}`CategoryTheory.Functor.isProperEtaleGroupoid_of_isTopologicallyEssSurj`). Applying the
+two in turn along a span $`C \leftarrow E \to D` of such functors between Hausdorff étale Lie
+groupoids carries proper étaleness from $`C` to $`E` and then to $`D`. Étaleness is a hypothesis,
+not a conclusion: the pair groupoid of $`\mathbb{R}` is equivalent to a point without being étale.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Chapter 5.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Chapter 5.
 -/
 
 public noncomputable section
@@ -170,10 +174,10 @@ theorem isProperEtaleGroupoid_of_diffeomorphisms
       e₁.toHomeomorph.isProperMap)
 
 include I J in
-/-- **Proper étaleness pulls back along a topologically full functor.** An étale Lie groupoid `D`
-with Hausdorff arrows is proper étale if it has a full functor `F` to a proper étale Lie groupoid
-that is continuous on objects and induces the arrow topology of `D` from
-`a ↦ (F a, a.left, a.right)`. -/
+/-- *Proper étaleness pulls back along a topologically full functor.* An étale Lie groupoid
+{lean}`D` with Hausdorff arrows is proper étale if it has a full functor {lean}`F` to a proper étale
+Lie groupoid that is continuous on objects and induces the arrow topology of {lean}`D` from
+{lean}`fun a : Quiver.Total D => (F.toPrefunctor.mapTotal a, a.left, a.right)`. -/
 theorem isProperEtaleGroupoid_of_isTopologicallyFull [IsLieGroupoid I' J' D]
     [T2Space (Quiver.Total D)]
     (hs : IsLocalDiffeomorph J' I' ∞ (Quiver.Total.left : Quiver.Total D → D)) {F : D ⥤ C}
@@ -183,10 +187,11 @@ theorem isProperEtaleGroupoid_of_isTopologicallyFull [IsLieGroupoid I' J' D]
     (IsProperEtaleGroupoid.isProperMap_source_target (I := I) (J := J))
 
 include I J in
-/-- **Proper étaleness descends along a topologically essentially surjective full functor.** An
-étale Lie groupoid `D` with Hausdorff arrows is proper étale if it receives a full functor `F` from
-a proper étale Lie groupoid, continuous on arrows, such that near every object `y` of `D` one can
-choose an object `c y'` of `C` and an arrow `F (c y') ⟶ y'`, both continuous at `y`. -/
+/-- *Proper étaleness descends along a topologically essentially surjective full functor.* An étale
+Lie groupoid {lean}`D` with Hausdorff arrows is proper étale if it receives a full functor {lean}`F`
+from a proper étale Lie groupoid, continuous on arrows, such that near every object $`y` of
+{lean}`D` one can choose an object $`c(y')` of {lean}`C` and an arrow $`F(c(y')) \to y'`, both
+continuous at $`y`. -/
 theorem isProperEtaleGroupoid_of_isTopologicallyEssSurj [IsLieGroupoid I' J' D]
     [T2Space (Quiver.Total D)]
     (hs : IsLocalDiffeomorph J' I' ∞ (Quiver.Total.left : Quiver.Total D → D)) {F : C ⥤ D}

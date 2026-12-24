@@ -12,56 +12,63 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Diffeomorph
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
 import TauCeti.LinearAlgebra.LinearMap.Coprod
 import TauCeti.Topology.Algebra.ProperAction.TransverseSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse slices of Lie group actions
 
-Let a Lie group `G` act smoothly on a manifold `M`, and let `σ : S → M` be a smooth map, thought
-of as a slice through the point `σ s₀`. The **slice map** `(g, s) ↦ g • σ s : G × S → M` sweeps
-the slice along the orbits of the action. Its differential at `(1, s₀)` is
-`(ξ, v) ↦ ξ_M(σ s₀) + dσ v`. By the inverse function theorem, the slice map is therefore a local
-diffeomorphism at `(1, s₀)` exactly when the action is locally free at `σ s₀` (its isotropy
-algebra `𝔤_{σ s₀}` is trivial), `dσ` is injective at `s₀`, and the tangent image of `σ` is a
-complement of the orbit tangent space `𝔤 · σ s₀`. By equivariance it is then a local
-diffeomorphism at `(g, s)` for every `g` and every `s` near `s₀`.
+Let a Lie group $`G` act smoothly on a manifold $`M`, and let $`\sigma : S \to M` be a smooth map,
+thought of as a slice through the point $`\sigma s_0`. The *slice map*
+$`(g, s) \mapsto g \cdot \sigma s : G \times S \to M` sweeps the slice along the orbits of the
+action. Its differential at $`(1, s_0)` is $`(\xi, v) \mapsto \xi_M(\sigma s_0) + d\sigma\, v`. By
+the inverse function theorem, the slice map is therefore a local diffeomorphism at $`(1, s_0)`
+exactly when the action is locally free at $`\sigma s_0` (its isotropy algebra
+$`\mathfrak{g}_{\sigma s_0}` is trivial), $`d\sigma` is injective at $`s_0`, and the tangent image
+of $`\sigma` is a complement of the orbit tangent space $`\mathfrak{g} \cdot \sigma s_0`. By
+equivariance it is then a local diffeomorphism at $`(g, s)` for every $`g` and every $`s` near
+$`s_0`.
 
-At a locally free point `x`, every complement `W` of `𝔤 · x` gives such a slice, namely the
-preimage of the affine subspace `φ x + W` under the extended chart `φ` at `x`.
+At a locally free point $`x`, every complement $`W` of $`\mathfrak{g} \cdot x` gives such a slice,
+namely the preimage of the affine subspace $`\varphi x + W` under the extended chart $`\varphi` at
+$`x`.
 
-These are the transverse local charts from which quotient charts of free proper actions are
-built: properness of the action makes the slice map injective after shrinking the slice
-(`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`), and the slice then parametrises the orbits near
-`x`.
+These are the transverse local charts from which quotient charts of free proper actions are built:
+properness of the action makes the slice map injective after shrinking the slice
+({forward}`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`), and the slice then parametrises the
+orbits near $`x`.
 
 ## Main results
 
-* `TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`: composing slices with an
-  equivariant local diffeomorphism gives slices.
-* `TauCeti.mfderiv_smul_slice_apply`: the differential `(ξ, v) ↦ ξ_M(σ s₀) + dσ v` of the slice
-  map at `(1, s₀)`.
-* `TauCeti.isLocalDiffeomorphAt_smul_slice_iff`: the slice map is a local diffeomorphism at
-  `(1, s₀)` exactly when `𝔤_{σ s₀} = 0`, `dσ` is injective at `s₀` and its range is a complement
-  of `𝔤 · σ s₀`.
-* `IsLocalDiffeomorphAt.eventually_forall_smul_slice`: a slice map which is a local
-  diffeomorphism at `(1, s₀)` is one at `(g, s)` for all `g` and all `s` near `s₀`.
-* `TauCeti.surjective_mfderiv_smul_slice_of_surjective_one`: if the differential of a slice map
-  is onto at `(1, s₀)`, it is onto at `(g, s₀)` for every `g`.
-* `IsLocalDiffeomorphAt.exists_isOpen_smul_slice`: for a proper action at a point with trivial
-  stabilizer, a slice map which is a `C^n` local diffeomorphism at `(1, s₀)` is injective and a
-  `C^n` local diffeomorphism on `G × U` for some open neighbourhood `U` of `s₀`.
-* `TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`: at a locally free point `x`, the chart
-  slice `w ↦ φ.symm (φ x + w)` along a complement `W` of `𝔤 · x` gives a slice map which is a
-  local diffeomorphism at `(1, 0)`.
-* `TauCeti.surjective_mfderiv_smul_slice`, `TauCeti.mfderiv_smul_slice_eq_zero_iff`: for a slice
-  along a subspace `V` of `T_x M` with derivative the inclusion, the differential of the slice
-  map at `(1, 0)` is onto when `𝔤 · x + V = T_x M`, and vanishes exactly on `𝔤_x × 0` when
-  `𝔤 · x ∩ V = 0`.
+* {forward}`TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`: composing slices with
+  an equivariant local diffeomorphism gives slices.
+* {forward}`TauCeti.mfderiv_smul_slice_apply`: the differential
+  $`(\xi, v) \mapsto \xi_M(\sigma s_0) + d\sigma\, v` of the slice map at $`(1, s_0)`.
+* {forward}`TauCeti.isLocalDiffeomorphAt_smul_slice_iff`: the slice map is a local diffeomorphism at
+  $`(1, s_0)` exactly when $`\mathfrak{g}_{\sigma s_0} = 0`, $`d\sigma` is injective at $`s_0` and
+  its range is a complement of $`\mathfrak{g} \cdot \sigma s_0`.
+* {forward}`IsLocalDiffeomorphAt.eventually_forall_smul_slice`: a slice map which is a local
+  diffeomorphism at $`(1, s_0)` is one at $`(g, s)` for all $`g` and all $`s` near $`s_0`.
+* {forward}`TauCeti.surjective_mfderiv_smul_slice_of_surjective_one`: if the differential of a slice
+  map is onto at $`(1, s_0)`, it is onto at $`(g, s_0)` for every $`g`.
+* {forward}`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`: for a proper action at a point with
+  trivial stabilizer, a slice map which is a $`C^n` local diffeomorphism at $`(1, s_0)` is injective
+  and a $`C^n` local diffeomorphism on $`G \times U` for some open neighbourhood $`U` of $`s_0`.
+* {forward}`TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`: at a locally free point $`x`, the
+  chart slice $`w \mapsto \varphi^{-1}(\varphi(x) + w)` along a complement $`W` of
+  $`\mathfrak{g} \cdot x` gives a slice map which is a local diffeomorphism at $`(1, 0)`.
+* {forward}`TauCeti.surjective_mfderiv_smul_slice`,
+  {forward}`TauCeti.mfderiv_smul_slice_eq_zero_iff`: for a slice along a subspace $`V` of $`T_x M`
+  with derivative the inclusion, the differential of the slice map at $`(1, 0)` is onto when
+  $`\mathfrak{g} \cdot x + V = T_x M`, and vanishes exactly on $`\mathfrak{g}_x \times 0` when
+  $`\mathfrak{g} \cdot x \cap V = 0`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, proof of Theorem 21.10 (the
-  map `G × S → M` on a slice transverse to an orbit, and the inverse function theorem).
-* Eckhard Meinrenken, *Group actions on manifolds*, lecture notes (2003), proof of Theorem 1.21.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, proof of Theorem 21.10 (the
+  map $`G \times S \to M` on a slice transverse to an orbit, and the inverse function theorem).
+* Eckhard Meinrenken, _Group actions on manifolds_, lecture notes (2003), proof of Theorem 1.21.
 -/
 
 public section
@@ -87,17 +94,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {S : Type*} [TopologicalSpace S] [ChartedSpace K S]
   {σ : S → M} {s₀ : S}
 
-/-- A slice `σ` is `C^n` when its slice map `(g, s) ↦ g • σ s` is, being its restriction to
-`{1} × S`. -/
+/-- A slice {lean}`σ` is $`C^n` when its slice map $`(g, s) \mapsto g \cdot \sigma s` is, being its
+restriction to $`\{1\} \times S`. -/
 theorem contMDiff_of_contMDiff_smul_slice {n : ℕ∞ω}
     (hΦ : ContMDiff (I.prod J) I' n fun p : G × S ↦ p.1 • σ p.2) : ContMDiff J I' n σ := by
   simpa only [Function.comp_def, id, one_smul] using
     hΦ.comp ((contMDiff_const (c := (1 : G))).prodMk contMDiff_id)
 
-/-- **Equivariant local diffeomorphisms carry slices to slices.** If the slice map
-`(h, s) ↦ h • σ s` is a `C^n` local diffeomorphism `G × S → M` and `e : M → N` is a `C^n` local
-diffeomorphism with `e (g • m) = g • e m`, then the slice map `(h, s) ↦ h • e (σ s)` of `e ∘ σ` is
-a `C^n` local diffeomorphism `G × S → N`: it is the slice map of `σ` followed by `e`. -/
+/-- *Equivariant local diffeomorphisms carry slices to slices.* If the slice map
+$`(h, s) \mapsto h \cdot \sigma s` is a $`C^n` local diffeomorphism $`G \times S \to M` and
+$`e : M \to N` is a $`C^n` local diffeomorphism with $`e (g \cdot m) = g \cdot e m`, then the slice
+map $`(h, s) \mapsto h \cdot e(\sigma s)` of $`e \circ \sigma` is a $`C^n` local diffeomorphism
+$`G \times S \to N`: it is the slice map of {lean}`σ` followed by {lean}`e`. -/
 theorem isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul {n : ℕ∞ω}
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
     {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''}
@@ -110,16 +118,16 @@ theorem isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul {n : ℕ∞ω}
   rw [hcomp]
   exact fun p ↦ (hΦ p).comp (hg := he _)
 
-/-- **Slice maps are differentiable.** If `σ` is differentiable at `s₀`, then the slice map
-`(h, s) ↦ h • σ s` is differentiable at `(g, s₀)` for every `g`. -/
+/-- *Slice maps are differentiable.* If {lean}`σ` is differentiable at {lean}`s₀`, then the slice
+map $`(h, s) \mapsto h \cdot \sigma s` is differentiable at $`(g, s_0)` for every {lean}`g`. -/
 theorem mdifferentiableAt_smul_slice [ContMDiffSMul I I' 1 G M]
     (hσ : MDifferentiableAt J I' σ s₀) (g : G) :
     MDifferentiableAt (I.prod J) I' (fun p : G × S ↦ p.1 • σ p.2) (g, s₀) :=
   ((ContMDiffSMul.contMDiff_smul (I := I) (I' := I') (n := 1)).mdifferentiableAt
     one_ne_zero).comp _ (mdifferentiableAt_fst.prodMk (hσ.comp _ mdifferentiableAt_snd))
 
-/-- **The differential of a slice map at the identity.** At `(1, s₀)`, the differential of
-`(g, s) ↦ g • σ s` sends `(ξ, v)` to `ξ_M(σ s₀) + dσ v`. -/
+/-- *The differential of a slice map at the identity.* At $`(1, s_0)`, the differential of
+$`(g, s) \mapsto g \cdot \sigma s` sends $`(\xi, v)` to $`\xi_M(\sigma s_0) + d\sigma\, v`. -/
 theorem mfderiv_smul_slice_apply [ContMDiffSMul I I' 1 G M] (hσ : MDifferentiableAt J I' σ s₀)
     (ξ : GroupLieAlgebra I G) (v : TangentSpace J s₀) :
     mfderiv (I.prod J) I' (fun p : G × S ↦ p.1 • σ p.2) (1, s₀) (ξ, v) =
@@ -134,10 +142,10 @@ theorem mfderiv_smul_slice_apply [ContMDiffSMul I I' 1 G M] (hσ : MDifferentiab
   -- The two sides now agree up to projections of the explicit pairs `(ξ, v)` and `(1, s₀)`.
   rfl
 
-/-- **Slice maps are local diffeomorphisms along whole orbits.** If the slice map
-`(g, s) ↦ g • σ s` is a `C^n` local diffeomorphism at `(1, s₀)`, then for every `s` near `s₀` it is
-one at `(g, s)` for every `g`, because it intertwines left multiplication on `G` with the action
-on `M`. -/
+/-- *Slice maps are local diffeomorphisms along whole orbits.* If the slice map
+$`(g, s) \mapsto g \cdot \sigma s` is a $`C^n` local diffeomorphism at $`(1, s_0)`, then for every
+$`s` near {lean}`s₀` it is one at $`(g, s)` for every $`g`, because it intertwines left
+multiplication on {lean}`G` with the action on {lean}`M`. -/
 theorem _root_.IsLocalDiffeomorphAt.eventually_forall_smul_slice {n : ℕ∞ω} [LieGroup I n G]
     [ContMDiffSMul I I' n G M]
     (h : IsLocalDiffeomorphAt (I.prod J) I' n (fun p : G × S ↦ p.1 • σ p.2) (1, s₀)) :
@@ -155,9 +163,9 @@ theorem _root_.IsLocalDiffeomorphAt.eventually_forall_smul_slice {n : ℕ∞ω} 
     funext fun p ↦ by simp [T, mul_smul]
   simpa [T] using hs.of_comp_diffeomorph_eq T (Diffeomorph.smul I I' n g) le_rfl hT
 
-/-- **The differential of a slice map is onto along whole orbits.** For a slice `σ`
-differentiable at `s₀`, if the differential of `(h, s) ↦ h • σ s` at `(1, s₀)` is onto, then so is
-its differential at `(g, s₀)` for every `g`. -/
+/-- *The differential of a slice map is onto along whole orbits.* For a slice {lean}`σ`
+differentiable at {lean}`s₀`, if the differential of $`(h, s) \mapsto h \cdot \sigma s` at
+$`(1, s_0)` is onto, then so is its differential at $`(g, s_0)` for every {lean}`g`. -/
 theorem surjective_mfderiv_smul_slice_of_surjective_one [LieGroup I 1 G]
     [ContMDiffSMul I I' 1 G M] (hσ : MDifferentiableAt J I' σ s₀)
     (hsurj : Surjective (mfderiv (I.prod J) I' (fun p : G × S ↦ p.1 • σ p.2) (1, s₀))) (g : G) :
@@ -182,10 +190,11 @@ theorem surjective_mfderiv_smul_slice_of_surjective_one [LieGroup I 1 G]
   rw [h₁] at hs
   exact Surjective.of_comp hs
 
-/-- **Shrinking a transverse slice of a proper action.** If the slice map `(g, s) ↦ g • σ s` is a
-`C^n` local diffeomorphism at `(1, s₀)` and `σ s₀` has trivial stabilizer under a proper action of
-`G`, then on some open neighbourhood `U` of `s₀` the slice map is both injective and a `C^n` local
-diffeomorphism on the whole tube `G × U`. -/
+/-- *Shrinking a transverse slice of a proper action.* If the slice map
+$`(g, s) \mapsto g \cdot \sigma s` is a $`C^n` local diffeomorphism at $`(1, s_0)` and {lean}`σ s₀`
+has trivial stabilizer under a proper action of {lean}`G`, then on some open neighbourhood $`U` of
+{lean}`s₀` the slice map is both injective and a $`C^n` local diffeomorphism on the whole tube
+$`G \times U`. -/
 theorem _root_.IsLocalDiffeomorphAt.exists_isOpen_smul_slice {n : ℕ∞ω} [LieGroup I n G]
     [ContMDiffSMul I I' n G M] [ProperSMul G M]
     (h : IsLocalDiffeomorphAt (I.prod J) I' n (fun p : G × S ↦ p.1 • σ p.2) (1, s₀))
@@ -220,10 +229,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [MulAction G M]
   [ContMDiffSMul I I' ∞ G M]
 
-/-- **Transverse slices.** Let `σ` be smooth on an open neighbourhood of `s₀`. The slice map
-`(g, s) ↦ g • σ s` is a smooth local diffeomorphism at `(1, s₀)` exactly when the action is
-locally free at `σ s₀`, the differential of `σ` at `s₀` is injective, and its range is a
-complement of the orbit tangent space `𝔤 · σ s₀`. -/
+/-- *Transverse slices.* Let {lean}`σ` be smooth on an open neighbourhood of {lean}`s₀`. The slice
+map $`(g, s) \mapsto g \cdot \sigma s` is a smooth local diffeomorphism at $`(1, s_0)` exactly when
+the action is locally free at {lean}`σ s₀`, the differential of {lean}`σ` at {lean}`s₀` is
+injective, and its range is a complement of the orbit tangent space
+$`\mathfrak{g} \cdot \sigma s_0`. -/
 theorem isLocalDiffeomorphAt_smul_slice_iff
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
@@ -264,10 +274,11 @@ theorem isLocalDiffeomorphAt_smul_slice_iff
     (LinearMap.range_eq_top_of_surjective _ hLb.2)
   exact ⟨e, ContinuousLinearMap.ext fun _ ↦ rfl⟩
 
-/-- **Chart slices at locally free points.** Let `x` be a point where the action is locally free,
-let `φ` be the extended chart at `x`, and let `W` be a complement of the orbit tangent space
-`𝔤 · x` in `T_x M`, which is the model space `E'`. Then the slice map
-`(g, w) ↦ g • φ.symm (φ x + w)` on `G × W` is a smooth local diffeomorphism at `(1, 0)`. -/
+/-- *Chart slices at locally free points.* Let {lean}`x` be a point where the action is locally
+free, let $`\varphi` be the extended chart at {lean}`x`, and let {lean}`W` be a complement of the
+orbit tangent space $`\mathfrak{g} \cdot x` in $`T_x M`, which is the model space {lean}`E'`. Then
+the slice map $`(g, w) \mapsto g \cdot \varphi^{-1}(\varphi(x) + w)` on $`G \times W` is a smooth
+local diffeomorphism at $`(1, 0)`. -/
 theorem isLocalDiffeomorphAt_smul_extChartAt_symm [FiniteDimensional ℝ E'] [I'.Boundaryless] {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥) {W : Submodule ℝ E'}
     (hW : IsCompl ((InfinitesimalAction.fundamental I G I' M).orbitTangent x) W) :
@@ -298,8 +309,8 @@ omit [BoundarylessManifold I G]
 
 variable {x : M} {V : Submodule ℝ E'} {σ : V → M}
 
-/-- The differential of the slice map along a linear slice, as `(ξ, v) ↦ ξ_M(x) + ι v` for the
-inclusion `ι` of `V` into `T_x M`. -/
+/-- The differential of the slice map along a linear slice, as
+$`(\xi, v) \mapsto \xi_M(x) + \iota v` for the inclusion {lean}`ι` of {lean}`V` into $`T_x M`. -/
 private theorem mfderiv_smul_slice_eq_coprod (ι : V →ₗ[ℝ] TangentSpace I' x)
     (hι : ∀ v, ι v = (v : E')) (hσd : MDifferentiableAt 𝓘(ℝ, V) I' σ 0) (hσ0 : σ 0 = x)
     (hσL : ∀ v : V, mfderiv 𝓘(ℝ, V) I' σ 0 v = (v : E')) :
@@ -311,10 +322,10 @@ private theorem mfderiv_smul_slice_eq_coprod (ι : V →ₗ[ℝ] TangentSpace I'
   rw [hσL, hσ0, LinearMap.coprod_apply, InfinitesimalAction.eval_apply,
     InfinitesimalAction.fundamental_apply, hι]
 
-/-- **Linear slices are transverse.** Let `V` be a subspace of `T_x M` which together with the
-orbit tangent space `𝔤 · x` spans `T_x M`, and `σ : V → M` a slice through `σ 0 = x` with
-derivative the inclusion of `V` at `0`. Then the slice map `(g, v) ↦ g • σ v` has surjective
-differential at `(1, 0)`. -/
+/-- *Linear slices are transverse.* Let {lean}`V` be a subspace of $`T_x M` which together with the
+orbit tangent space $`\mathfrak{g} \cdot x` spans $`T_x M`, and $`\sigma : V \to M` a slice through
+{lean}`σ 0 = x` with derivative the inclusion of {lean}`V` at $`0`. Then the slice map
+$`(g, v) \mapsto g \cdot \sigma v` has surjective differential at $`(1, 0)`. -/
 theorem surjective_mfderiv_smul_slice
     (hV : (InfinitesimalAction.fundamental I G I' M).orbitTangent x ⊔ V = ⊤)
     (hσd : MDifferentiableAt 𝓘(ℝ, V) I' σ 0) (hσ0 : σ 0 = x)
@@ -331,10 +342,11 @@ theorem surjective_mfderiv_smul_slice
   exact ⟨p, (congrFun (mfderiv_smul_slice_eq_coprod (I := I) (G := G) ι (fun _ ↦ rfl) hσd hσ0
     hσL) p).trans hp⟩
 
-/-- **The kernel of the differential of a slice map.** Let `V` be a subspace of `T_x M` meeting
-the orbit tangent space `𝔤 · x` only in `0`, and `σ : V → M` a slice through `σ 0 = x` with
-derivative the inclusion of `V` at `0`. Then the differential of `(g, v) ↦ g • σ v` at `(1, 0)`
-vanishes exactly on `𝔤_x × 0`, where `𝔤_x` is the isotropy algebra. -/
+/-- *The kernel of the differential of a slice map.* Let {lean}`V` be a subspace of $`T_x M` meeting
+the orbit tangent space $`\mathfrak{g} \cdot x` only in $`0`, and $`\sigma : V \to M` a slice
+through {lean}`σ 0 = x` with derivative the inclusion of {lean}`V` at $`0`. Then the differential of
+$`(g, v) \mapsto g \cdot \sigma v` at $`(1, 0)` vanishes exactly on $`\mathfrak{g}_x \times 0`,
+where $`\mathfrak{g}_x` is the isotropy algebra. -/
 theorem mfderiv_smul_slice_eq_zero_iff
     (hV : Disjoint ((InfinitesimalAction.fundamental I G I' M).orbitTangent x) V)
     (hσd : MDifferentiableAt 𝓘(ℝ, V) I' σ 0) (hσ0 : σ 0 = x)

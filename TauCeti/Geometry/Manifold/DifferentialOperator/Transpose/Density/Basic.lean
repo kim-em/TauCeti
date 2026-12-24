@@ -14,90 +14,101 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DualDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density transpose of a differential operator
 
-Let `V` and `W` be smooth real vector bundles of finite rank over a manifold `M`, and let
-`|Λ|` be the density line of `M` (`TauCeti.DensityBundle`). The *dual-density bundle* of `V` is
-`V* ⊗ |Λ| = Hom(V, |Λ|)`: a section `σ` of it pairs with a section `s` of `V` to the density
-`x ↦ σ x (s x)`, whose integral `∫ σ(s)` (`TauCeti.integralDensity`) needs no measure, metric or
-orientation. A linear operator `Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` is a **density transpose** of
-`P : Γ(V) → Γ(W)` (`LinearMap.IsDensityTranspose`) when
+Let $`V` and $`W` be smooth real vector bundles of finite rank over a manifold $`M`, and let
+$`|\Lambda|` be the density line of $`M` ({name}`TauCeti.DensityBundle`). The _dual-density bundle_
+of $`V` is $`V^* \otimes |\Lambda| = \operatorname{Hom}(V, |\Lambda|)`: a section $`\sigma` of it
+pairs with a section $`s` of $`V` to the density $`x \mapsto \sigma(x)(s(x))`, whose integral
+$`\int \sigma(s)` ({name}`TauCeti.integralDensity`) needs no measure, metric or orientation. A
+linear operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` is a
+*density transpose* of $`P : \Gamma(V) \to \Gamma(W)` ({forward}`LinearMap.IsDensityTranspose`) when
 
-`∫ σ(P s) = ∫ (Q σ)(s)`
+$`\int \sigma(P s) = \int (Q \sigma)(s)`
 
-for all smooth sections `s` of `V` and `σ` of `Hom(W, |Λ|)`, one of which has compact support.
-This is the operator through which `P` acts on distributional sections of `V`, which are
-functionals on the compactly supported sections of `Hom(V, |Λ|)`
-(`TauCeti.BundleDistribution`). Unlike the formal adjoint (`LinearMap.IsFormalAdjoint`) it uses no
-fibre metric and no measure.
+for all smooth sections $`s` of $`V` and $`\sigma` of $`\operatorname{Hom}(W, |\Lambda|)`, one of
+which has compact support. This is the operator through which $`P` acts on distributional sections
+of $`V`, which are functionals on the compactly supported sections of
+$`\operatorname{Hom}(V, |\Lambda|)` ({name}`TauCeti.BundleDistribution`). Unlike the formal adjoint
+({name}`LinearMap.IsFormalAdjoint`) it uses no fibre metric and no measure.
 
 This file proves that, on a σ-compact Hausdorff manifold without boundary, every differential
-operator `P : Γ(V) → Γ(W)` of order at most `m`, in Grothendieck's sense
-(`TauCeti.differentialOperators`), has a density transpose, which is again a differential operator
-of order at most `m` (`LinearMap.exists_isDensityTranspose_of_mem_differentialOperators`). It is
-unique (`LinearMap.IsDensityTranspose.unique`), and `LinearMap.densityTranspose P` picks it.
-Density transposition reverses composition (`LinearMap.densityTranspose_comp`).
+operator $`P : \Gamma(V) \to \Gamma(W)` of order at most $`m`, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), has a density transpose, which is again a differential
+operator of order at most $`m`
+({forward}`LinearMap.exists_isDensityTranspose_of_mem_differentialOperators`). It is unique
+({forward}`LinearMap.IsDensityTranspose.unique`), and {forward}`LinearMap.densityTranspose` of $`P`
+picks it. Density transposition reverses composition ({forward}`LinearMap.densityTranspose_comp`).
 
 Multiplication by a smooth function is its own density transpose, so the density transpose of a
-commutator `[P, a]` is `-[Q, a]`, and that of an iterated commutator `[⋯[P, a], …, a]` is
-`[⋯[Q, -a], …, -a]` (`LinearMap.IsDensityTranspose.smulCommutator_pow`). For operators of order
-zero, which are `C^∞(M)`-linear, density transposition is pointwise transposition:
-`σ x (P s x) = (Q σ) x (s x)` at every point
-(`LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`). Together these
-compute the principal symbol of a density transpose
-(`TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Density.PrincipalSymbol`).
+commutator $`[P, a]` is $`-[Q, a]`, and that of an iterated commutator $`[\cdots[P, a], \ldots, a]`
+is $`[\cdots[Q, -a], \ldots, -a]` ({forward}`LinearMap.IsDensityTranspose.smulCommutator_pow`). For
+operators of order zero, which are $`C^{\infty}(M)`-linear, density transposition is pointwise
+transposition: $`\sigma(x)(P(s)(x)) = (Q \sigma)(x)(s(x))` at every point
+({forward}`LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`). Together
+these compute the principal symbol of a density transpose
+({module -checked}`TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Density.PrincipalSymbol`).
 
 ## Construction
 
-Choose a smooth Riemannian metric on `M`, with Riemannian density `ρ` and volume measure `dV`
-(`TauCeti.riemannianDensity`, `TauCeti.riemannianVolume`), and smooth fibre metrics `g` on `V` and
-`h` on `W`. The fibre isomorphism `v ↦ (w ↦ g(v, w) ρ)` of `V` onto `Hom(V, |Λ|)`
-(`TauCeti.dualDensityEquiv`) is smooth, and it turns the pairing of densities into the inner
-product: `∫ (v ↦ g(t, v) ρ)(s) = ∫ g(t, s) dV`
-(`TauCeti.integralDensity_dualDensitySectionEquiv_riemannianDensitySection`). Under these
-isomorphisms a formal adjoint of `P` for `g`, `h` and `dV`, a differential operator of order at
-most `m` (`LinearMap.formalAdjoint_riemannianVolume_mem_differentialOperators`), becomes a density
-transpose of `P`. The same identification reduces uniqueness to the fundamental lemma for sections
-(`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`). Conversely, after a cutoff by a
-bump function, it turns a density transpose into a formal adjoint, so the pointwise description of
-formal adjoints of operators of order zero
-(`LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`) gives that of
+Choose a smooth Riemannian metric on $`M`, with Riemannian density $`\rho` and volume measure $`dV`
+({name}`TauCeti.riemannianDensity`, {name}`TauCeti.riemannianVolume`), and smooth fibre metrics $`g`
+on $`V` and $`h` on $`W`. The fibre isomorphism $`v \mapsto (w \mapsto g(v, w) \rho)` of $`V` onto
+$`\operatorname{Hom}(V, |\Lambda|)` ({name}`TauCeti.dualDensityEquiv`) is smooth, and it turns the
+pairing of densities into the inner product: $`\int (v \mapsto g(t, v) \rho)(s) = \int g(t, s)\, dV`
+({name}`TauCeti.integralDensity_dualDensitySectionEquiv_riemannianDensitySection`). Under these
+isomorphisms a formal adjoint of $`P` for $`g`, $`h` and $`dV`, a differential operator of order at
+most $`m` ({name}`LinearMap.formalAdjoint_riemannianVolume_mem_differentialOperators`), becomes a
+density transpose of $`P`. The same identification reduces uniqueness to the fundamental lemma for
+sections ({name}`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`). Conversely, after a
+cutoff by a bump function, it turns a density transpose into a formal adjoint, so the pointwise
+description of formal adjoints of operators of order zero
+({name}`LinearMap.IsFormalAdjoint.inner_apply_eq_of_mem_differentialOperators_zero`) gives that of
 density transposes.
 
 ## Main definitions
 
-* `LinearMap.IsDensityTranspose P Q`: `Q` is a density transpose of `P`.
-* `LinearMap.densityTranspose P`: the density transpose of `P`, if there is one, and `0` otherwise.
+* {forward}`LinearMap.IsDensityTranspose` of $`P` and $`Q`: $`Q` is a density transpose of $`P`.
+* {forward}`LinearMap.densityTranspose` of $`P`: the density transpose of $`P`, if there is one, and
+  $`0` otherwise.
 
 ## Main results
 
-* `LinearMap.exists_isDensityTranspose_of_mem_differentialOperators`: a differential operator of
-  order at most `m` has a density transpose of order at most `m`.
-* `LinearMap.IsDensityTranspose.unique`: density transposes are unique.
-* `LinearMap.IsDensityTranspose.comp`, `LinearMap.densityTranspose_comp`: density transposition
-  reverses composition.
-* `ContMDiffSection.integrableDensity_apply_apply`: the pairing `σ(t)` of a smooth section with a
-  smooth dual-density section is integrable when one of them has compact support.
-* `LinearMap.IsDensityTranspose.add`, `.sub`, `.neg`, `.smul`, `.zero`: the algebra of density
-  transposes; sums and differences need operators that do not enlarge supports.
-  `LinearMap.densityTranspose_neg`, `LinearMap.densityTranspose_smul` and
-  `LinearMap.densityTranspose_zero` are the corresponding equations for `densityTranspose`.
-* `LinearMap.isDensityTranspose_lsmul`, `LinearMap.densityTranspose_lsmul`: multiplication by a
-  smooth function is its own density transpose.
-* `LinearMap.IsDensityTranspose.smulCommutator`, `LinearMap.IsDensityTranspose.smulCommutator_pow`:
-  the density transpose of `[P, a]` is `-[Q, a]`, and that of the `j`-fold commutator
-  `[⋯[P, a], …, a]` is `[⋯[Q, -a], …, -a]`.
-* `LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`: a density
-  transpose of an operator of order zero is a pointwise transpose.
+* {forward}`LinearMap.exists_isDensityTranspose_of_mem_differentialOperators`: a differential
+  operator of order at most $`m` has a density transpose of order at most $`m`.
+* {forward}`LinearMap.IsDensityTranspose.unique`: density transposes are unique.
+* {forward}`LinearMap.IsDensityTranspose.comp`, {forward}`LinearMap.densityTranspose_comp`: density
+  transposition reverses composition.
+* {forward}`ContMDiffSection.integrableDensity_apply_apply`: the pairing $`\sigma(t)` of a smooth
+  section with a smooth dual-density section is integrable when one of them has compact support.
+* {forward}`LinearMap.IsDensityTranspose.add`, {forward}`LinearMap.IsDensityTranspose.sub`,
+  {forward}`LinearMap.IsDensityTranspose.neg`, {forward}`LinearMap.IsDensityTranspose.smul`,
+  {forward}`LinearMap.IsDensityTranspose.zero`: the algebra of density transposes; sums and
+  differences need operators that do not enlarge supports.
+  {forward}`LinearMap.densityTranspose_neg`, {forward}`LinearMap.densityTranspose_smul` and
+  {forward}`LinearMap.densityTranspose_zero` are the corresponding equations for
+  {forward (full := LinearMap.densityTranspose)}`densityTranspose`.
+* {forward}`LinearMap.isDensityTranspose_lsmul`, {forward}`LinearMap.densityTranspose_lsmul`:
+  multiplication by a smooth function is its own density transpose.
+* {forward}`LinearMap.IsDensityTranspose.smulCommutator`,
+  {forward}`LinearMap.IsDensityTranspose.smulCommutator_pow`: the density transpose of $`[P, a]` is
+  $`-[Q, a]`, and that of the $`j`-fold commutator $`[\cdots[P, a], \ldots, a]` is
+  $`[\cdots[Q, -a], \ldots, -a]`.
+* {forward}`LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`: a
+  density transpose of an operator of order zero is a pointwise transpose.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distribution densities, and the transpose of a differential operator on a
   manifold).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer, 2013, Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer, 2013, Chapter 16
   (densities).
 -/
 
@@ -128,10 +139,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Density transposes -/
 
-/-- A linear operator `Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` is a *density transpose* of
-`P : Γ(V) → Γ(W)` if `∫ σ(P s) = ∫ (Q σ)(s)` for all smooth sections `s` of `V` and `σ` of the
-dual-density bundle `Hom(W, |Λ|)` one of which has compact support. The integrals are integrals of
-densities (`TauCeti.integralDensity`), with no choice of measure or metric. -/
+/-- A linear operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` is a
+_density transpose_ of $`P : \Gamma(V) \to \Gamma(W)` if $`\int \sigma(P s) = \int (Q \sigma)(s)`
+for all smooth sections $`s` of {lean}`V` and $`\sigma` of the dual-density bundle
+$`\operatorname{Hom}(W, |\Lambda|)` one of which has compact support. The integrals are integrals of
+densities ({name}`TauCeti.integralDensity`), with no choice of measure or metric. -/
 def IsDensityTranspose (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (Q : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯) : Prop :=
@@ -139,12 +152,13 @@ def IsDensityTranspose (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', 
     integralDensity (fun x ↦ σ x (P s x)) = integralDensity (fun x ↦ Q σ x (s x))
 
 open Classical in
-/-- The density transpose of a linear operator `P : Γ(V) → Γ(W)`: an operator
-`Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` with `∫ σ(P s) = ∫ (Q σ)(s)` whenever `s` or `σ` has compact
-support (`LinearMap.IsDensityTranspose`), if there is one, and `0` otherwise. On a σ-compact
-Hausdorff manifold it is unique (`LinearMap.IsDensityTranspose.unique`), and without boundary every
-differential operator has one
-(`LinearMap.isDensityTranspose_densityTranspose_of_mem_differentialOperators`). -/
+/-- The density transpose of a linear operator $`P : \Gamma(V) \to \Gamma(W)`: an operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` with
+$`\int \sigma(P s) = \int (Q \sigma)(s)` whenever $`s` or $`\sigma` has compact support
+({name}`LinearMap.IsDensityTranspose`), if there is one, and $`0` otherwise. On a σ-compact
+Hausdorff manifold it is unique ({forward}`LinearMap.IsDensityTranspose.unique`), and without
+boundary every differential operator has one
+({forward}`LinearMap.isDensityTranspose_densityTranspose_of_mem_differentialOperators`). -/
 def densityTranspose (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯) :
     Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯ :=
@@ -154,36 +168,38 @@ variable {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
   {Q Q₁ Q₂ : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯ →ₗ[ℝ]
     Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯}
 
-/-- Unfolding `LinearMap.IsDensityTranspose`: `Q` is a density transpose of `P` if and only if
-`∫ σ(P s) = ∫ (Q σ)(s)` whenever `s` or `σ` has compact support. -/
+/-- Unfolding {name}`LinearMap.IsDensityTranspose`: {lean}`Q` is a density transpose of {lean}`P` if
+and only if $`\int \sigma(P s) = \int (Q \sigma)(s)` whenever $`s` or $`\sigma` has compact support.
+-/
 theorem isDensityTranspose_iff : P.IsDensityTranspose Q ↔
     ∀ s σ, IsCompact s.tsupport ∨ IsCompact σ.tsupport →
       integralDensity (fun x ↦ σ x (P s x)) = integralDensity (fun x ↦ Q σ x (s x)) :=
   Iff.rfl
 
-/-- Integration by parts against a density transpose: if `Q` is a density transpose of `P`, then
-`∫ σ(P s) = ∫ (Q σ)(s)` whenever `s` or `σ` has compact support. -/
+/-- Integration by parts against a density transpose: if {lean}`Q` is a density transpose of
+{lean}`P`, then $`\int \sigma(P s) = \int (Q \sigma)(s)` whenever {lean}`s` or {lean}`σ` has compact
+support. -/
 theorem IsDensityTranspose.integralDensity_eq (h : P.IsDensityTranspose Q)
     (s : Cₛ^∞⟮I; F, V⟯) (σ : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯)
     (hsσ : IsCompact s.tsupport ∨ IsCompact σ.tsupport) :
     integralDensity (fun x ↦ σ x (P s x)) = integralDensity (fun x ↦ Q σ x (s x)) :=
   h s σ hsσ
 
-/-- An operator without a density transpose has density transpose `0` by convention. -/
+/-- An operator without a density transpose has density transpose $`0` by convention. -/
 theorem densityTranspose_eq_zero_of_not_exists (h : ¬∃ Q, P.IsDensityTranspose Q) :
     P.densityTranspose = 0 := by
   simp only [densityTranspose, h, ↓reduceDIte]
 
-/-- If `P` has a density transpose, then `LinearMap.densityTranspose P` is one. -/
+/-- If {lean}`P` has a density transpose, then {lean}`LinearMap.densityTranspose P` is one. -/
 theorem IsDensityTranspose.isDensityTranspose_densityTranspose (h : P.IsDensityTranspose Q) :
     P.IsDensityTranspose P.densityTranspose := by
   have h' : ∃ Q, P.IsDensityTranspose Q := ⟨Q, h⟩
   simp only [densityTranspose, h', ↓reduceDIte]
   exact h'.choose_spec
 
-/-- **Density transposition reverses composition.** If `Q` is a density transpose of `P` and `S`
-one of `R`, and neither `P` nor `S` enlarges supports, then `Q ∘ S` is a density transpose of
-`R ∘ P`. -/
+/-- *Density transposition reverses composition.* If {lean}`Q` is a density transpose of {lean}`P`
+and {lean}`S` one of {lean}`R`, and neither {lean}`P` nor {lean}`S` enlarges supports, then
+$`Q \circ S` is a density transpose of $`R \circ P`. -/
 theorem IsDensityTranspose.comp {R : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F'', U⟯}
     {S : Cₛ^∞⟮I; F'' →L[ℝ] ℝ, fun x ↦ U x →L[ℝ] DensityBundle I M x⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯}
@@ -198,8 +214,9 @@ theorem IsDensityTranspose.comp {R : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞
 section Algebra
 
 omit [FiberBundle F V] [VectorBundle ℝ F V] in
-/-- The pairing `x ↦ σ x (t x)` of a smooth section `t` of `W` with a smooth section `σ` of its
-dual-density bundle `Hom(W, |Λ|)` is an integrable density when `t` or `σ` has compact support. -/
+/-- The pairing {lean}`fun x ↦ σ x (t x)` of a smooth section {lean}`t` of {lean}`W` with a smooth
+section {lean}`σ` of its dual-density bundle $`\operatorname{Hom}(W, |\Lambda|)` is an integrable
+density when {lean}`t` or {lean}`σ` has compact support. -/
 theorem _root_.ContMDiffSection.integrableDensity_apply_apply (t : Cₛ^∞⟮I; F', W⟯)
     (σ : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯)
     (h : IsCompact t.tsupport ∨ IsCompact σ.tsupport) :
@@ -211,8 +228,8 @@ theorem _root_.ContMDiffSection.integrableDensity_apply_apply (t : Cₛ^∞⟮I;
       (t.tsupport_clm_apply_subset (G := Density E (Module.finrank ℝ E)) _)
   · exact h.of_isClosed_subset (isClosed_tsupport _) (σ.closure_clm_section_apply_ne_zero_subset t)
 
-/-- If `P` does not enlarge supports, then the density `σ(P s)` is integrable whenever `s` or `σ`
-has compact support. -/
+/-- If {lean}`P` does not enlarge supports, then the density $`\sigma(P s)` is integrable whenever
+{lean}`s` or {lean}`σ` has compact support. -/
 theorem integrableDensity_apply_apply_left (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     {s : Cₛ^∞⟮I; F, V⟯} {σ : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯}
     (hsσ : IsCompact s.tsupport ∨ IsCompact σ.tsupport) :
@@ -220,8 +237,8 @@ theorem integrableDensity_apply_apply_left (hP : ∀ s, (P s).tsupport ⊆ s.tsu
   (P s).integrableDensity_apply_apply σ
     (hsσ.imp_left (·.of_isClosed_subset (P s).isClosed_tsupport (hP s)))
 
-/-- If `Q` does not enlarge supports, then the density `(Q σ)(s)` is integrable whenever `s` or
-`σ` has compact support. -/
+/-- If {lean}`Q` does not enlarge supports, then the density $`(Q \sigma)(s)` is integrable whenever
+{lean}`s` or {lean}`σ` has compact support. -/
 theorem integrableDensity_apply_apply_right (hQ : ∀ σ, (Q σ).tsupport ⊆ σ.tsupport)
     {s : Cₛ^∞⟮I; F, V⟯} {σ : Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯}
     (hsσ : IsCompact s.tsupport ∨ IsCompact σ.tsupport) :
@@ -290,16 +307,16 @@ theorem IsDensityTranspose.sub {P₁ P₂ : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C�
     integralDensity_sub (integrableDensity_apply_apply_right hQ₁ hsσ)
       (integrableDensity_apply_apply_right hQ₂ hsσ), h₁ s σ hsσ, h₂ s σ hsσ]
 
-/-- **Multiplication by a smooth function is its own density transpose:**
-`σ(a s) = (a σ)(s)` pointwise. -/
+/-- *Multiplication by a smooth function is its own density transpose:*
+$`\sigma(a s) = (a \sigma)(s)` pointwise. -/
 theorem isDensityTranspose_lsmul (a : C^∞⟮I, M; ℝ⟯) :
     (Algebra.lsmul ℝ ℝ Cₛ^∞⟮I; F, V⟯ a).IsDensityTranspose
       (Algebra.lsmul ℝ ℝ Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯ a) :=
   fun s σ _ ↦ congrArg integralDensity <| funext fun x ↦ by simp
 
-/-- **The density transpose of a commutator.** If `Q` is a density transpose of `P` and neither
-enlarges supports, then `-[Q, a]` is a density transpose of the commutator `[P, a]` with
-multiplication by `a`. -/
+/-- *The density transpose of a commutator.* If {lean}`Q` is a density transpose of {lean}`P` and
+neither enlarges supports, then $`-[Q, a]` is a density transpose of the commutator $`[P, a]` with
+multiplication by {lean}`a`. -/
 theorem IsDensityTranspose.smulCommutator (h : P.IsDensityTranspose Q)
     (hPs : ∀ s, (P s).tsupport ⊆ s.tsupport) (hQs : ∀ σ, (Q σ).tsupport ⊆ σ.tsupport)
     (a : C^∞⟮I, M; ℝ⟯) :
@@ -318,9 +335,10 @@ theorem IsDensityTranspose.smulCommutator (h : P.IsDensityTranspose Q)
     (fun σ ↦ (hQs _).trans (haW σ))
   convert h' using 1 <;> ext <;> simp [sub_eq_neg_add]
 
-/-- **The density transpose of an iterated commutator.** If `Q` is a density transpose of `P` and
-neither enlarges supports, then the `j`-fold commutator `[⋯[Q, -a], …, -a]` is a density transpose
-of the `j`-fold commutator `[⋯[P, a], …, a]`. -/
+/-- *The density transpose of an iterated commutator.* If {lean}`Q` is a density transpose of
+{lean}`P` and neither enlarges supports, then the {lean}`j`-fold commutator
+$`[\cdots[Q, -a], \ldots, -a]` is a density transpose of the {lean}`j`-fold commutator
+$`[\cdots[P, a], \ldots, a]`. -/
 theorem IsDensityTranspose.smulCommutator_pow (h : P.IsDensityTranspose Q)
     (hPs : ∀ s, (P s).tsupport ⊆ s.tsupport) (hQs : ∀ σ, (Q σ).tsupport ⊆ σ.tsupport)
     (a : C^∞⟮I, M; ℝ⟯) (j : ℕ) :
@@ -356,7 +374,7 @@ local instance instIsContinuousRiemannianBundleTangentSpaceTransposeDensity :
 variable [MeasurableSpace M] [BorelSpace M] [SigmaCompactSpace M] [T2Space M]
 
 omit [ContMDiffVectorBundle ∞ F V I] in
-/-- Under the identification of `V` with its dual-density bundle by a fibre metric and the
+/-- Under the identification of {lean}`V` with its dual-density bundle by a fibre metric and the
 Riemannian density, the uniqueness of density transposes is the fundamental lemma for sections. -/
 private theorem IsDensityTranspose.unique_of_contMDiffRiemannianMetric
     (gV : ContMDiffRiemannianMetric I ∞ F V) (h₁ : P.IsDensityTranspose Q₁)
@@ -387,9 +405,10 @@ variable [FiniteDimensional ℝ F'] [∀ x, IsTopologicalAddGroup (W x)]
   [∀ x, ContinuousSMul ℝ (W x)]
 
 omit [ContMDiffVectorBundle ∞ F V I] [T2Space M] in
-/-- Under the identifications of `V` and `W` with their dual-density bundles by fibre metrics and
-the Riemannian density, a formal adjoint `A` of `P` for the Riemannian volume, read on the copies of
-`V` and `W` carrying the metrics, is a density transpose of `P`. -/
+/-- Under the identifications of {lean}`V` and {lean}`W` with their dual-density bundles by fibre
+metrics and the Riemannian density, a formal adjoint {lean}`A` of {lean}`P` for the Riemannian
+volume, read on the copies of {lean}`V` and {lean}`W` carrying the metrics, is a density transpose
+of {lean}`P`. -/
 private theorem isDensityTranspose_of_isFormalAdjoint (gV : ContMDiffRiemannianMetric I ∞ F V)
     (gW : ContMDiffRiemannianMetric I ∞ F' W) (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     {A : Cₛ^∞⟮I; F', WithFiberMetric gW.toContinuousRiemannianMetric⟯ →ₗ[ℝ]
@@ -435,10 +454,11 @@ private theorem isDensityTranspose_of_isFormalAdjoint (gV : ContMDiffRiemannianM
         simp [real_inner_comm]
 
 omit [ContMDiffVectorBundle ∞ F V I] [T2Space M] in
-/-- Conversely, under the identifications of `V` and `W` with their dual-density bundles by fibre
-metrics and the Riemannian density, a density transpose `Q` of `P`, read on the copies of `V` and
-`W` carrying the metrics, is a formal adjoint of `P` for the Riemannian volume, provided `P` does
-not enlarge supports and `Q` preserves compact supports. -/
+/-- Conversely, under the identifications of {lean}`V` and {lean}`W` with their dual-density bundles
+by fibre metrics and the Riemannian density, a density transpose {lean}`Q` of {lean}`P`, read on the
+copies of {lean}`V` and {lean}`W` carrying the metrics, is a formal adjoint of {lean}`P` for the
+Riemannian volume, provided {lean}`P` does not enlarge supports and {lean}`Q` preserves compact
+supports. -/
 private theorem isFormalAdjoint_of_isDensityTranspose (gV : ContMDiffRiemannianMetric I ∞ F V)
     (gW : ContMDiffRiemannianMetric I ∞ F' W) (hP : ∀ s, (P s).tsupport ⊆ s.tsupport)
     (hQ : ∀ σ, IsCompact σ.tsupport → IsCompact (Q σ).tsupport) (h : P.IsDensityTranspose Q) :
@@ -486,8 +506,8 @@ private theorem isFormalAdjoint_of_isDensityTranspose (gV : ContMDiffRiemannianM
 omit [ContMDiffVectorBundle ∞ F V I] in
 /-- Through fibre metrics and the Riemannian density, a density transpose of an operator of order
 zero that preserves compact supports is a pointwise transpose: it is a formal adjoint, read on the
-copies of `V` and `W` carrying the metrics, and formal adjoints of operators of order zero are
-pointwise adjoints. -/
+copies of {lean}`V` and {lean}`W` carrying the metrics, and formal adjoints of operators of order
+zero are pointwise adjoints. -/
 private theorem IsDensityTranspose.apply_apply_eq_of_contMDiffRiemannianMetric
     (gV : ContMDiffRiemannianMetric I ∞ F V) (gW : ContMDiffRiemannianMetric I ∞ F' W)
     (h : P.IsDensityTranspose Q)
@@ -558,7 +578,7 @@ end Riemannian
 
 variable [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- **Uniqueness of density transposes.** On a σ-compact Hausdorff manifold, a linear operator
+/-- *Uniqueness of density transposes.* On a σ-compact Hausdorff manifold, a linear operator
 between smooth sections of vector bundles of finite rank has at most one density transpose. -/
 theorem IsDensityTranspose.unique (h₁ : P.IsDensityTranspose Q₁) (h₂ : P.IsDensityTranspose Q₂) :
     Q₁ = Q₂ := by
@@ -569,13 +589,13 @@ theorem IsDensityTranspose.unique (h₁ : P.IsDensityTranspose Q₁) (h₂ : P.I
   borelize M
   exact IsDensityTranspose.unique_of_contMDiffRiemannianMetric gV h₁ h₂
 
-/-- A density transpose of `P` is `LinearMap.densityTranspose P`. -/
+/-- A density transpose of {lean}`P` is {lean}`LinearMap.densityTranspose P`. -/
 theorem IsDensityTranspose.densityTranspose_eq (h : P.IsDensityTranspose Q) :
     P.densityTranspose = Q :=
   h.isDensityTranspose_densityTranspose.unique h
 
-/-- If `P` has a density transpose, then `LinearMap.densityTranspose P` is characterized as the
-density transpose of `P`. -/
+/-- If {lean}`P` has a density transpose, then {lean}`LinearMap.densityTranspose P` is characterized
+as the density transpose of {lean}`P`. -/
 theorem IsDensityTranspose.densityTranspose_eq_iff (h : P.IsDensityTranspose Q) :
     P.densityTranspose = Q₁ ↔ P.IsDensityTranspose Q₁ := by
   rw [h.densityTranspose_eq]
@@ -617,10 +637,11 @@ theorem densityTranspose_lsmul (a : C^∞⟮I, M; ℝ⟯) :
       Algebra.lsmul ℝ ℝ Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯ a :=
   (isDensityTranspose_lsmul a).densityTranspose_eq
 
-/-- **Density transposes of operators of order zero are pointwise transposes.** If `P` is a
-differential operator of order zero, that is a `C^∞(M)`-linear map, and `Q` is a density transpose
-of `P`, then `σ x (P s x) = (Q σ) x (s x)` for all smooth sections `s` of `V` and `σ` of
-`Hom(W, |Λ|)` and every point `x`. -/
+/-- *Density transposes of operators of order zero are pointwise transposes.* If {lean}`P` is a
+differential operator of order zero, that is a $`C^{\infty}(M)`-linear map, and {lean}`Q` is a
+density transpose of {lean}`P`, then {lean}`σ x (P s x) = (Q σ) x (s x)` for all smooth sections
+{lean}`s` of {lean}`V` and {lean}`σ` of $`\operatorname{Hom}(W, |\Lambda|)` and every point
+{lean}`x`. -/
 theorem IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero
     [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I] (h : P.IsDensityTranspose Q)
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ 0)
@@ -662,9 +683,9 @@ theorem IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero
 
 variable [I.Boundaryless] [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
 
-/-- **Density transposes of differential operators.** On a σ-compact Hausdorff manifold without
-boundary, every differential operator of order at most `m` between smooth vector bundles of finite
-rank has a density transpose, again a differential operator of order at most `m`. -/
+/-- *Density transposes of differential operators.* On a σ-compact Hausdorff manifold without
+boundary, every differential operator of order at most {lean}`m` between smooth vector bundles of
+finite rank has a density transpose, again a differential operator of order at most {lean}`m`. -/
 theorem exists_isDensityTranspose_of_mem_differentialOperators {m : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     ∃ Q ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -681,15 +702,16 @@ theorem exists_isDensityTranspose_of_mem_differentialOperators {m : ℕ}
   borelize M
   exact exists_isDensityTranspose_of_contMDiffRiemannianMetric gV gW hP
 
-/-- `LinearMap.densityTranspose P` is a density transpose of a differential operator `P`. -/
+/-- {lean}`LinearMap.densityTranspose P` is a density transpose of a differential operator
+{lean}`P`. -/
 theorem isDensityTranspose_densityTranspose_of_mem_differentialOperators {m : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     P.IsDensityTranspose P.densityTranspose :=
   (exists_isDensityTranspose_of_mem_differentialOperators hP).choose_spec.2
     |>.isDensityTranspose_densityTranspose
 
-/-- The density transpose of a differential operator of order at most `m` has order at most
-`m`. -/
+/-- The density transpose of a differential operator of order at most {lean}`m` has order at most
+{lean}`m`. -/
 theorem densityTranspose_mem_differentialOperators {m : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m) :
     P.densityTranspose ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -698,8 +720,9 @@ theorem densityTranspose_mem_differentialOperators {m : ℕ}
   obtain ⟨Q, hQ, h⟩ := exists_isDensityTranspose_of_mem_differentialOperators hP
   rwa [h.densityTranspose_eq]
 
-/-- **Density transposition reverses composition.** For differential operators `P : Γ(V) → Γ(W)`
-and `R : Γ(W) → Γ(U)`, the density transpose of `R ∘ P` is `Pᵗ ∘ Rᵗ`. -/
+/-- *Density transposition reverses composition.* For differential operators
+$`P : \Gamma(V) \to \Gamma(W)` and $`R : \Gamma(W) \to \Gamma(U)`, the density transpose of
+$`R \circ P` is $`P^t \circ R^t`. -/
 theorem densityTranspose_comp [FiniteDimensional ℝ F''] [ContMDiffVectorBundle ∞ F'' U I]
     {R : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F'', U⟯} {m k : ℕ}
     (hR : R ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F', W⟯ Cₛ^∞⟮I; F'', U⟯ k)

@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.Submersion
 public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pulling back the coordinate frames of a submersion kernel
 
-For a submersion `f`, the differential kernels form its vertical bundle. A normal-form chart
-of `f` gives a frame of the vertical bundle by pulling constant vectors in the complement back
-through the source chart. Along a map `g` into the source manifold of `f`, evaluating those
-vectors at `g y` gives a local frame of the native pullback bundle over the preimage of the chart
-source. These vectors lie in `T_(g y) M`, not in the tangent space of the new base at `y`.
+For a submersion $`f`, the differential kernels form its vertical bundle. A normal-form chart
+of $`f` gives a frame of the vertical bundle by pulling constant vectors in the complement back
+through the source chart. Along a map $`g` into the source manifold of $`f`, evaluating those
+vectors at $`g(y)` gives a local frame of the native pullback bundle over the preimage of the chart
+source. These vectors lie in $`T_{g y} M`, not in the tangent space of the new base at $`y`.
 
 The coordinate fields are those of
-`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`, using the normal form
-of a submersion (J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 4.12).
+{name}`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`, using the normal form
+of a submersion (J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 4.12).
 -/
 
 public section
@@ -44,10 +46,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   {m n : ℕ∞ω} [IsManifold I (m + 1) M] {f : M → N} {x : M} {ι : Type*}
   {K : Type*} [FunLike K X M] [ContinuousMapClass K X M]
 
-/-- The submersion-coordinate frame for a complement basis `b` pulls back along `g` to a `C^m`
-local frame of the pullback of the kernel bundle of `f`, over the preimage of the source chart.
-Here `f` is `C^n` with `m + 1 ≤ n`, and `g` need only be `C^m` on the preimage. The selected chart
-and complement come from `h`; the bundle structure comes from the global submersion `hf`. -/
+/-- The submersion-coordinate frame for a complement basis {lean}`b` pulls back along {lean}`g` to a
+$`C^m` local frame of the pullback of the kernel bundle of {lean}`f`, over the preimage of the
+source chart. Here {lean}`f` is $`C^n` with $`m + 1 \le n`, and {lean}`g` need only be $`C^m` on the
+preimage. The selected chart and complement come from {lean}`h`; the bundle structure comes from the
+global submersion {lean}`hf`. -/
 theorem exists_isLocalFrameOn_pullback_ker_mfderiv (h : IsSubmersionAtOfComplement F I J n f x)
     (hf : IsSubmersion I J n f) (b : Basis ι 𝕜 F) (hmn : m + 1 ≤ n)
     (g : K) (hg : ContMDiffOn IX I m g (g ⁻¹' h.domChart.source)) :

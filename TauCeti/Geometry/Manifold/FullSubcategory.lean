@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
 public import TauCeti.Topology.CategoryTheory.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Manifold charts on open full subcategories
 

@@ -8,19 +8,22 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import TauCeti.Geometry.Manifold.GroupAction.TangentRepresentation
 import TauCeti.Geometry.Manifold.GroupAction.IdentityPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizer elements are determined by the characters of their tangent rotations
 
-Let a compact group `G`, itself a manifold, act smoothly and effectively on a connected Hausdorff
-σ-compact manifold `M` without boundary, and let `x : M`. Suppose that the differentials `dg_x` of
-the elements `g` of the stabilizer `G_x` rotate every plane `span(qⱼ, pⱼ)` of a basis
-`(q₁, p₁, …, qₙ, pₙ)` of `T_x M` by a character `χⱼ : G_x → S¹`, as in a weight decomposition of
-the tangent representation (`TauCeti.tangentRepresentation`). Then two elements of `G_x` with the
-same characters are equal (`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`): they have
-the same differential at `x`, so the quotient of the two fixes `x` with derivative the identity, and
-it is `1` by the identity principle for effective compact group actions
-(`TauCeti.eq_one_of_mfderiv_eq_id`).
+Let a compact group $`G`, itself a manifold, act smoothly and effectively on a connected Hausdorff
+σ-compact manifold $`M` without boundary, and let $`x : M`. Suppose that the differentials $`dg_x`
+of the elements $`g` of the stabilizer $`G_x` rotate every plane $`\operatorname{span}(q_j, p_j)` of
+a basis $`(q_1, p_1, \ldots, q_n, p_n)` of $`T_x M` by a character $`\chi_j : G_x \to S^1`, as in a
+weight decomposition of the tangent representation ({name}`TauCeti.tangentRepresentation`). Then two
+elements of $`G_x` with the same characters are equal
+({forward}`TauCeti.eq_of_forall_apply_eq_of_tangentRepresentation`): they have the same differential
+at $`x`, so the quotient of the two fixes $`x` with derivative the identity, and it is $`1` by the
+identity principle for effective compact group actions ({name}`TauCeti.eq_one_of_mfderiv_eq_id`).
 -/
 
 public section
@@ -39,10 +42,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [PreconnectedSpace M] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
 include I in
-/-- **Elements of the stabilizer are determined by their weights.** Let a compact group act smoothly
-and effectively on a connected manifold, and let the differentials `dg_x` of the stabilizer of `x`
-rotate every plane `span(qⱼ, pⱼ)` of a basis of `T_x M` by a character `χⱼ`. Two elements of the
-stabilizer with the same characters are equal. -/
+/-- *Elements of the stabilizer are determined by their weights.* Let a compact group act smoothly
+and effectively on a connected manifold, and let the differentials $`dg_x` of the stabilizer of
+{lean}`x` rotate every plane $`\operatorname{span}(q_j, p_j)` of a basis of $`T_x M` by a character
+$`\chi_j`. Two elements of the stabilizer with the same characters are equal. -/
 theorem eq_of_forall_apply_eq_of_tangentRepresentation [FaithfulSMul G M] {x : M}
     (hd : ∀ g ∈ MulAction.stabilizer G x, MDifferentiableAt I' I' (fun y : M ↦ g • y) x)
     {n : ℕ} {b : Module.Basis (Fin n × Fin 2) ℝ E'}

@@ -10,58 +10,73 @@ import TauCeti.Geometry.Lie.FundamentalVectorField.Right
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Section
 import TauCeti.Geometry.Manifold.Sard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth principal bundles from Lie-group submersions (Kolář–Michor–Slovák, Lemma 10.3)
 
-This file proves **Kolář–Michor–Slovák, Lemma 10.3** and related local regularity results for
-finite-dimensional real `C^n` manifolds (`3 ≤ n`) with source `P` modelled on a boundaryless model
-with corners (`[IP.Boundaryless]`) and a Lindelöf `C^n` Lie group `G` acting on the right with
-orbits equal to the fibres of `p`:
+This file proves *Kolář–Michor–Slovák, Lemma 10.3* and related local regularity results for
+finite-dimensional real $`C^n` manifolds ($`3 \le n`) with source $`P` modelled on a boundaryless
+model with corners ({name}`ModelWithCorners.Boundaryless` for $`IP`) and a Lindelöf $`C^n` Lie group
+$`G` acting on the right with orbits equal to the fibres of $`p`:
 
-* **Bundle criterion (surjective submersion):** when `p : P → B` is a surjective `C^n` submersion
+* *Bundle criterion (surjective submersion):* when $`p : P \to B` is a surjective $`C^n` submersion
   and the action is free, both infinitesimal hypotheses of
-  `TauCeti.Geometry.Manifold.FiberBundle.Principal.Submersion.Basic` hold automatically — orbit
-  injectivity via exponential orbits
-  (`ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`, no `T2Space P` needed), and
-  `finrank ℝ EP = finrank ℝ EB + finrank ℝ EG` on regular fibres via Sard's theorem
-  (`ContMDiff.finrank_sub_le_finrank_of_isRegularValue_of_surjOn_fiber`), yielding
-  `range_mfderiv_op_smul_one_eq_ker_of_lieGroup` and principal bundle structures on `MapFiber p`.
-* **Local results (without surjectivity of `p`):** along a `C^n` local section `s` over open
-  `U ⊆ B` on which the action is free, `sectionCoord` is `C^n` on `p ⁻¹' U`
-  (`contMDiffOn_sectionCoord_of_lieGroup`), giving smooth equivariant section charts; similarly
-  `actionDivisionOrOne` is `C^n` along locally fibre-matched families where `p` is a submersion at
-  the first point (`contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`).
+  {module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Submersion.Basic` hold automatically —
+  orbit injectivity via exponential orbits
+  ({name}`ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`, no {name}`T2Space` on
+  $`P` needed), and
+  $`\operatorname{finrank}_{\mathbb{R}}(EP) = \operatorname{finrank}_{\mathbb{R}}(EB) + \operatorname{finrank}_{\mathbb{R}}(EG)`
+  on regular fibres via Sard's theorem
+  ({name}`ContMDiff.finrank_sub_le_finrank_of_isRegularValue_of_surjOn_fiber`), yielding
+  {forward (full := TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_eq_ker_of_lieGroup)}`range_mfderiv_op_smul_one_eq_ker_of_lieGroup`
+  and principal bundle structures on {forward_lean (ns := TauCeti.PrincipalBundle)}`MapFiber p`.
+* *Local results (without surjectivity of $`p`):* along a $`C^n` local section $`s` over open
+  $`U \subseteq B` on which the action is free,
+  {name (full := TauCeti.PrincipalBundle.sectionCoord)}`sectionCoord` is $`C^n` on
+  {forward_lean}`p ⁻¹' U`
+  ({forward (full := TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_lieGroup)}`contMDiffOn_sectionCoord_of_lieGroup`),
+  giving smooth equivariant section charts; similarly
+  {name (full := TauCeti.PrincipalBundle.actionDivisionOrOne)}`actionDivisionOrOne` is $`C^n` along
+  locally fibre-matched families where $`p` is a submersion at the first point
+  ({forward (full := TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_lieGroup)}`contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`).
 
-The Lindelöf hypothesis on `G` is essential (e.g. `ℝ → PUnit` under translation by discrete `ℝ`).
+The Lindelöf hypothesis on $`G` is essential (e.g. {lean}`ℝ → PUnit` under translation by discrete
+$`\mathbb{R}`).
 
 ## Main definitions and results
 
-* `TauCeti.PrincipalBundle.finrank_eq_add_finrank_of_isRegularValue_of_orbit_eq_fiber`,
-  `finrank_eq_add_finrank_of_isSubmersion_of_orbit_eq_fiber`,
-  `injective_mfderiv_op_smul_one_of_lieGroup`,
-  `range_mfderiv_op_smul_one_eq_ker_of_lieGroup`: automatic dimension identity, orbit-differential
-  injectivity, and vertical-kernel identification.
-* `TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_lieGroup`: `C^n` section coordinates.
-* `TauCeti.PrincipalBundle.fiberBundleOfSubmersionLieGroup`,
-  `mem_trivializationAtlas_fiberBundleOfSubmersionLieGroup_iff`,
-  `toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas_of_lieGroup`,
-  `principalBundleOfSubmersionLieGroup`, `contMDiffFiberBundleOfSubmersionLieGroup`,
-  `diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`: Kolář–Michor–Slovák, Lemma 10.3.
-* `TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`,
-  `contMDiffAt_actionDivisionOrOne_of_lieGroup`,
-  `contMDiffOn_actionDivisionOrOne_of_lieGroup`,
-  `contMDiff_actionDivisionOrOne_of_lieGroup`: `C^n` regularity of `actionDivisionOrOne` along
-  locally fibre-matched families where `p` is a submersion at the first point, without
-  surjectivity.
+* {forward}`TauCeti.PrincipalBundle.finrank_eq_add_finrank_of_isRegularValue_of_orbit_eq_fiber`,
+  {forward (full := TauCeti.PrincipalBundle.finrank_eq_add_finrank_of_isSubmersion_of_orbit_eq_fiber)}`finrank_eq_add_finrank_of_isSubmersion_of_orbit_eq_fiber`,
+  {forward (full := TauCeti.PrincipalBundle.injective_mfderiv_op_smul_one_of_lieGroup)}`injective_mfderiv_op_smul_one_of_lieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_eq_ker_of_lieGroup)}`range_mfderiv_op_smul_one_eq_ker_of_lieGroup`:
+  automatic dimension identity, orbit-differential injectivity, and vertical-kernel identification.
+* {forward}`TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_lieGroup`: $`C^n` section
+  coordinates.
+* {forward}`TauCeti.PrincipalBundle.fiberBundleOfSubmersionLieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.mem_trivializationAtlas_fiberBundleOfSubmersionLieGroup_iff)}`mem_trivializationAtlas_fiberBundleOfSubmersionLieGroup_iff`,
+  {forward (full := TauCeti.PrincipalBundle.toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas_of_lieGroup)}`toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas_of_lieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.principalBundleOfSubmersionLieGroup)}`principalBundleOfSubmersionLieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffFiberBundleOfSubmersionLieGroup)}`contMDiffFiberBundleOfSubmersionLieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.diffeomorphManifoldTotalSpaceOfSubmersionLieGroup)}`diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`:
+  Kolář–Michor–Slovák, Lemma 10.3.
+* {forward}`TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffAt_actionDivisionOrOne_of_lieGroup)}`contMDiffAt_actionDivisionOrOne_of_lieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_actionDivisionOrOne_of_lieGroup)}`contMDiffOn_actionDivisionOrOne_of_lieGroup`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiff_actionDivisionOrOne_of_lieGroup)}`contMDiff_actionDivisionOrOne_of_lieGroup`:
+  $`C^n` regularity of
+  {name (full := TauCeti.PrincipalBundle.actionDivisionOrOne)}`actionDivisionOrOne` along locally
+  fibre-matched families where $`p` is a submersion at the first point, without surjectivity.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.3, Lemma 10.3.
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Ch. 4, 5, 21.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Ch. 4, 5, 21.
 -/
 
 public section
@@ -90,10 +105,11 @@ section Finrank
 
 variable [IsManifold IP 1 P] [IsManifold IB 1 B]
 
-/-- **Automatic dimension identity on a regular fibre.** For a `C¹` map `p : P → B` on
-finite-dimensional real `C¹` manifolds (`[IP.Boundaryless]`) and a `C¹` right action of a
-Lindelöf `C^n` Lie group `G` (`3 ≤ n`), if `p x` is a regular value, `x` has trivial stabilizer,
-and its orbit equals `p ⁻¹' {p x}`, then `finrank ℝ EP = finrank ℝ EB + finrank ℝ EG`. -/
+/-- *Automatic dimension identity on a regular fibre.* For a $`C^1` map $`p : P \to B` on
+finite-dimensional real $`C^1` manifolds ({lean}`[IP.Boundaryless]`) and a $`C^1` right action of a
+Lindelöf $`C^n` Lie group {lean}`G` ($`3 \le n`), if {lean}`p x` is a regular value, {lean}`x` has
+trivial stabilizer, and its orbit equals {lean}`p ⁻¹' {p x}`, then
+{lean}`finrank ℝ EP = finrank ℝ EB + finrank ℝ EG`. -/
 theorem finrank_eq_add_finrank_of_isRegularValue_of_orbit_eq_fiber {n : ℕ∞ω} [Group G]
     [LieGroup IG n G] (hn : 3 ≤ n) [MulAction Gᵐᵒᵖ P]
     (hsmul : ContMDiff (IP.prod IG) IP 1 fun q : P × G ↦ op q.2 • q.1)
@@ -124,8 +140,8 @@ section LieGroupReal
 variable {n : ℕ∞ω} [IsManifold IP n P] [IsManifold IB n B]
   [Group G] [LieGroup IG n G] [MulAction Gᵐᵒᵖ P]
 
-/-- **Automatic dimension identity for a Lindelöf Lie group acting transitively and freely on the
-fibres of a `C^n` submersion (`3 ≤ n`).** -/
+/-- *Automatic dimension identity for a Lindelöf Lie group acting transitively and freely on the
+fibres of a $`C^n` submersion ($`3 \le n`).* -/
 theorem finrank_eq_add_finrank_of_isSubmersion_of_orbit_eq_fiber (hn : 3 ≤ n)
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {p : P → B} (hsub : IsSubmersion IP IB n p)
@@ -140,11 +156,11 @@ theorem finrank_eq_add_finrank_of_isSubmersion_of_orbit_eq_fiber (hn : 3 ≤ n)
       (hsub.surjective_mfderiv (ENat.one_le_iff_ne_zero_withTop.mp hn1) y))
     (hfree x) (horbit x)
 
-/-- **Smoothness of `sectionCoord` under a free `C^n` Lindelöf Lie-group action (`3 ≤ n`).** For
-finite-dimensional real `C^n` manifolds with `P` modelled on a boundaryless model with corners
-(`[IP.Boundaryless]`), a `C^n` map `p : P → B`, and a Lindelöf `C^n` Lie group `G` with a jointly
-`C^n` orbit-exact right action free along a `C^n` local section `s` over open `U ⊆ B`,
-`sectionCoord horbit hs` is `C^n` on `p ⁻¹' U`. -/
+/-- *Smoothness of {name}`sectionCoord` under a free $`C^n` Lindelöf Lie-group action ($`3 \le n`).*
+For finite-dimensional real $`C^n` manifolds with {lean}`P` modelled on a boundaryless model with
+corners ({lean}`[IP.Boundaryless]`), a $`C^n` map $`p : P \to B`, and a Lindelöf $`C^n` Lie group
+{lean}`G` with a jointly $`C^n` orbit-exact right action free along a $`C^n` local section {lean}`s`
+over open $`U \subseteq B`, {lean}`sectionCoord horbit hs` is $`C^n` on {lean}`p ⁻¹' U`. -/
 theorem contMDiffOn_sectionCoord_of_lieGroup (hn : 3 ≤ n)
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {p : P → B} (hp : ContMDiff IP IB n p)
@@ -173,8 +189,9 @@ theorem contMDiffOn_sectionCoord_of_lieGroup (hn : 3 ≤ n)
 section VerticalKernel
 
 omit [FiniteDimensional ℝ EP] [IP.Boundaryless] [LindelofSpace G] in
-/-- For a free jointly `C^n` right action (`3 ≤ n`) of a `C^n` Lie group `G` on a `C^n` manifold
-`P`, the orbit differential `d(g ↦ op g • x)_1` is injective at every `x : P`. -/
+/-- For a free jointly $`C^n` right action ($`3 \le n`) of a $`C^n` Lie group {lean}`G` on a $`C^n`
+manifold {lean}`P`, the orbit differential $`d(g \mapsto op g \cdot x)_1` is injective at every
+$`x : P`. -/
 theorem injective_mfderiv_op_smul_one_of_lieGroup (hn : 3 ≤ n)
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     (hfree : ∀ (x : P) (g : G), op g • x = x → g = 1) (x : P) :
@@ -184,10 +201,10 @@ theorem injective_mfderiv_op_smul_one_of_lieGroup (hn : 3 ≤ n)
   ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp (hsmul.of_le hn1) one_ne_zero hn
     (hfree x)
 
-/-- Under the Lie-group submersion hypotheses (`3 ≤ n`, finite-dimensional real `C^n` manifolds
-with `[IP.Boundaryless]`, `C^n` submersion `p : P → B`, and free orbit-exact `C^n` right action of
-a Lindelöf `C^n` Lie group `G`), the range of the orbit differential `d(g ↦ op g • x)_1` equals
-`ker (dp_x)`. -/
+/-- Under the Lie-group submersion hypotheses ($`3 \le n`, finite-dimensional real $`C^n` manifolds
+with {lean}`[IP.Boundaryless]`, $`C^n` submersion $`p : P \to B`, and free orbit-exact $`C^n` right
+action of a Lindelöf $`C^n` Lie group {lean}`G`), the range of the orbit differential
+$`d(g \mapsto op g \cdot x)_1` equals $`\ker (dp_x)`. -/
 theorem range_mfderiv_op_smul_one_eq_ker_of_lieGroup (hn : 3 ≤ n)
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {p : P → B} (hsub : IsSubmersion IP IB n p)
@@ -210,20 +227,20 @@ variable (hn : 3 ≤ n) (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ 
   (hfree : ∀ (x : P) (g : G), op g • x = x → g = 1)
   (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
 
-/-- **Kolář–Michor–Slovák, Lemma 10.3 (`FiberBundle` structure).** A surjective `C^n` submersion
-(`3 ≤ n`) between finite-dimensional real `C^n` manifolds with source `P` modelled on a
-boundaryless model with corners (`[IP.Boundaryless]`), equipped with a free orbit-exact `C^n` right
-action of a Lindelöf finite-dimensional real `C^n` Lie group `G`, equips `MapFiber p` with a
-`FiberBundle` structure. -/
+/-- *Kolář–Michor–Slovák, Lemma 10.3 ({name}`FiberBundle` structure).* A surjective $`C^n`
+submersion ($`3 \le n`) between finite-dimensional real $`C^n` manifolds with source {lean}`P`
+modelled on a boundaryless model with corners ({lean}`[IP.Boundaryless]`), equipped with a free
+orbit-exact $`C^n` right action of a Lindelöf finite-dimensional real $`C^n` Lie group {lean}`G`,
+equips {lean}`MapFiber p` with a {name}`FiberBundle` structure. -/
 @[instance_reducible]
 def fiberBundleOfSubmersionLieGroup : FiberBundle G (MapFiber p) :=
   fiberBundleOfSubmersion (one_le_of_three_le hn) hsmul hsub hsurj hfree horbit
     (injective_mfderiv_op_smul_one_of_lieGroup hn hsmul hfree)
     (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)
 
-/-- A trivialization belongs to the atlas of `fiberBundleOfSubmersionLieGroup` iff it is the
-`MapFiber` transport of `sectionTrivialization` for some `C^n` local section `s` of `p` over an
-open set `U ⊆ B`. -/
+/-- A trivialization belongs to the atlas of {name}`fiberBundleOfSubmersionLieGroup` iff it is the
+{name}`MapFiber` transport of {name}`sectionTrivialization` for some $`C^n` local section $`s` of
+{lean}`p` over an open set $`U \subseteq B`. -/
 theorem mem_trivializationAtlas_fiberBundleOfSubmersionLieGroup_iff
     (e : Trivialization G (π G (MapFiber p))) :
     (letI := fiberBundleOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit;
@@ -240,8 +257,9 @@ theorem mem_trivializationAtlas_fiberBundleOfSubmersionLieGroup_iff
       hfree horbit (injective_mfderiv_op_smul_one_of_lieGroup hn hsmul hfree)
       (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)]
 
-/-- The `MapFiber` transport of `Continuous.actionTrivializationOfSection` for any `C^n` local
-section `s` of `p` over open `U ⊆ B` belongs to the atlas of `fiberBundleOfSubmersionLieGroup`. -/
+/-- The {name}`MapFiber` transport of {name}`Continuous.actionTrivializationOfSection` for any
+$`C^n` local section {lean}`s` of {lean}`p` over open $`U \subseteq B` belongs to the atlas of
+{name}`fiberBundleOfSubmersionLieGroup`. -/
 theorem toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas_of_lieGroup
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
     (hs : ∀ b ∈ U, p (s b) = b)
@@ -255,10 +273,11 @@ theorem toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas_of_lieG
     (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)
     hU hs_smooth hs hcoord hsmul_s
 
-/-- **Kolář–Michor–Slovák, Lemma 10.3 (`PrincipalBundle` structure).** Under the same hypotheses as
-`fiberBundleOfSubmersionLieGroup` (surjective `C^n` submersion `p : P → B`, `3 ≤ n`, finite
-dimensions, `[IP.Boundaryless]`, and free orbit-exact `C^n` right action of a Lindelöf Lie group
-`G`), `MapFiber p` carries a `PrincipalBundle G (MapFiber p)` structure. -/
+/-- *Kolář–Michor–Slovák, Lemma 10.3 ({name}`PrincipalBundle` structure).* Under the same hypotheses
+as {name}`fiberBundleOfSubmersionLieGroup` (surjective $`C^n` submersion $`p : P \to B`, $`3 \le n`,
+finite dimensions, {lean}`[IP.Boundaryless]`, and free orbit-exact $`C^n` right action of a Lindelöf
+Lie group {lean}`G`), {lean}`MapFiber p` carries a {name}`PrincipalBundle` (group {lean}`G`, total
+space {lean}`MapFiber p`) structure. -/
 theorem principalBundleOfSubmersionLieGroup :
     letI := fiberBundleOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit
     letI := MapFiber.mulAction (M := Gᵐᵒᵖ) (apply_smul_eq_of_orbit_eq_fiber horbit)
@@ -267,11 +286,12 @@ theorem principalBundleOfSubmersionLieGroup :
     (injective_mfderiv_op_smul_one_of_lieGroup hn hsmul hfree)
     (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)
 
-/-- **Kolář–Michor–Slovák, Lemma 10.3 (`ContMDiffFiberBundle` structure).** Under the same
-hypotheses as `fiberBundleOfSubmersionLieGroup` (surjective `C^n` submersion `p : P → B`, `3 ≤ n`,
-finite dimensions, `[IP.Boundaryless]`, and free orbit-exact `C^n` right action of a Lindelöf Lie
-group `G`), `MapFiber p` is a `C^n` smooth fibre bundle (`ContMDiffFiberBundle n G (MapFiber p) IB
-IG`). -/
+/-- *Kolář–Michor–Slovák, Lemma 10.3 ({name}`ContMDiffFiberBundle` structure).* Under the same
+hypotheses as {name}`fiberBundleOfSubmersionLieGroup` (surjective $`C^n` submersion $`p : P \to B`,
+$`3 \le n`, finite dimensions, {lean}`[IP.Boundaryless]`, and free orbit-exact $`C^n` right action
+of a Lindelöf Lie group {lean}`G`), {lean}`MapFiber p` is a $`C^n` smooth fibre bundle
+({name}`ContMDiffFiberBundle` with {lean}`n`, {lean}`G`, {lean}`MapFiber p`, {lean}`IB`,
+{lean}`IG`). -/
 theorem contMDiffFiberBundleOfSubmersionLieGroup :
     letI := fiberBundleOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit
     ContMDiffFiberBundle n G (MapFiber p) IB IG :=
@@ -279,11 +299,11 @@ theorem contMDiffFiberBundleOfSubmersionLieGroup :
     (injective_mfderiv_op_smul_one_of_lieGroup hn hsmul hfree)
     (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)
 
-/-- **Kolář–Michor–Slovák, Lemma 10.3 (total-space `C^n` diffeomorphism).** Under the same
-hypotheses as `fiberBundleOfSubmersionLieGroup` (surjective `C^n` submersion `p : P → B`, `3 ≤ n`,
-finite dimensions, `[IP.Boundaryless]`, and free orbit-exact `C^n` right action of a Lindelöf Lie
-group `G`), the charted total space `ManifoldTotalSpace G (MapFiber p)` is `G`-equivariantly
-`C^n` diffeomorphic to `P` over `B`. -/
+/-- *Kolář–Michor–Slovák, Lemma 10.3 (total-space $`C^n` diffeomorphism).* Under the same hypotheses
+as {name}`fiberBundleOfSubmersionLieGroup` (surjective $`C^n` submersion $`p : P \to B`, $`3 \le n`,
+finite dimensions, {lean}`[IP.Boundaryless]`, and free orbit-exact $`C^n` right action of a Lindelöf
+Lie group {lean}`G`), the charted total space {lean}`ManifoldTotalSpace G (MapFiber p)` is
+{lean}`G`-equivariantly $`C^n` diffeomorphic to {lean}`P` over {lean}`B`. -/
 def diffeomorphManifoldTotalSpaceOfSubmersionLieGroup :
     letI := fiberBundleOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit
     ManifoldTotalSpace G (MapFiber p) ≃ₘ^n⟮IB.prod IG, IP⟯ P :=
@@ -291,7 +311,7 @@ def diffeomorphManifoldTotalSpaceOfSubmersionLieGroup :
     (injective_mfderiv_op_smul_one_of_lieGroup hn hsmul hfree)
     (fun x ↦ (range_mfderiv_op_smul_one_eq_ker_of_lieGroup hn hsmul hsub hfree horbit x).ge)
 
-/-- Forward map of `diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`. -/
+/-- Forward map of {name}`diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`. -/
 @[simp]
 theorem diffeomorphManifoldTotalSpaceOfSubmersionLieGroup_apply
     (q : ManifoldTotalSpace G (MapFiber p)) :
@@ -299,7 +319,7 @@ theorem diffeomorphManifoldTotalSpaceOfSubmersionLieGroup_apply
       ((ManifoldTotalSpace.homeomorph G (MapFiber p)).symm q).snd.val :=
   diffeomorphManifoldTotalSpaceOfSubmersion_apply _ _ _ _ _ _ _ _ q
 
-/-- Inverse map of `diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`. -/
+/-- Inverse map of {name}`diffeomorphManifoldTotalSpaceOfSubmersionLieGroup`. -/
 @[simp]
 theorem diffeomorphManifoldTotalSpaceOfSubmersionLieGroup_symm_apply (x : P) :
     (letI := fiberBundleOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit;
@@ -308,14 +328,16 @@ theorem diffeomorphManifoldTotalSpaceOfSubmersionLieGroup_symm_apply (x : P) :
       ManifoldTotalSpace.homeomorph G (MapFiber p) ⟨p x, ⟨x, rfl⟩⟩ :=
   diffeomorphManifoldTotalSpaceOfSubmersion_symm_apply _ _ _ _ _ _ _ _ x
 
-/-- `diffeomorphManifoldTotalSpaceOfSubmersionLieGroup` commutes with projections onto `B`. -/
+/-- {name}`diffeomorphManifoldTotalSpaceOfSubmersionLieGroup` commutes with projections onto
+{lean}`B`. -/
 theorem proj_diffeomorphManifoldTotalSpaceOfSubmersionLieGroup
     (q : ManifoldTotalSpace G (MapFiber p)) :
     p (diffeomorphManifoldTotalSpaceOfSubmersionLieGroup hn hsmul hsub hsurj hfree horbit q) =
       ((ManifoldTotalSpace.homeomorph G (MapFiber p)).symm q).proj :=
   proj_diffeomorphManifoldTotalSpaceOfSubmersion _ _ _ _ _ _ _ _ q
 
-/-- `diffeomorphManifoldTotalSpaceOfSubmersionLieGroup` is `G`-equivariant for right `G`-actions. -/
+/-- {name}`diffeomorphManifoldTotalSpaceOfSubmersionLieGroup` is {lean}`G`-equivariant for right
+{lean}`G`-actions. -/
 theorem diffeomorphManifoldTotalSpaceOfSubmersionLieGroup_op_smul
     (g : G) (q : ManifoldTotalSpace G (MapFiber p)) :
     (letI := MapFiber.mulAction (M := Gᵐᵒᵖ) (apply_smul_eq_of_orbit_eq_fiber horbit);
@@ -339,14 +361,16 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
 
 include hn hsmul hfree
 
-/-- **`C^n` division map along families in a common fibre** (`ContMDiffWithinAt` form, cf.
+/-- *$`C^n` division map along families in a common fibre* ({name}`ContMDiffWithinAt` form, cf.
 Kolář–Michor–Slovák §10.2), deduced from smooth section coordinates
-(`contMDiffOn_sectionCoord_of_lieGroup`). For finite-dimensional real `C^n` manifolds (`3 ≤ n`)
-with `P` modelled on a boundaryless model with corners (`[IP.Boundaryless]`), a `C^n` map
-`p : P → B` that is a submersion at `f₁ x₀`, and a free orbit-exact jointly `C^n` right action of
-a Lindelöf `C^n` Lie group `G`, if `f₁, f₂ : M → P` are `C^n` within `s` at `x₀` with
-`p (f₁ x₀) = p (f₂ x₀)` and `∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`, then
-`x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is `C^n` within `s` at `x₀`. -/
+({name}`contMDiffOn_sectionCoord_of_lieGroup`). For finite-dimensional real $`C^n` manifolds
+($`3 \le n`) with {lean}`P` modelled on a boundaryless model with corners
+({lean}`[IP.Boundaryless]`), a $`C^n` map $`p : P \to B` that is a submersion at {lean}`f₁ x₀`, and
+a free orbit-exact jointly $`C^n` right action of a Lindelöf $`C^n` Lie group {lean}`G`, if
+$`f_1, f_2 : M \to P` are $`C^n` within {lean}`s` at {lean}`x₀` with {lean}`p (f₁ x₀) = p (f₂ x₀)`
+and {lean}`∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`, then
+{lean}`fun x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is $`C^n` within {lean}`s` at {lean}`x₀`.
+-/
 theorem contMDiffWithinAt_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p) {s : Set M}
     {x₀ : M} (hf₀ : p (f₁ x₀) = p (f₂ x₀)) (hf : ∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -357,7 +381,7 @@ theorem contMDiffWithinAt_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB 
       hσ_smooth hσ fun b _ ↦ hfree (σ b))
     hf₀ hf hsub hf₁ hf₂
 
-/-- `ContMDiffAt` form of `contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
+/-- {name}`ContMDiffAt` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
 theorem contMDiffAt_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p) {x₀ : M}
     (hf : ∀ᶠ x in 𝓝 x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -368,7 +392,7 @@ theorem contMDiffAt_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p) {
       hσ_smooth hσ fun b _ ↦ hfree (σ b))
     hf hsub hf₁ hf₂
 
-/-- `ContMDiffOn` form of `contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
+/-- {name}`ContMDiffOn` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
 theorem contMDiffOn_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p) {s : Set M}
     (hf : EqOn (p ∘ f₁) (p ∘ f₂) s)
     (hsub : ∀ x ∈ s, IsSubmersionAt IP IB n p (f₁ x))
@@ -379,7 +403,7 @@ theorem contMDiffOn_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p) {
       hσ_smooth hσ fun b _ ↦ hfree (σ b))
     hf hsub hf₁ hf₂
 
-/-- `ContMDiff` form of `contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
+/-- {name}`ContMDiff` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_lieGroup`. -/
 theorem contMDiff_actionDivisionOrOne_of_lieGroup (hp : ContMDiff IP IB n p)
     (hf : ∀ x : M, p (f₁ x) = p (f₂ x))
     (hsub : ∀ x : M, IsSubmersionAt IP IB n p (f₁ x))

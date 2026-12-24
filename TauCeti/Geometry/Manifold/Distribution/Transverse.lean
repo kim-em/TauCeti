@@ -8,52 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.Graph
 
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions transverse to the vertical subspace
 
-Let `D` be a `C^n` distribution on `E × F` whose rank is `finrank 𝕜 E`, and suppose that at a point
-`p₀` the subspace `D p₀` contains no nonzero vertical vector, that is, meets the kernel `0 × F` of
-the first projection only in `0`. Then near `p₀` the distribution is the graph distribution
-`TauCeti.graphDistribution f` of a `C^n` family `f : E × F → (E →L[𝕜] F)`
-(`TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`). This is the local
-normal form in which the Frobenius theorem is proved: in the graph form, involutivity of `D` is
-the Frobenius integrability condition on `f`, and the graphs of solutions of the total
-differential equation `D u x = f (x, u x)` are integral manifolds.
+Let $`D` be a $`C^n` distribution on $`E \times F` whose rank is
+$`\operatorname{finrank}(\mathbb{k}, E)`, and suppose that at a point $`p_0` the subspace $`D p_0`
+contains no nonzero vertical vector, that is, meets the kernel $`0 \times F` of the first projection
+only in $`0`. Then near $`p_0` the distribution is the graph distribution
+{name}`TauCeti.graphDistribution` $`f` of a $`C^n` family $`f`, mapping $`E \times F` to continuous
+$`\mathbb{k}`-linear maps from $`E` to $`F`,
+({forward}`TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`). This is the
+local normal form in which the Frobenius theorem is proved: in the graph form, involutivity of $`D`
+is the Frobenius integrability condition on $`f`, and the graphs of solutions of the total
+differential equation $`D u(x) = f(x, u(x))` are integral manifolds.
 
-The family `f` is written down from a local frame `X₁, …, Xₖ` of `D` near `p₀`. Let `Φ p` be the
-linear map `c ↦ ∑ᵢ cᵢ • Xᵢ p` from `𝕜ᵏ` to `E × F`, which is injective with range `D p`. Its first
-component `A p` is injective at `p₀`, since `D p₀` has no vertical vector, hence invertible because
-`k = finrank 𝕜 E`; invertibility persists near `p₀`, and there `D p` is the graph of
-`f p = (snd ∘ Φ p) ∘ (A p)⁻¹`. Smoothness of `f` is smoothness of inversion of continuous linear
-equivalences (`contDiffAt_map_inverse`).
+The family $`f` is written down from a local frame $`X_1, \ldots, X_k` of $`D` near $`p_0`. Let
+$`\Phi p` be the linear map $`c \mapsto \sum_i c_i \cdot X_i(p)` from $`\mathbb{k}^k` to
+$`E \times F`, which is injective with range $`D p`. Its first component $`A p` is injective at
+$`p_0`, since $`D p_0` has no vertical vector, hence invertible because
+$`k = \operatorname{finrank}(\mathbb{k}, E)`; invertibility persists near $`p_0`, and there $`D p`
+is the graph of $`f p = (\operatorname{snd} \circ \Phi p) \circ (A p)^{-1}`. Smoothness of $`f` is
+smoothness of inversion of continuous linear equivalences ({name}`contDiffAt_map_inverse`).
 
 Combined with the Frobenius theorem in coordinates
-(`TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`), this gives the Frobenius
+({name}`TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`), this gives the Frobenius
 theorem for a distribution transverse to the vertical subspace at one point
-(`TauCeti.IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv`): over finite-dimensional
-real spaces, a `C^(n+1)` involutive distribution of rank `finrank ℝ E` with `D (x₀, y₀)`
-transverse to `0 × F` has an integral manifold through `(x₀, y₀)`, the graph of a function
-`u : E → F` whose graph has tangent space `D (x, u x)` at every point `(x, u x)` near `(x₀, y₀)`.
+({forward}`TauCeti.IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv`): over
+finite-dimensional real spaces, a $`C^{n+1}` involutive distribution of rank
+$`\operatorname{finrank}(\mathbb{R}, E)` with $`D (x_0, y_0)` transverse to $`0 \times F` has an
+integral manifold through $`(x_0, y_0)`, the graph of a function $`u : E \to F` whose graph has
+tangent space $`D (x, u(x))` at every point $`(x, u(x))` near $`(x_0, y_0)`.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`: a `C^n` distribution
-  of rank `finrank 𝕜 E` on `E × F`, transverse to `0 × F` at `p₀`, is the graph distribution of a
-  family `f` near `p₀`, and `f` is `C^n` near `p₀`.
-* `TauCeti.IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv`: **the Frobenius theorem
-  for transverse distributions.** A `C^(n+1)` involutive distribution of rank `finrank ℝ E` on
-  `E × F`, transverse to `0 × F` at `(x₀, y₀)`, is tangent to the graph of a function `u` with
-  `u x₀ = y₀`, `C^(n+1)` at `x₀`: `D (x, u x)` is the graph of `fderiv ℝ u x` for `x` near `x₀`.
-* `TauCeti.IsDistributionFrameOn.exists_openPartialHomeomorph_map_fderiv_eq_ker_snd`: **the local
-  Frobenius theorem in product coordinates.** A `C^(n+1)` change of coordinates carries `D` onto the
-  horizontal subspace at each point of its domain.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`: a $`C^n`
+  distribution of rank $`\operatorname{finrank}(\mathbb{k}, E)` on $`E \times F`, transverse to
+  $`0 \times F` at $`p_0`, is the graph distribution of a family $`f` near $`p_0`, and $`f` is
+  $`C^n` near $`p_0`.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv`: *the Frobenius
+  theorem for transverse distributions.* A $`C^{n+1}` involutive distribution of rank
+  $`\operatorname{finrank}(\mathbb{R}, E)` on $`E \times F`, transverse to $`0 \times F` at
+  $`(x_0, y_0)`, is tangent to the graph of a function $`u` with $`u x_0 = y_0`, $`C^{n+1}` at
+  $`x_0`: $`D (x, u(x))` is the graph of $`\operatorname{fderiv}(\mathbb{R}, u, x)` for $`x` near
+  $`x_0`.
+* {forward}`TauCeti.IsDistributionFrameOn.exists_openPartialHomeomorph_map_fderiv_eq_ker_snd`: *the
+  local Frobenius theorem in product coordinates.* A $`C^{n+1}` change of coordinates carries $`D`
+  onto the horizontal subspace at each point of its domain.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19,
   proof of Theorem 19.12.
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191 (1999), Chapter VI, §1.
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191 (1999), Chapter VI, §1.
 -/
 
 public section
@@ -70,11 +80,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E F : Type*} [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [FiniteDimensional 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **A transverse distribution with a local frame is locally a graph distribution.** Let `D` be
-a family of subspaces of `E × F` with a `C^n` local frame of `finrank 𝕜 E` vector fields on an open
-neighbourhood `U` of `p₀`, such that `D p₀` meets the vertical subspace `0 × F`, the kernel of the
-first projection, only in `0`. Then near `p₀` the distribution is the graph distribution of a
-family `f : E × F → (E →L[𝕜] F)` that is `C^n` near `p₀`. -/
+/-- *A transverse distribution with a local frame is locally a graph distribution.* Let {lean}`D` be
+a family of subspaces of $`E \times F` with a $`C^n` local frame of {lean}`finrank 𝕜 E` vector
+fields on an open neighbourhood {lean}`U` of {lean}`p₀`, such that {lean}`D p₀` meets the vertical
+subspace $`0 \times F`, the kernel of the first projection, only in $`0`. Then near {lean}`p₀` the
+distribution is the graph distribution of a family $`f`, mapping $`E \times F` to continuous
+$`\mathbb{k}`-linear maps from $`E` to $`F`, that is $`C^n` near {lean}`p₀`. -/
 theorem IsDistributionFrameOn.exists_eventually_eq_graphDistribution {n : ℕ∞ω}
     {D : E × F → Submodule 𝕜 (E × F)} {U : Set (E × F)} (hU : IsOpen U)
     {X : Fin (finrank 𝕜 E) → Π p : E × F, TangentSpace 𝓘(𝕜, E × F) p}
@@ -122,10 +133,11 @@ theorem IsDistributionFrameOn.exists_eventually_eq_graphDistribution {n : ℕ∞
     rw [graphDistribution_def, LinearMap.graph_eq_range_prod, ← (hΦU p hpU).2, hcomp,
       LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.2 e.surjective)]
 
-/-- **A transverse distribution is locally a graph distribution.** Let `D` be a `C^n` distribution
-on `E × F` of rank `finrank 𝕜 E` such that `D p₀` meets the vertical subspace `0 × F`, the kernel
-of the first projection, only in `0`. Then near `p₀` the distribution is the graph distribution of
-a family `f : E × F → (E →L[𝕜] F)` that is `C^n` near `p₀`. -/
+/-- *A transverse distribution is locally a graph distribution.* Let {lean}`D` be a $`C^n`
+distribution on $`E \times F` of rank {lean}`finrank 𝕜 E` such that {lean}`D p₀` meets the vertical
+subspace $`0 \times F`, the kernel of the first projection, only in $`0`. Then near {lean}`p₀` the
+distribution is the graph distribution of a family $`f`, mapping $`E \times F` to continuous
+$`\mathbb{k}`-linear maps from $`E` to $`F`, that is $`C^n` near {lean}`p₀`. -/
 theorem IsContMDiffDistribution.exists_eventually_eq_graphDistribution {n : ℕ∞ω}
     {D : E × F → Submodule 𝕜 (E × F)}
     (hD : IsContMDiffDistribution 𝓘(𝕜, E × F) n (finrank 𝕜 E) D) {p₀ : E × F}
@@ -144,11 +156,12 @@ universe u
 variable {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The Frobenius theorem for transverse distributions.** Let `D` be an involutive `C^(n+1)`
-distribution of rank `finrank ℝ E` on `E × F` such that `D (x₀, y₀)` meets the vertical subspace
-`0 × F` only in `0`. Then `D` has an integral manifold through `(x₀, y₀)`: the graph of a function
-`u`, of class `C^(n+1)` at `x₀`, with `u x₀ = y₀`, whose tangent space at `(x, u x)`, the graph of
-`fderiv ℝ u x`, is `D (x, u x)` for every `x` near `x₀`. -/
+/-- *The Frobenius theorem for transverse distributions.* Let {lean}`D` be an involutive $`C^{n+1}`
+distribution of rank {lean}`finrank ℝ E` on $`E \times F` such that {lean}`D (x₀, y₀)` meets the
+vertical subspace $`0 \times F` only in $`0`. Then {lean}`D` has an integral manifold through
+$`(x_0, y_0)`: the graph of a function $`u`, of class $`C^{n+1}` at {lean}`x₀`, with $`u x_0 = y_0`,
+whose tangent space at $`(x, u(x))`, the graph of $`\operatorname{fderiv}(\mathbb{R}, u, x)`, is
+$`D (x, u(x))` for every $`x` near {lean}`x₀`. -/
 theorem IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv {n : ℕ∞}
     {D : E × F → Submodule ℝ (E × F)} (hinv : IsInvolutiveDistribution 𝓘(ℝ, E × F) D)
     (hD : IsContMDiffDistribution 𝓘(ℝ, E × F) (n + 1) (finrank ℝ E) D) {x₀ : E} {y₀ : F}
@@ -173,7 +186,7 @@ theorem IsInvolutiveDistribution.exists_eventually_eq_graph_fderiv {n : ℕ∞}
   exact ⟨hx.differentiableAt, rfl⟩
 
 /-- Coordinates carrying the horizontal subspace onto a transverse involutive distribution: the
-change of coordinates `e` is the graph map of the smooth family of Frobenius solutions, restricted
+change of coordinates $`e` is the graph map of the smooth family of Frobenius solutions, restricted
 to the points that it sends where the distribution is a graph distribution. -/
 private theorem IsDistributionFrameOn.exists_map_fderiv_ker_snd_eq {n : ℕ∞}
     {D : E × F → Submodule ℝ (E × F)} {U : Set (E × F)} (hU : IsOpen U)
@@ -223,13 +236,14 @@ private theorem IsDistributionFrameOn.exists_map_fderiv_ker_snd_eq {n : ℕ∞}
     LinearMap.ker_snd, ← LinearMap.range_inl, ← LinearMap.range_comp]
   exact congrArg LinearMap.range (LinearMap.ext fun v ↦ DFunLike.congr_fun hslice v)
 
-/-- **The local Frobenius theorem in product coordinates.** Let `D` be a family of subspaces of
-`E × F` with a `C^(n+1)` local frame of `finrank ℝ E` vector fields on an open neighbourhood `U` of
-`p₀`, involutive on `U`, such that `D p₀` meets the vertical subspace `0 × F` only in `0`. Then some
-`C^(n+1)` change of coordinates `φ`, with `C^(n+1)` inverse and fixing `p₀`, carries `D` onto the
-horizontal subspace `E × 0`, the kernel of the second projection, at each point of its domain. So
-`φ` is a flat chart of `D`, and the preimages under `φ` of the horizontal slices are integral
-manifolds of `D`. -/
+/-- *The local Frobenius theorem in product coordinates.* Let {lean}`D` be a family of subspaces of
+$`E \times F` with a $`C^{n+1}` local frame of {lean}`finrank ℝ E` vector fields on an open
+neighbourhood {lean}`U` of {lean}`p₀`, involutive on {lean}`U`, such that {lean}`D p₀` meets the
+vertical subspace $`0 \times F` only in $`0`. Then some $`C^{n+1}` change of coordinates $`\varphi`,
+with $`C^{n+1}` inverse and fixing {lean}`p₀`, carries {lean}`D` onto the horizontal subspace
+$`E \times 0`, the kernel of the second projection, at each point of its domain. So $`\varphi` is a
+flat chart of {lean}`D`, and the preimages under $`\varphi` of the horizontal slices are integral
+manifolds of {lean}`D`. -/
 theorem IsDistributionFrameOn.exists_openPartialHomeomorph_map_fderiv_eq_ker_snd {n : ℕ∞}
     {D : E × F → Submodule ℝ (E × F)} {U : Set (E × F)} (hU : IsOpen U)
     {X : Fin (finrank ℝ E) → Π p : E × F, TangentSpace 𝓘(ℝ, E × F) p}

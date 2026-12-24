@@ -12,25 +12,30 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import TauCeti.Geometry.Manifold.VectorBundle.ConstantRank
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal and complementary distributions
 
-For a `C^n` Riemannian metric on a manifold `M` modelled on a finite-dimensional real space, the
-orthogonal complements `(D x)ᗮ` of a `C^n` distribution `D` of rank `k` form a `C^n` distribution
-of rank `dim M - k` (`TauCeti.IsContMDiffDistribution.orthogonal`). Near a point, take a local
-frame `X₁, …, X_k` of `D`. Then `(D y)ᗮ` is the kernel of the bundle map
+For a $`C^n` Riemannian metric on a manifold $`M` modelled on a finite-dimensional real space, the
+orthogonal complements $`(D(x))^\perp` of a $`C^n` distribution $`D` of rank $`k` form a $`C^n`
+distribution of rank $`\dim M - k` ({forward}`TauCeti.IsContMDiffDistribution.orthogonal`). Near a
+point, take a local frame $`X_1, \ldots, X_k` of $`D`. Then $`(D(y))^\perp` is the kernel of the
+bundle map
 
-`v ↦ (⟪X₁ y, v⟫, …, ⟪X_k y, v⟫)`
+$`v \mapsto (\langle X_1(y), v\rangle, \ldots, \langle X_k(y), v\rangle)`
 
-from the tangent bundle to the trivial bundle with fibre `ℝᵏ`. This bundle map is `C^n` and has
-constant rank `k`, so its kernels have `C^n` local frames
-(`TauCeti.exists_isSubbundleFrameOn_ker`).
+from the tangent bundle to the trivial bundle with fibre $`\mathbb{R}^k`. This bundle map is $`C^n`
+and has constant rank $`k`, so its kernels have $`C^n` local frames
+({name}`TauCeti.exists_isSubbundleFrameOn_ker`).
 
 As a Hausdorff σ-compact manifold carries a smooth Riemannian metric
-(`TauCeti.nonempty_contMDiffRiemannianMetric`), every smooth distribution `D` of rank `k` on it has
-a smooth complement: a distribution `D'` of rank `dim M - k`, of the same regularity, with
-`T_x M = D x ⊕ D' x` at every point (`TauCeti.IsContMDiffDistribution.exists_isCompl`).
+({name}`TauCeti.nonempty_contMDiffRiemannianMetric`), every smooth distribution $`D` of rank $`k` on
+it has a smooth complement: a distribution $`D'` of rank $`\dim M - k`, of the same regularity, with
+$`T_x M = D x \oplus D' x` at every point
+({forward}`TauCeti.IsContMDiffDistribution.exists_isCompl`).
 
 Such complements are used to split the tangent bundle along a distribution, for instance to model
 the dual of the kernel bundle of a presymplectic form as an annihilator subbundle of the cotangent
@@ -38,7 +43,7 @@ bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 10 (orthogonal complements of subbundles) and Chapter 13 (existence of
   Riemannian metrics).
 -/
@@ -60,9 +65,9 @@ section Orthogonal
 
 variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- **Orthogonal complements of distributions.** For a `C^n` Riemannian metric on a `C^(n + 1)`
-manifold modelled on a finite-dimensional real space, the orthogonal complements `(D x)ᗮ` of a
-`C^n` distribution `D` of rank `k` form a `C^n` distribution of rank `dim M - k`. -/
+/-- *Orthogonal complements of distributions.* For a $`C^n` Riemannian metric on a $`C^{n + 1}`
+manifold modelled on a finite-dimensional real space, the orthogonal complements {lean}`(D x)ᗮ` of a
+$`C^n` distribution {lean}`D` of rank {lean}`k` form a $`C^n` distribution of rank $`\dim M - k`. -/
 theorem IsContMDiffDistribution.orthogonal [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (hD : IsContMDiffDistribution I n k D) :
@@ -98,10 +103,10 @@ theorem IsContMDiffDistribution.orthogonal [IsManifold I (n + 1) M]
 
 end Orthogonal
 
-/-- **Complementary distributions.** On a Hausdorff σ-compact manifold modelled on a
-finite-dimensional real space, every `C^n` distribution `D` of rank `k` has a `C^n` complementary
-distribution of rank `dim M - k`: a `C^n` distribution `D'` with `D x` and `D' x` complementary
-subspaces of `T_x M` at every point `x`. -/
+/-- *Complementary distributions.* On a Hausdorff σ-compact manifold modelled on a
+finite-dimensional real space, every $`C^n` distribution {lean}`D` of rank {lean}`k` has a $`C^n`
+complementary distribution of rank $`\dim M - k`: a $`C^n` distribution $`D'` with $`D(x)` and
+$`D'(x)` complementary subspaces of $`T_x M` at every point $`x`. -/
 theorem IsContMDiffDistribution.exists_isCompl [T2Space M] [SigmaCompactSpace M]
     [IsManifold I ∞ M] [ENat.LEInfty n] (hD : IsContMDiffDistribution I n k D) :
     ∃ D' : Π x : M, Submodule ℝ (TangentSpace I x),

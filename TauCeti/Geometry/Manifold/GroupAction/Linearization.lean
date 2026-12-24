@@ -12,33 +12,37 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.ContMDiff.InverseFunctionTheorem
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth finite-group linearization
 
-A finite group acting by `C^n` maps on a boundaryless Banach manifold admits an equivariant
-`C^n` chart at each common fixed point, for `1 ≤ n`. Both the chart and its inverse are `C^n`
-on their entire domains. In finite-dimensional real inner product spaces the target can be
-chosen to be an invariant ball for an averaged inner product, inside any prescribed
-neighbourhood of the fixed point. `ContRepresentation.mulActionOpens` restricts the linear
-action to any invariant open subset, with its inclusion formula and smoothness theorem. On an open
-subset, the germ kernel of a linear action at any point is the kernel of the representation
-(`ContRepresentation.map_eq_one_iff_mem_germKernel`). `ContRepresentation.subMulActionRange`
-views a subset on which the group acts through the representation as a sub-action of the image of
-the representation in the general linear group, with the same orbits
-(`ContRepresentation.orbitRel_subMulActionRange_iff`).
+A finite group acting by $`C^n` maps on a boundaryless Banach manifold admits an equivariant $`C^n`
+chart at each common fixed point, for $`1 \le n`. Both the chart and its inverse are $`C^n` on their
+entire domains. In finite-dimensional real inner product spaces the target can be chosen to be an
+invariant ball for an averaged inner product, inside any prescribed neighbourhood of the fixed
+point. {forward}`ContRepresentation.mulActionOpens` restricts the linear action to any invariant
+open subset, with its inclusion formula and smoothness theorem. On an open subset, the germ kernel
+of a linear action at any point is the kernel of the representation
+({forward}`ContRepresentation.map_eq_one_iff_mem_germKernel`).
+{forward}`ContRepresentation.subMulActionRange` views a subset on which the group acts through the
+representation as a sub-action of the image of the representation in the general linear group, with
+the same orbits ({forward}`ContRepresentation.orbitRel_subMulActionRange_iff`).
 
 This upgrades topological linearization to smooth local models. No faithfulness is required:
 the linear representation has exactly the original ineffective germ kernel.
 
-The proof uses `ContRepresentation.bochnerAverage` and the inverse function theorem with a
-`C^n` inverse on its whole target (`TauCeti.ContDiffOn.exists_openPartialHomeomorph`).
+The proof uses {name}`ContRepresentation.bochnerAverage` and the inverse function theorem with a
+$`C^n` inverse on its whole target
+({name (scope := "TauCeti.Analysis.Calculus.InverseFunctionTheorem")}`TauCeti.ContDiffOn.exists_openPartialHomeomorph`).
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public noncomputable section
@@ -89,10 +93,10 @@ namespace ContRepresentation
 variable {𝕜 G E : Type*} [NontriviallyNormedField 𝕜] [Group G]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Let a group act on an open subset `B` of `E` through a continuous representation `σ`. Then `σ`
-sends an element to the identity exactly when the element fixes every point of `B` near a point
-`z`, that is, lies in the germ kernel at `z`. So the germ kernel of a linear action is the kernel
-of the representation, at every point. -/
+/-- Let a group act on an open subset {lean}`B` of {lean}`E` through a continuous representation
+{lean}`σ`. Then {lean}`σ` sends an element to the identity exactly when the element fixes every
+point of {lean}`B` near a point {lean}`z`, that is, lies in the germ kernel at {lean}`z`. So the
+germ kernel of a linear action is the kernel of the representation, at every point. -/
 theorem map_eq_one_iff_mem_germKernel (σ : ContRepresentation 𝕜 G E)
     {B : TopologicalSpace.Opens E} [MulAction G B] (hσ : ∀ (g : G) (v : B), (g • v : B).val = σ g v)
     {g : G} {z : B} : σ g = 1 ↔ g ∈ TauCeti.MulAction.germKernel G z := by
@@ -107,13 +111,15 @@ theorem map_eq_one_iff_mem_germKernel (σ : ContRepresentation 𝕜 G E)
       exact congrArg Subtype.val hv
     rw [← (σ g).fderiv (x := (z : E)), hev.fderiv_eq, fderiv_id, ContinuousLinearMap.one_def]
 
-/-- The element `σ g` of the image of `σ` in the general linear group acts on `E` as `σ g`. This
-holds by definition: the subgroup acts through the unit `σ g`, whose underlying map is `σ g`. -/
+/-- The element {lean}`σ g` of the image of {lean}`σ` in the general linear group acts on {lean}`E`
+as {lean}`σ g`. This holds by definition: the subgroup acts through the unit {lean}`σ g`, whose
+underlying map is {lean}`σ g`. -/
 private theorem toHomUnits_range_mk_smul (σ : ContRepresentation 𝕜 G E) (g : G) (v : E) :
     (⟨σ.toMonoidHom.toHomUnits g, g, rfl⟩ : σ.toMonoidHom.toHomUnits.range) • v = σ g v := rfl
 
-/-- Let a group act on a subset `B` of `E` through a continuous representation `σ`. Then `B` is
-also a sub-action of the image of `σ` in the general linear group of `E`. -/
+/-- Let a group act on a subset {lean}`B` of {lean}`E` through a continuous representation
+{lean}`σ`. Then {lean}`B` is also a sub-action of the image of {lean}`σ` in the general linear group
+of {lean}`E`. -/
 def subMulActionRange (σ : ContRepresentation 𝕜 G E) {B : Set E} [MulAction G B]
     (hσ : ∀ (g : G) (v : B), (g • v : B).val = σ g v) :
     SubMulAction σ.toMonoidHom.toHomUnits.range E where
@@ -123,22 +129,23 @@ def subMulActionRange (σ : ContRepresentation 𝕜 G E) {B : Set E} [MulAction 
     rw [toHomUnits_range_mk_smul, ← hσ g ⟨v, hv⟩]
     exact (g • (⟨v, hv⟩ : B)).property
 
-/-- A point lies in the sub-action `ContRepresentation.subMulActionRange` exactly when it lies in
-the original subset. -/
+/-- A point lies in the sub-action {name}`ContRepresentation.subMulActionRange` exactly when it lies
+in the original subset. -/
 @[simp]
 theorem mem_subMulActionRange (σ : ContRepresentation 𝕜 G E) {B : Set E} [MulAction G B]
     (hσ : ∀ (g : G) (v : B), (g • v : B).val = σ g v) {v : E} :
     v ∈ σ.subMulActionRange hσ ↔ v ∈ B := Iff.rfl
 
-/-- The sub-action `ContRepresentation.subMulActionRange` has the original subset as carrier. -/
+/-- The sub-action {name}`ContRepresentation.subMulActionRange` has the original subset as carrier.
+-/
 @[simp]
 theorem coe_subMulActionRange (σ : ContRepresentation 𝕜 G E) {B : Set E} [MulAction G B]
     (hσ : ∀ (g : G) (v : B), (g • v : B).val = σ g v) :
     (σ.subMulActionRange hσ : Set E) = B := Set.ext fun _ ↦ σ.mem_subMulActionRange hσ
 
-/-- Let a group `G` act on a subset `B` of `E` through a continuous representation `σ`. Then two
-points of `B` lie in the same orbit of the image of `σ` in the general linear group exactly when
-they lie in the same `G`-orbit. -/
+/-- Let a group {lean}`G` act on a subset {lean}`B` of {lean}`E` through a continuous representation
+{lean}`σ`. Then two points of {lean}`B` lie in the same orbit of the image of {lean}`σ` in the
+general linear group exactly when they lie in the same {lean}`G`-orbit. -/
 theorem orbitRel_subMulActionRange_iff (σ : ContRepresentation 𝕜 G E) {B : Set E}
     [MulAction G B] (hσ : ∀ (g : G) (v : B), (g • v : B).val = σ g v)
     (v w : σ.subMulActionRange hσ) :
@@ -202,9 +209,9 @@ variable {𝕜 E H M G : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
   [TopologicalSpace M] [ChartedSpace H M] [Group G] [Finite G] [MulAction G M]
   {n : WithTop ℕ∞} [IsManifold I n M]
 
-/-- **Smooth Bochner linearization.** A finite group acting by `C^n` maps, `1 ≤ n`, has an
+/-- *Smooth Bochner linearization.* A finite group acting by $`C^n` maps, $`1 \le n`, has an
 invariant chart at a common fixed point in which its action is linear. The chart and its
-inverse are `C^n` on their whole domains, and the representation detects the germ kernel. -/
+inverse are $`C^n` on their whole domains, and the representation detects the germ kernel. -/
 theorem exists_equivariant_contMDiff_chart
     (hsmooth : ∀ g : G, ContMDiff I I n fun z : M => g • z) (hn : 1 ≤ n)
     {x : M} (hx : ∀ g : G, g • x = x) :
@@ -275,8 +282,8 @@ variable {E H M G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [Group G] [Fintype G] [MulAction G M]
   {n : WithTop ℕ∞} [IsManifold I n M]
 
-/-- **Smooth invariant-ball local model.** Inside every neighbourhood of a common fixed point
-of a finite `C^n` action there is an equivariant `C^n` chart onto a ball of an averaged inner
+/-- *Smooth invariant-ball local model.* Inside every neighbourhood of a common fixed point
+of a finite $`C^n` action there is an equivariant $`C^n` chart onto a ball of an averaged inner
 product. Its source is invariant and preconnected, and no ineffective isotropy is removed. -/
 theorem exists_equivariant_contMDiff_chart_target_eq_sumOfConjugatesInnerSublevel
     (hsmooth : ∀ g : G, ContMDiff I I n fun z : M => g • z) (hn : 1 ≤ n)

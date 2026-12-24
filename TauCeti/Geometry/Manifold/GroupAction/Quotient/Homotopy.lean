@@ -7,55 +7,59 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.HomotopyInvariance
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant homotopies on orbit spaces
 
-Let finite-dimensional Lie groups `G` and `G₂` act smoothly, freely and properly on boundaryless
-manifolds `M` and `M₂`, so that the orbit spaces `M ⧸ G` and `M₂ ⧸ G₂` are manifolds
-(`ProperSMul.orbitRelQuotientChartedSpace`), and let `σ : G → G₂`. A smooth family of maps
-`Φ : M × N → M₂`, parametrized by any manifold `N`, possibly with boundary or corners, and
-equivariant in its first argument, `Φ (g • x, n) = σ g • Φ (x, n)`, induces the family
+Let finite-dimensional Lie groups $`G` and $`G_2` act smoothly, freely and properly on boundaryless
+manifolds $`M` and $`M_2`, so that the orbit spaces $`M / G` and $`M_2 / G_2` are manifolds
+({name}`ProperSMul.orbitRelQuotientChartedSpace`), and let $`\sigma : G \to G_2`. A smooth family of
+maps $`\Phi : M \times N \to M_2`, parametrized by any manifold $`N`, possibly with boundary or
+corners, and equivariant in its first argument, $`\Phi (g \cdot x, n) = \sigma g \cdot \Phi (x, n)`,
+induces the family
 
-`([x], n) ↦ [Φ (x, n)]`
+$`([x], n) \mapsto [\Phi (x, n)]`
 
 of maps of orbit spaces, and this family is again smooth
-(`ProperSMul.exists_contMDiff_orbitRelQuotient_prod_eq`). The descended map is smooth near a
-point `([x], n)` because it is `(q, n) ↦ [Φ (s q, n)]` over the domain `U` of a smooth local
-section `s` of the orbit projection of `M` through `x`
-(`ProperSMul.exists_contMDiffOn_section_quotientMk`).
+({forward}`ProperSMul.exists_contMDiff_orbitRelQuotient_prod_eq`). The descended map is smooth near
+a point $`([x], n)` because it is $`(q, n) \mapsto [\Phi(s(q), n)]` over the domain $`U` of a smooth
+local section $`s` of the orbit projection of $`M` through $`x`
+({name}`ProperSMul.exists_contMDiffOn_section_quotientMk`).
 
-For `N = [0, 1]` this says that an equivariant homotopy between two equivariant maps
-`f₀, f₁ : M → M₂` descends to a homotopy between the induced maps of orbit spaces
-(`MulActionHom.orbitRelQuotientMap`). By homotopy invariance of de Rham cohomology
-(`TauCeti.deRhamCohomology.map_eq_of_homotopy`), equivariantly homotopic maps therefore induce the
-same map `H^k(M₂ ⧸ G₂) → H^k(M ⧸ G)` in every degree
-(`ProperSMul.deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy`). In particular the
-diffeomorphism of orbit spaces (`ProperSMul.orbitRelQuotientDiffeomorph`) induced by an
+For $`N = [0, 1]` this says that an equivariant homotopy between two equivariant maps
+$`f_0, f_1 : M \to M_2` descends to a homotopy between the induced maps of orbit spaces
+({name}`MulActionHom.orbitRelQuotientMap`). By homotopy invariance of de Rham cohomology
+({name}`TauCeti.deRhamCohomology.map_eq_of_homotopy`), equivariantly homotopic maps therefore induce
+the same map $`H^k(M_2 / G_2) \to H^k(M / G)` in every degree
+({forward}`ProperSMul.deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy`). In particular the
+diffeomorphism of orbit spaces ({name}`ProperSMul.orbitRelQuotientDiffeomorph`) induced by an
 equivariant diffeomorphism acts on de Rham cohomology as the map induced by any equivariant map
 equivariantly homotopic to it
-(`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`),
+({forward}`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`),
 so two equivariant diffeomorphisms joined by an equivariant homotopy act in the same way
-(`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_of_homotopy`).
+({forward}`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_of_homotopy`).
 
 ## Main results
 
-* `ProperSMul.exists_contMDiff_orbitRelQuotient_prod_eq`: a smooth family of equivariant maps
-  descends to a smooth family of maps of orbit spaces.
-* `ProperSMul.deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy`: equivariantly homotopic
-  maps induce the same map on the de Rham cohomology of the orbit spaces.
-* `ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`:
+* {forward}`ProperSMul.exists_contMDiff_orbitRelQuotient_prod_eq`: a smooth family of equivariant
+  maps descends to a smooth family of maps of orbit spaces.
+* {forward}`ProperSMul.deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy`: equivariantly
+  homotopic maps induce the same map on the de Rham cohomology of the orbit spaces.
+* {forward}`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`:
   the diffeomorphism of orbit spaces induced by an equivariant diffeomorphism acts on cohomology as
   the map induced by any equivariant map equivariantly homotopic to it.
-* `ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_of_homotopy`:
+* {forward}`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_of_homotopy`:
   equivariantly homotopic equivariant diffeomorphisms induce the same isomorphism on the cohomology
   of the orbit spaces.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotient manifolds).
-* Raoul Bott and Loring W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in
+* Raoul Bott and Loring W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in
   Mathematics 82, Springer, 1982, §4 (homotopy invariance of de Rham cohomology).
 -/
 
@@ -84,11 +88,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffSMul I₂ I₂' ∞ G₂ M₂] [ProperSMul G₂ M₂] [IsCancelSMul G₂ M₂]
   {σ : G → G₂}
 
-/-- **Smooth families of equivariant maps descend to orbit spaces.** Let `G` and `G₂` act freely
-and properly on `M` and `M₂`, let `σ : G → G₂`, and let `Φ : M × N → M₂` be a `C^m` map,
-`m ≤ ∞`, from the product with any manifold `N` that is equivariant in its first argument,
-`Φ (g • x, n) = σ g • Φ (x, n)`. Then `([x], n) ↦ [Φ (x, n)]` is a well-defined `C^m` map
-`(M ⧸ G) × N → M₂ ⧸ G₂`. -/
+/-- *Smooth families of equivariant maps descend to orbit spaces.* Let {lean}`G` and {lean}`G₂` act
+freely and properly on {lean}`M` and {lean}`M₂`, let $`\sigma : G \to G_2`, and let
+$`\Phi : M \times N \to M_2` be a $`C^m` map, $`m \le \infty`, from the product with any manifold
+{lean}`N` that is equivariant in its first argument,
+$`\Phi (g \cdot x, n) = \sigma g \cdot \Phi (x, n)`. Then $`([x], n) \mapsto [\Phi (x, n)]` is a
+well-defined $`C^m` map $`(M / G) \times N \to M_2 / G_2`. -/
 theorem exists_contMDiff_orbitRelQuotient_prod_eq {m : ℕ∞ω} (hm : m ≤ ∞)
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] {HN : Type*} [TopologicalSpace HN]
     {IN : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
@@ -130,11 +135,12 @@ theorem exists_contMDiff_orbitRelQuotient_prod_eq {m : ℕ∞ω} (hm : m ≤ ∞
   conv_lhs => rw [← hsec q' hp.1]
   exact MulAction.orbitRelQuotientLift_mk _
 
-/-- **Equivariantly homotopic maps induce the same map on the cohomology of orbit spaces.** Let `G`
-and `G₂` act freely and properly on `M` and `M₂`, and let `f₀, f₁ : M → M₂` be smooth maps,
-equivariant along `σ : G → G₂`, joined by a smooth homotopy `Φ : M × [0, 1] → M₂` that is
-equivariant in its first argument. Then the induced maps of orbit spaces
-`M ⧸ G → M₂ ⧸ G₂` induce the same map on de Rham cohomology in every degree. -/
+/-- *Equivariantly homotopic maps induce the same map on the cohomology of orbit spaces.* Let
+{lean}`G` and {lean}`G₂` act freely and properly on {lean}`M` and {lean}`M₂`, and let
+$`f_0, f_1 : M \to M_2` be smooth maps, equivariant along $`\sigma : G \to G_2`, joined by a smooth
+homotopy $`\Phi : M \times [0, 1] \to M_2` that is equivariant in its first argument. Then the
+induced maps of orbit spaces $`M / G \to M_2 / G_2` induce the same map on de Rham cohomology in
+every degree. -/
 theorem deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy {f₀ f₁ : M →ₑ[σ] M₂}
     (hf₀ : ContMDiff I' I₂' ∞ f₀) (hf₁ : ContMDiff I' I₂' ∞ f₁) {Φ : M × Icc (0 : ℝ) 1 → M₂}
     (hΦ : ContMDiff (I'.prod (𝓡∂ 1)) I₂' ∞ Φ)
@@ -155,13 +161,13 @@ theorem deRhamCohomology_map_orbitRelQuotientMap_eq_of_homotopy {f₀ f₁ : M �
     induction q using Quotient.inductionOn with
     | h x => simp [hΨmk, h₀, h₁]
 
-/-- **A diffeomorphism equivariantly homotopic to an equivariant map acts on the cohomology of
-orbit spaces as that map.** Let `G` and `G₂` act freely and properly on `M` and `M₂`, let
-`e : M ≃ M₂` be a diffeomorphism and `f₀ : M → M₂` a smooth map, both equivariant along an
-isomorphism `φ : G ≃* G₂`, and let `Φ : M × [0, 1] → M₂` be a smooth homotopy from `f₀` to `e`
-that is equivariant in its first argument. Then the diffeomorphism of orbit spaces
-`M ⧸ G ≃ M₂ ⧸ G₂` induced by `e` acts on de Rham cohomology in every degree as the map of orbit
-spaces induced by `f₀`. -/
+/-- *A diffeomorphism equivariantly homotopic to an equivariant map acts on the cohomology of orbit
+spaces as that map.* Let {lean}`G` and {lean}`G₂` act freely and properly on {lean}`M` and
+{lean}`M₂`, let $`e : M \simeq M_2` be a diffeomorphism and $`f_0 : M \to M_2` a smooth map, both
+equivariant along an isomorphism {lean}`φ : G ≃* G₂`, and let $`\Phi : M \times [0, 1] \to M_2` be a
+smooth homotopy from {lean}`f₀` to {lean}`e` that is equivariant in its first argument. Then the
+diffeomorphism of orbit spaces $`M / G \simeq M_2 / G_2` induced by {lean}`e` acts on de Rham
+cohomology in every degree as the map of orbit spaces induced by {lean}`f₀`. -/
 theorem deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy
     (φ : G ≃* G₂) (e : M ≃ₘ⟮I', I₂'⟯ M₂) (he : ∀ (g : G) x, e (g • x) = φ g • e x)
     {f₀ : M →ₑ[φ] M₂} (hf₀ : ContMDiff I' I₂' ∞ f₀) {Φ : M × Icc (0 : ℝ) 1 → M₂}
@@ -183,12 +189,12 @@ theorem deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_o
   exact LinearMap.congr_fun (deRhamCohomology.map_congr _ _
     (coe_orbitRelQuotientDiffeomorph I I₂ le_rfl φ e he) k) c
 
-/-- **Equivariantly homotopic diffeomorphisms act in the same way on the cohomology of orbit
-spaces.** Let `G` and `G₂` act freely and properly on `M` and `M₂`, and let `e, e' : M ≃ M₂` be
-diffeomorphisms, equivariant along an isomorphism `φ : G ≃* G₂`, joined by a smooth homotopy
-`Φ : M × [0, 1] → M₂` that is equivariant in its first argument. Then the diffeomorphisms of orbit
-spaces `M ⧸ G ≃ M₂ ⧸ G₂` induced by `e` and `e'` induce the same isomorphism on de Rham cohomology
-in every degree. -/
+/-- *Equivariantly homotopic diffeomorphisms act in the same way on the cohomology of orbit spaces.*
+Let {lean}`G` and {lean}`G₂` act freely and properly on {lean}`M` and {lean}`M₂`, and let
+$`e, e' : M \simeq M_2` be diffeomorphisms, equivariant along an isomorphism {lean}`φ : G ≃* G₂`,
+joined by a smooth homotopy $`\Phi : M \times [0, 1] \to M_2` that is equivariant in its first
+argument. Then the diffeomorphisms of orbit spaces $`M / G \simeq M_2 / G_2` induced by {lean}`e`
+and {lean}`e'` induce the same isomorphism on de Rham cohomology in every degree. -/
 theorem deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_of_homotopy
     (φ : G ≃* G₂) (e e' : M ≃ₘ⟮I', I₂'⟯ M₂) (he : ∀ (g : G) x, e (g • x) = φ g • e x)
     (he' : ∀ (g : G) x, e' (g • x) = φ g • e' x) {Φ : M × Icc (0 : ℝ) 1 → M₂}

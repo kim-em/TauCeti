@@ -9,64 +9,74 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm
 public import TauCeti.Geometry.Manifold.FiberBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine space of connection forms
 
-Let `P` be a smooth principal `G`-bundle over `B`, with charted total space
-`TauCeti.ManifoldTotalSpace G P` and Lie algebra `𝔤` of `G`. This file shows that the connection
-forms (`TauCeti.PrincipalBundle.IsConnectionForm`) form an affine space over the tensorial one-forms
-of type `Ad` (`TauCeti.PrincipalBundle.IsAdTensorialForm`, from
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm`): the horizontal `𝔤`-valued
-one-forms `η` on the total space with `R_g^* η = Ad(g⁻¹) ∘ η`. When `G` is commutative, these are
-identified with the one-forms on `B`.
+Let $`P` be a smooth principal $`G`-bundle over $`B`, with charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P` and Lie algebra $`\mathfrak{g}` of $`G`. This file
+shows that the connection forms ({name}`TauCeti.PrincipalBundle.IsConnectionForm`) form an affine
+space over the tensorial one-forms of type {name}`TauCeti.Lie.Ad`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`, from
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm`): the horizontal
+$`\mathfrak{g}`-valued one-forms $`\eta` on the total space with
+$`R_g^* \eta = \operatorname{Ad}(g^{-1}) \circ \eta`. When $`G` is commutative, these are identified
+with the one-forms on $`B`.
 
-**The affine action.** Two connection forms take the same value `ξ` on `ξ♯` and are equivariant in
-the same way, so their difference is tensorial
-(`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_sub`). Conversely, adding a tensorial
-one-form to a connection form changes neither its values on fundamental vectors nor its
-equivariance, so `A + η` is a connection form
-(`TauCeti.PrincipalBundle.IsConnectionForm.add_isAdTensorialForm`).
-Hence, once one connection form `A` is fixed, a one-form `A'` is a connection form exactly when
-`A' - A` is tensorial
-(`TauCeti.PrincipalBundle.IsConnectionForm.isConnectionForm_iff_isAdTensorialForm_sub`). The sum
-of two connection forms is not a connection form: it takes the value `2 ξ` on `ξ♯`.
+*The affine action.* Two connection forms take the same value $`\xi` on $`\xi^\sharp` and are
+equivariant in the same way, so their difference is tensorial
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_sub`). Conversely, adding a
+tensorial one-form to a connection form changes neither its values on fundamental vectors nor its
+equivariance, so $`A + \eta` is a connection form
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.add_isAdTensorialForm`). Hence, once one
+connection form $`A` is fixed, a one-form $`A'` is a connection form exactly when $`A' - A` is
+tensorial
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isConnectionForm_iff_isAdTensorialForm_sub`).
+The sum of two connection forms is not a connection form: it takes the value $`2 \xi` on
+$`\xi^\sharp`.
 
-**Curvature.** The curvature `F_A = dA + ½ [A ∧ A]` of a connection form is a tensorial two-form of
-type `Ad` (`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`), which
-restates the horizontality and equivariance of `F_A` proved in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature`.
+*Curvature.* The curvature $`F_A = dA + \tfrac{1}{2} [A \wedge A]` of a connection form is a
+tensorial two-form of type {name}`TauCeti.Lie.Ad`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`), which
+restates the horizontality and equivariance of $`F_A` proved in
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature`.
 
-**Commutative structure groups.** When `G` is commutative, tensorial forms are basic for the
-bundle projection `π` (`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`), and the pullback
-`π^* a` of every `𝔤`-valued form `a` on the base is tensorial
-(`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`). So, over a boundaryless base and for
-a boundaryless group, two connection forms differ by the pullback of exactly one one-form on the
-base (`TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`), and every
-such sum is a connection form (`TauCeti.PrincipalBundle.IsConnectionForm.add_mpullback_proj`).
-For the circle, `𝔤 = iℝ`, this is the familiar description of the connections on a Hermitian line
-bundle as `A₀ + a` for a fixed connection `A₀` and imaginary one-forms `a` on the base.
+*Commutative structure groups.* When $`G` is commutative, tensorial forms are basic for the bundle
+projection $`\pi` ({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.isBasic`), and the pullback
+$`\pi^* a` of every $`\mathfrak{g}`-valued form $`a` on the base is tensorial
+({name}`TauCeti.PrincipalBundle.isAdTensorialForm_mpullback_proj`). So, over a boundaryless base and
+for a boundaryless group, two connection forms differ by the pullback of exactly one one-form on the
+base ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`), and
+every such sum is a connection form
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.add_mpullback_proj`). For the circle,
+$`\mathfrak{g} = i\mathbb{R}`, this is the familiar description of the connections on a Hermitian
+line bundle as $`A_0 + a` for a fixed connection $`A_0` and imaginary one-forms $`a` on the base.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_sub`: the difference of two
-  connection forms is tensorial of type `Ad`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.add_isAdTensorialForm`: a connection form plus a
-  tensorial one-form is a connection form.
-* `TauCeti.PrincipalBundle.IsConnectionForm.isConnectionForm_iff_isAdTensorialForm_sub`: the
-  connection forms are the translates of a fixed one by the tensorial one-forms.
-* `TauCeti.PrincipalBundle.IsConnectionForm.add_mpullback_proj_of_forall_adjoint`: a connection
-  form plus the pullback of a one-form on the base with `Ad`-invariant values is a connection form.
-* `TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`: the curvature of a
-  connection form is tensorial of type `Ad`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`: for a commutative
-  structure group, two connection forms differ by the pullback of a unique one-form on the base.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_sub`: the difference of two
+  connection forms is tensorial of type {name}`TauCeti.Lie.Ad`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.add_isAdTensorialForm`: a connection form plus
+  a tensorial one-form is a connection form.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isConnectionForm_iff_isAdTensorialForm_sub`:
+  the connection forms are the translates of a fixed one by the tensorial one-forms.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.add_mpullback_proj_of_forall_adjoint`: a
+  connection form plus the pullback of a one-form on the base with {name}`TauCeti.Lie.Ad`-invariant
+  values is a connection form.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`: the
+  curvature of a connection form is tensorial of type {name}`TauCeti.Lie.Ad`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.existsUnique_eq_add_mpullback_proj`: for a
+  commutative structure group, two connection forms differ by the pullback of a unique one-form on
+  the base.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §2 (the difference of two connections).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.1 and Lemma 11.3 (the affine space of principal connections).
 -/
 
@@ -98,8 +108,9 @@ namespace IsConnectionForm
 variable {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
   {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **The difference of two connection forms is tensorial of type `Ad`**: it vanishes on vertical
-vectors, as both forms take the value `ξ` on `ξ♯`, and it is equivariant. -/
+/-- *The difference of two connection forms is tensorial of type {name}`TauCeti.Lie.Ad`*: it
+vanishes on vertical vectors, as both forms take the value $`\xi` on $`\xi^\sharp`, and it is
+equivariant. -/
 theorem isAdTensorialForm_sub (hA : IsConnectionForm A) (hA' : IsConnectionForm A') :
     IsAdTensorialForm (A - A') := by
   refine isAdTensorialForm_one_iff.2 ⟨hA.sub_apply_rightFundamentalVectorField_eq_zero hA',
@@ -109,8 +120,8 @@ theorem isAdTensorialForm_sub (hA : IsConnectionForm A) (hA' : IsConnectionForm 
   -- The adjoint action is read as a linear map of the model space.
   exact (map_sub (Lie.adjointContinuousLinearMap (I := IG) g⁻¹ : EG →L[ℝ] EG) _ _).symm
 
-/-- **Translating a connection form by a tensorial one-form.** If `A` is a connection form and `η`
-is tensorial of type `Ad`, then `A + η` is a connection form. -/
+/-- *Translating a connection form by a tensorial one-form.* If {lean}`A` is a connection form and
+{lean}`η` is tensorial of type {name}`TauCeti.Lie.Ad`, then $`A + \eta` is a connection form. -/
 theorem add_isAdTensorialForm (hA : IsConnectionForm A) (hη : IsAdTensorialForm η) :
     IsConnectionForm (A + η) where
   apply_rightFundamentalVectorField x ξ := by
@@ -124,17 +135,18 @@ theorem add_isAdTensorialForm (hA : IsConnectionForm A) (hη : IsAdTensorialForm
     -- The adjoint action is read as a linear map of the model space.
     exact (map_add (Lie.adjointContinuousLinearMap (I := IG) g⁻¹ : EG →L[ℝ] EG) _ _).symm
 
-/-- **The connection forms form an affine space over the tensorial one-forms.** Given a connection
-form `A`, a one-form `A'` is a connection form exactly when `A' - A` is tensorial of type `Ad`. -/
+/-- *The connection forms form an affine space over the tensorial one-forms.* Given a connection
+form {lean}`A`, a one-form {lean}`A'` is a connection form exactly when $`A' - A` is tensorial of
+type {name}`TauCeti.Lie.Ad`. -/
 theorem isConnectionForm_iff_isAdTensorialForm_sub (hA : IsConnectionForm A) :
     IsConnectionForm A' ↔ IsAdTensorialForm (A' - A) :=
   ⟨fun hA' ↦ hA'.isAdTensorialForm_sub hA,
     fun h ↦ add_sub_cancel A A' ▸ hA.add_isAdTensorialForm h⟩
 
-/-- **Translating a connection form by a central form on the base.** If `A` is a connection form
-and `a` is a `𝔤`-valued one-form on the base whose values are fixed by the adjoint action, such as
-a form with values in the Lie algebra of a central subgroup, then `A + π^* a` is a connection
-form. -/
+/-- *Translating a connection form by a central form on the base.* If {lean}`A` is a connection form
+and {lean}`a` is a $`\mathfrak{g}`-valued one-form on the base whose values are fixed by the adjoint
+action, such as a form with values in the Lie algebra of a central subgroup, then $`A + \pi^* a` is
+a connection form. -/
 theorem add_mpullback_proj_of_forall_adjoint [PrincipalBundle G P] (hA : IsConnectionForm A)
     (a : SmoothForm IB B EG 1)
     (ha : ∀ (g : G) (x : B) (v : Fin 1 → TangentSpace IB x),
@@ -143,8 +155,8 @@ theorem add_mpullback_proj_of_forall_adjoint [PrincipalBundle G P] (hA : IsConne
       (A + SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG) a) :=
   hA.add_isAdTensorialForm (isAdTensorialForm_mpullback_proj_of_forall_adjoint a ha)
 
-/-- **The curvature of a connection form is tensorial of type `Ad`**: it is horizontal and
-equivariant. -/
+/-- *The curvature of a connection form is tensorial of type {name}`TauCeti.Lie.Ad`*: it is
+horizontal and equivariant. -/
 theorem isAdTensorialForm_gaugeCurvature [PrincipalBundle G P] [IB.Boundaryless]
     [IG.Boundaryless] [FiniteDimensional ℝ EG] {β : EG →L[ℝ] EG →L[ℝ] EG}
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A) :
@@ -168,16 +180,16 @@ namespace IsConnectionForm
 
 variable {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- For a commutative structure group, a connection form plus the pullback of a `𝔤`-valued
-one-form on the base is a connection form. -/
+/-- For a commutative structure group, a connection form plus the pullback of a
+$`\mathfrak{g}`-valued one-form on the base is a connection form. -/
 theorem add_mpullback_proj (hA : IsConnectionForm A) (a : SmoothForm IB B EG 1) :
     IsConnectionForm
       (A + SmoothForm.mpullback (proj G P) (ManifoldTotalSpace.contMDiff_proj ∞ G P IB IG) a) :=
   hA.add_isAdTensorialForm (isAdTensorialForm_mpullback_proj a)
 
-/-- **Connection forms for a commutative structure group.** Over a boundaryless base and for a
-boundaryless commutative group, two connection forms `A` and `A'` differ by the pullback of exactly
-one `𝔤`-valued one-form `a` on the base: `A' = A + π^* a`. -/
+/-- *Connection forms for a commutative structure group.* Over a boundaryless base and for a
+boundaryless commutative group, two connection forms {lean}`A` and {lean}`A'` differ by the pullback
+of exactly one $`\mathfrak{g}`-valued one-form $`a` on the base: $`A' = A + \pi^* a`. -/
 theorem existsUnique_eq_add_mpullback_proj [IB.Boundaryless] [IG.Boundaryless]
     (hA : IsConnectionForm A) (hA' : IsConnectionForm A') :
     ∃! a : SmoothForm IB B EG 1,

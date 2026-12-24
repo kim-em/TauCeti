@@ -10,30 +10,33 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting smooth actions to invariant submanifolds
 
-Let a group `G` act on a manifold `M` by a `C^n` map `G × M → M`
-(`ContMDiffSMul I I' n G M`). Let `f : G' → G` be a `C^n` map and `i : Z → M` a `C^n` embedding
-intertwining an action of `G'` on `Z` with the action on `M` along `f`, that is
-`i (g • z) = f g • i z`. Then the action of `G'` on `Z` is `C^n`
-(`Manifold.IsSmoothEmbedding.contMDiffSMul`). This is the smooth counterpart of Mathlib's
-`Topology.IsInducing.continuousSMul`. The proof is the smooth universal property of a smooth
-embedding (`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`): a map into `Z` is `C^n` once its
-composite with `i` is `C^n`.
+Let a group $`G` act on a manifold $`M` by a $`C^n` map $`G \times M \to M` ({name}`ContMDiffSMul`
+with model data $`I`, $`I'`, smoothness $`n`, group $`G` and manifold $`M`). Let $`f : G' \to G` be
+a $`C^n` map and $`i : Z \to M` a $`C^n` embedding intertwining an action of $`G'` on $`Z` with the
+action on $`M` along $`f`, that is $`i (g \cdot z) = f g \cdot i z`. Then the action of $`G'` on
+$`Z` is $`C^n` ({forward}`Manifold.IsSmoothEmbedding.contMDiffSMul`). This is the smooth counterpart
+of Mathlib's {name}`Topology.IsInducing.continuousSMul`. The proof is the smooth universal property
+of a smooth embedding ({name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`): a map into $`Z` is
+$`C^n` once its composite with $`i` is $`C^n`.
 
-The main case is a subgroup `G'` of `G` with a manifold structure for which its inclusion is
-`C^n`, such as a closed subgroup of a Lie group with its closed-subgroup structure, acting on an
-invariant embedded submanifold `Z` by the induced action of a `SubMulAction`. This is how the
+The main case is a subgroup $`G'` of $`G` with a manifold structure for which its inclusion is
+$`C^n`, such as a closed subgroup of a Lie group with its closed-subgroup structure, acting on an
+invariant embedded submanifold $`Z` by the induced action of a {name}`SubMulAction`. This is how the
 stabilizer of a value of an equivariant moment map acts on the corresponding level.
 
-A `C^n` action of a compact monoid also restricts to a `C^n` action on the largest invariant open
-subset of any open set (`TopologicalSpace.Opens.contMDiffSMul_invariantCore`).
+A $`C^n` action of a compact monoid also restricts to a $`C^n` action on the largest invariant open
+subset of any open set ({forward}`TopologicalSpace.Opens.contMDiffSMul_invariantCore`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 5.29
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 5.29
   (restricting the codomain of a smooth map to an embedded submanifold) and Chapter 21.
 -/
 
@@ -51,12 +54,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Manifold.IsSmoothEmbedding
 
-/-- **Restricting a smooth action to an invariant embedded submanifold.** Let `f : G' → G` be a
-`C^n` map and `i : Z → M` a `C^n` embedding intertwining an action of `G'` on `Z` with a `C^n`
-action of `G` on `M` along `f`. Then the action of `G'` on `Z` is `C^n`. -/
-@[to_additive /-- Let `f : G' → G` be a `C^n` map and `i : Z → M` a `C^n` embedding intertwining
-an additive action of `G'` on `Z` with a `C^n` additive action of `G` on `M` along `f`. Then the
-additive action of `G'` on `Z` is `C^n`. -/]
+/-- *Restricting a smooth action to an invariant embedded submanifold.* Let $`f : G' \to G` be a
+$`C^n` map and $`i : Z \to M` a $`C^n` embedding intertwining an action of {lean}`G'` on {lean}`Z`
+with a $`C^n` action of {lean}`G` on {lean}`M` along {lean}`f`. Then the action of {lean}`G'` on
+{lean}`Z` is $`C^n`. -/
+@[to_additive /-- Let $`f : G' \to G` be a $`C^n` map and $`i : Z \to M` a $`C^n` embedding
+intertwining an additive action of {lean}`G'` on {lean}`Z` with a $`C^n` additive action of
+{lean}`G` on {lean}`M` along {lean}`f`. Then the additive action of {lean}`G'` on {lean}`Z` is
+$`C^n`. -/]
 theorem contMDiffSMul {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [SMul G M]
     [ContMDiffSMul I I' n G M]
     {EG' : Type*} [NormedAddCommGroup EG'] [NormedSpace 𝕜 EG']
@@ -78,7 +83,7 @@ end Manifold.IsSmoothEmbedding
 
 namespace TopologicalSpace.Opens
 
-/-- A `C^n` action of a compact monoid restricts to a `C^n` action on the invariant core of an
+/-- A $`C^n` action of a compact monoid restricts to a $`C^n` action on the invariant core of an
 open set, the largest invariant open subset of it. -/
 instance contMDiffSMul_invariantCore {G : Type*} [Monoid G] [TopologicalSpace G] [CompactSpace G]
     [ChartedSpace H G] [MulAction G M] [ContinuousSMul G M] [ContMDiffSMul I I' n G M]

@@ -6,45 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection forms pulled back from a left action
 
-Let a Lie group `G` act smoothly on the left on a manifold `M`, and let `A` be a `𝔤`-valued
-one-form on `M` with
+Let a Lie group $`G` act smoothly on the left on a manifold $`M`, and let $`A` be a
+$`\mathfrak{g}`-valued one-form on $`M` with
 
-* `A(ξ_M) = -ξ` for the fundamental vector field `ξ_M` of every `ξ ∈ 𝔤`, and
-* `(a • ·)^* A = Ad(a) ∘ A` for every `a ∈ G`.
+* $`A(\xi_M) = -\xi` for the fundamental vector field $`\xi_M` of every $`\xi \in \mathfrak{g}`, and
+* $`(a \cdot \cdot)^* A = \operatorname{Ad}(a) \circ A` for every $`a \in G`.
 
-These are the two laws of a connection form for the right action `z · k = k⁻¹ • z` of `G` on `M`,
-written for the left action. Such forms come from Riemannian metrics for locally free actions
-(`TauCeti.exists_mpullback_smul_eq_mapCoeff_and_apply_fundamentalVectorField_eq_neg`), and from
-connection forms of a bundle of orbits (`ProperSMul.orbitConnectionForm`).
+These are the two laws of a connection form for the right action $`z \cdot k = k^{-1} \cdot z` of
+$`G` on $`M`, written for the left action. Such forms come from Riemannian metrics for locally free
+actions
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.LocallyFree.Connection")}`TauCeti.exists_mpullback_smul_eq_mapCoeff_and_apply_fundamentalVectorField_eq_neg`),
+and from connection forms of a bundle of orbits
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Quotient.Connection")}`ProperSMul.orbitConnectionForm`).
 
-Let `P` be a smooth principal `G`-bundle and `f` a smooth map from its total space to `M` with
-`f (x · g) = g⁻¹ • f x`. Then `f^* A` is a connection form on `P`
-(`TauCeti.PrincipalBundle.isConnectionForm_mpullback_of_apply_op_smul_eq_inv_smul`). Indeed the
-right orbit map `g ↦ x · g` of `x`, followed by `f`, is the left orbit map of `f x` composed with
-inversion, whose differential at `1` is `-id`; so `f` carries the fundamental vector field `ξ♯` of
-the right action to `-ξ_M`
-(`TauCeti.PrincipalBundle.mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul`), on
-which `A` takes the value `ξ`. And `f ∘ R_g = (g⁻¹ • ·) ∘ f`, so `R_g^* f^* A = f^* (g⁻¹ • ·)^* A =
-Ad(g⁻¹) ∘ f^* A`.
+Let $`P` be a smooth principal $`G`-bundle and $`f` a smooth map from its total space to $`M` with
+$`f (x \cdot g) = g^{-1} \cdot f x`. Then $`f^* A` is a connection form on $`P`
+({forward}`TauCeti.PrincipalBundle.isConnectionForm_mpullback_of_apply_op_smul_eq_inv_smul`). Indeed
+the right orbit map $`g \mapsto x \cdot g` of $`x`, followed by $`f`, is the left orbit map of
+$`f(x)` composed with inversion, whose differential at $`1` is $`-\operatorname{id}`; so $`f`
+carries the fundamental vector field $`\xi^\sharp` of the right action to $`-\xi_M`
+({forward}`TauCeti.PrincipalBundle.mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul`),
+on which $`A` takes the value $`\xi`. And $`f \circ R_g = (g^{-1} \cdot \cdot) \circ f`, so
+$`R_g^* f^* A = f^* (g^{-1} \cdot \cdot)^* A = \operatorname{Ad}(g^{-1}) \circ f^* A`.
 
-This is how a connection on a locally free level of a moment map, given on the level itself,
-becomes a principal connection on the bundle `X × G` of a slice presentation of its orbits, whose
-projection `(x, t) ↦ t⁻¹ • σ x` has this equivariance.
+This is how a connection on a locally free level of a moment map, given on the level itself, becomes
+a principal connection on the bundle $`X \times G` of a slice presentation of its orbits, whose
+projection $`(x, t) \mapsto t^{-1} \cdot \sigma x` has this equivariance.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul`: a map
-  with `f (x · g) = g⁻¹ • f x` carries `ξ♯` to `-ξ_M`.
-* `TauCeti.PrincipalBundle.isConnectionForm_mpullback_of_apply_op_smul_eq_inv_smul`: the pullback
-  of `A` along such a map is a connection form.
+* {forward}`TauCeti.PrincipalBundle.mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul`:
+  a map with $`f (x \cdot g) = g^{-1} \cdot f x` carries $`\xi^\sharp` to $`-\xi_M`.
+* {forward}`TauCeti.PrincipalBundle.isConnectionForm_mpullback_of_apply_op_smul_eq_inv_smul`: the
+  pullback of $`A` along such a map is a connection form.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1 (connection forms) and §6 (mappings of connections).
 -/
 
@@ -72,10 +77,11 @@ variable {B G : Type*}
   [ContMDiffFiberBundle ∞ G P IB IG]
 
 omit [IsManifold IB ∞ B] [IsManifold I ∞ M] [ContMDiffFiberBundle ∞ G P IB IG] in
-/-- **Maps reversing the action negate fundamental vector fields.** If `f` from the total space of
-a principal bundle to a manifold with a left action of `G` satisfies `f (x · g) = g⁻¹ • f x`, its
-differential at `x` carries the fundamental vector field `ξ♯` of the right action to the negative
-`-ξ_M` of the fundamental vector field of the left action at `f x`. -/
+/-- *Maps reversing the action negate fundamental vector fields.* If {lean}`f` from the total space
+of a principal bundle to a manifold with a left action of {lean}`G` satisfies
+$`f (x \cdot g) = g^{-1} \cdot f x`, its differential at {lean}`x` carries the fundamental vector
+field $`\xi^\sharp` of the right action to the negative $`-\xi_M` of the fundamental vector field of
+the left action at {lean}`f x`. -/
 theorem mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul
     {f : ManifoldTotalSpace G P → M} {x : ManifoldTotalSpace G P}
     (hf : MDifferentiableAt (IB.prod IG) I f x)
@@ -99,10 +105,11 @@ theorem mfderiv_rightFundamentalVectorField_of_apply_op_smul_eq_inv_smul
 
 variable [ContMDiffSMul IG I ∞ G M]
 
-/-- **Connection forms pulled back from a left action.** Let `A` be a `𝔤`-valued one-form on a
-manifold with a smooth left action of `G` such that `A(ξ_M) = -ξ` and `(a • ·)^* A = Ad(a) ∘ A`.
-For a smooth map `f` from the total space of a principal `G`-bundle with `f (x · g) = g⁻¹ • f x`,
-the pullback `f^* A` is a connection form. -/
+/-- *Connection forms pulled back from a left action.* Let {lean}`A` be a $`\mathfrak{g}`-valued
+one-form on a manifold with a smooth left action of {lean}`G` such that $`A(\xi_M) = -\xi` and
+$`(a \cdot \cdot)^* A = \operatorname{Ad}(a) \circ A`. For a smooth map {lean}`f` from the total
+space of a principal {lean}`G`-bundle with $`f (x \cdot g) = g^{-1} \cdot f x`, the pullback
+$`f^* A` is a connection form. -/
 theorem isConnectionForm_mpullback_of_apply_op_smul_eq_inv_smul {A : SmoothForm I M EG 1}
     (hAξ : ∀ (y : M) (ξ : GroupLieAlgebra IG G), A.val y ![fundamentalVectorField I ξ y] = -ξ)
     (hAg : ∀ a : G, SmoothForm.mpullback (fun y : M ↦ a • y)

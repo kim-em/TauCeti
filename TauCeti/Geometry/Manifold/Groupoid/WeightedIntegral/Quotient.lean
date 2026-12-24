@@ -14,59 +14,64 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Support
 import TauCeti.Geometry.Manifold.Groupoid.Cutoff
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted integrals over groupoids presenting a manifold
 
-Let `C` be a groupoid whose objects form a Hausdorff manifold, and let `π : C → Y` be a surjective
-local diffeomorphism onto a Hausdorff manifold `Y` whose fibres are the isomorphism classes of `C`:
-`π x = π y` exactly when there is an arrow `x ⟶ y`. Then `C` presents `Y`, as the action groupoid
-of a free properly discontinuous action presents its orbit manifold, except that the isotropy
-groups of `C` need not be trivial; suppose they all have the same finite order `m`. A form `η` on
-`Y` pulls back to an invariant form `π^* η` on the objects, and its weighted integral
-(`TauCeti.Quiver.weightedIntegral`) is the ordinary integral over `Y`, divided by the order of
-the isotropy:
+Let $`C` be a groupoid whose objects form a Hausdorff manifold, and let $`\pi : C \to Y` be a
+surjective local diffeomorphism onto a Hausdorff manifold $`Y` whose fibres are the isomorphism
+classes of $`C`: $`\pi x = \pi y` exactly when there is an arrow $`x \longrightarrow y`. Then $`C`
+presents $`Y`, as the action groupoid of a free properly discontinuous action presents its orbit
+manifold, except that the isotropy groups of $`C` need not be trivial; suppose they all have the
+same finite order $`m`. A form $`\eta` on $`Y` pulls back to an invariant form $`\pi^* \eta` on the
+objects, and its weighted integral ({name}`TauCeti.Quiver.weightedIntegral`) is the ordinary
+integral over $`Y`, divided by the order of the isotropy:
 
-`∫_C π^* η = m⁻¹ ∫_Y η`
+$`\int_C \pi^* \eta = m^{-1} \int_Y \eta`
 
-(`TauCeti.Quiver.weightedIntegral_mpullback_eq_inv_natCast_mul`).
+({forward}`TauCeti.Quiver.weightedIntegral_mpullback_eq_inv_natCast_mul`).
 
-The proof integrates along `π`. For a cutoff function `c`, the integral of `c • π^* η` is the
-integral over `Y` of the fibre sums of `c` times `η`
-(`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`). The fibre of `π` through `x` is the
-isomorphism class of `x`. Each object of the class is the target of exactly `m` arrows out of `x`,
-and the values of `c` at the targets of these arrows sum to one, so the values of `c` on the class
-sum to `m⁻¹` (`TauCeti.Quiver.IsCutoff.finsum_mem_setOf_nonempty_hom_eq_inv`). This holds for
-every cutoff function (`TauCeti.Quiver.integralTopForm_smul_mpullback_eq_inv_natCast_mul`), so
-it does not use the invariance of `π^* η`.
+The proof integrates along $`\pi`. For a cutoff function $`c`, the integral of $`c \cdot \pi^* \eta`
+is the integral over $`Y` of the fibre sums of $`c` times $`\eta`
+({name}`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`). The fibre of $`\pi` through $`x` is
+the isomorphism class of $`x`. Each object of the class is the target of exactly $`m` arrows out of
+$`x`, and the values of $`c` at the targets of these arrows sum to one, so the values of $`c` on the
+class sum to $`m^{-1}` ({name}`TauCeti.Quiver.IsCutoff.finsum_mem_setOf_nonempty_hom_eq_inv`). This
+holds for every cutoff function
+({forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_eq_inv_natCast_mul`), so it does not use
+the invariance of $`\pi^* \eta`.
 
-Both cases of interest are action groupoids `G ⋉ X` of discrete groups in which every stabilizer
-has `m` elements (`TauCeti.ActionGroupoid.weightedIntegral_mpullback_eq_inv_natCast_mul`):
+Both cases of interest are action groupoids $`G \ltimes X` of discrete groups in which every
+stabilizer has $`m` elements
+({forward}`TauCeti.ActionGroupoid.weightedIntegral_mpullback_eq_inv_natCast_mul`):
 
-* for `m = 1`, the weighted integral over the action groupoid of a free properly discontinuous
-  action is the ordinary integral over the orbit manifold `X ⧸ G`, with its descended orientation
-  (`TauCeti.ActionGroupoid.weightedIntegral_mpullback_quotientMk`). This compares orbifold
+* for $`m = 1`, the weighted integral over the action groupoid of a free properly discontinuous
+  action is the ordinary integral over the orbit manifold $`X / G`, with its descended orientation
+  ({forward}`TauCeti.ActionGroupoid.weightedIntegral_mpullback_quotientMk`). This compares orbifold
   integration with integration over a manifold;
-* for the groupoid `K × N ⇒ N` of a finite group `K` acting trivially on a manifold `N`, with
-  `π` the identity, it is `|K|⁻¹ ∫_N η`: the ineffective isotropy is retained, and changes the
-  integral by the factor `|K|⁻¹`.
+* for the groupoid $`K \times N \Rightarrow N` of a finite group $`K` acting trivially on a manifold
+  $`N`, with $`\pi` the identity, it is $`|K|^{-1} \int_N \eta`: the ineffective isotropy is
+  retained, and changes the integral by the factor $`|K|^{-1}`.
 
 ## Main results
 
-* `TauCeti.Quiver.integralTopForm_smul_mpullback_eq_inv_natCast_mul`: the integral of `c • π^* η`
-  is `m⁻¹ ∫_Y η` for every continuous cutoff function `c`.
-* `TauCeti.Quiver.weightedIntegral_mpullback_eq_inv_natCast_mul`: the weighted integral of
-  `π^* η` is `m⁻¹ ∫_Y η`.
-* `TauCeti.ActionGroupoid.weightedIntegral_mpullback_eq_inv_natCast_mul`: the same for the action
-  groupoid of a discrete group whose stabilizers all have `m` elements.
-* `TauCeti.ActionGroupoid.weightedIntegral_mpullback_quotientMk`: on a free quotient, the weighted
-  integral is the integral over the orbit manifold.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_eq_inv_natCast_mul`: the integral of
+  $`c \cdot \pi^* \eta` is $`m^{-1} \int_Y \eta` for every continuous cutoff function $`c`.
+* {forward}`TauCeti.Quiver.weightedIntegral_mpullback_eq_inv_natCast_mul`: the weighted integral of
+  $`\pi^* \eta` is $`m^{-1} \int_Y \eta`.
+* {forward}`TauCeti.ActionGroupoid.weightedIntegral_mpullback_eq_inv_natCast_mul`: the same for the
+  action groupoid of a discrete group whose stabilizers all have $`m` elements.
+* {forward}`TauCeti.ActionGroupoid.weightedIntegral_mpullback_quotientMk`: on a free quotient, the
+  weighted integral is the integral over the orbit manifold.
 
 ## References
 
-* A. Weinstein, *The volume of a differentiable stack*, Lett. Math. Phys. 90 (2009), 353–371
+* A. Weinstein, _The volume of a differentiable stack_, Lett. Math. Phys. 90 (2009), 353–371
   (integration on proper étale groupoids with cutoff functions).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Section 2.1 (integration on orbifolds).
 -/
 
@@ -91,8 +96,8 @@ variable {E EY H HY C Y : Type*}
 
 omit [FiniteDimensional ℝ EY] [IsManifold I 1 C] [T2Space C] [TopologicalSpace (Quiver.Total C)]
   [IsManifold IY 1 Y] [T2Space Y] in
-/-- A form pulled back from `Y` along an open map `π` whose fibres are the isomorphism classes has
-its support in the orbit of a compact set, if its support in `Y` is compact. -/
+/-- A form pulled back from {lean}`Y` along an open map {lean}`π` whose fibres are the isomorphism
+classes has its support in the orbit of a compact set, if its support in {lean}`Y` is compact. -/
 private theorem exists_isCompact_tsupport_mpullback_subset (hπ : Continuous π)
     (hπo : IsOpenMap π) (hπs : Surjective π) (hπC : ∀ x y, π x = π y ↔ Nonempty (x ⟶ y))
     {η : RoughForm IY Y ℝ k} (hηc : IsCompact (_root_.tsupport (α := EY [⋀^Fin k]→L[ℝ] ℝ) η)) :
@@ -105,12 +110,13 @@ private theorem exists_isCompact_tsupport_mpullback_subset (hπ : Continuous π)
   obtain ⟨f⟩ := (hπC z x).1 hzx
   exact ⟨⟨z, x, f⟩, hzK, rfl⟩
 
-/-- **The integral of a cutoff function times a form pulled back from the orbit manifold.** Let
-`C` be a groupoid whose source is a local homeomorphism and whose target is continuous, and let
-`π : C → Y` be a surjective orientation-preserving `C^n` local diffeomorphism, `n ≠ 0`, between
-Hausdorff manifolds, whose fibres are the isomorphism classes of `C`. If every object has `m`
-automorphisms, then for every continuous cutoff function `c` and every continuous compactly
-supported top form `η` on `Y`, `∫ c • π^* η = m⁻¹ ∫_Y η`. -/
+/-- *The integral of a cutoff function times a form pulled back from the orbit manifold.* Let
+{lean}`C` be a groupoid whose source is a local homeomorphism and whose target is continuous, and
+let $`\pi : C \to Y` be a surjective orientation-preserving $`C^n` local diffeomorphism, $`n \ne 0`,
+between Hausdorff manifolds, whose fibres are the isomorphism classes of {lean}`C`. If every object
+has {lean}`m` automorphisms, then for every continuous cutoff function {lean}`c` and every
+continuous compactly supported top form {lean}`η` on {lean}`Y`,
+$`\int c \cdot \pi^* \eta = m^{-1} \int_Y \eta`. -/
 theorem integralTopForm_smul_mpullback_eq_inv_natCast_mul
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     (ht : Continuous (Quiver.Total.right : Quiver.Total C → C))
@@ -139,13 +145,14 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDim
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   [ChartedSpace H' (Quiver.Total C)] [IsManifold J 1 (Quiver.Total C)] [T2Space (Quiver.Total C)]
 
-/-- **The weighted integral of a form pulled back from the orbit manifold.** Let `C` be a groupoid
-whose source and target are `C^n` local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, with a
-continuous cutoff function and an orientation `oT` of the arrows from which the source preserves
-the orientation `o` of the objects. Let `π : C → Y` be a surjective `C^n` local diffeomorphism
-onto a Hausdorff manifold, preserving orientation from `o` to `oY`, whose fibres are the
-isomorphism classes of `C`. If every object has `m` automorphisms, then the weighted integral of
-the pullback of a continuous compactly supported top form `η` on `Y` is `m⁻¹ ∫_Y η`. -/
+/-- *The weighted integral of a form pulled back from the orbit manifold.* Let {lean}`C` be a
+groupoid whose source and target are $`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff
+manifolds, with a continuous cutoff function and an orientation {lean}`oT` of the arrows from which
+the source preserves the orientation {lean}`o` of the objects. Let $`\pi : C \to Y` be a surjective
+$`C^n` local diffeomorphism onto a Hausdorff manifold, preserving orientation from {lean}`o` to
+{lean}`oY`, whose fibres are the isomorphism classes of {lean}`C`. If every object has {lean}`m`
+automorphisms, then the weighted integral of the pullback of a continuous compactly supported top
+form {lean}`η` on {lean}`Y` is $`m^{-1} \int_Y \eta`. -/
 theorem weightedIntegral_mpullback_eq_inv_natCast_mul
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -196,14 +203,14 @@ variable {E EY H HY G X Y : Type*}
   [ContMDiffConstSMul I ∞ G X] [ProperSMul G X]
   [TopologicalSpace Y] [ChartedSpace HY Y] [IsManifold IY 1 Y] [T2Space Y] {k : ℕ}
 
-/-- **Weighted integrals over the action groupoid of a discrete group with stabilizers of one
-order.** Let a discrete group `G` act properly by smooth maps on a second countable manifold `X`,
-and let `π : X → Y` be a surjective smooth local diffeomorphism onto a Hausdorff
-manifold whose fibres are the `G`-orbits, for instance the projection to the orbit manifold of a
-free action. If every stabilizer has `m` elements, then for every orientation
-`o` of the objects of `G ⋉ X` from which `π` preserves an orientation `oY` of `Y`, the weighted
-integral of the pullback of a continuous compactly supported top form `η` on `Y` is
-`m⁻¹ ∫_Y η`. -/
+/-- *Weighted integrals over the action groupoid of a discrete group with stabilizers of one order.*
+Let a discrete group {lean}`G` act properly by smooth maps on a second countable manifold {lean}`X`,
+and let $`\pi : X \to Y` be a surjective smooth local diffeomorphism onto a Hausdorff manifold whose
+fibres are the {lean}`G`-orbits, for instance the projection to the orbit manifold of a free action.
+If every stabilizer has {lean}`m` elements, then for every orientation {lean}`o` of the objects of
+$`G \ltimes X` from which {lean}`π` preserves an orientation {lean}`oY` of {lean}`Y`, the weighted
+integral of the pullback of a continuous compactly supported top form {lean}`η` on {lean}`Y` is
+$`m^{-1} \int_Y \eta`. -/
 theorem weightedIntegral_mpullback_eq_inv_natCast_mul {π : X → Y}
     (hπ : IsLocalDiffeomorph I IY ∞ π) (hπs : Function.Surjective π)
     (hπG : ∀ x y, π x = π y ↔ ∃ g : G, g • x = y) {m : ℕ}
@@ -257,12 +264,13 @@ variable {E H G X : Type*}
   [SecondCountableTopology X] [LocallyCompactSpace X] [ContMDiffConstSMul I ∞ G X]
   [ContinuousConstSMul G X] [ProperlyDiscontinuousSMul G X] [IsCancelSMul G X] {k : ℕ}
 
-/-- **On a free quotient the weighted integral is the integral over the orbit manifold.** Let a
-discrete group `G` act freely and properly discontinuously by smooth maps on a Hausdorff second
-countable manifold `X`, preserving an orientation `oX`. Orient the objects of `G ⋉ X` by `oX`,
-through their identification with `X`, and the orbit manifold `X ⧸ G` by the descended
-orientation. Then the weighted integral over `G ⋉ X` of the pullback of a continuous compactly
-supported top form `η` on `X ⧸ G` is the integral of `η`. -/
+/-- *On a free quotient the weighted integral is the integral over the orbit manifold.* Let a
+discrete group {lean}`G` act freely and properly discontinuously by smooth maps on a Hausdorff
+second countable manifold {lean}`X`, preserving an orientation {lean}`oX`. Orient the objects of
+$`G \ltimes X` by {lean}`oX`, through their identification with {lean}`X`, and the orbit manifold
+$`X / G` by the descended orientation. Then the weighted integral over $`G \ltimes X` of the
+pullback of a continuous compactly supported top form {lean}`η` on $`X / G` is the integral of
+{lean}`η`. -/
 theorem weightedIntegral_mpullback_quotientMk {oX : Manifold.Orientation I X (Fin k)}
     (hoX : ∀ (g : G) x, Manifold.Orientation.IsOrientationPreservingAt oX oX (g • ·) x)
     {η : RoughForm I (orbitRel.Quotient G X) ℝ k} (hη : IsSmoothForm I 0 η)

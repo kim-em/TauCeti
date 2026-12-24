@@ -9,53 +9,60 @@ public import TauCeti.Geometry.Manifold.GroupAction.Slice.Linear
 public import TauCeti.Geometry.Manifold.GroupAction.Slice.Theorem
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tube of a linear slice
 
-Let a finite-dimensional real Lie group `G` act smoothly on a manifold `M`, let `K` be a closed
-subgroup of `G` with a Lie group structure, and let `V` be a finite-dimensional representation of
-`K`. A linear slice `ι : W → M` (`TauCeti.IsLinearSlice`), on a `K`-invariant open neighbourhood `W`
-of `0` in `V`, is the fibre of a **tube**: the action map
+Let a finite-dimensional real Lie group $`G` act smoothly on a manifold $`M`, let $`K` be a closed
+subgroup of $`G` with a Lie group structure, and let $`V` be a finite-dimensional representation of
+$`K`. A linear slice $`\iota : W \to M` ({name}`TauCeti.IsLinearSlice`), on a $`K`-invariant open
+neighbourhood $`W` of $`0` in $`V`, is the fibre of a *tube*: the action map
 
-`G ×_K W → M`, `[g, v] ↦ g • ι v`
+$`G \times_K W \to M`, $`[g, v] \mapsto g \cdot \iota v`
 
-is a `G`-equivariant diffeomorphism onto the open `G`-invariant neighbourhood `G • ι(W)` of the
-orbit `G • ι 0` (`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`). The proof
+is a $`G`-equivariant diffeomorphism onto the open $`G`-invariant neighbourhood $`G \cdot \iota(W)`
+of the orbit $`G \cdot \iota 0`
+({forward}`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`). The proof
 (Diez–Rudolph, §2.2) uses only the conditions (SL1)–(SL3) of a slice, not properness:
 
-* the action map is injective on `G ×_K W`: if `g • ι v = g' • ι v'`, then `g'⁻¹ g` moves `ι v`
-  into the slice, so it lies in `K` by (SL2), and `ι (g'⁻¹ g • v) = ι v'` by (SL1); as `ι` is
-  injective on `W`, `[g, v] = [g', g'⁻¹ g • v] = [g', v']`;
-* it is a local diffeomorphism at `[1, v]`: by (SL3), `Φ (m, w) = χ m • ι w` is a diffeomorphism of
-  `O × W` onto an open set, and `(m, w) ↦ [χ m, w]` composed with `Φ⁻¹` is a smooth inverse of the
-  action map near `[1, v]`. By equivariance it is then a local diffeomorphism at every `[g, v]`.
+* the action map is injective on $`G \times_K W`: if $`g \cdot \iota v = g' \cdot \iota v'`, then
+  $`g'^{-1} g` moves $`\iota v` into the slice, so it lies in $`K` by (SL2), and
+  $`\iota (g'^{-1} g \cdot v) = \iota v'` by (SL1); as $`\iota` is injective on $`W`,
+  $`[g, v] = [g', g'^{-1} g \cdot v] = [g', v']`;
+* it is a local diffeomorphism at $`[1, v]`: by (SL3), $`\Phi (m, w) = \chi m \cdot \iota w` is a
+  diffeomorphism of $`O \times W` onto an open set, and $`(m, w) \mapsto [\chi m, w]` composed with
+  $`\Phi^{-1}` is a smooth inverse of the action map near $`[1, v]`. By equivariance it is then a
+  local diffeomorphism at every $`[g, v]`.
 
 An injective local diffeomorphism is a diffeomorphism onto its open image
-(`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_of_injOn`).
+({name}`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_of_injOn`).
 
-For a proper action, the slice theorem `TauCeti.exists_isLinearSlice_of_finiteDimensional`
-provides the slice, so there is a tube around every orbit: if `σ : V → M` is smooth and
-`K`-equivariant near `0`, for the stabilizer `K` of `σ 0`, with differential at `0` injective with
-range a complement of the orbit tangent space `𝔤 · σ 0`, then `[g, v] ↦ g • σ v` is a
-`G`-equivariant diffeomorphism from `G ×_K W` onto `G • σ(W)` for a `K`-invariant open
-neighbourhood `W` of `0` (`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`).
-Replacing `σ` by the constant `σ 0` off `W` keeps it `K`-equivariant, so that the action map
-descends to `G ×_K V`.
+For a proper action, the slice theorem {name}`TauCeti.exists_isLinearSlice_of_finiteDimensional`
+provides the slice, so there is a tube around every orbit: if $`\sigma : V \to M` is smooth and
+$`K`-equivariant near $`0`, for the stabilizer $`K` of $`\sigma 0`, with differential at $`0`
+injective with range a complement of the orbit tangent space $`\mathfrak{g} \cdot \sigma 0`, then
+$`[g, v] \mapsto g \cdot \sigma v` is a $`G`-equivariant diffeomorphism from $`G \times_K W` onto
+$`G \cdot \sigma(W)` for a $`K`-invariant open neighbourhood $`W` of $`0`
+({forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`). Replacing
+$`\sigma` by the constant $`\sigma 0` off $`W` keeps it $`K`-equivariant, so that the action map
+descends to $`G \times_K V`.
 
 ## Main results
 
-* `TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`: a linear slice is the
-  fibre of the tube `G ×_K W ≅ G • ι(W)`.
-* `TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`: the tube around an orbit
-  of a proper action, for a slice given near the base point.
+* {forward}`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`: a linear slice is
+  the fibre of the tube $`G \times_K W \cong G \cdot \iota(W)`.
+* {forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`: the tube around
+  an orbit of a proper action, for a slice given near the base point.
 
 ## References
 
-* T. Diez and G. Rudolph, *Slice theorem and orbit type stratification in infinite dimensions*,
-  Differential Geometry and its Applications **65** (2019), Section 2.2 (a slice is the fibre of a
+* T. Diez and G. Rudolph, _Slice theorem and orbit type stratification in infinite dimensions_,
+  Differential Geometry and its Applications *65* (2019), Section 2.2 (a slice is the fibre of a
   tube).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.25.
 -/
 
@@ -88,7 +95,8 @@ variable {ι : V →ₑ[((↑) : K → G)] M} {W : Set V}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [LieGroup I ∞ G] [IsClosed (K : Set G)]
   [FiniteDimensional ℝ V] [ContMDiffSMul I IM ∞ G M] in
-/-- The action map `[g, v] ↦ g • ι v` of a linear slice `ι` on `W` is injective on `G ×_K W`. -/
+/-- The action map $`[g, v] \mapsto g \cdot \iota v` of a linear slice {lean}`ι` on {lean}`W` is
+injective on $`G \times_K W`. -/
 private theorem injOn_liftRightTranslation (h : IsLinearSlice I IM K ι W) :
     InjOn (liftRightTranslation ι)
       {y | ∃ g, ∃ v ∈ W, y = BalancedProduct.mk K (K.toRightTranslation g) v} := by
@@ -100,9 +108,10 @@ private theorem injOn_liftRightTranslation (h : IsLinearSlice I IM K ι W) :
     rw [h.map_smul _ v hv, Subgroup.coe_mk, mul_smul, heq, inv_smul_smul])
   rw [← hkv, ← mk_toRightTranslation_mul, Subgroup.coe_mk, mul_inv_cancel_left]
 
-/-- The action map of a linear slice `ι` on `W` is a local diffeomorphism at `[1, v]` for `v ∈ W`:
-in the coordinates `ψ (m, w) = [χ m, w]` of `G ×_K W` given by the local section `χ` of (SL3), it is
-the diffeomorphism `Φ (m, w) = χ m • ι w`, so `ψ ∘ Φ⁻¹` is a smooth local inverse. -/
+/-- The action map of a linear slice {lean}`ι` on {lean}`W` is a local diffeomorphism at $`[1, v]`
+for $`v \in W`: in the coordinates $`\psi (m, w) = [\chi m, w]` of $`G \times_K W` given by the
+local section $`\chi` of (SL3), it is the diffeomorphism $`\Phi (m, w) = \chi m \cdot \iota w`, so
+$`\psi \circ \Phi^{-1}` is a smooth local inverse. -/
 private theorem isLocalDiffeomorphAt_liftRightTranslation (h : IsLinearSlice I IM K ι W) {v : V}
     (hv : v ∈ W) :
     letI := rightTranslationChartedSpace K V I 𝓘(ℝ, V) F
@@ -155,17 +164,18 @@ private theorem isLocalDiffeomorphAt_liftRightTranslation (h : IsLinearSlice I I
     ← show Φ (0, v) = ι v by rw [hΦ _ h0v]; simp [hχ0]]
   exact Φ.map_source' (hsrc ▸ h0v)
 
-/-- **A linear slice is the fibre of a tube** (Diez–Rudolph, §2.2). Let `ι : V → M` be
-`K`-equivariant, and let it restrict to a linear slice on `W`. Then there is a partial
-diffeomorphism `Φ` of `G ×_K V` into `M` such that
+/-- *A linear slice is the fibre of a tube* (Diez–Rudolph, §2.2). Let $`\iota : V \to M` be
+{lean}`K`-equivariant, and let it restrict to a linear slice on {lean}`W`. Then there is a partial
+diffeomorphism $`\Phi` of $`G \times_K V` into {lean}`M` such that
 
-* `Φ` is the action map `[g, v] ↦ g • ι v`;
-* its source is the open subset `G ×_K W` of the classes `[g, v]` with `v ∈ W`;
-* its target is the open `G`-invariant neighbourhood `G • ι(W)` of the orbit `G • ι 0`;
-* its inverse is `G`-equivariant.
+* $`\Phi` is the action map $`[g, v] \mapsto g \cdot \iota v`;
+* its source is the open subset $`G \times_K W` of the classes $`[g, v]` with $`v \in W`;
+* its target is the open {lean}`G`-invariant neighbourhood $`G \cdot \iota(W)` of the orbit
+  $`G \cdot \iota 0`;
+* its inverse is {lean}`G`-equivariant.
 
-The action map is injective on `G ×_K W` by (SL1) and (SL2), and a local diffeomorphism by (SL3);
-no properness of the action is needed. -/
+The action map is injective on $`G \times_K W` by (SL1) and (SL2), and a local diffeomorphism by
+(SL3); no properness of the action is needed. -/
 theorem exists_partialDiffeomorph_liftRightTranslation (h : IsLinearSlice I IM K ι W) :
     letI := rightTranslationChartedSpace K V I 𝓘(ℝ, V) F
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × V)) IM
@@ -187,22 +197,24 @@ end IsLinearSlice
 
 namespace BalancedProduct
 
-/-- **The tube around an orbit of a proper action.** Let `G` act properly on a boundaryless
-manifold `M`, let `K` be the stabilizer of `σ 0`, with a Lie group structure, and let `V` be a
-finite-dimensional representation of `K`. Let `σ : V → M` be smooth and `K`-equivariant near `0`,
-with differential at `0` injective with range a complement of the orbit tangent space `𝔤 · σ 0`.
-Then there are a `K`-invariant open neighbourhood `W` of `0` and a partial diffeomorphism `Φ` of
-`G ×_K V` into `M` such that
+/-- *The tube around an orbit of a proper action.* Let {lean}`G` act properly on a boundaryless
+manifold {lean}`M`, let {lean}`K` be the stabilizer of {lean}`σ 0`, with a Lie group structure, and
+let {lean}`V` be a finite-dimensional representation of {lean}`K`. Let $`\sigma : V \to M` be smooth
+and {lean}`K`-equivariant near $`0`, with differential at $`0` injective with range a complement of
+the orbit tangent space $`\mathfrak{g} \cdot \sigma 0`. Then there are a {lean}`K`-invariant open
+neighbourhood $`W` of $`0` and a partial diffeomorphism $`\Phi` of $`G \times_K V` into {lean}`M`
+such that
 
-* its source is the open subset `G ×_K W` of the classes `[g, v]` with `v ∈ W`;
-* `Φ [g, v] = g • σ v` there;
-* its target is the open `G`-invariant neighbourhood `G • σ(W)` of the orbit `G • σ 0`;
-* its inverse is `G`-equivariant.
+* its source is the open subset $`G \times_K W` of the classes $`[g, v]` with $`v \in W`;
+* $`\Phi [g, v] = g \cdot \sigma v` there;
+* its target is the open {lean}`G`-invariant neighbourhood $`G \cdot \sigma(W)` of the orbit
+  $`G \cdot \sigma 0`;
+* its inverse is {lean}`G`-equivariant.
 
-The slice theorem `TauCeti.exists_isLinearSlice_of_finiteDimensional` makes `σ` a linear slice on
-`W`, which is the fibre of the tube by
-`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`. This covers the
-restriction of a local addition, or of the Riemannian exponential map at `σ 0`, to a linear
+The slice theorem {name}`TauCeti.exists_isLinearSlice_of_finiteDimensional` makes {lean}`σ` a linear
+slice on $`W`, which is the fibre of the tube by
+{name}`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`. This covers the
+restriction of a local addition, or of the Riemannian exponential map at {lean}`σ 0`, to a linear
 slice. -/
 theorem exists_partialDiffeomorph_smul_of_eventually [IsManifold IM ∞ M] [CompleteSpace EM]
     [ProperSMul G M] [BoundarylessManifold IM M] {σ : V → M}

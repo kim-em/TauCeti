@@ -13,62 +13,66 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short periodic orbits of vector fields are constant
 
-Let `v` be a `C¹` vector field on a compact boundaryless manifold `M` modelled on a
-finite-dimensional space. There is a time `T₀ > 0` such that every periodic integral curve of `v`
-with a period `T ∈ (0, T₀]` is constant
-(`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic`). Rescaling time, for every
-`ε ∈ (0, T₀]` the `1`-periodic solutions of the field `ε v` are constant
-(`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const`): they are the curves
-`t ↦ γ (ε t)` for the `ε`-periodic integral curves `γ` of `v`. Applied to the Hamiltonian vector
-field of `εH`, this says that a small multiple of an autonomous Hamiltonian on a closed manifold
-has only constant `1`-periodic orbits, the first step in comparing Hamiltonian Floer homology of a
-`C²`-small Morse function with its Morse homology.
+Let $`v` be a $`C^1` vector field on a compact boundaryless manifold $`M` modelled on a
+finite-dimensional space. There is a time $`T_0 > 0` such that every periodic integral curve of $`v`
+with a period $`T \in (0, T_0]` is constant
+({forward}`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic`). Rescaling time, for
+every $`\varepsilon \in (0, T_0]` the $`1`-periodic solutions of the field $`\varepsilon v` are
+constant ({forward}`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const`): they are the
+curves $`t \mapsto \gamma(\varepsilon t)` for the $`\varepsilon`-periodic integral curves $`\gamma`
+of $`v`. Applied to the Hamiltonian vector field of $`\varepsilon H`, this says that a small
+multiple of an autonomous Hamiltonian on a closed manifold has only constant $`1`-periodic orbits,
+the first step in comparing Hamiltonian Floer homology of a $`C^2`-small Morse function with its
+Morse homology.
 
-The proof is local. Near a point `p`, read the field in the extended chart at `p`: it is `C¹`
-there, hence `K`-Lipschitz near the image of `p`. The flow of `v` is continuous at `(p, 0)`, so
-there are a neighbourhood `W` of `p` and a time `δ > 0` such that every trajectory starting in `W`
-stays in this chart region up to time `δ`. A periodic trajectory of period `T ≤ δ` takes all its
-values before time `T`, so it stays in the chart region for all time, where it is a periodic
-solution of a Lipschitz equation. Yorke's theorem
-(`TauCeti.exists_pos_forall_periodic_eq_const_of_lipschitzOnWith`) makes it constant once `K T` is
-smaller than a constant depending only on the model space
-(`TauCeti.exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic`). Finitely many such
-neighbourhoods cover the compact manifold, and `T₀` is the least of their times.
+The proof is local. Near a point $`p`, read the field in the extended chart at $`p`: it is $`C^1`
+there, hence $`K`-Lipschitz near the image of $`p`. The flow of $`v` is continuous at $`(p, 0)`, so
+there are a neighbourhood $`W` of $`p` and a time $`\delta > 0` such that every trajectory starting
+in $`W` stays in this chart region up to time $`\delta`. A periodic trajectory of period
+$`T \le \delta` takes all its values before time $`T`, so it stays in the chart region for all time,
+where it is a periodic solution of a Lipschitz equation. Yorke's theorem
+({name}`TauCeti.exists_pos_forall_periodic_eq_const_of_lipschitzOnWith`) makes it constant once
+$`K T` is smaller than a constant depending only on the model space
+({forward}`TauCeti.exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic`). Finitely many
+such neighbourhoods cover the compact manifold, and $`T_0` is the least of their times.
 
-The same covering argument applies to a compact subset `K` of a manifold that need not be compact:
-periodic trajectories of small period starting in `K` are constant
-(`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact`), and so are the
-`1`-periodic solutions of `ε v` starting in `K` for small `ε > 0`
-(`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`). This is the form
-used on a noncompact symplectic manifold, such as the completion of a Liouville domain, for a
+The same covering argument applies to a compact subset $`K` of a manifold that need not be compact:
+periodic trajectories of small period starting in $`K` are constant
+({forward}`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact`), and so
+are the $`1`-periodic solutions of $`\varepsilon v` starting in $`K` for small $`\varepsilon > 0`
+({forward}`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`). This is the
+form used on a noncompact symplectic manifold, such as the completion of a Liouville domain, for a
 Hamiltonian that is a small multiple of a fixed function only on a compact region.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic`: near every point,
+* {forward}`TauCeti.exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic`: near every point,
   periodic trajectories of small period are constant.
-* `TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact`,
-  `TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`: the same through a
-  compact set of an arbitrary boundaryless manifold.
-* `TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic`: on a compact manifold,
-  periodic trajectories of period at most some `T₀ > 0` are constant.
-* `TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const`: on a compact manifold, for
-  every small `ε > 0` the `1`-periodic solutions of `ε v` are constant.
-* `TauCeti.exists_pos_forall_flowOf_eq_self_iff_of_isCompact`,
-  `TauCeti.exists_pos_forall_flowOf_eq_self_iff`: on a compact set, where the flow is defined, or on
-  a compact manifold, for every small `t ≠ 0` the time-`t` map of the flow fixes exactly the zeros
-  of the field.
+* {forward}`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact`,
+  {forward}`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`: the same
+  through a compact set of an arbitrary boundaryless manifold.
+* {forward}`TauCeti.exists_pos_forall_isMIntegralCurve_eq_const_of_periodic`: on a compact manifold,
+  periodic trajectories of period at most some $`T_0 > 0` are constant.
+* {forward}`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const`: on a compact manifold,
+  for every small $`\varepsilon > 0` the $`1`-periodic solutions of $`\varepsilon v` are constant.
+* {forward}`TauCeti.exists_pos_forall_flowOf_eq_self_iff_of_isCompact`,
+  {forward}`TauCeti.exists_pos_forall_flowOf_eq_self_iff`: on a compact set, where the flow is
+  defined, or on a compact manifold, for every small $`t \ne 0` the time-$`t` map of the flow fixes
+  exactly the zeros of the field.
 
 ## References
 
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
   22 (1969), 509–512.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 1 (the Hamiltonian `εH` of a Morse function `H`).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 1 (the Hamiltonian $`\varepsilon H` of a Morse function $`H`).
 -/
 
 public section
@@ -84,9 +88,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M] [BoundarylessManifold I M] [T2Space M] {v : (x : M) → TangentSpace I x}
 
-/-- **Periodic trajectories of small period near a point are constant.** For a `C¹` vector field
-`v` and a point `p`, there are a neighbourhood `W` of `p` and a time `δ > 0` such that every
-`T`-periodic integral curve of `v` starting in `W`, with `0 < T ≤ δ`, is constant. -/
+/-- *Periodic trajectories of small period near a point are constant.* For a $`C^1` vector field
+{lean}`v` and a point {lean}`p`, there are a neighbourhood $`W` of {lean}`p` and a time
+$`\delta > 0` such that every $`T`-periodic integral curve of {lean}`v` starting in $`W`, with
+$`0 < T \le \delta`, is constant. -/
 theorem exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (p : M) :
     ∃ W ∈ 𝓝 p, ∃ δ > (0 : ℝ), ∀ γ : ℝ → M, IsMIntegralCurve γ v → γ 0 ∈ W →
@@ -141,10 +146,10 @@ theorem exists_mem_nhds_forall_isMIntegralCurve_eq_const_of_periodic
   funext t
   exact φ.injOn (hγN t).1 (hγN 0).1 (congrFun hconst t)
 
-/-- **Periodic trajectories of small period through a compact set are constant.** For a `C¹`
-vector field `v` on a boundaryless manifold modelled on a finite-dimensional space and a compact
-set `K`, there is `T₀ > 0` such that every `T`-periodic integral curve of `v` starting in `K`, with
-`0 < T ≤ T₀`, is constant. -/
+/-- *Periodic trajectories of small period through a compact set are constant.* For a $`C^1` vector
+field {lean}`v` on a boundaryless manifold modelled on a finite-dimensional space and a compact set
+{lean}`K`, there is $`T_0 > 0` such that every $`T`-periodic integral curve of {lean}`v` starting in
+{lean}`K`, with $`0 < T \le T_0`, is constant. -/
 theorem exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {K : Set M} (hK : IsCompact K) :
     ∃ T₀ > (0 : ℝ), ∀ γ : ℝ → M, IsMIntegralCurve γ v → γ 0 ∈ K →
@@ -159,10 +164,11 @@ theorem exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact
   obtain ⟨p, hps, hp⟩ := mem_iUnion₂.1 (hs hγK)
   exact hγ p γ hγv hp T hT (hTT₀.trans (hle p hps)) hper
 
-/-- **Small multiples of a vector field have only constant `1`-periodic solutions through a
-compact set.** For a `C¹` vector field `v` on a boundaryless manifold modelled on a
-finite-dimensional space and a compact set `K`, there is `ε₀ > 0` such that for `0 < ε ≤ ε₀`
-every `1`-periodic solution of the field `ε v` starting in `K` is constant. -/
+/-- *Small multiples of a vector field have only constant $`1`-periodic solutions through a compact
+set.* For a $`C^1` vector field {lean}`v` on a boundaryless manifold modelled on a
+finite-dimensional space and a compact set {lean}`K`, there is $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon \le \varepsilon_0` every $`1`-periodic solution of the field $`\varepsilon v`
+starting in {lean}`K` is constant. -/
 theorem exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {K : Set M} (hK : IsCompact K) :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
@@ -179,11 +185,11 @@ theorem exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact
   funext t
   simpa [hε.ne'] using congrFun hconst (t * ε)
 
-/-- **Short-time fixed points of the flow through a compact set are rest points.** For a `C¹`
-vector field `v` on a boundaryless manifold modelled on a finite-dimensional space and a compact
-set `K`, there is `T₀ > 0` such that for every time `t` with `0 < |t| ≤ T₀` the points `x` of `K`
-at which the flow is defined at time `t` and returns to `x` are exactly the zeros of `v` in `K`.
-The field need not be complete. -/
+/-- *Short-time fixed points of the flow through a compact set are rest points.* For a $`C^1` vector
+field {lean}`v` on a boundaryless manifold modelled on a finite-dimensional space and a compact set
+{lean}`K`, there is $`T_0 > 0` such that for every time $`t` with $`0 < |t| \le T_0` the points $`x`
+of {lean}`K` at which the flow is defined at time $`t` and returns to $`x` are exactly the zeros of
+{lean}`v` in {lean}`K`. The field need not be complete. -/
 theorem exists_pos_forall_flowOf_eq_self_iff_of_isCompact
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {K : Set M} (hK : IsCompact K) :
     ∃ T₀ > (0 : ℝ), ∀ t, t ≠ 0 → |t| ≤ T₀ → ∀ x ∈ K,
@@ -210,9 +216,9 @@ theorem exists_pos_forall_flowOf_eq_self_iff_of_isCompact
 
 variable [CompactSpace M]
 
-/-- **Periodic trajectories of small period are constant.** For a `C¹` vector field `v` on a
-compact boundaryless manifold modelled on a finite-dimensional space, there is `T₀ > 0` such that
-every `T`-periodic integral curve of `v` with `0 < T ≤ T₀` is constant. -/
+/-- *Periodic trajectories of small period are constant.* For a $`C^1` vector field {lean}`v` on a
+compact boundaryless manifold modelled on a finite-dimensional space, there is $`T_0 > 0` such that
+every $`T`-periodic integral curve of {lean}`v` with $`0 < T \le T_0` is constant. -/
 theorem exists_pos_forall_isMIntegralCurve_eq_const_of_periodic
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ∃ T₀ > (0 : ℝ), ∀ γ : ℝ → M, IsMIntegralCurve γ v →
@@ -221,9 +227,10 @@ theorem exists_pos_forall_isMIntegralCurve_eq_const_of_periodic
     exists_pos_forall_isMIntegralCurve_eq_const_of_periodic_of_isCompact hv isCompact_univ
   exact ⟨T₀, hT₀, fun γ hγ ↦ h γ hγ (mem_univ _)⟩
 
-/-- **Small multiples of a vector field have only constant `1`-periodic solutions.** For a `C¹`
-vector field `v` on a compact boundaryless manifold modelled on a finite-dimensional space, there
-is `ε₀ > 0` such that for `0 < ε ≤ ε₀` every `1`-periodic solution of the field `ε v` is constant.
+/-- *Small multiples of a vector field have only constant $`1`-periodic solutions.* For a $`C^1`
+vector field {lean}`v` on a compact boundaryless manifold modelled on a finite-dimensional space,
+there is $`\varepsilon_0 > 0` such that for $`0 < \varepsilon \le \varepsilon_0` every $`1`-periodic
+solution of the field $`\varepsilon v` is constant.
 -/
 theorem exists_pos_forall_mem_periodicSolutions_smul_eq_const
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
@@ -233,10 +240,10 @@ theorem exists_pos_forall_mem_periodicSolutions_smul_eq_const
     exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact hv isCompact_univ
   exact ⟨ε₀, hε₀, fun ε hε hεε₀ γ hγ ↦ h ε hε hεε₀ γ hγ (mem_univ _)⟩
 
-/-- **Short-time fixed points of the flow are rest points.** For a `C¹` vector field `v` on a
-compact boundaryless manifold modelled on a finite-dimensional space, there is `T₀ > 0` such that
-for every time `t` with `0 < |t| ≤ T₀` the time-`t` map of the flow fixes exactly the zeros of
-`v`. -/
+/-- *Short-time fixed points of the flow are rest points.* For a $`C^1` vector field {lean}`v` on a
+compact boundaryless manifold modelled on a finite-dimensional space, there is $`T_0 > 0` such that
+for every time $`t` with $`0 < |t| \le T_0` the time-$`t` map of the flow fixes exactly the zeros of
+{lean}`v`. -/
 theorem exists_pos_forall_flowOf_eq_self_iff
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ∃ T₀ > (0 : ℝ), ∀ t, t ≠ 0 → |t| ≤ T₀ → ∀ x, flowOf v t x = x ↔ v x = 0 := by

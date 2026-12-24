@@ -10,44 +10,49 @@ public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Topology.FiberBundle.GroupCocycle
 import TauCeti.Geometry.Manifold.FiberBundle.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibre bundles glued from smooth cocycles
 
-Let `G` be a group modelled on `IG`, acting `C^n`-smoothly on a manifold `F` modelled on `IF`, and
-let `c i j : B → G` be a cocycle on an open cover `U` of a manifold `B` modelled on `IB`, with the
-composition convention `c j k b * c i j b = c i k b` of `TauCeti.fiberBundleCoreOfGroupCocycle`.
-When the transition functions `c i j` are `C^n` on the overlaps, the bundle glued from `c` is a
-`C^n` fibre bundle (`TauCeti.contMDiffFiberBundle_fiberBundleCoreOfGroupCocycle`). Hence, when
-`B` and `F` are `C^n` manifolds, its total space, charted through the fibre by
-`TauCeti.ManifoldTotalSpace`, is a `C^n` manifold whose projection is a `C^n` submersion.
+Let $`G` be a group modelled on $`\mathit{IG}`, acting $`C^n`-smoothly on a manifold $`F` modelled
+on $`\mathit{IF}`, and let $`c i j : B \to G` be a cocycle on an open cover $`U` of a manifold $`B`
+modelled on $`\mathit{IB}`, with the composition convention
+$`c(j, k, b) \cdot c(i, j, b) = c(i, k, b)` of {name}`TauCeti.fiberBundleCoreOfGroupCocycle`. When
+the transition functions $`c(i, j)` are $`C^n` on the overlaps, the bundle glued from $`c` is a
+$`C^n` fibre bundle ({forward}`TauCeti.contMDiffFiberBundle_fiberBundleCoreOfGroupCocycle`). Hence,
+when $`B` and $`F` are $`C^n` manifolds, its total space, charted through the fibre by
+{name}`TauCeti.ManifoldTotalSpace`, is a $`C^n` manifold whose projection is a $`C^n` submersion.
 
-With `F = G` acted on by left multiplication, the glued bundle is a principal `G`-bundle
-(`TauCeti.principalBundle_fiberBundleCoreOfGroupCocycle`). Thus a `C^n` cocycle with values in a
-`C^n` Lie group glues to a `C^n` principal bundle, whose charts have the transition functions `c`,
-and whose right action and division map are `C^n`.
+With $`F = G` acted on by left multiplication, the glued bundle is a principal $`G`-bundle
+({name}`TauCeti.principalBundle_fiberBundleCoreOfGroupCocycle`). Thus a $`C^n` cocycle with values
+in a $`C^n` Lie group glues to a $`C^n` principal bundle, whose charts have the transition functions
+$`c`, and whose right action and division map are $`C^n`.
 
-Changing the charts by a `C^n` `0`-cochain `h` with values in a `C^n` Lie group replaces `c` by the
-cohomologous cocycle `c' i j b = (h j b)⁻¹ * c i j b * h i b`. The homeomorphism
-`TauCeti.homeomorphOfCohomologous` between the two glued bundles, acting by `(h i b)⁻¹` on the
-fibre coordinates of chart `i`, is then a `C^n` diffeomorphism of total spaces
-(`TauCeti.diffeomorphOfCohomologous`), which is equivariant when `F = G`
-(`TauCeti.homeomorphOfCohomologous_mk_smul`). Neither statement needs smoothness of `c` or `c'`.
+Changing the charts by a $`C^n` $`0`-cochain $`h` with values in a $`C^n` Lie group replaces $`c` by
+the cohomologous cocycle $`c'(i, j, b) = h(j, b)^{-1} \cdot c(i, j, b) \cdot h(i, b)`. The
+homeomorphism {name}`TauCeti.homeomorphOfCohomologous` between the two glued bundles, acting by
+$`(h i b)^{-1}` on the fibre coordinates of chart $`i`, is then a $`C^n` diffeomorphism of total
+spaces ({forward}`TauCeti.diffeomorphOfCohomologous`), which is equivariant when $`F = G`
+({name}`TauCeti.homeomorphOfCohomologous_mk_smul`). Neither statement needs smoothness of $`c` or
+$`c'`.
 
 ## Main results
 
-* `TauCeti.contMDiffFiberBundle_fiberBundleCoreOfGroupCocycle`: a `C^n` cocycle glues to a `C^n`
-  fibre bundle.
-* `TauCeti.diffeomorphOfCohomologous`: bundles glued from cocycles that are cohomologous through a
-  `C^n` `0`-cochain are `C^n` diffeomorphic over the base.
-* `TauCeti.diffeomorphOfTrivialGroupCocycle`: when the overlap cocycle is `1`, the fibre
-  coordinates of `TauCeti.ManifoldTotalSpace` give a `C^n` diffeomorphism to `B × F`, equivariant
-  for the principal right action when `F = G`
-  (`Bundle.TotalSpace.diffeomorphOfTrivialGroupCocycle_mk_smul`).
+* {forward}`TauCeti.contMDiffFiberBundle_fiberBundleCoreOfGroupCocycle`: a $`C^n` cocycle glues to a
+  $`C^n` fibre bundle.
+* {forward}`TauCeti.diffeomorphOfCohomologous`: bundles glued from cocycles that are cohomologous
+  through a $`C^n` $`0`-cochain are $`C^n` diffeomorphic over the base.
+* {forward}`TauCeti.diffeomorphOfTrivialGroupCocycle`: when the overlap cocycle is $`1`, the fibre
+  coordinates of {name}`TauCeti.ManifoldTotalSpace` give a $`C^n` diffeomorphism to $`B \times F`,
+  equivariant for the principal right action when $`F = G`
+  ({forward}`Bundle.TotalSpace.diffeomorphOfTrivialGroupCocycle_mk_smul`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.2 and Corollary 10.8 (principal bundles from cocycles, and the change of cocycle under a
   change of local sections).
 -/
@@ -77,9 +82,9 @@ variable {n : ℕ∞ω} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (hcontinuous : ∀ i j, ContinuousOn (c i j) (U i ∩ U j))
 
 variable (n IB IF F) in
-/-- **A `C^n` cocycle glues to a `C^n` fibre bundle.** If `G` acts `C^n`-smoothly on `F` and the
-transition functions `c i j` are `C^n` on the overlaps, then the bundle glued from `c` is a `C^n`
-fibre bundle. -/
+/-- *A $`C^n` cocycle glues to a $`C^n` fibre bundle.* If {lean}`G` acts $`C^n`-smoothly on
+{lean}`F` and the transition functions $`c(i, j)` are $`C^n` on the overlaps, then the bundle glued
+from {lean}`c` is a $`C^n` fibre bundle. -/
 theorem contMDiffFiberBundle_fiberBundleCoreOfGroupCocycle [ContMDiffSMul IG IF n G F]
     (hsmooth : ∀ i j, ContMDiffOn IB IG n (c i j) (U i ∩ U j)) :
     ContMDiffFiberBundle n F
@@ -94,9 +99,9 @@ variable {U c hc hU indexAt hindex hcontinuous} (c' : ι → ι → B → G)
   (hc' : ∀ i j k b, b ∈ U i ∩ U j ∩ U k → c' j k b * c' i j b = c' i k b)
   (hcontinuous' : ∀ i j, ContinuousOn (c' i j) (U i ∩ U j))
 
-/-- A fibrewise map between bundles glued from `c` and `c'`, which acts by `k i b` on the fibre
-coordinates of chart `i`, is `C^n` for the charts through the fibre when the `k i` are `C^n` on the
-charts. -/
+/-- A fibrewise map between bundles glued from {lean}`c` and {lean}`c'`, which acts by $`k(i, b)` on
+the fibre coordinates of chart $`i`, is $`C^n` for the charts through the fibre when the $`k(i)` are
+$`C^n` on the charts. -/
 private theorem contMDiff_of_localTriv_snd [ContMDiffSMul IG IF n G F]
     (f : TotalSpace F (fiberBundleCoreOfGroupCocycle U c hc F hU indexAt hindex hcontinuous).Fiber →
       TotalSpace F (fiberBundleCoreOfGroupCocycle U c' hc' F hU indexAt hindex hcontinuous').Fiber)
@@ -132,11 +137,11 @@ variable [LieGroup IG n G] [ContMDiffSMul IG IF n G F] (h : ι → B → G)
   (hcc' : ∀ i j b, b ∈ U i ∩ U j → c' i j b = (h j b)⁻¹ * c i j b * h i b)
 
 variable (IF) in
-/-- **Cohomologous cocycles glue to diffeomorphic bundles.** If `c' i j = (h j)⁻¹ * c i j * h i`
-on the overlaps for a `C^n` `0`-cochain `h` with values in a `C^n` Lie group acting `C^n`-smoothly
-on `F`, then the total spaces of the bundles glued from `c` and `c'`, charted through the fibre,
-are `C^n` diffeomorphic over the base, by the map acting by `(h i b)⁻¹` on the fibre coordinates of
-chart `i`. -/
+/-- *Cohomologous cocycles glue to diffeomorphic bundles.* If
+{lean}`∀ i j, c' i j = (h j)⁻¹ * c i j * h i` on the overlaps for a $`C^n` $`0`-cochain {lean}`h`
+with values in a $`C^n` Lie group acting $`C^n`-smoothly on {lean}`F`, then the total spaces of the
+bundles glued from {lean}`c` and {lean}`c'`, charted through the fibre, are $`C^n` diffeomorphic
+over the base, by the map acting by $`(h i b)^{-1}` on the fibre coordinates of chart $`i`. -/
 def diffeomorphOfCohomologous :
     ManifoldTotalSpace F
         (fiberBundleCoreOfGroupCocycle U c hc F hU indexAt hindex hcontinuous).Fiber
@@ -192,8 +197,8 @@ variable (hU indexAt hindex)
   (hOne : ∀ i j, EqOn (c i j) (fun _ ↦ 1) (U i ∩ U j))
 
 variable (n IB IF) in
-/-- If the cocycle is `1` on overlaps, the glued total space is `C^n` diffeomorphic to
-`B × F` by reading off the base and fibre coordinates. -/
+/-- If the cocycle is $`1` on overlaps, the glued total space is $`C^n` diffeomorphic to
+$`B \times F` by reading off the base and fibre coordinates. -/
 noncomputable def diffeomorphOfTrivialGroupCocycle :
     ManifoldTotalSpace F
       (fiberBundleCoreOfGroupCocycle U c (cocycle_comp_of_eqOn_one hOne) F hU indexAt hindex
@@ -213,7 +218,7 @@ noncomputable def diffeomorphOfTrivialGroupCocycle :
     (ManifoldTotalSpace.diffeomorphProd n B F IB IF)
 
 omit [LieGroup IG n G] in
-/-- The trivial-cocycle diffeomorphism reads off the base and fibre coordinates of `x`. -/
+/-- The trivial-cocycle diffeomorphism reads off the base and fibre coordinates of {lean}`x`. -/
 @[simp]
 theorem diffeomorphOfTrivialGroupCocycle_apply (x : ManifoldTotalSpace F _) :
     diffeomorphOfTrivialGroupCocycle n IB IF hU indexAt hindex hOne x =
@@ -228,7 +233,7 @@ theorem diffeomorphOfTrivialGroupCocycle_apply (x : ManifoldTotalSpace F _) :
     (Equiv.refl_apply _)
 
 omit [LieGroup IG n G] in
-/-- The inverse trivial-cocycle diffeomorphism puts the coordinates of `p` into the glued
+/-- The inverse trivial-cocycle diffeomorphism puts the coordinates of {lean}`p` into the glued
 total space. -/
 @[simp]
 theorem diffeomorphOfTrivialGroupCocycle_symm_apply (p : B × F) :
@@ -245,7 +250,7 @@ theorem diffeomorphOfTrivialGroupCocycle_symm_apply (p : B × F) :
 
 omit [LieGroup IG n G] in
 /-- On the principal fibre, the trivial-cocycle diffeomorphism intertwines the right action
-of `G` with the action on the second coordinate. -/
+of {lean}`G` with the action on the second coordinate. -/
 theorem _root_.Bundle.TotalSpace.diffeomorphOfTrivialGroupCocycle_mk_smul [ContinuousMul G]
     (p : TotalSpace G _) (g : Gᵐᵒᵖ) :
     diffeomorphOfTrivialGroupCocycle n IB IG hU indexAt hindex hOne

@@ -11,43 +11,49 @@ import TauCeti.Geometry.Manifold.Flow.Locality
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Geometry.Manifold.VectorField.Chart.PartialDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows through partial diffeomorphisms
 
-Let `Φ` be a partial diffeomorphism from a manifold `M` to a manifold `M'`, such as a chart, and
-let it carry a vector field `X` on `M` to a vector field `Y` on `M'` on its source:
-`dΦ_x (X x) = Y (Φ x)` for `x ∈ Φ.source`. Then `Φ⁻¹` carries `Y` back to `X` on the target
-(`PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`), and so it carries the pieces of
-trajectories of `Y` that stay in the target to trajectories of `X`. Hence the flows correspond for
-as long as the trajectory of `Y` stays in the target:
+Let $`\Phi` be a partial diffeomorphism from a manifold $`M` to a manifold $`M'`, such as a chart,
+and let it carry a vector field $`X` on $`M` to a vector field $`Y` on $`M'` on its source:
+$`d\Phi_x(X(x)) = Y(\Phi(x))` for $`x \in \Phi.\operatorname{source}`. Then $`\Phi^{-1}` carries
+$`Y` back to $`X` on the target
+({name}`PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`), and so it carries the pieces
+of trajectories of $`Y` that stay in the target to trajectories of $`X`. Hence the flows correspond
+for as long as the trajectory of $`Y` stays in the target:
 
-`flowOf X t x = Φ⁻¹ (flowOf Y t (Φ x))` if `flowOf Y s (Φ x) ∈ Φ.target` for `s ∈ [0, t]`
+$`\operatorname{flowOf}(X, t, x) = \Phi^{-1}(\operatorname{flowOf}(Y, t, \Phi(x)))` if
+$`\operatorname{flowOf}(Y, s, \Phi(x)) \in \Phi.\operatorname{target}` for $`s \in [0, t]`
 
-(`PartialDiffeomorph.flowOf_eq_symm_flowOf`). In contrast with a global diffeomorphism
-(`Diffeomorph.apply_flowOf`), the flow of `X` may exist longer than the trajectory of `Y` stays in
-the target, so only this direction holds in general. Since the trajectories of points near `x`
-stay in the target for the same times, the identity holds near `x`
-(`PartialDiffeomorph.eventually_flowOf_eq_symm_flowOf`), and the time-`t` maps have corresponding
-derivatives (`PartialDiffeomorph.hasMFDerivAt_flowOf`).
+({forward}`PartialDiffeomorph.flowOf_eq_symm_flowOf`). In contrast with a global diffeomorphism
+({name (scope := "TauCeti.Geometry.Manifold.Flow.Diffeomorph")}`Diffeomorph.apply_flowOf`), the flow
+of $`X` may exist longer than the trajectory of $`Y` stays in the target, so only this direction
+holds in general. Since the trajectories of points near $`x` stay in the target for the same times,
+the identity holds near $`x` ({forward}`PartialDiffeomorph.eventually_flowOf_eq_symm_flowOf`), and
+the time-$`t` maps have corresponding derivatives
+({forward}`PartialDiffeomorph.hasMFDerivAt_flowOf`).
 
 This is how the flow of a vector field on a manifold is computed in a chart: near a point where
 the field does not vanish, a straightening chart carries it to a constant field, whose flow is
 translation, and a perturbation of the field supported in the chart is computed in the model
-space and carried to the manifold by `PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`.
+space and carried to the manifold by {name}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`.
 
 ## Main results
 
-* `PartialDiffeomorph.flowOf_eq_symm_flowOf`: the flow of `X` is read off the flow of `Y` while
-  the trajectory of `Y` stays in the target.
-* `PartialDiffeomorph.eventually_flowOf_eq_symm_flowOf`: the same identity holds near the initial
-  point.
-* `PartialDiffeomorph.hasMFDerivAt_flowOf`: the derivative of the time-`t` map of `X` is that of
-  `Y` conjugated by the differentials of `Φ`.
+* {forward}`PartialDiffeomorph.flowOf_eq_symm_flowOf`: the flow of $`X` is read off the flow of $`Y`
+  while the trajectory of $`Y` stays in the target.
+* {forward}`PartialDiffeomorph.eventually_flowOf_eq_symm_flowOf`: the same identity holds near the
+  initial point.
+* {forward}`PartialDiffeomorph.hasMFDerivAt_flowOf`: the derivative of the time-$`t` map of $`X` is
+  that of $`Y` conjugated by the differentials of $`\Phi`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 9.13 (naturality of flows).
 -/
 
@@ -73,10 +79,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 include hn
 
-/-- **The flow read through a partial diffeomorphism.** Let `Φ` carry the `C¹` field `X` to the
-`C¹` field `Y` on its source, and let `x ∈ Φ.source`. If the trajectory of `Y` through `Φ x` is
-defined up to time `t` and stays in the target of `Φ` for the times between `0` and `t`, then the
-flow of `X` is defined at `(t, x)` and `flowOf X t x = Φ⁻¹ (flowOf Y t (Φ x))`. -/
+/-- *The flow read through a partial diffeomorphism.* Let {lean}`Φ` carry the $`C^1` field {lean}`X`
+to the $`C^1` field {lean}`Y` on its source, and let {lean}`x ∈ Φ.source`. If the trajectory of
+{lean}`Y` through {lean}`Φ x` is defined up to time {lean}`t` and stays in the target of {lean}`Φ`
+for the times between $`0` and {lean}`t`, then the flow of {lean}`X` is defined at $`(t, x)` and
+$`\operatorname{flowOf}(X, t, x) = \Phi^{-1}(\operatorname{flowOf}(Y, t, \Phi(x)))`. -/
 theorem flowOf_eq_symm_flowOf (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
     (hXY : ∀ x ∈ Φ.source, mfderiv I I' Φ x (X x) = Y (Φ x)) {t : ℝ} {x : M}
@@ -105,10 +112,10 @@ theorem flowOf_eq_symm_flowOf (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentB
   rw [flowOf_apply]
   exact hγ.eqOn_maximalIntegralCurve hX h0 hγ0 ht'
 
-/-- **The flow read through a partial diffeomorphism, near the initial point.** Under the
-hypotheses of `PartialDiffeomorph.flowOf_eq_symm_flowOf` at `x`, the identity
-`flowOf X t z = Φ⁻¹ (flowOf Y t (Φ z))` holds for every `z` near `x`, with the flow of `X` defined
-at `(t, z)`. -/
+/-- *The flow read through a partial diffeomorphism, near the initial point.* Under the hypotheses
+of {name}`PartialDiffeomorph.flowOf_eq_symm_flowOf` at {lean}`x`, the identity
+$`\operatorname{flowOf}(X, t, z) = \Phi^{-1}(\operatorname{flowOf}(Y, t, \Phi(z)))` holds for every
+$`z` near {lean}`x`, with the flow of {lean}`X` defined at $`(t, z)`. -/
 theorem eventually_flowOf_eq_symm_flowOf
     (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
@@ -123,9 +130,10 @@ theorem eventually_flowOf_eq_symm_flowOf
     Φ.open_source.mem_nhds hx] with z hz hzs
   exact Φ.flowOf_eq_symm_flowOf hn hX hY hXY hzs hz.1 hz.2
 
-/-- **The derivative of the flow read through a partial diffeomorphism.** Under the hypotheses of
-`PartialDiffeomorph.flowOf_eq_symm_flowOf` at `x`, if the time-`t` map of `Y` has derivative `L` at
-`Φ x`, then the time-`t` map of `X` has derivative `dΦ⁻¹ ∘ L ∘ dΦ_x` at `x`. -/
+/-- *The derivative of the flow read through a partial diffeomorphism.* Under the hypotheses of
+{name}`PartialDiffeomorph.flowOf_eq_symm_flowOf` at {lean}`x`, if the time-{lean}`t` map of
+{lean}`Y` has derivative {lean}`L` at {lean}`Φ x`, then the time-{lean}`t` map of {lean}`X` has
+derivative $`d\Phi^{-1} \circ L \circ d\Phi_x` at {lean}`x`. -/
 theorem hasMFDerivAt_flowOf (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
     (hXY : ∀ x ∈ Φ.source, mfderiv I I' Φ x (X x) = Y (Φ x)) {t : ℝ} {x : M}

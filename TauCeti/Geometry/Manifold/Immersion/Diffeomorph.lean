@@ -8,12 +8,14 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.Immersion
 
+set_option doc.verso true
+
 /-!
 # Recognizing diffeomorphisms through immersions
 
 A homeomorphism commuting with two immersions into a common manifold is a diffeomorphism.
 This is useful for comparing smooth structures induced on the same topological subspace.
-The smooth lifting property of immersions is `ContMDiff.iff_comp_isImmersion` in Mathlib.
+The smooth lifting property of immersions is {name}`ContMDiff.iff_comp_isImmersion` in Mathlib.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Homeomorph
 
-/-- A homeomorphism commuting with two immersions into a common manifold is a `C^n`
+/-- A homeomorphism commuting with two immersions into a common manifold is a $`C^n`
 diffeomorphism. No finite-dimensionality or separation hypotheses are required. -/
 def diffeomorphOfImmersions (e : M ≃ₜ N)
     (hi : Manifold.IsImmersion I K n i) (hj : Manifold.IsImmersion J K n j)

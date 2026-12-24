@@ -12,36 +12,39 @@ import Mathlib.MeasureTheory.Measure.Haar.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Cutoff
 import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant extension of invariant functions for proper group actions
 
-Let a Hausdorff group `G`, itself a smooth manifold modelled on a finite-dimensional space, act
-smoothly and properly on a σ-compact manifold `M` modelled on a finite-dimensional space (so `M`
-is Hausdorff), and let `i : S → M` be a smooth embedding of a boundaryless manifold with closed
-`G`-invariant image. A vector-valued `C^k` map `f` on `S` which is invariant in the sense that
-`f s' = f s` whenever `i s' = a • i s` extends to a `G`-invariant `C^k` map on `M`
-(`Manifold.IsSmoothEmbedding.exists_contMDiff_smul_invariant_comp_eq`). The group need not be
-compact; a continuous action of a compact group on a Hausdorff space is proper
-(`TauCeti.properSMul_of_compactSpace`).
+Let a Hausdorff group $`G`, itself a smooth manifold modelled on a finite-dimensional space, act
+smoothly and properly on a σ-compact manifold $`M` modelled on a finite-dimensional space (so $`M`
+is Hausdorff), and let $`i : S \to M` be a smooth embedding of a boundaryless manifold with closed
+$`G`-invariant image. A vector-valued $`C^k` map $`f` on $`S` which is invariant in the sense that
+$`f(s') = f(s)` whenever $`i s' = a \cdot i s` extends to a $`G`-invariant $`C^k` map on $`M`
+({forward}`Manifold.IsSmoothEmbedding.exists_contMDiff_smul_invariant_comp_eq`). The group need not
+be compact; a continuous action of a compact group on a Hausdorff space is proper
+({name (scope := "TauCeti.Topology.Algebra.ProperAction.Basic")}`TauCeti.properSMul_of_compactSpace`).
 
-The extension is an average of any `C^k` extension `F₀` of `f`
-(`Manifold.IsSmoothEmbedding.exists_contMDiff_extension_of_isClosed_range`) along the orbits,
-weighted by a *Bruhat function* of the action:
+The extension is an average of any $`C^k` extension $`F_0` of $`f`
+({name}`Manifold.IsSmoothEmbedding.exists_contMDiff_extension_of_isClosed_range`) along the orbits,
+weighted by a _Bruhat function_ of the action:
 
-`F x = (∫ β (a • x) • F₀ (a • x) da) / ∫ β (a • x) da`,
+$`F(x) = \left(\int \beta(a \cdot x) \cdot F_0(a \cdot x)\, da\right) / \int \beta(a \cdot x)\, da`,
 
-integrated against a right Haar measure of `G`. Here `β ≥ 0` is a smooth function which is
-nonzero somewhere on every orbit and whose support meets the preimage of each compact set of
-orbits in a compact set (`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`;
-the orbit space is Hausdorff because the action is proper). Properness then makes
-`a ↦ β (a • x)` vanish outside a fixed compact set of `G` for all `x` near a given point
-(`ProperSMul.exists_isCompact_eventually_forall_notMem_eq_zero`), so both integrals are `C^k` by
-differentiation under the integral sign (`TauCeti.contMDiff_integral_smul_smul`, through
-`IsCompact.contMDiffAt_parametric_integral`), and the denominator is positive. Both are
-invariant by right invariance of the measure. On the image of `i`, every translate `a • i s` is a
-point `i s'` at which `F₀` takes the value `f s`, so the numerator is `f s` times the
-denominator.
+integrated against a right Haar measure of $`G`. Here $`\beta \ge 0` is a smooth function which is
+nonzero somewhere on every orbit and whose support meets the preimage of each compact set of orbits
+in a compact set ({name}`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`; the
+orbit space is Hausdorff because the action is proper). Properness then makes
+$`a \mapsto \beta (a \cdot x)` vanish outside a fixed compact set of $`G` for all $`x` near a given
+point ({name}`ProperSMul.exists_isCompact_eventually_forall_notMem_eq_zero`), so both integrals are
+$`C^k` by differentiation under the integral sign ({forward}`TauCeti.contMDiff_integral_smul_smul`,
+through {name}`IsCompact.contMDiffAt_parametric_integral`), and the denominator is positive. Both
+are invariant by right invariance of the measure. On the image of $`i`, every translate
+$`a \cdot i s` is a point $`i(s')` at which $`F_0` takes the value $`f(s)`, so the numerator is
+$`f(s)` times the denominator.
 
 This is the step that identifies the smooth functions on a quotient of an invariant closed
 submanifold, such as the reduced space of a regular level of a moment map, with restrictions of
@@ -49,8 +52,8 @@ invariant smooth functions on the ambient manifold.
 
 ## References
 
-* N. Bourbaki, *Integration II*, Chapter VII, §2, no. 4, for Bruhat functions of proper actions.
-* R. S. Palais, *On the existence of slices for actions of non-compact Lie groups*, Ann. of Math.
+* N. Bourbaki, _Integration II_, Chapter VII, §2, no. 4, for Bruhat functions of proper actions.
+* R. S. Palais, _On the existence of slices for actions of non-compact Lie groups_, Ann. of Math.
   73 (1961), 295–323, §1.4 and §4.2, for averaging over proper actions of noncompact groups.
 -/
 
@@ -74,9 +77,10 @@ variable {E' EG V H' HG M G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] 
   [IsFiniteMeasureOnCompacts ν]
 
 include IG in
-/-- **Bruhat-weighted orbit averages are smooth.** For a smooth proper action, an average
-`x ↦ ∫ β (a • x) • φ (a • x) da` of a `C^k` map `φ` along the orbits, weighted by a smooth `β` whose
-support meets the preimage of every compact set of orbits in a compact set, is `C^k`. -/
+/-- *Bruhat-weighted orbit averages are smooth.* For a smooth proper action, an average
+$`x \mapsto \int \beta(a \cdot x) \cdot \varphi(a \cdot x)\, da` of a $`C^k` map {lean}`φ` along the
+orbits, weighted by a smooth {lean}`β` whose support meets the preimage of every compact set of
+orbits in a compact set, is $`C^k`. -/
 theorem contMDiff_integral_smul_smul {β : M → ℝ} (hβs : ContMDiff J 𝓘(ℝ) ∞ β)
     (hβ : ∀ ⦃L : Set (orbitRel.Quotient G M)⦄, IsCompact L →
       IsCompact (tsupport β ∩ Quotient.mk (orbitRel G M) ⁻¹' L))
@@ -115,12 +119,12 @@ variable [CompleteSpace V] [FiniteDimensional ℝ EG] [SigmaCompactSpace M] [IsT
 
 variable (IG) in
 include IG in
-/-- **Invariant functions on an invariant closed submanifold extend invariantly.** Let a Hausdorff
+/-- *Invariant functions on an invariant closed submanifold extend invariantly.* Let a Hausdorff
 group, itself a manifold modelled on a finite-dimensional space, act smoothly and properly on a
-σ-compact manifold, and let `i` be a smooth embedding whose image is closed and invariant: every
-translate `a • i s` is a point `i s'` of the image. A `C^k` map `f` on the source with
-`f s' = f s` whenever `i s' = a • i s` is the restriction `F ∘ i` of a `C^k` map `F` on the
-ambient manifold with `F (a • x) = F x` for every `a` and `x`. -/
+σ-compact manifold, and let {lean}`i` be a smooth embedding whose image is closed and invariant:
+every translate $`a \cdot i s` is a point $`i(s')` of the image. A $`C^k` map {lean}`f` on the
+source with $`f(s') = f(s)` whenever $`i s' = a \cdot i s` is the restriction $`F \circ i` of a
+$`C^k` map $`F` on the ambient manifold with $`F (a \cdot x) = F x` for every $`a` and $`x`. -/
 theorem exists_contMDiff_smul_invariant_comp_eq {i : S → M} (hi : IsSmoothEmbedding I J k i)
     (hclosed : IsClosed (range i)) (hiG : ∀ (a : G) (s : S), a • i s ∈ range i) {f : S → V}
     (hf : ContMDiff I 𝓘(ℝ, V) k f) (hfG : ∀ (a : G) (s s' : S), i s' = a • i s → f s' = f s) :

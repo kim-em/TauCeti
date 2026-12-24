@@ -9,55 +9,62 @@ public import TauCeti.Geometry.Manifold.FiberBundle.GroupCocycle
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Equivariant
 public import TauCeti.Geometry.Manifold.NonabelianCechH1
 public import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classification of principal bundles by nonabelian Čech `H¹`
+# The classification of principal bundles by nonabelian Čech $`H^1`
 
-Let `G` be a `C^n` Lie group and let `U : ι → Set B` be an open cover of a manifold `B`. The
-nonabelian Čech `H¹` of `U`, `TauCeti.NonabelianCechH1 IB IG n G U`, is the set of `C^n` cocycles
-`c i j : B → G` (`TauCeti.IsContMDiffGroupCocycle`) modulo `C^n` coboundaries
-(`TauCeti.IsContMDiffCohomologous`); it is defined in `TauCeti.Geometry.Manifold.NonabelianCechH1`.
+Let $`G` be a $`C^n` Lie group and let $`U : \iota \to \operatorname{Set}(B)` be an open cover of a
+manifold $`B`. The nonabelian Čech $`H^1` of $`U`, {name}`TauCeti.NonabelianCechH1`, is the
+set of $`C^n` cocycles $`c i j : B \to G` ({name}`TauCeti.IsContMDiffGroupCocycle`) modulo $`C^n`
+coboundaries ({name}`TauCeti.IsContMDiffCohomologous`); it is defined in
+{module}`TauCeti.Geometry.Manifold.NonabelianCechH1`.
 
 For an open cover with a chosen chart at each point, this set classifies the principal bundles
 glued from cocycles:
 
-* `TauCeti.NonabelianCechH1.mk_eq_mk_iff_exists_equivariant`: the principal bundles glued from two
-  `C^n` cocycles are isomorphic, by a `G`-equivariant isomorphism over `B` which is `C^n` for the
-  charts through the fibre, exactly when the cocycles have the same class. In chart `i`, a bundle
-  map is left multiplication by a `C^n` function `k i`, and the cocycles satisfy
-  `c' i j = k j * c i j * (k i)⁻¹` (`TauCeti.IsContMDiffCohomologous.of_equivariant`); conversely
-  cohomologous cocycles glue to isomorphic bundles by `TauCeti.diffeomorphOfCohomologous`.
-* `TauCeti.NonabelianCechH1.mk_eq_one_iff_exists_section`: a cocycle has trivial class exactly when
-  its glued bundle has a global `C^n` section, that is, when the glued bundle is trivial.
+* {forward}`TauCeti.NonabelianCechH1.mk_eq_mk_iff_exists_equivariant`: the principal bundles glued
+  from two $`C^n` cocycles are isomorphic, by a $`G`-equivariant isomorphism over $`B` which is
+  $`C^n` for the charts through the fibre, exactly when the cocycles have the same class. In chart
+  $`i`, a bundle map is left multiplication by a $`C^n` function $`k(i)`, and the cocycles satisfy
+  $`c'(i, j) = k(j) \cdot c(i, j) \cdot k(i)^{-1}`
+  ({forward}`TauCeti.IsContMDiffCohomologous.of_equivariant`); conversely cohomologous cocycles glue
+  to isomorphic bundles by {name}`TauCeti.diffeomorphOfCohomologous`.
+* {forward}`TauCeti.NonabelianCechH1.mk_eq_one_iff_exists_section`: a cocycle has trivial class
+  exactly when its glued bundle has a global $`C^n` section, that is, when the glued bundle is
+  trivial.
 
-Every principal bundle arises in this way. For a family `e i` of trivializations of the atlas of a
-`C^n` principal bundle `P` whose base sets contain the members `U i` of a cover, the transition
-functions `(e i).coordChange (e j) b 1` form a `C^n` cocycle on `U`
-(`TauCeti.isContMDiffGroupCocycle_coordChange`), and when the `U i` are open and cover `B` the
-bundle glued from it is equivariantly and `C^n`-isomorphic to `P`
-(`TauCeti.exists_equivariant_fiberBundleCoreOfGroupCocycle_coordChange`). Hence two principal
-bundles trivialized over the members of the same open cover are isomorphic exactly when their
-transition cocycles have the same class in the nonabelian Čech `H¹` of the cover
-(`TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange_iff_exists_equivariant`).
+Every principal bundle arises in this way. For a family $`e(i)` of trivializations of the atlas of a
+$`C^n` principal bundle $`P` whose base sets contain the members $`U(i)` of a cover, the transition
+functions {name}`Bundle.Trivialization.coordChange` of $`e(i)` and $`e(j)` at $`b`, evaluated at
+$`1` form a $`C^n` cocycle on $`U` ({forward}`TauCeti.isContMDiffGroupCocycle_coordChange`), and
+when the $`U(i)` are open and cover $`B` the bundle glued from it is equivariantly and
+$`C^n`-isomorphic to $`P`
+({forward}`TauCeti.exists_equivariant_fiberBundleCoreOfGroupCocycle_coordChange`). Hence two
+principal bundles trivialized over the members of the same open cover are isomorphic exactly when
+their transition cocycles have the same class in the nonabelian Čech $`H^1` of the cover
+({forward}`TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange_iff_exists_equivariant`).
 
 The base sets need only contain the members of the cover, so the atlas of a bundle need not be
-indexed by the cover: any cover each of whose members lies in the base set of some trivialization
-of the atlas will do. The class of the transition cocycle is then an invariant of the bundle. It
-does not depend on the chosen trivializations: two families of trivializations of `P` over the
-members of `U` have cohomologous transition cocycles, the `0`-cochain being the transition functions
-`(e' i).coordChange (e i) b 1` between them
-(`TauCeti.isContMDiffCohomologous_coordChange`,
-`TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange`). And it is compatible with
-refinement: for a refinement `V k ⊆ U (τ k)`, the refinement map sends the class of `P` on `U` to
-its class on `V`, computed from any family of trivializations over the members of `V`
-(`TauCeti.NonabelianCechH1.refine_mk_coordChange`).
+indexed by the cover: any cover each of whose members lies in the base set of some trivialization of
+the atlas will do. The class of the transition cocycle is then an invariant of the bundle. It does
+not depend on the chosen trivializations: two families of trivializations of $`P` over the members
+of $`U` have cohomologous transition cocycles, the $`0`-cochain being the transition functions
+{name}`Bundle.Trivialization.coordChange` of $`e'(i)` and $`e(i)` at $`b`, evaluated at $`1` between
+them ({forward}`TauCeti.isContMDiffCohomologous_coordChange`,
+{forward}`TauCeti.NonabelianCechH1.mk_coordChange_eq_mk_coordChange`). And it is compatible with
+refinement: for a refinement $`V(k) \subseteq U(\tau(k))`, the refinement map sends the class of
+$`P` on $`U` to its class on $`V`, computed from any family of trivializations over the members of
+$`V` ({forward}`TauCeti.NonabelianCechH1.refine_mk_coordChange`).
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.2 and Corollary 10.8 (principal bundles are described by cocycles, and isomorphic bundles by
   cohomologous cocycles).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §2–§3 (coordinate
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §2–§3 (coordinate
   bundles, equivalence of coordinate bundles, and the construction from coordinate transformations).
 -/
 
@@ -81,18 +88,20 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 section Glued
 
-/-! The fibres of the bundle glued from a `G`-valued cocycle are type synonyms of `G`, with `G`
+/-! The fibres of the bundle glued from a $`G`-valued cocycle are type synonyms of $`G`, with $`G`
 acting on the right by right multiplication. Maps between the fibres of two glued bundles are
-therefore stated as families `B → G → G`, and `G`-equivariance reads `φ b (p * g) = φ b p * g`. -/
+therefore stated as families $`B \to G \to G`, and $`G`-equivariance reads
+$`\varphi(b, p \cdot g) = \varphi(b, p) \cdot g`. -/
 
 -- `ContinuousMul G` follows from `LieGroup IG n G`; it is assumed to state the glued bundles.
 variable [LieGroup IG n G] [ContinuousMul G] {U : ι → Set B} (hU : ∀ i, IsOpen (U i))
   (indexAt : B → ι) (hindex : ∀ b, b ∈ U (indexAt b)) {c c' : ι → ι → B → G}
   (hc : IsContMDiffGroupCocycle IB IG n U c) (hc' : IsContMDiffGroupCocycle IB IG n U c')
 
-/-- **Bundle maps change cocycles by coboundaries.** A fibrewise `G`-equivariant map between the
-principal bundles glued from the `C^n` cocycles `c` and `c'` on the same cover, which is `C^n` for
-the charts through the fibre, exhibits `c` and `c'` as `C^n`-cohomologous. -/
+/-- *Bundle maps change cocycles by coboundaries.* A fibrewise {lean}`G`-equivariant map between the
+principal bundles glued from the $`C^n` cocycles {lean}`c` and {lean}`c'` on the same cover, which
+is $`C^n` for the charts through the fibre, exhibits {lean}`c` and {lean}`c'` as
+$`C^n`-cohomologous. -/
 theorem IsContMDiffCohomologous.of_equivariant (φ : B → G → G)
     (hφ : ∀ b p g, φ b (p * g) = φ b p * g)
     (hφs : ContMDiff (IB.prod IG) (IB.prod IG) n
@@ -143,10 +152,10 @@ theorem IsContMDiffCohomologous.of_equivariant (φ : B → G → G)
   simp only [inv_inv, hk_eq, h1, h2]
   group
 
-/-- **Cohomologous cocycles glue to isomorphic principal bundles.** If the `C^n` cocycles `c` and
-`c'` are `C^n`-cohomologous through `h`, the fibrewise left multiplications by
-`(h (indexAt b) b)⁻¹` form a `G`-equivariant isomorphism of the glued principal bundles which is
-`C^n` for the charts through the fibre. -/
+/-- *Cohomologous cocycles glue to isomorphic principal bundles.* If the $`C^n` cocycles {lean}`c`
+and {lean}`c'` are $`C^n`-cohomologous through {lean}`h`, the fibrewise left multiplications by
+$`h(\operatorname{indexAt}(b), b)^{-1}` form a {lean}`G`-equivariant isomorphism of the glued
+principal bundles which is $`C^n` for the charts through the fibre. -/
 theorem IsContMDiffCohomologous.exists_equivariant (h : IsContMDiffCohomologous IB IG n U c c') :
     ∃ e : B → G ≃ G, (∀ b p g, e b (p * g) = e b p * g) ∧
       ContMDiff (IB.prod IG) (IB.prod IG) n
@@ -169,11 +178,11 @@ theorem IsContMDiffCohomologous.exists_equivariant (h : IsContMDiffCohomologous 
   -- The glued diffeomorphism acts by `(h (indexAt b) b)⁻¹ • v`, which is left multiplication.
   exact (diffeomorphOfCohomologous_apply (F := G) c' hc'.mul_eq hc'.continuousOn h hh hcc' b v).symm
 
-/-- **Nonabelian Čech `H¹` classifies the glued principal bundles.** The principal bundles glued
-from two `C^n` cocycles on the same cover are isomorphic, by a `G`-equivariant isomorphism over
-the base which is `C^n` for the charts through the fibre, exactly when the cocycles have the same
-class in the nonabelian Čech `H¹`. Such an isomorphism is a diffeomorphism of total spaces by
-`TauCeti.PrincipalBundle.diffeomorphOfEquivariant`. -/
+/-- *Nonabelian Čech $`H^1` classifies the glued principal bundles.* The principal bundles glued
+from two $`C^n` cocycles on the same cover are isomorphic, by a {lean}`G`-equivariant isomorphism
+over the base which is $`C^n` for the charts through the fibre, exactly when the cocycles have the
+same class in the nonabelian Čech $`H^1`. Such an isomorphism is a diffeomorphism of total spaces by
+{name}`TauCeti.PrincipalBundle.diffeomorphOfEquivariant`. -/
 theorem NonabelianCechH1.mk_eq_mk_iff_exists_equivariant :
     mk c hc = mk c' hc' ↔
       ∃ e : B → G ≃ G, (∀ b p g, e b (p * g) = e b p * g) ∧
@@ -186,10 +195,10 @@ theorem NonabelianCechH1.mk_eq_mk_iff_exists_equivariant :
   ⟨fun h ↦ (mk_eq_mk_iff.1 h).exists_equivariant hU indexAt hindex hc hc', fun ⟨e, he, hes⟩ ↦
     mk_eq_mk_iff.2 (.of_equivariant hU indexAt hindex hc hc' (fun b ↦ e b) he hes)⟩
 
-/-- **A cocycle has trivial class exactly when its glued bundle has a smooth section.** The class
-of a `C^n` cocycle `c` in the nonabelian Čech `H¹` is the base point exactly when the principal
-bundle glued from `c` has a global section `b ↦ ⟨b, s b⟩` which is `C^n` for the charts through
-the fibre. -/
+/-- *A cocycle has trivial class exactly when its glued bundle has a smooth section.* The class of a
+$`C^n` cocycle {lean}`c` in the nonabelian Čech $`H^1` is the base point exactly when the principal
+bundle glued from {lean}`c` has a global section $`b \mapsto \langle b, s b\rangle` which is $`C^n`
+for the charts through the fibre. -/
 theorem NonabelianCechH1.mk_eq_one_iff_exists_section :
     mk c hc = 1 ↔ ∃ s : B → G, ContMDiff IB (IB.prod IG) n fun b ↦
       homeomorph G (fiberBundleCoreOfGroupCocycle U c hc.mul_eq G hU indexAt hindex
@@ -239,11 +248,12 @@ variable {P : B → Type*} [TopologicalSpace (TotalSpace G P)] [∀ b, Topologic
 include heU
 
 variable (IB IG n) in
-/-- **The transition functions of a principal bundle form a cocycle.** For a family `e i` of
-trivializations of the atlas of a `C^n` principal bundle whose base sets contain the members `U i`
-of a cover, the transition functions `(i, j, b) ↦ (e i).coordChange (e j) b 1` are a `C^n` cocycle
-on `U`. By `Bundle.Trivialization.coordChange_eq_mul` they determine all coordinate changes:
-`(e i).coordChange (e j) b g = (e i).coordChange (e j) b 1 * g`. -/
+/-- *The transition functions of a principal bundle form a cocycle.* For a family $`e(i)` of
+trivializations of the atlas of a $`C^n` principal bundle whose base sets contain the members
+$`U(i)` of a cover, the transition functions {lean}`fun i j b ↦ (e i).coordChange (e j) b 1` are a
+$`C^n` cocycle on {lean}`U`. By {name}`Bundle.Trivialization.coordChange_eq_mul` they determine all
+coordinate changes:
+{lean}`∀ i j b g, (e i).coordChange (e j) b g = (e i).coordChange (e j) b 1 * g`. -/
 theorem isContMDiffGroupCocycle_coordChange :
     IsContMDiffGroupCocycle IB IG n U fun i j b ↦ (e i).coordChange (e j) b 1 where
   mul_eq i j k _ hb :=
@@ -260,10 +270,11 @@ variable (e' : ι → Trivialization G (π G P)) [∀ i, MemTrivializationAtlas 
 include he'U
 
 variable (IB IG n) in
-/-- **The transition cocycle does not depend on the trivializations.** Two families `e i` and
-`e' i` of trivializations of the atlas of the same `C^n` principal bundle over the members of a
-cover `U` have `C^n`-cohomologous transition cocycles: the `0`-cochain is the family of transition
-functions `b ↦ (e' i).coordChange (e i) b 1` from the charts `e' i` to the charts `e i`. -/
+/-- *The transition cocycle does not depend on the trivializations.* Two families $`e(i)` and
+$`e'(i)` of trivializations of the atlas of the same $`C^n` principal bundle over the members of a
+cover {lean}`U` have $`C^n`-cohomologous transition cocycles: the $`0`-cochain is the family of
+transition functions {lean}`fun i b ↦ (e' i).coordChange (e i) b 1` from the charts $`e'(i)` to the
+charts $`e(i)`. -/
 theorem isContMDiffCohomologous_coordChange :
     IsContMDiffCohomologous IB IG n U (fun i j b ↦ (e i).coordChange (e j) b 1)
       fun i j b ↦ (e' i).coordChange (e' j) b 1 := by
@@ -276,9 +287,10 @@ theorem isContMDiffCohomologous_coordChange :
     (e' i).coordChange_one_mul_coordChange_one (e j) (e' j) (he'U i hb.1) (heU j hb.2)
       (he'U j hb.2)]
 
-/-- **The class of the transition cocycle does not depend on the trivializations.** Two families
-of trivializations of the atlas of the same `C^n` principal bundle over the members of a cover `U`
-give transition cocycles with the same class in the nonabelian Čech `H¹` of `U`. -/
+/-- *The class of the transition cocycle does not depend on the trivializations.* Two families of
+trivializations of the atlas of the same $`C^n` principal bundle over the members of a cover
+{lean}`U` give transition cocycles with the same class in the nonabelian Čech $`H^1` of {lean}`U`.
+-/
 theorem NonabelianCechH1.mk_coordChange_eq_mk_coordChange [LieGroup IG n G] :
     mk (fun i j b ↦ (e i).coordChange (e j) b 1)
         (isContMDiffGroupCocycle_coordChange IB IG n e heU) =
@@ -288,11 +300,11 @@ theorem NonabelianCechH1.mk_coordChange_eq_mk_coordChange [LieGroup IG n G] :
 
 end Independence
 
-/-- **Refinement maps transition classes to transition classes.** Let `e i` be trivializations of
-the atlas of a `C^n` principal bundle over the members of a cover `U`, and `f k` trivializations
-of its atlas over the members of a cover `V` refining `U` along `V k ⊆ U (τ k)`. The refinement
-map sends the class of the transition cocycle of `e` on `U` to the class of the transition cocycle
-of `f` on `V`. -/
+/-- *Refinement maps transition classes to transition classes.* Let $`e(i)` be trivializations of
+the atlas of a $`C^n` principal bundle over the members of a cover {lean}`U`, and $`f(k)`
+trivializations of its atlas over the members of a cover {lean}`V` refining {lean}`U` along
+$`V(k) \subseteq U(\tau(k))`. The refinement map sends the class of the transition cocycle of
+{lean}`e` on {lean}`U` to the class of the transition cocycle of {lean}`f` on {lean}`V`. -/
 theorem NonabelianCechH1.refine_mk_coordChange [LieGroup IG n G] {κ : Type*}
     {V : κ → Set B} (τ : κ → ι) (hτ : ∀ k, V k ⊆ U (τ k)) (f : κ → Trivialization G (π G P))
     [∀ k, MemTrivializationAtlas (f k)] (hfV : ∀ k, V k ⊆ (f k).baseSet) :
@@ -307,11 +319,13 @@ theorem NonabelianCechH1.refine_mk_coordChange [LieGroup IG n G] {κ : Type*}
 variable [LieGroup IG n G] [ContinuousMul G] (hU : ∀ i, IsOpen (U i)) (indexAt : B → ι)
   (hindex : ∀ b, b ∈ U (indexAt b))
 
-/-- **A principal bundle is glued from its transition cocycle.** For a family `e i` of
-trivializations of the atlas of a `C^n` principal bundle `P` over the members `U i` of an open
-cover of `B`, the map sending the point with fibre coordinate `v` in chart `indexAt b` of the
-bundle glued from the transition cocycle to `(e (indexAt b)).symm b v` is a `G`-equivariant
-isomorphism onto `P`, which is `C^n` for the charts through the fibre. -/
+/-- *A principal bundle is glued from its transition cocycle.* For a family $`e(i)` of
+trivializations of the atlas of a $`C^n` principal bundle {lean}`P` over the members $`U(i)` of an
+open cover of {lean}`B`, the map sending the point with fibre coordinate $`v` in chart
+$`\operatorname{indexAt}(b)` of the bundle glued from the transition cocycle to
+{name}`Bundle.Trivialization.symm` of $`e(\operatorname{indexAt}(b))` at $`b` and $`v` is a
+{lean}`G`-equivariant isomorphism onto {lean}`P`, which is $`C^n` for the charts through the fibre.
+-/
 theorem exists_equivariant_fiberBundleCoreOfGroupCocycle_coordChange :
     ∃ ψ : ∀ b, G ≃ P b, (∀ b v g, ψ b (v * g) = op g • ψ b v) ∧
       ContMDiff (IB.prod IG) (IB.prod IG) n
@@ -365,11 +379,12 @@ variable {Q : B → Type*} [TopologicalSpace (TotalSpace G Q)] [∀ b, Topologic
 
 include hU in
 omit indexAt hindex in
-/-- **Nonabelian Čech `H¹` classifies principal bundles trivialized over a cover.** Let `P` and `Q`
-be `C^n` principal `G`-bundles with families `e i` and `e' i` of trivializations of their atlases
-over the members of the same open cover `U` of `B`. Then `P` and `Q` are isomorphic, by a
-`G`-equivariant isomorphism over `B` which is `C^n` for the charts through the fibre, exactly when
-their transition cocycles have the same class in the nonabelian Čech `H¹` of `U`. -/
+/-- *Nonabelian Čech $`H^1` classifies principal bundles trivialized over a cover.* Let {lean}`P`
+and {lean}`Q` be $`C^n` principal {lean}`G`-bundles with families $`e(i)` and $`e'(i)` of
+trivializations of their atlases over the members of the same open cover {lean}`U` of {lean}`B`.
+Then {lean}`P` and {lean}`Q` are isomorphic, by a {lean}`G`-equivariant isomorphism over {lean}`B`
+which is $`C^n` for the charts through the fibre, exactly when their transition cocycles have the
+same class in the nonabelian Čech $`H^1` of {lean}`U`. -/
 theorem NonabelianCechH1.mk_coordChange_eq_mk_coordChange_iff_exists_equivariant
     (hcov : ∀ b, ∃ i, b ∈ U i) :
     mk (fun i j b ↦ (e i).coordChange (e j) b 1)

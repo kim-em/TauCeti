@@ -7,35 +7,43 @@ module
 
 public import TauCeti.Geometry.Manifold.Gluing.Boundary.Double
 public import TauCeti.Geometry.Manifold.Orientation.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the double
 
-Let `M` be a `C^k` manifold modelled on `𝓡∂ (n + 1)`, `1 ≤ k`, with a smooth collar `c`, and let
-`D(M)` be its double with the atlas `c.doubleChartedSpace`. The two inclusions `ι₁, ι₂ : M → D(M)`
-have invertible derivatives at every point (`SmoothCollar.isInvertible_mfderiv_double_inl`), so an
-orientation `O` of `D(M)` restricts to each copy of `M`, by pullback. The restrictions are the
-unique orientations of `M` from which `ι₁` and `ι₂` preserve orientation, and they determine `O`,
-since the two copies cover `D(M)`.
+Let $`M` be a $`C^k` manifold modelled on $`\mathcal{R}\partial (n + 1)`, $`1 \le k`, with a smooth
+collar $`c`, and let $`D(M)` be its double with the atlas
+{name}`TauCeti.SmoothCollar.doubleChartedSpace` of $`c`. The two inclusions
+$`\iota_1, \iota_2 : M \to D(M)` have invertible derivatives at every point
+({name (full := TauCeti.SmoothCollar.isInvertible_mfderiv_double_inl)}`SmoothCollar.isInvertible_mfderiv_double_inl`),
+so an orientation $`O` of $`D(M)` restricts to each copy of $`M`, by pullback. The restrictions are
+the unique orientations of $`M` from which $`\iota_1` and $`\iota_2` preserve orientation, and they
+determine $`O`, since the two copies cover $`D(M)`.
 
 ## Main definitions
 
-* `TauCeti.SmoothCollar.doubleOrientationInl`, `TauCeti.SmoothCollar.doubleOrientationInr`: the
-  restrictions of an orientation of `D(M)` to the two copies of `M`.
+* {forward}`TauCeti.SmoothCollar.doubleOrientationInl`,
+  {forward}`TauCeti.SmoothCollar.doubleOrientationInr`: the restrictions of an orientation of
+  $`D(M)` to the two copies of $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.isOrientationPreservingAt_doubleOrientationInl` and
-  `TauCeti.SmoothCollar.eq_doubleOrientationInl_iff` (and the `inr` versions): `ι₁` preserves
-  orientation from the restriction, which is the only orientation of `M` with this property.
-* `TauCeti.SmoothCollar.doubleOrientationInl_neg`, `TauCeti.SmoothCollar.doubleOrientationInr_neg`:
-  restriction commutes with reversing the orientation.
-* `TauCeti.SmoothCollar.doubleOrientation_ext`: an orientation of `D(M)` is determined by its two
-  restrictions.
+* {forward}`TauCeti.SmoothCollar.isOrientationPreservingAt_doubleOrientationInl` and
+  {forward}`TauCeti.SmoothCollar.eq_doubleOrientationInl_iff` (and the $`\iota_2` versions):
+  $`\iota_1` preserves orientation from the restriction, which is the only orientation of $`M` with
+  this property.
+* {forward}`TauCeti.SmoothCollar.doubleOrientationInl_neg`,
+  {forward}`TauCeti.SmoothCollar.doubleOrientationInr_neg`: restriction commutes with reversing the
+  orientation.
+* {forward}`TauCeti.SmoothCollar.doubleOrientation_ext`: an orientation of $`D(M)` is determined by
+  its two restrictions.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition
   15.15 (pullbacks of orientations) and Theorem 9.29 (gluing along boundaries).
 -/
 
@@ -57,8 +65,9 @@ variable {n : ℕ} {k : ℕ∞ω} {M : Type u} [TopologicalSpace M]
   [IsManifold (𝓡∂ (n + 1)) k M] (hk : 1 ≤ k)
 
 variable {c} in
-/-- The restriction of an orientation `O` of the double `D(M)` to the first copy of `M`: its
-pullback along the inclusion `ι₁ : M → D(M)`, whose derivative is invertible at every point. -/
+/-- The restriction of an orientation {lean}`O` of the double $`D(M)` to the first copy of
+{lean}`M`: its pullback along the inclusion $`\iota_1 : M \to D(M)`, whose derivative is invertible
+at every point. -/
 def doubleOrientationInl
     (O : letI := c.doubleChartedSpace
       Manifold.Orientation (𝓡 (n + 1)) (BoundaryDouble n M) (Fin (n + 1))) :
@@ -69,8 +78,8 @@ def doubleOrientationInl
   O.pullback (c.contMDiff_double_inl.of_le hk) (c.isInvertible_mfderiv_double_inl hk) (by simp)
 
 variable {c} in
-/-- The restriction of an orientation `O` of the double `D(M)` to the second copy of `M`: its
-pullback along the inclusion `ι₂ : M → D(M)`. -/
+/-- The restriction of an orientation {lean}`O` of the double $`D(M)` to the second copy of
+{lean}`M`: its pullback along the inclusion $`\iota_2 : M \to D(M)`. -/
 def doubleOrientationInr
     (O : letI := c.doubleChartedSpace
       Manifold.Orientation (𝓡 (n + 1)) (BoundaryDouble n M) (Fin (n + 1))) :
@@ -83,7 +92,8 @@ def doubleOrientationInr
 variable (O : letI := c.doubleChartedSpace
   Manifold.Orientation (𝓡 (n + 1)) (BoundaryDouble n M) (Fin (n + 1)))
 
-/-- The first inclusion `ι₁ : M → D(M)` preserves orientation from the restriction of `O` to `O`. -/
+/-- The first inclusion $`\iota_1 : M \to D(M)` preserves orientation from the restriction of
+{lean}`O` to {lean}`O`. -/
 @[simp]
 theorem isOrientationPreservingAt_doubleOrientationInl (x : M) :
     letI := c.doubleChartedSpace
@@ -96,8 +106,8 @@ theorem isOrientationPreservingAt_doubleOrientationInl (x : M) :
   have : IsManifold (𝓡∂ (n + 1)) 1 M := .of_le hk
   exact Manifold.Orientation.isOrientationPreservingAt_pullback _ _ _ _ x
 
-/-- The second inclusion `ι₂ : M → D(M)` preserves orientation from the restriction of `O` to
-`O`. -/
+/-- The second inclusion $`\iota_2 : M \to D(M)` preserves orientation from the restriction of
+{lean}`O` to {lean}`O`. -/
 @[simp]
 theorem isOrientationPreservingAt_doubleOrientationInr (x : M) :
     letI := c.doubleChartedSpace
@@ -110,8 +120,8 @@ theorem isOrientationPreservingAt_doubleOrientationInr (x : M) :
   have : IsManifold (𝓡∂ (n + 1)) 1 M := .of_le hk
   exact Manifold.Orientation.isOrientationPreservingAt_pullback _ _ _ _ x
 
-/-- The restriction of `O` to the first copy is the only orientation of `M` from which `ι₁`
-preserves orientation at every point. -/
+/-- The restriction of {lean}`O` to the first copy is the only orientation of {lean}`M` from which
+$`\iota_1` preserves orientation at every point. -/
 theorem eq_doubleOrientationInl_iff {o : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1))} :
     letI := c.doubleChartedSpace
     haveI := c.isManifold_double.of_le hk
@@ -123,8 +133,8 @@ theorem eq_doubleOrientationInl_iff {o : Manifold.Orientation (𝓡∂ (n + 1)) 
   have : IsManifold (𝓡∂ (n + 1)) 1 M := .of_le hk
   exact Manifold.Orientation.eq_pullback_iff _ _ _ _
 
-/-- The restriction of `O` to the second copy is the only orientation of `M` from which `ι₂`
-preserves orientation at every point. -/
+/-- The restriction of {lean}`O` to the second copy is the only orientation of {lean}`M` from which
+$`\iota_2` preserves orientation at every point. -/
 theorem eq_doubleOrientationInr_iff {o : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1))} :
     letI := c.doubleChartedSpace
     haveI := c.isManifold_double.of_le hk
@@ -154,7 +164,7 @@ theorem doubleOrientationInr_neg : doubleOrientationInr hk (-O) = -doubleOrienta
   have : IsManifold (𝓡∂ (n + 1)) 1 M := .of_le hk
   exact Manifold.Orientation.pullback_neg _ _ _ _
 
-/-- **An orientation of the double is determined by its restrictions to the two copies.** -/
+/-- *An orientation of the double is determined by its restrictions to the two copies.* -/
 theorem doubleOrientation_ext {O O' : letI := c.doubleChartedSpace
       Manifold.Orientation (𝓡 (n + 1)) (BoundaryDouble n M) (Fin (n + 1))}
     (hl : doubleOrientationInl hk O = doubleOrientationInl hk O')

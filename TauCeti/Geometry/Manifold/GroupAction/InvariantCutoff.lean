@@ -10,23 +10,26 @@ public import Mathlib.Geometry.Manifold.Algebra.SMul
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant smooth cutoffs for compact group actions
 
-Let a compact group `G`, itself a smooth manifold, act smoothly on a Hausdorff manifold `M`
-modelled on a finite-dimensional space. If `K` is a compact subset of an open set `W` and `K` is
-invariant under the action, there is a smooth function `σ : M → [0, 1]`, equal to `1` near `K`,
-with compact support in `W`, which is moreover invariant: `σ (a • x) = σ x`
-(`IsCompact.exists_contMDiff_one_nhds_tsupport_subset_of_smul_mem`). For a linear action on a
-vector space, such a cutoff around `0` keeps a linear image `χ v • A v` in a ball
-(`TauCeti.exists_invariant_cutoff_smul_mem_ball`).
+Let a compact group $`G`, itself a smooth manifold, act smoothly on a Hausdorff manifold $`M`
+modelled on a finite-dimensional space. If $`K` is a compact subset of an open set $`W` and $`K` is
+invariant under the action, there is a smooth function $`\sigma : M \to [0, 1]`, equal to $`1` near
+$`K`, with compact support in $`W`, which is moreover invariant: $`\sigma (a \cdot x) = \sigma x`
+({forward}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset_of_smul_mem`). For a linear action on
+a vector space, such a cutoff around $`0` keeps a linear image $`\chi v \cdot A v` in a ball
+({forward}`TauCeti.exists_invariant_cutoff_smul_mem_ball`).
 
-It is the average `σ x = ∫ ρ (a • x) da` over the normalized Haar measure of an ordinary cutoff
-`ρ` (`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`) supported in the largest invariant open
-subset of `W`. Averaging keeps the value `1` on the points whose whole orbit lies where `ρ = 1`,
-which form an open neighbourhood of `K`, and the support of the average lies in the compact set
-`G • tsupport ρ`.
+It is the average $`\sigma(x) = \int \rho(a \cdot x) \, da` over the normalized Haar measure of an
+ordinary cutoff $`\rho` ({name}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`) supported in
+the largest invariant open subset of $`W`. Averaging keeps the value $`1` on the points whose whole
+orbit lies where $`\rho = 1`, which form an open neighbourhood of $`K`, and the support of the
+average lies in the compact set $`G \cdot \operatorname{tsupport}(\rho)`.
 
 Invariant cutoffs localize equivariant constructions: a vector field built from invariant data
 and cut off by an invariant function is again invariant, so its flow commutes with the action.
@@ -47,11 +50,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (I IG) in
 include IG in
-/-- **An invariant smooth cutoff around an invariant compact set.** If a compact group acts
-smoothly on a Hausdorff manifold modelled on a finite-dimensional space, and `K` is an
-invariant compact subset of an open set `W`, there is a smooth invariant function
-`σ : M → [0, 1]` equal to `1` on a neighbourhood of `K` whose topological support is a compact
-subset of `W`. -/
+/-- *An invariant smooth cutoff around an invariant compact set.* If a compact group acts smoothly
+on a Hausdorff manifold modelled on a finite-dimensional space, and {lean}`K` is an invariant
+compact subset of an open set {lean}`W`, there is a smooth invariant function
+$`\sigma : M \to [0, 1]` equal to $`1` on a neighbourhood of {lean}`K` whose topological support is
+a compact subset of {lean}`W`. -/
 theorem IsCompact.exists_contMDiff_one_nhds_tsupport_subset_of_smul_mem {K W : Set M}
     (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) (hKG : ∀ (a : G), ∀ x ∈ K, a • x ∈ K) :
     ∃ σ : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ σ ∧ (∀ᶠ x in 𝓝ˢ K, σ x = 1) ∧ HasCompactSupport σ ∧
@@ -99,8 +102,9 @@ variable [DistribMulAction G E] [ContMDiffSMul IG 𝓘(ℝ, E) ∞ G E]
 
 variable (IG) in
 include IG in
-/-- A smooth `G`-invariant cutoff `χ` on `E`, equal to `1` near `0`, which keeps `χ v • A v` in the
-ball of radius `r` for a continuous linear map `A` out of `E`. -/
+/-- A smooth {lean}`G`-invariant cutoff $`\chi` on {lean}`E`, equal to $`1` near $`0`, which keeps
+$`\chi v \cdot A v` in the ball of radius {lean}`r` for a continuous linear map {lean}`A` out of
+{lean}`E`. -/
 theorem TauCeti.exists_invariant_cutoff_smul_mem_ball {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] (A : E →L[ℝ] W) {r : ℝ} (hr : 0 < r) :
     ∃ χ : E → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ χ ∧ (∀ᶠ v in 𝓝 0, χ v = 1) ∧

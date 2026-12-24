@@ -9,76 +9,88 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivativ
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.Pointwise
 import TauCeti.Geometry.Lie.Adjoint.Smooth
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel sections of the adjoint bundle are the holonomy invariants
 
-Let `A` be a connection form on a smooth principal `G`-bundle `P → B` over a connected
-finite-dimensional base without boundary, let `𝔤` be the Lie algebra of `G`, and fix a point `x₀`
-of the total space over `b₀`. The parallel sections of the adjoint bundle, the space
-`H⁰_A(B; ad P) = ker (d_A : Ω⁰(B; ad P) → Ω¹(B; ad P))`, embed in `𝔤` by evaluation at `x₀`
-(`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`,
-`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`), and their values
-are fixed by the adjoint action of every holonomy of `A` along a `C²` loop at `b₀`
-(`IsConnectionForm.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv`, in the namespace
-`TauCeti.PrincipalBundle`). This file proves the converse: every element of `𝔤` fixed by these
-holonomies is the value at `x₀` of a parallel section. So evaluation at `x₀` identifies
-`H⁰_A(B; ad P)` with the **holonomy invariants**
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`P \to B` over a connected
+finite-dimensional base without boundary, let $`\mathfrak{g}` be the Lie algebra of $`G`, and fix a
+point $`x_0` of the total space over $`b_0`. The parallel sections of the adjoint bundle, the space
+$`H^0_A(B; \mathrm{ad} P) = \ker(d_A : \Omega^0(B; \mathrm{ad} P) \to \Omega^1(B; \mathrm{ad} P))`,
+embed in $`\mathfrak{g}` by evaluation at $`x_0`
+({name}`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`,
+{name}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_injective`), and their
+values are fixed by the adjoint action of every holonomy of $`A` along a $`C^2` loop at $`b_0`
+({name (full := TauCeti.PrincipalBundle.IsConnectionForm.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv)}`IsConnectionForm.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv`,
+in the namespace {name}`TauCeti.PrincipalBundle`). This file proves the converse: every element of
+$`\mathfrak{g}` fixed by these holonomies is the value at $`x_0` of a parallel section. So
+evaluation at $`x_0` identifies $`H^0_A(B; \operatorname{ad} P)` with the *holonomy invariants*
 
-`𝔤^Hol = {v ∈ 𝔤 | Ad(h) v = v for every holonomy h based at x₀}`
+$`\mathfrak{g}^{\mathrm{Hol}} = \{v \in \mathfrak{g} \mid \mathrm{Ad}(h) v = v \text{ for every holonomy } h \text{ based at } x_0\}`
 
-(`TauCeti.PrincipalBundle.holonomyInvariants`,
-`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`,
-`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivHolonomyInvariants`), and
-`dim H⁰_A(B; ad P) = dim 𝔤^Hol`
-(`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq`).
+({forward}`TauCeti.PrincipalBundle.holonomyInvariants`,
+{forward}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`,
+{forward}`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivHolonomyInvariants`), and
+$`\dim H^0_A(B; \operatorname{ad} P) = \dim \mathfrak{g}^{\mathrm{Hol}}`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq`).
 
-This is the Lie algebra counterpart of the identification of the stabilizer of `A` in the gauge
-group with the centralizer of its holonomy
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeStabilizerEquivCentralizer`). The parallel section
-with value `v` at `x₀` is the horizontal extension
-(`TauCeti.PrincipalBundle.horizontalExtension`) of the map `k ↦ Ad(k⁻¹) v`, which takes the value
-`Ad(k⁻¹) v` at `z · k` for every parallel transport `z` of `x₀`. This map is invariant under left
-multiplication by the holonomies at `x₀` because they fix `v`, so its horizontal extension is a
-smooth equivariant map `P → 𝔤`, a section of `ad P`, with derivative zero on horizontal vectors,
-hence parallel (`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`).
+This is the Lie algebra counterpart of the identification of the stabilizer of $`A` in the gauge
+group with the centralizer of its holonomy (proved in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Holonomy`). The
+parallel section with value $`v` at $`x_0` is the horizontal extension
+({name}`TauCeti.PrincipalBundle.horizontalExtension`) of the map
+$`k \mapsto \operatorname{Ad}(k^{-1}) v`, which takes the value $`\operatorname{Ad}(k^{-1}) v` at
+$`z \cdot k` for every parallel transport $`z` of $`x_0`. This map is invariant under left
+multiplication by the holonomies at $`x_0` because they fix $`v`, so its horizontal extension is a
+smooth equivariant map $`P \to \mathfrak{g}`, a section of $`\operatorname{ad}(P)`,
+with derivative zero on horizontal vectors, hence parallel
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCovariantDeriv_eq_zero_iff`).
 
-For a flat connection the holonomies based at `x₀` are the values of its holonomy representation
-`ρ` of the fundamental group `π₁(B, b₀)`, and `𝔤^Hol` is the degree-zero group cohomology
-`H⁰(π₁(B, b₀); 𝔤_(Ad ρ))`: in degree zero, the de Rham cohomology of the deformation complex is the
-group cohomology of the holonomy representation. The values at `x₀` of the parallel sections are
-also the kernel of the coboundary `𝔤 → T_fr` of the framed deformation space
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`), where they appear as the image
-of `H⁰_A(B; ad P)` under evaluation of all sections of `ad P` at `x₀`; this image is `𝔤^Hol`
-(`TauCeti.PrincipalBundle.IsConnectionForm.map_evalAdTensorialForms_ker_adCovariantDeriv`). So the
-quotient `𝔤 / ev(H⁰_A)` in the exact sequence `0 → 𝔤 / ev(H⁰_A) → T_fr → H¹_A → 0` is
-`𝔤 / 𝔤^Hol`, which for a flat connection is the space of coboundaries `B¹(π₁(B, b₀); 𝔤_(Ad ρ))`.
+For a flat connection the holonomies based at $`x_0` are the values of its holonomy representation
+$`\rho` of the fundamental group $`\pi_1(B, b_0)`, and $`\mathfrak{g}^{\mathrm{Hol}}` is the
+degree-zero group cohomology $`H^0(\pi_1(B, b_0); \mathfrak{g}_{\operatorname{Ad} \rho})`: in degree
+zero, the de Rham cohomology of the deformation complex is the group cohomology of the holonomy
+representation. The values at $`x_0` of the parallel sections are also the kernel of the coboundary
+$`\mathfrak{g} \to T_{\mathrm{fr}}` of the framed deformation space (proved in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.DeformationComplex.Framed`), where
+they appear as the image of $`H^0_A(B; \operatorname{ad} P)` under evaluation of all sections of
+$`\operatorname{ad}(P)` at $`x_0`; this image is $`\mathfrak{g}^{\mathrm{Hol}}`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.map_evalAdTensorialForms_ker_adCovariantDeriv`).
+So the quotient $`\mathfrak{g} / ev(H^0_A)` in the exact sequence
+$`0 \to \mathfrak{g} / ev(H^0_A) \to T_{\mathrm{fr}} \to H^1_A \to 0` is
+$`\mathfrak{g} / \mathfrak{g}^{\mathrm{Hol}}`, which for a flat connection is the space of
+coboundaries $`B^1(\pi_1(B, b_0); \mathfrak{g}_{\operatorname{Ad} \rho})`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.holonomyInvariants A x₀`: the subspace of the Lie algebra fixed by the
-  adjoint action of every holonomy of `A` based at `x₀`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivHolonomyInvariants`: evaluation
-  at `x₀` as a linear isomorphism `H⁰_A(B; ad P) ≃ 𝔤^Hol`.
+* {forward}`TauCeti.PrincipalBundle.holonomyInvariants`: the subspace of the Lie algebra fixed by
+  the adjoint action of every holonomy of $`A` based at $`x_0`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivHolonomyInvariants`:
+  evaluation at $`x_0` as a linear isomorphism
+  $`H^0_A(B; \operatorname{ad} P) \simeq \mathfrak{g}^{\mathrm{Hol}}`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`: the values at `x₀` of
-  the parallel sections of the adjoint bundle are exactly the holonomy invariants.
-* `TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq`:
-  `dim H⁰_A(B; ad P) = dim 𝔤^Hol`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.map_evalAdTensorialForms_ker_adCovariantDeriv`: the
-  same image, as the values at `x₀` of the parallel sections among all sections of `ad P`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`: the values at
+  $`x_0` of the parallel sections of the adjoint bundle are exactly the holonomy invariants.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq`:
+  $`\dim H^0_A(B; \operatorname{ad} P) = \dim \mathfrak{g}^{\mathrm{Hol}}`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.map_evalAdTensorialForms_ker_adCovariantDeriv`:
+  the same image, as the values at $`x_0` of the parallel sections among all sections of
+  $`\operatorname{ad}(P)`.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2 (the Lie algebra
-  `H⁰_A(ad P)` of the stabilizer and the centralizer of the holonomy).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+  $`H^0_A(ad P)` of the stabilizer and the centralizer of the holonomy).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (parallel sections of the adjoint bundle
   and the holonomy).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §§3–4 (parallel displacement of fibres and the holonomy group).
 -/
 
@@ -107,11 +119,11 @@ variable {B G : Type*}
 
 variable (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
   (x₀ : ManifoldTotalSpace G P) in
-/-- The **holonomy invariants** of a connection form `A` at a point `x₀` of the total space: the
-subspace of the Lie algebra fixed by the adjoint action of every holonomy of `A` based at `x₀`
-(`TauCeti.PrincipalBundle.holonomySet`). For a flat connection over a connected base it is the
-space of invariants of the adjoint action of the holonomy representation of the fundamental
-group. -/
+/-- The *holonomy invariants* of a connection form {lean}`A` at a point {lean}`x₀` of the total
+space: the subspace of the Lie algebra fixed by the adjoint action of every holonomy of {lean}`A`
+based at {lean}`x₀` ({name}`TauCeti.PrincipalBundle.holonomySet`). For a flat connection over a
+connected base it is the space of invariants of the adjoint action of the holonomy representation of
+the fundamental group. -/
 def holonomyInvariants : Submodule ℝ (GroupLieAlgebra IG G) where
   carrier := {v | ∀ h ∈ holonomySet A x₀, Lie.adjointContinuousLinearMap (I := IG) h v = v}
   add_mem' hv hw h hh := by rw [map_add, hv h hh, hw h hh]
@@ -119,8 +131,8 @@ def holonomyInvariants : Submodule ℝ (GroupLieAlgebra IG G) where
   smul_mem' r _ hv h hh := by rw [map_smul, hv h hh]
 
 omit [PrincipalBundle G P] in
-/-- An element of the Lie algebra is a holonomy invariant at `x₀` when the adjoint action of every
-holonomy of `A` based at `x₀` fixes it. -/
+/-- An element of the Lie algebra is a holonomy invariant at {lean}`x₀` when the adjoint action of
+every holonomy of {lean}`A` based at {lean}`x₀` fixes it. -/
 @[simp]
 theorem mem_holonomyInvariants {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     {x₀ : ManifoldTotalSpace G P} {v : GroupLieAlgebra IG G} :
@@ -138,17 +150,17 @@ variable [FiniteDimensional ℝ EG] [IG.Boundaryless] [T2Space G]
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 omit [T2Space G] [PreconnectedSpace B] [IB.Boundaryless] [FiniteDimensional ℝ EB] in
-/-- Evaluating a parallel section of the adjoint bundle at `x₀` as a section of the adjoint bundle
-(`TauCeti.PrincipalBundle.evalAdTensorialForms`) gives its value as a parallel section
-(`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`). -/
+/-- Evaluating a parallel section of the adjoint bundle at {lean}`x₀` as a section of the adjoint
+bundle ({name}`TauCeti.PrincipalBundle.evalAdTensorialForms`) gives its value as a parallel section
+({name}`TauCeti.PrincipalBundle.evalKerAdCovariantDeriv`). -/
 theorem evalAdTensorialForms_coe_eq_evalKerAdCovariantDeriv (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) (ξ : LinearMap.ker (adCovariantDeriv hβ hA)) :
     evalAdTensorialForms IB IG x₀ (ξ : adTensorialForms G P IB IG 0) =
       evalKerAdCovariantDeriv hβ hA x₀ ξ :=
   (evalAdTensorialForms_apply x₀ _).trans (evalKerAdCovariantDeriv_apply hβ hA x₀ ξ).symm
 
-/-- **Every holonomy invariant at `x₀` is the value at `x₀` of a parallel section of the adjoint
-bundle**: the horizontal extension of the map `k ↦ Ad(k⁻¹) v`. -/
+/-- *Every holonomy invariant at {lean}`x₀` is the value at {lean}`x₀` of a parallel section of the
+adjoint bundle*: the horizontal extension of the map $`k \mapsto \operatorname{Ad}(k^{-1}) v`. -/
 private theorem exists_evalKerAdCovariantDeriv_eq (hA : IsConnectionForm A)
     {x₀ : ManifoldTotalSpace G P} {v : GroupLieAlgebra IG G} (hv : v ∈ holonomyInvariants A x₀) :
     ∃ ξ : LinearMap.ker (adCovariantDeriv hβ hA), evalKerAdCovariantDeriv hβ hA x₀ ξ = v := by
@@ -188,10 +200,11 @@ private theorem exists_evalKerAdCovariantDeriv_eq (hA : IsConnectionForm A)
   rw [evalKerAdCovariantDeriv_apply, hξ, hA.horizontalExtension_self hc]
   simp only [hcdef, inv_one, Lie.adjointContinuousLinearMap_one, ContinuousLinearMap.id_apply]
 
-/-- **The parallel sections of the adjoint bundle are the holonomy invariants.** Over a connected
-finite-dimensional base without boundary, the values at a point `x₀` of the total space of the
+/-- *The parallel sections of the adjoint bundle are the holonomy invariants.* Over a connected
+finite-dimensional base without boundary, the values at a point {lean}`x₀` of the total space of the
 parallel sections of the adjoint bundle are exactly the elements of the Lie algebra fixed by the
-adjoint action of every holonomy of `A` along a `C²` loop based at the base point of `x₀`. -/
+adjoint action of every holonomy of {lean}`A` along a $`C^2` loop based at the base point of
+{lean}`x₀`. -/
 theorem range_evalKerAdCovariantDeriv (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P) :
     LinearMap.range (evalKerAdCovariantDeriv hβ hA x₀) = holonomyInvariants A x₀ := by
   ext v
@@ -203,17 +216,18 @@ theorem range_evalKerAdCovariantDeriv (hA : IsConnectionForm A) (x₀ : Manifold
     exact hA.adjointContinuousLinearMap_holonomy_evalKerAdCovariantDeriv hγ hs.symm hts ξ
   · exact fun hv ↦ LinearMap.mem_range.2 (exists_evalKerAdCovariantDeriv_eq hβ hA hv)
 
-/-- **Evaluation identifies `H⁰_A(B; ad P)` with the holonomy invariants.** Over a connected
-finite-dimensional base without boundary, evaluation at a point `x₀` of the total space is a linear
-isomorphism from the parallel sections of the adjoint bundle onto the elements of the Lie algebra
-fixed by the adjoint action of every holonomy of `A` based at `x₀`. -/
+/-- *Evaluation identifies $`H^0_A(B; \operatorname{ad} P)` with the holonomy invariants.* Over a
+connected finite-dimensional base without boundary, evaluation at a point {lean}`x₀` of the total
+space is a linear isomorphism from the parallel sections of the adjoint bundle onto the elements of
+the Lie algebra fixed by the adjoint action of every holonomy of {lean}`A` based at {lean}`x₀`. -/
 def kerAdCovariantDerivEquivHolonomyInvariants (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) :
     LinearMap.ker (adCovariantDeriv hβ hA) ≃ₗ[ℝ] holonomyInvariants A x₀ :=
   (LinearEquiv.ofInjective _ (hA.evalKerAdCovariantDeriv_injective hβ x₀)).trans
     (LinearEquiv.ofEq _ _ (hA.range_evalKerAdCovariantDeriv hβ x₀))
 
-/-- The isomorphism of `H⁰_A(B; ad P)` with the holonomy invariants is evaluation at `x₀`. -/
+/-- The isomorphism of $`H^0_A(B; \operatorname{ad} P)` with the holonomy invariants is evaluation
+at {lean}`x₀`. -/
 @[simp]
 theorem kerAdCovariantDerivEquivHolonomyInvariants_apply (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) (ξ : LinearMap.ker (adCovariantDeriv hβ hA)) :
@@ -222,19 +236,20 @@ theorem kerAdCovariantDerivEquivHolonomyInvariants_apply (hA : IsConnectionForm 
   simp only [kerAdCovariantDerivEquivHolonomyInvariants, LinearEquiv.trans_apply,
     LinearEquiv.coe_ofEq_apply, LinearEquiv.ofInjective_apply]
 
-/-- **`dim H⁰_A(B; ad P) = dim 𝔤^Hol`**: over a connected finite-dimensional base without
-boundary, the parallel sections of the adjoint bundle form a space of the dimension of the
-subspace of the Lie algebra fixed by the adjoint action of the holonomies based at a point. -/
+/-- *$`\dim H^0_A(B; \operatorname{ad} P) = \dim \mathfrak{g}^{\mathrm{Hol}}`*: over a connected
+finite-dimensional base without boundary, the parallel sections of the adjoint bundle form a space
+of the dimension of the subspace of the Lie algebra fixed by the adjoint action of the holonomies
+based at a point. -/
 theorem finrank_ker_adCovariantDeriv_eq (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P) :
     Module.finrank ℝ (LinearMap.ker (adCovariantDeriv hβ hA)) =
       Module.finrank ℝ (holonomyInvariants A x₀) :=
   (hA.kerAdCovariantDerivEquivHolonomyInvariants hβ x₀).finrank_eq
 
-/-- **The values at `x₀` of the parallel sections are the holonomy invariants**, written as the
-image of `H⁰_A(B; ad P)` under evaluation at `x₀` of all sections of the adjoint bundle
-(`TauCeti.PrincipalBundle.evalAdTensorialForms`), the form in which it is the kernel of the
-coboundary of the framed deformation space
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`). -/
+/-- *The values at {lean}`x₀` of the parallel sections are the holonomy invariants*, written as the
+image of $`H^0_A(B; \operatorname{ad} P)` under evaluation at {lean}`x₀` of all sections of the
+adjoint bundle ({name}`TauCeti.PrincipalBundle.evalAdTensorialForms`), the form in which it is the
+kernel of the coboundary of the framed deformation space (proved in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.DeformationComplex.Framed`). -/
 theorem map_evalAdTensorialForms_ker_adCovariantDeriv (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) :
     (LinearMap.ker (adCovariantDeriv hβ hA)).map (evalAdTensorialForms IB IG x₀) =

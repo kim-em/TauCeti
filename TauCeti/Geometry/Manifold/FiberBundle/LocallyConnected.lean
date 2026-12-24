@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local connectedness of the charted total space of a fibre bundle
 
-The charted total space `TauCeti.ManifoldTotalSpace F E` of a fibre bundle whose base and model
-fibre are real manifolds is a charted space on the model with corners `IB.prod IF`, so it is
-locally path-connected (`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`) and hence
-locally connected (`TauCeti.ManifoldTotalSpace.locallyConnectedSpace`). This is what lets
-arguments about connected components, such as those for principal bundles in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Component`, apply to the total space.
+The charted total space {forward_lean}`TauCeti.ManifoldTotalSpace F E` of a fibre bundle whose base
+and model fibre are real manifolds is a charted space on the model with corners
+{name}`ModelWithCorners.prod` of $`IB` and $`IF`, so it is locally path-connected
+({name}`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`) and hence locally connected
+({forward}`TauCeti.ManifoldTotalSpace.locallyConnectedSpace`). This is what lets arguments about
+connected components, such as those for principal bundles in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Component`, apply to the total
+space.
 -/
 
 public section
@@ -25,9 +30,9 @@ open Bundle
 
 namespace TauCeti
 
-/-- **The charted total space of a fibre bundle of manifolds is locally connected**, like every
+/-- *The charted total space of a fibre bundle of manifolds is locally connected*, like every
 space charted on a model with corners
-(`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`). -/
+({name}`ModelWithCorners.locallyPathConnectedSpace_of_chartedSpace`). -/
 theorem ManifoldTotalSpace.locallyConnectedSpace {B : Type*} (F : Type*) (E : B → Type*)
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} [TopologicalSpace HB]
     (IB : ModelWithCorners ℝ EB HB) [TopologicalSpace B] [ChartedSpace HB B]

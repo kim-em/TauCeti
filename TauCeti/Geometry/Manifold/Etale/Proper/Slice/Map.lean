@@ -7,55 +7,61 @@ module
 
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 public import TauCeti.Geometry.Manifold.Etale.Proper.Slice.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice presentations along equivariant maps
 
-Let a Lie group `G` act on manifolds `M` and `N`, and let `σ : X → M` and `τ : X → N` be two
-families of slices on the same manifold `X`. The pullbacks of the action groupoids along them,
-`CategoryTheory.InducedCategory (ActionCategory G M) σ` and
-`CategoryTheory.InducedCategory (ActionCategory G N) τ`, both have the points of `X` as objects;
-their arrows from `x` to `y` are the elements `g ∈ G` with `g • σ x = σ y`, respectively with
-`g • τ x = τ y`. When the first condition implies the second, keeping the objects and the labels is
-a prefunctor between them (`CategoryTheory.InducedCategory.actionCategoryPrefunctor`, from
-`TauCeti.CategoryTheory.Groupoid.ActionCategory.Map`). For the charts of the total arrows pulled
-back along the source, it is smooth on total arrows whenever both slice maps `(h, y) ↦ h • σ y`
-and `(h, y) ↦ h • τ y` are local diffeomorphisms
-(`CategoryTheory.InducedCategory.contMDiff_mapTotal_actionCategoryPrefunctor`), and it pulls every
-invariant form of the second presentation back to an invariant form of the first
-(`CategoryTheory.InducedCategory.invariantForms_le_of_smul_eq_imp`). So when the two conditions are
-equivalent the two presentations have exactly the same invariant forms
-(`CategoryTheory.InducedCategory.invariantForms_eq_of_smul_eq_iff`): a form on `X` presents a form
-on the open subset `G • σ(X) / G` of the orbit space of `M` exactly when it presents one on the
-open subset `G • τ(X) / G` of the orbit space of `N`.
+Let a Lie group $`G` act on manifolds $`M` and $`N`, and let $`\sigma : X \to M` and
+$`\tau : X \to N` be two families of slices on the same manifold $`X`. The pullbacks of the action
+groupoids along them, $`\operatorname{InducedCategory}(\operatorname{ActionCategory}(G, M), \sigma)`
+and $`\operatorname{InducedCategory}(\operatorname{ActionCategory}(G, N), \tau)`, both have the
+points of $`X` as objects; their arrows from $`x` to $`y` are the elements $`g \in G` with
+$`g \cdot \sigma x = \sigma y`, respectively with $`g \cdot \tau x = \tau y`. When the first
+condition implies the second, keeping the objects and the labels is a prefunctor between them
+({name}`CategoryTheory.InducedCategory.actionCategoryPrefunctor`, from
+{module}`TauCeti.CategoryTheory.Groupoid.ActionCategory.Map`). For the charts of the total arrows
+pulled back along the source, it is smooth on total arrows whenever both slice maps
+$`(h, y) \mapsto h \cdot \sigma y` and $`(h, y) \mapsto h \cdot \tau y` are local diffeomorphisms
+({forward}`CategoryTheory.InducedCategory.contMDiff_mapTotal_actionCategoryPrefunctor`), and it
+pulls every invariant form of the second presentation back to an invariant form of the first
+({forward}`CategoryTheory.InducedCategory.invariantForms_le_of_smul_eq_imp`). So when the two
+conditions are equivalent the two presentations have exactly the same invariant forms
+({forward}`CategoryTheory.InducedCategory.invariantForms_eq_of_smul_eq_iff`): a form on $`X`
+presents a form on the open subset $`G \cdot \sigma(X) / G` of the orbit space of $`M` exactly when
+it presents one on the open subset $`G \cdot \tau(X) / G` of the orbit space of $`N`.
 
-The main instance is transport along an equivariant map. If `e : M → N` is a local diffeomorphism
-with `e (g • m) = g • e m` and the slice map of `σ` is a local diffeomorphism, then so is the slice
-map of `e ∘ σ` (`TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`), since it is the
-slice map of `σ` followed by `e`. If `e` is moreover injective, an element `g` carries `σ x` to
-`σ y` exactly when it carries `e (σ x)` to `e (σ y)`, so the slice presentations along `σ` and
-along `e ∘ σ` are identified, with the same invariant forms
-(`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`). Applied to an equivariant
-diffeomorphism between two locally free levels of a moment map, this identifies the orbifold
-presentations of the open subsets `G • σ(X) / G` and `G • e(σ(X)) / G` of their reduced spaces,
-built from corresponding slices, which present the whole reduced spaces when `σ` meets every
-orbit; every label is kept, including those acting trivially on the slices.
+The main instance is transport along an equivariant map. If $`e : M \to N` is a local diffeomorphism
+with $`e (g \cdot m) = g \cdot e m` and the slice map of $`\sigma` is a local diffeomorphism, then
+so is the slice map of $`e \circ \sigma`
+({name}`TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`), since it is the slice map
+of $`\sigma` followed by $`e`. If $`e` is moreover injective, an element $`g` carries $`\sigma x` to
+$`\sigma y` exactly when it carries $`e(\sigma x)` to $`e(\sigma y)`, so the slice presentations
+along $`\sigma` and along $`e \circ \sigma` are identified, with the same invariant forms
+({forward}`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`). Applied to an
+equivariant diffeomorphism between two locally free levels of a moment map, this identifies the
+orbifold presentations of the open subsets $`G \cdot \sigma(X) / G` and $`G \cdot e(\sigma(X)) / G`
+of their reduced spaces, built from corresponding slices, which present the whole reduced spaces
+when $`\sigma` meets every orbit; every label is kept, including those acting trivially on the
+slices.
 
 ## Main results
 
-* `CategoryTheory.InducedCategory.contMDiff_mapTotal_actionCategoryPrefunctor`: it is smooth on
-  total arrows.
-* `CategoryTheory.InducedCategory.invariantForms_le_of_smul_eq_imp`: it pulls invariant forms back
-  to invariant forms.
-* `CategoryTheory.InducedCategory.invariantForms_eq_of_smul_eq_iff`: slice presentations with the
-  same labels between the same objects have the same invariant forms.
-* `CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`: composing slices with an
-  injective equivariant local diffeomorphism does not change the invariant forms of the slice
-  presentation.
+* {forward}`CategoryTheory.InducedCategory.contMDiff_mapTotal_actionCategoryPrefunctor`: it is
+  smooth on total arrows.
+* {forward}`CategoryTheory.InducedCategory.invariantForms_le_of_smul_eq_imp`: it pulls invariant
+  forms back to invariant forms.
+* {forward}`CategoryTheory.InducedCategory.invariantForms_eq_of_smul_eq_iff`: slice presentations
+  with the same labels between the same objects have the same invariant forms.
+* {forward}`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`: composing slices
+  with an injective equivariant local diffeomorphism does not change the invariant forms of the
+  slice presentation.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
 -/
 
@@ -81,10 +87,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [TopologicalSpace N] [ChartedSpace H'' N] [MulAction G N]
   [TopologicalSpace X] [ChartedSpace K X] {σ : X → M} {τ : X → N}
 
-/-- **The prefunctor between slice presentations is smooth.** If both slice maps
-`(h, y) ↦ h • σ y` and `(h, y) ↦ h • τ y` are `C^n` local diffeomorphisms, then the prefunctor
-keeping the labels is `C^n` on total arrows, for the charts of the total arrows of both
-presentations pulled back along the source. -/
+/-- *The prefunctor between slice presentations is smooth.* If both slice maps
+$`(h, y) \mapsto h \cdot \sigma y` and $`(h, y) \mapsto h \cdot \tau y` are $`C^n` local
+diffeomorphisms, then the prefunctor keeping the labels is $`C^n` on total arrows, for the charts of
+the total arrows of both presentations pulled back along the source. -/
 theorem contMDiff_mapTotal_actionCategoryPrefunctor
     (hΦσ : IsLocalDiffeomorph (I.prod J) I' n fun p : G × X ↦ p.1 • σ p.2)
     (hΦτ : IsLocalDiffeomorph (I.prod J) I'' n fun p : G × X ↦ p.1 • τ p.2)
@@ -141,11 +147,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [TopologicalSpace X] [ChartedSpace K X] [IsManifold J ∞ X] {σ : X → M} {τ : X → N}
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ}
 
-/-- **The prefunctor keeping the labels pulls invariant forms back to invariant forms.** Let both
-slice maps `(h, y) ↦ h • σ y` and `(h, y) ↦ h • τ y` be smooth local diffeomorphisms `G × X → M`
-and `G × X → N`, and suppose that every `g` carrying `σ x` to `σ y` also carries `τ x` to `τ y`.
-Then every invariant form of the pullback of `G ⋉ N` along `τ` is an invariant form of the pullback
-of `G ⋉ M` along `σ`. -/
+/-- *The prefunctor keeping the labels pulls invariant forms back to invariant forms.* Let both
+slice maps $`(h, y) \mapsto h \cdot \sigma y` and $`(h, y) \mapsto h \cdot \tau y` be smooth local
+diffeomorphisms $`G \times X \to M` and $`G \times X \to N`, and suppose that every $`g` carrying
+$`\sigma x` to $`\sigma y` also carries $`\tau x` to $`\tau y`. Then every invariant form of the
+pullback of $`G \ltimes N` along {lean}`τ` is an invariant form of the pullback of $`G \ltimes M`
+along {lean}`σ`. -/
 theorem invariantForms_le_of_smul_eq_imp
     (hΦσ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hΦτ : IsLocalDiffeomorph (I.prod J) I'' ∞ fun p : G × X ↦ p.1 • τ p.2)
@@ -189,11 +196,12 @@ theorem invariantForms_le_of_smul_eq_imp
   rwa [TauCeti.SmoothForm.mpullback_congr _ contMDiff_id (actionCategoryPrefunctor_obj_eq_id h),
     TauCeti.SmoothForm.mpullback_id, LinearMap.id_apply] at this
 
-/-- **Slice presentations with the same labels have the same invariant forms.** Let both slice
-maps `(h, y) ↦ h • σ y` and `(h, y) ↦ h • τ y` be smooth local diffeomorphisms `G × X → M` and
-`G × X → N`, and suppose that an element `g` carries `σ x` to `σ y` exactly when it carries `τ x`
-to `τ y`. Then a form on `X` is an invariant form of the pullback of `G ⋉ M` along `σ` exactly
-when it is one of the pullback of `G ⋉ N` along `τ`. -/
+/-- *Slice presentations with the same labels have the same invariant forms.* Let both slice maps
+$`(h, y) \mapsto h \cdot \sigma y` and $`(h, y) \mapsto h \cdot \tau y` be smooth local
+diffeomorphisms $`G \times X \to M` and $`G \times X \to N`, and suppose that an element $`g`
+carries $`\sigma x` to $`\sigma y` exactly when it carries $`\tau x` to $`\tau y`. Then a form on
+{lean}`X` is an invariant form of the pullback of $`G \ltimes M` along {lean}`σ` exactly when it is
+one of the pullback of $`G \ltimes N` along {lean}`τ`. -/
 theorem invariantForms_eq_of_smul_eq_iff
     (hΦσ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hΦτ : IsLocalDiffeomorph (I.prod J) I'' ∞ fun p : G × X ↦ p.1 • τ p.2)
@@ -239,11 +247,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [TopologicalSpace X] [ChartedSpace K X] [IsManifold J ∞ X] {σ : X → M} {e : M → N}
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ}
 
-/-- **Transporting slices along an injective equivariant map keeps the invariant forms.** Let the
-slice map `(h, y) ↦ h • σ y` be a smooth local diffeomorphism `G × X → M` and let `e : M → N` be an
-injective smooth local diffeomorphism with `e (g • m) = g • e m`, such as an equivariant
-diffeomorphism. Then the slice presentations along `σ` and along `e ∘ σ` have the same arrows, and
-a form on `X` is an invariant form of one exactly when it is an invariant form of the other. -/
+/-- *Transporting slices along an injective equivariant map keeps the invariant forms.* Let the
+slice map $`(h, y) \mapsto h \cdot \sigma y` be a smooth local diffeomorphism $`G \times X \to M`
+and let $`e : M \to N` be an injective smooth local diffeomorphism with
+$`e (g \cdot m) = g \cdot e m`, such as an equivariant diffeomorphism. Then the slice presentations
+along {lean}`σ` and along $`e \circ \sigma` have the same arrows, and a form on {lean}`X` is an
+invariant form of one exactly when it is an invariant form of the other. -/
 theorem invariantForms_comp_eq_of_injective
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (he : IsLocalDiffeomorph I' I'' ∞ e) (hinj : Function.Injective e)

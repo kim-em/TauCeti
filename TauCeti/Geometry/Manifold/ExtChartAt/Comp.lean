@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compositions read in extended charts
 
-If `π : M → M'` is continuous at `x`, then near the chart image of `x` the coordinate expression
-of `g ∘ π` in the preferred extended chart at `x` factors through the coordinate expression
-`writtenInExtChartAt I I' x π` of `π`, followed by the coordinate expression of `g` in the
-preferred extended chart at `π x` (`ContinuousAt.comp_comp_extChartAt_symm_eventuallyEq`). The
-function `g` takes values in an arbitrary type, and no differentiability or manifold structure is
-needed.
+If $`\pi : M \to M'` is continuous at $`x`, then near the chart image of $`x` the coordinate
+expression of $`g \circ \pi` in the preferred extended chart at $`x` factors through the coordinate
+expression $`\operatorname{writtenInExtChartAt}(I, I', x, \pi)` of $`\pi`, followed by the
+coordinate expression of $`g` in the preferred extended chart at $`\pi x`
+({forward}`ContinuousAt.comp_comp_extChartAt_symm_eventuallyEq`). The function $`g` takes values in
+an arbitrary type, and no differentiability or manifold structure is needed.
 
-Likewise, changing the source chart from the one at `x` to the one at `b`, and the target chart
-from the one at `π x` to the one at `π b`, changes the coordinate expression of `π` near the chart
-image of `x` by the two transitions of extended charts
-(`ContinuousAt.writtenInExtChartAt_eventuallyEq_coordChange`).
+Likewise, changing the source chart from the one at $`x` to the one at $`b`, and the target chart
+from the one at $`\pi x` to the one at $`\pi b`, changes the coordinate expression of $`\pi` near
+the chart image of $`x` by the two transitions of extended charts
+({forward}`ContinuousAt.writtenInExtChartAt_eventuallyEq_coordChange`).
 -/
 
 public section
@@ -35,9 +38,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M M' : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M']
   [ChartedSpace H' M']
 
-/-- If `π : M → M'` is continuous at `x`, then near the chart image of `x` the coordinate expression
-of `g ∘ π` in the preferred extended chart at `x` is the coordinate expression of `g` in the
-preferred extended chart at `π x`, composed with the coordinate expression of `π`. -/
+/-- If $`\pi : M \to M'` is continuous at {lean}`x`, then near the chart image of {lean}`x` the
+coordinate expression of $`g \circ \pi` in the preferred extended chart at {lean}`x` is the
+coordinate expression of {lean}`g` in the preferred extended chart at {lean}`π x`, composed with the
+coordinate expression of {lean}`π`. -/
 theorem ContinuousAt.comp_comp_extChartAt_symm_eventuallyEq {α : Type*} {π : M → M'} {x : M}
     (hπ : ContinuousAt π x) (g : M' → α) :
     (g ∘ π) ∘ (extChartAt I x).symm =ᶠ[𝓝 (extChartAt I x x)]
@@ -48,11 +52,12 @@ theorem ContinuousAt.comp_comp_extChartAt_symm_eventuallyEq {α : Type*} {π : M
     (hπ.preimage_mem_nhds (extChartAt_source_mem_nhds (I := I') (π x)))] with z hz
   exact congrArg g (extChartAt_symm_writtenInExtChartAt hz).symm
 
-/-- If `π : M → M'` is continuous at `x`, and `x` and `π x` lie in the sources of the extended
-charts at `b` and `π b`, then near the chart image of `x` the coordinate expression of `π` in the
-preferred charts at `x` and `π x` is its coordinate expression in the charts at `b` and `π b`,
-precomposed with the transition from the chart at `x` to the chart at `b` and followed by the
-transition from the chart at `π b` to the chart at `π x`. -/
+/-- If $`\pi : M \to M'` is continuous at {lean}`x`, and {lean}`x` and {lean}`π x` lie in the
+sources of the extended charts at {lean}`b` and {lean}`π b`, then near the chart image of {lean}`x`
+the coordinate expression of {lean}`π` in the preferred charts at {lean}`x` and {lean}`π x` is its
+coordinate expression in the charts at {lean}`b` and {lean}`π b`, precomposed with the transition
+from the chart at {lean}`x` to the chart at {lean}`b` and followed by the transition from the chart
+at {lean}`π b` to the chart at {lean}`π x`. -/
 theorem ContinuousAt.writtenInExtChartAt_eventuallyEq_coordChange {π : M → M'} {x b : M}
     (hπ : ContinuousAt π x) (hb : x ∈ (extChartAt I b).source)
     (hπb : π x ∈ (extChartAt I' (π b)).source) :

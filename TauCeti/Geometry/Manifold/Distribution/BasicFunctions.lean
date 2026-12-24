@@ -7,35 +7,38 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import TauCeti.Geometry.Manifold.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic functions of a distribution
 
-A smooth function `a` on a manifold is **basic** for a distribution `D` when its differential
-annihilates `D`: `da_x(v) = 0` for every `v ∈ D x`. When `D` is the tangent distribution of a
+A smooth function $`a` on a manifold is *basic* for a distribution $`D` when its differential
+annihilates $`D`: $`da_x(v) = 0` for every $`v \in D x`. When $`D` is the tangent distribution of a
 foliation these are the functions that are locally constant along the leaves, the functions that
 descend to a leaf space when one exists. By the Leibniz rule the basic functions form a subalgebra
-`TauCeti.basicFunctions I D` of the algebra of smooth functions. For a real polarization of a
-symplectic manifold this is the algebra `A_P` of geometric quantization, which acts on the
-observables preserving the polarization
-(`TauCeti.Geometry.Symplectic.Polarization.Observable`).
+{forward}`TauCeti.basicFunctions` of the algebra of smooth functions (for $`I` and $`D`). For a
+real polarization of a symplectic manifold this is the algebra $`A_P` of geometric quantization,
+which acts on the observables preserving the polarization
+({module -checked}`TauCeti.Geometry.Symplectic.Polarization.Observable`).
 
 ## Main definitions
 
-* `TauCeti.basicFunctions I D`: the subalgebra of smooth functions whose differential annihilates
-  `D`.
+* {forward}`TauCeti.basicFunctions` of $`I` and $`D`: the subalgebra of smooth functions whose
+  differential annihilates $`D`.
 
 ## Main results
 
-* `TauCeti.mem_basicFunctions_iff`: the defining property.
-* `TauCeti.basicFunctions_bot`: every smooth function is basic for the zero distribution.
-* `TauCeti.mem_basicFunctions_top_iff`: for the whole tangent bundle, the basic functions are the
-  smooth functions with vanishing differential.
-* `TauCeti.basicFunctions_antitone`: a larger distribution has fewer basic functions.
+* {forward}`TauCeti.mem_basicFunctions_iff`: the defining property.
+* {forward}`TauCeti.basicFunctions_bot`: every smooth function is basic for the zero distribution.
+* {forward}`TauCeti.mem_basicFunctions_top_iff`: for the whole tangent bundle, the basic functions
+  are the smooth functions with vanishing differential.
+* {forward}`TauCeti.basicFunctions_antitone`: a larger distribution has fewer basic functions.
 
 ## References
 
-* P. Molino, *Riemannian Foliations*, Birkhäuser, 1988, Section 2.1 (basic functions of a
+* P. Molino, _Riemannian Foliations_, Birkhäuser, 1988, Section 2.1 (basic functions of a
   foliation).
 -/
 
@@ -52,8 +55,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (I) in
-/-- The **basic functions** of a distribution `D`: the smooth functions `a` whose differential
-annihilates `D`, `da_x(v) = 0` for every `v ∈ D x`. They form a subalgebra of the smooth
+/-- The *basic functions* of a distribution {lean}`D`: the smooth functions $`a` whose differential
+annihilates {lean}`D`, $`da_x(v) = 0` for every $`v \in D x`. They form a subalgebra of the smooth
 functions. -/
 def basicFunctions (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) :
     Subalgebra 𝕜 C^∞⟮I, M; 𝕜⟯ where
@@ -67,7 +70,7 @@ def basicFunctions (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) :
 
 variable {D D' : Π x : M, Submodule 𝕜 (TangentSpace I x)} {a : C^∞⟮I, M; 𝕜⟯}
 
-/-- A smooth function is basic for `D` when its differential annihilates `D`. -/
+/-- A smooth function is basic for {lean}`D` when its differential annihilates {lean}`D`. -/
 @[simp]
 theorem mem_basicFunctions_iff :
     a ∈ basicFunctions I D ↔ ∀ x, ∀ v ∈ D x, mvfderiv I a x v = 0 :=

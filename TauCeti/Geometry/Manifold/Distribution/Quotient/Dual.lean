@@ -12,78 +12,82 @@ import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Analysis.LocallyConvex.Polar
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Nonvanishing.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The annihilator bundle is the dual of the quotient bundle
 
-Let `D` be a `C^n` distribution of rank `k` on a manifold `M` of dimension `k + r`. Two vector
-bundles of rank `r` are attached to it: the annihilator bundle `D⁰ ⊆ T*M` of covectors vanishing on
-`D` (`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`), and the quotient bundle `TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`). This file identifies the first with the dual
-of the second.
+Let $`D` be a $`C^n` distribution of rank $`k` on a manifold $`M` of dimension $`k + r`. Two vector
+bundles of rank $`r` are attached to it: the annihilator bundle $`D^0 \subseteq T\cdot M` of
+covectors vanishing on $`D` ({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`), and
+the quotient bundle $`TM / D` ({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`). This file
+identifies the first with the dual of the second.
 
-At a point `x`, a covector vanishing on `D x` descends to the quotient `T_x M ⧸ D x`, and every
+At a point $`x`, a covector vanishing on $`D x` descends to the quotient $`T_x M / D x`, and every
 functional on the quotient arises this way from its composite with the quotient map. This is the
-linear equivalence `D⁰_x ≃ (T_x M ⧸ D x)*`
-(`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`), characterized by
-`α ↦ ([v] ↦ α v)`, the instance at `D x` of the identification
-`StrongDual.polarSubmoduleEquivDualQuotient` of the annihilator of a subspace of a
-finite-dimensional topological vector space with the dual of the quotient. Together the fibre
-maps are a `C^n` map of total spaces
-(`TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient`), so
-they assemble to a `C^n` isomorphism of vector bundles
+linear equivalence $`D^0_x \simeq (T_x M / D x)^*`
+({forward}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`), characterized by
+$`\alpha \mapsto ([v] \mapsto \alpha v)`, the instance at $`D x` of the identification
+{name}`StrongDual.polarSubmoduleEquivDualQuotient` of the annihilator of a subspace of a
+finite-dimensional topological vector space with the dual of the quotient. Together the fibre maps
+are a $`C^n` map of total spaces
+({forward}`TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient`),
+so they assemble to a $`C^n` isomorphism of vector bundles
 
-`D⁰ ≅ (TM ⧸ D)*`
+$`D^0 \cong (TM / D)^*`
 
-(`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`), a `C^n` diffeomorphism of
-total spaces covering the identity and linear on each fibre, whose inverse composes a functional
-on the quotient with the quotient map.
+({forward}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`), a $`C^n`
+diffeomorphism of total spaces covering the identity and linear on each fibre, whose inverse
+composes a functional on the quotient with the quotient map.
 
-For a contact structure `ξ`, of rank `dim M - 1`, this is the identification `ξ⁰ ≅ L*` of the
-annihilator line with the dual of the contact line `L = TM ⧸ ξ`, the line in which the Levi form
-takes its values. Under it a local contact form defining `ξ`, a nowhere-zero local section of `ξ⁰`,
-becomes a nowhere-zero local section of `L*`.
+For a contact structure $`\xi`, of rank $`\dim M - 1`, this is the identification $`\xi^0 \cong L^*`
+of the annihilator line with the dual of the contact line $`L = TM / \xi`, the line in which the
+Levi form takes its values. Under it a local contact form defining $`\xi`, a nowhere-zero local
+section of $`\xi^0`, becomes a nowhere-zero local section of $`L^*`.
 
-For a hyperplane field `D`, both bundles are lines, and a line bundle is trivial exactly when its
-dual is (`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). So the annihilator line `D⁰` is
-trivial exactly when the quotient line `TM ⧸ D` is
-(`TauCeti.IsContMDiffDistribution.exists_trivialization_annihilatorSpace_iff_quotient`). As `D⁰` is
-trivial exactly when `D` is the kernel of a global one-form vanishing nowhere, this identifies the
-global defining forms of `D` with the trivializations of `TM ⧸ D`; for a contact structure, the
-global contact forms exist exactly when the contact line is trivial.
+For a hyperplane field $`D`, both bundles are lines, and a line bundle is trivial exactly when its
+dual is ({name}`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). So the annihilator line
+$`D^0` is trivial exactly when the quotient line $`TM / D` is
+({forward}`TauCeti.IsContMDiffDistribution.exists_trivialization_annihilatorSpace_iff_quotient`). As
+$`D^0` is trivial exactly when $`D` is the kernel of a global one-form vanishing nowhere, this
+identifies the global defining forms of $`D` with the trivializations of $`TM / D`; for a contact
+structure, the global contact forms exist exactly when the contact line is trivial.
 
-The smoothness proof tests the fibre maps on a local frame `[V_i]` of `TM ⧸ D`, whose members lift
-locally to `C^n` vector fields `V_i` (`TauCeti.IsContMDiffDistribution.exists_contMDiffOn_mk_eq`):
-the evaluations are the fibre-linear functions `α ↦ α(V_i)` on `D⁰`, which are `C^n` near the
-point (`TauCeti.CotangentBundle.contMDiffAt_annihilatorPairing`).
+The smoothness proof tests the fibre maps on a local frame $`[V_i]` of $`TM / D`, whose members lift
+locally to $`C^n` vector fields $`V_i`
+({name}`TauCeti.IsContMDiffDistribution.exists_contMDiffOn_mk_eq`): the evaluations are the
+fibre-linear functions $`\alpha \mapsto \alpha(V_i)` on $`D^0`, which are $`C^n` near the point
+({name}`TauCeti.CotangentBundle.contMDiffAt_annihilatorPairing`).
 
 ## Main definitions
 
-* `TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient I D x`: the linear equivalence
-  `D⁰_x ≃ (T_x M ⧸ D x)*`.
-* `TauCeti.CotangentBundle.annihilatorSpaceLinearEquivDualQuotient I D x`: the same equivalence,
-  with values in the algebraic dual of `T_x M ⧸ D x`.
-* `TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`: the `C^n` isomorphism of
-  vector bundles `D⁰ ≅ (TM ⧸ D)*`.
+* {forward}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient` applied to $`I`, $`D` and
+  $`x`: the linear equivalence $`D^0_x \simeq (T_x M / D x)^*`.
+* {forward}`TauCeti.CotangentBundle.annihilatorSpaceLinearEquivDualQuotient` applied to $`I`, $`D`
+  and $`x`: the same equivalence, with values in the algebraic dual of $`T_x M / D x`.
+* {forward}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`: the $`C^n`
+  isomorphism of vector bundles $`D^0 \cong (TM / D)^*`.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_apply_mk`,
-  `TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_symm_apply`: the equivalence evaluates
-  a covector on representatives, and its inverse composes with the quotient map.
-* `TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient`: the
-  fibrewise equivalences form a `C^n` map of total spaces `D⁰ → (TM ⧸ D)*`.
-* `TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph_apply`,
-  `TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph_symm_apply`: the bundle
-  isomorphism and its inverse on total spaces.
-* `TauCeti.IsContMDiffDistribution.exists_trivialization_annihilatorSpace_iff_quotient`: for a
-  hyperplane field, the annihilator line is trivial exactly when the quotient line is.
+* {forward}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_apply_mk`,
+  {forward}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_symm_apply`: the equivalence
+  evaluates a covector on representatives, and its inverse composes with the quotient map.
+* {forward}`TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient`:
+  the fibrewise equivalences form a $`C^n` map of total spaces $`D^0 \to (TM / D)^*`.
+* {forward}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph_apply`,
+  {forward}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph_symm_apply`: the
+  bundle isomorphism and its inverse on total spaces.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_trivialization_annihilatorSpace_iff_quotient`:
+  for a hyperplane field, the annihilator line is trivial exactly when the quotient line is.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 1.1 (the annihilator line of a contact structure and coorientations).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (dual bundles and bundle homomorphisms) and Chapter 19 (annihilators of distributions).
 -/
 
@@ -111,17 +115,18 @@ section Fibre
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
 
 variable (I D) in
-/-- The **identification of the annihilator with the dual of the quotient** at a point `x`: a
-covector `α` vanishing on `D x` descends to the functional `[v] ↦ α v` on `T_x M ⧸ D x`, and every
-functional on the quotient is obtained from its composite with the quotient map. This is
-`StrongDual.polarSubmoduleEquivDualQuotient` for the subspace `D x` of the tangent space. -/
+/-- The *identification of the annihilator with the dual of the quotient* at a point {lean}`x`: a
+covector $`\alpha` vanishing on {lean}`D x` descends to the functional $`[v] \mapsto \alpha v` on
+$`T_x M / D x`, and every functional on the quotient is obtained from its composite with the
+quotient map. This is {name}`StrongDual.polarSubmoduleEquivDualQuotient` for the subspace
+{lean}`D x` of the tangent space. -/
 def annihilatorSpaceEquivDualQuotient (x : M) :
     annihilatorSpace I D x ≃L[𝕜] (TangentSpace I x ⧸ D x →L[𝕜] 𝕜) :=
   (ContinuousLinearEquiv.ofEq _ _ (annihilatorSpace_def x)).trans
     (StrongDual.polarSubmoduleEquivDualQuotient (D x))
 
-/-- The functional on `T_x M ⧸ D x` induced by a covector `α ∈ D⁰_x` takes the value `α v` on the
-class of `v`. -/
+/-- The functional on $`T_x M / D x` induced by a covector $`\alpha \in D^0_x` takes the value
+$`\alpha v` on the class of {lean}`v`. -/
 @[simp]
 theorem annihilatorSpaceEquivDualQuotient_apply_mk {x : M} (α : annihilatorSpace I D x)
     (v : TangentSpace I x) :
@@ -129,8 +134,8 @@ theorem annihilatorSpaceEquivDualQuotient_apply_mk {x : M} (α : annihilatorSpac
       (α : TangentSpace I x →L[𝕜] 𝕜) v :=
   StrongDual.polarSubmoduleEquivDualQuotient_apply_mk (D x) _ v
 
-/-- The covector in `D⁰_x` corresponding to a functional `ℓ` on `T_x M ⧸ D x` takes the value
-`ℓ [v]` on `v`. -/
+/-- The covector in $`D^0_x` corresponding to a functional {lean}`ℓ` on $`T_x M / D x` takes the
+value $`\mathcal{l} [v]` on {lean}`v`. -/
 @[simp]
 theorem annihilatorSpaceEquivDualQuotient_symm_apply {x : M}
     (ℓ : TangentSpace I x ⧸ D x →L[𝕜] 𝕜) (v : TangentSpace I x) :
@@ -139,18 +144,19 @@ theorem annihilatorSpaceEquivDualQuotient_symm_apply {x : M}
   StrongDual.polarSubmoduleEquivDualQuotient_symm_apply (D x) ℓ v
 
 variable (I D) in
-/-- The **annihilator as the algebraic dual of the quotient**: a covector `α ∈ D⁰_x` descends to
-the linear functional `[v] ↦ α v` on `T_x M ⧸ D x`, and every linear functional on the quotient
-arises this way. This is `TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`, read in the
-algebraic dual, every linear functional on the finite-dimensional quotient being continuous. -/
+/-- The *annihilator as the algebraic dual of the quotient*: a covector $`\alpha \in D^0_x` descends
+to the linear functional $`[v] \mapsto \alpha v` on $`T_x M / D x`, and every linear functional on
+the quotient arises this way. This is
+{name}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`, read in the algebraic dual, every
+linear functional on the finite-dimensional quotient being continuous. -/
 def annihilatorSpaceLinearEquivDualQuotient (x : M) :
     annihilatorSpace I D x ≃ₗ[𝕜] Module.Dual 𝕜 (TangentSpace I x ⧸ D x) :=
   haveI : IsClosed (D x : Set (TangentSpace I x)) := Submodule.isClosed_of_finiteDimensional _
   (annihilatorSpaceEquivDualQuotient I D x).toLinearEquiv.trans
     LinearMap.toContinuousLinearMap.symm
 
-/-- The linear functional on `T_x M ⧸ D x` induced by a covector `α ∈ D⁰_x` is the continuous
-functional `annihilatorSpaceEquivDualQuotient I D x α`. -/
+/-- The linear functional on $`T_x M / D x` induced by a covector $`\alpha \in D^0_x` is the
+continuous functional {lean}`annihilatorSpaceEquivDualQuotient I D x α`. -/
 @[simp]
 theorem annihilatorSpaceLinearEquivDualQuotient_apply {x : M} (α : annihilatorSpace I D x)
     (a : TangentSpace I x ⧸ D x) :
@@ -173,9 +179,10 @@ variable [CompleteSpace 𝕜] [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜
   (hD : IsContMDiffDistribution I n k D) (hr : k + r = finrank 𝕜 E)
 
 include hD hr in
-/-- **The identification `D⁰ ≅ (TM ⧸ D)*` is smooth.** For a `C^n` distribution `D` of rank `k` on
-a manifold of dimension `k + r`, the map of total spaces `D⁰ → (TM ⧸ D)*` given on each fibre by
-`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`, `(x, α) ↦ (x, [v] ↦ α v)`, is `C^n`. -/
+/-- *The identification $`D^0 \cong (TM / D)^*` is smooth.* For a $`C^n` distribution {lean}`D` of
+rank {lean}`k` on a manifold of dimension $`k + r`, the map of total spaces $`D^0 \to (TM / D)^*`
+given on each fibre by {name}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`,
+$`(x, \alpha) \mapsto (x, [v] \mapsto \alpha v)`, is $`C^n`. -/
 theorem contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient :
     letI := hD.annihilatorFiberBundle hr
     letI := (hD.quotientPrebundle hr).totalSpaceTopology
@@ -218,14 +225,15 @@ theorem contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient :
     simp [annihilatorPairing_apply, ← hσU z.proj hz]
   · simp [annihilatorPairing_apply, ← hσU p.proj hpU]
 
-/-- **The annihilator bundle is the dual of the quotient bundle.** For a `C^n` distribution `D` of
-rank `k` on a manifold of dimension `k + r`, the annihilator bundle `D⁰ ⊆ T*M` is isomorphic to the
-dual `(TM ⧸ D)*` of the quotient bundle by the `C^n` diffeomorphism of total spaces
-`(x, α) ↦ (x, [v] ↦ α v)`, covering the identity of `M` and linear on each fibre. Its inverse sends
-a functional `ℓ` on `T_x M ⧸ D x` to the covector `v ↦ ℓ [v]`.
+/-- *The annihilator bundle is the dual of the quotient bundle.* For a $`C^n` distribution {lean}`D`
+of rank {lean}`k` on a manifold of dimension $`k + r`, the annihilator bundle
+$`D^0 \subseteq T\cdot M` is isomorphic to the dual $`(TM / D)^*` of the quotient bundle by the
+$`C^n` diffeomorphism of total spaces $`(x, \alpha) \mapsto (x, [v] \mapsto \alpha v)`, covering the
+identity of {lean}`M` and linear on each fibre. Its inverse sends a functional $`\mathcal{l}` on
+$`T_x M / D x` to the covector $`v \mapsto \mathcal{l} [v]`.
 
-For a contact structure `ξ` this identifies the annihilator line `ξ⁰` with the dual of the contact
-line `TM ⧸ ξ`. -/
+For a contact structure $`\xi` this identifies the annihilator line $`\xi^0` with the dual of the
+contact line $`TM / \xi`. -/
 def annihilatorDualQuotientDiffeomorph :
     letI := hD.annihilatorFiberBundle hr
     letI := (hD.quotientPrebundle hr).totalSpaceTopology
@@ -242,8 +250,8 @@ def annihilatorDualQuotientDiffeomorph :
   bundleDiffeomorph (annihilatorSpaceEquivDualQuotient I D)
     (hD.contMDiff_totalSpace_annihilatorSpaceEquivDualQuotient hr)
 
-/-- The bundle isomorphism `D⁰ ≅ (TM ⧸ D)*` sends a covector `α ∈ D⁰_x` to the functional
-`[v] ↦ α v` over `x`. -/
+/-- The bundle isomorphism $`D^0 \cong (TM / D)^*` sends a covector $`\alpha \in D^0_x` to the
+functional $`[v] \mapsto \alpha v` over $`x`. -/
 @[simp]
 theorem annihilatorDualQuotientDiffeomorph_apply
     (p : TotalSpace (Fin r → 𝕜) fun x ↦ annihilatorSpace I D x) :
@@ -260,8 +268,8 @@ theorem annihilatorDualQuotientDiffeomorph_apply
   letI := (hD.quotientPrebundle hr).toVectorBundle
   bundleDiffeomorph_apply _ _ p
 
-/-- The inverse of the bundle isomorphism `D⁰ ≅ (TM ⧸ D)*` sends a functional `ℓ` on
-`T_x M ⧸ D x` to the covector `v ↦ ℓ [v]` over `x`. -/
+/-- The inverse of the bundle isomorphism $`D^0 \cong (TM / D)^*` sends a functional $`\mathcal{l}`
+on $`T_x M / D x` to the covector $`v \mapsto \mathcal{l} [v]` over $`x`. -/
 @[simp]
 theorem annihilatorDualQuotientDiffeomorph_symm_apply
     (p : TotalSpace ((Fin r → 𝕜) →L[𝕜] 𝕜) fun x ↦ TangentSpace I x ⧸ D x →L[𝕜] 𝕜) :
@@ -281,12 +289,13 @@ theorem annihilatorDualQuotientDiffeomorph_symm_apply
 /-! ### Triviality of the quotient line of a hyperplane field -/
 
 include hD in
-/-- **The annihilator line of a hyperplane field is trivial exactly when its quotient line is.**
-For a `C^n` hyperplane field `D`, of rank `k` on a manifold of dimension `k + 1`, the annihilator
-line bundle `D⁰ ⊆ T*M` has a `C^n` linear trivialization over all of `M` exactly when the quotient
-line bundle `TM ⧸ D` has one. Indeed `D⁰` is the dual of `TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`), and a line bundle is
-trivial exactly when its dual is (`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). -/
+/-- *The annihilator line of a hyperplane field is trivial exactly when its quotient line is.* For a
+$`C^n` hyperplane field {lean}`D`, of rank {lean}`k` on a manifold of dimension $`k + 1`, the
+annihilator line bundle $`D^0 \subseteq T\cdot M` has a $`C^n` linear trivialization over all of
+{lean}`M` exactly when the quotient line bundle $`TM / D` has one. Indeed $`D^0` is the dual of
+$`TM / D` ({name}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`), and a line
+bundle is trivial exactly when its dual is
+({name}`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). -/
 theorem exists_trivialization_annihilatorSpace_iff_quotient (hk : k + 1 = finrank 𝕜 E) :
     letI := hD.annihilatorFiberBundle hk
     letI := hD.annihilatorVectorBundle hk

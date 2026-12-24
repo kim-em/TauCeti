@@ -10,26 +10,31 @@ public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of open sets in extended charts
 
 For a boundaryless model, the extended chart at a point maps open subsets of its source to open
-subsets of the model vector space (`IsOpen.image_extChartAt`): the image is the preimage of the
-set under the continuous inverse chart, inside the open chart target. This is the open-set
-counterpart of `MeasurableSet.image_extChartAt`. Likewise the part of the chart target that the
-inverse chart maps into an open set is open (`isOpen_extChartAt_target_inter_preimage`), so
-iterated derivatives within it agree with those within the whole chart target
-(`iteratedFDerivWithin_extChartAt_target_inter_preimage`). For a map `u : M → N`, the part of the
-chart target at `x₀` that `u` sends into the chart source at `y₀`
-(`TauCeti.chartPreimageDomain`) is therefore open when `u` is continuous
-(`TauCeti.isOpen_chartPreimageDomain`). For any model, in a Hausdorff manifold
-the image under the inverse chart of a compact subset of the chart target is closed
-(`IsCompact.isClosed_extChartAt_symm_image`), and so is the set of points of the chart source with
-coordinates in it (`IsCompact.isClosed_extChartAt_source_inter_preimage`). A continuous map on
-`M` is uniformly continuous in the chart coordinates of the points whose coordinates lie in a
-closed ball inside the chart target
-(`Continuous.exists_pos_forall_norm_extChartAt_sub_lt_dist_lt`).
+subsets of the model vector space ({forward}`IsOpen.image_extChartAt`): the image is the preimage of
+the set under the continuous inverse chart, inside the open chart target. This is the open-set
+counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.ExtChartAt")}`MeasurableSet.image_extChartAt`. Likewise
+the part of the chart target that the inverse chart maps into an open set is open
+({forward}`isOpen_extChartAt_target_inter_preimage`), so iterated derivatives within it agree with
+those within the whole chart target
+({forward}`iteratedFDerivWithin_extChartAt_target_inter_preimage`). For a map $`u : M \to N`, the
+part of the chart target at $`x_0` that $`u` sends into the chart source at $`y_0`
+({forward}`TauCeti.chartPreimageDomain`) is therefore open when $`u` is continuous
+({forward}`TauCeti.isOpen_chartPreimageDomain`). For any model, in a Hausdorff manifold the image
+under the inverse chart of a compact subset of the chart target is closed
+({forward}`IsCompact.isClosed_extChartAt_symm_image`), and so is the set of points of the chart
+source with coordinates in it ({forward}`IsCompact.isClosed_extChartAt_source_inter_preimage`). A
+continuous map on $`M` is uniformly continuous in the chart coordinates of the points whose
+coordinates lie in a closed ball inside the chart target
+({forward}`Continuous.exists_pos_forall_norm_extChartAt_sub_lt_dist_lt`).
 -/
 
 public section
@@ -41,22 +46,22 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- For a boundaryless model, the image in the extended chart at `x` of an open subset of its
+/-- For a boundaryless model, the image in the extended chart at {lean}`x` of an open subset of its
 source is open. -/
 theorem IsOpen.image_extChartAt {s : Set M} (hs : IsOpen s) (x : M)
     (hsub : s ⊆ (extChartAt I x).source) : IsOpen (extChartAt I x '' s) := by
   rw [← inter_eq_right.2 hsub, (extChartAt I x).image_source_inter_eq']
   exact (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x) hs
 
-/-- For a boundaryless model, the part of the extended chart target at `x` that the inverse chart
-maps into an open set `U` is open. -/
+/-- For a boundaryless model, the part of the extended chart target at {lean}`x` that the inverse
+chart maps into an open set {lean}`U` is open. -/
 theorem isOpen_extChartAt_target_inter_preimage {U : Set M} (hU : IsOpen U) (x : M) :
     IsOpen ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' U) :=
   (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x) hU
 
 /-- For a boundaryless model, at points of the extended chart target that the inverse chart maps
-into an open set `U`, iterated derivatives within the chart target agree with those within the
-part of it mapped into `U`, since both sets are open. -/
+into an open set {lean}`U`, iterated derivatives within the chart target agree with those within the
+part of it mapped into {lean}`U`, since both sets are open. -/
 theorem iteratedFDerivWithin_extChartAt_target_inter_preimage {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {U : Set M} (hU : IsOpen U) {x : M} {n : ℕ} {g : E → F} {y : E}
     (hy : y ∈ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' U) :
@@ -66,16 +71,16 @@ theorem iteratedFDerivWithin_extChartAt_target_inter_preimage {F : Type*} [Norme
     iteratedFDerivWithin_of_isOpen n (isOpen_extChartAt_target_inter_preimage hU x) hy]
 
 omit [I.Boundaryless] in
-/-- In a Hausdorff manifold, the image under the inverse extended chart at `x` of a compact subset
-`K` of the chart target is closed. -/
+/-- In a Hausdorff manifold, the image under the inverse extended chart at {lean}`x` of a compact
+subset {lean}`K` of the chart target is closed. -/
 theorem IsCompact.isClosed_extChartAt_symm_image [T2Space M] {K : Set E} (hK : IsCompact K)
     (x : M) (hKt : K ⊆ (extChartAt I x).target) : IsClosed ((extChartAt I x).symm '' K) :=
   (hK.image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hKt)).isClosed
 
 omit [I.Boundaryless] in
-/-- In a Hausdorff manifold, the points of the source of the extended chart at `x` whose chart
-coordinates lie in a compact subset `K` of the chart target form a closed set: it is the image of
-`K` under the inverse chart. -/
+/-- In a Hausdorff manifold, the points of the source of the extended chart at {lean}`x` whose chart
+coordinates lie in a compact subset {lean}`K` of the chart target form a closed set: it is the image
+of {lean}`K` under the inverse chart. -/
 theorem IsCompact.isClosed_extChartAt_source_inter_preimage [T2Space M] {K : Set E}
     (hK : IsCompact K) (x : M) (hKt : K ⊆ (extChartAt I x).target) :
     IsClosed ((extChartAt I x).source ∩ extChartAt I x ⁻¹' K) := by
@@ -83,11 +88,12 @@ theorem IsCompact.isClosed_extChartAt_source_inter_preimage [T2Space M] {K : Set
   exact hK.isClosed_extChartAt_symm_image x hKt
 
 omit [I.Boundaryless] in
-/-- **Uniform continuity in a chart on a closed ball.** Let `g : M → Y` be continuous into a
-pseudometric space and let the closed ball of radius `r` about the chart coordinates `y₀` of `x`
-lie in the target of the extended chart at `x`. For every `ε > 0` there is `δ > 0` such that any
-two points of the chart source with coordinates in this ball, whose coordinates are less than `δ`
-apart, have images under `g` less than `ε` apart. -/
+/-- *Uniform continuity in a chart on a closed ball.* Let $`g : M \to Y` be continuous into a
+pseudometric space and let the closed ball of radius {lean}`r` about the chart coordinates
+{lean}`y₀` of {lean}`x` lie in the target of the extended chart at {lean}`x`. For every
+$`\varepsilon > 0` there is $`\delta > 0` such that any two points of the chart source with
+coordinates in this ball, whose coordinates are less than $`\delta` apart, have images under
+{lean}`g` less than {lean}`ε` apart. -/
 theorem Continuous.exists_pos_forall_norm_extChartAt_sub_lt_dist_lt [ProperSpace E] {Y : Type*}
     [PseudoMetricSpace Y]
     {g : M → Y} (hg : Continuous g) (x : M) {y₀ : E} {r : ℝ}
@@ -111,21 +117,22 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [Topolo
 
 omit [I.Boundaryless] in
 variable (I J) in
-/-- The points of the target of the extended chart at `x₀` that `u` maps, through the inverse
-chart, into the source of the extended chart at `y₀`. The coefficients of a family of linear maps
-along `u` in the preferred charts at `x₀` and `y₀` are read on this set. -/
+/-- The points of the target of the extended chart at {lean}`x₀` that {lean}`u` maps, through the
+inverse chart, into the source of the extended chart at {lean}`y₀`. The coefficients of a family of
+linear maps along {lean}`u` in the preferred charts at {lean}`x₀` and {lean}`y₀` are read on this
+set. -/
 noncomputable def chartPreimageDomain (x₀ : M) (y₀ : N) (u : M → N) : Set E :=
   (extChartAt I x₀).target ∩ (extChartAt I x₀).symm ⁻¹' (u ⁻¹' (extChartAt J y₀).source)
 
 omit [I.Boundaryless] in
-/-- Membership in `TauCeti.chartPreimageDomain`. -/
+/-- Membership in {name}`TauCeti.chartPreimageDomain`. -/
 @[simp] theorem mem_chartPreimageDomain {x₀ : M} {y₀ : N} {y : E} :
     y ∈ chartPreimageDomain I J x₀ y₀ u ↔
       y ∈ (extChartAt I x₀).target ∧ u ((extChartAt I x₀).symm y) ∈ (extChartAt J y₀).source :=
   Iff.rfl
 
-/-- For a boundaryless source model and a continuous map `u`, the part of the chart target at `x₀`
-that `u` maps into the chart source at `y₀` is open. -/
+/-- For a boundaryless source model and a continuous map {lean}`u`, the part of the chart target at
+{lean}`x₀` that {lean}`u` maps into the chart source at {lean}`y₀` is open. -/
 theorem isOpen_chartPreimageDomain (hu : Continuous u) (x₀ : M) (y₀ : N) :
     IsOpen (chartPreimageDomain I J x₀ y₀ u) :=
   isOpen_extChartAt_target_inter_preimage (hu.isOpen_preimage _ (isOpen_extChartAt_source y₀)) x₀

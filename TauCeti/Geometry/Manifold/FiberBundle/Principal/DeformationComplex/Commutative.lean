@@ -12,53 +12,63 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Betti
 import TauCeti.Geometry.Lie.Subgroup.Commutative
 import TauCeti.Geometry.Manifold.DeRham.DegreeZero
 import TauCeti.Geometry.Manifold.DeRham.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation complex of a connection with commutative structure group
 
-Let `P → B` be a smooth principal `G`-bundle whose structure group `G` is commutative, such as a
-torus, with Lie algebra `𝔤`, and let `A` be a connection form on `P`. The adjoint action of `G` is
-trivial, so the adjoint bundle `ad P` is the trivial bundle `B × 𝔤`: the tensorial forms are the
-pullbacks of the `𝔤`-valued forms on the base
-(`TauCeti.PrincipalBundle.adTensorialFormsEquiv`). The Lie bracket of `𝔤` vanishes, so the
-covariant derivatives `d_A ξ = dξ + [A, ξ]` and `d_A b = db + [A ∧ b]` of the deformation complex
-are the exterior derivative of `𝔤`-valued forms on the base, for every connection `A`
-(`TauCeti.PrincipalBundle.adTensorialFormsEquiv_adCovariantDeriv`,
-`TauCeti.PrincipalBundle.adTensorialFormsEquiv_adCovariantExtDeriv`). So the deformation
-sequence is a complex (`d_A ∘ d_A = 0`) for every connection form, flat or not, and its cohomology
-is de Rham cohomology with coefficients in `𝔤`. Written in a basis `b` of `𝔤` it is `dim 𝔤` copies
-of real de Rham cohomology:
+Let $`P \to B` be a smooth principal $`G`-bundle whose structure group $`G` is commutative, such as
+a torus, with Lie algebra $`\mathfrak{g}`, and let $`A` be a connection form on $`P`. The adjoint
+action of $`G` is trivial, so the adjoint bundle $`\operatorname{ad}(P)` is the trivial bundle
+$`B \times \mathfrak{g}`: the tensorial forms are the pullbacks of the $`\mathfrak{g}`-valued forms
+on the base ({name}`TauCeti.PrincipalBundle.adTensorialFormsEquiv`). The Lie bracket of
+$`\mathfrak{g}` vanishes, so the covariant derivatives $`d_A \xi = d\xi + [A, \xi]` and
+$`d_A b = db + [A \land b]` of the deformation complex are the exterior derivative of
+$`\mathfrak{g}`-valued forms on the base, for every connection $`A`
+({forward}`TauCeti.PrincipalBundle.adTensorialFormsEquiv_adCovariantDeriv`,
+{forward}`TauCeti.PrincipalBundle.adTensorialFormsEquiv_adCovariantExtDeriv`). So the deformation
+sequence is a complex ($`d_A \circ d_A = 0`) for every connection form, flat or not, and its
+cohomology is de Rham cohomology with coefficients in $`\mathfrak{g}`. Written in a basis $`b` of
+$`\mathfrak{g}` it is $`\dim \mathfrak{g}` copies of real de Rham cohomology:
 
-* `H⁰_A(B; ad P) ≃ H⁰_dR(B)^(dim 𝔤)`
-  (`TauCeti.PrincipalBundle.kerAdCovariantDerivEquivPi`), so on a connected base the parallel
-  sections of `ad P` are the constants and `dim H⁰_A = dim 𝔤`
-  (`TauCeti.PrincipalBundle.finrank_ker_adCovariantDeriv_of_isMulCommutative`), a line for
-  `G = U(1)` (`TauCeti.PrincipalBundle.finrank_ker_adCovariantDeriv_circle`);
-* `H¹_A(B; ad P) ≃ H¹_dR(B)^(dim 𝔤)` (`TauCeti.PrincipalBundle.adCohomologyOneEquivPi`), so
-  `dim H¹_A = dim 𝔤 · dim H¹_dR(B)`
-  (`TauCeti.PrincipalBundle.finrank_adCohomologyOne_of_isMulCommutative`).
+* $`H^0_A(B; \operatorname{ad}(P)) \cong H^0_{dR}(B)^{\dim \mathfrak{g}}`
+  ({forward}`TauCeti.PrincipalBundle.kerAdCovariantDerivEquivPi`), so on a connected base the
+  parallel sections of $`\operatorname{ad}(P)` are the constants and
+  $`\dim H^0_A = \dim \mathfrak{g}`
+  ({forward}`TauCeti.PrincipalBundle.finrank_ker_adCovariantDeriv_of_isMulCommutative`), a line for
+  $`G = U(1)` ({forward}`TauCeti.PrincipalBundle.finrank_ker_adCovariantDeriv_circle`);
+* $`H^1_A(B; \operatorname{ad}(P)) \cong H^1_{dR}(B)^{\dim \mathfrak{g}}`
+  ({forward}`TauCeti.PrincipalBundle.adCohomologyOneEquivPi`), so
+  $`\dim H^1_A = \dim \mathfrak{g} \cdot \dim H^1_{dR}(B)`
+  ({forward}`TauCeti.PrincipalBundle.finrank_adCohomologyOne_of_isMulCommutative`).
 
-On a closed connected oriented surface of genus `g`, where `dim H¹_dR = 2g`, this gives
-`dim H¹_A = 2g dim 𝔤`
-(`TauCeti.PrincipalBundle.finrank_adCohomologyOne_eq_two_mul_genus_mul_of_isMulCommutative`),
-which is the Euler formula `dim H¹_A = (2g - 2) dim 𝔤 + 2 dim H⁰_A` of the deformation complex
-(`finrank_adCohomologyOne_eq_two_mul_genus_sub_two_mul_add_of_isMulCommutative`, in the namespace
-`TauCeti.PrincipalBundle`). For `G = U(1)` it is the `2g`-dimensional tangent space `H¹(Σ; ℝ)` of
-the moduli torus of flat `U(1)`-connections. None of this depends on the topology of `P`: it
-holds equally for the principal circle bundles of nonzero degree, which carry no flat connections.
+On a closed connected oriented surface of genus $`g`, where $`\dim H^1_{dR} = 2g`, this gives
+$`\dim H^1_A = 2g \dim \mathfrak{g}`
+({forward}`TauCeti.PrincipalBundle.finrank_adCohomologyOne_eq_two_mul_genus_mul_of_isMulCommutative`),
+which is the Euler formula $`\dim H^1_A = (2g - 2) \dim \mathfrak{g} + 2 \dim H^0_A` of the
+deformation complex
+({forward (full := TauCeti.PrincipalBundle.finrank_adCohomologyOne_eq_two_mul_genus_sub_two_mul_add_of_isMulCommutative)}`finrank_adCohomologyOne_eq_two_mul_genus_sub_two_mul_add_of_isMulCommutative`,
+in the namespace {name}`TauCeti.PrincipalBundle`). For $`G = U(1)` it is the $`2g`-dimensional
+tangent space $`H^1(\Sigma; \mathbb{R})` of the moduli torus of flat $`U(1)`-connections. None of
+this depends on the topology of $`P`: it holds equally for the principal circle bundles of nonzero
+degree, which carry no flat connections.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.kerAdCovariantDerivEquivPi`: `H⁰_A(B; ad P) ≃ H⁰_dR(B)^ι` for a basis
-  of `𝔤` indexed by `ι`.
-* `TauCeti.PrincipalBundle.adCohomologyOneEquivPi`: `H¹_A(B; ad P) ≃ H¹_dR(B)^ι`.
+* {forward}`TauCeti.PrincipalBundle.kerAdCovariantDerivEquivPi`:
+  $`H^0_A(B; \operatorname{ad}(P)) \cong H^0_{dR}(B)^\iota` for a basis of $`\mathfrak{g}` indexed
+  by $`\iota`.
+* {forward}`TauCeti.PrincipalBundle.adCohomologyOneEquivPi`:
+  $`H^1_A(B; \operatorname{ad}(P)) \cong H^1_{dR}(B)^\iota`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, §6 (the abelian case).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke Math. J. 80
-  (1995), §1.2 (the cohomology `H^*_A(Σ; ad P)` and its Euler characteristic).
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke Math. J. 80
+  (1995), §1.2 (the cohomology $`H^*_A(\Sigma; \operatorname{ad}(P))` and its Euler characteristic).
 -/
 
 public section
@@ -91,9 +101,10 @@ variable {B G : Type*}
 
 /-! ### The covariant derivatives are exterior derivatives on the base -/
 
-/-- **For a commutative structure group the covariant derivative of a section of `ad P` is its
-exterior derivative**: under the identification of tensorial forms with `𝔤`-valued forms on the
-base, `d_A ξ = dξ` for every connection form `A`. -/
+/-- *For a commutative structure group the covariant derivative of a section of
+$`\operatorname{ad}(P)` is its exterior derivative*: under the identification of tensorial forms
+with $`\mathfrak{g}`-valued forms on the base, $`d_A \xi = d\xi` for every connection form
+{lean}`A`. -/
 theorem adTensorialFormsEquiv_adCovariantDeriv (hA : IsConnectionForm A)
     (ξ : adTensorialForms G P IB IG 0) :
     adTensorialFormsEquiv G P IB IG 1 (adCovariantDeriv hβ hA ξ) =
@@ -103,9 +114,9 @@ theorem adTensorialFormsEquiv_adCovariantDeriv (hA : IsConnectionForm A)
     coe_adCovariantDeriv, Lie.eq_zero_of_forall_eq_lie_of_isMulCommutative hβ,
     gaugeCovariantDeriv_zero_bracket]
 
-/-- **For a commutative structure group the covariant exterior derivative of a tensorial one-form
-is its exterior derivative**: under the identification of tensorial forms with `𝔤`-valued forms
-on the base, `d_A b = db` for every connection form `A`. -/
+/-- *For a commutative structure group the covariant exterior derivative of a tensorial one-form is
+its exterior derivative*: under the identification of tensorial forms with $`\mathfrak{g}`-valued
+forms on the base, $`d_A b = db` for every connection form {lean}`A`. -/
 theorem adTensorialFormsEquiv_adCovariantExtDeriv (hA : IsConnectionForm A)
     (b : adTensorialForms G P IB IG 1) :
     adTensorialFormsEquiv G P IB IG 2 (adCovariantExtDeriv hβ hA b) =
@@ -115,8 +126,8 @@ theorem adTensorialFormsEquiv_adCovariantExtDeriv (hA : IsConnectionForm A)
     coe_adCovariantExtDeriv, Lie.eq_zero_of_forall_eq_lie_of_isMulCommutative hβ,
     gaugeCovariantExtDeriv_zero_bracket]
 
-/-- A section of `ad P` is parallel exactly when the corresponding `𝔤`-valued function on the
-base is closed. -/
+/-- A section of $`\operatorname{ad}(P)` is parallel exactly when the corresponding
+$`\mathfrak{g}`-valued function on the base is closed. -/
 theorem mem_ker_adCovariantDeriv_iff_of_isMulCommutative (hA : IsConnectionForm A)
     {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ LinearMap.ker (adCovariantDeriv hβ hA) ↔
@@ -124,8 +135,8 @@ theorem mem_ker_adCovariantDeriv_iff_of_isMulCommutative (hA : IsConnectionForm 
   rw [LinearMap.mem_ker, LinearMap.mem_ker, ← adTensorialFormsEquiv_adCovariantDeriv hβ hA,
     LinearEquiv.map_eq_zero_iff]
 
-/-- A tensorial one-form `b` satisfies `d_A b = 0` exactly when the corresponding `𝔤`-valued
-one-form on the base is closed. -/
+/-- A tensorial one-form {lean}`b` satisfies $`d_A b = 0` exactly when the corresponding
+$`\mathfrak{g}`-valued one-form on the base is closed. -/
 theorem mem_ker_adCovariantExtDeriv_iff_of_isMulCommutative (hA : IsConnectionForm A)
     {b : adTensorialForms G P IB IG 1} :
     b ∈ LinearMap.ker (adCovariantExtDeriv hβ hA) ↔
@@ -133,8 +144,8 @@ theorem mem_ker_adCovariantExtDeriv_iff_of_isMulCommutative (hA : IsConnectionFo
   rw [LinearMap.mem_ker, LinearMap.mem_ker, ← adTensorialFormsEquiv_adCovariantExtDeriv hβ hA,
     LinearEquiv.map_eq_zero_iff]
 
-/-- A tensorial one-form is a covariant derivative `d_A ξ` exactly when the corresponding
-`𝔤`-valued one-form on the base is exact. -/
+/-- A tensorial one-form is a covariant derivative $`d_A \xi` exactly when the corresponding
+$`\mathfrak{g}`-valued one-form on the base is exact. -/
 theorem mem_range_adCovariantDeriv_iff_of_isMulCommutative (hA : IsConnectionForm A)
     {b : adTensorialForms G P IB IG 1} :
     b ∈ LinearMap.range (adCovariantDeriv hβ hA) ↔
@@ -145,8 +156,8 @@ theorem mem_range_adCovariantDeriv_iff_of_isMulCommutative (hA : IsConnectionFor
   rw [adTensorialFormsEquiv_adCovariantDeriv hβ hA, LinearEquiv.apply_symm_apply, hψ]
 
 omit [T2Space G] in
-/-- A tensorial two-form is a covariant derivative `d_A b` exactly when the corresponding
-`𝔤`-valued two-form on the base is exact. -/
+/-- A tensorial two-form is a covariant derivative $`d_A b` exactly when the corresponding
+$`\mathfrak{g}`-valued two-form on the base is exact. -/
 theorem mem_range_adCovariantExtDeriv_iff_of_isMulCommutative (hA : IsConnectionForm A)
     {c : adTensorialForms G P IB IG 2} :
     c ∈ LinearMap.range (adCovariantExtDeriv hβ hA) ↔
@@ -161,15 +172,15 @@ theorem mem_range_adCovariantExtDeriv_iff_of_isMulCommutative (hA : IsConnection
 
 variable {ι : Type*} [Fintype ι] (b : Basis ι ℝ EG)
 
-/-- The closed tensorial one-forms, as closed `𝔤`-valued one-forms on the base. -/
+/-- The closed tensorial one-forms, as closed $`\mathfrak{g}`-valued one-forms on the base. -/
 private def kerAdCovariantExtDerivMap (hA : IsConnectionForm A) :
     LinearMap.ker (adCovariantExtDeriv hβ hA) →ₗ[ℝ]
       LinearMap.ker (mextDerivₗ IB 1 : SmoothForm IB B EG 1 →ₗ[ℝ] _) :=
   (adTensorialFormsEquiv G P IB IG 1).toLinearMap.restrict fun _ hx ↦
     (mem_ker_adCovariantExtDeriv_iff_of_isMulCommutative hβ hA).1 hx
 
-/-- The de Rham classes of the components of the `𝔤`-valued one-form on the base corresponding
-to a closed tensorial one-form. -/
+/-- The de Rham classes of the components of the $`\mathfrak{g}`-valued one-form on the base
+corresponding to a closed tensorial one-form. -/
 private def adComponents (hA : IsConnectionForm A) :
     LinearMap.ker (adCovariantExtDeriv hβ hA) →ₗ[ℝ] (ι → deRhamCohomology IB B 1) :=
   (deRhamCohomology.mkComponents IB b 1).comp (kerAdCovariantExtDerivMap hβ hA)
@@ -193,17 +204,19 @@ private theorem ker_adComponents (hA : IsConnectionForm A) :
     deRhamCohomology.mkComponents_eq_zero_iff, kerAdCovariantExtDerivMap,
     LinearMap.coe_restrict_apply, LinearEquiv.coe_toLinearMap]
 
-/-- **The first cohomology of a connection with commutative structure group is
-`H¹_dR(B)^(dim 𝔤)`.** For a basis `b` of `𝔤` indexed by `ι`, the de Rham classes of the components
-of the corresponding `𝔤`-valued one-forms on the base identify `H¹_A(B; ad P)` with
-`ι → H¹_dR(B)`, for every connection form `A`. -/
+/-- *The first cohomology of a connection with commutative structure group is
+$`H^1_{dR}(B)^{\dim \mathfrak{g}}`.* For a basis {lean}`b` of $`\mathfrak{g}` indexed by {lean}`ι`,
+the de Rham classes of the components of the corresponding $`\mathfrak{g}`-valued one-forms on the
+base identify $`H^1_A(B; \operatorname{ad}(P))` with $`\iota \to H^1_{dR}(B)`, for every connection
+form {lean}`A`. -/
 def adCohomologyOneEquivPi (hA : IsConnectionForm A) :
     adCohomologyOne hβ hA ≃ₗ[ℝ] (ι → deRhamCohomology IB B 1) :=
   (Submodule.quotEquivOfEq _ _ (ker_adComponents hβ b hA).symm).trans
     ((adComponents hβ b hA).quotKerEquivOfSurjective (adComponents_surjective hβ b hA))
 
-/-- The class of a closed tensorial one-form `a` has as `i`-th coordinate the de Rham class of the
-`i`-th component of the corresponding `𝔤`-valued one-form on the base. -/
+/-- The class of a closed tensorial one-form {lean}`a` has as {lean}`i`-th coordinate the de Rham
+class of the {lean}`i`-th component of the corresponding $`\mathfrak{g}`-valued one-form on the
+base. -/
 @[simp]
 theorem adCohomologyOneEquivPi_mk (hA : IsConnectionForm A)
     (a : LinearMap.ker (adCovariantExtDeriv hβ hA)) (i : ι) :
@@ -218,10 +231,11 @@ theorem adCohomologyOneEquivPi_mk (hA : IsConnectionForm A)
     Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk]
   simp [adComponents, kerAdCovariantExtDerivMap]
 
-/-- **The parallel sections of `ad P` for a commutative structure group are `H⁰_dR(B)^(dim 𝔤)`.**
-For a basis `b` of `𝔤` indexed by `ι`, the de Rham classes of the components of the corresponding
-`𝔤`-valued functions on the base identify the parallel sections `H⁰_A(B; ad P)` with
-`ι → H⁰_dR(B)`, for every connection form `A`. -/
+/-- *The parallel sections of $`\operatorname{ad}(P)` for a commutative structure group are
+$`H^0_{dR}(B)^{\dim \mathfrak{g}}`.* For a basis {lean}`b` of $`\mathfrak{g}` indexed by {lean}`ι`,
+the de Rham classes of the components of the corresponding $`\mathfrak{g}`-valued functions on the
+base identify the parallel sections $`H^0_A(B; \operatorname{ad}(P))` with $`\iota \to H^0_{dR}(B)`,
+for every connection form {lean}`A`. -/
 def kerAdCovariantDerivEquivPi (hA : IsConnectionForm A) :
     LinearMap.ker (adCovariantDeriv hβ hA) ≃ₗ[ℝ] (ι → deRhamCohomology IB B 0) :=
   ((adTensorialFormsEquiv G P IB IG 0).ofSubmodules _ _ (by
@@ -232,8 +246,9 @@ def kerAdCovariantDerivEquivPi (hA : IsConnectionForm A) :
       ⟨deRhamCohomology.mkComponents_zero_injective b,
         deRhamCohomology.mkComponents_surjective b 0⟩)
 
-/-- A parallel section `ξ` of `ad P` has as `i`-th coordinate the de Rham class of the `i`-th
-component of the corresponding `𝔤`-valued function on the base. -/
+/-- A parallel section {lean}`ξ` of $`\operatorname{ad}(P)` has as {lean}`i`-th coordinate the de
+Rham class of the {lean}`i`-th component of the corresponding $`\mathfrak{g}`-valued function on the
+base. -/
 @[simp]
 theorem kerAdCovariantDerivEquivPi_apply (hA : IsConnectionForm A)
     (ξ : LinearMap.ker (adCovariantDeriv hβ hA)) (i : ι) :
@@ -246,16 +261,18 @@ theorem kerAdCovariantDerivEquivPi_apply (hA : IsConnectionForm A)
   refine (congrFun (LinearEquiv.ofBijective_apply _ _) i).trans ?_
   simp only [deRhamCohomology.mkComponents_apply, LinearEquiv.ofSubmodules_apply]
 
-/-- **The dimension of the first cohomology**: `dim H¹_A(B; ad P) = dim 𝔤 · dim H¹_dR(B)` for a
-connection form `A` with commutative structure group. -/
+/-- *The dimension of the first cohomology*:
+$`\dim H^1_A(B; \operatorname{ad}(P)) = \dim \mathfrak{g} \cdot \dim H^1_{dR}(B)` for a connection
+form {lean}`A` with commutative structure group. -/
 theorem finrank_adCohomologyOne_of_isMulCommutative (hA : IsConnectionForm A)
     [FiniteDimensional ℝ (deRhamCohomology IB B 1)] :
     finrank ℝ (adCohomologyOne hβ hA) = finrank ℝ EG * finrank ℝ (deRhamCohomology IB B 1) := by
   rw [(adCohomologyOneEquivPi hβ (Module.finBasis ℝ EG) hA).finrank_eq, Module.finrank_pi_fintype,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
 
-/-- **The parallel sections of `ad P` are the constants**: on a connected base,
-`dim H⁰_A(B; ad P) = dim 𝔤` for a connection form `A` with commutative structure group. -/
+/-- *The parallel sections of $`\operatorname{ad}(P)` are the constants*: on a connected base,
+$`\dim H^0_A(B; \operatorname{ad}(P)) = \dim \mathfrak{g}` for a connection form {lean}`A` with
+commutative structure group. -/
 theorem finrank_ker_adCovariantDeriv_of_isMulCommutative [ConnectedSpace B]
     (hA : IsConnectionForm A) :
     finrank ℝ (LinearMap.ker (adCovariantDeriv hβ hA)) = finrank ℝ EG := by
@@ -285,9 +302,10 @@ variable {B : Type} {G : Type*} {EB : Type} [NormedAddCommGroup EB] [NormedSpace
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
   {A : SmoothForm (𝓘(ℝ, EB).prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **The first cohomology over a closed surface of genus `g` has dimension `2g dim 𝔤`**: for a
-connection form `A` on a principal bundle with commutative structure group over a closed connected
-oriented surface `B` of genus `g`, `dim H¹_A(B; ad P) = 2g dim 𝔤`. -/
+/-- *The first cohomology over a closed surface of genus $`g` has dimension
+$`2g \dim \mathfrak{g}`*: for a connection form {lean}`A` on a principal bundle with commutative
+structure group over a closed connected oriented surface {lean}`B` of genus $`g`,
+$`\dim H^1_A(B; \operatorname{ad}(P)) = 2g \dim \mathfrak{g}`. -/
 theorem finrank_adCohomologyOne_eq_two_mul_genus_mul_of_isMulCommutative
     (o : Manifold.Orientation 𝓘(ℝ, EB) B (Fin 2)) (hn : finrank ℝ EB = 2)
     (hA : IsConnectionForm A) :
@@ -296,10 +314,10 @@ theorem finrank_adCohomologyOne_eq_two_mul_genus_mul_of_isMulCommutative
   rw [finrank_adCohomologyOne_of_isMulCommutative hβ hA,
     o.finrank_deRhamCohomology_one_eq_two_mul_genus hn, mul_comm]
 
-/-- **The Euler formula of the deformation complex**: for a connection form `A` on a principal
-bundle with commutative structure group over a closed connected oriented surface of genus `g`,
-`dim H¹_A = (2g - 2) dim 𝔤 + 2 dim H⁰_A`, where `H⁰_A` is the space of parallel sections of
-`ad P`. -/
+/-- *The Euler formula of the deformation complex*: for a connection form {lean}`A` on a principal
+bundle with commutative structure group over a closed connected oriented surface of genus $`g`,
+$`\dim H^1_A = (2g - 2) \dim \mathfrak{g} + 2 \dim H^0_A`, where $`H^0_A` is the space of parallel
+sections of $`\operatorname{ad}(P)`. -/
 theorem finrank_adCohomologyOne_eq_two_mul_genus_sub_two_mul_add_of_isMulCommutative
     (o : Manifold.Orientation 𝓘(ℝ, EB) B (Fin 2)) (hn : finrank ℝ EB = 2)
     (hA : IsConnectionForm A) :
@@ -314,7 +332,7 @@ theorem finrank_adCohomologyOne_eq_two_mul_genus_sub_two_mul_add_of_isMulCommuta
 
 end Surface
 
-/-! ### Principal `U(1)`-bundles -/
+/-! ### Principal $`U(1)`-bundles -/
 
 section Circle
 
@@ -329,9 +347,9 @@ variable {B : Type*}
   (hβ : ∀ a b : GroupLieAlgebra (𝓡 1) Circle, β a b = ⁅a, b⁆)
   {A : SmoothForm (IB.prod (𝓡 1)) (ManifoldTotalSpace Circle P) (EuclideanSpace ℝ (Fin 1)) 1}
 
-/-- **`H⁰_A = ℝ` for a `U(1)`-bundle**: for every connection form `A` on a principal
-`U(1)`-bundle over a connected base, the parallel sections of `ad P` form a line, the Lie algebra
-of the constant gauge transformations. -/
+/-- *$`H^0_A = \mathbb{R}` for a $`U(1)`-bundle*: for every connection form {lean}`A` on a principal
+$`U(1)`-bundle over a connected base, the parallel sections of $`\operatorname{ad}(P)` form a line,
+the Lie algebra of the constant gauge transformations. -/
 theorem finrank_ker_adCovariantDeriv_circle (hA : IsConnectionForm A) :
     finrank ℝ (LinearMap.ker (adCovariantDeriv hβ hA)) = 1 := by
   have := (𝓡 1).t2Space_of_lieGroup (G := Circle) ∞

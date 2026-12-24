@@ -15,97 +15,107 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Nonvanishing
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.Orientation.Basis
 import TauCeti.Topology.VectorBundle.Orientation.PositiveSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coorientations of hyperplane fields and global defining forms
 
-Let `D` be a smooth hyperplane field on a manifold `M`: a smooth distribution of rank
-`dim M - 1`. Near every point it is the kernel of a nowhere-zero smooth one-form
-(`TauCeti.IsContMDiffDistribution.exists_roughForm_ker_eq`), but in general there is no such form on
-all of `M`. The local defining forms at a point are the nonzero elements of the annihilator line
-`D⁰_x ⊆ T*_x M` (`TauCeti.CotangentBundle.annihilatorSpace`), so a global defining form is a
-nowhere-zero smooth section of the line bundle `D⁰`.
+Let $`D` be a smooth hyperplane field on a manifold $`M`: a smooth distribution of rank
+$`\dim M - 1`. Near every point it is the kernel of a nowhere-zero smooth one-form
+({name}`TauCeti.IsContMDiffDistribution.exists_roughForm_ker_eq`), but in general there is no such
+form on all of $`M`. The local defining forms at a point are the nonzero elements of the annihilator
+line $`D^0_x \subseteq T^*_x M` ({name}`TauCeti.CotangentBundle.annihilatorSpace`), so a global
+defining form is a nowhere-zero smooth section of the line bundle $`D^0`.
 
-This file proves that already a *continuous* nowhere-zero section `σ` of `D⁰`, that is, a
+This file proves that already a _continuous_ nowhere-zero section $`\sigma` of $`D^0`, that is, a
 continuous choice of a nonzero annihilating covector at every point, gives a global defining form:
-on a Hausdorff σ-compact manifold there is a smooth one-form `α` with `α_x` a positive multiple of
-`σ_x` at every point (`TauCeti.IsContMDiffDistribution.exists_smoothForm_pos_smul`). Since `D⁰`
-is a smooth line bundle (`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`), this
-is the general fact that a continuous nowhere-zero section of a smooth line bundle is a positive
-multiple of a smooth section
-(`TauCeti.exists_contMDiffSection_forall_exists_pos_smul_of_continuous`), whose proof glues local
-sections by a smooth partition of unity.
+on a Hausdorff σ-compact manifold there is a smooth one-form $`\alpha` with $`\alpha_x` a positive
+multiple of $`\sigma_x` at every point
+({forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_pos_smul`). Since $`D^0` is a smooth
+line bundle ({name}`TauCeti.IsContMDiffDistribution.annihilatorContMDiffVectorBundle`), this is the
+general fact that a continuous nowhere-zero section of a smooth line bundle is a positive multiple
+of a smooth section ({name}`TauCeti.exists_contMDiffSection_forall_exists_pos_smul_of_continuous`),
+whose proof glues local sections by a smooth partition of unity.
 
-Consequently `D` is the kernel of a global nowhere-zero smooth one-form exactly when its annihilator
-line has a continuous nowhere-zero section
-(`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`), and exactly when
-the smooth line bundle `D⁰` is trivial: it has a smooth trivialization over all of `M`
-(`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization`). Since `D⁰`
-is the dual of the line bundle `TM ⧸ D`, this is also exactly when `TM ⧸ D` is trivial
-(`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization_quotient`).
+Consequently $`D` is the kernel of a global nowhere-zero smooth one-form exactly when its
+annihilator line has a continuous nowhere-zero section
+({forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`), and
+exactly when the smooth line bundle $`D^0` is trivial: it has a smooth trivialization over all of
+$`M`
+({forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization`).
+Since $`D^0` is the dual of the line bundle $`TM / D`, this is also exactly when $`TM / D` is
+trivial
+({forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization_quotient`).
 
-A **coorientation** of `D` (`TauCeti.IsCoorientation`) is an orientation of every annihilator line
-`D⁰_x` which near every point is the orientation in which some continuous local annihilating
-covector field is positive. As `D⁰_x` is the dual of the line `T_x M ⧸ D x`, this is a continuous
-choice of a positive side of the hyperplanes. A one-form `α` vanishing nowhere with kernel `D`
-defines the coorientation `α.coorientation` in which `α` is positive
-(`TauCeti.SmoothForm.isCoorientation_coorientation`). If `β = c α` at `x`, then `β` gives the same
-coorientation at `x` exactly when `c > 0`, and the opposite one exactly when `c < 0`
-(`TauCeti.SmoothForm.coorientation_eq_iff_pos`, `TauCeti.SmoothForm.coorientation_eq_neg_iff_neg`).
-Coorientations are the orientations of the line bundle `D⁰`
-(`TauCeti.IsCoorientation.iff_exists_vectorBundleOrientation`), so on a connected manifold two of
-them are equal or opposite; a coorientable hyperplane field on a nonempty connected manifold
-therefore has exactly two coorientations (`TauCeti.IsCoorientation.ncard_setOf_isCoorientation`).
-On a Hausdorff σ-compact manifold every coorientation is that of a global defining form
-(`TauCeti.IsCoorientation.exists_coorientation_eq`), so `D` is coorientable exactly when it is the
-kernel of a global nowhere-zero one-form
-(`TauCeti.IsContMDiffDistribution.exists_isCoorientation_iff`). For a contact structure this is
-the statement that a global contact form exists exactly when the contact structure is
-coorientable; see `TauCeti.Geometry.Contact.Coorientation`.
+A *coorientation* of $`D` ({forward}`TauCeti.IsCoorientation`) is an orientation of every
+annihilator line $`D^0_x` which near every point is the orientation in which some continuous local
+annihilating covector field is positive. As $`D^0_x` is the dual of the line $`T_x M / D x`, this is
+a continuous choice of a positive side of the hyperplanes. A one-form $`\alpha` vanishing nowhere
+with kernel $`D` defines the coorientation
+{forward (full := TauCeti.SmoothForm.coorientation)}`coorientation` of $`\alpha`, in which
+$`\alpha` is positive ({forward}`TauCeti.SmoothForm.isCoorientation_coorientation`).
+If $`\beta = c \alpha` at $`x`, then
+$`\beta` gives the same coorientation at $`x` exactly when $`c > 0`, and the opposite one exactly
+when $`c < 0` ({forward}`TauCeti.SmoothForm.coorientation_eq_iff_pos`,
+{forward}`TauCeti.SmoothForm.coorientation_eq_neg_iff_neg`). Coorientations are the orientations of
+the line bundle $`D^0` ({forward}`TauCeti.IsCoorientation.iff_exists_vectorBundleOrientation`), so
+on a connected manifold two of them are equal or opposite; a coorientable hyperplane field on a
+nonempty connected manifold therefore has exactly two coorientations
+({forward}`TauCeti.IsCoorientation.ncard_setOf_isCoorientation`). On a Hausdorff σ-compact manifold
+every coorientation is that of a global defining form
+({forward}`TauCeti.IsCoorientation.exists_coorientation_eq`), so $`D` is coorientable exactly when
+it is the kernel of a global nowhere-zero one-form
+({forward}`TauCeti.IsContMDiffDistribution.exists_isCoorientation_iff`). For a contact structure
+this is the statement that a global contact form exists exactly when the contact structure is
+coorientable; see {module -checked}`TauCeti.Geometry.Contact.Coorientation`.
 
 ## Main definitions
 
-* `TauCeti.IsCoorientation I D o`: the orientations `o x` of the annihilator lines form a
-  coorientation of `D`.
-* `TauCeti.SmoothForm.coorientation`: the coorientation of a nowhere-zero defining form.
+* {forward}`TauCeti.IsCoorientation` for $`I`, $`D` and $`o`: the orientations $`o(x)` of the
+  annihilator lines form a coorientation of $`D`.
+* {forward}`TauCeti.SmoothForm.coorientation`: the coorientation of a nowhere-zero defining form.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.exists_smoothForm_pos_smul`: a continuous nowhere-zero section of
-  the annihilator line is a positive multiple of a global smooth one-form, which therefore vanishes
-  nowhere and has kernel `D`.
-* `TauCeti.eventually_exists_pos_smul_of_pos_smul`: a covector field locally proportional to
-  another, both continuous at `x₀`, which is a nonzero positive multiple of it at `x₀`, is a
-  positive multiple of it near `x₀`.
-* `TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`: a hyperplane
-  field is the kernel of a global nowhere-zero smooth one-form exactly when its annihilator line
-  has a continuous nowhere-zero section.
-* `TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization`: it is the
-  kernel of a global nowhere-zero smooth one-form exactly when its annihilator line bundle is
+* {forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_pos_smul`: a continuous nowhere-zero
+  section of the annihilator line is a positive multiple of a global smooth one-form, which
+  therefore vanishes nowhere and has kernel $`D`.
+* {forward}`TauCeti.eventually_exists_pos_smul_of_pos_smul`: a covector field locally proportional
+  to another, both continuous at $`x_0`, which is a nonzero positive multiple of it at $`x_0`, is a
+  positive multiple of it near $`x_0`.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_continuous`: a
+  hyperplane field is the kernel of a global nowhere-zero smooth one-form exactly when its
+  annihilator line has a continuous nowhere-zero section.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization`: it
+  is the kernel of a global nowhere-zero smooth one-form exactly when its annihilator line bundle is
   smoothly trivial.
-* `TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization_quotient`:
-  equivalently, when the quotient line bundle `TM ⧸ D` is smoothly trivial.
-* `TauCeti.SmoothForm.orientation_eq_coorientation_iff`,
-  `TauCeti.SmoothForm.coorientation_eq_coorientation_iff`: a covector is positive for the
-  coorientation of `α` exactly when it lies on the ray of `α`.
-* `TauCeti.SmoothForm.coorientation_eq_iff_pos`, `TauCeti.SmoothForm.coorientation_eq_neg_iff_neg`,
-  `TauCeti.SmoothForm.coorientation_neg`: rescaling a defining form by `c` keeps the coorientation
-  where `c > 0` and reverses it where `c < 0`.
-* `TauCeti.IsCoorientation.iff_exists_vectorBundleOrientation`: coorientations are the
+* {forward}`TauCeti.IsContMDiffDistribution.exists_smoothForm_ker_eq_iff_exists_trivialization_quotient`:
+  equivalently, when the quotient line bundle $`TM / D` is smoothly trivial.
+* {forward}`TauCeti.SmoothForm.orientation_eq_coorientation_iff`,
+  {forward}`TauCeti.SmoothForm.coorientation_eq_coorientation_iff`: a covector is positive for the
+  coorientation of $`\alpha` exactly when it lies on the ray of $`\alpha`.
+* {forward}`TauCeti.SmoothForm.coorientation_eq_iff_pos`,
+  {forward}`TauCeti.SmoothForm.coorientation_eq_neg_iff_neg`,
+  {forward}`TauCeti.SmoothForm.coorientation_neg`: rescaling a defining form by $`c` keeps the
+  coorientation where $`c > 0` and reverses it where $`c < 0`.
+* {forward}`TauCeti.IsCoorientation.iff_exists_vectorBundleOrientation`: coorientations are the
   orientations of the annihilator line bundle.
-* `TauCeti.IsCoorientation.eq_or_eq_neg`, `TauCeti.IsCoorientation.setOf_isCoorientation_eq`,
-  `TauCeti.IsCoorientation.ncard_setOf_isCoorientation`: on a connected manifold a coorientable
-  hyperplane field has exactly the two coorientations `o` and `-o`.
-* `TauCeti.IsCoorientation.exists_coorientation_eq`,
-  `TauCeti.IsContMDiffDistribution.exists_isCoorientation_iff`: every coorientation is that of a
-  global defining form, and a hyperplane field is coorientable exactly when it has one.
+* {forward}`TauCeti.IsCoorientation.eq_or_eq_neg`,
+  {forward}`TauCeti.IsCoorientation.setOf_isCoorientation_eq`,
+  {forward}`TauCeti.IsCoorientation.ncard_setOf_isCoorientation`: on a connected manifold a
+  coorientable hyperplane field has exactly the two coorientations $`o` and $`-o`.
+* {forward}`TauCeti.IsCoorientation.exists_coorientation_eq`,
+  {forward}`TauCeti.IsContMDiffDistribution.exists_isCoorientation_iff`: every coorientation is that
+  of a global defining form, and a hyperplane field is coorientable exactly when it has one.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   and Lemma 1.1.1 (a hyperplane field is the kernel of a global one-form exactly when it is
   coorientable).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218, 2013,
   Theorem 2.25 and Chapter 19 (partitions of unity and local defining forms).
 -/
 
@@ -128,14 +138,14 @@ namespace SmoothForm
 
 variable {α : SmoothForm I M ℝ 1} {x : M}
 
-/-- The covector of a one-form at `x` annihilates its kernel there. -/
+/-- The covector of a one-form at {lean}`x` annihilates its kernel there. -/
 theorem degreeOneEquiv_mem_annihilatorSpace (h : RoughForm.ker α.val x = D x) :
     degreeOneEquiv α x ∈ CotangentBundle.annihilatorSpace I D x :=
   CotangentBundle.mem_annihilatorSpace_iff.2 fun v hv ↦ by
     rw [← h, RoughForm.ker_eq_ker_eval, SmoothForm.eval_val] at hv
     exact LinearMap.mem_ker.1 hv
 
-/-- The annihilator of the kernel of a one-form not vanishing at `x` is a line. -/
+/-- The annihilator of the kernel of a one-form not vanishing at {lean}`x` is a line. -/
 theorem finrank_annihilatorSpace_eq_one (h : α.val x ≠ 0) (hker : RoughForm.ker α.val x = D x) :
     finrank ℝ (CotangentBundle.annihilatorSpace I D x) = 1 := by
   rw [CotangentBundle.annihilatorSpace_eq_span_singleton (α := degreeOneEquiv α x)
@@ -144,9 +154,9 @@ theorem finrank_annihilatorSpace_eq_one (h : α.val x ≠ 0) (hker : RoughForm.k
 
 end SmoothForm
 
-/-- If a covector field `σ` is, near `x₀`, a multiple of a covector field `τ`, both continuous at
-`x₀`, and `σ x₀` is a nonzero positive multiple of `τ x₀`, then `σ` is a positive multiple of `τ`
-near `x₀`. -/
+/-- If a covector field {lean}`σ` is, near {lean}`x₀`, a multiple of a covector field {lean}`τ`,
+both continuous at {lean}`x₀`, and {lean}`σ x₀` is a nonzero positive multiple of {lean}`τ x₀`, then
+{lean}`σ` is a positive multiple of {lean}`τ` near {lean}`x₀`. -/
 theorem eventually_exists_pos_smul_of_pos_smul [FiniteDimensional ℝ E]
     {τ : Π x : M, TangentSpace I x →L[ℝ] ℝ} {x₀ : M}
     (hσ : ContinuousAt (fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -187,9 +197,10 @@ theorem eventually_exists_pos_smul_of_pos_smul [FiniteDimensional ℝ E]
 
 namespace IsContMDiffDistribution
 
-/-- **A one-form proportional to a nonzero annihilating covector defines the hyperplane.** If the
-value at `x` of a smooth one-form `α` is a nonzero multiple of a nonzero covector `σ_x` annihilating
-the hyperplane `D x`, then `α` does not vanish at `x` and its kernel there is `D x`. -/
+/-- *A one-form proportional to a nonzero annihilating covector defines the hyperplane.* If the
+value at {lean}`x` of a smooth one-form {lean}`α` is a nonzero multiple of a nonzero covector
+$`\sigma_x` annihilating the hyperplane {lean}`D x`, then {lean}`α` does not vanish at {lean}`x` and
+its kernel there is {lean}`D x`. -/
 private theorem ne_zero_and_ker_eq_of_degreeOneEquiv_eq_smul (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) {α : SmoothForm I M ℝ 1} {x : M} {c : ℝ} (hc : c ≠ 0)
     (hσ₀ : σ x ≠ 0) (hσD : σ x ∈ CotangentBundle.annihilatorSpace I D x)
@@ -208,10 +219,11 @@ private theorem ne_zero_and_ker_eq_of_degreeOneEquiv_eq_smul (hD : IsContMDiffDi
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **A coorientation of a hyperplane field is induced by a global smooth one-form.** Let `σ` be a
-continuous section of the annihilator line `D⁰` of a smooth hyperplane field `D` on a Hausdorff
-σ-compact manifold, vanishing nowhere. Then some smooth one-form `α` is, at every point, a positive
-multiple of `σ`; in particular `α` vanishes nowhere and has kernel `D`. -/
+/-- *A coorientation of a hyperplane field is induced by a global smooth one-form.* Let {lean}`σ` be
+a continuous section of the annihilator line $`D^0` of a smooth hyperplane field {lean}`D` on a
+Hausdorff σ-compact manifold, vanishing nowhere. Then some smooth one-form $`\alpha` is, at every
+point, a positive multiple of {lean}`σ`; in particular $`\alpha` vanishes nowhere and has kernel
+{lean}`D`. -/
 theorem exists_smoothForm_pos_smul (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E)
     (hσ : Continuous fun x ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -240,10 +252,10 @@ theorem exists_smoothForm_pos_smul (hD : IsContMDiffDistribution I ∞ k D)
     rw [LinearEquiv.apply_symm_apply]; exact congrArg Subtype.val htc
   exact ⟨hD.ne_zero_and_ker_eq_of_degreeOneEquiv_eq_smul hk hc.ne' (hσ₀ x) (hσD x) hαc, c, hc, hαc⟩
 
-/-- **A hyperplane field is the kernel of a global one-form exactly when it is coorientable.** A
-smooth hyperplane field `D` on a Hausdorff σ-compact manifold is the kernel of a smooth one-form
-vanishing nowhere exactly when its annihilator line `D⁰` has a continuous section vanishing
-nowhere. -/
+/-- *A hyperplane field is the kernel of a global one-form exactly when it is coorientable.* A
+smooth hyperplane field {lean}`D` on a Hausdorff σ-compact manifold is the kernel of a smooth
+one-form vanishing nowhere exactly when its annihilator line $`D^0` has a continuous section
+vanishing nowhere. -/
 theorem exists_smoothForm_ker_eq_iff_exists_continuous (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) :
     (∃ α : SmoothForm I M ℝ 1, ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) ↔
@@ -261,11 +273,11 @@ theorem exists_smoothForm_ker_eq_iff_exists_continuous (hD : IsContMDiffDistribu
     obtain ⟨α, hα⟩ := hD.exists_smoothForm_pos_smul hk hσ (fun x ↦ (hσD x).1) fun x ↦ (hσD x).2
     exact ⟨α, fun x ↦ (hα x).1⟩
 
-/-- **A hyperplane field is the kernel of a global one-form exactly when its annihilator line is
-trivial.** A smooth hyperplane field `D` on a Hausdorff σ-compact manifold is the kernel of a smooth
-one-form vanishing nowhere exactly when its annihilator line bundle `D⁰`
-(`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`) has a smooth linear trivialization over
-all of `M`. -/
+/-- *A hyperplane field is the kernel of a global one-form exactly when its annihilator line is
+trivial.* A smooth hyperplane field {lean}`D` on a Hausdorff σ-compact manifold is the kernel of a
+smooth one-form vanishing nowhere exactly when its annihilator line bundle $`D^0`
+({name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`) has a smooth linear trivialization
+over all of {lean}`M`. -/
 theorem exists_smoothForm_ker_eq_iff_exists_trivialization [FiniteDimensional ℝ E]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -297,11 +309,11 @@ theorem exists_smoothForm_ker_eq_iff_exists_trivialization [FiniteDimensional �
         hσ.continuous,
       fun x ↦ ⟨fun h ↦ hσ₀ x (Subtype.ext h), (σ x).property⟩⟩
 
-/-- **A hyperplane field is the kernel of a global one-form exactly when its quotient line is
-trivial.** A smooth hyperplane field `D` on a Hausdorff σ-compact manifold is the kernel of a smooth
-one-form vanishing nowhere exactly when the line bundle `TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has a smooth linear trivialization over all
-of `M`. -/
+/-- *A hyperplane field is the kernel of a global one-form exactly when its quotient line is
+trivial.* A smooth hyperplane field {lean}`D` on a Hausdorff σ-compact manifold is the kernel of a
+smooth one-form vanishing nowhere exactly when the line bundle $`TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`) has a smooth linear trivialization over
+all of {lean}`M`. -/
 theorem exists_smoothForm_ker_eq_iff_exists_trivialization_quotient [FiniteDimensional ℝ E]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E) :
     haveI : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -324,19 +336,19 @@ end IsContMDiffDistribution
 open CotangentBundle
 
 variable (I D) in
-/-- A **coorientation** of a hyperplane field `D`: an orientation `o x` of every annihilator line
-`D⁰_x ⊆ T*_x M` which, near every point, is the orientation in which some covector field
-annihilating `D` and continuous there is positive: at every point `y` of a neighbourhood, the
-one-vector basis formed by its value at `y` has the orientation `o y`. Since `D⁰_x` is the dual of
-the line `T_x M ⧸ D x`, a coorientation is a continuous choice of a positive side of the
-hyperplanes `D x`. -/
+/-- A *coorientation* of a hyperplane field {lean}`D`: an orientation $`o(x)` of every annihilator
+line $`D^0_x \subseteq T^*_x M` which, near every point, is the orientation in which some covector
+field annihilating {lean}`D` and continuous there is positive: at every point $`y` of a
+neighbourhood, the one-vector basis formed by its value at $`y` has the orientation $`o(y)`. Since
+$`D^0_x` is the dual of the line $`T_x M / D x`, a coorientation is a continuous choice of a
+positive side of the hyperplanes $`D(x)`. -/
 def IsCoorientation (o : Π x : M, Orientation ℝ (annihilatorSpace I D x) (Fin 1)) : Prop :=
   ∀ x, ∃ U ∈ 𝓝 x, ∃ σ : Π y : M, annihilatorSpace I D y,
     ContinuousOn (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
       (E := fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) y (σ y : TangentSpace I y →L[ℝ] ℝ)) U ∧
     ∀ y ∈ U, ∃ β : Basis (Fin 1) ℝ (annihilatorSpace I D y), β 0 = σ y ∧ β.orientation = o y
 
-/-- Unfolding `TauCeti.IsCoorientation`. -/
+/-- Unfolding {name}`TauCeti.IsCoorientation`. -/
 theorem isCoorientation_iff {o : Π x : M, Orientation ℝ (annihilatorSpace I D x) (Fin 1)} :
     IsCoorientation I D o ↔ ∀ x, ∃ U ∈ 𝓝 x, ∃ σ : Π y : M, annihilatorSpace I D y,
       ContinuousOn (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -348,8 +360,8 @@ namespace SmoothForm
 
 variable {α β : SmoothForm I M ℝ 1} {x : M}
 
-/-- The one-vector basis `(α_x)` of the annihilator line `D⁰_x`, for a one-form `α` not vanishing
-at `x` with kernel `D x`. -/
+/-- The one-vector basis $`(\alpha_x)` of the annihilator line $`D^0_x`, for a one-form {lean}`α`
+not vanishing at {lean}`x` with kernel {lean}`D x`. -/
 private def coorientationBasis (hα : α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) :
     Basis (Fin 1) ℝ (annihilatorSpace I D x) :=
   FiniteDimensional.basisSingleton (Fin 1) (finrank_annihilatorSpace_eq_one hα.1 hα.2)
@@ -362,15 +374,15 @@ private theorem coorientationBasis_apply (hα : α.val x ≠ 0 ∧ RoughForm.ker
     coorientationBasis hα i = ⟨degreeOneEquiv α x, degreeOneEquiv_mem_annihilatorSpace hα.2⟩ :=
   FiniteDimensional.basisSingleton_apply ..
 
-/-- The **coorientation of a defining form**. For a one-form `α` vanishing nowhere with kernel
-`D`, the orientation at `x` of the annihilator line `D⁰_x` in which `α_x` is positive: that of the
-one-vector basis `(α_x)`. -/
+/-- The *coorientation of a defining form*. For a one-form {lean}`α` vanishing nowhere with kernel
+{lean}`D`, the orientation at {lean}`x` of the annihilator line $`D^0_x` in which $`\alpha_x` is
+positive: that of the one-vector basis $`(\alpha_x)`. -/
 def coorientation (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x) (x : M) :
     Orientation ℝ (annihilatorSpace I D x) (Fin 1) :=
   (coorientationBasis (hα x)).orientation
 
-/-- A one-vector basis of the annihilator line has the coorientation of `α` exactly when its vector
-lies on the ray of `α_x`. -/
+/-- A one-vector basis of the annihilator line has the coorientation of {lean}`α` exactly when its
+vector lies on the ray of $`\alpha_x`. -/
 theorem orientation_eq_coorientation_iff (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (b : Basis (Fin 1) ℝ (annihilatorSpace I D x)) :
     b.orientation = α.coorientation hα x ↔
@@ -379,8 +391,8 @@ theorem orientation_eq_coorientation_iff (hα : ∀ x, α.val x ≠ 0 ∧ RoughF
     ← (annihilatorSpace I D x).injective_subtype.sameRay_map_iff]
   simp only [Submodule.subtype_apply, Fin.default_eq_zero]
 
-/-- Two defining forms give the same coorientation at `x` exactly when their values at `x` lie on
-the same ray. -/
+/-- Two defining forms give the same coorientation at {lean}`x` exactly when their values at
+{lean}`x` lie on the same ray. -/
 theorem coorientation_eq_coorientation_iff (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (hβ : ∀ x, β.val x ≠ 0 ∧ RoughForm.ker β.val x = D x) :
     α.coorientation hα x = β.coorientation hβ x ↔
@@ -388,8 +400,8 @@ theorem coorientation_eq_coorientation_iff (hα : ∀ x, α.val x ≠ 0 ∧ Roug
   rw [coorientation, orientation_eq_coorientation_iff]
   simp only [coorientationBasis_apply]
 
-/-- **Rescaling by a positive function keeps the coorientation.** If `β = c α` at `x`, the two
-defining forms give the same coorientation at `x` exactly when `c > 0`. -/
+/-- *Rescaling by a positive function keeps the coorientation.* If $`\beta = c \alpha` at {lean}`x`,
+the two defining forms give the same coorientation at {lean}`x` exactly when $`c > 0`. -/
 theorem coorientation_eq_iff_pos (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (hβ : ∀ x, β.val x ≠ 0 ∧ RoughForm.ker β.val x = D x) {c : ℝ} (h : β.val x = c • α.val x) :
     β.coorientation hβ x = α.coorientation hα x ↔ 0 < c := by
@@ -397,13 +409,14 @@ theorem coorientation_eq_iff_pos (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker 
   rw [coorientation_eq_coorientation_iff, degreeOneEquiv_eq_smul h,
     sameRay_smul_left_iff_of_ne (degreeOneEquiv_ne_zero (hα x).1) hc]
 
-/-- `-α` does not vanish at `x` and has kernel `D x` there exactly when `α` does. -/
+/-- $`-\alpha` does not vanish at {lean}`x` and has kernel {lean}`D x` there exactly when {lean}`α`
+does. -/
 theorem neg_val_ne_zero_and_ker_eq_iff :
     (-α).val x ≠ 0 ∧ RoughForm.ker (-α).val x = D x ↔
       α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x := by
   simp
 
-/-- The coorientation of `-α` is opposite to that of `α`. -/
+/-- The coorientation of $`-\alpha` is opposite to that of {lean}`α`. -/
 @[simp]
 theorem coorientation_neg (hα : ∀ x, (-α).val x ≠ 0 ∧ RoughForm.ker (-α).val x = D x) :
     (-α).coorientation hα =
@@ -419,8 +432,9 @@ theorem coorientation_neg (hα : ∀ x, (-α).val x ≠ 0 ∧ RoughForm.ker (-α
   · exact neg_ne_zero.2 fun h ↦ degreeOneEquiv_ne_zero
       (neg_val_ne_zero_and_ker_eq_iff.1 (hα x)).1 (congrArg Subtype.val h)
 
-/-- **Rescaling by a negative function reverses the coorientation.** If `β = c α` at `x`, the
-defining form `β` gives at `x` the coorientation opposite to that of `α` exactly when `c < 0`. -/
+/-- *Rescaling by a negative function reverses the coorientation.* If $`\beta = c \alpha` at
+{lean}`x`, the defining form {lean}`β` gives at {lean}`x` the coorientation opposite to that of
+{lean}`α` exactly when $`c < 0`. -/
 theorem coorientation_eq_neg_iff_neg (hα : ∀ x, α.val x ≠ 0 ∧ RoughForm.ker α.val x = D x)
     (hβ : ∀ x, β.val x ≠ 0 ∧ RoughForm.ker β.val x = D x) {c : ℝ} (h : β.val x = c • α.val x) :
     β.coorientation hβ x = -α.coorientation hα x ↔ c < 0 := by
@@ -453,10 +467,11 @@ theorem neg (ho : IsCoorientation I D o) : IsCoorientation I D (-o) := fun x ↦
   · simp [Basis.unitsSMul_apply, hb]
   · rw [Basis.orientation_neg_single, hbo, Pi.neg_apply]
 
-/-- **Coorientations are the orientations of the annihilator line bundle.** For any structure of a
-real line bundle on the annihilators `D⁰` of `D` with the topology of a subspace of `T*M`, such as
-`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`, a family of fibre orientations is a
-coorientation of `D` exactly when it is an orientation of that bundle. -/
+/-- *Coorientations are the orientations of the annihilator line bundle.* For any structure of a
+real line bundle on the annihilators $`D^0` of {lean}`D` with the topology of a subspace of
+$`T\cdot M`, such as {name}`TauCeti.IsContMDiffDistribution.annihilatorFiberBundle`, a family of
+fibre orientations is a coorientation of {lean}`D` exactly when it is an orientation of that bundle.
+-/
 theorem iff_exists_vectorBundleOrientation
     [FiberBundle (Fin 1 → ℝ) fun x ↦ annihilatorSpace I D x]
     [VectorBundle ℝ (Fin 1 → ℝ) fun x ↦ annihilatorSpace I D x] :
@@ -481,7 +496,7 @@ theorem iff_exists_vectorBundleOrientation
     obtain ⟨U, hU, σ, hσ, hpos⟩ := o'.exists_continuousOn_section_basis_orientation_eq hι x
     exact ⟨U, hU, σ, hcont.1 hσ, hpos⟩
 
-/-- **A smooth hyperplane field on a connected manifold has at most two coorientations.** On a
+/-- *A smooth hyperplane field on a connected manifold has at most two coorientations.* On a
 preconnected manifold, two coorientations of a smooth hyperplane field are equal or opposite. -/
 theorem eq_or_eq_neg [PreconnectedSpace M] (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) (ho : IsCoorientation I D o) (ho' : IsCoorientation I D o') :
@@ -497,7 +512,7 @@ theorem eq_or_eq_neg [PreconnectedSpace M] (hD : IsContMDiffDistribution I ∞ k
   · exact .inr (funext fun x ↦ by rw [h, VectorBundleOrientation.neg_apply, Pi.neg_apply])
 
 /-- On a preconnected manifold, the coorientations of a smooth hyperplane field with a
-coorientation `o` are exactly `o` and `-o`. -/
+coorientation {lean}`o` are exactly {lean}`o` and $`-o`. -/
 theorem setOf_isCoorientation_eq [PreconnectedSpace M] (hD : IsContMDiffDistribution I ∞ k D)
     (hk : k + 1 = finrank ℝ E) (ho : IsCoorientation I D o) :
     {o' | IsCoorientation I D o'} = {o, -o} := by
@@ -506,7 +521,7 @@ theorem setOf_isCoorientation_eq [PreconnectedSpace M] (hD : IsContMDiffDistribu
   rintro (rfl | rfl)
   exacts [ho, ho.neg]
 
-/-- **A coorientable hyperplane field on a connected manifold has exactly two coorientations.** -/
+/-- *A coorientable hyperplane field on a connected manifold has exactly two coorientations.* -/
 theorem ncard_setOf_isCoorientation [PreconnectedSpace M] [Nonempty M]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E)
     (ho : IsCoorientation I D o) : {o' | IsCoorientation I D o'}.ncard = 2 := by
@@ -515,9 +530,9 @@ theorem ncard_setOf_isCoorientation [PreconnectedSpace M] [Nonempty M]
   obtain ⟨x⟩ := ‹Nonempty M›
   exact Module.Ray.ne_neg_self (o x) (congrFun h x)
 
-/-- **Every coorientation is the coorientation of a global defining form.** On a Hausdorff
-σ-compact manifold, every coorientation of a smooth hyperplane field `D` is the coorientation of a
-smooth one-form vanishing nowhere with kernel `D`. -/
+/-- *Every coorientation is the coorientation of a global defining form.* On a Hausdorff σ-compact
+manifold, every coorientation of a smooth hyperplane field {lean}`D` is the coorientation of a
+smooth one-form vanishing nowhere with kernel {lean}`D`. -/
 theorem exists_coorientation_eq [T2Space M] [SigmaCompactSpace M]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E)
     (ho : IsCoorientation I D o) :
@@ -544,9 +559,9 @@ theorem exists_coorientation_eq [T2Space M] [SigmaCompactSpace M]
 
 end IsCoorientation
 
-/-- **A hyperplane field is coorientable exactly when it is the kernel of a global one-form.** On a
-Hausdorff σ-compact manifold, a smooth hyperplane field `D` has a coorientation exactly when it is
-the kernel of a smooth one-form vanishing nowhere. -/
+/-- *A hyperplane field is coorientable exactly when it is the kernel of a global one-form.* On a
+Hausdorff σ-compact manifold, a smooth hyperplane field {lean}`D` has a coorientation exactly when
+it is the kernel of a smooth one-form vanishing nowhere. -/
 theorem IsContMDiffDistribution.exists_isCoorientation_iff [T2Space M] [SigmaCompactSpace M]
     (hD : IsContMDiffDistribution I ∞ k D) (hk : k + 1 = finrank ℝ E) :
     (∃ o, IsCoorientation I D o) ↔

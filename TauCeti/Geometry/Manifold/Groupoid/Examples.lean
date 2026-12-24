@@ -11,56 +11,75 @@ public import TauCeti.Geometry.Manifold.Groupoid.Basic
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
 public import TauCeti.Topology.CategoryTheory.Groupoid.Examples
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit, pair, and one-object smooth and Lie groupoids
 
-The native topological groupoids `Discrete N`, `Codiscrete M`, and `SingleObj G` from
-`TauCeti.Topology.CategoryTheory.Groupoid.Examples` inherit canonical `C^n` manifold structures on
-objects and total arrows by pulling charts back along their object and arrow homeomorphisms via
-`Homeomorph.pullbackChartedSpace`, and over `ℝ` each becomes a `TauCeti.IsLieGroupoid`:
+The native topological groupoids {forward_lean (ns := CategoryTheory)}`Discrete N`,
+{forward_lean (ns := CategoryTheory)}`Codiscrete M`, and
+{forward_lean (ns := CategoryTheory)}`SingleObj G` from
+{module}`TauCeti.Topology.CategoryTheory.Groupoid.Examples` inherit canonical $`C^n` manifold
+structures on objects and total arrows by pulling charts back along their object and arrow
+homeomorphisms via {name}`Homeomorph.pullbackChartedSpace`, and over $`\mathbb{R}` each becomes a
+{name}`TauCeti.IsLieGroupoid`:
 
-* the **unit groupoid** `Discrete N` of a `C^n` manifold `N` has object and arrow manifolds `C^n`
-  diffeomorphic to `N` (`TauCeti.UnitGroupoid.objectDiffeomorph`,
-  `TauCeti.UnitGroupoid.arrowDiffeomorph`), making source and target global (hence local) `C^n`
-  diffeomorphisms (`TauCeti.UnitGroupoid.sourceDiffeomorph`,
-  `TauCeti.UnitGroupoid.isLocalDiffeomorph_source`,
-  `TauCeti.UnitGroupoid.isLocalDiffeomorph_target`). When `N` is a Hausdorff second-countable real
-  smooth manifold, `Discrete N` is a Lie groupoid (`TauCeti.UnitGroupoid.isLieGroupoid`);
-* the **pair groupoid** `Codiscrete M` of a `C^n` manifold `M` has object manifold `C^n`
-  diffeomorphic to `M` and arrow manifold `C^n` diffeomorphic to `M × M` in `(target, source)`
-  coordinates, yielding a Lie groupoid (`TauCeti.PairGroupoid.isLieGroupoid`) on any Hausdorff
-  second-countable real smooth manifold `M`;
-* the **one-object groupoid** `SingleObj G` of a `C^n` manifold `G` has singleton object manifold
-  modelled on `𝓘(𝕜, Unit)` and arrow manifold `C^n` diffeomorphic to `G`, yielding a Lie groupoid
-  (`TauCeti.OneObjectGroupoid.isLieGroupoid`) for every second-countable real Lie group `G` (no
-  separate Hausdorffness hypothesis on `G` is needed, as every real Lie group is Hausdorff).
+* the *unit groupoid* {forward_lean (ns := CategoryTheory)}`Discrete N` of a $`C^n` manifold $`N`
+  has object and arrow manifolds $`C^n` diffeomorphic to $`N`
+  ({forward}`TauCeti.UnitGroupoid.objectDiffeomorph`,
+  {forward}`TauCeti.UnitGroupoid.arrowDiffeomorph`), making source and target global (hence local)
+  $`C^n` diffeomorphisms ({forward}`TauCeti.UnitGroupoid.sourceDiffeomorph`,
+  {forward}`TauCeti.UnitGroupoid.isLocalDiffeomorph_source`,
+  {forward}`TauCeti.UnitGroupoid.isLocalDiffeomorph_target`). When $`N` is a Hausdorff
+  second-countable real smooth manifold, {forward_lean (ns := CategoryTheory)}`Discrete N` is a Lie
+  groupoid ({forward}`TauCeti.UnitGroupoid.isLieGroupoid`);
+* the *pair groupoid* {forward_lean (ns := CategoryTheory)}`Codiscrete M` of a $`C^n` manifold $`M`
+  has object manifold $`C^n` diffeomorphic to $`M` and arrow manifold $`C^n` diffeomorphic to
+  $`M \times M` in $`(\operatorname{target}, \operatorname{source})` coordinates, yielding a Lie
+  groupoid ({forward}`TauCeti.PairGroupoid.isLieGroupoid`) on any Hausdorff second-countable real
+  smooth manifold $`M`;
+* the *one-object groupoid* {forward_lean (ns := CategoryTheory)}`SingleObj G` of a $`C^n` manifold
+  $`G` has singleton object manifold modelled on the trivial model with corners
+  $`\mathcal{I}(\Bbbk, \operatorname{Unit})` and arrow manifold $`C^n` diffeomorphic to $`G`,
+  yielding a Lie groupoid ({forward}`TauCeti.OneObjectGroupoid.isLieGroupoid`) for every
+  second-countable real Lie group $`G` (no separate Hausdorffness hypothesis on $`G` is needed, as
+  every real Lie group is Hausdorff).
 
 ## Main declarations
 
-* `TauCeti.UnitGroupoid.instChartedSpaceObjects`, `TauCeti.UnitGroupoid.instIsManifoldObjects`,
-  `TauCeti.UnitGroupoid.objectDiffeomorph`: `C^n` manifold structure on `Discrete N` and
-  `Discrete N ≃ₘ^n⟮I, I⟯ N`.
-* `TauCeti.UnitGroupoid.instChartedSpaceArrows`, `TauCeti.UnitGroupoid.instIsManifoldArrows`,
-  `TauCeti.UnitGroupoid.arrowDiffeomorph`: `C^n` manifold structure on `Quiver.Total (Discrete N)`
-  and `Quiver.Total (Discrete N) ≃ₘ^n⟮I, I⟯ N`.
-* `TauCeti.UnitGroupoid.sourceDiffeomorph`, `TauCeti.UnitGroupoid.isLocalDiffeomorph_source`,
-  `TauCeti.UnitGroupoid.isLocalDiffeomorph_target`, `TauCeti.UnitGroupoid.isLieGroupoid`: source
-  diffeomorphism, local diffeomorphisms, and Lie groupoid instance on `Discrete N`.
-* `TauCeti.PairGroupoid.instChartedSpaceObjects`, `TauCeti.PairGroupoid.instChartedSpaceArrows`,
-  `TauCeti.PairGroupoid.objectDiffeomorph`, `TauCeti.PairGroupoid.arrowDiffeomorph`,
-  `TauCeti.PairGroupoid.isLieGroupoid`: smooth structure and Lie groupoid instance on
-  `Codiscrete M`.
-* `TauCeti.OneObjectGroupoid.instChartedSpaceObjects`,
-  `TauCeti.OneObjectGroupoid.instChartedSpaceArrows`,
-  `TauCeti.OneObjectGroupoid.arrowDiffeomorph`, `TauCeti.OneObjectGroupoid.isLieGroupoid`: smooth
-  structure and Lie groupoid instance on `SingleObj G`.
+* {forward}`TauCeti.UnitGroupoid.instChartedSpaceObjects`,
+  {forward}`TauCeti.UnitGroupoid.instIsManifoldObjects`,
+  {forward}`TauCeti.UnitGroupoid.objectDiffeomorph`: $`C^n` manifold structure on
+  {forward_lean (ns := CategoryTheory)}`Discrete N` and a $`C^n` diffeomorphism (with respect to
+  $`I`) from {name}`CategoryTheory.Discrete` $`N` to $`N`.
+* {forward}`TauCeti.UnitGroupoid.instChartedSpaceArrows`,
+  {forward}`TauCeti.UnitGroupoid.instIsManifoldArrows`,
+  {forward}`TauCeti.UnitGroupoid.arrowDiffeomorph`: $`C^n` manifold structure on
+  {forward_lean (ns := CategoryTheory)}`Quiver.Total (Discrete N)` and a $`C^n` diffeomorphism (with
+  respect to $`I`) from {name}`Quiver.Total` of {name}`CategoryTheory.Discrete` $`N` to $`N`.
+* {forward}`TauCeti.UnitGroupoid.sourceDiffeomorph`,
+  {forward}`TauCeti.UnitGroupoid.isLocalDiffeomorph_source`,
+  {forward}`TauCeti.UnitGroupoid.isLocalDiffeomorph_target`,
+  {forward}`TauCeti.UnitGroupoid.isLieGroupoid`: source diffeomorphism, local diffeomorphisms, and
+  Lie groupoid instance on {forward_lean (ns := CategoryTheory)}`Discrete N`.
+* {forward}`TauCeti.PairGroupoid.instChartedSpaceObjects`,
+  {forward}`TauCeti.PairGroupoid.instChartedSpaceArrows`,
+  {forward}`TauCeti.PairGroupoid.objectDiffeomorph`,
+  {forward}`TauCeti.PairGroupoid.arrowDiffeomorph`, {forward}`TauCeti.PairGroupoid.isLieGroupoid`:
+  smooth structure and Lie groupoid instance on {forward_lean (ns := CategoryTheory)}`Codiscrete M`.
+* {forward}`TauCeti.OneObjectGroupoid.instChartedSpaceObjects`,
+  {forward}`TauCeti.OneObjectGroupoid.instChartedSpaceArrows`,
+  {forward}`TauCeti.OneObjectGroupoid.arrowDiffeomorph`,
+  {forward}`TauCeti.OneObjectGroupoid.isLieGroupoid`: smooth structure and Lie groupoid instance on
+  {forward_lean (ns := CategoryTheory)}`SingleObj G`.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Examples 1.1.9–1.1.11.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.1, Examples 5.1(1)–(3).
 -/
 
@@ -71,7 +90,7 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-! ### The unit smooth and Lie groupoid `Discrete N` -/
+/-! ### The unit smooth and Lie groupoid {forward_lean}`Discrete N` -/
 
 namespace UnitGroupoid
 
@@ -82,16 +101,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- Objects of `Discrete N` carry the charted-space structure pulled back from `N`. -/
+/-- Objects of {lean}`Discrete N` carry the charted-space structure pulled back from {lean}`N`. -/
 instance instChartedSpaceObjects : ChartedSpace H (Discrete N) :=
   (objectHomeomorph N).pullbackChartedSpace
 
-/-- Objects of `Discrete N` form a `C^n` manifold whenever `N` does. -/
+/-- Objects of {lean}`Discrete N` form a $`C^n` manifold whenever {lean}`N` does. -/
 instance instIsManifoldObjects (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n N] :
     IsManifold I n (Discrete N) :=
   (objectHomeomorph N).pullback_isManifold I n
 
-/-- Forgetting the categorical wrapper on `Discrete N` as a `C^n` diffeomorphism. -/
+/-- Forgetting the categorical wrapper on {lean}`Discrete N` as a $`C^n` diffeomorphism. -/
 def objectDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (N : Type*) [TopologicalSpace N] [ChartedSpace H N] : Discrete N ≃ₘ^n⟮I, I⟯ N :=
   (objectHomeomorph N).pullbackDiffeomorph I n
@@ -108,17 +127,17 @@ theorem objectDiffeomorph_symm_apply (I : ModelWithCorners 𝕜 E H) (n : ℕ∞
 theorem objectDiffeomorph_toHomeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     (objectDiffeomorph I n N).toHomeomorph = objectHomeomorph N := by simp [objectDiffeomorph]
 
-/-- Total arrows of `Discrete N` carry the charted-space structure pulled back from `N` along
-`arrowHomeomorph`. -/
+/-- Total arrows of {lean}`Discrete N` carry the charted-space structure pulled back from {lean}`N`
+along {name}`arrowHomeomorph`. -/
 instance instChartedSpaceArrows : ChartedSpace H (Quiver.Total (Discrete N)) :=
   (arrowHomeomorph N).pullbackChartedSpace
 
-/-- Total arrows of `Discrete N` form a `C^n` manifold whenever `N` does. -/
+/-- Total arrows of {lean}`Discrete N` form a $`C^n` manifold whenever {lean}`N` does. -/
 instance instIsManifoldArrows (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n N] :
     IsManifold I n (Quiver.Total (Discrete N)) :=
   (arrowHomeomorph N).pullback_isManifold I n
 
-/-- The total-arrow space of `Discrete N` is `C^n` diffeomorphic to `N`. -/
+/-- The total-arrow space of {lean}`Discrete N` is $`C^n` diffeomorphic to {lean}`N`. -/
 def arrowDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (N : Type*) [TopologicalSpace N] [ChartedSpace H N] : Quiver.Total (Discrete N) ≃ₘ^n⟮I, I⟯ N :=
   (arrowHomeomorph N).pullbackDiffeomorph I n
@@ -136,7 +155,7 @@ theorem arrowDiffeomorph_symm_apply (I : ModelWithCorners 𝕜 E H) (n : ℕ∞�
 theorem arrowDiffeomorph_toHomeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     (arrowDiffeomorph I n N).toHomeomorph = arrowHomeomorph N := by simp [arrowDiffeomorph]
 
-/-- The source map of `Discrete N` as a global `C^n` diffeomorphism. -/
+/-- The source map of {lean}`Discrete N` as a global $`C^n` diffeomorphism. -/
 def sourceDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (N : Type*) [TopologicalSpace N] [ChartedSpace H N] :
     Quiver.Total (Discrete N) ≃ₘ^n⟮I, I⟯ Discrete N :=
@@ -153,12 +172,12 @@ theorem coe_sourceDiffeomorph_symm (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω
       fun x : Discrete N ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total (Discrete N)) :=
   funext fun _ ↦ (sourceDiffeomorph I n N).injective (by simp)
 
-/-- The source map of `Discrete N` is a `C^n` local diffeomorphism. -/
+/-- The source map of {lean}`Discrete N` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_source {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} :
     IsLocalDiffeomorph I I n (Quiver.Total.left : Quiver.Total (Discrete N) → Discrete N) :=
   coe_sourceDiffeomorph I n (N := N) ▸ (sourceDiffeomorph I n N).isLocalDiffeomorph
 
-/-- The target map of `Discrete N` is a `C^n` local diffeomorphism. -/
+/-- The target map of {lean}`Discrete N` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_target {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} :
     IsLocalDiffeomorph I I n (Quiver.Total.right : Quiver.Total (Discrete N) → Discrete N) :=
   target_eq_source N ▸ isLocalDiffeomorph_source
@@ -201,7 +220,7 @@ end LieGroupoid
 
 end UnitGroupoid
 
-/-! ### The pair smooth and Lie groupoid `Codiscrete M` -/
+/-! ### The pair smooth and Lie groupoid {forward_lean}`Codiscrete M` -/
 
 namespace PairGroupoid
 
@@ -212,17 +231,17 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The object manifold of the pair groupoid pulls back the charts of `M` along
-`PairGroupoid.objectHomeomorph`. -/
+/-- The object manifold of the pair groupoid pulls back the charts of {lean}`M` along
+{name}`PairGroupoid.objectHomeomorph`. -/
 instance instChartedSpaceObjects : ChartedSpace H (Codiscrete M) :=
   (objectHomeomorph M).pullbackChartedSpace
 
-/-- Objects of `Codiscrete M` form a `C^n` manifold whenever `M` does. -/
+/-- Objects of {lean}`Codiscrete M` form a $`C^n` manifold whenever {lean}`M` does. -/
 instance instIsManifoldObjects (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n M] :
     IsManifold I n (Codiscrete M) :=
   (objectHomeomorph M).pullback_isManifold I n
 
-/-- The objects of `Codiscrete M` are `C^n` diffeomorphic to `M`. -/
+/-- The objects of {lean}`Codiscrete M` are $`C^n` diffeomorphic to {lean}`M`. -/
 def objectDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] : Codiscrete M ≃ₘ^n⟮I, I⟯ M :=
   (objectHomeomorph M).pullbackDiffeomorph I n
@@ -242,18 +261,19 @@ theorem objectDiffeomorph_toHomeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ�
     (objectDiffeomorph I n M).toHomeomorph = objectHomeomorph M := by
   simp [objectDiffeomorph]
 
-/-- The arrow manifold of the pair groupoid pulls back the product charts of `M × M` in
-`(target, source)` coordinates along `PairGroupoid.arrowHomeomorph`. -/
+/-- The arrow manifold of the pair groupoid pulls back the product charts of $`M \times M` in
+$`(\operatorname{target}, \operatorname{source})` coordinates along
+{name}`PairGroupoid.arrowHomeomorph`. -/
 instance instChartedSpaceArrows : ChartedSpace (ModelProd H H) (Quiver.Total (Codiscrete M)) :=
   (arrowHomeomorph M).pullbackChartedSpace
 
-/-- Total arrows of `Codiscrete M` form a `C^n` manifold whenever `M` does. -/
+/-- Total arrows of {lean}`Codiscrete M` form a $`C^n` manifold whenever {lean}`M` does. -/
 instance instIsManifoldArrows (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n M] :
     IsManifold (I.prod I) n (Quiver.Total (Codiscrete M)) :=
   (arrowHomeomorph M).pullback_isManifold (I.prod I) n
 
-/-- The total arrows of `Codiscrete M` are `C^n` diffeomorphic to `M × M` in `(target, source)`
-coordinates. -/
+/-- The total arrows of {lean}`Codiscrete M` are $`C^n` diffeomorphic to $`M \times M` in
+$`(\operatorname{target}, \operatorname{source})` coordinates. -/
 def arrowDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     Quiver.Total (Codiscrete M) ≃ₘ^n⟮I.prod I, I.prod I⟯ (M × M) :=
@@ -327,17 +347,18 @@ end LieGroupoid
 
 end PairGroupoid
 
-/-! ### The one-object smooth and Lie groupoid `SingleObj G` -/
+/-! ### The one-object smooth and Lie groupoid {forward_lean}`SingleObj G` -/
 
 namespace OneObjectGroupoid
 
-/-- The singleton object space `SingleObj G` carries the canonical zero-dimensional charted-space
-structure of `Unit`. -/
+/-- The singleton object space {lean}`SingleObj G` carries the canonical zero-dimensional
+charted-space structure of {name}`Unit`. -/
 instance instChartedSpaceObjects {G : Type*} :
     ChartedSpace Unit (SingleObj G) :=
   inferInstanceAs (ChartedSpace Unit Unit)
 
-/-- The singleton object space `SingleObj G` is a `C^n` manifold modelled on `𝓘(𝕜, Unit)`. -/
+/-- The singleton object space {lean}`SingleObj G` is a $`C^n` manifold modelled on
+{lean}`𝓘(𝕜, Unit)`. -/
 instance instIsManifoldObjects (𝕜 : Type*) [NontriviallyNormedField 𝕜] (n : ℕ∞ω)
     {G : Type*} : IsManifold 𝓘(𝕜, Unit) n (SingleObj G) :=
   inferInstanceAs (IsManifold 𝓘(𝕜, Unit) n Unit)
@@ -349,17 +370,17 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G]
 
-/-- The arrow manifold of `SingleObj G` pulls back the charts of `G` along
-`OneObjectGroupoid.arrowHomeomorph`. -/
+/-- The arrow manifold of {lean}`SingleObj G` pulls back the charts of {lean}`G` along
+{name}`OneObjectGroupoid.arrowHomeomorph`. -/
 instance instChartedSpaceArrows : ChartedSpace H (Quiver.Total (SingleObj G)) :=
   (arrowHomeomorph G).pullbackChartedSpace
 
-/-- Total arrows of `SingleObj G` form a `C^n` manifold whenever `G` does. -/
+/-- Total arrows of {lean}`SingleObj G` form a $`C^n` manifold whenever {lean}`G` does. -/
 instance instIsManifoldArrows (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n G] :
     IsManifold I n (Quiver.Total (SingleObj G)) :=
   (arrowHomeomorph G).pullback_isManifold I n
 
-/-- The total arrows of `SingleObj G` are `C^n` diffeomorphic to `G`. -/
+/-- The total arrows of {lean}`SingleObj G` are $`C^n` diffeomorphic to {lean}`G`. -/
 def arrowDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (G : Type*) [TopologicalSpace G] [ChartedSpace H G] :
     Quiver.Total (SingleObj G) ≃ₘ^n⟮I, I⟯ G :=
@@ -409,7 +430,8 @@ private theorem contMDiff_inverse_aux :
 
 variable [SecondCountableTopology G]
 
-/-- Every second-countable real Lie group `G` defines a one-object Lie groupoid `SingleObj G`. -/
+/-- Every second-countable real Lie group {lean}`G` defines a one-object Lie groupoid
+{lean}`SingleObj G`. -/
 instance isLieGroupoid : IsLieGroupoid 𝓘(ℝ, Unit) I (SingleObj G) where
   t2Space_objects := inferInstanceAs (T2Space Unit)
   isSubmersion_source := isSubmersion_source_aux I G

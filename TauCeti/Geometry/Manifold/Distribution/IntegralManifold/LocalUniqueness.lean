@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Submodule
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local uniqueness of integral manifolds
@@ -25,20 +28,20 @@ their common image must be interior points.
 
 ## Main results
 
-* `TauCeti.IsIntegralManifold.eventually_sub_mem_of_flatChart`: local containment in an affine
-  plaque in flat coordinates.
-* `TauCeti.IsIntegralManifold.exists_plaque_chart_of_flatChart`: affine plaque coordinates
+* {forward}`TauCeti.IsIntegralManifold.eventually_sub_mem_of_flatChart`: local containment in an
+  affine plaque in flat coordinates.
+* {forward}`TauCeti.IsIntegralManifold.exists_plaque_chart_of_flatChart`: affine plaque coordinates
   for an integral immersion in a chart flattening its distribution.
-* `TauCeti.IsIntegralManifold.exists_partialDiffeomorph`: local equivalence of integral
+* {forward}`TauCeti.IsIntegralManifold.exists_partialDiffeomorph`: local equivalence of integral
   parametrizations of a constant-rank involutive distribution.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Proposition 19.16,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Proposition 19.16,
   p. 500 (the local structure of integral manifolds).
-* `TauCeti.IsInvolutiveDistribution.exists_flatChart`, for Frobenius coordinates.
-* `TauCeti.IsHorizontalMap.eventually_sub_mem` and `ContMDiffOn.exists_plaque_chart`, for
-  transverse constancy and affine plaque coordinates.
+* {name}`TauCeti.IsInvolutiveDistribution.exists_flatChart`, for Frobenius coordinates.
+* {name}`TauCeti.IsHorizontalMap.eventually_sub_mem` and {name}`ContMDiffOn.exists_plaque_chart`,
+  for transverse constancy and affine plaque coordinates.
 -/
 
 public section
@@ -82,9 +85,9 @@ theorem IsIntegralManifold.eventually_sub_mem_of_flatChart
     isOpen_univ (hΦsmooth.mdifferentiableOn hn0) hΦopen W.isClosed_of_finiteDimensional
     hDp (mem_univ x) hx
 
-/-- In `C^n` coordinates flattening its distribution onto a finite-dimensional subspace, an
+/-- In $`C^n` coordinates flattening its distribution onto a finite-dimensional subspace, an
 integral immersion has local parameters at an interior source point whose image is in the
-coordinate domain, for `1 ≤ n`, if the coordinate differential is injective at that image point.
+coordinate domain, for $`1 \le n`, if the coordinate differential is injective at that image point.
 The parameter chart sends the point to zero, identifies the coordinate map with an affine
 inclusion, and stays inside the coordinate domain. -/
 theorem IsIntegralManifold.exists_plaque_chart_of_flatChart
@@ -124,11 +127,11 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℝ F' H''}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
 
-/-- Integral immersions of the same involutive `C^m` distribution through the same point are
-locally related by a `C^m` partial diffeomorphism intertwining their ambient maps, for `1 ≤ m`.
-The ambient normed model is finite-dimensional.
-The ambient regularity `r` satisfies `m + 1 ≤ r`; the two source points and their common image
-are interior points. No global injectivity or connectedness of the parametrizations is required. -/
+/-- Integral immersions of the same involutive $`C^m` distribution through the same point are
+locally related by a $`C^m` partial diffeomorphism intertwining their ambient maps, for $`1 \le m`.
+The ambient normed model is finite-dimensional. The ambient regularity {lean}`r` satisfies
+$`m + 1 \le r`; the two source points and their common image are interior points. No global
+injectivity or connectedness of the parametrizations is required. -/
 theorem IsIntegralManifold.exists_partialDiffeomorph
     [FiniteDimensional ℝ E] {m : ℕ∞} {r : ℕ∞ω} [IsManifold I r M]
     [IsManifold J m N] [IsManifold K m P]

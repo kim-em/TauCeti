@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Associated.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps of associated bundles
 
-An equivariant `C^n` map of model fibres induces a `C^n` map of associated bundles.
+An equivariant $`C^n` map of model fibres induces a $`C^n` map of associated bundles.
 The induced map is expressed in the existing charts through the fibre, without choosing
 new bundle structures. In particular, smooth representation intertwiners descend to smooth
 maps of associated bundles. The statements also cover nonlinear maps and finite regularity.
-For normed model fibres, `ContMDiffWithinAt.associatedBundleMap` and its variants
+For normed model fibres, {forward}`ContMDiffWithinAt.associatedBundleMap` and its variants
 use the usual total-space charts.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§10.7 and 10.9.
 -/
 
@@ -45,7 +48,7 @@ variable {n : ℕ∞ω} {𝕜 B G F F' M : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   {y : M → TotalSpace F (AssociatedBundle G P F)} {s : Set M} {x₀ : M}
 
-/-- Applying a `C^n` equivariant fibre map preserves `C^n` families within a set at a point. -/
+/-- Applying a $`C^n` equivariant fibre map preserves $`C^n` families within a set at a point. -/
 theorem ContMDiffWithinAt.associatedBundleTotalSpaceMap (f : F →[G] F')
     (hf : ContMDiffAt IF IF' n f
       (trivializationAt F (AssociatedBundle G P F) (y x₀).proj (y x₀)).2)
@@ -65,7 +68,7 @@ theorem ContMDiffWithinAt.associatedBundleTotalSpaceMap (f : F →[G] F')
     ((trivializationAt G P (y x₀).proj).open_baseSet.mem_nhds hx₀)] with x hx
   exact congrArg Prod.snd (trivializationAt_totalSpaceMap f hx (y x).snd)
 
-/-- Applying a `C^n` equivariant fibre map preserves families `C^n` at a point. -/
+/-- Applying a $`C^n` equivariant fibre map preserves families $`C^n` at a point. -/
 theorem ContMDiffAt.associatedBundleTotalSpaceMap (f : F →[G] F')
     (hf : ContMDiffAt IF IF' n f
       (trivializationAt F (AssociatedBundle G P F) (y x₀).proj (y x₀)).2)
@@ -76,7 +79,7 @@ theorem ContMDiffAt.associatedBundleTotalSpaceMap (f : F →[G] F')
         (totalSpaceMap f (y x))) x₀ :=
   ContMDiffWithinAt.associatedBundleTotalSpaceMap f hf hy
 
-/-- Applying a `C^n` equivariant fibre map preserves families `C^n` on a set. -/
+/-- Applying a $`C^n` equivariant fibre map preserves families $`C^n` on a set. -/
 theorem ContMDiffOn.associatedBundleTotalSpaceMap (f : F →[G] F') (hf : ContMDiff IF IF' n f)
     (hy : ContMDiffOn IM (IB.prod IF) n
       (fun x ↦ ManifoldTotalSpace.homeomorph F (AssociatedBundle G P F) (y x)) s) :
@@ -85,7 +88,7 @@ theorem ContMDiffOn.associatedBundleTotalSpaceMap (f : F →[G] F') (hf : ContMD
         (totalSpaceMap f (y x))) s :=
   fun x hx ↦ (hy x hx).associatedBundleTotalSpaceMap f (hf _)
 
-/-- Applying a `C^n` equivariant fibre map preserves `C^n` families. -/
+/-- Applying a $`C^n` equivariant fibre map preserves $`C^n` families. -/
 theorem ContMDiff.associatedBundleTotalSpaceMap (f : F →[G] F') (hf : ContMDiff IF IF' n f)
     (hy : ContMDiff IM (IB.prod IF) n
       (fun x ↦ ManifoldTotalSpace.homeomorph F (AssociatedBundle G P F) (y x))) :
@@ -145,7 +148,7 @@ end SelfModel
 
 namespace TauCeti.AssociatedBundle
 
-/-- The map of associated total spaces induced by a `C^n` equivariant fibre map is `C^n`. -/
+/-- The map of associated total spaces induced by a $`C^n` equivariant fibre map is $`C^n`. -/
 theorem contMDiff_totalSpaceMap (f : F →[G] F') (hf : ContMDiff IF IF' n f) :
     ContMDiff (IB.prod IF) (IB.prod IF') n
       (fun v : ManifoldTotalSpace F (AssociatedBundle G P F) ↦
@@ -191,7 +194,7 @@ theorem diffeomorph_apply (f : F ≃ₘ^n⟮IF, IF'⟯ F')
   exact congrArg (ManifoldTotalSpace.homeomorph F' _)
     (homeomorph_apply f.toHomeomorph hf ((ManifoldTotalSpace.homeomorph F _).symm v))
 
-/-- The induced diffeomorphism sends the class of `(p, v)` to that of `(p, f v)`. -/
+/-- The induced diffeomorphism sends the class of $`(p, v)` to that of {lean}`(p, f v)`. -/
 @[simp]
 theorem diffeomorph_mk (f : F ≃ₘ^n⟮IF, IF'⟯ F')
     (hf : ∀ (g : G) v, f (g • v) = g • f v) {b : B} (p : P b) (v : F) :

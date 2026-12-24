@@ -15,43 +15,50 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Topology.Algebra.GroupAction.LocallyClosedOrbit
 import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits as homogeneous spaces
 
-Let a finite-dimensional real Lie group `G` with Lie algebra `𝔤 = GroupLieAlgebra I G` act smoothly
-on the left on a manifold `M`, and fix `x : M`. The orbit map `g ↦ g • x` is studied in
-`TauCeti.Geometry.Manifold.GroupAction.Orbit`; this file factors it through the homogeneous space
-`G ⧸ G_x`.
+Let a finite-dimensional real Lie group $`G` with Lie algebra $`\mathfrak{g}` =
+{name}`GroupLieAlgebra` of $`I` and $`G` act smoothly on the left on a manifold $`M`, and fix
+$`x : M`. The orbit map $`g \mapsto g \cdot x` is studied in
+{module}`TauCeti.Geometry.Manifold.GroupAction.Orbit`; this file factors it through the homogeneous
+space $`G / G_x`.
 
-At an arbitrary point the orbit map is constant on the cosets of the stabilizer `G_x`, which is a
-closed subgroup when points of `M` are closed (`TauCeti.isClosed_stabilizer`). So it factors
-through the homogeneous space `G ⧸ G_x`, with the charts of
-`Subgroup.quotientChartedSpaceOfIsClosed`, as Mathlib's map `[g] ↦ g • x`
-(`MulAction.ofQuotientStabilizer G x`). This map is smooth, and the image of its differential at
-`[g]` is the orbit tangent space `𝔤 · (g • x)` (`TauCeti.range_mfderiv_ofQuotientStabilizer`). Since
-the Lie algebra of `G_x` is the isotropy algebra `𝔤_x`
-(`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer`), the homogeneous space has the dimension
-`dim 𝔤 - dim 𝔤_x` of that image, so the differential is injective
-(`TauCeti.injective_mfderiv_ofQuotientStabilizer`). Hence:
+At an arbitrary point the orbit map is constant on the cosets of the stabilizer $`G_x`, which is a
+closed subgroup when points of $`M` are closed
+({name (scope := "TauCeti.Topology.Algebra.ConstMulAction")}`TauCeti.isClosed_stabilizer`). So it
+factors through the homogeneous space $`G / G_x`, with the charts of
+{name}`Subgroup.quotientChartedSpaceOfIsClosed`, as Mathlib's map $`[g] \mapsto g \cdot x`
+({name}`MulAction.ofQuotientStabilizer` applied to $`G` and $`x`). This map is smooth, and the image
+of its differential at $`[g]` is the orbit tangent space $`\mathfrak{g} \cdot (g \cdot x)`
+({forward}`TauCeti.range_mfderiv_ofQuotientStabilizer`). Since the Lie algebra of $`G_x` is the
+isotropy algebra $`\mathfrak{g}_x` ({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer`), the
+homogeneous space has the dimension $`\dim \mathfrak{g} - \dim \mathfrak{g}_x` of that image, so the
+differential is injective ({forward}`TauCeti.injective_mfderiv_ofQuotientStabilizer`). Hence:
 
-* for every smooth action on a Hausdorff manifold, `[g] ↦ g • x` is an injective immersion of
-  `G ⧸ G_x` onto the orbit of `x` (`TauCeti.isImmersion_ofQuotientStabilizer`);
+* for every smooth action on a Hausdorff manifold, $`[g] \mapsto g \cdot x` is an injective
+  immersion of $`G / G_x` onto the orbit of $`x`
+  ({forward}`TauCeti.isImmersion_ofQuotientStabilizer`);
 * for a proper action it is moreover a closed topological embedding
-  (`ProperSMul.isClosedEmbedding_ofQuotientStabilizer`), so **every orbit of a proper smooth action
-  is a closed embedded submanifold, the image of the smooth embedding `[g] ↦ g • x` of the
-  homogeneous space `G ⧸ G_x`** (`TauCeti.isSmoothEmbedding_ofQuotientStabilizer`). The stabilizer
-  is then compact (`ProperSMul.isCompact_stabilizer`);
-* for a σ-compact group, `[g] ↦ g • x` is a topological embedding exactly when the orbit of `x` is
-  locally closed (`TauCeti.isEmbedding_ofQuotientStabilizer_iff`), so **every locally closed orbit
-  of a smooth action of a σ-compact Lie group is an embedded submanifold**
-  (`TauCeti.isSmoothEmbedding_ofQuotientStabilizer_of_isLocallyClosed`). Orbits of proper actions
-  are closed, but a locally closed orbit need not be: the coadjoint orbit of a nonzero nilpotent
-  element of `𝔰𝔩(2, ℝ)` is locally closed and not closed.
+  ({name}`ProperSMul.isClosedEmbedding_ofQuotientStabilizer`), so *every orbit of a proper smooth
+  action is a closed embedded submanifold, the image of the smooth embedding
+  $`[g] \mapsto g \cdot x` of the homogeneous space $`G / G_x`*
+  ({forward}`TauCeti.isSmoothEmbedding_ofQuotientStabilizer`). The stabilizer is then compact
+  ({name}`ProperSMul.isCompact_stabilizer`);
+* for a σ-compact group, $`[g] \mapsto g \cdot x` is a topological embedding exactly when the orbit
+  of $`x` is locally closed ({name}`TauCeti.isEmbedding_ofQuotientStabilizer_iff`), so *every
+  locally closed orbit of a smooth action of a σ-compact Lie group is an embedded submanifold*
+  ({forward}`TauCeti.isSmoothEmbedding_ofQuotientStabilizer_of_isLocallyClosed`). Orbits of proper
+  actions are closed, but a locally closed orbit need not be: the coadjoint orbit of a nonzero
+  nilpotent element of $`\mathfrak{sl}(2, \mathbb{R})` is locally closed and not closed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Proposition 21.7 (orbits
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Proposition 21.7 (orbits
   of proper actions are closed embedded submanifolds).
 -/
 
@@ -77,18 +84,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [I.Boundaryless] [I'.Boundaryless]
 
-/-! ### The orbit map of the homogeneous space `G ⧸ G_x` -/
+/-! ### The orbit map of the homogeneous space $`G / G_x` -/
 
 section QuotientStabilizer
 
 omit [CompleteSpace E] [CompleteSpace E'] [IsManifold I' ∞ M] [FiniteDimensional ℝ E']
   [I'.Boundaryless] in
-/-- **The orbit map of `G ⧸ G_x` is smooth.** The map `[g] ↦ g • x`
-(`MulAction.ofQuotientStabilizer G x`) out of the homogeneous space `G ⧸ G_x`, with the charts of
-`Subgroup.quotientChartedSpaceOfIsClosed` for the closed subgroup `G_x`, is smooth: its composite
-with the submersion `G → G ⧸ G_x` is the orbit map `g ↦ g • x`. The stabilizer of a point of a
-`T₁` manifold is always closed (`TauCeti.isClosed_stabilizer`); the closedness proof `hx` only
-selects the charts. -/
+/-- *The orbit map of $`G / G_x` is smooth.* The map $`[g] \mapsto g \cdot x`
+({lean}`MulAction.ofQuotientStabilizer G x`) out of the homogeneous space $`G / G_x`, with the
+charts of {name}`Subgroup.quotientChartedSpaceOfIsClosed` for the closed subgroup $`G_x`, is smooth:
+its composite with the submersion $`G \to G / G_x` is the orbit map $`g \mapsto g \cdot x`. The
+stabilizer of a point of a $`T_1` manifold is always closed
+({name (scope := "TauCeti.Topology.Algebra.ConstMulAction")}`TauCeti.isClosed_stabilizer`); the
+closedness proof {lean}`hx` only selects the charts. -/
 theorem contMDiff_ofQuotientStabilizer {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -101,9 +109,9 @@ theorem contMDiff_ofQuotientStabilizer {x : M}
 
 omit [CompleteSpace E] [CompleteSpace E'] [IsManifold I' ∞ M] [FiniteDimensional ℝ E']
   [I'.Boundaryless] in
-/-- **The differential of the orbit map of `G ⧸ G_x`.** Composed with the differential of the
-projection `G → G ⧸ G_x` at `g`, the differential of `[g] ↦ g • x` at `[g]` is the differential of
-the orbit map `g ↦ g • x` at `g`. -/
+/-- *The differential of the orbit map of $`G / G_x`.* Composed with the differential of the
+projection $`G \to G / G_x` at {lean}`g`, the differential of $`[g] \mapsto g \cdot x` at $`[g]` is
+the differential of the orbit map $`g \mapsto g \cdot x` at {lean}`g`. -/
 theorem mfderiv_ofQuotientStabilizer_comp_mfderiv_quotientMk {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) (g : G) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -119,9 +127,9 @@ theorem mfderiv_ofQuotientStabilizer_comp_mfderiv_quotientMk {x : M}
     (hπ.contMDiff.mdifferentiableAt (by simp))).symm
 
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] in
-/-- **The tangent space of an orbit.** The image of the differential of `[g] ↦ g • x` at a point
-`q` of `G ⧸ G_x` is the orbit tangent space `𝔤 · y` at its image `y`, spanned by the values of the
-fundamental vector fields. -/
+/-- *The tangent space of an orbit.* The image of the differential of $`[g] \mapsto g \cdot x` at a
+point {lean}`q` of $`G / G_x` is the orbit tangent space $`\mathfrak{g} \cdot y` at its image $`y`,
+spanned by the values of the fundamental vector fields. -/
 theorem range_mfderiv_ofQuotientStabilizer {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) (q : G ⧸ MulAction.stabilizer G x) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -141,10 +149,10 @@ theorem range_mfderiv_ofQuotientStabilizer {x : M}
   exact range_mfderiv_smul_const x g
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E'] in
-/-- **The differential of the orbit map of `G ⧸ G_x` is injective.** At every point of
-`G ⧸ G_x`, the differential of `[g] ↦ g • x` has the rank `dim 𝔤 - dim 𝔤_x` of the orbit map,
-which is the dimension of `G ⧸ G_x`, since the Lie algebra of `G_x` is the isotropy algebra
-`𝔤_x`. -/
+/-- *The differential of the orbit map of $`G / G_x` is injective.* At every point of $`G / G_x`,
+the differential of $`[g] \mapsto g \cdot x` has the rank $`\dim \mathfrak{g} - \dim \mathfrak{g}_x`
+of the orbit map, which is the dimension of $`G / G_x`, since the Lie algebra of $`G_x` is the
+isotropy algebra $`\mathfrak{g}_x`. -/
 theorem injective_mfderiv_ofQuotientStabilizer [T2Space M] {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) (q : G ⧸ MulAction.stabilizer G x) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -187,10 +195,10 @@ theorem injective_mfderiv_ofQuotientStabilizer [T2Space M] {x : M}
   omega
 
 omit [CompleteSpace E] [CompleteSpace E'] in
-/-- **The orbit map of `G ⧸ G_x` is an injective immersion.** For any smooth action of a
-finite-dimensional Lie group on a Hausdorff manifold, `[g] ↦ g • x` is an immersion of the
-homogeneous space `G ⧸ G_x` onto the orbit of `x`; it is injective by the definition of `G_x`
-(`MulAction.injective_ofQuotientStabilizer`). -/
+/-- *The orbit map of $`G / G_x` is an injective immersion.* For any smooth action of a
+finite-dimensional Lie group on a Hausdorff manifold, $`[g] \mapsto g \cdot x` is an immersion of
+the homogeneous space $`G / G_x` onto the orbit of {lean}`x`; it is injective by the definition of
+$`G_x` ({name}`MulAction.injective_ofQuotientStabilizer`). -/
 theorem isImmersion_ofQuotientStabilizer [T2Space M] {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -211,12 +219,12 @@ section Proper
 variable [ProperSMul G M]
 
 omit [CompleteSpace E] [CompleteSpace E'] in
-/-- **Orbits of proper smooth actions are closed embedded submanifolds.** For a proper smooth
-action of a finite-dimensional Lie group, `[g] ↦ g • x` is a smooth embedding of the homogeneous
-space `G ⧸ G_x` with image the orbit of `x`, a closed set (`ProperSMul.isClosed_orbit`). Its
-differential at `[g]` maps onto the orbit tangent space `𝔤 · (g • x)`
-(`TauCeti.range_mfderiv_ofQuotientStabilizer`). The stabilizer `G_x` is compact
-(`ProperSMul.isCompact_stabilizer`). -/
+/-- *Orbits of proper smooth actions are closed embedded submanifolds.* For a proper smooth action
+of a finite-dimensional Lie group, $`[g] \mapsto g \cdot x` is a smooth embedding of the homogeneous
+space $`G / G_x` with image the orbit of {lean}`x`, a closed set
+({name}`ProperSMul.isClosed_orbit`). Its differential at $`[g]` maps onto the orbit tangent space
+$`\mathfrak{g} \cdot (g \cdot x)` ({name}`TauCeti.range_mfderiv_ofQuotientStabilizer`). The
+stabilizer $`G_x` is compact ({name}`ProperSMul.isCompact_stabilizer`). -/
 theorem isSmoothEmbedding_ofQuotientStabilizer {x : M}
     (hx : IsClosed (MulAction.stabilizer G x : Set G)) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I hx
@@ -233,11 +241,11 @@ end Proper
 /-! ### Locally closed orbits -/
 
 omit [CompleteSpace E] [CompleteSpace E'] in
-/-- **Locally closed orbits of σ-compact Lie groups are embedded submanifolds.** For a smooth
-action of a σ-compact finite-dimensional Lie group on a Hausdorff manifold, if the orbit of `x` is
-locally closed, then `[g] ↦ g • x` is a smooth embedding of the homogeneous space `G ⧸ G_x` with
-image that orbit. By the open mapping theorem for orbits
-(`TauCeti.isEmbedding_ofQuotientStabilizer_iff`), local closedness is also necessary for the
+/-- *Locally closed orbits of σ-compact Lie groups are embedded submanifolds.* For a smooth action
+of a σ-compact finite-dimensional Lie group on a Hausdorff manifold, if the orbit of {lean}`x` is
+locally closed, then $`[g] \mapsto g \cdot x` is a smooth embedding of the homogeneous space
+$`G / G_x` with image that orbit. By the open mapping theorem for orbits
+({name}`TauCeti.isEmbedding_ofQuotientStabilizer_iff`), local closedness is also necessary for the
 orbit map to be an embedding. -/
 theorem isSmoothEmbedding_ofQuotientStabilizer_of_isLocallyClosed [SigmaCompactSpace G]
     [T2Space M] {x : M} (hx : IsClosed (MulAction.stabilizer G x : Set G))

@@ -10,53 +10,60 @@ public import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 public import TauCeti.Geometry.Manifold.Distribution.Quotient.Dual
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the identification of the annihilator with the dual of the quotient
 
-Let `D` be a distribution on `M`. At each point the annihilator `D⁰_x ⊆ T*_x M` is identified
-with the dual of the normal space `T_x M ⧸ D x`
-(`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`), by `α ↦ ([v] ↦ α v)`, and these
-identifications are the fibres of the bundle isomorphism `D⁰ ≅ (TM ⧸ D)*`
-(`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`). For a contact structure
-`ξ` this is the identification `ξ⁰ ≅ L*` of the annihilator line with the dual of the contact line.
-This file proves that the identification is natural: it commutes with pullback along local
-diffeomorphisms, in particular along diffeomorphisms carrying one distribution onto the other, and
-with restriction to open subsets.
+Let $`D` be a distribution on $`M`. At each point the annihilator $`D^0_x \subseteq T^*_x M` is
+identified with the dual of the normal space $`T_x M / D x`
+({name}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient`), by
+$`\alpha \mapsto ([v] \mapsto \alpha v)`, and these identifications are the fibres of the bundle
+isomorphism $`D^0 \cong (TM / D)^*`
+({name}`TauCeti.IsContMDiffDistribution.annihilatorDualQuotientDiffeomorph`). For a contact
+structure $`\xi` this is the identification $`\xi^0 \cong L^*` of the annihilator line with the dual
+of the contact line. This file proves that the identification is natural: it commutes with pullback
+along local diffeomorphisms, in particular along diffeomorphisms carrying one distribution onto the
+other, and with restriction to open subsets.
 
-Let `f : M → N` be a local diffeomorphism at `x` and let `D x` be the preimage of `D' (f x)` under
-`df_x`. Two maps are induced by `df_x`: the pullback of annihilating covectors
-`D'⁰_(f x) ≃ D⁰_x`, `p ↦ p ∘ df_x` (`IsLocalDiffeomorphAt.annihilatorPullback`), and the
-isomorphism of normal spaces `T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)`, `[v] ↦ [df_x v]`
-(`IsLocalDiffeomorphAt.mfderivQuotientEquiv`). The identification intertwines them: the functional
-on `T_x M ⧸ D x` given by the pulled-back covector is the functional given by `p` composed with
-the isomorphism of normal spaces
-(`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply`). Read in the
-other direction, a covector `q ∈ D⁰_x` is carried to `q ∘ (df_x)⁻¹ ∈ D'⁰_(f x)`, and the
-functional it gives takes at `[df_x v]` the value of the functional given by `q` at `[v]`
-(`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply`); for a
-diffeomorphism `h` this is the fibre map of its lift `Diffeomorph.annihilatorMap` to the
-annihilators. For the inclusion of an open subset `U ⊆ M` the differentials are identities, so
-restricting `D` to `U` does not change the identification
-(`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_subtype_val`).
+Let $`f : M \to N` be a local diffeomorphism at $`x` and let $`D(x)` be the preimage of $`D'(f(x))`
+under $`df_x`. Two maps are induced by $`df_x`: the pullback of annihilating covectors
+$`D'^0_{f x} \simeq D^0_x`, $`p \mapsto p \circ df_x`
+({name}`IsLocalDiffeomorphAt.annihilatorPullback`), and the isomorphism of normal spaces
+$`T_x M / D(x) \simeq T_{f(x)} N / D'(f(x))`, $`[v] \mapsto [df_x v]`
+({name}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`). The identification intertwines them: the
+functional on $`T_x M / D x` given by the pulled-back covector is the functional given by $`p`
+composed with the isomorphism of normal spaces
+({forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply`). Read
+in the other direction, a covector $`q \in D^0_x` is carried to
+$`q \circ (df_x)^{-1} \in D'^0_{f x}`, and the functional it gives takes at $`[df_x v]` the value of
+the functional given by $`q` at $`[v]`
+({forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply`);
+for a diffeomorphism $`h` this is the fibre map of its lift
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Annihilator")}`Diffeomorph.annihilatorMap` to
+the annihilators. For the inclusion of an open subset $`U \subseteq M` the differentials are
+identities, so restricting $`D` to $`U` does not change the identification
+({forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_subtype_val`).
 
 All statements reduce to evaluating covectors on representatives,
-`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_apply_mk`.
+{name}`TauCeti.CotangentBundle.annihilatorSpaceEquivDualQuotient_apply_mk`.
 
 ## Main results
 
-* `IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply`,
-  `IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply`: the
-  identification `D⁰ ≅ (TM ⧸ D)*` commutes with pullback and pushforward along local
+* {forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply`,
+  {forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply`:
+  the identification $`D^0 \cong (TM / D)^*` commutes with pullback and pushforward along local
   diffeomorphisms.
-* `IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_subtype_val`: it
-  commutes with restriction to open subsets.
+* {forward}`IsLocalDiffeomorphAt.annihilatorSpaceEquivDualQuotient_annihilatorPullback_subtype_val`:
+  it commutes with restriction to open subsets.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (the annihilator line and the contact line).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 11
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 11
   (pullbacks of covectors) and Chapter 19 (annihilators of distributions).
 -/
 
@@ -83,11 +90,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsLocalDiffeomorphAt
 
-/-- **The identification `D⁰ ≅ (TM ⧸ D)*` commutes with pullback.** Let `f` be a local
-diffeomorphism at `x` with `D x` the preimage of `D' (f x)` under `df_x`. The functional on
-`T_x M ⧸ D x` given by the pulled-back covector `p ∘ df_x` takes at `a` the value that the
-functional on `T_(f x) N ⧸ D' (f x)` given by `p` takes at the image of `a` under the isomorphism
-of normal spaces `[v] ↦ [df_x v]`. -/
+/-- *The identification $`D^0 \cong (TM / D)^*` commutes with pullback.* Let {lean}`f` be a local
+diffeomorphism at {lean}`x` with {lean}`D x` the preimage of {lean}`D' (f x)` under $`df_x`. The
+functional on $`T_x M / D x` given by the pulled-back covector $`p \circ df_x` takes at {lean}`a`
+the value that the functional on $`T_{f(x)} N / D'(f(x))` given by {lean}`p` takes at the image of
+{lean}`a` under the isomorphism of normal spaces $`[v] \mapsto [df_x v]`. -/
 @[simp]
 theorem annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply {n : WithTop ℕ∞} {f : M → N}
     {x : M} (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
@@ -99,11 +106,12 @@ theorem annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply {n : WithTop
   | H v =>
     simp
 
-/-- **The identification `D⁰ ≅ (TM ⧸ D)*` commutes with pushforward.** Let `f` be a local
-diffeomorphism at `x` with `D x` the preimage of `D' (f x)` under `df_x`. A covector `q ∈ D⁰_x`
-corresponds to the covector `q ∘ (df_x)⁻¹ ∈ D'⁰_(f x)`, and the functional on
-`T_(f x) N ⧸ D' (f x)` given by the latter takes at the image of `a` under the isomorphism of
-normal spaces `[v] ↦ [df_x v]` the value that the functional given by `q` takes at `a`. -/
+/-- *The identification $`D^0 \cong (TM / D)^*` commutes with pushforward.* Let {lean}`f` be a local
+diffeomorphism at {lean}`x` with {lean}`D x` the preimage of {lean}`D' (f x)` under $`df_x`. A
+covector $`q \in D^0_x` corresponds to the covector $`q \circ (df_x)^{-1} \in D'^0_{f x}`, and the
+functional on $`T_{f(x)} N / D'(f(x))` given by the latter takes at the image of {lean}`a` under the
+isomorphism of normal spaces $`[v] \mapsto [df_x v]` the value that the functional given by
+{lean}`q` takes at {lean}`a`. -/
 @[simp]
 theorem annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply {n : WithTop ℕ∞}
     {f : M → N} {x : M} (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
@@ -115,10 +123,11 @@ theorem annihilatorSpaceEquivDualQuotient_annihilatorPullback_symm_apply {n : Wi
   rw [← hf.annihilatorSpaceEquivDualQuotient_annihilatorPullback_apply hn hD,
     LinearEquiv.apply_symm_apply]
 
-/-- **The identification `D⁰ ≅ (TM ⧸ D)*` commutes with restriction to open subsets.** For an
-open subset `U` of `M` and `x ∈ U`, the annihilator and the normal space of the restriction of `D`
-to `U` at `x` are those of `D` at `x`, and pulling an annihilating covector back along the
-inclusion of `U` does not change the functional it induces on the normal space. -/
+/-- *The identification $`D^0 \cong (TM / D)^*` commutes with restriction to open subsets.* For an
+open subset {lean}`U` of {lean}`M` and $`x \in U`, the annihilator and the normal space of the
+restriction of {lean}`D` to {lean}`U` at {lean}`x` are those of {lean}`D` at {lean}`x`, and pulling
+an annihilating covector back along the inclusion of {lean}`U` does not change the functional it
+induces on the normal space. -/
 @[simp]
 theorem annihilatorSpaceEquivDualQuotient_annihilatorPullback_subtype_val
     {U : TopologicalSpace.Opens M} {x : U} {n : WithTop ℕ∞}

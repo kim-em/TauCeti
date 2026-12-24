@@ -9,32 +9,37 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent.RestPoint
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the linearization along a family of rest points
 
-Let `X` be a smooth time-dependent vector field on a finite-dimensional boundaryless Hausdorff
-manifold `M`, and let `g : N → M` be a smooth map into its common rest points: `X_u(g y) = 0` for
-every time `u` and every `y`. At each rest point `x = g y` the linearization of `X_u` is the
-derivative `L_u(x) = DV_u` of the coordinate expression `V_u` of `X_u` in the preferred chart at
-`x`, an operator on the single tangent space `T_x M`. As the chart changes with the point, the
-family `(u, y) ↦ L_u(g y)` is compared across points in tangent coordinates
-(`inTangentCoordinates`).
+Let $`X` be a smooth time-dependent vector field on a finite-dimensional boundaryless Hausdorff
+manifold $`M`, and let $`g : N \to M` be a smooth map into its common rest points: $`X_u(g y) = 0`
+for every time $`u` and every $`y`. At each rest point $`x = g(y)` the linearization of $`X_u` is
+the derivative $`L_u(x) = DV_u` of the coordinate expression $`V_u` of $`X_u` in the preferred chart
+at $`x`, an operator on the single tangent space $`T_x M`. As the chart changes with the point, the
+family $`(u, y) \mapsto L_u(g y)` is compared across points in tangent coordinates
+({name}`inTangentCoordinates`).
 
 This file proves that this family is smooth in tangent coordinates
-(`TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`). The
+({forward}`TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`). The
 linearization is the time derivative at the initial time of the linearized flow: by the variational
-equation at a rest point (`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_self_of_forall_eq_zero`),
-`L_t(x)` is the derivative at `u = t` of `dφ_{t,u}(x)`, where `φ_{t,u}` is the time-dependent flow
-(`TauCeti.timeDependentFlowOf`). The flow is jointly smooth in its two times and the point, so its
-spatial differential `dφ_{t,u}(g y)` is smooth in `(t, u, y)` in tangent coordinates
-(`ContMDiffAt.mfderiv`), and so is its derivative in `u`, restricted to the diagonal `u = t`. The
-coordinate changes of `inTangentCoordinates` depend on `y` alone, so they commute with this time
-derivative.
+equation at a rest point
+({name}`TauCeti.hasDerivAt_mfderiv_timeDependentFlowOf_self_of_forall_eq_zero`), $`L_t(x)` is the
+derivative at $`u = t` of $`d\varphi_{t,u}(x)`, where $`\varphi_{t,u}` is the time-dependent flow
+({name}`TauCeti.timeDependentFlowOf`). The flow is jointly smooth in its two times and the point, so
+its spatial differential $`d\varphi_{t,u}(g(y))` is smooth in $`(t, u, y)` in tangent coordinates
+({name}`ContMDiffAt.mfderiv`), and so is its derivative in $`u`, restricted to the diagonal
+$`u = t`. The coordinate changes of {name}`inTangentCoordinates` depend on $`y` alone, so they
+commute with this time derivative.
 
 The linearization also kills the tangent directions of the family of rest points
-(`TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`): the flow fixes every point
-`g y`, so `dφ_{t,u}(g y)` fixes the vectors `dg_y(w)`, and its derivative at `u = t` kills them.
+({forward}`TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`): the flow fixes every
+point $`g(y)`, so $`d\varphi_{t,u}(g(y))` fixes the vectors $`dg_y(w)`, and its derivative at
+$`u = t` kills them.
 
 This is the regularity needed to realize the linearized flow of one isotopy by another: in the
 isotropic neighbourhood theorem of contact geometry, the linearization of Gray's isotopy along the
@@ -42,10 +47,10 @@ submanifold is the generator of the correcting contact flow.
 
 ## Main results
 
-* `TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`: the
+* {forward}`TauCeti.contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero`: the
   linearization of a smooth time-dependent vector field along a smooth family of common rest points
   is smooth in time and in the parameter, read in tangent coordinates.
-* `TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`: it kills the tangent
+* {forward}`TauCeti.fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero`: it kills the tangent
   directions of the family.
 -/
 
@@ -64,10 +69,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {X : ℝ → (x : M) → TangentSpace I x}
 
 omit [IsManifold J ∞ N] in
-/-- **The linearization along a family of rest points kills its tangent directions.** Let `X` be a
-jointly `C²` time-dependent vector field and `g : N → M` a map with `X_u(g y') = 0` for every time
-`u` and every `y'`, differentiable at `y`. Then the linearization `L_τ(g y)` of `X_τ` at `g y`, read
-in the preferred chart at `g y`, vanishes on the tangent vectors `dg_y(w)`. -/
+/-- *The linearization along a family of rest points kills its tangent directions.* Let {lean}`X` be
+a jointly $`C^2` time-dependent vector field and $`g : N \to M` a map with $`X_u(g y') = 0` for
+every time $`u` and every $`y'`, differentiable at {lean}`y`. Then the linearization
+$`L_{\tau}(g y)` of $`X_{\tau}` at {lean}`g y`, read in the preferred chart at {lean}`g y`, vanishes
+on the tangent vectors $`dg_y(w)`. -/
 theorem fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 2
       (fun q : ℝ × M ↦ (⟨q.2, X q.1 q.2⟩ : TangentBundle I M)))
@@ -98,7 +104,7 @@ theorem fderiv_mpullbackWithin_mfderiv_eq_zero_of_forall_eq_zero
   rw [← hv]
   exact h.unique ((hasDerivAt_const τ v).congr_of_eventuallyEq (Eventually.of_forall hconst))
 
-/-- The linearized flow along a family of rest points, in the trivialization at `g y₀`, is smooth
+/-- The linearized flow along a family of rest points, in the trivialization at $`g y_0`, is smooth
 in the two times and the parameter. -/
 private theorem exists_contMDiffAt_comp_mfderiv_timeDependentFlowOf
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -130,11 +136,11 @@ private theorem exists_contMDiffAt_comp_mfderiv_timeDependentFlowOf
       ((trivializationAt E (TangentSpace I) (g r₀.2.2)).symmL ℝ (g y))))
     (hT (hfix _ _ _) (hfix s t y))
 
-/-- **The linearization along a family of rest points is smooth.** Let `X` be a jointly smooth
-time-dependent vector field and `g : N → M` a smooth map with `X_u(g y) = 0` for every time `u`
-and every `y`. Then the linearization `L_u(g y)` of `X_u` at `g y`, the derivative at the chart
-image of `g y` of the coordinate expression of `X_u` in the preferred chart at `g y`, is a smooth
-function of `(u, y)` in tangent coordinates. -/
+/-- *The linearization along a family of rest points is smooth.* Let {lean}`X` be a jointly smooth
+time-dependent vector field and $`g : N \to M` a smooth map with $`X_u(g y) = 0` for every time $`u`
+and every $`y`. Then the linearization $`L_u(g y)` of $`X_u` at $`g(y)`, the derivative at the chart
+image of $`g(y)` of the coordinate expression of $`X_u` in the preferred chart at $`g(y)`, is a
+smooth function of $`(u, y)` in tangent coordinates. -/
 theorem contMDiffAt_inTangentCoordinates_fderiv_mpullbackWithin_of_forall_eq_zero
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
       (fun q : ℝ × M ↦ (⟨q.2, X q.1 q.2⟩ : TangentBundle I M)))

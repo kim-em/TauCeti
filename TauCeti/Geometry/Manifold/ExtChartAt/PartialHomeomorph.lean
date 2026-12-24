@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended charts as partial homeomorphisms
 
-Mathlib's extended chart `extChartAt I x` is a `PartialEquiv` between a manifold and its model
-vector space, continuous on its source with inverse continuous on its target. It is therefore a
-`PartialHomeomorph`, `TauCeti.extChartAtPartialHomeomorph I x`, whose target need not be open: it
-may reach the boundary of the model range. This is the form in which the general API of partial
-homeomorphisms (embeddings, transport of measures and function classes) applies to charts of
-manifolds with or without boundary. Its underlying map, inverse, source and target are those of
-the extended chart, by the lemmas below.
+Mathlib's extended chart $`\operatorname{extChartAt}(I, x)` is a {name}`PartialEquiv` between a
+manifold and its model vector space, continuous on its source with inverse continuous on its target.
+It is therefore a {name}`PartialHomeomorph`, {forward}`TauCeti.extChartAtPartialHomeomorph` applied
+to $`I` and $`x`, whose target need not be open: it may reach the boundary of the model range. This
+is the form in which the general API of partial homeomorphisms (embeddings, transport of measures
+and function classes) applies to charts of manifolds with or without boundary. Its underlying map,
+inverse, source and target are those of the extended chart, by the lemmas below.
 
 Even for a restriction to an arbitrary set, the inverse agrees on the smaller target
-(`PartialEquiv.symm_eq_extChartAt_symm`). A bound on the source gives a bound on that target
-(`PartialEquiv.target_subset_inter_preimage_baseSet`).
+({forward}`PartialEquiv.symm_eq_extChartAt_symm`). A bound on the source gives a bound on that
+target ({forward}`PartialEquiv.target_subset_inter_preimage_baseSet`).
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The extended chart at `x` as a partial homeomorphism between `M` and the model vector space.
-Its target need not be open: it may reach the boundary of the model range. -/
+/-- The extended chart at {lean}`x` as a partial homeomorphism between {lean}`M` and the model
+vector space. Its target need not be open: it may reach the boundary of the model range. -/
 def extChartAtPartialHomeomorph (x : M) : PartialHomeomorph M E where
   toPartialEquiv := extChartAt I x
   continuousOn_toFun := continuousOn_extChartAt x
@@ -69,15 +72,16 @@ theorem extChartAtPartialHomeomorph_target (x : M) :
 
 variable {I} {α : M} (c : PartialEquiv M E)
 
-/-- A restriction of the extended chart at `α` has the same inverse on its target. -/
+/-- A restriction of the extended chart at {lean}`α` has the same inverse on its target. -/
 theorem _root_.PartialEquiv.symm_eq_extChartAt_symm (hs : c.source ⊆ (extChartAt I α).source)
     (hcα : ∀ x ∈ c.source, c x = extChartAt I α x) {y : E} (hy : y ∈ c.target) :
     c.symm y = (extChartAt I α).symm y := by
   have hx := c.map_target hy
   rw [← c.right_inv hy, c.left_inv hx, hcα _ hx, (extChartAt I α).left_inv (hs hx)]
 
-/-- If the source of a restricted chart lies in a set `baseSet`, its target lies in the
-extended chart target over that set. In particular, `baseSet` may be a trivialization domain. -/
+/-- If the source of a restricted chart lies in a set {lean}`baseSet`, its target lies in the
+extended chart target over that set. In particular, {lean}`baseSet` may be a trivialization domain.
+-/
 theorem _root_.PartialEquiv.target_subset_inter_preimage_baseSet {baseSet : Set M}
     (hs : c.source ⊆ (chartAt H α).source ∩ baseSet)
     (hcα : ∀ x ∈ c.source, c x = extChartAt I α x) :

@@ -13,17 +13,19 @@ public import TauCeti.Topology.CategoryTheory.Groupoid.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth structure maps and local actions in étale groupoids
 
-In a topological groupoid whose source and target are `C^n` local diffeomorphisms, all remaining
-groupoid structure maps are automatically `C^n` local diffeomorphisms: the unit map is a
-continuous section of the source, inversion intertwines source and target and hence forms a `C^n`
+In a topological groupoid whose source and target are $`C^n` local diffeomorphisms, all remaining
+groupoid structure maps are automatically $`C^n` local diffeomorphisms: the unit map is a
+continuous section of the source, inversion intertwines source and target and hence forms a $`C^n`
 diffeomorphism of the arrow space, and pulling arrow charts back along the second projection makes
 the subspace of composable pairs a charted space on which both projections and composition are
-`C^n` local diffeomorphisms. When the source is only a local homeomorphism and the arrow space
-carries the charts of the objects pulled back along it, a `C^n` target is already a `C^n` local
-diffeomorphism, since inversion is then a `C^n` involution.
+$`C^n` local diffeomorphisms. When the source is only a local homeomorphism and the arrow space
+carries the charts of the objects pulled back along it, a $`C^n` target is already a $`C^n` local
+diffeomorphism, since inversion is then a $`C^n` involution.
 
 When the groupoid is also proper with Hausdorff arrow space, its local isotropy action is smooth.
 The action is on an open neighbourhood with the restricted charts of the object manifold. Its
@@ -37,11 +39,11 @@ distinct labels, including arrows acting trivially on the whole neighbourhood. O
 of units and composition is needed in addition to the local-diffeomorphism hypotheses.
 
 The underlying continuous local action is
-`TauCeti.exists_isotropy_action_of_proper_source_target`; this file upgrades its regularity.
+{name}`TauCeti.exists_isotropy_action_of_proper_source_target`; this file upgrades its regularity.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -60,8 +62,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace C] [ChartedSpace H C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
 
-/-- A proper groupoid with Hausdorff arrow space, continuous units and composition, and `C^n`
-source and target local diffeomorphisms is locally the action groupoid of a `C^n` isotropy action
+/-- A proper groupoid with Hausdorff arrow space, continuous units and composition, and $`C^n`
+source and target local diffeomorphisms is locally the action groupoid of a $`C^n` isotropy action
 fixing the centre. The fully faithful functor is the
 inclusion on objects. Each label parametrizes an open set of arrows by a local diffeomorphism,
 its source is the parameter and its target is the action of the label on that parameter.
@@ -136,23 +138,23 @@ variable {D : Type*} [Category D] [IsGroupoid D]
   [TopologicalSpace (Quiver.Total D)] [ChartedSpace H' (Quiver.Total D)]
   [IsTopologicalGroupoid D]
 
-/-- In a topological groupoid whose source is a `C^n` local diffeomorphism, the unit map is a
-`C^n` local diffeomorphism. -/
+/-- In a topological groupoid whose source is a $`C^n` local diffeomorphism, the unit map is a
+$`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_unit
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D)) :
     IsLocalDiffeomorph I J n fun x : D ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total D) := fun x ↦
   IsLocalDiffeomorphAt.of_comp_left (f := Quiver.Total.left)
     ((Diffeomorph.refl I D n).isLocalDiffeomorph x) (hs ⟨x, x, 𝟙 x⟩) continuous_unit.continuousAt
 
-/-- In a topological groupoid whose source is a `C^n` local diffeomorphism, the unit map is
-`C^n`. -/
+/-- In a topological groupoid whose source is a $`C^n` local diffeomorphism, the unit map is
+$`C^n`. -/
 theorem contMDiff_unit
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D)) :
     ContMDiff I J n fun x : D ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total D) :=
   (isLocalDiffeomorph_unit hs).contMDiff
 
-/-- In a topological groupoid whose source and target are `C^n` local diffeomorphisms, inversion is
-a `C^n` local diffeomorphism. -/
+/-- In a topological groupoid whose source and target are $`C^n` local diffeomorphisms, inversion is
+a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_inverse
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total D → D)) :
@@ -161,16 +163,16 @@ theorem isLocalDiffeomorph_inverse
   IsLocalDiffeomorphAt.of_comp_left (f := Quiver.Total.left)
     (ht a) (hs _) continuous_inverse.continuousAt
 
-/-- In a topological groupoid whose source and target are `C^n` local diffeomorphisms, inversion is
-`C^n`. -/
+/-- In a topological groupoid whose source and target are $`C^n` local diffeomorphisms, inversion is
+$`C^n`. -/
 theorem contMDiff_inverse
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total D → D)) :
     ContMDiff J J n fun a : Quiver.Total D ↦ (⟨a.right, a.left, inv a.hom⟩ : Quiver.Total D) :=
   (isLocalDiffeomorph_inverse hs ht).contMDiff
 
-/-- Inversion on the total arrows of a topological groupoid with `C^n` locally diffeomorphic
-source and target is a `C^n` diffeomorphism. -/
+/-- Inversion on the total arrows of a topological groupoid with $`C^n` locally diffeomorphic
+source and target is a $`C^n` diffeomorphism. -/
 noncomputable def inverseDiffeomorph
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total D → D)) :
@@ -210,8 +212,8 @@ noncomputable def composablePairsChartedSpace
   (((isLocalHomeomorph_source_iff_target D).mp hs).pullback_snd
     continuous_source).chartedSpaceComap
 
-/-- The pulled-back charts on composable pairs form a `C^n` manifold whenever the arrow space is a
-`C^n` manifold. -/
+/-- The pulled-back charts on composable pairs form a $`C^n` manifold whenever the arrow space is a
+$`C^n` manifold. -/
 theorem isManifold_composablePairs [IsManifold J n (Quiver.Total D)]
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total D → D)) :
     letI := composablePairsChartedSpace (H' := H') hs
@@ -219,7 +221,7 @@ theorem isManifold_composablePairs [IsManifold J n (Quiver.Total D)]
   (((isLocalHomeomorph_source_iff_target D).mp hs).pullback_snd
     continuous_source).isManifold_chartedSpaceComap
 
-/-- The second projection from composable pairs to total arrows is a `C^n` local diffeomorphism for
+/-- The second projection from composable pairs to total arrows is a $`C^n` local diffeomorphism for
 the pulled-back charts. -/
 theorem isLocalDiffeomorph_composablePairs_snd
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total D → D)) :
@@ -229,8 +231,8 @@ theorem isLocalDiffeomorph_composablePairs_snd
   (((isLocalHomeomorph_source_iff_target D).mp hs).pullback_snd
     continuous_source).isLocalDiffeomorph_chartedSpaceComap
 
-/-- For an étale topological groupoid, a map into composable pairs is `C^n` iff it is continuous and
-its second projection is `C^n`. -/
+/-- For an étale topological groupoid, a map into composable pairs is $`C^n` iff it is continuous
+and its second projection is $`C^n`. -/
 theorem contMDiff_composablePairs_iff
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
     {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''}
@@ -242,8 +244,8 @@ theorem contMDiff_composablePairs_iff
   (((isLocalHomeomorph_source_iff_target D).mp hs).pullback_snd
     continuous_source).contMDiff_chartedSpaceComap_iff
 
-/-- The first projection from composable pairs to total arrows is a `C^n` local diffeomorphism when
-source and target are `C^n` local diffeomorphisms. -/
+/-- The first projection from composable pairs to total arrows is a $`C^n` local diffeomorphism when
+source and target are $`C^n` local diffeomorphisms. -/
 theorem isLocalDiffeomorph_composablePairs_fst
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total D → D)) :
@@ -258,8 +260,8 @@ theorem isLocalDiffeomorph_composablePairs_fst
     (isLocalDiffeomorph_composablePairs_snd (J := J) (n := n) hs.isLocalHomeomorph p).comp
       (hg := hs p.val.2)
 
-/-- Composition of composable pairs is a `C^n` local diffeomorphism when source and target are `C^n`
-local diffeomorphisms. -/
+/-- Composition of composable pairs is a $`C^n` local diffeomorphism when source and target are
+$`C^n` local diffeomorphisms. -/
 theorem isLocalDiffeomorph_comp
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total D → D)) :
@@ -272,7 +274,7 @@ theorem isLocalDiffeomorph_comp
   simpa only [Function.comp_def, Quiver.Total.comp_left] using
     (isLocalDiffeomorph_composablePairs_fst hs ht p).comp (hg := hs p.val.1)
 
-/-- Composition of composable pairs is `C^n` when source and target are `C^n` local
+/-- Composition of composable pairs is $`C^n` when source and target are $`C^n` local
 diffeomorphisms. -/
 theorem contMDiff_comp
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total D → D))
@@ -292,8 +294,8 @@ variable {D : Type*} [Category D] [IsGroupoid D] [TopologicalSpace D] [ChartedSp
   [TopologicalSpace (Quiver.Total D)] [IsTopologicalGroupoid D]
 
 /-- In a topological groupoid whose source is a local homeomorphism, give the total arrows the
-charts of the objects pulled back along the source. If the target is `C^n` for these charts, it
-is a `C^n` local diffeomorphism: inversion is then a `C^n` involution of the total arrows, and the
+charts of the objects pulled back along the source. If the target is $`C^n` for these charts, it
+is a $`C^n` local diffeomorphism: inversion is then a $`C^n` involution of the total arrows, and the
 target is the source composed with it. -/
 theorem isLocalDiffeomorph_target_of_contMDiff_target
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total D → D)) :

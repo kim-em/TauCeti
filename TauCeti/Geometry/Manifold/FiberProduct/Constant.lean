@@ -8,20 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.FiberProduct.Manifold
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 
+set_option doc.verso true
+
 /-!
 # Fibre products with a constant map
 
-The fibre product of `f : X → N` with the constant map `Y → N` at a regular value `c`
-is canonically diffeomorphic to `{x : X // f x = c} × Y`. The comparison uses the existing
+The fibre product of $`f : X \to N` with the constant map $`Y \to N` at a regular value $`c` is
+canonically diffeomorphic to $`\{x : X \mid f(x) = c\} \times Y`. The comparison uses the existing
 transverse fibre-product atlas and the preferred regular-fibre atlas, so these two constructions
 agree as smooth manifolds, as well as topological spaces. Both maps preserve the ambient pair.
 
-Regularity is required only along the fibre over `c`; `f` need not be a submersion elsewhere.
+Regularity is required only along the fibre over $`c`; $`f` need not be a submersion elsewhere.
 No separation, countability or nonemptiness assumptions are needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer (2013),
   Corollary 5.14 (regular level sets) and Theorem 6.30 (transverse preimages).
 -/
 
@@ -46,9 +48,10 @@ variable {EX HX X EY HY Y EN HN N : Type*}
   [FiniteDimensional ℝ EX] [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EN]
   {f : X → N} {c : N}
 
-/-- The transverse fibre product with a constant map at a regular value is the product of
-that regular fibre with the domain of the constant map. The map sends `(x,y)` to `(⟨x,h⟩,y)`
-and uses the independently constructed fibre-product and regular-fibre atlases. -/
+/-- The transverse fibre product with a constant map at a regular value is the product of that
+regular fibre with the domain of the constant map. The map sends $`(x,y)` to
+$`(\langle x,h\rangle,y)` and uses the independently constructed fibre-product and regular-fibre
+atlases. -/
 noncomputable def fiberProductConstDiffeomorph (hn : 1 ≤ n) (hf : ContMDiff IX IN n f)
     (hreg : IsRegularValue IX IN f c) :
     letI := regularFiberChartedSpace hn hf BoundarylessManifold.isInteriorPoint hreg
@@ -88,7 +91,7 @@ theorem fiberProductConstDiffeomorph_apply (hn : 1 ≤ n) (hf : ContMDiff IX IN 
     fiberProductConstDiffeomorph (IY := IY) hn hf hreg p = (⟨p.val.1, p.property⟩, p.val.2) :=
   (rfl)
 
-/-- The inverse constant-map comparison sends a point of the regular fibre and a point of `Y`
+/-- The inverse constant-map comparison sends a point of the regular fibre and a point of {lean}`Y`
 to their ambient pair. -/
 @[simp]
 theorem fiberProductConstDiffeomorph_symm_apply (hn : 1 ≤ n) (hf : ContMDiff IX IN n f)

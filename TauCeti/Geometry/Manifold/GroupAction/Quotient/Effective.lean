@@ -11,60 +11,64 @@ public import TauCeti.Topology.Algebra.GroupAction.Effective
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit manifolds of proper actions with a single stabilizer
 
-Let a finite-dimensional real Lie group `G` act smoothly and properly on a finite-dimensional
-boundaryless manifold `M`, and suppose that every point of `M` has the same stabilizer. That
-stabilizer is then the kernel `K` of the action
-(`TauCeti.stabilizer_eq_ker_toPermHom_of_forall_stabilizer_eq`), a closed normal subgroup of `G`
-(`TauCeti.isClosed_ker_toPermHom_of_properSMul`). The action is not free unless `K` is trivial,
-but the orbit space `M ⧸ G` is still a smooth manifold, of dimension `dim M - dim G + dim K`, and
-the orbit projection `π : M → M ⧸ G` is a smooth submersion whose vertical tangent space at `x` is
-the orbit tangent space `𝔤 · x`.
+Let a finite-dimensional real Lie group $`G` act smoothly and properly on a finite-dimensional
+boundaryless manifold $`M`, and suppose that every point of $`M` has the same stabilizer. That
+stabilizer is then the kernel $`K` of the action
+({name}`TauCeti.stabilizer_eq_ker_toPermHom_of_forall_stabilizer_eq`), a closed normal subgroup of
+$`G` ({name}`TauCeti.isClosed_ker_toPermHom_of_properSMul`). The action is not free unless $`K` is
+trivial, but the orbit space $`M / G` is still a smooth manifold, of dimension
+$`\dim M - \dim G + \dim K`, and the orbit projection $`\pi : M \to M / G` is a smooth submersion
+whose vertical tangent space at $`x` is the orbit tangent space $`\mathfrak{g} \cdot x`.
 
-The proof passes to the faithful quotient. The quotient Lie group `G ⧸ K`
-(`Subgroup.lieGroup_quotientOfIsClosed`) acts smoothly on `M` by `[g] • x = g • x`
-(`TauCeti.contMDiffSMul_quotientKerToPermHom`), properly
-(`TauCeti.instProperSMulQuotientKerToPermHom`) and, exactly because every stabilizer of `G` is
-`K`, freely (`TauCeti.isCancelSMul_quotientKerToPermHom_iff`). It has the same orbits as `G`
-(`TauCeti.effectiveOrbitHomeomorph`), so the quotient manifold theorem for `G ⧸ K`
-(`ProperSMul.orbitRelQuotientChartedSpace`) charts `M ⧸ G`
-(`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`). The orbit tangent spaces of `G` and of
-`G ⧸ K` agree (`TauCeti.orbitTangent_fundamental_quotientKerToPermHom`): the fundamental vector
-field of `ξ ∈ Lie(G)` is that of its image in `Lie(G ⧸ K)`, and the projection of Lie algebras is
-onto.
+The proof passes to the faithful quotient. The quotient Lie group $`G / K`
+({name}`Subgroup.lieGroup_quotientOfIsClosed`) acts smoothly on $`M` by $`[g] \cdot x = g \cdot x`
+({name}`TauCeti.contMDiffSMul_quotientKerToPermHom`), properly
+({name}`TauCeti.instProperSMulQuotientKerToPermHom`) and, exactly because every stabilizer of $`G`
+is $`K`, freely ({name}`TauCeti.isCancelSMul_quotientKerToPermHom_iff`). It has the same orbits as
+$`G` ({name}`TauCeti.effectiveOrbitHomeomorph`), so the quotient manifold theorem for $`G / K`
+({name}`ProperSMul.orbitRelQuotientChartedSpace`) charts $`M / G`
+({forward}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`). The orbit tangent spaces of $`G`
+and of $`G / K` agree ({name}`TauCeti.orbitTangent_fundamental_quotientKerToPermHom`): the
+fundamental vector field of $`\xi \in \operatorname{Lie}(G)` is that of its image in
+$`\operatorname{Lie}(G / K)`, and the projection of Lie algebras is onto.
 
 This is the situation of the orbit-type pieces of a proper action. In the theory of singular
 symplectic reduction of Lerman–Sjamaar and Bates–Lerman, the points of a moment level with
-stabilizer exactly `K` form a manifold on which the normalizer `N(K)` acts with every stabilizer
-equal to `K`, and the stratum of type `K` of the singular reduced space is the orbit space of that
+stabilizer exactly $`K` form a manifold on which the normalizer $`N(K)` acts with every stabilizer
+equal to $`K`, and the stratum of type $`K` of the singular reduced space is the orbit space of that
 action. The orbit projection supplied here is the submersion with vertical directions the orbit
 directions that the descent of the restricted symplectic form to the stratum takes as input.
 
 ## Main definitions
 
-* `ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`: the charts of `M ⧸ G`, modelled on
-  `ℝ^(dim M - dim (G ⧸ K))`.
+* {forward}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`: the charts of $`M / G`, modelled
+  on $`\mathbb{R}^{\dim M - \dim (G / K)}`.
 
 ## Main results
 
-* `ProperSMul.isManifold_orbitRelQuotientOfStabilizerEq`: the orbit space is a smooth manifold.
-* `ProperSMul.isSubmersion_orbitRelQuotientMkOfStabilizerEq`: the orbit projection is a smooth
-  submersion.
-* `ProperSMul.ker_mfderiv_orbitRelQuotientMkOfStabilizerEq`: its vertical tangent vectors at `x`
-  are the orbit directions `𝔤 · x`.
-* `ProperSMul.finrank_quotientModelSpace_add_finrank_eq_add_of_stabilizer_eq`: for nonempty `M`,
-  `dim (M ⧸ G) + dim G = dim M + dim K`.
+* {forward}`ProperSMul.isManifold_orbitRelQuotientOfStabilizerEq`: the orbit space is a smooth
+  manifold.
+* {forward}`ProperSMul.isSubmersion_orbitRelQuotientMkOfStabilizerEq`: the orbit projection is a
+  smooth submersion.
+* {forward}`ProperSMul.ker_mfderiv_orbitRelQuotientMkOfStabilizerEq`: its vertical tangent vectors
+  at $`x` are the orbit directions $`\mathfrak{g} \cdot x`.
+* {forward}`ProperSMul.finrank_quotientModelSpace_add_finrank_eq_add_of_stabilizer_eq`: for nonempty
+  $`M`, $`\dim (M / G) + \dim G = \dim M + \dim K`.
 
 ## References
 
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, Section 2.
-* J. J. Duistermaat and J. A. C. Kolk, *Lie Groups*, Springer, 2000, Chapter 2 (orbit types of
+* J. J. Duistermaat and J. A. C. Kolk, _Lie Groups_, Springer, 2000, Chapter 2 (orbit types of
   proper actions and the manifolds of orbits of a single type).
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2.
 -/
 
@@ -94,7 +98,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ E'] [I'.B
 variable (I G M) in
 include I in
 /-- The kernel of a proper action of a Lie group is closed
-(`TauCeti.isClosed_ker_toPermHom_of_properSMul`), since a Lie group is Hausdorff. -/
+({name}`TauCeti.isClosed_ker_toPermHom_of_properSMul`), since a Lie group is Hausdorff. -/
 private theorem isClosed_ker_toPermHom_of_lieGroup [ProperSMul G M] :
     IsClosed ((toPermHom G M).ker : Set G) :=
   have : T2Space G := I.t2Space_of_lieGroup ∞
@@ -103,8 +107,8 @@ private theorem isClosed_ker_toPermHom_of_lieGroup [ProperSMul G M] :
 variable [ProperSMul G M]
 
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] in
-/-- The hypotheses of the quotient manifold theorem for the faithful quotient `G ⧸ K` acting on
-`M`, when every stabilizer is the kernel `K`. -/
+/-- The hypotheses of the quotient manifold theorem for the faithful quotient $`G / K` acting on
+{lean}`M`, when every stabilizer is the kernel $`K`. -/
 private theorem quotient_hypotheses (hst : ∀ x : M, stabilizer G x = (toPermHom G M).ker) :
     letI := Subgroup.quotientChartedSpaceOfIsClosed I (isClosed_ker_toPermHom_of_lieGroup I G M)
     LieGroup 𝓘(ℝ, Subgroup.QuotientModelSpace I (toPermHom G M).ker) ∞
@@ -120,12 +124,13 @@ private theorem quotient_hypotheses (hst : ∀ x : M, stabilizer G x = (toPermHo
 /-! ### The orbit manifold -/
 
 variable (I I' M) in
-/-- **The charts of the orbit space of an action with a single stabilizer.** If every point of `M`
-has stabilizer the kernel `K` of the action, the faithful quotient `G ⧸ K` acts freely, properly
-and smoothly with the same orbits as `G`. These are the charts of the quotient manifold theorem
-for that action (`ProperSMul.orbitRelQuotientChartedSpace`), carried to `M ⧸ G` along the
-identification of the two orbit spaces (`TauCeti.effectiveOrbitHomeomorph`). They are modelled on
-`ℝ^(dim M - dim (G ⧸ K))`. -/
+/-- *The charts of the orbit space of an action with a single stabilizer.* If every point of
+{lean}`M` has stabilizer the kernel $`K` of the action, the faithful quotient $`G / K` acts freely,
+properly and smoothly with the same orbits as {lean}`G`. These are the charts of the quotient
+manifold theorem for that action ({name}`ProperSMul.orbitRelQuotientChartedSpace`), carried to
+$`M / G` along the identification of the two orbit spaces
+({name}`TauCeti.effectiveOrbitHomeomorph`). They are modelled on
+$`\mathbb{R}^{\dim M - \dim (G / K)}`. -/
 @[instance_reducible]
 def orbitRelQuotientChartedSpaceOfStabilizerEq
     (hst : ∀ x : M, stabilizer G x = (toPermHom G M).ker) :
@@ -142,8 +147,8 @@ def orbitRelQuotientChartedSpaceOfStabilizerEq
 
 variable (hst : ∀ x : M, stabilizer G x = (toPermHom G M).ker)
 
-/-- **The orbit space of an action with a single stabilizer is a smooth manifold**, for the charts
-`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`. -/
+/-- *The orbit space of an action with a single stabilizer is a smooth manifold*, for the charts
+{name}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`. -/
 theorem isManifold_orbitRelQuotientOfStabilizerEq :
     letI := orbitRelQuotientChartedSpaceOfStabilizerEq I I' M hst
     IsManifold 𝓘(ℝ, QuotientModelSpace (Subgroup.QuotientModelSpace I (toPermHom G M).ker) E') ∞
@@ -154,9 +159,9 @@ theorem isManifold_orbitRelQuotientOfStabilizerEq :
     (G ⧸ (toPermHom G M).ker) I' M
   exact (effectiveOrbitHomeomorph G M).pullback_isManifold _ _
 
-/-- **The orbit projection of an action with a single stabilizer is a smooth submersion**, for
-the charts `ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`: it is the orbit projection of
-the free action of `G ⧸ K` followed by a diffeomorphism. -/
+/-- *The orbit projection of an action with a single stabilizer is a smooth submersion*, for the
+charts {name}`ProperSMul.orbitRelQuotientChartedSpaceOfStabilizerEq`: it is the orbit projection of
+the free action of $`G / K` followed by a diffeomorphism. -/
 theorem isSubmersion_orbitRelQuotientMkOfStabilizerEq :
     letI := orbitRelQuotientChartedSpaceOfStabilizerEq I I' M hst
     IsSubmersion I'
@@ -179,9 +184,9 @@ theorem isSubmersion_orbitRelQuotientMkOfStabilizerEq :
   exact (isSubmersion_quotientMk (I := 𝓘(ℝ, Subgroup.QuotientModelSpace I (toPermHom G M).ker))
     (G := G ⧸ (toPermHom G M).ker) (I' := I') (M := M)).diffeomorph_comp _ ENat.LEInfty.out
 
-/-- **The vertical tangent vectors of the orbit projection are the orbit directions.** For an
-action with a single stabilizer, the kernel of the differential at `x` of the projection
-`M → M ⧸ G` is the orbit tangent space `𝔤 · x`. -/
+/-- *The vertical tangent vectors of the orbit projection are the orbit directions.* For an
+action with a single stabilizer, the kernel of the differential at {lean}`x` of the projection
+$`M \to M / G` is the orbit tangent space $`\mathfrak{g} \cdot x`. -/
 theorem ker_mfderiv_orbitRelQuotientMkOfStabilizerEq (x : M) :
     letI := orbitRelQuotientChartedSpaceOfStabilizerEq I I' M hst
     (mfderiv I' 𝓘(ℝ, QuotientModelSpace (Subgroup.QuotientModelSpace I (toPermHom G M).ker) E')
@@ -199,8 +204,8 @@ theorem ker_mfderiv_orbitRelQuotientMkOfStabilizerEq (x : M) :
 
 variable (I') in
 include I' hst in
-/-- **Dimension of the orbit manifold.** For an action with a single stabilizer on a nonempty
-manifold, `dim (M ⧸ G) + dim G = dim M + dim K` for the kernel `K` of the action. -/
+/-- *Dimension of the orbit manifold.* For an action with a single stabilizer on a nonempty
+manifold, $`\dim (M / G) + \dim G = \dim M + \dim K` for the kernel $`K` of the action. -/
 theorem finrank_quotientModelSpace_add_finrank_eq_add_of_stabilizer_eq [Nonempty M] :
     finrank ℝ (QuotientModelSpace (Subgroup.QuotientModelSpace I (toPermHom G M).ker) E') +
         finrank ℝ E =

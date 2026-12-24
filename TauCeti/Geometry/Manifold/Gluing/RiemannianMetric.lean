@@ -12,13 +12,15 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
 import TauCeti.Geometry.Manifold.MFDeriv.Sum
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 
+set_option doc.verso true
+
 /-!
 # Gluing Riemannian metrics
 
-When a `C^(n+1)` partial diffeomorphism identifies two `C^n` metrics on their overlap, the
-metrics descend to the glued manifold. The pullbacks along the two inclusions determine
-the descended metric.
-This uses descent from a disjoint union, as in `Bundle.ContMDiffRiemannianMetric.connectedSum`.
+When a $`C^{n+1}` partial diffeomorphism identifies two $`C^n` metrics on their overlap, the metrics
+descend to the glued manifold. The pullbacks along the two inclusions determine the descended
+metric. This uses descent from a disjoint union, as in
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.ConnectedSum")}`Bundle.ContMDiffRiemannianMetric.connectedSum`.
 This applies to exact Riemannian collar attachments, including cylindrical cap gluing.
 
 ## References

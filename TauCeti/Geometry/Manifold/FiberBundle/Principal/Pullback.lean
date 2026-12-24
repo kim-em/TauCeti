@@ -10,12 +10,14 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Pullback.Coherence
 public import TauCeti.Geometry.Manifold.FiberBundle.Pullback.Map
 public import TauCeti.Topology.FiberBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Pullbacks of smooth principal-bundle isomorphisms
 
 A fibrewise equivariant equivalence with smooth forward map induces a diffeomorphism of the
 pullback total spaces along a smooth map. In particular, a principal-bundle isomorphism restricts
-to an open subset by pulling back along the smooth inclusion `Subtype.val`.
+to an open subset by pulling back along the smooth inclusion {name}`Subtype.val`.
 
 The projection and lift equations characterize the pulled-back diffeomorphism. The construction
 preserves identity, composition and inverse of isomorphisms and commutes with the canonical
@@ -24,7 +26,7 @@ comparisons for identity and composite base maps.
 Mathlib's pullback charts use a nonemptiness instance for each fibre of the original bundle.
 These instances are derived locally from the nonempty structure group, so the public construction
 requires no additional fibre nonemptiness assumptions. The witnesses name the structure group
-explicitly because the goal `Nonempty (P b)` leaves it undetermined.
+explicitly because the goal $`\operatorname{Nonempty}(P(b))` leaves it undetermined.
 -/
 
 public section

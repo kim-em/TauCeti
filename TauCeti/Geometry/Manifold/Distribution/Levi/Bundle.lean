@@ -9,57 +9,66 @@ public import TauCeti.Geometry.Manifold.Distribution.Levi
 public import TauCeti.Geometry.Manifold.Distribution.Quotient
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of a distribution as a bundle map
 
-Let `D` be a `C^(n+1)` distribution of rank `k` on a manifold `M` of dimension `k + r`, over `ℝ`
-or `ℂ`. Then `D` is a `C^(n+1)` vector bundle (`TauCeti.IsContMDiffDistribution.fiberBundle`), and
-so is the quotient `TM ⧸ D` of the tangent bundle, of rank `r`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`). At each point `x` the Levi form
-`L_D x : D x × D x → T_x M ⧸ D x`, `L_D x (V x, W x) = -[V, W] x mod D x`
-(`TauCeti.distributionLeviForm`), is a bilinear map of finite-dimensional spaces. This file shows
-that these bilinear maps depend smoothly on `x`, losing one derivative to the Lie bracket.
+Let $`D` be a $`C^{n+1}` distribution of rank $`k` on a manifold $`M` of dimension $`k + r`, over
+$`\mathbb{R}` or $`\mathbb{C}`. Then $`D` is a $`C^{n+1}` vector bundle
+({name}`TauCeti.IsContMDiffDistribution.fiberBundle`), and so is the quotient $`TM / D` of the
+tangent bundle, of rank $`r` ({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`). At each
+point $`x` the Levi form $`L_D x : D x \times D x \to T_x M / D x`,
+$`L_D x (V x, W x) = -[V, W] x \bmod D x` ({name}`TauCeti.distributionLeviForm`), is a bilinear map
+of finite-dimensional spaces. This file shows that these bilinear maps depend smoothly on $`x`,
+losing one derivative to the Lie bracket.
 
-* **Sections.** For two sections `σ`, `τ` of `D` whose underlying vector fields are `C^(n+1)` on
-  an open set `W`, the section `x ↦ L_D x (σ x, τ x)` of `TM ⧸ D`, which is the class of
-  `-[σ, τ]` modulo `D` (`TauCeti.distributionLeviForm_apply`), is `C^n` on `W`
-  (`TauCeti.contMDiffOn_distributionLeviForm`).
-* **The bundle map.** Read as continuous bilinear maps
-  (`TauCeti.distributionLeviFormL D x : D x →L D x →L T_x M ⧸ D x`), the Levi forms are a `C^n`
-  section of the iterated Hom bundle `Hom(D, Hom(D, TM ⧸ D))`
-  (`TauCeti.contMDiff_distributionLeviFormL`). This is tested on the local frames of `D` given by
-  its trivializations, on which it reduces to the statement for sections.
-* **Nondegeneracy.** Consequently the map `u ↦ L_D x (u, ·)` of total spaces
-  `D → Hom(D, TM ⧸ D)` is `C^n`, and it is a `C^n` diffeomorphism of total spaces, that is a
-  `C^n` isomorphism of vector bundles `D ≅ Hom(D, TM ⧸ D)`, exactly when the Levi form is
-  nondegenerate at every point (`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`).
+* *Sections.* For two sections $`\sigma`, $`\tau` of $`D` whose underlying vector fields are
+  $`C^{n+1}` on an open set $`W`, the section $`x \mapsto L_D x (\sigma x, \tau x)` of $`TM / D`,
+  which is the class of $`-[\sigma, \tau]` modulo $`D` ({name}`TauCeti.distributionLeviForm_apply`),
+  is $`C^n` on $`W` ({forward}`TauCeti.contMDiffOn_distributionLeviForm`).
+* *The bundle map.* Read as continuous bilinear maps
+  ({forward}`TauCeti.distributionLeviFormL` at $`x`, of type
+  $`D x \to_L D x \to_L T_x M / D x`), the Levi forms are a $`C^n` section of the
+  iterated Hom bundle $`\operatorname{Hom}(D, \operatorname{Hom}(D, TM / D))`
+  ({forward}`TauCeti.contMDiff_distributionLeviFormL`). This is tested on the local frames of $`D`
+  given by its trivializations, on which it reduces to the statement for sections.
+* *Nondegeneracy.* Consequently the map $`u \mapsto L_D x (u, \cdot)` of total spaces
+  $`D \to \operatorname{Hom}(D, TM / D)` is $`C^n`, and it is a $`C^n` diffeomorphism of total
+  spaces, that is a $`C^n` isomorphism of vector bundles $`D \cong \operatorname{Hom}(D, TM / D)`,
+  exactly when the Levi form is nondegenerate at every point
+  ({forward}`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`).
 
-A contact structure `ξ` (`TauCeti.IsContactDistribution`) is a hyperplane field, of rank
-`dim M - 1`, whose Levi form is nondegenerate at every point. For it the quotient `L = TM ⧸ ξ` is
-the contact line, a line bundle (`r = 1`), and the last statement says that the Levi form
-identifies `ξ` with `Hom(ξ, L)` as smooth vector bundles: `L_ξ` is a nondegenerate `L`-valued
-alternating form on `ξ`, smoothly in the base point
-(`TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`).
+A contact structure $`\xi`
+({name (scope := "TauCeti.Geometry.Contact.Distribution")}`TauCeti.IsContactDistribution`) is a
+hyperplane field, of rank $`\dim M - 1`, whose Levi form is nondegenerate at every point. For it the
+quotient $`L = TM / \xi` is the contact line, a line bundle ($`r = 1`), and the last statement says
+that the Levi form identifies $`\xi` with $`\operatorname{Hom}(\xi, L)` as smooth vector bundles:
+$`L_{\xi}` is a nondegenerate $`L`-valued alternating form on $`\xi`, smoothly in the base point
+({name (scope := "TauCeti.Geometry.Contact.Distribution.Bundle")}`TauCeti.IsContactDistribution.exists_bundleDiffeomorph_distributionLeviFormL`).
 
 ## Main definitions
 
-* `TauCeti.distributionLeviFormL D x`: the Levi form of `D` at `x` as a continuous bilinear map.
+* {forward}`TauCeti.distributionLeviFormL` of $`D` and $`x`: the Levi form of $`D` at $`x` as a
+  continuous bilinear map.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_distributionLeviForm`: the Levi form of two `C^(n+1)` sections of `D` is a
-  `C^n` section of `TM ⧸ D`.
-* `TauCeti.contMDiff_distributionLeviFormL`: the Levi form is a `C^n` section of
-  `Hom(D, Hom(D, TM ⧸ D))`.
-* `TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`: the Levi form is nondegenerate
-  everywhere exactly when `u ↦ L_D (u, ·)` is a `C^n` bundle isomorphism `D ≅ Hom(D, TM ⧸ D)`.
+* {forward}`TauCeti.contMDiffOn_distributionLeviForm`: the Levi form of two $`C^{n+1}` sections of
+  $`D` is a $`C^n` section of $`TM / D`.
+* {forward}`TauCeti.contMDiff_distributionLeviFormL`: the Levi form is a $`C^n` section of
+  $`\operatorname{Hom}(D, \operatorname{Hom}(D, TM / D))`.
+* {forward}`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_iff`: the Levi form is
+  nondegenerate everywhere exactly when $`u \mapsto L_D (u, \cdot)` is a $`C^n` bundle isomorphism
+  $`D \cong \operatorname{Hom}(D, TM / D)`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Chapter 1 (contact structures as maximally non-integrable hyperplane fields).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (vector bundles, local frames and bundle homomorphisms) and Chapter 19 (distributions).
 -/
 
@@ -79,23 +88,25 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {n : ℕ∞ω} {k r : ℕ} {D : Π x : M, Submodule 𝕜 (TangentSpace I x)}
 
 variable (D) in
-/-- The **Levi form** of a distribution `D` at `x` (`TauCeti.distributionLeviForm`) as a continuous
-bilinear map `D x →L D x →L T_x M ⧸ D x`. All three spaces are finite-dimensional, so every linear
-map between them is continuous; this is the form in which the Levi forms are a section of the
-Hom bundle `Hom(D, Hom(D, TM ⧸ D))`. -/
+/-- The *Levi form* of a distribution {lean}`D` at {lean}`x` ({name}`TauCeti.distributionLeviForm`)
+as a continuous bilinear map $`D x \to L D x \to L T_x M / D x`. All three spaces are
+finite-dimensional, so every linear map between them is continuous; this is the form in which the
+Levi forms are a section of the Hom bundle $`\operatorname{Hom}(D, \operatorname{Hom}(D, TM / D))`.
+-/
 def distributionLeviFormL (x : M) : D x →L[𝕜] D x →L[𝕜] TangentSpace I x ⧸ D x :=
   haveI : FiniteDimensional 𝕜 (TangentSpace I x) := inferInstanceAs (FiniteDimensional 𝕜 E)
   (distributionLeviForm D x).toContinuousBilinearMap
 
-/-- The continuous Levi form `TauCeti.distributionLeviFormL` takes the values of the Levi form. -/
+/-- The continuous Levi form {name}`TauCeti.distributionLeviFormL` takes the values of the Levi
+form. -/
 @[simp]
 theorem distributionLeviFormL_apply (x : M) (u v : D x) :
     distributionLeviFormL D x u v = distributionLeviForm D x u v :=
   (rfl)
 
-/-- The continuous Levi form `u ↦ L_D x (u, ·)` is bijective onto the continuous linear maps
-`D x →L T_x M ⧸ D x` exactly when the Levi form is nondegenerate, that is bijective onto the
-linear maps. -/
+/-- The continuous Levi form $`u \mapsto L_D x (u, \cdot)` is bijective onto the continuous linear
+maps $`D x \to L T_x M / D x` exactly when the Levi form is nondegenerate, that is bijective onto
+the linear maps. -/
 theorem bijective_distributionLeviFormL_iff (x : M) :
     Bijective (distributionLeviFormL D x) ↔ Bijective (distributionLeviForm D x) := by
   have : FiniteDimensional 𝕜 (TangentSpace I x) := inferInstanceAs (FiniteDimensional 𝕜 E)
@@ -107,11 +118,11 @@ theorem bijective_distributionLeviFormL_iff (x : M) :
 
 variable [IsRCLikeNormedField 𝕜] [IsManifold I (n + 1 + 1) M]
 
-/-- **The Levi form of smooth sections is smooth.** Let `D` be a `C^(n+1)` distribution of rank
-`k` on a manifold of dimension `k + r`. For two sections `σ` and `τ` of `D` whose underlying vector
-fields are `C^(n+1)` on an open set `W`, the section `x ↦ L_D x (σ x, τ x)` of the quotient bundle
-`TM ⧸ D` is `C^n` on `W`. It is the class of `-[σ, τ]` modulo `D`
-(`TauCeti.distributionLeviForm_apply`). -/
+/-- *The Levi form of smooth sections is smooth.* Let {lean}`D` be a $`C^{n+1}` distribution of rank
+{lean}`k` on a manifold of dimension $`k + r`. For two sections {lean}`σ` and {lean}`τ` of {lean}`D`
+whose underlying vector fields are $`C^{n+1}` on an open set {lean}`W`, the section
+$`x \mapsto L_D x (\sigma x, \tau x)` of the quotient bundle $`TM / D` is $`C^n` on {lean}`W`. It is
+the class of $`-[\sigma, \tau]` modulo {lean}`D` ({name}`TauCeti.distributionLeviForm_apply`). -/
 theorem contMDiffOn_distributionLeviForm (hD : IsContMDiffDistribution I (n + 1) k D)
     (hr : k + r = finrank 𝕜 E) {W : Set M} (hW : IsOpen W) {σ τ : Π x : M, D x}
     (hσ : CMDiff[W] (n + 1) (T% fun x ↦ (σ x : TangentSpace I x)))
@@ -143,9 +154,10 @@ theorem contMDiffOn_distributionLeviForm (hD : IsContMDiffDistribution I (n + 1)
     (.of_forall fun y ↦ (σ y).property) (.of_forall fun y ↦ (τ y).property)
   simp only [Function.comp_apply, h, Pi.neg_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_neg]
 
-/-- **The Levi form is a smooth bundle map.** For a `C^(n+1)` distribution `D` of rank `k` on a
-manifold of dimension `k + r`, the Levi forms `L_D x`, read as continuous bilinear maps
-`D x →L D x →L T_x M ⧸ D x`, form a `C^n` section of the Hom bundle `Hom(D, Hom(D, TM ⧸ D))`. -/
+/-- *The Levi form is a smooth bundle map.* For a $`C^{n+1}` distribution {lean}`D` of rank
+{lean}`k` on a manifold of dimension $`k + r`, the Levi forms $`L_D x`, read as continuous bilinear
+maps $`D x \to L D x \to L T_x M / D x`, form a $`C^n` section of the Hom bundle
+$`\operatorname{Hom}(D, \operatorname{Hom}(D, TM / D))`. -/
 theorem contMDiff_distributionLeviFormL (hD : IsContMDiffDistribution I (n + 1) k D)
     (hr : k + r = finrank 𝕜 E) :
     letI := hD.fiberBundle
@@ -189,12 +201,13 @@ theorem contMDiff_distributionLeviFormL (hD : IsContMDiffDistribution I (n + 1) 
     contMDiffOn_id (fun x hx ↦ hx.1) (u := u) fun i ↦ ?_
   exact (contMDiffOn_distributionLeviForm hD hr hu (hs j) (hs i)).congr fun x _ ↦ by simp
 
-/-- **The Levi form is nondegenerate exactly when it is a bundle isomorphism.** For a `C^(n+1)`
-distribution `D` of rank `k` on a manifold of dimension `k + r`, the map of total spaces
-`D → Hom(D, TM ⧸ D)`, `(x, u) ↦ (x, L_D x (u, ·))`, is a `C^n` diffeomorphism, that is a `C^n`
-isomorphism of vector bundles `D ≅ Hom(D, TM ⧸ D)`, exactly when the Levi form of `D` is
-nondegenerate at every point. For a contact structure, of rank `dim M - 1`, this identifies the
-contact distribution with the Hom bundle into its contact line. -/
+/-- *The Levi form is nondegenerate exactly when it is a bundle isomorphism.* For a $`C^{n+1}`
+distribution {lean}`D` of rank {lean}`k` on a manifold of dimension $`k + r`, the map of total
+spaces $`D \to \operatorname{Hom}(D, TM / D)`, $`(x, u) \mapsto (x, L_D x (u, \cdot))`, is a $`C^n`
+diffeomorphism, that is a $`C^n` isomorphism of vector bundles
+$`D \cong \operatorname{Hom}(D, TM / D)`, exactly when the Levi form of {lean}`D` is nondegenerate
+at every point. For a contact structure, of rank $`\dim M - 1`, this identifies the contact
+distribution with the Hom bundle into its contact line. -/
 theorem exists_bundleDiffeomorph_distributionLeviFormL_iff
     (hD : IsContMDiffDistribution I (n + 1) k D) (hr : k + r = finrank 𝕜 E) :
     letI := hD.fiberBundle

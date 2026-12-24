@@ -10,88 +10,102 @@ public import TauCeti.Geometry.Manifold.Groupoid.Isotropy.Basic
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient
 import TauCeti.Geometry.Lie.FundamentalVectorField.OrbitMap
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy quotient of a regular fibre is a smooth manifold
 
-Let a Lie groupoid `Γ ⇉ M` (`TauCeti.IsLieGroupoid I J C`, with objects `C` and total arrows
-`Γ = Quiver.Total C`) act smoothly (`TauCeti.IsLieGroupoidAction I J K p`) along a smooth anchor
-`p : X → C`. For an object `ξ`, the isotropy group `Γ_ξ` of the arrows `ξ ⟶ ξ` acts on the fibre
-`Z_ξ = p⁻¹(ξ)` (`TauCeti.GroupoidAction.instMulActionIsotropy`), and its orbit space
-`Z_ξ / Γ_ξ` is `TauCeti.GroupoidAction.IsotropyQuotient C p ξ`. An arrow `f : ξ ⟶ η` induces the
-bijection `[x] ↦ [f · x]` of orbit spaces (`TauCeti.GroupoidAction.isotropyQuotientEquiv`).
-This file gives these orbit spaces their smooth structure.
+Let a Lie groupoid $`\Gamma \rightrightarrows M` ({name}`TauCeti.IsLieGroupoid` of $`I`, $`J` and
+$`C`, with objects $`C` and total arrows $`\Gamma` = {name}`Quiver.Total` of $`C`) act smoothly
+({name}`TauCeti.IsLieGroupoidAction` of $`I`, $`J`, $`K` and $`p`) along a smooth anchor
+$`p : X \to C`. For an object $`\xi`, the isotropy group $`\Gamma_{\xi}` of the arrows
+$`\xi \longrightarrow \xi` acts on the fibre $`Z_{\xi} = p^{-1}(\xi)`
+({name}`TauCeti.GroupoidAction.instMulActionIsotropy`), and its orbit space
+$`Z_{\xi} / \Gamma_{\xi}` is {name}`TauCeti.GroupoidAction.IsotropyQuotient` of $`C`, $`p` and
+$`\xi`. An arrow $`f : \xi \longrightarrow \eta` induces the
+bijection $`[x] \mapsto [f \cdot x]` of orbit spaces
+({name}`TauCeti.GroupoidAction.isotropyQuotientEquiv`). This file gives these orbit spaces their
+smooth structure.
 
-Let `ξ` be a regular value of `p`, so that `Z_ξ` is an embedded submanifold of `X` of dimension
-`dim X - dim M` (`TauCeti.IsLieGroupoidAction.fiberChartedSpace`), and give `Γ_ξ` its Lie group
-structure (`TauCeti.IsLieGroupoid.isotropyChartedSpace`, `TauCeti.IsLieGroupoid.lieGroup_isotropy`).
+Let $`\xi` be a regular value of $`p`, so that $`Z_{\xi}` is an embedded submanifold of $`X` of
+dimension $`\dim X - \dim M` ({name}`TauCeti.IsLieGroupoidAction.fiberChartedSpace`), and give
+$`\Gamma_{\xi}` its Lie group structure ({name}`TauCeti.IsLieGroupoid.isotropyChartedSpace`,
+{name}`TauCeti.IsLieGroupoid.lieGroup_isotropy`).
 
-* **The isotropy action is smooth.** The action `Γ_ξ × Z_ξ → Z_ξ`, `(g, x) ↦ g · x`, is the
-  action map of the groupoid restricted to the isotropy arrows and the fibre, so it is smooth
-  (`TauCeti.IsLieGroupoidAction.contMDiffSMul_isotropy`). Its orbit directions at `x`, the
-  differential at the unit of `h ↦ h · x` followed by the inclusion of the fibre, are the
-  infinitesimal actions of the tangent vectors of `Γ_ξ`
-  (`TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`).
-* **The quotient manifold.** If moreover `Γ_ξ` acts freely and properly on `Z_ξ`, the quotient
-  manifold theorem `ProperSMul.orbitRelQuotientChartedSpace` applies, and `Z_ξ / Γ_ξ` is a smooth
-  manifold (`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`,
-  `TauCeti.IsLieGroupoidAction.isManifold_isotropyQuotient`), Hausdorff by properness alone
-  (`t2Space_quotient_mulAction_of_properSMul`) and second countable when `X` is, since the
+* *The isotropy action is smooth.* The action $`\Gamma_{\xi} \times Z_{\xi} \to Z_{\xi}`,
+  $`(g, x) \mapsto g \cdot x`, is the action map of the groupoid restricted to the isotropy arrows
+  and the fibre, so it is smooth ({forward}`TauCeti.IsLieGroupoidAction.contMDiffSMul_isotropy`).
+  Its orbit directions at $`x`, the differential at the unit of $`h \mapsto h \cdot x` followed by
+  the inclusion of the fibre, are the infinitesimal actions of the tangent vectors of
+  $`\Gamma_{\xi}` ({forward}`TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`).
+* *The quotient manifold.* If moreover $`\Gamma_{\xi}` acts freely and properly on $`Z_{\xi}`, the
+  quotient manifold theorem {name}`ProperSMul.orbitRelQuotientChartedSpace` applies, and
+  $`Z_{\xi} / \Gamma_{\xi}` is a smooth manifold
+  ({forward}`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`,
+  {forward}`TauCeti.IsLieGroupoidAction.isManifold_isotropyQuotient`), Hausdorff by properness alone
+  ({name}`t2Space_quotient_mulAction_of_properSMul`) and second countable when $`X` is, since the
   isotropy action is continuous on every fibre
-  (`TauCeti.IsLieGroupoidAction.continuousSMul_isotropy`,
-  `TauCeti.IsLieGroupoidAction.secondCountableTopology_isotropyQuotient`), modelled on a space of
-  dimension `dim X - dim M - dim Γ_ξ`
-  (`TauCeti.IsLieGroupoidAction.finrank_quotientModelSpace_isotropy`), where
-  `dim Γ_ξ = dim Γ - dim M - r_ξ` for the anchor rank `r_ξ` of the groupoid at `ξ`
-  (`TauCeti.IsLieGroupoid.anchorRank`).
-* **The projection.** The orbit projection `q : Z_ξ → Z_ξ / Γ_ξ` is a surjective smooth
-  submersion (`TauCeti.IsLieGroupoidAction.isSubmersion_quotientMk_isotropy`), whose vertical
-  tangent space at `z` is the tangent space of the orbit of `z`,
-  `ker dq_z = range d(h ↦ h · z)_1`
-  (`TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`).
-* **Descent.** A function on `Z_ξ` invariant under the arrows `ξ ⟶ ξ` descends to `Z_ξ / Γ_ξ`
-  (`TauCeti.GroupoidAction.isotropyQuotientLift`), and the descent is `C^m` exactly when the
-  function is (`TauCeti.IsLieGroupoidAction.contMDiff_isotropyQuotientLift_iff`).
-* **Arrows act by diffeomorphisms.** When these hypotheses hold at both ends of an arrow
-  `f : ξ ⟶ η`, the bijection `[x] ↦ [f · x]` is a diffeomorphism
-  `Z_ξ / Γ_ξ ≃ Z_η / Γ_η` (`TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph`). It does not
-  depend on the arrow (`TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph_eq`), and it
-  respects identities, composites and inverses.
+  ({forward}`TauCeti.IsLieGroupoidAction.continuousSMul_isotropy`,
+  {forward}`TauCeti.IsLieGroupoidAction.secondCountableTopology_isotropyQuotient`), modelled on a
+  space of dimension $`\dim X - \dim M - \dim \Gamma_{\xi}`
+  ({forward}`TauCeti.IsLieGroupoidAction.finrank_quotientModelSpace_isotropy`), where
+  $`\dim \Gamma_{\xi} = \dim \Gamma - \dim M - r_{\xi}` for the anchor rank $`r_{\xi}` of the
+  groupoid at $`\xi` ({name}`TauCeti.IsLieGroupoid.anchorRank`).
+* *The projection.* The orbit projection $`q : Z_{\xi} \to Z_{\xi} / \Gamma_{\xi}` is a surjective
+  smooth submersion ({forward}`TauCeti.IsLieGroupoidAction.isSubmersion_quotientMk_isotropy`), whose
+  vertical tangent space at $`z` is the tangent space of the orbit of $`z`,
+  $`\ker dq_z = \operatorname{range} d(h \mapsto h \cdot z)_1`
+  ({forward}`TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`).
+* *Descent.* A function on $`Z_{\xi}` invariant under the arrows $`\xi \longrightarrow \xi` descends
+  to $`Z_{\xi} / \Gamma_{\xi}` ({name}`TauCeti.GroupoidAction.isotropyQuotientLift`), and the
+  descent is $`C^m` exactly when the function is
+  ({forward}`TauCeti.IsLieGroupoidAction.contMDiff_isotropyQuotientLift_iff`).
+* *Arrows act by diffeomorphisms.* When these hypotheses hold at both ends of an arrow
+  $`f : \xi \longrightarrow \eta`, the bijection $`[x] \mapsto [f \cdot x]` is a diffeomorphism
+  $`Z_{\xi} / \Gamma_{\xi} \simeq Z_{\eta} / \Gamma_{\eta}`
+  ({forward}`TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph`). It does not depend on the
+  arrow ({forward}`TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph_eq`), and it respects
+  identities, composites and inverses.
 
 Reduction by a symplectic groupoid action takes place on these manifolds: when the anchor is the
 moment map of a symplectic action, the restriction of the symplectic form to a regular level
-descends along `q`. A Hamiltonian action of a Lie group `G` is such an action of the cotangent
-groupoid `T*G ⇉ 𝔤*` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`), whose
-isotropy group at `ν ∈ 𝔤*` consists of the arrows `(g, ν)` with `g` in the coadjoint stabilizer
-`G_ν`; the descended form and its comparison with Marsden–Weinstein–Meyer reduction are not part of
-this file.
+descends along $`q`. A Hamiltonian action of a Lie group $`G` is such an action of the cotangent
+groupoid $`T^*G \rightrightarrows \mathfrak{g}^*`
+({name (scope := "TauCeti.Geometry.Symplectic.Groupoid.Hamiltonian")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isLieGroupoidAction`),
+whose isotropy group at $`\nu \in \mathfrak{g}^*` consists of the arrows $`(g, \nu)` with $`g` in
+the coadjoint stabilizer $`G_{\nu}`; the descended form and its comparison with
+Marsden–Weinstein–Meyer reduction are not part of this file.
 
 ## Main definitions
 
-* `TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`: the slice charts on `Z_ξ / Γ_ξ`.
-* `TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph`: the diffeomorphism
-  `Z_ξ / Γ_ξ ≃ Z_η / Γ_η` induced by an arrow `ξ ⟶ η`.
+* {forward}`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`: the slice charts on
+  $`Z_{\xi} / \Gamma_{\xi}`.
+* {forward}`TauCeti.IsLieGroupoidAction.isotropyQuotientDiffeomorph`: the diffeomorphism
+  $`Z_{\xi} / \Gamma_{\xi} \simeq Z_{\eta} / \Gamma_{\eta}` induced by an arrow
+  $`\xi \longrightarrow \eta`.
 
 ## Main results
 
-* `TauCeti.IsLieGroupoidAction.contMDiffSMul_isotropy`: the isotropy group acts smoothly on a
-  regular fibre.
-* `TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`: the orbit directions of the
-  isotropy group are infinitesimal actions.
-* `TauCeti.IsLieGroupoidAction.isManifold_isotropyQuotient`: the isotropy quotient of a regular
-  fibre with free proper isotropy action is a smooth manifold.
-* `TauCeti.IsLieGroupoidAction.isSubmersion_quotientMk_isotropy`,
-  `TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`: the orbit projection is a
+* {forward}`TauCeti.IsLieGroupoidAction.contMDiffSMul_isotropy`: the isotropy group acts smoothly on
+  a regular fibre.
+* {forward}`TauCeti.IsLieGroupoidAction.mfderiv_coe_mfderiv_smul_isotropy`: the orbit directions of
+  the isotropy group are infinitesimal actions.
+* {forward}`TauCeti.IsLieGroupoidAction.isManifold_isotropyQuotient`: the isotropy quotient of a
+  regular fibre with free proper isotropy action is a smooth manifold.
+* {forward}`TauCeti.IsLieGroupoidAction.isSubmersion_quotientMk_isotropy`,
+  {forward}`TauCeti.IsLieGroupoidAction.ker_mfderiv_quotientMk_isotropy`: the orbit projection is a
   submersion whose kernel is the orbit tangent space.
-* `TauCeti.IsLieGroupoidAction.contMDiff_isotropyQuotientLift_iff`: smooth descent of invariant
-  functions.
+* {forward}`TauCeti.IsLieGroupoidAction.contMDiff_isotropyQuotientLift_iff`: smooth descent of
+  invariant functions.
 
 ## References
 
-* M. Crainic, R. L. Fernandes and I. Mărcut, *Lectures on Poisson Geometry*, Graduate Studies in
+* M. Crainic, R. L. Fernandes and I. Mărcut, _Lectures on Poisson Geometry_, Graduate Studies in
   Mathematics 217, American Mathematical Society, 2021, Section 14.4 (reduction by a symplectic
   groupoid action through the isotropy quotients of the levels of its moment map).
-* K. Mikami and A. Weinstein, *Moments and reduction for symplectic groupoids*, Publ. Res. Inst.
+* K. Mikami and A. Weinstein, _Moments and reduction for symplectic groupoids_, Publ. Res. Inst.
   Math. Sci. 24 (1988), 121–140.
 -/
 
@@ -125,9 +139,9 @@ variable {p : X → C} [GroupoidAction C p] [IsLieGroupoidAction I J K p] {ξ : 
 /-! ### The isotropy action on a fibre -/
 
 include I J K in
-/-- **The isotropy group acts continuously on every fibre.** For a smooth action of a Lie
-groupoid, the action `(g, x) ↦ g · x` of the isotropy group `Γ_ξ` on the fibre `p⁻¹(ξ)` is
-continuous, whether or not `ξ` is a regular value of the anchor. -/
+/-- *The isotropy group acts continuously on every fibre.* For a smooth action of a Lie groupoid,
+the action $`(g, x) \mapsto g \cdot x` of the isotropy group $`\Gamma_{\xi}` on the fibre
+$`p^{-1}(\xi)` is continuous, whether or not {lean}`ξ` is a regular value of the anchor. -/
 theorem continuousSMul_isotropy : ContinuousSMul (Isotropy C ξ) {x : X // p x = ξ} := by
   have hp := contMDiff_anchor (I := I) (J := J) (K := K) (p := p)
   let := IsLieGroupoid.actionDomainChartedSpace I J hp
@@ -146,9 +160,9 @@ theorem continuousSMul_isotropy : ContinuousSMul (Isotropy C ξ) {x : X // p x =
 
 /-! ### The isotropy action on a regular fibre -/
 
-/-- **The isotropy group acts smoothly on a regular fibre.** For a smooth action of a Lie
-groupoid and a regular value `ξ` of its anchor, the action `(g, x) ↦ g · x` of the isotropy Lie
-group `Γ_ξ` on the fibre `p⁻¹(ξ)` is smooth. -/
+/-- *The isotropy group acts smoothly on a regular fibre.* For a smooth action of a Lie groupoid and
+a regular value {lean}`ξ` of its anchor, the action $`(g, x) \mapsto g \cdot x` of the isotropy Lie
+group $`\Gamma_{\xi}` on the fibre $`p^{-1}(\xi)` is smooth. -/
 theorem contMDiffSMul_isotropy :
     letI := IsLieGroupoid.isotropyChartedSpace I J ξ
     letI := fiberChartedSpace I J hξ
@@ -170,10 +184,10 @@ theorem contMDiffSMul_isotropy :
   exact ((IsLieGroupoid.contMDiff_isotropyArrow I J ξ).comp contMDiff_fst).groupoidAct I J le_rfl
     (hemb.contMDiff.comp contMDiff_snd) _
 
-/-- **The orbit directions of the isotropy group.** At the point `x` of the regular fibre
-`p⁻¹(p x)`, the differential at the unit of the orbit map `h ↦ h · x` of the isotropy group,
-followed by the inclusion of the fibre, is the infinitesimal action of the tangent vectors of the
-isotropy group, read in the source fibre through `TauCeti.Isotropy.toSourceFiber`. -/
+/-- *The orbit directions of the isotropy group.* At the point {lean}`x` of the regular fibre
+$`p^{-1}(p x)`, the differential at the unit of the orbit map $`h \mapsto h \cdot x` of the isotropy
+group, followed by the inclusion of the fibre, is the infinitesimal action of the tangent vectors of
+the isotropy group, read in the source fibre through {name}`TauCeti.Isotropy.toSourceFiber`. -/
 theorem mfderiv_coe_mfderiv_smul_isotropy (x : X) (hx : IsRegularValue K I p (p x))
     (u : letI := IsLieGroupoid.isotropyChartedSpace I J (p x)
       TangentSpace
@@ -262,10 +276,10 @@ private theorem quotient_hypotheses :
   let := fiberChartedSpace I J hξ
   ⟨IsLieGroupoid.lieGroup_isotropy I J ξ, isManifold_fiber I J hξ, contMDiffSMul_isotropy I J hξ⟩
 
-/-- **The atlas of the isotropy quotient** `Z_ξ / Γ_ξ` of the fibre over a regular value `ξ`: the
-slice charts of the quotient manifold theorem `ProperSMul.orbitRelQuotientChartedSpace`, for the
-free and proper action of the isotropy Lie group `Γ_ξ` on the fibre `Z_ξ = p⁻¹(ξ)`. It is not a
-global instance. -/
+/-- *The atlas of the isotropy quotient* $`Z_{\xi} / \Gamma_{\xi}` of the fibre over a regular value
+{lean}`ξ`: the slice charts of the quotient manifold theorem
+{name}`ProperSMul.orbitRelQuotientChartedSpace`, for the free and proper action of the isotropy Lie
+group $`\Gamma_{\xi}` on the fibre $`Z_{\xi} = p^{-1}(\xi)`. It is not a global instance. -/
 @[instance_reducible]
 def isotropyQuotientChartedSpace :
     ChartedSpace
@@ -284,8 +298,8 @@ def isotropyQuotientChartedSpace :
       IsLieGroupoid.anchorRank I J ξ) → ℝ)
     (Isotropy C ξ) 𝓘(ℝ, Fin (finrank ℝ EX - finrank ℝ E) → ℝ) {x : X // p x = ξ}
 
-/-- **The isotropy quotient of a regular fibre is a smooth manifold**, for the atlas
-`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`. -/
+/-- *The isotropy quotient of a regular fibre is a smooth manifold*, for the atlas
+{name}`TauCeti.IsLieGroupoidAction.isotropyQuotientChartedSpace`. -/
 theorem isManifold_isotropyQuotient :
     letI := isotropyQuotientChartedSpace I J hξ
     IsManifold
@@ -302,9 +316,9 @@ theorem isManifold_isotropyQuotient :
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ E'] [J.Boundaryless]
   [FiniteDimensional ℝ EX] [IsGroupoid C] [IsManifold I ∞ C] [IsManifold J ∞ (Quiver.Total C)]
   [IsLieGroupoid I J C] in
-/-- **The dimension of the isotropy quotient.** The model space of `Z_ξ / Γ_ξ` has dimension
-`dim X - dim M - dim Γ_ξ`, where the isotropy group has dimension `dim Γ - dim M - r_ξ` for the
-anchor rank `r_ξ` at `ξ`. -/
+/-- *The dimension of the isotropy quotient.* The model space of $`Z_{\xi} / \Gamma_{\xi}` has
+dimension $`\dim X - \dim M - \dim \Gamma_{\xi}`, where the isotropy group has dimension
+$`\dim \Gamma - \dim M - r_{\xi}` for the anchor rank $`r_{\xi}` at {lean}`ξ`. -/
 theorem finrank_quotientModelSpace_isotropy :
     finrank ℝ (ProperSMul.QuotientModelSpace
         (Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) -
@@ -317,7 +331,7 @@ theorem finrank_quotientModelSpace_isotropy :
 omit [ProperSMul (Isotropy C ξ) {x : X // p x = ξ}]
   [IsCancelSMul (Isotropy C ξ) {x : X // p x = ξ}] in
 include I J K in
-/-- The isotropy quotient of every fibre is second countable when `X` is. -/
+/-- The isotropy quotient of every fibre is second countable when {lean}`X` is. -/
 theorem secondCountableTopology_isotropyQuotient [SecondCountableTopology X] :
     SecondCountableTopology (GroupoidAction.IsotropyQuotient C p ξ) := by
   have := continuousSMul_isotropy I J (K := K) (p := p) (ξ := ξ)
@@ -327,9 +341,9 @@ theorem secondCountableTopology_isotropyQuotient [SecondCountableTopology X] :
 
 /-! ### The orbit projection -/
 
-/-- **The orbit projection onto the isotropy quotient is a smooth submersion.** In particular a
-map out of `Z_ξ / Γ_ξ` is smooth exactly when its composite with the projection is
-(`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
+/-- *The orbit projection onto the isotropy quotient is a smooth submersion.* In particular a
+map out of $`Z_{\xi} / \Gamma_{\xi}` is smooth exactly when its composite with the projection is
+({name}`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
 theorem isSubmersion_quotientMk_isotropy :
     letI := fiberChartedSpace I J hξ
     letI := isotropyQuotientChartedSpace I J hξ
@@ -344,10 +358,10 @@ theorem isSubmersion_quotientMk_isotropy :
   obtain ⟨_, _, _⟩ := quotient_hypotheses I J hξ
   exact ProperSMul.isSubmersion_quotientMk
 
-/-- **The vertical directions of the orbit projection are the orbit directions.** The kernel of
-the differential at `z` of the projection `Z_ξ → Z_ξ / Γ_ξ` is the tangent space of the orbit of
-`z`, the range of the differential at the unit of the orbit map `h ↦ h · z` of the isotropy
-group. -/
+/-- *The vertical directions of the orbit projection are the orbit directions.* The kernel of the
+differential at {lean}`z` of the projection $`Z_{\xi} \to Z_{\xi} / \Gamma_{\xi}` is the tangent
+space of the orbit of {lean}`z`, the range of the differential at the unit of the orbit map
+$`h \mapsto h \cdot z` of the isotropy group. -/
 theorem ker_mfderiv_quotientMk_isotropy (z : {x : X // p x = ξ}) :
     letI := IsLieGroupoid.isotropyChartedSpace I J ξ
     letI := fiberChartedSpace I J hξ
@@ -379,10 +393,10 @@ theorem ker_mfderiv_quotientMk_isotropy (z : {x : X // p x = ξ}) :
 
 /-! ### Descent -/
 
-/-- **Smooth descent to the isotropy quotient.** For `m ≤ ∞`, the descent
-`TauCeti.GroupoidAction.isotropyQuotientLift F hF` of a function `F` on the fibre over `ξ`,
-invariant under the arrows `ξ ⟶ ξ`, is `C^m` on `Z_ξ / Γ_ξ` exactly when `F` is `C^m` on the
-fibre. -/
+/-- *Smooth descent to the isotropy quotient.* For $`m \le \infty`, the descent
+{lean}`TauCeti.GroupoidAction.isotropyQuotientLift F hF` of a function {lean}`F` on the fibre over
+{lean}`ξ`, invariant under the arrows $`\xi \longrightarrow \xi`, is $`C^m` on
+$`Z_{\xi} / \Gamma_{\xi}` exactly when {lean}`F` is $`C^m` on the fibre. -/
 theorem contMDiff_isotropyQuotientLift_iff {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {m : ℕ∞ω} (hm : m ≤ ∞) {F : {x : X // p x = ξ} → N}
@@ -414,8 +428,9 @@ theorem contMDiff_isotropyQuotientLift_iff {EN HN N : Type*} [NormedAddCommGroup
 variable {η : C} (hη : IsRegularValue K I p η) [ProperSMul (Isotropy C η) {x : X // p x = η}]
   [IsCancelSMul (Isotropy C η) {x : X // p x = η}]
 
-/-- The map `[x] ↦ [f · x]` of isotropy quotients induced by an arrow `f : ξ ⟶ η` between regular
-values with free proper isotropy actions is smooth. -/
+/-- The map $`[x] \mapsto [f \cdot x]` of isotropy quotients induced by an arrow
+$`f : \xi \longrightarrow \eta` between regular values with free proper isotropy actions is smooth.
+-/
 private theorem contMDiff_isotropyQuotientEquiv (f : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
     letI := isotropyQuotientChartedSpace I J hη
@@ -442,10 +457,11 @@ private theorem contMDiff_isotropyQuotientEquiv (f : ξ ⟶ η) :
   rw [h]
   exact (isSubmersion_quotientMk_isotropy I J hη).contMDiff.comp (contMDiff_fiberMap I J f hξ hη)
 
-/-- **Arrows act by diffeomorphisms between isotropy quotients.** For an arrow `f : ξ ⟶ η`
-between two regular values of the anchor at which the isotropy groups act freely and properly,
-the bijection `[x] ↦ [f · x]` (`TauCeti.GroupoidAction.isotropyQuotientEquiv`) is a
-diffeomorphism `Z_ξ / Γ_ξ ≃ Z_η / Γ_η`, with inverse induced by `f⁻¹`. -/
+/-- *Arrows act by diffeomorphisms between isotropy quotients.* For an arrow
+$`f : \xi \longrightarrow \eta` between two regular values of the anchor at which the isotropy
+groups act freely and properly, the bijection $`[x] \mapsto [f \cdot x]`
+({name}`TauCeti.GroupoidAction.isotropyQuotientEquiv`) is a diffeomorphism
+$`Z_{\xi} / \Gamma_{\xi} \simeq Z_{\eta} / \Gamma_{\eta}`, with inverse induced by $`f^{-1}`. -/
 def isotropyQuotientDiffeomorph (f : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
     letI := isotropyQuotientChartedSpace I J hη
@@ -467,7 +483,8 @@ def isotropyQuotientDiffeomorph (f : ξ ⟶ η) :
       rw [GroupoidAction.isotropyQuotientEquiv_symm]
       exact contMDiff_isotropyQuotientEquiv I J hη hξ (inv f) }
 
-/-- The diffeomorphism induced by an arrow is the bijection `[x] ↦ [f · x]` of orbit spaces. -/
+/-- The diffeomorphism induced by an arrow is the bijection $`[x] \mapsto [f \cdot x]` of orbit
+spaces. -/
 @[simp]
 theorem coe_isotropyQuotientDiffeomorph (f : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
@@ -475,7 +492,7 @@ theorem coe_isotropyQuotientDiffeomorph (f : ξ ⟶ η) :
     ⇑(isotropyQuotientDiffeomorph I J hξ hη f) = GroupoidAction.isotropyQuotientEquiv f :=
   (rfl)
 
-/-- The inverse of the diffeomorphism induced by `f` is induced by `f⁻¹`. -/
+/-- The inverse of the diffeomorphism induced by {lean}`f` is induced by $`f^{-1}`. -/
 theorem coe_isotropyQuotientDiffeomorph_symm (f : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
     letI := isotropyQuotientChartedSpace I J hη
@@ -487,7 +504,8 @@ theorem coe_isotropyQuotientDiffeomorph_symm (f : ξ ⟶ η) :
     (fun e : GroupoidAction.IsotropyQuotient C p η ≃ GroupoidAction.IsotropyQuotient C p ξ ↦ ⇑e)
     (GroupoidAction.isotropyQuotientEquiv_symm (p := p) f)
 
-/-- The inverse of the diffeomorphism induced by `f` is the diffeomorphism induced by `f⁻¹`. -/
+/-- The inverse of the diffeomorphism induced by {lean}`f` is the diffeomorphism induced by
+$`f^{-1}`. -/
 @[simp]
 theorem isotropyQuotientDiffeomorph_symm (f : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
@@ -499,7 +517,8 @@ theorem isotropyQuotientDiffeomorph_symm (f : ξ ⟶ η) :
   ext q
   simp [coe_isotropyQuotientDiffeomorph_symm]
 
-/-- The diffeomorphism induced by an arrow `ξ ⟶ η` does not depend on the arrow. -/
+/-- The diffeomorphism induced by an arrow $`\xi \longrightarrow \eta` does not depend on the arrow.
+-/
 theorem isotropyQuotientDiffeomorph_eq (f f' : ξ ⟶ η) :
     letI := isotropyQuotientChartedSpace I J hξ
     letI := isotropyQuotientChartedSpace I J hη

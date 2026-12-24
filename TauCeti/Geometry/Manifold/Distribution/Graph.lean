@@ -9,61 +9,68 @@ public import TauCeti.Analysis.ODE.Frobenius
 public import TauCeti.Geometry.Manifold.Distribution
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph distributions and the Frobenius theorem in coordinates
 
-A family `f : E × F → (E →L[𝕜] F)` of linear maps defines a distribution on `E × F`, its *graph
-distribution* `TauCeti.graphDistribution f`: at `p` it is the graph `{(v, f p v) | v : E}` of
-`f p`. A smooth distribution on `E × F` whose subspace at a point `p₀` is a complement of `0 × F`
-is, near `p₀`, the graph distribution of a smooth family `f`, so graph distributions are the local
-normal form in which the Frobenius theorem is proved; that reduction is
-`TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`, in
-`TauCeti/Geometry/Manifold/Distribution/Transverse.lean`.
+A family $`f` from $`E \times F` to the continuous $`\mathbb{k}`-linear maps from $`E` to $`F` of
+linear maps defines a distribution on $`E \times F`, its *graph distribution*
+{forward}`TauCeti.graphDistribution` of $`f`: at $`p` it is the graph
+$`\{(v, f(p)(v)) \mid v \in E\}` of $`f(p)`. A smooth distribution on $`E \times F` whose subspace
+at a point $`p_0` is a complement of $`0 \times F` is, near $`p_0`, the graph distribution of a
+smooth family $`f`, so graph distributions are the local normal form in which the Frobenius theorem
+is proved; that reduction is
+{name (scope := "TauCeti.Geometry.Manifold.Distribution.Transverse")}`TauCeti.IsContMDiffDistribution.exists_eventually_eq_graphDistribution`,
+in {module -checked}`TauCeti.Geometry.Manifold.Distribution.Transverse`.
 
-This file identifies involutivity of a graph distribution with the Frobenius integrability
-condition `TauCeti.IsFrobeniusIntegrableAt` of the total differential equation `D u x = f (x, u x)`,
-whose solutions are the functions `u : E → F` with graphs tangent to the distribution. The
-computation behind it is `TauCeti.snd_lieBracket_eq_of_eventually_mem_graphDistribution`: if `V`
-and `W` are vector fields tangent to the graph distribution near `p`, their Lie bracket `[V, W]` at
-`p` fails to lie in the graph of `f p` exactly by
+This file identifies involutivity of a graph distribution with the Frobenius integrability condition
+{name}`TauCeti.IsFrobeniusIntegrableAt` of the total differential equation $`Du(x) = f(x, u(x))`,
+whose solutions are the functions $`u : E \to F` with graphs tangent to the distribution. The
+computation behind it is {forward}`TauCeti.snd_lieBracket_eq_of_eventually_mem_graphDistribution`:
+if $`V` and $`W` are vector fields tangent to the graph distribution near $`p`, their Lie bracket
+$`[V, W]` at $`p` fails to lie in the graph of $`f(p)` exactly by
 
-`fderiv 𝕜 f p (V p) (W p).1 - fderiv 𝕜 f p (W p) (V p).1`,
+$`\operatorname{fderiv}(\mathbb{k}, f, p)(V(p))(W(p)_1) - \operatorname{fderiv}(\mathbb{k}, f, p)(W(p))(V(p)_1)`,
 
-which vanishes when the integrability condition holds at `p`. Conversely, the vector fields
-`q ↦ (v, f q v)` are tangent to the distribution, and their brackets recover the integrability
-condition. Combined with the local Frobenius theorem for total differential equations
-(`TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`), this proves the Frobenius
-theorem for graph distributions: over finite-dimensional real spaces, a `C¹` graph distribution is
-involutive exactly when through every point there passes the graph of a local solution, an integral
-manifold of the distribution.
+which vanishes when the integrability condition holds at $`p`. Conversely, the vector fields
+$`q \mapsto (v, f q v)` are tangent to the distribution, and their brackets recover the
+integrability condition. Combined with the local Frobenius theorem for total differential equations
+({name}`TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`), this proves the
+Frobenius theorem for graph distributions: over finite-dimensional real spaces, a $`C^1` graph
+distribution is involutive exactly when through every point there passes the graph of a local
+solution, an integral manifold of the distribution.
 
 ## Main definitions
 
-* `TauCeti.graphDistribution f`: the distribution `p ↦ {(v, f p v) | v : E}` on `E × F`.
+* {forward}`TauCeti.graphDistribution` of $`f`: the distribution
+  $`p \mapsto \{(v, f(p)(v)) \mid v \in E\}` on $`E \times F`.
 
 ## Main results
 
-* `TauCeti.isContMDiffDistribution_graphDistribution`: for a `C^n` family `f` with
-  finite-dimensional source, the graph distribution is a `C^n` distribution of rank `dim E`.
-* `TauCeti.lieBracket_mem_graphDistribution_iff`: the Lie bracket at `p` of two vector fields
-  tangent to the graph distribution near `p` is tangent to it exactly when
-  `fderiv 𝕜 f p (V p) (W p).1 = fderiv 𝕜 f p (W p) (V p).1`.
-* `TauCeti.isInvolutiveDistribution_graphDistribution_iff`: for differentiable `f`, the graph
-  distribution is involutive exactly when the Frobenius integrability condition holds everywhere.
-* `TauCeti.IsInvolutiveDistribution.exists_eventually_hasFDerivAt`: **the Frobenius theorem in
-  coordinates.** Over finite-dimensional real spaces, an involutive graph distribution of a map
-  `f` of class `C^(n+1)` near `(x₀, y₀)` has an integral manifold through `(x₀, y₀)`: the graph of
-  a local solution `u` with `u x₀ = y₀`.
-* `TauCeti.isInvolutiveDistribution_graphDistribution_iff_forall_exists`: for `C¹` maps `f`
-  between finite-dimensional real spaces, the graph distribution is involutive exactly when the
+* {forward}`TauCeti.isContMDiffDistribution_graphDistribution`: for a $`C^n` family $`f` with
+  finite-dimensional source, the graph distribution is a $`C^n` distribution of rank $`\dim E`.
+* {forward}`TauCeti.lieBracket_mem_graphDistribution_iff`: the Lie bracket at $`p` of two vector
+  fields tangent to the graph distribution near $`p` is tangent to it exactly when
+  $`\operatorname{fderiv}(\mathbb{k}, f, p)(V(p))(W(p)_1) = \operatorname{fderiv}(\mathbb{k}, f, p)(W(p))(V(p)_1)`.
+* {forward}`TauCeti.isInvolutiveDistribution_graphDistribution_iff`: for differentiable $`f`, the
+  graph distribution is involutive exactly when the Frobenius integrability condition holds
+  everywhere.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_eventually_hasFDerivAt`: *the Frobenius theorem
+  in coordinates.* Over finite-dimensional real spaces, an involutive graph distribution of a map
+  $`f` of class $`C^{n+1}` near $`(x_0, y_0)` has an integral manifold through $`(x_0, y_0)`: the
+  graph of a local solution $`u` with $`u x_0 = y_0`.
+* {forward}`TauCeti.isInvolutiveDistribution_graphDistribution_iff_forall_exists`: for $`C^1` maps
+  $`f` between finite-dimensional real spaces, the graph distribution is involutive exactly when the
   graph of a local solution passes through every point.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19.
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191 (1999), Chapter VI, §1.
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press (1960), Section 10.9.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19.
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191 (1999), Chapter VI, §1.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press (1960), Section 10.9.
 -/
 
 public section
@@ -78,8 +85,9 @@ section Field
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The graph distribution of a family `f` of linear maps `E →L[𝕜] F` indexed by `E × F`: at `p`
-it is the graph `{(v, f p v) | v : E}` of `f p`, a subspace of `E × F`. -/
+/-- The graph distribution of a family {lean}`f` of linear maps {lean}`E →L[𝕜] F` indexed by
+$`E \times F`: at {lean}`p` it is the graph {lean}`{(v, f p v) | v : E}` of {lean}`f p`, a subspace
+of $`E \times F`. -/
 def graphDistribution (f : E × F → E →L[𝕜] F) (p : E × F) : Submodule 𝕜 (E × F) :=
   (f p : E →ₗ[𝕜] F).graph
 
@@ -92,9 +100,9 @@ theorem mem_graphDistribution {f : E × F → E →L[𝕜] F} {p v : E × F} :
     v ∈ graphDistribution f p ↔ v.2 = f p v.1 :=
   LinearMap.mem_graph_iff _ _
 
-/-- For a `C^n` family `f` with finite-dimensional source `E`, the graph distribution of `f` is a
-`C^n` distribution of rank `finrank 𝕜 E`. A basis `b` of `E` gives the global frame
-`q ↦ (b i, f q (b i))`. -/
+/-- For a $`C^n` family {lean}`f` with finite-dimensional source {lean}`E`, the graph distribution
+of {lean}`f` is a $`C^n` distribution of rank $`\operatorname{finrank}(\mathbb{k}, E)`. A basis $`b`
+of {lean}`E` gives the global frame $`q \mapsto (b(i), f(q)(b(i)))`. -/
 theorem isContMDiffDistribution_graphDistribution [FiniteDimensional 𝕜 E] {n : ℕ∞ω}
     {f : E × F → E →L[𝕜] F} (hf : ContDiff 𝕜 n f) :
     IsContMDiffDistribution 𝓘(𝕜, E × F) n (Module.finrank 𝕜 E) (graphDistribution f) := by
@@ -119,8 +127,8 @@ theorem isContMDiffDistribution_graphDistribution [FiniteDimensional 𝕜 E] {n 
     -- The tangent spaces of the model space `E × F` are `E × F` itself, by definition.
     exact hspan
 
-/-- The derivative of a vector field tangent to the graph distribution near `p`: its second
-component is determined by its first, up to the derivative of `f`. -/
+/-- The derivative of a vector field tangent to the graph distribution near {lean}`p`: its second
+component is determined by its first, up to the derivative of {lean}`f`. -/
 private theorem snd_fderiv_eq_of_eventually_mem_graphDistribution {f : E × F → E →L[𝕜] F}
     {V : E × F → E × F} {p : E × F} (hf : DifferentiableAt 𝕜 f p) (hV : DifferentiableAt 𝕜 V p)
     (hVD : ∀ᶠ q in 𝓝 p, V q ∈ graphDistribution f q) (h : E × F) :
@@ -132,10 +140,11 @@ private theorem snd_fderiv_eq_of_eventually_mem_graphDistribution {f : E × F �
       simpa [sub_eq_zero] using hq
   simpa [sub_eq_zero] using congrArg (· h) (h₁.unique h₂)
 
-/-- **The Lie bracket of two vector fields tangent to a graph distribution.** If `V` and `W` are
-differentiable at `p` and tangent to the graph distribution of `f` near `p`, and `f` is
-differentiable at `p`, then the second component of `[V, W]` at `p` is `f p` applied to its first
-component, plus the defect `fderiv 𝕜 f p (V p) (W p).1 - fderiv 𝕜 f p (W p) (V p).1`. -/
+/-- *The Lie bracket of two vector fields tangent to a graph distribution.* If {lean}`V` and
+{lean}`W` are differentiable at {lean}`p` and tangent to the graph distribution of {lean}`f` near
+{lean}`p`, and {lean}`f` is differentiable at {lean}`p`, then the second component of $`[V, W]` at
+{lean}`p` is {lean}`f p` applied to its first component, plus the defect
+{lean}`fderiv 𝕜 f p (V p) (W p).1 - fderiv 𝕜 f p (W p) (V p).1`. -/
 theorem snd_lieBracket_eq_of_eventually_mem_graphDistribution {f : E × F → E →L[𝕜] F}
     {V W : E × F → E × F} {p : E × F} (hf : DifferentiableAt 𝕜 f p)
     (hV : DifferentiableAt 𝕜 V p) (hW : DifferentiableAt 𝕜 W p)
@@ -148,8 +157,9 @@ theorem snd_lieBracket_eq_of_eventually_mem_graphDistribution {f : E × F → E 
     snd_fderiv_eq_of_eventually_mem_graphDistribution hf hV hVD]
   abel
 
-/-- The Lie bracket at `p` of two vector fields tangent to the graph distribution of `f` near `p`
-is tangent to it at `p` exactly when `fderiv 𝕜 f p (V p) (W p).1 = fderiv 𝕜 f p (W p) (V p).1`. -/
+/-- The Lie bracket at {lean}`p` of two vector fields tangent to the graph distribution of {lean}`f`
+near {lean}`p` is tangent to it at {lean}`p` exactly when
+{lean}`fderiv 𝕜 f p (V p) (W p).1 = fderiv 𝕜 f p (W p) (V p).1`. -/
 theorem lieBracket_mem_graphDistribution_iff {f : E × F → E →L[𝕜] F}
     {V W : E × F → E × F} {p : E × F} (hf : DifferentiableAt 𝕜 f p)
     (hV : DifferentiableAt 𝕜 V p) (hW : DifferentiableAt 𝕜 W p)
@@ -175,10 +185,11 @@ theorem lieBracket_mem_graphDistribution {f : E × F → E →L[𝕜] F}
   rw [lieBracket_mem_graphDistribution_iff hf hV hW hVD hWD, ← hVp, ← hWp]
   exact isFrobeniusIntegrableAt_iff.1 hint _ _
 
-/-- A distribution involutive on a neighbourhood of `p` that agrees near `p` with the graph
-distribution of `f`, where `f` is differentiable near `p`, makes `f` satisfy the Frobenius
-integrability condition at `p`. The condition is the tangency of the brackets of the vector fields
-`q ↦ (v, f q v)`, which are tangent to the distribution near `p`. -/
+/-- A distribution involutive on a neighbourhood of {lean}`p` that agrees near {lean}`p` with the
+graph distribution of {lean}`f`, where {lean}`f` is differentiable near {lean}`p`, makes {lean}`f`
+satisfy the Frobenius integrability condition at {lean}`p`. The condition is the tangency of the
+brackets of the vector fields $`q \mapsto (v, f q v)`, which are tangent to the distribution near
+{lean}`p`. -/
 theorem IsInvolutiveDistributionOn.isFrobeniusIntegrableAt {D : E × F → Submodule 𝕜 (E × F)}
     {f : E × F → E →L[𝕜] F} {p : E × F} {s : Set (E × F)}
     (hD : IsInvolutiveDistributionOn 𝓘(𝕜, E × F) D s) (hs : s ∈ 𝓝 p)
@@ -202,17 +213,18 @@ theorem IsInvolutiveDistributionOn.isFrobeniusIntegrableAt {D : E × F → Submo
   exact (lieBracket_mem_graphDistribution_iff (hUf p hpU).2.1 (hVdiff v hpU) (hVdiff w hpU)
     (Eventually.of_forall (hVD v)) (Eventually.of_forall (hVD w))).1 hmem
 
-/-- An involutive distribution that agrees near `p` with the graph distribution of `f`, where `f`
-is differentiable near `p`, makes `f` satisfy the Frobenius integrability condition at `p`. -/
+/-- An involutive distribution that agrees near {lean}`p` with the graph distribution of {lean}`f`,
+where {lean}`f` is differentiable near {lean}`p`, makes {lean}`f` satisfy the Frobenius
+integrability condition at {lean}`p`. -/
 theorem IsInvolutiveDistribution.isFrobeniusIntegrableAt {D : E × F → Submodule 𝕜 (E × F)}
     {f : E × F → E →L[𝕜] F} {p : E × F} (hD : IsInvolutiveDistribution 𝓘(𝕜, E × F) D)
     (hDf : ∀ᶠ q in 𝓝 p, D q = graphDistribution f q)
     (hf : ∀ᶠ q in 𝓝 p, DifferentiableAt 𝕜 f q) : IsFrobeniusIntegrableAt f p :=
   (hD.isInvolutiveDistributionOn univ).isFrobeniusIntegrableAt univ_mem hDf hf
 
-/-- **Involutivity of a graph distribution is the Frobenius integrability condition.** For a
-differentiable family `f`, the graph distribution of `f` is involutive exactly when `f` satisfies
-the Frobenius integrability condition at every point. -/
+/-- *Involutivity of a graph distribution is the Frobenius integrability condition.* For a
+differentiable family {lean}`f`, the graph distribution of {lean}`f` is involutive exactly when
+{lean}`f` satisfies the Frobenius integrability condition at every point. -/
 theorem isInvolutiveDistribution_graphDistribution_iff {f : E × F → E →L[𝕜] F}
     (hf : Differentiable 𝕜 f) :
     IsInvolutiveDistribution 𝓘(𝕜, E × F) (graphDistribution f) ↔
@@ -236,11 +248,11 @@ universe u
 variable {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The Frobenius theorem in coordinates.** Let `f` be of class `C^(n+1)` near `(x₀, y₀)`, with
-an involutive graph distribution. Then the distribution has an integral manifold through
-`(x₀, y₀)`: the graph of a function `u`, of class `C^(n+1)` at `x₀`, with `u x₀ = y₀` and
-`D u x = f (x, u x)` near `x₀`, so that the tangent space of the graph at `(x, u x)` is the graph
-of `f (x, u x)`. -/
+/-- *The Frobenius theorem in coordinates.* Let {lean}`f` be of class $`C^{n+1}` near $`(x_0, y_0)`,
+with an involutive graph distribution. Then the distribution has an integral manifold through
+$`(x_0, y_0)`: the graph of a function $`u`, of class $`C^{n+1}` at {lean}`x₀`, with $`u x_0 = y_0`
+and $`Du(x) = f(x, u(x))` near {lean}`x₀`, so that the tangent space of the graph at $`(x, u(x))` is
+the graph of $`f(x, u(x))`. -/
 theorem IsInvolutiveDistribution.exists_eventually_hasFDerivAt {n : ℕ∞}
     {f : E × F → E →L[ℝ] F} {s : Set (E × F)} {x₀ : E} {y₀ : F}
     (hD : IsInvolutiveDistribution 𝓘(ℝ, E × F) (graphDistribution f))
@@ -252,10 +264,10 @@ theorem IsInvolutiveDistribution.exists_eventually_hasFDerivAt {n : ℕ∞}
   exact hD.isFrobeniusIntegrableAt (.of_forall fun _ ↦ rfl) <| hp.mono fun q hq ↦
     (hf.contDiffAt hq).differentiableAt (by simp)
 
-/-- **The Frobenius theorem for graph distributions.** For a `C¹` family `f` over
-finite-dimensional real spaces, the graph distribution of `f` is involutive exactly when through
-every point `p` there passes an integral manifold, the graph of a local solution `u` of
-`D u x = f (x, u x)` with `u p.1 = p.2`. -/
+/-- *The Frobenius theorem for graph distributions.* For a $`C^1` family {lean}`f` over
+finite-dimensional real spaces, the graph distribution of {lean}`f` is involutive exactly when
+through every point $`p` there passes an integral manifold, the graph of a local solution $`u` of
+$`Du(x) = f(x, u(x))` with $`u(p_1) = p_2`. -/
 theorem isInvolutiveDistribution_graphDistribution_iff_forall_exists
     {f : E × F → E →L[ℝ] F} (hf : ContDiff ℝ 1 f) :
     IsInvolutiveDistribution 𝓘(ℝ, E × F) (graphDistribution f) ↔

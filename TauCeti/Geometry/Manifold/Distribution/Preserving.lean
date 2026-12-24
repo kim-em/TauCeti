@@ -7,50 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Distribution
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields preserving a distribution
 
-A vector field `X` on a manifold **preserves** a distribution `D`
-(`TauCeti.PreservesDistribution I D X`) when its Lie bracket with every smooth vector field tangent
-to `D` on an open set `U` is again tangent to `D` on `U`:
+A vector field $`X` on a manifold *preserves* a distribution $`D`
+({forward}`TauCeti.PreservesDistribution` applied to $`I`, $`D`, $`X`) when its Lie bracket with
+every smooth vector field tangent to $`D` on an open set $`U` is again tangent to $`D` on $`U`:
 
-`V x ∈ D x` for all `x ∈ U` implies `[X, V] x ∈ D x` for all `x ∈ U`.
+$`V x \in D x` for all $`x \in U` implies $`[X, V] x \in D x` for all $`x \in U`.
 
-This is the infinitesimal form of invariance of `D` under the local flow of `X`, `L_X Γ(D) ⊆ Γ(D)`.
-For a hyperplane field it is defined without any defining one-form or coorientation, so it applies
-to contact structures that are not the kernel of a global one-form: the vector fields preserving a
-contact structure are its *contact vector fields*.
+This is the infinitesimal form of invariance of $`D` under the local flow of $`X`,
+$`L_X \Gamma(D) \subseteq \Gamma(D)`. For a hyperplane field it is defined without any defining
+one-form or coorientation, so it applies to contact structures that are not the kernel of a global
+one-form: the vector fields preserving a contact structure are its _contact vector fields_.
 
-The vector fields preserving `D` form a Lie algebra:
+The vector fields preserving $`D` form a Lie algebra:
 
 * they form a vector space, at least among differentiable fields
-  (`TauCeti.PreservesDistribution.add`, `TauCeti.PreservesDistribution.const_smul`,
-  `TauCeti.PreservesDistribution.neg`, `TauCeti.PreservesDistribution.sub`);
-* the Lie bracket of two smooth fields preserving `D` preserves `D`
-  (`TauCeti.PreservesDistribution.mlieBracket`). This follows from the Leibniz identity
-  `[[X, Y], V] = [X, [Y, V]] - [Y, [X, V]]`, since `[Y, V]` and `[X, V]` are again smooth fields
-  tangent to `D` on `U`.
+  ({forward}`TauCeti.PreservesDistribution.add`,
+  {forward}`TauCeti.PreservesDistribution.const_smul`, {forward}`TauCeti.PreservesDistribution.neg`,
+  {forward}`TauCeti.PreservesDistribution.sub`);
+* the Lie bracket of two smooth fields preserving $`D` preserves $`D`
+  ({forward}`TauCeti.PreservesDistribution.mlieBracket`). This follows from the Leibniz identity
+  $`[[X, Y], V] = [X, [Y, V]] - [Y, [X, V]]`, since $`[Y, V]` and $`[X, V]` are again smooth fields
+  tangent to $`D` on $`U`.
 
-If `D` is involutive, every differentiable vector field tangent to `D` preserves `D`
-(`TauCeti.IsInvolutiveDistribution.preservesDistribution`).
+If $`D` is involutive, every differentiable vector field tangent to $`D` preserves $`D`
+({forward}`TauCeti.IsInvolutiveDistribution.preservesDistribution`).
 
-The condition is pointwise: `X` preserves `D` at `x` (`TauCeti.PreservesDistributionAt I D X x`)
-when its bracket at `x` with every vector field smooth and tangent to `D` near `x` lies in `D x`.
-This only depends on the germ of `X` at `x`, and `X` preserves `D` exactly when it does so at every
-point (`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`). So vector fields
-preserving `D` near each point can be glued.
+The condition is pointwise: $`X` preserves $`D` at $`x` ({forward}`TauCeti.PreservesDistributionAt`
+applied to $`I`, $`D`, $`X`, $`x`) when its bracket at $`x` with every vector field smooth and
+tangent to $`D` near $`x` lies in $`D(x)`. This only depends on the germ of $`X` at $`x`, and $`X`
+preserves $`D` exactly when it does so at every point
+({forward}`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`). So vector fields
+preserving $`D` near each point can be glued.
 
 ## Main definitions
 
-* `TauCeti.PreservesDistribution I D X`: the vector field `X` preserves the distribution `D`.
-* `TauCeti.PreservesDistributionAt I D X x`: the vector field `X` preserves `D` at the point `x`.
+* {forward}`TauCeti.PreservesDistribution` applied to $`I`, $`D`, $`X`: the vector field $`X`
+  preserves the distribution $`D`.
+* {forward}`TauCeti.PreservesDistributionAt` applied to $`I`, $`D`, $`X`, $`x`: the vector field
+  $`X` preserves $`D` at the point $`x`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.3 (contact vector fields).
-* P. Libermann, C.-M. Marle, *Symplectic Geometry and Analytical Mechanics*, D. Reidel, 1987,
+* P. Libermann, C.-M. Marle, _Symplectic Geometry and Analytical Mechanics_, D. Reidel, 1987,
   Chapter V, Section 13 (infinitesimal automorphisms of a contact structure).
 -/
 
@@ -68,10 +75,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {X Y : Π x : M, TangentSpace I x}
 
 variable (I) in
-/-- A vector field `X` **preserves** the distribution `D` when, for every open set `U` and every
-vector field `V` that is smooth and tangent to `D` on `U`, the Lie bracket `[X, V]` is tangent to
-`D` on `U`. This is the infinitesimal invariance of `D` under the local flow of `X`; no defining
-one-form or coorientation of `D` enters. -/
+/-- A vector field {lean}`X` *preserves* the distribution {lean}`D` when, for every open set $`U`
+and every vector field $`V` that is smooth and tangent to {lean}`D` on $`U`, the Lie bracket
+$`[X, V]` is tangent to {lean}`D` on $`U`. This is the infinitesimal invariance of {lean}`D` under
+the local flow of {lean}`X`; no defining one-form or coorientation of {lean}`D` enters. -/
 def PreservesDistribution (D : Π x : M, Submodule 𝕜 (TangentSpace I x))
     (X : Π x : M, TangentSpace I x) : Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → ∀ ⦃V : Π x : M, TangentSpace I x⦄,
@@ -86,11 +93,13 @@ theorem preservesDistribution_iff : PreservesDistribution I D X ↔
 /-! ### Preserving a distribution at a point -/
 
 variable (I) in
-/-- A vector field `X` **preserves** the distribution `D` **at** `x` when, for every open set `U`
-containing `x` and every vector field `V` that is smooth and tangent to `D` on `U`, the Lie bracket
-`[X, V]` at `x` lies in `D x`. This condition only depends on the germ of `X` at `x`
-(`TauCeti.PreservesDistributionAt.congr_of_eventuallyEq`), and `X` preserves `D` exactly when it
-preserves `D` at every point (`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`).
+/-- A vector field {lean}`X` *preserves* the distribution {lean}`D` *at* {lean}`x` when, for every
+open set $`U` containing {lean}`x` and every vector field $`V` that is smooth and tangent to
+{lean}`D` on $`U`, the Lie bracket $`[X, V]` at {lean}`x` lies in {lean}`D x`. This condition only
+depends on the germ of {lean}`X` at {lean}`x`
+({forward}`TauCeti.PreservesDistributionAt.congr_of_eventuallyEq`), and {lean}`X` preserves
+{lean}`D` exactly when it preserves {lean}`D` at every point
+({forward}`TauCeti.preservesDistribution_iff_forall_preservesDistributionAt`).
 -/
 def PreservesDistributionAt (D : Π x : M, Submodule 𝕜 (TangentSpace I x))
     (X : Π x : M, TangentSpace I x) (x : M) : Prop :=
@@ -103,12 +112,12 @@ theorem preservesDistributionAt_iff {x : M} : PreservesDistributionAt I D X x �
       CMDiff[U] ∞ (T% V) → (∀ y ∈ U, V y ∈ D y) → mlieBracket I X V x ∈ D x :=
   Iff.rfl
 
-/-- **Preserving a distribution is a pointwise condition.** -/
+/-- *Preserving a distribution is a pointwise condition.* -/
 theorem preservesDistribution_iff_forall_preservesDistributionAt :
     PreservesDistribution I D X ↔ ∀ x, PreservesDistributionAt I D X x :=
   ⟨fun h x _ hU hx _ hV hVD ↦ h hU hV hVD x hx, fun h _ hU _ hV hVD x hx ↦ h x hU hx hV hVD⟩
 
-/-- A vector field preserving `D` preserves `D` at every point. -/
+/-- A vector field preserving {lean}`D` preserves {lean}`D` at every point. -/
 theorem PreservesDistribution.preservesDistributionAt (h : PreservesDistribution I D X) (x : M) :
     PreservesDistributionAt I D X x :=
   preservesDistribution_iff_forall_preservesDistributionAt.1 h x
@@ -129,19 +138,21 @@ namespace PreservesDistributionAt
 
 variable {x : M}
 
-/-- Preserving `D` at `x` only depends on the germ of the vector field at `x`. -/
+/-- Preserving {lean}`D` at {lean}`x` only depends on the germ of the vector field at {lean}`x`. -/
 theorem congr_of_eventuallyEq (h : PreservesDistributionAt I D X x) (hXY : X =ᶠ[𝓝 x] Y) :
     PreservesDistributionAt I D Y x := fun _ hU hx V hV hVD ↦ by
   have h' := h hU hx hV hVD
   rwa [hXY.mlieBracket_vectorField_eq (Filter.EventuallyEq.refl (𝓝 x) V)] at h'
 
-/-- A constant multiple of a vector field preserving `D` at `x` preserves `D` at `x`. -/
+/-- A constant multiple of a vector field preserving {lean}`D` at {lean}`x` preserves {lean}`D` at
+{lean}`x`. -/
 theorem const_smul (hX : PreservesDistributionAt I D X x) (c : 𝕜) :
     PreservesDistributionAt I D (c • X) x := fun _ hU hx _ hV hVD ↦ by
   rw [mlieBracket_const_smul_left_field]
   exact Submodule.smul_mem _ c (hX hU hx hV hVD)
 
-/-- The negative of a vector field preserving `D` at `x` preserves `D` at `x`. -/
+/-- The negative of a vector field preserving {lean}`D` at {lean}`x` preserves {lean}`D` at
+{lean}`x`. -/
 theorem neg (hX : PreservesDistributionAt I D X x) : PreservesDistributionAt I D (-X) x :=
   fun _ hU hx _ hV hVD ↦ by
   rw [mlieBracket_neg_left]
@@ -151,16 +162,16 @@ section Linear
 
 variable [IsManifold I 2 M] [CompleteSpace E]
 
-/-- The sum of two vector fields preserving `D` at `x`, both differentiable at `x`, preserves `D`
-at `x`. -/
+/-- The sum of two vector fields preserving {lean}`D` at {lean}`x`, both differentiable at
+{lean}`x`, preserves {lean}`D` at {lean}`x`. -/
 theorem add (hX : PreservesDistributionAt I D X x) (hY : PreservesDistributionAt I D Y x)
     (hXd : MDiffAt (T% X) x) (hYd : MDiffAt (T% Y) x) :
     PreservesDistributionAt I D (X + Y) x := fun _ hU hx _ hV hVD ↦ by
   rw [mlieBracket_add_left hXd hYd]
   exact add_mem (hX hU hx hV hVD) (hY hU hx hV hVD)
 
-/-- The difference of two vector fields preserving `D` at `x`, both differentiable at `x`,
-preserves `D` at `x`. -/
+/-- The difference of two vector fields preserving {lean}`D` at {lean}`x`, both differentiable at
+{lean}`x`, preserves {lean}`D` at {lean}`x`. -/
 theorem sub (hX : PreservesDistributionAt I D X x) (hY : PreservesDistributionAt I D Y x)
     (hXd : MDiffAt (T% X) x) (hYd : MDiffAt (T% Y) x) :
     PreservesDistributionAt I D (X - Y) x := by
@@ -173,13 +184,13 @@ end PreservesDistributionAt
 
 namespace PreservesDistribution
 
-/-- A constant multiple of a vector field preserving `D` preserves `D`. -/
+/-- A constant multiple of a vector field preserving {lean}`D` preserves {lean}`D`. -/
 theorem const_smul (hX : PreservesDistribution I D X) (c : 𝕜) :
     PreservesDistribution I D (c • X) :=
   preservesDistribution_iff_forall_preservesDistributionAt.2 fun x ↦
     (hX.preservesDistributionAt x).const_smul c
 
-/-- The negative of a vector field preserving `D` preserves `D`. -/
+/-- The negative of a vector field preserving {lean}`D` preserves {lean}`D`. -/
 theorem neg (hX : PreservesDistribution I D X) : PreservesDistribution I D (-X) :=
   preservesDistribution_iff_forall_preservesDistributionAt.2 fun x ↦
     (hX.preservesDistributionAt x).neg
@@ -188,13 +199,13 @@ section Linear
 
 variable [IsManifold I 2 M] [CompleteSpace E]
 
-/-- The sum of two differentiable vector fields preserving `D` preserves `D`. -/
+/-- The sum of two differentiable vector fields preserving {lean}`D` preserves {lean}`D`. -/
 theorem add (hX : PreservesDistribution I D X) (hY : PreservesDistribution I D Y)
     (hXd : MDiff (T% X)) (hYd : MDiff (T% Y)) : PreservesDistribution I D (X + Y) :=
   preservesDistribution_iff_forall_preservesDistributionAt.2 fun x ↦
     (hX.preservesDistributionAt x).add (hY.preservesDistributionAt x) (hXd x) (hYd x)
 
-/-- The difference of two differentiable vector fields preserving `D` preserves `D`. -/
+/-- The difference of two differentiable vector fields preserving {lean}`D` preserves {lean}`D`. -/
 theorem sub (hX : PreservesDistribution I D X) (hY : PreservesDistribution I D Y)
     (hXd : MDiff (T% X)) (hYd : MDiff (T% Y)) : PreservesDistribution I D (X - Y) :=
   preservesDistribution_iff_forall_preservesDistributionAt.2 fun x ↦
@@ -206,8 +217,9 @@ section Bracket
 
 variable [IsRCLikeNormedField 𝕜] [CompleteSpace E] [IsManifold I ∞ M]
 
-/-- **The vector fields preserving a distribution are closed under the Lie bracket.** If two smooth
-vector fields preserve `D`, so does their Lie bracket. No regularity of `D` is needed. -/
+/-- *The vector fields preserving a distribution are closed under the Lie bracket.* If two smooth
+vector fields preserve {lean}`D`, so does their Lie bracket. No regularity of {lean}`D` is needed.
+-/
 theorem mlieBracket (hX : PreservesDistribution I D X) (hY : PreservesDistribution I D Y)
     (hXd : CMDiff ∞ (T% X)) (hYd : CMDiff ∞ (T% Y)) :
     PreservesDistribution I D (VectorField.mlieBracket I X Y) := by
@@ -234,8 +246,8 @@ end Bracket
 
 end PreservesDistribution
 
-/-- **An involutive distribution is preserved by its tangent vector fields.** Every differentiable
-vector field tangent to an involutive distribution `D` preserves `D`. -/
+/-- *An involutive distribution is preserved by its tangent vector fields.* Every differentiable
+vector field tangent to an involutive distribution {lean}`D` preserves {lean}`D`. -/
 theorem IsInvolutiveDistribution.preservesDistribution (hD : IsInvolutiveDistribution I D)
     (hXd : MDiff (T% X)) (hXD : ∀ x, X x ∈ D x) : PreservesDistribution I D X :=
   fun _ hU _ hV hVD ↦ isInvolutiveDistribution_iff.1 hD hU hXd.mdifferentiableOn

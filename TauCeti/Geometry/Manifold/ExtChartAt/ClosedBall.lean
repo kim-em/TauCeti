@@ -22,6 +22,9 @@ import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Radial
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed coordinate balls
@@ -30,38 +33,41 @@ A closed ball contained in an extended chart target pulls back to a compact subs
 source. Its membership is the closed coordinate-distance inequality, and the corresponding
 strict inequality places a point in its interior. No smoothness or Riemannian metric is needed.
 
-Maps into a compact set `K` of a manifold that converge locally uniformly after composing with a
-continuous map `e` injective on `K` (for instance an embedding into a vector space) can be read in
+Maps into a compact set $`K` of a manifold that converge locally uniformly after composing with a
+continuous map $`e` injective on $`K` (for instance an embedding into a vector space) can be read in
 a chart: near a point whose limit value lies in the chart source, the limit and the tail of the
 sequence take values in a closed coordinate ball inside the chart target. If moreover the maps are
-differentiable, the limit is `C¹` and the derivatives of the coordinate expressions converge, the
+differentiable, the limit is $`C^1` and the derivatives of the coordinate expressions converge, the
 coordinate expressions converge uniformly near that point together with their derivatives.
 
 ## Main results
 
-* `TauCeti.Manifold.chart_closedBall_properties`: compactness, membership and interior criteria.
-* `TauCeti.Manifold.exists_euclidean_coordinates`: a `C²` map `G` into a Euclidean space and an
-  open neighbourhood `W` of a point on which the squared distances `‖G - a‖²` have no critical
-  points off `G ⁻¹' {a}`, together with a continuous inverse of `G` with values in `W` on a closed
-  ball about the value of `G` at the point.
-* `TauCeti.Manifold.exists_euclideanChart`: chart coordinates centred at a point of a manifold
-  modelled on a finite-dimensional space, read in a Euclidean space, smooth on the chart domain,
-  with an inverse continuous on small balls about `0` and mapping them into a given neighbourhood.
-* `IsCompact.exists_closedBall_forall_mem_extChartAt_source`: maps into a compact set converging
-  locally uniformly through a continuous injection are eventually in a closed coordinate ball
-  near each point.
-* `IsCompact.exists_closedBall_tendstoUniformlyOn_extChartAt_comp`: for such maps converging in
-  `C¹` in a chart, the coordinate expressions converge uniformly with their derivatives on a closed
+* {forward}`TauCeti.Manifold.chart_closedBall_properties`: compactness, membership and interior
+  criteria.
+* {forward}`TauCeti.Manifold.exists_euclidean_coordinates`: a $`C^2` map $`G` into a Euclidean space
+  and an open neighbourhood $`W` of a point on which the squared distances $`\|G - a\|^2` have no
+  critical points off {forward_lean}`G ⁻¹' {a}`, together with a continuous inverse of $`G` with
+  values in $`W` on a closed ball about the value of $`G` at the point.
+* {forward}`TauCeti.Manifold.exists_euclideanChart`: chart coordinates centred at a point of a
+  manifold modelled on a finite-dimensional space, read in a Euclidean space, smooth on the chart
+  domain, with an inverse continuous on small balls about $`0` and mapping them into a given
+  neighbourhood.
+* {forward}`IsCompact.exists_closedBall_forall_mem_extChartAt_source`: maps into a compact set
+  converging locally uniformly through a continuous injection are eventually in a closed coordinate
   ball near each point.
-* `TauCeti.contMDiffOn_and_tendstoLocallyUniformlyOn_fderiv_extChartAt_comp_of_forall_exists_ball`:
-  `C¹` regularity of a limit and convergence of the derivatives in the charts are local, so they
+* {forward}`IsCompact.exists_closedBall_tendstoUniformlyOn_extChartAt_comp`: for such maps
+  converging in $`C^1` in a chart, the coordinate expressions converge uniformly with their
+  derivatives on a closed ball near each point.
+* {forward}`TauCeti.contMDiffOn_and_tendstoLocallyUniformlyOn_fderiv_extChartAt_comp_of_forall_exists_ball`:
+  $`C^1` regularity of a limit and convergence of the derivatives in the charts are local, so they
   follow from the corresponding statements on balls about each point.
-* `TauCeti.tendstoLocallyUniformlyOn_fderiv_extChartAt_iUnion`: convergence of the derivatives in
-  a chart to limits agreeing with `v` on open sets glues to convergence on their union.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_fderiv_extChartAt_iUnion`: convergence of the
+  derivatives in a chart to limits agreeing with $`v` on open sets glues to convergence on their
+  union.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 4.14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 4.14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -119,12 +125,13 @@ variable {𝕜 E H M X F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommG
   [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
   [ChartedSpace H M] [I.Boundaryless] [PseudoMetricSpace X] [ProperSpace X] [MetricSpace F]
 
-/-- **Localization in a chart.** Let `uₙ` and `v` map an open set `S` of a proper metric space into
-a compact set `K` of a manifold, with `v` continuous and `e ∘ uₙ → e ∘ v` locally uniformly on `S`
-for a map `e` continuous and injective on `K`. If `v y` lies in the source of the chart at `α`,
-there are a closed coordinate ball `B` about `extChartAt I α (v y)` inside the chart target, a
-closed ball about `y` inside `S` and an index `N` such that on that ball `v`, and `uₙ` for `n ≥ N`,
-take values in the chart source with coordinates in `B`. -/
+/-- *Localization in a chart.* Let $`u_n` and {lean}`v` map an open set {lean}`S` of a proper metric
+space into a compact set {lean}`K` of a manifold, with {lean}`v` continuous and
+$`e \circ u_n \to e \circ v` locally uniformly on {lean}`S` for a map {lean}`e` continuous and
+injective on {lean}`K`. If {lean}`v y` lies in the source of the chart at {lean}`α`, there are a
+closed coordinate ball $`B` about {lean}`extChartAt I α (v y)` inside the chart target, a closed
+ball about {lean}`y` inside {lean}`S` and an index $`N` such that on that ball {lean}`v`, and $`u_n`
+for $`n \ge N`, take values in the chart source with coordinates in $`B`. -/
 theorem _root_.IsCompact.exists_closedBall_forall_mem_extChartAt_source {K : Set M} {e : M → F}
     (hK : IsCompact K) (he : ContinuousOn e K) (he_inj : InjOn e K) {S : Set X} (hS : IsOpen S)
     {u : ℕ → X → M} {v : X → M} (huK : ∀ n, MapsTo (u n) S K) (hv : ContinuousOn v S)
@@ -180,14 +187,15 @@ variable {E H M G F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [I.Boundaryless] [NormedAddCommGroup G] [NormedSpace ℝ G] [ProperSpace G] [MetricSpace F]
 
-/-- **The coordinate expressions converge in `C¹` near a point.** Let `uₙ` and `v` map an open set
-`S` of a proper normed space into a compact set `K` of a manifold, with `uₙ → v` locally uniformly
-through a map `e` continuous and injective on `K`. Let the `uₙ` be differentiable and `v` be `C¹`,
-and let the derivatives of the coordinate expressions in the chart at `v y`, for some `y ∈ S`,
-converge locally uniformly where `v` lies in the chart source. Then on a closed disc
-`closedBall y r ⊆ S` the limit and the tail `u (n + N)` take values in the source of the chart at
-`v y`, and the coordinate expressions of the tail converge uniformly to that of `v`, together with
-their derivatives. -/
+/-- *The coordinate expressions converge in $`C^1` near a point.* Let $`u_n` and {lean}`v` map an
+open set {lean}`S` of a proper normed space into a compact set {lean}`K` of a manifold, with
+$`u_n \to v` locally uniformly through a map {lean}`e` continuous and injective on {lean}`K`. Let
+the $`u_n` be differentiable and {lean}`v` be $`C^1`, and let the derivatives of the coordinate
+expressions in the chart at {lean}`v y`, for some $`y \in S`, converge locally uniformly where
+{lean}`v` lies in the chart source. Then on a closed disc
+$`\operatorname{closedBall}(y, r) \subseteq S` the limit and the tail $`u(n + N)` take values in the
+source of the chart at {lean}`v y`, and the coordinate expressions of the tail converge uniformly to
+that of {lean}`v`, together with their derivatives. -/
 theorem _root_.IsCompact.exists_closedBall_tendstoUniformlyOn_extChartAt_comp {K : Set M}
     {e : M → F} (hK : IsCompact K) (he : ContinuousOn e K) (he_inj : InjOn e K) {S : Set G}
     (hS : IsOpen S) {u : ℕ → G → M} {v : G → M} (hu : ∀ n, MDifferentiableOn 𝓘(ℝ, G) I (u n) S)
@@ -263,13 +271,14 @@ variable {𝕜 E H M G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **`C¹` convergence read in charts is local.** Let `v` be continuous on an open set `S` of a
-normed space, with values in a set `K` of a manifold. Suppose that near every `y ∈ S`, in the chart
-at every `α ∈ K` whose source contains `v y`, there is a ball about `y` on which `v` takes values in
-the chart source, its coordinate expression is `C¹`, and the derivatives of the coordinate
-expressions of maps `Q i` converge to its derivative locally uniformly. Then `v` is `C¹` on `S`,
-and for every `α ∈ K` the derivatives converge locally uniformly on the points of `S` at which `v`
-lies in the source of the chart at `α`. -/
+/-- *$`C^1` convergence read in charts is local.* Let {lean}`v` be continuous on an open set
+{lean}`S` of a normed space, with values in a set {lean}`K` of a manifold. Suppose that near every
+$`y \in S`, in the chart at every $`\alpha \in K` whose source contains $`v(y)`, there is a ball
+about $`y` on which {lean}`v` takes values in the chart source, its coordinate expression is $`C^1`,
+and the derivatives of the coordinate expressions of maps $`Q(i)` converge to its derivative locally
+uniformly. Then {lean}`v` is $`C^1` on {lean}`S`, and for every $`\alpha \in K` the derivatives
+converge locally uniformly on the points of {lean}`S` at which {lean}`v` lies in the source of the
+chart at $`\alpha`. -/
 theorem contMDiffOn_and_tendstoLocallyUniformlyOn_fderiv_extChartAt_comp_of_forall_exists_ball
     {ι : Type*} {l : Filter ι} {S : Set G} (hS : IsOpen S) {v : G → M} (hv : ContinuousOn v S)
     {K : Set M} (hvK : MapsTo v S K) {Q : ι → G → M}
@@ -297,11 +306,12 @@ theorem contMDiffOn_and_tendstoLocallyUniformlyOn_fderiv_extChartAt_comp_of_fora
     exact isOpen_ball.tendstoLocallyUniformlyOn_iff_forall_tendsto.1 hd y (mem_ball_self hr)
 
 omit [IsManifold I 1 M] in
-/-- **Convergence of the derivatives in a chart glues over open sets.** Let `v` agree with `vⱼ` on
-the open set `Sⱼ` of a normed space and be continuous there. If the derivatives of the coordinate
-expressions of maps `Q i` in the chart at `α` converge locally uniformly to those of `vⱼ` on the
-part of `Sⱼ` that `vⱼ` maps into the chart source, then they converge locally uniformly to those of
-`v` on the part of `⋃ⱼ Sⱼ` that `v` maps into the chart source. -/
+/-- *Convergence of the derivatives in a chart glues over open sets.* Let {lean}`v` agree with
+$`v_j` on the open set $`S_j` of a normed space and be continuous there. If the derivatives of the
+coordinate expressions of maps $`Q(i)` in the chart at {lean}`α` converge locally uniformly to those
+of $`v_j` on the part of $`S_j` that $`v_j` maps into the chart source, then they converge locally
+uniformly to those of {lean}`v` on the part of $`\bigcup_j S_j` that {lean}`v` maps into the chart
+source. -/
 theorem tendstoLocallyUniformlyOn_fderiv_extChartAt_iUnion {ι κ : Type*} {l : Filter ι}
     {S : κ → Set G} (hS : ∀ j, IsOpen (S j)) {v : G → M} {vw : κ → G → M}
     (hv : ∀ j, EqOn v (vw j) (S j)) (hvC : ∀ j, ContinuousOn v (S j)) {Q : ι → G → M} {α : M}
@@ -332,10 +342,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Euclidean coordinates around a point.** There are a `C²` map `G` from `M` to a Euclidean
-space, an open neighbourhood `W` of `p`, and a closed ball about `G p` on which a continuous `Φ`
-inverts `G` with values in `W`. On `W` the squared distances `‖G - a‖²` have no critical points
-off `G ⁻¹' {a}`. -/
+/-- *Euclidean coordinates around a point.* There are a $`C^2` map $`G` from {lean}`M` to a
+Euclidean space, an open neighbourhood $`W` of {lean}`p`, and a closed ball about $`G(p)` on which a
+continuous $`\Phi` inverts $`G` with values in $`W`. On $`W` the squared distances $`\|G - a\|^2`
+have no critical points off {forward_lean}`G ⁻¹' {a}`. -/
 theorem exists_euclidean_coordinates [I.Boundaryless] [T2Space M] (p : M) :
     ∃ (G : M → EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (W : Set M)
       (Φ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → M) (ρ : ℝ),
@@ -385,10 +395,10 @@ open scoped ContDiff Topology
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- Chart coordinates centred at `q`, read in a Euclidean space: a map `f`, smooth on the chart
-domain at `q` and vanishing at `q`, with a left inverse `g` there, such that `g` maps every small
-enough ball about `0` continuously into a given neighbourhood of `q`, inside the chart domain, as a
-right inverse of `f`. -/
+/-- Chart coordinates centred at {lean}`q`, read in a Euclidean space: a map $`f`, smooth on the
+chart domain at {lean}`q` and vanishing at {lean}`q`, with a left inverse $`g` there, such that $`g`
+maps every small enough ball about $`0` continuously into a given neighbourhood of {lean}`q`, inside
+the chart domain, as a right inverse of $`f`. -/
 theorem exists_euclideanChart (q : N) :
     ∃ (f : N → EuclideanSpace ℝ (Fin (Module.finrank ℝ F)))
       (g : EuclideanSpace ℝ (Fin (Module.finrank ℝ F)) → N),

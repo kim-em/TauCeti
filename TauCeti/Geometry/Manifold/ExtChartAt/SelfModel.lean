@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended charts of a manifold modelled on its model space
 
-For a manifold modelled on a normed space `E` itself, with the model with corners `𝓘(𝕜, E)`, the
-preferred extended chart at a point is the preferred chart, as a partial equivalence
-(`TauCeti.extChartAt_modelWithCornersSelf_eq`). This complements
-`TauCeti.extChartAt_model_symm_eq_chartAt_symm` and
-`TauCeti.extChartAt_model_apply_eq_chartAt_apply`, which compare the underlying functions.
+For a manifold modelled on a normed space $`E` itself, with the model with corners
+$`\mathcal{I}(\mathbb{k}, E)`, the preferred extended chart at a point is the preferred chart, as a
+partial equivalence ({forward}`TauCeti.extChartAt_modelWithCornersSelf_eq`). This complements
+{name}`TauCeti.extChartAt_model_symm_eq_chartAt_symm` and
+{name}`TauCeti.extChartAt_model_apply_eq_chartAt_apply`, which compare the underlying functions.
 -/
 
 public section

@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.Etale.Proper.Constructions
 public import TauCeti.Geometry.Manifold.Groupoid.Prod
 public import TauCeti.Topology.CategoryTheory.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of proper étaleness
 
-Let `I` and `J` be the object and arrow models of a proper étale Lie groupoid `C`.
-If `C` is nonempty, these models have equal dimension
-(`TauCeti.IsProperEtaleGroupoid.finrank_eq`).
+Let $`I` and $`J` be the object and arrow models of a proper étale Lie groupoid $`C`.
+If $`C` is nonempty, these models have equal dimension
+({forward}`TauCeti.IsProperEtaleGroupoid.finrank_eq`).
 
 Source and target are local homeomorphisms
-(`TauCeti.IsProperEtaleGroupoid.isLocalHomeomorph_source` and
-`TauCeti.IsProperEtaleGroupoid.isLocalHomeomorph_target`). The identity arrows form a clopen
-subset of `Quiver.Total C` (`TauCeti.IsProperEtaleGroupoid.isClopen_range_unit`).
+({forward}`TauCeti.IsProperEtaleGroupoid.isLocalHomeomorph_source` and
+{forward}`TauCeti.IsProperEtaleGroupoid.isLocalHomeomorph_target`). The identity arrows form a
+clopen subset of the arrow space {name}`Quiver.Total` of $`C`
+({forward}`TauCeti.IsProperEtaleGroupoid.isClopen_range_unit`).
 
 There are finitely many arrows between any two objects
-(`TauCeti.IsProperEtaleGroupoid.finite_hom`). In particular, the full isotropy group at each
-object is finite (`TauCeti.IsProperEtaleGroupoid.finite_aut`).
+({forward}`TauCeti.IsProperEtaleGroupoid.finite_hom`). In particular, the full isotropy group at
+each object is finite ({forward}`TauCeti.IsProperEtaleGroupoid.finite_aut`).
 
-`TauCeti.IsProperEtaleGroupoid.instProd` registers the product construction
-`TauCeti.IsProperEtaleGroupoid.prod` for the product charts on objects and total arrows.
+{forward}`TauCeti.IsProperEtaleGroupoid.instProd` registers the product construction
+{name}`TauCeti.IsProperEtaleGroupoid.prod` for the product charts on objects and total arrows.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Chapter 1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Chapter 1.
 -/
 
 public section

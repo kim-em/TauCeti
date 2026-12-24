@@ -8,51 +8,55 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiff.Curve
 public import TauCeti.Geometry.Manifold.Foliation.Leaf
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leafwise paths of a foliation
 
-A leafwise path of a foliation `F` (`TauCeti.Foliation.IsLeafwisePath`, defined with the leaves) is
-a single curve `γ : ℝ → M`, `C¹` on `[0, 1]`, whose velocity within `[0, 1]` lies in the tangent
-space of `F` at every parameter of `[0, 1]`. Two points are joined by a tangent curve
-(`TauCeti.Foliation.JoinedByTangentCurve`) when some leafwise path runs between them. Holonomy is
-a property of the path itself, not of its ends: the holonomy germ of a leafwise path is read off
-from the family of leafwise paths that slide it along the leaves from one transversal to another,
-so leafwise paths are named as a predicate on curves.
+A leafwise path of a foliation $`F` ({name}`TauCeti.Foliation.IsLeafwisePath`, defined with the
+leaves) is a single curve $`\gamma : \mathbb{R} \to M`, $`C^1` on $`[0, 1]`, whose velocity within
+$`[0, 1]` lies in the tangent space of $`F` at every parameter of $`[0, 1]`. Two points are joined
+by a tangent curve ({name}`TauCeti.Foliation.JoinedByTangentCurve`) when some leafwise path runs
+between them. Holonomy is a property of the path itself, not of its ends: the holonomy germ of a
+leafwise path is read off from the family of leafwise paths that slide it along the leaves from one
+transversal to another, so leafwise paths are named as a predicate on curves.
 
 This file collects the basic properties of leafwise paths. A leafwise path stays in one leaf,
-leafwise paths depend only on their values on `[0, 1]`, and being a leafwise path is a local
-property on `[0, 1]`. Constant paths, reparametrizations `γ ∘ φ` by `C¹` maps of `[0, 1]` into
-itself, and the reverse `t ↦ γ (1 - t)` of a leafwise path are leafwise.
+leafwise paths depend only on their values on $`[0, 1]`, and being a leafwise path is a local
+property on $`[0, 1]`. Constant paths, reparametrizations $`\gamma \circ \varphi` by $`C^1` maps of
+$`[0, 1]` into itself, and the reverse $`t \mapsto \gamma (1 - t)` of a leafwise path are leafwise.
 
-Leafwise paths are closed under concatenation: if `γ₁` ends where `γ₂` starts, then
-`TauCeti.curveConcatIcc γ₁ γ₂`, which runs through `γ₁` and then `γ₂` after reparametrizing both by
-`Real.smoothTransition` so that they rest at their ends, is again a leafwise path. This is the
-composition `γ₂ · γ₁` of leafwise paths along which holonomy germs compose. Consequently, being
-joined by a tangent curve is an equivalence relation, and a chain of tangent curves, as in
-`TauCeti.Foliation.SameLeaf`, can be replaced by one leafwise path
-(`TauCeti.Foliation.sameLeaf_iff_joinedByTangentCurve`).
+Leafwise paths are closed under concatenation: if $`\gamma_1` ends where $`\gamma_2` starts, then
+{forward_lean}`TauCeti.curveConcatIcc γ₁ γ₂`, which runs through $`\gamma_1` and then $`\gamma_2`
+after reparametrizing both by {name}`Real.smoothTransition` so that they rest at their ends, is
+again a leafwise path. This is the composition $`\gamma_2 \cdot \gamma_1` of leafwise paths along
+which holonomy germs compose. Consequently, being joined by a tangent curve is an equivalence
+relation, and a chain of tangent curves, as in {name}`TauCeti.Foliation.SameLeaf`, can be replaced
+by one leafwise path ({forward}`TauCeti.Foliation.sameLeaf_iff_joinedByTangentCurve`).
 
 ## Main results
 
-* `TauCeti.Foliation.IsLeafwisePath.joinedByTangentCurve`: a leafwise path joins its ends by a
-  tangent curve.
-* `TauCeti.Foliation.IsLeafwisePath.sameLeaf`: the points of a leafwise path on `[0, 1]` lie on one
-  leaf.
-* `TauCeti.Foliation.isLeafwisePath_of_forall_eventuallyEq`: being a leafwise path is a local
-  property on `[0, 1]`.
-* `TauCeti.Foliation.isLeafwisePath_const`, `TauCeti.Foliation.IsLeafwisePath.comp` and
-  `TauCeti.Foliation.IsLeafwisePath.reverse`: constant paths, reparametrized leafwise paths and
-  reversed leafwise paths are leafwise.
-* `TauCeti.Foliation.IsLeafwisePath.curveConcatIcc`: the concatenation of two leafwise paths is a
-  leafwise path.
-* `TauCeti.Foliation.sameLeaf_iff_joinedByTangentCurve`: two points lie on the same leaf exactly
-  when one leafwise path joins them.
+* {forward}`TauCeti.Foliation.IsLeafwisePath.joinedByTangentCurve`: a leafwise path joins its ends
+  by a tangent curve.
+* {forward}`TauCeti.Foliation.IsLeafwisePath.sameLeaf`: the points of a leafwise path on $`[0, 1]`
+  lie on one leaf.
+* {forward}`TauCeti.Foliation.isLeafwisePath_of_forall_eventuallyEq`: being a leafwise path is a
+  local property on $`[0, 1]`.
+* {forward}`TauCeti.Foliation.isLeafwisePath_const`,
+  {forward}`TauCeti.Foliation.IsLeafwisePath.comp` and
+  {forward}`TauCeti.Foliation.IsLeafwisePath.reverse`: constant paths, reparametrized leafwise paths
+  and reversed leafwise paths are leafwise.
+* {forward}`TauCeti.Foliation.IsLeafwisePath.curveConcatIcc`: the concatenation of two leafwise
+  paths is a leafwise path.
+* {forward}`TauCeti.Foliation.sameLeaf_iff_joinedByTangentCurve`: two points lie on the same leaf
+  exactly when one leafwise path joins them.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter II, §8.α, p. 123.
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008), §2.2;
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter II, §8.α, p. 123.
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008), §2.2;
   arXiv:math/0504095v2, p. 8.
 -/
 
@@ -73,37 +77,37 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ} [IsManifold I (n + 1) M]
   {F : Foliation I n M k} {γ : ℝ → M} {x y z : M}
 
-/-- A leafwise path is `C¹` on `[0, 1]`. -/
+/-- A leafwise path is $`C^1` on $`[0, 1]`. -/
 theorem IsLeafwisePath.contMDiffOn (hγ : F.IsLeafwisePath γ) :
     ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
   (isLeafwisePath_iff.1 hγ).1
 
-/-- A leafwise path is continuous on `[0, 1]`. -/
+/-- A leafwise path is continuous on $`[0, 1]`. -/
 theorem IsLeafwisePath.continuousOn (hγ : F.IsLeafwisePath γ) : ContinuousOn γ (Icc 0 1) :=
   hγ.contMDiffOn.continuousOn
 
-/-- The velocity of a leafwise path within `[0, 1]` is tangent to `F`. -/
+/-- The velocity of a leafwise path within $`[0, 1]` is tangent to {lean}`F`. -/
 theorem IsLeafwisePath.curveVelocityWithin_mem (hγ : F.IsLeafwisePath γ) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : curveVelocityWithin I γ (Icc 0 1) t ∈ F.distribution (γ t) :=
   (isLeafwisePath_iff.1 hγ).2 t ht
 
-/-- A leafwise path joins its ends by a curve tangent to `F`. -/
+/-- A leafwise path joins its ends by a curve tangent to {lean}`F`. -/
 theorem IsLeafwisePath.joinedByTangentCurve (hγ : F.IsLeafwisePath γ) :
     F.JoinedByTangentCurve (γ 0) (γ 1) :=
   joinedByTangentCurve_iff.2 ⟨γ, hγ, rfl, rfl⟩
 
-/-- Any two points of a leafwise path on `[0, 1]` lie on the same leaf. -/
+/-- Any two points of a leafwise path on $`[0, 1]` lie on the same leaf. -/
 theorem IsLeafwisePath.sameLeaf (hγ : F.IsLeafwisePath γ) {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
     (ht : t ∈ Icc (0 : ℝ) 1) : F.SameLeaf (γ s) (γ t) :=
   sameLeaf_of_contMDiffOn_of_tangent hγ.contMDiffOn (fun _ ↦ hγ.curveVelocityWithin_mem) hs ht
 
-/-- A leafwise path on `[0, 1]` lies in the leaf through its starting point. -/
+/-- A leafwise path on $`[0, 1]` lies in the leaf through its starting point. -/
 theorem IsLeafwisePath.mapsTo_leaf (hγ : F.IsLeafwisePath γ) :
     MapsTo γ (Icc 0 1) (F.leaf (γ 0)) :=
   fun _ ht ↦ mem_leaf.2 (hγ.sameLeaf (left_mem_Icc.2 zero_le_one) ht)
 
-/-- **Being a leafwise path is a local property on `[0, 1]`.** A curve which agrees near every
-parameter of `[0, 1]`, within `[0, 1]`, with some leafwise path is a leafwise path. -/
+/-- *Being a leafwise path is a local property on $`[0, 1]`.* A curve which agrees near every
+parameter of $`[0, 1]`, within $`[0, 1]`, with some leafwise path is a leafwise path. -/
 theorem isLeafwisePath_of_forall_eventuallyEq {c : ℝ → M}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ∃ γ : ℝ → M, F.IsLeafwisePath γ ∧ c =ᶠ[𝓝[Icc 0 1] t] γ) :
     F.IsLeafwisePath c := by
@@ -120,7 +124,7 @@ theorem isLeafwisePath_of_forall_eventuallyEq {c : ℝ → M}
     exact hγ.curveVelocityWithin_mem ht
   exact .of_contMDiffOn (fun t ht ↦ (key t ht).1) fun t ht ↦ (key t ht).2
 
-/-- Leafwise paths depend only on their values on `[0, 1]`. -/
+/-- Leafwise paths depend only on their values on $`[0, 1]`. -/
 theorem IsLeafwisePath.congr (hγ : F.IsLeafwisePath γ) {γ' : ℝ → M}
     (hγγ' : EqOn γ' γ (Icc 0 1)) : F.IsLeafwisePath γ' :=
   isLeafwisePath_of_forall_eventuallyEq fun _ _ ↦ ⟨γ, hγ, eventuallyEq_nhdsWithin_of_eqOn hγγ'⟩
@@ -133,8 +137,9 @@ theorem isLeafwisePath_const (x : M) : F.IsLeafwisePath fun _ : ℝ ↦ x := by
   rw [curveVelocityWithin_const]
   exact zero_mem _
 
-/-- **Reparametrization.** The reparametrization `γ ∘ φ` of a leafwise path `γ` by a map `φ`
-which is `C¹` on `[0, 1]` and maps `[0, 1]` into itself is a leafwise path. -/
+/-- *Reparametrization.* The reparametrization $`\gamma \circ \varphi` of a leafwise path {lean}`γ`
+by a map {lean}`φ` which is $`C^1` on $`[0, 1]` and maps $`[0, 1]` into itself is a leafwise path.
+-/
 theorem IsLeafwisePath.comp (hγ : F.IsLeafwisePath γ) {φ : ℝ → ℝ}
     (hφ : ContDiffOn ℝ 1 φ (Icc 0 1)) (hmaps : MapsTo φ (Icc 0 1) (Icc 0 1)) :
     F.IsLeafwisePath (γ ∘ φ) := by
@@ -144,20 +149,21 @@ theorem IsLeafwisePath.comp (hγ : F.IsLeafwisePath γ) {φ : ℝ → ℝ}
     (uniqueDiffOn_Icc zero_lt_one t ht)]
   exact Submodule.smul_mem _ _ (hγ.curveVelocityWithin_mem (hmaps ht))
 
-/-- The reverse `t ↦ γ (1 - t)` of a leafwise path is leafwise. -/
+/-- The reverse $`t \mapsto \gamma (1 - t)` of a leafwise path is leafwise. -/
 theorem IsLeafwisePath.reverse (hγ : F.IsLeafwisePath γ) :
     F.IsLeafwisePath fun t ↦ γ (1 - t) :=
   hγ.comp (φ := fun t ↦ 1 - t) (contDiff_const.sub contDiff_id).contDiffOn
     fun _ ht ↦ ⟨sub_nonneg.2 ht.2, sub_le_self _ ht.1⟩
 
-/-- The reverse `t ↦ γ (1 - t)` of a curve is a leafwise path exactly when the curve is. -/
+/-- The reverse $`t \mapsto \gamma (1 - t)` of a curve is a leafwise path exactly when the curve is.
+-/
 @[simp]
 theorem isLeafwisePath_reverse_iff : F.IsLeafwisePath (fun t ↦ γ (1 - t)) ↔ F.IsLeafwisePath γ :=
   ⟨fun h ↦ by simpa using h.reverse, IsLeafwisePath.reverse⟩
 
-/-- **Concatenation of leafwise paths.** If the leafwise path `γ₁` ends where the leafwise path
-`γ₂` starts, their concatenation `TauCeti.curveConcatIcc γ₁ γ₂`, running through `γ₁` and then
-through `γ₂`, is a leafwise path. -/
+/-- *Concatenation of leafwise paths.* If the leafwise path {lean}`γ₁` ends where the leafwise path
+{lean}`γ₂` starts, their concatenation {lean}`TauCeti.curveConcatIcc γ₁ γ₂`, running through
+{lean}`γ₁` and then through {lean}`γ₂`, is a leafwise path. -/
 theorem IsLeafwisePath.curveConcatIcc {γ₁ γ₂ : ℝ → M} (h₁ : F.IsLeafwisePath γ₁)
     (h₂ : F.IsLeafwisePath γ₂) (h : γ₁ 1 = γ₂ 0) :
     F.IsLeafwisePath (TauCeti.curveConcatIcc γ₁ γ₂) := by
@@ -178,17 +184,17 @@ theorem IsLeafwisePath.curveConcatIcc {γ₁ γ₂ : ℝ → M} (h₁ : F.IsLeaf
         (eqOn_curveConcatIcc_right h))⟩
 
 variable (F) in
-/-- Every point is joined to itself by a curve tangent to `F`, the constant path. -/
+/-- Every point is joined to itself by a curve tangent to {lean}`F`, the constant path. -/
 theorem JoinedByTangentCurve.refl (x : M) : F.JoinedByTangentCurve x x :=
   joinedByTangentCurve_iff.2 ⟨_, isLeafwisePath_const F x, rfl, rfl⟩
 
-/-- Being joined by a curve tangent to `F` is symmetric: reverse the curve. -/
+/-- Being joined by a curve tangent to {lean}`F` is symmetric: reverse the curve. -/
 theorem JoinedByTangentCurve.symm (h : F.JoinedByTangentCurve x y) :
     F.JoinedByTangentCurve y x := by
   obtain ⟨γ, hγ, rfl, rfl⟩ := joinedByTangentCurve_iff.1 h
   exact joinedByTangentCurve_iff.2 ⟨_, hγ.reverse, by simp, by simp⟩
 
-/-- Being joined by a curve tangent to `F` is transitive: concatenate the curves. -/
+/-- Being joined by a curve tangent to {lean}`F` is transitive: concatenate the curves. -/
 theorem JoinedByTangentCurve.trans (hxy : F.JoinedByTangentCurve x y)
     (hyz : F.JoinedByTangentCurve y z) : F.JoinedByTangentCurve x z := by
   obtain ⟨γ₁, h₁, rfl, rfl⟩ := joinedByTangentCurve_iff.1 hxy
@@ -197,12 +203,12 @@ theorem JoinedByTangentCurve.trans (hxy : F.JoinedByTangentCurve x y)
     ⟨_, h₁.curveConcatIcc h₂ h₂₀.symm, curveConcatIcc_zero, curveConcatIcc_one⟩
 
 variable (F) in
-/-- Being joined by a curve tangent to `F` is an equivalence relation. -/
+/-- Being joined by a curve tangent to {lean}`F` is an equivalence relation. -/
 theorem joinedByTangentCurve_equivalence : Equivalence F.JoinedByTangentCurve :=
   ⟨JoinedByTangentCurve.refl F, JoinedByTangentCurve.symm, JoinedByTangentCurve.trans⟩
 
-/-- **A chain of tangent curves is one tangent curve.** Two points lie on the same leaf of `F`
-exactly when a single leafwise path of `F` joins them. -/
+/-- *A chain of tangent curves is one tangent curve.* Two points lie on the same leaf of {lean}`F`
+exactly when a single leafwise path of {lean}`F` joins them. -/
 theorem sameLeaf_iff_joinedByTangentCurve : F.SameLeaf x y ↔ F.JoinedByTangentCurve x y :=
   ⟨fun h ↦ sameLeaf_le (joinedByTangentCurve_equivalence F) le_rfl x y h,
     JoinedByTangentCurve.sameLeaf⟩

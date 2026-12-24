@@ -13,6 +13,9 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of distributions through diffeomorphisms
@@ -25,61 +28,63 @@ distribution is involutive if and only if its pullback by a diffeomorphism is in
 
 The vector-field pullback and Lie-bracket naturality APIs are provided by Mathlib.
 
-`TauCeti.IsDistributionFrameOn.comap_mfderivWithin` pulls a local frame back through partial
-coordinates, and `TauCeti.IsDistributionFrameOn.comap_mfderiv` is its global specialization.
-`TauCeti.IsContMDiffDistribution.exists_isDistributionFrameOn_of_eventually_eq_comap` is the local
-version for distributions: a distribution that a local diffeomorphism pulls back from a `C^m` one
-near a point has a `C^m` local frame there. Hence pullbacks along local diffeomorphisms of `C^m`
-distributions are `C^m` (`TauCeti.IsContMDiffDistribution.comap_mfderiv_of_isLocalDiffeomorph`,
-with the special case `TauCeti.IsContMDiffDistribution.comap_mfderiv` of a diffeomorphism), and
-conversely a distribution whose pullback along a surjective local diffeomorphism is `C^m` is itself
-`C^m` (`TauCeti.IsContMDiffDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`), as local
-inverses pull the pullback back to it.
-In particular the restriction of a `C^m` distribution to an open subset, its pullback along the
-inclusion, is `C^m` (`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`), and a map
-carrying `D` onto `D'` restricts to one carrying the restriction of `D` onto that of `D'`
-(`TauCeti.mem_comap_mfderiv_subtypeVal_iff_of_comp_eq`). The same holds for any map between open
-subsets that carries `D` onto `D'`, whether or not it is the restriction of a map `M → N`
-(`TauCeti.mem_comap_mfderiv_subtypeVal_iff`).
-The differential of a local diffeomorphism `f` at `x` carries `D x` onto `D' (f x)` exactly when
-`D x` is the preimage of `D' (f x)` (`IsLocalDiffeomorphAt.map_mfderiv_eq`,
-`IsLocalDiffeomorphAt.eq_comap_mfderiv_of_map_mfderiv_eq`).
-When `D x` is the preimage of `D' (f x)` under the differential of a local diffeomorphism `f` at
-`x`, the differential restricts to a linear equivalence `D x ≃ D' (f x)`
-(`IsLocalDiffeomorphAt.mfderivRestrictEquiv`) and induces one of normal spaces
-`T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)` (`IsLocalDiffeomorphAt.mfderivQuotientEquiv`); any linear
-map of normal spaces acting as `[v] ↦ [df_x v]` is therefore injective
-(`IsLocalDiffeomorphAt.injective_of_mkQ_mfderiv_eq`).
-Such pullbacks compose (`IsLocalDiffeomorphAt.eventually_eq_comap_mfderiv_comp`), and so do the
-two equivalences (`IsLocalDiffeomorphAt.mfderivRestrictEquiv_trans`,
-`IsLocalDiffeomorphAt.mfderivQuotientEquiv_trans`).
-If two partial diffeomorphisms out of the same manifold pull families of subspaces back to the same
-one, the transition between them carries the first family onto the second
-(`PartialDiffeomorph.map_mfderiv_symm_trans`).
-`PartialDiffeomorph.isInvolutiveDistributionOn` transports local involutivity,
-`TauCeti.IsInvolutiveDistribution.diffeomorph` is its global specialization, and
-`Diffeomorph.isInvolutiveDistribution_iff` gives the equivalence for identified distributions.
-`Diffeomorph.isInvolutiveDistribution_comap_mfderiv_iff` gives the pullback characterization.
-`PartialDiffeomorph.isInvolutiveDistributionOn_comap_mfderivWithin` shows that the pullback of a
-distribution involutive on the target is involutive on the source.
-As involutivity is local, it pulls back along local diffeomorphisms
-(`TauCeti.IsInvolutiveDistributionOn.comap_mfderiv_of_isLocalDiffeomorph`,
-`TauCeti.IsInvolutiveDistribution.comap_mfderiv_of_isLocalDiffeomorph`) and descends along them
-(`TauCeti.IsInvolutiveDistributionOn.of_comap_mfderiv_of_isLocalDiffeomorph`,
-`TauCeti.IsInvolutiveDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`, for a surjective one).
-In particular the restriction of an involutive distribution to an open subset, its pullback along
-the inclusion, is involutive (`TauCeti.IsInvolutiveDistribution.comap_mfderiv_subtypeVal`), and so
-is its pointwise restriction `x ↦ D x` (`TauCeti.IsInvolutiveDistribution.comp_subtypeVal`). Either
-form of the restriction to `U` is involutive exactly when the distribution is involutive on `U`
-(`TauCeti.isInvolutiveDistribution_comap_mfderiv_subtypeVal_iff`,
-`TauCeti.isInvolutiveDistribution_comp_subtypeVal_iff`).
+{forward}`TauCeti.IsDistributionFrameOn.comap_mfderivWithin` pulls a local frame back through
+partial coordinates, and {forward}`TauCeti.IsDistributionFrameOn.comap_mfderiv` is its global
+specialization.
+{forward}`TauCeti.IsContMDiffDistribution.exists_isDistributionFrameOn_of_eventually_eq_comap` is
+the local version for distributions: a distribution that a local diffeomorphism pulls back from a
+$`C^m` one near a point has a $`C^m` local frame there. Hence pullbacks along local diffeomorphisms
+of $`C^m` distributions are $`C^m`
+({forward}`TauCeti.IsContMDiffDistribution.comap_mfderiv_of_isLocalDiffeomorph`, with the special
+case {forward}`TauCeti.IsContMDiffDistribution.comap_mfderiv` of a diffeomorphism), and conversely a
+distribution whose pullback along a surjective local diffeomorphism is $`C^m` is itself $`C^m`
+({forward}`TauCeti.IsContMDiffDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`), as local
+inverses pull the pullback back to it. In particular the restriction of a $`C^m` distribution to an
+open subset, its pullback along the inclusion, is $`C^m`
+({forward}`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`), and a map carrying $`D` onto
+$`D'` restricts to one carrying the restriction of $`D` onto that of $`D'`
+({forward}`TauCeti.mem_comap_mfderiv_subtypeVal_iff_of_comp_eq`). The same holds for any map between
+open subsets that carries $`D` onto $`D'`, whether or not it is the restriction of a map $`M \to N`
+({forward}`TauCeti.mem_comap_mfderiv_subtypeVal_iff`). The differential of a local diffeomorphism
+$`f` at $`x` carries $`D(x)` onto $`D'(f(x))` exactly when $`D(x)` is the preimage of $`D'(f(x))`
+({forward}`IsLocalDiffeomorphAt.map_mfderiv_eq`,
+{forward}`IsLocalDiffeomorphAt.eq_comap_mfderiv_of_map_mfderiv_eq`). When $`D(x)` is the preimage of
+$`D'(f(x))` under the differential of a local diffeomorphism $`f` at $`x`, the differential
+restricts to a linear equivalence $`D(x) \simeq D'(f(x))`
+({forward}`IsLocalDiffeomorphAt.mfderivRestrictEquiv`) and induces one of normal spaces
+$`T_x M / D(x) \simeq T_{f(x)} N / D'(f(x))` ({forward}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`);
+any linear map of normal spaces acting as $`[v] \mapsto [df_x v]` is therefore injective
+({forward}`IsLocalDiffeomorphAt.injective_of_mkQ_mfderiv_eq`). Such pullbacks compose
+({forward}`IsLocalDiffeomorphAt.eventually_eq_comap_mfderiv_comp`), and so do the two equivalences
+({forward}`IsLocalDiffeomorphAt.mfderivRestrictEquiv_trans`,
+{forward}`IsLocalDiffeomorphAt.mfderivQuotientEquiv_trans`). If two partial diffeomorphisms out of
+the same manifold pull families of subspaces back to the same one, the transition between them
+carries the first family onto the second ({forward}`PartialDiffeomorph.map_mfderiv_symm_trans`).
+{forward}`PartialDiffeomorph.isInvolutiveDistributionOn` transports local involutivity,
+{forward}`TauCeti.IsInvolutiveDistribution.diffeomorph` is its global specialization, and
+{forward}`Diffeomorph.isInvolutiveDistribution_iff` gives the equivalence for identified
+distributions. {forward}`Diffeomorph.isInvolutiveDistribution_comap_mfderiv_iff` gives the pullback
+characterization. {forward}`PartialDiffeomorph.isInvolutiveDistributionOn_comap_mfderivWithin` shows
+that the pullback of a distribution involutive on the target is involutive on the source. As
+involutivity is local, it pulls back along local diffeomorphisms
+({forward}`TauCeti.IsInvolutiveDistributionOn.comap_mfderiv_of_isLocalDiffeomorph`,
+{forward}`TauCeti.IsInvolutiveDistribution.comap_mfderiv_of_isLocalDiffeomorph`) and descends along
+them ({forward}`TauCeti.IsInvolutiveDistributionOn.of_comap_mfderiv_of_isLocalDiffeomorph`,
+{forward}`TauCeti.IsInvolutiveDistribution.of_comap_mfderiv_of_isLocalDiffeomorph`, for a surjective
+one). In particular the restriction of an involutive distribution to an open subset, its pullback
+along the inclusion, is involutive
+({forward}`TauCeti.IsInvolutiveDistribution.comap_mfderiv_subtypeVal`), and so is its pointwise
+restriction $`x \mapsto D x` ({forward}`TauCeti.IsInvolutiveDistribution.comp_subtypeVal`). Either
+form of the restriction to $`U` is involutive exactly when the distribution is involutive on $`U`
+({forward}`TauCeti.isInvolutiveDistribution_comap_mfderiv_subtypeVal_iff`,
+{forward}`TauCeti.isInvolutiveDistribution_comp_subtypeVal_iff`).
 
 The distributions remain families of tangent subspaces, and their pullback is expressed by
-`Submodule.comap` along the differential. Pulling back a `C^m` frame through a `C^n`
-diffeomorphism requires `m + 1 ≤ n`, because the vector-field pullback contains the inverse
-differential. Involutivity requires the diffeomorphism to be at least `C²` over the reals
-(`minSmoothness 𝕜 2` over a general scalar field), so that pullbacks of differentiable vector
-fields are differentiable and their Lie brackets transform naturally.
+{name}`Submodule.comap` along the differential. Pulling back a $`C^m` frame through a $`C^n`
+diffeomorphism requires $`m + 1 \le n`, because the vector-field pullback contains the inverse
+differential. Involutivity requires the diffeomorphism to be at least $`C^2` over the reals
+($`\operatorname{minSmoothness}(\mathbb{k}, 2)` over a general scalar field), so that pullbacks of
+differentiable vector fields are differentiable and their Lie brackets transform naturally.
 -/
 
 public section
@@ -167,10 +172,11 @@ theorem IsDistributionFrameOn.comap_mfderiv {m : ℕ∞ω} {ι : Type*}
 
 open Filter in
 open scoped Topology in
-/-- **Local frames of a pulled-back distribution.** If a `C^n` local diffeomorphism `f` at `x`
-pulls a `C^m` distribution `D'` back to `D` near `x`, that is `D z` is the preimage of `D' (f z)`
-under the differential of `f` for `z` near `x`, and `m + 1 ≤ n`, then `D` has a `C^m` local frame
-of the same rank on a neighbourhood of `x`. -/
+/-- *Local frames of a pulled-back distribution.* If a $`C^n` local diffeomorphism {lean}`f` at
+{lean}`x` pulls a $`C^m` distribution {lean}`D'` back to {lean}`D` near {lean}`x`, that is $`D(z)`
+is the preimage of $`D'(f(z))` under the differential of {lean}`f` for $`z` near {lean}`x`, and
+$`m + 1 \le n`, then {lean}`D` has a $`C^m` local frame of the same rank on a neighbourhood of
+{lean}`x`. -/
 theorem IsContMDiffDistribution.exists_isDistributionFrameOn_of_eventually_eq_comap {m : ℕ∞ω}
     {k : ℕ} {f : M → N} {x : M} (hD' : IsContMDiffDistribution J m k D')
     (hf : IsLocalDiffeomorphAt I J n f x) (hmn : m + 1 ≤ n)
@@ -199,9 +205,9 @@ theorem IsContMDiffDistribution.exists_isDistributionFrameOn_of_eventually_eq_co
     (hY.mono inter_subset_left).contMDiffOn, fun hz ↦ hY.linearIndependent hz.1, fun hz ↦ ?_⟩
   rw [hY.span_eq hz.1, hz.2.2, hz.2.1]
 
-/-- **Pullback of a distribution along a local diffeomorphism.** The pullback
-`x ↦ (df_x)⁻¹ (D' (f x))` of a `C^m` distribution of rank `k` along a `C^n` local diffeomorphism
-`f` is a `C^m` distribution of rank `k` when `m + 1 ≤ n`. -/
+/-- *Pullback of a distribution along a local diffeomorphism.* The pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` of a $`C^m` distribution of rank {lean}`k` along a $`C^n` local
+diffeomorphism {lean}`f` is a $`C^m` distribution of rank {lean}`k` when $`m + 1 \le n`. -/
 theorem IsContMDiffDistribution.comap_mfderiv_of_isLocalDiffeomorph {m : ℕ∞ω} {k : ℕ}
     {f : M → N} (hD' : IsContMDiffDistribution J m k D') (hf : IsLocalDiffeomorph I J n f)
     (hmn : m + 1 ≤ n) :
@@ -210,8 +216,8 @@ theorem IsContMDiffDistribution.comap_mfderiv_of_isLocalDiffeomorph {m : ℕ∞�
   .of_mem_nhds fun x ↦ hD'.exists_isDistributionFrameOn_of_eventually_eq_comap (hf x) hmn
     (.of_forall fun _ ↦ rfl)
 
-/-- The pullback of a `C^m` distribution through a `C^n` diffeomorphism is a `C^m`
-distribution of the same rank when `m + 1 ≤ n`. -/
+/-- The pullback of a $`C^m` distribution through a $`C^n` diffeomorphism is a $`C^m`
+distribution of the same rank when $`m + 1 \le n`. -/
 theorem IsContMDiffDistribution.comap_mfderiv {m : ℕ∞ω} {k : ℕ}
     (hD' : IsContMDiffDistribution J m k D') (h : M ≃ₘ^n⟮I, J⟯ N) (hmn : m + 1 ≤ n) :
     IsContMDiffDistribution I m k
@@ -219,11 +225,12 @@ theorem IsContMDiffDistribution.comap_mfderiv {m : ℕ∞ω} {k : ℕ}
   hD'.comap_mfderiv_of_isLocalDiffeomorph h.isLocalDiffeomorph hmn
 
 omit [CompleteSpace E] in
-/-- **Restriction of a distribution to an open subset.** For an open subset `U` of `M`, the pullback
-`x ↦ (dι_x)⁻¹ (D x)` of a `C^m` distribution `D` of rank `k` along the inclusion `ι : U → M` is a
-`C^m` distribution of rank `k` on `U`. As `dι_x` is the identity of the common tangent space
-(`Submodule.comap_mfderiv_subtype_val`), it is the restriction `x ↦ D x` of `D` to `U`, and a local
-frame of `D` restricts to one of it. -/
+/-- *Restriction of a distribution to an open subset.* For an open subset {lean}`U` of {lean}`M`,
+the pullback $`x \mapsto (d\iota_x)^{-1}(D(x))` of a $`C^m` distribution {lean}`D` of rank {lean}`k`
+along the inclusion $`\iota : U \to M` is a $`C^m` distribution of rank {lean}`k` on {lean}`U`. As
+$`d\iota_x` is the identity of the common tangent space
+({name}`Submodule.comap_mfderiv_subtype_val`), it is the restriction $`x \mapsto D x` of {lean}`D`
+to {lean}`U`, and a local frame of {lean}`D` restricts to one of it. -/
 theorem IsContMDiffDistribution.comap_mfderiv_subtypeVal {m : ℕ∞ω} {k : ℕ}
     (hD : IsContMDiffDistribution I m k D) (U : TopologicalSpace.Opens M) :
     IsContMDiffDistribution I m k
@@ -244,10 +251,10 @@ theorem IsContMDiffDistribution.comap_mfderiv_subtypeVal {m : ℕ∞ω} {k : ℕ
 
 variable (D) in
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- **Restricting a map that carries `D` onto `D'`.** If `Φ : M → N` carries `D` onto `D'` and
-restricts to a map `Ψ` between open subsets `U` and `U'`, then `Ψ` carries the restriction of `D` to
-`U` onto that of `D'` to `U'`, the differentials of `Ψ` and `Φ` agreeing on the common model
-space. -/
+/-- *Restricting a map that carries {lean}`D` onto {lean}`D'`.* If $`\Phi : M \to N` carries
+{lean}`D` onto {lean}`D'` and restricts to a map {lean}`Ψ` between open subsets {lean}`U` and
+{lean}`U'`, then {lean}`Ψ` carries the restriction of {lean}`D` to {lean}`U` onto that of {lean}`D'`
+to {lean}`U'`, the differentials of {lean}`Ψ` and {lean}`Φ` agreeing on the common model space. -/
 theorem mem_comap_mfderiv_subtypeVal_iff_of_comp_eq {U : TopologicalSpace.Opens M}
     {U' : TopologicalSpace.Opens N} {Φ : M → N} {Ψ : U → U'}
     (hΦD : ∀ x v, v ∈ D x ↔ mfderiv I J Φ x v ∈ D' (Φ x))
@@ -261,11 +268,12 @@ theorem mem_comap_mfderiv_subtypeVal_iff_of_comp_eq {U : TopologicalSpace.Opens 
     (Manifold.totalSpaceMk_mfderiv_of_subtype_val_comp_eq hΨ x v)).symm)
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold J 1 N] in
-/-- **A map between open subsets carrying `D` onto `D'` carries the restrictions.** If the
-differential of `Ψ : U → U'` carries `D` onto `D'` at the points of `U`, the tangent spaces of `U`
-and `U'` being those of `M` and `N`, then `Ψ` carries the restriction of `D` to `U` onto that of
-`D'` to `U'`. Unlike `TauCeti.mem_comap_mfderiv_subtypeVal_iff_of_comp_eq`, `Ψ` need not be the
-restriction of a map `M → N`, as for a local chart. -/
+/-- *A map between open subsets carrying {lean}`D` onto {lean}`D'` carries the restrictions.* If the
+differential of $`\Psi : U \to U'` carries {lean}`D` onto {lean}`D'` at the points of {lean}`U`, the
+tangent spaces of {lean}`U` and {lean}`U'` being those of {lean}`M` and {lean}`N`, then {lean}`Ψ`
+carries the restriction of {lean}`D` to {lean}`U` onto that of {lean}`D'` to {lean}`U'`. Unlike
+{name}`TauCeti.mem_comap_mfderiv_subtypeVal_iff_of_comp_eq`, {lean}`Ψ` need not be the restriction
+of a map $`M \to N`, as for a local chart. -/
 theorem mem_comap_mfderiv_subtypeVal_iff {U : TopologicalSpace.Opens M}
     {U' : TopologicalSpace.Opens N} {Ψ : U → U'}
     (hΨ : ∀ (x : U) (v : TangentSpace I (x : M)), v ∈ D x ↔ mfderiv I J Ψ x v ∈ D' (Ψ x))
@@ -277,10 +285,11 @@ theorem mem_comap_mfderiv_subtypeVal_iff {U : TopologicalSpace.Opens M}
   exact hΨ x v
 
 omit [CompleteSpace E] in
-/-- **Descent of a distribution along a surjective local diffeomorphism.** Let `f` be a surjective
-`C^n` local diffeomorphism and `D'` a distribution on its target. If the pullback
-`x ↦ (df_x)⁻¹ (D' (f x))` is a `C^m` distribution of rank `k` and `m + 1 ≤ n`, then so is `D'`:
-near each point `f x`, a local inverse of `f` pulls the pullback back to `D'`. -/
+/-- *Descent of a distribution along a surjective local diffeomorphism.* Let {lean}`f` be a
+surjective $`C^n` local diffeomorphism and {lean}`D'` a distribution on its target. If the pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` is a $`C^m` distribution of rank {lean}`k` and $`m + 1 \le n`,
+then so is {lean}`D'`: near each point $`f(x)`, a local inverse of {lean}`f` pulls the pullback back
+to {lean}`D'`. -/
 theorem IsContMDiffDistribution.of_comap_mfderiv_of_isLocalDiffeomorph [CompleteSpace F]
     {m : ℕ∞ω} {k : ℕ} {f : M → N}
     (hD : IsContMDiffDistribution I m k
@@ -311,30 +320,31 @@ omit [CompleteSpace E]
 
 variable {f : M → N} {x : M}
 
-/-- The differential of a local diffeomorphism `f` at `x` carries `D x` onto `D' (f x)` when `D x`
-is the preimage of `D' (f x)`. -/
+/-- The differential of a local diffeomorphism {lean}`f` at {lean}`x` carries {lean}`D x` onto
+{lean}`D' (f x)` when {lean}`D x` is the preimage of {lean}`D' (f x)`. -/
 theorem map_mfderiv_eq (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) :
     (D x).map (mfderiv I J f x).toLinearMap = D' (f x) := by
   rw [hD]
   exact Submodule.map_comap_eq_of_surjective (hf.isInvertible_mfderiv hn).surjective _
 
-/-- Conversely, `D x` is the preimage of `D' (f x)` under the differential of a local
-diffeomorphism `f` at `x` when this differential carries `D x` onto `D' (f x)`. -/
+/-- Conversely, {lean}`D x` is the preimage of {lean}`D' (f x)` under the differential of a local
+diffeomorphism {lean}`f` at {lean}`x` when this differential carries {lean}`D x` onto
+{lean}`D' (f x)`. -/
 theorem eq_comap_mfderiv_of_map_mfderiv_eq (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : (D x).map (mfderiv I J f x).toLinearMap = D' (f x)) :
     D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap := by
   rw [← hD, Submodule.comap_map_eq_of_injective (hf.isInvertible_mfderiv hn).injective]
 
-/-- The differential of a local diffeomorphism `f` at `x`, restricted to a linear equivalence
-`D x ≃ D' (f x)` when `D x` is the preimage of `D' (f x)`. -/
+/-- The differential of a local diffeomorphism {lean}`f` at {lean}`x`, restricted to a linear
+equivalence {lean}`D x ≃ D' (f x)` when {lean}`D x` is the preimage of {lean}`D' (f x)`. -/
 def mfderivRestrictEquiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) : D x ≃ₗ[𝕜] D' (f x) :=
   (hf.mfderivToContinuousLinearEquiv hn).toLinearEquiv.ofSubmodules _ _ <| by
     rw [← hf.map_mfderiv_eq hn hD, ← hf.mfderivToContinuousLinearEquiv_coe hn,
       ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
-/-- The restricted differential sends `u` to `df_x u`. -/
+/-- The restricted differential sends {lean}`u` to $`df_x u`. -/
 @[simp]
 theorem coe_mfderivRestrictEquiv_apply (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) (u : D x) :
@@ -343,9 +353,9 @@ theorem coe_mfderivRestrictEquiv_apply (hf : IsLocalDiffeomorphAt I J n f x) (hn
     ContinuousLinearEquiv.coe_toLinearEquiv, ← ContinuousLinearEquiv.coe_coe,
     hf.mfderivToContinuousLinearEquiv_coe hn]
 
-/-- The differential of a local diffeomorphism `f` at `x` induces a linear equivalence
-`T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)` of normal spaces when `D x` is the preimage of
-`D' (f x)`. -/
+/-- The differential of a local diffeomorphism {lean}`f` at {lean}`x` induces a linear equivalence
+$`T_x M / D(x) \simeq T_{f(x)} N / D'(f(x))` of normal spaces when {lean}`D x` is the preimage of
+{lean}`D' (f x)`. -/
 def mfderivQuotientEquiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) :
     (TangentSpace I x ⧸ D x) ≃ₗ[𝕜] TangentSpace J (f x) ⧸ D' (f x) :=
@@ -353,7 +363,7 @@ def mfderivQuotientEquiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     rw [← hf.map_mfderiv_eq hn hD, ← hf.mfderivToContinuousLinearEquiv_coe hn,
       ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
 
-/-- The induced map of normal spaces sends the class of `u` to the class of `df_x u`. -/
+/-- The induced map of normal spaces sends the class of {lean}`u` to the class of $`df_x u`. -/
 @[simp]
 theorem mfderivQuotientEquiv_mk (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) (u : TangentSpace I x) :
@@ -364,8 +374,8 @@ theorem mfderivQuotientEquiv_mk (hf : IsLocalDiffeomorphAt I J n f x) (hn : n �
         ← ContinuousLinearEquiv.coe_coe,
     hf.mfderivToContinuousLinearEquiv_coe hn]
 
-/-- As a linear map, the induced map of normal spaces is the quotient map `Submodule.mapQ` of
-`df_x`. -/
+/-- As a linear map, the induced map of normal spaces is the quotient map {name}`Submodule.mapQ` of
+$`df_x`. -/
 theorem coe_mfderivQuotientEquiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap) :
     (hf.mfderivQuotientEquiv hn hD :
@@ -374,10 +384,10 @@ theorem coe_mfderivQuotientEquiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n �
   ext u
   simp
 
-/-- The differential of a local diffeomorphism `f` at `x` carrying `D x` onto `D' (f x)` induces
-an injective map `c` of normal spaces, `[v] ↦ [df_x v]`. The map `c` is any linear map with this
-action on classes, and its target point is read as any `y` equal to `f x`, to avoid transporting
-tangent spaces along the equality. -/
+/-- The differential of a local diffeomorphism {lean}`f` at {lean}`x` carrying {lean}`D x` onto
+{lean}`D' (f x)` induces an injective map {lean}`c` of normal spaces, $`[v] \mapsto [df_x v]`. The
+map {lean}`c` is any linear map with this action on classes, and its target point is read as any
+{lean}`y` equal to {lean}`f x`, to avoid transporting tangent spaces along the equality. -/
 theorem injective_of_mkQ_mfderiv_eq (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0)
     (hD : (D x).map (mfderiv I J f x).toLinearMap = D' (f x)) {y : N} (hy : f x = y)
     {c : (TangentSpace I x ⧸ D x) →ₗ[𝕜] TangentSpace J y ⧸ D' y}
@@ -395,9 +405,9 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
   {D'' : Π z : P, Submodule 𝕜 (TangentSpace K z)} {g : N → P}
 
-/-- **Pullbacks of subspaces compose.** If `D x` is the preimage of `D' (f x)` under `df_x` and
-`D' (f x)` is the preimage of `D'' (g (f x))` under `dg_(f x)`, then `D x` is the preimage of
-`D'' (g (f x))` under `d(g ∘ f)_x`. -/
+/-- *Pullbacks of subspaces compose.* If {lean}`D x` is the preimage of {lean}`D' (f x)` under
+$`df_x` and {lean}`D' (f x)` is the preimage of {lean}`D'' (g (f x))` under $`dg_{f x}`, then
+{lean}`D x` is the preimage of {lean}`D'' (g (f x))` under $`d(g \circ f)_x`. -/
 theorem _root_.MDifferentiableAt.eq_comap_mfderiv_comp (hf : MDifferentiableAt I J f x)
     (hg : MDifferentiableAt J K g (f x))
     (hD : D x = (D' (f x)).comap (mfderiv I J f x).toLinearMap)
@@ -409,8 +419,9 @@ theorem _root_.MDifferentiableAt.eq_comap_mfderiv_comp (hf : MDifferentiableAt I
   rfl
 
 open Filter Topology in
-/-- **Local pullbacks of distributions compose.** If `f` pulls `D'` back to `D` near `x` and `g`
-pulls `D''` back to `D'` near `f x`, then `g ∘ f` pulls `D''` back to `D` near `x`. -/
+/-- *Local pullbacks of distributions compose.* If {lean}`f` pulls {lean}`D'` back to {lean}`D` near
+{lean}`x` and {lean}`g` pulls {lean}`D''` back to {lean}`D'` near {lean}`f x`, then $`g \circ f`
+pulls {lean}`D''` back to {lean}`D` near {lean}`x`. -/
 theorem eventually_eq_comap_mfderiv_comp (hf : IsLocalDiffeomorphAt I J n f x)
     (hg : IsLocalDiffeomorphAt J K n g (f x)) (hn : n ≠ 0)
     (hD : ∀ᶠ z in 𝓝 x, D z = (D' (f z)).comap (mfderiv I J f z).toLinearMap)
@@ -481,9 +492,10 @@ theorem map_mfderiv_eq_comap_mfderivWithin_symm (Φ : PartialDiffeomorph I J M N
     rwa [hleft] at h
 
 omit [CompleteSpace E] in
-/-- **Transitions carry distributions onto each other.** If partial diffeomorphisms `Φ₁` and `Φ₂`
-out of `M` pull families of subspaces `D'` and `D₂` back to `D` on their sources, then the
-differential of the transition `Φ₂ ∘ Φ₁⁻¹` carries `D'` onto `D₂` at every point of its source. -/
+/-- *Transitions carry distributions onto each other.* If partial diffeomorphisms {lean}`Φ₁` and
+{lean}`Φ₂` out of {lean}`M` pull families of subspaces {lean}`D'` and {lean}`D₂` back to {lean}`D`
+on their sources, then the differential of the transition $`\Phi_2 \circ \Phi_1^{-1}` carries
+{lean}`D'` onto {lean}`D₂` at every point of its source. -/
 theorem map_mfderiv_symm_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners 𝕜 G H''} {P : Type*}
     [TopologicalSpace P] [ChartedSpace H'' P] {D₂ : Π z : P, Submodule 𝕜 (TangentSpace K z)}
@@ -630,7 +642,8 @@ theorem IsInvolutiveDistribution.diffeomorph (hD : IsInvolutiveDistribution I D)
 
 omit [CompleteSpace E] [IsManifold I (minSmoothness 𝕜 2) M] [IsManifold J (minSmoothness 𝕜 2) N] in
 open Filter Topology in
-/-- Whether `df_x v` lies in `D' (f x)` only depends on the germ of `f` at `x`. -/
+/-- Whether $`df_x v` lies in {lean}`D' (f x)` only depends on the germ of {lean}`f` at {lean}`x`.
+-/
 private theorem mfderiv_apply_mem_iff_of_eventuallyEq {f g : M → N} {x : M}
     (hfg : f =ᶠ[𝓝 x] g) (v : TangentSpace I x) :
     mfderiv I J f x v ∈ D' (f x) ↔ mfderiv I J g x v ∈ D' (g x) := by
@@ -641,9 +654,9 @@ private theorem mfderiv_apply_mem_iff_of_eventuallyEq {f g : M → N} {x : M}
 
 omit [CompleteSpace E] in
 open Filter Topology in
-/-- **Pullback of involutivity along a local diffeomorphism.** If `D'` is involutive on `t` and
-`f` is a `C^n` local diffeomorphism, `n ≥ 2`, then the pullback `x ↦ (df_x)⁻¹ (D' (f x))` is
-involutive on `f ⁻¹' t`. -/
+/-- *Pullback of involutivity along a local diffeomorphism.* If {lean}`D'` is involutive on
+{lean}`t` and {lean}`f` is a $`C^n` local diffeomorphism, $`n \ge 2`, then the pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` is involutive on {lean}`f ⁻¹' t`. -/
 theorem IsInvolutiveDistributionOn.comap_mfderiv_of_isLocalDiffeomorph [CompleteSpace F]
     {t : Set N} {f : M → N} (hD' : IsInvolutiveDistributionOn J D' t)
     (hf : IsLocalDiffeomorph I J n f) (hn : minSmoothness 𝕜 2 ≤ n) :
@@ -673,9 +686,9 @@ theorem IsInvolutiveDistributionOn.comap_mfderiv_of_isLocalDiffeomorph [Complete
   exact (Ψ.right_inv hy).symm ▸ Iff.rfl
 
 omit [CompleteSpace E] in
-/-- **Pullback of involutivity along a local diffeomorphism.** The pullback
-`x ↦ (df_x)⁻¹ (D' (f x))` of an involutive distribution along a `C^n` local diffeomorphism,
-`n ≥ 2`, is involutive. -/
+/-- *Pullback of involutivity along a local diffeomorphism.* The pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` of an involutive distribution along a $`C^n` local
+diffeomorphism, $`n \ge 2`, is involutive. -/
 theorem IsInvolutiveDistribution.comap_mfderiv_of_isLocalDiffeomorph [CompleteSpace F]
     {f : M → N} (hD' : IsInvolutiveDistribution J D') (hf : IsLocalDiffeomorph I J n f)
     (hn : minSmoothness 𝕜 2 ≤ n) :
@@ -684,9 +697,9 @@ theorem IsInvolutiveDistribution.comap_mfderiv_of_isLocalDiffeomorph [CompleteSp
   simpa only [preimage_univ] using hD'.comap_mfderiv_of_isLocalDiffeomorph hf hn
 
 open Filter Topology in
-/-- **Descent of involutivity along a local diffeomorphism.** If the pullback
-`x ↦ (df_x)⁻¹ (D' (f x))` along a `C^n` local diffeomorphism `f`, `n ≥ 2`, is involutive on an open
-set `s`, then `D'` is involutive on `f '' s`. -/
+/-- *Descent of involutivity along a local diffeomorphism.* If the pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` along a $`C^n` local diffeomorphism {lean}`f`, $`n \ge 2`, is
+involutive on an open set {lean}`s`, then {lean}`D'` is involutive on $`f '' s`. -/
 theorem IsInvolutiveDistributionOn.of_comap_mfderiv_of_isLocalDiffeomorph {s : Set M}
     {f : M → N}
     (hD : IsInvolutiveDistributionOn I
@@ -705,9 +718,9 @@ theorem IsInvolutiveDistributionOn.of_comap_mfderiv_of_isLocalDiffeomorph {s : S
   rw [Submodule.mem_comap, ContinuousLinearMap.coe_coe]
   exact mfderiv_apply_mem_iff_of_eventuallyEq (hfΨ z hz) v
 
-/-- **Descent of involutivity along a surjective local diffeomorphism.** If the pullback
-`x ↦ (df_x)⁻¹ (D' (f x))` along a surjective `C^n` local diffeomorphism `f`, `n ≥ 2`, is
-involutive, then so is `D'`. -/
+/-- *Descent of involutivity along a surjective local diffeomorphism.* If the pullback
+$`x \mapsto (df_x)^{-1}(D'(f(x)))` along a surjective $`C^n` local diffeomorphism {lean}`f`,
+$`n \ge 2`, is involutive, then so is {lean}`D'`. -/
 theorem IsInvolutiveDistribution.of_comap_mfderiv_of_isLocalDiffeomorph {f : M → N}
     (hD : IsInvolutiveDistribution I (fun x ↦ (D' (f x)).comap (mfderiv I J f x).toLinearMap))
     (hf : IsLocalDiffeomorph I J n f) (hsurj : Function.Surjective f)
@@ -717,19 +730,20 @@ theorem IsInvolutiveDistribution.of_comap_mfderiv_of_isLocalDiffeomorph {f : M �
   simpa only [image_univ, hsurj.range_eq] using
     hD.of_comap_mfderiv_of_isLocalDiffeomorph isOpen_univ hf hn
 
-/-- **Restriction of an involutive distribution to an open subset.** For an open subset `U` of
-`M`, the pullback `x ↦ (dι_x)⁻¹ (D x)` of an involutive distribution `D` along the inclusion
-`ι : U → M` is involutive. As `dι_x` is the identity of the common tangent space
-(`Submodule.comap_mfderiv_subtype_val`), it is the restriction `x ↦ D x` of `D` to `U`
-(`TauCeti.IsInvolutiveDistribution.comp_subtypeVal`). -/
+/-- *Restriction of an involutive distribution to an open subset.* For an open subset {lean}`U` of
+{lean}`M`, the pullback $`x \mapsto (d\iota_x)^{-1}(D(x))` of an involutive distribution {lean}`D`
+along the inclusion $`\iota : U \to M` is involutive. As $`d\iota_x` is the identity of the common
+tangent space ({name}`Submodule.comap_mfderiv_subtype_val`), it is the restriction $`x \mapsto D x`
+of {lean}`D` to {lean}`U` ({forward}`TauCeti.IsInvolutiveDistribution.comp_subtypeVal`). -/
 theorem IsInvolutiveDistribution.comap_mfderiv_subtypeVal (hD : IsInvolutiveDistribution I D)
     (U : TopologicalSpace.Opens M) :
     IsInvolutiveDistribution I
       (fun x : U ↦ (D x).comap (mfderiv I I (Subtype.val : U → M) x).toLinearMap) :=
   hD.comap_mfderiv_of_isLocalDiffeomorph isLocalDiffeomorph_subtype_val le_rfl
 
-/-- The restriction `x ↦ (dι_x)⁻¹ (D x)` of a distribution `D` to an open subset `U`, its pullback
-along the inclusion `ι : U → M`, is involutive exactly when `D` is involutive on `U`. -/
+/-- The restriction $`x \mapsto (d\iota_x)^{-1}(D(x))` of a distribution {lean}`D` to an open subset
+{lean}`U`, its pullback along the inclusion $`\iota : U \to M`, is involutive exactly when {lean}`D`
+is involutive on {lean}`U`. -/
 theorem isInvolutiveDistribution_comap_mfderiv_subtypeVal_iff (U : TopologicalSpace.Opens M) :
     IsInvolutiveDistribution I
         (fun x : U ↦ (D x).comap (mfderiv I I (Subtype.val : U → M) x).toLinearMap) ↔
@@ -741,15 +755,16 @@ theorem isInvolutiveDistribution_comap_mfderiv_subtypeVal_iff (U : TopologicalSp
   · exact (h.comap_mfderiv_of_isLocalDiffeomorph isLocalDiffeomorph_subtype_val le_rfl).mono
       fun x _ ↦ x.property
 
-/-- **Restriction of an involutive distribution to an open subset, pointwise form.** For an open
-subset `U` of `M`, the restriction `x ↦ D x` of an involutive distribution `D` to `U` is involutive.
-It reads `D x` in the tangent space of `U`, which is that of `M` by definition of `TangentSpace`. -/
+/-- *Restriction of an involutive distribution to an open subset, pointwise form.* For an open
+subset {lean}`U` of {lean}`M`, the restriction $`x \mapsto D x` of an involutive distribution
+{lean}`D` to {lean}`U` is involutive. It reads {lean}`D x` in the tangent space of {lean}`U`, which
+is that of {lean}`M` by definition of {name}`TangentSpace`. -/
 theorem IsInvolutiveDistribution.comp_subtypeVal (hD : IsInvolutiveDistribution I D)
     (U : TopologicalSpace.Opens M) : IsInvolutiveDistribution I (fun x : U ↦ D x) := by
   simpa only [Submodule.comap_mfderiv_subtype_val] using hD.comap_mfderiv_subtypeVal U
 
-/-- The restriction `x ↦ D x` of a distribution `D` to an open subset `U` is involutive exactly when
-`D` is involutive on `U`. -/
+/-- The restriction $`x \mapsto D x` of a distribution {lean}`D` to an open subset {lean}`U` is
+involutive exactly when {lean}`D` is involutive on {lean}`U`. -/
 theorem isInvolutiveDistribution_comp_subtypeVal_iff (U : TopologicalSpace.Opens M) :
     IsInvolutiveDistribution I (fun x : U ↦ D x) ↔ IsInvolutiveDistributionOn I D U := by
   simpa only [Submodule.comap_mfderiv_subtype_val] using
@@ -765,8 +780,8 @@ section Membership
 
 omit [CompleteSpace E]
 
-/-- If the differential of `h` carries `D` onto `D'`, then the differential of `h⁻¹` carries `D'`
-onto `D`. -/
+/-- If the differential of {lean}`h` carries {lean}`D` onto {lean}`D'`, then the differential of
+$`h^{-1}` carries {lean}`D'` onto {lean}`D`. -/
 theorem mem_iff_mfderiv_symm_apply_mem (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0)
     (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x)) (y : N) (w : TangentSpace J y) :
     w ∈ D' y ↔ mfderiv J I h.symm y w ∈ D (h.symm y) := by
@@ -780,16 +795,16 @@ theorem mem_iff_mfderiv_symm_apply_mem (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 
   refine Iff.trans ?_ (hDD' x _).symm
   rw [h.mfderiv_apply_mfderiv_symm_apply hn x w]
 
-/-- If the differential of `h` carries `D` onto `D'`, then the inverse of the differential of `h`
-at `x` carries `D' (h x)` back into `D x`. -/
+/-- If the differential of {lean}`h` carries {lean}`D` onto {lean}`D'`, then the inverse of the
+differential of {lean}`h` at {lean}`x` carries {lean}`D' (h x)` back into {lean}`D x`. -/
 theorem inverse_mfderiv_apply_mem (h : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0)
     (hDD' : ∀ x v, v ∈ D x ↔ mfderiv I J h x v ∈ D' (h x)) {x : M}
     {w : TangentSpace J (h x)} (hw : w ∈ D' (h x)) :
     (mfderiv I J h x).inverse w ∈ D x :=
   (hDD' x _).2 <| by rwa [(h.isInvertible_mfderiv hn).self_apply_inverse]
 
-/-- If the differentials of `h` and `g` carry `D` onto `D'` and `D'` onto `D''`, then the
-differential of the composite carries `D` onto `D''`. -/
+/-- If the differentials of {lean}`h` and {lean}`g` carry {lean}`D` onto {lean}`D'` and {lean}`D'`
+onto {lean}`D''`, then the differential of the composite carries {lean}`D` onto {lean}`D''`. -/
 theorem mem_iff_mfderiv_trans_apply_mem {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners 𝕜 G H''}
     {X : Type*} [TopologicalSpace X] [ChartedSpace H'' X]

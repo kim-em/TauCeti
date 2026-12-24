@@ -10,6 +10,8 @@ public import TauCeti.Topology.CategoryTheory.ComposableArrows
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # The first face of an étale groupoid's smooth nerve
 
@@ -47,7 +49,7 @@ def etaleChartedSpace (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total
       (by simpa only [Quiver.Total.comp_def] using continuous_comp (C := C)) ht n).chartedSpaceComap
 
 open TauCeti.IsTopologicalGroupoid in
-/-- The pulled-back charts make each level of the étale nerve a `C^r` manifold. -/
+/-- The pulled-back charts make each level of the étale nerve a $`C^r` manifold. -/
 theorem isManifold_etaleChartedSpace {r : ℕ∞ω} [IsManifold I r C]
     (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total C → C)) (n : ℕ) :
     letI := etaleChartedSpace (H := H) ht n
@@ -64,7 +66,7 @@ theorem isManifold_etaleChartedSpace {r : ℕ∞ω} [IsManifold I r C]
       |>.isManifold_chartedSpaceComap
 
 open TauCeti.IsTopologicalGroupoid in
-/-- The first face is a `C^r` local diffeomorphism for the charts pulled back from the tail. -/
+/-- The first face is a $`C^r` local diffeomorphism for the charts pulled back from the tail. -/
 theorem isLocalDiffeomorph_δ₀ {r : ℕ∞ω}
     (ht : IsLocalHomeomorph (Quiver.Total.right : Quiver.Total C → C)) (n : ℕ) :
     letI := etaleChartedSpace (H := H) ht n
@@ -80,7 +82,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [ChartedSpace H' (Quiver.Total C)]
 
 open TauCeti.IsTopologicalGroupoid in
-/-- For a `C^r` étale groupoid, taking the first vertex is a `C^r` local diffeomorphism
+/-- For a $`C^r` étale groupoid, taking the first vertex is a $`C^r` local diffeomorphism
 on each nerve level. -/
 theorem isLocalDiffeomorph_left {r : ℕ∞ω}
     (hs : IsLocalDiffeomorph J I r (Quiver.Total.left : Quiver.Total C → C))

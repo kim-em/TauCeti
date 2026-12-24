@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Foliation.AdaptedChart
 public import TauCeti.Geometry.Manifold.Foliation.PlaqueChain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of sliding endpoint maps
@@ -15,12 +18,12 @@ A sliding is only required to depend continuously on its parameter. Nevertheless
 transversals its endpoint map is a local diffeomorphism: in transverse coordinates it is a
 finite composite of the transitions of a good foliation cover.
 
-`TauCeti.Foliation.IsGoodFoliationCover.exists_partialDiffeomorph_of_isSliding` factors the
+{forward}`TauCeti.Foliation.IsGoodFoliationCover.exists_partialDiffeomorph_of_isSliding` factors the
 endpoint map through the initial transverse projection and a partial diffeomorphism to the
 ending transversal. The starting map need not be a transversal. This also gives smoothness
 of the endpoint whenever the starting map is smooth.
 
-`TauCeti.Foliation.IsGoodFoliationCover.isLocalDiffeomorphOn_of_isSliding` applies this to
+{forward}`TauCeti.Foliation.IsGoodFoliationCover.isLocalDiffeomorphOn_of_isSliding` applies this to
 two transversals, at every parameter of the sliding. Thus the germ obtained by sliding along
 a leafwise path is the germ of a diffeomorphism between open subsets of the transversals.
 
@@ -29,7 +32,7 @@ play no further role once the transverse transition maps and the chain formula a
 
 ## References
 
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008),
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008),
   §2.2, arXiv:math/0504095v2, pp. 8–11.
 -/
 

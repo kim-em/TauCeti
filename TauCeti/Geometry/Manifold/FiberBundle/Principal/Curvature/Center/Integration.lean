@@ -9,25 +9,31 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Center.Cohomology
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact central forms against the parallel sections of the central local system
 
-Let `P → B` be a smooth principal `K`-bundle whose structure group `K` is a compact Lie group,
-possibly disconnected, over a closed oriented manifold `B` of dimension `n + 1`, and let `κ` be a
-bilinear form on the Lie algebra `𝔨` invariant under the adjoint action. The parallel sections
-`ξ ∈ H⁰(B; 𝔷_P)` of the flat bundle `𝔷_P = P ×_Ad 𝔷` are the closed central zero-forms. This file
-shows that the exact central top forms pair to zero with them under integration
-(`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`): if
-`η = d^𝔷 a`, then `κ(η, ξ) = d κ(a, ξ)` since `dξ = 0`, and Stokes' theorem applies.
+Let $`P \to B` be a smooth principal $`K`-bundle whose structure group $`K` is a compact Lie group,
+possibly disconnected, over a closed oriented manifold $`B` of dimension $`n + 1`, and let $`\kappa`
+be a bilinear form on the Lie algebra $`\mathfrak{k}` invariant under the adjoint action. The
+parallel sections $`\xi \in H^0(B; \mathfrak{z}_P)` of the flat bundle
+$`\mathfrak{z}_P = P \times_{\operatorname{Ad}} \mathfrak{z}` are the closed central zero-forms.
+This file shows that the exact central top forms pair to zero with them under integration
+({forward}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`):
+if $`\eta = d^{\mathfrak{z}} a`, then $`\kappa(\eta, \xi) = d \kappa(a, \xi)` since $`d\xi = 0`, and
+Stokes' theorem applies.
 
-For `κ` nondegenerate on `𝔷`, the converse, that a central top form pairing to zero with every
-parallel section of `𝔷_P` is exact, is twisted Poincaré duality for `𝔷_P` and is not proved here.
+For $`\kappa` nondegenerate on $`\mathfrak{z}`, the converse, that a central top form pairing to
+zero with every parallel section of $`\mathfrak{z}_P` is exact, is twisted Poincaré duality for
+$`\mathfrak{z}_P` and is not proved here.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`: exact
-  central top forms annihilate `H⁰(B; 𝔷_P)`.
+* {forward}`TauCeti.PrincipalBundle.integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms`:
+  exact central top forms annihilate $`H^0(B; \mathfrak{z}_P)`.
 -/
 
 public section
@@ -56,9 +62,9 @@ variable {B G : Type*}
   (hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
     (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v)
 
-/-- **The exact central top forms annihilate the parallel sections of `𝔷_P`**: on a closed
-oriented manifold of dimension `n + 1`, `∫_B κ(η, ξ) = 0` for an exact central `(n + 1)`-form `η`
-and a section `ξ ∈ H⁰(B; 𝔷_P)`. -/
+/-- *The exact central top forms annihilate the parallel sections of $`\mathfrak{z}_P`*: on a closed
+oriented manifold of dimension $`n + 1`, $`\int_B \kappa(\eta, \xi) = 0` for an exact central
+$`(n + 1)`-form {lean}`η` and a section $`\xi \in H^0(B; \mathfrak{z}_P)`. -/
 theorem integralTopFormₗ_adPairing_eq_zero_of_mem_adCenterExactForms {n : ℕ}
     (o : Manifold.Orientation IB B (Fin (n + 1))) {η : adTensorialForms G P IB IG (n + 1)}
     (hη : η ∈ adCenterExactForms G P IB IG (n + 1)) {ξ : adTensorialForms G P IB IG 0}

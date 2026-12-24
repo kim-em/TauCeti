@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Lie.FundamentalVectorField.Isotropy
 public import TauCeti.Geometry.Manifold.Riemannian.Invariant
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity principle for smooth actions of compact groups
 
-Let a compact group `G`, itself a manifold, act smoothly on a connected Hausdorff σ-compact
-manifold `M` without boundary. If an element `g` fixes a point `p` of `M` and has derivative the
-identity at `p`, then it acts as the identity on all of `M`
-(`TauCeti.smul_eq_self_of_mfderiv_eq_id`). This applies in particular when `g` acts as the
-identity on a neighbourhood of `p` (`TauCeti.smul_eq_self_of_eventuallyEq_id`). So if the action is
-effective, the only element fixing a point with derivative the identity there is `1`
-(`TauCeti.eq_one_of_mfderiv_eq_id`), and the only element acting as the identity near some point
-is `1` (`TauCeti.eq_one_of_eventuallyEq_id`).
+Let a compact group $`G`, itself a manifold, act smoothly on a connected Hausdorff σ-compact
+manifold $`M` without boundary. If an element $`g` fixes a point $`p` of $`M` and has derivative the
+identity at $`p`, then it acts as the identity on all of $`M`
+({forward}`TauCeti.smul_eq_self_of_mfderiv_eq_id`). This applies in particular when $`g` acts as the
+identity on a neighbourhood of $`p` ({forward}`TauCeti.smul_eq_self_of_eventuallyEq_id`). So if the
+action is effective, the only element fixing a point with derivative the identity there is $`1`
+({forward}`TauCeti.eq_one_of_mfderiv_eq_id`), and the only element acting as the identity near some
+point is $`1` ({forward}`TauCeti.eq_one_of_eventuallyEq_id`).
 
-The proof chooses a smooth Riemannian metric on `M` preserved by `G`, the Haar average of an
-arbitrary one (`TauCeti.of_forall_riemannianBundle_inner_mfderiv`). Then `x ↦ g • x` is
-a Riemannian isometry with the same value and differential as the identity at the given point, and
-an isometry of a connected manifold is determined by these first-order data
-(`TauCeti.RiemannianIsometry.ext_of_mfderiv_eq`).
+The proof chooses a smooth Riemannian metric on $`M` preserved by $`G`, the Haar average of an
+arbitrary one ({name}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`). Then
+$`x \mapsto g \cdot x` is a Riemannian isometry with the same value and differential as the identity
+at the given point, and an isometry of a connected manifold is determined by these first-order data
+({name}`TauCeti.RiemannianIsometry.ext_of_mfderiv_eq`).
 
 For an element of finite order the same conclusion holds without compactness of the group, by
-Bochner linearization (`TauCeti.subset_interior_fixedBy_of_isPreconnected`).
+Bochner linearization ({name}`TauCeti.subset_interior_fixedBy_of_isPreconnected`).
 
 For a compact Lie group acting effectively, the infinitesimal form is that the linearized isotropy
-action `ξ ↦ A_ξ` of the isotropy algebra `𝔤_p` on `T_p M` is injective
-(`TauCeti.injective_isotropyLinearization`): if `A_ξ = 0`, every `d(exp (t ξ))_p` is the identity,
-so every `exp (t ξ)` acts trivially and `ξ = 0`.
+action $`\xi \mapsto A_{\xi}` of the isotropy algebra $`\mathfrak{g}_p` on $`T_p M` is injective
+({forward}`TauCeti.injective_isotropyLinearization`): if $`A_{\xi} = 0`, every $`d(\exp (t \xi))_p`
+is the identity, so every $`\exp(t(\xi))` acts trivially and $`\xi = 0`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 5.22.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 5.22.
 -/
 
 public section
@@ -57,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace H' G] [IsManifold J ∞ G] [MulAction G M] [ContMDiffSMul J I ∞ G M]
 
 include I J in
-/-- **The first-order identity principle for compact group actions.** If an element of a compact
+/-- *The first-order identity principle for compact group actions.* If an element of a compact
 group acting smoothly on a connected manifold fixes a point and has derivative the identity there,
 it acts as the identity everywhere. -/
 theorem smul_eq_self_of_mfderiv_eq_id (g : G) {p : M} (hp : g • p = p)
@@ -81,7 +84,7 @@ theorem smul_eq_self_of_mfderiv_eq_id (g : G) {p : M} (hp : g • p = p)
   simpa [hΦ] using congrArg (· x) (DFunLike.coe_fn_eq.2 (Φ.ext_of_mfderiv_eq _ hΦp hd'))
 
 include I J in
-/-- **The identity principle for compact group actions.** If an element of a compact group acting
+/-- *The identity principle for compact group actions.* If an element of a compact group acting
 smoothly on a connected manifold acts as the identity near one point, it acts as the identity
 everywhere. -/
 theorem smul_eq_self_of_eventuallyEq_id (g : G) {p : M}
@@ -94,18 +97,18 @@ theorem smul_eq_self_of_eventuallyEq_id (g : G) {p : M}
     (DFunLike.congr_fun (mfderiv_id (I := I) (x := p)) v)
 
 include I J in
-/-- **Effective compact group actions are free on first-order frames.** If a compact group acts
+/-- *Effective compact group actions are free on first-order frames.* If a compact group acts
 smoothly and effectively on a connected manifold, the only element fixing a point with derivative
-the identity there is `1`. -/
+the identity there is $`1`. -/
 theorem eq_one_of_mfderiv_eq_id [FaithfulSMul G M] {g : G} {p : M} (hp : g • p = p)
     (hd : mfderiv I I (fun x : M ↦ g • x) p = ContinuousLinearMap.id ℝ (TangentSpace I p)) :
     g = 1 :=
   eq_of_smul_eq_smul fun x ↦ by rw [smul_eq_self_of_mfderiv_eq_id I J g hp hd x, one_smul]
 
 include I J in
-/-- **Effective compact group actions are effective near every point.** If a compact group acts
+/-- *Effective compact group actions are effective near every point.* If a compact group acts
 smoothly and effectively on a connected manifold, the only element acting as the identity near a
-point is `1`. -/
+point is $`1`. -/
 theorem eq_one_of_eventuallyEq_id [FaithfulSMul G M] {g : G} {p : M}
     (hg : (fun x : M ↦ g • x) =ᶠ[𝓝 p] id) : g = 1 :=
   eq_of_smul_eq_smul fun x ↦ by rw [smul_eq_self_of_eventuallyEq_id I J g hg x, one_smul]
@@ -118,9 +121,9 @@ attribute [local instance] ContMDiffMul.boundarylessManifold
 variable [CompleteSpace E] [CompleteSpace E'] [LieGroup J ∞ G]
 
 omit [IsManifold J ∞ G] in
-/-- **For an effective compact group action, the linearized isotropy action is injective.** If a
+/-- *For an effective compact group action, the linearized isotropy action is injective.* If a
 compact Lie group acts smoothly and effectively on a connected manifold, the linearized isotropy
-action `ξ ↦ A_ξ` of the isotropy algebra `𝔤_p` on `T_p M` is injective. -/
+action $`\xi \mapsto A_{\xi}` of the isotropy algebra $`\mathfrak{g}_p` on $`T_p M` is injective. -/
 theorem injective_isotropyLinearization [FaithfulSMul G M] (p : M) :
     Function.Injective (isotropyLinearization I p :
       (InfinitesimalAction.fundamental J G I M).isotropy p →ₗ[ℝ] E →L[ℝ] E) := by

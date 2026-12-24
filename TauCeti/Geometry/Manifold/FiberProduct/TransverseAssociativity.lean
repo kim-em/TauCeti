@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberProduct.Submersion
 import TauCeti.LinearAlgebra.Submodule.FiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversality of associative binary fibre products
 
-Let `f : X → B`, `g : Y → B`, `h : Y → C` and `k : Z → C` be smooth maps, with `f` and `g`
-transverse and `h` and `k` transverse. Then `X ×_B Y` and `Y ×_C Z` are manifolds
-(`TauCeti.transverseFiberProductChartedSpace`), and the matching triples `(x, y, z)`, with
-`f x = g y` and `h y = k z`, can be grouped in two ways:
+Let $`f : X \to B`, $`g : Y \to B`, $`h : Y \to C` and $`k : Z \to C` be smooth maps, with $`f` and
+$`g` transverse and $`h` and $`k` transverse. Then $`X \times_B Y` and $`Y \times_C Z` are manifolds
+({name}`TauCeti.transverseFiberProductChartedSpace`), and the matching triples $`(x, y, z)`, with
+$`f(x) = g(y)` and $`h(y) = k(z)`, can be grouped in two ways:
 
-* as `(X ×_B Y) ×_C Z`, the fibre product of `(x, y) ↦ h y` and `k`;
-* as `X ×_B (Y ×_C Z)`, the fibre product of `f` and `(y, z) ↦ g y`.
+* as $`(X \times_B Y) \times_C Z`, the fibre product of $`(x, y) \mapsto h y` and $`k`;
+* as $`X \times_B (Y \times_C Z)`, the fibre product of $`f` and $`(y, z) \mapsto g y`.
 
 This file shows that the first of these fibre products is transverse exactly when the second is
-(`TauCeti.transverse_fiberProduct_assoc_iff`). Both conditions say that
-`(u, v, w) ↦ (df u - dg v, dh v - dk w)` is onto `T_b B × T_c C` at every matching triple. The
-differential of the projection `X ×_B Y → Y` has range `dg⁻¹(range df)`
-(`TauCeti.range_mfderiv_snd_transverseFiberProduct`), so the differential of `(x, y) ↦ h y` has
-range `dh (dg⁻¹(range df))`; likewise the differential of `(y, z) ↦ g y` on `Y ×_C Z` has range
-`dg (dh⁻¹(range dk))` (`TauCeti.range_mfderiv_fst_transverseFiberProduct`). So the comparison is
-the linear statement `LinearMap.map_comap_range_sup_range_eq_top_iff`.
+({forward}`TauCeti.transverse_fiberProduct_assoc_iff`). Both conditions say that
+$`(u, v, w) \mapsto (df u - dg v, dh v - dk w)` is onto $`T_b B \times T_c C` at every matching
+triple. The differential of the projection $`X \times_B Y \to Y` has range
+$`dg^{-1}(\operatorname{range} df)` ({name}`TauCeti.range_mfderiv_snd_transverseFiberProduct`), so
+the differential of $`(x, y) \mapsto h y` has range $`dh(dg^{-1}(\operatorname{range} df))`;
+likewise the differential of $`(y, z) \mapsto g y` on $`Y \times_C Z` has range
+$`dg(dh^{-1}(\operatorname{range} dk))` ({name}`TauCeti.range_mfderiv_fst_transverseFiberProduct`).
+So the comparison is the linear statement {name}`LinearMap.map_comap_range_sup_range_eq_top_iff`.
 
-When both groupings are transverse, both iterated fibre products are manifolds, and the
-associator `TauCeti.fiberProductAssocDiffeomorph` identifies them. This is the setting of the
-associativity of transverse composition of correspondences.
+When both groupings are transverse, both iterated fibre products are manifolds, and the associator
+{name (scope := "TauCeti.Geometry.Manifold.FiberProduct.Associativity")}`TauCeti.fiberProductAssocDiffeomorph`
+identifies them. This is the setting of the associativity of transverse composition of
+correspondences.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Theorem 6.30
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Theorem 6.30
   (transverse preimages).
 -/
 
@@ -68,10 +73,11 @@ local notation "KXY" => 𝓘(ℝ, Fin (finrank ℝ EX + finrank ℝ EY - finrank
 /-- The model of the transverse fibre product `Y ×_C Z`. -/
 local notation "KYZ" => 𝓘(ℝ, Fin (finrank ℝ EY + finrank ℝ EZ - finrank ℝ EC) → ℝ)
 
-/-- **The transversality of an iterated fibre product does not depend on the grouping.** Let
-`f : X → B` and `g : Y → B` be transverse, and let `h : Y → C` and `k : Z → C` be transverse.
-Then `(x, y) ↦ h y` on the fibre product `X ×_B Y` is transverse to `k` exactly when `f` is
-transverse to `(y, z) ↦ g y` on the fibre product `Y ×_C Z`. -/
+/-- *The transversality of an iterated fibre product does not depend on the grouping.* Let
+$`f : X \to B` and $`g : Y \to B` be transverse, and let $`h : Y \to C` and $`k : Z \to C` be
+transverse. Then $`(x, y) \mapsto h y` on the fibre product $`X \times_B Y` is transverse to
+{lean}`k` exactly when {lean}`f` is transverse to $`(y, z) \mapsto g y` on the fibre product
+$`Y \times_C Z`. -/
 theorem transverse_fiberProduct_assoc_iff (hn : 1 ≤ n) (hf : ContMDiff IX IB n f)
     (hg : ContMDiff IY IB n g) (hh : ContMDiff IY IC n h) (hk : ContMDiff IZ IC n k)
     (hfg : ∀ p : X × Y, f p.1 = g p.2 →

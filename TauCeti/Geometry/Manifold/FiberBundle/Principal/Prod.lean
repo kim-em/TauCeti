@@ -8,25 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal
 public import TauCeti.Geometry.Manifold.FiberBundle.Prod
 public import TauCeti.Topology.FiberBundle.Principal.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibre products of principal bundles
 
-`TauCeti.PrincipalBundle.FiberProd.instContMDiffFiberBundle` specializes
-`Bundle.Prod.instContMDiffFiberBundle` to the principal-bundle fibre product.
+{forward}`TauCeti.PrincipalBundle.FiberProd.instContMDiffFiberBundle` specializes
+{name}`Bundle.Prod.instContMDiffFiberBundle` to the principal-bundle fibre product.
 
-The two projections `(p, q) ↦ p` and `(p, q) ↦ q` from the total space of the fibre product to
-those of the factors are smooth (`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_fst`,
-`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_snd`), and they are equivariant along
-the projections of `G × H` onto its factors
-(`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_fst_op_smul`,
-`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_snd_op_smul`).
+The two projections $`(p, q) \mapsto p` and $`(p, q) \mapsto q` from the total space of the fibre
+product to those of the factors are smooth
+({forward}`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_fst`,
+{forward}`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_snd`), and they are equivariant
+along the projections of $`G \times H` onto its factors
+({forward}`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_fst_op_smul`,
+{forward}`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_snd_op_smul`).
 
-Conversely, fibrewise maps `φ : R → P` and `ψ : R → Q` from a third bundle `R` combine to the map
-`r ↦ (φ r, ψ r)` into the fibre product, which is smooth exactly when `φ` and `ψ` are
-(`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_mk_iff`), and equivariant along
-`(ρ, χ) : K →* G × H` when `φ` is equivariant along `ρ` and `ψ` along `χ`
-(`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_mk_op_smul`).
+Conversely, fibrewise maps $`\varphi : R \to P` and $`\psi : R \to Q` from a third bundle $`R`
+combine to the map $`r \mapsto (\varphi r, \psi r)` into the fibre product, which is smooth exactly
+when $`\varphi` and $`\psi` are
+({forward}`TauCeti.PrincipalBundle.FiberProd.contMDiff_fiberwiseMap_mk_iff`), and equivariant along
+$`(\rho, \chi)`, a monoid homomorphism from $`K` to $`G \times H` when $`\varphi` is equivariant
+along $`\rho` and $`\psi` along $`\chi`
+({forward}`TauCeti.PrincipalBundle.FiberProd.fiberwiseMap_mk_op_smul`).
 -/
 
 public section
@@ -59,8 +65,8 @@ instance instContMDiffFiberBundle [ContMDiffFiberBundle n G P IB IG]
   letI : ∀ b, Zero (Q b) := zeroFromOne (G := H)
   inferInstanceAs (ContMDiffFiberBundle n (G × H) (P ×ᵇ Q) IB (IG.prod IH))
 
-/-- The projection `(p, q) ↦ p` from the total space of the fibre product to that of `P` is
-smooth. -/
+/-- The projection $`(p, q) \mapsto p` from the total space of the fibre product to that of
+{lean}`P` is smooth. -/
 theorem contMDiff_fiberwiseMap_fst :
     ContMDiff (IB.prod (IG.prod IH)) (IB.prod IG) n
       (fiberwiseMap (F := G × H) (F' := G) fun b (z : FiberProd P Q b) ↦ z.fst) := by
@@ -69,8 +75,8 @@ theorem contMDiff_fiberwiseMap_fst :
   rw [ManifoldTotalSpace.fiberwiseMap_eq]
   exact Bundle.Prod.contMDiff_totalSpaceMk_fst (P := P) (Q := Q)
 
-/-- The projection `(p, q) ↦ q` from the total space of the fibre product to that of `Q` is
-smooth. -/
+/-- The projection $`(p, q) \mapsto q` from the total space of the fibre product to that of
+{lean}`Q` is smooth. -/
 theorem contMDiff_fiberwiseMap_snd :
     ContMDiff (IB.prod (IG.prod IH)) (IB.prod IH) n
       (fiberwiseMap (F := G × H) (F' := H) fun b (z : FiberProd P Q b) ↦ z.snd) := by
@@ -86,9 +92,9 @@ variable {K EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace 𝕜 EK] [Topolo
   {R : B → Type*} [TopologicalSpace (TotalSpace K R)] [∀ b, TopologicalSpace (R b)]
   [FiberBundle K R] {φ : ∀ b, R b → P b} {ψ : ∀ b, R b → Q b}
 
-/-- **Smooth maps into the fibre product.** For fibrewise maps `φ : R → P` and `ψ : R → Q` over
-the identity of the base, `r ↦ (φ r, ψ r)` is smooth on total spaces exactly when `φ` and `ψ`
-are. -/
+/-- *Smooth maps into the fibre product.* For fibrewise maps $`\varphi : R \to P` and
+$`\psi : R \to Q` over the identity of the base, $`r \mapsto (\varphi r, \psi r)` is smooth on total
+spaces exactly when {lean}`φ` and {lean}`ψ` are. -/
 theorem contMDiff_fiberwiseMap_mk_iff :
     ContMDiff (IB.prod IK) (IB.prod (IG.prod IH)) n
         (fiberwiseMap (F := K) (F' := G × H) fun b (r : R b) ↦ mk (φ b r) (ψ b r)) ↔
@@ -110,25 +116,26 @@ omit [TopologicalSpace B] [TopologicalSpace G] [TopologicalSpace H] [∀ b, Topo
 
 variable [Group G] [Group H] [∀ b, MulAction Gᵐᵒᵖ (P b)] [∀ b, MulAction Hᵐᵒᵖ (Q b)]
 
-/-- The projection `(p, q) ↦ p` is equivariant along the projection `G × H → G`:
-`(p · g, q · h) ↦ p · g`. -/
+/-- The projection $`(p, q) \mapsto p` is equivariant along the projection $`G \times H \to G`:
+$`(p \cdot g, q \cdot h) \mapsto p \cdot g`. -/
 theorem fiberwiseMap_fst_op_smul (g : G × H) (z : ManifoldTotalSpace (G × H) (FiberProd P Q)) :
     fiberwiseMap (F := G × H) (F' := G) (fun b (z : FiberProd P Q b) ↦ z.fst) (op g • z) =
       op g.1 • fiberwiseMap (F := G × H) (F' := G) (fun b (z : FiberProd P Q b) ↦ z.fst) z :=
   ManifoldTotalSpace.fiberwiseMap_smul (f := fun a : (G × H)ᵐᵒᵖ ↦ op (unop a).1)
     (fun _ _ _ ↦ fst_smul _ _) (op g) z
 
-/-- The projection `(p, q) ↦ q` is equivariant along the projection `G × H → H`:
-`(p · g, q · h) ↦ q · h`. -/
+/-- The projection $`(p, q) \mapsto q` is equivariant along the projection $`G \times H \to H`:
+$`(p \cdot g, q \cdot h) \mapsto q \cdot h`. -/
 theorem fiberwiseMap_snd_op_smul (g : G × H) (z : ManifoldTotalSpace (G × H) (FiberProd P Q)) :
     fiberwiseMap (F := G × H) (F' := H) (fun b (z : FiberProd P Q b) ↦ z.snd) (op g • z) =
       op g.2 • fiberwiseMap (F := G × H) (F' := H) (fun b (z : FiberProd P Q b) ↦ z.snd) z :=
   ManifoldTotalSpace.fiberwiseMap_smul (f := fun a : (G × H)ᵐᵒᵖ ↦ op (unop a).2)
     (fun _ _ _ ↦ snd_smul _ _) (op g) z
 
-/-- **Equivariance of a pair of maps into the fibre product.** If `φ : R → P` is equivariant along
-`ρ : K →* G` and `ψ : R → Q` along `χ : K →* H`, then `r ↦ (φ r, ψ r)` is equivariant along
-`(ρ, χ) : K →* G × H` on the charted total spaces. -/
+/-- *Equivariance of a pair of maps into the fibre product.* If $`\varphi : R \to P` is equivariant
+along {lean}`ρ : K →* G` and $`\psi : R \to Q` along {lean}`χ : K →* H`, then
+$`r \mapsto (\varphi r, \psi r)` is equivariant along {lean}`(ρ, χ) : K →* G × H` on the charted
+total spaces. -/
 theorem fiberwiseMap_mk_op_smul {K : Type*} [Group K] {R : B → Type*}
     [∀ b, MulAction Kᵐᵒᵖ (R b)] [TopologicalSpace (TotalSpace K R)] {ρ : K →* G} {χ : K →* H}
     {φ : ∀ b, R b → P b} {ψ : ∀ b, R b → Q b}

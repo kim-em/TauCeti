@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Geometry.Lie.FundamentalVectorField
 public import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior derivative of a one-form on fundamental vector fields
 
-Let a Lie group `G` act smoothly on the left on a manifold `M`, with fundamental vector fields
-`ξ ↦ ξ_M`. If a one-form `α` on `M` pairs every fundamental vector field with a constant, so that
-`α(ξ_M) = a(ξ)` for a linear functional `a` on the Lie algebra `𝔤`, then on two fundamental
-vector fields its exterior derivative is
+Let a Lie group $`G` act smoothly on the left on a manifold $`M`, with fundamental vector fields
+$`\xi \mapsto \xi_M`. If a one-form $`\alpha` on $`M` pairs every fundamental vector field with a
+constant, so that $`\alpha(\xi_M) = a(\xi)` for a linear functional $`a` on the Lie algebra
+$`\mathfrak{g}`, then on two fundamental vector fields its exterior derivative is
 
-`dα(ξ_M, η_M) = a ⁅ξ, η⁆`
+$`d\alpha(\xi_M, \eta_M) = a([\xi, \eta])`
 
-(`TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`). Indeed, in the
-invariant formula `dα(X, Y) = X(α Y) - Y(α X) - α [X, Y]` the first two terms differentiate
-constants, and `[ξ_M, η_M] = -⁅ξ, η⁆_M` for a left action
-(`TauCeti.mlieBracket_fundamentalVectorField`).
+({forward}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`). Indeed, in the
+invariant formula $`d\alpha(X, Y) = X(\alpha(Y)) - Y(\alpha(X)) - \alpha([X, Y])` the first two
+terms differentiate constants, and $`[\xi_M, \eta_M] = -[\xi, \eta]_M` for a left action
+({name}`TauCeti.mlieBracket_fundamentalVectorField`).
 
-No invariance of `α` is assumed. When `α` is moreover invariant under all of `G`, its exterior
-derivative vanishes on every fundamental vector field
-(`TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`), so `a` then vanishes on brackets.
-When `α` is only invariant under a subgroup, as for the pairing `⟨c, A⟩` of a value `c ∈ 𝔤*` with a
-connection form `A`, invariant under the coadjoint stabilizer of `c`, the identity computes `dα`
-along the orbits: with `a = -c` it is minus the Kirillov–Kostant–Souriau form `c ⁅ξ, η⁆`.
+No invariance of $`\alpha` is assumed. When $`\alpha` is moreover invariant under all of $`G`, its
+exterior derivative vanishes on every fundamental vector field
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.InvariantForm")}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`),
+so $`a` then vanishes on brackets. When $`\alpha` is only invariant under a subgroup, as for the
+pairing $`\langle c, A\rangle` of a value $`c \in \mathfrak{g}^*` with a connection form $`A`,
+invariant under the coadjoint stabilizer of $`c`, the identity computes $`d\alpha` along the orbits:
+with $`a = -c` it is minus the Kirillov–Kostant–Souriau form $`c([\xi, \eta])`.
 
 ## Main results
 
-* `TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`:
-  `dα(ξ_M, η_M) = a ⁅ξ, η⁆` when `α(ζ_M) = a(ζ)` for every `ζ`.
+* {forward}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`:
+  $`d\alpha(\xi_M, \eta_M) = a([\xi, \eta])` when $`\alpha(\zeta_M) = a(\zeta)` for every $`\zeta`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 14.29 (the invariant formula for the exterior
   derivative of a one-form) and Theorem 20.18 (brackets of fundamental vector fields).
 -/
@@ -57,9 +61,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M]
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
-/-- **The exterior derivative of a one-form on two fundamental vector fields.** If a one-form `α`
-pairs every fundamental vector field with a constant, `α(ζ_M) = a(ζ)` for a linear functional `a`
-on the Lie algebra, then `dα(ξ_M, η_M) = a ⁅ξ, η⁆` at every point. -/
+/-- *The exterior derivative of a one-form on two fundamental vector fields.* If a one-form
+{lean}`α` pairs every fundamental vector field with a constant, $`\alpha(\zeta_M) = a(\zeta)` for a
+linear functional {lean}`a` on the Lie algebra, then $`d\alpha(\xi_M, \eta_M) = a([\xi, \eta])` at
+every point. -/
 theorem mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField {α : SmoothForm I' M ℝ 1}
     {a : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hα : ∀ x ζ, α.val x ![fundamentalVectorField I' ζ x] = a ζ) (ξ η : GroupLieAlgebra I G)

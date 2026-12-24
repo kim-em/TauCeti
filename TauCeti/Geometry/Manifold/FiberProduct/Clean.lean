@@ -9,41 +9,47 @@ public import Mathlib.Basic.Rel
 public import TauCeti.Geometry.Manifold.MFDeriv.Prod
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 public import TauCeti.Geometry.Manifold.Submersion.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clean composites of smooth correspondences
 
-Let `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃` be smooth maps, viewed as correspondences
-`M₁ ⇝ M₂` and `M₂ ⇝ M₃`. Their relational composite is the image of the fibre product
-`L₁ ×_{M₂} L₂ = {(x, y) | (f x).2 = (g y).1}` under `(x, y) ↦ ((f x).1, (g y).2)`. When the
-fibre product is not transverse, this map can have an *excess* kernel, and the composite is
-only an immersed manifold after the excess directions are divided out.
+Let $`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3` be smooth maps, viewed as
+correspondences $`M_1 \rightsquigarrow M_2` and $`M_2 \rightsquigarrow M_3`. Their relational
+composite is the image of the fibre product
+$`L_1 \times_{M_2} L_2 = \{(x, y) \mid \operatorname{pr}_2(f(x)) = \operatorname{pr}_1(g(y))\}`
+under $`(x, y) \mapsto (\operatorname{pr}_1(f(x)), \operatorname{pr}_2(g(y)))`. When the fibre
+product is not transverse, this map can have an _excess_ kernel, and the composite is only an
+immersed manifold after the excess directions are divided out.
 
-`TauCeti.IsCleanComposite` records the data of such a clean composite: a manifold `C` with maps
-`a : C → L₁` and `b : C → L₂` into the fibre product which parametrize it on tangent spaces, a
-surjective submersion `q : C → Q` onto a boundaryless manifold whose vertical vectors
-are exactly the excess directions, and the descended map `j : Q → M₁ × M₃`. For smooth `f` and
-`g`, the descended map is smooth (`TauCeti.IsCleanComposite.contMDiff`) and an immersion
-(`TauCeti.IsCleanComposite.isImmersion`). When `(a, b)` reaches every point of the fibre
-product, the image of `j` is the composite of the relations `f` and `g`, that is of their images
-(`TauCeti.IsCleanComposite.range_eq`).
+{forward}`TauCeti.IsCleanComposite` records the data of such a clean composite: a manifold $`C` with
+maps $`a : C \to L_1` and $`b : C \to L_2` into the fibre product which parametrize it on tangent
+spaces, a surjective submersion $`q : C \to Q` onto a boundaryless manifold whose vertical vectors
+are exactly the excess directions, and the descended map $`j : Q \to M_1 \times M_3`. For smooth
+$`f` and $`g`, the descended map is smooth ({forward}`TauCeti.IsCleanComposite.contMDiff`) and an
+immersion ({forward}`TauCeti.IsCleanComposite.isImmersion`). When $`(a, b)` reaches every point of
+the fibre product, the image of $`j` is the composite of the relations $`f` and $`g`, that is of
+their images ({forward}`TauCeti.IsCleanComposite.range_eq`).
 
-The last statement gives **associativity** of clean composition. For three correspondences
-`f`, `g` and `k`, the left grouping composes the clean composite `j₁₂` of `f` and `g` with `k`,
-and the right grouping composes `f` with the clean composite `j₂₃` of `g` and `k`. When all four
+The last statement gives *associativity* of clean composition. For three correspondences $`f`, $`g`
+and $`k`, the left grouping composes the clean composite $`j_{12}` of $`f` and $`g` with $`k`, and
+the right grouping composes $`f` with the clean composite $`j_{23}` of $`g` and $`k`. When all four
 clean composites exist and reach every point of their fibre products, both groupings have image
-`range f ○ range g ○ range k`, by associativity of the composition of relations
-(`SetRel.comp_assoc`). So when both final composites are topological embeddings, they are smooth
-embeddings with the same image, and a diffeomorphism of their sources carries one to the other
-(`TauCeti.IsCleanComposite.exists_diffeomorph_assoc`). Neither grouping needs its intermediate
-composite to be embedded. Unlike the transverse case, the existence of one grouping does not
-produce the other: the smooth excess quotients are hypotheses, not consequences.
+$`\operatorname{range} f \circ \operatorname{range} g \circ \operatorname{range} k`, by
+associativity of the composition of relations ({name}`SetRel.comp_assoc`). So when both final
+composites are topological embeddings, they are smooth embeddings with the same image, and a
+diffeomorphism of their sources carries one to the other
+({forward}`TauCeti.IsCleanComposite.exists_diffeomorph_assoc`). Neither grouping needs its
+intermediate composite to be embedded. Unlike the transverse case, the existence of one grouping
+does not produce the other: the smooth excess quotients are hypotheses, not consequences.
 
 ## References
 
-* A. Weinstein, *Symplectic categories*, Portugaliae Mathematica 67 (2010), 261–278
+* A. Weinstein, _Symplectic categories_, Portugaliae Mathematica 67 (2010), 261–278
   (clean composition of canonical relations, and the failure of unrestricted composition).
-* V. Guillemin, S. Sternberg, *Semi-classical analysis*, International Press, 2013, Chapter 4
+* V. Guillemin, S. Sternberg, _Semi-classical analysis_, International Press, 2013, Chapter 4
   (clean intersections and the composition of canonical relations).
 -/
 
@@ -75,27 +81,28 @@ variable {EL₁ HL₁ L₁ EL₂ HL₂ L₂ EC HC C EQ HQ Q : Type*}
   {j : Q → M₁ × M₃}
 
 variable (I₁ I₂ I₃ K₁ K₂ KC KQ) in
-/-- **Clean composites of correspondences.** The map `j : Q → M₁ × M₃` is a clean composite of
-the correspondences `f : L₁ → M₁ × M₂` and `g : L₂ → M₂ × M₃`, presented by the manifold `C`:
+/-- *Clean composites of correspondences.* The map $`j : Q \to M_1 \times M_3` is a clean composite
+of the correspondences $`f : L_1 \to M_1 \times M_2` and $`g : L_2 \to M_2 \times M_3`, presented by
+the manifold {lean}`C`:
 
-* the smooth maps `a : C → L₁` and `b : C → L₂` land in the fibre product,
-  `(f (a c)).2 = (g (b c)).1`;
-* `(da, db)` maps each tangent space of `C` onto the linear fibre product of the tangent spaces,
-  the pairs `(u, w)` with `(df u).2 = (dg w).1`;
-* `q : C → Q` is a surjective smooth submersion, and `j ∘ q` is the composite
-  `c ↦ ((f (a c)).1, (g (b c)).2)`;
-* the vertical vectors of `q` are exactly the excess directions, the tangent vectors `ξ` with
-  `(df (da ξ)).1 = 0` and `(dg (db ξ)).2 = 0`.
+* the smooth maps $`a : C \to L_1` and $`b : C \to L_2` land in the fibre product,
+  {lean}`∀ c, (f (a c)).2 = (g (b c)).1`;
+* $`(da, db)` maps each tangent space of {lean}`C` onto the linear fibre product of the tangent
+  spaces, the pairs $`(u, w)` with $`\operatorname{pr}_2(df(u)) = \operatorname{pr}_1(dg(w))`;
+* $`q : C \to Q` is a surjective smooth submersion, and $`j \circ q` is the composite
+  {lean}`fun c => ((f (a c)).1, (g (b c)).2)`;
+* the vertical vectors of {lean}`q` are exactly the excess directions, the tangent vectors $`\xi`
+  with $`\operatorname{pr}_1(df(da(\xi))) = 0` and $`\operatorname{pr}_2(dg(db(\xi))) = 0`.
 
 A clean fibre product with a smooth quotient of its excess foliation gives these data. Cleanness
-alone does not make the leaf space a manifold, so `Q` and `q` are part of the data. The image of
-`j` is the whole composite of the relations `f` and `g` when `(a, b)` moreover reaches every point
-of the fibre product (`TauCeti.IsCleanComposite.range_eq`). -/
+alone does not make the leaf space a manifold, so {lean}`Q` and {lean}`q` are part of the data. The
+image of {lean}`j` is the whole composite of the relations {lean}`f` and {lean}`g` when $`(a, b)`
+moreover reaches every point of the fibre product ({forward}`TauCeti.IsCleanComposite.range_eq`). -/
 structure IsCleanComposite (f : L₁ → M₁ × M₂) (g : L₂ → M₂ × M₃) (a : C → L₁) (b : C → L₂)
     (q : C → Q) (j : Q → M₁ × M₃) : Prop where
-  /-- The projection of the matching manifold to `L₁` is smooth. -/
+  /-- The projection of the matching manifold to {lean}`L₁` is smooth. -/
   contMDiff_left : ContMDiff KC K₁ ∞ a
-  /-- The projection of the matching manifold to `L₂` is smooth. -/
+  /-- The projection of the matching manifold to {lean}`L₂` is smooth. -/
   contMDiff_right : ContMDiff KC K₂ ∞ b
   /-- The matching manifold lies over the fibre product. -/
   snd_eq_fst (c : C) : (f (a c)).2 = (g (b c)).1
@@ -116,9 +123,10 @@ structure IsCleanComposite (f : L₁ → M₁ × M₂) (g : L₂ → M₂ × M�
 
 namespace IsCleanComposite
 
-/-- **The image of a clean composite is the composite of the images.** If the matching manifold
-reaches every point of the fibre product, a point `(m₁, m₃)` lies in the image of `j` exactly when
-`(m₁, m₂)` lies in the image of `f` and `(m₂, m₃)` in the image of `g` for some `m₂`. -/
+/-- *The image of a clean composite is the composite of the images.* If the matching manifold
+reaches every point of the fibre product, a point $`(m_1, m_3)` lies in the image of {lean}`j`
+exactly when $`(m_1, m_2)` lies in the image of {lean}`f` and $`(m_2, m_3)` in the image of
+{lean}`g` for some $`m_2`. -/
 theorem range_eq (h : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KC KQ f g a b q j)
     (hab : ∀ x y, (f x).2 = (g y).1 → ∃ c, a c = x ∧ b c = y) :
     range j = range f ○ range g := by
@@ -139,7 +147,8 @@ theorem range_eq (h : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KC KQ f g a b q 
 
 variable [KC.Boundaryless]
 
-/-- **The clean composite is smooth.** For smooth `f` and `g`, the descended map `j` is smooth. -/
+/-- *The clean composite is smooth.* For smooth {lean}`f` and {lean}`g`, the descended map {lean}`j`
+is smooth. -/
 theorem contMDiff (h : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KC KQ f g a b q j)
     (hf : ContMDiff K₁ (I₁.prod I₂) ∞ f) (hg : ContMDiff K₂ (I₂.prod I₃) ∞ g) :
     ContMDiff KQ (I₁.prod I₃) ∞ j := by
@@ -151,8 +160,8 @@ variable [FiniteDimensional ℝ E₁] [I₁.Boundaryless] [IsManifold I₁ ∞ M
   [FiniteDimensional ℝ E₃] [I₃.Boundaryless] [IsManifold I₃ ∞ M₃]
   [KQ.Boundaryless] [IsManifold KQ ∞ Q]
 
-/-- **The clean composite is an immersion.** For smooth `f` and `g`, the descended map `j` is an
-immersion. -/
+/-- *The clean composite is an immersion.* For smooth {lean}`f` and {lean}`g`, the descended map
+{lean}`j` is an immersion. -/
 theorem isImmersion (h : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KC KQ f g a b q j)
     (hf : ContMDiff K₁ (I₁.prod I₂) ∞ f) (hg : ContMDiff K₂ (I₂.prod I₃) ∞ g) :
     IsImmersion KQ (I₁.prod I₃) ∞ j := by
@@ -207,13 +216,14 @@ variable {EPL HPL PL EQL HQL QL EPR HPR PR EQR HQR QR : Type*}
 
 omit [KC.Boundaryless] [FiniteDimensional ℝ E₃] [I₃.Boundaryless] [IsManifold I₃ ∞ M₃]
   [KQ.Boundaryless] [IsManifold KQ ∞ Q] in
-/-- **Associativity of clean composition.** Let `f : L₁ → M₁ × M₂`, `g : L₂ → M₂ × M₃` and
-`k : L₃ → M₃ × M₄` be smooth correspondences. Suppose `j₁₂` is a clean composite of `f` and `g`,
-`jL` a clean composite of `j₁₂` and `k` (the left grouping), `j₂₃` a clean composite of `g` and `k`,
-and `jR` a clean composite of `f` and `j₂₃` (the right grouping), each presented by a matching
-manifold reaching every point of its fibre product. If both final composites are topological
-embeddings, then a diffeomorphism `e` of their sources carries one to the other, `jR ∘ e = jL`.
-The intermediate composites need not be embedded. -/
+/-- *Associativity of clean composition.* Let $`f : L_1 \to M_1 \times M_2`,
+$`g : L_2 \to M_2 \times M_3` and $`k : L_3 \to M_3 \times M_4` be smooth correspondences. Suppose
+{lean}`j₁₂` is a clean composite of {lean}`f` and {lean}`g`, {lean}`jL` a clean composite of
+{lean}`j₁₂` and {lean}`k` (the left grouping), {lean}`j₂₃` a clean composite of {lean}`g` and
+{lean}`k`, and {lean}`jR` a clean composite of {lean}`f` and {lean}`j₂₃` (the right grouping), each
+presented by a matching manifold reaching every point of its fibre product. If both final composites
+are topological embeddings, then a diffeomorphism $`e` of their sources carries one to the other,
+$`j_R \circ e = j_L`. The intermediate composites need not be embedded. -/
 theorem exists_diffeomorph_assoc (hf : ContMDiff K₁ (I₁.prod I₂) ∞ f)
     (hg : ContMDiff K₂ (I₂.prod I₃) ∞ g) (hk : ContMDiff K₃ (I₃.prod I₄) ∞ k)
     (h₁₂ : IsCleanComposite I₁ I₂ I₃ K₁ K₂ KP₁₂ KQ₁₂ f g a₁₂ b₁₂ q₁₂ j₁₂)

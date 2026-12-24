@@ -10,59 +10,69 @@ public import TauCeti.Geometry.Manifold.FiberBundle.MapFiber
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free proper quotients are smooth principal bundles
 
-Let a finite-dimensional real Lie group `G` act smoothly, freely and properly on the left on a
-finite-dimensional boundaryless smooth manifold `M`. The quotient manifold theorem
-(`ProperSMul.instIsManifoldOrbitRelQuotient`) makes the orbit space `M ⧸ G` a smooth manifold for
-which the orbit projection is a submersion. This file proves that the projection is moreover a
-smooth principal `G`-bundle, for the right action `x · g = g⁻¹ • x` of `G` on `M`.
+Let a finite-dimensional real Lie group $`G` act smoothly, freely and properly on the left on a
+finite-dimensional boundaryless smooth manifold $`M`. The quotient manifold theorem
+({name}`ProperSMul.instIsManifoldOrbitRelQuotient`) makes the orbit space $`M / G` a smooth manifold
+for which the orbit projection is a submersion. This file proves that the projection is moreover a
+smooth principal $`G`-bundle, for the right action $`x \cdot g = g^{-1} \cdot x` of $`G` on $`M`.
 
-The right action lives on the type copy `TauCeti.LeftToRightAction G M` of `M`, and the orbit
-projection read on it is `TauCeti.orbitRelFiber.proj G M`. Its fibre over an orbit `q` is
-`TauCeti.orbitRelFiber G M q`, the orbit `q` itself as a subspace of `M`, on which `G` acts on the
-right by `TauCeti.orbitRelFiber.rightAction`.
+The right action lives on the type copy {forward_lean}`TauCeti.LeftToRightAction G M` of $`M`, and
+the orbit projection read on it is {forward}`TauCeti.orbitRelFiber.proj` applied to $`G` and $`M`.
+Its fibre over an orbit $`q` is {forward}`TauCeti.orbitRelFiber` applied to $`G`, $`M` and $`q`, the
+orbit $`q` itself as a subspace of $`M`, on which $`G` acts on the right by
+{forward}`TauCeti.orbitRelFiber.rightAction`.
 
-The trivializations come from smooth local sections. If `s` is a smooth section of the orbit
-projection over an open set `U`, the map `(q, g) ↦ s q · g = g⁻¹ • s q` from `U × G` onto the
-preimage of `U` is a bijection (the action is free) and a local diffeomorphism. The latter holds
-because `(g, q) ↦ g • s q` is a transverse slice map: its differential at `(1, q)` is
-`(ξ, v) ↦ ξ_M(s q) + ds v`, and the range of `ds` is a complement of the orbit tangent space
-`𝔤 · s q = ker dπ`, since `dπ ∘ ds` is the identity
-(`ProperSMul.isLocalDiffeomorphAt_smul_section`). Its inverse
-`ProperSMul.orbitRelFiberTrivialization` is therefore a smooth trivialization, and it intertwines
-the right action with right multiplication on `G`. Choosing a section through every orbit gives an
-atlas (`ProperSMul.orbitRelFiberAtlas`), and the presentation of bundles by their total space
-(`TauCeti.MapFiber.Atlas`) turns it into a smooth principal bundle whose charted total space is
-diffeomorphic to `M` by `⟨q, x⟩ ↦ x` (`ProperSMul.orbitRelFiberDiffeomorph`).
+The trivializations come from smooth local sections. If $`s` is a smooth section of the orbit
+projection over an open set $`U`, the map $`(q, g) \mapsto s q \cdot g = g^{-1} \cdot s q` from
+$`U \times G` onto the preimage of $`U` is a bijection (the action is free) and a local
+diffeomorphism. The latter holds because $`(g, q) \mapsto g \cdot s q` is a transverse slice map:
+its differential at $`(1, q)` is $`(\xi, v) \mapsto \xi_M(s q) + ds v`, and the range of $`ds` is a
+complement of the orbit tangent space $`\mathfrak{g} \cdot s q = \ker d\pi`, since $`d\pi \circ ds`
+is the identity ({name}`ProperSMul.isLocalDiffeomorphAt_smul_section`). Its inverse
+{forward}`ProperSMul.orbitRelFiberTrivialization` is therefore a smooth trivialization, and it
+intertwines the right action with right multiplication on $`G`. Choosing a section through every
+orbit gives an atlas ({forward}`ProperSMul.orbitRelFiberAtlas`), and the presentation of bundles by
+their total space ({name}`TauCeti.MapFiber.Atlas`) turns it into a smooth principal bundle whose
+charted total space is diffeomorphic to $`M` by $`\langle q, x\rangle \mapsto x`
+({forward}`ProperSMul.orbitRelFiberDiffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.orbitRelFiber.proj G M`: the orbit projection on `LeftToRightAction G M`.
-* `TauCeti.orbitRelFiber G M q`: the orbit `q` as a fibre of the orbit projection.
-* `TauCeti.orbitRelFiber.rightAction`: the right action `x · g = g⁻¹ • x` on an orbit.
-* `ProperSMul.orbitRelFiberTrivialization`: the equivariant trivialization induced by a smooth
-  local section.
-* `ProperSMul.orbitRelFiberAtlas`: an atlas of such trivializations, one around every orbit.
-* `ProperSMul.orbitRelFiberBundle`: the resulting fibre bundle structure on the orbits.
-* `ProperSMul.orbitRelFiberDiffeomorph`: the diffeomorphism from its charted total space onto `M`.
+* {forward}`TauCeti.orbitRelFiber.proj` applied to $`G` and $`M`: the orbit projection on
+  {forward_lean (ns := TauCeti.orbitRelFiber)}`LeftToRightAction G M`.
+* {forward}`TauCeti.orbitRelFiber` applied to $`G`, $`M` and $`q`: the orbit $`q` as a fibre of the
+  orbit projection.
+* {forward}`TauCeti.orbitRelFiber.rightAction`: the right action $`x \cdot g = g^{-1} \cdot x` on an
+  orbit.
+* {forward}`ProperSMul.orbitRelFiberTrivialization`: the equivariant trivialization induced by a
+  smooth local section.
+* {forward}`ProperSMul.orbitRelFiberAtlas`: an atlas of such trivializations, one around every
+  orbit.
+* {forward}`ProperSMul.orbitRelFiberBundle`: the resulting fibre bundle structure on the orbits.
+* {forward}`ProperSMul.orbitRelFiberDiffeomorph`: the diffeomorphism from its charted total space
+  onto $`M`.
 
 ## Main results
 
-* `ProperSMul.principalBundle_orbitRelFiber`: the orbits form a principal `G`-bundle.
-* `ProperSMul.contMDiffFiberBundle_orbitRelFiber`: this principal bundle is smooth.
-* `ProperSMul.exists_principalBundle_orbitRelFiber`: the existential form, for a free proper
-  smooth action.
+* {forward}`ProperSMul.principalBundle_orbitRelFiber`: the orbits form a principal $`G`-bundle.
+* {forward}`ProperSMul.contMDiffFiberBundle_orbitRelFiber`: this principal bundle is smooth.
+* {forward}`ProperSMul.exists_principalBundle_orbitRelFiber`: the existential form, for a free
+  proper smooth action.
 
 ## References
 
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.21.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 21.10.
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Chapter I, §5.
 -/
 
@@ -80,8 +90,9 @@ section Fiber
 variable {G M : Type*} [Group G] [MulAction G M]
 
 variable (G M) in
-/-- The orbit projection of a left action of `G` on `M`, read on the type copy
-`LeftToRightAction G M` of `M` that carries the right action `x · g = g⁻¹ • x`. -/
+/-- The orbit projection of a left action of {lean}`G` on {lean}`M`, read on the type copy
+{lean}`LeftToRightAction G M` of {lean}`M` that carries the right action
+$`x \cdot g = g^{-1} \cdot x`. -/
 def orbitRelFiber.proj (p : LeftToRightAction G M) : MulAction.orbitRel.Quotient G M :=
   Quotient.mk _ ((LeftToRightAction.equiv G M).symm p)
 
@@ -94,7 +105,7 @@ theorem orbitRelFiber.proj_equiv (x : M) :
     orbitRelFiber.proj G M (LeftToRightAction.equiv G M x) = Quotient.mk _ x :=
   (rfl)
 
-/-- The right action `x · g = g⁻¹ • x` preserves the orbits. -/
+/-- The right action $`x \cdot g = g^{-1} \cdot x` preserves the orbits. -/
 @[simp]
 theorem orbitRelFiber.proj_smul (g : Gᵐᵒᵖ) (p : LeftToRightAction G M) :
     orbitRelFiber.proj G M (g • p) = orbitRelFiber.proj G M p := by
@@ -103,12 +114,12 @@ theorem orbitRelFiber.proj_smul (g : Gᵐᵒᵖ) (p : LeftToRightAction G M) :
   exact MulAction.orbitRel.Quotient.quotient_smul_eq
 
 variable (G M) in
-/-- The fibre of the orbit projection over an orbit `q`: the orbit `q` itself, as a subspace of
-`M` (through the type copy `LeftToRightAction G M`). -/
+/-- The fibre of the orbit projection over an orbit {lean}`q`: the orbit {lean}`q` itself, as a
+subspace of {lean}`M` (through the type copy {lean}`LeftToRightAction G M`). -/
 abbrev orbitRelFiber (q : MulAction.orbitRel.Quotient G M) : Type _ :=
   MapFiber (orbitRelFiber.proj G M) q
 
-/-- The right action `x · g = g⁻¹ • x` of `G` on an orbit of a left action. -/
+/-- The right action $`x \cdot g = g^{-1} \cdot x` of {lean}`G` on an orbit of a left action. -/
 instance orbitRelFiber.rightAction (q : MulAction.orbitRel.Quotient G M) :
     MulAction Gᵐᵒᵖ (orbitRelFiber G M q) :=
   MapFiber.mulAction orbitRelFiber.proj_smul q
@@ -120,8 +131,8 @@ section SectionSMul
 variable {U : Set (MulAction.orbitRel.Quotient G M)}
   {s : MulAction.orbitRel.Quotient G M → M}
 
-/-- The map `(q, g) ↦ s q · g = g⁻¹ • s q`, the inverse of the trivialization induced by a
-section `s` of the orbit projection. -/
+/-- The map $`(q, g) \mapsto s q \cdot g = g^{-1} \cdot s q`, the inverse of the trivialization
+induced by a section {lean}`s` of the orbit projection. -/
 private def sectionSMul (s : MulAction.orbitRel.Quotient G M → M)
     (p : MulAction.orbitRel.Quotient G M × G) : LeftToRightAction G M :=
   op p.2 • LeftToRightAction.equiv G M (s p.1)
@@ -131,7 +142,7 @@ private theorem proj_sectionSMul (hsec : ∀ q ∈ U, Quotient.mk _ (s q) = q)
     orbitRelFiber.proj G M (sectionSMul s p) = p.1 := by
   rw [sectionSMul, orbitRelFiber.proj_smul, orbitRelFiber.proj_equiv, hsec p.1 hp]
 
-/-- Over `U`, the map `(q, g) ↦ s q · g` is injective, since the action is free. -/
+/-- Over {lean}`U`, the map $`(q, g) \mapsto s q \cdot g` is injective, since the action is free. -/
 private theorem injOn_sectionSMul [IsCancelSMul G M] (hsec : ∀ q ∈ U, Quotient.mk _ (s q) = q) :
     InjOn (sectionSMul s) (U ×ˢ univ) := by
   rintro ⟨q, g⟩ ⟨hq, -⟩ ⟨q', g'⟩ ⟨hq', -⟩ h
@@ -142,7 +153,7 @@ private theorem injOn_sectionSMul [IsCancelSMul G M] (hsec : ∀ q ∈ U, Quotie
   have h' : g⁻¹ • s q = g'⁻¹ • s q := (LeftToRightAction.equiv G M).injective h
   rw [inv_inj.1 (IsCancelSMul.right_cancel _ _ _ h')]
 
-/-- The map `(q, g) ↦ s q · g` sends `U × G` onto the preimage of `U`. -/
+/-- The map $`(q, g) \mapsto s q \cdot g` sends $`U \times G` onto the preimage of {lean}`U`. -/
 private theorem image_sectionSMul (hsec : ∀ q ∈ U, Quotient.mk _ (s q) = q) :
     sectionSMul s '' (U ×ˢ univ) = orbitRelFiber.proj G M ⁻¹' U := by
   refine Subset.antisymm ?_ fun p hp ↦ ?_
@@ -179,8 +190,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The inverse trivialization is a local diffeomorphism -/
 
-/-- Over `U`, the map `(q, g) ↦ s q · g` is a smooth local diffeomorphism: up to the
-diffeomorphism `(q, g) ↦ (g⁻¹, q)` it is the slice map of `s`. -/
+/-- Over {lean}`U`, the map $`(q, g) \mapsto s q \cdot g` is a smooth local diffeomorphism: up to
+the diffeomorphism $`(q, g) \mapsto (g^{-1}, q)` it is the slice map of {lean}`s`. -/
 private theorem isLocalDiffeomorphOn_sectionSMul (hU : IsOpen U)
     (hs : letI := orbitRelQuotientChartedSpace I G I' M
       ContMDiffOn 𝓘(ℝ, QuotientModelSpace E E') I' ∞ s U)
@@ -210,8 +221,8 @@ variable [Nonempty M] (hU : IsOpen U)
     ContMDiffOn 𝓘(ℝ, QuotientModelSpace E E') I' ∞ s U)
   (hsec : ∀ q ∈ U, Quotient.mk _ (s q) = q)
 
-/-- The map `(q, g) ↦ s q · g`, as a smooth partial diffeomorphism from `U × G` onto the preimage
-of `U`. -/
+/-- The map $`(q, g) \mapsto s q \cdot g`, as a smooth partial diffeomorphism from $`U \times G`
+onto the preimage of {lean}`U`. -/
 private def sectionSMulDiffeom :
     letI := orbitRelQuotientChartedSpace I G I' M
     PartialDiffeomorph (𝓘(ℝ, QuotientModelSpace E E').prod I) I'
@@ -237,9 +248,10 @@ private theorem sectionSMulDiffeom_apply (p : MulAction.orbitRel.Quotient G M ×
     sectionSMulDiffeom hU hs hsec p = sectionSMul s p := by
   simp [sectionSMulDiffeom]
 
-/-- **The trivialization induced by a local section.** A smooth section `s` of the orbit
-projection over an open set `U` trivializes the projection over `U`: the trivialization is the
-inverse of `(q, g) ↦ s q · g = g⁻¹ • s q`, a bijection from `U × G` onto the preimage of `U`. -/
+/-- *The trivialization induced by a local section.* A smooth section {lean}`s` of the orbit
+projection over an open set {lean}`U` trivializes the projection over {lean}`U`: the trivialization
+is the inverse of $`(q, g) \mapsto s q \cdot g = g^{-1} \cdot s q`, a bijection from $`U \times G`
+onto the preimage of {lean}`U`. -/
 def orbitRelFiberTrivialization : Trivialization G (orbitRelFiber.proj G M) :=
   letI := orbitRelQuotientChartedSpace I G I' M
   let Φ := sectionSMulDiffeom hU hs hsec
@@ -257,8 +269,8 @@ def orbitRelFiberTrivialization : Trivialization G (orbitRelFiber.proj G M) :=
       rw [← sectionSMulDiffeom_apply hU hs hsec, Φ.right_inv hp'] at h
       exact h.symm }
 
-/-- The trivialization induced by `s` is the inverse of the partial diffeomorphism
-`(q, g) ↦ s q · g`. -/
+/-- The trivialization induced by {lean}`s` is the inverse of the partial diffeomorphism
+$`(q, g) \mapsto s q \cdot g`. -/
 private theorem orbitRelFiberTrivialization_toOpenPartialHomeomorph :
     letI := orbitRelQuotientChartedSpace I G I' M
     (orbitRelFiberTrivialization hU hs hsec).toOpenPartialHomeomorph =
@@ -270,7 +282,8 @@ theorem orbitRelFiberTrivialization_baseSet :
     (orbitRelFiberTrivialization hU hs hsec).baseSet = U :=
   (rfl)
 
-/-- The inverse of the trivialization induced by `s` sends `(q, g)` to `s q · g = g⁻¹ • s q`. -/
+/-- The inverse of the trivialization induced by {lean}`s` sends $`(q, g)` to
+$`s q \cdot g = g^{-1} \cdot s q`. -/
 @[simp]
 theorem orbitRelFiberTrivialization_symm_apply (q : MulAction.orbitRel.Quotient G M) (g : G) :
     (orbitRelFiberTrivialization hU hs hsec).toOpenPartialHomeomorph.symm (q, g) =
@@ -279,7 +292,7 @@ theorem orbitRelFiberTrivialization_symm_apply (q : MulAction.orbitRel.Quotient 
   rw [orbitRelFiberTrivialization_toOpenPartialHomeomorph]
   exact sectionSMulDiffeom_apply hU hs hsec (q, g)
 
-/-- The trivialization induced by `s` sends `s q` to `(q, 1)`. -/
+/-- The trivialization induced by {lean}`s` sends {lean}`s q` to $`(q, 1)`. -/
 theorem orbitRelFiberTrivialization_apply_section {q : MulAction.orbitRel.Quotient G M}
     (hq : q ∈ U) :
     orbitRelFiberTrivialization hU hs hsec (LeftToRightAction.equiv G M (s q)) = (q, 1) := by
@@ -287,8 +300,8 @@ theorem orbitRelFiberTrivialization_apply_section {q : MulAction.orbitRel.Quotie
     (x := (q, 1)) ((orbitRelFiberTrivialization hU hs hsec).mem_target.2 hq)
   rwa [orbitRelFiberTrivialization_symm_apply, op_one, one_smul] at h
 
-/-- **Equivariance.** The trivialization induced by `s` turns the right action
-`x · g = g⁻¹ • x` into right multiplication on `G`. -/
+/-- *Equivariance.* The trivialization induced by {lean}`s` turns the right action
+$`x \cdot g = g^{-1} \cdot x` into right multiplication on {lean}`G`. -/
 theorem orbitRelFiberTrivialization_apply_op_smul {p : LeftToRightAction G M}
     (hp : orbitRelFiber.proj G M p ∈ U) (g : G) :
     (orbitRelFiberTrivialization hU hs hsec (op g • p)).2 =
@@ -306,7 +319,7 @@ theorem orbitRelFiberTrivialization_apply_op_smul {p : LeftToRightAction G M}
   rw [hsymm, op_mul, mul_smul, hp'] at h
   rw [h]
 
-/-- The trivialization induced by `s` is smooth on its source. -/
+/-- The trivialization induced by {lean}`s` is smooth on its source. -/
 theorem contMDiffOn_orbitRelFiberTrivialization :
     letI := orbitRelQuotientChartedSpace I G I' M
     ContMDiffOn I' (𝓘(ℝ, QuotientModelSpace E E').prod I) ∞
@@ -316,7 +329,7 @@ theorem contMDiffOn_orbitRelFiberTrivialization :
   rw [← Trivialization.coe_coe, orbitRelFiberTrivialization_toOpenPartialHomeomorph]
   exact (sectionSMulDiffeom hU hs hsec).symm.contMDiffOn
 
-/-- The inverse of the trivialization induced by `s` is smooth on its target. -/
+/-- The inverse of the trivialization induced by {lean}`s` is smooth on its target. -/
 theorem contMDiffOn_orbitRelFiberTrivialization_symm :
     letI := orbitRelQuotientChartedSpace I G I' M
     ContMDiffOn (𝓘(ℝ, QuotientModelSpace E E').prod I) I' ∞
@@ -334,11 +347,11 @@ section Atlas
 
 variable (I G I' M) (q : MulAction.orbitRel.Quotient G M)
 
-/-- The open set of a smooth local section of the orbit projection through the orbit `q`. -/
+/-- The open set of a smooth local section of the orbit projection through the orbit {lean}`q`. -/
 private def orbitRelFiberAtlasSet : Set (MulAction.orbitRel.Quotient G M) :=
   (exists_contMDiffOn_section_quotientMk (I := I) (G := G) (I' := I') q.out).choose
 
-/-- A smooth local section of the orbit projection through the orbit `q`. -/
+/-- A smooth local section of the orbit projection through the orbit {lean}`q`. -/
 private def orbitRelFiberAtlasSection : MulAction.orbitRel.Quotient G M → M :=
   (exists_contMDiffOn_section_quotientMk (I := I) (G := G) (I' := I') q.out).choose_spec.2.2.choose
 
@@ -380,7 +393,7 @@ def orbitRelFiberAtlas : MapFiber.Atlas G (orbitRelFiber.proj G M) :=
     rw [orbitRelFiberTrivAt, orbitRelFiberTrivialization_baseSet]
     exact mem_orbitRelFiberAtlasSet I G I' M q
 
-/-- The trivializations of `orbitRelFiberAtlas` are diffeomorphisms onto their images. -/
+/-- The trivializations of {name}`orbitRelFiberAtlas` are diffeomorphisms onto their images. -/
 theorem isContMDiff_orbitRelFiberAtlas :
     letI := orbitRelQuotientChartedSpace I G I' M
     (orbitRelFiberAtlas I G I' M).IsContMDiff ∞ 𝓘(ℝ, QuotientModelSpace E E') I I' := by
@@ -395,15 +408,17 @@ theorem isContMDiff_orbitRelFiberAtlas :
       (quotientMk_orbitRelFiberAtlasSection I G I' M q)
 
 variable (I G I' M) in
-/-- **The bundle of orbits.** For a free proper smooth action of `G` on `M`, the orbits
-`orbitRelFiber G M q` form a fibre bundle over `M ⧸ G` with model fibre `G`, whose total space is
-`M` with its own topology and whose trivializations are induced by smooth local sections. -/
+/-- *The bundle of orbits.* For a free proper smooth action of {lean}`G` on {lean}`M`, the orbits
+{name (full := TauCeti.orbitRelFiber)}`orbitRelFiber` applied to {lean}`G`, {lean}`M` and $`q` form
+a fibre bundle over $`M / G` with model fibre {lean}`G`, whose total space is {lean}`M` with its own
+topology and whose trivializations are induced by smooth local sections. -/
 @[instance_reducible]
 def orbitRelFiberBundle : FiberBundle G (orbitRelFiber G M) :=
   (orbitRelFiberAtlas I G I' M).fiberBundle
 
-/-- **Free proper quotients are principal bundles.** For a free proper smooth action of `G` on
-`M`, the orbits form a principal `G`-bundle for the right action `x · g = g⁻¹ • x`. -/
+/-- *Free proper quotients are principal bundles.* For a free proper smooth action of {lean}`G` on
+{lean}`M`, the orbits form a principal {lean}`G`-bundle for the right action
+$`x \cdot g = g^{-1} \cdot x`. -/
 theorem principalBundle_orbitRelFiber :
     letI := orbitRelFiberBundle I G I' M
     PrincipalBundle G (orbitRelFiber G M) :=
@@ -415,8 +430,8 @@ theorem principalBundle_orbitRelFiber :
       (contMDiffOn_orbitRelFiberAtlasSection I G I' M q)
       (quotientMk_orbitRelFiberAtlasSection I G I' M q) hp g)
 
-/-- **Free proper quotients are smooth bundles.** The bundle of orbits of a free proper smooth
-action has smooth coordinate changes for the quotient manifold structure on `M ⧸ G`. -/
+/-- *Free proper quotients are smooth bundles.* The bundle of orbits of a free proper smooth
+action has smooth coordinate changes for the quotient manifold structure on $`M / G`. -/
 theorem contMDiffFiberBundle_orbitRelFiber :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := orbitRelFiberBundle I G I' M
@@ -425,8 +440,8 @@ theorem contMDiffFiberBundle_orbitRelFiber :
   (orbitRelFiberAtlas I G I' M).contMDiffFiberBundle isContMDiff_orbitRelFiberAtlas
 
 variable (I G I' M) in
-/-- **The total space of the bundle of orbits is `M`.** The charted total space of the bundle of
-orbits is diffeomorphic to `M` by `⟨q, x⟩ ↦ x`. -/
+/-- *The total space of the bundle of orbits is {lean}`M`.* The charted total space of the bundle of
+orbits is diffeomorphic to {lean}`M` by $`\langle q, x\rangle \mapsto x`. -/
 def orbitRelFiberDiffeomorph :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := orbitRelFiberBundle I G I' M
@@ -446,8 +461,8 @@ theorem orbitRelFiberDiffeomorph_homeomorph (z : TotalSpace G (orbitRelFiber G M
   let _ := orbitRelFiberBundle I G I' M
   simp [orbitRelFiberDiffeomorph]
 
-/-- The diffeomorphism `orbitRelFiberDiffeomorph` sends a point of the orbit over `q` to itself, as
-a point of `M`. -/
+/-- The diffeomorphism {name}`orbitRelFiberDiffeomorph` sends a point of the orbit over $`q` to
+itself, as a point of {lean}`M`. -/
 theorem orbitRelFiberDiffeomorph_apply (x : ManifoldTotalSpace G (orbitRelFiber G M)) :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := orbitRelFiberBundle I G I' M
@@ -458,7 +473,8 @@ theorem orbitRelFiberDiffeomorph_apply (x : ManifoldTotalSpace G (orbitRelFiber 
   rw [← orbitRelFiberDiffeomorph_homeomorph (I := I) (G := G) (I' := I'),
     Homeomorph.apply_symm_apply]
 
-/-- The inverse of `orbitRelFiberDiffeomorph` sends `x` to itself, as a point of its orbit. -/
+/-- The inverse of {name}`orbitRelFiberDiffeomorph` sends {lean}`x` to itself, as a point of its
+orbit. -/
 @[simp]
 theorem orbitRelFiberDiffeomorph_symm_apply (x : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -473,7 +489,7 @@ theorem orbitRelFiberDiffeomorph_symm_apply (x : M) :
       ⟨Quotient.mk _ x, ⟨LeftToRightAction.equiv G M x, orbitRelFiber.proj_equiv x⟩⟩]
   exact Diffeomorph.symm_apply_apply _ _
 
-/-- The diffeomorphism `orbitRelFiberDiffeomorph` lies over `M ⧸ G`: it carries the bundle
+/-- The diffeomorphism {name}`orbitRelFiberDiffeomorph` lies over $`M / G`: it carries the bundle
 projection to the orbit projection. -/
 theorem quotientMk_orbitRelFiberDiffeomorph (x : ManifoldTotalSpace G (orbitRelFiber G M)) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -486,8 +502,8 @@ theorem quotientMk_orbitRelFiberDiffeomorph (x : ManifoldTotalSpace G (orbitRelF
     Function.comp_apply, LeftToRightAction.coe_diffeomorph_symm, Equiv.apply_symm_apply]
   exact (orbitRelFiberAtlas I G I' M).proj_totalSpaceDiffeomorph isContMDiff_orbitRelFiberAtlas x
 
-/-- The diffeomorphism `orbitRelFiberDiffeomorph` carries the right action of `g` on the total space
-to the left action of `g⁻¹` on `M`. -/
+/-- The diffeomorphism {name}`orbitRelFiberDiffeomorph` carries the right action of {lean}`g` on the
+total space to the left action of $`g^{-1}` on {lean}`M`. -/
 theorem orbitRelFiberDiffeomorph_op_smul (g : G) (x : ManifoldTotalSpace G (orbitRelFiber G M)) :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := orbitRelFiberBundle I G I' M
@@ -500,13 +516,14 @@ theorem orbitRelFiberDiffeomorph_op_smul (g : G) (x : ManifoldTotalSpace G (orbi
     LeftToRightAction.equiv_symm_op_smul]
 
 omit [ContMDiffSMul I I' ∞ G M] [IsCancelSMul G M] in
-/-- **Free proper quotients are smooth principal bundles (existential form).** Let a
-finite-dimensional real Lie group `G` act smoothly, freely and properly on a finite-dimensional
-boundaryless smooth real manifold `M`. For some smooth atlas on `M ⧸ G`, modelled on
-`ℝ^(dim M - dim G)` and with its quotient topology, the orbits `orbitRelFiber G M q`, with the right
-action `x · g = g⁻¹ • x`, form a smooth principal `G`-bundle whose charted total space is
-diffeomorphic to `M` by `⟨q, x⟩ ↦ x`. No separation or countability hypotheses are needed, and `M`
-may be empty. -/
+/-- *Free proper quotients are smooth principal bundles (existential form).* Let a
+finite-dimensional real Lie group {lean}`G` act smoothly, freely and properly on a
+finite-dimensional boundaryless smooth real manifold {lean}`M`. For some smooth atlas on $`M / G`,
+modelled on $`\mathbb{R}^{\dim M - \dim G}` and with its quotient topology, the orbits
+{name (full := TauCeti.orbitRelFiber)}`orbitRelFiber` applied to {lean}`G`, {lean}`M` and $`q`, with
+the right action $`x \cdot g = g^{-1} \cdot x`, form a smooth principal {lean}`G`-bundle whose
+charted total space is diffeomorphic to {lean}`M` by $`\langle q, x\rangle \mapsto x`. No separation
+or countability hypotheses are needed, and {lean}`M` may be empty. -/
 theorem exists_principalBundle_orbitRelFiber
     (hsm : ContMDiff (I.prod I') I' ∞ (fun gx : G × M ↦ gx.1 • gx.2))
     (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :

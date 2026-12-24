@@ -10,31 +10,35 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 public import TauCeti.Geometry.Manifold.Orientation.Family
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows preserve orientations
 
-Let `X` be a jointly `C¹` time-dependent vector field on a finite-dimensional boundaryless manifold
-`M` whose suspension is complete, so that its time-dependent flow `φ_{s, t}` is defined everywhere.
-Every time map `φ_{s, t}` preserves every orientation of `M`
-(`TauCeti.isOrientationPreservingAt_timeDependentFlowOf`): the maps `φ_{s, u}`, for `u` running
-over the real line, form a jointly `C¹` family of diffeomorphisms which is the identity at `u = s`,
-and the orientation behaviour of such a family does not change along the connected parameter line
-(`TauCeti.Manifold.Orientation.isOrientationPreservingAt_of_family_eq_id`).
+Let $`X` be a jointly $`C^1` time-dependent vector field on a finite-dimensional boundaryless
+manifold $`M` whose suspension is complete, so that its time-dependent flow $`\varphi_{s, t}` is
+defined everywhere. Every time map $`\varphi_{s, t}` preserves every orientation of $`M`
+({forward}`TauCeti.isOrientationPreservingAt_timeDependentFlowOf`): the maps $`\varphi_{s, u}`, for
+$`u` running over the real line, form a jointly $`C^1` family of diffeomorphisms which is the
+identity at $`u = s`, and the orientation behaviour of such a family does not change along the
+connected parameter line
+({name}`TauCeti.Manifold.Orientation.isOrientationPreservingAt_of_family_eq_id`).
 
-On a finite-dimensional real normed space, where the time maps are diffeomorphisms, this says
-that their Jacobian determinant is positive everywhere
-(`TauCeti.det_fderiv_timeDependentFlowOf_pos`), the hypothesis of the change of variables formula
-for orientation-preserving maps.
+On a finite-dimensional real normed space, where the time maps are diffeomorphisms, this says that
+their Jacobian determinant is positive everywhere
+({forward}`TauCeti.det_fderiv_timeDependentFlowOf_pos`), the hypothesis of the change of variables
+formula for orientation-preserving maps.
 
 This is the time-dependent counterpart of
-`TauCeti.IsAdaptedPseudoGradient.isOrientationPreservingAt_flow` for the flow of an autonomous
-pseudo-gradient. It applies to the transition diffeomorphisms of continuation fields, which are
-time maps of time-dependent flows.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Orientation.Basic")}`TauCeti.IsAdaptedPseudoGradient.isOrientationPreservingAt_flow`
+for the flow of an autonomous pseudo-gradient. It applies to the transition diffeomorphisms of
+continuation fields, which are time maps of time-dependent flows.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapters 9 (time-dependent flows) and 15 (orientations).
 -/
 
@@ -49,7 +53,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
   {X : ℝ → (x : M) → TangentSpace I x} {ι : Type*} [Fintype ι]
 
-/-- **Time-dependent flows preserve orientations.** If the suspension of a jointly `C¹`
+/-- *Time-dependent flows preserve orientations.* If the suspension of a jointly $`C^1`
 time-dependent vector field is complete, every time map of its time-dependent flow preserves every
 orientation of the manifold, since these maps are joined to the identity through the flow. -/
 theorem isOrientationPreservingAt_timeDependentFlowOf
@@ -72,9 +76,9 @@ theorem isOrientationPreservingAt_timeDependentFlowOf
         one_ne_zero)
     (p₀ := s) (funext (timeDependentFlowOf_self X s)) t
 
-/-- **On a vector space, time-dependent flows have positive Jacobian determinant.** If the
-suspension of a jointly `C¹` time-dependent vector field on a finite-dimensional real normed space
-`F` is complete, the derivative of every time map of its time-dependent flow has positive
+/-- *On a vector space, time-dependent flows have positive Jacobian determinant.* If the
+suspension of a jointly $`C^1` time-dependent vector field on a finite-dimensional real normed space
+{lean}`F` is complete, the derivative of every time map of its time-dependent flow has positive
 determinant at every point: the time map is a diffeomorphism, so the determinant does not vanish,
 and it preserves orientations, so the determinant is not negative. -/
 theorem det_fderiv_timeDependentFlowOf_pos {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

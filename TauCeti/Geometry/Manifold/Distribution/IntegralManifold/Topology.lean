@@ -12,6 +12,9 @@ public import TauCeti.Geometry.Manifold.Gluing.Basic
 import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Overlap
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic topology of integral plaques
@@ -23,29 +26,30 @@ diffeomorphism. On a nonempty carrier, the bijection back to the original ambien
 integral immersion.
 No assertion that this bijection is an embedding is made.
 
-The carrier uses `WithTopology` to retain the original ambient manifold and its distribution
+The carrier uses {name}`WithTopology` to retain the original ambient manifold and its distribution
 without changing their instances. The parametrizing manifolds are boundaryless and share a
 common model, which may itself have boundary.
 The ambient manifold is also assumed boundaryless.
 Smooth overlap compatibility follows from the integral immersions, rather than being an
 additional hypothesis on the family.
-The parametrizations are `C^m`, with `1 ≤ m`, and the ambient manifold is `C^r` with
-`m + 1 ≤ r`. The ambient normed model is finite-dimensional and real.
+The parametrizations are $`C^m`, with $`1 \le m`, and the ambient manifold is $`C^r` with
+$`m + 1 \le r`. The ambient normed model is finite-dimensional and real.
 
 ## Main results
 
-* `TauCeti.isOpenEmbedding_integral_coinduced`: integral parametrizations are open embeddings
-  for the intrinsic topology.
-* `TauCeti.chartedSpaceOfIntegralManifolds`: the named intrinsic atlas.
-* `TauCeti.chartedSpaceOfIntegralManifolds_eq`: comparison with the general glued atlas.
-* `TauCeti.exists_contMDiffAt_transition_integral_coinduced`: smooth local transitions.
-* `TauCeti.isManifold_chartedSpaceOfIntegralManifolds`: regularity of the intrinsic atlas.
-* `TauCeti.isLocalDiffeomorph_chartedSpaceOfIntegralManifolds`: local diffeomorphisms from pieces.
-* `TauCeti.isIntegralManifold_ofTopology`: the integral immersion to the original manifold.
+* {forward}`TauCeti.isOpenEmbedding_integral_coinduced`: integral parametrizations are open
+  embeddings for the intrinsic topology.
+* {forward}`TauCeti.chartedSpaceOfIntegralManifolds`: the named intrinsic atlas.
+* {forward}`TauCeti.chartedSpaceOfIntegralManifolds_eq`: comparison with the general glued atlas.
+* {forward}`TauCeti.exists_contMDiffAt_transition_integral_coinduced`: smooth local transitions.
+* {forward}`TauCeti.isManifold_chartedSpaceOfIntegralManifolds`: regularity of the intrinsic atlas.
+* {forward}`TauCeti.isLocalDiffeomorph_chartedSpaceOfIntegralManifolds`: local diffeomorphisms from
+  pieces.
+* {forward}`TauCeti.isIntegralManifold_ofTopology`: the integral immersion to the original manifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Lemma 19.22,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Lemma 19.22,
   pp. 503–504 (the topology and smooth structure obtained by gluing integral submanifolds).
 -/
 

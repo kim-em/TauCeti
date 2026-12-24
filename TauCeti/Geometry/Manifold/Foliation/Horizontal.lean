@@ -8,25 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Foliation.Leaf
 public import TauCeti.Geometry.Manifold.Distribution.Horizontal
 import TauCeti.Geometry.Manifold.ContMDiff.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal maps have image in one leaf
 
-A horizontal `C¹` map from a preconnected manifold to a foliated manifold has its image in one
+A horizontal $`C^1` map from a preconnected manifold to a foliated manifold has its image in one
 leaf. This applies in particular to connected integral-manifold parametrizations. The source
 and ambient models may have boundary or corners; neither finite dimensionality nor a separation
 axiom is needed.
 
 ## Main results
 
-* `TauCeti.Foliation.joinedByTangentCurve_of_isHorizontalMap`: any two image points of a
+* {forward}`TauCeti.Foliation.joinedByTangentCurve_of_isHorizontalMap`: any two image points of a
   horizontal map from a preconnected manifold are joined by a tangent curve.
-* `TauCeti.Foliation.range_subset_leaf_of_isHorizontalMap`: the image of that map lies in
+* {forward}`TauCeti.Foliation.range_subset_leaf_of_isHorizontalMap`: the image of that map lies in
   the leaf through each of its image points.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 19.21 and Lemma 19.22, pp. 502–505 (connected integral manifolds and maximal leaves).
 -/
 
@@ -47,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   [PreconnectedSpace N] {f : N → M}
 
-/-- Any two image points of a horizontal `C¹` map from a preconnected manifold are joined by a
+/-- Any two image points of a horizontal $`C^1` map from a preconnected manifold are joined by a
 curve tangent to the foliation. -/
 theorem joinedByTangentCurve_of_isHorizontalMap
     (hf : IsHorizontalMap J F.distribution f) (hfd : ContMDiff J I 1 f) (x y : N) :
@@ -63,7 +66,7 @@ theorem joinedByTangentCurve_of_isHorizontalMap
   · simp only [Function.comp_apply, h₀ 0 le_rfl]
   · simp only [Function.comp_apply, h₁ 1 le_rfl]
 
-/-- The image of a horizontal `C¹` map from a preconnected manifold is contained in the leaf
+/-- The image of a horizontal $`C^1` map from a preconnected manifold is contained in the leaf
 through each of its image points. -/
 theorem range_subset_leaf_of_isHorizontalMap
     (hf : IsHorizontalMap J F.distribution f) (hfd : ContMDiff J I 1 f) (x : N) :

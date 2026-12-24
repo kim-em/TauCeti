@@ -12,56 +12,60 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The straightening theorem for vector fields on a manifold
 
-Near an interior point `x` of a manifold with finite-dimensional model at which a `C^m` vector
-field `v` does not vanish, some chart of the `C^m` maximal atlas carries `v` to a constant vector
-field: the differential of the chart, read in the model vector space, sends `v y` to one fixed
-nonzero vector `u` at every point `y` of its domain (`TauCeti.exists_chart_mfderiv_eq_const`). In
-such a chart the integral curves of `v` are parallel straight lines traversed with constant
-velocity `u`.
+Near an interior point $`x` of a manifold with finite-dimensional model at which a $`C^m` vector
+field $`v` does not vanish, some chart of the $`C^m` maximal atlas carries $`v` to a constant vector
+field: the differential of the chart, read in the model vector space, sends $`v(y)` to one fixed
+nonzero vector $`u` at every point $`y` of its domain
+({forward}`TauCeti.exists_chart_mfderiv_eq_const`). In such a chart the integral curves of $`v` are
+parallel straight lines traversed with constant velocity $`u`.
 
-The manifold is `C^n` with `m + 1 ≤ n`, since a vector field read in a chart loses one derivative
-of the chart's regularity. The model `I` itself may have a boundary, since only the base point has
-to be interior, and on a boundaryless manifold `BoundarylessManifold.isInteriorPoint` supplies this
-at every point. At a boundary point the statement fails: a chart preserves the boundary, while a
-field tangent to the boundary at one boundary point and transverse to it at nearby ones cannot
-become constant.
+The manifold is $`C^n` with $`m + 1 \le n`, since a vector field read in a chart loses one
+derivative of the chart's regularity. The model $`I` itself may have a boundary, since only the base
+point has to be interior, and on a boundaryless manifold
+{name}`BoundarylessManifold.isInteriorPoint` supplies this at every point. At a boundary point the
+statement fails: a chart preserves the boundary, while a field tangent to the boundary at one
+boundary point and transverse to it at nearby ones cannot become constant.
 
 For a boundaryless model the chart, followed by the model and a translation, is a partial
-diffeomorphism onto an open subset of the model space sending `x` to `0`
-(`TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`); in it the trajectory of `v` through `x` is
-the line `t ↦ t • u` for as long as it stays in the chart.
+diffeomorphism onto an open subset of the model space sending $`x` to $`0`
+({forward}`TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`); in it the trajectory of $`v`
+through $`x` is the line $`t \mapsto t \cdot u` for as long as it stays in the chart.
 
-The same holds for finitely many `C^m` vector fields `V i` whose values at `x` are linearly
-independent and whose pairwise Lie brackets vanish near `x`: one chart carries every `V i` to a
-constant field `u i`, with the `u i` linearly independent
-(`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`); a single nonvanishing
-field is the case of a one-element index set. The fields read in the extended chart at `x` are
-`C^m` vector fields on the interior of its target, and by naturality of the bracket under the
-inverse extended chart they have vanishing flat brackets (in the `VectorField` namespace,
-`lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero`). So the
-simultaneous flat straightening theorem
-`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero` produces a
-change of coordinates there. Translated to fix the chart image of `x` and read back through the
-interior chart of the model, it is a chart of the manifold
-(`PartialDiffeomorph.trans_trans_interiorChart_symm_mem_maximalAtlas`).
+The same holds for finitely many $`C^m` vector fields $`V(i)` whose values at $`x` are linearly
+independent and whose pairwise Lie brackets vanish near $`x`: one chart carries every $`V(i)` to a
+constant field $`u(i)`, with the $`u(i)` linearly independent
+({forward}`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`); a single
+nonvanishing field is the case of a one-element index set. The fields read in the extended chart at
+$`x` are $`C^m` vector fields on the interior of its target, and by naturality of the bracket under
+the inverse extended chart they have vanishing flat brackets (in the VectorField namespace,
+{name (full := VectorField.lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero)}`lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero`).
+So the simultaneous flat straightening theorem
+{name}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`
+produces a change of coordinates there. Translated to fix the chart image of $`x` and read back
+through the interior chart of the model, it is a chart of the manifold
+({name (scope := "TauCeti.Geometry.Manifold.IsManifold.Interior.Chart")}`PartialDiffeomorph.trans_trans_interiorChart_symm_mem_maximalAtlas`).
 
 ## Main results
 
-* `TauCeti.exists_chart_mfderiv_eq_const`: a nonvanishing `C^m` vector field is constant in a
-  suitable chart of the `C^m` maximal atlas.
-* `TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`: for a boundaryless model, the same chart
-  as a partial diffeomorphism onto an open subset of the model space, centred at the given point.
-* `TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`: finitely many
-  pointwise independent `C^m` vector fields with vanishing brackets are simultaneously constant in a
-  suitable chart of the `C^m` maximal atlas.
+* {forward}`TauCeti.exists_chart_mfderiv_eq_const`: a nonvanishing $`C^m` vector field is constant
+  in a suitable chart of the $`C^m` maximal atlas.
+* {forward}`TauCeti.exists_partialDiffeomorph_mfderiv_eq_const`: for a boundaryless model, the same
+  chart as a partial diffeomorphism onto an open subset of the model space, centred at the given
+  point.
+* {forward}`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`: finitely many
+  pointwise independent $`C^m` vector fields with vanishing brackets are simultaneously constant in
+  a suitable chart of the $`C^m` maximal atlas.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.22 (canonical form near a regular point) and Theorem 9.46 (canonical
   form for commuting vector fields).
 -/
@@ -79,14 +83,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The canonical form for commuting vector fields** [Lee, Thm. 9.46]. Let `V i` be vector
-fields on a `C^n` manifold with finite-dimensional model, `C^m` on a neighbourhood of an interior
-point `x`, with `1 ≤ m` and `m + 1 ≤ n`, whose values at `x` are linearly independent (so the index
-type is finite) and whose pairwise Lie brackets vanish near `x`. Then some chart `e` of the `C^m`
-maximal atlas whose domain contains `x` carries all of them to constant vector fields: the
-differential of `I ∘ e` sends `V i y` to the same vector `u i` at every point `y` of the domain of
-`e`, and the vectors `u i` are linearly independent. On a boundaryless manifold
-`BoundarylessManifold.isInteriorPoint` gives the interior hypothesis at every point. -/
+/-- *The canonical form for commuting vector fields* \[Lee, Thm. 9.46\]. Let $`V(i)` be vector
+fields on a $`C^n` manifold with finite-dimensional model, $`C^m` on a neighbourhood of an interior
+point {lean}`x`, with $`1 \le m` and $`m + 1 \le n`, whose values at {lean}`x` are linearly
+independent (so the index type is finite) and whose pairwise Lie brackets vanish near {lean}`x`.
+Then some chart $`e` of the $`C^m` maximal atlas whose domain contains {lean}`x` carries all of them
+to constant vector fields: the differential of $`I \circ e` sends $`V(i)(y)` to the same vector
+$`u(i)` at every point $`y` of the domain of $`e`, and the vectors $`u(i)` are linearly independent.
+On a boundaryless manifold {name}`BoundarylessManifold.isInteriorPoint` gives the interior
+hypothesis at every point.
+-/
 theorem exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero {ι : Type*} {m : ℕ∞}
     {n : ℕ∞ω} (hm : 1 ≤ m) (hmn : (m : ℕ∞ω) + 1 ≤ n) [IsManifold I 1 M] [IsManifold I n M]
     {V : ι → (y : M) → TangentSpace I y} {U : Set M} {x : M} (hx : I.IsInteriorPoint x)
@@ -154,12 +160,13 @@ theorem exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero {ι : Ty
   rw [hd]
   exact (congrArg (fderiv ℝ φ (e₀ y)) (hwe i hy₀).symm).trans (hφw _ hyφ i)
 
-/-- **The straightening theorem** [Lee, Thm. 9.22]. Let `v` be a vector field on a `C^n` manifold
-with finite-dimensional model, `C^m` on a neighbourhood of an interior point `x`, with `1 ≤ m`,
-`m + 1 ≤ n` and `v x ≠ 0`. Then some chart `e` of the `C^m` maximal atlas whose domain contains `x`
-carries `v` to a constant nonzero vector field: the differential of `I ∘ e` sends `v y` to the same
-vector `u ≠ 0` at every point `y` of the domain of `e`. This is the case of a single field in
-`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`. -/
+/-- *The straightening theorem* \[Lee, Thm. 9.22\]. Let {lean}`v` be a vector field on a $`C^n`
+manifold with finite-dimensional model, $`C^m` on a neighbourhood of an interior point {lean}`x`,
+with $`1 \le m`, $`m + 1 \le n` and {lean}`v x ≠ 0`. Then some chart $`e` of the $`C^m` maximal
+atlas whose domain contains {lean}`x` carries {lean}`v` to a constant nonzero vector field: the
+differential of $`I \circ e` sends $`v(y)` to the same vector $`u \ne 0` at every point $`y` of the
+domain of $`e`. This is the case of a single field in
+{name}`TauCeti.exists_chart_mfderiv_eq_const_of_eventually_mlieBracket_eq_zero`. -/
 theorem exists_chart_mfderiv_eq_const {m : ℕ∞} {n : ℕ∞ω} (hm : 1 ≤ m) (hmn : (m : ℕ∞ω) + 1 ≤ n)
     [IsManifold I 1 M] [IsManifold I n M] {v : (y : M) → TangentSpace I y} {U : Set M} {x : M}
     (hxI : I.IsInteriorPoint x)
@@ -173,11 +180,12 @@ theorem exists_chart_mfderiv_eq_const {m : ℕ∞} {n : ℕ∞ω} (hm : 1 ≤ m)
       fun i j h ↦ (h (Subsingleton.elim i j)).elim
   exact ⟨e, u (), he, hxe, linearIndependent_unique_iff.1 hu, fun y hy ↦ heu y hy ()⟩
 
-/-- **The straightening theorem in a centred partial diffeomorphism.** Let `v` be a vector field on
-a `C^n` manifold with finite-dimensional boundaryless model, `C^m` on a neighbourhood of `x`, with
-`1 ≤ m`, `m + 1 ≤ n` and `v x ≠ 0`. Then some `C^m` partial diffeomorphism `Φ` from `M` onto an
-open subset of the model space, with `x` in its source and `Φ x = 0`, carries `v` to a constant
-nonzero vector field: `dΦ_y (v y) = u ≠ 0` at every point `y` of its source. -/
+/-- *The straightening theorem in a centred partial diffeomorphism.* Let {lean}`v` be a vector field
+on a $`C^n` manifold with finite-dimensional boundaryless model, $`C^m` on a neighbourhood of
+{lean}`x`, with $`1 \le m`, $`m + 1 \le n` and {lean}`v x ≠ 0`. Then some $`C^m` partial
+diffeomorphism $`\Phi` from {lean}`M` onto an open subset of the model space, with {lean}`x` in its
+source and $`\Phi x = 0`, carries {lean}`v` to a constant nonzero vector field:
+$`d\Phi_y(v(y)) = u \ne 0` at every point $`y` of its source. -/
 theorem exists_partialDiffeomorph_mfderiv_eq_const [I.Boundaryless] {m : ℕ∞} {n : ℕ∞ω}
     (hm : 1 ≤ m) (hmn : (m : ℕ∞ω) + 1 ≤ n) [IsManifold I 1 M] [IsManifold I n M]
     {v : (y : M) → TangentSpace I y} {U : Set M} {x : M}

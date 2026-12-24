@@ -16,63 +16,69 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.RepresentationTheory.Compact.Semisimple
 import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 import TauCeti.Topology.Algebra.ProperAction.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant linear slices at points with compact stabilizer
 
-Let a finite-dimensional real Lie group `G` act smoothly on a finite-dimensional boundaryless
-manifold `M`, and let `x : M` be a point whose stabilizer `H = G_x` is compact, as it is for every
-point of a proper action (`ProperSMul.isCompact_stabilizer`). This file constructs the linear
-data of the slice theorem at `x`:
+Let a finite-dimensional real Lie group $`G` act smoothly on a finite-dimensional boundaryless
+manifold $`M`, and let $`x : M` be a point whose stabilizer $`H = G_x` is compact, as it is for
+every point of a proper action ({name}`ProperSMul.isCompact_stabilizer`). This file constructs the
+linear data of the slice theorem at $`x`:
 
-* an `H`-invariant complement `V` of the orbit tangent space `𝔤 · x` in `T_x M`, for the
-  tangent representation `h ↦ dh_x` of `H`
-  (`TauCeti.exists_isCompl_orbitTangent_of_isCompact_stabilizer`). The orbit tangent space is
-  `H`-invariant because `dh_x` carries `ξ_M(x)` to `(Ad_h ξ)_M(x)`, and the tangent
-  representation of the compact group `H` is completely reducible;
-* a smooth chart `e` at `x`, with `e x = 0`, derivative the identity at `x` and `H`-invariant
-  domain, in which `H` acts by its tangent representation
-  (`TauCeti.exists_equivariant_contMDiff_chart_of_isCompact_stabilizer`). This is Bochner's
-  linearization theorem `TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace` applied to
-  `H` with the Lie group structure of Cartan's closed-subgroup theorem.
+* an $`H`-invariant complement $`V` of the orbit tangent space $`\mathfrak{g} \cdot x` in $`T_x M`,
+  for the tangent representation $`h \mapsto dh_x` of $`H`
+  ({forward}`TauCeti.exists_isCompl_orbitTangent_of_isCompact_stabilizer`). The orbit tangent space
+  is $`H`-invariant because $`dh_x` carries $`\xi_M(x)` to $`(\operatorname{Ad}_h \xi)_M(x)`, and
+  the tangent representation of the compact group $`H` is completely reducible;
+* a smooth chart $`e` at $`x`, with $`e(x) = 0`, derivative the identity at $`x` and $`H`-invariant
+  domain, in which $`H` acts by its tangent representation
+  ({forward}`TauCeti.exists_equivariant_contMDiff_chart_of_isCompact_stabilizer`). This is Bochner's
+  linearization theorem {name}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace` applied
+  to $`H` with the Lie group structure of Cartan's closed-subgroup theorem.
 
-The slice through `x` is then `v ↦ e.symm v` on the `H`-invariant open set of `v ∈ V` with
-`v ∈ e.target`; its derivative at `0` is the inclusion of `V`. It is `H`-equivariant on the
-`H`-invariant set `U = {v ∈ V | v ∈ e.target}`, so the slice map
-`(g, v) ↦ g • e.symm v : G × V → M` satisfies `(g h⁻¹) • e.symm (dh_x v) = g • e.symm v` for
-`v ∈ U`, and its restriction to `G × U` descends to `G ×_H U`. Outside `e.target` the values of
-`e.symm` need not respect the action of `H`. Its differential at `(1, 0)` is `(ξ, v) ↦ ξ_M(x) + v`
-(`TauCeti.mfderiv_smul_slice_apply`), which is onto `T_x M` with kernel `𝔤_x × 0` for any slice
-along a complement of `𝔤 · x` (`TauCeti.surjective_mfderiv_smul_slice` and
-`TauCeti.mfderiv_smul_slice_eq_zero_iff`, in the module on transverse slices). These are the
-inputs of the slice theorem `G ×_H B ≅ G • S` for a small invariant ball `B ⊆ V`, which is not
-proved here.
+The slice through $`x` is then $`v \mapsto e^{-1}(v)` on the $`H`-invariant open set of $`v \in V`
+with $`v \in \operatorname{target}(e)`; its derivative at $`0` is the inclusion of $`V`. It is
+$`H`-equivariant on the $`H`-invariant set $`U = \{v \in V \mid v \in \operatorname{target}(e)\}`,
+so the slice map $`(g, v) \mapsto g \cdot e^{-1}(v) : G \times V \to M` satisfies
+$`(g h^{-1}) \cdot e^{-1}(dh_x(v)) = g \cdot e^{-1}(v)` for $`v \in U`, and its restriction to
+$`G \times U` descends to $`G \times_H U`. Outside $`\operatorname{target}(e)` the values of
+$`e^{-1}` need not respect the action of $`H`. Its differential at $`(1, 0)` is
+$`(\xi, v) \mapsto \xi_M(x) + v` ({name}`TauCeti.mfderiv_smul_slice_apply`), which is onto $`T_x M`
+with kernel $`\mathfrak{g}_x \times 0` for any slice along a complement of $`\mathfrak{g} \cdot x`
+({name}`TauCeti.surjective_mfderiv_smul_slice` and {name}`TauCeti.mfderiv_smul_slice_eq_zero_iff`,
+in the module on transverse slices). These are the inputs of the slice theorem
+$`G \times_H B \cong G \cdot S` for a small invariant ball $`B \subseteq V`, which is not proved
+here.
 
 ## Main results
 
-* `TauCeti.isSemisimpleRepresentation_tangentRepresentation_of_isCompact_stabilizer`: the tangent
-  representation of a compact stabilizer is semisimple.
-* `TauCeti.exists_isCompl_orbitTangent_of_isCompact_stabilizer`: the orbit tangent space at a
-  point with compact stabilizer has a complement invariant under the stabilizer.
-* `TauCeti.exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer`: the same
-  complement with the restriction to it of the tangent representation, which is continuous.
-* `TauCeti.exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer`: the same
+* {forward}`TauCeti.isSemisimpleRepresentation_tangentRepresentation_of_isCompact_stabilizer`: the
+  tangent representation of a compact stabilizer is semisimple.
+* {forward}`TauCeti.exists_isCompl_orbitTangent_of_isCompact_stabilizer`: the orbit tangent space at
+  a point with compact stabilizer has a complement invariant under the stabilizer.
+* {forward}`TauCeti.exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer`: the
+  same complement with the restriction to it of the tangent representation, which is continuous.
+* {forward}`TauCeti.exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer`: the same
   complement as a linear slice, with a smooth action of the stabilizer when it is a Lie group.
-* `TauCeti.exists_equivariant_contMDiff_chart_of_isCompact_stabilizer`: a smooth chart at such
-  a point in which the stabilizer acts by its tangent representation.
-* `TauCeti.exists_equivariant_slice_of_isCompact_stabilizer`: the equivariant linear slice and
-  the differential of its slice map.
-* `ProperSMul.exists_equivariant_slice`: the same at every point of a proper smooth action.
-* `TauCeti.exists_equivariant_contMDiff_mfderiv_eq`: a smooth equivariant slice `ι : Z → M`,
-  defined on a whole representation `Z` of a compact Lie group `K` fixing `x`, with prescribed
-  equivariant differential `L : Z → T_x M` at `0`. It is `ι z = e⁻¹ (χ z • L z)` for a Bochner
-  chart `e` at `x` and a `K`-invariant cutoff `χ` (`TauCeti.exists_invariant_cutoff_smul_mem_ball`).
+* {forward}`TauCeti.exists_equivariant_contMDiff_chart_of_isCompact_stabilizer`: a smooth chart at
+  such a point in which the stabilizer acts by its tangent representation.
+* {forward}`TauCeti.exists_equivariant_slice_of_isCompact_stabilizer`: the equivariant linear slice
+  and the differential of its slice map.
+* {forward}`ProperSMul.exists_equivariant_slice`: the same at every point of a proper smooth action.
+* {forward}`TauCeti.exists_equivariant_contMDiff_mfderiv_eq`: a smooth equivariant slice
+  $`\iota : Z \to M`, defined on a whole representation $`Z` of a compact Lie group $`K` fixing
+  $`x`, with prescribed equivariant differential $`L : Z \to T_x M` at $`0`. It is
+  $`\iota(z) = e^{-1}(\chi(z) \cdot L(z))` for a Bochner chart $`e` at $`x` and a $`K`-invariant
+  cutoff $`\chi` ({name}`TauCeti.exists_invariant_cutoff_smul_mem_ball`).
 
 ## References
 
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.25 and its proof.
-* J. J. Duistermaat and J. A. C. Kolk, *Lie Groups*, Universitext, Springer, 2000, Section 2.4.
+* J. J. Duistermaat and J. A. C. Kolk, _Lie Groups_, Universitext, Springer, 2000, Section 2.4.
 -/
 
 public section
@@ -97,9 +103,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (I) in
 include I in
-/-- **The tangent representation of a compact stabilizer is semisimple.** If the stabilizer `G_x`
-of `x` is compact, its tangent representation `h ↦ dh_x` on `T_x M` is continuous, hence completely
-reducible. -/
+/-- *The tangent representation of a compact stabilizer is semisimple.* If the stabilizer $`G_x` of
+{lean}`x` is compact, its tangent representation $`h \mapsto dh_x` on $`T_x M` is continuous, hence
+completely reducible. -/
 theorem isSemisimpleRepresentation_tangentRepresentation_of_isCompact_stabilizer
     [FiniteDimensional ℝ E'] {x : M} (hx : IsCompact (stabilizer G x : Set G))
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I' I' (fun y : M ↦ g • y) x) :
@@ -111,9 +117,9 @@ theorem isSemisimpleRepresentation_tangentRepresentation_of_isCompact_stabilizer
   exact ρ.isSemisimpleRepresentation_of_continuous (continuous_tangentRepresentation I hd)
 
 variable (I) in
-/-- **Invariant complements of orbit tangent spaces.** If the stabilizer `G_x` of `x` is compact,
-the orbit tangent space `𝔤 · x` has a complement `V` in `T_x M` that is invariant under the
-tangent representation `h ↦ dh_x` of `G_x`. -/
+/-- *Invariant complements of orbit tangent spaces.* If the stabilizer $`G_x` of {lean}`x` is
+compact, the orbit tangent space $`\mathfrak{g} \cdot x` has a complement $`V` in $`T_x M` that is
+invariant under the tangent representation $`h \mapsto dh_x` of $`G_x`. -/
 theorem exists_isCompl_orbitTangent_of_isCompact_stabilizer [CompleteSpace E]
     [FiniteDimensional ℝ E'] {x : M} (hx : IsCompact (stabilizer G x : Set G)) :
     ∃ V : Submodule ℝ E',
@@ -139,10 +145,10 @@ theorem exists_isCompl_orbitTangent_of_isCompact_stabilizer [CompleteSpace E]
   exact V.apply_mem_toSubmodule ⟨g, hg⟩ hv
 
 variable (I) in
-/-- **Invariant complements of orbit tangent spaces, as representations.** If the stabilizer `G_x`
-of `x` is compact, the orbit tangent space `𝔤 · x` has a complement `V` in `T_x M` invariant under
-the tangent representation `h ↦ dh_x` of `G_x`, and the restriction of the tangent representation
-to `V` is a continuous representation of `G_x`. -/
+/-- *Invariant complements of orbit tangent spaces, as representations.* If the stabilizer $`G_x` of
+{lean}`x` is compact, the orbit tangent space $`\mathfrak{g} \cdot x` has a complement $`V` in
+$`T_x M` invariant under the tangent representation $`h \mapsto dh_x` of $`G_x`, and the restriction
+of the tangent representation to $`V` is a continuous representation of $`G_x`. -/
 theorem exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer [CompleteSpace E]
     [FiniteDimensional ℝ E'] {x : M} (hx : IsCompact (stabilizer G x : Set G)) :
     ∃ (V : Submodule ℝ E') (ρV : ContRepresentation ℝ (stabilizer G x) V), Continuous ρV ∧
@@ -165,12 +171,13 @@ theorem exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer [
   rfl
 
 variable (I) in
-/-- **Smooth linear slices at points with compact stabilizer.** Let the stabilizer `K = G_x` of
-`x` be compact, with a Lie group structure modelled on `F`. Then the orbit tangent space `𝔤 · x`
-has a complement `V` in `T_x M` with a smooth linear action of `K` for which the inclusion
-`V → T_x M` is `K`-equivariant: it sends `k • v` to `dk_x v`. The action is the restriction of the
-tangent representation, which is smooth since continuous representations of Lie groups are smooth.
-These are the linear slice inputs of the tube theorems at `x`. -/
+/-- *Smooth linear slices at points with compact stabilizer.* Let the stabilizer $`K = G_x` of
+{lean}`x` be compact, with a Lie group structure modelled on {lean}`F`. Then the orbit tangent space
+$`\mathfrak{g} \cdot x` has a complement $`V` in $`T_x M` with a smooth linear action of $`K` for
+which the inclusion $`V \to T_x M` is $`K`-equivariant: it sends $`k \cdot v` to $`dk_x v`. The
+action is the restriction of the tangent representation, which is smooth since continuous
+representations of Lie groups are smooth. These are the linear slice inputs of the tube theorems at
+{lean}`x`. -/
 theorem exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer [CompleteSpace E]
     [FiniteDimensional ℝ E'] {x : M} (hx : IsCompact (stabilizer G x : Set G))
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -195,11 +202,11 @@ theorem exists_contMDiffSMul_isCompl_orbitTangent_of_isCompact_stabilizer [Compl
 
 variable (I) in
 include I in
-/-- **Equivariant charts at points with compact stabilizer.** If the stabilizer `G_x` of `x` is
-compact, there is a smooth chart `e` at `x`, with smooth inverse, `e x = 0` and derivative the
-identity at `x`, whose domain is invariant under `G_x` and in which each `h ∈ G_x` acts linearly
-by its differential `dh_x`. This is Bochner's linearization theorem for `G_x`, a compact Lie group
-by the closed-subgroup theorem. -/
+/-- *Equivariant charts at points with compact stabilizer.* If the stabilizer $`G_x` of {lean}`x` is
+compact, there is a smooth chart $`e` at {lean}`x`, with smooth inverse, $`e(x) = 0` and derivative
+the identity at {lean}`x`, whose domain is invariant under $`G_x` and in which each $`h \in G_x`
+acts linearly by its differential $`dh_x`. This is Bochner's linearization theorem for $`G_x`, a
+compact Lie group by the closed-subgroup theorem. -/
 theorem exists_equivariant_contMDiff_chart_of_isCompact_stabilizer [FiniteDimensional ℝ E]
     [CompleteSpace E'] [I'.Boundaryless] {x : M} (hx : IsCompact (stabilizer G x : Set G)) :
     ∃ e : OpenPartialHomeomorph M E',
@@ -228,22 +235,23 @@ theorem exists_equivariant_contMDiff_chart_of_isCompact_stabilizer [FiniteDimens
   exact ⟨h₁, h₂.trans (by rw [hσ]; rfl)⟩
 
 variable (I) in
-/-- **Equivariant linear slices at points with compact stabilizer.** Let the stabilizer `G_x` of
-`x` be compact. There are a complement `V` of the orbit tangent space `𝔤 · x` in `T_x M` and a
-smooth chart `e` at `x`, with smooth inverse, `e x = 0` and derivative the identity at `x`, such
-that:
+/-- *Equivariant linear slices at points with compact stabilizer.* Let the stabilizer $`G_x` of
+{lean}`x` be compact. There are a complement $`V` of the orbit tangent space $`\mathfrak{g} \cdot x`
+in $`T_x M` and a smooth chart $`e` at {lean}`x`, with smooth inverse, $`e(x) = 0` and derivative
+the identity at {lean}`x`, such that:
 
-* each `g ∈ G_x` maps the domain of `e` to itself and acts in the chart by `dg_x`, which preserves
-  `V` and the target of `e`; so the slice `v ↦ e.symm v` satisfies
-  `e.symm (dg_x v) = g • e.symm v`;
-* the slice map `Ψ (g, v) = g • e.symm v` on `G × V` has differential `(ξ, v) ↦ ξ_M(x) + v` at
-  `(1, 0)`, which is onto `T_x M` and vanishes exactly on `𝔤_x × 0`.
+* each $`g \in G_x` maps the domain of $`e` to itself and acts in the chart by $`dg_x`, which
+  preserves $`V` and the target of $`e`; so the slice $`v \mapsto e^{-1}(v)` satisfies
+  $`e^{-1}(dg_x(v)) = g \cdot e^{-1}(v)`;
+* the slice map $`\Psi(g, v) = g \cdot e^{-1}(v)` on $`G \times V` has differential
+  $`(\xi, v) \mapsto \xi_M(x) + v` at $`(1, 0)`, which is onto $`T_x M` and vanishes exactly on
+  $`\mathfrak{g}_x \times 0`.
 
-Equivariance gives `Ψ (g * h⁻¹, dh_x v) = Ψ (g, v)` for `h ∈ G_x` and `v` in the `G_x`-invariant
-set `U = {v ∈ V | v ∈ e.target}`, so `Ψ` restricted to `G × U` descends to `G ×_{G_x} U`. The
-surjectivity and kernel statements are the inputs for proving that the descended map has bijective
-differential at the class of `(1, 0)`; that quotient and its differential are not constructed
-here. -/
+Equivariance gives $`\Psi(g \cdot h^{-1}, dh_x(v)) = \Psi(g, v)` for $`h \in G_x` and $`v` in the
+$`G_x`-invariant set $`U = \{v \in V \mid v \in \operatorname{target}(e)\}`, so $`\Psi` restricted
+to $`G \times U` descends to $`G \times_{G_x} U`. The surjectivity and kernel statements are the
+inputs for proving that the descended map has bijective differential at the class of $`(1, 0)`; that
+quotient and its differential are not constructed here. -/
 theorem exists_equivariant_slice_of_isCompact_stabilizer [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] [I'.Boundaryless] {x : M} (hx : IsCompact (stabilizer G x : Set G)) :
     ∃ (V : Submodule ℝ E') (e : OpenPartialHomeomorph M E'),
@@ -293,9 +301,9 @@ theorem exists_equivariant_slice_of_isCompact_stabilizer [FiniteDimensional ℝ 
   exact ⟨e.map_source h₁, e.left_inv h₁⟩
 
 variable (I) in
-/-- **Equivariant linear slices of proper actions.** At every point `x` of a proper smooth action,
-the conclusions of `TauCeti.exists_equivariant_slice_of_isCompact_stabilizer` hold: the stabilizer
-of `x` is compact. -/
+/-- *Equivariant linear slices of proper actions.* At every point {lean}`x` of a proper smooth
+action, the conclusions of {name}`TauCeti.exists_equivariant_slice_of_isCompact_stabilizer` hold:
+the stabilizer of {lean}`x` is compact. -/
 theorem _root_.ProperSMul.exists_equivariant_slice [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] [I'.Boundaryless] [ProperSMul G M] (x : M) :
     ∃ (V : Submodule ℝ E') (e : OpenPartialHomeomorph M E'),
@@ -328,11 +336,12 @@ variable {EK HK : Type*} [NormedAddCommGroup EK] [NormedSpace ℝ EK] [Topologic
 
 variable (IK) in
 include IK in
-/-- **A smooth equivariant slice with prescribed differential.** Let a compact Lie group `K` act
-smoothly on `M` fixing `p`, and smoothly and linearly on a finite-dimensional space `Z`. Let
-`L : Z → T_p M` be a linear map intertwining the action on `Z` with the tangent representation at
-`p`: `L (k • z) = dk_p (L z)`. Then there is a smooth `K`-equivariant map `ι : Z → M` with
-`ι 0 = p` and differential `L` at `0`. -/
+/-- *A smooth equivariant slice with prescribed differential.* Let a compact Lie group {lean}`K` act
+smoothly on {lean}`M` fixing {lean}`p`, and smoothly and linearly on a finite-dimensional space
+$`Z`. Let $`L : Z \to T_p M` be a linear map intertwining the action on $`Z` with the tangent
+representation at {lean}`p`: $`L(k \cdot z) = dk_p(L(z))`. Then there is a smooth
+{lean}`K`-equivariant map $`\iota : Z \to M` with $`\iota 0 = p` and differential {lean}`L` at $`0`.
+-/
 theorem exists_equivariant_contMDiff_mfderiv_eq [CompleteSpace E'] [I'.Boundaryless] {p : M}
     (hp : ∀ k : K, k • p = p) (L : EZ →L[ℝ] TangentSpace I' p)
     (hL : ∀ (k : K) (z : EZ), L (k • z) = mfderiv I' I' (fun y : M ↦ k • y) p (L z)) :

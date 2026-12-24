@@ -31,12 +31,12 @@ The $`r`-jet prolongation $`j^r : \Gamma(V) \to \Gamma(J_rV)`
 Its commutator symbol at $`x` ({forward}`TauCeti.JetBundle.jetSymbol`) is the symmetric multilinear
 map
 
-`(T_x*M)ʳ → Hom(V_x, (JᵣV)_x)`,
+$`(T_x^*M)^r \to \operatorname{Hom}(V_x, (J_rV)_x)`,
 $`(df_1(x), \ldots, df_r(x)) \mapsto (s(x) \mapsto j^r(f_1 \cdots f_r \cdot s)(x))`
 
 for smooth functions $`f_i` vanishing at $`x` ({forward}`TauCeti.JetBundle.jetSymbol_mvfderiv`). Its
 values span the jets of top order: for $`r = k + 1`, the kernel of the truncation
-`(J_{k+1}V)_x → (J_kV)_x` ({forward}`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), which is
+$`(J_{k+1}V)_x \to (J_kV)_x` ({forward}`TauCeti.JetBundle.ker_truncate_eq_span_jetSymbol`), which is
 onto ({name}`TauCeti.JetBundle.truncate_surjective`). So through symmetric tensors the symbol
 induces a linear map from $`\operatorname{Sym}^{k+1} T_x\cdot M \otimes V_x` onto this kernel.
 Indeed a jet with vanishing truncation is the jet of a section in $`I_x^{k + 1} \Gamma(V)`, a finite
@@ -45,10 +45,10 @@ sum of products $`f_1 \cdots f_{k+1} \cdot s` of functions vanishing at $`x` wit
 
 On these jets the jet factor of an operator $`P` of order at most $`r` is its commutator symbol:
 
-`A_x (jetSymbol(ξ₁, …, ξᵣ) v) = σ(P)(ξ₁, …, ξᵣ) v`
+$`A_x(\operatorname{jetSymbol}(\xi_1, \ldots, \xi_r)\, v) = \sigma(P)(\xi_1, \ldots, \xi_r)\, v`
 
 ({forward}`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol`), so the principal symbol is
-`σ(P)(ξ) v = (1 / r!) A_x (jetSymbol(ξ, …, ξ) v)`
+$`\sigma(P)(\xi)\, v = \frac{1}{r!} A_x(\operatorname{jetSymbol}(\xi, \ldots, \xi)\, v)`
 ({forward}`LinearMap.jetFactorOfMemDifferentialOperators_jetSymbol_const`). Both sides are
 $`(P (f_1 \cdots f_r \cdot s))(x)`: in the expanded iterated commutator every other term carries a
 factor $`f_i(x) = 0`. Consequently an operator of order at most $`k + 1` has vanishing commutator
@@ -63,12 +63,13 @@ The jets of top order are also the image of the inclusion {name}`TauCeti.JetBund
 continuous multilinear maps $`T_xM \times \cdots \times T_xM \to V_x`. Through it the principal
 symbol is the restriction of the jet factor $`A_x` to the top-order jets,
 
-`σ(P)(ξ) v = A_x (ofTop (ξ ⊗ ⋯ ⊗ ξ ⊗ v))`,
+$`\sigma(P)(\xi)\, v = A_x(\operatorname{ofTop}(\xi \otimes \cdots \otimes \xi \otimes v))`,
 
 where $`\xi \otimes \cdots \otimes \xi \otimes v` is the multilinear map
 $`(v_1, \ldots, v_r) \mapsto \xi(v_1) \cdots \xi(v_r) v`
 ({forward}`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), and the
-commutator symbol is `[⋯[P, ξ₁], …, ξᵣ] v = A_x (ofTop (r! • (ξ₁ ⊗ ⋯ ⊗ ξᵣ ⊗ v)))`
+commutator symbol is
+$`[\cdots[P, \xi_1], \ldots, \xi_r]\, v = A_x(\operatorname{ofTop}(r! \cdot (\xi_1 \otimes \cdots \otimes \xi_r \otimes v)))`
 ({forward}`TauCeti.sectionCommutatorSymbol_apply_eq_jetFactorOfMemDifferentialOperators`), since the
 jet of $`f_1 \cdots f_r s` at $`x` is
 $`\operatorname{ofTop}(r! \cdot (d_xf_1 \otimes \cdots \otimes d_xf_r \otimes s(x)))`
@@ -185,7 +186,7 @@ theorem truncate_jetSymbol {k : ℕ} (x : M) (ξ : Fin (k + 1) → TangentSpace 
 jet with vanishing truncation is the jet of a section in $`I_x^{k + 1} \Gamma(V)`, a finite sum of
 sections $`f_1 \cdots f_{k+1} \cdot s` with all $`f_i` vanishing at {lean}`x`. Together with
 {name}`TauCeti.JetBundle.truncate_surjective`, this describes the truncation sequence of jets
-`(J_{k+1}V)_x → (J_kV)_x → 0`: its kernel is spanned by the image of
+$`(J_{k+1}V)_x \to (J_kV)_x \to 0`: its kernel is spanned by the image of
 $`\operatorname{Sym}^{k+1} T_x\cdot M \otimes V_x`. -/
 theorem ker_truncate_eq_span_jetSymbol {k : ℕ} (x : M) :
     LinearMap.ker

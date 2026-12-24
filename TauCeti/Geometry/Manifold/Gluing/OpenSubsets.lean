@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing open subsets of a manifold
 
-Mathlib's `TopCat.GlueData.ofOpenSubsets U` glues a family `U` of open subsets of a space `X`
-along their pairwise intersections. Its glued space embeds into `X` by
-`TopCat.GlueData.fromOpenSubsetsGlue`, with image the union of the family, and it is homeomorphic
-to `X` when the family covers `X` (`TopCat.GlueData.openCoverGlueHomeo`).
+Mathlib's {name}`TopCat.GlueData.ofOpenSubsets`, applied to $`U`, glues a family $`U` of open
+subsets of a space $`X` along their pairwise intersections. Its glued space embeds into $`X` by
+{name}`TopCat.GlueData.fromOpenSubsetsGlue`, with image the union of the family, and it is
+homeomorphic to $`X` when the family covers $`X` ({name}`TopCat.GlueData.openCoverGlueHomeo`).
 
-When `X` is a charted space, every piece `U i` and every overlap, an open subset of `U i`, carries
-the atlas it inherits as an open subset. With these atlases the gluing is compatible
-(`TopCat.GlueData.isCompatible_ofOpenSubsets`), for any model and regularity, so the results on
-compatible gluings apply. If `X` is a `C^n` manifold, then the comparison map into `X` is a `C^n`
-local diffeomorphism for the glued atlas `TopCat.GlueData.chartedSpace`
-(`TopCat.GlueData.isLocalDiffeomorph_fromOpenSubsetsGlue`). For an open cover the glued manifold
-is diffeomorphic to `X` (`TopCat.GlueData.openCoverGlueDiffeomorph`): gluing the charts of an
-open cover recovers the manifold structure it started from.
+When $`X` is a charted space, every piece $`U(i)` and every overlap, an open subset of $`U(i)`,
+carries the atlas it inherits as an open subset. With these atlases the gluing is compatible
+({forward}`TopCat.GlueData.isCompatible_ofOpenSubsets`), for any model and regularity, so the
+results on compatible gluings apply. If $`X` is a $`C^n` manifold, then the comparison map into $`X`
+is a $`C^n` local diffeomorphism for the glued atlas {name}`TopCat.GlueData.chartedSpace`
+({forward}`TopCat.GlueData.isLocalDiffeomorph_fromOpenSubsetsGlue`). For an open cover the glued
+manifold is diffeomorphic to $`X` ({forward}`TopCat.GlueData.openCoverGlueDiffeomorph`): gluing the
+charts of an open cover recovers the manifold structure it started from.
 
 ## Main declarations
 
-* `TopCat.GlueData.isCompatible_ofOpenSubsets`: open subsets of a charted space form a compatible
-  gluing.
-* `TopCat.GlueData.isLocalDiffeomorph_fromOpenSubsetsGlue`: the glued manifold maps into `X` by a
-  `C^n` local diffeomorphism.
-* `TopCat.GlueData.openCoverGlueDiffeomorph`: the gluing of an open cover is diffeomorphic to `X`.
+* {forward}`TopCat.GlueData.isCompatible_ofOpenSubsets`: open subsets of a charted space form a
+  compatible gluing.
+* {forward}`TopCat.GlueData.isLocalDiffeomorph_fromOpenSubsetsGlue`: the glued manifold maps into
+  $`X` by a $`C^n` local diffeomorphism.
+* {forward}`TopCat.GlueData.openCoverGlueDiffeomorph`: the gluing of an open cover is diffeomorphic
+  to $`X`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 1 (the smooth manifold chart lemma).
 -/
 
@@ -56,20 +60,20 @@ noncomputable instance instChartedSpaceOfOpenSubsetsU (i : (ofOpenSubsets U).J) 
     ChartedSpace H ((ofOpenSubsets U).U i) :=
   inferInstanceAs (ChartedSpace H (U i))
 
-/-- The overlap of the pieces `U i` and `U j` is the open subset of `U i` of points lying in
-`U j`, with its atlas as an open subset of `U i`. -/
+/-- The overlap of the pieces $`U(i)` and $`U(j)` is the open subset of $`U(i)` of points lying in
+$`U(j)`, with its atlas as an open subset of $`U(i)`. -/
 noncomputable instance instChartedSpaceOfOpenSubsetsV (p : (ofOpenSubsets U).J ×
     (ofOpenSubsets U).J) : ChartedSpace H ((ofOpenSubsets U).V p) :=
   inferInstanceAs (ChartedSpace H (⟨Subtype.val ⁻¹' (U p.2 : Set X),
     (U p.2).isOpen.preimage continuous_subtypeVal⟩ : Opens (U p.1)))
 
-/-- Each piece of the gluing of open subsets of a `C^n` manifold is a `C^n` manifold. -/
+/-- Each piece of the gluing of open subsets of a $`C^n` manifold is a $`C^n` manifold. -/
 instance instIsManifoldOfOpenSubsetsU [IsManifold I n X] (i : (ofOpenSubsets U).J) :
     IsManifold I n ((ofOpenSubsets U).U i) :=
   inferInstanceAs (IsManifold I n (U i))
 
-/-- **Open subsets form a compatible gluing.** The overlap of `U i` and `U j` includes into both
-pieces as an open subset, so both maps out of it are `C^n` local diffeomorphisms. -/
+/-- *Open subsets form a compatible gluing.* The overlap of $`U(i)` and $`U(j)` includes into both
+pieces as an open subset, so both maps out of it are $`C^n` local diffeomorphisms. -/
 theorem isCompatible_ofOpenSubsets : (ofOpenSubsets U).IsCompatible I n := by
   have hU (k : J) : IsLocalDiffeomorph I I n (Subtype.val : U k → X) :=
     TauCeti.isLocalDiffeomorph_subtype_val
@@ -85,8 +89,9 @@ theorem isCompatible_ofOpenSubsets : (ofOpenSubsets U).IsCompatible I n := by
 
 variable [IsManifold I n X]
 
-/-- The glued manifold of a family of open subsets of a `C^n` manifold `X` maps into `X` by a
-`C^n` local diffeomorphism, the canonical open embedding onto the union of the family. -/
+/-- The glued manifold of a family of open subsets of a $`C^n` manifold {lean}`X` maps into
+{lean}`X` by a $`C^n` local diffeomorphism, the canonical open embedding onto the union of the
+family. -/
 theorem isLocalDiffeomorph_fromOpenSubsetsGlue :
     letI := (ofOpenSubsets U).chartedSpace H
     IsLocalDiffeomorph I I n (fromOpenSubsetsGlue U) := by
@@ -97,9 +102,9 @@ theorem isLocalDiffeomorph_fromOpenSubsetsGlue :
   rw [h]
   exact TauCeti.isLocalDiffeomorph_subtype_val
 
-/-- **Gluing the sets of an open cover recovers the manifold.** If the open subsets `U i` cover a
-`C^n` manifold `X`, then their gluing, with the glued atlas, is `C^n` diffeomorphic to `X` by the
-canonical map `fromOpenSubsetsGlue U`. -/
+/-- *Gluing the sets of an open cover recovers the manifold.* If the open subsets $`U(i)` cover a
+$`C^n` manifold {lean}`X`, then their gluing, with the glued atlas, is $`C^n` diffeomorphic to
+{lean}`X` by the canonical map {lean}`fromOpenSubsetsGlue U`. -/
 noncomputable def openCoverGlueDiffeomorph (h : ⋃ i, (U i : Set X) = univ) :
     letI := (ofOpenSubsets U).chartedSpace H
     (ofOpenSubsets U).toGlueData.glued ≃ₘ^n⟮I, I⟯ X :=
@@ -116,7 +121,7 @@ theorem coe_openCoverGlueDiffeomorph (h : ⋃ i, (U i : Set X) = univ) :
   IsLocalDiffeomorph.coe_diffeomorphOfBijective _ _
 
 /-- The diffeomorphism from the gluing of an open cover has Mathlib's homeomorphism
-`openCoverGlueHomeo` as its underlying homeomorphism. -/
+{name}`openCoverGlueHomeo` as its underlying homeomorphism. -/
 @[simp]
 theorem toHomeomorph_openCoverGlueDiffeomorph (h : ⋃ i, (U i : Set X) = univ) :
     letI := (ofOpenSubsets U).chartedSpace H

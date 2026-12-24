@@ -8,54 +8,64 @@ module
 public import TauCeti.Geometry.Manifold.Etale.Effective
 public import TauCeti.Geometry.Manifold.Groupoid.WeightedIntegral.Basic
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted integrals over the effective quotient
 
-Let `C` be a proper étale groupoid presenting an orbifold, with ineffective kernels `K_x`
-(`TauCeti.ineffectiveKernel`), the arrows inducing the identity germ at their source, and let
-`C_eff` be its effective quotient (`TauCeti.EffectiveQuotient C`). Both groupoids have the same
-objects and the same coarse space, but each isotropy group of `C_eff` is the isotropy group of `C`
-divided by the ineffective kernel. The weighted integral (`TauCeti.Quiver.weightedIntegral`)
-counts every arrow, so it weights a point by the inverse order of its full isotropy group: the two
-groupoids give different integrals. This file compares them.
+Let $`C` be a proper étale groupoid presenting an orbifold, with ineffective kernels $`K_x`
+({name}`TauCeti.ineffectiveKernel`), the arrows inducing the identity germ at their source, and let
+$`C_{\mathrm{eff}}` be its effective quotient ({name}`TauCeti.EffectiveQuotient` of $`C`). Both
+groupoids have the same objects and the same coarse space, but each isotropy group of
+$`C_{\mathrm{eff}}` is the isotropy group of $`C` divided by the ineffective kernel. The weighted
+integral ({name}`TauCeti.Quiver.weightedIntegral`) counts every arrow, so it weights a point by the
+inverse order of its full isotropy group: the two groupoids give different integrals. This file
+compares them.
 
-A top form `ω` on the objects of `C` is also a top form on the objects of `C_eff`, read through
-the identification `(EffectiveQuotient.objEquiv C).symm` of the objects. When the order
-`|K_x|` of the ineffective kernel is locally constant in `x`, as it is for a proper étale groupoid
-over a boundaryless model (`TauCeti.isLocallyConstant_card_ineffectiveKernel`),
+A top form $`\omega` on the objects of $`C` is also a top form on the objects of
+$`C_{\mathrm{eff}}`, read through the inverse of the identification
+{name}`TauCeti.EffectiveQuotient.objEquiv` of the objects of $`C` with those of
+$`C_{\mathrm{eff}}`. When the order $`|K_x|` of the ineffective kernel is locally constant
+in $`x`, as it is for a proper étale groupoid over a boundaryless model
+({name}`TauCeti.isLocallyConstant_card_ineffectiveKernel`),
 
-`∫_(C_eff) ω = ∫_C |K| ω`
+$`\int_{C_{\mathrm{eff}}} \omega = \int_C |K| \omega`
 
-(`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`). So where the ineffective kernel has
-order `m` throughout the support of `ω`, for instance on a connected orbifold,
-`∫_(C_eff) ω = m ∫_C ω` (`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm_eq_natCast_mul`):
-in each orbifold chart `U / G` the chart group `G` is replaced by its quotient by a kernel of order
-`m`, which multiplies the chart integral `|G|⁻¹ ∫_U ω` by `m`.
+({forward}`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`). So where the ineffective
+kernel has order $`m` throughout the support of $`\omega`, for instance on a connected orbifold,
+$`\int_{C_{\mathrm{eff}}} \omega = m \int_C \omega`
+({forward}`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm_eq_natCast_mul`): in each
+orbifold chart $`U / G` the chart group $`G` is replaced by its quotient by a kernel of order $`m`,
+which multiplies the chart integral $`|G|^{-1} \int_U \omega` by $`m`.
 
-The comparison holds for every continuous cutoff function `d` of `C_eff`, with no further
-hypothesis on the arrows of `C_eff`
-(`TauCeti.Quiver.integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral`): the
-function `x ↦ d(x) / |K_x|` is a cutoff function of `C`
-(`TauCeti.Quiver.IsCutoff.of_effectiveQuotient`), and
-`d • ω = (d / |K|) • (|K| ω)`. Conversely `C_eff` has a continuous cutoff function as soon as `C`
-does (`TauCeti.Quiver.IsCutoff.effectiveQuotient`), so when neither has one both weighted
-integrals vanish.
+The comparison holds for every continuous cutoff function $`d` of $`C_{\mathrm{eff}}`, with no
+further hypothesis on the arrows of $`C_{\mathrm{eff}}`
+({forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral`): the
+function $`x \mapsto d(x) / |K_x|` is a cutoff function of $`C`
+({name}`TauCeti.Quiver.IsCutoff.of_effectiveQuotient`), and
+$`d \cdot \omega = (d / |K|) \cdot (|K| \omega)`. Conversely $`C_{\mathrm{eff}}` has a continuous
+cutoff function as soon as $`C` does ({name}`TauCeti.Quiver.IsCutoff.effectiveQuotient`), so when
+neither has one both weighted integrals vanish.
 
 ## Main results
 
-* `TauCeti.Quiver.integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral`: for every
-  continuous cutoff function `d` of `C_eff`, `∫ d • ω = ∫_C |K| ω`.
-* `TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`: `∫_(C_eff) ω = ∫_C |K| ω`.
-* `TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm_eq_natCast_mul`: where the ineffective
-  kernel has order `m` on the support of `ω`, `∫_(C_eff) ω = m ∫_C ω`.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral`: for
+  every continuous cutoff function $`d` of $`C_{\mathrm{eff}}`,
+  $`\int d \cdot \omega = \int_C |K| \omega`.
+* {forward}`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`:
+  $`\int_{C_{\mathrm{eff}}} \omega = \int_C |K| \omega`.
+* {forward}`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm_eq_natCast_mul`: where the
+  ineffective kernel has order $`m` on the support of $`\omega`,
+  $`\int_{C_{\mathrm{eff}}} \omega = m \int_C \omega`.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 1 (ineffective orbifolds and their
   effective reductions) and Section 2.1 (integration on orbifolds).
-* A. Weinstein, *The volume of a differentiable stack*, Lett. Math. Phys. 90 (2009), 353–371
+* A. Weinstein, _The volume of a differentiable stack_, Lett. Math. Phys. 90 (2009), 353–371
   (integration on proper étale groupoids with cutoff functions).
 -/
 
@@ -76,13 +86,14 @@ variable {E E' H H' C : Type*}
   [IsManifold J 1 (Quiver.Total C)] [T2Space (Quiver.Total C)] [IsTopologicalGroupoid C]
   {n : WithTop ℕ∞} {k : ℕ}
 
-/-- **Cutoff integrals over the effective quotient.** Let `C` be a groupoid whose source and target
-are `C^n` local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, with proper source-target map and
-preserving an orientation `o` of the objects, and suppose that the order `|K_x|` of the ineffective
-kernel is locally constant in `x`. Let `ω` be a continuous invariant top form with coarse-compact
-support, and read it on the objects of the effective quotient, with an orientation `oE` for which
-the identification of the objects preserves orientation. Then for every continuous cutoff function
-`d` of the effective quotient, `∫ d • ω = ∫_C |K| ω`. -/
+/-- *Cutoff integrals over the effective quotient.* Let {lean}`C` be a groupoid whose source and
+target are $`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff manifolds, with proper
+source-target map and preserving an orientation {lean}`o` of the objects, and suppose that the order
+$`|K_x|` of the ineffective kernel is locally constant in $`x`. Let {lean}`ω` be a continuous
+invariant top form with coarse-compact support, and read it on the objects of the effective
+quotient, with an orientation {lean}`oE` for which the identification of the objects preserves
+orientation. Then for every continuous cutoff function {lean}`d` of the effective quotient,
+$`\int d \cdot \omega = \int_C |K| \omega`. -/
 theorem integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -131,14 +142,14 @@ theorem integralTopForm_smul_mpullback_objEquiv_symm_eq_weightedIntegral
   refine congrArg _ (funext fun x ↦ ?_)
   rw [smul_smul, div_mul_cancel₀ _ (hκ0 x)]
 
-/-- **The weighted integral over the effective quotient.** Let `C` be a groupoid whose source and
-target are `C^n` local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, with proper source-target
-map and preserving an orientation `o` of the objects, and suppose that the order `|K_x|` of the
-ineffective kernel is locally constant in `x`. Let `ω` be a continuous invariant top form with
-coarse-compact support, and read it on the objects of the effective quotient, with an orientation
-`oE` for which the identification of the objects preserves orientation. Then
-`∫_(C_eff) ω = ∫_C |K| ω`: the effective quotient weights every point by the inverse order of its
-isotropy group divided by the ineffective kernel. -/
+/-- *The weighted integral over the effective quotient.* Let {lean}`C` be a groupoid whose source
+and target are $`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff manifolds, with proper
+source-target map and preserving an orientation {lean}`o` of the objects, and suppose that the order
+$`|K_x|` of the ineffective kernel is locally constant in $`x`. Let {lean}`ω` be a continuous
+invariant top form with coarse-compact support, and read it on the objects of the effective
+quotient, with an orientation {lean}`oE` for which the identification of the objects preserves
+orientation. Then $`\int_{C_{\mathrm{eff}}} \omega = \int_C |K| \omega`: the effective quotient
+weights every point by the inverse order of its isotropy group divided by the ineffective kernel. -/
 theorem weightedIntegral_mpullback_objEquiv_symm
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -176,10 +187,10 @@ theorem weightedIntegral_mpullback_objEquiv_symm
       (hdc.comp isHomeomorph_toEffectiveQuotient_obj.continuous).div hκc
         (natCast_natCard_ineffectiveKernel_ne_zero hs.isLocalHomeomorph hp)⟩
 
-/-- **The effective integral is `m` times the full integral.** Under the hypotheses of
-`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`, if the ineffective kernel has order `m`
-at every point where `ω` does not vanish, for instance on a connected orbifold, then
-`∫_(C_eff) ω = m ∫_C ω`. -/
+/-- *The effective integral is {lean}`m` times the full integral.* Under the hypotheses of
+{name}`TauCeti.Quiver.weightedIntegral_mpullback_objEquiv_symm`, if the ineffective kernel has order
+{lean}`m` at every point where {lean}`ω` does not vanish, for instance on a connected orbifold, then
+$`\int_{C_{\mathrm{eff}}} \omega = m \int_C \omega`. -/
 theorem weightedIntegral_mpullback_objEquiv_symm_eq_natCast_mul
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)

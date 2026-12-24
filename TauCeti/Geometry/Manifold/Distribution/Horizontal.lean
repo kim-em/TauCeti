@@ -11,36 +11,42 @@ import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps tangent to a distribution
 
-A map `f : N → M` is **horizontal** for a distribution `D` on `M`, or tangent to `D`, when every
-tangent image `df_y(T_y N)` lies in `D (f y)` (`TauCeti.IsHorizontalMap`). Integral manifolds
-(`TauCeti.IsIntegralManifold`) are the immersions whose tangent images are all of `D`; horizontal
-maps only ask for containment, so they include horizontal curves of sub-Riemannian geometry and,
-for a contact structure, the isotropic maps. The source is an arbitrary charted space and `f`
-need not be injective. The differential is `mfderiv`, which is `0` where `f` is not
-differentiable, so the predicate is meaningful for differentiable maps.
+A map $`f : N \to M` is *horizontal* for a distribution $`D` on $`M`, or tangent to $`D`, when every
+tangent image $`df_y(T_y N)` lies in $`D(f(y))` ({forward}`TauCeti.IsHorizontalMap`). Integral
+manifolds
+({name (scope := "TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Basic")}`TauCeti.IsIntegralManifold`)
+are the immersions whose tangent images are all of $`D`; horizontal maps only ask for containment,
+so they include horizontal curves of sub-Riemannian geometry and, for a contact structure, the
+isotropic maps. The source is an arbitrary charted space and $`f` need not be injective. The
+differential is {name}`mfderiv`, which is $`0` where $`f` is not differentiable, so the predicate is
+meaningful for differentiable maps.
 
 ## Main declarations
 
-* `TauCeti.IsHorizontalMap`: maps whose tangent images lie in a distribution.
-* `TauCeti.IsHorizontalMap.comp`: precomposing a horizontal map keeps it horizontal.
-* `TauCeti.IsHorizontalMap.comp_left`: postcomposing with a map whose differential preserves the
-  distributions keeps it horizontal.
-* `TauCeti.IsHorizontalMap.eventually_sub_mem`: coordinates whose differential takes the
+* {forward}`TauCeti.IsHorizontalMap`: maps whose tangent images lie in a distribution.
+* {forward}`TauCeti.IsHorizontalMap.comp`: precomposing a horizontal map keeps it horizontal.
+* {forward}`TauCeti.IsHorizontalMap.comp_left`: postcomposing with a map whose differential
+  preserves the distributions keeps it horizontal.
+* {forward}`TauCeti.IsHorizontalMap.eventually_sub_mem`: coordinates whose differential takes the
   distribution into a closed subspace are locally constant modulo that subspace along
   horizontal differentiable maps.
-* `TauCeti.IsHorizontalMap.apply_eq_of_mfderiv_apply_eq_zero`: maps whose differential vanishes on
-  the distribution are constant along horizontal differentiable maps from a preconnected manifold.
-* `TauCeti.isHorizontalMap_comp_diffeomorph_iff`, `TauCeti.isHorizontalMap_diffeomorph_comp_iff`:
-  independence of the parametrization and transport by diffeomorphisms preserving the
-  distributions.
+* {forward}`TauCeti.IsHorizontalMap.apply_eq_of_mfderiv_apply_eq_zero`: maps whose differential
+  vanishes on the distribution are constant along horizontal differentiable maps from a preconnected
+  manifold.
+* {forward}`TauCeti.isHorizontalMap_comp_diffeomorph_iff`,
+  {forward}`TauCeti.isHorizontalMap_diffeomorph_comp_iff`: independence of the parametrization and
+  transport by diffeomorphisms preserving the distributions.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 19.16, p. 500 (local containment in a slice).
 -/
 
@@ -60,12 +66,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {f : N → M}
 
 variable (J) in
-/-- A map `f : N → M` is **horizontal** for a distribution `D`, or tangent to `D`, when every
-tangent image `df_y(T_y N)` lies in `D (f y)`. For a contact structure `D` these are the
-isotropic maps; when `f` is moreover a smooth immersion, it parametrizes an immersed isotropic
-submanifold.
+/-- A map $`f : N \to M` is *horizontal* for a distribution {lean}`D`, or tangent to {lean}`D`, when
+every tangent image $`df_y(T_y N)` lies in $`D(f(y))`. For a contact structure {lean}`D` these are
+the isotropic maps; when {lean}`f` is moreover a smooth immersion, it parametrizes an immersed
+isotropic submanifold.
 
-The tangent image is taken with `mfderiv`, which is `0` at points where `f` is not
+The tangent image is taken with {name}`mfderiv`, which is $`0` at points where {lean}`f` is not
 differentiable, so there the condition holds trivially. -/
 def IsHorizontalMap (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) (f : N → M) : Prop :=
   ∀ y, LinearMap.range (mfderiv J I f y).toLinearMap ≤ D (f y)
@@ -102,16 +108,16 @@ section Transport
 variable {E'' H'' P : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
   {K : ModelWithCorners 𝕜 E'' H''} [TopologicalSpace P] [ChartedSpace H'' P] {n : ℕ∞ω}
 
-/-- Precomposing a horizontal map with a map `g` keeps it horizontal, wherever `g` and `f` are
-differentiable, since the tangent image of `f ∘ g` lies in that of `f`. -/
+/-- Precomposing a horizontal map with a map {lean}`g` keeps it horizontal, wherever {lean}`g` and
+{lean}`f` are differentiable, since the tangent image of $`f \circ g` lies in that of {lean}`f`. -/
 theorem IsHorizontalMap.comp {g : P → N} (hf : IsHorizontalMap J D f)
     (hg : ∀ x, MDifferentiableAt K J g x) (hfg : ∀ x, MDifferentiableAt J I f (g x)) :
     IsHorizontalMap K D (f ∘ g) := fun x ↦ by
   rw [mfderiv_comp x (hfg x) (hg x)]
   exact (LinearMap.range_comp_le_range _ _).trans (hf (g x))
 
-/-- Postcomposing a horizontal map with a map `g` whose differential carries `D` into `D'` keeps it
-horizontal, wherever `f` and `g` are differentiable. -/
+/-- Postcomposing a horizontal map with a map {lean}`g` whose differential carries {lean}`D` into
+{lean}`D'` keeps it horizontal, wherever {lean}`f` and {lean}`g` are differentiable. -/
 theorem IsHorizontalMap.comp_left {D' : Π z : P, Submodule 𝕜 (TangentSpace K z)} {g : M → P}
     (hf : IsHorizontalMap J D f) (hg : ∀ y, MDifferentiableAt I K g (f y))
     (hf' : ∀ y, MDifferentiableAt J I f y)
@@ -121,7 +127,7 @@ theorem IsHorizontalMap.comp_left {D' : Π z : P, Submodule 𝕜 (TangentSpace K
   rintro _ ⟨v, rfl⟩
   exact hgD y _ (hf.mfderiv_mem y v)
 
-/-- **Independence of the parametrization.** Precomposing with a diffeomorphism of the source
+/-- *Independence of the parametrization.* Precomposing with a diffeomorphism of the source
 does not change whether a map is horizontal. -/
 theorem isHorizontalMap_comp_diffeomorph_iff (φ : P ≃ₘ^n⟮K, J⟯ N) (hn : n ≠ 0) :
     IsHorizontalMap K D (f ∘ φ) ↔ IsHorizontalMap J D f := by
@@ -131,9 +137,9 @@ theorem isHorizontalMap_comp_diffeomorph_iff (φ : P ≃ₘ^n⟮K, J⟯ N) (hn :
   obtain ⟨x, rfl⟩ := φ.surjective y
   exact h x
 
-/-- **Transport by diffeomorphisms.** If the differential of a diffeomorphism `ψ : M → P` carries
-the distribution `D` onto the distribution `D'`, then `ψ ∘ f` is horizontal for `D'` exactly when
-`f` is horizontal for `D`. -/
+/-- *Transport by diffeomorphisms.* If the differential of a diffeomorphism $`\psi : M \to P`
+carries the distribution {lean}`D` onto the distribution {lean}`D'`, then $`\psi \circ f` is
+horizontal for {lean}`D'` exactly when {lean}`f` is horizontal for {lean}`D`. -/
 theorem isHorizontalMap_diffeomorph_comp_iff {D' : Π z : P, Submodule 𝕜 (TangentSpace K z)}
     (ψ : M ≃ₘ^n⟮I, K⟯ P) (hn : n ≠ 0)
     (hψ : ∀ x (v : TangentSpace I x), v ∈ D x ↔ mfderiv I K ψ x v ∈ D' (ψ x)) :
@@ -200,9 +206,10 @@ theorem IsHorizontalMap.eventually_sub_mem {V : Type*} [NormedAddCommGroup V]
   rw [← Submodule.mkQ_apply, ← Submodule.mkQL_apply, map_sub, sub_eq_zero]
   exact hy
 
-/-- **Maps killing a distribution are constant along horizontal maps.** If the differential of a
-differentiable map `g : M → M'` vanishes on the distribution `D`, then `g ∘ f` is constant for
-every differentiable map `f`, horizontal for `D`, from a preconnected manifold. -/
+/-- *Maps killing a distribution are constant along horizontal maps.* If the differential of a
+differentiable map $`g : M \to M'` vanishes on the distribution {lean}`D`, then $`g \circ f` is
+constant for every differentiable map {lean}`f`, horizontal for {lean}`D`, from a preconnected
+manifold. -/
 theorem IsHorizontalMap.apply_eq_of_mfderiv_apply_eq_zero [PreconnectedSpace N]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H'' : Type*} [TopologicalSpace H''] {I' : ModelWithCorners ℝ E' H''}

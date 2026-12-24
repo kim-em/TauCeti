@@ -8,42 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time maps of time-dependent flows as partial and local diffeomorphisms
 
-For a jointly `C^n` time-dependent vector field `X`, `1 ≤ n`, on a boundaryless manifold modelled
-on a complete normed space, the time map `φ_{s, t} = TauCeti.timeDependentFlowOf X s t` is a `C^n`
-partial diffeomorphism (`TauCeti.timeDependentFlowPartialDiffeomorph`) from the open set of points
-where the flow from `s` to `t` is defined onto the open set where the flow from `t` back to `s` is
-defined, with inverse `φ_{t, s}`. No completeness of `X` is needed.
+For a jointly $`C^n` time-dependent vector field $`X`, $`1 \le n`, on a boundaryless manifold
+modelled on a complete normed space, the time map $`\varphi_{s, t}`, i.e.
+{forward_lean (ns := TauCeti)}`TauCeti.timeDependentFlowOf X s t`, is a $`C^n` partial
+diffeomorphism ({forward}`TauCeti.timeDependentFlowPartialDiffeomorph`) from the open set of points
+where the flow from $`s` to $`t` is defined onto the open set where the flow from $`t` back to $`s`
+is defined, with inverse $`\varphi_{t, s}`. No completeness of $`X` is needed.
 
 Consequently, every time map of a time-dependent flow
-(`TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`) and every time map of an autonomous flow
-(`TauCeti.isLocalDiffeomorphAt_flowOf`) is a `C^n` local diffeomorphism wherever it is defined,
-and the differential `dφ_{s, t}` is injective wherever the flow is defined
-(`TauCeti.injective_mfderiv_timeDependentFlowOf`).
+({forward}`TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`) and every time map of an autonomous
+flow ({forward}`TauCeti.isLocalDiffeomorphAt_flowOf`) is a $`C^n` local diffeomorphism wherever it
+is defined, and the differential $`d\varphi_{s, t}` is injective wherever the flow is defined
+({forward}`TauCeti.injective_mfderiv_timeDependentFlowOf`).
 
 ## Main definitions
 
-* `TauCeti.timeDependentFlowPartialDiffeomorph`: the time map from `s` to `t` as a partial
-  diffeomorphism between the open sets on which it and its inverse are defined.
+* {forward}`TauCeti.timeDependentFlowPartialDiffeomorph`: the time map from $`s` to $`t` as a
+  partial diffeomorphism between the open sets on which it and its inverse are defined.
 
 ## Main results
 
-* `TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`: the time map of a `C^n` time-dependent flow
-  is a local diffeomorphism wherever it is defined.
-* `TauCeti.isLocalDiffeomorphAt_flowOf`: the time-`t` map of the maximal flow of a `C^n` autonomous
-  field, complete or not, is a local diffeomorphism wherever it is defined.
-* `TauCeti.injective_mfderiv_timeDependentFlowOf`: the derivative of the time map is injective
-  wherever the flow is defined, with no completeness assumption on the field.
-* `TauCeti.exists_eventuallyEq_timeDependentFlowOf_of_forall_eq`: the time maps from a time `s`
-  of a family of flows whose trajectories agree once they meet glue to a `C^n` map on
-  `J × ⋃ i, W i` whose time maps are injective local diffeomorphisms.
+* {forward}`TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`: the time map of a $`C^n`
+  time-dependent flow is a local diffeomorphism wherever it is defined.
+* {forward}`TauCeti.isLocalDiffeomorphAt_flowOf`: the time-$`t` map of the maximal flow of a $`C^n`
+  autonomous field, complete or not, is a local diffeomorphism wherever it is defined.
+* {forward}`TauCeti.injective_mfderiv_timeDependentFlowOf`: the derivative of the time map is
+  injective wherever the flow is defined, with no completeness assumption on the field.
+* {forward}`TauCeti.exists_eventuallyEq_timeDependentFlowOf_of_forall_eq`: the time maps from a time
+  $`s` of a family of flows whose trajectories agree once they meet glue to a $`C^n` map on
+  $`J \times \bigcup i, W i` whose time maps are injective local diffeomorphisms.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
   (the fundamental theorem on time-dependent flows).
 -/
 
@@ -68,12 +72,12 @@ variable [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [IsManifold I 
   (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
 
-/-- The time map from `s` to `t` of the time-dependent flow of a jointly `C^n` field, `1 ≤ n`, on a
-boundaryless manifold modelled on a complete normed space, as a `C^n` partial diffeomorphism of
-`M`. Its source is
-the open set of points from which the flow is defined from time `s` up to time `t`, its target is
-the open set of points from which it is defined from time `t` back to time `s`, and its inverse is
-the time map from `t` to `s`. No completeness of the field is needed. -/
+/-- The time map from {lean}`s` to {lean}`t` of the time-dependent flow of a jointly $`C^n` field,
+$`1 \le n`, on a boundaryless manifold modelled on a complete normed space, as a $`C^n` partial
+diffeomorphism of {lean}`M`. Its source is the open set of points from which the flow is defined
+from time {lean}`s` up to time {lean}`t`, its target is the open set of points from which it is
+defined from time {lean}`t` back to time {lean}`s`, and its inverse is the time map from {lean}`t`
+to {lean}`s`. No completeness of the field is needed. -/
 def timeDependentFlowPartialDiffeomorph (s t : ℝ) : PartialDiffeomorph I I M M n :=
   have hX₁ := hX.of_le (m := 1) (by exact_mod_cast hn)
   { toFun := timeDependentFlowOf X s t
@@ -91,30 +95,31 @@ def timeDependentFlowPartialDiffeomorph (s t : ℝ) : PartialDiffeomorph I I M M
     contMDiffOn_invFun := (contMDiffOn_timeDependentFlowOf hn hX).comp
       ((contMDiff_const (c := (t, s))).prodMk contMDiff_id).contMDiffOn fun _ hx ↦ hx }
 
-/-- The partial diffeomorphism `timeDependentFlowPartialDiffeomorph` is the time-dependent flow. -/
+/-- The partial diffeomorphism {name}`timeDependentFlowPartialDiffeomorph` is the time-dependent
+flow. -/
 @[simp]
 theorem timeDependentFlowPartialDiffeomorph_apply (s t : ℝ) (x : M) :
     timeDependentFlowPartialDiffeomorph hn hX s t x = timeDependentFlowOf X s t x :=
   (rfl)
 
-/-- The inverse of `timeDependentFlowPartialDiffeomorph` from `s` to `t` is the time-dependent
-flow from `t` to `s`. -/
+/-- The inverse of {name}`timeDependentFlowPartialDiffeomorph` from {lean}`s` to {lean}`t` is the
+time-dependent flow from {lean}`t` to {lean}`s`. -/
 @[simp]
 theorem timeDependentFlowPartialDiffeomorph_symm_apply (s t : ℝ) (x : M) :
     (timeDependentFlowPartialDiffeomorph hn hX s t).toPartialEquiv.symm x =
       timeDependentFlowOf X t s x :=
   (rfl)
 
-/-- A point lies in the source of the time map from `s` to `t` exactly when the flow from `(s, x)`
-is defined up to time `t`. -/
+/-- A point lies in the source of the time map from {lean}`s` to {lean}`t` exactly when the flow
+from $`(s, x)` is defined up to time {lean}`t`. -/
 @[simp]
 theorem mem_timeDependentFlowPartialDiffeomorph_source_iff {s t : ℝ} {x : M} :
     x ∈ (timeDependentFlowPartialDiffeomorph hn hX s t).source ↔
       ((s, t), x) ∈ timeDependentFlowDomain X :=
   (Iff.rfl)
 
-/-- A point lies in the target of the time map from `s` to `t` exactly when the flow from `(t, x)`
-is defined back to time `s`. -/
+/-- A point lies in the target of the time map from {lean}`s` to {lean}`t` exactly when the flow
+from $`(t, x)` is defined back to time {lean}`s`. -/
 @[simp]
 theorem mem_timeDependentFlowPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
     x ∈ (timeDependentFlowPartialDiffeomorph hn hX s t).target ↔
@@ -122,10 +127,11 @@ theorem mem_timeDependentFlowPartialDiffeomorph_target_iff {s t : ℝ} {x : M} :
   (Iff.rfl)
 
 include hn hX in
-/-- **The time maps are local diffeomorphisms.** The time map `φ_{s,t}` of the flow of a jointly
-`C^n` field, `1 ≤ n`, on a boundaryless manifold modelled on a complete normed space, is a `C^n`
-local diffeomorphism at every point from which the flow is defined up to time `t`; its local
-inverse is the time map from `t` back to `s`. No completeness of the field is needed. -/
+/-- *The time maps are local diffeomorphisms.* The time map $`\varphi_{s,t}` of the flow of a
+jointly $`C^n` field, $`1 \le n`, on a boundaryless manifold modelled on a complete normed space, is
+a $`C^n` local diffeomorphism at every point from which the flow is defined up to time {lean}`t`;
+its local inverse is the time map from {lean}`t` back to {lean}`s`. No completeness of the field is
+needed. -/
 theorem isLocalDiffeomorphAt_timeDependentFlowOf {s t : ℝ} {x : M}
     (h : ((s, t), x) ∈ timeDependentFlowDomain X) :
     IsLocalDiffeomorphAt I I n (timeDependentFlowOf X s t) x := by
@@ -136,9 +142,9 @@ theorem isLocalDiffeomorphAt_timeDependentFlowOf {s t : ℝ} {x : M}
         funext (timeDependentFlowPartialDiffeomorph_apply hn hX s t)] at hΦ
 
 include hn in
-/-- **The time maps of a flow are local diffeomorphisms.** For a `C^n` vector field `v`, `1 ≤ n`,
-the time-`t` map of its maximal flow is a `C^n` local diffeomorphism at every point whose
-trajectory is defined at time `t`. No completeness of `v` is needed. -/
+/-- *The time maps of a flow are local diffeomorphisms.* For a $`C^n` vector field {lean}`v`,
+$`1 \le n`, the time-{lean}`t` map of its maximal flow is a $`C^n` local diffeomorphism at every
+point whose trajectory is defined at time {lean}`t`. No completeness of {lean}`v` is needed. -/
 theorem isLocalDiffeomorphAt_flowOf {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent n (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain v) : IsLocalDiffeomorphAt I I n (flowOf v t) x := by
@@ -152,14 +158,15 @@ end PartialDiffeomorph
 
 /-! ### Gluing time maps of several flows -/
 
-/-- **Gluing time maps of flows with common trajectories.** Let `X i`, for `i` in an index type
-`ι`, be jointly `C^n` time-dependent vector fields, `1 ≤ n`, on a boundaryless manifold modelled on
-a complete normed space, let `J` be a set of times containing `s`, and let `W i` be open sets from
-which the flow of `X i` from time `s` is defined at all times of `J`. Suppose that a trajectory of
-`X i` from `W i` and a trajectory of `X j` from `W j` which meet at one time of `J` agree at all
-times of `J`. Then the time maps of these flows glue to a `C^n` map `φ` on `J × ⋃ i, W i` with
-`φ_s = id`, whose time maps at the times of `J` are injective local diffeomorphisms there, and
-which near each point of `W i` is the time map of the flow of `X i`. -/
+/-- *Gluing time maps of flows with common trajectories.* Let $`X(i)`, for $`i` in an index type
+{lean}`ι`, be jointly $`C^n` time-dependent vector fields, $`1 \le n`, on a boundaryless manifold
+modelled on a complete normed space, let {lean}`J` be a set of times containing {lean}`s`, and let
+$`W(i)` be open sets from which the flow of $`X(i)` from time {lean}`s` is defined at all times of
+{lean}`J`. Suppose that a trajectory of $`X(i)` from $`W(i)` and a trajectory of $`X(j)` from
+$`W(j)` which meet at one time of {lean}`J` agree at all times of {lean}`J`. Then the time maps of
+these flows glue to a $`C^n` map $`\varphi` on {lean}`J × ⋃ i, W i` with $`\varphi_s = id`, whose
+time maps at the times of {lean}`J` are injective local diffeomorphisms there, and which near each
+point of $`W(i)` is the time map of the flow of $`X(i)`. -/
 theorem exists_eventuallyEq_timeDependentFlowOf_of_forall_eq [CompleteSpace E] [T2Space M]
     [BoundarylessManifold I M] [IsManifold I 1 M] {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     {ι : Type*} {X : ι → ℝ → (x : M) → TangentSpace I x}
@@ -211,9 +218,10 @@ theorem exists_eventuallyEq_timeDependentFlowOf_of_forall_eq [CompleteSpace E] [
     rw [hφ i t ht z hzW, hφ j t ht w hwW] at hzw
     simpa only [timeDependentFlowOf_self] using hagr i j z hzW w hwW t ht hzw s hs
 
-/-- **The derivative of the flow is injective.** Wherever the time-dependent flow from `s` to `t`
-is defined at `x`, flowing back from `t` to `s` is a left inverse near `x`, so `dφ_{s, t}` is
-injective at `x`. No completeness of the field is needed. -/
+/-- *The derivative of the flow is injective.* Wherever the time-dependent flow from {lean}`s` to
+{lean}`t` is defined at {lean}`x`, flowing back from {lean}`t` to {lean}`s` is a left inverse near
+{lean}`x`, so $`d\varphi_{s, t}` is injective at {lean}`x`. No completeness of the field is needed.
+-/
 theorem injective_mfderiv_timeDependentFlowOf [T2Space M] [IsManifold I 1 M]
     [BoundarylessManifold I M] [CompleteSpace E]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1

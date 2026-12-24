@@ -8,71 +8,81 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Lift
 public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Projection
 public import TauCeti.Geometry.Lie.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Spinᶜ` connection form
+# The $`\operatorname{Spin}^c` connection form
 
-A `Spinᶜ` structure on a Riemannian manifold `B` gives a principal `Spinᶜ(n)`-bundle `R` with a
-smooth map `f : R → P ×_B Q` to the fibre product of an orthonormal frame bundle `P` and the circle
-bundle `Q` of the determinant line `L`. The structure group `H` of `P` is `SO(n)` for the oriented
-orthonormal frame bundle and `O(n)` for the full one. The map `f` covers the identity of `B` and is
-equivariant along a smooth homomorphism `φ : Spinᶜ(n) → H × U(1)`, namely `[s, z] ↦ (π(s), z²)`,
-which is a local diffeomorphism at the identity, so that its differential there is an isomorphism
-`e : spinᶜ(n) ≃ Lie(H) × u(1)` (`MonoidHom.groupLieAlgebraEquivOfIsLocalDiffeomorphAt`). A
-connection form `A` on `P`, such as the Levi-Civita connection, and a connection form `A'` on `Q`, a
-unitary connection on `L`, lift to the **`Spinᶜ` connection form**
+A $`\operatorname{Spin}^c` structure on a Riemannian manifold $`B` gives a principal
+$`\operatorname{Spin}^c(n)`-bundle $`R` with a smooth map $`f : R \to P \times_B Q` to the fibre
+product of an orthonormal frame bundle $`P` and the circle bundle $`Q` of the determinant line $`L`.
+The structure group $`H` of $`P` is $`\operatorname{SO}(n)` for the oriented orthonormal frame
+bundle and $`O(n)` for the full one. The map $`f` covers the identity of $`B` and is equivariant
+along a smooth homomorphism $`\varphi : \operatorname{Spin}^c(n) \to H \times U(1)`, namely
+$`[s, z] \mapsto (\pi(s), z^2)`, which is a local diffeomorphism at the identity, so that its
+differential there is an isomorphism
+$`e : \operatorname{spin}^c(n) \simeq \operatorname{Lie}(H) \times u(1)`
+({name}`MonoidHom.groupLieAlgebraEquivOfIsLocalDiffeomorphAt`). A connection form $`A` on $`P`, such
+as the Levi-Civita connection, and a connection form $`A'` on $`Q`, a unitary connection on $`L`,
+lift to the *$`\operatorname{Spin}^c` connection form*
 
-`ω = e⁻¹ ∘ f^* (A, A')`
+$`\omega = e^{-1} \circ f^* (A, A')`
 
-on `R` (`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`), a connection form
-(`TauCeti.PrincipalBundle.IsConnectionForm.spinCConnectionForm`). It is the lift of
-`TauCeti.PrincipalBundle.FiberProd.liftForm` for `φ`; the principal bundles here are arbitrary
-smooth principal bundles with these structure groups, and `φ` is arbitrary.
+on $`R` ({forward}`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`), a connection form
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.spinCConnectionForm`). It is the lift of
+{name}`TauCeti.PrincipalBundle.FiberProd.liftForm` for $`\varphi`; the principal bundles here are
+arbitrary smooth principal bundles with these structure groups, and $`\varphi` is arbitrary.
 
-**Changing the connection on the determinant line.** If `φ` sends the central circle
-`ι z = [1, z]` to `(1, z²)`, its differential sends the tangent vector `v` of the central circle to
-`(0, 2 v)` and the inverse of `e` sends `(0, v)` to the central direction `v / 2`
-(`CliffordAlgebra.spinCGroup.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_symm_zero_prod`). Hence, if
-`f` covers the identity of `B`, changing the circle connection `A'` to `A' + π_Q^* a` changes the
-`Spinᶜ` connection form by `a / 2` in the central direction
-(`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm_add_mpullback_proj`):
+*Changing the connection on the determinant line.* If $`\varphi` sends the central circle
+$`\iota z = [1, z]` to $`(1, z^2)`, its differential sends the tangent vector $`v` of the central
+circle to $`(0, 2 v)` and the inverse of $`e` sends $`(0, v)` to the central direction $`v / 2`
+({name}`CliffordAlgebra.spinCGroup.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_symm_zero_prod`).
+Hence, if $`f` covers the identity of $`B`, changing the circle connection $`A'` to
+$`A' + \pi_Q^* a` changes the $`\operatorname{Spin}^c` connection form by $`a / 2` in the central
+direction ({forward}`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm_add_mpullback_proj`):
 
-`ω_(A' + a) = ω_(A') + (1 / 2) ι_* (π_R^* a)`,
+$`\omega_{A' + a} = \omega_{A'} + (1 / 2) \iota_* (\pi_R^* a)`,
 
-with `ι_*` the differential of `ι`. The factor is the inverse of the derivative `2` of `z ↦ z²`,
-not an input. It is the source of the factor `1 / 2` in `∇_(A + a) = ∇_A + a / 2` for the
-connection induced on spinors, on which the central circle acts with weight one, while on `L`, on
-which it acts with weight two, the induced connection changes by `a`; the induced connections
-themselves are not treated in this file.
+with $`\iota_*` the differential of $`\iota`. The factor is the inverse of the derivative $`2` of
+$`z \mapsto z^2`, not an input. It is the source of the factor $`1 / 2` in
+$`\nabla_{A + a} = \nabla_A + a / 2` for the connection induced on spinors, on which the central
+circle acts with weight one, while on $`L`, on which it acts with weight two, the induced connection
+changes by $`a`; the induced connections themselves are not treated in this file.
 
-**Curvature.** Both components of `e` are differentials of homomorphisms, so they preserve
-brackets, and the components of the curvature `F_ω` under `e` are the pullbacks `f^* pr₁^* F_A`
-and `f^* pr₂^* F_A'` of the curvatures of `A` and `A'`
-(`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm`,
-`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`): the
-rotation part of the curvature of the `Spinᶜ` connection is that of `A`, and its determinant part
-that of `A'`.
+*Curvature.* Both components of $`e` are differentials of homomorphisms, so they preserve brackets,
+and the components of the curvature $`F_{\omega}` under $`e` are the pullbacks
+$`f^* \operatorname{pr}_1^* F_A` and $`f^* \operatorname{pr}_2^* F_{A'}` of the curvatures of $`A`
+and $`A'`
+({forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm`,
+{forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`):
+the rotation part of the curvature of the $`\operatorname{Spin}^c` connection is that of $`A`, and
+its determinant part that of $`A'`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`: the `Spinᶜ` connection form of an
-  `H`-connection and a `U(1)`-connection.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`: the $`\operatorname{Spin}^c`
+  connection form of an $`H`-connection and a $`U(1)`-connection.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.spinCConnectionForm`: it is a connection form.
-* `TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm_add_mpullback_proj`: changing the
-  `U(1)`-connection by `a` changes the `Spinᶜ` connection form by `a / 2` in the central direction.
-* `TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm`,
-  `TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`: the
-  rotation and determinant parts of the curvature of the `Spinᶜ` connection form are the
-  pullbacks of the curvatures of the `H`- and `U(1)`-connections, with pointwise forms
-  `fst_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm` and
-  `snd_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.spinCConnectionForm`: it is a connection form.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm_add_mpullback_proj`: changing the
+  $`U(1)`-connection by $`a` changes the $`\operatorname{Spin}^c` connection form by $`a / 2` in the
+  central direction.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm`,
+  {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`:
+  the rotation and determinant parts of the curvature of the $`\operatorname{Spin}^c` connection
+  form are the pullbacks of the curvatures of the $`H`- and $`U(1)`-connections, with pointwise
+  forms
+  {forward (full := TauCeti.PrincipalBundle.FiberProd.fst_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm)}`fst_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm`
+  and
+  {forward (full := TauCeti.PrincipalBundle.FiberProd.snd_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm)}`snd_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
@@ -112,14 +122,17 @@ variable {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
 
 namespace FiberProd
 
-/-- The **`Spinᶜ` connection form** of a connection form `A` on a principal `H`-bundle `P` and a
-connection form `A'` on a principal circle bundle `Q`, along a smooth map `f` from a principal
-`Spinᶜ(n)`-bundle `R` into `P ×_B Q`: the lift `e⁻¹ ∘ f^* (A, A')` through the isomorphism
-`e : spinᶜ(n) ≃ Lie(H) × u(1)` of Lie algebras, the differential at the identity of a smooth
-homomorphism `φ : Spinᶜ(n) → H × U(1)` that is a local diffeomorphism at the identity. For a
-`Spinᶜ` structure, `φ` is `[s, z] ↦ (π(s), z²)` into `SO(n) × U(1)` or `O(n) × U(1)`, `P` the
-oriented or the full orthonormal frame bundle, `Q` the circle bundle of the determinant line, `A`
-the Levi-Civita connection and `A'` a unitary connection on the determinant line. -/
+/-- The *$`\operatorname{Spin}^c` connection form* of a connection form {lean}`A` on a principal
+{lean}`H`-bundle {lean}`P` and a connection form {lean}`A'` on a principal circle bundle {lean}`Q`,
+along a smooth map {lean}`f` from a principal $`\operatorname{Spin}^c(n)`-bundle {lean}`R` into
+$`P \times_B Q`: the lift $`e^{-1} \circ f^* (A, A')` through the isomorphism
+$`e : \operatorname{spin}^c(n) \simeq \operatorname{Lie}(H) \times u(1)` of Lie algebras, the
+differential at the identity of a smooth homomorphism
+$`\varphi : \operatorname{Spin}^c(n) \to H \times U(1)` that is a local diffeomorphism at the
+identity. For a $`\operatorname{Spin}^c` structure, {lean}`φ` is $`[s, z] \mapsto (\pi(s), z^2)`
+into $`\operatorname{SO}(n) \times U(1)` or $`O(n) \times U(1)`, {lean}`P` the oriented or the full
+orthonormal frame bundle, {lean}`Q` the circle bundle of the determinant line, {lean}`A` the
+Levi-Civita connection and {lean}`A'` a unitary connection on the determinant line. -/
 def spinCConnectionForm
     (hf : ContMDiff (IB.prod (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))) (IB.prod (IH.prod (𝓡 1))) ∞ f)
     (A : SmoothForm (IB.prod IH) (ManifoldTotalSpace H P) EH 1)
@@ -139,16 +152,17 @@ theorem spinCConnectionForm_def :
       liftForm hf (φ.toMonoidHom.groupLieAlgebraEquivOfIsLocalDiffeomorphAt hφ (by simp)) A A' :=
   (rfl)
 
-/-- **Changing the connection on the determinant line changes the `Spinᶜ` connection by half.**
-If `φ` sends the central circle `[1, z]` to `(1, z²)` and `f` covers the identity of `B`, replacing
-the circle connection `A'` by `A' + π_Q^* a` adds to the `Spinᶜ` connection form half of the
-pullback `π_R^* a`, read in the central direction through the differential `ι_*` of the central
-circle `ι z = [1, z]`:
+/-- *Changing the connection on the determinant line changes the $`\operatorname{Spin}^c` connection
+by half.* If {lean}`φ` sends the central circle $`[1, z]` to $`(1, z^2)` and {lean}`f` covers the
+identity of {lean}`B`, replacing the circle connection {lean}`A'` by $`A' + \pi_Q^* a` adds to the
+$`\operatorname{Spin}^c` connection form half of the pullback $`\pi_R^* a`, read in the central
+direction through the differential $`\iota_*` of the central circle $`\iota z = [1, z]`:
 
-`ω_(A' + a) = ω_(A') + (1 / 2) ι_* (π_R^* a)`.
+$`\omega_{A' + a} = \omega_{A'} + (1 / 2) \iota_* (\pi_R^* a)`.
 
-The factor `1 / 2` is the inverse of the derivative `2` of the determinant `z ↦ z²` on the central
-circle (`CliffordAlgebra.spinCGroup.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_symm_zero_prod`). -/
+The factor $`1 / 2` is the inverse of the derivative $`2` of the determinant $`z \mapsto z^2` on the
+central circle
+({name}`CliffordAlgebra.spinCGroup.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_symm_zero_prod`). -/
 theorem spinCConnectionForm_add_mpullback_proj
     (hφι : ∀ z, φ (spinCGroup.ofCircle (realCliffordForm n 0) hQ z) = (1, z ^ 2))
     (hproj : ∀ x, ManifoldTotalSpace.proj _ (FiberProd P Q) (f x) =
@@ -167,7 +181,7 @@ theorem spinCConnectionForm_add_mpullback_proj
   exact (spinCGroup.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_symm_zero_prod n hQ hφ hφι v).trans
     (map_smul _ _ _)
 
-/-! ### The curvature of the `Spinᶜ` connection form -/
+/-! ### The curvature of the $`\operatorname{Spin}^c` connection form -/
 
 variable [CompleteSpace EH]
   {βK : realSpinLieModel n × EuclideanSpace ℝ (Fin 1) →L[ℝ]
@@ -176,10 +190,13 @@ variable [CompleteSpace EH]
   {β : EH →L[ℝ] EH →L[ℝ] EH}
   {β' : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1)}
 
-/-- **The rotation part of the curvature of a `Spinᶜ` connection.** The `Lie(H)`-component, under
-`e : spinᶜ(n) ≃ Lie(H) × u(1)`, of the curvature of the `Spinᶜ` connection form of `A` and `A'` is
-the pullback `f^* pr₁^* F_A` of the curvature of the `H`-connection `A`. Here `βK` and `β` are the
-brackets of `spinᶜ(n)` and `Lie(H)`, read on the model spaces. -/
+/-- *The rotation part of the curvature of a $`\operatorname{Spin}^c` connection.* The
+$`\operatorname{Lie}(H)`-component, under
+$`e : \operatorname{spin}^c(n) \simeq \operatorname{Lie}(H) \times u(1)`, of the curvature of the
+$`\operatorname{Spin}^c` connection form of {lean}`A` and {lean}`A'` is the pullback
+$`f^* \operatorname{pr}_1^* F_A` of the curvature of the {lean}`H`-connection {lean}`A`. Here
+{lean}`βK` and {lean}`β` are the brackets of $`\operatorname{spin}^c(n)` and
+$`\operatorname{Lie}(H)`, read on the model spaces. -/
 theorem mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm
     (hβK : ∀ a b : GroupLieAlgebra (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))
       (spinCGroup (realCliffordForm n 0) hQ), βK a b = ⁅a, b⁆)
@@ -199,10 +216,13 @@ theorem mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm
       (((congrArg Prod.fst (φ.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie hφ _ a b)).trans
         (GroupLieAlgebra.fst_lie _ _)).trans (hβ _ _).symm)
 
-/-- **The determinant part of the curvature of a `Spinᶜ` connection.** The `u(1)`-component, under
-`e : spinᶜ(n) ≃ Lie(H) × u(1)`, of the curvature of the `Spinᶜ` connection form of `A` and `A'` is
-the pullback `f^* pr₂^* F_A'` of the curvature of the circle connection `A'`. Here `βK` and `β'`
-are the brackets of `spinᶜ(n)` and `u(1)`, read on the model spaces. -/
+/-- *The determinant part of the curvature of a $`\operatorname{Spin}^c` connection.* The
+$`u(1)`-component, under $`e : \operatorname{spin}^c(n) \simeq \operatorname{Lie}(H) \times u(1)`,
+of the curvature of the $`\operatorname{Spin}^c` connection form of {lean}`A` and {lean}`A'` is the
+pullback $`f^* \operatorname{pr}_2^* F_{A'}` of the curvature of the circle connection {lean}`A'`.
+Here {lean}`βK` and {lean}`β'` are the brackets of $`\operatorname{spin}^c(n)` and $`u(1)`, read on
+the model spaces.
+-/
 theorem mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm
     (hβK : ∀ a b : GroupLieAlgebra (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))
       (spinCGroup (realCliffordForm n 0) hQ), βK a b = ⁅a, b⁆)
@@ -220,8 +240,9 @@ theorem mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm
       (((congrArg Prod.snd (φ.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie hφ _ a b)).trans
         (GroupLieAlgebra.snd_lie _ _)).trans (hβ' _ _).symm)
 
-/-- The rotation part of the curvature of a `Spinᶜ` connection, at a point `p` of `R` and tangent
-vectors `w`: the `Lie(H)`-component of `e (F_ω(w))` is `(f^* pr₁^* F_A)(w)`. -/
+/-- The rotation part of the curvature of a $`\operatorname{Spin}^c` connection, at a point
+{lean}`p` of {lean}`R` and tangent vectors {lean}`w`: the $`\operatorname{Lie}(H)`-component of
+$`e (F_{\omega}(w))` is $`(f^* \operatorname{pr}_1^* F_A)(w)`. -/
 theorem fst_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm
     (hβK : ∀ a b : GroupLieAlgebra (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))
       (spinCGroup (realCliffordForm n 0) hQ), βK a b = ⁅a, b⁆)
@@ -239,8 +260,9 @@ theorem fst_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConne
     (mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm φ hφ hf A A' hβK hβ))
   exact (RoughForm.mapCoeff_apply _ _ p w).symm.trans (DFunLike.congr_fun (congrFun h p) w)
 
-/-- The determinant part of the curvature of a `Spinᶜ` connection, at a point `p` of `R` and
-tangent vectors `w`: the `u(1)`-component of `e (F_ω(w))` is `(f^* pr₂^* F_A')(w)`. -/
+/-- The determinant part of the curvature of a $`\operatorname{Spin}^c` connection, at a point
+{lean}`p` of {lean}`R` and tangent vectors {lean}`w`: the $`u(1)`-component of $`e (F_{\omega}(w))`
+is $`(f^* \operatorname{pr}_2^* F_{A'})(w)`. -/
 theorem snd_groupLieAlgebraEquivOfIsLocalDiffeomorphAt_gaugeCurvature_spinCConnectionForm
     (hβK : ∀ a b : GroupLieAlgebra (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))
       (spinCGroup (realCliffordForm n 0) hQ), βK a b = ⁅a, b⁆)
@@ -265,9 +287,10 @@ variable [∀ b, MulAction (spinCGroup (realCliffordForm n 0) hQ)ᵐᵒᵖ (R b)
   [∀ b, MulAction Hᵐᵒᵖ (P b)] [PrincipalBundle H P] [∀ b, MulAction Circleᵐᵒᵖ (Q b)]
   [PrincipalBundle Circle Q]
 
-/-- **The `Spinᶜ` connection form is a connection form.** If `f` is smooth and equivariant along
-`φ`, then the `Spinᶜ` connection form of connection forms on the principal `H`-bundle and on the
-circle bundle is a connection form on the principal `Spinᶜ(n)`-bundle. -/
+/-- *The $`\operatorname{Spin}^c` connection form is a connection form.* If {lean}`f` is smooth and
+equivariant along {lean}`φ`, then the $`\operatorname{Spin}^c` connection form of connection forms
+on the principal {lean}`H`-bundle and on the circle bundle is a connection form on the principal
+$`\operatorname{Spin}^c(n)`-bundle. -/
 theorem spinCConnectionForm
     {A : SmoothForm (IB.prod IH) (ManifoldTotalSpace H P) EH 1}
     {A' : SmoothForm (IB.prod (𝓡 1)) (ManifoldTotalSpace Circle Q) (EuclideanSpace ℝ (Fin 1)) 1}

@@ -8,29 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Groupoid.Basic
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action Lie groupoid of a countable discrete group
 
-Let a countable discrete group `G` act by smooth maps on a Hausdorff second-countable real smooth
-manifold `X`. With the étale smooth structure of
-`TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic`, whose object and arrow charts are
-both modelled on the model of `X`, Mathlib's native action category
-`CategoryTheory.ActionCategory G X` is a Lie groupoid
-(`TauCeti.ActionGroupoid.isLieGroupoid_of_discreteTopology`). Every label is retained, including
-labels acting trivially on `X`. This differs from the scoped instance
-`TauCeti.ActionGroupoid.isLieGroupoid` of `GroupAction/ActionGroupoid/Lie/Basic.lean`, whose
-arrows are modelled on the product of the group and base models.
+Let a countable discrete group $`G` act by smooth maps on a Hausdorff second-countable real smooth
+manifold $`X`. With the étale smooth structure of
+{module}`TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic`, whose object and arrow charts
+are both modelled on the model of $`X`, Mathlib's native action category
+{name}`CategoryTheory.ActionCategory` of $`G` acting on $`X` is a Lie groupoid
+({forward}`TauCeti.ActionGroupoid.isLieGroupoid_of_discreteTopology`). Every label is retained,
+including labels acting trivially on $`X`. This differs from the scoped instance
+{name (scope := "TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.Basic")}`TauCeti.ActionGroupoid.isLieGroupoid`
+of {module -checked}`TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.Basic`, whose arrows
+are modelled on the product of the group and base models.
 
 The source map is a local diffeomorphism, hence a submersion. Composition is smooth on the
 transverse fibre product of target and source because composing smooth families of composable
 arrows gives a smooth family, and the two arrows of a composable pair depend smoothly on the pair.
-Countability of `G` makes the arrow manifold, a disjoint union of copies of `X` indexed by `G`,
+Countability of $`G` makes the arrow manifold, a disjoint union of copies of $`X` indexed by $`G`,
 second countable.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public section
@@ -55,7 +59,8 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [ContMDiffConstSMul I ∞ G 
   [T2Space X] [SecondCountableTopology X]
 
 /-- The action groupoid of a countable discrete group acting by smooth maps on a Hausdorff
-second-countable smooth manifold is a Lie groupoid, with arrows modelled on the model of `X`. -/
+second-countable smooth manifold is a Lie groupoid, with arrows modelled on the model of {lean}`X`.
+-/
 instance isLieGroupoid_of_discreteTopology : IsLieGroupoid I I (ActionCategory G X) where
   isSubmersion_source := isSubmersion_source I G X
   contMDiff_unit := contMDiff_unit I ∞ G X

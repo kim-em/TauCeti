@@ -10,32 +10,41 @@ public import TauCeti.Geometry.Manifold.PullbackGroupoid
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.Topology
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth effective quotient presentation
 
-Given an étale topological groupoid `C` whose objects form a `C^n` manifold modelled on `I`, its
-effective quotient `TauCeti.EffectiveQuotient C` inherits canonical `C^n` manifold structures:
+Given an étale topological groupoid $`C` whose objects form a $`C^n` manifold modelled on $`I`, its
+effective quotient {name}`TauCeti.EffectiveQuotient` $`C` inherits canonical $`C^n` manifold
+structures:
 
-* On objects, `TauCeti.EffectiveQuotient.instChartedSpaceObjects` pulls charts back along
-  `TauCeti.EffectiveQuotient.objHomeomorph`, making `(TauCeti.toEffectiveQuotient C).obj` a `C^n`
-  diffeomorphism (`TauCeti.EffectiveQuotient.objDiffeomorph`).
-* On total arrows, `TauCeti.EffectiveQuotient.chartedSpaceArrows` pulls object charts back along
-  `Quiver.Total.left` via `IsLocalHomeomorph.chartedSpaceComap`, making the effective source a
-  `C^n` local diffeomorphism (`TauCeti.EffectiveQuotient.isLocalDiffeomorph_source`), uniquely up
-  to atlas compatibility (`TauCeti.EffectiveQuotient.compatible_chartedSpaceArrows`).
+* On objects, {forward}`TauCeti.EffectiveQuotient.instChartedSpaceObjects` pulls charts back along
+  {name}`TauCeti.EffectiveQuotient.objHomeomorph`, making the object map {name}`Prefunctor.obj` of
+  {name}`TauCeti.toEffectiveQuotient` $`C` a $`C^n` diffeomorphism
+  ({forward}`TauCeti.EffectiveQuotient.objDiffeomorph`).
+* On total arrows, {forward}`TauCeti.EffectiveQuotient.chartedSpaceArrows` pulls object charts back
+  along {name}`Quiver.Total.left` via {name}`IsLocalHomeomorph.chartedSpaceComap`, making the
+  effective source a $`C^n` local diffeomorphism
+  ({forward}`TauCeti.EffectiveQuotient.isLocalDiffeomorph_source`), uniquely up to atlas
+  compatibility ({forward}`TauCeti.EffectiveQuotient.compatible_chartedSpaceArrows`).
 
-When source and target on `C` are `C^n` local diffeomorphisms, the arrow quotient map `mapTotal` and
-effective target, unit, inversion (`TauCeti.EffectiveQuotient.inverseDiffeomorph`) and composition
-are `C^n` local diffeomorphisms. When `1 ≤ n` over a boundaryless complete `RCLike` model with
-Hausdorff arrows and proper source-target map, `TauCeti.isClosed_ineffectiveArrows` yields
-`TauCeti.EffectiveQuotient.t2Space_arrows`; with `Effective.Topology` and `Effective.Principal`,
-this gives a `C^n` Hausdorff proper étale presentation.
+When source and target on $`C` are $`C^n` local diffeomorphisms, the arrow quotient map
+{name (full := Prefunctor.mapTotal)}`mapTotal` and effective target, unit, inversion
+({forward}`TauCeti.EffectiveQuotient.inverseDiffeomorph`) and composition are $`C^n` local
+diffeomorphisms. When $`1 \le n` over a boundaryless complete {name}`RCLike` model with Hausdorff
+arrows and proper source-target map, {name}`TauCeti.isClosed_ineffectiveArrows` yields
+{forward}`TauCeti.EffectiveQuotient.t2Space_arrows`; with
+{module}`TauCeti.Topology.CategoryTheory.Groupoid.Effective.Topology` and
+{module -checked}`TauCeti.Topology.CategoryTheory.Groupoid.Effective.Principal`, this gives a
+$`C^n` Hausdorff proper étale presentation.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge University Press,
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge University Press,
   2007, Chapter 1.
 -/
 
@@ -54,17 +63,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {C : Type*} [Groupoid C] [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)]
   [ChartedSpace H C]
 
-/-- The objects of the effective quotient carry the charted-space structure pulled back from `C`
-along `(objHomeomorph C).symm`. -/
+/-- The objects of the effective quotient carry the charted-space structure pulled back from
+{lean}`C` along {lean}`(objHomeomorph C).symm`. -/
 instance instChartedSpaceObjects : ChartedSpace H (EffectiveQuotient C) :=
   (objHomeomorph C).symm.pullbackChartedSpace
 
-/-- The objects of the effective quotient form a `C^n` manifold whenever the objects of `C` do. -/
+/-- The objects of the effective quotient form a $`C^n` manifold whenever the objects of {lean}`C`
+do. -/
 instance instIsManifoldObjects (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n C] :
     IsManifold I n (EffectiveQuotient C) :=
   (objHomeomorph C).symm.pullback_isManifold I n
 
-/-- The object projection `C → EffectiveQuotient C` as a `C^n` diffeomorphism. -/
+/-- The object projection {lean}`C → EffectiveQuotient C` as a $`C^n` diffeomorphism. -/
 def objDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (C : Type*) [Groupoid C] [TopologicalSpace C] [TopologicalSpace (Quiver.Total C)]
     [ChartedSpace H C] : C ≃ₘ^n⟮I, I⟯ EffectiveQuotient C :=
@@ -84,7 +94,7 @@ theorem objDiffeomorph_toHomeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞�
     (objDiffeomorph I n C).toHomeomorph = objHomeomorph C :=
   Homeomorph.ext fun x ↦ by simp
 
-/-- The object map of `toEffectiveQuotient C` is a `C^n` local diffeomorphism. -/
+/-- The object map of {lean}`toEffectiveQuotient C` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_toEffectiveQuotient_obj {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} :
     IsLocalDiffeomorph I I n (toEffectiveQuotient C).obj :=
   funext (objDiffeomorph_apply I n (C := C)) ▸ (objDiffeomorph I n C).isLocalDiffeomorph
@@ -101,24 +111,24 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω} {C : Type*} [Groupoid C] [TopologicalSpace C] [ChartedSpace H C]
   [TopologicalSpace (Quiver.Total C)] [IsTopologicalGroupoid C]
 
-/-- For an étale topological groupoid `C`, the total arrows of `EffectiveQuotient C` carry the
-charted-space structure pulled back from objects along the locally homeomorphic source. -/
+/-- For an étale topological groupoid {lean}`C`, the total arrows of {lean}`EffectiveQuotient C`
+carry the charted-space structure pulled back from objects along the locally homeomorphic source. -/
 @[instance_reducible]
 noncomputable def chartedSpaceArrows
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     ChartedSpace H (Quiver.Total (EffectiveQuotient C)) :=
   (isLocalHomeomorph_source hs).chartedSpaceComap
 
-/-- When the objects of `C` form a `C^n` manifold, so do the total arrows of
-`EffectiveQuotient C`. -/
+/-- When the objects of {lean}`C` form a $`C^n` manifold, so do the total arrows of
+{lean}`EffectiveQuotient C`. -/
 theorem isManifold_arrows [IsManifold I n C]
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     IsManifold I n (Quiver.Total (EffectiveQuotient C)) :=
   (isLocalHomeomorph_source hs).isManifold_chartedSpaceComap
 
-/-- The source map of `EffectiveQuotient C` is a `C^n` local diffeomorphism for the pulled-back
-arrow charts. -/
+/-- The source map of {lean}`EffectiveQuotient C` is a $`C^n` local diffeomorphism for the
+pulled-back arrow charts. -/
 theorem isLocalDiffeomorph_source
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
@@ -126,7 +136,7 @@ theorem isLocalDiffeomorph_source
       (Quiver.Total.left : Quiver.Total (EffectiveQuotient C) → EffectiveQuotient C) :=
   (isLocalHomeomorph_source hs).isLocalDiffeomorph_chartedSpaceComap
 
-/-- The source map of `EffectiveQuotient C` is `C^n` for the pulled-back arrow charts. -/
+/-- The source map of {lean}`EffectiveQuotient C` is $`C^n` for the pulled-back arrow charts. -/
 theorem contMDiff_source (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     ContMDiff I I n
@@ -138,8 +148,9 @@ section UniversalProperty
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   {f : N → Quiver.Total (EffectiveQuotient C)} {s : Set N} {z : N}
 
-/-- A map into `Quiver.Total (EffectiveQuotient C)` is `C^n` within `s` at `z` iff it is continuous
-within `s` at `z` and its composite with the effective source is `C^n` within `s` at `z`. -/
+/-- A map into {lean}`Quiver.Total (EffectiveQuotient C)` is $`C^n` within {lean}`s` at {lean}`z`
+iff it is continuous within {lean}`s` at {lean}`z` and its composite with the effective source is
+$`C^n` within {lean}`s` at {lean}`z`. -/
 theorem contMDiffWithinAt_arrows_iff
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
@@ -147,22 +158,22 @@ theorem contMDiffWithinAt_arrows_iff
       ContinuousWithinAt f s z ∧ ContMDiffWithinAt J I n (Quiver.Total.left ∘ f) s z :=
   (isLocalHomeomorph_source hs).contMDiffWithinAt_chartedSpaceComap_iff
 
-/-- A map into `Quiver.Total (EffectiveQuotient C)` is `C^n` at `z` iff it is continuous at `z` and
-its composite with the effective source is `C^n` at `z`. -/
+/-- A map into {lean}`Quiver.Total (EffectiveQuotient C)` is $`C^n` at {lean}`z` iff it is
+continuous at {lean}`z` and its composite with the effective source is $`C^n` at {lean}`z`. -/
 theorem contMDiffAt_arrows_iff (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     ContMDiffAt J I n f z ↔ ContinuousAt f z ∧ ContMDiffAt J I n (Quiver.Total.left ∘ f) z :=
   (isLocalHomeomorph_source hs).contMDiffAt_chartedSpaceComap_iff
 
-/-- A map into `Quiver.Total (EffectiveQuotient C)` is `C^n` on `s` iff it is continuous on `s` and
-its composite with the effective source is `C^n` on `s`. -/
+/-- A map into {lean}`Quiver.Total (EffectiveQuotient C)` is $`C^n` on {lean}`s` iff it is
+continuous on {lean}`s` and its composite with the effective source is $`C^n` on {lean}`s`. -/
 theorem contMDiffOn_arrows_iff (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     ContMDiffOn J I n f s ↔ ContinuousOn f s ∧ ContMDiffOn J I n (Quiver.Total.left ∘ f) s :=
   (isLocalHomeomorph_source hs).contMDiffOn_chartedSpaceComap_iff
 
-/-- A map into `Quiver.Total (EffectiveQuotient C)` is `C^n` iff it is continuous and its composite
-with the effective source is `C^n`. -/
+/-- A map into {lean}`Quiver.Total (EffectiveQuotient C)` is $`C^n` iff it is continuous and its
+composite with the effective source is $`C^n`. -/
 theorem contMDiff_arrows_iff (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     ContMDiff J I n f ↔ Continuous f ∧ ContMDiff J I n (Quiver.Total.left ∘ f) :=
@@ -170,8 +181,8 @@ theorem contMDiff_arrows_iff (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver
 
 end UniversalProperty
 
-/-- Any `C^n` manifold structure on `Quiver.Total (EffectiveQuotient C)` for which the effective
-source is a `C^n` local diffeomorphism is compatible with `chartedSpaceArrows`. -/
+/-- Any $`C^n` manifold structure on {lean}`Quiver.Total (EffectiveQuotient C)` for which the
+effective source is a $`C^n` local diffeomorphism is compatible with {name}`chartedSpaceArrows`. -/
 theorem compatible_chartedSpaceArrows [IsManifold I n C]
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     [c : ChartedSpace H (Quiver.Total (EffectiveQuotient C))]
@@ -182,7 +193,7 @@ theorem compatible_chartedSpaceArrows [IsManifold I n C]
       e.symm.trans e' ∈ contDiffGroupoid n I :=
   (isLocalHomeomorph_source hs).compatible_chartedSpaceComap hsc
 
-/-- The unit map of `EffectiveQuotient C` is a `C^n` local diffeomorphism. -/
+/-- The unit map of {lean}`EffectiveQuotient C` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_unit (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     IsLocalDiffeomorph I I n
@@ -191,7 +202,7 @@ theorem isLocalDiffeomorph_unit (hs : IsLocalHomeomorph (Quiver.Total.left : Qui
   letI := chartedSpaceArrows (H := H) hs
   IsTopologicalGroupoid.isLocalDiffeomorph_unit (isLocalDiffeomorph_source hs)
 
-/-- The unit map of `EffectiveQuotient C` is `C^n`. -/
+/-- The unit map of {lean}`EffectiveQuotient C` is $`C^n`. -/
 theorem contMDiff_unit (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs
     ContMDiff I I n
@@ -203,8 +214,8 @@ section SmoothArrows
 
 variable [ChartedSpace H' (Quiver.Total C)]
 
-/-- When the source of `C` is a `C^n` local diffeomorphism, the total-arrow quotient map to
-`EffectiveQuotient C` is a `C^n` local diffeomorphism. -/
+/-- When the source of {lean}`C` is a $`C^n` local diffeomorphism, the total-arrow quotient map to
+{lean}`EffectiveQuotient C` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_mapTotal
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
@@ -216,8 +227,8 @@ theorem isLocalDiffeomorph_mapTotal
   simpa only [Function.comp_def, Prefunctor.mapTotal_left, Functor.toPrefunctor_obj] using
     (hs a).comp (hg := isLocalDiffeomorph_toEffectiveQuotient_obj a.left)
 
-/-- When the source of `C` is a `C^n` local diffeomorphism, the total-arrow quotient map to
-`EffectiveQuotient C` is `C^n`. -/
+/-- When the source of {lean}`C` is a $`C^n` local diffeomorphism, the total-arrow quotient map to
+{lean}`EffectiveQuotient C` is $`C^n`. -/
 theorem contMDiff_mapTotal
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C)) :
     letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
@@ -225,8 +236,8 @@ theorem contMDiff_mapTotal
   letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
   (isLocalDiffeomorph_mapTotal hs).contMDiff
 
-/-- When source and target on `C` are `C^n` local diffeomorphisms, the target map of
-`EffectiveQuotient C` is also a `C^n` local diffeomorphism. -/
+/-- When source and target on {lean}`C` are $`C^n` local diffeomorphisms, the target map of
+{lean}`EffectiveQuotient C` is also a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_target
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -240,8 +251,8 @@ theorem isLocalDiffeomorph_target
   simpa only [Function.comp_def, Prefunctor.mapTotal_right, Functor.toPrefunctor_obj] using
     (ht a).comp (hg := isLocalDiffeomorph_toEffectiveQuotient_obj a.right)
 
-/-- When source and target on `C` are `C^n` local diffeomorphisms, the target map of
-`EffectiveQuotient C` is `C^n`. -/
+/-- When source and target on {lean}`C` are $`C^n` local diffeomorphisms, the target map of
+{lean}`EffectiveQuotient C` is $`C^n`. -/
 theorem contMDiff_target
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -251,8 +262,8 @@ theorem contMDiff_target
   letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
   (isLocalDiffeomorph_target hs ht).contMDiff
 
-/-- Inversion on the total arrows of `EffectiveQuotient C` is a `C^n` local diffeomorphism when
-source and target on `C` are `C^n` local diffeomorphisms. -/
+/-- Inversion on the total arrows of {lean}`EffectiveQuotient C` is a $`C^n` local diffeomorphism
+when source and target on {lean}`C` are $`C^n` local diffeomorphisms. -/
 theorem isLocalDiffeomorph_inverse
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -265,8 +276,8 @@ theorem isLocalDiffeomorph_inverse
   IsTopologicalGroupoid.isLocalDiffeomorph_inverse
     (isLocalDiffeomorph_source hs.isLocalHomeomorph) (isLocalDiffeomorph_target hs ht)
 
-/-- Inversion on the total arrows of `EffectiveQuotient C` is `C^n` when source and target on `C`
-are `C^n` local diffeomorphisms. -/
+/-- Inversion on the total arrows of {lean}`EffectiveQuotient C` is $`C^n` when source and target on
+{lean}`C` are $`C^n` local diffeomorphisms. -/
 theorem contMDiff_inverse
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -277,8 +288,8 @@ theorem contMDiff_inverse
   letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
   (isLocalDiffeomorph_inverse hs ht).contMDiff
 
-/-- Inversion on the total arrows of `EffectiveQuotient C` is a `C^n` diffeomorphism when source
-and target on `C` are `C^n` local diffeomorphisms. -/
+/-- Inversion on the total arrows of {lean}`EffectiveQuotient C` is a $`C^n` diffeomorphism when
+source and target on {lean}`C` are $`C^n` local diffeomorphisms. -/
 noncomputable def inverseDiffeomorph
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -323,8 +334,8 @@ theorem inverseDiffeomorph_toHomeomorph
   letI := chartedSpaceArrows (H := H) hs.isLocalHomeomorph
   IsTopologicalGroupoid.inverseDiffeomorph_toHomeomorph _ _
 
-/-- Composition of composable pairs in `EffectiveQuotient C` is a `C^n` local diffeomorphism when
-source and target on `C` are `C^n` local diffeomorphisms. -/
+/-- Composition of composable pairs in {lean}`EffectiveQuotient C` is a $`C^n` local diffeomorphism
+when source and target on {lean}`C` are $`C^n` local diffeomorphisms. -/
 theorem isLocalDiffeomorph_comp
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -340,8 +351,8 @@ theorem isLocalDiffeomorph_comp
   IsTopologicalGroupoid.isLocalDiffeomorph_comp
     (isLocalDiffeomorph_source hs.isLocalHomeomorph) (isLocalDiffeomorph_target hs ht)
 
-/-- Composition of composable pairs in `EffectiveQuotient C` is `C^n` when source and target on `C`
-are `C^n` local diffeomorphisms. -/
+/-- Composition of composable pairs in {lean}`EffectiveQuotient C` is $`C^n` when source and target
+on {lean}`C` are $`C^n` local diffeomorphisms. -/
 theorem contMDiff_comp
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) :
@@ -373,10 +384,10 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
   [IsTopologicalGroupoid C] [T2Space (Quiver.Total C)]
 
-/-- **Hausdorffness of the smooth effective arrow space.** In a proper étale topological groupoid
-with Hausdorff arrow space, boundaryless object charts over a complete `RCLike` normed space, and
-`C^n` locally diffeomorphic source and target (`1 ≤ n`), the total arrows of `EffectiveQuotient C`
-form a Hausdorff space. -/
+/-- *Hausdorffness of the smooth effective arrow space.* In a proper étale topological groupoid with
+Hausdorff arrow space, boundaryless object charts over a complete {name}`RCLike` normed space, and
+$`C^n` locally diffeomorphic source and target ($`1 \le n`), the total arrows of
+{lean}`EffectiveQuotient C` form a Hausdorff space. -/
 theorem t2Space_arrows
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))

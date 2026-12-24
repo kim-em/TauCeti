@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.Flow.Related
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of time-dependent flows under related maps
 
-Let `X` and `Y` be time-dependent vector fields on manifolds `M` and `M'`, and let `f : M → M'`
-be a differentiable map relating them at all times: `df_x (X u x) = Y u (f x)`. Then `f` carries
-the curves of the time-dependent flow of `X` to solutions of the equation of `Y`, and by uniqueness
-of solutions it intertwines the two flows,
+Let $`X` and $`Y` be time-dependent vector fields on manifolds $`M` and $`M'`, and let
+$`f : M \to M'` be a differentiable map relating them at all times: $`df_x(X(u, x)) = Y(u, f(x))`.
+Then $`f` carries the curves of the time-dependent flow of $`X` to solutions of the equation of
+$`Y`, and by uniqueness of solutions it intertwines the two flows,
 
-`f (φ^X_{s,t} x) = φ^Y_{s,t} (f x)`
+$`f (\varphi^X_{s,t} x) = \varphi^Y_{s,t} (f x)`
 
-(`MDifferentiable.apply_timeDependentFlowOf`), wherever the flow of `X` is defined; there the flow
-of `Y` is defined at `f x` (`MDifferentiable.mem_timeDependentFlowDomain`). No completeness is
-needed. For a time-independent field, projecting the suspension gives
-`TauCeti.mem_flowDomain_of_mem_timeDependentFlowDomain_const`. As for autonomous flows
-(`TauCeti.Geometry.Manifold.Flow.Related`), no inverse of `f` is needed.
+({forward}`MDifferentiable.apply_timeDependentFlowOf`), wherever the flow of $`X` is defined; there
+the flow of $`Y` is defined at $`f(x)` ({forward}`MDifferentiable.mem_timeDependentFlowDomain`). No
+completeness is needed. For a time-independent field, projecting the suspension gives
+{forward}`TauCeti.mem_flowDomain_of_mem_timeDependentFlowDomain_const`. As for autonomous flows
+({module}`TauCeti.Geometry.Manifold.Flow.Related`), no inverse of $`f` is needed.
 
-For instance, when a group acts on `M` by maps `y ↦ g • y` whose differentials carry `X u` to
-itself, every time map of the flow of `X` commutes with the action. This is how a Moser isotopy
-built from invariant data is shown to be equivariant.
+For instance, when a group acts on $`M` by maps $`y \mapsto g \cdot y` whose differentials carry
+$`X(u)` to itself, every time map of the flow of $`X` commutes with the action. This is how a Moser
+isotopy built from invariant data is shown to be equivariant.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 9.6 (naturality of integral curves) and Theorem 9.48 (time-dependent flows).
 -/
 
@@ -55,8 +58,8 @@ variable {E H M E' H' M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [To
   {s t : ℝ} {x : M}
 
 omit [T2Space M'] [IsManifold I' 1 M'] [BoundarylessManifold I' M'] in
-/-- If `f` relates `X` to `Y`, the image under `f` of a curve of the flow of `X` solves the equation
-of `Y` wherever that curve is defined. -/
+/-- If {lean}`f` relates {lean}`X` to {lean}`Y`, the image under {lean}`f` of a curve of the flow of
+{lean}`X` solves the equation of {lean}`Y` wherever that curve is defined. -/
 private theorem hasMFDerivAt_apply_timeDependentFlowOf (hf : MDifferentiable I I' f)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -74,10 +77,11 @@ private theorem hasMFDerivAt_apply_timeDependentFlowOf (hf : MDifferentiable I I
   exact (hf _).hasMFDerivAt.comp u (hasMFDerivAt_timeDependentFlowOf hX hu)
 
 omit [T2Space M'] [IsManifold I' 1 M'] [BoundarylessManifold I' M'] in
-/-- **Related maps preserve the domain of time-dependent flows.** Let `f` be a differentiable map
-whose differential carries the field `X u` to the field `Y u` at every time `u`, with `X` jointly
-`C¹`. Wherever the time-dependent flow of `X` from time `s` to time `t` is defined at `x`, the flow
-of `Y` from time `s` to time `t` is defined at `f x`. -/
+/-- *Related maps preserve the domain of time-dependent flows.* Let {lean}`f` be a differentiable
+map whose differential carries the field $`X(u)` to the field $`Y(u)` at every time $`u`, with
+{lean}`X` jointly $`C^1`. Wherever the time-dependent flow of {lean}`X` from time {lean}`s` to time
+{lean}`t` is defined at {lean}`x`, the flow of {lean}`Y` from time {lean}`s` to time {lean}`t` is
+defined at {lean}`f x`. -/
 theorem mem_timeDependentFlowDomain (hf : MDifferentiable I I' f)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -89,10 +93,11 @@ theorem mem_timeDependentFlowDomain (hf : MDifferentiable I I' f)
     (fun u hu ↦ hasMFDerivAt_apply_timeDependentFlowOf hf hX hXY (hab u hu)) hs ht
   rwa [timeDependentFlowOf_self] at h'
 
-/-- **Time-dependent flows of related fields are intertwined.** Let `f` be a differentiable map
-whose differential carries the field `X u` to the field `Y u` at every time `u`, with `X` and `Y`
-jointly `C¹`. Wherever the time-dependent flow of `X` from time `s` to time `t` is defined at `x`,
-`f` carries it to that of `Y`: `f (φ^X_{s,t} x) = φ^Y_{s,t} (f x)`. -/
+/-- *Time-dependent flows of related fields are intertwined.* Let {lean}`f` be a differentiable map
+whose differential carries the field $`X(u)` to the field $`Y(u)` at every time $`u`, with {lean}`X`
+and {lean}`Y` jointly $`C^1`. Wherever the time-dependent flow of {lean}`X` from time {lean}`s` to
+time {lean}`t` is defined at {lean}`x`, {lean}`f` carries it to that of {lean}`Y`:
+$`f (\varphi^X_{s,t} x) = \varphi^Y_{s,t} (f x)`. -/
 theorem apply_timeDependentFlowOf (hf : MDifferentiable I I' f)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -115,8 +120,9 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Projecting the suspension of a time-independent field `v` gives a trajectory of `v`,
-so membership in the two-time domain implies membership in the domain of `flowOf` at `t - s`. -/
+/-- Projecting the suspension of a time-independent field {lean}`v` gives a trajectory of {lean}`v`,
+so membership in the two-time domain implies membership in the domain of {name}`flowOf` at $`t - s`.
+-/
 theorem mem_flowDomain_of_mem_timeDependentFlowDomain_const {v : (x : M) → TangentSpace I x}
     {s t : ℝ} {x : M} (h : ((s, t), x) ∈ timeDependentFlowDomain (fun _ ↦ v)) :
     (t - s, x) ∈ flowDomain v := by

@@ -9,51 +9,59 @@ public import TauCeti.Geometry.Manifold.Distribution.Levi.Bundle
 public import TauCeti.Geometry.Manifold.Distribution.Opens
 public import TauCeti.Geometry.Manifold.Distribution.Quotient.Opens
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of the restriction of a distribution to an open subset
 
-Let `D` be a `C^n` distribution of rank `k`, with `1 ≤ n`, on a manifold `M`, and let `U` be an
-open subset of `M`, with inclusion `ι : U → M`. The restriction of `D` to `U` is its pullback
-`D|_U : x ↦ (dι_x)⁻¹ (D x)` (`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`). Its fibres
-and normal spaces are identified with those of `D` by `dι_x`, the identity of the common tangent
-space: `D|_U x ≃ D x` (`TauCeti.distributionOpensEquiv`) and `T_x U ⧸ D|_U x ≃ T_x M ⧸ D x`
-(`TauCeti.quotientOpensEquiv`). These identifications are smooth in `x`: they are the
-diffeomorphisms of total spaces `TauCeti.IsContMDiffDistribution.distributionOpensDiffeomorph` and
-`TauCeti.IsContMDiffDistribution.quotientOpensDiffeomorph`, which exhibit the bundles `D|_U` and
-`TU ⧸ D|_U` as the parts of `D` and `TM ⧸ D` over `U`.
+Let $`D` be a $`C^n` distribution of rank $`k`, with $`1 \le n`, on a manifold $`M`, and let $`U` be
+an open subset of $`M`, with inclusion $`\iota : U \to M`. The restriction of $`D` to $`U` is its
+pullback $`D|_U : x \mapsto (d\iota_x)^{-1}(D x)`
+({name}`TauCeti.IsContMDiffDistribution.comap_mfderiv_subtypeVal`). Its fibres and normal spaces are
+identified with those of $`D` by $`d\iota_x`, the identity of the common tangent space:
+$`D|_U x \simeq D x` ({name}`TauCeti.distributionOpensEquiv`) and
+$`T_x U / D|_U x \simeq T_x M / D x` ({name}`TauCeti.quotientOpensEquiv`). These identifications are
+smooth in $`x`: they are the diffeomorphisms of total spaces
+{name}`TauCeti.IsContMDiffDistribution.distributionOpensDiffeomorph` and
+{name}`TauCeti.IsContMDiffDistribution.quotientOpensDiffeomorph`, which exhibit the bundles $`D|_U`
+and $`TU / D|_U` as the parts of $`D` and $`TM / D` over $`U`.
 
-This file shows that the Levi form `L_D x : D x × D x → T_x M ⧸ D x`
-(`TauCeti.distributionLeviForm`) restricts along these identifications: the Levi form of `D|_U` at
-`x ∈ U` is the Levi form of `D` at `x`
-(`TauCeti.distributionLeviForm_distributionOpensEquiv`). This is the naturality of the Levi form
-under local diffeomorphisms (`TauCeti.distributionLeviForm_mfderivRestrictEquiv`) for the inclusion
-`ι`. Hence the line-valued Levi form of a contact structure on `M` restricts to that of its
-restriction to `U`, which is again a contact structure
-(`TauCeti.IsContactDistribution.comap_mfderiv_subtypeVal`).
+This file shows that the Levi form $`L_D x : D x \times D x \to T_x M / D x`
+({name}`TauCeti.distributionLeviForm`) restricts along these identifications: the Levi form of
+$`D|_U` at $`x \in U` is the Levi form of $`D` at $`x`
+({forward}`TauCeti.distributionLeviForm_distributionOpensEquiv`). This is the naturality of the Levi
+form under local diffeomorphisms ({name}`TauCeti.distributionLeviForm_mfderivRestrictEquiv`) for the
+inclusion $`\iota`. Hence the line-valued Levi form of a contact structure on $`M` restricts to that
+of its restriction to $`U`, which is again a contact structure
+({name (scope := "TauCeti.Geometry.Contact.Distribution")}`TauCeti.IsContactDistribution.comap_mfderiv_subtypeVal`).
 
-At the level of bundles, the Levi form of `D|_U` is a `C^n` isomorphism of vector bundles
-`D|_U ≅ Hom(D|_U, TU ⧸ D|_U)` exactly when the Levi form of `D` is nondegenerate at every point of
-`U` (`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_comap_mfderiv_subtypeVal_iff`). No
-condition is imposed off `U`: a distribution whose Levi form is nondegenerate on an open set has
-the bundle isomorphism `D|_U ≅ Hom(D|_U, TU ⧸ D|_U)` over that set. For a real hyperplane field
-(corank `r = 1`), such as a contact structure on `U`, the target `TU ⧸ D|_U` is the contact line.
+At the level of bundles, the Levi form of $`D|_U` is a $`C^n` isomorphism of vector bundles
+$`D|_U \cong \operatorname{Hom}(D|_U, TU / D|_U)` exactly when the Levi form of $`D` is
+nondegenerate at every point of $`U`
+({forward}`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_comap_mfderiv_subtypeVal_iff`). No
+condition is imposed off $`U`: a distribution whose Levi form is nondegenerate on an open set has
+the bundle isomorphism $`D|_U \cong \operatorname{Hom}(D|_U, TU / D|_U)` over that set. For a real
+hyperplane field (corank $`r = 1`), such as a contact structure on $`U`, the target $`TU / D|_U` is
+the contact line.
 
 ## Main results
 
-* `TauCeti.distributionLeviForm_distributionOpensEquiv`: the Levi form of the restriction of `D`
-  to `U` is the Levi form of `D`, read through the identifications of fibres and normal spaces.
-* `TauCeti.distributionLeviForm_comp_subtypeVal`: the same for the pointwise restriction
-  `y ↦ D y`, with no identifications.
-* `TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_comap_mfderiv_subtypeVal_iff`: the Levi
-  form of `D|_U` is a bundle isomorphism `D|_U ≅ Hom(D|_U, TU ⧸ D|_U)` exactly when the Levi form
-  of `D` is nondegenerate on `U`.
+* {forward}`TauCeti.distributionLeviForm_distributionOpensEquiv`: the Levi form of the restriction
+  of $`D` to $`U` is the Levi form of $`D`, read through the identifications of fibres and normal
+  spaces.
+* {forward}`TauCeti.distributionLeviForm_comp_subtypeVal`: the same for the pointwise restriction
+  $`y \mapsto D y`, with no identifications.
+* {forward}`TauCeti.exists_bundleDiffeomorph_distributionLeviFormL_comap_mfderiv_subtypeVal_iff`:
+  the Levi form of $`D|_U` is a bundle isomorphism $`D|_U \cong \operatorname{Hom}(D|_U, TU / D|_U)`
+  exactly when the Levi form of $`D` is nondegenerate on $`U`.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Chapter 1 (contact structures as maximally non-integrable hyperplane fields).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19
   (distributions and their restrictions to open subsets).
 -/
 
@@ -72,11 +80,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {n : ℕ∞ω} {k : ℕ} {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {U : Opens M}
 
-/-- **The Levi form of a restriction.** Let `D` be a `C^n` distribution of rank `k`, with
-`1 ≤ n`, and let `U` be an open subset of `M`. At `x ∈ U`, the Levi form of `D` on the vectors
-`u, v ∈ D x` is the image of the Levi form of the restriction `D|_U` of `D` to `U` on the same
-vectors, under the identification `T_x U ⧸ D|_U x ≃ T_x M ⧸ D x` (`TauCeti.quotientOpensEquiv`).
-The vectors are read in `D|_U x` and in `D x` through `TauCeti.distributionOpensEquiv`. -/
+/-- *The Levi form of a restriction.* Let {lean}`D` be a $`C^n` distribution of rank {lean}`k`, with
+$`1 \le n`, and let {lean}`U` be an open subset of {lean}`M`. At $`x \in U`, the Levi form of
+{lean}`D` on the vectors $`u, v \in D x` is the image of the Levi form of the restriction $`D|_U` of
+{lean}`D` to {lean}`U` on the same vectors, under the identification
+$`T_x U / D|_U x \simeq T_x M / D x` ({name}`TauCeti.quotientOpensEquiv`). The vectors are read in
+$`D|_U x` and in {lean}`D x` through {name}`TauCeti.distributionOpensEquiv`. -/
 theorem distributionLeviForm_distributionOpensEquiv (hD : IsContMDiffDistribution I n k D)
     (hn : 1 ≤ n) (x : U) (u v : (D x).comap (mfderiv I I (Subtype.val : U → M) x).toLinearMap) :
     distributionLeviForm D x (distributionOpensEquiv D x u) (distributionOpensEquiv D x v) =
@@ -105,11 +114,12 @@ theorem distributionLeviForm_distributionOpensEquiv (hD : IsContMDiffDistributio
   rw [he, he, hq] at h
   exact h
 
-/-- **The Levi form of a restriction, pointwise form.** At a point `x` of an open subset `U` of
-`M`, the Levi form of the restriction `y ↦ D y` of a `C^n` distribution `D`, with `1 ≤ n`, is the
-Levi form of `D`. It reads `D x` in the tangent space of `U`, which is that of `M` by definition of
-`TangentSpace`, so no identification of fibres or of normal spaces is needed; the pullback form
-`TauCeti.distributionLeviForm_distributionOpensEquiv` is the one stated through them. -/
+/-- *The Levi form of a restriction, pointwise form.* At a point {lean}`x` of an open subset
+{lean}`U` of {lean}`M`, the Levi form of the restriction $`y \mapsto D y` of a $`C^n` distribution
+{lean}`D`, with $`1 \le n`, is the Levi form of {lean}`D`. It reads {lean}`D x` in the tangent space
+of {lean}`U`, which is that of {lean}`M` by definition of {name}`TangentSpace`, so no identification
+of fibres or of normal spaces is needed; the pullback form
+{name}`TauCeti.distributionLeviForm_distributionOpensEquiv` is the one stated through them. -/
 theorem distributionLeviForm_comp_subtypeVal (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n)
     (x : U) (u v : D x) :
     distributionLeviForm (I := I) (fun y : U ↦ D y) x u v = distributionLeviForm D x u v := by
@@ -134,14 +144,14 @@ theorem distributionLeviForm_comp_subtypeVal (hD : IsContMDiffDistribution I n k
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
 
-/-- **The Levi form of a restriction is a bundle isomorphism exactly over a nondegenerate set.**
-Let `D` be a `C^(n+1)` distribution of rank `k` on a manifold of dimension `k + r`, and let `U` be
-an open subset of `M`. The map of total spaces `D|_U → Hom(D|_U, TU ⧸ D|_U)`,
-`(x, u) ↦ (x, L_(D|_U) x (u, ·))`, given by the Levi form of the restriction `D|_U` of `D` to
-`U`, is a `C^n` diffeomorphism, that is a `C^n` isomorphism of vector bundles, exactly when the
-Levi form of `D` is nondegenerate at every point of `U`. For a hyperplane field (`r = 1`) whose
-Levi form is nondegenerate on `U`, this identifies `D|_U` with the Hom bundle into its contact
-line. -/
+/-- *The Levi form of a restriction is a bundle isomorphism exactly over a nondegenerate set.* Let
+{lean}`D` be a $`C^{n+1}` distribution of rank {lean}`k` on a manifold of dimension $`k + r`, and
+let {lean}`U` be an open subset of {lean}`M`. The map of total spaces
+$`D|_U \to \operatorname{Hom}(D|_U, TU / D|_U)`, $`(x, u) \mapsto (x, L_{D|_U} x (u, \cdot))`, given
+by the Levi form of the restriction $`D|_U` of {lean}`D` to {lean}`U`, is a $`C^n` diffeomorphism,
+that is a $`C^n` isomorphism of vector bundles, exactly when the Levi form of {lean}`D` is
+nondegenerate at every point of {lean}`U`. For a hyperplane field ($`r = 1`) whose Levi form is
+nondegenerate on {lean}`U`, this identifies $`D|_U` with the Hom bundle into its contact line. -/
 theorem exists_bundleDiffeomorph_distributionLeviFormL_comap_mfderiv_subtypeVal_iff
     [IsManifold I (n + 1 + 1) M] {r : ℕ} (hD : IsContMDiffDistribution I (n + 1) k D)
     (hr : k + r = finrank 𝕜 E) (U : Opens M) :

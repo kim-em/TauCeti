@@ -11,74 +11,81 @@ import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Topology.PathSpace.Seamed.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seamed solutions of time-dependent vector fields
 
-Let `X` be a time-dependent vector field on a manifold `M` and `f : M → M` a map. A **seamed
-solution** of `X` with seam `f` (`TauCeti.seamedSolutions X f`) is a curve `γ : ℝ → M` defined for
-all time, with `γ' t = X t (γ t)` and `γ 1 = f (γ 0)`. Its restriction to `[0, 1]` is an `f`-seamed
-path (`TauCeti.seamedSolutionPath`). For a symplectomorphism `f` and the Hamiltonian or symplectic
-vector field `X` of a perturbation, the seamed solutions are the zeros of the action one-form on
-the space of `f`-seamed paths, and they generate the Floer complex of `f`; the seamed paths take
-the place of the free loops of Hamiltonian Floer theory, which are the case `f = id`. For the
-identity seam and a `1`-periodic field the seamed solutions are the `1`-periodic solutions
-(`TauCeti.seamedSolutions_id_eq_periodicSolutions`). Reversing time exchanges `f` with an inverse
-`g`: the curve `t ↦ γ (1 - t)` is a seamed solution of `X` with seam `g` exactly when `γ` is a
-seamed solution of the reversed field `(t, x) ↦ -X (1 - t) x` with seam `f`
-(`TauCeti.comp_one_sub_mem_seamedSolutions_iff`).
+Let $`X` be a time-dependent vector field on a manifold $`M` and $`f : M \to M` a map. A *seamed
+solution* of $`X` with seam $`f` ({forward}`TauCeti.seamedSolutions` of $`X` and $`f`) is a curve
+$`\gamma : \mathbb{R} \to M` defined for all time, with $`\gamma'(t) = X(t, \gamma(t))` and
+$`\gamma 1 = f (\gamma 0)`. Its restriction to $`[0, 1]` is an $`f`-seamed path
+({forward}`TauCeti.seamedSolutionPath`). For a symplectomorphism $`f` and the Hamiltonian or
+symplectic vector field $`X` of a perturbation, the seamed solutions are the zeros of the action
+one-form on the space of $`f`-seamed paths, and they generate the Floer complex of $`f`; the seamed
+paths take the place of the free loops of Hamiltonian Floer theory, which are the case
+$`f = \operatorname{id}`. For the identity seam and a $`1`-periodic field the seamed solutions are
+the $`1`-periodic solutions ({forward}`TauCeti.seamedSolutions_id_eq_periodicSolutions`). Reversing
+time exchanges $`f` with an inverse $`g`: the curve $`t \mapsto \gamma (1 - t)` is a seamed solution
+of $`X` with seam $`g` exactly when $`\gamma` is a seamed solution of the reversed field
+$`(t, x) \mapsto -X (1 - t) x` with seam $`f`
+({forward}`TauCeti.comp_one_sub_mem_seamedSolutions_iff`).
 
-When the suspension of `X` is complete, for instance on a compact manifold, every solution is a
-trajectory of the time-dependent flow `φ_t = timeDependentFlowOf X 0 t`. So evaluation at time `0`
-identifies the seamed solutions with the points at which the time-one map agrees with the seam,
-`φ_1 x = f x` (`TauCeti.seamedSolutionsEquiv`). When `f` is a homeomorphism these are the fixed
-points of `f⁻¹ ∘ φ_1`, and a seamed solution is called nondegenerate when its start is a
-nondegenerate fixed point of `f⁻¹ ∘ φ_1`.
+When the suspension of $`X` is complete, for instance on a compact manifold, every solution is a
+trajectory of the time-dependent flow $`\varphi_t = \operatorname{timeDependentFlowOf}(X, 0, t)`. So
+evaluation at time $`0` identifies the seamed solutions with the points at which the time-one map
+agrees with the seam, $`\varphi_1 x = f x` ({forward}`TauCeti.seamedSolutionsEquiv`). When $`f` is a
+homeomorphism these are the fixed points of $`f^{-1} \circ \varphi_1`, and a seamed solution is
+called nondegenerate when its start is a nondegenerate fixed point of $`f^{-1} \circ \varphi_1`.
 
-Seamed solutions are sorted by the path component of their seamed path in `SeamedPath f`. On a
-manifold these components are clopen (`TauCeti.SeamedPath.isClopen_pathComponent`), and the seamed
-path of the trajectory of `x` depends continuously on `x`. So the starts of the seamed solutions in
-a given component form a clopen subset of the set where `φ_1 = f`
-(`TauCeti.isClopen_setOf_seamedSolutionPath_mem_pathComponent`). On a compact manifold this subset
-is compact, so if the seamed solutions in that component are nondegenerate there are only finitely
-many of them (`TauCeti.finite_setOf_seamedSolutionPath_mem_pathComponent`); solutions in other
-components may be degenerate, and there may be infinitely many of them. If all seamed solutions are
-nondegenerate, there are finitely many in all (`TauCeti.finite_seamedSolutions`).
+Seamed solutions are sorted by the path component of their seamed path in {name}`TauCeti.SeamedPath`
+$`f`. On a manifold these components are clopen ({name}`TauCeti.SeamedPath.isClopen_pathComponent`),
+and the seamed path of the trajectory of $`x` depends continuously on $`x`. So the starts of the
+seamed solutions in a given component form a clopen subset of the set where $`\varphi_1 = f`
+({forward}`TauCeti.isClopen_setOf_seamedSolutionPath_mem_pathComponent`). On a compact manifold this
+subset is compact, so if the seamed solutions in that component are nondegenerate there are only
+finitely many of them ({forward}`TauCeti.finite_setOf_seamedSolutionPath_mem_pathComponent`);
+solutions in other components may be degenerate, and there may be infinitely many of them. If all
+seamed solutions are nondegenerate, there are finitely many in all
+({forward}`TauCeti.finite_seamedSolutions`).
 
-This is the seamed counterpart of `TauCeti.finite_contractiblePeriodicSolutions` in
-`TauCeti.Geometry.Manifold.Flow.Periodic`.
+This is the seamed counterpart of {name}`TauCeti.finite_contractiblePeriodicSolutions` in
+{module}`TauCeti.Geometry.Manifold.Flow.Periodic`.
 
 ## Main definitions
 
-* `TauCeti.seamedSolutions X f`: the solutions `γ` of `γ' t = X t (γ t)` with `γ 1 = f (γ 0)`.
-* `TauCeti.seamedSolutionPath`: the restriction of a seamed solution to `[0, 1]`, an `f`-seamed
-  path.
-* `TauCeti.seamedSolutionsEquiv`: for a complete suspension, seamed solutions correspond to the
-  points where the time-one map agrees with the seam.
+* {forward}`TauCeti.seamedSolutions` of $`X` and $`f`: the solutions $`\gamma` of
+  $`\gamma'(t) = X(t, \gamma(t))` with $`\gamma 1 = f (\gamma 0)`.
+* {forward}`TauCeti.seamedSolutionPath`: the restriction of a seamed solution to $`[0, 1]`, an
+  $`f`-seamed path.
+* {forward}`TauCeti.seamedSolutionsEquiv`: for a complete suspension, seamed solutions correspond to
+  the points where the time-one map agrees with the seam.
 
 ## Main results
 
-* `TauCeti.seamedSolutions_id_eq_periodicSolutions`: for the identity seam and a `1`-periodic
-  field, the seamed solutions are the `1`-periodic solutions.
-* `TauCeti.comp_one_sub_mem_seamedSolutions`, `TauCeti.comp_one_sub_mem_seamedSolutions_iff`:
-  reversing time turns the seamed solutions of `X` with seam `f` into those of the reversed field
-  with seam an inverse of `f`.
-* `TauCeti.continuous_seamedSolutionPath_seamedSolutionsEquiv_symm`: the seamed path of the
+* {forward}`TauCeti.seamedSolutions_id_eq_periodicSolutions`: for the identity seam and a
+  $`1`-periodic field, the seamed solutions are the $`1`-periodic solutions.
+* {forward}`TauCeti.comp_one_sub_mem_seamedSolutions`,
+  {forward}`TauCeti.comp_one_sub_mem_seamedSolutions_iff`: reversing time turns the seamed solutions
+  of $`X` with seam $`f` into those of the reversed field with seam an inverse of $`f`.
+* {forward}`TauCeti.continuous_seamedSolutionPath_seamedSolutionsEquiv_symm`: the seamed path of the
   trajectory of a point depends continuously on the point.
-* `TauCeti.isClopen_setOf_seamedSolutionPath_mem_pathComponent`: the starts of the seamed
-  solutions in a path component of `SeamedPath f` form a clopen subset of the set where the
-  time-one map agrees with the seam.
-* `TauCeti.finite_setOf_seamedSolutionPath_mem_pathComponent`: on a compact manifold, a path
-  component of `SeamedPath f` contains only finitely many seamed solutions if they are all
-  nondegenerate.
-* `TauCeti.finite_seamedSolutions`: on a compact manifold, there are only finitely many seamed
-  solutions if they are all nondegenerate.
+* {forward}`TauCeti.isClopen_setOf_seamedSolutionPath_mem_pathComponent`: the starts of the seamed
+  solutions in a path component of {name}`TauCeti.SeamedPath` $`f` form a clopen subset of the set
+  where the time-one map agrees with the seam.
+* {forward}`TauCeti.finite_setOf_seamedSolutionPath_mem_pathComponent`: on a compact manifold, a
+  path component of {name}`TauCeti.SeamedPath` $`f` contains only finitely many seamed solutions if
+  they are all nondegenerate.
+* {forward}`TauCeti.finite_seamedSolutions`: on a compact manifold, there are only finitely many
+  seamed solutions if they are all nondegenerate.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* S. Dostoglou and D. A. Salamon, *Self-dual instantons and holomorphic curves*, Ann. of Math. 139
+* S. Dostoglou and D. A. Salamon, _Self-dual instantons and holomorphic curves_, Ann. of Math. 139
   (1994), 581–640.
 -/
 
@@ -95,8 +102,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {X : ℝ → (x : M) → TangentSpace I x} {f : M → M}
 
-/-- The **seamed solutions** of a time-dependent vector field `X` with seam `f`: the curves `γ`
-defined for all time, with `γ' t = X t (γ t)` for every `t` and `γ 1 = f (γ 0)`. -/
+/-- The *seamed solutions* of a time-dependent vector field {lean}`X` with seam {lean}`f`: the
+curves $`\gamma` defined for all time, with $`\gamma'(t) = X(t, \gamma(t))` for every $`t` and
+$`\gamma 1 = f (\gamma 0)`. -/
 def seamedSolutions (X : ℝ → (x : M) → TangentSpace I x) (f : M → M) : Set (ℝ → M) :=
   {γ | (∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t)))) ∧
     γ 1 = f (γ 0)}
@@ -114,7 +122,7 @@ theorem continuous_of_mem_seamedSolutions {γ : ℝ → M} (hγ : γ ∈ seamedS
     Continuous γ :=
   continuous_iff_continuousAt.2 fun t ↦ (hγ.1 t).continuousAt
 
-/-- The `f`-seamed path of a seamed solution: its restriction to `[0, 1]`. -/
+/-- The {lean}`f`-seamed path of a seamed solution: its restriction to $`[0, 1]`. -/
 def seamedSolutionPath (γ : seamedSolutions X f) : SeamedPath f :=
   ⟨⟨fun t ↦ γ.val t, (continuous_of_mem_seamedSolutions γ.property).comp continuous_subtypeVal⟩,
     γ.property.2⟩
@@ -124,9 +132,10 @@ theorem seamedSolutionPath_apply (γ : seamedSolutions X f) (t : unitInterval) :
     (seamedSolutionPath γ).val t = γ.val t :=
   (rfl)
 
-/-- **Reversing time in a seamed solution.** If `γ` is a seamed solution of `X` with seam `f` and
-`g` is a left inverse of `f`, then `t ↦ γ (1 - t)` is a seamed solution of the reversed field
-`(t, x) ↦ -X (1 - t) x` with seam `g`: it runs from `γ 1 = f (γ 0)` back to `γ 0 = g (γ 1)`. -/
+/-- *Reversing time in a seamed solution.* If {lean}`γ` is a seamed solution of {lean}`X` with seam
+{lean}`f` and {lean}`g` is a left inverse of {lean}`f`, then $`t \mapsto \gamma (1 - t)` is a seamed
+solution of the reversed field $`(t, x) \mapsto -X (1 - t) x` with seam {lean}`g`: it runs from
+{lean}`γ 1 = f (γ 0)` back to {lean}`γ 0 = g (γ 1)`. -/
 theorem comp_one_sub_mem_seamedSolutions {g : M → M} {γ : ℝ → M} (hγ : γ ∈ seamedSolutions X f)
     (hgf : LeftInverse g f) :
     (fun t ↦ γ (1 - t)) ∈ seamedSolutions (fun t x ↦ -X (1 - t) x) g := by
@@ -134,9 +143,10 @@ theorem comp_one_sub_mem_seamedSolutions {g : M → M} {γ : ℝ → M} (hγ : �
   -- Both derivatives send `1` to `-X (1 - t)` at the current point.
   exact (hγ.1 (1 - t)).comp_const_sub.congr_mfderiv (by ext; exact (smul_neg (1 : ℝ) _).symm)
 
-/-- **Reversing time**, as a characterization: for mutually inverse `f` and `g`, the curve
-`t ↦ γ (1 - t)` is a seamed solution of `X` with seam `g` exactly when `γ` is a seamed solution of
-the reversed field `(t, x) ↦ -X (1 - t) x` with seam `f`. -/
+/-- *Reversing time*, as a characterization: for mutually inverse {lean}`f` and {lean}`g`, the curve
+$`t \mapsto \gamma (1 - t)` is a seamed solution of {lean}`X` with seam {lean}`g` exactly when
+{lean}`γ` is a seamed solution of the reversed field $`(t, x) \mapsto -X (1 - t) x` with seam
+{lean}`f`. -/
 theorem comp_one_sub_mem_seamedSolutions_iff {g : M → M} {γ : ℝ → M} (hgf : LeftInverse g f)
     (hfg : RightInverse g f) :
     (fun t ↦ γ (1 - t)) ∈ seamedSolutions X g ↔
@@ -153,9 +163,9 @@ variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
 include hX
 
-/-- **For the identity seam, seamed solutions are periodic solutions.** If the jointly `C¹` field
-`X` is `1`-periodic in time, the seamed solutions of `X` with seam `id`, the solutions returning to
-their start at time `1`, are exactly its `1`-periodic solutions. -/
+/-- *For the identity seam, seamed solutions are periodic solutions.* If the jointly $`C^1` field
+{lean}`X` is $`1`-periodic in time, the seamed solutions of {lean}`X` with seam {name}`id`, the
+solutions returning to their start at time $`1`, are exactly its $`1`-periodic solutions. -/
 theorem seamedSolutions_id_eq_periodicSolutions (hT : Periodic X 1) :
     seamedSolutions X id = periodicSolutions X 1 := by
   ext γ
@@ -174,11 +184,11 @@ theorem seamedSolutions_id_eq_periodicSolutions (hT : Periodic X 1) :
 variable (hc : IsCompleteVectorField (timeDependentSuspensionField X))
 include hc
 
-/-- **Seamed solutions are the points where the time-one map agrees with the seam.** For a jointly
-`C¹` time-dependent field `X` with complete suspension, evaluation at time `0` identifies the
-seamed solutions of `X` with seam `f` with the points `x` at which the time-one map
-`timeDependentFlowOf X 0 1` agrees with `f`. The inverse sends such a point to its trajectory under
-the flow from time `0`. -/
+/-- *Seamed solutions are the points where the time-one map agrees with the seam.* For a jointly
+$`C^1` time-dependent field {lean}`X` with complete suspension, evaluation at time $`0` identifies
+the seamed solutions of {lean}`X` with seam {lean}`f` with the points $`x` at which the time-one map
+{lean}`timeDependentFlowOf X 0 1` agrees with {lean}`f`. The inverse sends such a point to its
+trajectory under the flow from time $`0`. -/
 def seamedSolutionsEquiv (f : M → M) :
     seamedSolutions X f ≃ {x | timeDependentFlowOf X 0 1 x = f x} where
   toFun γ := ⟨γ.val 0,
@@ -192,7 +202,7 @@ def seamedSolutionsEquiv (f : M → M) :
     timeDependentFlowOf_eq_of_forall_hasMFDerivAt hX γ.property.1 0
   right_inv x := Subtype.ext (timeDependentFlowOf_self X 0 x)
 
-/-- The correspondence from seamed solutions to points evaluates at time `0`. -/
+/-- The correspondence from seamed solutions to points evaluates at time $`0`. -/
 @[simp]
 theorem seamedSolutionsEquiv_apply (f : M → M) (γ : seamedSolutions X f) :
     (seamedSolutionsEquiv hX hc f γ : M) = γ.val 0 :=
@@ -208,7 +218,7 @@ theorem seamedSolutionsEquiv_symm_apply (f : M → M)
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The seamed path of a trajectory depends continuously on its start.** -/
+/-- *The seamed path of a trajectory depends continuously on its start.* -/
 theorem continuous_seamedSolutionPath_seamedSolutionsEquiv_symm (f : M → M) :
     Continuous fun x ↦ seamedSolutionPath ((seamedSolutionsEquiv hX hc f).symm x) := by
   refine continuous_induced_rng.2 <| ContinuousMap.continuous_of_continuous_uncurry _ ?_
@@ -218,11 +228,11 @@ theorem continuous_seamedSolutionPath_seamedSolutionsEquiv_symm (f : M → M) :
     Continuous fun p : {x | timeDependentFlowOf X 0 1 x = f x} × unitInterval ↦
       (((0 : ℝ), (p.2 : ℝ)), (p.1 : M)))
 
-/-- **The seamed solutions in a path component start in a clopen set.** For a jointly `C¹`
+/-- *The seamed solutions in a path component start in a clopen set.* For a jointly $`C^1`
 time-dependent field with complete suspension on a manifold modelled on a finite-dimensional space,
-and a continuous seam `f`, the starts of the seamed solutions whose seamed path lies in the path
-component of a given `f`-seamed path `δ` form a clopen subset of the set where the time-one map
-agrees with `f`. -/
+and a continuous seam {lean}`f`, the starts of the seamed solutions whose seamed path lies in the
+path component of a given {lean}`f`-seamed path {lean}`δ` form a clopen subset of the set where the
+time-one map agrees with {lean}`f`. -/
 theorem isClopen_setOf_seamedSolutionPath_mem_pathComponent (hf : Continuous f)
     (δ : SeamedPath f) :
     IsClopen {x : {x | timeDependentFlowOf X 0 1 x = f x} |
@@ -241,12 +251,13 @@ variable [CompactSpace M] [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
 include hX
 
-/-- **Finiteness of nondegenerate seamed solutions in a path component.** Let `X` be a jointly
-`C¹` time-dependent vector field on a compact boundaryless manifold, `f` a homeomorphism and `δ` an
-`f`-seamed path. If every seamed solution of `X` with seam `f` whose seamed path lies in the path
-component of `δ` is nondegenerate, in the sense that its start is a nondegenerate fixed point of
-`f⁻¹ ∘ timeDependentFlowOf X 0 1`, then there are only finitely many such seamed solutions. Seamed
-solutions in other path components may be degenerate, and there may be infinitely many of them. -/
+/-- *Finiteness of nondegenerate seamed solutions in a path component.* Let {lean}`X` be a jointly
+$`C^1` time-dependent vector field on a compact boundaryless manifold, {lean}`f` a homeomorphism and
+{lean}`δ` an {lean}`f`-seamed path. If every seamed solution of {lean}`X` with seam {lean}`f` whose
+seamed path lies in the path component of {lean}`δ` is nondegenerate, in the sense that its start is
+a nondegenerate fixed point of $`f^{-1} \circ \operatorname{timeDependentFlowOf}(X, 0, 1)`, then
+there are only finitely many such seamed solutions. Seamed solutions in other path components may be
+degenerate, and there may be infinitely many of them. -/
 theorem finite_setOf_seamedSolutionPath_mem_pathComponent (f : M ≃ₜ M) (δ : SeamedPath f)
     (h : ∀ γ : seamedSolutions X f, seamedSolutionPath γ ∈ pathComponent δ →
       IsNondegenerateFixedPt I (f.symm ∘ timeDependentFlowOf X 0 1) (γ.val 0)) :
@@ -272,10 +283,11 @@ theorem finite_setOf_seamedSolutionPath_mem_pathComponent (f : M ≃ₜ M) (δ :
   refine ((hfin.of_finite_image Subtype.val_injective.injOn).image e.symm).subset fun γ hγ ↦ ?_
   exact ⟨e γ, by simpa [S] using hγ, e.symm_apply_apply γ⟩
 
-/-- **Finiteness of nondegenerate seamed solutions.** Let `X` be a jointly `C¹` time-dependent
-vector field on a compact boundaryless manifold and `f` a homeomorphism. If every seamed solution
-of `X` with seam `f` is nondegenerate, in the sense that its start is a nondegenerate fixed point
-of `f⁻¹ ∘ timeDependentFlowOf X 0 1`, then there are only finitely many seamed solutions. -/
+/-- *Finiteness of nondegenerate seamed solutions.* Let {lean}`X` be a jointly $`C^1` time-dependent
+vector field on a compact boundaryless manifold and {lean}`f` a homeomorphism. If every seamed
+solution of {lean}`X` with seam {lean}`f` is nondegenerate, in the sense that its start is a
+nondegenerate fixed point of $`f^{-1} \circ \operatorname{timeDependentFlowOf}(X, 0, 1)`, then there
+are only finitely many seamed solutions. -/
 theorem finite_seamedSolutions (f : M ≃ₜ M)
     (h : ∀ γ ∈ seamedSolutions X f,
       IsNondegenerateFixedPt I (f.symm ∘ timeDependentFlowOf X 0 1) (γ 0)) :

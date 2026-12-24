@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Sigma
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators on disjoint unions of manifolds
 
-The smooth functions on a disjoint union `Σ i, M i` of manifolds on a common model are the
+The smooth functions on a disjoint union $`\Sigma i, M i` of manifolds on a common model are the
 families of smooth functions on the components, and restriction to a component
-(`TauCeti.sigmaRestrict i`) is a surjective algebra homomorphism. A family of operators `P i` on
-the smooth functions on the components assembles into the operator `TauCeti.sigmaOperator P`
-acting by `P i` on `M i`. Its commutator with multiplication by `f` is assembled from the
-commutators of the `P i` with the restrictions of `f`, so it is a differential operator of order at
-most `m`, in Grothendieck's sense of iterated commutators (`TauCeti.differentialOperators`),
-exactly when every `P i` is. It is local when every `P i` is, so on a disjoint union of infinitely
-many components a local operator need not have finite order; see
-`TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Sigma`.
+({name}`TauCeti.sigmaRestrict` applied to $`i`) is a surjective algebra homomorphism. A family
+of operators $`P(i)` on the smooth functions on the components assembles into the operator
+{forward}`TauCeti.sigmaOperator` applied to the family $`P` acting by $`P(i)` on $`M(i)`. Its
+commutator with multiplication by $`f` is assembled from the commutators of the $`P(i)` with the
+restrictions of $`f`, so it is a differential operator of order at most $`m`, in Grothendieck's
+sense of iterated commutators ({name}`TauCeti.differentialOperators`), exactly when every
+$`P(i)` is. It is local when every $`P(i)` is, so on a disjoint union of infinitely many
+components a local operator need not have finite order; see
+{module -checked}`TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Sigma`.
 
 ## Main declarations
 
-* `TauCeti.sigmaOperator`: the operator acting componentwise by a family of operators, an algebra
-  homomorphism from families of operators.
-* `TauCeti.smulCommutator_sigmaOperator`: commutators with multiplication are taken
+* {forward}`TauCeti.sigmaOperator`: the operator acting componentwise by a family of operators, an
+  algebra homomorphism from families of operators.
+* {forward}`TauCeti.smulCommutator_sigmaOperator`: commutators with multiplication are taken
   componentwise.
-* `TauCeti.sigmaOperator_mem_differentialOperators_iff`: the componentwise operator has order at
-  most `m` exactly when each of its components has.
-* `TauCeti.sigmaOperator_apply_eq_zero_of_eventuallyEq`: the componentwise operator of local
-  operators is local.
+* {forward}`TauCeti.sigmaOperator_mem_differentialOperators_iff`: the componentwise operator has
+  order at most $`m` exactly when each of its components has.
+* {forward}`TauCeti.sigmaOperator_apply_eq_zero_of_eventuallyEq`: the componentwise operator of
+  local operators is local.
 -/
 
 public section
@@ -49,7 +53,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 
 /-! ### Componentwise operators -/
 
-/-- The operator acting by `P i` on the component `M i`, before bundling. -/
+/-- The operator acting by $`P(i)` on the component $`M(i)`, before bundling. -/
 private def sigmaOperatorAux (P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯) :
     Module.End ℝ C^∞⟮I, Σ i, M i; ℝ⟯ where
   toFun f := ⟨fun x ↦ P x.1 (sigmaRestrict x.1 f) x.2,
@@ -73,8 +77,8 @@ private theorem sigmaRestrict_sigmaOperatorAux (P : ∀ i, Module.End ℝ C^∞�
   rw [sigmaRestrict_apply]
   exact sigmaOperatorAux_apply P f ⟨i, x⟩
 
-/-- The operator on the smooth functions on a disjoint union `Σ i, M i` acting by `P i` on the
-component `M i`, as an algebra homomorphism from families of operators. -/
+/-- The operator on the smooth functions on a disjoint union {lean}`Σ i, M i` acting by $`P(i)` on
+the component $`M(i)`, as an algebra homomorphism from families of operators. -/
 def sigmaOperator :
     (∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯) →ₐ[ℝ] Module.End ℝ C^∞⟮I, Σ i, M i; ℝ⟯ where
   toFun := sigmaOperatorAux
@@ -94,15 +98,15 @@ theorem sigmaOperator_apply_mk (P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯
     sigmaOperator P f ⟨i, x⟩ = P i (sigmaRestrict i f) x :=
   (rfl)
 
-/-- Restricting the componentwise operator to `M i` gives its component `P i`. -/
+/-- Restricting the componentwise operator to {lean}`M i` gives its component {lean}`P i`. -/
 @[simp]
 theorem sigmaRestrict_sigmaOperator (P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯) (i : ι)
     (f : C^∞⟮I, Σ i, M i; ℝ⟯) :
     sigmaRestrict i (sigmaOperator P f) = P i (sigmaRestrict i f) :=
   sigmaRestrict_sigmaOperatorAux P i f
 
-/-- The commutator of the componentwise operator with multiplication by `f` is the componentwise
-operator of the commutators with the restrictions of `f`. -/
+/-- The commutator of the componentwise operator with multiplication by {lean}`f` is the
+componentwise operator of the commutators with the restrictions of {lean}`f`. -/
 theorem smulCommutator_sigmaOperator (f : C^∞⟮I, Σ i, M i; ℝ⟯)
     (P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯) :
     smulCommutator ℝ f (sigmaOperator P) =
@@ -110,7 +114,8 @@ theorem smulCommutator_sigmaOperator (f : C^∞⟮I, Σ i, M i; ℝ⟯)
   ext g : 1
   exact sigmaRestrict_ext fun i ↦ by simp
 
-/-- The componentwise operator has order at most `m` exactly when each of its components has. -/
+/-- The componentwise operator has order at most {lean}`m` exactly when each of its components has.
+-/
 theorem sigmaOperator_mem_differentialOperators_iff {P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯}
     {m : ℕ} :
     sigmaOperator P ∈
@@ -129,8 +134,8 @@ theorem sigmaOperator_mem_differentialOperators_iff {P : ∀ i, Module.End ℝ C
     rw [smulCommutator_sigmaOperator]
     exact ih fun i ↦ smulCommutator_mem_differentialOperators (h i) _
 
-/-- The componentwise operator of local operators is local: its value at `x` vanishes on every
-function vanishing near `x`. -/
+/-- The componentwise operator of local operators is local: its value at {lean}`x` vanishes on every
+function vanishing near {lean}`x`. -/
 theorem sigmaOperator_apply_eq_zero_of_eventuallyEq {P : ∀ i, Module.End ℝ C^∞⟮I, M i; ℝ⟯}
     (hP : ∀ i (f : C^∞⟮I, M i; ℝ⟯) (x : M i), (f : M i → ℝ) =ᶠ[𝓝 x] 0 → P i f x = 0)
     {f : C^∞⟮I, Σ i, M i; ℝ⟯} {x : Σ i, M i} (hf : (f : (Σ i, M i) → ℝ) =ᶠ[𝓝 x] 0) :

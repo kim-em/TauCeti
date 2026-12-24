@@ -7,75 +7,86 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Prod
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a pair of connections along a map into a fibre product
 
-Let `R` be a smooth principal `K`-bundle over `B`, let `P` and `Q` be smooth principal `G`- and
-`H`-bundles over `B`, and let `f : R → P ×_B Q` be a smooth map of total spaces covering the
-identity of `B` and equivariant along a homomorphism `φ : K →* G × H` whose differential at the
-identity is a linear isomorphism `e : 𝔨 ≃ 𝔤 × 𝔥`. Connection forms `A` on `P` and `A'` on `Q` then
-lift to the connection form
+Let $`R` be a smooth principal $`K`-bundle over $`B`, let $`P` and $`Q` be smooth principal $`G`-
+and $`H`-bundles over $`B`, and let $`f : R \to P \times_B Q` be a smooth map of total spaces
+covering the identity of $`B` and equivariant along a homomorphism $`\varphi : K \to G \times H`
+whose differential at the identity is a linear isomorphism
+$`e : \mathfrak{k} \simeq \mathfrak{g} \times \mathfrak{h}`. Connection forms $`A` on $`P` and $`A'`
+on $`Q` then lift to the connection form
 
-`e⁻¹ ∘ f^* (A, A')`
+$`e^{-1} \circ f^* (A, A')`
 
-on `R` (`TauCeti.PrincipalBundle.FiberProd.liftForm`,
-`TauCeti.PrincipalBundle.IsConnectionForm.liftForm`), the pullback of the product connection
-`(pr₁^* A, pr₂^* A')` of `TauCeti.PrincipalBundle.FiberProd.prodForm` read in `𝔨` through `e`.
+on $`R` ({forward}`TauCeti.PrincipalBundle.FiberProd.liftForm`,
+{forward}`TauCeti.PrincipalBundle.IsConnectionForm.liftForm`), the pullback of the product
+connection $`(\operatorname{pr}_1^* A, \operatorname{pr}_2^* A')` of
+{name}`TauCeti.PrincipalBundle.FiberProd.prodForm` read in $`\mathfrak{k}` through $`e`.
 
-**Components.** The two components of the lift under `e` are the pullbacks `f^* pr₁^* A` and
-`f^* pr₂^* A'` (`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_liftForm`,
-`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_liftForm`). So `f` composed with the first
-projection relates the lift and `A` along the first component of `φ`, and the connections they
-induce on associated bundles agree. Since `e` is injective, these two components determine the
-lift: it is the only `𝔨`-valued one-form on `R` with these components
-(`TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`).
+*Components.* The two components of the lift under $`e` are the pullbacks
+$`f^* \operatorname{pr}_1^* A` and $`f^* \operatorname{pr}_2^* A'`
+({forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_liftForm`,
+{forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_liftForm`). So $`f` composed with the
+first projection relates the lift and $`A` along the first component of $`\varphi`, and the
+connections they induce on associated bundles agree. Since $`e` is injective, these two components
+determine the lift: it is the only $`\mathfrak{k}`-valued one-form on $`R` with these components
+({forward}`TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`).
 
-**Changing one of the two connections.** Two connection forms on `Q` differ by a form pulled back
-from the base when `H` is abelian; changing `A'` to `A' + π_Q^* a` for an `𝔥`-valued one-form `a`
-on `B` changes the lift by the pullback of `a` to `R`, read in `𝔨` through `e⁻¹ (0, ·)`
-(`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_right`). The same holds for `A`
-and `e⁻¹ (·, 0)` (`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_left`). This
-uses only that `f` covers the identity of `B`.
+*Changing one of the two connections.* Two connection forms on $`Q` differ by a form pulled back
+from the base when $`H` is abelian; changing $`A'` to $`A' + \pi_Q^* a` for an
+$`\mathfrak{h}`-valued one-form $`a` on $`B` changes the lift by the pullback of $`a` to $`R`, read
+in $`\mathfrak{k}` through $`e^{-1} (0, \cdot)`
+({forward}`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_right`). The same holds for
+$`A` and $`e^{-1} (\cdot, 0)`
+({forward}`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_left`). This uses only that
+$`f` covers the identity of $`B`.
 
-**Curvature.** If the two components of `e` carry the bracket of `𝔨` to those of `𝔤` and `𝔥`, as
-the differentials of homomorphisms do, the components of the curvature `F` of the lift under `e`
-are the pullbacks `f^* pr₁^* F_A` and `f^* pr₂^* F_A'` of the curvatures of `A` and `A'`
-(`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_liftForm`,
-`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_liftForm`): the curvature
-commutes with coefficient maps preserving brackets and with pullback.
+*Curvature.* If the two components of $`e` carry the bracket of $`\mathfrak{k}` to those of
+$`\mathfrak{g}` and $`\mathfrak{h}`, as the differentials of homomorphisms do, the components of the
+curvature $`F` of the lift under $`e` are the pullbacks $`f^* \operatorname{pr}_1^* F_A` and
+$`f^* \operatorname{pr}_2^* F_{A'}` of the curvatures of $`A` and $`A'`
+({forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_liftForm`,
+{forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_liftForm`): the
+curvature commutes with coefficient maps preserving brackets and with pullback.
 
-For `Spinᶜ(n)`, `SO(n) × U(1)` and `[s, z] ↦ (π(s), z²)` this is the `Spinᶜ` connection of an
-`SO(n)`-connection and a unitary connection on the determinant line, treated in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.SpinC`.
+For $`\operatorname{Spin}^c(n)`, $`\operatorname{SO}(n) \times U(1)` and
+$`[s, z] \mapsto (\pi(s), z^2)` this is the $`\operatorname{Spin}^c` connection of an
+$`\operatorname{SO}(n)`-connection and a unitary connection on the determinant line, treated in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.SpinC`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.FiberProd.liftForm`: the lift `e⁻¹ ∘ f^* (A, A')` of a pair of one-forms
-  along a map into a fibre product.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.liftForm`: the lift $`e^{-1} \circ f^* (A, A')` of a
+  pair of one-forms along a map into a fibre product.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.liftForm`: the lift of connection forms is a
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.liftForm`: the lift of connection forms is a
   connection form.
-* `TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_liftForm`,
-  `TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_liftForm`: the components of the lift are
-  the pullbacks of the two forms.
-* `TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`: the lift is the only one-form with these
-  components.
-* `TauCeti.PrincipalBundle.FiberProd.mpullback_mpullback_mpullback_eq_mpullback_proj`: if `f`
-  covers the identity of `B`, forms pulled back from `B` through the fibre product pull back along
-  `f` to forms pulled back from `B` to `R`.
-* `TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_left`,
-  `TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_right`: changing one connection
-  by a form from the base changes the lift by its pullback.
-* `TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_liftForm`,
-  `TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_liftForm`: the components of
-  the curvature of the lift under `e` are the pullbacks of the curvatures of `A` and `A'`.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_liftForm`,
+  {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_liftForm`: the components of the
+  lift are the pullbacks of the two forms.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`: the lift is the only one-form with
+  these components.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.mpullback_mpullback_mpullback_eq_mpullback_proj`: if
+  $`f` covers the identity of $`B`, forms pulled back from $`B` through the fibre product pull back
+  along $`f` to forms pulled back from $`B` to $`R`.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_left`,
+  {forward}`TauCeti.PrincipalBundle.FiberProd.liftForm_add_mpullback_proj_right`: changing one
+  connection by a form from the base changes the lift by its pullback.
+* {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_liftForm`,
+  {forward}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_liftForm`: the
+  components of the curvature of the lift under $`e` are the pullbacks of the curvatures of $`A` and
+  $`A'`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §6.
 -/
 
@@ -115,11 +126,12 @@ variable {B K G H : Type*}
 
 namespace FiberProd
 
-/-- The **lift of a pair of one-forms** `A` on `P` and `A'` on `Q` along a smooth map `f` from the
-total space of `R` into the fibre product `P ×_B Q`: the one-form `e⁻¹ ∘ f^* (pr₁^* A, pr₂^* A')`
-on `R`, with values in `EK` through the linear isomorphism `e : EK ≃ EG × EH`. When `f` is
-equivariant along a homomorphism with differential `e` at the identity, it carries connection forms
-to a connection form (`TauCeti.PrincipalBundle.IsConnectionForm.liftForm`). -/
+/-- The *lift of a pair of one-forms* {lean}`A` on {lean}`P` and {lean}`A'` on {lean}`Q` along a
+smooth map {lean}`f` from the total space of {lean}`R` into the fibre product $`P \times_B Q`: the
+one-form $`e^{-1} \circ f^* (\operatorname{pr}_1^* A, \operatorname{pr}_2^* A')` on {lean}`R`, with
+values in {lean}`EK` through the linear isomorphism {lean}`e : EK ≃ EG × EH`. When {lean}`f` is
+equivariant along a homomorphism with differential {lean}`e` at the identity, it carries connection
+forms to a connection form ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.liftForm`). -/
 def liftForm (hf : ContMDiff (IB.prod IK) (IB.prod (IG.prod IH)) ∞ f) (e : EK ≃L[ℝ] EG × EH)
     (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (A' : SmoothForm (IB.prod IH) (ManifoldTotalSpace H Q) EH 1) :
@@ -135,24 +147,24 @@ theorem liftForm_def :
       SmoothForm.mapCoeff (e.symm : EG × EH →L[ℝ] EK) (SmoothForm.mpullback f hf (prodForm A A')) :=
   (rfl)
 
-/-- The value of the lift on a tangent vector `v` of `R` at `x` is `e⁻¹` of the value of the
-product form on its image `df(v)`. -/
+/-- The value of the lift on a tangent vector {lean}`v` of {lean}`R` at {lean}`x` is $`e^{-1}` of
+the value of the product form on its image $`\operatorname{df}(v)`. -/
 theorem liftForm_apply (x : ManifoldTotalSpace K R) (v : TangentSpace (IB.prod IK) x) :
     (liftForm hf e A A').val x ![v] =
       e.symm ((prodForm A A').val (f x) ![mfderiv (IB.prod IK) (IB.prod (IG.prod IH)) f x v]) := by
   rw [liftForm, SmoothForm.coe_mapCoeff, RoughForm.mapCoeff_apply, SmoothForm.mpullback_apply_one,
     ContinuousLinearEquiv.coe_coe]
 
-/-- **Reading the lift through `e`.** Applying `e` to the lift gives the pullback of the product
-form. -/
+/-- *Reading the lift through {lean}`e`.* Applying {lean}`e` to the lift gives the pullback of the
+product form. -/
 theorem mapCoeff_liftForm :
     SmoothForm.mapCoeff (e : EK →L[ℝ] EG × EH) (liftForm hf e A A') =
       SmoothForm.mpullback f hf (prodForm A A') := by
   rw [liftForm, SmoothForm.mapCoeff_mapCoeff, ContinuousLinearEquiv.coe_comp_coe_symm,
     SmoothForm.mapCoeff_id, LinearMap.id_apply]
 
-/-- **The `𝔤`-component of the lift.** The first component `pr₁ ∘ e` of the lift is the pullback
-`f^* pr₁^* A` of the first form. -/
+/-- *The $`\mathfrak{g}`-component of the lift.* The first component $`pr_1 \circ e` of the lift is
+the pullback $`f^* \operatorname{pr}_1^* A` of the first form. -/
 theorem mapCoeff_fst_comp_liftForm :
     SmoothForm.mapCoeff ((ContinuousLinearMap.fst ℝ EG EH).comp (e : EK →L[ℝ] EG × EH))
         (liftForm hf e A A') =
@@ -160,8 +172,8 @@ theorem mapCoeff_fst_comp_liftForm :
   rw [← SmoothForm.mapCoeff_mapCoeff, mapCoeff_liftForm, ← SmoothForm.mpullback_mapCoeff,
     mapCoeff_fst_prodForm]
 
-/-- **The `𝔥`-component of the lift.** The second component `pr₂ ∘ e` of the lift is the
-pullback `f^* pr₂^* A'` of the second form. -/
+/-- *The $`\mathfrak{h}`-component of the lift.* The second component $`pr_2 \circ e` of the lift is
+the pullback $`f^* \operatorname{pr}_2^* A'` of the second form. -/
 theorem mapCoeff_snd_comp_liftForm :
     SmoothForm.mapCoeff ((ContinuousLinearMap.snd ℝ EG EH).comp (e : EK →L[ℝ] EG × EH))
         (liftForm hf e A A') =
@@ -169,9 +181,9 @@ theorem mapCoeff_snd_comp_liftForm :
   rw [← SmoothForm.mapCoeff_mapCoeff, mapCoeff_liftForm, ← SmoothForm.mpullback_mapCoeff,
     mapCoeff_snd_prodForm]
 
-/-- **The lift is determined by its components.** An `EK`-valued one-form `C` on `R` is the lift
-of `A` and `A'` exactly when its two components under `e` are the pullbacks `f^* pr₁^* A` and
-`f^* pr₂^* A'`. -/
+/-- *The lift is determined by its components.* An {lean}`EK`-valued one-form {lean}`C` on {lean}`R`
+is the lift of {lean}`A` and {lean}`A'` exactly when its two components under {lean}`e` are the
+pullbacks $`f^* \operatorname{pr}_1^* A` and $`f^* \operatorname{pr}_2^* A'`. -/
 theorem eq_liftForm_iff {C : SmoothForm (IB.prod IK) (ManifoldTotalSpace K R) EK 1} :
     C = liftForm hf e A A' ↔
       SmoothForm.mapCoeff ((ContinuousLinearMap.fst ℝ EG EH).comp (e : EK →L[ℝ] EG × EH)) C =
@@ -191,10 +203,10 @@ theorem eq_liftForm_iff {C : SmoothForm (IB.prod IK) (ManifoldTotalSpace K R) EK
       at h₁' h₂'
     exact Prod.ext h₁' h₂'
 
-/-- **Forms from the base pull back to forms from the base.** If `f` covers the identity of `B`
-and a smooth map `g` from the fibre product to a manifold `M` covers the identity of `B` through
-`p : M → B`, then pulling a form `b` on `B` back along `p`, `g` and `f` gives its pullback `π_R^* b`
-to `R`. -/
+/-- *Forms from the base pull back to forms from the base.* If {lean}`f` covers the identity of
+{lean}`B` and a smooth map {lean}`g` from the fibre product to a manifold {lean}`M` covers the
+identity of {lean}`B` through $`p : M \to B`, then pulling a form {lean}`b` on {lean}`B` back along
+{lean}`p`, {lean}`g` and {lean}`f` gives its pullback $`\pi_R^* b` to {lean}`R`. -/
 theorem mpullback_mpullback_mpullback_eq_mpullback_proj {EM HM M F : Type*}
     [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
     [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM 1 M]
@@ -210,9 +222,10 @@ theorem mpullback_mpullback_mpullback_eq_mpullback_proj {EM HM M F : Type*}
   rw [SmoothForm.mpullback_mpullback, SmoothForm.mpullback_mpullback]
   exact SmoothForm.mpullback_congr _ _ (funext fun x ↦ (hgp (f x)).trans (hproj x)) _
 
-/-- **Changing the first connection by a form from the base.** If `f` covers the identity of `B`,
-then replacing `A` by `A + π_P^* b` for an `EG`-valued one-form `b` on `B` adds to the lift the
-pullback `π_R^* b` of `b` to `R`, read in `EK` through `e⁻¹ (·, 0)`. -/
+/-- *Changing the first connection by a form from the base.* If {lean}`f` covers the identity of
+{lean}`B`, then replacing {lean}`A` by $`A + \pi_P^* b` for an {lean}`EG`-valued one-form {lean}`b`
+on {lean}`B` adds to the lift the pullback $`\pi_R^* b` of {lean}`b` to {lean}`R`, read in
+{lean}`EK` through $`e^{-1} (\cdot, 0)`. -/
 theorem liftForm_add_mpullback_proj_left
     (hproj : ∀ x, ManifoldTotalSpace.proj (G × H) (FiberProd P Q) (f x) =
       ManifoldTotalSpace.proj K R x)
@@ -228,9 +241,10 @@ theorem liftForm_add_mpullback_proj_left
   rw [liftForm, liftForm, prodForm_add_left, map_add, map_add, SmoothForm.mpullback_mapCoeff, key,
     SmoothForm.mapCoeff_mapCoeff]
 
-/-- **Changing the second connection by a form from the base.** If `f` covers the identity of
-`B`, then replacing `A'` by `A' + π_Q^* a` for an `EH`-valued one-form `a` on `B` adds to the lift
-the pullback `π_R^* a` of `a` to `R`, read in `EK` through `e⁻¹ (0, ·)`. -/
+/-- *Changing the second connection by a form from the base.* If {lean}`f` covers the identity of
+{lean}`B`, then replacing {lean}`A'` by $`A' + \pi_Q^* a` for an {lean}`EH`-valued one-form
+{lean}`a` on {lean}`B` adds to the lift the pullback $`\pi_R^* a` of {lean}`a` to {lean}`R`, read in
+{lean}`EK` through $`e^{-1} (0, \cdot)`. -/
 theorem liftForm_add_mpullback_proj_right
     (hproj : ∀ x, ManifoldTotalSpace.proj (G × H) (FiberProd P Q) (f x) =
       ManifoldTotalSpace.proj K R x)
@@ -246,10 +260,11 @@ theorem liftForm_add_mpullback_proj_right
   rw [liftForm, liftForm, prodForm_add_right, map_add, map_add, SmoothForm.mpullback_mapCoeff, key,
     SmoothForm.mapCoeff_mapCoeff]
 
-/-- **The `𝔤`-component of the curvature of the lift.** If the first component `pr₁ ∘ e` of `e`
-carries the bracket `βK` of `EK` to the bracket `β` of `EG`, as the differential of a
-homomorphism `K → G` does, then the `𝔤`-component of the curvature of the lift is the pullback
-`f^* pr₁^* F_A` of the curvature of `A`. -/
+/-- *The $`\mathfrak{g}`-component of the curvature of the lift.* If the first component
+$`pr_1 \circ e` of {lean}`e` carries the bracket {lean}`βK` of {lean}`EK` to the bracket {lean}`β`
+of {lean}`EG`, as the differential of a homomorphism $`K \to G` does, then the
+$`\mathfrak{g}`-component of the curvature of the lift is the pullback
+$`f^* \operatorname{pr}_1^* F_A` of the curvature of {lean}`A`. -/
 theorem mapCoeff_fst_comp_gaugeCurvature_liftForm {βK : EK →L[ℝ] EK →L[ℝ] EK}
     {β : EG →L[ℝ] EG →L[ℝ] EG}
     (hβ : ∀ a b, (e (βK a b)).1 = β (e a).1 (e b).1) :
@@ -261,9 +276,10 @@ theorem mapCoeff_fst_comp_gaugeCurvature_liftForm {βK : EK →L[ℝ] EK →L[�
     ← SmoothForm.mpullback_mapCoeff, mapCoeff_fst_prodForm, mpullback_gaugeCurvature,
     mpullback_gaugeCurvature]
 
-/-- **The `𝔥`-component of the curvature of the lift.** If the second component `pr₂ ∘ e` of `e`
-carries the bracket `βK` of `EK` to the bracket `β'` of `EH`, then the `𝔥`-component of the
-curvature of the lift is the pullback `f^* pr₂^* F_A'` of the curvature of `A'`. -/
+/-- *The $`\mathfrak{h}`-component of the curvature of the lift.* If the second component
+$`pr_2 \circ e` of {lean}`e` carries the bracket {lean}`βK` of {lean}`EK` to the bracket {lean}`β'`
+of {lean}`EH`, then the $`\mathfrak{h}`-component of the curvature of the lift is the pullback
+$`f^* \operatorname{pr}_2^* F_{A'}` of the curvature of {lean}`A'`. -/
 theorem mapCoeff_snd_comp_gaugeCurvature_liftForm {βK : EK →L[ℝ] EK →L[ℝ] EK}
     {β' : EH →L[ℝ] EH →L[ℝ] EH}
     (hβ' : ∀ a b, (e (βK a b)).2 = β' (e a).2 (e b).2) :
@@ -284,10 +300,10 @@ variable [∀ b, MulAction Kᵐᵒᵖ (R b)] [PrincipalBundle K R]
   [PrincipalBundle H Q] {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
   {A' : SmoothForm (IB.prod IH) (ManifoldTotalSpace H Q) EH 1}
 
-/-- **Lifting a pair of connection forms.** If `f : R → P ×_B Q` is smooth and equivariant along a
-homomorphism `φ : K →* G × H` whose differential at the identity is the linear isomorphism `e`,
-then for connection forms `A` on `P` and `A'` on `Q` the lift `e⁻¹ ∘ f^* (A, A')` is a connection
-form on `R`. -/
+/-- *Lifting a pair of connection forms.* If $`f : R \to P \times_B Q` is smooth and equivariant
+along a homomorphism {lean}`φ : K →* G × H` whose differential at the identity is the linear
+isomorphism {lean}`e`, then for connection forms {lean}`A` on {lean}`P` and {lean}`A'` on {lean}`Q`
+the lift $`e^{-1} \circ f^* (A, A')` is a connection form on {lean}`R`. -/
 theorem liftForm (hA : IsConnectionForm A) (hA' : IsConnectionForm A') (φ : K →* G × H)
     (hf : ContMDiff (IB.prod IK) (IB.prod (IG.prod IH)) ∞ f)
     (hfφ : ∀ (g : K) (x : ManifoldTotalSpace K R), f (op g • x) = op (φ g) • f x)

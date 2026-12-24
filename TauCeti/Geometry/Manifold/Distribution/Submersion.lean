@@ -11,46 +11,53 @@ public import TauCeti.Geometry.Manifold.Distribution.VectorBundle
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel distribution of a submersion
 
-Let `f : M → N` be a `C^n` submersion, `1 ≤ n`, in the sense of Mathlib's
-`Manifold.IsSubmersionAt`: around every point `x` there are charts `φ` of `M` and `ψ` of `N` and
-a continuous linear equivalence `L : E ≃L[𝕜] E'' × F` in which `f` reads as `u ↦ (L u).1`. On
-the whole source of `φ`, the kernel of `mfderiv f y` is the preimage under `dφ` of the fixed
-subspace `L⁻¹ (0 × F)` of the model space
-(`Manifold.IsSubmersionAtOfComplement.mfderiv_eq_zero_iff`).
+Let $`f : M \to N` be a $`C^n` submersion, $`1 \le n`, in the sense of Mathlib's
+{name}`Manifold.IsSubmersionAt`: around every point $`x` there are charts $`\varphi` of $`M` and
+$`\psi` of $`N` and a continuous linear equivalence $`L` from $`E` to $`E'' \times F` in which $`f`
+reads as $`u \mapsto (L(u))_1`. On the whole source of $`\varphi`, the kernel of
+$`\operatorname{mfderiv}(f, y)` is the preimage under $`d\varphi` of the fixed subspace
+$`L^{-1} (0 \times F)` of the model space
+({name}`Manifold.IsSubmersionAtOfComplement.mfderiv_eq_zero_iff`).
 
-The *kernel distribution* `x ↦ ker (mfderiv f x)` of a submersion is therefore spanned, on the
-source of `φ`, by the pullbacks through `φ` of the constant vector fields `L⁻¹ (0, bᵢ)` for a basis
-`b` of `F`. These are the submersion-coordinate frames. Pulling back through a `C^n` chart costs
-one derivative, so for `m + 1 ≤ n` the kernel distribution of a `C^n` submersion between manifolds
-modelled on finite-dimensional spaces `E` and `E''` is a `C^m` distribution of rank
-`dim E - dim E''` (`Manifold.IsSubmersion.isContMDiffDistribution_ker_mfderiv`).
+The _kernel distribution_ $`x \mapsto \ker(\operatorname{mfderiv}(f, x))` of a submersion is
+therefore spanned, on the source of $`\varphi`, by the pullbacks through $`\varphi` of the constant
+vector fields $`L^{-1} (0, b_i)` for a basis $`b` of $`F`. These are the submersion-coordinate
+frames. Pulling back through a $`C^n` chart costs one derivative, so for $`m + 1 \le n` the kernel
+distribution of a $`C^n` submersion between manifolds modelled on finite-dimensional spaces $`E` and
+$`E''` is a $`C^m` distribution of rank $`\dim E - \dim E''`
+({forward}`Manifold.IsSubmersion.isContMDiffDistribution_ker_mfderiv`).
 
 No Hausdorff or second-countability hypothesis is used, and the models may have boundary or
 corners. For the projection of a fibre bundle the kernel distribution is its vertical
 distribution.
 
-Over `ℝ` or `ℂ`, on a `C^(m+1)` source manifold, the trivializations of these frames make the
-kernels a `C^m` vector bundle with model fibre `Fin (dim E - dim E'') → 𝕜`, the vertical bundle
-of `f` (`Manifold.IsSubmersion.contMDiffVectorBundle_ker_mfderiv`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, on a $`C^{m+1}` source manifold, the trivializations of these
+frames make the kernels a $`C^m` vector bundle with model fibre
+$`\operatorname{Fin}(\dim E - \dim E'') \to \Bbbk`, the vertical bundle of $`f`
+({forward}`Manifold.IsSubmersion.contMDiffVectorBundle_ker_mfderiv`).
 
 ## Main results
 
-* `Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`: the
+* {forward}`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`: the
   submersion-coordinate frame of the kernel distribution.
-* `Manifold.IsSubmersion.isContMDiffDistribution_ker_mfderiv`: the kernel distribution of a
-  `C^n` submersion is a `C^m` distribution of rank `dim E - dim E''` when `m + 1 ≤ n`.
-* `Manifold.IsSubmersion.contMDiffVectorBundle_ker_mfderiv`: the kernels of the derivative of a
-  `C^n` submersion form a `C^m` vector bundle of rank `dim E - dim E''` when `m + 1 ≤ n`.
+* {forward}`Manifold.IsSubmersion.isContMDiffDistribution_ker_mfderiv`: the kernel distribution of a
+  $`C^n` submersion is a $`C^m` distribution of rank $`\dim E - \dim E''` when $`m + 1 \le n`.
+* {forward}`Manifold.IsSubmersion.contMDiffVectorBundle_ker_mfderiv`: the kernels of the derivative
+  of a $`C^n` submersion form a $`C^m` vector bundle of rank $`\dim E - \dim E''` when
+  $`m + 1 \le n`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 4.12 (local form of a submersion) and Chapter 19 (distributions).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer (1993), Lemma 2.2 and §9.3 (the vertical bundle of a submersion).
 -/
 
@@ -79,11 +86,12 @@ namespace IsSubmersionAtOfComplement
 
 variable (h : IsSubmersionAtOfComplement F I J n f x)
 
-/-- **The submersion-coordinate frame of the kernel distribution.** Let `f` be a `C^n` submersion
-at `x`, with normal-form charts `φ`, `ψ` and linear equivalence `L : E ≃L[𝕜] E'' × F`, and let `b`
-be a basis of the complement `F`. On the source of `φ`, the pullbacks through `φ` of the constant
-vector fields `L⁻¹ (0, bᵢ)` form a `C^m` local frame of the kernel distribution
-`y ↦ ker (mfderiv f y)` when `m + 1 ≤ n`. -/
+/-- *The submersion-coordinate frame of the kernel distribution.* Let {lean}`f` be a $`C^n`
+submersion at {lean}`x`, with normal-form charts $`\varphi`, $`\psi` and linear equivalence $`L`
+from $`E` to $`E'' \times F`, and let {lean}`b` be a basis of the complement {lean}`F`. On the
+source of $`\varphi`, the pullbacks through $`\varphi` of the constant vector fields
+$`L^{-1} (0, b_i)` form a $`C^m` local frame of the kernel distribution
+$`y \mapsto \ker(\operatorname{mfderiv}(f, y))` when $`m + 1 \le n`. -/
 theorem isDistributionFrameOn_ker_mfderiv [CompleteSpace E] [IsManifold I 1 M] {ι : Type*}
     (b : Basis ι 𝕜 F) (hmn : m + 1 ≤ n) :
     IsDistributionFrameOn I m (fun y ↦ (mfderiv I J f y).ker)
@@ -130,11 +138,11 @@ theorem isDistributionFrameOn_ker_mfderiv [CompleteSpace E] [IsManifold I 1 M] {
 
 end IsSubmersionAtOfComplement
 
-/-- **The kernel distribution of a submersion.** For a `C^n` submersion `f : M → N` between
-manifolds modelled on finite-dimensional spaces `E` and `E''`, the family
-`x ↦ ker (mfderiv f x)` is a `C^m` distribution of rank `dim E - dim E''` when `m + 1 ≤ n`. Its
-local frames are the submersion-coordinate frames of
-`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`. -/
+/-- *The kernel distribution of a submersion.* For a $`C^n` submersion $`f : M \to N` between
+manifolds modelled on finite-dimensional spaces {lean}`E` and {lean}`E''`, the family
+$`x \mapsto \ker(\operatorname{mfderiv}(f, x))` is a $`C^m` distribution of rank
+$`\dim E - \dim E''` when $`m + 1 \le n`. Its local frames are the submersion-coordinate frames of
+{name}`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`. -/
 theorem IsSubmersion.isContMDiffDistribution_ker_mfderiv [FiniteDimensional 𝕜 E]
     [CompleteSpace E] [FiniteDimensional 𝕜 E''] [IsManifold I 1 M] (hf : IsSubmersion I J n f)
     (hmn : m + 1 ≤ n) :
@@ -150,12 +158,12 @@ theorem IsSubmersion.isContMDiffDistribution_ker_mfderiv [FiniteDimensional 𝕜
   exact ⟨h.domChart.source, h.domChart.open_source, h.mem_domChart_source, _,
     h.isDistributionFrameOn_ker_mfderiv ((Module.finBasis 𝕜 _).reindex (finCongr hrank)) hmn⟩
 
-/-- **The kernel bundle of a submersion.** For a `C^n` submersion `f : M → N` between manifolds
-modelled on finite-dimensional real or complex spaces `E` and `E''`, with `m + 1 ≤ n`, the kernels
-`ker (mfderiv f x)` form a `C^m` vector bundle of rank `dim E - dim E''`, the vertical bundle of
-`f`. Its total space carries the subspace topology of the tangent bundle and its trivializations
-are those of the `C^m` local frames of the kernel distribution, among them the
-submersion-coordinate frames. -/
+/-- *The kernel bundle of a submersion.* For a $`C^n` submersion $`f : M \to N` between manifolds
+modelled on finite-dimensional real or complex spaces {lean}`E` and {lean}`E''`, with
+$`m + 1 \le n`, the kernels $`\ker(\operatorname{mfderiv}(f, x))` form a $`C^m` vector bundle of
+rank $`\dim E - \dim E''`, the vertical bundle of {lean}`f`. Its total space carries the subspace
+topology of the tangent bundle and its trivializations are those of the $`C^m` local frames of the
+kernel distribution, among them the submersion-coordinate frames. -/
 theorem IsSubmersion.contMDiffVectorBundle_ker_mfderiv [IsRCLikeNormedField 𝕜]
     [FiniteDimensional 𝕜 E] [CompleteSpace E] [FiniteDimensional 𝕜 E''] [IsManifold I 1 M]
     [IsManifold I (m + 1) M] (hf : IsSubmersion I J n f) (hmn : m + 1 ≤ n) :

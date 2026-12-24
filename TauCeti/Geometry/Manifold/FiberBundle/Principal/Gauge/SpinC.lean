@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Basic
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The central gauge transformations of a principal `Spinᶜ` bundle
+# The central gauge transformations of a principal $`\operatorname{Spin}^c` bundle
 
-Let `P` be a principal `Spinᶜ(n)`-bundle over `B`. A smooth map `u : B → U(1)` acts on `P`
-through the central circle `z ↦ [1, z]` of `Spinᶜ(n)`, by the gauge transformation
-`p ↦ p · [1, u(π p)]` (`CliffordAlgebra.spinCGroup.centralGauge`). Since `[1, z]` is central, this
-is a gauge transformation, and `u ↦ [1, u ∘ π]` is a group homomorphism from the smooth
+Let $`P` be a principal $`\operatorname{Spin}^c(n)`-bundle over $`B`. A smooth map $`u : B \to U(1)`
+acts on $`P` through the central circle $`z \mapsto [1, z]` of $`\operatorname{Spin}^c(n)`, by the
+gauge transformation $`p \mapsto p \cdot [1, u(\pi p)]`
+({forward}`CliffordAlgebra.spinCGroup.centralGauge`). Since $`[1, z]` is central, this is a gauge
+transformation, and $`u \mapsto [1, u \circ \pi]` is a group homomorphism from the smooth
 circle-valued maps into the gauge group, compatible with products and inverses.
 
 ## Main definitions
 
-* `CliffordAlgebra.spinCGroup.centralGauge n hQ P`: the gauge transformation `[1, u ∘ π]` of a
-  smooth map `u : B → U(1)`, as a group homomorphism into the gauge group of `P`.
+* {forward}`CliffordAlgebra.spinCGroup.centralGauge` applied to $`n`, $`hQ` and $`P`: the gauge
+  transformation $`[1, u \circ \pi]` of a smooth map $`u : B \to U(1)`, as a group homomorphism into
+  the gauge group of $`P`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_centralGauge`: the
-  central gauge transformations preserve the curvature of connection forms, `F_{Φ_u^* A} = F_A`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_centralGauge`:
+  the central gauge transformations preserve the curvature of connection forms,
+  $`F_{\Phi_u^* A} = F_A`.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, p. 4
-  (the gauge group `Map(X, S¹)` of a `Spinᶜ` structure).
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, p. 4
+  (the gauge group $`\operatorname{Map}(X, S^1)` of a $`\operatorname{Spin}^c` structure).
 -/
 
 public section
@@ -51,10 +57,10 @@ variable (n : ℕ) (hQ : realCliffordForm n 0 ≠ 0)
   [∀ x, TopologicalSpace (P x)] [FiberBundle (spinCGroup (realCliffordForm n 0) hQ) P]
   [∀ x, MulAction (spinCGroup (realCliffordForm n 0) hQ)ᵐᵒᵖ (P x)]
 
-/-- The **central gauge transformation** of a smooth map `u : B → U(1)`: the gauge transformation
-`p ↦ p · [1, u(π p)]` of a principal `Spinᶜ(n)`-bundle `P`, through the central circle
-`z ↦ [1, z]`. It is a group homomorphism from the smooth circle-valued maps on the base into the
-gauge group. -/
+/-- The *central gauge transformation* of a smooth map $`u : B \to U(1)`: the gauge transformation
+$`p \mapsto p \cdot [1, u(\pi p)]` of a principal $`\operatorname{Spin}^c(n)`-bundle {lean}`P`,
+through the central circle $`z \mapsto [1, z]`. It is a group homomorphism from the smooth
+circle-valued maps on the base into the gauge group. -/
 def centralGauge : C^∞⟮IB, B; 𝓡 1, Circle⟯ →*
     gaugeGroup (spinCGroup (realCliffordForm n 0) hQ) P IB
       (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)) where
@@ -64,7 +70,7 @@ def centralGauge : C^∞⟮IB, B; 𝓡 1, Circle⟯ →*
   map_one' := Subtype.ext <| funext fun _ ↦ by simp
   map_mul' u v := Subtype.ext <| funext fun _ ↦ by simp
 
-/-- The central gauge transformation of `u` takes the value `[1, u(π x)]` at `x`. -/
+/-- The central gauge transformation of {lean}`u` takes the value $`[1, u(\pi x)]` at {lean}`x`. -/
 @[simp]
 theorem centralGauge_apply (u : C^∞⟮IB, B; 𝓡 1, Circle⟯)
     (x : ManifoldTotalSpace (spinCGroup (realCliffordForm n 0) hQ) P) :
@@ -79,10 +85,10 @@ end CliffordAlgebra.spinCGroup
 
 namespace TauCeti.PrincipalBundle.IsConnectionForm
 
-/-- **The curvature is invariant under the central gauge transformations.** For a smooth map
-`u : B → U(1)`, the central gauge transformation `Φ_u : p ↦ p · [1, u(π p)]` does not change the
-curvature of a connection form: `F_{Φ_u^* A} = F_A`, since its values `[1, u(π p)]` are
-central. -/
+/-- *The curvature is invariant under the central gauge transformations.* For a smooth map
+$`u : B \to U(1)`, the central gauge transformation $`\Phi_u : p \mapsto p \cdot [1, u(\pi p)]` does
+not change the curvature of a connection form: $`F_{\Phi_u^* A} = F_A`, since its values
+$`[1, u(\pi p)]` are central. -/
 theorem gaugeCurvature_mpullback_gaugeMap_centralGauge
     {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]

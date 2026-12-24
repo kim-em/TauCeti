@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Product coordinates from a translating flow
 

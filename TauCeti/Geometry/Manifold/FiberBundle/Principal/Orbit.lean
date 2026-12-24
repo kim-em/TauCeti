@@ -9,26 +9,28 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal
 public import TauCeti.Geometry.Manifold.FiberBundle.Fiber
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
+set_option doc.verso true
+
 /-!
 # Principal orbit maps onto regular fibres
 
-For a point `p` of a smooth principal bundle, the right orbit map `g ↦ p·g` is a
+For a point $`p` of a smooth principal bundle, the right orbit map $`g \mapsto p\cdot g` is a
 diffeomorphism onto the fibre of the bundle projection. The target carries the independently
 constructed regular-fibre atlas, with its subspace topology, rather than an atlas transported
-from the group. Its inverse is division by `p`, computed in any principal trivialization.
+from the group. Its inverse is division by $`p`, computed in any principal trivialization.
 The base and structure group have finite-dimensional boundaryless real models, and the
-bundle and manifolds are of class `C^n` with `1 ≤ n`.
+bundle and manifolds are of class $`C^n` with $`1 \le n`.
 
-The comparison is equivariant for right multiplication and changing `p` to `p·a`
-precomposes it with left multiplication by `a`. Thus it identifies the smooth torsor
+The comparison is equivariant for right multiplication and changing $`p` to $`p\cdot a`
+precomposes it with left multiplication by $`a`. Thus it identifies the smooth torsor
 structure of each fibre, without choosing a global section. Only smooth multiplication
 of the structure group is used; smooth inversion is not required.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §§10.2–10.3 (principal bundles and division).
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience (1963),
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience (1963),
   Chapter I, §5.
 -/
 
@@ -61,8 +63,9 @@ local notation "K" => 𝓘(ℝ, Fin (Module.finrank ℝ (EB × EG) - Module.finr
 variable (hn : 1 ≤ n) {b : B}
 
 variable (G IB IG) in
-/-- The right orbit map through `p` is a diffeomorphism from the structure group onto the
-actual regular fibre of the projection. The inverse sends `q` to the unique `g` with `p·g=q`. -/
+/-- The right orbit map through {lean}`p` is a diffeomorphism from the structure group onto the
+actual regular fibre of the projection. The inverse sends $`q` to the unique $`g` with
+$`p\cdot g=q`. -/
 noncomputable def orbitDiffeomorph (p : P b) :
     letI := ManifoldTotalSpace.fiberChartedSpace G P IB IG hn b
     Diffeomorph IG K G {x : T // π₀ x = b} n := by
@@ -116,8 +119,8 @@ theorem orbitDiffeomorph_mul (p : P b) (g h : G) :
       op h • (orbitDiffeomorph G IB IG hn p g).val := by
   simp [op_mul, mul_smul]
 
-/-- Changing the origin of the fibre from `p` to `p·a` is left multiplication by `a`
-in group coordinates. -/
+/-- Changing the origin of the fibre from {lean}`p` to $`p\cdot a` is left multiplication by
+{lean}`a` in group coordinates. -/
 @[simp]
 theorem orbitDiffeomorph_smul (p : P b) (a g : G) :
     letI := ManifoldTotalSpace.fiberChartedSpace G P IB IG hn b
@@ -163,7 +166,7 @@ theorem orbitDiffeomorph_symm_apply_eq_of_mem_baseSet
   simpa only [orbitDiffeomorph_symm_apply, Homeomorph.symm_apply_apply] using
     division_eq_of_mem_baseSet hb p q
 
-/-- Changing the origin to `p·a` left-multiplies inverse orbit coordinates by `a⁻¹`. -/
+/-- Changing the origin to $`p\cdot a` left-multiplies inverse orbit coordinates by $`a^{-1}`. -/
 @[simp]
 theorem orbitDiffeomorph_smul_symm_apply (p : P b) (a : G)
     (x : {x : T // π₀ x = b}) :

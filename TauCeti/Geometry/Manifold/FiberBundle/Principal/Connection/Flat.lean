@@ -13,88 +13,95 @@ import TauCeti.Geometry.Manifold.Distribution.Annihilator
 import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Existence
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat connections and local parallel trivializations
 
-Let `A` be a connection form on a smooth principal `G`-bundle `π : P → B`
-(`TauCeti.PrincipalBundle.IsConnectionForm`), with horizontal distribution `ker A`
-(`TauCeti.PrincipalBundle.horizontalDistribution`) and curvature `F_A = dA + ½ [A ∧ A]`
-(`TauCeti.gaugeCurvature`). The connection is **flat** when `F_A = 0`. This file proves the
-characterization of flat connections by local parallel trivializations: a connection is flat
-exactly when through every point of the total space passes a horizontal local section `s`, and
-exactly when every point lies over the base set `U` of a local trivialization of `P` whose inverse
-maps every slice `U × {g}` to a horizontal local section.
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`\pi : P \to B`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm`), with horizontal distribution $`\ker A`
+({name}`TauCeti.PrincipalBundle.horizontalDistribution`) and curvature
+$`F_A = dA + \tfrac{1}{2} [A \wedge A]` ({name}`TauCeti.gaugeCurvature`). The connection is *flat*
+when $`F_A = 0`. This file proves the characterization of flat connections by local parallel
+trivializations: a connection is flat exactly when through every point of the total space passes a
+horizontal local section $`s`, and exactly when every point lies over the base set $`U` of a local
+trivialization of $`P` whose inverse maps every slice $`U \times \{g\}` to a horizontal local
+section.
 
-A **horizontal local section** over a set `U` of the base
-(`TauCeti.PrincipalBundle.IsHorizontalSectionOn`) is a map `s : B → P`, smooth on `U`, with
-`π (s b) = b` and with differential taking values in `ker A` at every point of `U`. The
-trivialization `TauCeti.PrincipalBundle.trivializationOfSection` determined by a horizontal local
-section is parallel: its inverse maps every slice `U × {g}` to a horizontal local section
-(`TauCeti.PrincipalBundle.IsHorizontalSectionOn.trivializationOfSection_symm`).
+A *horizontal local section* over a set $`U` of the base
+({name}`TauCeti.PrincipalBundle.IsHorizontalSectionOn`) is a map $`s : B \to P`, smooth on $`U`,
+with $`\pi(s(b)) = b` and with differential taking values in $`\ker A` at every point of $`U`. The
+trivialization {name}`TauCeti.PrincipalBundle.trivializationOfSection` determined by a horizontal
+local section is parallel: its inverse maps every slice $`U \times \{g\}` to a horizontal local
+section ({name}`TauCeti.PrincipalBundle.IsHorizontalSectionOn.trivializationOfSection_symm`).
 
-**Flatness and involutivity.** For vector fields `V` and `W` which are horizontal near a point, the
-invariant formula for the exterior derivative gives `A ([V, W]) = -dA (V, W)`
-(`TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero`), and on horizontal
-vectors the curvature is `dA` (`TauCeti.gaugeCurvature_val_eq_mextDeriv_of_apply_eq_zero`). So
-brackets of horizontal vector fields are horizontal exactly when `F_A` vanishes on horizontal
-vectors, and by the structure equation `F_A (v, w) = dA (v - (A v)♯, w - (A w)♯)` this is `F_A = 0`:
-the horizontal distribution is involutive exactly when the connection is flat
-(`TauCeti.PrincipalBundle.IsConnectionForm.isInvolutiveDistribution_horizontalDistribution_iff`).
+*Flatness and involutivity.* For vector fields $`V` and $`W` which are horizontal near a point, the
+invariant formula for the exterior derivative gives $`A([V, W]) = -\operatorname{dA}(V, W)`
+({name}`TauCeti.RoughForm.apply_mlieBracket_eq_neg_mextDeriv_of_eventually_eq_zero`), and on
+horizontal vectors the curvature is $`dA`
+({name}`TauCeti.gaugeCurvature_val_eq_mextDeriv_of_apply_eq_zero`). So brackets of horizontal vector
+fields are horizontal exactly when $`F_A` vanishes on horizontal vectors, and by the structure
+equation $`F_A(v, w) = dA(v - A(v)^\sharp, w - A(w)^\sharp)` this is $`F_A = 0`: the horizontal
+distribution is involutive exactly when the connection is flat
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isInvolutiveDistribution_horizontalDistribution_iff`).
 
-**Flat connections have horizontal local sections.** If `F_A = 0`, the Frobenius theorem gives an
-integral manifold `f : V → P` of `ker A` through any point `p`
-(`TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold`). Its tangent spaces are horizontal,
-so they meet the vertical spaces `ker dπ` only in `0`, and they have the dimension of the base; so
-the differential of `π ∘ f` is bijective (`TauCeti.IsEhresmannConnection.bijective_mfderiv_comp`),
-and by the inverse function theorem
-(`TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq`) `π ∘ f` has a smooth local inverse `ψ` near `π p`.
-Then `s = f ∘ ψ` is a horizontal local section with `s (π p) = p`
-(`TauCeti.PrincipalBundle.IsConnectionForm.exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero`).
+*Flat connections have horizontal local sections.* If $`F_A = 0`, the Frobenius theorem gives an
+integral manifold $`f : V \to P` of $`\ker A` through any point $`p`
+({name}`TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold`). Its tangent spaces are
+horizontal, so they meet the vertical spaces $`\ker d\pi` only in $`0`, and they have the dimension
+of the base; so the differential of $`\pi \circ f` is bijective
+({name}`TauCeti.IsEhresmannConnection.bijective_mfderiv_comp`), and by the inverse function theorem
+({name}`TauCeti.isLocalDiffeomorphAt_of_mfderiv_eq`) $`\pi \circ f` has a smooth local inverse
+$`\psi` near $`\pi p`. Then $`s = f \circ \psi` is a horizontal local section with $`s(\pi(p)) = p`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero`).
 
-**Horizontal local sections force flatness.** Conversely, if `s` is a horizontal local section over
-an open set `U`, then `s^* A = 0` on `U`, so `dA` vanishes on the image of `ds` by naturality of the
-exterior derivative. Every tangent vector at `s b` is `ds (dπ w)` plus a vertical vector, on which
-the curvature vanishes, so `F_A = 0` at `s b`
-(`TauCeti.PrincipalBundle.IsHorizontalSectionOn.gaugeCurvature_val_eq_zero`). Together:
+*Horizontal local sections force flatness.* Conversely, if $`s` is a horizontal local section over
+an open set $`U`, then $`s^* A = 0` on $`U`, so $`dA` vanishes on the image of $`ds` by naturality
+of the exterior derivative. Every tangent vector at $`s(b)` is $`ds(d\pi(w))` plus a vertical
+vector, on which the curvature vanishes, so $`F_A = 0` at $`s(b)`
+({forward}`TauCeti.PrincipalBundle.IsHorizontalSectionOn.gaugeCurvature_val_eq_zero`). Together:
 
-`F_A = 0` ↔ through every point of `P` passes a horizontal local section
+$`F_A = 0` ↔ through every point of $`P` passes a horizontal local section
 
-(`gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn`, in the namespace
-`TauCeti.PrincipalBundle.IsConnectionForm`). Reading a horizontal local section as a section of
-`P` and taking its trivialization, and conversely taking the slice of a parallel trivialization
-through a point, gives the same statement for local parallel trivializations
-(`gaugeCurvature_eq_zero_iff_forall_exists_trivialization`, in the same namespace).
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn)}`gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn`,
+in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`). Reading a horizontal local
+section as a section of $`P` and taking its trivialization, and conversely taking the slice of a
+parallel trivialization through a point, gives the same statement for local parallel trivializations
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_eq_zero_iff_forall_exists_trivialization)}`gaugeCurvature_eq_zero_iff_forall_exists_trivialization`,
+in the same namespace).
 
-**Parallel transport.** Over a horizontal local section, parallel transport is read off from the
-section, so every `C²` loop in `U` has trivial holonomy
-(`TauCeti.PrincipalBundle.IsHorizontalSectionOn.holonomy_eq_one`). Hence the
-holonomy of a flat connection is locally trivial: every point of the base has a neighbourhood in
-which all `C²` loops have trivial holonomy
-(`exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero`, in the namespace
-`TauCeti.PrincipalBundle.IsConnectionForm`).
-Invariance of holonomy under homotopies of loops is proved in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy.Flat`
-(`TauCeti.PrincipalBundle.IsConnectionForm.holonomy_eq_holonomy_of_homotopic`).
+*Parallel transport.* Over a horizontal local section, parallel transport is read off from the
+section, so every $`C^2` loop in $`U` has trivial holonomy
+({name}`TauCeti.PrincipalBundle.IsHorizontalSectionOn.holonomy_eq_one`). Hence the holonomy of a
+flat connection is locally trivial: every point of the base has a neighbourhood in which all $`C^2`
+loops have trivial holonomy
+({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero)}`exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero`,
+in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`). Invariance of holonomy under
+homotopies of loops is proved in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy.Flat`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy.Flat")}`TauCeti.PrincipalBundle.IsConnectionForm.holonomy_eq_holonomy_of_homotopic`).
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.isInvolutiveDistribution_horizontalDistribution_iff`:
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isInvolutiveDistribution_horizontalDistribution_iff`:
   a connection is flat exactly when its horizontal distribution is involutive.
-* `TauCeti.PrincipalBundle.IsConnectionForm.exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero`:
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero`:
   a flat connection has a horizontal local section through every point.
-* `gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn`, in the namespace
-  `TauCeti.PrincipalBundle.IsConnectionForm`: a connection is flat exactly when it has horizontal
-  local sections through every point.
-* `gaugeCurvature_eq_zero_iff_forall_exists_trivialization`, in the namespace
-  `TauCeti.PrincipalBundle.IsConnectionForm`: a connection is flat exactly when it has local
-  parallel trivializations around every point.
-* `exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero`, in the namespace
-  `TauCeti.PrincipalBundle.IsConnectionForm`: the holonomy of a flat connection is locally trivial.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn)}`gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`: a connection is flat exactly
+  when it has horizontal local sections through every point.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_eq_zero_iff_forall_exists_trivialization)}`gaugeCurvature_eq_zero_iff_forall_exists_trivialization`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`: a connection is flat exactly
+  when it has local parallel trivializations around every point.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero)}`exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`: the holonomy of a flat
+  connection is locally trivial.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §9, Theorem 9.1 (a connection is flat, that is locally isomorphic to the canonical
   flat connection of a product bundle, exactly when its curvature vanishes).
 -/
@@ -128,8 +135,9 @@ namespace IsHorizontalSectionOn
 variable [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] [FiniteDimensional ℝ EG]
   [IB.Boundaryless] [IG.Boundaryless] {s : B → ManifoldTotalSpace G P} {U : Set B}
 
-/-- **A connection with horizontal local sections is flat along them.** If `s` is a horizontal
-local section over an open set `U`, the curvature of `A` vanishes at every point `s b`, `b ∈ U`. -/
+/-- *A connection with horizontal local sections is flat along them.* If {lean}`s` is a horizontal
+local section over an open set {lean}`U`, the curvature of {lean}`A` vanishes at every point
+{lean}`s b`, $`b \in U`. -/
 theorem gaugeCurvature_val_eq_zero (hs : IsHorizontalSectionOn A s U)
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A) (hU : IsOpen U)
     {b : B} (hb : b ∈ U) : (gaugeCurvature β A).val (s b) = 0 := by
@@ -183,9 +191,9 @@ namespace IsConnectionForm
 variable [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] [FiniteDimensional ℝ EB]
   [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
 
-/-- **A connection is flat exactly when its horizontal distribution is involutive.** The curvature
-of a connection form `A` vanishes exactly when, whenever two vector fields are differentiable and
-take values in `ker A` on an open set, so does their Lie bracket. -/
+/-- *A connection is flat exactly when its horizontal distribution is involutive.* The curvature of
+a connection form {lean}`A` vanishes exactly when, whenever two vector fields are differentiable and
+take values in $`\ker A` on an open set, so does their Lie bracket. -/
 theorem isInvolutiveDistribution_horizontalDistribution_iff
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A) :
     IsInvolutiveDistribution (IB.prod IG) (horizontalDistribution A) ↔ gaugeCurvature β A = 0 := by
@@ -216,9 +224,9 @@ theorem isInvolutiveDistribution_horizontalDistribution_iff
       (mem_horizontalDistribution.1 (hVD x hx)), hF] at h
     exact mem_horizontalDistribution.2 (by simpa using h)
 
-/-- **A flat connection has horizontal local sections.** If the curvature of a connection form `A`
-vanishes, then through every point `p` of the total space passes a horizontal local section over an
-open neighbourhood of `π p`. -/
+/-- *A flat connection has horizontal local sections.* If the curvature of a connection form
+{lean}`A` vanishes, then through every point {lean}`p` of the total space passes a horizontal local
+section over an open neighbourhood of $`\pi p`. -/
 theorem exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0) (p : ManifoldTotalSpace G P) :
@@ -248,10 +256,9 @@ theorem exists_isHorizontalSectionOn_of_gaugeCurvature_eq_zero
     exact LinearMap.mem_range_self _ _
   · rw [comp_apply, ← hu, hloc.localInverse_left_inv hloc.localInverse_mem_target, hfu]
 
-/-- **Flat connections are those with horizontal local sections through every point.** The
-curvature of a
-connection form vanishes exactly when through every point `p` of the total space passes a horizontal
-local section over an open neighbourhood of `π p`. -/
+/-- *Flat connections are those with horizontal local sections through every point.* The curvature
+of a connection form vanishes exactly when through every point $`p` of the total space passes a
+horizontal local section over an open neighbourhood of $`\pi p`. -/
 theorem gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A) :
     gaugeCurvature β A = 0 ↔ ∀ p : ManifoldTotalSpace G P, ∃ U : Set B, IsOpen U ∧
@@ -263,10 +270,10 @@ theorem gaugeCurvature_eq_zero_iff_forall_exists_isHorizontalSectionOn
   rw [← hsp]
   exact hs.gaugeCurvature_val_eq_zero hβ hA hU hpU
 
-/-- **Flat connections are those with local parallel trivializations.** The curvature of a
-connection form `A` vanishes exactly when every point `p` of the total space lies over the base set
-of a trivialization `e` of `P` whose inverse maps every slice `e.baseSet × {g}` to a horizontal
-local section. -/
+/-- *Flat connections are those with local parallel trivializations.* The curvature of a connection
+form {lean}`A` vanishes exactly when every point $`p` of the total space lies over the base set of a
+trivialization $`e` of {lean}`P` whose inverse maps every slice {name}`Trivialization.baseSet` of
+$`e`, times $`\{g\}`, to a horizontal local section. -/
 theorem gaugeCurvature_eq_zero_iff_forall_exists_trivialization
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A) :
     gaugeCurvature β A = 0 ↔ ∀ p : ManifoldTotalSpace G P, ∃ e : Trivialization G (π G P),
@@ -299,9 +306,9 @@ theorem gaugeCurvature_eq_zero_iff_forall_exists_trivialization
       he (e ((ManifoldTotalSpace.homeomorph G P).symm p)).2, ?_⟩
     rw [e.symm_apply_mk_proj (e.mem_source.2 hpe), Homeomorph.apply_symm_apply]
 
-/-- **The holonomy of a flat connection is locally trivial.** If the curvature of a connection form
-vanishes, every point of the base has an open neighbourhood `U` such that every `C²` loop staying in
-`U` has trivial holonomy, based at any point over its base point. -/
+/-- *The holonomy of a flat connection is locally trivial.* If the curvature of a connection form
+vanishes, every point of the base has an open neighbourhood $`U` such that every $`C^2` loop staying
+in $`U` has trivial holonomy, based at any point over its base point. -/
 theorem exists_isOpen_forall_holonomy_eq_one_of_gaugeCurvature_eq_zero [T2Space G]
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0) (p : ManifoldTotalSpace G P) :

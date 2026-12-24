@@ -9,33 +9,47 @@ public import TauCeti.Geometry.Manifold.Category.Orbibundle
 public import TauCeti.Geometry.Manifold.Etale.Effective
 public import TauCeti.Geometry.Manifold.Groupoid.Examples
 public import TauCeti.Topology.CategoryTheory.Groupoid.Effective.TrivialGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth trivial gerbes and their effective reduction
 
-Given a `C^n` manifold `N` and a discrete group `K`, the trivial gerbe `SingleObj K × Discrete N`
-inherits `C^n` étale manifold structures on objects (`Homeomorph.pullbackChartedSpace` along
-`TauCeti.TrivialGerbe.objectHomeomorph`) and total arrows (`IsLocalHomeomorph.chartedSpaceComap`
-along source), making source and target `C^n` local diffeomorphisms.
+Given a $`C^n` manifold $`N` and a discrete group $`K`, the trivial gerbe
+{forward_lean (ns := TauCeti.TrivialGerbe)}`CategoryTheory.SingleObj K × CategoryTheory.Discrete N`
+inherits $`C^n` étale manifold structures on objects ({name}`Homeomorph.pullbackChartedSpace` along
+{name}`TauCeti.TrivialGerbe.objectHomeomorph`) and total arrows
+({name}`IsLocalHomeomorph.chartedSpaceComap` along source), making source and target $`C^n` local
+diffeomorphisms.
 
-Comparing with the smooth unit groupoid `Discrete N`
-(`TauCeti.Geometry.Manifold.Groupoid.Examples`), `TauCeti.TrivialGerbe.effectiveQuotientEquivalence`
-upgrades to `C^n` diffeomorphisms on objects (`effectiveQuotientObjectDiffeomorph`) and total arrows
-(`effectiveQuotientArrowDiffeomorph`), while for nontrivial `K` and nonempty `N` there is no
-categorical equivalence with `Discrete N` (`TauCeti.TrivialGerbe.isEmpty_equivalence_discrete`).
+Comparing with the smooth unit groupoid
+{forward_lean (ns := TauCeti.TrivialGerbe)}`CategoryTheory.Discrete N`
+({module}`TauCeti.Geometry.Manifold.Groupoid.Examples`),
+{name}`TauCeti.TrivialGerbe.effectiveQuotientEquivalence` upgrades to $`C^n` diffeomorphisms on
+objects
+({forward (full := TauCeti.TrivialGerbe.effectiveQuotientObjectDiffeomorph)}`effectiveQuotientObjectDiffeomorph`)
+and total arrows
+({forward (full := TauCeti.TrivialGerbe.effectiveQuotientArrowDiffeomorph)}`effectiveQuotientArrowDiffeomorph`),
+while for nontrivial $`K` and nonempty $`N` there is no categorical equivalence with
+{forward_lean (ns := TauCeti.TrivialGerbe)}`CategoryTheory.Discrete N`
+({name}`TauCeti.TrivialGerbe.isEmpty_equivalence_discrete`).
 
-A representation `σ` of a discrete monoid `K` on `F` makes the trivial bundle with fibre `F` over
-`SingleObj K × Discrete N` an orbibundle, every arrow `(k, x)` acting by `σ k`
-(`TauCeti.TrivialGerbe.orbibundle`). The bundle on objects is trivial, but when `2 ≠ 0` in `𝕜` and
-some `k` acts by `-1`, as the generator of `ℤ/2` does in its sign representation on `ℝ`, its
-only invariant section is zero (`TauCeti.TrivialGerbe.invariantSections_orbibundle_eq_bot`): the
-isotropy of the point `[*/K]` is kept in its orbibundles.
+A representation $`\sigma` of a discrete monoid $`K` on $`F` makes the trivial bundle with fibre
+$`F` over
+{forward_lean (ns := TauCeti.TrivialGerbe)}`CategoryTheory.SingleObj K × CategoryTheory.Discrete N`
+an orbibundle, every arrow $`(k, x)` acting by $`\sigma k`
+({forward}`TauCeti.TrivialGerbe.orbibundle`). The bundle on objects is trivial, but when $`2 \ne 0`
+in $`\mathbb{k}` and some $`k` acts by $`-1`, as the generator of $`\mathbb{Z}/2` does in its sign
+representation on $`\mathbb{R}`, its only invariant section is zero
+({forward}`TauCeti.TrivialGerbe.invariantSections_orbibundle_eq_bot`): the isotropy of the point
+$`[\cdot/K]` is kept in its orbibundles.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge University Press,
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge University Press,
   2007, Chapter 1, Section 1.2.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.4.
 -/
 
 public section
@@ -50,19 +64,19 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H]
   (K N : Type*) [TopologicalSpace N] [ChartedSpace H N]
 
-/-- Objects of the trivial gerbe `SingleObj K × Discrete N` carry the charted-space structure
-pulled back from `N` along `objectHomeomorph`. -/
+/-- Objects of the trivial gerbe {lean}`SingleObj K × Discrete N` carry the charted-space structure
+pulled back from {lean}`N` along {name}`objectHomeomorph`. -/
 @[instance_reducible]
 def chartedSpaceObjects : ChartedSpace H (SingleObj K × Discrete N) :=
   (objectHomeomorph K N).pullbackChartedSpace
 
-/-- Objects of `SingleObj K × Discrete N` form a `C^n` manifold whenever `N` does. -/
+/-- Objects of {lean}`SingleObj K × Discrete N` form a $`C^n` manifold whenever {lean}`N` does. -/
 theorem isManifold_objects (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n N] :
     letI := chartedSpaceObjects (H := H) K N
     IsManifold I n (SingleObj K × Discrete N) :=
   (objectHomeomorph K N).pullback_isManifold I n
 
-/-- The object space of `SingleObj K × Discrete N` is `C^n` diffeomorphic to `N`. -/
+/-- The object space of {lean}`SingleObj K × Discrete N` is $`C^n` diffeomorphic to {lean}`N`. -/
 def objectDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     letI := chartedSpaceObjects (H := H) K N
     (SingleObj K × Discrete N) ≃ₘ^n⟮I, I⟯ N :=
@@ -91,16 +105,16 @@ section Monoid
 
 variable [Monoid K] [TopologicalSpace K] [DiscreteTopology K]
 
-/-- For discrete `K`, total arrows of `SingleObj K × Discrete N` carry the charted-space structure
-pulled back from objects along the locally homeomorphic source. -/
+/-- For discrete {lean}`K`, total arrows of {lean}`SingleObj K × Discrete N` carry the charted-space
+structure pulled back from objects along the locally homeomorphic source. -/
 @[instance_reducible]
 noncomputable def chartedSpaceArrows :
     ChartedSpace H (Quiver.Total (SingleObj K × Discrete N)) :=
   letI := chartedSpaceObjects (H := H) K N
   (isLocalHomeomorph_source K N).chartedSpaceComap
 
-/-- For discrete `K`, total arrows of `SingleObj K × Discrete N` form a `C^n` manifold whenever
-`N` does. -/
+/-- For discrete {lean}`K`, total arrows of {lean}`SingleObj K × Discrete N` form a $`C^n` manifold
+whenever {lean}`N` does. -/
 theorem isManifold_arrows (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsManifold I n N] :
     letI := chartedSpaceObjects (H := H) K N
     letI := chartedSpaceArrows (H := H) K N
@@ -109,7 +123,7 @@ theorem isManifold_arrows (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) [IsMani
   haveI := isManifold_objects K N I n
   (isLocalHomeomorph_source K N).isManifold_chartedSpaceComap
 
-/-- The source map of `SingleObj K × Discrete N` is a `C^n` local diffeomorphism. -/
+/-- The source map of {lean}`SingleObj K × Discrete N` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_source (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     letI := chartedSpaceObjects (H := H) K N
     letI := chartedSpaceArrows (H := H) K N
@@ -119,7 +133,7 @@ theorem isLocalDiffeomorph_source (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
   letI := chartedSpaceObjects (H := H) K N
   (isLocalHomeomorph_source K N).isLocalDiffeomorph_chartedSpaceComap
 
-/-- The target map of `SingleObj K × Discrete N` is a `C^n` local diffeomorphism. -/
+/-- The target map of {lean}`SingleObj K × Discrete N` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_target (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     letI := chartedSpaceObjects (H := H) K N
     letI := chartedSpaceArrows (H := H) K N
@@ -128,8 +142,8 @@ theorem isLocalDiffeomorph_target (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
         Quiver.Total (SingleObj K × Discrete N) → SingleObj K × Discrete N) :=
   target_eq_source K N ▸ isLocalDiffeomorph_source K N I n
 
-/-- For discrete `K`, a map into `Quiver.Total (SingleObj K × Discrete N)` is `C^n` iff it is
-continuous and its composite with the source is `C^n`. -/
+/-- For discrete {lean}`K`, a map into {lean}`Quiver.Total (SingleObj K × Discrete N)` is $`C^n` iff
+it is continuous and its composite with the source is $`C^n`. -/
 theorem contMDiff_arrows_iff
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
@@ -148,8 +162,8 @@ section Group
 
 variable [Group K] [TopologicalSpace K]
 
-/-- On objects, `effectiveQuotientToDiscrete K N` upgrades to a `C^n` diffeomorphism between
-`EffectiveQuotient (SingleObj K × Discrete N)` and `Discrete N`. -/
+/-- On objects, {lean}`effectiveQuotientToDiscrete K N` upgrades to a $`C^n` diffeomorphism between
+{lean}`EffectiveQuotient (SingleObj K × Discrete N)` and {lean}`Discrete N`. -/
 def effectiveQuotientObjectDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     letI := chartedSpaceObjects (H := H) K N
     EffectiveQuotient (SingleObj K × Discrete N) ≃ₘ^n⟮I, I⟯ Discrete N :=
@@ -186,9 +200,10 @@ section Etale
 
 variable [DiscreteTopology K]
 
-/-- **Smooth effective quotient of the trivial gerbe.** On total arrows,
-`effectiveQuotientToDiscrete K N` upgrades to a `C^n` diffeomorphism between
-`Quiver.Total (EffectiveQuotient (SingleObj K × Discrete N))` and `Quiver.Total (Discrete N)`. -/
+/-- *Smooth effective quotient of the trivial gerbe.* On total arrows,
+{lean}`effectiveQuotientToDiscrete K N` upgrades to a $`C^n` diffeomorphism between
+{lean}`Quiver.Total (EffectiveQuotient (SingleObj K × Discrete N))` and
+{lean}`Quiver.Total (Discrete N)`. -/
 noncomputable def effectiveQuotientArrowDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) :
     letI := chartedSpaceObjects (H := H) K N
     letI := EffectiveQuotient.chartedSpaceArrows (H := H) (isLocalHomeomorph_source K N)
@@ -243,10 +258,10 @@ section Orbibundle
 variable [Monoid K] [TopologicalSpace K] [DiscreteTopology K]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A representation `σ` of `K` on `F` makes the trivial bundle with fibre `F` over the trivial
-gerbe `[N/K] = SingleObj K × Discrete N` an orbibundle: the arrow `(k, x)` acts by `σ k`. Every
-isotropy monoid `End x` is `K` (times the trivial endomorphisms of `Discrete N`), acting on the
-fibre by `σ`. -/
+/-- A representation {lean}`σ` of {lean}`K` on {lean}`F` makes the trivial bundle with fibre
+{lean}`F` over the trivial gerbe $`[N/K]` = {lean}`SingleObj K × Discrete N` an orbibundle: the
+arrow $`(k, x)` acts by $`\sigma k`. Every isotropy monoid $`\operatorname{End} x` is {lean}`K`
+(times the trivial endomorphisms of {lean}`Discrete N`), acting on the fibre by {lean}`σ`. -/
 noncomputable def orbibundle (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (σ : K →* F →L[𝕜] F) :
     letI := chartedSpaceObjects (H := H) K N
     letI := chartedSpaceArrows (H := H) K N
@@ -274,11 +289,11 @@ theorem orbibundle_act (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (σ : K �
   letI := chartedSpaceArrows (H := H) K N
   Orbibundle.ofTrivial_act _ _ _ _ a
 
-/-- **The trivial gerbe with a sign has no nonzero invariant section.** If `2 ≠ 0` in `𝕜` and
-some `k : K` acts on `F` by `-1`, for instance the generator of `ℤ/2` in its sign representation
-on `F = ℝ`, the only invariant section of the orbibundle of `σ` on `[N/K]` is zero, although the
-bundle on objects is trivial. So invariant sections of an orbibundle need not contain a local
-frame. -/
+/-- *The trivial gerbe with a sign has no nonzero invariant section.* If $`2 \ne 0` in {lean}`𝕜` and
+some $`k : K` acts on {lean}`F` by $`-1`, for instance the generator of $`\mathbb{Z}/2` in its sign
+representation on $`F = \mathbb{R}`, the only invariant section of the orbibundle of {lean}`σ` on
+$`[N/K]` is zero, although the bundle on objects is trivial. So invariant sections of an orbibundle
+need not contain a local frame. -/
 theorem invariantSections_orbibundle_eq_bot [NeZero (2 : 𝕜)] (I : ModelWithCorners 𝕜 E H)
     (n : ℕ∞ω) (σ : K →* F →L[𝕜] F) {k : K} (hk : σ k = -1) :
     letI := chartedSpaceObjects (H := H) K N

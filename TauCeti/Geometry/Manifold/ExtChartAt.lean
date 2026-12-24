@@ -16,135 +16,147 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ExtChartAt.LocallyCompact
 import TauCeti.Geometry.Manifold.ExtChartAt.PartialHomeomorph
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate overlaps, measurability and precompact chart neighborhoods
 
-Mathlib's extended chart at a point is a `PartialEquiv` between a manifold and its model vector
-space. Its restrictions to the chart source and target are mutually continuous, so it is a
+Mathlib's extended chart at a point is a {name}`PartialEquiv` between a manifold and its model
+vector space. Its restrictions to the chart source and target are mutually continuous, so it is a
 partial homeomorphism onto its (not necessarily open) target
-(`TauCeti.extChartAtPartialHomeomorph`), hence the chart restricted to its source is a measurable
-embedding for Borel measurable spaces. This is the form used to transport measures between a
-manifold and coordinates. Conversely, a subset of a chart source is measurable exactly when its
-coordinate image is.
+({name}`TauCeti.extChartAtPartialHomeomorph`), hence the chart restricted to its source is a
+measurable embedding for Borel measurable spaces. This is the form used to transport measures
+between a manifold and coordinates. Conversely, a subset of a chart source is measurable exactly
+when its coordinate image is.
 
 Before choosing a measurable structure on the manifold, chart measurability expresses
-measurability in each preferred chart. When the chart space `H` is locally compact, compact sets
+measurability in each preferred chart. When the chart space $`H` is locally compact, compact sets
 admit finite open chart covers whose coordinate images lie in compact subsets of the chart targets,
 even without Hausdorffness. On a sigma-compact Hausdorff manifold these compact coordinate sets
 can instead be chosen to give a locally finite cover of the whole manifold.
 
-The extended chart of a product manifold has the product of the targets of the factor charts as
-its target (`TauCeti.extChartAt_prod_target`), and it and its inverse act componentwise
-(`TauCeti.extChartAt_prod_apply`, `TauCeti.extChartAt_prod_symm_apply`). The intrinsic chart
-source `TauCeti.chartSource` at a point is an open subset of the manifold; a product of such
-sources lies in the source of the extended product chart. On a product `M × E'` with a normed
-space `E'`, the extended chart is the chart of `M` on the first factor and the identity on `E'`
-(`TauCeti.extChartAt_prod_modelSpace_apply`, `TauCeti.extChartAt_prod_modelSpace_symm_apply`),
-with target the chart target of `M` times `E'` (`TauCeti.extChartAt_prod_modelSpace_target`);
-on a product `E' × M` a function reads `(s, y) ↦ f (s, φ⁻¹ y)` in the extended chart, with `φ` the
-extended chart of `M` (`TauCeti.comp_extChartAt_modelSpace_prod_symm`).
-Consequently, the slices of a coordinate expression of a function on `M × E'` are the slices of the
-function itself, read in the chart of `M` (`TauCeti.comp_extChartAt_symm_prodMk_left`,
-`TauCeti.comp_extChartAt_symm_prodMk_right`), and local independence of the `E'` component
-(second factor) passes to coordinate expressions (`TauCeti.eventually_comp_extChartAt_symm_eq`).
+The extended chart of a product manifold has the product of the targets of the factor charts as its
+target ({forward}`TauCeti.extChartAt_prod_target`), and it and its inverse act componentwise
+({forward}`TauCeti.extChartAt_prod_apply`, {forward}`TauCeti.extChartAt_prod_symm_apply`). The
+intrinsic chart source {forward}`TauCeti.chartSource` at a point is an open subset of the manifold;
+a product of such sources lies in the source of the extended product chart. On a product
+$`M \times E'` with a normed space $`E'`, the extended chart is the chart of $`M` on the first
+factor and the identity on $`E'` ({forward}`TauCeti.extChartAt_prod_modelSpace_apply`,
+{forward}`TauCeti.extChartAt_prod_modelSpace_symm_apply`), with target the chart target of $`M`
+times $`E'` ({forward}`TauCeti.extChartAt_prod_modelSpace_target`); on a product $`E' \times M` a
+function reads $`(s, y) \mapsto f(s, \varphi^{-1}(y))` in the extended chart, with $`\varphi` the
+extended chart of $`M` ({forward}`TauCeti.comp_extChartAt_modelSpace_prod_symm`). Consequently, the
+slices of a coordinate expression of a function on $`M \times E'` are the slices of the function
+itself, read in the chart of $`M` ({forward}`TauCeti.comp_extChartAt_symm_prodMk_left`,
+{forward}`TauCeti.comp_extChartAt_symm_prodMk_right`), and local independence of the $`E'` component
+(second factor) passes to coordinate expressions
+({forward}`TauCeti.eventually_comp_extChartAt_symm_eq`).
 
-Coordinate changes transport images of subsets of chart overlaps and are injective there,
-without differentiability assumptions, and they take values in the range of the model; for a
-boundaryless model, their domains are open. A compact coordinate set of a chart is covered by
-finitely many compact pieces, each in the overlap with one of a given family of charts at points of
-the manifold. On an open subset, extended chart targets lie in the ambient chart targets, and
-inverse charts agree through inclusion on the smaller target. The ambient chart at a point of an
-open subset, restricted to that subset, has the same extended target and, up to inclusion, the same
-inverse as the inherited chart. On an open subset of a normed space all charts coincide and the
-inverse charts fix the points of the subset. Near a chart point the inverse charts of nested open
-subsets likewise differ only by the inclusion. When the model vector space is also a real normed
-space, every chart point has a neighbourhood within the model range, inside the chart target, that
-is convex over `ℝ` and has unique derivatives over the field of the model, so that flat calculus
-applies even when the manifold has boundary.
+Coordinate changes transport images of subsets of chart overlaps and are injective there, without
+differentiability assumptions, and they take values in the range of the model; for a boundaryless
+model, their domains are open. A compact coordinate set of a chart is covered by finitely many
+compact pieces, each in the overlap with one of a given family of charts at points of the manifold.
+On an open subset, extended chart targets lie in the ambient chart targets, and inverse charts agree
+through inclusion on the smaller target. The ambient chart at a point of an open subset, restricted
+to that subset, has the same extended target and, up to inclusion, the same inverse as the inherited
+chart. On an open subset of a normed space all charts coincide and the inverse charts fix the points
+of the subset. Near a chart point the inverse charts of nested open subsets likewise differ only by
+the inclusion. When the model vector space is also a real normed space, every chart point has a
+neighbourhood within the model range, inside the chart target, that is convex over $`\mathbb{R}` and
+has unique derivatives over the field of the model, so that flat calculus applies even when the
+manifold has boundary.
 
 ## Main results
 
-* `IsLocalMin.comp_extChartAt_symm`, `IsLocalMax.comp_extChartAt_symm` and
-  `IsLocalExtr.comp_extChartAt_symm`: local extrema pass to the preferred coordinate expression.
+* {forward}`IsLocalMin.comp_extChartAt_symm`, {forward}`IsLocalMax.comp_extChartAt_symm` and
+  {forward}`IsLocalExtr.comp_extChartAt_symm`: local extrema pass to the preferred coordinate
+  expression.
 
-* `TauCeti.extChartAt_prod_modelSpace_apply` and `TauCeti.extChartAt_prod_modelSpace_symm_apply`:
-  the extended chart of `M × E'` for a normed space `E'` is the identity on `E'`.
-* `TauCeti.comp_extChartAt_modelSpace_prod_symm`: coordinate expressions on `E' × M` for a normed
-  space `E'`.
-* `TauCeti.comp_extChartAt_symm_prodMk_left`, `TauCeti.comp_extChartAt_symm_prodMk_right` and
-  `TauCeti.eventually_comp_extChartAt_symm_eq`: slices of coordinate expressions on `M × E'`.
-* `TauCeti.extChartAt_model_symm_eq_chartAt_symm`,
-  `TauCeti.extChartAt_model_apply_eq_chartAt_apply`: on a manifold modelled on its model space, the
-  preferred extended chart is the preferred chart.
-* `TauCeti.comp_extChartAt_symm_comp_extChartAt_eventuallyEq`: a chart representative
+* {forward}`TauCeti.extChartAt_prod_modelSpace_apply` and
+  {forward}`TauCeti.extChartAt_prod_modelSpace_symm_apply`: the extended chart of $`M \times E'` for
+  a normed space $`E'` is the identity on $`E'`.
+* {forward}`TauCeti.comp_extChartAt_modelSpace_prod_symm`: coordinate expressions on $`E' \times M`
+  for a normed space $`E'`.
+* {forward}`TauCeti.comp_extChartAt_symm_prodMk_left`,
+  {forward}`TauCeti.comp_extChartAt_symm_prodMk_right` and
+  {forward}`TauCeti.eventually_comp_extChartAt_symm_eq`: slices of coordinate expressions on
+  $`M \times E'`.
+* {forward}`TauCeti.extChartAt_model_symm_eq_chartAt_symm`,
+  {forward}`TauCeti.extChartAt_model_apply_eq_chartAt_apply`: on a manifold modelled on its model
+  space, the preferred extended chart is the preferred chart.
+* {forward}`TauCeti.comp_extChartAt_symm_comp_extChartAt_eventuallyEq`: a chart representative
   composed with its chart agrees locally with the original function.
-* `ModelWithCorners.tendsto_extChartAt_nhdsNE`, `ModelWithCorners.tendsto_extChartAt_symm_nhdsNE`:
-  punctured neighbourhoods at a point and at its extended chart image map into one another (the
-  inverse direction for a boundaryless model). `ModelWithCorners.tendsto_prodMk_extChartAt_nhdsNE`
-  is the same with an extra factor carried along.
-* `TauCeti.measurableEmbedding_extChartAt_restrict`: an extended chart restricted to its source is
-  a measurable embedding.
-* `MeasurableSet.image_extChartAt`: for a Borel measurable space on the manifold, the image of a
-  measurable subset of a chart source is measurable in the model space, for any measurable space
-  on the model space in which open sets are measurable.
-* `TauCeti.measurableSet_image_extChartAt_iff`: for Borel measurable spaces on the manifold and
-  the model space, a subset of a chart source is measurable exactly when its image in the model
+* {forward}`ModelWithCorners.tendsto_extChartAt_nhdsNE`,
+  {forward}`ModelWithCorners.tendsto_extChartAt_symm_nhdsNE`: punctured neighbourhoods at a point
+  and at its extended chart image map into one another (the inverse direction for a boundaryless
+  model). {forward}`ModelWithCorners.tendsto_prodMk_extChartAt_nhdsNE` is the same with an extra
+  factor carried along.
+* {forward}`TauCeti.measurableEmbedding_extChartAt_restrict`: an extended chart restricted to its
+  source is a measurable embedding.
+* {forward}`MeasurableSet.image_extChartAt`: for a Borel measurable space on the manifold, the image
+  of a measurable subset of a chart source is measurable in the model space, for any measurable
+  space on the model space in which open sets are measurable.
+* {forward}`TauCeti.measurableSet_image_extChartAt_iff`: for Borel measurable spaces on the manifold
+  and the model space, a subset of a chart source is measurable exactly when its image in the model
   space is.
-* `ContinuousOn.extend_comp_extend_symm`: the coordinate expression of a map continuous on a set
-  is continuous on its domain, for extended charts over any models.
-* `TauCeti.isLocallyClosed_extChartAt_target`, `TauCeti.locallyCompactSpace_extChartAt_target`:
-  every extended chart target is locally closed, hence locally compact over a locally compact
-  model.
-* `CompleteSpace.of_locallyCompact_manifold`: a nonempty locally compact manifold is modelled on a
-  complete space.
-* `TauCeti.exists_countable_chartExhaustion`: a sigma-compact manifold with locally compact model
-  is covered by the sources of countably many charts, whose targets have compact exhaustions.
-* `TauCeti.IsChartMeasurable`: chartwise measurability without a measurable structure on the
-  manifold.
-* `TauCeti.IsChartMeasurable.measurableSet_inter_preimage`: measurable parameter pieces for maps
-  continuous only on their measurable domain.
-* `TauCeti.exists_open_extChartAt_overlap`: an open neighborhood in the model space carrying an
-  overlap between two inherited extended charts under `ModelWithCorners.extendCoordChange`.
-* `TauCeti.isOpen_setOf_extChartAt_symm_mem`: openness in an inherited chart target of the points
-  represented in a relatively open subset of another inherited chart target.
-* `TauCeti.exists_finite_precompact_chart_cover` and
-  `TauCeti.exists_finite_precompact_chart_cover_of_isOpen_cover`: finite open chart covers (and
-  refinements of open covers) with compact coordinate bounds for compact subsets of manifolds
+* {forward}`ContinuousOn.extend_comp_extend_symm`: the coordinate expression of a map continuous on
+  a set is continuous on its domain, for extended charts over any models.
+* {forward}`TauCeti.isLocallyClosed_extChartAt_target`,
+  {forward}`TauCeti.locallyCompactSpace_extChartAt_target`: every extended chart target is locally
+  closed, hence locally compact over a locally compact model.
+* {forward}`CompleteSpace.of_locallyCompact_manifold`: a nonempty locally compact manifold is
+  modelled on a complete space.
+* {forward}`TauCeti.exists_countable_chartExhaustion`: a sigma-compact manifold with locally compact
+  model is covered by the sources of countably many charts, whose targets have compact exhaustions.
+* {forward}`TauCeti.IsChartMeasurable`: chartwise measurability without a measurable structure on
+  the manifold.
+* {forward}`TauCeti.IsChartMeasurable.measurableSet_inter_preimage`: measurable parameter pieces for
+  maps continuous only on their measurable domain.
+* {forward}`TauCeti.exists_open_extChartAt_overlap`: an open neighborhood in the model space
+  carrying an overlap between two inherited extended charts under
+  {name}`ModelWithCorners.extendCoordChange`.
+* {forward}`TauCeti.isOpen_setOf_extChartAt_symm_mem`: openness in an inherited chart target of the
+  points represented in a relatively open subset of another inherited chart target.
+* {forward}`TauCeti.exists_finite_precompact_chart_cover` and
+  {forward}`TauCeti.exists_finite_precompact_chart_cover_of_isOpen_cover`: finite open chart covers
+  (and refinements of open covers) with compact coordinate bounds for compact subsets of manifolds
   modelled on a locally compact space.
-* `TauCeti.exists_finite_compact_chart_cover` and
-  `TauCeti.exists_finite_compact_chart_cover_of_opens_cover`: a compact manifold modelled on a
-  locally compact space is covered by the relative interiors of finitely many compact coordinate
-  sets, subordinate to any given open cover; more generally, so is any compact subset
-  (`TauCeti.exists_finite_compact_chart_cover_of_isCompact`).
-* `TauCeti.CompactChartAtlas`: a finite family of compact coordinate sets whose relative interiors
-  cover `M`; `TauCeti.CompactChartAtlas.instNonempty` provides one on a compact manifold modelled
-  on a locally compact space, and conversely a nonempty manifold with one is modelled on a locally
-  compact vector space (`TauCeti.CompactChartAtlas.locallyCompactSpace`).
-* `TauCeti.exists_locallyFinite_compact_extChartAt_cover`: a locally finite compact coordinate
-  cover of a locally compact, sigma-compact Hausdorff manifold.
-* `Topology.IsInducing.exists_isOpen_extChartAt_prodMk_mem`: along an inducing map out of a
-  manifold, an open set cutting the source of the chart at `x₀` down to points whose chart image,
-  paired with a fixed point `v`, stays in a given neighbourhood of `(chart point, v)`.
-* `TauCeti.exists_ball_inter_range_subset_extChartAt`: a small ball about the chart point,
+* {forward}`TauCeti.exists_finite_compact_chart_cover` and
+  {forward}`TauCeti.exists_finite_compact_chart_cover_of_opens_cover`: a compact manifold modelled
+  on a locally compact space is covered by the relative interiors of finitely many compact
+  coordinate sets, subordinate to any given open cover; more generally, so is any compact subset
+  ({forward}`TauCeti.exists_finite_compact_chart_cover_of_isCompact`).
+* {forward}`TauCeti.CompactChartAtlas`: a finite family of compact coordinate sets whose relative
+  interiors cover $`M`; {forward}`TauCeti.CompactChartAtlas.instNonempty` provides one on a compact
+  manifold modelled on a locally compact space, and conversely a nonempty manifold with one is
+  modelled on a locally compact vector space
+  ({forward}`TauCeti.CompactChartAtlas.locallyCompactSpace`).
+* {forward}`TauCeti.exists_locallyFinite_compact_extChartAt_cover`: a locally finite compact
+  coordinate cover of a locally compact, sigma-compact Hausdorff manifold.
+* {forward}`Topology.IsInducing.exists_isOpen_extChartAt_prodMk_mem`: along an inducing map out of a
+  manifold, an open set cutting the source of the chart at $`x_0` down to points whose chart image,
+  paired with a fixed point $`v`, stays in a given neighbourhood of $`(\text{chart point}, v)`.
+* {forward}`TauCeti.exists_ball_inter_range_subset_extChartAt`: a small ball about the chart point,
   intersected with the model range, lies in the chart target and over a given neighbourhood;
-  `TauCeti.convex_uniqueDiffOn_ball_inter_range_extChartAt`: such a set is convex, has unique
-  derivatives and contains the chart point.
-* `TauCeti.exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt`: a convex neighbourhood of the
-  chart point within the model range, inside the chart target, with unique derivatives and
+  {forward}`TauCeti.convex_uniqueDiffOn_ball_inter_range_extChartAt`: such a set is convex, has
+  unique derivatives and contains the chart point.
+* {forward}`TauCeti.exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt`: a convex neighbourhood of
+  the chart point within the model range, inside the chart target, with unique derivatives and
   interior accumulating at the chart point;
-  `TauCeti.exists_convex_subset_mem_nhdsWithin_extChartAt_target` gives a convex neighbourhood
-  within the target of any point of a chart target.
-* `TauCeti.exists_contDiffBump_extChartAt_subset`: a bump function in the chart at an interior
-  point `x` of a manifold, with closed outer ball in the chart target and image in a given
-  neighbourhood of `x`; `TauCeti.isCompact_extChartAt_symm_image_closedBall` shows that the image
-  of any closed ball in a chart target is compact, and
-  `TauCeti.extChartAt_symm_image_closedBall_mem_nhds` that the image of a closed ball of positive
-  radius about the chart point is a neighbourhood of `x`.
-* `OpenPartialHomeomorph.extend_modelWithCornersSelf`,
-  `OpenPartialHomeomorph.isOpen_extend_target_inter_preimage` and
-  `OpenPartialHomeomorph.mem_interior_extend_target_inter_preimage`: topological properties of
-  extended charts.
+  {forward}`TauCeti.exists_convex_subset_mem_nhdsWithin_extChartAt_target` gives a convex
+  neighbourhood within the target of any point of a chart target.
+* {forward}`TauCeti.exists_contDiffBump_extChartAt_subset`: a bump function in the chart at an
+  interior point $`x` of a manifold, with closed outer ball in the chart target and image in a given
+  neighbourhood of $`x`; {forward}`TauCeti.isCompact_extChartAt_symm_image_closedBall` shows that
+  the image of any closed ball in a chart target is compact, and
+  {forward}`TauCeti.extChartAt_symm_image_closedBall_mem_nhds` that the image of a closed ball of
+  positive radius about the chart point is a neighbourhood of $`x`.
+* {forward}`OpenPartialHomeomorph.extend_modelWithCornersSelf`,
+  {forward}`OpenPartialHomeomorph.isOpen_extend_target_inter_preimage` and
+  {forward}`OpenPartialHomeomorph.mem_interior_extend_target_inter_preimage`: topological properties
+  of extended charts.
 -/
 
 public section
@@ -188,8 +200,8 @@ theorem _root_.IsLocalExtr.comp_extChartAt_symm {α : Type*} [Preorder α] {f : 
   h.elim (fun hm ↦ Or.inl (hm.comp_extChartAt_symm (I := I)))
     (fun hm ↦ Or.inr (hm.comp_extChartAt_symm (I := I)))
 
-/-- The target of the extended chart of a product manifold at `x` is the product of the targets
-of the extended charts of the factors at the components of `x`. -/
+/-- The target of the extended chart of a product manifold at {lean}`x` is the product of the
+targets of the extended charts of the factors at the components of {lean}`x`. -/
 theorem extChartAt_prod_target {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
     {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] (x : M × M') :
@@ -214,23 +226,23 @@ theorem extChartAt_prod_symm_apply (x : M × M') (z : E × E') :
       ((extChartAt I x.1).symm z.1, (extChartAt I' x.2).symm z.2) := by
   rw [extChartAt_prod, PartialEquiv.prod_coe_symm]
 
-/-- The source of the preferred chart at `x`, as an open subset of the manifold. -/
+/-- The source of the preferred chart at {lean}`x`, as an open subset of the manifold. -/
 abbrev chartSource (x : M) : TopologicalSpace.Opens M :=
   ⟨(chartAt H x).source, (chartAt H x).open_source⟩
 
-/-- A pair of points of the chart sources at the components of `x` lies in the source of the
-extended product chart at `x`. -/
+/-- A pair of points of the chart sources at the components of {lean}`x` lies in the source of the
+extended product chart at {lean}`x`. -/
 theorem mem_extChartAt_prod_source (x : M × M')
     (r : chartSource (H := H) x.1 × chartSource (H := H') x.2) :
     ((r.1 : M), (r.2 : M')) ∈ (extChartAt (I.prod I') x).source := by
   rw [extChartAt_prod, PartialEquiv.prod_source, extChartAt_source, extChartAt_source]
   exact ⟨r.1.property, r.2.property⟩
 
-/-- The centre of the product of the chart sources at the components of `x`. -/
+/-- The centre of the product of the chart sources at the components of {lean}`x`. -/
 abbrev chartSourceCentre (x : M × M') : chartSource (H := H) x.1 × chartSource (H := H') x.2 :=
   (⟨x.1, mem_chart_source H x.1⟩, ⟨x.2, mem_chart_source H' x.2⟩)
 
-/-- The product of the chart sources at the components of `x` is the whole source of its
+/-- The product of the chart sources at the components of {lean}`x` is the whole source of its
 extended product chart at the centre. -/
 theorem mem_extChartAt_chartSourceCentre_source (x : M × M')
     (r : chartSource (H := H) x.1 × chartSource (H := H') x.2) :
@@ -242,32 +254,35 @@ theorem mem_extChartAt_chartSourceCentre_source (x : M × M')
 
 end ProdChart
 
-/-- On a product `M × E'` with a normed space `E'`, the target of the extended chart at `x` is the
-target of the extended chart of `M` at `x.1` times all of `E'`. -/
+/-- On a product $`M \times E'` with a normed space {lean}`E'`, the target of the extended chart at
+{lean}`x` is the target of the extended chart of {lean}`M` at {lean}`x.1` times all of {lean}`E'`.
+-/
 theorem extChartAt_prod_modelSpace_target {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     (x : M × E') :
     (extChartAt (I.prod 𝓘(𝕜, E')) x).target = (extChartAt I x.1).target ×ˢ Set.univ := by
   rw [extChartAt_prod_target, extChartAt_model_space_eq_id, PartialEquiv.refl_target]
 
-/-- On a product `M × E'` with a normed space `E'`, the extended chart at `x` is the extended
-chart of `M` at `x.1` on the first factor and the identity on `E'`. This is not a `simp` lemma:
-`simp` unfolds `extChartAt` on the left-hand side before this lemma could fire. -/
+/-- On a product $`M \times E'` with a normed space {lean}`E'`, the extended chart at {lean}`x` is
+the extended chart of {lean}`M` at {lean}`x.1` on the first factor and the identity on {lean}`E'`.
+This is not a {tactic}`simp` lemma: {tactic}`simp` unfolds {name}`extChartAt` on the left-hand side
+before this lemma could fire. -/
 theorem extChartAt_prod_modelSpace_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     (x y : M × E') : extChartAt (I.prod 𝓘(𝕜, E')) x y = (extChartAt I x.1 y.1, y.2) := by
   simp only [extChartAt_prod, PartialEquiv.prod_coe, extChartAt_model_space_eq_id,
     PartialEquiv.refl_coe, id_eq]
 
-/-- On a product `M × E'` with a normed space `E'`, the inverse of the extended chart at `x` is the
-inverse of the extended chart of `M` at `x.1` on the first factor and the identity on `E'`. -/
+/-- On a product $`M \times E'` with a normed space {lean}`E'`, the inverse of the extended chart at
+{lean}`x` is the inverse of the extended chart of {lean}`M` at {lean}`x.1` on the first factor and
+the identity on {lean}`E'`. -/
 theorem extChartAt_prod_modelSpace_symm_apply {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] (x : M × E') (u : E × E') :
     (extChartAt (I.prod 𝓘(𝕜, E')) x).symm u = ((extChartAt I x.1).symm u.1, u.2) := by
   simp only [extChartAt_prod, PartialEquiv.prod_coe_symm, extChartAt_model_space_eq_id,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, id_eq]
 
-/-- On a product `E' × M` with a normed space `E'` as first factor, a function `f` on `E' × M` reads
-`(s, y) ↦ f (s, φ⁻¹ y)` in the extended chart at `x`, where `φ` is the extended chart of `M` at
-`x.2`. -/
+/-- On a product $`E' \times M` with a normed space {lean}`E'` as first factor, a function {lean}`f`
+on $`E' \times M` reads $`(s, y) \mapsto f(s, \varphi^{-1}(y))` in the extended chart at {lean}`x`,
+where $`\varphi` is the extended chart of {lean}`M` at {lean}`x.2`. -/
 theorem comp_extChartAt_modelSpace_prod_symm {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] {α : Type*} (f : E' × M → α) (x : E' × M) :
     f ∘ (extChartAt (𝓘(𝕜, E').prod I) x).symm =
@@ -276,8 +291,9 @@ theorem comp_extChartAt_modelSpace_prod_symm {E' : Type*} [NormedAddCommGroup E'
   simp only [Function.comp_apply, extChartAt_prod_symm_apply, extChartAt_model_space_eq_id,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, id_eq]
 
-/-- The slice of the coordinate expression of `f : M × E' → α` in the preferred chart at `z`
-through the chart image of a point `x` of the chart source is the slice of `f` through `x`. -/
+/-- The slice of the coordinate expression of $`f : M \times E' \to \alpha` in the preferred chart
+at {lean}`z` through the chart image of a point {lean}`x` of the chart source is the slice of
+{lean}`f` through {lean}`x`. -/
 theorem comp_extChartAt_symm_prodMk_left {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {α : Type*} {f : M × E' → α} (z : M × E') {x : M}
     (hx : x ∈ (extChartAt I z.1).source) :
@@ -287,8 +303,9 @@ theorem comp_extChartAt_symm_prodMk_left {E' : Type*} [NormedAddCommGroup E'] [N
   simp only [Function.comp_apply, extChartAt_prod_modelSpace_symm_apply,
     (extChartAt I z.1).left_inv hx]
 
-/-- The slice of the coordinate expression of `f : M × E' → α` in the preferred chart at `z`
-at a fixed second component `s : E'` is the coordinate expression of the slice of `f` at `s`. -/
+/-- The slice of the coordinate expression of $`f : M \times E' \to \alpha` in the preferred chart
+at {lean}`z` at a fixed second component $`s : E'` is the coordinate expression of the slice of
+{lean}`f` at {lean}`s`. -/
 theorem comp_extChartAt_symm_prodMk_right {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {α : Type*} {f : M × E' → α} (z : M × E') (s : E') :
     (fun v ↦ (f ∘ (extChartAt (I.prod 𝓘(𝕜, E')) z).symm) (v, s)) =
@@ -296,9 +313,9 @@ theorem comp_extChartAt_symm_prodMk_right {E' : Type*} [NormedAddCommGroup E'] [
   funext v
   simp only [Function.comp_apply, extChartAt_prod_modelSpace_symm_apply]
 
-/-- A function on `M × E'` independent of the `E'` component near `(p, t₀)` has a coordinate
-expression in the preferred chart at `(p, t₀)` independent of the `E'` component near the chart
-image of `(p, t₀)`. -/
+/-- A function on $`M \times E'` independent of the {lean}`E'` component near $`(p, t_0)` has a
+coordinate expression in the preferred chart at $`(p, t_0)` independent of the {lean}`E'` component
+near the chart image of $`(p, t_0)`. -/
 theorem eventually_comp_extChartAt_symm_eq {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] {α : Type*} {f : M × E' → α} {p : M} {t₀ : E'}
     (hf : ∀ᶠ z in 𝓝 (p, t₀), f z = f (z.1, t₀)) :
@@ -320,23 +337,23 @@ theorem comp_extChartAt_symm_comp_extChartAt_eventuallyEq {α : Type*} (f : M �
   filter_upwards [extChartAt_source_mem_nhds (I := I) x] with y hy
   exact congrArg f ((extChartAt I x).left_inv hy)
 
-/-- The inverse of the extended chart at `x` sends a point of its target into the source of the
-chart at `x`. -/
+/-- The inverse of the extended chart at {lean}`x` sends a point of its target into the source of
+the chart at {lean}`x`. -/
 theorem extChartAt_symm_mem_chart_source {x : M} {z : E} (hz : z ∈ (extChartAt I x).target) :
     (extChartAt I x).symm z ∈ (chartAt H x).source := by
   simpa only [extChartAt_source] using (extChartAt I x).map_target hz
 
 variable (I) in
-/-- The extended chart at `x` maps punctured neighbourhoods of `x` into punctured neighbourhoods of
-`extChartAt I x x`. -/
+/-- The extended chart at {lean}`x` maps punctured neighbourhoods of {lean}`x` into punctured
+neighbourhoods of {lean}`extChartAt I x x`. -/
 theorem _root_.ModelWithCorners.tendsto_extChartAt_nhdsNE (x : M) :
     Filter.Tendsto (extChartAt I x) (𝓝[≠] x) (𝓝[≠] (extChartAt I x x)) :=
   (I.continuous.continuousAt.tendsto_nhdsNE I.injective).comp (tendsto_chartAt_nhdsNE x)
 
 variable (I) in
-/-- Reading the second factor of `α × M` in the extended chart at `x` maps punctured
-neighbourhoods of `(a, x)` into punctured neighbourhoods of `(a, extChartAt I x x)`, since the
-chart is injective on its source. -/
+/-- Reading the second factor of $`\alpha \times M` in the extended chart at {lean}`x` maps
+punctured neighbourhoods of $`(a, x)` into punctured neighbourhoods of
+{lean}`(a, extChartAt I x x)`, since the chart is injective on its source. -/
 theorem _root_.ModelWithCorners.tendsto_prodMk_extChartAt_nhdsNE {α : Type*} [TopologicalSpace α]
     (a : α) (x : M) :
     Filter.Tendsto (fun z : α × M ↦ (z.1, extChartAt I x z.2)) (𝓝[≠] (a, x))
@@ -352,8 +369,8 @@ theorem _root_.ModelWithCorners.tendsto_prodMk_extChartAt_nhdsNE {α : Type*} [T
   exact Prod.ext h.1 ((extChartAt I x).injOn hz (mem_extChartAt_source x) h.2)
 
 variable (I) in
-/-- For a boundaryless model, the inverse of the extended chart at `x` maps punctured
-neighbourhoods of `extChartAt I x x` into punctured neighbourhoods of `x`. -/
+/-- For a boundaryless model, the inverse of the extended chart at {lean}`x` maps punctured
+neighbourhoods of {lean}`extChartAt I x x` into punctured neighbourhoods of {lean}`x`. -/
 theorem _root_.ModelWithCorners.tendsto_extChartAt_symm_nhdsNE [I.Boundaryless] (x : M) :
     Filter.Tendsto (extChartAt I x).symm (𝓝[≠] (extChartAt I x x)) (𝓝[≠] x) := by
   have hI : Filter.Tendsto I.symm (𝓝[≠] (extChartAt I x x)) (𝓝[≠] (chartAt H x x)) := by
@@ -361,8 +378,8 @@ theorem _root_.ModelWithCorners.tendsto_extChartAt_symm_nhdsNE [I.Boundaryless] 
     rwa [Homeomorph.symm_apply_apply, ModelWithCorners.toHomeomorph_apply] at h
   exact (tendsto_chartAt_symm_nhdsNE x).comp hI
 
-/-- A point `y` of the closure of `s` is read in its preferred extended chart as a point of the
-closure of the chart image of `s`, intersected with the range of the model. -/
+/-- A point {lean}`y` of the closure of {lean}`s` is read in its preferred extended chart as a point
+of the closure of the chart image of {lean}`s`, intersected with the range of the model. -/
 theorem extChartAt_mem_closure_preimage_symm_inter_range {s : Set M} {y : M}
     (hy : y ∈ closure s) :
     extChartAt I y y ∈ closure ((extChartAt I y).symm ⁻¹' s ∩ Set.range I) := by
@@ -374,8 +391,8 @@ variable (I) in
 /-- Every value of an extended chart lies in the range of the model with corners. -/
 theorem Manifold.extChartAt_mem_range (x y : M) : extChartAt I x y ∈ Set.range I := ⟨_, rfl⟩
 
-/-- A point of the chart source at `x` whose chart image lies in `s` lies in the extended chart
-source, and its chart image lies in `s ∩ range I`. -/
+/-- A point of the chart source at {lean}`x` whose chart image lies in {lean}`s` lies in the
+extended chart source, and its chart image lies in {lean}`s ∩ Set.range I`. -/
 theorem mem_extChartAt_source_and_mem_of_mem_preimage {x y : M} {s : Set E}
     (hy : y ∈ (chartAt H x).source ∩ extChartAt I x ⁻¹' s) :
     y ∈ (extChartAt I x).source ∧ extChartAt I x y ∈ s ∩ Set.range I :=
@@ -438,8 +455,8 @@ theorem _root_.ModelWithCorners.extendCoordChange_apply {e e' : OpenPartialHomeo
     OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm,
     Function.comp_apply, I.left_inv, e.left_inv hx]
 
-/-- On preferred charts, `ModelWithCorners.extendCoordChange` evaluates as the inverse of the first
-extended chart followed by the second extended chart. -/
+/-- On preferred charts, {name}`ModelWithCorners.extendCoordChange` evaluates as the inverse of the
+first extended chart followed by the second extended chart. -/
 theorem _root_.ModelWithCorners.extendCoordChange_chartAt_apply (x₁ x₂ : M) (z : E) :
     I.extendCoordChange (chartAt H x₁) (chartAt H x₂) z =
       extChartAt I x₂ ((extChartAt I x₁).symm z) := by
@@ -501,9 +518,9 @@ theorem coe_extChartAt_symm_apply (U : Opens M) (x : U) {z : E}
   simpa only [extChartAt, OpenPartialHomeomorph.extend_coe_symm, Function.comp_apply,
     chartAt_eq] using (chartAt H (x : M)).subtypeRestr_symm_apply ⟨x⟩ hz.1
 
-/-- On the target of an inherited extended chart at `x₁ : U₁`, the ambient coordinate change to
-the chart at `x₂ : U₂` computes the coordinates in `extChartAt I x₂` whenever the represented
-point lies in `U₂`. -/
+/-- On the target of an inherited extended chart at $`x_1 : U_1`, the ambient coordinate change to
+the chart at $`x_2 : U_2` computes the coordinates in {lean}`extChartAt I x₂` whenever the
+represented point lies in {lean}`U₂`. -/
 theorem extendCoordChange_chartAt_coe_apply {U₁ U₂ : Opens M} (x₁ : U₁) (x₂ : U₂)
     {z : E} (hz : z ∈ (extChartAt I x₁).target) {hy₂ : ((extChartAt I x₁).symm z : M) ∈ U₂} :
     I.extendCoordChange (chartAt H (x₁ : M)) (chartAt H (x₂ : M)) z =
@@ -511,17 +528,17 @@ theorem extendCoordChange_chartAt_coe_apply {U₁ U₂ : Opens M} (x₁ : U₁) 
   rw [I.extendCoordChange_chartAt_apply, ← U₁.coe_extChartAt_symm_apply x₁ hz,
     U₂.extChartAt_apply x₂]
 
-/-- The chart `chartAt H z` restricted to an open set `U ∋ z` has the same extended target as the
-chart at `z` that `U` inherits from `M`. -/
+/-- The chart {lean}`chartAt H z` restricted to an open set $`U \ni z` has the same extended target
+as the chart at {lean}`z` that {lean}`U` inherits from {lean}`M`. -/
 theorem extend_restr_chartAt_target (U : Opens M) {z : M} (hzU : z ∈ U) :
     (((chartAt H z).restr U).extend I).target = (extChartAt I (⟨z, hzU⟩ : U)).target := by
   rw [U.extChartAt_target_eq]
   ext w
   simp [U.isOpen.interior_eq, and_assoc, and_comm, and_left_comm]
 
-/-- On the target of the chart at `z` that an open set `U ∋ z` inherits, the inverse of the
-restricted chart `(chartAt H z).restr U`, extended, is the inverse of the inherited chart followed
-by the inclusion. -/
+/-- On the target of the chart at {lean}`z` that an open set $`U \ni z` inherits, the inverse of the
+restricted chart {lean}`(chartAt H z).restr U`, extended, is the inverse of the inherited chart
+followed by the inclusion. -/
 theorem extend_restr_chartAt_symm_apply (U : Opens M) {z : M} (hzU : z ∈ U) {w : E}
     (hw : w ∈ (extChartAt I (⟨z, hzU⟩ : U)).target) :
     (((chartAt H z).restr U).extend I).symm w = ((extChartAt I (⟨z, hzU⟩ : U)).symm w : M) := by
@@ -540,8 +557,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 open Set in
 omit [ChartedSpace H M] in
-/-- A compact coordinate set of a chart `e` is covered by finitely many compact pieces, each in
-the overlap of `e` with the chart `σ x` at some point `x`. -/
+/-- A compact coordinate set of a chart {lean}`e` is covered by finitely many compact pieces, each
+in the overlap of {lean}`e` with the chart $`\sigma x` at some point $`x`. -/
 theorem exists_finite_cover_extendCoordChange_source
     (σ : M → OpenPartialHomeomorph M H) (hσ : ∀ x, x ∈ (σ x).source)
     (e : OpenPartialHomeomorph M H) {K : Set E} (hK : IsCompact K)
@@ -567,10 +584,11 @@ theorem exists_finite_cover_extendCoordChange_source
   obtain ⟨y, hy, hzy⟩ := mem_iUnion₂.mp hz
   exact mem_iUnion.mpr ⟨t.equivFin ⟨y, hy⟩, by simpa using hzy⟩
 
-/-- Given inherited extended charts at `x₁ : U₁` and `x₂ : U₂` and a subset `P` of
-`(extChartAt I x₁).target` whose inverse-chart images lie in `U₂` and in the chart source at `x₂`,
-there is an open set `W` in the model space such that `(extChartAt I x₁).target ∩ W` contains `P`
-and maps into `(extChartAt I x₂).target` under the ambient coordinate change. -/
+/-- Given inherited extended charts at $`x_1 : U_1` and $`x_2 : U_2` and a subset {lean}`P` of
+{lean}`(extChartAt I x₁).target` whose inverse-chart images lie in {lean}`U₂` and in the chart
+source at {lean}`x₂`, there is an open set $`W` in the model space such that the intersection of
+{lean}`(extChartAt I x₁).target` with $`W` contains {lean}`P` and maps into
+{lean}`(extChartAt I x₂).target` under the ambient coordinate change. -/
 theorem exists_open_extChartAt_overlap {U₁ U₂ : TopologicalSpace.Opens M} (x₁ : U₁) (x₂ : U₂)
     {P : Set (extChartAt I x₁).target}
     (hoverlap : ∀ z ∈ P, ∃ hy₂ : ((extChartAt I x₁).symm z : M) ∈ U₂,
@@ -634,10 +652,10 @@ theorem extChartAt_inclusion_symm_eventuallyEq {U V : TopologicalSpace.Opens M} 
   exact (TopologicalSpace.Opens.chartAt_inclusion_symm_eventuallyEq h).comp_tendsto hc
 
 open Set in
-/-- **Shrinking along an embedding.** For an inducing map `ι : M → X`, a point `v` of a
-topological space `F` and a neighbourhood `V ⊆ E × F` of `(φ x₀, v)`, with `φ` the extended chart
-at `x₀`, there is an open `O ∋ ι x₀` such that a point `z` with `ι z ∈ O` lies in the source of
-`φ` with `(φ z, v) ∈ V`. -/
+/-- *Shrinking along an embedding.* For an inducing map $`\iota : M \to X`, a point {lean}`v` of a
+topological space {lean}`F` and a neighbourhood $`V \subseteq E \times F` of $`(\varphi x_0, v)`,
+with $`\varphi` the extended chart at {lean}`x₀`, there is an open $`O \ni \iota x_0` such that a
+point $`z` with $`\iota z \in O` lies in the source of $`\varphi` with $`(\varphi z, v) \in V`. -/
 theorem _root_.Topology.IsInducing.exists_isOpen_extChartAt_prodMk_mem {X F : Type*}
     [TopologicalSpace X] [TopologicalSpace F] {ι : M → X} (hι : Topology.IsInducing ι)
     {x₀ : M} {v : F} {V : Set (E × F)} (hV : V ∈ 𝓝 (extChartAt I x₀ x₀, v)) :
@@ -685,9 +703,9 @@ theorem measurableSet_extChartAt_target [MeasurableSpace E] [OpensMeasurableSpac
     I.isClosed_range.measurableSet
 
 omit [ChartedSpace H M] in
-/-- The coordinate expression `ψ.extend I ∘ u ∘ (φ.extend J).symm` of a map continuous on `s` is
-continuous on its domain, the part of the extended target of `φ` over `s` where `u` maps into the
-source of `ψ`. The two models may be over different fields. -/
+/-- The coordinate expression {lean}`ψ.extend I ∘ u ∘ (φ.extend J).symm` of a map continuous on
+{lean}`s` is continuous on its domain, the part of the extended target of {lean}`φ` over {lean}`s`
+where {lean}`u` maps into the source of {lean}`ψ`. The two models may be over different fields. -/
 theorem _root_.ContinuousOn.extend_comp_extend_symm {𝕜' : Type*} [NontriviallyNormedField 𝕜']
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜' E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners 𝕜' E' H'} {X : Type*} [TopologicalSpace X] {u : X → M} {s : Set X}
@@ -711,9 +729,9 @@ instance locallyCompactSpace_extChartAt_target [LocallyCompactSpace E] (x : M) :
     LocallyCompactSpace (extChartAt I x).target :=
   (isLocallyClosed_extChartAt_target x).locallyCompactSpace
 
-/-- **The model space of a locally compact manifold is complete.** By Riesz's theorem a nonempty
+/-- *The model space of a locally compact manifold is complete.* By Riesz's theorem a nonempty
 locally compact manifold over a complete field is modelled on a finite-dimensional space
-(`FiniteDimensional.of_locallyCompact_manifold`), which is complete. -/
+({name}`FiniteDimensional.of_locallyCompact_manifold`), which is complete. -/
 theorem _root_.CompleteSpace.of_locallyCompact_manifold [CompleteSpace 𝕜] (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] (I : ModelWithCorners 𝕜 E H) [Nonempty M]
     [LocallyCompactSpace M] : CompleteSpace E :=
@@ -758,7 +776,7 @@ theorem isChartMeasurable_def [MeasurableSpace E] (s : Set M) :
   Iff.rfl
 
 /-- The empty set is chart measurable for any measurable structure on the model space;
-no `OpensMeasurableSpace` assumption is needed. -/
+no {name}`OpensMeasurableSpace` assumption is needed. -/
 @[simp]
 theorem isChartMeasurable_empty [MeasurableSpace E] :
     IsChartMeasurable I (∅ : Set M) := by
@@ -858,9 +876,10 @@ theorem IsChartMeasurable.measurableSet_inter_preimage [MeasurableSpace E] [Bore
   rw [← Subtype.image_preimage_coe D (Q ⁻¹' s)]
   exact hD.subtype_image hpre
 
-/-- Around any point `x` of an open set `V`, there is an open neighborhood `u ⊆ V` in the extended
-chart source at `x` whose coordinate image lies in a compact subset `b` of `(extChartAt I x).target`
-with `b ⊆ (extChartAt I x).symm ⁻¹' V`. The manifold need not be Hausdorff. -/
+/-- Around any point {lean}`x` of an open set {lean}`V`, there is an open neighborhood
+$`u \subseteq V` in the extended chart source at {lean}`x` whose coordinate image lies in a compact
+subset $`b` of {lean}`(extChartAt I x).target` with $`b \subseteq`
+{lean}`(extChartAt I x).symm ⁻¹' V`. The manifold need not be Hausdorff. -/
 theorem exists_precompact_extChartAt_neighborhood_of_isOpen [LocallyCompactSpace H]
     {V : Set M} (hV : IsOpen V) {x : M} (hxV : x ∈ V) :
     ∃ u : Set M, ∃ b : Set E, IsOpen u ∧ x ∈ u ∧ u ⊆ V ∧ u ⊆ (extChartAt I x).source ∧
@@ -889,9 +908,10 @@ theorem exists_precompact_extChartAt_neighborhood [LocallyCompactSpace H] (x : M
     exists_precompact_extChartAt_neighborhood_of_isOpen (I := I) isOpen_univ (Set.mem_univ x)
   exact ⟨u, b, hu, hx, hsource, hb, htarget, himage⟩
 
-/-- Any open cover `V` of a compact set `s` admits a finite refinement by open chart neighborhoods
-`u i ⊆ V (r i)` with compact coordinate bounds `b i` inside the corresponding chart targets and
-inverse-chart preimages of `V (r i)`, without a Hausdorff assumption on the manifold. -/
+/-- Any open cover {lean}`V` of a compact set {lean}`s` admits a finite refinement by open chart
+neighborhoods $`u(i) \subseteq V(r(i))` with compact coordinate bounds $`b(i)` inside the
+corresponding chart targets and inverse-chart preimages of $`V(r(i))`, without a Hausdorff
+assumption on the manifold. -/
 theorem exists_finite_precompact_chart_cover_of_isOpen_cover [LocallyCompactSpace H]
     {s : Set M} (hs : IsCompact s) {κ : Type*} {V : κ → Set M}
     (hV : ∀ j, IsOpen (V j)) (hsV : s ⊆ ⋃ j, V j) :
@@ -941,9 +961,10 @@ theorem isOpen_setOf_extChartAt_mem (x : M) {O : Set (extChartAt I x).target} (h
   rw [hset]
   exact isOpen_extChartAt_preimage' x hV
 
-/-- For a point `c` of an open subset `U` and a relatively open subset `O` of the inherited
-extended chart target `(extChartAt I c).target`, the points of `U` in the chart source at `c`
-whose coordinates lie in `O` form an open subset of the ambient manifold `M`. -/
+/-- For a point {lean}`c` of an open subset {lean}`U` and a relatively open subset {lean}`O` of the
+inherited extended chart target {lean}`(extChartAt I c).target`, the points of {lean}`U` in the
+chart source at {lean}`c` whose coordinates lie in {lean}`O` form an open subset of the ambient
+manifold {lean}`M`. -/
 theorem isOpen_setOf_mem_opens_extChartAt_mem {U : TopologicalSpace.Opens M} (c : U)
     {O : Set (extChartAt I c).target} (hO : IsOpen O) :
     IsOpen {y : M | ∃ hyU : y ∈ U, ∃ hy : (⟨y, hyU⟩ : U) ∈ (extChartAt I c).source,
@@ -956,10 +977,10 @@ theorem isOpen_setOf_mem_opens_extChartAt_mem {U : TopologicalSpace.Opens M} (c 
   exact ⟨fun ⟨hyU, hy, hmem⟩ ↦ ⟨⟨y, hyU⟩, ⟨hy, hmem⟩, rfl⟩,
     by rintro ⟨⟨_, hyU⟩, ⟨hy, hmem⟩, rfl⟩; exact ⟨hyU, hy, hmem⟩⟩
 
-/-- For inherited extended charts at `x : U'` and `c : U` and a relatively open subset `O` of
-`(extChartAt I c).target`, the coordinate points in `(extChartAt I x).target` whose inverse-chart
-images lie in `U`, in `(extChartAt I c).source`, and have `c`-coordinates in `O` form an open
-subset of `(extChartAt I x).target`. -/
+/-- For inherited extended charts at $`x : U'` and $`c : U` and a relatively open subset {lean}`O`
+of {lean}`(extChartAt I c).target`, the coordinate points in {lean}`(extChartAt I x).target` whose
+inverse-chart images lie in {lean}`U`, in {lean}`(extChartAt I c).source`, and have
+{lean}`c`-coordinates in {lean}`O` form an open subset of {lean}`(extChartAt I x).target`. -/
 theorem isOpen_setOf_extChartAt_symm_mem {U' U : TopologicalSpace.Opens M} (x : U') (c : U)
     {O : Set (extChartAt I c).target} (hO : IsOpen O) :
     IsOpen {z : (extChartAt I x).target | ∃ hyU : ((extChartAt I x).symm z : M) ∈ U,
@@ -970,10 +991,10 @@ theorem isOpen_setOf_extChartAt_symm_mem {U' U : TopologicalSpace.Opens M} (x : 
     (continuous_subtypeVal.comp
       (continuousOn_iff_continuous_domRestrict.mp (continuousOn_extChartAt_symm x)))
 
-/-- An open subset `u` of `(extChartAt I x).source` whose coordinate image lies in a compact
-subset `b` of `(extChartAt I x).target` yields a compact piece
-`K : TopologicalSpace.Compacts (extChartAt I x).target` whose relative interior contains the
-coordinates of every point of `u`. -/
+/-- An open subset {lean}`u` of {lean}`(extChartAt I x).source` whose coordinate image lies in a
+compact subset {lean}`b` of {lean}`(extChartAt I x).target` yields a compact piece $`K` in
+{lean}`TopologicalSpace.Compacts (extChartAt I x).target` whose relative interior contains the
+coordinates of every point of {lean}`u`. -/
 theorem exists_compacts_extChartAt_target_of_precompact {x : M} {u : Set M} {b : Set E}
     (hu : IsOpen u) (hsource : u ⊆ (extChartAt I x).source) (hb : IsCompact b)
     (htarget : b ⊆ (extChartAt I x).target) (himage : (extChartAt I x) '' u ⊆ b) :
@@ -1007,10 +1028,10 @@ theorem exists_finite_compact_chart_cover [CompactSpace M] [LocallyCompactSpace 
   obtain ⟨i, hyi⟩ := Set.mem_iUnion.mp (hs (Set.mem_univ y))
   exact ⟨i, hK i y hyi⟩
 
-/-- **Finite compact chart covers of a compact set subordinate to an open cover.** On a manifold
-modelled on a locally compact space `H`, a compact set `s` covered by open sets `U j` is covered by
-the relative interiors of compact coordinate pieces `K i` in the inherited extended charts at
-finitely many points `c i : U (r i)`, including boundary and corner charts. -/
+/-- *Finite compact chart covers of a compact set subordinate to an open cover.* On a manifold
+modelled on a locally compact space {lean}`H`, a compact set {lean}`s` covered by open sets $`U(j)`
+is covered by the relative interiors of compact coordinate pieces $`K(i)` in the inherited extended
+charts at finitely many points $`c(i) : U(r(i))`, including boundary and corner charts. -/
 theorem exists_finite_compact_chart_cover_of_isCompact [LocallyCompactSpace H] {s : Set M}
     (hs : IsCompact s) {κ : Type*} (U : κ → TopologicalSpace.Opens M)
     (hcover : ∀ y ∈ s, ∃ j, y ∈ U j) :
@@ -1042,11 +1063,12 @@ theorem exists_finite_compact_chart_cover_of_isCompact [LocallyCompactSpace H] {
   have hyU : y ∈ U (r i) := (h i).2.2.1 hyi
   exact ⟨i, hyU, hK i ⟨y, hyU⟩ hyi⟩
 
-/-- **Existence of finite compact chart covers subordinate to an open cover.** On a compact
-manifold modelled on a locally compact space `H`, any open cover `U` of `M` admits a finite
-refinement by inherited extended charts at points `c i : U (r i)` with compact coordinate pieces
-`K i` whose relative interiors cover `M`, including boundary and corner charts. This is the case
-`s = univ` of `TauCeti.exists_finite_compact_chart_cover_of_isCompact`. -/
+/-- *Existence of finite compact chart covers subordinate to an open cover.* On a compact manifold
+modelled on a locally compact space {lean}`H`, any open cover {lean}`U` of {lean}`M` admits a finite
+refinement by inherited extended charts at points $`c(i) : U(r(i))` with compact coordinate pieces
+$`K(i)` whose relative interiors cover {lean}`M`, including boundary and corner charts. This is the
+case $`s = \operatorname{univ}` of {name}`TauCeti.exists_finite_compact_chart_cover_of_isCompact`.
+-/
 theorem exists_finite_compact_chart_cover_of_opens_cover [CompactSpace M] [LocallyCompactSpace H]
     {κ : Type*} (U : κ → TopologicalSpace.Opens M) (hcover : ∀ y : M, ∃ j, y ∈ U j) :
     ∃ (N : ℕ) (r : Fin N → κ) (c : ∀ i, U (r i))
@@ -1060,8 +1082,8 @@ theorem exists_finite_compact_chart_cover_of_opens_cover [CompactSpace M] [Local
     exists_finite_compact_chart_cover_of_isCompact (I := I) isCompact_univ U fun y _ ↦ hcover y
   exact ⟨N, r, c, K, fun y ↦ hK y (Set.mem_univ y)⟩
 
-/-- If every point of `M` has coordinates in some set `S i` of an inherited extended chart at
-`c i : U i`, then the open sets `U i` cover `M`. -/
+/-- If every point of {lean}`M` has coordinates in some set $`S(i)` of an inherited extended chart
+at $`c(i) : U(i)`, then the open sets $`U(i)` cover {lean}`M`. -/
 theorem cover_of_extChartAt_cover {ι : Type*} {U : ι → TopologicalSpace.Opens M}
     {c : ∀ i, U i} {S : ∀ i, Set (extChartAt I (c i)).target}
     (hS : ∀ y : M, ∃ i, ∃ hyU : y ∈ U i,
@@ -1071,8 +1093,8 @@ theorem cover_of_extChartAt_cover {ι : Type*} {U : ι → TopologicalSpace.Open
     ∀ y : M, ∃ i, y ∈ U i :=
   fun y ↦ let ⟨i, hyU, _⟩ := hS y; ⟨i, hyU⟩
 
-/-- If the relative interiors of coordinate sets `S i` in inherited extended charts cover `M`, so do
-the sets `S i` themselves. -/
+/-- If the relative interiors of coordinate sets $`S(i)` in inherited extended charts cover
+{lean}`M`, so do the sets $`S(i)` themselves. -/
 theorem extChartAt_cover_of_interior_cover {ι : Type*} {U : ι → TopologicalSpace.Opens M}
     {c : ∀ i, U i} {S : ∀ i, Set (extChartAt I (c i)).target}
     (hS : ∀ y : M, ∃ i, ∃ hyU : y ∈ U i,
@@ -1085,9 +1107,10 @@ theorem extChartAt_cover_of_interior_cover {ι : Type*} {U : ι → TopologicalS
           (extChartAt I (c i)).target) ∈ S i :=
   fun y ↦ (hS y).imp fun _ ⟨hyU, hy, hyS⟩ ↦ ⟨hyU, hy, interior_subset hyS⟩
 
-/-- A *compact chart atlas* of `M`: finitely many points `center i` of `M` with compact subsets
-`piece i` of the extended chart targets at them, whose relative interiors cover `M`. Every compact
-manifold modelled on a locally compact space has one (`TauCeti.CompactChartAtlas.instNonempty`). -/
+/-- A _compact chart atlas_ of {lean}`M`: finitely many points $`\operatorname{center}(i)` of
+{lean}`M` with compact subsets $`\operatorname{piece}(i)` of the extended chart targets at them,
+whose relative interiors cover {lean}`M`. Every compact manifold modelled on a locally compact space
+has one ({forward}`TauCeti.CompactChartAtlas.instNonempty`). -/
 structure CompactChartAtlas (I : ModelWithCorners 𝕜 E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] where
   /-- The index type of the atlas. -/
@@ -1120,7 +1143,7 @@ theorem CompactChartAtlas.locallyCompactSpace [Nonempty M] (A : CompactChartAtla
   obtain ⟨i, _, hy⟩ := A.interior_cover y
   exact I.locallyCompactSpace_of_nonempty_interior_extChartAt_target (A.piece i).isCompact ⟨_, hy⟩
 
-/-- **Existence of compact chart atlases.** A compact manifold modelled on a locally compact space
+/-- *Existence of compact chart atlases.* A compact manifold modelled on a locally compact space
 has a compact chart atlas. -/
 instance CompactChartAtlas.instNonempty [CompactSpace M] [LocallyCompactSpace H] :
     Nonempty (CompactChartAtlas I M) := by
@@ -1169,8 +1192,8 @@ local instance extChartAtMeasurableSpaceE : MeasurableSpace E := borel E
 /-- The model vector space's measurable space is its Borel measurable space. -/
 local instance extChartAtBorelSpaceE : BorelSpace E := ⟨rfl⟩
 
-/-- The extended chart at `x`, restricted to its source, is a measurable embedding for the Borel
-measurable spaces. -/
+/-- The extended chart at {lean}`x`, restricted to its source, is a measurable embedding for the
+Borel measurable spaces. -/
 theorem measurableEmbedding_extChartAt_restrict (x : M) :
     MeasurableEmbedding ((extChartAt I x).source.domRestrict (extChartAt I x)) := by
   have hrange :
@@ -1232,8 +1255,8 @@ section BallInterRange
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A small ball about the chart point of `x`, intersected with the model range, lies in the chart
-target and over any prescribed neighbourhood of `x`. -/
+/-- A small ball about the chart point of {lean}`x`, intersected with the model range, lies in the
+chart target and over any prescribed neighbourhood of {lean}`x`. -/
 theorem exists_ball_inter_range_subset_extChartAt {x : M} {S : Set M} (hS : S ∈ 𝓝 x) :
     ∃ ε > 0, Metric.ball (extChartAt I x x) ε ∩ Set.range I ⊆
       (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' S := by
@@ -1242,9 +1265,9 @@ theorem exists_ball_inter_range_subset_extChartAt {x : M} {S : Set M} (hS : S �
   rw [← map_extChartAt_symm_nhdsWithin_range (I := I) x] at hS
   exact hS
 
-/-- A ball of positive radius about the chart point of `x`, intersected with the model range, is
-convex over `ℝ`, has unique derivatives over the field of the model and contains the chart
-point. -/
+/-- A ball of positive radius about the chart point of {lean}`x`, intersected with the model range,
+is convex over $`\mathbb{R}`, has unique derivatives over the field of the model and contains the
+chart point. -/
 theorem convex_uniqueDiffOn_ball_inter_range_extChartAt [NormedSpace ℝ E] (x : M) {ε : ℝ}
     (hε : 0 < ε) :
     Convex ℝ (Metric.ball (extChartAt I x x) ε ∩ Set.range I) ∧
@@ -1266,10 +1289,11 @@ protected theorem _root_.ModelWithCorners.discreteTopology {𝕜 E H : Type*}
   discreteTopology_iff_isOpen_singleton.mpr fun x ↦
     extChartAt_source_zeroDim (I := I) x ▸ isOpen_extChartAt_source (I := I) x
 
-/-- A neighbourhood of the chart point within the model range on which flat arguments in a
-chart apply: it lies in the chart target, is convex over `ℝ` with unique derivatives over the
+/-- A neighbourhood of the chart point within the model range on which flat arguments in a chart
+apply: it lies in the chart target, is convex over $`\mathbb{R}` with unique derivatives over the
 field of the model, and its interior accumulates at the chart point. It is the intersection of a
-small ball with `range I`, so it need not be open when `M` has boundary or corners. -/
+small ball with {lean}`Set.range I`, so it need not be open when {lean}`M` has boundary or corners.
+-/
 theorem exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt {𝕜 E H M : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -1289,8 +1313,8 @@ theorem exists_convex_uniqueDiffOn_mem_nhdsWithin_extChartAt {𝕜 E H M : Type*
       ⟨Metric.mem_ball_self hε, I.range_subset_closure_interior hx.2⟩
 
 /-- Every point of a chart target has a convex neighbourhood within the target. The target is
-relatively open in the convex range of the model, so a small ball intersected with `range I`
-works; it need not be open when `M` has boundary or corners. -/
+relatively open in the convex range of the model, so a small ball intersected with
+{lean}`Set.range I` works; it need not be open when {lean}`M` has boundary or corners. -/
 theorem exists_convex_subset_mem_nhdsWithin_extChartAt_target {𝕜 E H M : Type*}
     [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -1309,9 +1333,9 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
   {x : M}
 
-/-- Around an interior point `x` of a manifold, some bump function in the chart at `x` has its
-closed outer ball inside the chart target, with image under the inverse chart inside a given
-neighbourhood `U` of `x`. -/
+/-- Around an interior point {lean}`x` of a manifold, some bump function in the chart at {lean}`x`
+has its closed outer ball inside the chart target, with image under the inverse chart inside a given
+neighbourhood {lean}`U` of {lean}`x`. -/
 theorem exists_contDiffBump_extChartAt_subset (hx : I.IsInteriorPoint x) {U : Set M}
     (hU : U ∈ 𝓝 x) :
     ∃ ρ : ContDiffBump (extChartAt I x x),
@@ -1335,8 +1359,8 @@ theorem isCompact_extChartAt_symm_image_closedBall [ProperSpace E] {c : E} {r : 
     IsCompact ((extChartAt I x).symm '' closedBall c r) :=
   (isCompact_closedBall _ _).image_of_continuousOn ((continuousOn_extChartAt_symm x).mono hr)
 
-/-- The image under the inverse extended chart at `x` of a closed ball of positive radius about
-the chart point `extChartAt I x x` is a neighbourhood of `x`. -/
+/-- The image under the inverse extended chart at {lean}`x` of a closed ball of positive radius
+about the chart point {lean}`extChartAt I x x` is a neighbourhood of {lean}`x`. -/
 theorem extChartAt_symm_image_closedBall_mem_nhds {r : ℝ} (hr : 0 < r) :
     (extChartAt I x).symm '' closedBall (extChartAt I x x) r ∈ 𝓝 x :=
   Filter.mem_of_superset (Filter.inter_mem (extChartAt_source_mem_nhds x)
@@ -1440,7 +1464,8 @@ section Extend
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
 
-/-- Criterion for `z ∈ interior ((φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U)` via `𝓝`. -/
+/-- Criterion for {lean}`z ∈ interior ((φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U)` via
+$`\mathcal{N}`. -/
 theorem mem_interior_extend_target_inter_preimage (φ : OpenPartialHomeomorph M H) {U : Set M}
     {z : E} (hzt : (φ.extend I).target ∈ 𝓝 z) (hU : U ∈ 𝓝 ((φ.extend I).symm z)) :
     z ∈ interior ((φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U) :=
@@ -1448,13 +1473,14 @@ theorem mem_interior_extend_target_inter_preimage (φ : OpenPartialHomeomorph M 
     (Filter.inter_mem hzt
       (((φ.continuousOn_extend_symm (I := I)).continuousAt hzt).preimage_mem_nhds hU))
 
-/-- Extending `φ : OpenPartialHomeomorph M E` by `𝓘(𝕜, E)` gives `φ.toPartialEquiv`. -/
+/-- Extending {lean}`φ : OpenPartialHomeomorph M E` by $`\mathcal{I}(\mathbb{k}, E)` gives
+{lean}`φ.toPartialEquiv`. -/
 theorem extend_modelWithCornersSelf (φ : OpenPartialHomeomorph M E) :
     φ.extend 𝓘(𝕜, E) = φ.toPartialEquiv := by
   rw [OpenPartialHomeomorph.extend, modelWithCornersSelf_partialEquiv, PartialEquiv.trans_refl]
 
-/-- Openness of `(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` for boundaryless `I` and
-open `U`. -/
+/-- Openness of {lean}`(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` for boundaryless {lean}`I` and
+open {lean}`U`. -/
 theorem isOpen_extend_target_inter_preimage [I.Boundaryless] (φ : OpenPartialHomeomorph M H)
     {U : Set M} (hU : IsOpen U) :
     IsOpen ((φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U) :=

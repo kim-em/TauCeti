@@ -11,73 +11,83 @@ public import TauCeti.Geometry.Lie.Subgroup.CartanChart
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative.Parallel.Holonomy
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Holonomy
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.Residual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual stabilizer of a connection on the regular semisimple locus is finite
 
-Let `P → B` be a smooth principal `K`-bundle whose structure group `K` is a compact Lie group,
-possibly disconnected, over a connected Hausdorff σ-compact finite-dimensional base without
-boundary and of positive dimension, and let `A` be a connection form on `P`. The stabilizer
-`Stab(A)` of `A` in the gauge group (`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the
-ineffective kernel `I_P` of the gauge action on connections
-(`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`), and the parallel sections of the adjoint
-bundle with values in the derived algebra `𝔨_ss = [𝔨, 𝔨]` form the space `H⁰_A(𝔨_ss, P)`
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero`), the expected Lie algebra of the residual
-stabilizer `Stab(A) / I_P`. This file proves that the residual stabilizer is finite exactly on
-the *regular semisimple locus* `H⁰_A(𝔨_ss, P) = 0`:
+Let $`P \to B` be a smooth principal $`K`-bundle whose structure group $`K` is a compact Lie group,
+possibly disconnected, over a connected Hausdorff σ-compact finite-dimensional base without boundary
+and of positive dimension, and let $`A` be a connection form on $`P`. The stabilizer
+$`\operatorname{Stab}(A)` of $`A` in the gauge group
+({name}`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the ineffective kernel $`I_P` of the
+gauge action on connections ({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`), and the
+parallel sections of the adjoint bundle with values in the derived algebra
+$`\mathfrak{k}_{ss} = [\mathfrak{k}, \mathfrak{k}]` form the space $`H^0_A(\mathfrak{k}_{ss}, P)`
+({name}`TauCeti.PrincipalBundle.adDerivedCohomologyZero`), the expected Lie algebra of the residual
+stabilizer $`\operatorname{Stab}(A) / I_P`. This file proves that the residual stabilizer is finite
+exactly on the _regular semisimple locus_ $`H^0_A(\mathfrak{k}_{ss}, P) = 0`:
 
-`I_P` has finite index in `Stab(A)` if and only if `H⁰_A(𝔨_ss, P) = 0`
+$`I_P` has finite index in $`\operatorname{Stab}(A)` if and only if
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0`
 
-(`TauCeti.PrincipalBundle.finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff`).
+({forward}`TauCeti.PrincipalBundle.finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff`).
 
-**Finiteness on the locus.** Fix a point `x₀` of the total space. Evaluation at `x₀` identifies
-`Stab(A)` with the centralizer `Z` in `K` of the holonomies of `A` based at `x₀`
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeStabilizerEquivCentralizer`), and the values at
-`x₀` of `I_P` form the centralizer `C` of the component stabilizer of `x₀`
-(`TauCeti.PrincipalBundle.exists_mem_gaugeIneffectiveKernel_apply_eq_iff`). Both are closed
-subgroups of `K`, and `Z` is compact. A one-parameter subgroup `exp(t v)` of `Z` commutes with
-every holonomy, so `v` is fixed by the adjoint action of the holonomies
-(`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer`), and `v` is the value at `x₀` of a
-parallel section `ξ` of the adjoint bundle
-(`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`). On the regular
+*Finiteness on the locus.* Fix a point $`x_0` of the total space. Evaluation at $`x_0` identifies
+$`\operatorname{Stab}(A)` with the centralizer $`Z` in $`K` of the holonomies of $`A` based at
+$`x_0` ({name}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeStabilizerEquivCentralizer`), and the
+values at $`x_0` of $`I_P` form the centralizer $`C` of the component stabilizer of $`x_0`
+({name}`TauCeti.PrincipalBundle.exists_mem_gaugeIneffectiveKernel_apply_eq_iff`). Both are closed
+subgroups of $`K`, and $`Z` is compact. A one-parameter subgroup $`\exp(t v)` of $`Z` commutes with
+every holonomy, so $`v` is fixed by the adjoint action of the holonomies
+({name}`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer`), and $`v` is the value at
+$`x_0` of a parallel section $`\xi` of the adjoint bundle
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`). On the regular
 semisimple locus every parallel section is locally constant
-(`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff`,
-`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`), so the gauge
-transformations `exp(t ξ)` lie in `I_P`, and `exp(t v)` lies in `C`. Hence the Lie algebra of `Z`
-is contained in that of `C`, so `C` is open in `Z`
-(`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`), and an open subgroup of a
-compact group has finite index. This is the residual stabilizer `Stab(A) / I_P`, compact with zero
-Lie algebra, hence finite.
+({name}`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff`,
+{name}`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`), so the gauge
+transformations $`\exp(t \xi)` lie in $`I_P`, and $`\exp(t v)` lies in $`C`. Hence the Lie algebra
+of $`Z` is contained in that of $`C`, so $`C` is open in $`Z`
+({name}`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`), and an open subgroup of a
+compact group has finite index. This is the residual stabilizer $`\operatorname{Stab}(A) / I_P`,
+compact with zero Lie algebra, hence finite.
 
-**The converse.** If `I_P` has finite index in `Stab(A)` and `ξ ∈ H⁰_A(ad P)`, then
-`t ↦ exp(t ξ)` is a homomorphism from `ℝ` to `Stab(A)`, and the preimage of `I_P` is a subgroup of
-finite index of `ℝ`. Since `ℝ` is divisible, that preimage is all of `ℝ`, so every `exp(t ξ)` lies
-in `I_P`, which means that `H⁰_A(𝔨_ss, P) = 0`
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`). This direction uses neither the
-connectedness of the base nor any topology on the gauge group.
+*The converse.* If $`I_P` has finite index in $`\operatorname{Stab}(A)` and $`\xi \in H^0_A(ad P)`,
+then $`t \mapsto \exp(t \xi)` is a homomorphism from $`\mathbb{R}` to $`\operatorname{Stab}(A)`, and
+the preimage of $`I_P` is a subgroup of finite index of $`\mathbb{R}`. Since $`\mathbb{R}` is
+divisible, that preimage is all of $`\mathbb{R}`, so every $`\exp(t \xi)` lies in $`I_P`, which
+means that $`H^0_A(\mathfrak{k}_{ss}, P) = 0`
+({name}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`). This direction uses neither
+the connectedness of the base nor any topology on the gauge group.
 
-The residual stabilizer need not be trivial on the locus. For `K = SO(3)`, which is connected with
-trivial centre, `I_P` is trivial; a flat connection whose holonomy is the group of diagonal sign
-matrices has no nonzero holonomy-invariant vector in `𝔰𝔬(3) ≅ ℝ³`, so it lies on the locus, while
-its stabilizer is the centralizer of that group, the group itself, of order four.
+The residual stabilizer need not be trivial on the locus. For $`K = \operatorname{SO}(3)`, which is
+connected with trivial centre, $`I_P` is trivial; a flat connection whose holonomy is the group of
+diagonal sign matrices has no nonzero holonomy-invariant vector in
+$`\mathfrak{so}(3) \cong \mathbb{R}^3`, so it lies on the locus, while its stabilizer is the
+centralizer of that group, the group itself, of order four.
 
 ## Main results
 
-All in the namespace `TauCeti.PrincipalBundle`.
+All in the namespace {name}`TauCeti.PrincipalBundle`.
 
-* `finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer`: on the regular semisimple
-  locus `H⁰_A(𝔨_ss, P) = 0`, the ineffective kernel has finite index in the stabilizer.
-* `adDerivedCohomologyZero_eq_bot_of_finiteIndex`: conversely, if the ineffective kernel has
-  finite index in the stabilizer, then `H⁰_A(𝔨_ss, P) = 0`.
-* `finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff`: the residual stabilizer
-  `Stab(A) / I_P` is finite exactly on the regular semisimple locus.
+* {forward (full := TauCeti.PrincipalBundle.finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer)}`finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer`:
+  on the regular semisimple locus $`H^0_A(\mathfrak{k}_{ss}, P) = 0`, the ineffective kernel has
+  finite index in the stabilizer.
+* {forward (full := TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_of_finiteIndex)}`adDerivedCohomologyZero_eq_bot_of_finiteIndex`:
+  conversely, if the ineffective kernel has finite index in the stabilizer, then
+  $`H^0_A(\mathfrak{k}_{ss}, P) = 0`.
+* {forward (full := TauCeti.PrincipalBundle.finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff)}`finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff`:
+  the residual stabilizer $`\operatorname{Stab}(A) / I_P` is finite exactly on the regular
+  semisimple locus.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2, p. 5 and Theorem 2.33,
   p. 13 (the stabilizer of a connection and the regular part of the moduli space).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6.
 -/
 
@@ -109,9 +119,9 @@ variable {B G : Type*} {P : B → Type*}
 
 /-! ### The converse: finiteness forces the regular semisimple locus -/
 
-/-- **A finite residual stabilizer forces the regular semisimple locus**: if the ineffective kernel
-`I_P` has finite index in the stabilizer `Stab(A)`, then `H⁰_A(𝔨_ss, P) = 0`. The base need not
-be connected. -/
+/-- *A finite residual stabilizer forces the regular semisimple locus*: if the ineffective kernel
+$`I_P` has finite index in the stabilizer $`\operatorname{Stab}(A)`, then
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0`. The base need not be connected. -/
 theorem adDerivedCohomologyZero_eq_bot_of_finiteIndex
     [((gaugeIneffectiveKernel G P IB IG).subgroupOf (gaugeStabilizer A)).FiniteIndex] :
     adDerivedCohomologyZero hβ hA = ⊥ := by
@@ -141,11 +151,12 @@ theorem adDerivedCohomologyZero_eq_bot_of_finiteIndex
 
 variable [PreconnectedSpace B] [IB.Boundaryless]
 
-/-- **On the regular semisimple locus the one-parameter subgroups of the centralizer of the
-holonomy are values of the ineffective kernel.** If `exp(t v)` commutes with every holonomy of `A`
-based at `x₀`, then `v` is the value at `x₀` of a parallel section `ξ` of the adjoint bundle; when
-`H⁰_A(𝔨_ss, P) = 0` this section is locally constant, so every `exp(t ξ)` lies in the ineffective
-kernel, and `exp(t v)` centralizes the component stabilizer of `x₀`. -/
+/-- *On the regular semisimple locus the one-parameter subgroups of the centralizer of the holonomy
+are values of the ineffective kernel.* If $`\exp(t v)` commutes with every holonomy of {lean}`A`
+based at {lean}`x₀`, then {lean}`v` is the value at {lean}`x₀` of a parallel section $`\xi` of the
+adjoint bundle; when $`H^0_A(\mathfrak{k}_{ss}, P) = 0` this section is locally constant, so every
+$`\exp(t \xi)` lies in the ineffective kernel, and $`\exp(t v)` centralizes the component stabilizer
+of {lean}`x₀`. -/
 private theorem mulInvariantExp_smul_mem_centralizer_componentStabilizer [ContinuousMul G]
     (h : adDerivedCohomologyZero hβ hA = ⊥) {x₀ : ManifoldTotalSpace G P}
     {v : GroupLieAlgebra IG G}
@@ -170,9 +181,9 @@ private theorem mulInvariantExp_smul_mem_centralizer_componentStabilizer [Contin
     ⟨_, (forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant hξ).2 hlc t,
       by rw [evalKerAdCovariantDeriv_apply]; rfl⟩
 
-/-- **The residual stabilizer is finite on the regular semisimple locus**: over a connected base
-without boundary, if `H⁰_A(𝔨_ss, P) = 0`, the ineffective kernel `I_P` has finite index in the
-stabilizer `Stab(A)` of `A`. -/
+/-- *The residual stabilizer is finite on the regular semisimple locus*: over a connected base
+without boundary, if $`H^0_A(\mathfrak{k}_{ss}, P) = 0`, the ineffective kernel $`I_P` has finite
+index in the stabilizer $`\operatorname{Stab}(A)` of {lean}`A`. -/
 theorem finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer
     (h : adDerivedCohomologyZero hβ hA = ⊥) :
     ((gaugeIneffectiveKernel G P IB IG).subgroupOf (gaugeStabilizer A)).FiniteIndex := by
@@ -207,9 +218,9 @@ theorem finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer
     (gaugeIneffectiveKernel_le_gaugeStabilizer hA hw) u.property hwu]
   exact hw
 
-/-- **The residual stabilizer is finite exactly on the regular semisimple locus**: the ineffective
-kernel `I_P` has finite index in the stabilizer `Stab(A)` of `A` if and only if
-`H⁰_A(𝔨_ss, P) = 0`. -/
+/-- *The residual stabilizer is finite exactly on the regular semisimple locus*: the ineffective
+kernel $`I_P` has finite index in the stabilizer $`\operatorname{Stab}(A)` of {lean}`A` if and only
+if $`H^0_A(\mathfrak{k}_{ss}, P) = 0`. -/
 theorem finiteIndex_gaugeIneffectiveKernel_subgroupOf_gaugeStabilizer_iff :
     ((gaugeIneffectiveKernel G P IB IG).subgroupOf (gaugeStabilizer A)).FiniteIndex ↔
       adDerivedCohomologyZero hβ hA = ⊥ :=

@@ -8,16 +8,19 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import TauCeti.Topology.MetricSpace.Lebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Lebesgue number for the extended charts along a map
 
-The sources of the extended charts of a manifold `M` form an open cover of `M`. Pulling it back
-along a map `γ` from a pseudo-metric space, continuous at the points of a compact set `K`, gives a
-Lebesgue number: a `δ > 0` such that `γ` sends the `δ`-ball around each point of `K` into the
-source of a single extended chart
-(`IsCompact.exists_forall_dist_lt_mem_extChartAt_source`). For a curve on `[a, b]`, this splits
-the interval into short pieces, each mapped into one chart.
+The sources of the extended charts of a manifold $`M` form an open cover of $`M`. Pulling it back
+along a map $`\gamma` from a pseudo-metric space, continuous at the points of a compact set $`K`,
+gives a Lebesgue number: a $`\delta > 0` such that $`\gamma` sends the $`\delta`-ball around each
+point of $`K` into the source of a single extended chart
+({forward}`IsCompact.exists_forall_dist_lt_mem_extChartAt_source`). For a curve on $`[a, b]`, this
+splits the interval into short pieces, each mapped into one chart.
 -/
 
 public section
@@ -28,9 +31,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **A Lebesgue number for the charts along a map.** A map `γ` from a pseudo-metric space,
-continuous at every point of a compact set `K`, has a `δ > 0` such that, around every point of
-`K`, it sends all points at distance less than `δ` into one extended chart source. -/
+/-- *A Lebesgue number for the charts along a map.* A map {lean}`γ` from a pseudo-metric space,
+continuous at every point of a compact set {lean}`K`, has a $`\delta > 0` such that, around every
+point of {lean}`K`, it sends all points at distance less than $`\delta` into one extended chart
+source. -/
 theorem IsCompact.exists_forall_dist_lt_mem_extChartAt_source {X : Type*} [PseudoMetricSpace X]
     {K : Set X} (hK : IsCompact K) {γ : X → M} (hγ : ∀ t ∈ K, ContinuousAt γ t) :
     ∃ δ > 0, ∀ t ∈ K, ∃ x₀ : M, ∀ t', dist t' t < δ → γ t' ∈ (extChartAt I x₀).source := by

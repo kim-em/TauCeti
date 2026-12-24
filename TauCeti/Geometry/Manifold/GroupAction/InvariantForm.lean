@@ -12,70 +12,78 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Lie.FundamentalVectorField.OrbitMap
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Multilinear.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms invariant under a Lie group action
 
-Let a Lie group `G` act smoothly on the left on a finite-dimensional Hausdorff manifold `M` without
-boundary. The fundamental vector field `ξ_M` of an element `ξ` of the Lie algebra of `G` is
-complete, and its flow is the action of the one-parameter subgroup `t ↦ exp(t ξ)`
-(`TauCeti.globalFlow_fundamentalVectorField`). Consequently, a differential form `α` on `M` which
-is invariant under every element of `G`, `g^* α = α`, is annihilated by the Lie derivative along
-every fundamental vector field:
+Let a Lie group $`G` act smoothly on the left on a finite-dimensional Hausdorff manifold $`M`
+without boundary. The fundamental vector field $`\xi_M` of an element $`\xi` of the Lie algebra of
+$`G` is complete, and its flow is the action of the one-parameter subgroup $`t \mapsto \exp(t \xi)`
+({forward}`TauCeti.globalFlow_fundamentalVectorField`). Consequently, a differential form $`\alpha`
+on $`M` which is invariant under every element of $`G`, $`g^* \alpha = \alpha`, is annihilated by
+the Lie derivative along every fundamental vector field:
 
-`L_{ξ_M} α = 0` (`TauCeti.mlieDerivForm_fundamentalVectorField_eq_zero`).
+$`L_{\xi_M} \alpha = 0` ({forward}`TauCeti.mlieDerivForm_fundamentalVectorField_eq_zero`).
 
 This is the infinitesimal form of invariance. For instance, it turns an action preserving a
-primitive `λ` of a symplectic form `ω = -dλ` into the moment map identity
-`d (λ(ξ_M)) = ι_{ξ_M} ω`, through Cartan's formula `L_{ξ_M} λ = ι_{ξ_M} dλ + d (λ(ξ_M))`.
+primitive $`\lambda` of a symplectic form $`\omega = -d\lambda` into the moment map identity
+$`d(\lambda(\xi_M)) = \iota_{\xi_M} \omega`, through Cartan's formula
+$`L_{\xi_M} \lambda = \iota_{\xi_M} d\lambda + d(\lambda(\xi_M))`.
 
 An invariant form that moreover vanishes as soon as one of its arguments is an orbit direction
-`ξ_M(x)` does not see the group coordinate of a map at all. If two maps `f₁, f₂ : P → M` are
-related by a varying group element, `f₂ z = γ z • f₁ z` near `z₀`, then the differential of `f₂` at
-`z₀` is the translate by `γ z₀` of that of `f₁`, up to orbit directions coming from the derivative
-of `γ`. So `f₁` and `f₂` pull such a form back to the same value at `z₀`
-(`TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`); only the invariance under `γ z₀` at
-`f₁ z₀` and the vanishing at `γ z₀ • f₁ z₀` are used. For smooth maps and a smooth form this gives
-an equality of smooth forms (`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`). Such forms are
-those that descend to the orbit space of a free proper action
-(`ProperSMul.existsUnique_mpullback_quotientMk_eq`), but neither freeness nor properness is
-assumed here. This is what makes the restriction of a symplectic form to a level of a moment map
-compatible with the transitions between local slices of the level, whose group elements vary from
-point to point.
+$`\xi_M(x)` does not see the group coordinate of a map at all. If two maps $`f_1, f_2 : P \to M` are
+related by a varying group element, $`f_2 z = \gamma z \cdot f_1 z` near $`z_0`, then the
+differential of $`f_2` at $`z_0` is the translate by $`\gamma z_0` of that of $`f_1`, up to orbit
+directions coming from the derivative of $`\gamma`. So $`f_1` and $`f_2` pull such a form back to
+the same value at $`z_0` ({forward}`TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`); only the
+invariance under $`\gamma z_0` at $`f_1 z_0` and the vanishing at $`\gamma z_0 \cdot f_1 z_0` are
+used. For smooth maps and a smooth form this gives an equality of smooth forms
+({forward}`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`). Such forms are those that descend to
+the orbit space of a free proper action
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.Quotient.Form")}`TauCeti.ProperSMul.existsUnique_mpullback_quotientMk_eq`),
+but neither freeness nor properness is assumed here. This is what makes the restriction of a
+symplectic form to a level of a moment map compatible with the transitions between local slices of
+the level, whose group elements vary from point to point.
 
-Conversely, a form pulled back to the same form along the projection `G × M → M` and along the
-action map is invariant and vanishes on orbit directions. So these are exactly the forms with equal
-pullbacks along the two maps (`TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`).
+Conversely, a form pulled back to the same form along the projection $`G \times M \to M` and along
+the action map is invariant and vanishes on orbit directions. So these are exactly the forms with
+equal pullbacks along the two maps
+({forward}`TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`).
 
 ## Main results
 
-* `TauCeti.isCompleteVectorField_fundamentalVectorField`: fundamental vector fields are complete.
-* `TauCeti.globalFlow_fundamentalVectorField`: the flow of `ξ_M` is `(t, x) ↦ exp(t ξ) • x`.
-* `TauCeti.mlieDerivForm_fundamentalVectorField_eq_zero`: invariant forms have vanishing Lie
-  derivative along fundamental vector fields.
-* `TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`: the exterior derivative of an
+* {forward}`TauCeti.isCompleteVectorField_fundamentalVectorField`: fundamental vector fields are
+  complete.
+* {forward}`TauCeti.globalFlow_fundamentalVectorField`: the flow of $`\xi_M` is
+  $`(t, x) \mapsto \exp(t \xi) \cdot x`.
+* {forward}`TauCeti.mlieDerivForm_fundamentalVectorField_eq_zero`: invariant forms have vanishing
+  Lie derivative along fundamental vector fields.
+* {forward}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_eq_zero`: the exterior derivative of an
   invariant one-form pairing fundamental vector fields with constants vanishes on them.
-* `TauCeti.SmoothForm.apply_smul_eq_apply_mfderiv_of_mpullback_inv_smul_eq`: pointwise form of the
-  invariance of a one-form under a group element.
-* `TauCeti.RoughForm.apply_smul_eq_zero_of_mpullback_inv_smul_eq`: a form invariant under the
-  inverse of `g` vanishes at `g • x` whenever it vanishes at `x`.
-* `TauCeti.SmoothForm.eval₂_mfderiv_smul_of_mpullback_smul_eq`: pointwise form of the invariance
-  of a two-form under the action.
-* `TauCeti.SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq`: an equivariant map pulling one
-  invariant two-form back to another at a point does so along its orbit.
-* `TauCeti.SmoothForm.mpullback_smul_mpullback_of_map_smul`: an equivariant smooth map pulls an
-  invariant form back to an invariant form.
-* `TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`: maps related by a varying group element
-  pull an invariant form vanishing on orbit directions back to the same form.
-* `TauCeti.SmoothForm.mpullback_smul_eq_mpullback`: the same for smooth maps and a smooth form,
-  as an equality of smooth forms.
-* `TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`: a form is invariant and vanishes on
-  orbit directions exactly when the projection `G × M → M` and the action map pull it back to the
-  same form.
+* {forward}`TauCeti.SmoothForm.apply_smul_eq_apply_mfderiv_of_mpullback_inv_smul_eq`: pointwise form
+  of the invariance of a one-form under a group element.
+* {forward}`TauCeti.RoughForm.apply_smul_eq_zero_of_mpullback_inv_smul_eq`: a form invariant under
+  the inverse of $`g` vanishes at $`g \cdot x` whenever it vanishes at $`x`.
+* {forward}`TauCeti.SmoothForm.eval₂_mfderiv_smul_of_mpullback_smul_eq`: pointwise form of the
+  invariance of a two-form under the action.
+* {forward}`TauCeti.SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq`: an equivariant map
+  pulling one invariant two-form back to another at a point does so along its orbit.
+* {forward}`TauCeti.SmoothForm.mpullback_smul_mpullback_of_map_smul`: an equivariant smooth map
+  pulls an invariant form back to an invariant form.
+* {forward}`TauCeti.RoughForm.mpullback_eq_of_eventually_smul_eq`: maps related by a varying group
+  element pull an invariant form vanishing on orbit directions back to the same form.
+* {forward}`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`: the same for smooth maps and a smooth
+  form, as an equality of smooth forms.
+* {forward}`TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`: a form is invariant and
+  vanishes on orbit directions exactly when the projection $`G \times M \to M` and the action map
+  pull it back to the same form.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 20 (infinitesimal
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 20 (infinitesimal
   generators) and Proposition 12.36 (Lie derivatives of forms along flows).
 -/
 
@@ -95,9 +103,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsManifold I 1 M] {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Pointwise invariance of a one-form.** If a one-form `α` is invariant under `g⁻¹`, its value
-at `g • x` on a tangent vector `w` is its value at `x` on the image of `w` under the differential
-of `y ↦ g⁻¹ • y`: `α_{g x}(w) = α_x(d(g⁻¹)_{g x} w)`. -/
+/-- *Pointwise invariance of a one-form.* If a one-form {lean}`α` is invariant under $`g^{-1}`, its
+value at $`g \cdot x` on a tangent vector {lean}`w` is its value at {lean}`x` on the image of
+{lean}`w` under the differential of $`y \mapsto g^{-1} \cdot y`:
+$`\alpha_{g x}(w) = \alpha_x(d(g^{-1})_{g x} w)`. -/
 theorem SmoothForm.apply_smul_eq_apply_mfderiv_of_mpullback_inv_smul_eq {g : G}
     {α : SmoothForm I M F 1}
     (hα : SmoothForm.mpullback (fun y : M ↦ g⁻¹ • y) (contMDiff_const_smul g⁻¹) α = α) (x : M)
@@ -111,8 +120,8 @@ theorem SmoothForm.apply_smul_eq_apply_mfderiv_of_mpullback_inv_smul_eq {g : G}
     (show α.val (g⁻¹ • g • x) = α.val x by rw [inv_smul_smul])
 
 omit [IsManifold I 1 M] [ContMDiffConstSMul I ∞ G M] in
-/-- A form invariant under the inverse of a group element `g` vanishes at `g • x` whenever it
-vanishes at `x`. -/
+/-- A form invariant under the inverse of a group element {lean}`g` vanishes at $`g \cdot x`
+whenever it vanishes at {lean}`x`. -/
 theorem RoughForm.apply_smul_eq_zero_of_mpullback_inv_smul_eq {k : ℕ} {γ : RoughForm I M F k}
     {g : G} (hγ : mpullback I I (g⁻¹ • ·) γ = γ) {x : M} (hx : γ x = 0) : γ (g • x) = 0 := by
   rw [← hγ]
@@ -122,9 +131,9 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' 1 N]
   [MulAction G N] [ContMDiffConstSMul I' ∞ G N]
 
-/-- **Pulling back an invariant form along an equivariant map.** If a smooth map `f : M → N`
-commutes with the action of `g`, it pulls a form on `N` invariant under `g` back to a form on `M`
-invariant under `g`. -/
+/-- *Pulling back an invariant form along an equivariant map.* If a smooth map $`f : M \to N`
+commutes with the action of {lean}`g`, it pulls a form on {lean}`N` invariant under {lean}`g` back
+to a form on {lean}`M` invariant under {lean}`g`. -/
 theorem SmoothForm.mpullback_smul_mpullback_of_map_smul {k : ℕ} {f : M → N}
     (hf : ContMDiff I I' ∞ f) {g : G} (hfg : ∀ x, f (g • x) = g • f x)
     {σ : SmoothForm I' N F k}
@@ -150,9 +159,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 omit [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [BoundarylessManifold I G]
   [FiniteDimensional ℝ E'] [I'.Boundaryless] [T2Space M] in
-/-- **Pointwise invariance of a two-form.** If `(g • ·)^* σ = σ` for every `g`, then `σ` is
-preserved by the differentials of the action:
-`σ_{a • x}(d(a • ·) u, d(a • ·) v) = σ_x(u, v)`. -/
+/-- *Pointwise invariance of a two-form.* If $`(g \cdot \cdot)^* \sigma = \sigma` for every $`g`,
+then {lean}`σ` is preserved by the differentials of the action:
+$`\sigma_{a \cdot x}(d(a \cdot \cdot) u, d(a \cdot \cdot) v) = \sigma_x(u, v)`. -/
 theorem SmoothForm.eval₂_mfderiv_smul_of_mpullback_smul_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {σ : SmoothForm I' M F 2}
     (hG : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -163,10 +172,11 @@ theorem SmoothForm.eval₂_mfderiv_smul_of_mpullback_smul_eq {F : Type*} [Normed
 
 omit [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [BoundarylessManifold I G]
   [FiniteDimensional ℝ E'] [I'.Boundaryless] [T2Space M] in
-/-- **Equivariant maps match invariant two-forms along orbits.** Let `f : M → N` be
-`G`-equivariant, and let `σ` on `N` and `τ` on `M` be `G`-invariant two-forms. If `f` pulls `σ`
-back to `τ` at `x`, as tensors on `T_x M`, and is differentiable at `x`, then it does so at every
-point `a • x` of the orbit. -/
+/-- *Equivariant maps match invariant two-forms along orbits.* Let $`f : M \to N` be
+{lean}`G`-equivariant, and let {lean}`σ` on {lean}`N` and {lean}`τ` on {lean}`M` be
+{lean}`G`-invariant two-forms. If {lean}`f` pulls {lean}`σ` back to {lean}`τ` at {lean}`x`, as
+tensors on $`T_x M`, and is differentiable at {lean}`x`, then it does so at every point $`a \cdot x`
+of the orbit. -/
 theorem SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     [TopologicalSpace H''] {J : ModelWithCorners ℝ E'' H''} {N : Type*} [TopologicalSpace N]
@@ -217,12 +227,13 @@ theorem SmoothForm.eval₂_mfderiv_smul_eq_of_eval₂_mfderiv_eq {F : Type*} [No
 
 omit [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [T2Space M] in
-/-- **Invariant forms vanishing on orbit directions do not see the group coordinate.** Let
-`f₁, f₂ : P → M` satisfy `f₂ z = γ z • f₁ z` for `z` near `z₀`, with `γ : P → G` and `f₁`
-differentiable at `z₀`. If the form `α` on `M` is invariant at `f₁ z₀` under `γ z₀`, and at
-`γ z₀ • f₁ z₀` vanishes as soon as one of its arguments is an orbit direction, then `f₁` and `f₂`
-pull `α` back to the same form at `z₀`. This holds for instance when `α` is invariant under every
-element of `G` and vanishes on all orbit directions. No differentiability of `f₂` is needed: it
+/-- *Invariant forms vanishing on orbit directions do not see the group coordinate.* Let
+$`f_1, f_2 : P \to M` satisfy $`f_2 z = \gamma z \cdot f_1 z` for $`z` near {lean}`z₀`, with
+$`\gamma : P \to G` and {lean}`f₁` differentiable at {lean}`z₀`. If the form {lean}`α` on {lean}`M`
+is invariant at {lean}`f₁ z₀` under {lean}`γ z₀`, and at {lean}`γ z₀ • f₁ z₀` vanishes as soon as
+one of its arguments is an orbit direction, then {lean}`f₁` and {lean}`f₂` pull {lean}`α` back to
+the same form at {lean}`z₀`. This holds for instance when {lean}`α` is invariant under every element
+of {lean}`G` and vanishes on all orbit directions. No differentiability of {lean}`f₂` is needed: it
 follows from the relation. -/
 theorem RoughForm.mpullback_eq_of_eventually_smul_eq [CompleteSpace E'] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : RoughForm I' M F k}
@@ -271,10 +282,10 @@ theorem RoughForm.mpullback_eq_of_eventually_smul_eq [CompleteSpace E'] {F : Typ
 
 omit [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [T2Space M] in
-/-- **Pullbacks along maps related by a group-valued map.** Let `α` be a smooth form on `M`
-invariant under every element of `G` and vanishing as soon as one of its arguments is an orbit
-direction. Then for smooth maps `γ : P → G` and `f : P → M`, the pullbacks of `α` along
-`q ↦ γ q • f q` and along `f` agree. -/
+/-- *Pullbacks along maps related by a group-valued map.* Let {lean}`α` be a smooth form on
+{lean}`M` invariant under every element of {lean}`G` and vanishing as soon as one of its arguments
+is an orbit direction. Then for smooth maps $`\gamma : P \to G` and $`f : P \to M`, the pullbacks of
+{lean}`α` along $`q \mapsto \gamma q \cdot f q` and along {lean}`f` agree. -/
 theorem SmoothForm.mpullback_smul_eq_mpullback [CompleteSpace E'] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : SmoothForm I' M F k}
     {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
@@ -296,9 +307,9 @@ theorem SmoothForm.mpullback_smul_eq_mpullback [CompleteSpace E'] {F : Type*}
 
 omit [CompleteSpace E] [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E']
   [I'.Boundaryless] [T2Space M] in
-/-- The pullback of a form `α` on `M` along the action map `(h, y) ↦ h • y`, at `(g, x)`, is the
-pullback of `α` along `g • ·` evaluated on the vectors `ξ_M(x) + u`, for each argument with
-components `(v, u)` and `ξ = d(L_{g⁻¹})_g v`. -/
+/-- The pullback of a form {lean}`α` on {lean}`M` along the action map $`(h, y) \mapsto h \cdot y`,
+at $`(g, x)`, is the pullback of {lean}`α` along $`g \cdot \cdot` evaluated on the vectors
+$`\xi_M(x) + u`, for each argument with components $`(v, u)` and $`\xi = d(L_{g^{-1}})_g v`. -/
 private theorem SmoothForm.mpullback_smul_apply {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : ℕ} (α : SmoothForm I' M F k) (g : G) (x : M)
     (w : Fin k → TangentSpace (I.prod I') (g, x)) :
@@ -317,9 +328,9 @@ private theorem SmoothForm.mpullback_smul_apply {F : Type*} [NormedAddCommGroup 
 
 omit [CompleteSpace E] [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E']
   [I'.Boundaryless] [T2Space M] in
-/-- If the pullbacks of `α` along the projection `G × M → M` and along the action map agree, then
-every `g ∈ G` preserves `α`: pull both back along `y ↦ (g, y)`, whose composites with the
-projection and the action map are the identity and `g • ·`. -/
+/-- If the pullbacks of {lean}`α` along the projection $`G \times M \to M` and along the action map
+agree, then every $`g \in G` preserves {lean}`α`: pull both back along $`y \mapsto (g, y)`, whose
+composites with the projection and the action map are the identity and $`g \cdot \cdot`. -/
 private theorem SmoothForm.mpullback_smul_eq_of_mpullback_snd_eq {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : SmoothForm I' M F k}
     (h : SmoothForm.mpullback (Prod.snd : G × M → M) (contMDiff_snd (I := I) (J := I')) α =
@@ -336,9 +347,10 @@ private theorem SmoothForm.mpullback_smul_eq_of_mpullback_snd_eq {F : Type*}
 
 omit [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [T2Space M] in
-/-- If the pullbacks of `α` along the projection `G × M → M` and along the action map agree, then
-`α` vanishes at `x` as soon as one of its arguments is an orbit direction `ξ_M(x)`: test both
-pullbacks at `(1, x)` on `(ξ, 0)` in that slot and `(0, v i)` in the others. -/
+/-- If the pullbacks of {lean}`α` along the projection $`G \times M \to M` and along the action map
+agree, then {lean}`α` vanishes at {lean}`x` as soon as one of its arguments is an orbit direction
+$`\xi_M(x)`: test both pullbacks at $`(1, x)` on $`(\xi, 0)` in that slot and $`(0, v(i))` in the
+others. -/
 private theorem SmoothForm.apply_eq_zero_of_mpullback_snd_eq [CompleteSpace E'] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : SmoothForm I' M F k}
     (h : SmoothForm.mpullback (Prod.snd : G × M → M) (contMDiff_snd (I := I) (J := I')) α =
@@ -384,11 +396,11 @@ private theorem SmoothForm.apply_eq_zero_of_mpullback_snd_eq [CompleteSpace E'] 
 
 omit [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E'] [I'.Boundaryless]
   [T2Space M] in
-/-- **Basic forms by pullbacks to `G × M`.** The pullbacks of a form `α` on `M` along the
-projection `(g, x) ↦ x` and along the action map `(g, x) ↦ g • x` agree exactly when `α` is
-invariant under every element of `G` and vanishes at each point `x` as soon as one of its arguments
-lies in the orbit tangent space at `x`. The converse direction is
-`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`. -/
+/-- *Basic forms by pullbacks to $`G \times M`.* The pullbacks of a form {lean}`α` on {lean}`M`
+along the projection $`(g, x) \mapsto x` and along the action map $`(g, x) \mapsto g \cdot x` agree
+exactly when {lean}`α` is invariant under every element of {lean}`G` and vanishes at each point $`x`
+as soon as one of its arguments lies in the orbit tangent space at $`x`. The converse direction is
+{name}`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`. -/
 theorem SmoothForm.mpullback_snd_eq_mpullback_smul_iff [CompleteSpace E'] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ} {α : SmoothForm I' M F k} :
     SmoothForm.mpullback (Prod.snd : G × M → M) (contMDiff_snd (I := I) (J := I')) α =
@@ -403,15 +415,15 @@ theorem SmoothForm.mpullback_snd_eq_mpullback_smul_iff [CompleteSpace E'] {F : T
 
 omit [CompleteSpace E] [T2Space G] [BoundarylessManifold I G] [FiniteDimensional ℝ E']
   [I'.Boundaryless] [T2Space M] in
-/-- The fundamental vector field of a smooth action is a `C²` section of the tangent bundle. -/
+/-- The fundamental vector field of a smooth action is a $`C^2` section of the tangent bundle. -/
 private theorem contMDiff_two_fundamentalVectorField (ξ : GroupLieAlgebra I G) :
     ContMDiff I' I'.tangent 2
       (fun x ↦ (⟨x, fundamentalVectorField I' ξ x⟩ : TangentBundle I' M)) :=
   contMDiff_fundamentalVectorField (m := 2) (n := ∞) (by simp) ξ
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Fundamental vector fields are complete**: the integral curve of `ξ_M` through `x` is
-`t ↦ exp(t ξ) • x`, defined for all times. -/
+/-- *Fundamental vector fields are complete*: the integral curve of $`\xi_M` through $`x` is
+$`t \mapsto \exp(t \xi) \cdot x`, defined for all times. -/
 theorem isCompleteVectorField_fundamentalVectorField (ξ : GroupLieAlgebra I G) :
     IsCompleteVectorField (fundamentalVectorField I' (M := M) ξ) :=
   (isCompleteVectorField_iff_exists_isMIntegralCurve
@@ -419,8 +431,8 @@ theorem isCompleteVectorField_fundamentalVectorField (ξ : GroupLieAlgebra I G) 
       ⟨_, by simp, isMIntegralCurve_mulInvariantExp_smul_smul ξ x⟩
 
 omit [FiniteDimensional ℝ E'] in
-/-- **The flow of a fundamental vector field** is the action of the one-parameter subgroup
-generated by `ξ`: `ψ_t(x) = exp(t ξ) • x`. -/
+/-- *The flow of a fundamental vector field* is the action of the one-parameter subgroup
+generated by {lean}`ξ`: $`\psi_t(x) = \exp(t \xi) \cdot x`. -/
 theorem globalFlow_fundamentalVectorField [FiniteDimensional ℝ E'] (ξ : GroupLieAlgebra I G)
     (hv : ContMDiff I' I'.tangent 1
       (fun x ↦ (⟨x, fundamentalVectorField I' ξ x⟩ : TangentBundle I' M)))
@@ -429,9 +441,9 @@ theorem globalFlow_fundamentalVectorField [FiniteDimensional ℝ E'] (ξ : Group
   simpa using globalFlow_eq_of_isMIntegralCurve hv hc
     (isMIntegralCurve_mulInvariantExp_smul_smul ξ x) t
 
-/-- **Invariant forms are infinitesimally invariant.** If a smooth form `α` is invariant under the
-action of every element of `G`, then its Lie derivative along every fundamental vector field
-vanishes: `L_{ξ_M} α = 0`. -/
+/-- *Invariant forms are infinitesimally invariant.* If a smooth form {lean}`α` is invariant under
+the action of every element of {lean}`G`, then its Lie derivative along every fundamental vector
+field vanishes: $`L_{\xi_M} \alpha = 0`. -/
 theorem mlieDerivForm_fundamentalVectorField_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : ℕ} {α : SmoothForm I' M F k}
     (hα : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -453,9 +465,10 @@ theorem mlieDerivForm_fundamentalVectorField_eq_zero {F : Type*} [NormedAddCommG
   rw [hconst] at h
   exact h.unique (hasDerivAt_const 0 _)
 
-/-- **Horizontality of the exterior derivative.** If a one-form `α` is invariant under the action
-of every element of `G` and pairs every fundamental vector field with a constant `c(ξ)`, its
-exterior derivative vanishes on every fundamental vector field: `dα(ξ_M, v) = 0`. -/
+/-- *Horizontality of the exterior derivative.* If a one-form {lean}`α` is invariant under the
+action of every element of {lean}`G` and pairs every fundamental vector field with a constant
+$`c(\xi)`, its exterior derivative vanishes on every fundamental vector field:
+$`d\alpha(\xi_M, v) = 0`. -/
 theorem mextDerivₗ_apply_fundamentalVectorField_eq_zero {α : SmoothForm I' M ℝ 1}
     {c : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

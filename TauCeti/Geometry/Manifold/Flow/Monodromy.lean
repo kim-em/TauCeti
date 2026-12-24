@@ -12,73 +12,81 @@ import TauCeti.Geometry.Manifold.Flow.Locality
 import TauCeti.LinearAlgebra.Charpoly.Eigenline
 import TauCeti.LinearAlgebra.Charpoly.Quotient
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal return derivative and the monodromy of a periodic orbit
 
-Let `v` be a `C¹` vector field on a boundaryless finite-dimensional manifold, and let `p` return to
-itself at time `T₀`. A `C¹` function `g` with `dg_p (v p) ≠ 0` cuts out a local section through `p`
-transverse to `v`, with tangent space `ker dg_p`. The linearized return map
-`DP_p = TauCeti.returnDerivative v g T₀ p` maps `T_p M` into `ker dg_p` and kills `v p`, and its
-restriction to `ker dg_p` is the normal return derivative
-`N = TauCeti.normalReturnDerivative v g T₀ p h`, the linearization of the return map of the
-section. Counted with algebraic multiplicity, the eigenvalues of `N` are the Floquet multipliers
-of the orbit with one copy of the trivial multiplier `1` removed; so `N` itself has eigenvalue `1`
-exactly when `1` is a multiple Floquet multiplier. Here we count only real multipliers.
+Let $`v` be a $`C^1` vector field on a boundaryless finite-dimensional manifold, and let $`p` return
+to itself at time $`T_0`. A $`C^1` function $`g` with $`dg_p(v(p)) \ne 0` cuts out a local section
+through $`p` transverse to $`v`, with tangent space $`\ker dg_p`. The linearized return map $`DP_p`,
+given by {name}`TauCeti.returnDerivative` applied to $`v`, $`g`, $`T_0` and $`p`, maps $`T_p M` into
+$`\ker dg_p` and kills $`v(p)`, and its restriction to $`\ker dg_p` is the normal return derivative
+$`N`, given by {name}`TauCeti.normalReturnDerivative` applied to $`v`, $`g`, $`T_0`, $`p` and $`h`,
+the linearization of the return map of the section. Counted with algebraic multiplicity, the
+eigenvalues of $`N` are the Floquet multipliers of the orbit with one copy of the trivial multiplier
+$`1` removed; so $`N` itself has eigenvalue $`1` exactly when $`1` is a multiple Floquet multiplier.
+Here we count only real multipliers.
 
-On Banach manifolds, `TauCeti.Geometry.Manifold.Flow.Return.Derivative` shows that the point
-spectrum of `N` is independent of the section and base point. This file relates `N` to `DP_p`
+On Banach manifolds, {module}`TauCeti.Geometry.Manifold.Flow.Return.Derivative` shows that the point
+spectrum of $`N` is independent of the section and base point. This file relates $`N` to $`DP_p`
 and to the monodromy of the orbit. The conjugacy
-formulas need only `dg_p (v p) ≠ 0` and the range inclusion defining `N`, once the field and
+formulas need only $`dg_p(v(p)) \ne 0` and the range inclusion defining $`N`, once the field and
 the closed return are fixed. The characteristic polynomial results and the
 surjectivity criterion require finite dimension. The dimension formula for the fixed space
 requires only that the fixed space on the complement be finite-dimensional.
 
 The main results are:
 
-* `TauCeti.charpoly_returnDerivative_eq_X_mul`: since `T_p M = ker dg_p ⊕ ℝ v p` with `DP_p`
-  mapping everything into the first summand, `charpoly DP_p = X * charpoly N`.
-  More generally, it suffices that `dg_p ≠ 0` and that the range lies in `ker dg_p`.
-  The induced map on the one-dimensional quotient is then zero.
-* `TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul_charpoly_mapQ`,
-  `TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul_of_isCompl`: section-free and
-  invariant-complement splittings `charpoly DΦ_{T₀} = (X - 1) * charpoly (DΦ_{T₀} / (ℝ ∙ v p))`.
-* `TauCeti.eigenspace_mfderiv_flowOf_one_of_isCompl`,
-  `TauCeti.finrank_eigenspace_mfderiv_flowOf_one_of_isCompl`: since `DΦ_{T₀}` fixes `v p`
-  (`TauCeti.mfderiv_flowOf_apply_self_of_flowOf_eq`), its eigenspace for `1` is that of its
-  restriction to an invariant complement `ξ` of `ℝ ∙ v p`, plus the line of `v p`; so it is that
-  line exactly when `1` is not an eigenvalue of the restriction
-  (`TauCeti.eigenspace_mfderiv_flowOf_one_eq_span_iff_of_isCompl`).
-* `TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul`: the derivative `DΦ_{T₀}` of the time-`T₀`
-  map of the flow at `p`, the monodromy of the first variational equation along the orbit, has
-  characteristic polynomial `(X - 1) * charpoly N`; the factor `X - 1` comes from `DΦ_{T₀}` fixing
-  `v p` (`TauCeti.mfderiv_flowOf_apply_self`). Thus `N` and the monodromy have the same
-  eigenvalues other than `1`
-  (`TauCeti.hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mfderiv_flowOf`).
-  This eigenvalue comparison holds even in infinite dimension.
-* `TauCeti.quotientEquivOfIsCompl_conj_mapQ_mfderiv_flowOf_eq_normalReturnDerivative`,
-  `TauCeti.equivOfIsCompl_conj_normalReturnDerivative`: `Submodule.quotientEquivOfIsCompl`
-  conjugates the quotient monodromy on `T_p M ⧸ (ℝ ∙ v p)` to `N`, and projection along `v p`
-  (`Submodule.equivOfIsCompl`) conjugates `N` to the restriction of `DΦ_{T₀}` to any
-  `DΦ_{T₀}`-invariant complement `ξ` of `ℝ ∙ v p`.
-* `TauCeti.not_hasEigenvalue_returnDerivative_of_surjective`: if the linearization
-  `(τ, ξ) ↦ τ • v p + (DΦ_{T₀} - 1) ξ` of the closed-orbit equation is onto, the return is
-  nondegenerate in finite dimension.
-* `TauCeti.returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span`: if two fields return
-  to `p` at possibly different times with a common velocity line there, and their monodromies
-  agree up to multiplication by `c` modulo this line, so do their linearized return maps.
-* `TauCeti.returnDerivative_eq_smul_of_eqOn_compl`: the corresponding comparison for two
+* {forward}`TauCeti.charpoly_returnDerivative_eq_X_mul`: since
+  $`T_p M = \ker dg_p \oplus \mathbb{R} v p` with $`DP_p` mapping everything into the first summand,
+  $`\operatorname{charpoly}(DP_p) = X \cdot \operatorname{charpoly}(N)`. More generally, it suffices
+  that $`dg_p \ne 0` and that the range lies in $`\ker dg_p`. The induced map on the one-dimensional
+  quotient is then zero.
+* {forward}`TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul_charpoly_mapQ`,
+  {forward}`TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul_of_isCompl`: section-free and
+  invariant-complement splittings
+  $`\operatorname{charpoly}(D\Phi_{T_0}) = (X - 1) \cdot \operatorname{charpoly}(D\Phi_{T_0} / (\mathbb{R} \cdot v(p)))`.
+* {forward}`TauCeti.eigenspace_mfderiv_flowOf_one_of_isCompl`,
+  {forward}`TauCeti.finrank_eigenspace_mfderiv_flowOf_one_of_isCompl`: since $`D\Phi_{T_0}` fixes
+  $`v(p)` ({name}`TauCeti.mfderiv_flowOf_apply_self_of_flowOf_eq`), its eigenspace for $`1` is that
+  of its restriction to an invariant complement $`\xi` of $`\mathbb{R} \cdot v p`, plus the line of
+  $`v(p)`; so it is that line exactly when $`1` is not an eigenvalue of the restriction
+  ({forward}`TauCeti.eigenspace_mfderiv_flowOf_one_eq_span_iff_of_isCompl`).
+* {forward}`TauCeti.charpoly_mfderiv_flowOf_eq_X_sub_one_mul`: the derivative $`D\Phi_{T_0}` of the
+  time-$`T_0` map of the flow at $`p`, the monodromy of the first variational equation along the
+  orbit, has characteristic polynomial $`(X - 1) \cdot \operatorname{charpoly}(N)`; the factor
+  $`X - 1` comes from $`D\Phi_{T_0}` fixing $`v(p)` ({name}`TauCeti.mfderiv_flowOf_apply_self`).
+  Thus $`N` and the monodromy have the same eigenvalues other than $`1`
+  ({forward}`TauCeti.hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mfderiv_flowOf`). This
+  eigenvalue comparison holds even in infinite dimension.
+* {forward}`TauCeti.quotientEquivOfIsCompl_conj_mapQ_mfderiv_flowOf_eq_normalReturnDerivative`,
+  {forward}`TauCeti.equivOfIsCompl_conj_normalReturnDerivative`:
+  {name}`Submodule.quotientEquivOfIsCompl` conjugates the quotient monodromy on
+  $`T_p M / (\mathbb{R} \cdot v p)` to $`N`, and projection along $`v(p)`
+  ({name}`Submodule.equivOfIsCompl`) conjugates $`N` to the restriction of $`D\Phi_{T_0}` to any
+  $`D\Phi_{T_0}`-invariant complement $`\xi` of $`\mathbb{R} \cdot v p`.
+* {forward}`TauCeti.not_hasEigenvalue_returnDerivative_of_surjective`: if the linearization
+  $`(\tau, \xi) \mapsto \tau \cdot v(p) + (D\Phi_{T_0} - 1)\xi` of the closed-orbit equation is
+  onto, the return is nondegenerate in finite dimension.
+* {forward}`TauCeti.returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span`: if two fields
+  return to $`p` at possibly different times with a common velocity line there, and their
+  monodromies agree up to multiplication by $`c` modulo this line, so do their linearized return
+  maps.
+* {forward}`TauCeti.returnDerivative_eq_smul_of_eqOn_compl`: the corresponding comparison for two
   fields that reach the same point at possibly different times, then agree near the remaining
-  trajectory back to `p` (`TauCeti.mfderiv_flowOf_add_eq_of_eqOn`).
+  trajectory back to $`p` ({name}`TauCeti.mfderiv_flowOf_add_eq_of_eqOn`).
 
-As in `TauCeti.Geometry.Manifold.Flow.Return.Derivative`, `T₀` need not be the least period, and the
-return branch need not be the first return to the section.
+As in {module}`TauCeti.Geometry.Manifold.Flow.Return.Derivative`, $`T_0` need not be the least
+period, and the return branch need not be the first return to the section.
 
 ## References
 
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, AMS Graduate Studies in
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, AMS Graduate Studies in
   Mathematics 140, 2012, §12.2 (the Poincaré map, its derivative and the monodromy matrix).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §1.
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §1.
 -/
 
 public section
@@ -95,8 +103,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
   {v : (x : M) → TangentSpace I x} {g : M → ℝ} {T₀ : ℝ} {p : M}
 
-/-- **The linearized return map splits off the normal return derivative.** If the linearized
-return map takes values in `ker dg_p` and `dg_p ≠ 0`, its characteristic polynomial is `X` times
+/-- *The linearized return map splits off the normal return derivative.* If the linearized return
+map takes values in $`\ker dg_p` and $`dg_p \ne 0`, its characteristic polynomial is {name}`X` times
 that of the normal return derivative. This requires no closed return or transversality. -/
 theorem charpoly_returnDerivative_eq_X_mul [FiniteDimensional ℝ E]
     (hdg : (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ) ≠ 0)
@@ -126,8 +134,8 @@ variable (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
   (hP : (T₀, p) ∈ flowDomain v) (hp : flowOf v T₀ p = p)
 include hv hP hp
 
-/-- At a periodic point `p` with `flowOf v T₀ p = p`, the flow line `ℝ ∙ v p` is invariant under
-the monodromy `DΦ_{T₀}`. -/
+/-- At a periodic point {lean}`p` with {lean}`flowOf v T₀ p = p`, the flow line {lean}`ℝ ∙ v p` is
+invariant under the monodromy $`D\Phi_{T_0}`. -/
 theorem span_singleton_le_comap_mfderiv_flowOf [CompleteSpace E] :
     (ℝ ∙ v p) ≤ (ℝ ∙ v p).comap (mfderiv I I (flowOf v T₀) p).toLinearMap := by
   rw [Submodule.span_singleton_le_iff_mem]
@@ -139,9 +147,9 @@ section Charpoly
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Section-free characteristic polynomial of the monodromy.** If `p` returns to itself at time
-`T₀` with `v p ≠ 0`, the characteristic polynomial of `DΦ_{T₀}` splits as `X - 1` times that of the
-quotient endomorphism induced on `T_p M ⧸ (ℝ ∙ v p)`. -/
+/-- *Section-free characteristic polynomial of the monodromy.* If {lean}`p` returns to itself at
+time {lean}`T₀` with {lean}`v p ≠ 0`, the characteristic polynomial of $`D\Phi_{T_0}` splits as
+$`X - 1` times that of the quotient endomorphism induced on $`T_p M / (\mathbb{R} \cdot v p)`. -/
 theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul_charpoly_mapQ (hv0 : v p ≠ 0)
     {hL : (ℝ ∙ v p) ≤ (ℝ ∙ v p).comap (mfderiv I I (flowOf v T₀) p).toLinearMap} :
     (mfderiv I I (flowOf v T₀) p).toLinearMap.charpoly =
@@ -152,10 +160,10 @@ theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul_charpoly_mapQ (hv0 : v p ≠ 0)
   simpa using LinearMap.charpoly_eq_X_sub_C_mul_charpoly_mapQ (T := Mo) (a := 1)
     ⟨Module.End.mem_eigenspace_iff.2 (by rw [hfix, one_smul]), hv0⟩ hL
 
-/-- **Characteristic polynomial of the monodromy on an invariant complement.** If `p` returns to
-itself at time `T₀` with `v p ≠ 0`, `ξ` is a complement of `ℝ ∙ v p`, and `R : Module.End ℝ ξ`
-agrees with `DΦ_{T₀}` on `ξ`, the characteristic polynomial of `DΦ_{T₀}` is `X - 1` times that of
-`R`. -/
+/-- *Characteristic polynomial of the monodromy on an invariant complement.* If {lean}`p` returns to
+itself at time {lean}`T₀` with {lean}`v p ≠ 0`, {lean}`ξ` is a complement of {lean}`ℝ ∙ v p`, and
+{lean}`R : Module.End ℝ ξ` agrees with $`D\Phi_{T_0}` on {lean}`ξ`, the characteristic polynomial of
+$`D\Phi_{T_0}` is $`X - 1` times that of {lean}`R`. -/
 theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul_of_isCompl (hv0 : v p ≠ 0)
     {ξ : Submodule ℝ (TangentSpace I p)} (hξ : IsCompl ξ (ℝ ∙ v p))
     {R : Module.End ℝ ξ} (hR : ∀ w : ξ, (R w : TangentSpace I p) = mfderiv I I (flowOf v T₀) p w) :
@@ -166,10 +174,11 @@ theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul_of_isCompl (hv0 : v p ≠ 0)
 
 end Charpoly
 
-/-- **The eigenspace of the monodromy for `1` on an invariant complement.** If `p` returns to
-itself at time `T₀`, `ξ` is a complement of `ℝ ∙ v p`, and `R : Module.End ℝ ξ` agrees with
-`DΦ_{T₀}` on `ξ`, the vectors fixed by `DΦ_{T₀}` are the vectors of `ξ` fixed by `R`, plus the
-multiples of `v p`. -/
+/-- *The eigenspace of the monodromy for $`1` on an invariant complement.* If {lean}`p` returns to
+itself at time {lean}`T₀`, {lean}`ξ` is a complement of {lean}`ℝ ∙ v p`, and
+{lean}`R : Module.End ℝ ξ` agrees with $`D\Phi_{T_0}` on {lean}`ξ`, the vectors fixed by
+$`D\Phi_{T_0}` are the vectors of {lean}`ξ` fixed by {lean}`R`, plus the multiples of {lean}`v p`.
+-/
 theorem eigenspace_mfderiv_flowOf_one_of_isCompl [CompleteSpace E]
     {ξ : Submodule ℝ (TangentSpace I p)} (hξ : IsCompl ξ (ℝ ∙ v p))
     {R : Module.End ℝ ξ} (hR : ∀ w : ξ, (R w : TangentSpace I p) = mfderiv I I (flowOf v T₀) p w) :
@@ -196,10 +205,11 @@ theorem eigenspace_mfderiv_flowOf_one_of_isCompl [CompleteSpace E]
   · rw [Submodule.span_singleton_le_iff_mem, Module.End.mem_eigenspace_iff, one_smul]
     exact hfix
 
-/-- **Dimension of the eigenspace of the monodromy for `1`.** If `p` returns to itself at time
-`T₀` with `v p ≠ 0`, `ξ` is a complement of `ℝ ∙ v p`, and `R : Module.End ℝ ξ` agrees with
-`DΦ_{T₀}` on `ξ`, the fixed space of `DΦ_{T₀}` has one more dimension than that of `R` whenever
-the latter is finite-dimensional. The extra direction is `v p`. -/
+/-- *Dimension of the eigenspace of the monodromy for $`1`.* If {lean}`p` returns to itself at time
+{lean}`T₀` with {lean}`v p ≠ 0`, {lean}`ξ` is a complement of {lean}`ℝ ∙ v p`, and
+{lean}`R : Module.End ℝ ξ` agrees with $`D\Phi_{T_0}` on {lean}`ξ`, the fixed space of
+$`D\Phi_{T_0}` has one more dimension than that of {lean}`R` whenever the latter is
+finite-dimensional. The extra direction is {lean}`v p`. -/
 theorem finrank_eigenspace_mfderiv_flowOf_one_of_isCompl [CompleteSpace E]
     (hv0 : v p ≠ 0)
     {ξ : Submodule ℝ (TangentSpace I p)} (hξ : IsCompl ξ (ℝ ∙ v p))
@@ -215,9 +225,10 @@ theorem finrank_eigenspace_mfderiv_flowOf_one_of_isCompl [CompleteSpace E]
     finrank_span_singleton hv0] at hsum
   rw [eigenspace_mfderiv_flowOf_one_of_isCompl hv hP hp hξ hR, hsum]
 
-/-- **Nondegeneracy through the monodromy.** If `p` returns to itself at time `T₀`, `ξ` is a
-complement of `ℝ ∙ v p`, and `R : Module.End ℝ ξ` agrees with `DΦ_{T₀}` on `ξ`, the eigenspace of
-`DΦ_{T₀}` for `1` is the line of `v p` exactly when `1` is not an eigenvalue of `R`. -/
+/-- *Nondegeneracy through the monodromy.* If {lean}`p` returns to itself at time {lean}`T₀`,
+{lean}`ξ` is a complement of {lean}`ℝ ∙ v p`, and {lean}`R : Module.End ℝ ξ` agrees with
+$`D\Phi_{T_0}` on {lean}`ξ`, the eigenspace of $`D\Phi_{T_0}` for $`1` is the line of {lean}`v p`
+exactly when $`1` is not an eigenvalue of {lean}`R`. -/
 theorem eigenspace_mfderiv_flowOf_one_eq_span_iff_of_isCompl [CompleteSpace E]
     {ξ : Submodule ℝ (TangentSpace I p)} (hξ : IsCompl ξ (ℝ ∙ v p))
     {R : Module.End ℝ ξ} (hR : ∀ w : ξ, (R w : TangentSpace I p) = mfderiv I I (flowOf v T₀) p w) :
@@ -253,10 +264,11 @@ variable (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
   (hgv : mvfderiv I g p (v p) ≠ 0)
 include hv hP hp hgv
 
-/-- **Quotient-monodromy conjugacy to the normal return derivative.** For any local section
-`{g = g p}` transverse to `v` at a periodic point `p`, identifying `T_p M ⧸ (ℝ ∙ v p)` with
-`ker dg_p` via `Submodule.quotientEquivOfIsCompl` conjugates the quotient monodromy on
-`T_p M ⧸ (ℝ ∙ v p)` to `TauCeti.normalReturnDerivative`. -/
+/-- *Quotient-monodromy conjugacy to the normal return derivative.* For any local section
+$`\{g = g(p)\}` transverse to {lean}`v` at a periodic point {lean}`p`, identifying
+$`T_p M / (\mathbb{R} \cdot v p)` with $`\ker dg_p` via {name}`Submodule.quotientEquivOfIsCompl`
+conjugates the quotient monodromy on $`T_p M / (\mathbb{R} \cdot v p)` to
+{name}`TauCeti.normalReturnDerivative`. -/
 theorem quotientEquivOfIsCompl_conj_mapQ_mfderiv_flowOf_eq_normalReturnDerivative
     [CompleteSpace E]
     {hL : (ℝ ∙ v p) ≤ (ℝ ∙ v p).comap (mfderiv I I (flowOf v T₀) p).toLinearMap}
@@ -282,10 +294,10 @@ theorem quotientEquivOfIsCompl_conj_mapQ_mfderiv_flowOf_eq_normalReturnDerivativ
     Submodule.projectionOnto_apply_of_mem_left _ hDP]
   exact (coe_normalReturnDerivative_apply w).symm
 
-/-- **Invariant-complement monodromy conjugacy.** If `ξ` is any `DΦ_{T₀}`-invariant complement of
-`ℝ ∙ v p` at a periodic point `p` and `R : Module.End ℝ ξ` agrees with `DΦ_{T₀}` on `ξ`, projection
-along `v p` (`Submodule.equivOfIsCompl`) conjugates the normal return derivative on `ker dg_p` to
-`R`. -/
+/-- *Invariant-complement monodromy conjugacy.* If {lean}`ξ` is any $`D\Phi_{T_0}`-invariant
+complement of {lean}`ℝ ∙ v p` at a periodic point {lean}`p` and {lean}`R : Module.End ℝ ξ` agrees
+with $`D\Phi_{T_0}` on {lean}`ξ`, projection along {lean}`v p` ({name}`Submodule.equivOfIsCompl`)
+conjugates the normal return derivative on $`\ker dg_p` to {lean}`R`. -/
 theorem equivOfIsCompl_conj_normalReturnDerivative [CompleteSpace E]
     {h : LinearMap.range (returnDerivative v g T₀ p) ≤
       LinearMap.ker (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ)}
@@ -299,10 +311,11 @@ theorem equivOfIsCompl_conj_normalReturnDerivative [CompleteSpace E]
       (hL := hL),
     LinearEquiv.conj_symm_conj, Submodule.quotientEquivOfIsCompl_conj_mapQ hξ hL hR]
 
-/-- **The monodromy and the normal return derivative.** If `p` returns to itself at time `T₀`, the
-characteristic polynomial of the derivative `DΦ_{T₀}` at `p` of the time-`T₀` map of the flow is
-`X - 1` times that of the normal return derivative of any transverse section through `p`. The
-factor `X - 1` comes from `DΦ_{T₀}` fixing `v p` (`TauCeti.mfderiv_flowOf_apply_self`). -/
+/-- *The monodromy and the normal return derivative.* If {lean}`p` returns to itself at time
+{lean}`T₀`, the characteristic polynomial of the derivative $`D\Phi_{T_0}` at {lean}`p` of the
+time-{lean}`T₀` map of the flow is $`X - 1` times that of the normal return derivative of any
+transverse section through {lean}`p`. The factor $`X - 1` comes from $`D\Phi_{T_0}` fixing
+{lean}`v p` ({name}`TauCeti.mfderiv_flowOf_apply_self`). -/
 theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul [FiniteDimensional ℝ E]
     {h : LinearMap.range (returnDerivative v g T₀ p) ≤
       LinearMap.ker (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ)} :
@@ -316,7 +329,7 @@ theorem charpoly_mfderiv_flowOf_eq_X_sub_one_mul [FiniteDimensional ℝ E]
     LinearEquiv.charpoly_conj]
 
 /-- The eigenvalues of the normal return derivative are those of the monodromy modulo
-the flow line, including at `μ = 1`. -/
+the flow line, including at $`\mu = 1`. -/
 theorem hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mapQ_mfderiv_flowOf
     [CompleteSpace E]
     {hL : (ℝ ∙ v p) ≤ (ℝ ∙ v p).comap (mfderiv I I (flowOf v T₀) p).toLinearMap}
@@ -333,10 +346,10 @@ theorem hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mapQ_mfderiv_flow
     (fun x ↦ ?_) μ
   rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply]
 
-/-- **The normal return derivative and the monodromy have the same eigenvalues other than
-`1`.** If `p` returns to itself at time `T₀`, every `μ ≠ 1` is an eigenvalue of the normal return
-derivative exactly when it is an eigenvalue of the derivative `DΦ_{T₀}` at `p` of the time-`T₀` map
-of the flow. -/
+/-- *The normal return derivative and the monodromy have the same eigenvalues other than $`1`.* If
+{lean}`p` returns to itself at time {lean}`T₀`, every $`\mu \ne 1` is an eigenvalue of the normal
+return derivative exactly when it is an eigenvalue of the derivative $`D\Phi_{T_0}` at {lean}`p` of
+the time-{lean}`T₀` map of the flow. -/
 theorem hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mfderiv_flowOf [CompleteSpace E]
     {h : LinearMap.range (returnDerivative v g T₀ p) ≤
       LinearMap.ker (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ)} {μ : ℝ} (hμ : μ ≠ 1) :
@@ -359,11 +372,12 @@ theorem hasEigenvalue_normalReturnDerivative_iff_hasEigenvalue_mfderiv_flowOf [C
 
 include hg
 
-/-- **A transverse linearized closed-orbit equation is a nondegenerate return.** If `p` returns to
-itself at time `T₀` and every tangent vector `u` at `p` is `τ • v p + (DΦ_{T₀} ξ - ξ)` for some
-`τ` and `ξ`, that is, if the linearization `(τ, ξ) ↦ τ • v p + (DΦ_{T₀} - 1) ξ` of the closed-orbit
-equation `Φ_t(x) = x` at `(T₀, p)` is onto, then `1` is not an eigenvalue of the linearized return
-map of any section `{g = g p}` transverse to `v`. -/
+/-- *A transverse linearized closed-orbit equation is a nondegenerate return.* If {lean}`p` returns
+to itself at time {lean}`T₀` and every tangent vector $`u` at {lean}`p` is
+$`\tau \cdot v(p) + (D\Phi_{T_0}\xi - \xi)` for some $`\tau` and $`\xi`, that is, if the
+linearization $`(\tau, \xi) \mapsto \tau \cdot v(p) + (D\Phi_{T_0} - 1)\xi` of the closed-orbit
+equation $`\Phi_t(x) = x` at $`(T_0, p)` is onto, then $`1` is not an eigenvalue of the linearized
+return map of any section $`\{g = g(p)\}` transverse to {lean}`v`. -/
 theorem not_hasEigenvalue_returnDerivative_of_surjective [FiniteDimensional ℝ E]
     (hsurj : ∀ u : TangentSpace I p, ∃ τ : ℝ, ∃ ξ : TangentSpace I p,
       mfderiv I I (flowOf v T₀) p ξ = u + ξ - τ • v p) :
@@ -401,10 +415,10 @@ theorem not_hasEigenvalue_returnDerivative_of_surjective [FiniteDimensional ℝ 
       hv hP hp hgv 1 (hL := hL)] at h
   exact hQ h
 
-/-- **Rescaling the monodromy transversally rescales the linearized return map.** Suppose
-`v` and `w` return to `p` at times `T₀` and `S`, respectively, with the same velocity line. If
-the monodromy of `w` is `c` times that of `v` modulo this line, the linearized return maps on any
-common transverse section satisfy `DP^w_p = c • DP^v_p`. -/
+/-- *Rescaling the monodromy transversally rescales the linearized return map.* Suppose {lean}`v`
+and {lean}`w` return to {lean}`p` at times {lean}`T₀` and {lean}`S`, respectively, with the same
+velocity line. If the monodromy of {lean}`w` is {lean}`c` times that of {lean}`v` modulo this line,
+the linearized return maps on any common transverse section satisfy $`DP^w_p = c \cdot DP^v_p`. -/
 theorem returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span [CompleteSpace E]
     {w : (x : M) → TangentSpace I x} {S : ℝ}
     (hw : CMDiff 1 (fun y ↦ (⟨y, w y⟩ : TangentBundle I M))) (hPw : (S, p) ∈ flowDomain w)
@@ -438,12 +452,13 @@ theorem returnDerivative_eq_smul_of_mfderiv_flowOf_sub_smul_mem_span [CompleteSp
 
 end Return
 
-/-- **Perturbing a closed orbit off a closed set.** Let `v` return to `p` at time `T₀`. Suppose
-`w` at time `τ` reaches the same point from `p` as `v` at time `σ`, and the derivative of this
-time-`τ` map is that of the time-`σ` map composed with a map acting as multiplication by `c`
-modulo `ℝ ∙ v p`. If the fields agree off a closed set avoided by the trajectory of `v` between
-times `σ` and `T₀`, then `w` returns to `p` at time `τ + (T₀ - σ)` and its linearized return
-map is `c` times that of `v`. The remaining leg can run in either direction. -/
+/-- *Perturbing a closed orbit off a closed set.* Let {lean}`v` return to {lean}`p` at time
+{lean}`T₀`. Suppose {lean}`w` at time {lean}`τ` reaches the same point from {lean}`p` as {lean}`v`
+at time {lean}`σ`, and the derivative of this time-{lean}`τ` map is that of the time-{lean}`σ` map
+composed with a map acting as multiplication by {lean}`c` modulo {lean}`ℝ ∙ v p`. If the fields
+agree off a closed set avoided by the trajectory of {lean}`v` between times {lean}`σ` and
+{lean}`T₀`, then {lean}`w` returns to {lean}`p` at time $`\tau + (T_0 - \sigma)` and its linearized
+return map is {lean}`c` times that of {lean}`v`. The remaining leg can run in either direction. -/
 theorem returnDerivative_eq_smul_of_eqOn_compl [CompleteSpace E] {w : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hP : (T₀, p) ∈ flowDomain v)
     (hp : flowOf v T₀ p = p) {σ τ c : ℝ} (hσ : (σ, p) ∈ flowDomain v)

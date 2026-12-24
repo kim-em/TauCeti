@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Pullback
 
+set_option doc.verso true
+
 /-!
 # Smooth pullback comparison for associated bundles
 
@@ -15,17 +17,18 @@ Associating after pullback and pulling back after associating have the same loca
 coordinates. Their canonical comparison is therefore a diffeomorphism for the native charts
 through the fibre. The family criterion below also applies within arbitrary subsets.
 
-The comparison itself only needs a continuous base map: the two chart systems agree even
-before smoothness of their transitions is established. When the principal bundle, action and
-base map are smooth, install the theorem `TauCeti.AssociatedBundle.contMDiffFiberBundle`
-as a local instance (for example with `haveI`). Together with the instance
-`TauCeti.ContMDiffFiberBundle.pullback`, it supplies `C^n` bundle structures on both sides
-and hence `C^n` manifold structures on their total spaces. No linearity of the fibre action
-is needed.
+The comparison itself only needs a continuous base map: the two chart systems agree even before
+smoothness of their transitions is established. When the principal bundle, action and base map are
+smooth, install the theorem
+{name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Associated.Basic")}`TauCeti.AssociatedBundle.contMDiffFiberBundle`
+as a local instance (for example with {tactic}`haveI`). Together with the instance
+{name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Pullback.Basic")}`TauCeti.ContMDiffFiberBundle.pullback`,
+it supplies $`C^n` bundle structures on both sides and hence $`C^n` manifold structures on their
+total spaces. No linearity of the fibre action is needed.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   §§10.7 and 10.11.
 -/
 
@@ -53,8 +56,8 @@ variable {n : ℕ∞ω} {𝕜 B B' G F M : Type*} [NontriviallyNormedField 𝕜]
   [∀ b, Nonempty (AssociatedBundle G P F b)]
   {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B] (f : K)
 
-/-- A family is `C^n` in the associated pullback bundle exactly when its image under the
-canonical comparison is `C^n` in the pullback associated bundle. -/
+/-- A family is $`C^n` in the associated pullback bundle exactly when its image under the
+canonical comparison is $`C^n` in the pullback associated bundle. -/
 theorem contMDiffWithinAt_pullbackHomeomorph_iff
     {q : M → TotalSpace F (AssociatedBundle G ((f : B' → B) *ᵖ P) F)}
     {s : Set M} {x₀ : M} :
@@ -74,8 +77,8 @@ theorem contMDiffWithinAt_pullbackHomeomorph_iff
   · exact trivializationAt_pullbackEquiv_snd f
       (mem_baseSet_trivializationAt G P (f (q x₀).proj)) _
 
-/-- A family is `C^n` in the associated pullback bundle exactly when its image under the
-canonical comparison is `C^n` in the pullback associated bundle. -/
+/-- A family is $`C^n` in the associated pullback bundle exactly when its image under the
+canonical comparison is $`C^n` in the pullback associated bundle. -/
 theorem contMDiff_pullbackHomeomorph_iff
     {q : M → TotalSpace F (AssociatedBundle G ((f : B' → B) *ᵖ P) F)} :
     ContMDiff IM (IB'.prod IF) n (fun x ↦ ManifoldTotalSpace.homeomorph F _ (q x)) ↔

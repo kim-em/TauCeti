@@ -13,99 +13,111 @@ import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Fredholm.LevelSet.FiniteDimensional
 import TauCeti.Geometry.Manifold.Boundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed-orbit equation on a transverse section
 
-Let `V` be a family of vector fields on a boundaryless manifold `M` modelled on a
-finite-dimensional space `E`, indexed by a finite-dimensional space `Λ`, and let `p` lie on a
-closed orbit of `V 0` of period `T₀` with `V 0 p ≠ 0`. The density step of the Kupka–Smale theorem
-(`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`) solves the
-closed-orbit equation `Φ^{V w}_t(x) = x` in the unknowns `(t, x)`, which has one more unknown than
-equations, so the parametric transversality theorem needs the family to be `C²` there. This file
-removes the time translation by restricting the unknown to a transverse section, and proves the
-same conclusion for `C¹` families.
+Let $`V` be a family of vector fields on a boundaryless manifold $`M` modelled on a
+finite-dimensional space $`E`, indexed by a finite-dimensional space $`\Lambda`, and let $`p` lie on
+a closed orbit of $`V(0)` of period $`T_0` with $`V 0 p \ne 0`. The density step of the Kupka–Smale
+theorem
+({name (scope := "TauCeti.Geometry.Manifold.Flow.KupkaSmale")}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top`)
+solves the closed-orbit equation $`\Phi^{V w}_t(x) = x` in the unknowns $`(t, x)`, which has one
+more unknown than equations, so the parametric transversality theorem needs the family to be $`C^2`
+there. This file removes the time translation by restricting the unknown to a transverse section,
+and proves the same conclusion for $`C^1` families.
 
-**The section equation.** Choose a linear form `ℓ` on `E` with `ℓ (V 0 p) ≠ 0` and cut out the
-section `{ℓ ∘ φ = ℓ (φ p)}` through `p`, with `φ` the extended chart at `p`. The return branches
-`P_w` of the fields `V w` to this section near `(0, p)` are the transition map of the vertical field
-`(w, x) ↦ (0, V w x)` on `Λ × M` (`TauCeti.verticalField`), so they form a `C¹` family. Read in the
-chart, the fixed points of `P_w` on the section are the zeros of
+*The section equation.* Choose a linear form $`\mathcal{l}` on $`E` with
+$`\mathcal{l} (V 0 p) \ne 0` and cut out the section
+$`\{\mathcal{l} \circ \varphi = \mathcal{l}(\varphi(p))\}` through $`p`, with $`\varphi` the
+extended chart at $`p`. The return branches $`P_w` of the fields $`V(w)` to this section near
+$`(0, p)` are the transition map of the vertical field $`(w, x) \mapsto (0, V w x)` on
+$`\Lambda \times M` ({name}`TauCeti.verticalField`), so they form a $`C^1` family. Read in the
+chart, the fixed points of $`P_w` on the section are the zeros of
 
-`F(y, w) = π (φ (P_w (φ⁻¹ (φ p + y))) - (φ p + y))`,  `y ∈ ker ℓ`,
+$`F(y, w) = \pi(\varphi(P_w(\varphi^{-1}(\varphi(p) + y))) - (\varphi(p) + y))`,
+$`y \in \ker \mathcal{l}`,
 
-where `π` is the projection of `E` onto `ker ℓ` along `V 0 p`. Both its unknown `y` and its value
-lie in `ker ℓ`, so the parametric transversality theorem
-(`TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`) applies at
-regularity `C¹`.
+where $`\pi` is the projection of $`E` onto $`\ker \mathcal{l}` along $`V(0)(p)`. Both its unknown
+$`y` and its value lie in $`\ker \mathcal{l}`, so the parametric transversality theorem
+({name}`TauCeti.exists_mem_nhds_addHaar_setOf_exists_not_surjective_fderiv_comp_inl_eq_zero`)
+applies at regularity $`C^1`.
 
-* `F` is `C¹` at the origin and vanishes there.
-* Its derivative in the parameter `w'` at the origin is `π (D w')`, where `D` is the derivative of
-  `w ↦ Φ^{V w}_{T₀}(p)`: the change of the hitting time only adds a multiple of `V 0 p`, which `π`
-  kills. The full derivative is onto when the range of `D` and `V 0 p` span `T_p M`.
-* At a zero `(y, w)` of `F` near the origin, the point `x = φ⁻¹ (φ p + y)` is a fixed point of
-  `P_w`, and the derivative of `F` in `y` is `DP_w - 1` read on `ker ℓ`. If it is onto, it is
-  injective, so `1` is not an eigenvalue of the linearized return map of `x`.
+* $`F` is $`C^1` at the origin and vanishes there.
+* Its derivative in the parameter $`w'` at the origin is $`\pi(D(w'))`, where $`D` is the derivative
+  of $`w \mapsto \Phi^{V w}_{T_0}(p)`: the change of the hitting time only adds a multiple of
+  $`V(0)(p)`, which $`\pi` kills. The full derivative is onto when the range of $`D` and $`V(0)(p)`
+  span $`T_p M`.
+* At a zero $`(y, w)` of $`F` near the origin, the point $`x = \varphi^{-1}(\varphi(p) + y)` is a
+  fixed point of $`P_w`, and the derivative of $`F` in $`y` is $`DP_w - 1` read on
+  $`\ker \mathcal{l}`. If it is onto, it is injective, so $`1` is not an eigenvalue of the
+  linearized return map of $`x`.
 
-The local results also apply to Banach spaces and arbitrary continuous linear maps
-`π : E →L[ℝ] ker ℓ`. Writing `ρ` for the canonical projection above, the parameter derivative
-becomes `π (ρ (D w'))`. If `π` maps the kernel onto itself, the same spanning condition gives
-surjectivity of the full derivative at the origin. Injectivity of `π` on the kernel suffices
-to identify zeros with fixed points. To exclude eigenvalue `1` we use injectivity of the
-derivative in `y` at a zero. Only in finite dimension do we infer this from surjectivity in `y`.
+The local results also apply to Banach spaces and arbitrary continuous linear maps $`\pi` from $`E`
+to $`\ker \mathcal{l}`. Writing $`\rho` for the canonical projection above, the parameter derivative
+becomes $`\pi(\rho(D(w')))`. If $`\pi` maps the kernel onto itself, the same spanning condition
+gives surjectivity of the full derivative at the origin. Injectivity of $`\pi` on the kernel
+suffices to identify zeros with fixed points. To exclude eigenvalue $`1` we use injectivity of the
+derivative in $`y` at a zero. Only in finite dimension do we infer this from surjectivity in $`y`.
 
-Every closed orbit near `p` with period near `T₀` meets the section near `p`, at a point where its
-nondegeneracy can be read off; by `TauCeti.hasEigenvalue_returnDerivative_iff` nondegeneracy does
-not depend on the section or the base point on the orbit.
+Every closed orbit near $`p` with period near $`T_0` meets the section near $`p`, at a point where
+its nondegeneracy can be read off; by {name}`TauCeti.hasEigenvalue_returnDerivative_iff`
+nondegeneracy does not depend on the section or the base point on the orbit.
 
 ## Main definitions
 
-The chart displacement map `ModelWithCorners.extChartAtSymmAdd`, restricted to the kernel of the
-defining form, parametrizes the level of `TauCeti.TransverseSection.levelFun` through the base
-point. In `TauCeti.TransverseSection`, the vertical field supplies the `hittingTime` and
-`returnMap` used in `equation`. These constructions work for Banach model and parameter spaces.
+The chart displacement map {name}`ModelWithCorners.extChartAtSymmAdd`, restricted to the kernel of
+the defining form, parametrizes the level of {forward}`TauCeti.TransverseSection.levelFun` through
+the base point. The vertical field supplies the
+{forward (full := TauCeti.TransverseSection.hittingTime)}`hittingTime` and
+{forward (full := TauCeti.TransverseSection.returnMap)}`returnMap` used in
+{forward (full := TauCeti.TransverseSection.equation)}`equation`. These constructions work for
+Banach model and parameter spaces.
 
 ## Main results
 
-* `TauCeti.TransverseSection.levelFun_extChartAtSymmAdd` puts displacements in the kernel
+* {forward}`TauCeti.TransverseSection.levelFun_extChartAtSymmAdd` puts displacements in the kernel
   on the level through the base point.
-* `TauCeti.TransverseSection.hittingTime_base` gives the prescribed time at the base point.
-  `TauCeti.TransverseSection.returnMap_base` shows that a closed orbit fixes the base point.
-* `TauCeti.TransverseSection.eventually_mem_flowDomain_hittingTime` gives nearby domain
-  membership and `TauCeti.TransverseSection.tendsto_flowOf_hittingTime` gives convergence
+* {forward}`TauCeti.TransverseSection.hittingTime_base` gives the prescribed time at the base point.
+  {forward}`TauCeti.TransverseSection.returnMap_base` shows that a closed orbit fixes the base
+  point.
+* {forward}`TauCeti.TransverseSection.eventually_mem_flowDomain_hittingTime` gives nearby domain
+  membership and {forward}`TauCeti.TransverseSection.tendsto_flowOf_hittingTime` gives convergence
   to the base endpoint, even without transversality.
 * For a transverse hit at this endpoint,
-  `TauCeti.TransverseSection.eventually_levelFun_flowOf_hittingTime_eq` gives landing on its
-  level and `TauCeti.TransverseSection.eventually_eq_hittingTime_iff` gives local uniqueness.
-  `TauCeti.TransverseSection.eventually_eventuallyEq_snd_returnMap` identifies the return germ
-  with that of the individual field.
-* `TauCeti.TransverseSection.contMDiffAt_hittingTime` and
-  `TauCeti.TransverseSection.contMDiffAt_returnMap` give joint `C^n` regularity in the parameter
-  and initial point for `1 ≤ n ≤ ∞`, including the constant-time case. Both use regularity
-  of the field and level. The return map also needs the base time in the flow domain.
-* `TauCeti.TransverseSection.contDiffAt_equation_zero` gives `C^n` regularity at the origin
-  when the base trajectory is defined at `T₀` and its endpoint lies in the chart.
-  `TauCeti.TransverseSection.equation_zero` gives vanishing there for a closed return.
-* `TauCeti.TransverseSection.eventually_equation_eq_zero_iff_flowOf_eq` identifies nearby
+  {forward}`TauCeti.TransverseSection.eventually_levelFun_flowOf_hittingTime_eq` gives landing on
+  its level and {forward}`TauCeti.TransverseSection.eventually_eq_hittingTime_iff` gives local
+  uniqueness. {forward}`TauCeti.TransverseSection.eventually_eventuallyEq_snd_returnMap` identifies
+  the return germ with that of the individual field.
+* {forward}`TauCeti.TransverseSection.contMDiffAt_hittingTime` and
+  {forward}`TauCeti.TransverseSection.contMDiffAt_returnMap` give joint $`C^n` regularity in the
+  parameter and initial point for $`1 \le n \le \infty`, including the constant-time case. Both use
+  regularity of the field and level. The return map also needs the base time in the flow domain.
+* {forward}`TauCeti.TransverseSection.contDiffAt_equation_zero` gives $`C^n` regularity at the
+  origin when the base trajectory is defined at $`T_0` and its endpoint lies in the chart.
+  {forward}`TauCeti.TransverseSection.equation_zero` gives vanishing there for a closed return.
+* {forward}`TauCeti.TransverseSection.eventually_equation_eq_zero_iff_flowOf_eq` identifies nearby
   zeros with returns at the hitting time.
-* `TauCeti.TransverseSection.fderiv_equation_zero_inr_apply` computes the parameter derivative.
-  `TauCeti.TransverseSection.eventually_fderiv_equation_inl_apply` computes the derivative
-  along the section at nearby zeros.
-* `TauCeti.TransverseSection.eventually_exists_equation_eq_zero` gives nearby flow-domain
+* {forward}`TauCeti.TransverseSection.fderiv_equation_zero_inr_apply` computes the parameter
+  derivative. {forward}`TauCeti.TransverseSection.eventually_fderiv_equation_inl_apply` computes the
+  derivative along the section at nearby zeros.
+* {forward}`TauCeti.TransverseSection.eventually_exists_equation_eq_zero` gives nearby flow-domain
   membership and sends nearby closed orbits to zeros of the section equation.
-* `TauCeti.TransverseSection.eventually_not_hasEigenvalue_returnDerivative_extChartAtSymmAdd`
-  gives nondegeneracy for Banach models at nearby zeros where the derivative in `y`
-  is injective.
-* `TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top_of_ne_zero`:
-  for a `C¹` family `V` satisfying the spanning condition at a closed orbit with `V 0 p ≠ 0`,
-  there is a neighbourhood of `(0, T₀, p)` inside the flow domain where, for almost every `w`,
-  every return of `V w` is nondegenerate.
+* {forward}`TauCeti.TransverseSection.eventually_not_hasEigenvalue_returnDerivative_extChartAtSymmAdd`
+  gives nondegeneracy for Banach models at nearby zeros where the derivative in $`y` is injective.
+* {forward}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top_of_ne_zero`:
+  for a $`C^1` family $`V` satisfying the spanning condition at a closed orbit with $`V 0 p \ne 0`,
+  there is a neighbourhood of $`(0, T_0, p)` inside the flow domain where, for almost every $`w`,
+  every return of $`V(w)` is nondegenerate.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Poincaré map and the Kupka–Smale theorem).
 -/
 
@@ -127,7 +139,8 @@ namespace TransverseSection
 
 /-! ### The transverse section in chart coordinates -/
 
-/-- The function `x ↦ ℓ (φ x)` cutting out the section, with `φ` the extended chart at `p`. -/
+/-- The function $`x \mapsto \mathcal{l}(\varphi(x))` cutting out the section, with $`\varphi` the
+extended chart at {lean}`p`. -/
 def levelFun (p : M) (ℓ : E →L[ℝ] ℝ) : M → ℝ :=
   fun x ↦ ℓ (extChartAt I p x)
 
@@ -137,7 +150,7 @@ theorem levelFun_def {p : M} :
   funext x
   rw [levelFun, comp_apply]
 
-/-- Read the defining function of the section in the extended chart at `p`. -/
+/-- Read the defining function of the section in the extended chart at {lean}`p`. -/
 theorem levelFun_apply {p x : M} : levelFun (I := I) p ℓ x = ℓ (extChartAt I p x) := by
   rw [levelFun_def, comp_apply]
 
@@ -173,7 +186,7 @@ end Coordinates
 
 variable {p : M}
 
-/-- The section function is `C^n` on the chart source of a `C^n` manifold. -/
+/-- The section function is $`C^n` on the chart source of a $`C^n` manifold. -/
 theorem contMDiffAt_levelFun {n : ℕ∞ω} [IsManifold I n M] {x : M}
     (hx : x ∈ (extChartAt I p).source) :
     ContMDiffAt I 𝓘(ℝ) n (levelFun (I := I) p ℓ) x :=
@@ -237,12 +250,13 @@ section Banach
 
 variable [CompleteSpace E] [CompleteSpace Λ]
 
-/-- The hitting time of the vertical field near `T₀` and `(0, p)`. For a jointly C¹ family with
-`(T₀, p)` in the flow domain of `V 0`, the target is the level of `levelFun p ℓ` through the
-endpoint `q = flowOf (V 0) T₀ p`. If this function is C¹ at `q` with nonzero derivative along
-`V 0 q`, nearby trajectories reach that level at a unique nearby time. When `q = p`, this is
-the section through `p` and the transversality condition is `ℓ (V 0 p) ≠ 0`. Outside the hitting
-hypotheses the chosen time is constant and need not give a hit. -/
+/-- The hitting time of the vertical field near {lean}`T₀` and $`(0, p)`. For a jointly C¹ family
+with $`(T_0, p)` in the flow domain of {lean}`V 0`, the target is the level of
+{lean}`levelFun (I := I) p ℓ` through the endpoint $`q = \operatorname{flowOf}(V(0), T_0, p)`. If
+this function is C¹ at $`q` with nonzero derivative along $`V(0)(q)`, nearby trajectories reach that
+level at a unique nearby time. When $`q = p`, this is the section through {lean}`p` and the
+transversality condition is {lean}`ℓ (V 0 p) ≠ 0`. Outside the hitting hypotheses the chosen time is
+constant and need not give a hit. -/
 def hittingTime (V : Λ → (x : M) → TangentSpace I x) (p : M) (T₀ : ℝ)
     (ℓ : E →L[ℝ] ℝ) : Λ × M → ℝ :=
   flowHittingTime (verticalField 𝓘(ℝ, Λ) V) (levelFun (I := I) p ℓ ∘ Prod.snd) T₀ (0, p)
@@ -258,9 +272,10 @@ theorem hittingTime_def :
 theorem hittingTime_base : hittingTime V p T₀ ℓ (0, p) = T₀ := by
   rw [hittingTime_def, flowHittingTime_self]
 
-/-- The transition of the vertical field at `hittingTime`. Under the local hitting hypotheses
-above it preserves the parameter and reaches the level through `flowOf (V 0) T₀ p`. If the base
-trajectory returns to `p`, restriction to the section through `p` gives the return branches. -/
+/-- The transition of the vertical field at {name}`hittingTime`. Under the local hitting hypotheses
+above it preserves the parameter and reaches the level through {lean}`flowOf (V 0) T₀ p`. If the
+base trajectory returns to {lean}`p`, restriction to the section through {lean}`p` gives the return
+branches. -/
 def returnMap (V : Λ → (x : M) → TangentSpace I x) (p : M) (T₀ : ℝ)
     (ℓ : E →L[ℝ] ℝ) : Λ × M → Λ × M :=
   flowTransition (verticalField 𝓘(ℝ, Λ) V) (levelFun (I := I) p ℓ ∘ Prod.snd) T₀ (0, p)
@@ -271,10 +286,12 @@ theorem returnMap_def :
       flowTransition (verticalField 𝓘(ℝ, Λ) V) (levelFun (I := I) p ℓ ∘ Prod.snd) T₀ (0, p) := by
   rw [returnMap]
 
-/-- The displacement `φ (P_w (φ⁻¹ (φ p + y))) - (φ p + y)` of the transition `P_w` in the chart
-`φ` at `p`, mapped by `π` to `ker ℓ`. Under the hypotheses of `hittingTime`, the transition lands
-on the level through `flowOf (V 0) T₀ p`. When this endpoint equals `p` and `π` is injective on
-`ker ℓ`, nearby zeros are precisely the fixed points of the return branches on the section. -/
+/-- The displacement $`\varphi(P_w(\varphi^{-1}(\varphi(p) + y))) - (\varphi(p) + y)` of the
+transition $`P_w` in the chart $`\varphi` at {lean}`p`, mapped by {lean}`π` to $`\ker \mathcal{l}`.
+Under the hypotheses of {name}`hittingTime`, the transition lands on the level through
+{lean}`flowOf (V 0) T₀ p`. When this endpoint equals {lean}`p` and {lean}`π` is injective on
+$`\ker \mathcal{l}`, nearby zeros are precisely the fixed points of the return branches on the
+section. -/
 def equation (V : Λ → (x : M) → TangentSpace I x) (p : M) (T₀ : ℝ)
     (ℓ : E →L[ℝ] ℝ) (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)) :
     LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) × Λ → LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) :=
@@ -314,7 +331,7 @@ include hV₀ hret
 theorem returnMap_base : returnMap V p T₀ ℓ (0, p) = (0, p) := by
   rw [returnMap_apply hV₀, hittingTime_base, flowOf_apply, hret]
 
-/-- The equation vanishes at zero for every choice of the linear map `π`. -/
+/-- The equation vanishes at zero for every choice of the linear map {lean}`π`. -/
 @[simp]
 theorem equation_zero (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)) :
     equation V p T₀ ℓ π 0 = 0 := by
@@ -330,8 +347,8 @@ variable [IsManifold I n M]
 
 include hn hVn
 
-/-- For a jointly `C^n` family and a level function `C^n` at the base endpoint, the chosen
-time is jointly `C^n` at `(0, p)`. Outside the transverse hitting hypotheses it is constant. -/
+/-- For a jointly $`C^n` family and a level function $`C^n` at the base endpoint, the chosen
+time is jointly $`C^n` at $`(0, p)`. Outside the transverse hitting hypotheses it is constant. -/
 theorem contMDiffAt_hittingTime
     (hg : ContMDiffAt I 𝓘(ℝ) n (levelFun (I := I) p ℓ) (flowOf (V 0) T₀ p)) :
     ContMDiffAt (𝓘(ℝ, Λ).prod I) 𝓘(ℝ) n (hittingTime V p T₀ ℓ) (0, p) :=
@@ -339,15 +356,15 @@ theorem contMDiffAt_hittingTime
 
 include hP
 
-/-- The return map is jointly `C^n` at `(0, p)` if the base trajectory is defined at `T₀`
-and the level function is `C^n` at its endpoint. No return or transversality is needed. -/
+/-- The return map is jointly $`C^n` at $`(0, p)` if the base trajectory is defined at {lean}`T₀`
+and the level function is $`C^n` at its endpoint. No return or transversality is needed. -/
 theorem contMDiffAt_returnMap
     (hg : ContMDiffAt I 𝓘(ℝ) n (levelFun (I := I) p ℓ) (flowOf (V 0) T₀ p)) :
     ContMDiffAt (𝓘(ℝ, Λ).prod I) (𝓘(ℝ, Λ).prod I) n (returnMap V p T₀ ℓ) (0, p) :=
   contMDiffAt_flowTransition_verticalField hn hVn hP (hg.comp ((0 : Λ), _) contMDiffAt_snd)
 
-/-- For a jointly `C^n` family the section equation is `C^n` at the origin if the base
-trajectory is defined at `T₀` and its endpoint lies in the chart. -/
+/-- For a jointly $`C^n` family the section equation is $`C^n` at the origin if the base
+trajectory is defined at {lean}`T₀` and its endpoint lies in the chart. -/
 theorem contDiffAt_equation_zero (hsrc : flowOf (V 0) T₀ p ∈ (extChartAt I p).source)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)) :
     ContDiffAt ℝ n (equation V p T₀ ℓ π) 0 := by
@@ -401,9 +418,9 @@ variable (hg : ContMDiffAt I 𝓘(ℝ) 1 (levelFun (I := I) p ℓ) (flowOf (V 0)
   (hgv : mvfderiv I (levelFun (I := I) p ℓ) (flowOf (V 0) T₀ p) (V 0 (flowOf (V 0) T₀ p)) ≠ 0)
 include hg hgv
 
-/-- **Local uniqueness of the hitting time.** For a transverse hit and `(t, w, x)` near
-`(T₀, 0, p)`, the trajectory from `x` under `V w` reaches the level through the base endpoint
-at time `t` exactly when `t` is the chosen hitting time. -/
+/-- *Local uniqueness of the hitting time.* For a transverse hit and $`(t, w, x)` near
+$`(T_0, 0, p)`, the trajectory from $`x` under $`V(w)` reaches the level through the base endpoint
+at time $`t` exactly when $`t` is the chosen hitting time. -/
 theorem eventually_eq_hittingTime_iff :
     ∀ᶠ q : ℝ × Λ × M in 𝓝 (T₀, 0, p),
       levelFun (I := I) p ℓ (flowOf (V q.2.1) q.1 q.2.2) =
@@ -434,10 +451,10 @@ include hp
 
 /-! ### The parameter derivative -/
 
-/-- **The parameter derivative for the canonical projection.** Let `ρ` be projection onto
-`ker ℓ` along `V 0 p`. At the origin the derivative in direction `w'` is `ρ (D w')`, where `D`
-is the derivative of `w ↦ Φ^{V w}_{T₀}(p)`. The change in hitting time only adds a multiple
-of `V 0 p`, which `ρ` kills. -/
+/-- *The parameter derivative for the canonical projection.* Let $`\rho` be projection onto
+$`\ker \mathcal{l}` along {lean}`V 0 p`. At the origin the derivative in direction {lean}`w'` is
+$`\rho(D(w'))`, where {lean}`D` is the derivative of $`w \mapsto \Phi^{V w}_{T_0}(p)`. The change in
+hitting time only adds a multiple of {lean}`V 0 p`, which $`\rho` kills. -/
 private theorem fderiv_equation_projKerAlong_zero_inr_apply (hℓ : ℓ (V 0 p) ≠ 0)
     {D : Λ →L[ℝ] E}
     (hD : HasMFDerivAt 𝓘(ℝ, Λ) I (fun w ↦ flowOf (V w) T₀ p) 0 D) (w' : Λ) :
@@ -477,8 +494,9 @@ private theorem fderiv_equation_projKerAlong_zero_inr_apply (hℓ : ℓ (V 0 p) 
   -- `π` kills the multiple of the field added by the change of the hitting time.
   exact (π.map_smul _ (V 0 p)).trans (by rw [ℓ.projKerAlong_apply_self _ hℓ, smul_zero])
 
-/-- The parameter derivative for any `π` is the fixed-time derivative projected along the
-velocity, followed by `π`. Indeed the displacement of a true hit belongs to `ker ℓ`. -/
+/-- The parameter derivative for any {lean}`π` is the fixed-time derivative projected along the
+velocity, followed by {lean}`π`. Indeed the displacement of a true hit belongs to
+$`\ker \mathcal{l}`. -/
 theorem fderiv_equation_zero_inr_apply (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)) {D : Λ →L[ℝ] E}
     (hD : HasMFDerivAt 𝓘(ℝ, Λ) I (fun w ↦ flowOf (V w) T₀ p) 0 D) (w' : Λ) :
@@ -502,11 +520,11 @@ theorem fderiv_equation_zero_inr_apply (hℓ : ℓ (V 0 p) ≠ 0)
     ContinuousLinearMap.comp_apply, fderiv_equation_projKerAlong_zero_inr_apply hV hP hp hℓ hD]
   simp only [L, ρ, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
 
-/-- **Surjectivity of the differential at the origin.** If the range of the parameter derivative
-`D` of `w ↦ Φ^{V w}_{T₀}(p)` and the field `V 0 p` span the tangent space and `π` maps `ker ℓ` onto
-itself, the derivative of the section equation in `(y, w)` at the origin is onto `ker ℓ`.
-In Banach spaces this need not give
-a continuous linear right inverse. -/
+/-- *Surjectivity of the differential at the origin.* If the range of the parameter derivative
+{lean}`D` of $`w \mapsto \Phi^{V w}_{T_0}(p)` and the field {lean}`V 0 p` span the tangent space and
+{lean}`π` maps $`\ker \mathcal{l}` onto itself, the derivative of the section equation in $`(y, w)`
+at the origin is onto $`\ker \mathcal{l}`. In Banach spaces this need not give a continuous linear
+right inverse. -/
 theorem surjective_fderiv_equation (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     (hπ : Surjective fun u : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) ↦ π u)
@@ -534,9 +552,9 @@ end HittingTime
 
 /-! ### Zeros and the derivative along the section -/
 
-/-- **Zeros of the section equation are fixed points.** If `(y, w)` is a zero of the section
-equation and the trajectory of `x = φ⁻¹ (φ p + y)` reaches the section at its hitting time `τ` at a
-point of the chart, then `x` returns to itself at time `τ`. -/
+/-- *Zeros of the section equation are fixed points.* If $`(y, w)` is a zero of the section equation
+and the trajectory of $`x = \varphi^{-1}(\varphi(p) + y)` reaches the section at its hitting time
+{lean}`τ` at a point of the chart, then {lean}`x` returns to itself at time {lean}`τ`. -/
 private theorem flowOf_eq_of_equation_eq_zero
     {π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)}
     (hπ : Injective fun u : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) ↦ π u)
@@ -567,9 +585,10 @@ private theorem flowOf_eq_of_equation_eq_zero
     exact this
   exact φ.injOn hretsrc (extChartAtSymmAdd_mem_source htgt) h2
 
-/-- Near `y`, the section equation at the parameter `w` reads the transition map `P` of `V w`
-which agrees near `φ⁻¹ (φ p + y)` with the return branch of the vertical field:
-`F (y', w) = π (φ (P (φ⁻¹ (φ p + y'))) - φ p - y')`. -/
+/-- Near {lean}`y`, the section equation at the parameter {lean}`w` reads the transition map
+{lean}`P` of {lean}`V w` which agrees near $`\varphi^{-1}(\varphi(p) + y)` with the return branch of
+the vertical field: $`F(y', w) = \pi(\varphi(P(\varphi^{-1}(\varphi(p) + y'))) - \varphi(p) - y')`.
+-/
 private theorem equation_eventuallyEq (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     {y : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)} {w : Λ} {P : M → M}
     (htgt : extChartAt I p p + (y : E) ∈ (extChartAt I p).target)
@@ -584,8 +603,8 @@ private theorem equation_eventuallyEq (π : E →L[ℝ] LinearMap.ker (ℓ : E �
   rw [equation_apply, ← extChartAtSymmAdd_apply]
   exact congrArg (fun q ↦ π (extChartAt I p q - extChartAt I p p - (y' : E))) hy'
 
-/-- At a fixed point of a differentiable return germ `P`, the derivative in the section
-direction `dφ ξ` is `π (dφ (DP ξ) - dφ ξ)`. -/
+/-- At a fixed point of a differentiable return germ {lean}`P`, the derivative in the section
+direction $`d\varphi(\xi)` is $`\pi(d\varphi(DP(\xi)) - d\varphi(\xi))`. -/
 private theorem fderiv_equation_inl_apply_of_eventuallyEq
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     {y : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ)} {w : Λ} {x : M} (hx : I.extChartAtSymmAdd p y = x)
@@ -635,7 +654,7 @@ include hV hP hp
 /-! ### Closed returns and zeros -/
 
 /-- Near the origin a zero of the equation is exactly a return of the section point to
-itself at the hitting time. It suffices that `π` be injective on `ker ℓ`. -/
+itself at the hitting time. It suffices that {lean}`π` be injective on $`\ker \mathcal{l}`. -/
 theorem eventually_equation_eq_zero_iff_flowOf_eq (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     (hπ : Injective fun u : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) ↦ π u) :
@@ -658,8 +677,9 @@ theorem eventually_equation_eq_zero_iff_flowOf_eq (hℓ : ℓ (V 0 p) ≠ 0)
   simp only [equation_apply, returnMap_apply (hV.apply_param w), h,
     extChartAt_extChartAtSymmAdd htgt, add_sub_cancel_left, sub_self, map_zero]
 
-/-- At nearby zeros, the derivative in a tangent direction `dφ ξ` is the projected
-difference `π (dφ (DP ξ) - dφ ξ)` for the transition map `P` of the individual field. -/
+/-- At nearby zeros, the derivative in a tangent direction $`d\varphi(\xi)` is the projected
+difference $`\pi(d\varphi(DP(\xi)) - d\varphi(\xi))` for the transition map $`P` of the individual
+field. -/
 theorem eventually_fderiv_equation_inl_apply (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     (hπ : Injective fun u : LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) ↦ π u) :
@@ -693,9 +713,9 @@ theorem eventually_fderiv_equation_inl_apply (hℓ : ℓ (V 0 p) ≠ 0)
 
 /-! ### Nondegeneracy from the derivative along the section -/
 
-/-- Suppose `z = (y, w)` is a zero near the origin at which the derivative of the section
-equation in `y` is injective. Then the return derivative at `x = φ⁻¹ (φ p + y)` for the
-hitting time of `V w` has no eigenvalue `1`. -/
+/-- Suppose $`z = (y, w)` is a zero near the origin at which the derivative of the section equation
+in $`y` is injective. Then the return derivative at $`x = \varphi^{-1}(\varphi(p) + y)` for the
+hitting time of $`V(w)` has no eigenvalue $`1`. -/
 theorem eventually_not_hasEigenvalue_returnDerivative_extChartAtSymmAdd
     (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
@@ -740,11 +760,11 @@ theorem eventually_not_hasEigenvalue_returnDerivative_extChartAtSymmAdd
 
 /-! ### Entry into the section -/
 
-/-- **Closed orbits near `p` meet the section.** For `(w, t, z)` near `(0, T₀, p)`, the flow of
-`V w` from `z` is defined at time `t`. If it returns to `z`, the trajectory meets the section at
-`x = φ⁻¹ (φ p + y)` with `(y, w)` in a given neighbourhood `N` of the origin. Then `(y, w)` is a
-zero of the section equation for any `π`, `t` is the hitting time of `x` and the section
-is transverse to `V w` at `x`. -/
+/-- *Closed orbits near {lean}`p` meet the section.* For $`(w, t, z)` near $`(0, T_0, p)`, the flow
+of $`V(w)` from $`z` is defined at time $`t`. If it returns to $`z`, the trajectory meets the
+section at $`x = \varphi^{-1}(\varphi(p) + y)` with $`(y, w)` in a given neighbourhood {lean}`N` of
+the origin. Then $`(y, w)` is a zero of the section equation for any {lean}`π`, $`t` is the hitting
+time of $`x` and the section is transverse to $`V(w)` at $`x`. -/
 theorem eventually_exists_equation_eq_zero (hℓ : ℓ (V 0 p) ≠ 0)
     (π : E →L[ℝ] LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))
     {N : Set (LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ) × Λ)} (hN : N ∈ 𝓝 0) :
@@ -816,18 +836,19 @@ variable [IsManifold I 1 M] {p : M}
   {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ]
   {V : Λ → (x : M) → TangentSpace I x} {T₀ : ℝ}
 
-/-- **Generic parameters make a closed orbit nondegenerate, for `C¹` families.** Let `V` be a `C¹`
-family of vector fields indexed by a finite-dimensional space `Λ`, and let `p` lie on a closed
-orbit of `V 0` of period `T₀` with `V 0 p ≠ 0`. If the derivative `D` at `w = 0` of
-`w ↦ Φ^{V w}_{T₀}(p)` and the field span `T_p M`, there is a neighbourhood `U` of `(0, T₀, p)` in
-`Λ × ℝ × M` such that for all `(w, t, x) ∈ U` the flow of `V w` from `x` is defined at time `t`.
-For almost every `w` with respect to additive Haar measure on `Λ`, every closed orbit through
-`x` of period `t` in this neighbourhood is nondegenerate. Its linearized return map on any
-section through `x` transverse to the field has no eigenvalue `1`.
+/-- *Generic parameters make a closed orbit nondegenerate, for $`C^1` families.* Let {lean}`V` be a
+$`C^1` family of vector fields indexed by a finite-dimensional space {lean}`Λ`, and let {lean}`p`
+lie on a closed orbit of {lean}`V 0` of period {lean}`T₀` with {lean}`V 0 p ≠ 0`. If the derivative
+{lean}`D` at $`w = 0` of $`w \mapsto \Phi^{V w}_{T_0}(p)` and the field span $`T_p M`, there is a
+neighbourhood $`U` of $`(0, T_0, p)` in $`\Lambda \times \mathbb{R} \times M` such that for all
+$`(w, t, x) \in U` the flow of $`V(w)` from $`x` is defined at time $`t`. For almost every $`w` with
+respect to additive Haar measure on {lean}`Λ`, every closed orbit through $`x` of period $`t` in
+this neighbourhood is nondegenerate. Its linearized return map on any section through $`x`
+transverse to the field has no eigenvalue $`1`.
 
 The spanning condition forces the model space to be finite-dimensional. The closed-orbit
 equation is solved on a transverse section, where its unknown and its value both have the
-dimension of the section. Hence the parametric transversality theorem applies to `C¹` families. -/
+dimension of the section. Hence the parametric transversality theorem applies to $`C^1` families. -/
 theorem exists_ae_not_hasEigenvalue_returnDerivative_flowOf_of_range_sup_span_eq_top_of_ne_zero
     [MeasurableSpace Λ] [BorelSpace Λ] (μ : Measure Λ) [μ.IsAddHaarMeasure]
     (hV : ContMDiff (𝓘(ℝ, Λ).prod I) I.tangent 1

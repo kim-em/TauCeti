@@ -9,30 +9,38 @@ public import TauCeti.Geometry.Manifold.GroupAction.Quotient
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.SMul
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth descent along a free proper orbit projection
 
 Let a finite-dimensional real Lie group act freely, properly and smoothly on a finite-dimensional
 boundaryless manifold. The orbit projection is a surjective smooth submersion.
-Thus an invariant map is `C^m` exactly when its descent is `C^m`, for `m ≤ ∞`.
+Thus an invariant map is $`C^m` exactly when its descent is $`C^m`, for $`m \le \infty`.
 This universal property gives smooth maps between orbit manifolds from equivariant maps on their
 total spaces. In particular, a commuting action descends to the quotient, and an equivariant
 diffeomorphism identifies the two quotient manifolds.
 
-In the namespaces `ProperSMul` and `ProperVAdd`:
+In the namespaces {name}`ProperSMul` and {name}`ProperVAdd`:
 
-* `contMDiffAt_orbitRelQuotientLift_iff`, `contMDiff_orbitRelQuotientLift_iff` and
-  `existsUnique_contMDiff_comp_quotientMk_eq` give the local and global descent criteria.
-* `contMDiffSMul_orbitRelQuotient` and `contMDiffConstSMul_orbitRelQuotient`, with their additive
-  counterparts, descend a commuting smooth action or an action by smooth maps.
-* `contMDiff_orbitRelQuotientMap` and `isSubmersion_orbitRelQuotientMap` descend equivariant
-  `C^m` maps and, for `1 ≤ m ≤ ∞`, equivariant `C^m` submersions.
-* `orbitRelQuotientDiffeomorph` sends the orbit of `x` to the orbit of `e x` for an equivariant
-  `C^m` diffeomorphism `e`.
+* {forward (full := ProperSMul.contMDiffAt_orbitRelQuotientLift_iff)}`contMDiffAt_orbitRelQuotientLift_iff`,
+  {forward (full := ProperSMul.contMDiff_orbitRelQuotientLift_iff)}`contMDiff_orbitRelQuotientLift_iff`
+  and
+  {forward (full := ProperSMul.existsUnique_contMDiff_comp_quotientMk_eq)}`existsUnique_contMDiff_comp_quotientMk_eq`
+  give the local and global descent criteria.
+* {forward (full := ProperSMul.contMDiffSMul_orbitRelQuotient)}`contMDiffSMul_orbitRelQuotient` and
+  {forward (full := ProperSMul.contMDiffConstSMul_orbitRelQuotient)}`contMDiffConstSMul_orbitRelQuotient`,
+  with their additive counterparts, descend a commuting smooth action or an action by smooth maps.
+* {forward (full := ProperSMul.contMDiff_orbitRelQuotientMap)}`contMDiff_orbitRelQuotientMap` and
+  {forward (full := ProperSMul.isSubmersion_orbitRelQuotientMap)}`isSubmersion_orbitRelQuotientMap`
+  descend equivariant $`C^m` maps and, for $`1 \le m \le \infty`, equivariant $`C^m` submersions.
+* {forward (full := ProperSMul.orbitRelQuotientDiffeomorph)}`orbitRelQuotientDiffeomorph` sends the
+  orbit of $`x` to the orbit of $`e(x)` for an equivariant $`C^m` diffeomorphism $`e`.
 
 For properly discontinuous actions on manifolds modelled on the same space as the quotient,
-see `TauCeti.Geometry.Manifold.Quotient.Descent`.
+see {module -checked}`TauCeti.Geometry.Manifold.Quotient.Descent`.
 -/
 
 public section
@@ -58,9 +66,9 @@ variable {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topolog
   {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
   {m : ℕ∞ω}
 
-/-- For a free proper smooth Lie group action and `m ≤ ∞`, the descent
-`TauCeti.MulAction.orbitRelQuotientLift f hf` of a `G`-invariant map `f : M → N` is `C^m` at `[x]`
-exactly when `f` is `C^m` at `x`. -/
+/-- For a free proper smooth Lie group action and $`m \le \infty`, the descent
+{lean}`TauCeti.MulAction.orbitRelQuotientLift f hf` of a {lean}`G`-invariant map $`f : M \to N` is
+$`C^m` at $`[x]` exactly when {lean}`f` is $`C^m` at {lean}`x`. -/
 theorem contMDiffAt_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
     {hf : ∀ (g : G) (x : M), f (g • x) = f x} {x : M} :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -72,9 +80,10 @@ theorem contMDiffAt_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
   rw [← (((isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).isSubmersionAt
     x).contMDiffAt_comp_iff hm), TauCeti.MulAction.orbitRelQuotientLift_comp_mk]
 
-/-- **Smooth descent to the orbit space.** For a free proper smooth Lie group action and `m ≤ ∞`,
-the descent `TauCeti.MulAction.orbitRelQuotientLift f hf` of a `G`-invariant map `f : M → N` is
-`C^m` on `M ⧸ G` exactly when `f` is `C^m` on `M`. -/
+/-- *Smooth descent to the orbit space.* For a free proper smooth Lie group action and
+$`m \le \infty`, the descent {lean}`TauCeti.MulAction.orbitRelQuotientLift f hf` of a
+{lean}`G`-invariant map $`f : M \to N` is $`C^m` on $`M / G` exactly when {lean}`f` is $`C^m` on
+{lean}`M`. -/
 theorem contMDiff_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
     {hf : ∀ (g : G) (x : M), f (g • x) = f x} :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -85,9 +94,9 @@ theorem contMDiff_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
   rw [← ((isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).contMDiff_comp_iff
     Quotient.mk_surjective hm), TauCeti.MulAction.orbitRelQuotientLift_comp_mk]
 
-/-- **Universal property of the quotient manifold.** For a free proper smooth Lie group action,
-every `G`-invariant `C^m` map (`m ≤ ∞`) `f : M → N` factors uniquely through
-`Quotient.mk (MulAction.orbitRel G M)` as a `C^m` map on `M ⧸ G`. -/
+/-- *Universal property of the quotient manifold.* For a free proper smooth Lie group action,
+every {lean}`G`-invariant $`C^m` map ($`m \le \infty`) $`f : M \to N` factors uniquely through
+{lean}`Quotient.mk (MulAction.orbitRel G M)` as a $`C^m` map on $`M / G`. -/
 theorem existsUnique_contMDiff_comp_quotientMk_eq (hm : m ≤ ∞) {f : M → N}
     (hf_diff : ContMDiff I' IN m f) (hf_inv : ∀ (g : G) (x : M), f (g • x) = f x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -101,10 +110,11 @@ theorem existsUnique_contMDiff_comp_quotientMk_eq (hm : m ≤ ∞) {f : M → N}
   obtain ⟨g, rfl⟩ := _root_.MulAction.orbitRel_apply.1 (Quotient.exact hxy)
   exact hf_inv g y
 
-/-- **Commuting actions descend smoothly to the orbit manifold.** For a free proper smooth Lie
-group action of `G` on `M` and `m ≤ ∞`, a `C^m` action of `L` on `M` commuting with that of `G`
-induces a `C^m` action `l • [x] = [l • x]` on `M ⧸ G`
-(`MulAction.orbitRel.Quotient.instSMulOfSMulCommClass`), for any charted parameter space `L`. -/
+/-- *Commuting actions descend smoothly to the orbit manifold.* For a free proper smooth Lie group
+action of {lean}`G` on {lean}`M` and $`m \le \infty`, a $`C^m` action of {lean}`L` on {lean}`M`
+commuting with that of {lean}`G` induces a $`C^m` action $`l \cdot [x] = [l \cdot x]` on $`M / G`
+({name}`MulAction.orbitRel.Quotient.instSMulOfSMulCommClass`), for any charted parameter space
+{lean}`L`. -/
 theorem contMDiffSMul_orbitRelQuotient (hm : m ≤ ∞) {EL HL L : Type*} [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [TopologicalSpace HL] {IL : ModelWithCorners ℝ EL HL}
     [TopologicalSpace L] [ChartedSpace HL L] [SMul L M]
@@ -125,10 +135,10 @@ theorem contMDiffSMul_orbitRelQuotient (hm : m ≤ ∞) {EL HL L : Type*} [Norme
   filter_upwards [(continuous_snd.tendsto (l, Quotient.mk _ x)) (hU.mem_nhds hx)] with z hz
   exact congrArg (fun q ↦ z.1 • q) (hsec z.2 hz).symm
 
-/-- **Commuting actions by smooth maps descend to the orbit manifold.** For a free proper smooth Lie
-group action of `G` on `M` and `m ≤ ∞`, an action of `L` on `M` by `C^m` maps commuting with that
-of `G` induces an action `l • [x] = [l • x]` on `M ⧸ G` by `C^m` maps. No topology on `L` is
-needed. -/
+/-- *Commuting actions by smooth maps descend to the orbit manifold.* For a free proper smooth Lie
+group action of {lean}`G` on {lean}`M` and $`m \le \infty`, an action of {lean}`L` on {lean}`M` by
+$`C^m` maps commuting with that of {lean}`G` induces an action $`l \cdot [x] = [l \cdot x]` on
+$`M / G` by $`C^m` maps. No topology on {lean}`L` is needed. -/
 theorem contMDiffConstSMul_orbitRelQuotient (hm : m ≤ ∞) {L : Type*} [SMul L M]
     [SMulCommClass L G M] [ContMDiffConstSMul I' m L M] :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -148,8 +158,9 @@ variable {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [Finite
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂' M₂] [IsManifold I₂' ∞ M₂] [MulAction G₂ M₂]
   [ContMDiffSMul I₂ I₂' ∞ G₂ M₂] [ProperSMul G₂ M₂] [IsCancelSMul G₂ M₂]
 
-/-- **Smoothness of equivariant maps on orbit spaces.** For `m ≤ ∞`, a `C^m` map `φ : M →ₑ[σ] M₂`
-between two free proper smooth Lie group actions descends to a `C^m` map `M ⧸ G → M₂ ⧸ G₂`. -/
+/-- *Smoothness of equivariant maps on orbit spaces.* For $`m \le \infty`, a $`C^m` map
+{lean}`φ : M →ₑ[σ] M₂` between two free proper smooth Lie group actions descends to a $`C^m` map
+$`M / G \to M_2 / G_2`. -/
 theorem contMDiff_orbitRelQuotientMap (hm : m ≤ ∞) {σ : G → G₂} {φ : M →ₑ[σ] M₂}
     (hφ : ContMDiff I' I₂' m φ) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -162,8 +173,9 @@ theorem contMDiff_orbitRelQuotientMap (hm : m ≤ ∞) {σ : G → G₂} {φ : M
     Quotient.mk_surjective hm, MulActionHom.orbitRelQuotientMap_comp_mk]
   exact ((contMDiff_quotientMk (I := I₂) (G := G₂) (I' := I₂') (M := M₂)).of_le hm).comp hφ
 
-/-- **Submersions on orbit spaces.** For `1 ≤ m ≤ ∞`, a `C^m` submersion `φ : M →ₑ[σ] M₂` between
-two free proper smooth Lie group actions descends to a `C^m` submersion `M ⧸ G → M₂ ⧸ G₂`. -/
+/-- *Submersions on orbit spaces.* For $`1 \le m \le \infty`, a $`C^m` submersion
+{lean}`φ : M →ₑ[σ] M₂` between two free proper smooth Lie group actions descends to a $`C^m`
+submersion $`M / G \to M_2 / G_2`. -/
 theorem isSubmersion_orbitRelQuotientMap (hm : m ≤ ∞) (hm₁ : 1 ≤ m) {σ : G → G₂}
     {φ : M →ₑ[σ] M₂} (hφ : IsSubmersion I' I₂' m φ) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -184,11 +196,11 @@ theorem isSubmersion_orbitRelQuotientMap (hm : m ≤ ∞) (hm₁ : 1 ≤ m) {σ 
   exact hq.comp hφ hm₁
 
 variable (I I₂) in
-/-- **An equivariant `C^m` diffeomorphism induces a `C^m` diffeomorphism of orbit manifolds.**
-For `m ≤ ∞`, if `e : M ≃ₘ^m⟮I', I₂'⟯ M₂` intertwines two free proper smooth Lie group actions
-along a group isomorphism `φ : G ≃* G₂`, then
-`TauCeti.MulAction.orbitRelQuotientCongr φ e.toEquiv he` is a `C^m` diffeomorphism
-`(M ⧸ G) ≃ₘ^m (M₂ ⧸ G₂)`. No smoothness assumption on `φ` is needed. -/
+/-- *An equivariant $`C^m` diffeomorphism induces a $`C^m` diffeomorphism of orbit manifolds.* For
+$`m \le \infty`, if {lean}`e : M ≃ₘ^m⟮I', I₂'⟯ M₂` intertwines two free proper smooth Lie group
+actions along a group isomorphism {lean}`φ : G ≃* G₂`, then
+{lean}`TauCeti.MulAction.orbitRelQuotientCongr φ e.toEquiv he` is a $`C^m` diffeomorphism
+$`(M / G) \simeq_{C^m} (M_2 / G_2)`. No smoothness assumption on {lean}`φ` is needed. -/
 def orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃* G₂) (e : M ≃ₘ^m⟮I', I₂'⟯ M₂)
     (he : ∀ (g : G) (x : M), e (g • x) = φ g • e x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -212,8 +224,8 @@ def orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃* G₂) (e : M ≃�
       exact TauCeti.MulAction.orbitRelQuotientCongr_symm_mk φ e.toEquiv he y }
 
 variable (I I₂) in
-/-- The underlying equivalence of `orbitRelQuotientDiffeomorph` is
-`TauCeti.MulAction.orbitRelQuotientCongr`. -/
+/-- The underlying equivalence of {name}`orbitRelQuotientDiffeomorph` is
+{name}`TauCeti.MulAction.orbitRelQuotientCongr`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_toEquiv (hm : m ≤ ∞) (φ : G ≃* G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g • x) = φ g • e x) :
@@ -224,7 +236,7 @@ theorem orbitRelQuotientDiffeomorph_toEquiv (hm : m ≤ ∞) (φ : G ≃* G₂)
   (rfl)
 
 variable (I I₂) in
-/-- `orbitRelQuotientDiffeomorph` sends `[x]` to `[e x]`. -/
+/-- {name}`orbitRelQuotientDiffeomorph` sends $`[x]` to {lean}`[e x]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_mk (hm : m ≤ ∞) (φ : G ≃* G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g • x) = φ g • e x) (x : M) :
@@ -238,8 +250,8 @@ theorem orbitRelQuotientDiffeomorph_mk (hm : m ≤ ∞) (φ : G ≃* G₂)
   exact TauCeti.MulAction.orbitRelQuotientCongr_mk φ e.toEquiv he x
 
 variable (I I₂) in
-/-- The diffeomorphism of orbit spaces induced by an equivariant diffeomorphism `e` is the map of
-orbit spaces induced by `e` as an equivariant map. -/
+/-- The diffeomorphism of orbit spaces induced by an equivariant diffeomorphism {lean}`e` is the map
+of orbit spaces induced by {lean}`e` as an equivariant map. -/
 theorem coe_orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃* G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g • x) = φ g • e x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -255,7 +267,7 @@ theorem coe_orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃* G₂)
     exact orbitRelQuotientDiffeomorph_mk I I₂ hm φ e he x
 
 variable (I I₂) in
-/-- The inverse of `orbitRelQuotientDiffeomorph` sends `[y]` to `[e.symm y]`. -/
+/-- The inverse of {name}`orbitRelQuotientDiffeomorph` sends $`[y]` to {lean}`[e.symm y]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_symm_mk (hm : m ≤ ∞) (φ : G ≃* G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g • x) = φ g • e x) (y : M₂) :
@@ -290,8 +302,8 @@ variable {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [Topolog
   {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
   {m : ℕ∞ω}
 
-/-- Pointwise smooth descent (`m ≤ ∞`) for a `G`-invariant map out of a free proper smooth additive
-Lie group action. -/
+/-- Pointwise smooth descent ($`m \le \infty`) for a {lean}`G`-invariant map out of a free proper
+smooth additive Lie group action. -/
 theorem contMDiffAt_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
     {hf : ∀ (g : G) (x : M), f (g +ᵥ x) = f x} {x : M} :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -303,8 +315,8 @@ theorem contMDiffAt_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
   rw [← (((isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).isSubmersionAt
     x).contMDiffAt_comp_iff hm), TauCeti.AddAction.orbitRelQuotientLift_comp_mk]
 
-/-- Smooth descent (`m ≤ ∞`) for a `G`-invariant map out of a free proper smooth additive Lie group
-action. -/
+/-- Smooth descent ($`m \le \infty`) for a {lean}`G`-invariant map out of a free proper smooth
+additive Lie group action. -/
 theorem contMDiff_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
     {hf : ∀ (g : G) (x : M), f (g +ᵥ x) = f x} :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -315,7 +327,7 @@ theorem contMDiff_orbitRelQuotientLift_iff (hm : m ≤ ∞) {f : M → N}
   rw [← ((isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).contMDiff_comp_iff
     Quotient.mk_surjective hm), TauCeti.AddAction.orbitRelQuotientLift_comp_mk]
 
-/-- Universal property of the additive quotient manifold (`m ≤ ∞`). -/
+/-- Universal property of the additive quotient manifold ($`m \le \infty`). -/
 theorem existsUnique_contMDiff_comp_quotientMk_eq (hm : m ≤ ∞) {f : M → N}
     (hf_diff : ContMDiff I' IN m f) (hf_inv : ∀ (g : G) (x : M), f (g +ᵥ x) = f x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -329,9 +341,10 @@ theorem existsUnique_contMDiff_comp_quotientMk_eq (hm : m ≤ ∞) {f : M → N}
   obtain ⟨g, rfl⟩ := _root_.AddAction.orbitRel_apply.1 (Quotient.exact hxy)
   exact hf_inv g y
 
-/-- For a free proper smooth additive Lie group action of `G` on `M` and `m ≤ ∞`, a `C^m` additive
-action of `L` on `M` commuting with that of `G` induces a `C^m` additive action
-`l +ᵥ [x] = [l +ᵥ x]` on `M ⧸ G`, for any charted parameter space `L`. -/
+/-- For a free proper smooth additive Lie group action of {lean}`G` on {lean}`M` and
+$`m \le \infty`, a $`C^m` additive action of {lean}`L` on {lean}`M` commuting with that of {lean}`G`
+induces a $`C^m` additive action $`l +_{v} [x] = [l +_{v} x]` on $`M / G`, for any charted parameter
+space {lean}`L`. -/
 theorem contMDiffVAdd_orbitRelQuotient (hm : m ≤ ∞) {EL HL L : Type*} [NormedAddCommGroup EL]
     [NormedSpace ℝ EL] [TopologicalSpace HL] {IL : ModelWithCorners ℝ EL HL}
     [TopologicalSpace L] [ChartedSpace HL L] [VAdd L M]
@@ -352,9 +365,10 @@ theorem contMDiffVAdd_orbitRelQuotient (hm : m ≤ ∞) {EL HL L : Type*} [Norme
   filter_upwards [(continuous_snd.tendsto (l, Quotient.mk _ x)) (hU.mem_nhds hx)] with z hz
   exact congrArg (fun q ↦ z.1 +ᵥ q) (hsec z.2 hz).symm
 
-/-- For a free proper smooth additive Lie group action of `G` on `M` and `m ≤ ∞`, an additive
-action of `L` on `M` by `C^m` maps commuting with that of `G` induces an additive action
-`l +ᵥ [x] = [l +ᵥ x]` on `M ⧸ G` by `C^m` maps. No topology on `L` is needed. -/
+/-- For a free proper smooth additive Lie group action of {lean}`G` on {lean}`M` and
+$`m \le \infty`, an additive action of {lean}`L` on {lean}`M` by $`C^m` maps commuting with that of
+{lean}`G` induces an additive action $`l +_{v} [x] = [l +_{v} x]` on $`M / G` by $`C^m` maps. No
+topology on {lean}`L` is needed. -/
 theorem contMDiffConstVAdd_orbitRelQuotient (hm : m ≤ ∞) {L : Type*} [VAdd L M]
     [VAddCommClass L G M] [ContMDiffConstVAdd I' m L M] :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -374,9 +388,9 @@ variable {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [Finite
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂' M₂] [IsManifold I₂' ∞ M₂] [AddAction G₂ M₂]
   [ContMDiffVAdd I₂ I₂' ∞ G₂ M₂] [ProperVAdd G₂ M₂] [IsCancelVAdd G₂ M₂]
 
-/-- **Smoothness of equivariant maps on additive orbit spaces.** For `m ≤ ∞`, a `C^m` equivariant
-map `φ : AddActionHom σ M M₂` between two free proper smooth additive Lie group actions descends to
-a `C^m` map of additive orbit spaces. -/
+/-- *Smoothness of equivariant maps on additive orbit spaces.* For $`m \le \infty`, a $`C^m`
+equivariant map {lean}`φ : AddActionHom σ M M₂` between two free proper smooth additive Lie group
+actions descends to a $`C^m` map of additive orbit spaces. -/
 theorem contMDiff_orbitRelQuotientMap (hm : m ≤ ∞) {σ : G → G₂} {φ : AddActionHom σ M M₂}
     (hφ : ContMDiff I' I₂' m φ) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -389,9 +403,9 @@ theorem contMDiff_orbitRelQuotientMap (hm : m ≤ ∞) {σ : G → G₂} {φ : A
     Quotient.mk_surjective hm, AddActionHom.orbitRelQuotientMap_comp_mk]
   exact ((contMDiff_quotientMk (I := I₂) (G := G₂) (I' := I₂') (M := M₂)).of_le hm).comp hφ
 
-/-- **Submersions on additive orbit spaces.** For `1 ≤ m ≤ ∞`, a `C^m` submersion
-`φ : AddActionHom σ M M₂` between two free proper smooth additive Lie group actions descends to a
-`C^m` submersion of additive orbit spaces. -/
+/-- *Submersions on additive orbit spaces.* For $`1 \le m \le \infty`, a $`C^m` submersion
+{lean}`φ : AddActionHom σ M M₂` between two free proper smooth additive Lie group actions descends
+to a $`C^m` submersion of additive orbit spaces. -/
 theorem isSubmersion_orbitRelQuotientMap (hm : m ≤ ∞) (hm₁ : 1 ≤ m) {σ : G → G₂}
     {φ : AddActionHom σ M M₂} (hφ : IsSubmersion I' I₂' m φ) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -412,11 +426,11 @@ theorem isSubmersion_orbitRelQuotientMap (hm : m ≤ ∞) (hm₁ : 1 ≤ m) {σ 
   exact hq.comp hφ hm₁
 
 variable (I I₂) in
-/-- **An equivariant `C^m` diffeomorphism induces a `C^m` diffeomorphism of additive orbit
-manifolds.** For `m ≤ ∞`, if `e : M ≃ₘ^m⟮I', I₂'⟯ M₂` intertwines two free proper smooth additive
-Lie group actions along an additive group isomorphism `φ : G ≃+ G₂`, then
-`TauCeti.AddAction.orbitRelQuotientCongr φ e.toEquiv he` is a `C^m` diffeomorphism of additive
-orbit spaces. No smoothness assumption on `φ` is needed. -/
+/-- *An equivariant $`C^m` diffeomorphism induces a $`C^m` diffeomorphism of additive orbit
+manifolds.* For $`m \le \infty`, if {lean}`e : M ≃ₘ^m⟮I', I₂'⟯ M₂` intertwines two free proper
+smooth additive Lie group actions along an additive group isomorphism {lean}`φ : G ≃+ G₂`, then
+{lean}`TauCeti.AddAction.orbitRelQuotientCongr φ e.toEquiv he` is a $`C^m` diffeomorphism of
+additive orbit spaces. No smoothness assumption on {lean}`φ` is needed. -/
 def orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃+ G₂) (e : M ≃ₘ^m⟮I', I₂'⟯ M₂)
     (he : ∀ (g : G) (x : M), e (g +ᵥ x) = φ g +ᵥ e x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -440,8 +454,8 @@ def orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃+ G₂) (e : M ≃�
       exact TauCeti.AddAction.orbitRelQuotientCongr_symm_mk φ e.toEquiv he y }
 
 variable (I I₂) in
-/-- The underlying equivalence of `orbitRelQuotientDiffeomorph` is
-`TauCeti.AddAction.orbitRelQuotientCongr`. -/
+/-- The underlying equivalence of {name}`orbitRelQuotientDiffeomorph` is
+{name}`TauCeti.AddAction.orbitRelQuotientCongr`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_toEquiv (hm : m ≤ ∞) (φ : G ≃+ G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g +ᵥ x) = φ g +ᵥ e x) :
@@ -452,7 +466,7 @@ theorem orbitRelQuotientDiffeomorph_toEquiv (hm : m ≤ ∞) (φ : G ≃+ G₂)
   (rfl)
 
 variable (I I₂) in
-/-- `orbitRelQuotientDiffeomorph` sends `[x]` to `[e x]`. -/
+/-- {name}`orbitRelQuotientDiffeomorph` sends $`[x]` to {lean}`[e x]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_mk (hm : m ≤ ∞) (φ : G ≃+ G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g +ᵥ x) = φ g +ᵥ e x) (x : M) :
@@ -466,8 +480,8 @@ theorem orbitRelQuotientDiffeomorph_mk (hm : m ≤ ∞) (φ : G ≃+ G₂)
   exact TauCeti.AddAction.orbitRelQuotientCongr_mk φ e.toEquiv he x
 
 variable (I I₂) in
-/-- The diffeomorphism of orbit spaces induced by an equivariant diffeomorphism `e` is the map of
-orbit spaces induced by `e` as an equivariant map. -/
+/-- The diffeomorphism of orbit spaces induced by an equivariant diffeomorphism {lean}`e` is the map
+of orbit spaces induced by {lean}`e` as an equivariant map. -/
 theorem coe_orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃+ G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g +ᵥ x) = φ g +ᵥ e x) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -483,7 +497,7 @@ theorem coe_orbitRelQuotientDiffeomorph (hm : m ≤ ∞) (φ : G ≃+ G₂)
     exact orbitRelQuotientDiffeomorph_mk I I₂ hm φ e he x
 
 variable (I I₂) in
-/-- The inverse of `orbitRelQuotientDiffeomorph` sends `[y]` to `[e.symm y]`. -/
+/-- The inverse of {name}`orbitRelQuotientDiffeomorph` sends $`[y]` to {lean}`[e.symm y]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_symm_mk (hm : m ≤ ∞) (φ : G ≃+ G₂)
     (e : M ≃ₘ^m⟮I', I₂'⟯ M₂) (he : ∀ (g : G) (x : M), e (g +ᵥ x) = φ g +ᵥ e x) (y : M₂) :

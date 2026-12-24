@@ -7,36 +7,43 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberProduct.Iterated.Submersion
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local projection normal form of iterated fibre products
 
-Around any point `y` of the `(k + 1)`-fold fibre product `IteratedFiberProduct π (k + 1)` of a
-`C^n` submersion `π : Y → M` (`1 ≤ n`), all `k + 1` coordinates `y.1 i` lie over the same base
-point `x = IteratedFiberProduct.baseProj y ∈ M`. Given any chart `ψ` of the maximal `C^n` atlas of
-`M` around `x`, this file retargets the submersion normal form of `π` at each `y.1 i` onto the
-common codomain chart `ψ` (using `Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart`)
-and assembles the resulting simultaneous charts `φ i` of `Y` into a `C^n` `PartialDiffeomorph` `Φ`
-from `Y^[k+1]` around `y` into `EM × (Fin (k + 1) → Fin (dim Y - dim M) → ℝ)`.
+Around any point $`y` of the $`(k + 1)`-fold fibre product
+{forward_lean (ns := TauCeti)}`IteratedFiberProduct π (k + 1)` of a $`C^n` submersion
+$`\pi : Y \to M` ($`1 \le n`), all $`k + 1` coordinates $`y_i` lie over the same base point
+$`x = \operatorname{baseProj}(y) \in M`. Given any chart $`\psi` of the maximal $`C^n` atlas of $`M`
+around $`x`, this file retargets the submersion normal form of $`\pi` at each $`y_i` onto the common
+codomain chart $`\psi` (using
+{name}`Manifold.IsSubmersionAtOfComplement.exists_domChart_of_codChart`) and assembles the resulting
+simultaneous charts $`\varphi i` of $`Y` into a $`C^n` {name}`PartialDiffeomorph` $`\Phi` from
+{forward_lean}`Y^[k+1]` around $`y` into
+$`EM \times (\operatorname{Fin}(k + 1) \to \operatorname{Fin}(\dim Y - \dim M) \to \mathbb{R})`.
 
 In these local coordinates:
-* `IteratedFiberProduct.baseProj` reads as the projection `(u, v) ↦ u` onto `EM`,
-* each factor projection `IteratedFiberProduct.eval i` reads through `φ i` and the splitting `L i`
-  as `(u, v) ↦ (u, v i)`, and
-* on the product chart domain `∏ i, (φ i).source`, the matching condition
-  `∀ i j, π (w i) = π (w j)` is equivalent to equality of the `EM`-coordinates
-  `(L i ((φ i).extend IY (w i))).1`.
+* {name (full := TauCeti.IteratedFiberProduct.baseProj)}`IteratedFiberProduct.baseProj` reads as the
+  projection $`(u, v) \mapsto u` onto $`EM`,
+* each factor projection {forward_lean (ns := TauCeti)}`IteratedFiberProduct.eval i` reads through
+  $`\varphi i` and the splitting $`L i` as $`(u, v) \mapsto (u, v i)`, and
+* on the product chart domain $`\prod_i \operatorname{source}(\varphi i)`, the matching condition
+  $`\forall i\, j,\ \pi(w(i)) = \pi(w(j))` is equivalent to equality of the $`EM`-coordinates
+  $`\operatorname{fst}(L i(\operatorname{extend}(\varphi i, IY)(w(i))))`.
 
 No Hausdorff, countability, or surjectivity assumptions are needed.
 
 ## Main results
 
-* `TauCeti.exists_localNormalForm_iteratedFiberProduct`: local projection normal form of
-  `IteratedFiberProduct π (k + 1)` over any base chart `ψ`.
+* {forward}`TauCeti.exists_localNormalForm_iteratedFiberProduct`: local projection normal form of
+  {forward_lean (ns := TauCeti)}`IteratedFiberProduct π (k + 1)` over any base chart $`\psi`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013),
   Theorem 4.12 (submersion normal form) and Theorem 6.30 (transverse preimages).
 -/
 
@@ -176,8 +183,9 @@ private theorem localNormalForm_pair_eq {π : Y → M} {k : ℕ}
   Prod.ext (by rw [← hφ_eq i (hz i), ← IteratedFiberProduct.baseProj_eq_apply z i]) rfl
 
 open Classical in
-/-- Assemble the simultaneous submersion charts `φ i` and linear splittings `L i` over a base
-chart `ψ` into a `C^n` `PartialDiffeomorph` around `y ∈ Y^[k + 1]`. -/
+/-- Assemble the simultaneous submersion charts $`\varphi i` and linear splittings $`L i` over a
+base chart {lean}`ψ` into a $`C^n` {name}`PartialDiffeomorph` around {lean}`y` $`\in`
+{forward_lean}`Y^[k + 1]`. -/
 private noncomputable def localNormalFormPartialDiffeomorph {π : Y → M} (hn : 1 ≤ n)
     (hπ : Manifold.IsSubmersion IY IM n π) (k : ℕ) (y : IteratedFiberProduct π (k + 1))
     {ψ : OpenPartialHomeomorph M HM} (hψ : ψ ∈ IsManifold.maximalAtlas IM n M)
@@ -285,18 +293,21 @@ private theorem localNormalFormPartialDiffeomorph_apply_snd {π : Y → M} (hn :
     (localNormalFormPartialDiffeomorph hn hπ k y hψ φ hφ_atlas hφ_sub L hφ_eq z).2 i =
       (L i ((φ i).extend IY (z.val i))).2 := rfl
 
-/-- **Local projection normal form of `IteratedFiberProduct π (k + 1)`.** Around any point
-`y ∈ Y^[k+1]` and any chart `ψ` of the maximal `C^n` atlas of `M` around
-`IteratedFiberProduct.baseProj y`, there exist simultaneous maximal charts `φ i` of `Y` around
-`y.val i`, linear splittings `L i : EY ≃L[ℝ] EM × (Fin (dim Y - dim M) → ℝ)`, and a `C^n`
-partial diffeomorphism `Φ` on `Y^[k+1]` around `y` with values in
-`EM × (Fin (k + 1) → Fin (dim Y - dim M) → ℝ)` such that:
-* `IteratedFiberProduct.baseProj` reads as the projection onto `EM`,
-* each factor projection `IteratedFiberProduct.eval i` (in chart `φ i` and splitting `L i`) reads
-  as `(u, v) ↦ (u, v i)`, and
-* on the product chart domain `∏ i, (φ i).source`, the matching condition
-  `∀ i j, π (w i) = π (w j)` is equivalent to equality of the `EM`-coordinates
-  `(L i ((φ i).extend IY (w i))).1`. -/
+/-- *Local projection normal form of {lean}`IteratedFiberProduct π (k + 1)`.* Around any point
+{lean}`y` $`\in` {forward_lean}`Y^[k+1]` and any chart {lean}`ψ` of the maximal $`C^n` atlas of
+{lean}`M` around {lean}`IteratedFiberProduct.baseProj y`, there exist simultaneous maximal charts
+$`\varphi i` of {lean}`Y` around {lean}`y.val` at $`i`, linear splittings $`L i`, continuous
+$`\mathbb{R}`-linear equivalences from {lean}`EY` to
+$`EM \times (\operatorname{Fin}(\dim Y - \dim M) \to \mathbb{R})`, and a $`C^n` partial
+diffeomorphism $`\Phi` on {forward_lean}`Y^[k+1]` around {lean}`y` with values in
+$`EM \times (\operatorname{Fin}(k + 1) \to \operatorname{Fin}(\dim Y - \dim M) \to \mathbb{R})` such
+that:
+* {name}`IteratedFiberProduct.baseProj` reads as the projection onto {lean}`EM`,
+* each factor projection {forward_lean}`IteratedFiberProduct.eval i` (in chart $`\varphi i` and
+  splitting $`L i`) reads as $`(u, v) \mapsto (u, v i)`, and
+* on the product chart domain $`\prod_i \operatorname{source}(\varphi i)`, the matching condition
+  $`\forall i\, j,\ \pi(w(i)) = \pi(w(j))` is equivalent to equality of the {lean}`EM`-coordinates
+  $`\operatorname{fst}(L i(\operatorname{extend}(\varphi i, IY)(w(i))))`. -/
 theorem exists_localNormalForm_iteratedFiberProduct {π : Y → M} (hn : 1 ≤ n)
     (hπ : Manifold.IsSubmersion IY IM n π) (k : ℕ)
     (y : IteratedFiberProduct π (k + 1))

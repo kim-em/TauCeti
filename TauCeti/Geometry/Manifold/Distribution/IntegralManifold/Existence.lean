@@ -15,6 +15,9 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local integral manifolds from Frobenius coordinates
@@ -32,15 +35,15 @@ coordinate neighborhoods for integral manifolds.
 
 ## Main results
 
-* `PartialDiffeomorph.exists_isIntegralManifold`: integral slices of flat coordinates.
-* `TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold`: local existence for involutive
-  distributions of regularity at least one.
-* `TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold_euclidean`: Euclidean-modelled local
-  integral plaques for involutive distributions of regularity at least one.
+* {forward}`PartialDiffeomorph.exists_isIntegralManifold`: integral slices of flat coordinates.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold`: local existence for
+  involutive distributions of regularity at least one.
+* {forward}`TauCeti.IsInvolutiveDistribution.exists_isIntegralManifold_euclidean`:
+  Euclidean-modelled local integral plaques for involutive distributions of regularity at least one.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Chapter 19,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Chapter 19,
   pp. 496–497, the flat-chart slices preceding Theorem 19.12.
 -/
 
@@ -55,7 +58,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
   [IsManifold I n M]
 
-/-- For `1 ≤ n`, flat `C^n` coordinates on a finite-dimensional real manifold with boundaryless
+/-- For $`1 \le n`, flat $`C^n` coordinates on a finite-dimensional real manifold with boundaryless
 model give an embedded integral manifold through every point in their domain. Its parameters
 form an open subset of the direction subspace, and its image is the affine slice through the
 point relative to the coordinate target. -/
@@ -139,11 +142,10 @@ theorem _root_.PartialDiffeomorph.exists_isIntegralManifold
       rw [hD _ (hfx w), ← LinearMap.range_comp, ← ContinuousLinearMap.toLinearMap_comp, hchain]
       exact Submodule.range_subtype _
 
-/-- Every point of a finite-dimensional real `C^r` manifold with boundaryless model lies on a
-local integral manifold of an involutive `C^m` distribution of constant rank `k`, for `1 ≤ m`
-and `m + 1 ≤ r`.
-The source is open in a `k`-dimensional subspace of the model space, its parametrization is an
-embedding, and a flat chart identifies its image with an affine slice. -/
+/-- Every point of a finite-dimensional real $`C^r` manifold with boundaryless model lies on a local
+integral manifold of an involutive $`C^m` distribution of constant rank {lean}`k`, for $`1 \le m`
+and $`m + 1 \le r`. The source is open in a {lean}`k`-dimensional subspace of the model space, its
+parametrization is an embedding, and a flat chart identifies its image with an affine slice. -/
 theorem IsInvolutiveDistribution.exists_isIntegralManifold {m : ℕ∞} (hm : 1 ≤ m)
     {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r)
     [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}
@@ -175,11 +177,11 @@ theorem IsInvolutiveDistribution.exists_isIntegralManifold {m : ℕ∞} (hm : 1 
     Φ.exists_isIntegralManifold (I := I) (by exact_mod_cast hm) W D hΦflat x hxΦ
   exact ⟨W, Φ, U, u, f, hW, hxΦ, hΦflat, hfu, hsrc, hemb, hslice, hf⟩
 
-/-- Every point of a finite-dimensional real `C^r` manifold with boundaryless model lies on a
-Euclidean-modelled local integral manifold of an involutive `C^m` distribution of constant rank
-`k`, for `1 ≤ m` and `m + 1 ≤ r`. The source is an open subset of `EuclideanSpace ℝ (Fin k)`, its
-parametrization is a topological embedding, and a flat chart identifies its image with an affine
-slice. -/
+/-- Every point of a finite-dimensional real $`C^r` manifold with boundaryless model lies on a
+Euclidean-modelled local integral manifold of an involutive $`C^m` distribution of constant rank
+{lean}`k`, for $`1 \le m` and $`m + 1 \le r`. The source is an open subset of
+{lean}`EuclideanSpace ℝ (Fin k)`, its parametrization is a topological embedding, and a flat chart
+identifies its image with an affine slice. -/
 theorem IsInvolutiveDistribution.exists_isIntegralManifold_euclidean {m : ℕ∞} (hm : 1 ≤ m)
     {r : ℕ∞ω} (hmr : (m : ℕ∞ω) + 1 ≤ r)
     [IsManifold I 1 M] [IsManifold I r M] {k : ℕ}

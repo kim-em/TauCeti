@@ -10,38 +10,44 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Cutoff
 public import TauCeti.Topology.CategoryTheory.Cutoff
 public import TauCeti.Topology.CategoryTheory.IsomorphismClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth cutoff functions for proper étale groupoids
 
-Let `C` be a groupoid whose objects form a Hausdorff σ-compact finite-dimensional real manifold
-and whose total arrows form a Hausdorff manifold, with source and target `C^n` local
-diffeomorphisms and proper source-target map `a ↦ (a.left, a.right)`. Then `C` has a `C^n` cutoff
-function (`TauCeti.Quiver.exists_isCutoff_contMDiff`): a nonnegative `C^n` function `c` on objects
-with `∑ᶠ a ∈ Quiver.Total.left ⁻¹' {x}, c a.right = 1` for every object `x`, such that the source
-map is proper on the support of `c` composed with the target. No effectiveness is assumed: every
-arrow is counted, so isotropy arrows acting trivially near their object are retained.
+Let $`C` be a groupoid whose objects form a Hausdorff σ-compact finite-dimensional real manifold and
+whose total arrows form a Hausdorff manifold, with source and target $`C^n` local diffeomorphisms
+and proper source-target map $`a \mapsto (\operatorname{left}(a), \operatorname{right}(a))`. Then
+$`C` has a $`C^n` cutoff function ({forward}`TauCeti.Quiver.exists_isCutoff_contMDiff`): a
+nonnegative $`C^n` function $`c` on objects with
+$`\sum^{f}_{a \in \operatorname{left}^{-1}(\{x\})} c(\operatorname{right}(a)) = 1` for every object
+$`x`, such that the source map is proper on the support of $`c` composed with the target. No
+effectiveness is assumed: every arrow is counted, so isotropy arrows acting trivially near their
+object are retained.
 
 This generalizes the cutoff functions of proper actions of discrete groups,
-`TauCeti.MulAction.exists_isCutoff_contMDiff`, to proper étale groupoids. Cutoff functions are used
-to average data over the arrows of a proper groupoid, and so to contract complexes of cochains on
-its nerve.
+{name (scope := "TauCeti.Geometry.Manifold.GroupAction.Cutoff")}`TauCeti.MulAction.exists_isCutoff_contMDiff`,
+to proper étale groupoids. Cutoff functions are used to average data over the arrows of a proper
+groupoid, and so to contract complexes of cochains on its nerve.
 
 ## Implementation notes
 
-The construction starts from a nonnegative smooth function `β` on objects which is nonzero
+The construction starts from a nonnegative smooth function $`\beta` on objects which is nonzero
 somewhere on every isomorphism class, and whose support meets the preimage of each compact set of
 the coarse space of isomorphism classes in a compact set
-(`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`). The properness of the
+({name}`TauCeti.exists_contMDiff_nonneg_isCompact_tsupport_inter_preimage`). The properness of the
 source-target map then gives the compactness condition of a cutoff function, and
-`c = β / ∑ᶠ a, β a.right` by `TauCeti.Quiver.isCutoff_div_finsum`. Near each object the denominator
-is a finite sum of `β` composed with the target and local inverses of the source
-(`IsLocalHomeomorph.eventually_finsum_mem_preimage_singleton_eq_sum`), hence `C^n`.
+$`c = \beta / \sum^{f}_{a} \beta(\operatorname{right}(a))` by
+{name}`TauCeti.Quiver.isCutoff_div_finsum`. Near each object the denominator is a finite sum of
+$`\beta` composed with the target and local inverses of the source
+({name}`IsLocalHomeomorph.eventually_finsum_mem_preimage_singleton_eq_sum`), hence $`C^n`.
 
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for cutoff functions on proper
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for cutoff functions on proper
   groupoids.
 -/
 
@@ -91,10 +97,10 @@ private theorem exists_contMDiff_nonneg_isCompact_preimage_inter
 
 variable {I} [ChartedSpace H' (Quiver.Total C)] [T2Space (Quiver.Total C)] {n : ℕ∞}
 
-/-- **Smooth cutoff functions of proper étale groupoids.** A groupoid whose objects form a
+/-- *Smooth cutoff functions of proper étale groupoids.* A groupoid whose objects form a
 Hausdorff σ-compact finite-dimensional real manifold, whose total arrows form a Hausdorff manifold,
-whose source and target are `C^n` local diffeomorphisms, and whose source-target map is proper, has
-a `C^n` cutoff function. -/
+whose source and target are $`C^n` local diffeomorphisms, and whose source-target map is proper, has
+a $`C^n` cutoff function. -/
 theorem exists_isCutoff_contMDiff
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))

@@ -8,25 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows on open submanifolds
 
-Let `X` be a time-dependent vector field on a manifold `M` and `U` an open subset of `M`. The
-tangent spaces of `U` are those of `M`, so `X` restricts to a time-dependent vector field on `U`,
-with the same values. This file compares the two.
+Let $`X` be a time-dependent vector field on a manifold $`M` and $`U` an open subset of $`M`. The
+tangent spaces of $`U` are those of $`M`, so $`X` restricts to a time-dependent vector field on
+$`U`, with the same values. This file compares the two.
 
-* Restriction preserves regularity: a jointly `C^n` time-dependent field restricts to a jointly
-  `C^n` field on `U` (`TauCeti.contMDiff_timeDependentField_opens`). Conversely, a field which on
-  `U` is a jointly `C^n` field of `U`, for times in an open set, is jointly `C^n` there
-  (`TauCeti.contMDiffAt_timeDependentField_of_opens`); this glues local constructions.
-* The flow of the restriction is the flow of `X`, as long as it is defined: if the flow of the
-  restriction runs from `(s, x)` up to time `t`, so does the flow of `X`, and the two agree
-  (`TauCeti.timeDependentFlowOf_restrict_opens`). Their differentials agree as well
-  (`TauCeti.mfderiv_timeDependentFlowOf_restrict_opens_apply`).
+* Restriction preserves regularity: a jointly $`C^n` time-dependent field restricts to a jointly
+  $`C^n` field on $`U` ({forward}`TauCeti.contMDiff_timeDependentField_opens`). Conversely, a field
+  which on $`U` is a jointly $`C^n` field of $`U`, for times in an open set, is jointly $`C^n` there
+  ({forward}`TauCeti.contMDiffAt_timeDependentField_of_opens`); this glues local constructions.
+* The flow of the restriction is the flow of $`X`, as long as it is defined: if the flow of the
+  restriction runs from $`(s, x)` up to time $`t`, so does the flow of $`X`, and the two agree
+  ({forward}`TauCeti.timeDependentFlowOf_restrict_opens`). Their differentials agree as well
+  ({forward}`TauCeti.mfderiv_timeDependentFlowOf_restrict_opens_apply`).
 
-So local computations with a flow, for instance with forms only defined on `U`, may be carried out
-on the open submanifold `U` and then transferred to `M`.
+So local computations with a flow, for instance with forms only defined on $`U`, may be carried out
+on the open submanifold $`U` and then transferred to $`M`.
 -/
 
 public section
@@ -45,8 +48,8 @@ section Regularity
 
 variable [IsManifold I 1 M]
 
-/-- **A jointly `C^n` time-dependent vector field restricts to a jointly `C^n` field on every open
-submanifold.** -/
+/-- *A jointly $`C^n` time-dependent vector field restricts to a jointly $`C^n` field on every open
+submanifold.* -/
 theorem contMDiff_timeDependentField_opens {n : ℕ∞ω} {X : ℝ → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M))) :
@@ -55,10 +58,11 @@ theorem contMDiff_timeDependentField_opens {n : ℕ∞ω} {X : ℝ → (x : M) �
   Manifold.contMDiffAt_tangentBundle_opens_iff.2 ((hX _).comp p
     (contMDiff_fst.prodMk (contMDiff_subtypeVal.comp contMDiff_snd)).contMDiffAt)
 
-/-- **A time-dependent vector field is `C^n` where it agrees with a `C^n` field on an open
-submanifold.** If, for times in an open set `T`, the time-dependent field `X` on `M` is on `U` the
-time-dependent field `Y` of the open submanifold `U` read in `M`, and `Y` is jointly `C^n` on
-`T × U`, then `X` is jointly `C^n` at every point of `T × U`. -/
+/-- *A time-dependent vector field is $`C^n` where it agrees with a $`C^n` field on an open
+submanifold.* If, for times in an open set {lean}`T`, the time-dependent field {lean}`X` on
+{lean}`M` is on {lean}`U` the time-dependent field {lean}`Y` of the open submanifold {lean}`U` read
+in {lean}`M`, and {lean}`Y` is jointly $`C^n` on $`T \times U`, then {lean}`X` is jointly $`C^n` at
+every point of $`T \times U`. -/
 theorem contMDiffAt_timeDependentField_of_opens {n : ℕ∞ω} {X : ℝ → (x : M) → TangentSpace I x}
     {Y : ℝ → (x : U) → TangentSpace I x} {T : Set ℝ} (hT : IsOpen T)
     (hY : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -97,9 +101,9 @@ variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
   {s t : ℝ} {y : U}
 include hX
 
-/-- **The flow of a restriction to an open submanifold is the ambient flow.** If the flow of the
-restriction of `X` to an open submanifold `U` runs from `(s, y)` up to time `t`, then so does the
-flow of `X`, and the two flows agree at time `t`. -/
+/-- *The flow of a restriction to an open submanifold is the ambient flow.* If the flow of the
+restriction of {lean}`X` to an open submanifold {lean}`U` runs from $`(s, y)` up to time {lean}`t`,
+then so does the flow of {lean}`X`, and the two flows agree at time {lean}`t`. -/
 theorem timeDependentFlowOf_restrict_opens
     (h : ((s, t), y) ∈ timeDependentFlowDomain (I := I) (M := U) (fun u z ↦ X u z)) :
     ((s, t), (y : M)) ∈ timeDependentFlowDomain X ∧
@@ -121,10 +125,10 @@ theorem timeDependentFlowOf_restrict_opens
   refine ⟨hy ▸ mem_timeDependentFlowDomain_of_hasMFDerivAt hγ hs ht, ?_⟩
   rw [← timeDependentFlowOf_eq_of_hasMFDerivAt hX hγ hs ht, hy]
 
-/-- **The differential of the flow of a restriction to an open submanifold is that of the ambient
-flow.** If the flow of the restriction of `X` to an open submanifold `U` runs from `(s, y)` up to
-time `t`, then its differential at `y` is the differential at `y` of the flow of `X`, the tangent
-spaces of `U` and `M` being the same. -/
+/-- *The differential of the flow of a restriction to an open submanifold is that of the ambient
+flow.* If the flow of the restriction of {lean}`X` to an open submanifold {lean}`U` runs from
+$`(s, y)` up to time {lean}`t`, then its differential at {lean}`y` is the differential at {lean}`y`
+of the flow of {lean}`X`, the tangent spaces of {lean}`U` and {lean}`M` being the same. -/
 theorem mfderiv_timeDependentFlowOf_restrict_opens_apply [FiniteDimensional ℝ E]
     (h : ((s, t), y) ∈ timeDependentFlowDomain (I := I) (M := U) (fun u z ↦ X u z)) (v : E) :
     mfderiv I I (timeDependentFlowOf X s t) y v =

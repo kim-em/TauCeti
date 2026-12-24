@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Identity and composition comparisons for pullback bundles
 
@@ -23,9 +25,12 @@ No smooth-bundle, finite-dimensionality, or separation assumption is needed.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, third edition, Springer, 1994, Chapter 2 (induced bundles).
-* The constructions extend `Bundle.Pullback.idDiffeomorph` and
-  `Bundle.Pullback.compDiffeomorph` from normed-space model fibres to manifold model fibres.
+* D. Husemoller, _Fibre Bundles_, third edition, Springer, 1994, Chapter 2 (induced bundles).
+* The constructions extend
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Pullback")}`Bundle.Pullback.idDiffeomorph`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Pullback")}`Bundle.Pullback.compDiffeomorph`
+  from normed-space model fibres to manifold model fibres.
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem idDiffeomorph_symm_homeomorph (p : TotalSpace F E) :
 variable (n F E IB'' IF) in
 /-- Pullback along a composite and successive pullback have canonically diffeomorphic
 total spaces. Both atlases read the same original fibre coordinates, so the comparison is
-`C^n` even when the continuous base maps are not smooth. -/
+$`C^n` even when the continuous base maps are not smooth. -/
 noncomputable def compDiffeomorph (g : C(B', B)) (f : C(B'', B')) :
     Diffeomorph (IB''.prod IF) (IB''.prod IF)
       (ManifoldTotalSpace F ((g.comp f : B'' → B) *ᵖ E))

@@ -8,54 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
 public import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending forms to the quotient of a free proper action
 
-Let a finite-dimensional Lie group `G` act smoothly, freely and properly on a boundaryless manifold
-`M`. The orbit space `M ⧸ G` is then a manifold, and the orbit projection `π : M → M ⧸ G` is a
-surjective smooth submersion whose vertical tangent vectors at `x` are the orbit directions
-`𝔤 · x` (`ProperSMul.isSubmersion_quotientMk`, `ProperSMul.ker_mfderiv_quotientMk`).
+Let a finite-dimensional Lie group $`G` act smoothly, freely and properly on a boundaryless manifold
+$`M`. The orbit space $`M / G` is then a manifold, and the orbit projection $`\pi : M \to M / G` is
+a surjective smooth submersion whose vertical tangent vectors at $`x` are the orbit directions
+$`\mathfrak{g} \cdot x` ({name}`ProperSMul.isSubmersion_quotientMk`,
+{name}`ProperSMul.ker_mfderiv_quotientMk`).
 
-A smooth form `α` on `M` that is invariant under every element of `G` and that vanishes as soon as
-one of its arguments is an orbit direction is the pullback `π^* β` of exactly one smooth form `β`
-on `M ⧸ G` (`ProperSMul.existsUnique_mpullback_quotientMk_eq`). At one point, vanishing on the
-orbit directions makes `α_x` depend on its arguments only through their images under `dπ_x`;
-invariance compares the points of one orbit. This is the general form of the descent of the
-restricted symplectic form in symplectic reduction, and of the curvature of a connection to the
-base of a principal bundle. For a discrete group the orbit directions are zero, and the descent
-of invariant forms is `TauCeti.SmoothForm.descend`.
+A smooth form $`\alpha` on $`M` that is invariant under every element of $`G` and that vanishes as
+soon as one of its arguments is an orbit direction is the pullback $`\pi^* \beta` of exactly one
+smooth form $`\beta` on $`M / G` ({forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq`). At
+one point, vanishing on the orbit directions makes $`\alpha_x` depend on its arguments only through
+their images under $`d\pi_x`; invariance compares the points of one orbit. This is the general form
+of the descent of the restricted symplectic form in symplectic reduction, and of the curvature of a
+connection to the base of a principal bundle. For a discrete group the orbit directions are zero,
+and the descent of invariant forms is
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Quotient")}`TauCeti.SmoothForm.descend`.
 
-The proofs use only that `π` is a surjective smooth submersion, constant on the orbits, whose
+The proofs use only that $`\pi` is a surjective smooth submersion, constant on the orbits, whose
 fibres are orbits and whose vertical tangent vectors are orbit directions, so they are stated for
-any such map `π : M → B` first (`Manifold.IsSubmersion.existsUnique_mpullback_eq` and its
-companions). This covers models of the orbit space other than `M ⧸ G`, such as the Delzant
+any such map $`\pi : M \to B` first ({forward}`Manifold.IsSubmersion.existsUnique_mpullback_eq` and
+its companions). This covers models of the orbit space other than $`M / G`, such as the Delzant
 quotient of a toric manifold.
 
 ## Main results
 
-* `Manifold.IsSubmersion.existsUnique_mpullback_eq`,
-  `Manifold.IsSubmersion.existsUnique_mpullback_eq_of_apply_fundamentalVectorField`,
-  `Manifold.IsSubmersion.existsUnique_mpullback_eq_mextDerivₗ`,
-  `Manifold.IsSubmersion.existsUnique_mpullback_eq_sub`,
-  `Manifold.IsSubmersion.exists_mpullback_eq_sub_and_eq_add_mextDerivₗ`: the results below for a
-  surjective smooth submersion whose fibres are the orbits and whose vertical tangent vectors are
-  orbit directions.
+* {forward}`Manifold.IsSubmersion.existsUnique_mpullback_eq`,
+  {forward}`Manifold.IsSubmersion.existsUnique_mpullback_eq_of_apply_fundamentalVectorField`,
+  {forward}`Manifold.IsSubmersion.existsUnique_mpullback_eq_mextDerivₗ`,
+  {forward}`Manifold.IsSubmersion.existsUnique_mpullback_eq_sub`,
+  {forward}`Manifold.IsSubmersion.exists_mpullback_eq_sub_and_eq_add_mextDerivₗ`: the results below
+  for a surjective smooth submersion whose fibres are the orbits and whose vertical tangent vectors
+  are orbit directions.
 
-* `ProperSMul.existsUnique_mpullback_quotientMk_eq`: an invariant form vanishing on the orbit
-  directions is the pullback of a unique smooth form on the orbit space.
-* `ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ`,
-  `ProperSMul.isClosed_of_mpullback_quotientMk_eq_mextDerivₗ`: the exterior derivative of an
-  invariant one-form pairing the fundamental vector fields with constants descends to a unique
+* {forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq`: an invariant form vanishing on the
+  orbit directions is the pullback of a unique smooth form on the orbit space.
+* {forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ`,
+  {forward}`ProperSMul.isClosed_of_mpullback_quotientMk_eq_mextDerivₗ`: the exterior derivative of
+  an invariant one-form pairing the fundamental vector fields with constants descends to a unique
   closed two-form on the orbit space.
-* `ProperSMul.existsUnique_mpullback_quotientMk_eq_sub`,
-  `ProperSMul.exists_mpullback_quotientMk_eq_sub_and_eq_add_mextDerivₗ`: for two such one-forms
-  with the same constants, the difference descends to a one-form `γ` on the orbit space, and the
-  descended two-forms differ by the exact form `dγ`.
+* {forward}`ProperSMul.existsUnique_mpullback_quotientMk_eq_sub`,
+  {forward}`ProperSMul.exists_mpullback_quotientMk_eq_sub_and_eq_add_mextDerivₗ`: for two such
+  one-forms with the same constants, the difference descends to a one-form $`\gamma` on the orbit
+  space, and the descended two-forms differ by the exact form $`d\gamma`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotient manifolds) and Chapter 14 (pullbacks of
   differential forms).
 -/
@@ -89,11 +94,11 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
   {H'' : Type*} [TopologicalSpace H''] {J : ModelWithCorners ℝ E'' H''}
   {B : Type*} [TopologicalSpace B] [ChartedSpace H'' B] [IsManifold J ∞ B] {π : M → B}
 
-/-- **Descent of basic forms along a submersion whose fibres are the orbits.** Let
-`π : M → B` be a surjective smooth submersion, constant on the orbits of `G`, whose fibres are
-orbits and whose vertical tangent vectors are orbit directions. A smooth form `α` on `M` that is
-invariant under every element of `G` and that vanishes whenever one of its arguments is an orbit
-direction is the pullback along `π` of a unique smooth form on `B`. -/
+/-- *Descent of basic forms along a submersion whose fibres are the orbits.* Let $`\pi : M \to B` be
+a surjective smooth submersion, constant on the orbits of {lean}`G`, whose fibres are orbits and
+whose vertical tangent vectors are orbit directions. A smooth form {lean}`α` on {lean}`M` that is
+invariant under every element of {lean}`G` and that vanishes whenever one of its arguments is an
+orbit direction is the pullback along {lean}`π` of a unique smooth form on {lean}`B`. -/
 theorem existsUnique_mpullback_eq (hπ : IsSubmersion I' J ∞ π) (hsurj : Function.Surjective π)
     (hπsmul : ∀ (g : G) x, π (g • x) = π x) (hfib : ∀ x y, π x = π y → ∃ g : G, g • x = y)
     (hker : ∀ x, (mfderiv I' J π x).ker ≤ (InfinitesimalAction.fundamental I G I' M).orbitTangent x)
@@ -115,10 +120,10 @@ theorem existsUnique_mpullback_eq (hπ : IsSubmersion I' J ∞ π) (hsurj : Func
   exact ⟨SmoothForm.descendedForm hπ hsurj α hbasic,
     SmoothForm.mpullback_descendedForm, fun β hβ ↦ SmoothForm.eq_descendedForm_iff.2 hβ⟩
 
-/-- **Descent of one-forms vanishing on the fundamental vector fields.** Along a surjective smooth
-submersion whose fibres are the orbits of `G` and whose vertical tangent vectors are orbit
-directions, a `G`-invariant one-form vanishing on every fundamental vector field is the pullback of
-a unique one-form on the base. -/
+/-- *Descent of one-forms vanishing on the fundamental vector fields.* Along a surjective smooth
+submersion whose fibres are the orbits of {lean}`G` and whose vertical tangent vectors are orbit
+directions, a {lean}`G`-invariant one-form vanishing on every fundamental vector field is the
+pullback of a unique one-form on the base. -/
 theorem existsUnique_mpullback_eq_of_apply_fundamentalVectorField (hπ : IsSubmersion I' J ∞ π)
     (hsurj : Function.Surjective π) (hπsmul : ∀ (g : G) x, π (g • x) = π x)
     (hfib : ∀ x y, π x = π y → ∃ g : G, g • x = y)
@@ -138,9 +143,10 @@ theorem existsUnique_mpullback_eq_of_apply_fundamentalVectorField (hπ : IsSubme
     simp [Subsingleton.elim i 0, ← hξ]
   rw [hv, hα]
 
-/-- **Descent of the exterior derivative of an invariant one-form along a submersion whose fibres
-are the orbits.** The exterior derivative of a `G`-invariant one-form `α` pairing every fundamental
-vector field with a constant `c(ξ)` is the pullback along `π` of a unique two-form on the base. -/
+/-- *Descent of the exterior derivative of an invariant one-form along a submersion whose fibres are
+the orbits.* The exterior derivative of a {lean}`G`-invariant one-form {lean}`α` pairing every
+fundamental vector field with a constant $`c(\xi)` is the pullback along {lean}`π` of a unique
+two-form on the base. -/
 theorem existsUnique_mpullback_eq_mextDerivₗ [T2Space M] (hπ : IsSubmersion I' J ∞ π)
     (hsurj : Function.Surjective π) (hπsmul : ∀ (g : G) x, π (g • x) = π x)
     (hfib : ∀ x y, π x = π y → ∃ g : G, g • x = y)
@@ -164,9 +170,10 @@ theorem existsUnique_mpullback_eq_mextDerivₗ [T2Space M] (hπ : IsSubmersion I
   · rw [SmoothBundleForm.eval₂_swap, ← hξ, SmoothBundleForm.eval₂_apply,
       mextDerivₗ_apply_fundamentalVectorField_eq_zero hαinv hα ξ x (v 0), neg_zero]
 
-/-- **Descent of the difference of two one-forms along a submersion whose fibres are the orbits.**
-If two `G`-invariant one-forms `α` and `α'` pair every fundamental vector field with the same
-constant `c(ξ)`, their difference is the pullback along `π` of a unique one-form on the base. -/
+/-- *Descent of the difference of two one-forms along a submersion whose fibres are the orbits.* If
+two {lean}`G`-invariant one-forms {lean}`α` and {lean}`α'` pair every fundamental vector field with
+the same constant $`c(\xi)`, their difference is the pullback along {lean}`π` of a unique one-form
+on the base. -/
 theorem existsUnique_mpullback_eq_sub (hπ : IsSubmersion I' J ∞ π)
     (hsurj : Function.Surjective π) (hπsmul : ∀ (g : G) x, π (g • x) = π x)
     (hfib : ∀ x y, π x = π y → ∃ g : G, g • x = y)
@@ -183,12 +190,13 @@ theorem existsUnique_mpullback_eq_sub (hπ : IsSubmersion I' J ∞ π)
   hπ.existsUnique_mpullback_eq_of_apply_fundamentalVectorField hsurj hπsmul hfib hker
     (fun g ↦ by rw [map_sub, hα'inv, hαinv]) fun x ξ ↦ by simp [hα, hα']
 
-/-- **Changing the one-form changes the descended two-form by an exact form.** Along a surjective
-smooth submersion `π` whose fibres are the orbits of `G` and whose vertical tangent vectors are
-orbit directions, let `α` and `α'` be `G`-invariant one-forms that both pair every fundamental
-vector field with the same constant `c(ξ)`, and let `β`, `β'` be two-forms on the base with
-`π^* β = dα` and `π^* β' = dα'`. Then `α' - α = π^* γ` for a one-form `γ` on the base, and
-`β' = β + dγ`. -/
+/-- *Changing the one-form changes the descended two-form by an exact form.* Along a surjective
+smooth submersion {lean}`π` whose fibres are the orbits of {lean}`G` and whose vertical tangent
+vectors are orbit directions, let {lean}`α` and {lean}`α'` be {lean}`G`-invariant one-forms that
+both pair every fundamental vector field with the same constant $`c(\xi)`, and let {lean}`β`,
+{lean}`β'` be two-forms on the base with $`\pi^* \beta = d\alpha` and $`\pi^* \beta' = d\alpha'`.
+Then $`\alpha' - \alpha = \pi^* \gamma` for a one-form $`\gamma` on the base, and
+$`\beta' = \beta + d\gamma`. -/
 theorem exists_mpullback_eq_sub_and_eq_add_mextDerivₗ (hπ : IsSubmersion I' J ∞ π)
     (hsurj : Function.Surjective π) (hπsmul : ∀ (g : G) x, π (g • x) = π x)
     (hfib : ∀ x y, π x = π y → ∃ g : G, g • x = y)
@@ -218,10 +226,10 @@ namespace ProperSMul
 
 variable [ProperSMul G M] [IsCancelSMul G M]
 
-/-- **Descent of basic forms to the orbit space.** For a free proper smooth action of a Lie group
-`G` on `M`, a smooth form `α` on `M` that is invariant under every element of `G` and that vanishes
-whenever one of its arguments is an orbit direction is the pullback of a unique smooth form on the
-orbit space `M ⧸ G`. -/
+/-- *Descent of basic forms to the orbit space.* For a free proper smooth action of a Lie group
+{lean}`G` on {lean}`M`, a smooth form {lean}`α` on {lean}`M` that is invariant under every element
+of {lean}`G` and that vanishes whenever one of its arguments is an orbit direction is the pullback
+of a unique smooth form on the orbit space $`M / G`. -/
 theorem existsUnique_mpullback_quotientMk_eq {α : SmoothForm I' M F k}
     (hinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
       (ContMDiffSMul.contMDiff_const_smul (I := I) (I' := I') g) α = α)
@@ -237,9 +245,10 @@ theorem existsUnique_mpullback_quotientMk_eq {α : SmoothForm I' M F k}
     (fun _ _ ↦ MulAction.quotientMk_eq_quotientMk_iff_exists_smul_eq.1)
     (fun x ↦ (ker_mfderiv_quotientMk x).le) hinv hvert
 
-/-- **Descent of the exterior derivative of an invariant one-form.** For a free proper action, the
-exterior derivative of a `G`-invariant one-form `α` pairing every fundamental vector field with a
-constant `c(ξ)` is the pullback along the orbit projection of a unique two-form on `M ⧸ G`. -/
+/-- *Descent of the exterior derivative of an invariant one-form.* For a free proper action, the
+exterior derivative of a {lean}`G`-invariant one-form {lean}`α` pairing every fundamental vector
+field with a constant $`c(\xi)` is the pullback along the orbit projection of a unique two-form on
+$`M / G`. -/
 theorem existsUnique_mpullback_quotientMk_eq_mextDerivₗ {α : SmoothForm I' M ℝ 1}
     {c : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hαinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -258,8 +267,8 @@ theorem existsUnique_mpullback_quotientMk_eq_mextDerivₗ {α : SmoothForm I' M 
     (fun _ _ ↦ MulAction.quotientMk_eq_quotientMk_iff_exists_smul_eq.1)
     (fun x ↦ (ker_mfderiv_quotientMk x).le) hαinv hα
 
-/-- **The descended exterior derivative is closed.** A two-form on `M ⧸ G` whose pullback along
-the orbit projection is the exact form `dα` is closed. -/
+/-- *The descended exterior derivative is closed.* A two-form on $`M / G` whose pullback along
+the orbit projection is the exact form $`d\alpha` is closed. -/
 theorem isClosed_of_mpullback_quotientMk_eq_mextDerivₗ {α : SmoothForm I' M ℝ 1} :
     letI := orbitRelQuotientChartedSpace I G I' M
     ∀ {β : SmoothForm 𝓘(ℝ, QuotientModelSpace E E') (MulAction.orbitRel.Quotient G M) ℝ 2},
@@ -270,9 +279,10 @@ theorem isClosed_of_mpullback_quotientMk_eq_mextDerivₗ {α : SmoothForm I' M �
   (isSubmersion_quotientMk (I := I) (G := G) (I' := I')
     (M := M)).isClosed_of_mpullback_eq_mextDerivₗ Quotient.mk_surjective
 
-/-- **Descent of the difference of two one-forms.** For a free proper action, if two `G`-invariant
-one-forms `α` and `α'` pair every fundamental vector field with the same constant `c(ξ)`, their
-difference is the pullback along the orbit projection of a unique one-form on `M ⧸ G`. -/
+/-- *Descent of the difference of two one-forms.* For a free proper action, if two
+{lean}`G`-invariant one-forms {lean}`α` and {lean}`α'` pair every fundamental vector field with the
+same constant $`c(\xi)`, their difference is the pullback along the orbit projection of a unique
+one-form on $`M / G`. -/
 theorem existsUnique_mpullback_quotientMk_eq_sub {α α' : SmoothForm I' M ℝ 1}
     {c : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hαinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -291,11 +301,12 @@ theorem existsUnique_mpullback_quotientMk_eq_sub {α α' : SmoothForm I' M ℝ 1
     (fun _ _ ↦ MulAction.quotientMk_eq_quotientMk_iff_exists_smul_eq.1)
     (fun x ↦ (ker_mfderiv_quotientMk x).le) hαinv hα'inv hα hα'
 
-/-- **Changing the one-form changes the descended two-form by an exact form.** For a free proper
-action, let `α` and `α'` be `G`-invariant one-forms that both pair every fundamental vector field
-with the same constant `c(ξ)`, and let `β`, `β'` be the two-forms on `M ⧸ G` with `ρ^* β = dα` and
-`ρ^* β' = dα'` for the orbit projection `ρ : M → M ⧸ G`. Then `α' - α = ρ^* γ` for a one-form `γ`
-on `M ⧸ G`, and `β' = β + dγ`. -/
+/-- *Changing the one-form changes the descended two-form by an exact form.* For a free proper
+action, let {lean}`α` and {lean}`α'` be {lean}`G`-invariant one-forms that both pair every
+fundamental vector field with the same constant $`c(\xi)`, and let {lean}`β`, {lean}`β'` be the
+two-forms on $`M / G` with $`\rho^* \beta = d\alpha` and $`\rho^* \beta' = d\alpha'` for the orbit
+projection $`\rho : M \to M / G`. Then $`\alpha' - \alpha = \rho^* \gamma` for a one-form $`\gamma`
+on $`M / G`, and $`\beta' = \beta + d\gamma`. -/
 theorem exists_mpullback_quotientMk_eq_sub_and_eq_add_mextDerivₗ {α α' : SmoothForm I' M ℝ 1}
     {c : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hαinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

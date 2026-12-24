@@ -11,81 +11,91 @@ public import TauCeti.Topology.VectorBundle.Subbundle
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent distributions and involutivity
 
-A *distribution* on a manifold `M` assigns to every point `x` a linear subspace `D x` of the
-tangent space `T_x M`. It is a `C^n` distribution of rank `k` when near every point it is spanned
-by `k` vector fields of class `C^n` whose values are linearly independent, that is, when it admits
-`C^n` local frames. It is *involutive* when the Lie bracket of two vector fields tangent to `D` is
-again tangent to `D`. Involutivity is the hypothesis of the Frobenius theorem, which is not proved
+A _distribution_ on a manifold $`M` assigns to every point $`x` a linear subspace $`D(x)` of the
+tangent space $`T_x M`. It is a $`C^n` distribution of rank $`k` when near every point it is spanned
+by $`k` vector fields of class $`C^n` whose values are linearly independent, that is, when it admits
+$`C^n` local frames. It is _involutive_ when the Lie bracket of two vector fields tangent to $`D` is
+again tangent to $`D`. Involutivity is the hypothesis of the Frobenius theorem, which is not proved
 here: on a real manifold modelled on a finite-dimensional space, it makes an involutive smooth
 distribution the tangent field of a foliation.
 
-The distribution is recorded as the family of subspaces `D : Π x, Submodule 𝕜 (TangentSpace I x)`,
-while its regularity and involutivity are predicates on that family.
+The distribution is recorded as the family of subspaces
+$`D : \Pi_{x} \operatorname{Submodule}(\mathbb{k}, \operatorname{TangentSpace}(I, x))`, while its
+regularity and involutivity are predicates on that family.
 
 ## Main definitions
 
-* `TauCeti.distributionModelFiber`: a tangent-space fibre of a distribution on a normed space,
-  transported to the model vector space.
-* `TauCeti.IsDistributionFrameOn I n D X U`: the vector fields `X i` form a `C^n` local frame of
-  `D` on `U`.
-* `TauCeti.IsDistributionFrameOn.extend`: the extension of a vector of a fibre of `D` by a local
-  frame, with constant coefficients.
-* `TauCeti.IsContMDiffDistribution I n k D`: `D` is a `C^n` distribution of rank `k`.
-* `TauCeti.IsInvolutiveDistribution I D`: `D` is involutive.
-* `TauCeti.IsInvolutiveDistributionOn I D s`: `D` is involutive on `s`.
-* `TauCeti.standardContactDistribution 𝕜`: the kernel of `dz - x dy` on `𝕜³`.
+* {forward}`TauCeti.distributionModelFiber`: a tangent-space fibre of a distribution on a normed
+  space, transported to the model vector space.
+* {forward}`TauCeti.IsDistributionFrameOn` applied to $`I`, $`n`, $`D`, $`X`, $`U`: the vector
+  fields $`X(i)` form a $`C^n` local frame of $`D` on $`U`.
+* {forward}`TauCeti.IsDistributionFrameOn.extend`: the extension of a vector of a fibre of $`D` by a
+  local frame, with constant coefficients.
+* {forward}`TauCeti.IsContMDiffDistribution` applied to $`I`, $`n`, $`k`, $`D`: $`D` is a $`C^n`
+  distribution of rank $`k`.
+* {forward}`TauCeti.IsInvolutiveDistribution` applied to $`I`, $`D`: $`D` is involutive.
+* {forward}`TauCeti.IsInvolutiveDistributionOn` applied to $`I`, $`D`, $`s`: $`D` is involutive on
+  $`s`.
+* {forward}`TauCeti.standardContactDistribution` applied to $`\mathbb{k}`: the kernel of
+  $`dz - x\,dy` on $`\mathbb{k}^3`.
 
 ## Main results
 
-* `TauCeti.IsDistributionFrameOn.isSubbundleFrameOn`: a `C^n` local frame of `D` is a continuous
-  local frame of `D` as a family of subspaces of the tangent bundle, in the sense of
-  `TauCeti.IsSubbundleFrameOn`.
-* `TauCeti.isDistributionFrameOn_top_iff`: local frames of the whole tangent bundle, in the sense
-  of `IsLocalFrameOn`, are the local frames of the distribution `⊤`.
-* `TauCeti.IsContMDiffDistribution.finrank_eq`: a distribution of rank `k` has `k`-dimensional
-  fibres.
-* `TauCeti.IsContMDiffDistribution.exists_contMDiffOn_apply_eq`: every vector of `D x` extends to a
-  `C^n` vector field tangent to `D` near `x`.
-* `TauCeti.isContMDiffDistribution_top` and `TauCeti.isInvolutiveDistribution_top`: the whole
-  tangent bundle is a `C^n` involutive distribution.
-* `TauCeti.isContMDiffDistribution_bot`: the zero distribution is a `C^n` distribution of rank `0`.
-* `TauCeti.IsInvolutiveDistribution.isInvolutiveDistributionOn`: an involutive distribution is
-  involutive on every set.
-* `TauCeti.isInvolutiveDistributionOn_of_locally_isInvolutiveDistributionOn` and
-  `TauCeti.isInvolutiveDistribution_of_locally_isInvolutiveDistributionOn`: involutivity is a local
-  property.
-* `TauCeti.mlieBracket_sum_smul_mem`: if vector fields differentiable at `x` have values and
-  pairwise Lie brackets at `x` in a subspace `D` of the tangent space there, then so does the Lie
-  bracket of any two of their combinations with coefficients differentiable at `x`. This is the
+* {forward}`TauCeti.IsDistributionFrameOn.isSubbundleFrameOn`: a $`C^n` local frame of $`D` is a
+  continuous local frame of $`D` as a family of subspaces of the tangent bundle, in the sense of
+  {name}`TauCeti.IsSubbundleFrameOn`.
+* {forward}`TauCeti.isDistributionFrameOn_top_iff`: local frames of the whole tangent bundle, in the
+  sense of {name}`IsLocalFrameOn`, are the local frames of the distribution $`\top`.
+* {forward}`TauCeti.IsContMDiffDistribution.finrank_eq`: a distribution of rank $`k` has
+  $`k`-dimensional fibres.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_contMDiffOn_apply_eq`: every vector of $`D(x)`
+  extends to a $`C^n` vector field tangent to $`D` near $`x`.
+* {forward}`TauCeti.isContMDiffDistribution_top` and
+  {forward}`TauCeti.isInvolutiveDistribution_top`: the whole tangent bundle is a $`C^n` involutive
+  distribution.
+* {forward}`TauCeti.isContMDiffDistribution_bot`: the zero distribution is a $`C^n` distribution of
+  rank $`0`.
+* {forward}`TauCeti.IsInvolutiveDistribution.isInvolutiveDistributionOn`: an involutive distribution
+  is involutive on every set.
+* {forward}`TauCeti.isInvolutiveDistributionOn_of_locally_isInvolutiveDistributionOn` and
+  {forward}`TauCeti.isInvolutiveDistribution_of_locally_isInvolutiveDistributionOn`: involutivity is
+  a local property.
+* {forward}`TauCeti.mlieBracket_sum_smul_mem`: if vector fields differentiable at $`x` have values
+  and pairwise Lie brackets at $`x` in a subspace $`D` of the tangent space there, then so does the
+  Lie bracket of any two of their combinations with coefficients differentiable at $`x`. This is the
   computation behind the frame criterion for involutivity.
-* `TauCeti.isContMDiffDistribution_span_singleton`: a nowhere vanishing `C^n` vector field spans a
-  `C^n` distribution of rank one. Conversely
-  (`TauCeti.IsContMDiffDistribution.exists_span_singleton_eq`), a `C^n` distribution of rank one is
-  spanned near each point by one `C^n` vector field without zeros there.
-* `TauCeti.isContMDiffDistribution_const` and `TauCeti.isInvolutiveDistribution_const`: a fixed
-  finite-dimensional (respectively closed) subspace `S` of a normed space `E`, taken at every
-  point, is a `C^n` (respectively involutive) distribution on `E`.
-* `TauCeti.lieBracket_standardContactFrame` and
-  `TauCeti.not_isInvolutiveDistribution_standardContactDistribution`: the frame fields `∂_x` and
-  `∂_y + x ∂_z` of the standard contact distribution have Lie bracket `∂_z`, so this smooth
-  distribution of rank two is not involutive.
+* {forward}`TauCeti.isContMDiffDistribution_span_singleton`: a nowhere vanishing $`C^n` vector field
+  spans a $`C^n` distribution of rank one. Conversely
+  ({forward}`TauCeti.IsContMDiffDistribution.exists_span_singleton_eq`), a $`C^n` distribution of
+  rank one is spanned near each point by one $`C^n` vector field without zeros there.
+* {forward}`TauCeti.isContMDiffDistribution_const` and
+  {forward}`TauCeti.isInvolutiveDistribution_const`: a fixed finite-dimensional (respectively
+  closed) subspace $`S` of a normed space $`E`, taken at every point, is a $`C^n` (respectively
+  involutive) distribution on $`E`.
+* {forward}`TauCeti.lieBracket_standardContactFrame` and
+  {forward}`TauCeti.not_isInvolutiveDistribution_standardContactDistribution`: the frame fields
+  $`\partial_x` and $`\partial_y + x \partial_z` of the standard contact distribution have Lie
+  bracket $`\partial_z`, so this smooth distribution of rank two is not involutive.
 
 ## Implementation notes
 
 Involutivity quantifies over vector fields that are only differentiable on the open set where they
-are tangent to `D`: one derivative is all the Lie bracket uses. Every `C^n` vector field with
-`1 ≤ n` is among them, so an involutive distribution in this sense satisfies the usual condition on
-smooth local sections.
+are tangent to $`D`: one derivative is all the Lie bracket uses. Every $`C^n` vector field with
+$`1 \le n` is among them, so an involutive distribution in this sense satisfies the usual condition
+on smooth local sections.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19
   (distributions, local frames, involutivity, and the Frobenius theorem).
-* A. Candel, L. Conlon, *Foliations I*, AMS GSM 23 (2000), Chapter 1.
+* A. Candel, L. Conlon, _Foliations I_, AMS GSM 23 (2000), Chapter 1.
 -/
 
 public section
@@ -111,7 +121,7 @@ noncomputable def distributionModelFiber
     (D : (x : E) → Submodule 𝕜 (TangentSpace 𝓘(𝕜, E) x)) (p : E) : Submodule 𝕜 E :=
   (D p).map (NormedSpace.fromTangentSpace (𝕜 := 𝕜) p).toLinearMap
 
-/-- Membership in `distributionModelFiber`, expressed in the original tangent-space fibre. -/
+/-- Membership in {name}`distributionModelFiber`, expressed in the original tangent-space fibre. -/
 @[simp]
 theorem mem_distributionModelFiber
     {D : (x : E) → Submodule 𝕜 (TangentSpace 𝓘(𝕜, E) x)} {p v : E} :
@@ -136,15 +146,17 @@ end ModelFiber
 section Frame
 
 variable (I n) in
-/-- The vector fields `X i` form a `C^n` local frame of the distribution `D` on the set `U`: each
-`X i` is `C^n` on `U`, and at every point `x` of `U` the values `X i x` form a basis of `D x`. -/
+/-- The vector fields $`X(i)` form a $`C^n` local frame of the distribution {lean}`D` on the set
+{lean}`U`: each $`X(i)` is $`C^n` on {lean}`U`, and at every point $`x` of {lean}`U` the values
+$`X(i)(x)` form a basis of $`D(x)`. -/
 structure IsDistributionFrameOn (D : Π x : M, Submodule 𝕜 (TangentSpace I x))
     (X : ι → Π x : M, TangentSpace I x) (U : Set M) : Prop where
-  /-- Each member of the frame is a `C^n` vector field on `U`. -/
+  /-- Each member of the frame is a $`C^n` vector field on {lean}`U`. -/
   contMDiffOn (i : ι) : CMDiff[U] n (T% (X i))
-  /-- The values of the frame at a point of `U` are linearly independent. -/
+  /-- The values of the frame at a point of {lean}`U` are linearly independent. -/
   linearIndependent {x : M} (hx : x ∈ U) : LinearIndependent 𝕜 (X · x)
-  /-- The values of the frame at a point of `U` span the subspace of the distribution there. -/
+  /-- The values of the frame at a point of {lean}`U` span the subspace of the distribution there.
+-/
   span_eq {x : M} (hx : x ∈ U) : Submodule.span 𝕜 (range (X · x)) = D x
 
 namespace IsDistributionFrameOn
@@ -152,31 +164,32 @@ namespace IsDistributionFrameOn
 variable {D : Π x : M, Submodule 𝕜 (TangentSpace I x)} {X : ι → Π x : M, TangentSpace I x}
   {U U' : Set M}
 
-/-- A local frame of `D` on `U` is a local frame of `D` on every subset of `U`. -/
+/-- A local frame of {lean}`D` on {lean}`U` is a local frame of {lean}`D` on every subset of
+{lean}`U`. -/
 theorem mono (hX : IsDistributionFrameOn I n D X U) (hU : U' ⊆ U) :
     IsDistributionFrameOn I n D X U' where
   contMDiffOn i := (hX.contMDiffOn i).mono hU
   linearIndependent hx := hX.linearIndependent (hU hx)
   span_eq hx := hX.span_eq (hU hx)
 
-/-- A `C^n` local frame is a `C^m` local frame for every `m ≤ n`. -/
+/-- A $`C^n` local frame is a $`C^m` local frame for every $`m \le n`. -/
 theorem of_le (hX : IsDistributionFrameOn I n D X U) (hmn : m ≤ n) :
     IsDistributionFrameOn I m D X U where
   contMDiffOn i := (hX.contMDiffOn i).of_le hmn
   linearIndependent := hX.linearIndependent
   span_eq := hX.span_eq
 
-/-- A `C^n` local frame of `D` is a continuous local frame of `D`, viewed as a family of subspaces
-of the fibres of the tangent bundle. Its algebraic consequences, such as the basis of each fibre
-`hX.isSubbundleFrameOn.basis`, are those of `TauCeti.IsSubbundleFrameOn`. -/
+/-- A $`C^n` local frame of {lean}`D` is a continuous local frame of {lean}`D`, viewed as a family
+of subspaces of the fibres of the tangent bundle. Its algebraic consequences, such as the basis of
+each fibre {lean}`hX.isSubbundleFrameOn.basis`, are those of {name}`TauCeti.IsSubbundleFrameOn`. -/
 theorem isSubbundleFrameOn (hX : IsDistributionFrameOn I n D X U) :
     IsSubbundleFrameOn E D X U where
   continuousOn i := (hX.contMDiffOn i).continuousOn
   linearIndependent := hX.linearIndependent
   span_eq := hX.span_eq
 
-/-- The operator of a `C^n` distribution frame, read in the tangent-bundle trivialization at
-`x`, is `C^n` where both the frame and the trivialization are defined. -/
+/-- The operator of a $`C^n` distribution frame, read in the tangent-bundle trivialization at
+{lean}`x`, is $`C^n` where both the frame and the trivialization are defined. -/
 theorem contMDiffOn_trivOperator [Fintype ι] [IsManifold I (n + 1) M]
     (hX : IsDistributionFrameOn I n D X U) (x : M) :
     ContMDiffOn I 𝓘(𝕜, (ι → 𝕜) →L[𝕜] E) n
@@ -198,14 +211,15 @@ theorem contMDiffOn_trivOperator [Fintype ι] [IsManifold I (n + 1) M]
         (e.contMDiffOn.comp ((hX.contMDiffOn i).mono inter_subset_left)
           (fun y hy ↦ e.mem_source.mpr hy.2)))
 
-/-- The extension of a vector `u` of `D x` by a local frame `X` on a set `U` containing `x`: the
-vector field `∑ i, c i • X i`, where the constants `c i` are the coordinates of `u` in the basis
-`X · x` of `D x`. -/
+/-- The extension of a vector {lean}`u` of {lean}`D x` by a local frame {lean}`X` on a set {lean}`U`
+containing {lean}`x`: the vector field $`\sum_i c(i) \cdot X(i)`, where the constants $`c(i)` are
+the coordinates of {lean}`u` in the basis $`X \cdot x` of {lean}`D x`. -/
 def extend [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x : M} (hx : x ∈ U) (u : D x) :
     Π y : M, TangentSpace I y :=
   fun y ↦ ∑ i, (hX.isSubbundleFrameOn.basis hx).equivFun u i • X i y
 
-/-- The constant-coefficient extension of `u` by a local frame takes the value `u` at `x`. -/
+/-- The constant-coefficient extension of {lean}`u` by a local frame takes the value {lean}`u` at
+{lean}`x`. -/
 @[simp]
 theorem extend_apply_self [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x : M}
     (hx : x ∈ U) (u : D x) : hX.extend hx u x = u := by
@@ -213,14 +227,14 @@ theorem extend_apply_self [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x
   simp only [Submodule.coe_sum, Submodule.coe_smul, IsSubbundleFrameOn.coe_basis] at h
   simpa only [extend, Basis.equivFun_apply] using h
 
-/-- The constant-coefficient extension of a vector by a local frame on `U` is tangent to `D`
-on `U`. -/
+/-- The constant-coefficient extension of a vector by a local frame on {lean}`U` is tangent to
+{lean}`D` on {lean}`U`. -/
 theorem extend_mem [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x : M} (hx : x ∈ U)
     (u : D x) {y : M} (hy : y ∈ U) : hX.extend hx u y ∈ D y :=
   Submodule.sum_mem _ fun i _ ↦ (D y).smul_mem _ (hX.isSubbundleFrameOn.apply_mem i hy)
 
-/-- The constant-coefficient extension of a vector by a `C^n` local frame on `U` is `C^n`
-on `U`. -/
+/-- The constant-coefficient extension of a vector by a $`C^n` local frame on {lean}`U` is $`C^n`
+on {lean}`U`. -/
 theorem contMDiffOn_extend [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x : M}
     (hx : x ∈ U) (u : D x) : CMDiff[U] n (T% (hX.extend hx u)) :=
   ContMDiffOn.sum_section fun i _ ↦ (hX.contMDiffOn i).const_smul_section
@@ -239,9 +253,10 @@ theorem extend_smul [Fintype ι] (hX : IsDistributionFrameOn I n D X U) {x : M} 
   funext y
   simp [extend, Finset.smul_sum, smul_smul]
 
-/-- A `C^n` local frame `X` of a distribution on a normed space `V`, on a set `U`, gives a
-`C^n` family of continuous linear maps `Φ p : (ι → 𝕜) →L[𝕜] V`, namely `c ↦ ∑ i, c i • X i p`,
-which on `U` is injective with range `D p`. -/
+/-- A $`C^n` local frame {lean}`X` of a distribution on a normed space {lean}`V`, on a set
+{lean}`U`, gives a $`C^n` family of continuous linear maps $`\Phi(p)` from {lean}`ι → 𝕜` to
+{lean}`V`, namely $`c \mapsto \sum_i c(i) \cdot X(i)(p)`, which on {lean}`U` is injective with range
+$`D(p)`. -/
 theorem exists_contDiffOn_clm {V : Type*} [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] {ι : Type*} [Fintype ι] {n : ℕ∞ω} {D : V → Submodule 𝕜 V}
     {X : ι → V → V} {U : Set V} (hX : IsDistributionFrameOn 𝓘(𝕜, V) n D X U) :
@@ -263,7 +278,8 @@ theorem exists_contDiffOn_clm {V : Type*} [NormedAddCommGroup V]
 
 end IsDistributionFrameOn
 
-/-- The local frames of the distribution `⊤` are exactly the local frames of the tangent bundle. -/
+/-- The local frames of the distribution $`\top` are exactly the local frames of the tangent bundle.
+-/
 theorem isDistributionFrameOn_top_iff {X : ι → Π x : M, TangentSpace I x} {U : Set M} :
     IsDistributionFrameOn I n (fun _ ↦ ⊤) X U ↔ IsLocalFrameOn I E n X U :=
   ⟨fun hX ↦ ⟨hX.linearIndependent, fun hx ↦ (hX.span_eq hx).ge, hX.contMDiffOn⟩,
@@ -274,22 +290,22 @@ end Frame
 section ContMDiff
 
 variable (I n k) in
-/-- `D` is a `C^n` distribution of rank `k`: every point has an open neighbourhood on which `D` has
-a `C^n` local frame of `k` vector fields. -/
+/-- {lean}`D` is a $`C^n` distribution of rank {lean}`k`: every point has an open neighbourhood on
+which {lean}`D` has a $`C^n` local frame of {lean}`k` vector fields. -/
 def IsContMDiffDistribution (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) : Prop :=
   ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
     ∃ X : Fin k → Π y : M, TangentSpace I y, IsDistributionFrameOn I n D X U
 
 variable {D : Π x : M, Submodule 𝕜 (TangentSpace I x)}
 
-/-- The defining property of a `C^n` distribution of rank `k`. -/
+/-- The defining property of a $`C^n` distribution of rank {lean}`k`. -/
 theorem isContMDiffDistribution_iff : IsContMDiffDistribution I n k D ↔
     ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
       ∃ X : Fin k → Π y : M, TangentSpace I y, IsDistributionFrameOn I n D X U :=
   Iff.rfl
 
-/-- A distribution has rank `k` and class `C^n` as soon as every point has a neighbourhood, not
-necessarily open, on which it has a `C^n` local frame of `k` vector fields. -/
+/-- A distribution has rank {lean}`k` and class $`C^n` as soon as every point has a neighbourhood,
+not necessarily open, on which it has a $`C^n` local frame of {lean}`k` vector fields. -/
 theorem IsContMDiffDistribution.of_mem_nhds
     (h : ∀ x : M, ∃ U ∈ 𝓝 x, ∃ X : Fin k → Π y : M, TangentSpace I y,
       IsDistributionFrameOn I n D X U) :
@@ -298,8 +314,8 @@ theorem IsContMDiffDistribution.of_mem_nhds
   exact ⟨interior U, isOpen_interior, mem_interior_iff_mem_nhds.mpr hU, X,
     hX.mono interior_subset⟩
 
-/-- Every vector of `D x`, for a `C^n` distribution `D`, is the value at `x` of a vector field which
-is `C^n` and tangent to `D` on an open neighbourhood of `x`. -/
+/-- Every vector of {lean}`D x`, for a $`C^n` distribution {lean}`D`, is the value at {lean}`x` of a
+vector field which is $`C^n` and tangent to {lean}`D` on an open neighbourhood of {lean}`x`. -/
 theorem IsContMDiffDistribution.exists_contMDiffOn_apply_eq (hD : IsContMDiffDistribution I n k D)
     {x : M} (v : D x) : ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ V : Π y : M, TangentSpace I y,
       CMDiff[U] n (T% V) ∧ (∀ y ∈ U, V y ∈ D y) ∧ V x = v := by
@@ -307,31 +323,31 @@ theorem IsContMDiffDistribution.exists_contMDiffOn_apply_eq (hD : IsContMDiffDis
   exact ⟨U, hU, hxU, hX.extend hxU v, hX.contMDiffOn_extend hxU v,
     fun _ hy ↦ hX.extend_mem hxU v hy, hX.extend_apply_self hxU v⟩
 
-/-- A distribution with a global `C^n` frame of `k` vector fields is a `C^n` distribution of
-rank `k`. -/
+/-- A distribution with a global $`C^n` frame of {lean}`k` vector fields is a $`C^n` distribution of
+rank {lean}`k`. -/
 theorem IsDistributionFrameOn.isContMDiffDistribution {X : Fin k → Π x : M, TangentSpace I x}
     (hX : IsDistributionFrameOn I n D X univ) : IsContMDiffDistribution I n k D := fun x ↦
   ⟨univ, isOpen_univ, mem_univ x, X, hX⟩
 
-/-- A distribution of rank `k` has `k`-dimensional subspaces. -/
+/-- A distribution of rank {lean}`k` has {lean}`k`-dimensional subspaces. -/
 theorem IsContMDiffDistribution.finrank_eq (hD : IsContMDiffDistribution I n k D) (x : M) :
     finrank 𝕜 (D x) = k := by
   obtain ⟨U, -, hx, X, hX⟩ := hD x
   simpa using hX.isSubbundleFrameOn.finrank_eq hx
 
-/-- A `C^n` distribution is a `C^m` distribution for every `m ≤ n`. -/
+/-- A $`C^n` distribution is a $`C^m` distribution for every $`m \le n`. -/
 theorem IsContMDiffDistribution.of_le (hD : IsContMDiffDistribution I n k D) (hmn : m ≤ n) :
     IsContMDiffDistribution I m k D := fun x ↦ by
   obtain ⟨U, hU, hx, X, hX⟩ := hD x
   exact ⟨U, hU, hx, X, hX.of_le hmn⟩
 
-/-- The zero distribution is a `C^n` distribution of rank `0`: the empty family is a global frame
+/-- The zero distribution is a $`C^n` distribution of rank $`0`: the empty family is a global frame
 of it. -/
 theorem isContMDiffDistribution_bot : IsContMDiffDistribution I n 0 (fun _ : M ↦ ⊥) :=
   IsDistributionFrameOn.isContMDiffDistribution (X := finZeroElim)
     ⟨fun i ↦ i.elim0, fun _ ↦ linearIndependent_empty_type, fun _ ↦ by simp⟩
 
-/-- On a manifold modelled on a finite-dimensional space, the whole tangent bundle is a `C^n`
+/-- On a manifold modelled on a finite-dimensional space, the whole tangent bundle is a $`C^n`
 distribution whose rank is the dimension. The local frames are those of the trivializations of the
 tangent bundle. -/
 theorem isContMDiffDistribution_top [FiniteDimensional 𝕜 E] [IsManifold I (n + 1) M] :
@@ -342,8 +358,9 @@ theorem isContMDiffDistribution_top [FiniteDimensional 𝕜 E] [IsManifold I (n 
     e.localFrame (Module.finBasis 𝕜 E), isDistributionFrameOn_top_iff.mpr
       (e.isLocalFrameOn_localFrame_baseSet I n (Module.finBasis 𝕜 E))⟩
 
-/-- A finite-dimensional subspace `S` of `E`, taken at every point of `E`, is a `C^n` distribution
-on `E` whose rank is the dimension of `S`. Its local frames are constant. -/
+/-- A finite-dimensional subspace {lean}`S` of {lean}`E`, taken at every point of {lean}`E`, is a
+$`C^n` distribution on {lean}`E` whose rank is the dimension of {lean}`S`. Its local frames are
+constant. -/
 theorem isContMDiffDistribution_const (S : Submodule 𝕜 E) [FiniteDimensional 𝕜 S] :
     IsContMDiffDistribution 𝓘(𝕜, E) n (finrank 𝕜 S) (fun _ : E ↦ S) := by
   let b := Module.finBasis 𝕜 S
@@ -357,9 +374,9 @@ theorem isContMDiffDistribution_const (S : Submodule 𝕜 E) [FiniteDimensional 
     -- The tangent spaces of the model space `E` are `E` itself, by definition.
     exact hspan
 
-/-- **A nowhere vanishing vector field spans a line field.** The lines `𝕜 ∙ X x` spanned by a
-`C^n` vector field `X` with no zeros form a `C^n` distribution of rank one, with global frame
-`X`. -/
+/-- *A nowhere vanishing vector field spans a line field.* The lines {lean}`𝕜 ∙ X x` spanned by a
+$`C^n` vector field {lean}`X` with no zeros form a $`C^n` distribution of rank one, with global
+frame {lean}`X`. -/
 theorem isContMDiffDistribution_span_singleton {X : Π x : M, TangentSpace I x}
     (hX : CMDiff n (T% X)) (hX₀ : ∀ x, X x ≠ 0) :
     IsContMDiffDistribution I n 1 fun x ↦ 𝕜 ∙ X x :=
@@ -367,9 +384,9 @@ theorem isContMDiffDistribution_span_singleton {X : Π x : M, TangentSpace I x}
     ⟨fun _ ↦ hX.contMDiffOn, fun _ ↦ linearIndependent_unique_iff.mpr (hX₀ _),
       fun _ ↦ by rw [range_const]⟩
 
-/-- **A line field is locally spanned by one vector field.** A `C^n` distribution of rank one is
-spanned near each point by a single vector field, `C^n` and nonzero there. This is the local
-converse of `TauCeti.isContMDiffDistribution_span_singleton`. -/
+/-- *A line field is locally spanned by one vector field.* A $`C^n` distribution of rank one is
+spanned near each point by a single vector field, $`C^n` and nonzero there. This is the local
+converse of {name}`TauCeti.isContMDiffDistribution_span_singleton`. -/
 theorem IsContMDiffDistribution.exists_span_singleton_eq (hD : IsContMDiffDistribution I n 1 D)
     (x : M) : ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ X : Π y : M, TangentSpace I y,
       CMDiff[U] n (T% X) ∧ ∀ y ∈ U, D y = 𝕜 ∙ X y ∧ X y ≠ 0 := by
@@ -383,16 +400,16 @@ end ContMDiff
 section Involutive
 
 variable (I) in
-/-- `D` is involutive: whenever two vector fields are differentiable and tangent to `D` on an open
-set `U`, their Lie bracket is tangent to `D` on `U`. -/
+/-- {lean}`D` is involutive: whenever two vector fields are differentiable and tangent to {lean}`D`
+on an open set $`U`, their Lie bracket is tangent to {lean}`D` on $`U`. -/
 def IsInvolutiveDistribution (D : Π x : M, Submodule 𝕜 (TangentSpace I x)) : Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → ∀ ⦃V W : Π x : M, TangentSpace I x⦄,
     MDiff[U] (T% V) → MDiff[U] (T% W) → (∀ x ∈ U, V x ∈ D x) → (∀ x ∈ U, W x ∈ D x) →
       ∀ x ∈ U, mlieBracket I V W x ∈ D x
 
 variable (I) in
-/-- `D` is involutive on `s`: whenever two vector fields are differentiable and tangent to `D` on
-an open subset of `s`, their Lie bracket is tangent to `D` there. -/
+/-- {lean}`D` is involutive on {lean}`s`: whenever two vector fields are differentiable and tangent
+to {lean}`D` on an open subset of {lean}`s`, their Lie bracket is tangent to {lean}`D` there. -/
 def IsInvolutiveDistributionOn (D : Π x : M, Submodule 𝕜 (TangentSpace I x))
     (s : Set M) : Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → U ⊆ s → ∀ ⦃V W : Π x : M, TangentSpace I x⦄,
@@ -439,7 +456,7 @@ theorem IsInvolutiveDistribution.isInvolutiveDistributionOn
     IsInvolutiveDistributionOn I D s :=
   fun _ hU _ _ _ hV hW hVD hWD _x hx ↦ hD.mlieBracket_mem hU hV hW hVD hWD hx
 
-/-- A distribution that is involutive on `s` is involutive on every subset of `s`. -/
+/-- A distribution that is involutive on {lean}`s` is involutive on every subset of {lean}`s`. -/
 theorem IsInvolutiveDistributionOn.mono {s t : Set M}
     (hD : IsInvolutiveDistributionOn I D s) (ht : t ⊆ s) :
     IsInvolutiveDistributionOn I D t :=
@@ -453,8 +470,8 @@ theorem isInvolutiveDistributionOn_univ :
     hD hU (subset_univ U) hV hW hVD hWD, fun hD ↦ ?_⟩
   exact hD.isInvolutiveDistributionOn univ
 
-/-- **Involutivity is local.** A distribution is involutive on `s` if every point of `s` has an
-open neighbourhood `u` such that it is involutive on `s ∩ u`. -/
+/-- *Involutivity is local.* A distribution is involutive on {lean}`s` if every point of {lean}`s`
+has an open neighbourhood $`u` such that it is involutive on $`s \cap u`. -/
 theorem isInvolutiveDistributionOn_of_locally_isInvolutiveDistributionOn {s : Set M}
     (h : ∀ x ∈ s, ∃ u, IsOpen u ∧ x ∈ u ∧ IsInvolutiveDistributionOn I D (s ∩ u)) :
     IsInvolutiveDistributionOn I D s := by
@@ -463,7 +480,7 @@ theorem isInvolutiveDistributionOn_of_locally_isInvolutiveDistributionOn {s : Se
   exact hDu (hU.inter hu) (inter_subset_inter_left u hUs) (hV.mono inter_subset_left)
     (hW.mono inter_subset_left) (fun y hy ↦ hVD y hy.1) (fun y hy ↦ hWD y hy.1) x ⟨hx, hxu⟩
 
-/-- **Involutivity is local.** A distribution is involutive if every point has an open
+/-- *Involutivity is local.* A distribution is involutive if every point has an open
 neighbourhood on which it is involutive. -/
 theorem isInvolutiveDistribution_of_locally_isInvolutiveDistributionOn
     (h : ∀ x, ∃ u, IsOpen u ∧ x ∈ u ∧ IsInvolutiveDistributionOn I D u) :
@@ -476,8 +493,9 @@ theorem isInvolutiveDistribution_of_locally_isInvolutiveDistributionOn
 theorem isInvolutiveDistribution_top : IsInvolutiveDistribution I (fun _ : M ↦ ⊤) :=
   fun _ _ _ _ _ _ _ _ _ _ ↦ Submodule.mem_top
 
-/-- A closed subspace `S` of `E`, taken at every point of `E`, is an involutive distribution on
-`E`: the Lie bracket of two vector fields with values in `S` has values in `S`. -/
+/-- A closed subspace {lean}`S` of {lean}`E`, taken at every point of {lean}`E`, is an involutive
+distribution on {lean}`E`: the Lie bracket of two vector fields with values in {lean}`S` has values
+in {lean}`S`. -/
 theorem isInvolutiveDistribution_const {S : Submodule 𝕜 E} (hS : IsClosed (S : Set E)) :
     IsInvolutiveDistribution 𝓘(𝕜, E) (fun _ : E ↦ S) := by
   intro U hU V W _ _ hV hW x hx
@@ -493,18 +511,18 @@ section Combination
 
 variable {X : ι → Π x : M, TangentSpace I x} {x : M}
 
-/-- A finite combination of vector fields differentiable at `x`, with coefficients differentiable
-at `x`, is differentiable at `x`. -/
+/-- A finite combination of vector fields differentiable at {lean}`x`, with coefficients
+differentiable at {lean}`x`, is differentiable at {lean}`x`. -/
 private theorem mdifferentiableAt_sum_smul {s : Finset ι} {f : ι → M → 𝕜}
     (hf : ∀ i ∈ s, MDiffAt (f i) x) (hX : ∀ i ∈ s, MDiffAt (T% (X i)) x) :
     MDiffAt (T% (∑ i ∈ s, f i • X i)) x := by
   rw [Finset.sum_fn]
   exact MDifferentiableAt.sum_section fun i hi ↦ (hf i hi).smul_section (hX i hi)
 
-/-- Let the vector fields `X i` be differentiable at `x`, with values at `x` and pairwise Lie
-brackets at `x` in a subspace `D` of the tangent space there. Then the Lie bracket at `x` of two
-combinations `∑ i, f i • X i` and `∑ j, g j • X j` whose coefficients are differentiable at `x`
-also lies in `D`.
+/-- Let the vector fields $`X(i)` be differentiable at {lean}`x`, with values at {lean}`x` and
+pairwise Lie brackets at {lean}`x` in a subspace {lean}`D` of the tangent space there. Then the Lie
+bracket at {lean}`x` of two combinations $`\sum_i f(i) \cdot X(i)` and $`\sum_j g(j) \cdot X(j)`
+whose coefficients are differentiable at {lean}`x` also lies in {lean}`D`.
 
 This is the pointwise computation behind the classical criterion for involutivity: a distribution
 whose local frames are closed under the Lie bracket is involutive. -/
@@ -550,8 +568,8 @@ end Involutive
 section Contact
 
 variable (𝕜) in
-/-- The standard contact distribution on `𝕜³`: at `p = (x, y, z)` it is the kernel of the contact
-form `dz - x dy`, consisting of the vectors `(a, b, c)` with `c = x b`. -/
+/-- The standard contact distribution on $`\mathbb{k}^3`: at $`p = (x, y, z)` it is the kernel of
+the contact form $`dz - x\,dy`, consisting of the vectors $`(a, b, c)` with $`c = x b`. -/
 def standardContactDistribution (p : 𝕜 × 𝕜 × 𝕜) : Submodule 𝕜 (𝕜 × 𝕜 × 𝕜) where
   carrier := {v | v.2.2 = p.1 * v.2.1}
   add_mem' {v w} hv hw := by simp_all [mul_add]
@@ -564,8 +582,8 @@ theorem mem_standardContactDistribution {p v : 𝕜 × 𝕜 × 𝕜} :
   (Iff.rfl)
 
 variable (𝕜) in
-/-- The frame of the standard contact distribution: the constant vector field `(1, 0, 0)` and the
-vector field `(0, 1, x)`. -/
+/-- The frame of the standard contact distribution: the constant vector field $`(1, 0, 0)` and the
+vector field $`(0, 1, x)`. -/
 private def contactFrame : Fin 2 → Π p : 𝕜 × 𝕜 × 𝕜, TangentSpace 𝓘(𝕜, 𝕜 × 𝕜 × 𝕜) p
   | 0 => fun _ ↦ ((1, 0, 0) : 𝕜 × 𝕜 × 𝕜)
   | 1 => fun p ↦ ((0, 1, p.1) : 𝕜 × 𝕜 × 𝕜)
@@ -575,8 +593,8 @@ private theorem contactFrame_apply (p : 𝕜 × 𝕜 × 𝕜) :
   funext i
   fin_cases i <;> rfl
 
-/-- The vector fields `(1, 0, 0)` and `(0, 1, x)` form a `C^n` frame of the standard contact
-distribution on all of `𝕜³`. -/
+/-- The vector fields $`(1, 0, 0)` and $`(0, 1, x)` form a $`C^n` frame of the standard contact
+distribution on all of $`\mathbb{k}^3`. -/
 private theorem isDistributionFrameOn_contactFrame :
     IsDistributionFrameOn 𝓘(𝕜, 𝕜 × 𝕜 × 𝕜) n (standardContactDistribution 𝕜) (contactFrame 𝕜)
       univ where
@@ -606,13 +624,14 @@ private theorem isDistributionFrameOn_contactFrame :
     exact (congrArg (Submodule.span 𝕜) (Matrix.range_cons_cons_empty _ _ _)).trans h
 
 variable (n) in
-/-- The standard contact distribution is a `C^n` distribution of rank two. -/
+/-- The standard contact distribution is a $`C^n` distribution of rank two. -/
 theorem isContMDiffDistribution_standardContactDistribution :
     IsContMDiffDistribution 𝓘(𝕜, 𝕜 × 𝕜 × 𝕜) n 2 (standardContactDistribution 𝕜) :=
   isDistributionFrameOn_contactFrame.isContMDiffDistribution
 
-/-- The Lie bracket of the frame fields `∂_x = (1, 0, 0)` and `∂_y + x ∂_z = (0, 1, x)` of the
-standard contact distribution is the constant vector field `∂_z = (0, 0, 1)`. -/
+/-- The Lie bracket of the frame fields $`\partial_x = (1, 0, 0)` and
+$`\partial_y + x \partial_z = (0, 1, x)` of the standard contact distribution is the constant vector
+field $`\partial_z = (0, 0, 1)`. -/
 theorem lieBracket_standardContactFrame (p : 𝕜 × 𝕜 × 𝕜) :
     lieBracket 𝕜 (fun _ : 𝕜 × 𝕜 × 𝕜 ↦ ((1, 0, 0) : 𝕜 × 𝕜 × 𝕜))
       (fun q ↦ ((0, 1, q.1) : 𝕜 × 𝕜 × 𝕜)) p = (0, 0, 1) := by
@@ -623,7 +642,7 @@ theorem lieBracket_standardContactFrame (p : 𝕜 × 𝕜 × 𝕜) :
   simp [lieBracket_eq, hW.fderiv]
 
 /-- The standard contact distribution is not involutive: the Lie bracket of its frame fields
-`(1, 0, 0)` and `(0, 1, x)` is the vector field `(0, 0, 1)`, which is nowhere tangent to it. -/
+$`(1, 0, 0)` and $`(0, 1, x)` is the vector field $`(0, 0, 1)`, which is nowhere tangent to it. -/
 theorem not_isInvolutiveDistribution_standardContactDistribution :
     ¬IsInvolutiveDistribution 𝓘(𝕜, 𝕜 × 𝕜 × 𝕜) (standardContactDistribution 𝕜) := by
   intro h

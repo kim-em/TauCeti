@@ -14,77 +14,88 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing immersions with diffeomorphisms, and immersions into finite dimensions
 
-Mathlib defines `Manifold.IsImmersion` by a normal form in charts — `f` looks like `u ↦ (u, 0)`
-for suitable charts of the source and the target — and lists `IsImmersion.comp` as a `TODO` in
-`Mathlib/Geometry/Manifold/Immersion.lean`, because a general composite has to combine two
-complements and needs the differential to split.
+Mathlib defines {name}`Manifold.IsImmersion` by a normal form in charts — $`f` looks like
+$`u \mapsto (u, 0)` for suitable charts of the source and the target — and lists a composition lemma
+for immersions as a TODO in {module}`Mathlib.Geometry.Manifold.Immersion`, because a general
+composite has to combine two complements and needs the differential to split.
 
-This file settles the special case that is elementary: composing with a **diffeomorphism** on
-either side. Nothing has to be recombined, because a diffeomorphism carries charts to charts: if
-`φ` is a chart of `M` in the maximal atlas and `e : M' ≃ₘ M` is a diffeomorphism, then `φ ∘ e` is
-a chart of `M'` in the maximal atlas, and reading `f ∘ e` in it produces literally the same normal
-form that `f` had in `φ`. The same argument on the other side pulls an ambient chart back along
-`e⁻¹`. So both composites are immersions with the *same* complement.
+This file settles the special case that is elementary: composing with a *diffeomorphism* on either
+side. Nothing has to be recombined, because a diffeomorphism carries charts to charts: if $`\varphi`
+is a chart of $`M` in the maximal atlas and $`e : M' \simeq_{m} M` is a diffeomorphism, then
+$`\varphi \circ e` is a chart of $`M'` in the maximal atlas, and reading $`f \circ e` in it produces
+literally the same normal form that $`f` had in $`\varphi`. The same argument on the other side
+pulls an ambient chart back along $`e^{-1}`. So both composites are immersions with the _same_
+complement.
 
 Since a diffeomorphism is invertible, every composition rule here is in fact an equivalence, and
-each is also stated in `_iff` form. The one-directional statements remain the primitive ones: they
-need a manifold structure only on the manifold `e` introduces, whereas the `_iff` forms need one on
-both sides, in order to apply the rule to `e.symm` as well.
+each is also stated as an equivalence, such as {forward}`TauCeti.isImmersion_comp_diffeomorph_iff`
+and {forward}`TauCeti.isImmersion_diffeomorph_comp_iff`. The one-directional statements remain the
+primitive ones: they need a manifold structure only on the manifold $`e` introduces, whereas the
+equivalences need one on both sides, in order to apply the rule to {name}`Diffeomorph.symm` of $`e` as well.
 
 ## Main results
 
-* `Diffeomorph.transOpenPartialHomeomorph_mem_maximalAtlas` (in
-  `TauCeti.Geometry.Manifold.PullbackGroupoid`): a diffeomorphism pulls a chart of the maximal
-  atlas back to a chart of the maximal atlas. This is the only geometric input.
-* `TauCeti.isImmersion_comp_diffeomorph` and Mathlib’s `Manifold.IsImmersion.comp_diffeomorph`,
-  together with
-  their `Manifold.IsImmersionAt`, `Manifold.IsImmersionAtOfComplement` and
-  `Manifold.IsImmersionOfComplement` counterparts and the `_iff` companions of all of them:
-  immersions are stable under composition with a diffeomorphism on either side.
-* `Diffeomorph.isImmersion`: a diffeomorphism is an immersion.
-* `TauCeti.isImmersion_comp_continuousLinearEquiv` and its `Manifold.IsImmersionAt` and
-  `Manifold.IsImmersionAtOfComplement` counterparts: precomposing a map on a vector space with a
-  continuous linear equivalence `E₀ ≃L E` preserves immersions, although the source model changes
-  from `E` to `E₀`.
-* `ContinuousLinearMap.HasLeftInverse.isImmersion`: a continuous linear map with a continuous
-  linear left inverse is an immersion.
-* `TauCeti.isImmersion_prodMkRight_of_extChartAt_eq_zero`: the slice `x ↦ (c, x)` of a product
-  `N × M` is an immersion when the preferred chart of `N` at `c` sends `c` to `0`.
-* `TauCeti.isImmersion_iff_forall_isImmersionAt`: for a finite-dimensional target model, a map is
-  an immersion exactly when it is an immersion at every point.
-* `Manifold.IsImmersionAtOfComplement.nonempty_continuousLinearEquiv`,
-  `Manifold.IsImmersionAt.nonempty_complement_continuousLinearEquiv`, and
-  `Manifold.IsImmersion.nonempty_complement_continuousLinearEquiv`: for a finite-dimensional
-  target model, the complement of an immersion is isomorphic to any normed space of the codimension
-  (in particular `ℝᵐ⁻ᵏ` for nonempty manifolds modelled on `ℝᵏ` and `ℝᵐ`).
-* `Manifold.IsImmersion.of_le`, together with its `Manifold.IsImmersionAt`,
-  `Manifold.IsImmersionAtOfComplement`, and `Manifold.IsImmersionOfComplement` counterparts:
-  lowering the regularity order preserves immersions.
-* `Manifold.IsImmersionAtOfComplement.mem_codChart_source_and_extend_eq`: in the charts of
-  immersion data, a point `b` of the source chart is sent by `f` to the point read as
-  `h.equiv (b, 0)` in the target chart.
-* `Manifold.IsImmersionAt.exists_chart_eq_linearMap`: a continuous immersion of a manifold
-  modelled on `E` into a manifold with boundaryless model reads as an injective continuous linear
-  map in a chart of its source and a chart of its target of class `C^n` with inverse of class
-  `C^n`, inside any given open neighbourhood.
-* `IsDiffImmersionAt.mdifferentiableAt_iff_comp`: a map is differentiable at `x` exactly when it
-  is continuous at `x` and its composite with a map whose differential at the image point has a
-  continuous left inverse, such as an immersion of positive order, is differentiable at `x`.
-* `TauCeti.isManifold_of_forall_isImmersionAt`, `Manifold.IsImmersionOfComplement.isManifold`,
-  and `Manifold.IsImmersion.isManifold`: a charted space admitting a `C^n` immersion (or pointwise
-  `C^n` immersion) is a `C^n` manifold.
-* `ContMDiffWithinAt.iff_comp_isImmersionAt`, `ContMDiffOn.iff_comp_isImmersion`, and their
-  `OfComplement` counterparts: within-a-set and on-a-set smoothness can be tested after composing
-  with an immersion, given continuity in the same sense.
-* `Manifold.IsImmersion.tangentMap_injective_iff`: for a `C^n` immersion (`n ≠ 0`),
-  `tangentMap I J f` is injective if and only if `f` is injective.
+* {name}`Diffeomorph.transOpenPartialHomeomorph_mem_maximalAtlas` (in
+  {module}`TauCeti.Geometry.Manifold.PullbackGroupoid`): a diffeomorphism pulls a chart of the
+  maximal atlas back to a chart of the maximal atlas. This is the only geometric input.
+* {forward}`TauCeti.isImmersion_comp_diffeomorph` and Mathlib’s
+  {name}`Manifold.IsImmersion.comp_diffeomorph`, together with their {name}`Manifold.IsImmersionAt`,
+  {name}`Manifold.IsImmersionAtOfComplement` and {name}`Manifold.IsImmersionOfComplement`
+  counterparts and the equivalence forms of all of them (such as
+  {forward}`TauCeti.isImmersion_comp_diffeomorph_iff` and
+  {forward}`TauCeti.isImmersion_diffeomorph_comp_iff`): immersions are stable under composition
+  with a diffeomorphism on either side.
+* {forward}`Diffeomorph.isImmersion`: a diffeomorphism is an immersion.
+* {forward}`TauCeti.isImmersion_comp_continuousLinearEquiv` and its {name}`Manifold.IsImmersionAt`
+  and {name}`Manifold.IsImmersionAtOfComplement` counterparts: precomposing a map on a vector space
+  with a continuous linear equivalence $`E_0 \simeq L E` preserves immersions, although the source
+  model changes from $`E` to $`E_0`.
+* {forward}`ContinuousLinearMap.HasLeftInverse.isImmersion`: a continuous linear map with a
+  continuous linear left inverse is an immersion.
+* {forward}`TauCeti.isImmersion_prodMkRight_of_extChartAt_eq_zero`: the slice $`x \mapsto (c, x)` of
+  a product $`N \times M` is an immersion when the preferred chart of $`N` at $`c` sends $`c` to
+  $`0`.
+* {forward}`TauCeti.isImmersion_iff_forall_isImmersionAt`: for a finite-dimensional target model, a
+  map is an immersion exactly when it is an immersion at every point.
+* {forward}`Manifold.IsImmersionAtOfComplement.nonempty_continuousLinearEquiv`,
+  {forward}`Manifold.IsImmersionAt.nonempty_complement_continuousLinearEquiv`, and
+  {forward}`Manifold.IsImmersion.nonempty_complement_continuousLinearEquiv`: for a
+  finite-dimensional target model, the complement of an immersion is isomorphic to any normed space
+  of the codimension (in particular $`\mathbb{R}^{m-k}` for nonempty manifolds modelled on
+  $`\mathbb{R}^k` and $`\mathbb{R}^m`).
+* {forward}`Manifold.IsImmersion.of_le`, together with its {name}`Manifold.IsImmersionAt`,
+  {name}`Manifold.IsImmersionAtOfComplement`, and {name}`Manifold.IsImmersionOfComplement`
+  counterparts: lowering the regularity order preserves immersions.
+* {forward}`Manifold.IsImmersionAtOfComplement.mem_codChart_source_and_extend_eq`: in the charts of
+  immersion data, a point $`b` of the source chart is sent by $`f` to the point read as
+  {name}`Manifold.IsImmersionAtOfComplement.equiv` of $`h` applied to $`(b, 0)` in the target chart.
+* {forward}`Manifold.IsImmersionAt.exists_chart_eq_linearMap`: a continuous immersion of a manifold
+  modelled on $`E` into a manifold with boundaryless model reads as an injective continuous linear
+  map in a chart of its source and a chart of its target of class $`C^n` with inverse of class
+  $`C^n`, inside any given open neighbourhood.
+* {forward}`IsDiffImmersionAt.mdifferentiableAt_iff_comp`: a map is differentiable at $`x` exactly
+  when it is continuous at $`x` and its composite with a map whose differential at the image point
+  has a continuous left inverse, such as an immersion of positive order, is differentiable at $`x`.
+* {forward}`TauCeti.isManifold_of_forall_isImmersionAt`,
+  {forward}`Manifold.IsImmersionOfComplement.isManifold`, and
+  {forward}`Manifold.IsImmersion.isManifold`: a charted space admitting a $`C^n` immersion (or
+  pointwise $`C^n` immersion) is a $`C^n` manifold.
+* {forward}`ContMDiffWithinAt.iff_comp_isImmersionAt`, {forward}`ContMDiffOn.iff_comp_isImmersion`,
+  and their counterparts {forward}`ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement` and
+  {forward}`ContMDiffOn.iff_comp_isImmersionOfComplement`: within-a-set and on-a-set smoothness can be tested after
+  composing with an immersion, given continuity in the same sense.
+* {forward}`Manifold.IsImmersion.tangentMap_injective_iff`: for a $`C^n` immersion ($`n \ne 0`),
+  $`\operatorname{tangentMap}(I, J, f)` is injective if and only if $`f` is injective.
 
-`Manifold.IsImmersion` asks for one complement serving every point, so it is not obviously a
-local property; Mathlib's docstring of `Manifold.IsImmersion.isImmersionAt` explains that the
+{name}`Manifold.IsImmersion` asks for one complement serving every point, so it is not obviously a
+local property; Mathlib's docstring of {name}`Manifold.IsImmersion.isImmersionAt` explains that the
 converse of that lemma fails for infinite-dimensional targets. When the target model is
 finite-dimensional, every complement of the source model has the same finite dimension, so any
 two of them are isomorphic and pointwise immersions assemble to an immersion. This makes being
@@ -92,7 +103,7 @@ an immersion local, as needed to glue immersions defined on the pieces of an ope
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, for immersions and their
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, for immersions and their
   behaviour under composition.
 -/
 
@@ -119,7 +130,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-- Precomposing with a diffeomorphism of the source preserves the immersion normal form at a
 point, with the same complement: the domain chart of the immersion is pulled back along the
-diffeomorphism, and `f ∘ e` read in the new chart is what `f` was in the old one. -/
+diffeomorphism, and $`f \circ e` read in the new chart is what {lean}`f` was in the old one. -/
 theorem isImmersionAtOfComplement_comp_diffeomorph [IsManifold I n M']
     (e : M' ≃ₘ^n⟮I, I⟯ M) {x : M'} (h : IsImmersionAtOfComplement F I J n f (e x)) :
     IsImmersionAtOfComplement F I J n (f ∘ e) x := by
@@ -270,10 +281,11 @@ section LinearEquiv
 
 variable {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace 𝕜 E₀] {g : E → N}
 
-/-- Precomposing a map on a vector space with a continuous linear equivalence `e : E₀ ≃L E`
-preserves the immersion normal form at a point, with the same complement, although the source
-model changes from `E` to `E₀`: a domain chart `ψ` of `E` is carried to the chart `e⁻¹ ∘ ψ ∘ e`
-of `E₀`, and the linear isomorphism of the normal form absorbs `e`. -/
+/-- Precomposing a map on a vector space with a continuous linear equivalence $`e : E_0 \simeq L E`
+preserves the immersion normal form at a point, with the same complement, although the source model
+changes from {lean}`E` to {lean}`E₀`: a domain chart $`\psi` of {lean}`E` is carried to the chart
+$`e^{-1} \circ \psi \circ e` of {lean}`E₀`, and the linear isomorphism of the normal form absorbs
+{lean}`e`. -/
 theorem isImmersionAtOfComplement_comp_continuousLinearEquiv (e : E₀ ≃L[𝕜] E) {x : E₀}
     (h : IsImmersionAtOfComplement F 𝓘(𝕜, E) J n g (e x)) :
     IsImmersionAtOfComplement F 𝓘(𝕜, E₀) J n (g ∘ e) x := by
@@ -318,10 +330,11 @@ end LinearEquiv
 
 /-! ### Linear maps with a continuous left inverse -/
 
-/-- A continuous linear map `f : E →L F` with a continuous linear left inverse `g` is a `C^n`
-immersion, with complement `ker g`: the continuous linear equivalence `F ≃L E × ker g` sending `y`
-to `(g y, y - f (g y))` carries `f` to the inclusion `u ↦ (u, 0)`. For instance, the inclusion
-of a closed complemented subspace is an immersion. -/
+/-- A continuous linear map $`f : E \to L F` with a continuous linear left inverse $`g` is a $`C^n`
+immersion, with complement $`\ker g`: the continuous linear equivalence
+$`F \simeq L E \times \ker g` sending $`y` to $`(g(y), y - f(g(y)))` carries {lean}`f` to the
+inclusion $`u \mapsto (u, 0)`. For instance, the inclusion of a closed complemented subspace is an
+immersion. -/
 theorem _root_.ContinuousLinearMap.HasLeftInverse.isImmersion {f : E →L[𝕜] E'}
     (hf : f.HasLeftInverse) : IsImmersion 𝓘(𝕜, E) 𝓘(𝕜, E') n f := by
   let e := ContinuousLinearEquiv.equivOfRightInverse hf.leftInverse f hf.leftInverse_leftInverse
@@ -332,9 +345,9 @@ theorem _root_.ContinuousLinearMap.HasLeftInverse.isImmersion {f : E →L[𝕜] 
 
 /-! ### Slices of a product -/
 
-/-- **Slices of a product.** If the preferred chart of `N` at `c` sends `c` to `0`, then the slice
-`x ↦ (c, x)` of the product `N × M` is a `C^n` immersion with complement `E'`: in product charts
-it is the inclusion `u ↦ (0, u)`. -/
+/-- *Slices of a product.* If the preferred chart of {lean}`N` at {lean}`c` sends {lean}`c` to $`0`,
+then the slice $`x \mapsto (c, x)` of the product $`N \times M` is a $`C^n` immersion with
+complement {lean}`E'`: in product charts it is the inclusion $`u \mapsto (0, u)`. -/
 theorem isImmersion_prodMkRight_of_extChartAt_eq_zero [IsManifold I n M] [IsManifold J n N]
     {c : N} (hc : extChartAt J c c = 0) :
     IsImmersion I (J.prod I) n (Prod.mk c : M → N × M) :=
@@ -365,9 +378,10 @@ theorem isImmersion_iff_forall_isImmersionAt :
     (h x₀).isImmersionAtOfComplement_complement.equiv
   exact (h x).isImmersionAtOfComplement_complement.trans_F e
 
-/-- For an immersion at `x` with complement `F` into a finite-dimensional model space `E'`, any
-finite-dimensional normed space `Q` of dimension `finrank 𝕜 E' - finrank 𝕜 E` is continuously
-linearly isomorphic to `F`. -/
+/-- For an immersion at {lean}`x` with complement {lean}`F` into a finite-dimensional model space
+{lean}`E'`, any finite-dimensional normed space {lean}`Q` of dimension
+$`\operatorname{finrank}(\mathbb{k}, E') - \operatorname{finrank}(\mathbb{k}, E)` is continuously
+linearly isomorphic to {lean}`F`. -/
 theorem _root_.Manifold.IsImmersionAtOfComplement.nonempty_continuousLinearEquiv {Q : Type*}
     [NormedAddCommGroup Q] [NormedSpace 𝕜 Q] [FiniteDimensional 𝕜 Q] {x : M}
     (h : IsImmersionAtOfComplement F I J n f x)
@@ -383,9 +397,10 @@ theorem _root_.Manifold.IsImmersionAtOfComplement.nonempty_continuousLinearEquiv
   rw [Module.finrank_prod] at heq
   omega
 
-/-- For an immersion `h` at `x` into a finite-dimensional model space `E'`, any finite-dimensional
-normed space `Q` of dimension `finrank 𝕜 E' - finrank 𝕜 E` is continuously linearly isomorphic to
-`h.complement`. -/
+/-- For an immersion {lean}`h` at {lean}`x` into a finite-dimensional model space {lean}`E'`, any
+finite-dimensional normed space {lean}`Q` of dimension
+$`\operatorname{finrank}(\mathbb{k}, E') - \operatorname{finrank}(\mathbb{k}, E)` is continuously
+linearly isomorphic to {lean}`h.complement`. -/
 theorem _root_.Manifold.IsImmersionAt.nonempty_complement_continuousLinearEquiv {Q : Type*}
     [NormedAddCommGroup Q] [NormedSpace 𝕜 Q] [FiniteDimensional 𝕜 Q] {x : M}
     (h : IsImmersionAt I J n f x)
@@ -402,9 +417,10 @@ section Euclidean
 variable {k m : ℕ} {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin k)) H}
   {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin m)) G}
 
-/-- The complement of a `C^n` immersion of a nonempty manifold modelled on `ℝᵏ`, possibly with
-boundary or corners, into a manifold modelled on `ℝᵐ` is a copy of `ℝʲ`, for `j = m - k`: the
-immersion's normal form at any point splits `ℝᵐ` as `ℝᵏ` times the complement. -/
+/-- The complement of a $`C^n` immersion of a nonempty manifold modelled on $`\mathbb{R}^k`,
+possibly with boundary or corners, into a manifold modelled on $`\mathbb{R}^m` is a copy of
+$`\mathbb{R}^j`, for $`j = m - k`: the immersion's normal form at any point splits $`\mathbb{R}^m`
+as $`\mathbb{R}^k` times the complement. -/
 theorem _root_.Manifold.IsImmersion.nonempty_complement_continuousLinearEquiv [Nonempty M]
     (h : IsImmersion I J n f) {j : ℕ} (hj : m - k = j) :
     Nonempty (h.complement ≃L[ℝ] EuclideanSpace ℝ (Fin j)) := by
@@ -452,9 +468,10 @@ end OfLe
 
 /-! ### Points of the source read in the immersion charts -/
 
-/-- In the charts `φ = h.domChart.extend I` and `e = h.codChart.extend J` of immersion data `h` of
-`f` at `x`, every point `b` of the target of `φ` is sent to the slice: `f (φ⁻¹ b)` lies in the
-chart `e`, corresponds to `h.equiv (b, 0)`, and `h.equiv (b, 0)` lies in the target of `e`. -/
+/-- In the charts $`\varphi =` {lean}`h.domChart.extend I` and $`e =` {lean}`h.codChart.extend J` of
+immersion data {lean}`h` of {lean}`f` at {lean}`x`, every point {lean}`b` of the target of
+$`\varphi` is sent to the slice: $`f(\varphi^{-1}(b))` lies in the chart $`e`, corresponds to
+{lean}`h.equiv (b, 0)`, and {lean}`h.equiv (b, 0)` lies in the target of $`e`. -/
 theorem _root_.Manifold.IsImmersionAtOfComplement.mem_codChart_source_and_extend_eq {x : M}
     (h : IsImmersionAtOfComplement F I J n f x) {b : E} (hb : b ∈ (h.domChart.extend I).target) :
     f ((h.domChart.extend I).symm b) ∈ h.codChart.source ∧
@@ -470,10 +487,10 @@ theorem _root_.Manifold.IsImmersionAtOfComplement.mem_codChart_source_and_extend
   refine ⟨hy, hw, ?_, h.target_subset_preimage_target hb⟩
   rw [← hw, (h.codChart.extend J).left_inv (by simpa using hy)]
 
-/-! ### Injectivity of `tangentMap` -/
+/-! ### Injectivity of {name}`tangentMap` -/
 
-/-- For a `C^n` immersion (`n ≠ 0`), the induced map `tangentMap I J f` on tangent bundles is
-injective if and only if the base map `f` is injective. -/
+/-- For a $`C^n` immersion ($`n \ne 0`), the induced map {lean}`tangentMap I J f` on tangent bundles
+is injective if and only if the base map {lean}`f` is injective. -/
 theorem _root_.Manifold.IsImmersion.tangentMap_injective_iff
     (hf : IsImmersion I J n f) (hn : n ≠ 0) :
     Function.Injective (tangentMap I J f) ↔ Function.Injective f := by
@@ -493,11 +510,12 @@ open Set Function
 
 variable {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace E M₀] [J.Boundaryless] {g : M₀ → N}
 
-/-- **Charts in which an immersion is linear.** Let `g` be continuous and an immersion at `x`,
-with source modelled on `E` itself, and let `U` be an open neighbourhood of `g x`. There are a
-chart `c` of `N` into `E'` at `g x`, of class `C^n` with inverse of class `C^n`, whose source lies
-in `U`, a chart `φ` of the maximal atlas of the source at `x` mapped by `g` into the source of
-`c`, and an injective continuous linear map `L` with `c ∘ g = L ∘ φ` on the source of `φ`. -/
+/-- *Charts in which an immersion is linear.* Let {lean}`g` be continuous and an immersion at
+{lean}`x`, with source modelled on {lean}`E` itself, and let {lean}`U` be an open neighbourhood of
+{lean}`g x`. There are a chart $`c` of {lean}`N` into {lean}`E'` at {lean}`g x`, of class $`C^n`
+with inverse of class $`C^n`, whose source lies in {lean}`U`, a chart $`\varphi` of the maximal
+atlas of the source at {lean}`x` mapped by {lean}`g` into the source of $`c`, and an injective
+continuous linear map $`L` with $`c \circ g = L \circ \varphi` on the source of $`\varphi`. -/
 theorem _root_.Manifold.IsImmersionAt.exists_chart_eq_linearMap {x : M₀}
     (h : IsImmersionAt 𝓘(𝕜, E) J n g x) (hg : Continuous g) {U : Set N} (hU : IsOpen U)
     (hxU : g x ∈ U) :
@@ -546,12 +564,13 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {G' : Typ
   [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 E'' G'} {N' : Type*} [TopologicalSpace N']
   [ChartedSpace G' N'] {φ : N → N'} {x : M}
 
-/-- **Differentiability lifts through an immersion.** If the differential of `φ` at `f x` has a
-continuous left inverse, then `f` is differentiable at `x` exactly when it is continuous at `x`
-and `φ ∘ f` is differentiable at `x`. This is the differentiable counterpart of Mathlib's
-`ContMDiffAt.iff_comp_isImmersionAt`; only the differential of `φ` at the single point `f x` is
-used, so it applies to any immersion of positive order (`Manifold.IsImmersion.isDiffImmersionAt`).
-Continuity cannot be dropped: without it `f` could jump between points with the same image. -/
+/-- *Differentiability lifts through an immersion.* If the differential of {lean}`φ` at {lean}`f x`
+has a continuous left inverse, then {lean}`f` is differentiable at {lean}`x` exactly when it is
+continuous at {lean}`x` and $`\varphi \circ f` is differentiable at {lean}`x`. This is the
+differentiable counterpart of Mathlib's {name}`ContMDiffAt.iff_comp_isImmersionAt`; only the
+differential of {lean}`φ` at the single point {lean}`f x` is used, so it applies to any immersion of
+positive order ({name}`Manifold.IsImmersion.isDiffImmersionAt`). Continuity cannot be dropped:
+without it {lean}`f` could jump between points with the same image. -/
 theorem _root_.IsDiffImmersionAt.mdifferentiableAt_iff_comp
     (hφ : IsDiffImmersionAt J J' φ (f x)) :
     MDifferentiableAt I J f x ↔ ContinuousAt f x ∧ MDifferentiableAt I J' (φ ∘ f) x := by
@@ -569,7 +588,7 @@ section IsManifold
 
 open OpenPartialHomeomorph
 
-/-- A charted space admitting a map which is a `C^n` immersion at every point is a `C^n`
+/-- A charted space admitting a map which is a $`C^n` immersion at every point is a $`C^n`
 manifold. -/
 theorem isManifold_of_forall_isImmersionAt (h : ∀ x : M, IsImmersionAt I J n f x) :
     IsManifold I n M := by
@@ -592,12 +611,12 @@ theorem isManifold_of_forall_isImmersionAt (h : ∀ x : M, IsImmersionAt I J n f
     exact ⟨s, hs, xs, (contDiffGroupoid n I).mem_of_eqOnSource hAB (Setoid.symm hD)⟩⟩
   exact IsManifold.mk' I n M
 
-/-- The source of a `C^n` immersion with a fixed complement is a `C^n` manifold. -/
+/-- The source of a $`C^n` immersion with a fixed complement is a $`C^n` manifold. -/
 theorem _root_.Manifold.IsImmersionOfComplement.isManifold
     (h : IsImmersionOfComplement F I J n f) : IsManifold I n M :=
   isManifold_of_forall_isImmersionAt fun x ↦ (h x).isImmersionAt
 
-/-- The source of a `C^n` immersion is a `C^n` manifold. -/
+/-- The source of a $`C^n` immersion is a $`C^n` manifold. -/
 theorem _root_.Manifold.IsImmersion.isManifold (h : IsImmersion I J n f) : IsManifold I n M :=
   isManifold_of_forall_isImmersionAt h.isImmersionAt
 
@@ -609,9 +628,10 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {G' : Type*} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 E'' G'}
   {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
 
-/-- A function `f : M → N` is `C^n` within `s` at `x` if and only if it is continuous within `s` at
-`x` and its composite `φ ∘ f` with a `C^n` immersion `φ : N → N'` at `f x` (with complement `F`) is
-`C^n` within `s` at `x`. -/
+/-- A function $`f : M \to N` is $`C^n` within {lean}`s` at {lean}`x` if and only if it is
+continuous within {lean}`s` at {lean}`x` and its composite $`\varphi \circ f` with a $`C^n`
+immersion $`\varphi : N \to N'` at {lean}`f x` (with complement {lean}`F`) is $`C^n` within
+{lean}`s` at {lean}`x`. -/
 theorem _root_.ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement {φ : N → N'} {s : Set M} {x : M}
     (hφ : IsImmersionAtOfComplement F J J' n φ (f x)) :
     ContMDiffWithinAt I J n f s x ↔
@@ -644,17 +664,18 @@ theorem _root_.ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement {φ : N → 
   simpa [(extChartAt I x).left_inv (mem_extChartAt_source x)] using
     (key hφ.mem_domChart_source).symm
 
-/-- A function `f : M → N` is `C^n` within `s` at `x` if and only if it is continuous within `s` at
-`x` and its composite `φ ∘ f` with a `C^n` immersion `φ : N → N'` at `f x` is `C^n` within `s` at
-`x`. -/
+/-- A function $`f : M \to N` is $`C^n` within {lean}`s` at {lean}`x` if and only if it is
+continuous within {lean}`s` at {lean}`x` and its composite $`\varphi \circ f` with a $`C^n`
+immersion $`\varphi : N \to N'` at {lean}`f x` is $`C^n` within {lean}`s` at {lean}`x`. -/
 theorem _root_.ContMDiffWithinAt.iff_comp_isImmersionAt {φ : N → N'} {s : Set M} {x : M}
     (hφ : IsImmersionAt J J' n φ (f x)) :
     ContMDiffWithinAt I J n f s x ↔
       ContinuousWithinAt f s x ∧ ContMDiffWithinAt I J' n (φ ∘ f) s x :=
   ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement hφ.isImmersionAtOfComplement_complement
 
-/-- A function `f : M → N` is `C^n` on `s` if and only if it is continuous on `s` and its composite
-`φ ∘ f` with a `C^n` immersion `φ : N → N'` (with complement `F`) is `C^n` on `s`. -/
+/-- A function $`f : M \to N` is $`C^n` on {lean}`s` if and only if it is continuous on {lean}`s`
+and its composite $`\varphi \circ f` with a $`C^n` immersion $`\varphi : N \to N'` (with complement
+{lean}`F`) is $`C^n` on {lean}`s`. -/
 theorem _root_.ContMDiffOn.iff_comp_isImmersionOfComplement {φ : N → N'} {s : Set M}
     (hφ : IsImmersionOfComplement F J J' n φ) :
     ContMDiffOn I J n f s ↔ ContinuousOn f s ∧ ContMDiffOn I J' n (φ ∘ f) s :=
@@ -662,8 +683,9 @@ theorem _root_.ContMDiffOn.iff_comp_isImmersionOfComplement {φ : N → N'} {s :
     fun ⟨hf, h'⟩ x hx ↦
       (ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement (hφ (f x))).2 ⟨hf x hx, h' x hx⟩⟩
 
-/-- A function `f : M → N` is `C^n` on `s` if and only if it is continuous on `s` and its composite
-`φ ∘ f` with a `C^n` immersion `φ : N → N'` is `C^n` on `s`. -/
+/-- A function $`f : M \to N` is $`C^n` on {lean}`s` if and only if it is continuous on {lean}`s`
+and its composite $`\varphi \circ f` with a $`C^n` immersion $`\varphi : N \to N'` is $`C^n` on
+{lean}`s`. -/
 theorem _root_.ContMDiffOn.iff_comp_isImmersion {φ : N → N'} {s : Set M}
     (hφ : IsImmersion J J' n φ) :
     ContMDiffOn I J n f s ↔ ContinuousOn f s ∧ ContMDiffOn I J' n (φ ∘ f) s :=

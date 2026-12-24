@@ -9,50 +9,56 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField
 public import TauCeti.Geometry.Manifold.Category.InvariantForm
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Product
 import TauCeti.Geometry.Manifold.GroupAction.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant differential forms on a Lie action groupoid
 
-Let a Lie group `G` act smoothly on a manifold `X`, both modelled on complete spaces, and give
-the total arrows of the action groupoid `G ⋉ X` the product atlas of labels and sources
-(`TauCeti.ActionGroupoid.arrowDiffeomorph`, available in the scope `TauCeti.ActionGroupoid`).
-A form `φ` on the objects is *invariant*, `φ ∈ TauCeti.Quiver.invariantForms`, when its pullbacks
-along the source and the target agree, `s^* φ = t^* φ`. For the étale action groupoid of a
-discrete group this says exactly that every element of `G` preserves `φ`
-(`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`).
+Let a Lie group $`G` act smoothly on a manifold $`X`, both modelled on complete spaces, and give the
+total arrows of the action groupoid $`G \ltimes X` the product atlas of labels and sources
+({name}`TauCeti.ActionGroupoid.arrowDiffeomorph`, available in the scope TauCeti.ActionGroupoid).
+A form $`\varphi` on the objects is _invariant_, $`\varphi \in`
+{name}`TauCeti.Quiver.invariantForms`, when its pullbacks along the source and the target agree,
+$`s^* \varphi = t^* \varphi`. For the étale action groupoid of a discrete group this says exactly
+that every element of $`G` preserves $`\varphi`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.InvariantForm")}`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`).
 For a Lie group the arrows near a unit can also move their label, and invariance says more.
 
-A form `α` on `X`, transported to the objects, is invariant exactly when
+A form $`\alpha` on $`X`, transported to the objects, is invariant exactly when
 
-* every `g ∈ G` preserves it, `(g • ·)^* α = α`, and
-* `α` vanishes at `x` as soon as one of its arguments is the value `ξ_X(x)` of a fundamental
-  vector field, that is, lies in the orbit tangent space `𝔤 · x`
+* every $`g \in G` preserves it, $`(g \cdot \cdot)^* \alpha = \alpha`, and
+* $`\alpha` vanishes at $`x` as soon as one of its arguments is the value $`\xi_X(x)` of a
+  fundamental vector field, that is, lies in the orbit tangent space $`\mathfrak{g} \cdot x`
 
-(`mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
-in the namespace `TauCeti.ActionGroupoid`). These are the forms on `X` that are *basic* for the
-action: invariant and annihilated by the infinitesimal action. At the arrow labelled `g` with
-source `x`, the differential of the target sends a tangent vector `(v, u)` of `G × X` to
-`d(g • ·)_x (ξ_X(x) + u)`, where `ξ = d(L_{g⁻¹})_g v` (`TauCeti.mfderiv_smul_apply`), while the
-differential of the source sends it to `u`. So `t^* α` is `s^* α` with the arguments shifted by
-orbit directions and moved by `g`. Every label is retained, including those acting trivially
-on `X`. Conversely, invariant forms vanishing on orbit directions do not see the group coordinate
-of a map (`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`), so the projection `(g, x) ↦ x` and the
-action map pull them back to the same form. Both directions together are
-`TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`, which does not mention the groupoid.
+({forward (full := TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero)}`mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
+in the namespace TauCeti.ActionGroupoid). These are the forms on $`X` that are _basic_ for the
+action: invariant and annihilated by the infinitesimal action. At the arrow labelled $`g` with
+source $`x`, the differential of the target sends a tangent vector $`(v, u)` of $`G \times X` to
+$`d(g \cdot \cdot)_x (\xi_X(x) + u)`, where $`\xi = d(L_{g^{-1}})_g v`
+({name (scope := "TauCeti.Geometry.Lie.FundamentalVectorField.OrbitMap")}`TauCeti.mfderiv_smul_apply`),
+while the differential of the source sends it to $`u`. So $`t^* \alpha` is $`s^* \alpha` with the
+arguments shifted by orbit directions and moved by $`g`. Every label is retained, including those
+acting trivially on $`X`. Conversely, invariant forms vanishing on orbit directions do not see the
+group coordinate of a map ({name}`TauCeti.SmoothForm.mpullback_smul_eq_mpullback`), so the
+projection $`(g, x) \mapsto x` and the action map pull them back to the same form. Both directions
+together are {name}`TauCeti.SmoothForm.mpullback_snd_eq_mpullback_smul_iff`, which does not mention
+the groupoid.
 
 ## Main results
 
-* `mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
-  in the namespace `TauCeti.ActionGroupoid`: the invariant forms of a Lie action groupoid are the
-  invariant forms on `X` that vanish on the orbit directions.
+* {forward (full := TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero)}`mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero`,
+  in the namespace TauCeti.ActionGroupoid: the invariant forms of a Lie action groupoid are the
+  invariant forms on $`X` that vanish on the orbit directions.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Cambridge Studies in
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Cambridge Studies in
   Advanced Mathematics 91, Cambridge University Press, 2003, Section 5.1 (action groupoids).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 2 (differential forms on a presenting
-  groupoid as the forms on objects with `s^* φ = t^* φ`).
+  groupoid as the forms on objects with $`s^* \varphi = t^* \varphi`).
 -/
 
 public noncomputable section
@@ -72,12 +78,13 @@ variable {E H F K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   [ContMDiffSMul J I ∞ G X]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k : ℕ}
 
-/-- **Invariant forms on a Lie action groupoid.** Let a Lie group `G` act smoothly on a manifold
-`X`, both modelled on complete spaces, and give the total arrows of `G ⋉ X` the product atlas of
-labels and sources. A form `α` on `X`, transported to the objects of `G ⋉ X`, is invariant,
-`s^* α = t^* α`, exactly when every element of `G` preserves `α` and `α` vanishes at each point `x`
-as soon as one of its arguments lies in the orbit tangent space `𝔤 · x`, spanned by the values
-`ξ_X(x)` of the fundamental vector fields. -/
+/-- *Invariant forms on a Lie action groupoid.* Let a Lie group {lean}`G` act smoothly on a manifold
+{lean}`X`, both modelled on complete spaces, and give the total arrows of $`G \ltimes X` the product
+atlas of labels and sources. A form {lean}`α` on {lean}`X`, transported to the objects of
+$`G \ltimes X`, is invariant, $`s^* \alpha = t^* \alpha`, exactly when every element of {lean}`G`
+preserves {lean}`α` and {lean}`α` vanishes at each point $`x` as soon as one of its arguments lies
+in the orbit tangent space $`\mathfrak{g} \cdot x`, spanned by the values $`\xi_X(x)` of the
+fundamental vector fields. -/
 theorem mpullback_objectDiffeomorph_mem_invariantForms_iff_forall_smul_and_apply_eq_zero
     [CompleteSpace E] [CompleteSpace F] {α : SmoothForm I X V k} :
     SmoothForm.mpullback (objectDiffeomorph I ∞ G X) (objectDiffeomorph I ∞ G X).contMDiff α ∈

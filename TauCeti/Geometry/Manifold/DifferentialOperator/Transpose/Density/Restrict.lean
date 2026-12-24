@@ -12,66 +12,74 @@ import TauCeti.Geometry.Manifold.Density.OpenSubset
 import TauCeti.Geometry.Manifold.Metrizable
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ExtendByZero
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density transposes of restricted differential operators
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold `M`, and
-let `U ⊆ M` be open. A linear operator `Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` between the
-dual-density bundles is a density transpose of `P : Γ(V) → Γ(W)` when
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff manifold $`M`,
+and let $`U \subseteq M` be open. A linear operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` between
+the dual-density bundles is a density transpose of $`P : \Gamma(V) \to \Gamma(W)` when
 
-`∫ σ(P s) = ∫ (Q σ)(s)`
+$`\int \sigma(P s) = \int (Q \sigma)(s)`
 
-for all smooth sections `s` of `V` and `σ` of `Hom(W, |Λ|)` one of which has compact support
-(`LinearMap.IsDensityTranspose`). On `U`, the dual-density bundle of `V|_U` is `Hom(V|_U, |Λ|_U)`,
-built from the density line of `U` itself; it is identified with the restriction of
-`Hom(V, |Λ|)` to `U`, on smooth sections by `TauCeti.DensityBundle.openHomSectionEquiv`. So a
-differential operator `Q` between the dual-density bundles of `M` restricts to an operator between
-those of `U`: restrict `Q` to `U` (`TopologicalSpace.Opens.restrictSectionDifferentialOperators`)
-and read it through these identifications.
+for all smooth sections $`s` of $`V` and $`\sigma` of $`\operatorname{Hom}(W, |\Lambda|)` one of
+which has compact support ({name}`LinearMap.IsDensityTranspose`). On $`U`, the dual-density bundle
+of $`V|_U` is $`\operatorname{Hom}(V|_U, |\Lambda|_U)`, built from the density line of $`U` itself;
+it is identified with the restriction of $`\operatorname{Hom}(V, |\Lambda|)` to $`U`, on smooth
+sections by {name}`TauCeti.DensityBundle.openHomSectionEquiv`. So a differential operator $`Q`
+between the dual-density bundles of $`M` restricts to an operator between those of $`U`: restrict
+$`Q` to $`U` ({name}`TopologicalSpace.Opens.restrictSectionDifferentialOperators`) and read it
+through these identifications.
 
 This file proves that density transposition commutes with restriction to open subsets: if the
-differential operator `Q` is a density transpose of the differential operator `P`, then the
-restriction of `Q` is a density transpose of `P|_U`
-(`LinearMap.IsDensityTranspose.restrictSectionDifferentialOperators`). Density transposes are
-unique on σ-compact manifolds, so the density transpose of `P|_U` is the restriction of that of
-`P` (`LinearMap.IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators`), and
-without boundary, where every differential operator has a density transpose, `(P|_U)ᵗ = (Pᵗ)|_U`
-(`LinearMap.densityTranspose_restrictSectionDifferentialOperators`). Thus the density transpose of
-a global operator, through which it acts on distributional sections, can be computed on chart
-domains and in local frames.
+differential operator $`Q` is a density transpose of the differential operator $`P`, then the
+restriction of $`Q` is a density transpose of $`P|_U`
+({forward}`LinearMap.IsDensityTranspose.restrictSectionDifferentialOperators`). Density transposes
+are unique on σ-compact manifolds, so the density transpose of $`P|_U` is the restriction of that of
+$`P`
+({forward}`LinearMap.IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators`), and
+without boundary, where every differential operator has a density transpose, $`(P|_U)^t = (P^t)|_U`
+({forward}`LinearMap.densityTranspose_restrictSectionDifferentialOperators`). Thus the density
+transpose of a global operator, through which it acts on distributional sections, can be computed on
+chart domains and in local frames.
 
 ## Proof
 
-Suppose that `s` has compact support in `U`. Its extension by zero `S` is a compactly supported
-smooth section of `V`, and some compactly supported smooth section `T` of `Hom(W, |Λ|)`, with
-support in `U`, agrees with `σ` near the support of `s`. Differential operators are local, so the
-densities `σ(P|_U s)` and `(Q|_U σ)(s)` on `U` are the restrictions of the densities `T(P S)` and
-`(Q T)(S)` on `M`, which vanish off `U`. A density on `M` supported in `U` has the same integral
-over `U` as over `M` (`TauCeti.RoughDensity.integralDensity_restrict`), so the identity on `U`
-follows from the identity `∫ T(P S) = ∫ (Q T)(S)` on `M`. When `σ` has compact support, the roles
-are exchanged: extend `σ` by zero and choose `S` agreeing with `s` near the support of `σ`.
+Suppose that $`s` has compact support in $`U`. Its extension by zero $`S` is a compactly supported
+smooth section of $`V`, and some compactly supported smooth section $`T` of
+$`\operatorname{Hom}(W, |\Lambda|)`, with support in $`U`, agrees with $`\sigma` near the support of
+$`s`. Differential operators are local, so the densities $`\sigma(P|_U s)` and $`(Q|_U \sigma)(s)`
+on $`U` are the restrictions of the densities $`T(P S)` and $`(Q T)(S)` on $`M`, which vanish off
+$`U`. A density on $`M` supported in $`U` has the same integral over $`U` as over $`M`
+({name}`TauCeti.RoughDensity.integralDensity_restrict`), so the identity on $`U` follows from the
+identity $`\int T(P S) = \int (Q T)(S)` on $`M`. When $`\sigma` has compact support, the roles are
+exchanged: extend $`\sigma` by zero and choose $`S` agreeing with $`s` near the support of
+$`\sigma`.
 
 This argument and the layout of the results follow the restriction of metric formal adjoints,
-`LinearMap.IsFormalAdjoint.restrictSectionDifferentialOperators` in
-`TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Restrict`.
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Restrict")}`LinearMap.IsFormalAdjoint.restrictSectionDifferentialOperators`
+in {module -checked}`TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Restrict`.
 
 ## Main results
 
-* `LinearMap.IsDensityTranspose.restrictSectionDifferentialOperators`: the restriction of a
+* {forward}`LinearMap.IsDensityTranspose.restrictSectionDifferentialOperators`: the restriction of a
   density transpose is a density transpose of the restriction.
-* `LinearMap.IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators`: on a
-  σ-compact manifold, the density transpose of the restriction is the restriction of a density
+* {forward}`LinearMap.IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators`: on
+  a σ-compact manifold, the density transpose of the restriction is the restriction of a density
   transpose.
-* `LinearMap.densityTranspose_restrictSectionDifferentialOperators`: without boundary,
-  `(P|_U)ᵗ = (Pᵗ)|_U`.
+* {forward}`LinearMap.densityTranspose_restrictSectionDifferentialOperators`: without boundary,
+  $`(P|_U)^t = (P^t)|_U`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distribution densities, and the transpose of a differential operator on a
   manifold).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (locality of linear differential operators).
 -/
 
@@ -104,7 +112,7 @@ variable {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V�
     Cₛ^∞⟮I; F' →L[ℝ] ℝ, fun x ↦ W x →L[ℝ] DensityBundle I M x⟯
     Cₛ^∞⟮I; F →L[ℝ] ℝ, fun x ↦ V x →L[ℝ] DensityBundle I M x⟯ k}
 
-/-- The integration by parts identity for the restrictions to `U`, when `s` has compact
+/-- The integration by parts identity for the restrictions to {lean}`U`, when {lean}`s` has compact
 support. -/
 private theorem integralDensity_restrict_eq_of_isCompact_left
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsDensityTranspose Q)
@@ -166,7 +174,7 @@ private theorem integralDensity_restrict_eq_of_isCompact_left
       -- The zero of the fibre of `V|_U` over `x` is the zero of the fibre of `V`.
       exact (map_zero _).trans (map_zero _).symm
 
-/-- The integration by parts identity for the restrictions to `U`, when `σ` has compact
+/-- The integration by parts identity for the restrictions to {lean}`U`, when {lean}`σ` has compact
 support. -/
 private theorem integralDensity_restrict_eq_of_isCompact_right
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsDensityTranspose Q)
@@ -233,10 +241,12 @@ private theorem integralDensity_restrict_eq_of_isCompact_right
       -- Both sides evaluate the zero functional.
       rfl
 
-/-- **Density transposes commute with restriction to open subsets.** If the differential operator
-`Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` is a density transpose of the differential operator
-`P : Γ(V) → Γ(W)`, then on an open subset `U` the restriction `Q|_U`, read on the dual-density
-bundles `Hom(W|_U, |Λ|_U)` and `Hom(V|_U, |Λ|_U)` of `U`, is a density transpose of `P|_U`. -/
+/-- *Density transposes commute with restriction to open subsets.* If the differential operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` is a
+density transpose of the differential operator $`P : \Gamma(V) \to \Gamma(W)`, then on an open
+subset {lean}`U` the restriction $`Q|_U`, read on the dual-density bundles
+$`\operatorname{Hom}(W|_U, |\Lambda|_U)` and $`\operatorname{Hom}(V|_U, |\Lambda|_U)` of {lean}`U`,
+is a density transpose of $`P|_U`. -/
 theorem IsDensityTranspose.restrictSectionDifferentialOperators
     (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsDensityTranspose Q) (U : Opens M) :
     (U.restrictSectionDifferentialOperators m P :
@@ -252,10 +262,10 @@ theorem IsDensityTranspose.restrictSectionDifferentialOperators
   · exact integralDensity_restrict_eq_of_isCompact_left h σ hs
   · exact integralDensity_restrict_eq_of_isCompact_right h s hσ
 
-/-- **The density transpose of a restriction.** On a σ-compact manifold, if the differential
-operator `Q` is a density transpose of the differential operator `P`, then the density transpose
-of the restriction `P|_U` to an open subset `U` is the restriction `Q|_U`, read on the
-dual-density bundles of `U`. -/
+/-- *The density transpose of a restriction.* On a σ-compact manifold, if the differential operator
+{lean}`Q` is a density transpose of the differential operator {lean}`P`, then the density transpose
+of the restriction $`P|_U` to an open subset {lean}`U` is the restriction $`Q|_U`, read on the
+dual-density bundles of {lean}`U`. -/
 theorem IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators
     [SigmaCompactSpace M] (h : (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯).IsDensityTranspose Q)
     (U : Opens M) :
@@ -270,10 +280,10 @@ theorem IsDensityTranspose.densityTranspose_restrictSectionDifferentialOperators
   have := Manifold.sigmaCompactSpace_opens I U
   exact (h.restrictSectionDifferentialOperators U).densityTranspose_eq
 
-/-- **Density transposition agrees with restriction.** On a σ-compact boundaryless manifold, the
-density transpose of the restriction `P|_U` of a differential operator to an open subset `U` is the
-restriction of the density transpose of `P`, read on the dual-density bundles of `U`:
-`(P|_U)ᵗ = (Pᵗ)|_U`. -/
+/-- *Density transposition agrees with restriction.* On a σ-compact boundaryless manifold, the
+density transpose of the restriction $`P|_U` of a differential operator to an open subset {lean}`U`
+is the restriction of the density transpose of {lean}`P`, read on the dual-density bundles of
+{lean}`U`: $`(P|_U)^t = (P^t)|_U`. -/
 theorem densityTranspose_restrictSectionDifferentialOperators [I.Boundaryless]
     [SigmaCompactSpace M] (P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
     (U : Opens M) :

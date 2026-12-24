@@ -9,75 +9,78 @@ public import TauCeti.Geometry.Lie.MaurerCartan
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.FundamentalVectorField
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal connections
 
-Let `P` be a smooth principal `G`-bundle over a manifold `B`, with charted total space
-`TauCeti.ManifoldTotalSpace G P`, on which `G` acts on the right, `x ↦ x · g`. Every element `ξ` of
-the Lie algebra `𝔤 = T₁G` generates the fundamental vector field `ξ♯`
-(`TauCeti.rightFundamentalVectorField`). A **connection form** on `P`
-(`TauCeti.PrincipalBundle.IsConnectionForm`) is a smooth one-form `A` on the total space with
-values in `𝔤` which
+Let $`P` be a smooth principal $`G`-bundle over a manifold $`B`, with charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P`, on which $`G` acts on the right,
+$`x \mapsto x \cdot g`. Every element $`\xi` of the Lie algebra $`\mathfrak{g} = T_1G` generates the
+fundamental vector field $`\xi^\sharp` ({name}`TauCeti.rightFundamentalVectorField`). A *connection
+form* on $`P` ({forward}`TauCeti.PrincipalBundle.IsConnectionForm`) is a smooth one-form $`A` on the
+total space with values in $`\mathfrak{g}` which
 
-* reproduces the generators of the fundamental vector fields, `A(ξ♯) = ξ`, and
-* is equivariant, `R_g^* A = Ad(g⁻¹) ∘ A`.
+* reproduces the generators of the fundamental vector fields, $`A(\xi^\sharp) = \xi`, and
+* is equivariant, $`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A`.
 
-This file proves that **every smooth principal bundle over a Hausdorff σ-compact
-finite-dimensional base has a connection form** (`TauCeti.PrincipalBundle.exists_isConnectionForm`).
-Over the base set of a trivialization `e` of the atlas, write `x = e⁻¹(π x, g_e(x))`. The fibre
-coordinate `g_e` (`TauCeti.ManifoldTotalSpace.fiberCoord`) satisfies `g_e(x · g) = g_e(x) g`, so the
-pullback `g_e^* θ` of the left Maurer–Cartan form of `G` (`TauCeti.leftMaurerCartanForm`) is a
-connection form over that base set: it takes the value `ξ` on `ξ♯`, because `ξ♯` is carried to the
-left-invariant vector field of `ξ`
-(`TauCeti.PrincipalBundle.mfderiv_fiberCoord_rightFundamentalVectorField`), and it transforms by
-`Ad(g⁻¹)` because `θ` does under right translations
-(`TauCeti.leftMaurerCartanForm_apply_mfderiv_mul_right`). A smooth partition of unity `ρ_e` on the
-base subordinate to the base sets glues these local forms to
+This file proves that *every smooth principal bundle over a Hausdorff σ-compact finite-dimensional
+base has a connection form* ({forward}`TauCeti.PrincipalBundle.exists_isConnectionForm`). Over the
+base set of a trivialization $`e` of the atlas, write $`x = e^{-1}(\pi x, g_e(x))`. The fibre
+coordinate $`g_e` ({name}`TauCeti.ManifoldTotalSpace.fiberCoord`) satisfies
+$`g_e(x \cdot g) = g_e(x) g`, so the pullback $`g_e^* \theta` of the left Maurer–Cartan form of $`G`
+({name}`TauCeti.leftMaurerCartanForm`) is a connection form over that base set: it takes the value
+$`\xi` on $`\xi^\sharp`, because $`\xi^\sharp` is carried to the left-invariant vector field of
+$`\xi` ({name}`TauCeti.PrincipalBundle.mfderiv_fiberCoord_rightFundamentalVectorField`), and it
+transforms by $`\operatorname{Ad}(g^{-1})` because $`\theta` does under right translations
+({name}`TauCeti.leftMaurerCartanForm_apply_mfderiv_mul_right`). A smooth partition of unity
+$`\rho_e` on the base subordinate to the base sets glues these local forms to
 
-`A = ∑_e (ρ_e ∘ π) g_e^* θ`.
+$`A = \sum_e (\rho_e \circ \pi)\, g_e^* \theta`.
 
 The weights are invariant under the action, so both laws survive the gluing: equivariance
-because each term is equivariant, reproduction because the weights add up to `1`. This holds for
+because each term is equivariant, reproduction because the weights add up to $`1`. This holds for
 any local forms glued in this way
-(`TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul`). Smoothness of
-the glued form is `TauCeti.isSmoothForm_sum_finsupport_smul_mpullback`.
+({forward}`TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul`). Smoothness of
+the glued form is {name}`TauCeti.isSmoothForm_sum_finsupport_smul_mpullback`.
 
-A connection form splits every tangent vector `v` of the total space into the vertical vector
-`A(v)♯` and the horizontal vector `v - A(v)♯`, on which `A` vanishes
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_sub_rightFundamentalVectorField_eq_zero`), and
-the only vertical vector on which `A` vanishes is zero
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_rightFundamentalVectorField_eq_zero_iff`). Two
-connection forms agree on vertical vectors
-(`TauCeti.PrincipalBundle.IsConnectionForm.sub_apply_rightFundamentalVectorField_eq_zero`), and
-their affine combinations are connection forms
-(`TauCeti.PrincipalBundle.IsConnectionForm.smul_add_smul`).
+A connection form splits every tangent vector $`v` of the total space into the vertical vector
+$`A(v)^\sharp` and the horizontal vector $`v - A(v)^\sharp`, on which $`A` vanishes
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_sub_rightFundamentalVectorField_eq_zero`),
+and the only vertical vector on which $`A` vanishes is zero
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_rightFundamentalVectorField_eq_zero_iff`).
+Two connection forms agree on vertical vectors
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.sub_apply_rightFundamentalVectorField_eq_zero`),
+and their affine combinations are connection forms
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.smul_add_smul`).
 
-The Lie algebra `GroupLieAlgebra IG G` is the model space `EG` of `G`, which carries the norm, so
-connection forms take values in `EG`, as the Maurer–Cartan form does.
+The Lie algebra {name}`GroupLieAlgebra` of $`IG` and $`G` is the model space $`EG` of $`G`, which
+carries the norm, so connection forms take values in $`EG`, as the Maurer–Cartan form does.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.IsConnectionForm A`: the one-form `A` is a connection form.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm` $`A`: the one-form $`A` is a connection form.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.exists_isConnectionForm`: existence of connection forms.
-* `TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul`: local forms which
-  reproduce generators and are equivariant, glued by a partition of unity on the base, give a
+* {forward}`TauCeti.PrincipalBundle.exists_isConnectionForm`: existence of connection forms.
+* {forward}`TauCeti.PrincipalBundle.isConnectionForm_of_apply_eq_sum_finsupport_smul`: local forms
+  which reproduce generators and are equivariant, glued by a partition of unity on the base, give a
   connection form.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul`: equivariance as the pullback
-  identity `R_g^* A = Ad(g⁻¹) ∘ A`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.apply_sub_rightFundamentalVectorField_eq_zero`:
-  the horizontal part `v - A(v)♯` of a tangent vector.
-* `TauCeti.PrincipalBundle.IsConnectionForm.smul_add_smul`: affine combinations of connection
-  forms.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul`: equivariance as the
+  pullback identity $`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_sub_rightFundamentalVectorField_eq_zero`:
+  the horizontal part $`v - A(v)^\sharp` of a tangent vector.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.smul_add_smul`: affine combinations of
+  connection forms.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1 (connection forms) and Theorem II.2.1 (existence of connections).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.1 and Lemma 11.3 (principal connections and their existence).
 -/
 
@@ -102,16 +105,20 @@ variable {B G : Type*}
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)]
   [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG]
 
-/-- A **connection form** on a smooth principal bundle, or more generally on a smooth fibre bundle
-with model fibre `G` whose fibres carry right actions of `G`: a smooth one-form `A` on the total
-space, with values in the Lie algebra `GroupLieAlgebra IG G` (the model space `EG`), which takes
-the value `ξ` on the fundamental vector field `ξ♯` of every `ξ`, and which is equivariant,
-`A_{x · g}(d(R_g)_x v) = Ad(g⁻¹) (A_x v)`, that is `R_g^* A = Ad(g⁻¹) ∘ A`. -/
+/-- A *connection form* on a smooth principal bundle, or more generally on a smooth fibre bundle
+with model fibre {lean}`G` whose fibres carry right actions of {lean}`G`: a smooth one-form
+{lean}`A` on the total space, with values in the Lie algebra {lean}`GroupLieAlgebra IG G` (the model
+space {lean}`EG`), which takes the value $`\xi` on the fundamental vector field $`\xi^\sharp` of
+every $`\xi`, and which is equivariant,
+$`A_{x \cdot g}(d(R_g)_x v) = \operatorname{Ad}(g^{-1})(A_x v)`, that is
+$`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A`. -/
 structure IsConnectionForm (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) : Prop where
-  /-- A connection form takes the value `ξ` on the fundamental vector field of `ξ`. -/
+  /-- A connection form takes the value {lean}`ξ` on the fundamental vector field of {lean}`ξ`. -/
   apply_rightFundamentalVectorField (x : ManifoldTotalSpace G P) (ξ : GroupLieAlgebra IG G) :
     A.val x ![rightFundamentalVectorField (IB.prod IG) ξ x] = ξ
-  /-- A connection form is equivariant: right translation by `g` transforms it by `Ad(g⁻¹)`. -/
+  /-- A connection form is equivariant: right translation by {lean}`g` transforms it by
+  $`\operatorname{Ad}(g^{-1})`.
+-/
   apply_mfderiv_op_smul (g : G) (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) :
     A.val (op g • x) ![mfderiv (IB.prod IG) (IB.prod IG) (fun y ↦ op g • y) x v] =
@@ -121,7 +128,7 @@ namespace IsConnectionForm
 
 variable {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- A connection form vanishes on the fundamental vector field of `ξ` only for `ξ = 0`. -/
+/-- A connection form vanishes on the fundamental vector field of {lean}`ξ` only for $`\xi = 0`. -/
 theorem apply_rightFundamentalVectorField_eq_zero_iff (hA : IsConnectionForm A)
     (x : ManifoldTotalSpace G P) (ξ : GroupLieAlgebra IG G) :
     A.val x ![rightFundamentalVectorField (IB.prod IG) ξ x] = 0 ↔ ξ = 0 := by
@@ -129,8 +136,8 @@ theorem apply_rightFundamentalVectorField_eq_zero_iff (hA : IsConnectionForm A)
   -- The two zeros are those of the model space and of the Lie algebra, which is that space.
   exact Iff.rfl
 
-/-- **The horizontal part of a tangent vector.** Subtracting from `v` the fundamental vector field
-of `A(v)`, its vertical part, leaves a horizontal vector, one on which the connection form
+/-- *The horizontal part of a tangent vector.* Subtracting from {lean}`v` the fundamental vector
+field of $`A(v)`, its vertical part, leaves a horizontal vector, one on which the connection form
 vanishes. -/
 theorem apply_sub_rightFundamentalVectorField_eq_zero (hA : IsConnectionForm A)
     (x : ManifoldTotalSpace G P) (v : TangentSpace (IB.prod IG) x) :
@@ -148,8 +155,9 @@ theorem sub_apply_rightFundamentalVectorField_eq_zero (hA : IsConnectionForm A)
     hA.apply_rightFundamentalVectorField, hA'.apply_rightFundamentalVectorField]
   exact sub_self _
 
-/-- **Equivariance of a connection form as a pullback identity**: right translation by `g` pulls
-a connection form back to its image under `Ad(g⁻¹)`, `R_g^* A = Ad(g⁻¹) ∘ A`. -/
+/-- *Equivariance of a connection form as a pullback identity*: right translation by {lean}`g` pulls
+a connection form back to its image under $`\operatorname{Ad}(g^{-1})`,
+$`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A`. -/
 theorem mpullback_op_smul [PrincipalBundle G P] (hA : IsConnectionForm A) (g : G) :
     SmoothForm.mpullback (fun x : ManifoldTotalSpace G P ↦ op g • x) (contMDiff_const_smul (op g))
         A =
@@ -160,8 +168,8 @@ theorem mpullback_op_smul [PrincipalBundle G P] (hA : IsConnectionForm A) (g : G
   exact (RoughForm.mapCoeff_apply (F := EG) (G := EG) (Lie.adjointContinuousLinearMap (I := IG) g⁻¹)
     A.val x ![w]).symm
 
-/-- **Affine combinations of connection forms.** A combination `c • A + c' • A'` of connection
-forms with `c + c' = 1` is a connection form. -/
+/-- *Affine combinations of connection forms.* A combination $`c \cdot A + c' \cdot A'` of
+connection forms with $`c + c' = 1` is a connection form. -/
 theorem smul_add_smul (hA : IsConnectionForm A) (hA' : IsConnectionForm A') {c c' : ℝ}
     (hc : c + c' = 1) : IsConnectionForm (c • A + c' • A') where
   apply_rightFundamentalVectorField x ξ := by
@@ -187,11 +195,13 @@ end IsConnectionForm
 variable [PrincipalBundle G P]
 
 omit [PrincipalBundle G P] in
-/-- **Gluing connection forms with a partition of unity.** Let `ρ` be a smooth partition of unity
-on the base and `ψ k` one-forms on the total space which reproduce the generators of fundamental
-vector fields and are equivariant over the support of `ρ k`. A form `A` given at each point by the
-weighted sum `∑ₖ ρₖ(π x) • ψ k x` is a connection form: the weights are invariant under the action,
-so equivariance survives, and they add up to `1`, so reproduction does. -/
+/-- *Gluing connection forms with a partition of unity.* Let {lean}`ρ` be a smooth partition of
+unity on the base and $`\psi k` one-forms on the total space which reproduce the generators of
+fundamental vector fields and are equivariant over the support of $`\rho k`. A form {lean}`A` given
+at each point by the weighted sum $`\sum_k \rho_k(\pi(x)) \bullet \psi(k)(x)` is a connection form:
+the weights are invariant under the action, so equivariance survives, and they add up to $`1`, so
+reproduction does.
+-/
 theorem isConnectionForm_of_apply_eq_sum_finsupport_smul {ι : Type*}
     {ρ : SmoothPartitionOfUnity ι IB B univ}
     {ψ : ι → RoughForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
@@ -224,7 +234,7 @@ theorem isConnectionForm_of_apply_eq_sum_finsupport_smul {ι : Type*}
     exact ((Lie.adjointContinuousLinearMap (I := IG) g⁻¹ : EG →L[ℝ] EG).map_smul _ _).symm
 
 open TauCeti.ManifoldTotalSpace (fiberCoord contMDiffAt_fiberCoord) in
-/-- **Existence of connection forms.** A smooth principal bundle over a Hausdorff σ-compact
+/-- *Existence of connection forms.* A smooth principal bundle over a Hausdorff σ-compact
 finite-dimensional manifold has a connection form. -/
 theorem exists_isConnectionForm [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B] :
     ∃ A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1, IsConnectionForm A := by

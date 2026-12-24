@@ -23,70 +23,95 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Diffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.RegularValue.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth principal bundles from free orbit-exact submersions
 
-This file constructs `C^n` principal `G`-bundle structures on `TauCeti.MapFiber p` for an
-unbundled surjective `C^n` submersion `p : P → B` (`1 ≤ n`) with a free `C^n` right action of a
-group manifold `G` whose orbits are the fibres of `p` (the automatic real Lie-group version,
-Kolář–Michor–Slovák Lemma 10.3, follows in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Submersion.LieGroup`):
+This file constructs $`C^n` principal $`G`-bundle structures on {forward_lean}`TauCeti.MapFiber p`
+for an unbundled surjective $`C^n` submersion $`p : P \to B` ($`1 \le n`) with a free $`C^n` right
+action of a group manifold $`G` whose orbits are the fibres of $`p` (the automatic real Lie-group
+version, Kolář–Michor–Slovák Lemma 10.3, follows in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Submersion.LieGroup`):
 
-1. **Banach `C^n` criterion (`1 ≤ n`, over `[RCLike 𝕜]`):** for Banach model spaces and
-   `[ContMDiffMul IG n G]`, if `P` is a boundaryless manifold (`[BoundarylessManifold IP P]`,
-   `[IsManifold IP n P]`) and at every `x : P` the orbit differential `d(g ↦ op g • x)_1` is
-   injective and spans `ker (dp_x)`, then the action sweep `(b, g) ↦ op g • s b` of any `C^n` local
-   section `s` over open `U ⊆ B` is a `C^n` local diffeomorphism on `U ×ˢ univ`; when the action
-   is also free along `s` and orbit-exact it is injective with image `p ⁻¹' U`, giving
-   `contMDiffOn_sectionCoord`. Under the stronger model hypothesis `[IP.Boundaryless]`, these
-   charts yield `C^n` principal bundle structures on `MapFiber p`, a `G`-equivariant `C^n`
-   diffeomorphism `ManifoldTotalSpace G (MapFiber p) ≃ₘ^n P` over `B`, and (when
-   `[LieGroup IG n G]`) `C^n` regularity of `actionDivisionOrOne` along locally fibre-matched
-   families (`contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`, specialized to the Banach
-   criterion in `contMDiffWithinAt_actionDivisionOrOne`).
-2. **Finite-dimensional `C^n` criterion (`1 ≤ n`, over `[RCLike 𝕜]`):** injectivity of
-   `d(g ↦ op g • x)_1` and `finrank 𝕜 EP = finrank 𝕜 EB + finrank 𝕜 EG` imply the
-   vertical-range condition by rank-nullity (`range_mfderiv_op_smul_one_eq_ker_of_finrank_eq`),
-   and `contMDiffOn_sectionCoord_of_finrank_eq` gives local `C^n` smoothness of `sectionCoord`.
+1. *Banach $`C^n` criterion ($`1 \le n`, over {forward_lean}`[RCLike 𝕜]`):* for Banach model spaces
+   and a {name}`ContMDiffMul` instance for $`IG`, $`n`, $`G`, if $`P` is a boundaryless manifold
+   (a {name}`BoundarylessManifold` instance for $`IP`, $`P`, an {name}`IsManifold` instance
+   for $`IP`, $`n`, $`P`) and at every $`x : P` the orbit differential
+   $`d(g \mapsto op g \cdot x)_1` is injective and spans
+   $`\ker (dp_x)`, then the action sweep $`(b, g) \mapsto op g \cdot s b` of any $`C^n` local
+   section $`s` over open $`U \subseteq B` is a $`C^n` local diffeomorphism on
+   $`U \times \operatorname{univ}`; when the action is also free along $`s` and orbit-exact it is
+   injective with image {forward_lean}`p ⁻¹' U`, giving
+   {forward (full := TauCeti.PrincipalBundle.contMDiffOn_sectionCoord)}`contMDiffOn_sectionCoord`.
+   Under the stronger model hypothesis {name}`ModelWithCorners.Boundaryless` of $`IP`, these charts
+   yield $`C^n` principal bundle structures on
+   {forward_lean (ns := TauCeti.PrincipalBundle)}`MapFiber p`, a $`G`-equivariant $`C^n`
+   diffeomorphism
+   $`\operatorname{ManifoldTotalSpace}(G, \operatorname{MapFiber}(p)) \simeq_{m}^{n} P` over $`B`,
+   and (when a {name}`LieGroup` instance for $`IG`, $`n`, $`G`) $`C^n` regularity of
+   {name (full := TauCeti.PrincipalBundle.actionDivisionOrOne)}`actionDivisionOrOne` along locally
+   fibre-matched families
+   ({forward (full := TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord)}`contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`,
+   specialized to the Banach criterion in
+   {forward (full := TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne)}`contMDiffWithinAt_actionDivisionOrOne`).
+2. *Finite-dimensional $`C^n` criterion ($`1 \le n`, over {forward_lean}`[RCLike 𝕜]`):* injectivity
+   of $`d(g \mapsto op g \cdot x)_1` and
+   $`\operatorname{finrank}(\Bbbk, EP) = \operatorname{finrank}(\Bbbk, EB) + \operatorname{finrank}(\Bbbk, EG)`
+   imply the vertical-range condition by rank-nullity
+   ({forward (full := TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_eq_ker_of_finrank_eq)}`range_mfderiv_op_smul_one_eq_ker_of_finrank_eq`),
+   and
+   {forward (full := TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_finrank_eq)}`contMDiffOn_sectionCoord_of_finrank_eq`
+   gives local $`C^n` smoothness of
+   {name (full := TauCeti.PrincipalBundle.sectionCoord)}`sectionCoord`.
 
 ## Main definitions and results
 
-* `TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_le_ker`,
-  `range_mfderiv_op_smul_one_eq_ker_of_finrank_eq`,
-  `isRegularValue_of_isRegularPoint_of_orbit_eq_fiber`: vertical tangent and regularity lemmas.
-* `ContMDiff.contMDiffOn_op_smul_section`,
-  `TauCeti.PrincipalBundle.isLocalDiffeomorphOn_op_smul_section`, `contMDiffOn_sectionCoord`,
-  `ContMDiff.contMDiffOn_actionTrivializationOfSection`,
-  `ContMDiff.contMDiffOn_symm_actionTrivializationOfSection`,
-  `TauCeti.PrincipalBundle.sectionTrivialization`, `contMDiffOn_sectionTrivialization`,
-  `contMDiffOn_symm_sectionTrivialization`: action sweep local diffeomorphism, `C^n` section
-  coordinates, and smooth equivariant section charts.
-* `TauCeti.PrincipalBundle.fiberBundleOfSubmersion`,
-  `mem_trivializationAtlas_fiberBundleOfSubmersion_iff`,
-  `toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas`,
-  `principalBundleOfSubmersion`, `contMDiffFiberBundleOfSubmersion`,
-  `diffeomorphManifoldTotalSpaceOfSubmersion`: Banach `C^n` principal bundle structures, atlas
-  characterization, and total-space diffeomorphism.
-* `Continuous.contMDiffWithinAt_actionDivisionOrOne_of_section`,
-  `TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`,
-  `contMDiffAt_actionDivisionOrOne_of_sectionCoord`,
-  `contMDiffOn_actionDivisionOrOne_of_sectionCoord`,
-  `contMDiff_actionDivisionOrOne_of_sectionCoord`,
-  `TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne`,
-  `contMDiffAt_actionDivisionOrOne`, `contMDiffOn_actionDivisionOrOne`,
-  `contMDiff_actionDivisionOrOne`: `C^n` regularity of `actionDivisionOrOne` along locally
-  fibre-matched families for a `C^n` Lie group `G`.
-* `TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_finrank_eq`: finite-dimensional `C^n`
-  section smoothness.
+* {forward}`TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_le_ker`,
+  {forward (full := TauCeti.PrincipalBundle.range_mfderiv_op_smul_one_eq_ker_of_finrank_eq)}`range_mfderiv_op_smul_one_eq_ker_of_finrank_eq`,
+  {forward (full := TauCeti.PrincipalBundle.isRegularValue_of_isRegularPoint_of_orbit_eq_fiber)}`isRegularValue_of_isRegularPoint_of_orbit_eq_fiber`:
+  vertical tangent and regularity lemmas.
+* {forward}`ContMDiff.contMDiffOn_op_smul_section`,
+  {forward}`TauCeti.PrincipalBundle.isLocalDiffeomorphOn_op_smul_section`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_sectionCoord)}`contMDiffOn_sectionCoord`,
+  {forward}`ContMDiff.contMDiffOn_actionTrivializationOfSection`,
+  {forward}`ContMDiff.contMDiffOn_symm_actionTrivializationOfSection`,
+  {forward}`TauCeti.PrincipalBundle.sectionTrivialization`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_sectionTrivialization)}`contMDiffOn_sectionTrivialization`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_symm_sectionTrivialization)}`contMDiffOn_symm_sectionTrivialization`:
+  action sweep local diffeomorphism, $`C^n` section coordinates, and smooth equivariant section
+  charts.
+* {forward}`TauCeti.PrincipalBundle.fiberBundleOfSubmersion`,
+  {forward (full := TauCeti.PrincipalBundle.mem_trivializationAtlas_fiberBundleOfSubmersion_iff)}`mem_trivializationAtlas_fiberBundleOfSubmersion_iff`,
+  {forward (full := TauCeti.PrincipalBundle.toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas)}`toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas`,
+  {forward (full := TauCeti.PrincipalBundle.principalBundleOfSubmersion)}`principalBundleOfSubmersion`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffFiberBundleOfSubmersion)}`contMDiffFiberBundleOfSubmersion`,
+  {forward (full := TauCeti.PrincipalBundle.diffeomorphManifoldTotalSpaceOfSubmersion)}`diffeomorphManifoldTotalSpaceOfSubmersion`:
+  Banach $`C^n` principal bundle structures, atlas characterization, and total-space diffeomorphism.
+* {forward}`Continuous.contMDiffWithinAt_actionDivisionOrOne_of_section`,
+  {forward}`TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffAt_actionDivisionOrOne_of_sectionCoord)}`contMDiffAt_actionDivisionOrOne_of_sectionCoord`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_actionDivisionOrOne_of_sectionCoord)}`contMDiffOn_actionDivisionOrOne_of_sectionCoord`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiff_actionDivisionOrOne_of_sectionCoord)}`contMDiff_actionDivisionOrOne_of_sectionCoord`,
+  {forward}`TauCeti.PrincipalBundle.contMDiffWithinAt_actionDivisionOrOne`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffAt_actionDivisionOrOne)}`contMDiffAt_actionDivisionOrOne`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiffOn_actionDivisionOrOne)}`contMDiffOn_actionDivisionOrOne`,
+  {forward (full := TauCeti.PrincipalBundle.contMDiff_actionDivisionOrOne)}`contMDiff_actionDivisionOrOne`:
+  $`C^n` regularity of
+  {name (full := TauCeti.PrincipalBundle.actionDivisionOrOne)}`actionDivisionOrOne` along locally
+  fibre-matched families for a $`C^n` Lie group $`G`.
+* {forward}`TauCeti.PrincipalBundle.contMDiffOn_sectionCoord_of_finrank_eq`: finite-dimensional
+  $`C^n` section smoothness.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.3, Lemma 10.3.
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §5.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Ch. 4, 5, 21.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Ch. 4, 5, 21.
 -/
 
 public section
@@ -115,8 +140,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
   [Monoid G] [MulAction Gᵐᵒᵖ P]
 
-/-- For a map `p : P → B` that is constant on the right `G`-orbit of `x : P`, the image of the
-orbit differential `d(g ↦ op g • x)_1` lies in `ker (dp_x)`. -/
+/-- For a map $`p : P \to B` that is constant on the right {lean}`G`-orbit of $`x : P`, the image of
+the orbit differential $`d(g \mapsto op g \cdot x)_1` lies in $`\ker (dp_x)`. -/
 theorem range_mfderiv_op_smul_one_le_ker {p : P → B} {x : P}
     (horbit_inv : ∀ g : G, p (op g • x) = p x) :
     (mfderiv IG IP (fun g : G ↦ op g • x) 1).range ≤ (mfderiv IP IB p x).ker := by
@@ -127,9 +152,10 @@ theorem range_mfderiv_op_smul_one_le_ker {p : P → B} {x : P}
   exact h.trans_eq (congrArg (fun L : EP →L[𝕜] EB ↦ L.ker)
     (mfderiv_congr_point (I := IP) (I' := IB) (f := p) hx))
 
-/-- At a regular point `x` of a map `p : P → B` constant on the right `G`-orbit of `x` in finite
-dimensions over `𝕜`, injectivity of `d(g ↦ op g • x)_1` and
-`finrank 𝕜 EP = finrank 𝕜 EB + finrank 𝕜 EG` imply the orbit differential spans `ker (dp_x)`. -/
+/-- At a regular point {lean}`x` of a map $`p : P \to B` constant on the right {lean}`G`-orbit of
+{lean}`x` in finite dimensions over {lean}`𝕜`, injectivity of $`d(g \mapsto op g \cdot x)_1` and
+{lean}`finrank 𝕜 EP = finrank 𝕜 EB + finrank 𝕜 EG` imply the orbit differential spans
+$`\ker (dp_x)`. -/
 theorem range_mfderiv_op_smul_one_eq_ker_of_finrank_eq [FiniteDimensional 𝕜 EP]
     {p : P → B} {x : P} (hreg : IsRegularPoint IP IB p x)
     (horbit_inv : ∀ g : G, p (op g • x) = p x)
@@ -144,8 +170,9 @@ theorem range_mfderiv_op_smul_one_eq_ker_of_finrank_eq [FiniteDimensional 𝕜 E
     (mfderiv_congr_point (I := IP) (I' := IB) (f := p) hx))
 
 omit [TopologicalSpace G] in
-/-- If `p : P → B` is invariant under a differentiable right `G`-action transitive on `p ⁻¹' {p x}`
-and `p` is differentiable along that fibre, regularity at `x` implies `p x` is a regular value. -/
+/-- If $`p : P \to B` is invariant under a differentiable right {lean}`G`-action transitive on
+{lean}`p ⁻¹' {p x}` and {lean}`p` is differentiable along that fibre, regularity at {lean}`x`
+implies {lean}`p x` is a regular value. -/
 theorem isRegularValue_of_isRegularPoint_of_orbit_eq_fiber {p : P → B} {x : P}
     (hp : ∀ y : P, p y = p x → MDifferentiableAt IP IB p y)
     (hsmul : ∀ g : G, MDifferentiableAt IP IP (fun z : P ↦ op g • z) x)
@@ -162,11 +189,12 @@ theorem isRegularValue_of_isRegularPoint_of_orbit_eq_fiber {p : P → B} {x : P}
 end VerticalTangent
 
 open TauCeti.PrincipalBundle in
-/-- For a continuous map `p : P → B` and an orbit-exact right action of a `C^n` Lie group `G` on
-`P` that is free along a local section `σ` over an open neighbourhood `U` of `p (f₁ x₀)`, if
-`sectionCoord` is `C^n` on `p ⁻¹' U`, then `x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is `C^n`
-within `s` at `x₀` for any `f₁, f₂ : M → P` that are `C^n` within `s` at `x₀` and satisfy
-`p (f₁ x₀) = p (f₂ x₀)` and `∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`. -/
+/-- For a continuous map $`p : P \to B` and an orbit-exact right action of a $`C^n` Lie group
+{lean}`G` on {lean}`P` that is free along a local section {lean}`σ` over an open neighbourhood
+{lean}`U` of {lean}`p (f₁ x₀)`, if {name}`sectionCoord` is $`C^n` on {lean}`p ⁻¹' U`, then
+{lean}`fun x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is $`C^n` within {lean}`s` at {lean}`x₀`
+for any $`f_1, f_2 : M \to P` that are $`C^n` within {lean}`s` at {lean}`x₀` and satisfy
+{lean}`p (f₁ x₀) = p (f₂ x₀)` and {lean}`∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`. -/
 theorem _root_.Continuous.contMDiffWithinAt_actionDivisionOrOne_of_section {n : ℕ∞ω} {B : Type*}
     [TopologicalSpace B] [Group G] [LieGroup IG n G] [MulAction Gᵐᵒᵖ P]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
@@ -210,8 +238,9 @@ variable {n : ℕ∞ω} {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 E
 
 include hp hfree hcoord
 
-/-- **Smoothness of `actionDivisionOrOne` along families in a common fibre** (`ContMDiffWithinAt`
-form), given `C^n` regularity of `sectionCoord` along `C^n` local sections of `p`. -/
+/-- *Smoothness of {name}`actionDivisionOrOne` along families in a common fibre*
+({name}`ContMDiffWithinAt` form), given $`C^n` regularity of {name}`sectionCoord` along $`C^n` local
+sections of {lean}`p`. -/
 theorem contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord {s : Set M} {x₀ : M}
     (hf₀ : p (f₁ x₀) = p (f₂ x₀)) (hf : ∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -221,7 +250,7 @@ theorem contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord {s : Set M} {x₀ 
   exact hp.contMDiffWithinAt_actionDivisionOrOne_of_section horbit hU
     (fun b _ ↦ hfree (σ b)) hσ (hcoord U hU σ hσ_smooth hσ) hf₀ hf hx₀U hf₁ hf₂
 
-/-- `ContMDiffAt` form of `contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
+/-- {name}`ContMDiffAt` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
 theorem contMDiffAt_actionDivisionOrOne_of_sectionCoord {x₀ : M}
     (hf : ∀ᶠ x in 𝓝 x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -230,7 +259,7 @@ theorem contMDiffAt_actionDivisionOrOne_of_sectionCoord {x₀ : M}
   contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord hp hfree horbit hcoord hf.self_of_nhds
     (nhdsWithin_univ x₀ ▸ hf) hsub hf₁ hf₂
 
-/-- `ContMDiffOn` form of `contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
+/-- {name}`ContMDiffOn` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
 theorem contMDiffOn_actionDivisionOrOne_of_sectionCoord {s : Set M}
     (hf : EqOn (p ∘ f₁) (p ∘ f₂) s)
     (hsub : ∀ x ∈ s, IsSubmersionAt IP IB n p (f₁ x))
@@ -240,7 +269,7 @@ theorem contMDiffOn_actionDivisionOrOne_of_sectionCoord {s : Set M}
     (hf hx) (eventually_mem_nhdsWithin.mono fun _ hy ↦ hf hy)
     (hsub x hx) (hf₁ x hx) (hf₂ x hx)
 
-/-- `ContMDiff` form of `contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
+/-- {name}`ContMDiff` form of {name}`contMDiffWithinAt_actionDivisionOrOne_of_sectionCoord`. -/
 theorem contMDiff_actionDivisionOrOne_of_sectionCoord
     (hf : ∀ x : M, p (f₁ x) = p (f₂ x))
     (hsub : ∀ x : M, IsSubmersionAt IP IB n p (f₁ x))
@@ -272,8 +301,8 @@ variable [BoundarylessManifold IP P] [ContMDiffMul IG n G]
 
 omit [CompleteSpace EP] [IsManifold IP n P] [BoundarylessManifold IP P]
   [CompleteSpace EB] [IsManifold IB n B] [CompleteSpace EG] [ContMDiffMul IG n G] in
-/-- Action sweep `(b, g) ↦ op g • s b` of a `C^n` local section `s` over `U ⊆ B` under a jointly
-`C^n` right `G`-action is `C^n` on `U ×ˢ univ`. -/
+/-- Action sweep $`(b, g) \mapsto op g \cdot s b` of a $`C^n` local section {lean}`s` over
+$`U \subseteq B` under a jointly $`C^n` right {lean}`G`-action is $`C^n` on {lean}`U ×ˢ univ`. -/
 theorem _root_.ContMDiff.contMDiffOn_op_smul_section
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {U : Set B} {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U) :
@@ -283,8 +312,8 @@ theorem _root_.ContMDiff.contMDiffOn_op_smul_section
 
 omit [CompleteSpace EP] [IsManifold IP n P] [BoundarylessManifold IP P]
   [CompleteSpace EB] [IsManifold IB n B] [CompleteSpace EG] [ContMDiffMul IG n G] in
-/-- Forward `C^n` smoothness of `Continuous.actionTrivializationOfSection` on its source when `p`
-is `C^n` and `sectionCoord` is `C^n` on `p ⁻¹' U`. -/
+/-- Forward $`C^n` smoothness of {name}`Continuous.actionTrivializationOfSection` on its source when
+{lean}`p` is $`C^n` and {name}`sectionCoord` is $`C^n` on {lean}`p ⁻¹' U`. -/
 theorem _root_.ContMDiff.contMDiffOn_actionTrivializationOfSection
     {p : P → B} (hp : ContMDiff IP IB n p)
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
@@ -304,8 +333,9 @@ theorem _root_.ContMDiff.contMDiffOn_actionTrivializationOfSection
 
 omit [CompleteSpace EP] [IsManifold IP n P] [BoundarylessManifold IP P]
   [CompleteSpace EB] [IsManifold IB n B] [CompleteSpace EG] [ContMDiffMul IG n G] in
-/-- Inverse `C^n` smoothness of `Continuous.actionTrivializationOfSection` on its target when `s`
-is `C^n` on `U`, `p` is continuous, and the right `G`-action is jointly `C^n`. -/
+/-- Inverse $`C^n` smoothness of {name}`Continuous.actionTrivializationOfSection` on its target when
+{lean}`s` is $`C^n` on {lean}`U`, {lean}`p` is continuous, and the right {lean}`G`-action is jointly
+$`C^n`. -/
 theorem _root_.ContMDiff.contMDiffOn_symm_actionTrivializationOfSection
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {p : P → B} (hp : Continuous p)
@@ -369,11 +399,13 @@ private theorem bijective_mfderiv_op_smul_section_one {U : Set B} (hU : IsOpen U
     exact hdecomp u w
   exact he ▸ e.bijective
 
-/-- **Action sweep of a local section is a `C^n` local diffeomorphism.** Over an open set `U ⊆ B`
-supporting a `C^n` local section `s` of a `C^n` map `p : P → B` (`1 ≤ n`, Banach model spaces,
-`[BoundarylessManifold IP P]`, `[ContMDiffMul IG n G]`, jointly `C^n` right `G`-action) whose
-orbits are preserved by `p`, if `d(g ↦ op g • s b)_1` is injective and spans `ker (dp_{s b})` for
-all `b ∈ U`, then `(b, g) ↦ op g • s b` is a `C^n` local diffeomorphism on `U ×ˢ univ`. -/
+/-- *Action sweep of a local section is a $`C^n` local diffeomorphism.* Over an open set
+$`U \subseteq B` supporting a $`C^n` local section {lean}`s` of a $`C^n` map $`p : P \to B`
+($`1 \le n`, Banach model spaces, {lean}`[BoundarylessManifold IP P]`,
+{lean}`[ContMDiffMul IG n G]`, jointly $`C^n` right {lean}`G`-action) whose orbits are preserved by
+{lean}`p`, if $`d(g \mapsto op g \cdot s b)_1` is injective and spans $`\ker(dp_{s(b)})` for all
+$`b \in U`, then $`(b, g) \mapsto op g \cdot s b` is a $`C^n` local diffeomorphism on
+{lean}`U ×ˢ univ`. -/
 theorem isLocalDiffeomorphOn_op_smul_section {U : Set B} (hU : IsOpen U) {s : B → P}
     (hs_smooth : ContMDiffOn IB IP n s U) (hs : ∀ b ∈ U, p (s b) = b)
     (horbit_inv : ∀ b ∈ U, ∀ g : G, p (op g • s b) = p (s b))
@@ -414,11 +446,11 @@ theorem isLocalDiffeomorphOn_op_smul_section {U : Set B} (hU : IsOpen U) {s : B 
   simpa [φR, Diffeomorph.constSmul_apply] using
     (h_one b hb).of_comp_diffeomorph_eq φR φL le_rfl heq
 
-/-- **Smoothness of `sectionCoord`.** For a `C^n` map `p : P → B` (`1 ≤ n`, Banach model spaces,
-`[BoundarylessManifold IP P]`, `[ContMDiffMul IG n G]`), a jointly `C^n` orbit-exact right
-`G`-action free along a `C^n` local section `s` over open `U ⊆ B`, and the vertical-tangent
-criterion (`hinj` and `hker` along `s`), `sectionCoord horbit hs : P → G` is `C^n` on
-`p ⁻¹' U`. -/
+/-- *Smoothness of {name}`sectionCoord`.* For a $`C^n` map $`p : P \to B` ($`1 \le n`, Banach model
+spaces, {lean}`[BoundarylessManifold IP P]`, {lean}`[ContMDiffMul IG n G]`), a jointly $`C^n`
+orbit-exact right {lean}`G`-action free along a $`C^n` local section {lean}`s` over open
+$`U \subseteq B`, and the vertical-tangent criterion ({lean}`hinj` and {lean}`hker` along
+{lean}`s`), {lean}`sectionCoord horbit hs : P → G` is $`C^n` on {lean}`p ⁻¹' U`. -/
 theorem contMDiffOn_sectionCoord
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
@@ -454,8 +486,8 @@ theorem contMDiffOn_sectionCoord
     exact (congrArg Prod.snd hleft).symm
   exact ((contMDiff_snd.comp_contMDiffOn hinv).congr hcongr) x hx
 
-/-- The equivariant `Trivialization G p` induced by a `C^n` local section `s` over open `U ⊆ B`
-satisfying the Banach vertical-tangent hypotheses. -/
+/-- The equivariant {lean}`Trivialization G p` induced by a $`C^n` local section {lean}`s` over open
+$`U \subseteq B` satisfying the Banach vertical-tangent hypotheses. -/
 def sectionTrivialization
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
@@ -468,8 +500,8 @@ def sectionTrivialization
     (contMDiffOn_sectionCoord hn hsmul hp horbit hU hs_smooth hs hfree hinj hker).continuousOn
     (hsmul.contMDiffOn_op_smul_section hs_smooth).continuousOn
 
-/-- Any `Continuous.actionTrivializationOfSection` formed from the same local section data equals
-`sectionTrivialization` (by proof irrelevance of the continuity witnesses). -/
+/-- Any {name}`Continuous.actionTrivializationOfSection` formed from the same local section data
+equals {name}`sectionTrivialization` (by proof irrelevance of the continuity witnesses). -/
 theorem sectionTrivialization_eq_actionTrivializationOfSection
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
@@ -483,7 +515,7 @@ theorem sectionTrivialization_eq_actionTrivializationOfSection
       hp.continuous.actionTrivializationOfSection horbit hU hfree hs hcoord hsmul_s := by
   dsimp [sectionTrivialization]
 
-/-- Forward `C^n` smoothness of `sectionTrivialization` on its source. -/
+/-- Forward $`C^n` smoothness of {name}`sectionTrivialization` on its source. -/
 theorem contMDiffOn_sectionTrivialization
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
@@ -499,7 +531,7 @@ theorem contMDiffOn_sectionTrivialization
     (contMDiffOn_sectionCoord hn hsmul hp horbit hU hs_smooth hs hfree hinj hker)
     (hsmul.contMDiffOn_op_smul_section hs_smooth).continuousOn
 
-/-- Inverse `C^n` smoothness of `sectionTrivialization` on its target. -/
+/-- Inverse $`C^n` smoothness of {name}`sectionTrivialization` on its target. -/
 theorem contMDiffOn_symm_sectionTrivialization
     (horbit : ∀ x y : P, p x = p y ↔ ∃ g : G, op g • x = y)
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
@@ -563,20 +595,21 @@ private theorem isContMDiff_submersionAtlas :
   · exact contMDiffOn_symm_sectionTrivialization hn hsmul hsub.contMDiff horbit hU hs_smooth hs
       (fun b _ ↦ hfree (s b)) (fun b _ ↦ hinj (s b)) (fun b _ ↦ hker (s b))
 
-/-- **`FiberBundle` structure on the fibres of a surjective free orbit-exact `C^n` submersion**
-(Banach version, `1 ≤ n`), for `p : P → B` with `Surjective p` (`hsurj`), `P` modelled on a
-boundaryless model with corners (`[IP.Boundaryless]`), `[ContMDiffMul IG n G]`, and a jointly
-`C^n` free orbit-exact right `G`-action (`hsmul`, `hfree`, `horbit`) satisfying the
-vertical-tangent criterion: at every `x : P`, the orbit differential `d(g ↦ op g • x)_1` is
-injective (`hinj`) and spans `ker (dp_x)` (`hker`). Install locally via
-`letI := fiberBundleOfSubmersion ...`. -/
+/-- *{name}`FiberBundle` structure on the fibres of a surjective free orbit-exact $`C^n` submersion*
+(Banach version, $`1 \le n`), for $`p : P \to B` with {lean}`Surjective p` ({lean}`hsurj`),
+{lean}`P` modelled on a boundaryless model with corners ({lean}`[IP.Boundaryless]`),
+{lean}`[ContMDiffMul IG n G]`, and a jointly $`C^n` free orbit-exact right {lean}`G`-action
+({lean}`hsmul`, {lean}`hfree`, {lean}`horbit`) satisfying the vertical-tangent criterion: at every
+$`x : P`, the orbit differential $`d(g \mapsto op g \cdot x)_1` is injective ({lean}`hinj`) and
+spans $`\ker (dp_x)` ({lean}`hker`). Install locally by binding
+{name}`fiberBundleOfSubmersion` with {tactic}`letI`. -/
 @[instance_reducible]
 def fiberBundleOfSubmersion : FiberBundle G (MapFiber p) :=
   (submersionAtlas hn hsmul hsub hsurj hfree horbit hinj hker).fiberBundle
 
-/-- A trivialization belongs to the atlas of `fiberBundleOfSubmersion` iff it is the
-`MapFiber` transport of `sectionTrivialization` for some `C^n` local section `s` of `p` over an
-open set `U ⊆ B`. -/
+/-- A trivialization belongs to the atlas of {name}`fiberBundleOfSubmersion` iff it is the
+{name}`MapFiber` transport of {name}`sectionTrivialization` for some $`C^n` local section $`s` of
+{lean}`p` over an open set $`U \subseteq B`. -/
 theorem mem_trivializationAtlas_fiberBundleOfSubmersion_iff
     (e : Trivialization G (π G (MapFiber p))) :
     (letI := fiberBundleOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker;
@@ -590,8 +623,9 @@ theorem mem_trivializationAtlas_fiberBundleOfSubmersion_iff
   exact ⟨fun ⟨_, ⟨U, hU, s, hs_s, hs, rfl⟩, ht⟩ ↦ ⟨U, hU, s, hs_s, hs, ht.symm⟩,
     fun ⟨U, hU, s, hs_s, hs, ht⟩ ↦ ⟨_, ⟨U, hU, s, hs_s, hs, rfl⟩, ht.symm⟩⟩
 
-/-- The `MapFiber` transport of `Continuous.actionTrivializationOfSection` for any `C^n` local
-section `s` of `p` over open `U ⊆ B` belongs to the atlas of `fiberBundleOfSubmersion`. -/
+/-- The {name}`MapFiber` transport of {name}`Continuous.actionTrivializationOfSection` for any
+$`C^n` local section {lean}`s` of {lean}`p` over open $`U \subseteq B` belongs to the atlas of
+{name}`fiberBundleOfSubmersion`. -/
 theorem toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas
     {U : Set B} (hU : IsOpen U) {s : B → P} (hs_smooth : ContMDiffOn IB IP n s U)
     (hs : ∀ b ∈ U, p (s b) = b)
@@ -606,10 +640,11 @@ theorem toMapFiber_actionTrivializationOfSection_mem_trivializationAtlas
         hs_smooth hs (fun b _ ↦ hfree (s b)) (fun b _ ↦ hinj (s b)) (fun b _ ↦ hker (s b))
         hcoord hsmul_s).symm⟩
 
-/-- **`PrincipalBundle` structure on the fibres of a surjective free orbit-exact `C^n` submersion**
-(Banach version, under the full hypotheses of `fiberBundleOfSubmersion`: `1 ≤ n`,
-`[IP.Boundaryless]`, `[ContMDiffMul IG n G]`, surjective `C^n` submersion `p`, free orbit-exact
-jointly `C^n` right `G`-action, and the vertical-tangent criterion `hinj` and `hker`). -/
+/-- *{name}`PrincipalBundle` structure on the fibres of a surjective free orbit-exact $`C^n`
+submersion* (Banach version, under the full hypotheses of {name}`fiberBundleOfSubmersion`:
+$`1 \le n`, {lean}`[IP.Boundaryless]`, {lean}`[ContMDiffMul IG n G]`, surjective $`C^n` submersion
+{lean}`p`, free orbit-exact jointly $`C^n` right {lean}`G`-action, and the vertical-tangent
+criterion {lean}`hinj` and {lean}`hker`). -/
 theorem principalBundleOfSubmersion :
     letI := fiberBundleOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker
     letI := MapFiber.mulAction (M := Gᵐᵒᵖ) (apply_smul_eq_of_orbit_eq_fiber horbit)
@@ -624,27 +659,29 @@ theorem principalBundleOfSubmersion :
       simpa only [Continuous.actionTrivializationOfSection_apply] using
         sectionCoord_op_smul horbit (fun b _ ↦ hfree (s b)) hs hx g
 
-/-- **`ContMDiffFiberBundle` structure on the fibres of a surjective free orbit-exact `C^n`
-submersion** (Banach version, under the full hypotheses of `fiberBundleOfSubmersion`: `1 ≤ n`,
-`[IP.Boundaryless]`, `[ContMDiffMul IG n G]`, surjective `C^n` submersion `p`, free orbit-exact
-jointly `C^n` right `G`-action, and the vertical-tangent criterion `hinj` and `hker`). -/
+/-- *{name}`ContMDiffFiberBundle` structure on the fibres of a surjective free orbit-exact $`C^n`
+submersion* (Banach version, under the full hypotheses of {name}`fiberBundleOfSubmersion`:
+$`1 \le n`, {lean}`[IP.Boundaryless]`, {lean}`[ContMDiffMul IG n G]`, surjective $`C^n` submersion
+{lean}`p`, free orbit-exact jointly $`C^n` right {lean}`G`-action, and the vertical-tangent
+criterion {lean}`hinj` and {lean}`hker`). -/
 theorem contMDiffFiberBundleOfSubmersion :
     letI := fiberBundleOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker
     ContMDiffFiberBundle n G (MapFiber p) IB IG :=
   (submersionAtlas hn hsmul hsub hsurj hfree horbit hinj hker).contMDiffFiberBundle
     (isContMDiff_submersionAtlas hn hsmul hsub hsurj hfree horbit hinj hker)
 
-/-- **The charted total space `ManifoldTotalSpace G (MapFiber p)` is `C^n` diffeomorphic to `P`**
-(Banach version, under the full hypotheses of `fiberBundleOfSubmersion`: `1 ≤ n`,
-`[IP.Boundaryless]`, `[ContMDiffMul IG n G]`, surjective `C^n` submersion `p`, free orbit-exact
-jointly `C^n` right `G`-action, and the vertical-tangent criterion `hinj` and `hker`). -/
+/-- *The charted total space {lean}`ManifoldTotalSpace G (MapFiber p)` is $`C^n` diffeomorphic to
+{lean}`P`* (Banach version, under the full hypotheses of {name}`fiberBundleOfSubmersion`:
+$`1 \le n`, {lean}`[IP.Boundaryless]`, {lean}`[ContMDiffMul IG n G]`, surjective $`C^n` submersion
+{lean}`p`, free orbit-exact jointly $`C^n` right {lean}`G`-action, and the vertical-tangent
+criterion {lean}`hinj` and {lean}`hker`). -/
 def diffeomorphManifoldTotalSpaceOfSubmersion :
     letI := fiberBundleOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker
     ManifoldTotalSpace G (MapFiber p) ≃ₘ^n⟮IB.prod IG, IP⟯ P :=
   (submersionAtlas hn hsmul hsub hsurj hfree horbit hinj hker).totalSpaceDiffeomorph
     (isContMDiff_submersionAtlas hn hsmul hsub hsurj hfree horbit hinj hker)
 
-/-- Forward map of `diffeomorphManifoldTotalSpaceOfSubmersion`. -/
+/-- Forward map of {name}`diffeomorphManifoldTotalSpaceOfSubmersion`. -/
 @[simp]
 theorem diffeomorphManifoldTotalSpaceOfSubmersion_apply
     (q : ManifoldTotalSpace G (MapFiber p)) :
@@ -653,7 +690,7 @@ theorem diffeomorphManifoldTotalSpaceOfSubmersion_apply
   dsimp [diffeomorphManifoldTotalSpaceOfSubmersion]
   rw [MapFiber.Atlas.totalSpaceDiffeomorph_apply, MapFiber.totalSpaceHomeomorph_apply]
 
-/-- Inverse map of `diffeomorphManifoldTotalSpaceOfSubmersion`. -/
+/-- Inverse map of {name}`diffeomorphManifoldTotalSpaceOfSubmersion`. -/
 @[simp]
 theorem diffeomorphManifoldTotalSpaceOfSubmersion_symm_apply (x : P) :
     (letI := fiberBundleOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker;
@@ -663,14 +700,16 @@ theorem diffeomorphManifoldTotalSpaceOfSubmersion_symm_apply (x : P) :
   dsimp [diffeomorphManifoldTotalSpaceOfSubmersion]
   rw [MapFiber.Atlas.totalSpaceDiffeomorph_symm_apply, MapFiber.totalSpaceHomeomorph_symm_apply]
 
-/-- `diffeomorphManifoldTotalSpaceOfSubmersion` commutes with the projections onto `B`. -/
+/-- {name}`diffeomorphManifoldTotalSpaceOfSubmersion` commutes with the projections onto {lean}`B`.
+-/
 theorem proj_diffeomorphManifoldTotalSpaceOfSubmersion
     (q : ManifoldTotalSpace G (MapFiber p)) :
     p (diffeomorphManifoldTotalSpaceOfSubmersion hn hsmul hsub hsurj hfree horbit hinj hker q) =
       ((ManifoldTotalSpace.homeomorph G (MapFiber p)).symm q).proj :=
   MapFiber.Atlas.proj_totalSpaceDiffeomorph _ q
 
-/-- `diffeomorphManifoldTotalSpaceOfSubmersion` is `G`-equivariant for the right `G`-actions. -/
+/-- {name}`diffeomorphManifoldTotalSpaceOfSubmersion` is {lean}`G`-equivariant for the right
+{lean}`G`-actions. -/
 theorem diffeomorphManifoldTotalSpaceOfSubmersion_op_smul
     (g : G) (q : ManifoldTotalSpace G (MapFiber p)) :
     (letI := MapFiber.mulAction (M := Gᵐᵒᵖ) (apply_smul_eq_of_orbit_eq_fiber horbit);
@@ -700,14 +739,16 @@ variable [IP.Boundaryless] [LieGroup IG n G]
 
 include hn hsmul hfree hinj hker
 
-/-- **Smoothness of `actionDivisionOrOne` along families in a common fibre** (`ContMDiffWithinAt`
-form). For a `C^n` map `p : P → B` (`1 ≤ n`) with `P` modelled on a boundaryless model with
-corners (`[IP.Boundaryless]`) that is a submersion at `f₁ x₀`, equipped with a jointly `C^n` free
-right action of a `C^n` Lie group `G` whose orbits are the fibres of `p` and whose orbit
-differentials at `1` along `C^n` local sections `σ` of `p` are injective and span `ker (dp_{σ b})`,
-if `f₁, f₂ : M → P` are `C^n` within `s` at `x₀` with `p (f₁ x₀) = p (f₂ x₀)` and
-`∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`, then `x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is `C^n`
-within `s` at `x₀`. -/
+/-- *Smoothness of {name}`actionDivisionOrOne` along families in a common fibre*
+({name}`ContMDiffWithinAt` form). For a $`C^n` map $`p : P \to B` ($`1 \le n`) with {lean}`P`
+modelled on a boundaryless model with corners ({lean}`[IP.Boundaryless]`) that is a submersion at
+{lean}`f₁ x₀`, equipped with a jointly $`C^n` free right action of a $`C^n` Lie group {lean}`G`
+whose orbits are the fibres of {lean}`p` and whose orbit differentials at $`1` along $`C^n` local
+sections $`\sigma` of {lean}`p` are injective and span $`\ker(dp_{\sigma(b)})`, if
+$`f_1, f_2 : M \to P` are $`C^n` within {lean}`s` at {lean}`x₀` with {lean}`p (f₁ x₀) = p (f₂ x₀)`
+and {lean}`∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x)`, then
+{lean}`fun x ↦ actionDivisionOrOne horbit (f₁ x) (f₂ x)` is $`C^n` within {lean}`s` at {lean}`x₀`.
+-/
 theorem contMDiffWithinAt_actionDivisionOrOne (hp : ContMDiff IP IB n p) {s : Set M} {x₀ : M}
     (hf₀ : p (f₁ x₀) = p (f₂ x₀)) (hf : ∀ᶠ x in 𝓝[s] x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -718,7 +759,7 @@ theorem contMDiffWithinAt_actionDivisionOrOne (hp : ContMDiff IP IB n p) {s : Se
       (fun b _ ↦ hfree (σ b)) (hinj U hU σ hσ_smooth hσ) (hker U hU σ hσ_smooth hσ))
     hf₀ hf hsub hf₁ hf₂
 
-/-- `ContMDiffAt` form of `contMDiffWithinAt_actionDivisionOrOne`. -/
+/-- {name}`ContMDiffAt` form of {name}`contMDiffWithinAt_actionDivisionOrOne`. -/
 theorem contMDiffAt_actionDivisionOrOne (hp : ContMDiff IP IB n p) {x₀ : M}
     (hf : ∀ᶠ x in 𝓝 x₀, p (f₁ x) = p (f₂ x))
     (hsub : IsSubmersionAt IP IB n p (f₁ x₀))
@@ -729,7 +770,7 @@ theorem contMDiffAt_actionDivisionOrOne (hp : ContMDiff IP IB n p) {x₀ : M}
       (fun b _ ↦ hfree (σ b)) (hinj U hU σ hσ_smooth hσ) (hker U hU σ hσ_smooth hσ))
     hf hsub hf₁ hf₂
 
-/-- `ContMDiffOn` form of `contMDiffWithinAt_actionDivisionOrOne`. -/
+/-- {name}`ContMDiffOn` form of {name}`contMDiffWithinAt_actionDivisionOrOne`. -/
 theorem contMDiffOn_actionDivisionOrOne (hp : ContMDiff IP IB n p) {s : Set M}
     (hf : EqOn (p ∘ f₁) (p ∘ f₂) s)
     (hsub : ∀ x ∈ s, IsSubmersionAt IP IB n p (f₁ x))
@@ -740,7 +781,7 @@ theorem contMDiffOn_actionDivisionOrOne (hp : ContMDiff IP IB n p) {s : Set M}
       (fun b _ ↦ hfree (σ b)) (hinj U hU σ hσ_smooth hσ) (hker U hU σ hσ_smooth hσ))
     hf hsub hf₁ hf₂
 
-/-- `ContMDiff` form of `contMDiffWithinAt_actionDivisionOrOne`. -/
+/-- {name}`ContMDiff` form of {name}`contMDiffWithinAt_actionDivisionOrOne`. -/
 theorem contMDiff_actionDivisionOrOne (hp : ContMDiff IP IB n p)
     (hf : ∀ x : M, p (f₁ x) = p (f₂ x))
     (hsub : ∀ x : M, IsSubmersionAt IP IB n p (f₁ x))
@@ -770,12 +811,13 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ∞ω}
   [Group G] [ContMDiffMul IG n G] [MulAction Gᵐᵒᵖ P]
 
 omit [IP.Boundaryless] in
-/-- Finite-dimensional smoothness of `sectionCoord`: for a `C^n` map `p : P → B` (`1 ≤ n`,
-finite-dimensional model spaces over `[RCLike 𝕜]`, `[BoundarylessManifold IP P]`,
-`[ContMDiffMul IG n G]`) and a jointly `C^n` orbit-exact right `G`-action that is free along a
-`C^n` local section `s : B → P` over open `U ⊆ B`, if `d(g ↦ op g • s b)_1` is injective for all
-`b ∈ U` and `finrank 𝕜 EP = finrank 𝕜 EB + finrank 𝕜 EG`, then `sectionCoord horbit hs` is `C^n`
-on `p ⁻¹' U`. -/
+/-- Finite-dimensional smoothness of {name}`sectionCoord`: for a $`C^n` map $`p : P \to B`
+($`1 \le n`, finite-dimensional model spaces over {lean}`[RCLike 𝕜]`,
+{lean}`[BoundarylessManifold IP P]`, {lean}`[ContMDiffMul IG n G]`) and a jointly $`C^n` orbit-exact
+right {lean}`G`-action that is free along a $`C^n` local section $`s : B \to P` over open
+$`U \subseteq B`, if $`d(g \mapsto op g \cdot s b)_1` is injective for all $`b \in U` and
+{lean}`finrank 𝕜 EP = finrank 𝕜 EB + finrank 𝕜 EG`, then {lean}`sectionCoord horbit hs` is $`C^n` on
+{lean}`p ⁻¹' U`. -/
 theorem contMDiffOn_sectionCoord_of_finrank_eq [BoundarylessManifold IP P] (hn : 1 ≤ n)
     (hsmul : ContMDiff (IP.prod IG) IP n fun q : P × G ↦ op q.2 • q.1)
     {p : P → B} (hp : ContMDiff IP IB n p)

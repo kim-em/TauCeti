@@ -8,63 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import Mathlib.Geometry.Manifold.Immersion
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Manifolds glued from open pieces
 
-Let `M` be a topological space covered by the images of open embeddings `φ j : U j → M` of
-charted spaces modelled on a common space `H`. Transporting the charts of each piece along its
-embedding gives a charted-space structure on `M`, `TauCeti.chartedSpaceOfIsOpenEmbedding`. This is
-how a space glued from manifolds along open subsets, such as `TopCat.GlueData.glued`, receives its
-atlas.
+Let $`M` be a topological space covered by the images of open embeddings $`\varphi j : U j \to M` of
+charted spaces modelled on a common space $`H`. Transporting the charts of each piece along its
+embedding gives a charted-space structure on $`M`, {forward}`TauCeti.chartedSpaceOfIsOpenEmbedding`.
+This is how a space glued from manifolds along open subsets, such as the glued space of a gluing
+datum of topological spaces, receives its atlas.
 
-The atlas is a `C^n` manifold as soon as the pieces are `C^n` manifolds and are glued along `C^n`
-maps. The gluing condition is phrased without inverses: whenever `φ j x = φ k y`, some map
-`T : U j → U k` that is `C^n` at `x` satisfies `φ k ∘ T = φ j` near `x` (so `T` sends `x` to `y`,
-as `φ k` is injective). For a space glued along transition maps, `T` is the transition itself. Each
-embedding `φ j` is then a `C^n` diffeomorphism onto its open image.
+The atlas is a $`C^n` manifold as soon as the pieces are $`C^n` manifolds and are glued along $`C^n`
+maps. The gluing condition is phrased without inverses: whenever $`\varphi j x = \varphi k y`, some
+map $`T : U j \to U k` that is $`C^n` at $`x` satisfies $`\varphi k \circ T = \varphi j` near $`x`
+(so $`T` sends $`x` to $`y`, as $`\varphi k` is injective). For a space glued along transition maps,
+$`T` is the transition itself. Each embedding $`\varphi j` is then a $`C^n` diffeomorphism onto its
+open image.
 
-Up to its maximal atlas, the glued structure is the only `C^n` manifold structure on `M` for which
-every `φ j` is a local diffeomorphism. A chart belongs to the maximal atlas of a `C^n`
-manifold structure on `M` for which every `φ j` is a local diffeomorphism exactly when its
-composites with the maps `φ j` are local diffeomorphisms, a condition that does not mention the
-structure on `M`. Hence any such structure has the same maximal atlas as the glued one: both
-define the same `C^n` structure on `M`. Dually, a map out of `M` is a local diffeomorphism exactly
-when its composites with the embeddings are, so a bijection onto another manifold with this
-property is a diffeomorphism (`IsLocalDiffeomorph.diffeomorphOfBijective`). More generally, without
-assuming `IsManifold`, any bijection `e : N ≃ M` intertwining a jointly surjective family
-`φ j : U j → M` of `C^n` local diffeomorphisms with `C^n` local diffeomorphisms `e.symm ∘ φ j`
-upgrades to a `C^n` diffeomorphism (`TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`), giving in
-particular the identity `C^n` diffeomorphism between two charted-space structures on `M` for which
-every `φ j` is a local diffeomorphism (`TauCeti.diffeomorphOfForallIsLocalDiffeomorph`).
+Up to its maximal atlas, the glued structure is the only $`C^n` manifold structure on $`M` for which
+every $`\varphi j` is a local diffeomorphism. A chart belongs to the maximal atlas of a $`C^n`
+manifold structure on $`M` for which every $`\varphi j` is a local diffeomorphism exactly when its
+composites with the maps $`\varphi j` are local diffeomorphisms, a condition that does not mention
+the structure on $`M`. Hence any such structure has the same maximal atlas as the glued one: both
+define the same $`C^n` structure on $`M`. Dually, a map out of $`M` is a local diffeomorphism
+exactly when its composites with the embeddings are, so a bijection onto another manifold with this
+property is a diffeomorphism ({name}`IsLocalDiffeomorph.diffeomorphOfBijective`). More generally,
+without assuming {name}`IsManifold`, any bijection $`e : N \simeq M` intertwining a jointly
+surjective family $`\varphi j : U j \to M` of $`C^n` local diffeomorphisms with $`C^n` local
+diffeomorphisms $`e^{-1} \circ \varphi j` upgrades to a $`C^n` diffeomorphism
+({forward}`TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`), giving in particular the identity
+$`C^n` diffeomorphism between two charted-space structures on $`M` for which every $`\varphi j` is a
+local diffeomorphism ({forward}`TauCeti.diffeomorphOfForallIsLocalDiffeomorph`).
 
-The gluing condition has the shape of Mathlib's `ContMDiffTransitions`, the hypothesis of
-`IsLocalHomeomorph.isManifold_of_rightInverse`.
+The gluing condition has the shape of Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiffTransitions")}`ContMDiffTransitions`, the
+hypothesis of
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiffTransitions")}`IsLocalHomeomorph.isManifold_of_rightInverse`.
 
 ## Main declarations
 
-* `TauCeti.chartedSpaceOfIsOpenEmbedding`: the charts transported from the pieces.
-* `TauCeti.isManifold_chartedSpaceOfIsOpenEmbedding`: pieces glued along `C^n` maps give a `C^n`
-  manifold.
-* `TauCeti.partialDiffeomorphOfIsOpenEmbedding`: each embedding of a piece is a `C^n`
+* {forward}`TauCeti.chartedSpaceOfIsOpenEmbedding`: the charts transported from the pieces.
+* {forward}`TauCeti.isManifold_chartedSpaceOfIsOpenEmbedding`: pieces glued along $`C^n` maps give a
+  $`C^n` manifold.
+* {forward}`TauCeti.partialDiffeomorphOfIsOpenEmbedding`: each embedding of a piece is a $`C^n`
   diffeomorphism onto its image.
-* `TauCeti.contMDiff_iff_chartedSpaceOfIsOpenEmbedding`: a map out of `M` is `C^n` exactly when
-  its composite with every embedding is.
-* `TauCeti.isLocalDiffeomorph_iff_forall_comp`: if every map of a jointly surjective family is a
-  local diffeomorphism, a map out of `M` is a local diffeomorphism exactly when its composite with
-  every map of the family is.
-* `TauCeti.isLocalDiffeomorph_iff_chartedSpaceOfIsOpenEmbedding`: a map out of `M` is a `C^n` local
-  diffeomorphism exactly when its composite with every embedding is.
-* `TauCeti.maximalAtlas_eq_of_forall_isLocalDiffeomorph`: two `C^n` manifold structures making
-  every map of a jointly surjective family a local diffeomorphism have the same maximal atlas.
-* `TauCeti.exists_contMDiffAt_transition_of_isLocalDiffeomorph`: maps that are local
+* {forward}`TauCeti.contMDiff_iff_chartedSpaceOfIsOpenEmbedding`: a map out of $`M` is $`C^n`
+  exactly when its composite with every embedding is.
+* {forward}`TauCeti.isLocalDiffeomorph_iff_forall_comp`: if every map of a jointly surjective family
+  is a local diffeomorphism, a map out of $`M` is a local diffeomorphism exactly when its composite
+  with every map of the family is.
+* {forward}`TauCeti.isLocalDiffeomorph_iff_chartedSpaceOfIsOpenEmbedding`: a map out of $`M` is a
+  $`C^n` local diffeomorphism exactly when its composite with every embedding is.
+* {forward}`TauCeti.maximalAtlas_eq_of_forall_isLocalDiffeomorph`: two $`C^n` manifold structures
+  making every map of a jointly surjective family a local diffeomorphism have the same maximal
+  atlas.
+* {forward}`TauCeti.exists_contMDiffAt_transition_of_isLocalDiffeomorph`: maps that are local
   diffeomorphisms for a smooth structure on the target have smooth overlap transitions.
-* `TauCeti.exists_contMDiffAt_transition_of_isLocalDiffeomorphAt`: a transition that is a local
-  diffeomorphism gives a smooth transition in the opposite direction.
-* `TauCeti.maximalAtlas_chartedSpaceOfIsOpenEmbedding_eq`: uniqueness of the glued atlas.
-* `TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`,
-  `TauCeti.diffeomorphOfForallIsLocalDiffeomorph`: comparison `C^n` diffeomorphisms determined by a
-  jointly surjective family of local diffeomorphisms.
+* {forward}`TauCeti.exists_contMDiffAt_transition_of_isLocalDiffeomorphAt`: a transition that is a
+  local diffeomorphism gives a smooth transition in the opposite direction.
+* {forward}`TauCeti.maximalAtlas_chartedSpaceOfIsOpenEmbedding_eq`: uniqueness of the glued atlas.
+* {forward}`TauCeti.diffeomorphOfForallIsLocalDiffeomorphEquiv`,
+  {forward}`TauCeti.diffeomorphOfForallIsLocalDiffeomorph`: comparison $`C^n` diffeomorphisms
+  determined by a jointly surjective family of local diffeomorphisms.
 
 ## Implementation notes
 
@@ -74,7 +82,7 @@ statements that invert the embedding of a given piece assume that piece is nonem
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 1 (the smooth manifold chart lemma).
 -/
 
@@ -119,8 +127,8 @@ theorem exists_contMDiffAt_transition_of_isImmersion
   rw [ContMDiffAt.iff_comp_isImmersionAt ((hg k).isImmersionAt (T x))]
   exact ⟨hT, ((hg j).contMDiff x).congr_of_eventuallyEq (hEq.fun_comp g)⟩
 
-/-- Maps into a common topological space have `C^n` overlap transitions if each of them is a `C^n`
-local diffeomorphism for some `C^n` manifold structure on that space. -/
+/-- Maps into a common topological space have $`C^n` overlap transitions if each of them is a $`C^n`
+local diffeomorphism for some $`C^n` manifold structure on that space. -/
 theorem exists_contMDiffAt_transition_of_isLocalDiffeomorph {c : ChartedSpace H M}
     (hφc : ∀ j, letI := c; IsLocalDiffeomorph I I n (φ j))
     (j k : J) (x : U j) (y : U k) (hxy : φ j x = φ k y) :
@@ -135,9 +143,10 @@ theorem exists_contMDiffAt_transition_of_isLocalDiffeomorph {c : ChartedSpace H 
     rw [← hxy] at h2
     exact (hφc j x).contMDiffAt.continuousAt.eventually h2
 
-/-- **Inverting a transition.** If a map `T` from a piece `Y` to a piece `X` is a `C^n` local
-diffeomorphism at `y` and intertwines their maps `g` and `f` into a common space near `y`, then a
-local inverse of `T` is a `C^n` transition from `X` to `Y` at `T y`. -/
+/-- *Inverting a transition.* If a map {lean}`T` from a piece {lean}`Y` to a piece {lean}`X` is a
+$`C^n` local diffeomorphism at {lean}`y` and intertwines their maps {lean}`g` and {lean}`f` into a
+common space near {lean}`y`, then a local inverse of {lean}`T` is a $`C^n` transition from {lean}`X`
+to {lean}`Y` at {lean}`T y`. -/
 theorem exists_contMDiffAt_transition_of_isLocalDiffeomorphAt {X Y P : Type*} [TopologicalSpace X]
     [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H Y] {f : X → P} {g : Y → P}
     {T : Y → X} {y : Y} (hT : IsLocalDiffeomorphAt I I n T y) (h : f ∘ T =ᶠ[𝓝 y] g) :
@@ -176,7 +185,7 @@ noncomputable def chartedSpaceOfIsOpenEmbedding : ChartedSpace H M where
   chart_mem_atlas x := mem_range_self x
 
 include hcover in
-/-- Every chart of `chartedSpaceOfIsOpenEmbedding` is the inverse of the embedding of a piece
+/-- Every chart of {name}`chartedSpaceOfIsOpenEmbedding` is the inverse of the embedding of a piece
 followed by a chart of that piece. -/
 theorem exists_chartAt_chartedSpaceOfIsOpenEmbedding_eq (x : M) :
     ∃ (j : J) (y : U j), φ j y = x ∧
@@ -189,8 +198,8 @@ variable (hdeck : ∀ (j k : J) (x : U j) (y : U k), φ j x = φ k y →
   ∃ T : U j → U k, ContMDiffAt I I n T x ∧ φ k ∘ T =ᶠ[𝓝 x] φ j)
 
 include hdeck in
-/-- If the pieces are glued along `C^n` maps, then the inverse of the embedding of one piece,
-composed with the embedding of another, is `C^n` wherever it is defined. -/
+/-- If the pieces are glued along $`C^n` maps, then the inverse of the embedding of one piece,
+composed with the embedding of another, is $`C^n` wherever it is defined. -/
 private theorem contMDiffAt_symm_comp {j k : J} [Nonempty (U k)] {x : U j}
     (hx : φ j x ∈ range (φ k)) :
     ContMDiffAt I I n (((hφ k).toOpenPartialHomeomorph _).symm ∘ φ j) x := by
@@ -201,7 +210,7 @@ private theorem contMDiffAt_symm_comp {j k : J} [Nonempty (U k)] {x : U j}
     IsOpenEmbedding.toOpenPartialHomeomorph_left_inv]
 
 include hdeck in
-/-- Pieces that are `C^n` manifolds glued along `C^n` maps give a `C^n` manifold. -/
+/-- Pieces that are $`C^n` manifolds glued along $`C^n` maps give a $`C^n` manifold. -/
 theorem isManifold_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
     IsManifold I n M := by
@@ -230,7 +239,7 @@ theorem isManifold_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] :
   simp only [mfld_simps]
 
 include hdeck in
-/-- The inverse of the embedding of a piece is `C^n` on its image. -/
+/-- The inverse of the embedding of a piece is $`C^n` on its image. -/
 theorem contMDiffOn_symm_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j : J)
     [Nonempty (U j)] :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
@@ -270,7 +279,7 @@ theorem contMDiffOn_symm_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U
   rw [Function.comp_apply, Function.comp_apply, hright w hw]
 
 include hdeck in
-/-- The embedding of a piece is `C^n`. -/
+/-- The embedding of a piece is $`C^n`. -/
 theorem contMDiff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j : J) :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
     ContMDiff I I n (φ j) := by
@@ -309,7 +318,7 @@ theorem contMDiff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j
   exact (hright _ hv).symm
 
 include hdeck in
-/-- The embedding of a piece, as a `C^n` diffeomorphism from the piece onto its open image. -/
+/-- The embedding of a piece, as a $`C^n` diffeomorphism from the piece onto its open image. -/
 noncomputable def partialDiffeomorphOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j : J)
     [Nonempty (U j)] :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
@@ -344,7 +353,7 @@ theorem coe_partialDiffeomorphOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j
   (rfl)
 
 include hdeck in
-/-- The embedding of a piece is a `C^n` local diffeomorphism. -/
+/-- The embedding of a piece is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] (j : J) :
     letI := chartedSpaceOfIsOpenEmbedding (H := H) hφ hcover
     IsLocalDiffeomorph I I n (φ j) := by
@@ -355,8 +364,8 @@ theorem isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n 
     (x := x) (by simp)
 
 include hdeck in
-/-- **Smooth maps out of a glued space.** A map out of `M` is `C^n` exactly when its composite
-with the embedding of every piece is `C^n`. -/
+/-- *Smooth maps out of a glued space.* A map out of {lean}`M` is $`C^n` exactly when its composite
+with the embedding of every piece is $`C^n`. -/
 theorem contMDiff_iff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)] {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
@@ -377,9 +386,9 @@ theorem contMDiff_iff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)
   simp [(hφ j).toOpenPartialHomeomorph_right_inv _ hw]
 
 include hcover in
-/-- **Local diffeomorphisms out of a jointly surjective family.** If every map `φ j` of a jointly
-surjective family is a `C^n` local diffeomorphism, then a map out of `M` is a `C^n` local
-diffeomorphism exactly when its composite with every `φ j` is one. -/
+/-- *Local diffeomorphisms out of a jointly surjective family.* If every map $`\varphi j` of a
+jointly surjective family is a $`C^n` local diffeomorphism, then a map out of {lean}`M` is a $`C^n`
+local diffeomorphism exactly when its composite with every $`\varphi j` is one. -/
 theorem isLocalDiffeomorph_iff_forall_comp [ChartedSpace H M]
     (hφM : ∀ j, IsLocalDiffeomorph I I n (φ j)) {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
@@ -390,7 +399,7 @@ theorem isLocalDiffeomorph_iff_forall_comp [ChartedSpace H M]
   exact (hφM j y).comp_iff_right.1 (hg j y)
 
 include hdeck in
-/-- **Local diffeomorphisms out of a glued space.** A map out of `M` is a `C^n` local
+/-- *Local diffeomorphisms out of a glued space.* A map out of {lean}`M` is a $`C^n` local
 diffeomorphism exactly when its composite with the embedding of every piece is one. -/
 theorem isLocalDiffeomorph_iff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold I n (U j)]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*} [TopologicalSpace H']
@@ -403,9 +412,9 @@ theorem isLocalDiffeomorph_iff_chartedSpaceOfIsOpenEmbedding [∀ j, IsManifold 
     (isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding hφ hcover hdeck)
 
 include hcover in
-/-- **Uniqueness of glued atlases.** Two `C^n` manifold structures on `M` for which every map
-`φ j` of a jointly surjective family is a `C^n` local diffeomorphism have the same maximal atlas.
-The maps `φ j` need not be embeddings. -/
+/-- *Uniqueness of glued atlases.* Two $`C^n` manifold structures on {lean}`M` for which every map
+$`\varphi j` of a jointly surjective family is a $`C^n` local diffeomorphism have the same maximal
+atlas. The maps $`\varphi j` need not be embeddings. -/
 theorem maximalAtlas_eq_of_forall_isLocalDiffeomorph {c c' : ChartedSpace H M}
     (hc : letI := c; IsManifold I n M) (hc' : letI := c'; IsManifold I n M)
     (hφc : ∀ j, letI := c; IsLocalDiffeomorph I I n (φ j))
@@ -427,9 +436,9 @@ theorem maximalAtlas_eq_of_forall_isLocalDiffeomorph {c c' : ChartedSpace H M}
   rw [key c hc hφc, key c' hc' hφc']
 
 omit hdeck in
-/-- **Uniqueness of the glued atlas.** A `C^n` manifold structure on `M` for which the embedding
-of every piece is a `C^n` local diffeomorphism has the same maximal atlas as
-`chartedSpaceOfIsOpenEmbedding`. -/
+/-- *Uniqueness of the glued atlas.* A $`C^n` manifold structure on {lean}`M` for which the
+embedding of every piece is a $`C^n` local diffeomorphism has the same maximal atlas as
+{name}`chartedSpaceOfIsOpenEmbedding`. -/
 theorem maximalAtlas_chartedSpaceOfIsOpenEmbedding_eq [∀ j, IsManifold I n (U j)]
     {c : ChartedSpace H M} (hc : letI := c; IsManifold I n M)
     (hφc : ∀ j, letI := c; IsLocalDiffeomorph I I n (φ j)) :
@@ -455,10 +464,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'} {n : ℕ∞ω}
   {J : Type*} {U : J → Type*} [∀ j, TopologicalSpace (U j)] [∀ j, ChartedSpace H₀ (U j)]
 
-/-- **Diffeomorphism from a jointly surjective family.** If `φ j : U j → M` is jointly surjective,
-`e : N ≃ M` is a bijection, every `φ j` is a `C^n` local diffeomorphism into `M`, and every
-`e.symm ∘ φ j` is a `C^n` local diffeomorphism into `N`, then `e` is a `C^n` diffeomorphism
-`N ≃ₘ^n⟮I', I⟯ M`. Neither `IsManifold` nor continuity of `e` needs to be assumed separately. -/
+/-- *Diffeomorphism from a jointly surjective family.* If $`\varphi j : U j \to M` is jointly
+surjective, $`e : N \simeq M` is a bijection, every $`\varphi j` is a $`C^n` local diffeomorphism
+into {lean}`M`, and every $`e^{-1} \circ \varphi j` is a $`C^n` local diffeomorphism into {lean}`N`,
+then {lean}`e` is a $`C^n` diffeomorphism {lean}`N ≃ₘ^n⟮I', I⟯ M`. Neither {name}`IsManifold` nor
+continuity of {lean}`e` needs to be assumed separately. -/
 def diffeomorphOfForallIsLocalDiffeomorphEquiv
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
@@ -482,7 +492,8 @@ def diffeomorphOfForallIsLocalDiffeomorphEquiv
     obtain ⟨j, y, rfl⟩ := hcover x
     exact ((hφM j y).contMDiffAt_comp_iff le_rfl).1 (hφN j y).contMDiffAt
 
-/-- The underlying equivalence of `diffeomorphOfForallIsLocalDiffeomorphEquiv` is `e`. -/
+/-- The underlying equivalence of {name}`diffeomorphOfForallIsLocalDiffeomorphEquiv` is {lean}`e`.
+-/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_toEquiv
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -493,7 +504,7 @@ theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_toEquiv
     (diffeomorphOfForallIsLocalDiffeomorphEquiv hcover e hφM hφN).toEquiv = e :=
   (rfl)
 
-/-- The forward map of `diffeomorphOfForallIsLocalDiffeomorphEquiv` is `e`. -/
+/-- The forward map of {name}`diffeomorphOfForallIsLocalDiffeomorphEquiv` is {lean}`e`. -/
 @[simp]
 theorem coe_diffeomorphOfForallIsLocalDiffeomorphEquiv
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -504,7 +515,7 @@ theorem coe_diffeomorphOfForallIsLocalDiffeomorphEquiv
     ⇑(diffeomorphOfForallIsLocalDiffeomorphEquiv hcover e hφM hφN) = e :=
   (rfl)
 
-/-- The inverse map of `diffeomorphOfForallIsLocalDiffeomorphEquiv` is `e.symm`. -/
+/-- The inverse map of {name}`diffeomorphOfForallIsLocalDiffeomorphEquiv` is {lean}`e.symm`. -/
 @[simp]
 theorem coe_diffeomorphOfForallIsLocalDiffeomorphEquiv_symm
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -515,7 +526,7 @@ theorem coe_diffeomorphOfForallIsLocalDiffeomorphEquiv_symm
     ⇑(diffeomorphOfForallIsLocalDiffeomorphEquiv hcover e hφM hφN).symm = e.symm :=
   (rfl)
 
-/-- Evaluating `diffeomorphOfForallIsLocalDiffeomorphEquiv` at `z` gives `e z`. -/
+/-- Evaluating {name}`diffeomorphOfForallIsLocalDiffeomorphEquiv` at {lean}`z` gives {lean}`e z`. -/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_apply
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -526,8 +537,8 @@ theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_apply
     diffeomorphOfForallIsLocalDiffeomorphEquiv hcover e hφM hφN z = e z :=
   (rfl)
 
-/-- Evaluating the inverse of `diffeomorphOfForallIsLocalDiffeomorphEquiv` at `x` gives
-`e.symm x`. -/
+/-- Evaluating the inverse of {name}`diffeomorphOfForallIsLocalDiffeomorphEquiv` at {lean}`x` gives
+{lean}`e.symm x`. -/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_symm_apply
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -538,9 +549,9 @@ theorem diffeomorphOfForallIsLocalDiffeomorphEquiv_symm_apply
     (diffeomorphOfForallIsLocalDiffeomorphEquiv hcover e hφM hφN).symm x = e.symm x :=
   (rfl)
 
-/-- **Identity diffeomorphism between two atlases on the same carrier.** Two charted-space
-structures `c` and `c'` on `M` for which every map `φ j` of a jointly surjective family is a `C^n`
-local diffeomorphism are `C^n` diffeomorphic via the identity map. -/
+/-- *Identity diffeomorphism between two atlases on the same carrier.* Two charted-space structures
+{lean}`c` and {lean}`c'` on {lean}`M` for which every map $`\varphi j` of a jointly surjective
+family is a $`C^n` local diffeomorphism are $`C^n` diffeomorphic via the identity map. -/
 def diffeomorphOfForallIsLocalDiffeomorph
     {M : Type*} [TopologicalSpace M] (c : ChartedSpace H M) (c' : ChartedSpace H' M)
     {φ : ∀ j, U j → M} (hcover : ∀ x, ∃ j y, φ j y = x)
@@ -550,7 +561,7 @@ def diffeomorphOfForallIsLocalDiffeomorph
   @diffeomorphOfForallIsLocalDiffeomorphEquiv 𝕜 _ E₀ _ _ E' _ _ E _ _ H₀ _ H' _ H _ I₀ I' I n
     J U _ _ M _ c' M _ c φ hcover (Equiv.refl M) hφc' hφc
 
-/-- The underlying map of `diffeomorphOfForallIsLocalDiffeomorph` is the identity. -/
+/-- The underlying map of {name}`diffeomorphOfForallIsLocalDiffeomorph` is the identity. -/
 @[simp]
 theorem coe_diffeomorphOfForallIsLocalDiffeomorph
     {M : Type*} [TopologicalSpace M] (c : ChartedSpace H M) (c' : ChartedSpace H' M)
@@ -560,7 +571,7 @@ theorem coe_diffeomorphOfForallIsLocalDiffeomorph
     ⇑(diffeomorphOfForallIsLocalDiffeomorph c c' hcover hφc hφc') = id :=
   (rfl)
 
-/-- `diffeomorphOfForallIsLocalDiffeomorph` fixes every point. -/
+/-- {name}`diffeomorphOfForallIsLocalDiffeomorph` fixes every point. -/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorph_apply
     {M : Type*} [TopologicalSpace M] (c : ChartedSpace H M) (c' : ChartedSpace H' M)
@@ -570,7 +581,7 @@ theorem diffeomorphOfForallIsLocalDiffeomorph_apply
     diffeomorphOfForallIsLocalDiffeomorph c c' hcover hφc hφc' x = x :=
   (rfl)
 
-/-- The inverse of `diffeomorphOfForallIsLocalDiffeomorph` fixes every point. -/
+/-- The inverse of {name}`diffeomorphOfForallIsLocalDiffeomorph` fixes every point. -/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorph_symm_apply
     {M : Type*} [TopologicalSpace M] (c : ChartedSpace H M) (c' : ChartedSpace H' M)
@@ -581,7 +592,8 @@ theorem diffeomorphOfForallIsLocalDiffeomorph_symm_apply
       (diffeomorphOfForallIsLocalDiffeomorph c c' hcover hφc hφc') x = x :=
   (rfl)
 
-/-- Forgetting smoothness of `diffeomorphOfForallIsLocalDiffeomorph` gives `Equiv.refl M`. -/
+/-- Forgetting smoothness of {name}`diffeomorphOfForallIsLocalDiffeomorph` gives
+{lean}`Equiv.refl M`. -/
 @[simp]
 theorem diffeomorphOfForallIsLocalDiffeomorph_toEquiv
     {M : Type*} [TopologicalSpace M] (c : ChartedSpace H M) (c' : ChartedSpace H' M)

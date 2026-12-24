@@ -10,76 +10,87 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.TensorialForm.Poin
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative.Parallel.Holonomy
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.RingTheory.Finiteness.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The framed deformation space of a flat connection
 
-Let `A` be a flat connection form on a smooth principal `G`-bundle `P → B`, with Lie algebra `𝔤`,
-and fix a point `x₀` of the total space. The *based* (or framed) gauge group consists of the gauge
-transformations equal to `1` at `x₀`; its Lie algebra is the space of sections `ξ` of the adjoint
-bundle with `ξ(x₀) = 0`, the kernel of the evaluation map
-`TauCeti.PrincipalBundle.evalAdTensorialForms x₀ : Ω⁰(B; ad P) → 𝔤`, `ξ ↦ ξ(x₀)`. The first-order
-deformations of `A` among flat connections, modulo the infinitesimal based gauge action, form the
-**framed deformation space**
+Let $`A` be a flat connection form on a smooth principal $`G`-bundle $`P \to B`, with Lie algebra
+$`\mathfrak{g}`, and fix a point $`x_0` of the total space. The _based_ (or framed) gauge group
+consists of the gauge transformations equal to $`1` at $`x_0`; its Lie algebra is the space of
+sections $`\xi` of the adjoint bundle with $`\xi(x_0) = 0`, the kernel of the evaluation map
+$`\operatorname{evalAdTensorialForms}(x_0) : \Omega^0(B; \operatorname{ad} P) \to \mathfrak{g}`,
+$`\xi \mapsto \xi(x_0)`. The first-order deformations of $`A` among flat connections, modulo the
+infinitesimal based gauge action, form the *framed deformation space*
 
-`T_fr = ker (d_A : Ω¹ → Ω²) / d_A {ξ ∈ Ω⁰ | ξ(x₀) = 0}`
+$`T_{\mathrm{fr}} = \ker (d_A : \Omega^1 \to \Omega^2) / d_A \{\xi \in \Omega^0 \mid \xi(x_0) = 0\}`
 
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace`). It differs from the first cohomology
-`H¹_A(B; ad P)` (`TauCeti.PrincipalBundle.adCohomologyOne`) by the infinitesimal gauge directions
-that the based gauge group does not see, which are parametrized by their value at `x₀`:
+({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace`). It differs from the first cohomology
+$`H^1_A(B; \operatorname{ad} P)` ({name}`TauCeti.PrincipalBundle.adCohomologyOne`) by the
+infinitesimal gauge directions that the based gauge group does not see, which are parametrized by
+their value at $`x_0`:
 
-* Every class of `H¹_A` lifts: the projection `T_fr → H¹_A`
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne`) is surjective.
-* The **coboundary** `𝔤 → T_fr`, `v ↦ [d_A ξ]` for any section `ξ` with `ξ(x₀) = v`
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary`), is well defined because two such
-  sections differ by a based section, and is defined on all of `𝔤` because sections of `ad P` take
-  every value at `x₀` (`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`).
-* The sequence `𝔤 → T_fr → H¹_A → 0` is exact
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.exact_coboundary_toCohomologyOne`), and the
-  kernel of the coboundary consists of the values at `x₀` of the parallel sections, the elements of
-  `H⁰_A(B; ad P) = ker (d_A : Ω⁰ → Ω¹)`
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`). So the coboundary induces
-  an injective map from `𝔤` modulo these values
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot`), and
-  `0 → 𝔤 / ev(H⁰_A) → T_fr → H¹_A → 0` is a short exact sequence.
-* When `H¹_A` is finite-dimensional, so is `T_fr`, and
-  `dim T_fr + dim ev(H⁰_A) = dim H¹_A + dim 𝔤`
-  (`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`).
+* Every class of $`H^1_A` lifts: the projection $`T_{\mathrm{fr}} \to H^1_A`
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne`) is surjective.
+* The *coboundary* $`\mathfrak{g} \to T_{\mathrm{fr}}`, $`v \mapsto [d_A \xi]` for any section
+  $`\xi` with $`\xi(x_0) = v`
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary`), is well defined because
+  two such sections differ by a based section, and is defined on all of $`\mathfrak{g}` because
+  sections of $`\operatorname{ad}(P)` take every value at $`x_0`
+  ({name}`TauCeti.PrincipalBundle.exists_adTensorialForms_zero_apply_eq`).
+* The sequence $`\mathfrak{g} \to T_{\mathrm{fr}} \to H^1_A \to 0` is exact
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.exact_coboundary_toCohomologyOne`),
+  and the kernel of the coboundary consists of the values at $`x_0` of the parallel sections, the
+  elements of $`H^0_A(B; \operatorname{ad} P) = \ker (d_A : \Omega^0 \to \Omega^1)`
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`). So the coboundary
+  induces an injective map from $`\mathfrak{g}` modulo these values
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot`), and
+  $`0 \to \mathfrak{g} / \operatorname{ev}(H^0_A) \to T_{\mathrm{fr}} \to H^1_A \to 0` is a short
+  exact sequence.
+* When $`H^1_A` is finite-dimensional, so is $`T_{\mathrm{fr}}`, and
+  $`\dim T_{\mathrm{fr}} + \dim \operatorname{ev}(H^0_A) = \dim H^1_A + \dim \mathfrak{g}`
+  ({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`).
 
-The sequence is the de Rham side of the exact sequence `0 → 𝔤 / H⁰_A → Z¹ → H¹_A → 0` of the
-framed moduli of flat connections over a surface, in which the framed deformation space is compared
-with the group cocycles `Z¹(π₁Σ; 𝔤_(Ad ρ))` of the holonomy representation `ρ`. Over a preconnected
-base a parallel section is determined by its value at `x₀`, being constant along horizontal paths,
-so `ev(H⁰_A)` is a copy of `H⁰_A`, and the dimension count reads
-`dim T_fr = dim H¹_A + dim 𝔤 - dim H⁰_A`
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`).
+The sequence is the de Rham side of the exact sequence
+$`0 \to \mathfrak{g} / H^0_A \to Z^1 \to H^1_A \to 0` of the framed moduli of flat connections over
+a surface, in which the framed deformation space is compared with the group cocycles
+$`Z^1(\pi_1\Sigma; \mathfrak{g}_{\operatorname{Ad} \rho})` of the holonomy representation $`\rho`.
+Over a preconnected base a parallel section is determined by its value at $`x_0`, being constant
+along horizontal paths, so $`ev(H^0_A)` is a copy of $`H^0_A`, and the dimension count reads
+$`\dim T_{\mathrm{fr}} = \dim H^1_A + \dim \mathfrak{g} - \dim H^0_A`
+({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace hβ hA x₀`: the framed deformation space.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne`: its projection onto
-  `H¹_A(B; ad P)`.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary`: the coboundary `𝔤 → T_fr`.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace` applied to hβ, hA and x₀: the framed
+  deformation space.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne`: its projection onto
+  $`H^1_A(B; \operatorname{ad} P)`.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary`: the coboundary
+  $`\mathfrak{g} \to T_{\mathrm{fr}}`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.exact_coboundary_toCohomologyOne`,
-  `TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne_surjective`: exactness of
-  `𝔤 → T_fr → H¹_A → 0`.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`: the kernel of the coboundary
-  is the set of values at `x₀` of the parallel sections.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot_injective`: the induced map
-  from `𝔤` modulo these values is injective.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`: the dimension
-  count.
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`:
-  the dimension count `dim T_fr + dim H⁰_A = dim H¹_A + dim 𝔤` over a connected base.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.exact_coboundary_toCohomologyOne`,
+  {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne_surjective`: exactness
+  of $`\mathfrak{g} \to T_{\mathrm{fr}} \to H^1_A \to 0`.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.ker_coboundary`: the kernel of the
+  coboundary is the set of values at $`x_0` of the parallel sections.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot_injective`: the induced
+  map from $`\mathfrak{g}` modulo these values is injective.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`: the
+  dimension count.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`:
+  the dimension count $`\dim T_{\mathrm{fr}} + \dim H^0_A = \dim H^1_A + \dim \mathfrak{g}` over a
+  connected base.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615 (the deformation complex of a flat connection).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke Math. J. 80
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke Math. J. 80
   (1995), 737–756, §2 (the based gauge group and the framed moduli space).
 -/
 
@@ -111,11 +122,11 @@ variable [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- The **framed deformation space** of a connection form `A` at a point `x₀` of the total space:
-the tensorial one-forms `b` with `d_A b = 0` modulo the covariant derivatives `d_A ξ` of the
-sections `ξ` of the adjoint bundle with `ξ(x₀) = 0`. For a flat connection, it is the space of
-first-order deformations of `A` among flat connections modulo the infinitesimal action of the gauge
-transformations equal to `1` at `x₀`. -/
+/-- The *framed deformation space* of a connection form {lean}`A` at a point {lean}`x₀` of the total
+space: the tensorial one-forms $`b` with $`d_A b = 0` modulo the covariant derivatives $`d_A \xi` of
+the sections $`\xi` of the adjoint bundle with $`\xi(x_0) = 0`. For a flat connection, it is the
+space of first-order deformations of {lean}`A` among flat connections modulo the infinitesimal
+action of the gauge transformations equal to $`1` at {lean}`x₀`. -/
 abbrev adFramedDeformationSpace (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P) :
     Type _ :=
   LinearMap.ker (adCovariantExtDeriv hβ hA) ⧸
@@ -139,7 +150,7 @@ namespace adFramedDeformationSpace
 
 variable (hA : IsConnectionForm A) (x₀ : ManifoldTotalSpace G P)
 
-/-- The **class** in the framed deformation space of a tensorial one-form `b` with `d_A b = 0`. -/
+/-- The *class* in the framed deformation space of a tensorial one-form $`b` with $`d_A b = 0`. -/
 def mk :
     LinearMap.ker (adCovariantExtDeriv hβ hA) →ₗ[ℝ] adFramedDeformationSpace hβ hA x₀ :=
   Submodule.mkQ _
@@ -153,7 +164,8 @@ theorem mk_surjective : Surjective (mk hβ hA x₀) :=
   Submodule.mkQ_surjective _
 
 /-- A closed tensorial one-form has zero class in the framed deformation space exactly when it is
-the covariant derivative `d_A ξ` of a section `ξ` of the adjoint bundle with `ξ(x₀) = 0`. -/
+the covariant derivative $`d_A \xi` of a section $`\xi` of the adjoint bundle with $`\xi(x_0) = 0`.
+-/
 @[simp]
 theorem mk_eq_zero_iff (b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
     mk hβ hA x₀ b = 0 ↔
@@ -163,8 +175,8 @@ theorem mk_eq_zero_iff (b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
   simp only [LinearMap.mem_ker]
 
 /-- Two closed tensorial one-forms have the same class in the framed deformation space exactly when
-they differ by the covariant derivative `d_A ξ` of a section `ξ` of the adjoint bundle with
-`ξ(x₀) = 0`. -/
+they differ by the covariant derivative $`d_A \xi` of a section $`\xi` of the adjoint bundle with
+$`\xi(x_0) = 0`. -/
 theorem mk_eq_mk_iff (a b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
     mk hβ hA x₀ a = mk hβ hA x₀ b ↔
       ∃ ξ, evalAdTensorialForms IB IG x₀ ξ = 0 ∧
@@ -172,7 +184,7 @@ theorem mk_eq_mk_iff (a b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
   rw [← sub_eq_zero, ← map_sub, mk_eq_zero_iff, Submodule.coe_sub]
 
 /-- The based exact one-forms are among the exact ones: the submodule quotiented out by the framed
-deformation space lies in the one quotiented out by `H¹_A(B; ad P)`. -/
+deformation space lies in the one quotiented out by $`H^1_A(B; \operatorname{ad} P)`. -/
 private theorem comap_map_le_comap_range :
     ((LinearMap.ker (evalAdTensorialForms IB IG x₀)).map (adCovariantDeriv hβ hA)).comap
         (LinearMap.ker (adCovariantExtDeriv hβ hA)).subtype ≤
@@ -180,8 +192,8 @@ private theorem comap_map_le_comap_range :
         (LinearMap.ker (adCovariantExtDeriv hβ hA)).subtype :=
   Submodule.comap_mono (LinearMap.map_le_range)
 
-/-- The **projection of the framed deformation space onto the first cohomology**
-`H¹_A(B; ad P)`, induced by the identity on closed tensorial one-forms. -/
+/-- The *projection of the framed deformation space onto the first cohomology*
+$`H^1_A(B; \operatorname{ad} P)`, induced by the identity on closed tensorial one-forms. -/
 def toCohomologyOne : adFramedDeformationSpace hβ hA x₀ →ₗ[ℝ] adCohomologyOne hβ hA :=
   Submodule.factor (comap_map_le_comap_range hβ hA x₀)
 
@@ -191,7 +203,7 @@ theorem toCohomologyOne_mk (b : LinearMap.ker (adCovariantExtDeriv hβ hA)) :
   rw [mk_apply, adCohomologyOne.mk_apply]
   exact Submodule.factor_mk (comap_map_le_comap_range hβ hA x₀) b
 
-/-- **Every class of `H¹_A(B; ad P)` lifts to the framed deformation space.** -/
+/-- *Every class of $`H^1_A(B; \operatorname{ad} P)` lifts to the framed deformation space.* -/
 theorem toCohomologyOne_surjective : Surjective (toCohomologyOne hβ hA x₀) :=
   Submodule.factor_surjective (comap_map_le_comap_range hβ hA x₀)
 
@@ -201,9 +213,9 @@ section Coboundary
 
 variable (hF : gaugeCurvature β A = 0)
 
-/-- The classes `[d_A ξ]` of the covariant derivatives of the sections of the adjoint bundle, for
-a flat connection. They vanish on the sections with `ξ(x₀) = 0`, so they factor through the
-evaluation at `x₀`, which gives the coboundary. -/
+/-- The classes $`[d_A \xi]` of the covariant derivatives of the sections of the adjoint bundle, for
+a flat connection. They vanish on the sections with $`\xi(x_0) = 0`, so they factor through the
+evaluation at {lean}`x₀`, which gives the coboundary. -/
 private def mkAdCovariantDeriv :
     adTensorialForms G P IB IG 0 →ₗ[ℝ] adFramedDeformationSpace hβ hA x₀ :=
   mk hβ hA x₀ ∘ₗ (adCovariantDeriv hβ hA).codRestrict _
@@ -215,7 +227,7 @@ private theorem mkAdCovariantDeriv_apply (ξ : adTensorialForms G P IB IG 0) :
         adCovariantDeriv_mem_ker_adCovariantExtDeriv hβ hA hF ξ⟩ :=
   (rfl)
 
-/-- The class `[d_A ξ]` vanishes for a section `ξ` with `ξ(x₀) = 0`. -/
+/-- The class $`[d_A \xi]` vanishes for a section $`\xi` with $`\xi(x_0) = 0`. -/
 private theorem ker_evalAdTensorialForms_le_ker_mkAdCovariantDeriv :
     LinearMap.ker (evalAdTensorialForms IB IG x₀) ≤
       LinearMap.ker (mkAdCovariantDeriv hβ hA x₀ hF) := fun ξ hξ ↦ by
@@ -224,18 +236,19 @@ private theorem ker_evalAdTensorialForms_le_ker_mkAdCovariantDeriv :
 
 variable [FiniteDimensional ℝ EB] [T2Space B]
 
-/-- The **coboundary** `𝔤 → T_fr` of a flat connection into its framed deformation space: it
-sends `v ∈ 𝔤` to the class `[d_A ξ]` of the covariant derivative of any section `ξ` of the adjoint
-bundle with `ξ(x₀) = v` (`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary_eval`).
-These are the infinitesimal gauge directions which the based gauge group does not see. -/
+/-- The *coboundary* $`\mathfrak{g} \to T_{\mathrm{fr}}` of a flat connection into its framed
+deformation space: it sends $`v \in \mathfrak{g}` to the class $`[d_A \xi]` of the covariant
+derivative of any section $`\xi` of the adjoint bundle with $`\xi(x_0) = v`
+({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundary_eval`). These are the
+infinitesimal gauge directions which the based gauge group does not see. -/
 def coboundary : EG →ₗ[ℝ] adFramedDeformationSpace hβ hA x₀ :=
   (LinearMap.ker (evalAdTensorialForms IB IG x₀)).liftQ (mkAdCovariantDeriv hβ hA x₀ hF)
       (ker_evalAdTensorialForms_le_ker_mkAdCovariantDeriv hβ hA x₀ hF) ∘ₗ
     ((evalAdTensorialForms IB IG x₀).quotKerEquivOfSurjective
       (evalAdTensorialForms_surjective x₀)).symm.toLinearMap
 
-/-- The coboundary of the value `ξ(x₀)` of a section of the adjoint bundle is the class of its
-covariant derivative `d_A ξ`. -/
+/-- The coboundary of the value $`\xi(x_0)` of a section of the adjoint bundle is the class of its
+covariant derivative $`d_A \xi`. -/
 theorem coboundary_eval (ξ : adTensorialForms G P IB IG 0) :
     coboundary hβ hA x₀ hF ((ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0).val x₀ 0) =
       mk hβ hA x₀ ⟨adCovariantDeriv hβ hA ξ,
@@ -244,8 +257,8 @@ theorem coboundary_eval (ξ : adTensorialForms G P IB IG 0) :
     LinearEquiv.coe_toLinearMap, LinearMap.quotKerEquivOfSurjective_symm_apply,
     Submodule.liftQ_apply, mkAdCovariantDeriv_apply]
 
-/-- **The coboundary lands in the kernel of the projection to `H¹_A`**: the class of `d_A ξ` in
-`H¹_A(B; ad P)` vanishes. -/
+/-- *The coboundary lands in the kernel of the projection to $`H^1_A`*: the class of $`d_A \xi` in
+$`H^1_A(B; \operatorname{ad} P)` vanishes. -/
 @[simp]
 theorem toCohomologyOne_coboundary (v : EG) :
     toCohomologyOne hβ hA x₀ (coboundary hβ hA x₀ hF v) = 0 := by
@@ -253,8 +266,9 @@ theorem toCohomologyOne_coboundary (v : EG) :
   rw [evalAdTensorialForms_apply, coboundary_eval, toCohomologyOne_mk]
   exact adCohomologyOne.mk_adCovariantDeriv hβ hA hF ξ
 
-/-- **Exactness of `𝔤 → T_fr → H¹_A`.** An element of the framed deformation space projects to
-zero in `H¹_A(B; ad P)` exactly when it is the coboundary of an element of `𝔤`. -/
+/-- *Exactness of $`\mathfrak{g} \to T_{\mathrm{fr}} \to H^1_A`.* An element of the framed
+deformation space projects to zero in $`H^1_A(B; \operatorname{ad} P)` exactly when it is the
+coboundary of an element of $`\mathfrak{g}`. -/
 theorem exact_coboundary_toCohomologyOne :
     Exact (coboundary hβ hA x₀ hF) (toCohomologyOne hβ hA x₀) := by
   refine LinearMap.exact_of_comp_of_mem_range
@@ -266,14 +280,15 @@ theorem exact_coboundary_toCohomologyOne :
   rw [coboundary_eval]
   exact congrArg _ (Subtype.ext hξ)
 
-/-- The coboundary has the same range as the kernel of the projection to `H¹_A(B; ad P)`. -/
+/-- The coboundary has the same range as the kernel of the projection to
+$`H^1_A(B; \operatorname{ad} P)`. -/
 theorem range_coboundary :
     LinearMap.range (coboundary hβ hA x₀ hF) = LinearMap.ker (toCohomologyOne hβ hA x₀) :=
   ((LinearMap.exact_iff).1 (exact_coboundary_toCohomologyOne hβ hA x₀ hF)).symm
 
-/-- **The kernel of the coboundary consists of the values of the parallel sections.** An element
-`v ∈ 𝔤` has zero coboundary exactly when `v = ξ(x₀)` for a section `ξ` of the adjoint bundle with
-`d_A ξ = 0`, that is, for an element of `H⁰_A(B; ad P)`. -/
+/-- *The kernel of the coboundary consists of the values of the parallel sections.* An element
+$`v \in \mathfrak{g}` has zero coboundary exactly when $`v = \xi(x_0)` for a section $`\xi` of the
+adjoint bundle with $`d_A \xi = 0`, that is, for an element of $`H^0_A(B; \operatorname{ad} P)`. -/
 theorem ker_coboundary :
     LinearMap.ker (coboundary hβ hA x₀ hF) =
       (LinearMap.ker (adCovariantDeriv hβ hA)).map (evalAdTensorialForms IB IG x₀) := by
@@ -291,11 +306,11 @@ theorem ker_coboundary :
     refine ⟨η - ξ, by rw [map_sub, hξη, evalAdTensorialForms_apply, sub_self], ?_⟩
     rw [map_sub, LinearMap.mem_ker.1 hξ, sub_zero]
 
-/-- The map induced by the coboundary on `𝔤` modulo the values at `x₀` of the parallel sections of
-the adjoint bundle. It is injective
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot_injective`), so with
-`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne` it forms the short exact
-sequence `0 → 𝔤 / ev(H⁰_A) → T_fr → H¹_A → 0`. -/
+/-- The map induced by the coboundary on $`\mathfrak{g}` modulo the values at {lean}`x₀` of the
+parallel sections of the adjoint bundle. It is injective
+({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.coboundaryQuot_injective`), so with
+{name}`TauCeti.PrincipalBundle.adFramedDeformationSpace.toCohomologyOne` it forms the short exact
+sequence $`0 \to \mathfrak{g} / \operatorname{ev}(H^0_A) \to T_{\mathrm{fr}} \to H^1_A \to 0`. -/
 def coboundaryQuot :
     EG ⧸ (LinearMap.ker (adCovariantDeriv hβ hA)).map (evalAdTensorialForms IB IG x₀) →ₗ[ℝ]
       adFramedDeformationSpace hβ hA x₀ :=
@@ -306,13 +321,14 @@ theorem coboundaryQuot_mk (v : EG) :
     coboundaryQuot hβ hA x₀ hF (Submodule.Quotient.mk v) = coboundary hβ hA x₀ hF v :=
   (rfl)
 
-/-- The map induced by the coboundary on `𝔤` modulo the values of the parallel sections is
-injective. -/
+/-- The map induced by the coboundary on $`\mathfrak{g}` modulo the values of the parallel sections
+is injective. -/
 theorem coboundaryQuot_injective : Injective (coboundaryQuot hβ hA x₀ hF) :=
   LinearMap.ker_eq_bot.1 <|
     Submodule.ker_liftQ_eq_bot _ _ _ (ker_coboundary hβ hA x₀ hF).le
 
-/-- **Exactness of `0 → 𝔤 / ev(H⁰_A) → T_fr → H¹_A`** in the middle. -/
+/-- *Exactness of $`0 \to \mathfrak{g} / \operatorname{ev}(H^0_A) \to T_{\mathrm{fr}} \to H^1_A`* in
+the middle. -/
 theorem exact_coboundaryQuot_toCohomologyOne :
     Exact (coboundaryQuot hβ hA x₀ hF) (toCohomologyOne hβ hA x₀) := by
   rw [LinearMap.exact_iff, coboundaryQuot, Submodule.range_liftQ, range_coboundary]
@@ -320,18 +336,19 @@ theorem exact_coboundaryQuot_toCohomologyOne :
 /-! ### The dimension count -/
 
 include hF in
-/-- **The framed deformation space of a flat connection is finite-dimensional when
-`H¹_A(B; ad P)` is**: it is an extension of `H¹_A` by the image of the finite-dimensional Lie
-algebra under the coboundary. -/
+/-- *The framed deformation space of a flat connection is finite-dimensional when
+$`H^1_A(B; \operatorname{ad} P)` is*: it is an extension of $`H^1_A` by the image of the
+finite-dimensional Lie algebra under the coboundary. -/
 theorem finiteDimensional [FiniteDimensional ℝ (adCohomologyOne hβ hA)] :
     FiniteDimensional ℝ (adFramedDeformationSpace hβ hA x₀) :=
   Module.Finite.of_exact (exact_coboundary_toCohomologyOne hβ hA x₀ hF)
     (toCohomologyOne_surjective hβ hA x₀)
 
 include hF in
-/-- **The dimension of the framed deformation space.** For a flat connection with
-finite-dimensional `H¹_A(B; ad P)`, `dim T_fr + dim ev(H⁰_A) = dim H¹_A + dim 𝔤`, where
-`ev(H⁰_A)` is the space of values at `x₀` of the parallel sections of the adjoint bundle. -/
+/-- *The dimension of the framed deformation space.* For a flat connection with finite-dimensional
+$`H^1_A(B; \operatorname{ad} P)`,
+$`\dim T_{\mathrm{fr}} + \dim \operatorname{ev}(H^0_A) = \dim H^1_A + \dim \mathfrak{g}`, where
+$`ev(H^0_A)` is the space of values at {lean}`x₀` of the parallel sections of the adjoint bundle. -/
 theorem finrank_add_finrank_map_eq [FiniteDimensional ℝ (adCohomologyOne hβ hA)] :
     Module.finrank ℝ (adFramedDeformationSpace hβ hA x₀) +
         Module.finrank ℝ ((LinearMap.ker (adCovariantDeriv hβ hA)).map
@@ -347,10 +364,11 @@ theorem finrank_add_finrank_map_eq [FiniteDimensional ℝ (adCohomologyOne hβ h
   omega
 
 include hF in
-/-- **The dimension of the framed deformation space of a flat connection**, over a connected
-base and for finite-dimensional `H¹_A(B; ad P)`: `dim T_fr + dim H⁰_A = dim H¹_A + dim 𝔤`, where
-`H⁰_A` is the space of parallel sections of the adjoint bundle. So
-`dim T_fr = dim H¹_A + dim 𝔤 - dim H⁰_A`. -/
+/-- *The dimension of the framed deformation space of a flat connection*, over a connected base and
+for finite-dimensional $`H^1_A(B; \operatorname{ad} P)`:
+$`\dim T_{\mathrm{fr}} + \dim H^0_A = \dim H^1_A + \dim \mathfrak{g}`, where $`H^0_A` is the space
+of parallel sections of the adjoint bundle. So
+$`\dim T_{\mathrm{fr}} = \dim H^1_A + \dim \mathfrak{g} - \dim H^0_A`. -/
 theorem finrank_add_finrank_ker_adCovariantDeriv_eq [PreconnectedSpace B] [T2Space G]
     [FiniteDimensional ℝ (adCohomologyOne hβ hA)] :
     Module.finrank ℝ (adFramedDeformationSpace hβ hA x₀) +

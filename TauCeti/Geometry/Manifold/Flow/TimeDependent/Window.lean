@@ -7,33 +7,39 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.Ordered
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows across windows of rescaled autonomous fields
 
-Let `Y` be a `C¹` time-dependent vector field on a manifold `M`. Suppose that on an open interval
-of times `(a, b)` it is a time-dependent multiple of an autonomous field `G`,
-`Y u = ρ u • G` for `u ∈ (a, b)`, and let `A` be an antiderivative of `ρ` there. Then between two
-times `s` and `t` of the interval, the time-dependent flow of `Y` is the flow of `G` for the time
-`A t - A s` (`TauCeti.timeDependentFlowOf_eq_of_eq_smul`): the curve `u ↦ φ (A u - A s) x` of the
-flow `φ` of `G` has velocity `A' u • G = Y u` there. The flow `φ` only has to consist of
-integral curves of `G` starting at the identity, so this applies both to `TauCeti.flowOf` of a
-complete field and to the flow of an adapted pseudo-gradient.
+Let $`Y` be a $`C^1` time-dependent vector field on a manifold $`M`. Suppose that on an open
+interval of times $`(a, b)` it is a time-dependent multiple of an autonomous field $`G`,
+$`Y u = \rho u \cdot G` for $`u \in (a, b)`, and let $`A` be an antiderivative of $`\rho` there.
+Then between two times $`s` and $`t` of the interval, the time-dependent flow of $`Y` is the flow of
+$`G` for the time $`A(t) - A(s)` ({forward}`TauCeti.timeDependentFlowOf_eq_of_eq_smul`): the curve
+$`u \mapsto \varphi(A(u) - A(s), x)` of the flow $`\varphi` of $`G` has velocity
+$`A' u \cdot G = Y u` there. The flow $`\varphi` only has to consist of integral curves of $`G`
+starting at the identity, so this applies both to {name}`TauCeti.flowOf` of a complete field and to
+the flow of an adapted pseudo-gradient.
 
 Running through finitely many such windows one after the other composes the flows. If the
-consecutive windows carry the fields `G (k - 1), …, G 0`, in this order of time, the
+consecutive windows carry the fields $`G (k - 1), \ldots, G 0`, in this order of time, the
 time-dependent flow from the start of the first window to the end of the last one is the ordered
-flow `ψ^(G 0)_(τ 0) ∘ ⋯ ∘ ψ^(G (k-1))_(τ (k-1))` (`TauCeti.orderedFlowOf`), where `τ i` is the
-increase of the antiderivative across the window of `G i`
-(`TauCeti.timeDependentFlowOf_eq_orderedFlowOf`). This is how a time-dependent field realizes a
-prescribed ordered flow, for instance inside the slab of a continuation field.
+flow $`\psi^{G 0}_{\tau 0} \circ \cdots \circ \psi^{G (k-1)}_{\tau (k-1)}`
+({name}`TauCeti.orderedFlowOf`), where $`\tau i` is the increase of the antiderivative across the
+window of $`G(i)` ({forward}`TauCeti.timeDependentFlowOf_eq_orderedFlowOf`). This is how a
+time-dependent field realizes a prescribed ordered flow, for instance inside the slab of a
+continuation field.
 
 ## Main results
 
-* `TauCeti.timeDependentFlowOf_eq_of_eq_smul`: across a window where `Y u = ρ u • G`, the
-  time-dependent flow is the flow of `G` for the time `A t - A s`, `A' = ρ`.
-* `TauCeti.timeDependentFlowOf_eq_orderedFlowOf`: across consecutive windows of the fields `G i`,
-  the time-dependent flow is their ordered flow.
+* {forward}`TauCeti.timeDependentFlowOf_eq_of_eq_smul`: across a window where
+  $`Y u = \rho u \cdot G`, the time-dependent flow is the flow of $`G` for the time $`A(t) - A(s)`,
+  $`A' = \rho`.
+* {forward}`TauCeti.timeDependentFlowOf_eq_orderedFlowOf`: across consecutive windows of the fields
+  $`G(i)`, the time-dependent flow is their ordered flow.
 -/
 
 public section
@@ -51,10 +57,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
     fun p : ℝ × M ↦ (⟨p.2, Y p.1 p.2⟩ : TangentBundle I M))
 include hY
 
-/-- **The time-dependent flow across a window of a rescaled field.** If the `C¹` time-dependent
-field `Y` is `ρ u • G` at the times `u` of an open interval `(a, b)`, on which `A' = ρ`, then for
-times `s` and `t` of the interval the time-dependent flow from `s` to `t` is `φ (A t - A s)`, for
-any family `φ` of integral curves of `G` with `φ 0 = id`, such as the flow of `G`. -/
+/-- *The time-dependent flow across a window of a rescaled field.* If the $`C^1` time-dependent
+field {lean}`Y` is $`\rho u \cdot G` at the times $`u` of an open interval $`(a, b)`, on which
+$`A' = \rho`, then for times {lean}`s` and {lean}`t` of the interval the time-dependent flow from
+{lean}`s` to {lean}`t` is {lean}`φ (A t - A s)`, for any family {lean}`φ` of integral curves of
+{lean}`G` with {lean}`φ 0 = id`, such as the flow of {lean}`G`. -/
 theorem timeDependentFlowOf_eq_of_eq_smul {G : (x : M) → TangentSpace I x} {φ : ℝ → M → M}
     (hφ : ∀ x, IsMIntegralCurve (fun t ↦ φ t x) G) (hφ0 : ∀ x, φ 0 x = x) {A ρ : ℝ → ℝ}
     {a b s t : ℝ} (hA : ∀ u ∈ Ioo a b, HasDerivAt A (ρ u) u)
@@ -72,12 +79,12 @@ theorem timeDependentFlowOf_eq_of_eq_smul {G : (x : M) → TangentSpace I x} {φ
     exact hcomp
   simpa [hφ0] using timeDependentFlowOf_eq_of_hasMFDerivAt hY hγ hs ht
 
-/-- **The time-dependent flow across consecutive windows is an ordered flow.** Let the `C¹`
-time-dependent field `Y`, with complete suspension, be `ρ i u • G i` on an open interval of times
-containing `u (i + 1)` and `u i`, on which `A i` is an antiderivative of `ρ i`, for each
-`i < k`, where `G i` is a complete `C¹` field. Then the time-dependent flow from the first time
-`u k` to the last time `u 0` is the ordered flow of the fields `G i` for the times
-`A i (u i) - A i (u (i + 1))`: the field `G (k - 1)` runs first, and `G 0` last. -/
+/-- *The time-dependent flow across consecutive windows is an ordered flow.* Let the $`C^1`
+time-dependent field {lean}`Y`, with complete suspension, be $`\rho i u \cdot G i` on an open
+interval of times containing $`u(i + 1)` and $`u(i)`, on which $`A(i)` is an antiderivative of
+$`\rho i`, for each $`i < k`, where $`G(i)` is a complete $`C^1` field. Then the time-dependent flow
+from the first time $`u(k)` to the last time {lean}`u 0` is the ordered flow of the fields $`G(i)`
+for the times $`A(i)(u(i)) - A(i)(u(i + 1))`: the field $`G(k - 1)` runs first, and $`G(0)` last. -/
 theorem timeDependentFlowOf_eq_orderedFlowOf
     (hYc : IsCompleteVectorField (timeDependentSuspensionField Y)) {k : ℕ}
     {G : Fin k → (x : M) → TangentSpace I x}

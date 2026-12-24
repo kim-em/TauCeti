@@ -13,35 +13,41 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.CoordChange
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set integrals over coordinate images of chart pieces
 
 A finite family of chart-measurable sets is disjointed into pieces. An integral over the coordinate
 image of a chart-measurable subset of a chart source splits along these pieces
-(`TauCeti.setIntegral_image_extChartAt_eq_sum_disjointed`), and two finite chart-measurable covers
-of a set give the same sum of chart integrals for chart coefficients that agree on chart overlaps
-(`TauCeti.sum_setIntegral_image_extChartAt_disjointed_eq`). This is the cover-independence step
-in the integration of top forms and of densities; when the integrand vanishes almost everywhere
-outside one preferred chart, the cover sum reduces to that single chart's global integral
-(`TauCeti.sum_setIntegral_image_extChartAt_piece_eq_integral`). Chart coefficients related by the
-absolute Jacobian of the transition map have equal integrals over the two coordinate images of a
-subset of a chart overlap (`TauCeti.setIntegral_image_extChartAt_changeChart`). On compact subsets
-of the overlap, integrability transfers across the chart change without a Jacobian factor
-(`TauCeti.integrableOn_image_extChartAt_comp_changeChart`). Only the model carries a measurable
-structure. The coefficients take values in any real normed space.
+({forward}`TauCeti.setIntegral_image_extChartAt_eq_sum_disjointed`), and two finite chart-measurable
+covers of a set give the same sum of chart integrals for chart coefficients that agree on chart
+overlaps ({forward}`TauCeti.sum_setIntegral_image_extChartAt_disjointed_eq`). This is the
+cover-independence step in the integration of top forms and of densities; when the integrand
+vanishes almost everywhere outside one preferred chart, the cover sum reduces to that single chart's
+global integral ({forward}`TauCeti.sum_setIntegral_image_extChartAt_piece_eq_integral`). Chart
+coefficients related by the absolute Jacobian of the transition map have equal integrals over the
+two coordinate images of a subset of a chart overlap
+({forward}`TauCeti.setIntegral_image_extChartAt_changeChart`). On compact subsets of the overlap,
+integrability transfers across the chart change without a Jacobian factor
+({forward}`TauCeti.integrableOn_image_extChartAt_comp_changeChart`). Only the model carries a
+measurable structure. The coefficients take values in any real normed space.
 
 A coefficient in a preferred chart is integrable when it vanishes off the chart target and at the
 coordinates of the points outside a compact set, and is integrable on the coordinate images of the
-pieces of an open cover of that set (`TauCeti.integrable_of_isCompact_of_open_cover_extChartAt`).
+pieces of an open cover of that set
+({forward}`TauCeti.integrable_of_isCompact_of_open_cover_extChartAt`).
 
-A finite open chart cover of a set, `TauCeti.ChartCover`, is chosen for each compact set by
-`TauCeti.chooseChartCover`; the integrals of top forms and of densities are defined through it.
+A finite open chart cover of a set, {forward}`TauCeti.ChartCover`, is chosen for each compact set by
+{forward}`TauCeti.chooseChartCover`; the integrals of top forms and of densities are defined through
+it.
 
 A nonnegative function that is integrable and continuous on a chart target and positive at one
 target point—including boundary points—has positive integral there
-(`TauCeti.setIntegral_pos_of_nonneg_of_pos_at_extChartAt_target`). This is the positivity step for
-integrals of top forms and of densities.
+({forward}`TauCeti.setIntegral_pos_of_nonneg_of_pos_at_extChartAt_target`). This is the positivity
+step for integrals of top forms and of densities.
 -/
 
 public section
@@ -63,7 +69,7 @@ theorem IsChartMeasurable.disjointed [MeasurableSpace E] {ι : Type*} [Preorder 
   exact (hs i).diff (Finset.sup_induction (isChartMeasurable_empty (I := I))
     (fun _ ha _ hb ↦ ha.union hb) fun j _ ↦ hs j)
 
-/-- A finite cover of a set `s` by open subsets of preferred chart sources. -/
+/-- A finite cover of a set {lean}`s` by open subsets of preferred chart sources. -/
 structure ChartCover (I : ModelWithCorners ℝ E H) (s : Set M) where
   /-- The number of charts. -/
   n : ℕ
@@ -108,7 +114,7 @@ theorem piece_covers : s ⊆ ⋃ i, c.piece i := by
 theorem pairwise_disjoint : Pairwise (fun i j ↦ Disjoint (c.piece i) (c.piece j)) :=
   disjoint_disjointed c.domain
 
-/-- Prepend the full preferred chart at `x₀` to a chart cover of `s`. -/
+/-- Prepend the full preferred chart at {lean}`x₀` to a chart cover of {lean}`s`. -/
 @[expose, reducible]
 noncomputable def cons (x₀ : M) (c : ChartCover I s) : ChartCover I s where
   n := c.n + 1
@@ -142,7 +148,8 @@ theorem piece_cons_zero (x₀ : M) (c : ChartCover I s) :
     (c.cons x₀).piece 0 = (extChartAt I x₀).source := by
   rw [piece, ← bot_eq_zero, disjointed_bot, bot_eq_zero, cons_domain_zero]
 
-/-- The coordinate image of the zeroth piece of `c.cons x₀` is the full chart target at `x₀`. -/
+/-- The coordinate image of the zeroth piece of {lean}`c.cons x₀` is the full chart target at
+{lean}`x₀`. -/
 theorem image_extChartAt_piece_cons_zero (x₀ : M) (c : ChartCover I s) :
     (extChartAt I ((c.cons x₀).center 0)) '' (c.cons x₀).piece 0 = (extChartAt I x₀).target := by
   rw [cons_center_zero, piece_cons_zero, (extChartAt I x₀).image_source_eq_target]
@@ -159,7 +166,7 @@ theorem measurableSet_image_piece (i : Fin c.n) :
 end ChartCover
 
 omit [NormedSpace ℝ F] in
-/-- A compact set has a finite open `ChartCover` on whose chart-domain images any family of
+/-- A compact set has a finite open {name}`ChartCover` on whose chart-domain images any family of
 functions continuous on each chart target is integrable. -/
 theorem exists_chartCover_integrableOn [MeasurableSpace E] [OpensMeasurableSpace E]
     [LocallyCompactSpace H] {ν : Measure E} [IsFiniteMeasureOnCompacts ν]
@@ -173,9 +180,9 @@ theorem exists_chartCover_integrableOn [MeasurableSpace E] [OpensMeasurableSpace
       (hu i).2.2.2.2⟩
 
 omit [NormedSpace ℝ F] in
-/-- A coefficient in the preferred chart at `α` is integrable when it vanishes off the chart
-target and at the coordinates of the points outside a compact set `S`, and is integrable on the
-coordinate images of the parts in the chart source of the sets of an open cover of `S`. -/
+/-- A coefficient in the preferred chart at {lean}`α` is integrable when it vanishes off the chart
+target and at the coordinates of the points outside a compact set {lean}`S`, and is integrable on
+the coordinate images of the parts in the chart source of the sets of an open cover of {lean}`S`. -/
 theorem integrable_of_isCompact_of_open_cover_extChartAt [MeasurableSpace E] {ν : Measure E}
     {g : E → F} (α : M) {S : Set M} (hS : IsCompact S) {J : Type*} (u : J → Set M)
     (hu : ∀ i, IsOpen (u i)) (hcover : S ⊆ ⋃ i, u i)
@@ -192,9 +199,9 @@ theorem integrable_of_isCompact_of_open_cover_extChartAt [MeasurableSpace E] {ν
   exact mem_iUnion₂.mpr ⟨i, hi, (extChartAt I α).symm y, ⟨(extChartAt I α).map_target hyt, hxi⟩,
     (extChartAt I α).right_inv hyt⟩
 
-/-- An integral over the coordinate image of a chart-measurable subset `u` of a chart source
-splits along the disjointed pieces of a finite chart-measurable family `v`, when the integrand
-vanishes at the coordinates of the points of `u` outside that family. -/
+/-- An integral over the coordinate image of a chart-measurable subset {lean}`u` of a chart source
+splits along the disjointed pieces of a finite chart-measurable family {lean}`v`, when the integrand
+vanishes at the coordinates of the points of {lean}`u` outside that family. -/
 theorem setIntegral_image_extChartAt_eq_sum_disjointed [MeasurableSpace E]
     {ν : Measure E} {f : E → F} (α : M) {u : Set M} (hf : IntegrableOn f ((extChartAt I α) '' u) ν)
     (hu : IsChartMeasurable I u) (hus : u ⊆ (extChartAt I α).source) {n : ℕ}
@@ -220,9 +227,9 @@ theorem setIntegral_image_extChartAt_eq_sum_disjointed [MeasurableSpace E]
   exact (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (hu.image_extChartAt α hus) hws
     hw0).trans (integral_iUnion_fintype hw hdisj fun _ ↦ hf.mono_set (image_mono inter_subset_left))
 
-/-- Two finite chart-measurable covers of a set `S` give the same sum of chart integrals over
-their disjointed pieces, for chart coefficients `f α` that are integrable, vanish at the
-coordinates of points outside `S`, and have equal integrals over the coordinate images of
+/-- Two finite chart-measurable covers of a set {lean}`S` give the same sum of chart integrals over
+their disjointed pieces, for chart coefficients $`f \alpha` that are integrable, vanish at the
+coordinates of points outside {lean}`S`, and have equal integrals over the coordinate images of
 chart-measurable subsets of chart overlaps. Each coefficient need only be integrable on the
 coordinate images of the disjointed pieces of its own cover. -/
 theorem sum_setIntegral_image_extChartAt_disjointed_eq [MeasurableSpace E]
@@ -268,10 +275,10 @@ theorem sum_setIntegral_image_extChartAt_disjointed_eq [MeasurableSpace E]
       (Finset.sum_congr rfl fun j _ ↦
         hsplit (β j) (IsChartMeasurable.disjointed hv j) (hpv j) (hfv j) hu hc).symm
 
-/-- If a `ChartCover` `c` covers `S`, and chart coefficients `f : M → E → F` vanish off the chart
-target, vanish at coordinates outside `S`, agree in integral on chart overlaps, and vanish almost
-everywhere outside `(extChartAt I α).source` on each piece of `c`, then the cover sum equals the
-global integral of `f α`. -/
+/-- If a {name}`ChartCover` {lean}`c` covers {lean}`S`, and chart coefficients $`f : M \to E \to F`
+vanish off the chart target, vanish at coordinates outside {lean}`S`, agree in integral on chart
+overlaps, and vanish almost everywhere outside {lean}`(extChartAt I α).source` on each piece of
+{lean}`c`, then the cover sum equals the global integral of {lean}`f α`. -/
 theorem sum_setIntegral_image_extChartAt_piece_eq_integral [MeasurableSpace E]
     [OpensMeasurableSpace E] {ν : Measure E} {f : M → E → F} {S : Set M} (c : ChartCover I S)
     (α : M) (hfα : Integrable (f α) ν)
@@ -321,7 +328,7 @@ theorem sum_setIntegral_image_extChartAt_piece_eq_integral [MeasurableSpace E]
 /-- Chart coefficients that satisfy the absolute Jacobian law on a chart overlap have equal
 integrals over the coordinate images of a subset of the overlap, and are integrable there
 together. This is the change of variables shared by top forms and densities; the derivatives are
-taken within `range I`, so boundary and corner models are included. -/
+taken within {lean}`range I`, so boundary and corner models are included. -/
 theorem setIntegral_image_extChartAt_changeChart [MeasurableSpace E] [BorelSpace E]
     [IsManifold I 1 M] [FiniteDimensional ℝ E] {f g : E → F} (α β : M) {s : Set M}
     (hsub : s ⊆ (extChartAt I α).source ∩ (extChartAt I β).source)
@@ -349,9 +356,9 @@ theorem setIntegral_image_extChartAt_changeChart [MeasurableSpace E] [BorelSpace
   · rw [← himage, integrableOn_image_iff_integrableOn_abs_det_fderiv_smul μ hs hderiv hinj]
     exact (integrableOn_congr_fun (fun y hy ↦ hcoef y hy) hs).symm
 
-/-- On a compact subset of a chart overlap, a function locally integrable in the coordinates
-at `β` is integrable after the change to coordinates at `α`. The inverse Jacobian is continuous
-on this compact set, including at boundary and corner points. -/
+/-- On a compact subset of a chart overlap, a function locally integrable in the coordinates at
+{lean}`β` is integrable after the change to coordinates at {lean}`α`. The inverse Jacobian is
+continuous on this compact set, including at boundary and corner points. -/
 theorem integrableOn_image_extChartAt_comp_changeChart [MeasurableSpace E] [BorelSpace E]
     [IsManifold I 1 M] [FiniteDimensional ℝ E] {α β : M} {D : Set M}
     {μ : Measure E} [μ.IsAddHaarMeasure] {f : E → F}

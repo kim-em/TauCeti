@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberProduct.Manifold
 
+set_option doc.verso true
+
 /-!
 # Fibre products with an identity map
 
 Base change along an identity map does not change a manifold: the fibre product of
-`f : X → N` with `id : N → N` is diffeomorphic to `X` by its first projection, with inverse
-`x ↦ (x, f x)`. There is also the comparison with the identity in the first factor.
+$`f : X \to N` with $`id : N \to N` is diffeomorphic to $`X` by its first projection, with inverse
+$`x \mapsto (x, f x)`. There is also the comparison with the identity in the first factor.
 Both comparisons use the already constructed transverse fibre-product atlas and the inherited
 subspace topology, not a new graph atlas.
 
-In particular, setting `f = id` identifies the fibre product of two identity maps with the
-original manifold, by either projection. These comparisons supply the unit identifications
+In particular, setting $`f = \operatorname{id}` identifies the fibre product of two identity maps
+with the original manifold, by either projection. These comparisons supply the unit identifications
 for smooth base change. No separation, countability or nonemptiness assumptions are needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013),
   Theorem 6.30 (transverse preimages).
 -/
 
@@ -56,8 +58,8 @@ theorem transverse_id_left (f : X → N) (p : N × X) :
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
 
-/-- Base change of `f` along the identity is diffeomorphic to its domain by the first
-projection. The inverse is the graph map `x ↦ (x, f x)`. The fibre product carries its
+/-- Base change of {lean}`f` along the identity is diffeomorphic to its domain by the first
+projection. The inverse is the graph map $`x \mapsto (x, f x)`. The fibre product carries its
 chosen transverse atlas. -/
 noncomputable def transverseFiberProductIdRightDiffeomorph (hn : 1 ≤ n)
     (hf : ContMDiff I J n f) :
@@ -98,7 +100,7 @@ theorem transverseFiberProductIdRightDiffeomorph_symm_apply (hn : 1 ≤ n)
   (rfl)
 
 /-- With the identity in the first factor, the second projection identifies the transverse
-fibre product with the domain of `f`. Its inverse is `x ↦ (f x, x)`. -/
+fibre product with the domain of {lean}`f`. Its inverse is $`x \mapsto (f x, x)`. -/
 noncomputable def transverseFiberProductIdLeftDiffeomorph (hn : 1 ≤ n)
     (hf : ContMDiff I J n f) :
     letI := transverseFiberProductChartedSpace hn (contMDiff_id (I := J)) hf
@@ -128,7 +130,7 @@ theorem transverseFiberProductIdLeftDiffeomorph_apply (hn : 1 ≤ n)
     transverseFiberProductIdLeftDiffeomorph hn hf p = p.val.2 :=
   (rfl)
 
-/-- The inverse comparison with the identity in the first factor inserts the value of `f`. -/
+/-- The inverse comparison with the identity in the first factor inserts the value of {lean}`f`. -/
 @[simp]
 theorem transverseFiberProductIdLeftDiffeomorph_symm_apply (hn : 1 ≤ n)
     (hf : ContMDiff I J n f) (x : X) :

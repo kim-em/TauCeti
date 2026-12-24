@@ -8,54 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Category.InvariantForm
 public import TauCeti.Geometry.Manifold.DifferentialForm.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant differential forms on an action groupoid
 
-Let a discrete monoid `G` act on a smooth manifold `X` by smooth maps, and let `G ⋉ X` be the
-action category, with its smooth object and arrow manifolds; it is the action groupoid when `G` is
-a group. A smooth form `φ` on the objects is *invariant* if its pullbacks along the source and the
-target to the arrow manifold agree, `s^* φ = t^* φ`. These forms make up the submodule
-`TauCeti.Quiver.invariantForms`. When `G ⋉ X` is a proper étale groupoid presenting an
-orbifold, for instance for a proper action of a discrete group, these are the differential forms of
-that orbifold.
+Let a discrete monoid $`G` act on a smooth manifold $`X` by smooth maps, and let $`G \ltimes X` be
+the action category, with its smooth object and arrow manifolds; it is the action groupoid when $`G`
+is a group. A smooth form $`\varphi` on the objects is _invariant_ if its pullbacks along the source
+and the target to the arrow manifold agree, $`s^* \varphi = t^* \varphi`. These forms make up the
+submodule {name}`TauCeti.Quiver.invariantForms`. When $`G \ltimes X` is a proper étale groupoid
+presenting an orbifold, for instance for a proper action of a discrete group, these are the
+differential forms of that orbifold.
 
-Every label is a separate open slice of arrows, on which the target is the translate of the
-source by that label. So a form is invariant exactly when the corresponding form on `X` is
-preserved by every element of `G`
-(`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`). Elements acting
-trivially on `X` are arrows of `G ⋉ X` as well, but they impose no condition on forms.
+Every label is a separate open slice of arrows, on which the target is the translate of the source
+by that label. So a form is invariant exactly when the corresponding form on $`X` is preserved by
+every element of $`G`
+({forward}`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`). Elements
+acting trivially on $`X` are arrows of $`G \ltimes X` as well, but they impose no condition on
+forms.
 
 Invariant forms are closed under the exterior derivative and under wedge products, and they pull
 back to invariant forms along the functor induced by a smooth equivariant map. When the action is a
 free, properly discontinuous group action, the invariant forms are exactly the forms on the orbit
-manifold `X / G`: `TauCeti.ActionGroupoid.invariantFormsEquivQuotient` identifies a form on `X / G`
-with its pullback along the orbit map, compatibly with the exterior derivative and wedge products.
+manifold $`X / G`: {forward}`TauCeti.ActionGroupoid.invariantFormsEquivQuotient` identifies a form
+on $`X / G` with its pullback along the orbit map, compatibly with the exterior derivative and wedge
+products.
 
 ## Main definitions
 
-The equalizer, exterior derivative, wedge closure and smooth-prefunctor pullbacks are provided
-by `TauCeti.Geometry.Manifold.Category.InvariantForm` and specialize to the source and target of
-`G ⋉ X` without a separate action-specific interface.
+The equalizer, exterior derivative, wedge closure and smooth-prefunctor pullbacks are provided by
+{module}`TauCeti.Geometry.Manifold.Category.InvariantForm` and specialize to the source and target
+of $`G \ltimes X` without a separate action-specific interface.
 
-* `TauCeti.ActionGroupoid.invariantFormsEquivQuotient`: for a free, properly discontinuous action,
-  the invariant forms are the forms on the orbit manifold.
+* {forward}`TauCeti.ActionGroupoid.invariantFormsEquivQuotient`: for a free, properly discontinuous
+  action, the invariant forms are the forms on the orbit manifold.
 
 ## Main results
 
-* `TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`,
-  `TauCeti.ActionGroupoid.mem_invariantForms_iff_forall_mpullback_smul`: a form is invariant
-  exactly when every element of `G` preserves the corresponding form on `X`.
-* `TauCeti.ActionGroupoid.invariantFormsEquivQuotient_mextDerivₗ`,
-  `TauCeti.ActionGroupoid.invariantFormsEquivQuotient_wedgeWith`: the identification with forms on
-  the orbit manifold commutes with the exterior derivative and with wedge products.
+* {forward}`TauCeti.ActionGroupoid.mpullback_objectDiffeomorph_mem_invariantForms_iff`,
+  {forward}`TauCeti.ActionGroupoid.mem_invariantForms_iff_forall_mpullback_smul`: a form is
+  invariant exactly when every element of $`G` preserves the corresponding form on $`X`.
+* {forward}`TauCeti.ActionGroupoid.invariantFormsEquivQuotient_mextDerivₗ`,
+  {forward}`TauCeti.ActionGroupoid.invariantFormsEquivQuotient_wedgeWith`: the identification with
+  forms on the orbit manifold commutes with the exterior derivative and with wedge products.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 2, for differential forms on an
-  orbifold as the forms on the objects of a presenting groupoid with `s^* φ = t^* φ`.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1, for
+  orbifold as the forms on the objects of a presenting groupoid with $`s^* \varphi = t^* \varphi`.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1, for
   action groupoids.
 -/
 
@@ -79,9 +84,9 @@ variable {I G X F k}
 
 variable [ContMDiffConstSMul I ∞ G X]
 
-/-- At an arrow labelled `g`, the pullback of a form on `X` along the point underlying the target
-is the pullback along the point underlying the source of its translate by `g`: on the open slice
-of arrows labelled `g`, the target is the translate of the source by `g`. -/
+/-- At an arrow labelled $`g`, the pullback of a form on {lean}`X` along the point underlying the
+target is the pullback along the point underlying the source of its translate by $`g`: on the open
+slice of arrows labelled $`g`, the target is the translate of the source by $`g`. -/
 private theorem mpullback_back_right_apply (α : RoughForm I X F k)
     (a : Quiver.Total (ActionCategory G X)) :
     mpullback I I (fun b : Quiver.Total (ActionCategory G X) ↦ b.right.back) α a =
@@ -94,8 +99,8 @@ private theorem mpullback_back_right_apply (α : RoughForm I X F k)
     ((isLocalDiffeomorph_back_left I ∞ G X).contMDiff.mdifferentiableAt (by simp))
     ((contMDiff_const_smul (I := I) (n := ∞) a.hom.hom).mdifferentiableAt (by simp))]
 
-/-- A rough form on `X` has the same pullbacks along the points underlying the source and the
-target of the arrows of `G ⋉ X` exactly when every element of `G` preserves it. -/
+/-- A rough form on {lean}`X` has the same pullbacks along the points underlying the source and the
+target of the arrows of $`G \ltimes X` exactly when every element of {lean}`G` preserves it. -/
 private theorem mpullback_back_left_eq_mpullback_back_right_iff (α : RoughForm I X F k) :
     mpullback I I (fun b : Quiver.Total (ActionCategory G X) ↦ b.left.back) α =
         mpullback I I (fun b : Quiver.Total (ActionCategory G X) ↦ b.right.back) α ↔
@@ -117,8 +122,8 @@ private theorem mpullback_back_left_eq_mpullback_back_right_iff (α : RoughForm 
 
 variable [IsManifold I ∞ X]
 
-/-- A form on `X`, transported to the objects of `G ⋉ X`, is invariant exactly when every element
-of `G` preserves it. -/
+/-- A form on {lean}`X`, transported to the objects of $`G \ltimes X`, is invariant exactly when
+every element of {lean}`G` preserves it. -/
 theorem mpullback_objectDiffeomorph_mem_invariantForms_iff {α : SmoothForm I X F k} :
     SmoothForm.mpullback (objectDiffeomorph I ∞ G X) (objectDiffeomorph I ∞ G X).contMDiff α ∈
         invariantForms I I (isLocalDiffeomorph_source I ∞ G X).contMDiff
@@ -130,8 +135,8 @@ theorem mpullback_objectDiffeomorph_mem_invariantForms_iff {α : SmoothForm I X 
     objectDiffeomorph_apply]
   exact mpullback_back_left_eq_mpullback_back_right_iff α.val
 
-/-- A form on the objects of `G ⋉ X` is invariant exactly when every element of `G` preserves the
-corresponding form on `X`. -/
+/-- A form on the objects of $`G \ltimes X` is invariant exactly when every element of {lean}`G`
+preserves the corresponding form on {lean}`X`. -/
 theorem mem_invariantForms_iff_forall_mpullback_smul
     {φ : SmoothForm I (ActionCategory G X) F k} :
     φ ∈ invariantForms I I (isLocalDiffeomorph_source I ∞ G X).contMDiff
@@ -154,7 +159,7 @@ variable [Group G] [TopologicalSpace G] [DiscreteTopology G] [MulAction G X]
 
 variable {I G X F k}
 
-/-- The pullback of a form on the orbit manifold to the objects of `G ⋉ X` is invariant. -/
+/-- The pullback of a form on the orbit manifold to the objects of $`G \ltimes X` is invariant. -/
 theorem mpullback_quotientMk_mem_invariantForms
     (β : SmoothForm I (MulAction.orbitRel.Quotient G X) F k) :
     SmoothForm.mpullback (Quotient.mk (MulAction.orbitRel G X) ∘ objectDiffeomorph I ∞ G X)
@@ -170,9 +175,9 @@ theorem mpullback_quotientMk_mem_invariantForms
   exact funext fun x ↦ Quotient.sound (MulAction.mem_orbit x g)
 
 variable (I G X F k) in
-/-- For a free, properly discontinuous action, the invariant forms on the objects of `G ⋉ X` are
-the forms on the orbit manifold `X / G`: a form on `X / G` corresponds to its pullback along the
-orbit map, and an invariant form to its descent. -/
+/-- For a free, properly discontinuous action, the invariant forms on the objects of $`G \ltimes X`
+are the forms on the orbit manifold $`X / G`: a form on $`X / G` corresponds to its pullback along
+the orbit map, and an invariant form to its descent. -/
 def invariantFormsEquivQuotient :
     invariantForms I I (isLocalDiffeomorph_source I ∞ G X).contMDiff
         (contMDiff_target I ∞ G X) F k ≃ₗ[ℝ] SmoothForm I (MulAction.orbitRel.Quotient G X) F k :=

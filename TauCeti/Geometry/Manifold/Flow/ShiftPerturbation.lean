@@ -12,71 +12,79 @@ import TauCeti.Geometry.Manifold.Flow.Locality
 import TauCeti.Geometry.Manifold.Flow.RestPoint
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Chart.PartialDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flow-box translations of a closed orbit on a manifold
 
-Let `v` be a smooth vector field on a smooth manifold `M` with finite-dimensional boundaryless
-model `E`, and let the trajectory of `p` be defined up to a time `T₀ > 0` without returning to `p`
-in `(0, T₀)`, as for a closed orbit of least period `T₀`. This file perturbs `v` near `p` by a
-linear family of smooth vector fields `w ↦ W · w`, `w ∈ E`, supported in a compact subset of any
-prescribed neighbourhood of `p`, so that the perturbed time-`T₀` map near `p` is the time-`T₀` map
-of `v` after a translation in every direction transverse to the field.
+Let $`v` be a smooth vector field on a smooth manifold $`M` with finite-dimensional boundaryless
+model $`E`, and let the trajectory of $`p` be defined up to a time $`T_0 > 0` without returning to
+$`p` in $`(0, T_0)`, as for a closed orbit of least period $`T_0`. This file perturbs $`v` near $`p`
+by a linear family of smooth vector fields $`w \mapsto W \cdot w`, $`w \in E`, supported in a
+compact subset of any prescribed neighbourhood of $`p`, so that the perturbed time-$`T_0` map near
+$`p` is the time-$`T_0` map of $`v` after a translation in every direction transverse to the field.
 
-**The perturbation.** A partial diffeomorphism `φ` centred at `p` straightens `v` to a constant
-field `u`, and up to a short time `σ < T₀` the trajectory of `p` is the image under `φ⁻¹` of the
-axis segment `[0, σ] • u` (`TauCeti.exists_partialDiffeomorph_axis`). Fix `ℓ` with `ℓ u = 1`, so
-that `P w = w - ℓ w • u` projects onto the transverse hyperplane `ker ℓ`. The cut-off transverse
-shift fields of `TauCeti.Geometry.Manifold.Flow.Transverse.Shift` form a smooth family
-`Z : E → (E →L[ℝ] E)`, supported in a compact part of the flow box, such that the time-`σ` map of
-`u + Z(·) w` is `z ↦ z + σ • u + P w` for small `w` and `z`
-(`TauCeti.exists_contDiff_flowOf_add_apply_eq`). It is transplanted through `φ` as
-`W x = (dφ_x)⁻¹ ∘ Z (φ x)` (`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_apply_eq`), whose
-time-`σ` maps are `φ⁻¹ z ↦ φ⁻¹ (z + σ • u + P w)`
-(`TauCeti.exists_linearMap_flowOf_add_symm_eq_symm_add`).
+*The perturbation.* A partial diffeomorphism $`\varphi` centred at $`p` straightens $`v` to a
+constant field $`u`, and up to a short time $`\sigma < T_0` the trajectory of $`p` is the image
+under $`\varphi^{-1}` of the axis segment $`[0, \sigma] \cdot u`
+({name}`TauCeti.exists_partialDiffeomorph_axis`). Fix $`\mathcal{l}` with $`\mathcal{l} u = 1`, so
+that $`P w = w - \mathcal{l} w \cdot u` projects onto the transverse hyperplane $`\ker \mathcal{l}`.
+The cut-off transverse shift fields of {module}`TauCeti.Geometry.Manifold.Flow.Transverse.Shift`
+form a smooth family $`Z`, assigning to each point of $`E` a continuous $`\mathbb{R}`-linear map
+from $`E` to $`E`, supported in a compact part of the flow box, such that the time-$`\sigma` map of
+$`u + Z(\cdot) w` is $`z \mapsto z + \sigma \cdot u + P w` for small $`w` and $`z`
+({name}`TauCeti.exists_contDiff_flowOf_add_apply_eq`). It is transplanted through $`\varphi` as
+$`W x = (d\varphi_x)^{-1} \circ Z(\varphi(x))`
+({name}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_apply_eq`), whose time-$`\sigma` maps are
+$`\varphi^{-1} z \mapsto \varphi^{-1}(z + \sigma \cdot u + P w)`
+({forward}`TauCeti.exists_linearMap_flowOf_add_symm_eq_symm_add`).
 
-The support of `W` avoids the rest of the trajectory, `{Φ_t(p) : σ ≤ t ≤ T₀}`: this is where the
-absence of returns to `p` enters, since the trajectory then meets each point of the axis segment
-`(0, σ) • u` only once (`TauCeti.flowOf_ne_flowOf_of_lt`). So a point near `p` first crosses the
-flow box, where the perturbed field translates it by `P w`, and then follows `v`, which is
-unperturbed near the rest of the trajectory (`TauCeti.mfderiv_flowOf_add_eq_of_eqOn`). Flowing the
-translated point through the box by `v` instead gives the same point
-(`PartialDiffeomorph.flowOf_symm_eq_symm_add_smul`), so
+The support of $`W` avoids the rest of the trajectory, $`\{\Phi_t(p) : \sigma \le t \le T_0\}`: this
+is where the absence of returns to $`p` enters, since the trajectory then meets each point of the
+axis segment $`(0, \sigma) \cdot u` only once ({name}`TauCeti.flowOf_ne_flowOf_of_lt`). So a point
+near $`p` first crosses the flow box, where the perturbed field translates it by $`P w`, and then
+follows $`v`, which is unperturbed near the rest of the trajectory
+({name}`TauCeti.mfderiv_flowOf_add_eq_of_eqOn`). Flowing the translated point through the box by
+$`v` instead gives the same point ({name}`PartialDiffeomorph.flowOf_symm_eq_symm_add_smul`), so
 
-`Φ^{v + W · w}_{T₀}(φ⁻¹ z) = Φ^v_{T₀}(φ⁻¹ (z + P w))`
+$`\Phi^{v + W \cdot w}_{T_0}(\varphi^{-1} z) = \Phi^v_{T_0}(\varphi^{-1}(z + P w))`
 
-for all small `w` and `z` (`TauCeti.exists_linearMap_flowOf_add_eq_flowOf_add_sub`). In particular
-the derivative `D` of `w ↦ Φ^{v + W · w}_{T₀}(p)` at `w = 0` is `dΦ^v_{T₀} ∘ dφ⁻¹ ∘ P`, and since
-`dφ⁻¹ u = v p` and `dΦ^v_{T₀}` is invertible and carries `v p` to the field at `Φ^v_{T₀}(p)`,
+for all small $`w` and $`z` ({forward}`TauCeti.exists_linearMap_flowOf_add_eq_flowOf_add_sub`). In
+particular the derivative $`D` of $`w \mapsto \Phi^{v + W \cdot w}_{T_0}(p)` at $`w = 0` is
+$`d\Phi^v_{T_0} \circ d\varphi^{-1} \circ P`, and since $`d\varphi^{-1} u = v(p)` and
+$`d\Phi^v_{T_0}` is invertible and carries $`v(p)` to the field at $`\Phi^v_{T_0}(p)`,
 
-`range D + ℝ ∙ v (Φ^v_{T₀}(p)) = T_{Φ^v_{T₀}(p)} M`
+$`\operatorname{range} D + \mathbb{R} \cdot v(\Phi^v_{T_0}(p)) = T_{\Phi^v_{T_0}(p)} M`
 
-(`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top`). This is the transversality
-input of the Kupka–Smale argument for closed orbits: for a closed orbit of period `T₀`, since
-`d/dt Φ_t(p) = v p`, the closed-orbit equation `Φ^{v + W · w}_t(x) = x` has, at
-`(w, t, x) = (0, T₀, p)`, a derivative which is onto `T_p M` already in the directions of `w` and
-`t`. This controls the closed orbits through points near `p` with period near `T₀`; orbits with
-period near a multiple of `T₀` are not covered. The flow-box dilations of
-`TauCeti.Geometry.Manifold.Flow.DilationPerturbation` instead keep the orbit fixed and rescale its
-linearized return map, so they do not move the time-`T₀` image of `p`.
+({forward}`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top`). This is the
+transversality input of the Kupka–Smale argument for closed orbits: for a closed orbit of period
+$`T_0`, since $`d/dt \Phi_t(p) = v p`, the closed-orbit equation $`\Phi^{v + W \cdot w}_t(x) = x`
+has, at $`(w, t, x) = (0, T_0, p)`, a derivative which is onto $`T_p M` already in the directions of
+$`w` and $`t`. This controls the closed orbits through points near $`p` with period near $`T_0`;
+orbits with period near a multiple of $`T_0` are not covered. The flow-box dilations of
+{module -checked}`TauCeti.Geometry.Manifold.Flow.DilationPerturbation` instead keep the orbit fixed
+and rescale its linearized return map, so they do not move the time-$`T_0` image of $`p`.
 
 ## Main results
 
-* `TauCeti.exists_linearMap_flowOf_add_symm_eq_symm_add`: in a chart straightening `v`, a smooth
-  compactly supported linear family `W` of vector fields whose time-`σ` maps translate by
-  `w - ℓ w • u` across the flow box.
-* `TauCeti.exists_linearMap_flowOf_add_eq_flowOf_add_sub`: a smooth compactly supported linear
-  family `W` of vector fields near `p` such that the time-`T₀` map of `v + W · w` near `p` is the
-  time-`T₀` map of `v` after the translation by `w - ℓ w • u` in a chart straightening `v`.
-* `TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top`: a compactly supported linear
-  family of smooth perturbations of `v` near `p` whose time-`T₀` images of `p` move in every
-  direction transverse to the field.
+* {forward}`TauCeti.exists_linearMap_flowOf_add_symm_eq_symm_add`: in a chart straightening $`v`, a
+  smooth compactly supported linear family $`W` of vector fields whose time-$`\sigma` maps translate
+  by $`w - \mathcal{l} w \cdot u` across the flow box.
+* {forward}`TauCeti.exists_linearMap_flowOf_add_eq_flowOf_add_sub`: a smooth compactly supported
+  linear family $`W` of vector fields near $`p` such that the time-$`T_0` map of $`v + W \cdot w`
+  near $`p` is the time-$`T_0` map of $`v` after the translation by $`w - \mathcal{l} w \cdot u` in
+  a chart straightening $`v`.
+* {forward}`TauCeti.exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top`: a compactly supported
+  linear family of smooth perturbations of $`v` near $`p` whose time-$`T_0` images of $`p` move in
+  every direction transverse to the field.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2 (local perturbations of closed orbits in flow boxes).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -93,13 +101,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [I.Boundaryless] [IsManifold I ∞ M]
 
-/-- **Flow-box shifts on a manifold.** Let a smooth partial diffeomorphism `φ` onto an open subset
-of the model space carry a `C¹` vector field `v` to the constant field `u`, let `ℓ u = 1` and
-`σ > 0`, let `U ⊆ φ.target` be an open set containing the axis segment `[0, σ] • u`, and `V` an
-open set containing the open segment `(0, σ) • u`. There is a family `W x : E →L[ℝ] T_x M` such that
-every `x ↦ W x w` is a smooth vector field, `W` vanishes outside a compact subset of
-`φ⁻¹ (U ∩ V)`, and for all small `w` and `z` the time-`σ` map of `v + W · w` carries `φ⁻¹ z` to
-`φ⁻¹ (z + σ • u + (w - ℓ w • u))`. -/
+/-- *Flow-box shifts on a manifold.* Let a smooth partial diffeomorphism {lean}`φ` onto an open
+subset of the model space carry a $`C^1` vector field {lean}`v` to the constant field {lean}`u`, let
+{lean}`ℓ u = 1` and $`\sigma > 0`, let {lean}`U ⊆ φ.target` be an open set containing the axis
+segment $`[0, \sigma] \cdot u`, and {lean}`V` an open set containing the open segment
+$`(0, \sigma) \cdot u`. There is a family $`W x`, continuous $`\mathbb{R}`-linear maps from $`E` to
+$`T_x M`, such that every $`x \mapsto W x w` is a smooth vector field, $`W` vanishes outside a
+compact subset of $`\varphi^{-1} (U \cap V)`, and for all small $`w` and $`z` the time-{lean}`σ` map
+of $`v + W \cdot w` carries $`\varphi^{-1} z` to
+$`\varphi^{-1} (z + \sigma \cdot u + (w - \mathcal{l} w \cdot u))`. -/
 theorem exists_linearMap_flowOf_add_symm_eq_symm_add {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (φ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞) {u : E}
@@ -169,10 +179,11 @@ theorem exists_linearMap_flowOf_add_symm_eq_symm_add {v : (x : M) → TangentSpa
   exact ⟨hdom, heq⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **The flow box away from the rest of the trajectory.** In a chart `φ` in which the trajectory
-of `p` runs along the axis segment `[0, σ] • u` up to time `σ`, let `p` not return to itself in
-`(0, T₀)`, with `σ ≤ T₀`. Then some open set `V` contains the open segment `(0, σ) • u`, and no
-point `φ⁻¹ z` with `z ∈ V` lies on the trajectory of `p` between the times `σ` and `T₀`. -/
+/-- *The flow box away from the rest of the trajectory.* In a chart {lean}`φ` in which the
+trajectory of {lean}`p` runs along the axis segment $`[0, \sigma] \cdot u` up to time {lean}`σ`, let
+{lean}`p` not return to itself in $`(0, T_0)`, with $`\sigma \le T_0`. Then some open set $`V`
+contains the open segment $`(0, \sigma) \cdot u`, and no point $`\varphi^{-1} z` with $`z \in V`
+lies on the trajectory of {lean}`p` between the times {lean}`σ` and {lean}`T₀`. -/
 private theorem exists_isOpen_forall_flowOf_ne_symm {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {p : M} {T₀ σ : ℝ}
     (hP : (T₀, p) ∈ flowDomain v) (hmin : ∀ t ∈ Ioo 0 T₀, flowOf v t p ≠ p)
@@ -193,10 +204,11 @@ private theorem exists_isOpen_forall_flowOf_ne_symm {v : (x : M) → TangentSpac
   rw [← haxis τ hτ] at hts
   exact flowOf_ne_flowOf_of_lt hv hmin hτ.1 (hτ.2.trans_le ht.1) ht.2 hts.symm
 
-/-- **Leaving the flow box away from a closed set.** In a chart `φ` in which the trajectory of `p`
-passes `φ⁻¹ (σ • u)` at time `σ`, let the rest of the trajectory, up to time `T₀`, avoid a closed
-set `K`. Then for all small `y` the segment `y + [0, σ] • u` lies in the target of `φ`, and the
-trajectory of `φ⁻¹ (y + σ • u)` is defined and avoids `K` up to time `T₀ - σ`. -/
+/-- *Leaving the flow box away from a closed set.* In a chart {lean}`φ` in which the trajectory of
+{lean}`p` passes $`\varphi^{-1} (\sigma \cdot u)` at time {lean}`σ`, let the rest of the trajectory,
+up to time {lean}`T₀`, avoid a closed set {lean}`K`. Then for all small $`y` the segment
+$`y + [0, \sigma] \cdot u` lies in the target of {lean}`φ`, and the trajectory of
+$`\varphi^{-1} (y + \sigma \cdot u)` is defined and avoids {lean}`K` up to time $`T_0 - \sigma`. -/
 private theorem exists_pos_forall_flowOf_symm_add_smul_mem_compl
     {v : (x : M) → TangentSpace I x} (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (φ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞) {p : M} {u : E} {σ T₀ r : ℝ} {K : Set M}
@@ -242,15 +254,17 @@ private theorem exists_pos_forall_flowOf_symm_add_smul_mem_compl
   have hyt := h₁ y (mem_ball_zero_iff.2 (hy.trans_le (min_le_right _ _)))
   exact ⟨(hyt _ right_mem_uIcc).1, fun s hs ↦ (hyt s hs).2⟩
 
-/-- **Translating the time-`T₀` map by a flow-box shift.** Let `v` be a smooth vector field on a
-smooth manifold with finite-dimensional boundaryless model, and let the trajectory of `p` be defined
-up to time `T₀ > 0` and not return to `p` in `(0, T₀)`, as for a closed orbit of least period `T₀`.
-For every neighbourhood `N` of `p` there are a smooth partial diffeomorphism `φ` centred at `p`
-carrying `v` to a constant field `u`, a functional `ℓ` with `ℓ u = 1`, and a family
-`W x : E →L[ℝ] T_x M` of smooth vector fields `x ↦ W x w`, vanishing outside a compact subset of
-`N`, such that for all small `w` and `z` the time-`T₀` map of `v + W · w` at `φ⁻¹ z` is the
-time-`T₀` map of `v` at the point `φ⁻¹ (z + (w - ℓ w • u))`, translated in the direction
-`w - ℓ w • u` transverse to the field. -/
+/-- *Translating the time-{lean}`T₀` map by a flow-box shift.* Let {lean}`v` be a smooth vector
+field on a smooth manifold with finite-dimensional boundaryless model, and let the trajectory of
+{lean}`p` be defined up to time $`T_0 > 0` and not return to {lean}`p` in $`(0, T_0)`, as for a
+closed orbit of least period {lean}`T₀`. For every neighbourhood {lean}`N` of {lean}`p` there are a
+smooth partial diffeomorphism $`\varphi` centred at {lean}`p` carrying {lean}`v` to a constant field
+$`u`, a functional $`\mathcal{l}` with $`\mathcal{l} u = 1`, and a family $`W x`, continuous
+$`\mathbb{R}`-linear maps from $`E` to $`T_x M`, of smooth vector fields $`x \mapsto W x w`,
+vanishing outside a compact subset of {lean}`N`, such that for all small $`w` and $`z` the
+time-{lean}`T₀` map of $`v + W \cdot w` at $`\varphi^{-1} z` is the time-{lean}`T₀` map of {lean}`v`
+at the point $`\varphi^{-1} (z + (w - \mathcal{l} w \cdot u))`, translated in the direction
+$`w - \mathcal{l} w \cdot u` transverse to the field. -/
 theorem exists_linearMap_flowOf_add_eq_flowOf_add_sub {v : (x : M) → TangentSpace I x} {p : M}
     {T₀ : ℝ} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hT₀ : 0 < T₀) (hP : (T₀, p) ∈ flowDomain v) (hmin : ∀ t ∈ Ioo 0 T₀, flowOf v t p ≠ p)
@@ -314,15 +328,17 @@ theorem exists_linearMap_flowOf_add_eq_flowOf_add_sub {v : (x : M) → TangentSp
   exact ⟨hw_dom', hv_dom',
     hw_eq'.trans ((congrArg (flowOf v (T₀ - σ)) hv_eq).symm.trans hv_eq')⟩
 
-/-- **Flow-box translations move the time-`T₀` image transversally.** Let `v` be a smooth vector
-field on a smooth manifold with finite-dimensional boundaryless model `E`, and let the trajectory of
-`p` be defined up to time `T₀ > 0` and not return to `p` in `(0, T₀)`, as for a closed orbit of
-least period `T₀`. For every neighbourhood `N` of `p` there is a linear family `W` of smooth vector
-fields, vanishing outside a compact subset of `N`, such that for all small `w` the trajectory of
-`p` under the perturbed field `v + W · w` is defined up to time `T₀`, and the derivative `D` at
-`w = 0` of its time-`T₀` image `w ↦ Φ^{v + W · w}_{T₀}(p)` has range transverse to the field:
-`range D + ℝ ∙ v (Φ^v_{T₀}(p))` is the whole tangent space at `Φ^v_{T₀}(p)`. For a closed orbit,
-`Φ^v_{T₀}(p) = p`, this is `range D + ℝ ∙ v p = T_p M`. -/
+/-- *Flow-box translations move the time-{lean}`T₀` image transversally.* Let {lean}`v` be a smooth
+vector field on a smooth manifold with finite-dimensional boundaryless model {lean}`E`, and let the
+trajectory of {lean}`p` be defined up to time $`T_0 > 0` and not return to {lean}`p` in $`(0, T_0)`,
+as for a closed orbit of least period {lean}`T₀`. For every neighbourhood {lean}`N` of {lean}`p`
+there is a linear family $`W` of smooth vector fields, vanishing outside a compact subset of
+{lean}`N`, such that for all small $`w` the trajectory of {lean}`p` under the perturbed field
+$`v + W \cdot w` is defined up to time {lean}`T₀`, and the derivative $`D` at $`w = 0` of its
+time-{lean}`T₀` image $`w \mapsto \Phi^{v + W \cdot w}_{T_0}(p)` has range transverse to the field:
+$`\operatorname{range} D + \mathbb{R} \cdot v(\Phi^v_{T_0}(p))` is the whole tangent space at
+$`\Phi^v_{T_0}(p)`. For a closed orbit, $`\Phi^v_{T_0}(p) = p`, this is
+$`\operatorname{range} D + \mathbb{R} \cdot v(p) = T_p M`. -/
 theorem exists_hasMFDerivAt_flowOf_add_range_sup_span_eq_top {v : (x : M) → TangentSpace I x}
     {p : M} {T₀ : ℝ} (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hT₀ : 0 < T₀) (hP : (T₀, p) ∈ flowDomain v) (hmin : ∀ t ∈ Ioo 0 T₀, flowOf v t p ≠ p)

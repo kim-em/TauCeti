@@ -8,37 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Flow.Parametric
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows of families of vector fields
 
-Let `X a` be a family of time-dependent vector fields on a manifold `M`, indexed by the points `a`
-of a parameter manifold `N`, and jointly `C^n` in the parameter, the time and the point. The
-time-dependent flow `φ^a_{s, t} = TauCeti.timeDependentFlowOf (X a) s t` of each field is read off
-the flow of its suspension `(t, x) ↦ (1, X a t x)` on `ℝ × M`
-(`TauCeti.timeDependentSuspensionField`). These suspensions form a jointly `C^n` family of
-autonomous vector fields on `ℝ × M` indexed by `N`
-(`TauCeti.contMDiff_timeDependentSuspensionField_param`), to which the regularity of the flows of
-families of vector fields (`TauCeti.contMDiffAt_flowOf_param`) applies. So, on a boundaryless
-manifold modelled on a complete normed space, for `1 ≤ n`:
+Let $`X(a)` be a family of time-dependent vector fields on a manifold $`M`, indexed by the points
+$`a` of a parameter manifold $`N`, and jointly $`C^n` in the parameter, the time and the point. The
+time-dependent flow $`\varphi^a_{s, t} = ` {name}`TauCeti.timeDependentFlowOf` applied to $`X(a)`,
+$`s` and $`t` of each field is read off the flow of its suspension $`(t, x) \mapsto (1, X a t x)` on
+$`\mathbb{R} \times M` ({name}`TauCeti.timeDependentSuspensionField`). These suspensions form a
+jointly $`C^n` family of autonomous vector fields on $`\mathbb{R} \times M` indexed by $`N`
+({forward}`TauCeti.contMDiff_timeDependentSuspensionField_param`), to which the regularity of the
+flows of families of vector fields ({name}`TauCeti.contMDiffAt_flowOf_param`) applies. So, on a
+boundaryless manifold modelled on a complete normed space, for $`1 \le n`:
 
-* the quadruples `(a, (s, t), x)` such that the flow of `X a` from time `s` to time `t` is defined
-  at `x` form a neighbourhood of each of their points
-  (`TauCeti.eventually_mem_timeDependentFlowDomain_param`);
-* the flow is jointly `C^n` in the parameter, the two times and the point wherever it is defined
-  (`TauCeti.contMDiffAt_timeDependentFlowOf_param`);
-* on a compact manifold, where every flow is defined at all times, the flow is jointly `C^n`
-  everywhere (`TauCeti.contMDiff_timeDependentFlowOf_param`), and in particular so is the family
-  `(a, x) ↦ φ^a_{s, t} x` of time maps between two fixed times
-  (`TauCeti.contMDiff_uncurry_timeDependentFlowOf_param`).
+* the quadruples $`(a, (s, t), x)` such that the flow of $`X(a)` from time $`s` to time $`t` is
+  defined at $`x` form a neighbourhood of each of their points
+  ({forward}`TauCeti.eventually_mem_timeDependentFlowDomain_param`);
+* the flow is jointly $`C^n` in the parameter, the two times and the point wherever it is defined
+  ({forward}`TauCeti.contMDiffAt_timeDependentFlowOf_param`);
+* on a compact manifold, where every flow is defined at all times, the flow is jointly $`C^n`
+  everywhere ({forward}`TauCeti.contMDiff_timeDependentFlowOf_param`), and in particular so is the
+  family $`(a, x) \mapsto \varphi^a_{s, t} x` of time maps between two fixed times
+  ({forward}`TauCeti.contMDiff_uncurry_timeDependentFlowOf_param`).
 
 The last statement is the regularity in the parameter of a one-parameter family of transition
-diffeomorphisms `φ^λ_{s, t}`, which is what the transversality theory of one-parameter families of
-time-dependent vector fields differentiates.
+diffeomorphisms $`\varphi^\lambda_{s, t}`, which is what the transversality theory of one-parameter
+families of time-dependent vector fields differentiates.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.48 (time-dependent flows, through the suspension) and Appendix D
   (smooth dependence of solutions of ordinary differential equations on parameters).
 -/
@@ -58,10 +61,10 @@ variable {E H M F G N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topol
   [TopologicalSpace N] [ChartedSpace G N]
   {X : N → ℝ → (x : M) → TangentSpace I x}
 
-/-- **The suspensions of a family of time-dependent fields form a family.** If the family `X` of
-time-dependent vector fields on `M` is jointly `C^n` in the parameter, the time and the point,
-then the suspensions `(t, x) ↦ (1, X a t x)` form a jointly `C^n` family of vector fields on
-`ℝ × M` indexed by `N`. -/
+/-- *The suspensions of a family of time-dependent fields form a family.* If the family {lean}`X` of
+time-dependent vector fields on {lean}`M` is jointly $`C^n` in the parameter, the time and the
+point, then the suspensions $`(t, x) \mapsto (1, X a t x)` form a jointly $`C^n` family of vector
+fields on $`\mathbb{R} \times M` indexed by {lean}`N`. -/
 theorem contMDiff_timeDependentSuspensionField_param [IsManifold I 1 M] {n : ℕ∞ω}
     (hX : ContMDiff (J.prod (𝓘(ℝ).prod I)) I.tangent n
       (fun z : N × ℝ × M ↦ (⟨z.2.2, X z.1 z.2.1 z.2.2⟩ : TangentBundle I M))) :
@@ -78,10 +81,10 @@ section Flow
 variable [T2Space M] [BoundarylessManifold I M] [CompleteSpace E] [CompleteSpace F] [T2Space N]
   [BoundarylessManifold J N] [IsManifold I 1 M] [IsManifold J 1 N] {a₀ : N} {s t : ℝ} {x : M}
 
-/-- **The domain of the flows of a family is open.** If the family `X` of time-dependent vector
-fields is jointly `C¹` and the flow of `X a₀` from time `s` to time `t` is defined at `x`, then for
-`(a, (s', t'), x')` near `(a₀, (s, t), x)` the flow of `X a` from time `s'` to time `t'` is
-defined at `x'`. -/
+/-- *The domain of the flows of a family is open.* If the family {lean}`X` of time-dependent vector
+fields is jointly $`C^1` and the flow of {lean}`X a₀` from time {lean}`s` to time {lean}`t` is
+defined at {lean}`x`, then for $`(a, (s', t'), x')` near $`(a_0, (s, t), x)` the flow of $`X(a)`
+from time $`s'` to time $`t'` is defined at $`x'`. -/
 theorem eventually_mem_timeDependentFlowDomain_param
     (hX : ContMDiff (J.prod (𝓘(ℝ).prod I)) I.tangent 1
       (fun z : N × ℝ × M ↦ (⟨z.2.2, X z.1 z.2.1 z.2.2⟩ : TangentBundle I M)))
@@ -97,10 +100,10 @@ theorem eventually_mem_timeDependentFlowDomain_param
     with y hy
   exact mem_timeDependentFlowDomain.2 hy
 
-/-- **The flows of a family are jointly `C^n`.** If the family `X` of time-dependent vector fields
-is jointly `C^n` in the parameter, the time and the point, with `1 ≤ n`, and the flow of `X a₀`
-from time `s` to time `t` is defined at `x`, then `(a, (s', t'), x') ↦ φ^a_{s', t'} x'` is `C^n` at
-`(a₀, (s, t), x)`. -/
+/-- *The flows of a family are jointly $`C^n`.* If the family {lean}`X` of time-dependent vector
+fields is jointly $`C^n` in the parameter, the time and the point, with $`1 \le n`, and the flow of
+{lean}`X a₀` from time {lean}`s` to time {lean}`t` is defined at {lean}`x`, then
+$`(a, (s', t'), x') \mapsto \varphi^a_{s', t'} x'` is $`C^n` at $`(a_0, (s, t), x)`. -/
 theorem contMDiffAt_timeDependentFlowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     [IsManifold J n N]
     (hX : ContMDiff (J.prod (𝓘(ℝ).prod I)) I.tangent n
@@ -129,9 +132,9 @@ theorem contMDiffAt_timeDependentFlowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsMan
 
 variable [CompactSpace M]
 
-/-- **The flows of a family on a compact manifold are jointly `C^n`.** On a compact manifold, if
-the family `X` of time-dependent vector fields is jointly `C^n` in the parameter, the time and the
-point, with `1 ≤ n`, then `(a, (s, t), x) ↦ φ^a_{s, t} x` is `C^n`. -/
+/-- *The flows of a family on a compact manifold are jointly $`C^n`.* On a compact manifold, if the
+family {lean}`X` of time-dependent vector fields is jointly $`C^n` in the parameter, the time and
+the point, with $`1 \le n`, then $`(a, (s, t), x) \mapsto \varphi^a_{s, t} x` is $`C^n`. -/
 theorem contMDiff_timeDependentFlowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     [IsManifold J n N]
     (hX : ContMDiff (J.prod (𝓘(ℝ).prod I)) I.tangent n
@@ -147,10 +150,10 @@ theorem contMDiff_timeDependentFlowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManif
     (mem_timeDependentFlowDomain.2
       ((isCompleteVectorField_timeDependentSuspensionField_of_compactSpace hXa).mem_flowDomain _ _))
 
-/-- **The time maps of the flows of a family on a compact manifold are jointly `C^n`.** On a
-compact manifold, if the family `X` of time-dependent vector fields is jointly `C^n` in the
-parameter, the time and the point, with `1 ≤ n`, then for all times `s` and `t` the map
-`(a, x) ↦ φ^a_{s, t} x` is `C^n`. -/
+/-- *The time maps of the flows of a family on a compact manifold are jointly $`C^n`.* On a compact
+manifold, if the family {lean}`X` of time-dependent vector fields is jointly $`C^n` in the
+parameter, the time and the point, with $`1 \le n`, then for all times {lean}`s` and {lean}`t` the
+map $`(a, x) \mapsto \varphi^a_{s, t} x` is $`C^n`. -/
 theorem contMDiff_uncurry_timeDependentFlowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     [IsManifold J n N]
     (hX : ContMDiff (J.prod (𝓘(ℝ).prod I)) I.tangent n

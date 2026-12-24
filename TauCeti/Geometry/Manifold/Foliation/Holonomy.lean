@@ -9,6 +9,8 @@ public import Mathlib.Order.Filter.Germ.Basic
 public import TauCeti.Geometry.Manifold.Foliation.Sliding
 import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of holonomy germs
 
@@ -20,7 +22,7 @@ agreement from the starting point to the ending transversal.
 
 ## References
 
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008), §2.2,
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008), §2.2,
   arXiv:math/0504095v2, p. 8.
 -/
 

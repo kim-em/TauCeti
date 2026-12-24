@@ -36,7 +36,8 @@ $`y \mapsto \beta(y) \cdot g(\varphi(y))` on $`M`, where
 $`\varphi = \operatorname{extChartAt}(I, x_0)` and $`\beta` is a bump function at $`x_0`; applying
 $`P` and reading the result in the chart gives a local operator on the model space. Its finite order
 near $`\varphi x_0` gives a common order at all points of a neighbourhood of $`x_0`, and a function
-in $`I_y^{r + 1}` has a chart expression in $`\varphi` whose $`r`-jet vanishes at $`\varphi y` (this is
+in $`I_y^{r + 1}` has a chart expression in $`\varphi` whose $`r`-jet vanishes
+at $`\varphi y` (this is
 {name}`TauCeti.iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow_of_mem_source`
 (a variant of
 {name}`TauCeti.iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`). A

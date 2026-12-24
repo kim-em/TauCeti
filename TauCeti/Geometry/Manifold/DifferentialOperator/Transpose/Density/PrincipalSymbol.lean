@@ -9,45 +9,51 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Sec
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Density.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a density transpose
 
-Let `V` and `W` be smooth real vector bundles of finite rank over a σ-compact Hausdorff manifold
-`M`, and let `|Λ|` be its density line. If `Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` is a density
-transpose (`LinearMap.IsDensityTranspose`) of a differential operator `P : Γ(V) → Γ(W)` of order at
-most `m`, and `Q` is a differential operator of order at most `m` too, then the geometric principal
-symbol (`TauCeti.sectionPrincipalSymbol`) of `Q` is `(-1) ^ m` times the fibrewise transpose of
-that of `P`:
+Let $`V` and $`W` be smooth real vector bundles of finite rank over a σ-compact Hausdorff manifold
+$`M`, and let $`|\Lambda|` be its density line. If
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` is a
+density transpose ({name}`LinearMap.IsDensityTranspose`) of a differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most $`m`, and $`Q` is a differential operator of order
+at most $`m` too, then the geometric principal symbol ({name}`TauCeti.sectionPrincipalSymbol`) of
+$`Q` is $`(-1)^m` times the fibrewise transpose of that of $`P`:
 
-`σ_geom(Q)(ξ) τ = (-1) ^ m τ ∘ σ_geom(P)(ξ)` for `ξ ∈ T_x*M` and `τ : W_x → |Λ|_x`.
+$`\sigma_{\mathrm{geom}}(Q)(\xi)\,\tau = (-1)^m \tau \circ \sigma_{\mathrm{geom}}(P)(\xi)` for
+$`\xi \in T_x\cdot M` and $`\tau : W_x \to |\Lambda|_x`.
 
-Without boundary every differential operator `P` has a density transpose `Pᵗ`, of the same order
-(`LinearMap.densityTranspose`), so this computes the principal symbol of `Pᵗ`
-(`LinearMap.sectionPrincipalSymbol_densityTranspose_apply_apply`). The transpose is the operator
-through which `P` acts on distributional sections of `V`; unlike the formal adjoint
-(`LinearMap.IsFormalAdjoint.sectionPrincipalSymbol_eq_smul_adjoint`) it involves no fibre metric and
-no measure, and its principal symbol involves none either. By homogeneity of degree `m`, the
-identity reads `σ_geom(Pᵗ)(ξ) = σ_geom(P)(-ξ)ᵗ`, which is Hörmander's form and does not depend on
-the symbol convention.
+Without boundary every differential operator $`P` has a density transpose $`P^t`, of the same order
+({name}`LinearMap.densityTranspose`), so this computes the principal symbol of $`P^t`
+({forward}`LinearMap.sectionPrincipalSymbol_densityTranspose_apply_apply`). The transpose is the
+operator through which $`P` acts on distributional sections of $`V`; unlike the formal adjoint
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.PrincipalSymbol")}`LinearMap.IsFormalAdjoint.sectionPrincipalSymbol_eq_smul_adjoint`)
+it involves no fibre metric and no measure, and its principal symbol involves none either. By
+homogeneity of degree $`m`, the identity reads
+$`\sigma_{\mathrm{geom}}(P^t)(\xi) = \sigma_{\mathrm{geom}}(P)(-\xi)^t`, which is Hörmander's form
+and does not depend on the symbol convention.
 
-The proof reads the symbols off the iterated commutators. With `ξ = df_x`, the `m`-fold commutator
-`[⋯[P, f], …, f]` is an operator of order zero whose fibre map at `x` is `m!` times
-`σ_geom(P)(ξ)`, and its density transpose is the `m`-fold commutator `[⋯[Q, -f], …, -f]`
-(`LinearMap.IsDensityTranspose.smulCommutator_pow`), whose fibre map is `m!` times
-`σ_geom(Q)(-ξ) = (-1) ^ m σ_geom(Q)(ξ)`. Density transposes of operators of order zero are
-pointwise transposes
-(`LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`).
+The proof reads the symbols off the iterated commutators. With $`\xi = df_x`, the $`m`-fold
+commutator $`[\cdots[P, f], \ldots, f]` is an operator of order zero whose fibre map at $`x` is
+$`m!` times $`\sigma_{\mathrm{geom}}(P)(\xi)`, and its density transpose is the $`m`-fold commutator
+$`[\cdots[Q, -f], \ldots, -f]` ({name}`LinearMap.IsDensityTranspose.smulCommutator_pow`), whose
+fibre map is $`m!` times $`\sigma_{\mathrm{geom}}(Q)(-\xi) = (-1)^m \sigma_{\mathrm{geom}}(Q)(\xi)`.
+Density transposes of operators of order zero are pointwise transposes
+({name}`LinearMap.IsDensityTranspose.apply_apply_eq_of_mem_differentialOperators_zero`).
 
 ## Main results
 
-* `LinearMap.IsDensityTranspose.sectionPrincipalSymbol_apply_apply`: the identity above.
-* `LinearMap.sectionPrincipalSymbol_densityTranspose_apply_apply`: the same identity for the
-  density transpose `Pᵗ` of a differential operator on a manifold without boundary.
+* {forward}`LinearMap.IsDensityTranspose.sectionPrincipalSymbol_apply_apply`: the identity above.
+* {forward}`LinearMap.sectionPrincipalSymbol_densityTranspose_apply_apply`: the same identity for
+  the density transpose $`P^t` of a differential operator on a manifold without boundary.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (the transpose of a differential operator on a manifold).
 -/
 
@@ -74,11 +80,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W I]
   {x : M} {m : ℕ}
 
-/-- **The principal symbol of a density transpose.** If the differential operator
-`Q : Γ(Hom(W, |Λ|)) → Γ(Hom(V, |Λ|))` of order at most `m` is a density transpose of the
-differential operator `P : Γ(V) → Γ(W)` of order at most `m`, then at every interior point the
-geometric principal symbol of `Q` is `(-1) ^ m` times the fibrewise transpose of that of `P`:
-`σ_geom(Q)(ξ) τ v = (-1) ^ m τ (σ_geom(P)(ξ) v)`. -/
+/-- *The principal symbol of a density transpose.* If the differential operator
+$`Q : \Gamma(\operatorname{Hom}(W, |\Lambda|)) \to \Gamma(\operatorname{Hom}(V, |\Lambda|))` of
+order at most {lean}`m` is a density transpose of the differential operator
+$`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`m`, then at every interior point the
+geometric principal symbol of {lean}`Q` is $`(-1)^m` times the fibrewise transpose of that of
+{lean}`P`:
+$`\sigma_{\mathrm{geom}}(Q)(\xi)(\tau)(v) = (-1)^m \tau(\sigma_{\mathrm{geom}}(P)(\xi)(v))`. -/
 theorem IsDensityTranspose.sectionPrincipalSymbol_apply_apply
     {P : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m}
     {Q : differentialOperators ℝ C^∞⟮I, M; ℝ⟯
@@ -111,8 +119,9 @@ theorem IsDensityTranspose.sectionPrincipalSymbol_apply_apply
   rw [hQ, LinearMap.smul_apply, sectionPrincipalSymbol_mvfderiv, sectionPrincipalSymbol_mvfderiv]
   simp [map_smul, hC]
 
-/-- **The principal symbol of the density transpose** of a differential operator `P` of order at
-most `m` on a manifold without boundary: `σ_geom(Pᵗ)(ξ) τ v = (-1) ^ m τ (σ_geom(P)(ξ) v)`. -/
+/-- *The principal symbol of the density transpose* of a differential operator {lean}`P` of order at
+most {lean}`m` on a manifold without boundary:
+$`\sigma_{\mathrm{geom}}(P^t)(\xi)(\tau)(v) = (-1)^m \tau(\sigma_{\mathrm{geom}}(P)(\xi)(v))`. -/
 theorem sectionPrincipalSymbol_densityTranspose_apply_apply [I.Boundaryless]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)

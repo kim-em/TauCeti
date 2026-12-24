@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Topology.Category.TopCat.GlueData.Reindex
 public import TauCeti.Geometry.Manifold.Gluing.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting compatible manifold gluings to subfamilies
 
-A subfamily of compatible open gluing data, with all its inherited overlaps, is compatible.
-The canonical map `TopCat.GlueData.reindexMap` is a local diffeomorphism for the named glued
-atlases. Together with `TopCat.GlueData.isOpenEmbedding_reindexMap`, this identifies the
-selected gluing as an open submanifold of the original gluing, with image the union of the
-selected pieces. If those pieces still cover, `reindexDiffeomorph` is the comparison
-diffeomorphism. These statements allow repeated indices and empty pieces or index types.
+A subfamily of compatible open gluing data, with all its inherited overlaps, is compatible. The
+canonical map {name}`TopCat.GlueData.reindexMap` is a local diffeomorphism for the named glued
+atlases. Together with {name}`TopCat.GlueData.isOpenEmbedding_reindexMap`, this identifies the
+selected gluing as an open submanifold of the original gluing, with image the union of the selected
+pieces. If those pieces still cover,
+{forward (full := TopCat.GlueData.IsCompatible.reindexDiffeomorph)}`reindexDiffeomorph` is the
+comparison diffeomorphism. These statements allow repeated indices and empty pieces or index types.
 For the complex field they apply to holomorphic gluings without changing the carrier.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 1
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 1
   (restriction and refinement of smooth atlases).
 -/
 

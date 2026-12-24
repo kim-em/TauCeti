@@ -10,36 +10,45 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth simplicial structure of iterated submersion fibre products
 
-When `π : Y → M` is a `C^n` submersion (`1 ≤ n`) between finite-dimensional boundaryless real
-manifolds and each `IteratedFiberProduct π (m + 1)` carries
-`TauCeti.iteratedFiberProductChartedSpace` (building on the manifold-free simplicial operations
-`reindex`, `face`, `degeneracy`, and `cons` in
-`TauCeti.Geometry.Manifold.FiberProduct.Iterated.Basic`; all smooth results in this module are
-for nonempty finite index sets `Fin (m₁ + 1)` and `Fin (m₂ + 1)`):
+When $`\pi : Y \to M` is a $`C^n` submersion ($`1 \le n`) between finite-dimensional boundaryless
+real manifolds and each {forward_lean (ns := TauCeti)}`IteratedFiberProduct π (m + 1)` carries
+{name}`TauCeti.iteratedFiberProductChartedSpace` (building on the manifold-free simplicial
+operations {name (full := TauCeti.IteratedFiberProduct.reindex)}`reindex`,
+{name (full := TauCeti.IteratedFiberProduct.face)}`face`,
+{name (full := TauCeti.IteratedFiberProduct.degeneracy)}`degeneracy`, and
+{name (full := TauCeti.IteratedFiberProduct.cons)}`cons` in
+{module}`TauCeti.Geometry.Manifold.FiberProduct.Iterated.Basic`; all smooth results in this module
+are for nonempty finite index sets {forward_lean}`Fin (m₁ + 1)` and {forward_lean}`Fin (m₂ + 1)`):
 
-* every reindexing map `reindex α` along `α : Fin (m₁ + 1) → Fin (m₂ + 1)` is `C^{m'}` (`m' ≤ n`),
-  and a bijection `α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)` induces a `C^n` diffeomorphism
-  (`TauCeti.iteratedFiberProductReindexDiffeomorph`);
-* reindexing along any injective map `α : Fin (m₁ + 1) → Fin (m₂ + 1)` is a surjective `C^n`
-  submersion (`TauCeti.isSubmersion_reindex_of_injective`); in particular, every face map `face i`
-  is a surjective `C^n` submersion (`TauCeti.isSubmersion_face`,
-  `TauCeti.IteratedFiberProduct.surjective_face`);
-* reindexing along any surjective map `α : Fin (m₁ + 1) → Fin (m₂ + 1)` is a `C^n` smooth
-  embedding (`TauCeti.isSmoothEmbedding_reindex_of_surjective`); in particular, every degeneracy map
-  `degeneracy i` is a `C^n` immersion and smooth embedding (`TauCeti.contMDiff_degeneracy`,
-  `TauCeti.isImmersion_degeneracy`, `TauCeti.isSmoothEmbedding_degeneracy`);
-* for a section `s` of `π`, prepending `s (baseProj y)` to `y` is `C^{m'}` at every `y` where `s`
-  is `C^{m'}` at `baseProj y` (`TauCeti.contMDiffAt_cons_section`).
+* every reindexing map $`\operatorname{reindex}(\alpha)` along
+  {forward_lean}`α : Fin (m₁ + 1) → Fin (m₂ + 1)` is $`C^{m'}` ($`m' \le n`), and a bijection
+  {forward_lean}`α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)` induces a $`C^n` diffeomorphism
+  ({forward}`TauCeti.iteratedFiberProductReindexDiffeomorph`);
+* reindexing along any injective map {forward_lean}`α : Fin (m₁ + 1) → Fin (m₂ + 1)` is a surjective
+  $`C^n` submersion ({forward}`TauCeti.isSubmersion_reindex_of_injective`); in particular, every
+  face map $`\operatorname{face}(i)` is a surjective $`C^n` submersion
+  ({forward}`TauCeti.isSubmersion_face`, {name}`TauCeti.IteratedFiberProduct.surjective_face`);
+* reindexing along any surjective map {forward_lean}`α : Fin (m₁ + 1) → Fin (m₂ + 1)` is a $`C^n`
+  smooth embedding ({forward}`TauCeti.isSmoothEmbedding_reindex_of_surjective`); in particular,
+  every degeneracy map $`\operatorname{degeneracy}(i)` is a $`C^n` immersion and smooth embedding
+  ({forward}`TauCeti.contMDiff_degeneracy`, {forward}`TauCeti.isImmersion_degeneracy`,
+  {forward}`TauCeti.isSmoothEmbedding_degeneracy`);
+* for a section $`s` of $`\pi`, prepending $`s(\operatorname{baseProj}(y))` to $`y` is $`C^{m'}` at
+  every $`y` where $`s` is $`C^{m'}` at $`\operatorname{baseProj}(y)`
+  ({forward}`TauCeti.contMDiffAt_cons_section`).
 
 ## References
 
-* J.-L. Brylinski, *Loop Spaces, Characteristic Classes and Geometric Quantization*,
+* J.-L. Brylinski, _Loop Spaces, Characteristic Classes and Geometric Quantization_,
   Progress in Mathematics 107, Birkhäuser (1993), Chapter V (smooth Čech nerves of submersions).
-* M. K. Murray, *Bundle gerbes*, J. London Math. Soc. (2) **54** (1996), 403–416.
+* M. K. Murray, _Bundle gerbes_, J. London Math. Soc. (2) *54* (1996), 403–416.
 -/
 
 public section
@@ -63,7 +72,8 @@ variable {EY HY Y EM HM M : Type*}
   [FiniteDimensional ℝ EY] [FiniteDimensional ℝ EM]
   {π : Y → M} (hn : 1 ≤ n) (hπ : Manifold.IsSubmersion IY IM n π)
 
-/-- Contravariant reindexing `reindex α : Y^[m₂ + 1] → Y^[m₁ + 1]` is `C^{m'}` for `m' ≤ n`. -/
+/-- Contravariant reindexing $`\operatorname{reindex}(\alpha) : Y^{[m_2 + 1]} \to Y^{[m_1 + 1]}` is
+$`C^{m'}` for $`m' \le n`. -/
 theorem contMDiff_reindex {m₁ m₂ : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n)
     (α : Fin (m₁ + 1) → Fin (m₂ + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m₂
@@ -79,9 +89,9 @@ theorem contMDiff_reindex {m₁ m₂ : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n)
   simp only [IteratedFiberProduct.eval_reindex]
   exact contMDiff_eval hn hπ hm' (α i)
 
-/-- Reindexing along an equivalence `α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)` induces a `C^n`
-diffeomorphism `Y^[m₂ + 1] ≃ₘ^n Y^[m₁ + 1]`. In particular, permuting the factors of `Y^[k]` is a
-`C^n` diffeomorphism. -/
+/-- Reindexing along an equivalence {lean}`α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)` induces a $`C^n`
+diffeomorphism $`Y^{[m_2 + 1]} \simeq_{\mathrm{m}}^{n} Y^{[m_1 + 1]}`. In particular, permuting the
+factors of $`Y^k` is a $`C^n` diffeomorphism. -/
 noncomputable def iteratedFiberProductReindexDiffeomorph {m₁ m₂ : ℕ}
     (α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m₂
@@ -100,7 +110,8 @@ noncomputable def iteratedFiberProductReindexDiffeomorph {m₁ m₂ : ℕ}
       contMDiff_toFun := contMDiff_reindex hn hπ le_rfl α
       contMDiff_invFun := contMDiff_reindex hn hπ le_rfl α.symm }
 
-/-- `iteratedFiberProductReindexDiffeomorph` acts by `IteratedFiberProduct.reindex α`. -/
+/-- {name}`iteratedFiberProductReindexDiffeomorph` acts by {lean}`IteratedFiberProduct.reindex α`.
+-/
 @[simp]
 theorem iteratedFiberProductReindexDiffeomorph_apply {m₁ m₂ : ℕ}
     (α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)) (y : IteratedFiberProduct π (m₂ + 1)) :
@@ -108,8 +119,8 @@ theorem iteratedFiberProductReindexDiffeomorph_apply {m₁ m₂ : ℕ}
     letI := iteratedFiberProductChartedSpace hn hπ m₁
     iteratedFiberProductReindexDiffeomorph hn hπ α y = IteratedFiberProduct.reindex α y := (rfl)
 
-/-- The inverse of `iteratedFiberProductReindexDiffeomorph` acts by
-`IteratedFiberProduct.reindex α.symm`. -/
+/-- The inverse of {name}`iteratedFiberProductReindexDiffeomorph` acts by
+{lean}`IteratedFiberProduct.reindex α.symm`. -/
 @[simp]
 theorem iteratedFiberProductReindexDiffeomorph_symm_apply {m₁ m₂ : ℕ}
     (α : Fin (m₁ + 1) ≃ Fin (m₂ + 1)) (x : IteratedFiberProduct π (m₁ + 1)) :
@@ -118,8 +129,9 @@ theorem iteratedFiberProductReindexDiffeomorph_symm_apply {m₁ m₂ : ℕ}
     (iteratedFiberProductReindexDiffeomorph hn hπ α).symm x =
       IteratedFiberProduct.reindex α.symm x := (rfl)
 
-/-- **Reindexing along an injective map is a submersion.** For any injective map
-`α : Fin (m₁ + 1) → Fin (m₂ + 1)`, `reindex α : Y^[m₂ + 1] → Y^[m₁ + 1]` is a `C^n` submersion. -/
+/-- *Reindexing along an injective map is a submersion.* For any injective map
+{lean}`α : Fin (m₁ + 1) → Fin (m₂ + 1)`,
+$`\operatorname{reindex}(\alpha) : Y^{[m_2 + 1]} \to Y^{[m_1 + 1]}` is a $`C^n` submersion. -/
 theorem isSubmersion_reindex_of_injective {m₁ m₂ : ℕ} {α : Fin (m₁ + 1) → Fin (m₂ + 1)}
     (hα : Injective α) :
     letI := iteratedFiberProductChartedSpace hn hπ m₂
@@ -195,9 +207,9 @@ theorem isSubmersion_reindex_of_injective {m₁ m₂ : ℕ} {α : Fin (m₁ + 1)
   rw [hfn, hc₂] at hlhs
   exact hlhs.trans ((congrFun hξ (α i)).trans (hv_hit (α i) i rfl))
 
-/-- **Reindexing along a surjective map is a smooth embedding.** For any surjective map
-`α : Fin (m₁ + 1) → Fin (m₂ + 1)`, `reindex α : Y^[m₂ + 1] → Y^[m₁ + 1]` is a `C^n` smooth
-embedding. -/
+/-- *Reindexing along a surjective map is a smooth embedding.* For any surjective map
+{lean}`α : Fin (m₁ + 1) → Fin (m₂ + 1)`,
+$`\operatorname{reindex}(\alpha) : Y^{[m_2 + 1]} \to Y^{[m_1 + 1]}` is a $`C^n` smooth embedding. -/
 theorem isSmoothEmbedding_reindex_of_surjective {m₁ m₂ : ℕ} {α : Fin (m₁ + 1) → Fin (m₂ + 1)}
     (hα : Surjective α) :
     letI := iteratedFiberProductChartedSpace hn hπ m₂
@@ -215,7 +227,8 @@ theorem isSmoothEmbedding_reindex_of_surjective {m₁ m₂ : ℕ} {α : Fin (m�
     (contMDiff_reindex hn hπ hn (surjInv hα))
     (IteratedFiberProduct.leftInverse_reindex_surjInv hα)
 
-/-- Every face map `face i : Y^[m + 2] → Y^[m + 1]` is `C^{m'}` for `m' ≤ n`. -/
+/-- Every face map $`\operatorname{face}(i) : Y^{[m + 2]} \to Y^{[m + 1]}` is $`C^{m'}` for
+$`m' \le n`. -/
 theorem contMDiff_face {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin (m + 2)) :
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
     letI := iteratedFiberProductChartedSpace hn hπ m
@@ -228,8 +241,10 @@ theorem contMDiff_face {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin (m + 
   let := iteratedFiberProductChartedSpace hn hπ m
   exact IteratedFiberProduct.face_eq_reindex i ▸ contMDiff_reindex hn hπ hm' i.succAbove
 
-/-- **Every face map is a surjective submersion.** On `IteratedFiberProduct π (m + 2)`, each face
-map `face i : Y^[m + 2] → Y^[m + 1]` omitting the `i`-th factor is a `C^n` submersion. -/
+/-- *Every face map is a surjective submersion.* On {lean}`IteratedFiberProduct π (m + 2)`, each
+face map $`\operatorname{face}(i) : Y^{[m + 2]} \to Y^{[m + 1]}` omitting the {lean}`i`-th factor is
+a $`C^n` submersion.
+-/
 theorem isSubmersion_face {m : ℕ} (i : Fin (m + 2)) :
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
     letI := iteratedFiberProductChartedSpace hn hπ m
@@ -243,8 +258,8 @@ theorem isSubmersion_face {m : ℕ} (i : Fin (m + 2)) :
   exact IteratedFiberProduct.face_eq_reindex i ▸
     isSubmersion_reindex_of_injective hn hπ Fin.succAbove_right_injective
 
-/-- Every diagonal degeneracy map `degeneracy i : Y^[m + 1] → Y^[m + 2]` is `C^{m'}` for
-`m' ≤ n`. -/
+/-- Every diagonal degeneracy map $`\operatorname{degeneracy}(i) : Y^{[m + 1]} \to Y^{[m + 2]}` is
+$`C^{m'}` for $`m' \le n`. -/
 theorem contMDiff_degeneracy {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
@@ -257,8 +272,9 @@ theorem contMDiff_degeneracy {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) (i : Fin
   let := iteratedFiberProductChartedSpace hn hπ (m + 1)
   exact IteratedFiberProduct.degeneracy_eq_reindex i ▸ contMDiff_reindex hn hπ hm' i.predAbove
 
-/-- For a section `s` of `π`, prepending `s (baseProj y)` to `y`, a map `Y^[m + 1] → Y^[m + 2]`,
-is `C^{m'}` at `y` whenever `s` is `C^{m'}` at `baseProj y`. -/
+/-- For a section {lean}`s` of {lean}`π`, prepending $`s(\operatorname{baseProj}(y))` to {lean}`y`,
+a map $`Y^{[m + 1]} \to Y^{[m + 2]}`, is $`C^{m'}` at {lean}`y` whenever {lean}`s` is $`C^{m'}` at
+$`\operatorname{baseProj}(y)`. -/
 theorem contMDiffAt_cons_section {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) {s : M → Y}
     (hs : ∀ x, π (s x) = x) {y : IteratedFiberProduct π (m + 1)}
     (hsy : ContMDiffAt IM IY m' s (IteratedFiberProduct.baseProj y)) :
@@ -278,8 +294,8 @@ theorem contMDiffAt_cons_section {m : ℕ} {m' : ℕ∞ω} (hm' : m' ≤ n) {s :
     simp only [IteratedFiberProduct.eval_succ_cons]
     exact contMDiff_eval hn hπ hm' j y
 
-/-- Every diagonal degeneracy map `degeneracy i : Y^[m + 1] → Y^[m + 2]` is a `C^n` immersion,
-split on the left by `face i.castSucc`. -/
+/-- Every diagonal degeneracy map $`\operatorname{degeneracy}(i) : Y^{[m + 1]} \to Y^{[m + 2]}` is a
+$`C^n` immersion, split on the left by {lean}`IteratedFiberProduct.face (π := π) i.castSucc`. -/
 theorem isImmersion_degeneracy {m : ℕ} (i : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)
@@ -293,8 +309,9 @@ theorem isImmersion_degeneracy {m : ℕ} (i : Fin (m + 1)) :
   exact (IteratedFiberProduct.degeneracy_eq_reindex i ▸
     isSmoothEmbedding_reindex_of_surjective hn hπ (Fin.predAbove_surjective i)).isImmersion
 
-/-- **Every diagonal degeneracy map is a smooth embedding.** On `IteratedFiberProduct π (m + 1)`,
-`degeneracy i : Y^[m + 1] → Y^[m + 2]` is a `C^n` smooth embedding. -/
+/-- *Every diagonal degeneracy map is a smooth embedding.* On
+{lean}`IteratedFiberProduct π (m + 1)`,
+$`\operatorname{degeneracy}(i) : Y^{[m + 1]} \to Y^{[m + 2]}` is a $`C^n` smooth embedding. -/
 theorem isSmoothEmbedding_degeneracy {m : ℕ} (i : Fin (m + 1)) :
     letI := iteratedFiberProductChartedSpace hn hπ m
     letI := iteratedFiberProductChartedSpace hn hπ (m + 1)

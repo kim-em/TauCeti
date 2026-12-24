@@ -9,37 +9,41 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Transverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow-out of a transverse hypersurface
 
-Let `v` be a complete `C^n` vector field, `1 ≤ n`, on a finite-dimensional boundaryless manifold
-`M`, with flow `ψ`, and let `ι : S → M` be a `C^n` immersion of a boundaryless manifold of one
-dimension less, to which `v` is transverse (`TauCeti.IsTransverseAlong`): `v (ι s)` does not lie
-in the image of the differential of `ι` at `s`. The **flow-out** of `ι` is the map `Φ : ℝ × S → M`,
-`Φ (t, s) = ψₜ (ι s)`. Its differential at `(t, s)` is
+Let $`v` be a complete $`C^n` vector field, $`1 \le n`, on a finite-dimensional boundaryless
+manifold $`M`, with flow $`\psi`, and let $`\iota : S \to M` be a $`C^n` immersion of a boundaryless
+manifold of one dimension less, to which $`v` is transverse ({name}`TauCeti.IsTransverseAlong`):
+$`v(\iota(s))` does not lie in the image of the differential of $`\iota` at $`s`. The *flow-out* of
+$`\iota` is the map $`\Phi : \mathbb{R} \times S \to M`, $`\Phi(t, s) = \psi_t(\iota(s))`. Its
+differential at $`(t, s)` is
 
-`dΦ (a, w) = dψₜ (a v (ι s) + dι w)`
+$`d\Phi(a, w) = d\psi_t(a\, v(\iota(s)) + d\iota(w))`
 
-(`TauCeti.mfderiv_globalFlow_comp_apply`), because the flow carries `v` to itself. Transversality
-makes this injective, and since source and target have the same dimension, it is invertible. By
-the inverse function theorem the flow-out is a `C^n` local diffeomorphism
-(`TauCeti.isLocalDiffeomorph_globalFlow_comp`).
+({forward}`TauCeti.mfderiv_globalFlow_comp_apply`), because the flow carries $`v` to itself.
+Transversality makes this injective, and since source and target have the same dimension, it is
+invertible. By the inverse function theorem the flow-out is a $`C^n` local diffeomorphism
+({forward}`TauCeti.isLocalDiffeomorph_globalFlow_comp`).
 
 This is the flow-out theorem in the form needed to identify the end of a Liouville completion with
-the half-symplectization of its boundary: there `ι` is the inclusion of the boundary of a
-Liouville domain, `v` is the Liouville field, and transversality is the outward-pointing condition.
+the half-symplectization of its boundary: there $`\iota` is the inclusion of the boundary of a
+Liouville domain, $`v` is the Liouville field, and transversality is the outward-pointing condition.
 
 ## Main results
 
-* `TauCeti.continuous_flowOf_comp`: the flow-out of a continuous map is continuous.
-* `TauCeti.mfderiv_globalFlow_comp_apply`: the differential of the flow-out.
-* `TauCeti.isLocalDiffeomorph_globalFlow_comp`: the flow-out of a transverse immersed hypersurface
-  is a local diffeomorphism.
+* {forward}`TauCeti.continuous_flowOf_comp`: the flow-out of a continuous map is continuous.
+* {forward}`TauCeti.mfderiv_globalFlow_comp_apply`: the differential of the flow-out.
+* {forward}`TauCeti.isLocalDiffeomorph_globalFlow_comp`: the flow-out of a transverse immersed
+  hypersurface is a local diffeomorphism.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.20 (the flow-out theorem).
 -/
 
@@ -59,9 +63,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hc : IsCompleteVectorField v)
   {ι : S → M}
 
-/-- **The differential of the flow-out.** For a complete `C¹` vector field `v` with flow `ψ` and
-a map `ι : S → M` differentiable at `s`, the map `(t, s) ↦ ψₜ (ι s)` has differential
-`(a, w) ↦ dψₜ (a v (ι s) + dι w)` at `(t, s)`. -/
+/-- *The differential of the flow-out.* For a complete $`C^1` vector field {lean}`v` with flow
+$`\psi` and a map $`\iota : S \to M` differentiable at $`s`, the map
+$`(t, s) \mapsto \psi_t(\iota(s))` has differential
+$`(a, w) \mapsto d\psi_t(a\, v(\iota(s)) + d\iota(w))` at $`(t, s)`. -/
 theorem mfderiv_globalFlow_comp_apply [IsManifold I 1 M] (hv : ContMDiff I I.tangent 1 (T% v))
     (p : ℝ × S) (hι : MDifferentiableAt J I ι p.2) (a : ℝ) (w : TangentSpace J p.2) :
     mfderiv (𝓘(ℝ).prod J) I (fun p : ℝ × S ↦ globalFlow v hv hc p.1 (ι p.2))
@@ -84,8 +89,8 @@ theorem mfderiv_globalFlow_comp_apply [IsManifold I 1 M] (hv : ContMDiff I I.tan
       ((contMDiff_globalFlow_apply hc le_rfl hv p.1).mdifferentiableAt one_ne_zero) hι w
 
 include hc in
-/-- The flow-out `(t, s) ↦ ψₜ (ι s)` of a continuous map `ι` along a complete `C¹` vector field
-is continuous. -/
+/-- The flow-out $`(t, s) \mapsto \psi_t(\iota(s))` of a continuous map {lean}`ι` along a complete
+$`C^1` vector field is continuous. -/
 theorem continuous_flowOf_comp [IsManifold I 1 M] (hv : ContMDiff I I.tangent 1 (T% v))
     (hι : Continuous ι) : Continuous fun p : ℝ × S ↦ flowOf v p.1 (ι p.2) := by
   rw [flowOf_eq_globalFlow hv hc]
@@ -93,11 +98,12 @@ theorem continuous_flowOf_comp [IsManifold I 1 M] (hv : ContMDiff I I.tangent 1 
 
 variable [BoundarylessManifold J S]
 
-/-- **The flow-out theorem.** Let `v` be a complete `C^n` vector field, `1 ≤ n`, on a
-finite-dimensional boundaryless `C^n` manifold `M`, with flow `ψ`, and let `ι : S → M` be a `C^n`
-immersion of a boundaryless `C^n` manifold of one dimension less, with `v` transverse to it:
-`v (ι s)` is never in the image of `dι` at `s`. Then the flow-out `(t, s) ↦ ψₜ (ι s)` is a `C^n`
-local diffeomorphism `ℝ × S → M`. -/
+/-- *The flow-out theorem.* Let {lean}`v` be a complete $`C^n` vector field, $`1 \le n`, on a
+finite-dimensional boundaryless $`C^n` manifold {lean}`M`, with flow $`\psi`, and let
+$`\iota : S \to M` be a $`C^n` immersion of a boundaryless $`C^n` manifold of one dimension less,
+with {lean}`v` transverse to it: $`v(\iota(s))` is never in the image of $`d\iota` at $`s`. Then the
+flow-out $`(t, s) \mapsto \psi_t(\iota(s))` is a $`C^n` local diffeomorphism
+$`\mathbb{R} \times S \to M`. -/
 theorem isLocalDiffeomorph_globalFlow_comp {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I 1 M]
     [IsManifold I n M] [IsManifold J n S] (hv : ContMDiff I I.tangent n (T% v))
     (hι : ContMDiff J I n ι) (himm : ∀ s, Injective (mfderiv J I ι s))

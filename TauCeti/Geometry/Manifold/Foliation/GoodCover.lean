@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Foliation.Chart
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good covers of foliations
@@ -16,16 +19,17 @@ each plaque meets at most one plaque of any other chart. In particular, the tran
 in one chart determines the transverse coordinate in another on the entire overlap, even if the
 overlap is disconnected. This lets one follow a chain of plaques along a leafwise path.
 
-* `TauCeti.Foliation.IsGoodFoliationCover` states the conditions on a family of charts.
-* `TauCeti.Foliation.exists_isGoodFoliationCover` gives a countable good cover with relatively
-  compact chart domains on a Hausdorff, σ-compact, finite-dimensional manifold without boundary.
-* `TauCeti.Foliation.IsGoodFoliationCover.transition` is the partial diffeomorphism between
+* {forward}`TauCeti.Foliation.IsGoodFoliationCover` states the conditions on a family of charts.
+* {forward}`TauCeti.Foliation.exists_isGoodFoliationCover` gives a countable good cover with
+  relatively compact chart domains on a Hausdorff, σ-compact, finite-dimensional manifold without
+  boundary.
+* {forward}`TauCeti.Foliation.IsGoodFoliationCover.transition` is the partial diffeomorphism between
   transverse coordinates determined by the intersection of plaques. These maps are inverse in
   opposite directions and satisfy the cocycle identity near points of triple overlaps.
 
 ## References
 
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008),
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008),
   Definitions 2.19–2.20 and the subsequent existence statement, arXiv:math/0504095v2, p. 11.
 -/
 
@@ -159,8 +163,8 @@ private theorem exists_transitionFun (i j : α) :
   have hinv : φ i ((φ i).symm (s v)) = s v := (φ i).right_inv hvt
   simpa only [Function.comp_apply, hinv] using he _ hv
 
-/-- The transverse transition from chart `i` to chart `j` sends each plaque meeting the overlap
-to the unique plaque of `j` that it meets. It has the regularity of the charts. -/
+/-- The transverse transition from chart {lean}`i` to chart {lean}`j` sends each plaque meeting the
+overlap to the unique plaque of {lean}`j` that it meets. It has the regularity of the charts. -/
 def transition (h : F.IsGoodFoliationCover φ) (i j : α) :
     PartialDiffeomorph 𝓘(ℝ, Q) 𝓘(ℝ, Q) Q Q m := by
   let f := (h.exists_transitionFun i j).choose

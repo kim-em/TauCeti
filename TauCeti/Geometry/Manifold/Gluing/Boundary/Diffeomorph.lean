@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Gluing.Boundary.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms between manifolds glued along their boundaries
 
-Let `M` and `N` be `C^k` manifolds modelled on the half-space `𝓡∂ (n + 1)`, with smooth collars
-`c` of `M` and `d` of `N`, and let `e : ∂M ≃ ∂N` be a `C^k` diffeomorphism. The glued manifold
-`M ∪_e N` is `TauCeti.BoundaryPushout e` with the atlas
-`TauCeti.BoundaryPushout.chartedSpace c d e`. This file constructs two diffeomorphisms between
-such glued manifolds.
+Let $`M` and $`N` be $`C^k` manifolds modelled on the half-space $`\mathcal{R}\partial (n + 1)`,
+with smooth collars $`c` of $`M` and $`d` of $`N`, and let $`e : \partial M \simeq \partial N` be a
+$`C^k` diffeomorphism. The glued manifold $`M \cup_e N` is {name}`TauCeti.BoundaryPushout` applied
+to $`e` with the atlas {name}`TauCeti.BoundaryPushout.chartedSpace` applied to $`c`, $`d` and $`e`.
+This file constructs two diffeomorphisms between such glued manifolds.
 
-* **Symmetry.** Exchanging the two pieces is a diffeomorphism `M ∪_e N ≃ N ∪_{e⁻¹} M`, where the
-  right side is glued with the collars in the opposite order. Along the seam it reverses the signed
-  depth: `(x, t) ↦ (e x, -t)` on the cylinder `∂M × (-1, 1)`.
-* **Naturality.** Diffeomorphisms `φ : M ≃ M'` and `ψ : N ≃ N'` that carry the collars `c`, `d`
-  to collars `c'`, `d'` and intertwine the boundary identifications `e` and `e'` induce a
-  diffeomorphism `M ∪_e N ≃ M' ∪_{e'} N'`, which is `φ` on `M` and `ψ` on `N`. Along the seam it
-  is `φ` restricted to the boundary times the identity of `(-1, 1)`.
+* *Symmetry.* Exchanging the two pieces is a diffeomorphism $`M \cup_e N \simeq N \cup_{e^{-1}} M`,
+  where the right side is glued with the collars in the opposite order. Along the seam it reverses
+  the signed depth: $`(x, t) \mapsto (e x, -t)` on the cylinder $`\partial M \times (-1, 1)`.
+* *Naturality.* Diffeomorphisms $`\varphi : M \simeq M'` and $`\psi : N \simeq N'` that carry the
+  collars $`c`, $`d` to collars $`c'`, $`d'` and intertwine the boundary identifications $`e` and
+  $`e'` induce a diffeomorphism $`M \cup_e N \simeq M' \cup_{e'} N'`, which is $`\varphi` on $`M`
+  and $`\psi` on $`N`. Along the seam it is $`\varphi` restricted to the boundary times the identity
+  of $`(-1, 1)`.
 
-In both cases smoothness is checked piece by piece (`TauCeti.BoundaryPushout.contMDiff_iff`): on
-the two interiors the maps are the given ones, and along the seam they are smooth maps of the
-cylinder followed by a seam collar. The compatibility with the collars is what makes the induced
-map smooth across the seam: for `ℝ = [0, ∞) ∪ (-∞, 0]` glued with the collars `t ↦ ±t`, the
-identity of `[0, ∞)` and the doubling of `(-∞, 0]` induce the homeomorphism of `ℝ` that doubles
-the negative half, which is not smooth at `0`.
+In both cases smoothness is checked piece by piece ({name}`TauCeti.BoundaryPushout.contMDiff_iff`):
+on the two interiors the maps are the given ones, and along the seam they are smooth maps of the
+cylinder followed by a seam collar. The compatibility with the collars is what makes the induced map
+smooth across the seam: for $`\mathbb{R} = [0, \infty) \cup (-\infty, 0]` glued with the collars
+$`t \mapsto \pm t`, the identity of $`[0, \infty)` and the doubling of $`(-\infty, 0]` induce the
+homeomorphism of $`\mathbb{R}` that doubles the negative half, which is not smooth at $`0`.
 
 ## Main definitions
 
-* `TauCeti.BoundaryPushout.swapDiffeomorph`: the diffeomorphism `M ∪_e N ≃ N ∪_{e⁻¹} M`.
-* `TauCeti.BoundaryPushout.congrDiffeomorph`: the diffeomorphism `M ∪_e N ≃ M' ∪_{e'} N'` induced
-  by compatible diffeomorphisms of the pieces.
+* {forward}`TauCeti.BoundaryPushout.swapDiffeomorph`: the diffeomorphism
+  $`M \cup_e N \simeq N \cup_{e^{-1}} M`.
+* {forward}`TauCeti.BoundaryPushout.congrDiffeomorph`: the diffeomorphism
+  $`M \cup_e N \simeq M' \cup_{e'} N'` induced by compatible diffeomorphisms of the pieces.
 
 ## Main results
 
-* `TauCeti.BoundaryPushout.swap_seamCollar`: exchanging the pieces reverses the seam collar.
-* `TauCeti.BoundaryPushout.congrDiffeomorph_seamCollar`: the induced map preserves the seam
+* {forward}`TauCeti.BoundaryPushout.swap_seamCollar`: exchanging the pieces reverses the seam
   collar.
-* `TauCeti.BoundaryPushout.congrDiffeomorph_symm`: the inverse of the induced map is induced by
-  the inverses.
-* `TauCeti.BoundaryPushout.isSmoothEmbedding_inr`: for `1 ≤ k`, the inclusion of `N` into
-  `M ∪_e N` is a smooth embedding, since exchanging the pieces carries it to the inclusion of `N`
-  into `N ∪_{e⁻¹} M`.
+* {forward}`TauCeti.BoundaryPushout.congrDiffeomorph_seamCollar`: the induced map preserves the seam
+  collar.
+* {forward}`TauCeti.BoundaryPushout.congrDiffeomorph_symm`: the inverse of the induced map is
+  induced by the inverses.
+* {forward}`TauCeti.BoundaryPushout.isSmoothEmbedding_inr`: for $`1 \le k`, the inclusion of $`N`
+  into $`M \cup_e N` is a smooth embedding, since exchanging the pieces carries it to the inclusion
+  of $`N` into $`N \cup_{e^{-1}} M`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, Section 2.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, Section 2.
 -/
 
 public noncomputable section
@@ -74,7 +80,7 @@ variable {n : ℕ} {k : ℕ∞ω} {M N : Type u} [TopologicalSpace M] [Topologic
 
 /-! ### Reversing the signed depth -/
 
-/-- The reversal `t ↦ -t` of the signed depth. -/
+/-- The reversal $`t \mapsto -t` of the signed depth. -/
 private def negDepth (t : signedDepth) : signedDepth :=
   ⟨-(t : ℝ), neg_mem_signedDepth t⟩
 
@@ -84,8 +90,9 @@ private theorem contMDiff_negDepth : ContMDiff 𝓘(ℝ) 𝓘(ℝ) k negDepth :=
 
 /-! ### Exchanging the two pieces -/
 
-/-- **Exchanging the pieces reverses the seam collar.** The point of depth `t` over `x ∈ ∂M` in
-`M ∪_e N` is the point of depth `-t` over `e x ∈ ∂N` in `N ∪_{e⁻¹} M`. -/
+/-- *Exchanging the pieces reverses the seam collar.* The point of depth $`t` over
+$`x \in \partial M` in $`M \cup_e N` is the point of depth $`-t` over $`e x \in \partial N` in
+$`N \cup_{e^{-1}} M`. -/
 theorem swap_seamCollar (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :
     swap e.toHomeomorph e.symm_toHomeomorph (seamCollar c d e p) =
       seamCollar d c e.symm (e p.1, ⟨-(p.2 : ℝ), neg_mem_signedDepth p.2⟩) := by
@@ -107,7 +114,7 @@ theorem swap_symm_seamCollar (q : ↥((𝓡∂ (n + 1)).boundary N) × signedDep
 
 variable [IsManifold (𝓡∂ (n + 1)) k M] [IsManifold (𝓡∂ (n + 1)) k N]
 
-/-- Exchanging the pieces is a `C^k` map `M ∪_e N → N ∪_{e⁻¹} M`. -/
+/-- Exchanging the pieces is a $`C^k` map $`M \cup_e N \to N \cup_{e^{-1}} M`. -/
 theorem contMDiff_swap :
     letI := chartedSpace c d e
     letI := chartedSpace d c e.symm
@@ -123,7 +130,7 @@ theorem contMDiff_swap :
   · exact ((isLocalDiffeomorph_seamCollar d c e.symm).contMDiff.comp
       (e.contMDiff.prodMap contMDiff_negDepth)).congr fun p ↦ swap_seamCollar c d e p
 
-/-- Exchanging the pieces back is a `C^k` map `N ∪_{e⁻¹} M → M ∪_e N`. -/
+/-- Exchanging the pieces back is a $`C^k` map $`N \cup_{e^{-1}} M \to M \cup_e N`. -/
 theorem contMDiff_swap_symm :
     letI := chartedSpace c d e
     letI := chartedSpace d c e.symm
@@ -142,9 +149,9 @@ theorem contMDiff_swap_symm :
       (e.symm.contMDiff.prodMap contMDiff_negDepth)).congr fun q ↦
         swap_symm_seamCollar c d e q
 
-/-- **Gluing along the boundary is symmetric up to diffeomorphism.** Exchanging the two pieces is
-a `C^k` diffeomorphism from `M ∪_e N`, glued with the collars `c` and `d`, to `N ∪_{e⁻¹} M`, glued
-with the collars `d` and `c`. -/
+/-- *Gluing along the boundary is symmetric up to diffeomorphism.* Exchanging the two pieces is a
+$`C^k` diffeomorphism from $`M \cup_e N`, glued with the collars {lean}`c` and {lean}`d`, to
+$`N \cup_{e^{-1}} M`, glued with the collars {lean}`d` and {lean}`c`. -/
 def swapDiffeomorph :
     letI := chartedSpace c d e
     letI := chartedSpace d c e.symm
@@ -156,7 +163,7 @@ def swapDiffeomorph :
     contMDiff_toFun := contMDiff_swap c d e
     contMDiff_invFun := contMDiff_swap_symm c d e }
 
-/-- The diffeomorphism exchanging the pieces is the topological exchange `swap`. -/
+/-- The diffeomorphism exchanging the pieces is the topological exchange {name}`swap`. -/
 theorem coe_swapDiffeomorph :
     letI := chartedSpace c d e
     letI := chartedSpace d c e.symm
@@ -164,7 +171,7 @@ theorem coe_swapDiffeomorph :
       swap e.toHomeomorph e.symm_toHomeomorph :=
   (rfl)
 
-/-- The inverse of the diffeomorphism exchanging the pieces is the inverse of `swap`. -/
+/-- The inverse of the diffeomorphism exchanging the pieces is the inverse of {name}`swap`. -/
 theorem coe_swapDiffeomorph_symm :
     letI := chartedSpace c d e
     letI := chartedSpace d c e.symm
@@ -172,9 +179,10 @@ theorem coe_swapDiffeomorph_symm :
       (swap e.toHomeomorph e.symm_toHomeomorph).symm :=
   (rfl)
 
-/-- **The inclusion of `N` into `M ∪_e N` is a smooth embedding**, for `1 ≤ k`: it is the inclusion
-of `N` into `N ∪_{e⁻¹} M`, a smooth embedding by `TauCeti.BoundaryPushout.isSmoothEmbedding_inl`,
-followed by the diffeomorphism exchanging the pieces. -/
+/-- *The inclusion of {lean}`N` into $`M \cup_e N` is a smooth embedding*, for $`1 \le k`: it is the
+inclusion of {lean}`N` into $`N \cup_{e^{-1}} M`, a smooth embedding by
+{name}`TauCeti.BoundaryPushout.isSmoothEmbedding_inl`, followed by the diffeomorphism exchanging the
+pieces. -/
 theorem isSmoothEmbedding_inr (hk : 1 ≤ k) :
     letI := chartedSpace c d e
     Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
@@ -287,7 +295,8 @@ theorem symm_restrictBoundary_apply
   rw [Diffeomorph.restrictBoundary_symm, Diffeomorph.restrictBoundary_symm, ← h,
     Diffeomorph.symm_apply_apply]
 
-/-- The inverse of the homeomorphism induced by `φ` and `ψ` is induced by their inverses. -/
+/-- The inverse of the homeomorphism induced by {lean}`φ` and {lean}`ψ` is induced by their
+inverses. -/
 private theorem congrHomeomorph_symm
     (he : ∀ x, ψ.restrictBoundary (e x) = e' (φ.restrictBoundary x)) :
     (congrHomeomorph φ ψ he).symm =
@@ -299,10 +308,12 @@ private theorem congrHomeomorph_symm
 
 end
 
-/-- **Naturality of gluing along the boundary.** Diffeomorphisms `φ : M ≃ M'` and `ψ : N ≃ N'`
-that carry the collars `c`, `d` to the collars `c'`, `d'` and intertwine the boundary
-identifications `e` and `e'` induce a `C^k` diffeomorphism `M ∪_e N ≃ M' ∪_{e'} N'`, which is `φ`
-on `M` and `ψ` on `N`. -/
+/-- *Naturality of gluing along the boundary.* Diffeomorphisms $`\varphi : M \simeq M'` and
+$`\psi : N \simeq N'` that carry the collars {lean}`c`, {lean}`d` to the collars {lean}`c'`,
+{lean}`d'` and intertwine the boundary identifications {lean}`e` and {lean}`e'` induce a $`C^k`
+diffeomorphism $`M \cup_e N \simeq M' \cup_{e'} N'`, which is {lean}`φ` on {lean}`M` and {lean}`ψ`
+on {lean}`N`.
+-/
 def congrDiffeomorph
     (hc : ∀ p, φ (c p) = c' (φ.restrictBoundary p.1, p.2))
     (hd : ∀ p, ψ (d p) = d' (ψ.restrictBoundary p.1, p.2))
@@ -324,7 +335,8 @@ variable (hc : ∀ p, φ (c p) = c' (φ.restrictBoundary p.1, p.2))
   (hd : ∀ p, ψ (d p) = d' (ψ.restrictBoundary p.1, p.2))
   (he : ∀ x, ψ.restrictBoundary (e x) = e' (φ.restrictBoundary x))
 
-/-- The inverse of the diffeomorphism induced by `φ` and `ψ` is induced by their inverses. -/
+/-- The inverse of the diffeomorphism induced by {lean}`φ` and {lean}`ψ` is induced by their
+inverses. -/
 @[simp]
 theorem congrDiffeomorph_symm :
     letI := chartedSpace c d e
@@ -337,7 +349,7 @@ theorem congrDiffeomorph_symm :
   -- Both diffeomorphisms have the underlying maps of `congrHomeomorph`.
   exact Diffeomorph.ext fun x ↦ congrFun (congrArg DFunLike.coe (congrHomeomorph_symm φ ψ he)) x
 
-/-- The diffeomorphism induced on the glued manifolds is `φ` on `M`. -/
+/-- The diffeomorphism induced on the glued manifolds is {lean}`φ` on {lean}`M`. -/
 @[simp]
 theorem congrDiffeomorph_inl (x : M) :
     letI := chartedSpace c d e
@@ -346,7 +358,7 @@ theorem congrDiffeomorph_inl (x : M) :
       pushout.inl (seamInl M') (seamInr e'.toHomeomorph) (φ x) :=
   congrHomeomorph_inl φ ψ he x
 
-/-- The diffeomorphism induced on the glued manifolds is `ψ` on `N`. -/
+/-- The diffeomorphism induced on the glued manifolds is {lean}`ψ` on {lean}`N`. -/
 @[simp]
 theorem congrDiffeomorph_inr (y : N) :
     letI := chartedSpace c d e
@@ -355,8 +367,8 @@ theorem congrDiffeomorph_inr (y : N) :
       pushout.inr (seamInl M') (seamInr e'.toHomeomorph) (ψ y) :=
   congrHomeomorph_inr φ ψ he y
 
-/-- **The induced diffeomorphism preserves the seam collar.** It moves the point of signed depth
-`t` over `x ∈ ∂M` to the point of signed depth `t` over `φ x ∈ ∂M'`. -/
+/-- *The induced diffeomorphism preserves the seam collar.* It moves the point of signed depth $`t`
+over $`x \in \partial M` to the point of signed depth $`t` over $`\varphi x \in \partial M'`. -/
 theorem congrDiffeomorph_seamCollar (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :
     letI := chartedSpace c d e
     letI := chartedSpace c' d' e'

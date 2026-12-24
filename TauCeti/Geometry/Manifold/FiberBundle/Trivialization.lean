@@ -13,38 +13,45 @@ public import TauCeti.Geometry.Manifold.VectorField.Prod
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth trivializations and lifts of vector fields
 
-Let `proj : Z → B` be a fibre bundle with fibre `N`, and let `e` be a trivialization of it which is
-smooth on its source with smooth inverse on its target, the product `B × N` being charted by the
-product charts with values in `E × E'` (`TauCeti.chartedSpaceProd`, a local instance). On the source
-of `e`, the projection is `Prod.fst ∘ e`, so its derivative is the first component of the derivative
-of `e`; since `de` is invertible, the projection is a submersion there.
+Let $`\operatorname{proj} : Z \to B` be a fibre bundle with fibre $`N`, and let $`e` be a
+trivialization of it which is smooth on its source with smooth inverse on its target, the product
+$`B \times N` being charted by the product charts with values in $`E \times E'`
+({name}`TauCeti.chartedSpaceProd`, a local instance). On the source of $`e`, the projection is
+{forward_lean}`Prod.fst ∘ e`, so its derivative is the first component of the derivative of $`e`;
+since $`de` is invertible, the projection is a submersion there.
 
-A vector field `X` on `B` therefore lifts along `e`: the field `(X, 0)` of `B × N` pulls back to the
-field `de⁻¹ (X, 0)` on the source of `e`, which projects to `X`. Given trivializations around every
-point of the base, these local lifts glue by a smooth partition of unity on `Z` to a global smooth
-lift of a smooth field `X`. At each point the condition `dπ v = X (π z)` on a tangent vector `v` is
-affine, and so is the further condition that `v` be the pullback of `(X, 0)` by `e_a` over a closed
-set `K_a`, the `K_a` being pairwise disjoint (`exists_contMDiffSection_forall_mem_convex_of_local`).
-The glued field is a smooth lift of `X` that agrees, over each `K_a`, with the horizontal lift of
-`X` for the product connection of `e_a`.
+A vector field $`X` on $`B` therefore lifts along $`e`: the field $`(X, 0)` of $`B \times N` pulls
+back to the field $`de^{-1} (X, 0)` on the source of $`e`, which projects to $`X`. Given
+trivializations around every point of the base, these local lifts glue by a smooth partition of
+unity on $`Z` to a global smooth lift of a smooth field $`X`. At each point the condition
+$`d\pi(v) = X(\pi(z))` on a tangent vector $`v` is affine, and so is the further condition that $`v`
+be the pullback of $`(X, 0)` by $`e_a` over a closed set $`K_a`, the $`K_a` being pairwise disjoint
+({name}`exists_contMDiffSection_forall_mem_convex_of_local`). The glued field is a smooth lift of
+$`X` that agrees, over each $`K_a`, with the horizontal lift of $`X` for the product connection of
+$`e_a`.
 
 ## Main results
 
-* `Bundle.Trivialization.isInvertible_mfderiv_of_contMDiffOn`: the derivative of a smooth
+* {forward}`Bundle.Trivialization.isInvertible_mfderiv_of_contMDiffOn`: the derivative of a smooth
   trivialization with smooth inverse is invertible on its source.
-* `Bundle.Trivialization.mfderiv_proj_of_contMDiffOn`: on the source of a smooth trivialization,
-  the derivative of the projection is the first component of the derivative of the trivialization.
-* `Bundle.Trivialization.isRegularPoint_proj_of_contMDiffOn`: the projection is a submersion on the
-  source of a smooth trivialization with smooth inverse.
-* `Bundle.Trivialization.mfderiv_proj_mpullback_prodVectorField`: the pullback of `(X, 0)` along
-  such a trivialization lifts `X`.
-* `TauCeti.exists_contMDiff_lift_eq_mpullback_prodVectorField`: a smooth vector field on the base
-  of a bundle with smooth local trivializations lifts to a smooth vector field on the total space,
-  equal to the pullback of `(X, 0)` by given trivializations over given disjoint closed sets.
+* {forward}`Bundle.Trivialization.mfderiv_proj_of_contMDiffOn`: on the source of a smooth
+  trivialization, the derivative of the projection is the first component of the derivative of the
+  trivialization.
+* {forward}`Bundle.Trivialization.isRegularPoint_proj_of_contMDiffOn`: the projection is a
+  submersion on the source of a smooth trivialization with smooth inverse.
+* {forward}`Bundle.Trivialization.mfderiv_proj_mpullback_prodVectorField`: the pullback of $`(X, 0)`
+  along such a trivialization lifts $`X`.
+* {forward}`TauCeti.exists_contMDiff_lift_eq_mpullback_prodVectorField`: a smooth vector field on
+  the base of a bundle with smooth local trivializations lifts to a smooth vector field on the total
+  space, equal to the pullback of $`(X, 0)` by given trivializations over given disjoint closed
+  sets.
 -/
 
 public section
@@ -73,14 +80,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E E' F : Type*} [NormedA
   (he' : ContMDiffOn 𝓘(𝕜, E × E') 𝓘(𝕜, F) n e.toOpenPartialHomeomorph.symm e.target)
 
 include he he' in
-/-- The derivative of a trivialization which is `C^n`, `n ≠ 0`, with `C^n` inverse is invertible on
-its source. -/
+/-- The derivative of a trivialization which is $`C^n`, $`n \ne 0`, with $`C^n` inverse is
+invertible on its source. -/
 theorem isInvertible_mfderiv_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     (mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E × E') e z).IsInvertible :=
   (e.toOpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn he he' hz).isInvertible_mfderiv hn
 
 include he in
-/-- The projection is differentiable on the source of a trivialization which is `C^n`, `n ≠ 0`. -/
+/-- The projection is differentiable on the source of a trivialization which is $`C^n`, $`n \ne 0`.
+-/
 theorem mdifferentiableAt_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     MDifferentiableAt 𝓘(𝕜, F) 𝓘(𝕜, E) proj z := by
   have hfst : MDifferentiableAt 𝓘(𝕜, E × E') 𝓘(𝕜, E) Prod.fst (e z) := by
@@ -91,8 +99,8 @@ theorem mdifferentiableAt_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈
     (eventually_of_mem (e.open_source.mem_nhds hz) fun y hy ↦ (e.coe_fst hy).symm)
 
 include he in
-/-- On the source of a trivialization `e` which is `C^n`, `n ≠ 0`, the differential of the
-projection is the first component of the differential of `e`. -/
+/-- On the source of a trivialization {lean}`e` which is $`C^n`, $`n \ne 0`, the differential of the
+projection is the first component of the differential of {lean}`e`. -/
 theorem mfderiv_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E) proj z =
       (ContinuousLinearMap.fst 𝕜 E E').comp (mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E × E') e z) := by
@@ -111,8 +119,8 @@ theorem mfderiv_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source)
   rfl
 
 include he he' in
-/-- On the source of a trivialization which is `C^n`, `n ≠ 0`, with `C^n` inverse, the projection
-is a submersion: `dproj` is onto, since `de` is. -/
+/-- On the source of a trivialization which is $`C^n`, $`n \ne 0`, with $`C^n` inverse, the
+projection is a submersion: $`\operatorname{dproj}` is onto, since $`de` is. -/
 theorem isRegularPoint_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     IsRegularPoint 𝓘(𝕜, F) 𝓘(𝕜, E) proj z := isRegularPoint_iff.2 fun v ↦ by
   obtain ⟨u, hu⟩ := (isInvertible_mfderiv_of_contMDiffOn he he' hn hz).surjective
@@ -120,11 +128,11 @@ theorem isRegularPoint_proj_of_contMDiffOn (hn : n ≠ 0) {z : Z} (hz : z ∈ e.
   exact ⟨u, (DFunLike.congr_fun (mfderiv_proj_of_contMDiffOn he hn hz) u).trans
     (congrArg Prod.fst hu)⟩
 
-/-! ### The pullback of `(X, 0)` by a trivialization -/
+/-! ### The pullback of $`(X, 0)` by a trivialization -/
 
 include he he' in
-/-- The derivative of a trivialization `e` which is `C^n`, `n ≠ 0`, with `C^n` inverse sends the
-pullback of `(X, 0)` by `e` to `(X, 0)`. -/
+/-- The derivative of a trivialization {lean}`e` which is $`C^n`, $`n \ne 0`, with $`C^n` inverse
+sends the pullback of $`(X, 0)` by {lean}`e` to $`(X, 0)`. -/
 theorem mfderiv_mpullback_prodVectorField (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E × E') e z (VectorField.mpullback 𝓘(𝕜, F) 𝓘(𝕜, E × E') e
       (Manifold.prodVectorField X (0 : (y : N) → TangentSpace 𝓘(𝕜, E') y)) z) =
@@ -134,8 +142,8 @@ theorem mfderiv_mpullback_prodVectorField (hn : n ≠ 0) {z : Z} (hz : z ∈ e.s
     (Manifold.prodVectorField_snd X _ (e z))
 
 include he he' in
-/-- **The local lift of a vector field.** Over the source of a trivialization `e` which is `C^n`,
-`n ≠ 0`, with `C^n` inverse, the pullback of `(X, 0)` by `e` lifts `X`. -/
+/-- *The local lift of a vector field.* Over the source of a trivialization {lean}`e` which is
+$`C^n`, $`n \ne 0`, with $`C^n` inverse, the pullback of $`(X, 0)` by {lean}`e` lifts {lean}`X`. -/
 theorem mfderiv_proj_mpullback_prodVectorField (hn : n ≠ 0) {z : Z} (hz : z ∈ e.source) :
     mfderiv 𝓘(𝕜, F) 𝓘(𝕜, E) proj z (VectorField.mpullback 𝓘(𝕜, F) 𝓘(𝕜, E × E') e
       (Manifold.prodVectorField X (0 : (y : N) → TangentSpace 𝓘(𝕜, E') y)) z) = X (proj z) := by
@@ -147,8 +155,8 @@ theorem mfderiv_proj_mpullback_prodVectorField (hn : n ≠ 0) {z : Z} (hz : z �
   exact h.trans (congrArg Prod.fst (mfderiv_mpullback_prodVectorField he he' hn hz))
 
 include he he' in
-/-- At a point `p w` of the source of `e`, with `p` the inverse of `e`, the pullback of `(X, 0)` is
-the image of `(X w.1, 0)` under the derivative of `p`. -/
+/-- At a point $`p(w)` of the source of {lean}`e`, with $`p` the inverse of {lean}`e`, the pullback
+of $`(X, 0)` is the image of {lean}`(X w.1, 0)` under the derivative of $`p`. -/
 theorem mpullback_prodVectorField_symm_apply (hn : n ≠ 0) {w : B × N} (hw : w ∈ e.target) :
     VectorField.mpullback 𝓘(𝕜, F) 𝓘(𝕜, E × E') e
       (Manifold.prodVectorField X (0 : (y : N) → TangentSpace 𝓘(𝕜, E') y))
@@ -164,11 +172,11 @@ theorem mpullback_prodVectorField_symm_apply (hn : n ≠ 0) {w : B × N} (hw : w
     ((he.contMDiffAt (e.open_source.mem_nhds hws)).mdifferentiableAt hn)
     ((he'.contMDiffAt (e.open_target.mem_nhds hw)).mdifferentiableAt hn) _).symm
 
-/-! ### Smoothness of the pullback of `(X, 0)` -/
+/-! ### Smoothness of the pullback of $`(X, 0)` -/
 
 include he he' in
-/-- The pullback of `(X, 0)` by a trivialization which is `C^n` with `C^n` inverse is `C^m` on its
-source when `X` is `C^m` and `m + 1 ≤ n`. -/
+/-- The pullback of $`(X, 0)` by a trivialization which is $`C^n` with $`C^n` inverse is $`C^m` on
+its source when {lean}`X` is $`C^m` and $`m + 1 \le n`. -/
 theorem contMDiffOn_mpullback_prodVectorField [CompleteSpace F] [IsManifold 𝓘(𝕜, E) 1 B]
     [IsManifold 𝓘(𝕜, E') 1 N] [IsManifold 𝓘(𝕜, F) 1 Z] {m : WithTop ℕ∞} (hmn : m + 1 ≤ n)
     (hX : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E).tangent m (fun b ↦ (⟨b, X b⟩ : TangentBundle 𝓘(𝕜, E) B))) :
@@ -197,11 +205,12 @@ namespace TauCeti
 
 variable [IsManifold 𝓘(ℝ, E) ∞ B] [IsManifold 𝓘(ℝ, E') ∞ N] [IsManifold 𝓘(ℝ, F) ∞ Z]
 
-/-- **Lifting a vector field to a fibre bundle.** Let `proj : Z → B` be a fibre bundle with a
-trivialization `e b` around each point `b` of the base, smooth with smooth inverse, and let `X` be
-a smooth vector field on `B`. Given closed sets `K a`, `a ∈ S` with `S` finite, pairwise disjoint
-and each inside the base set of `e a`, there is a smooth lift `Y` of `X`,
-`dproj (Y z) = X (proj z)`, which is the pullback of `(X, 0)` by `e a` over `K a`. -/
+/-- *Lifting a vector field to a fibre bundle.* Let {lean}`proj : Z → B` be a fibre bundle with a
+trivialization $`e(b)` around each point $`b` of the base, smooth with smooth inverse, and let
+{lean}`X` be a smooth vector field on {lean}`B`. Given closed sets $`K(a)`, $`a \in S` with
+{lean}`S` finite, pairwise disjoint and each inside the base set of $`e(a)`, there is a smooth lift
+$`Y` of {lean}`X`, $`\operatorname{dproj}(Y(z)) = X(\operatorname{proj}(z))`, which is the pullback
+of $`(X, 0)` by $`e(a)` over $`K(a)`. -/
 theorem exists_contMDiff_lift_eq_mpullback_prodVectorField [FiniteDimensional ℝ F]
     [T2Space Z] [SigmaCompactSpace Z]
     (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (fun b ↦ (⟨b, X b⟩ : TangentBundle 𝓘(ℝ, E) B)))

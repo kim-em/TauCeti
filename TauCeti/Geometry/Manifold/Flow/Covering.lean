@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Topology.Covering.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft
 import TauCeti.Topology.Covering.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves and maximal flows on smooth coverings
@@ -19,13 +22,13 @@ A covering map which is a local diffeomorphism lifts integral curves of related 
 through any prescribed point above their initial point. The maximal existence intervals agree,
 so completeness of the base field implies completeness of the lifted field.
 
-The curve is first lifted continuously (`IsCoveringMap.exists_continuousOn_lift_of_convex`), as
-for geodesics in `TauCeti.Geometry.Manifold.Riemannian.Covering.Complete`. The first-order
-differential step uses
-`HasMFDerivWithinAt.of_comp_of_leftInverse` with the inverse of the covering differential.
-Neither uniqueness of the vector fields' integral curves nor completeness of their model spaces
-is needed for the interval equality. For complete `C¹` fields the covering map carries the global
-flow of the lifted field to that of the base field (`IsCoveringMap.apply_globalFlow`).
+The curve is first lifted continuously ({name}`IsCoveringMap.exists_continuousOn_lift_of_convex`),
+as for geodesics in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Covering.Complete`. The
+first-order differential step uses {name}`HasMFDerivWithinAt.of_comp_of_leftInverse` with the
+inverse of the covering differential. Neither uniqueness of the vector fields' integral curves nor
+completeness of their model spaces is needed for the interval equality. For complete $`C^1` fields
+the covering map carries the global flow of the lifted field to that of the base field
+({forward}`IsCoveringMap.apply_globalFlow`).
 -/
 
 public section
@@ -122,9 +125,10 @@ section GlobalFlow
 variable [CompleteSpace E] [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
   [CompleteSpace E'] [T2Space N] [IsManifold J 1 N] [BoundarylessManifold J N]
 
-/-- **Smooth coverings intertwine global flows.** A smooth covering map relating a `C¹` vector field
-`X` to a complete `C¹` vector field `Y` carries the global flow of `X`, complete by
-`IsCoveringMap.isCompleteVectorField_of_isLocalDiffeomorph`, to the global flow of `Y`. -/
+/-- *Smooth coverings intertwine global flows.* A smooth covering map relating a $`C^1` vector field
+{lean}`X` to a complete $`C^1` vector field {lean}`Y` carries the global flow of {lean}`X`, complete
+by {name}`IsCoveringMap.isCompleteVectorField_of_isLocalDiffeomorph`, to the global flow of
+{lean}`Y`. -/
 theorem apply_globalFlow (hcov : IsCoveringMap p) (hp : IsLocalDiffeomorph I J n p) (hn : n ≠ 0)
     (hXY : ∀ x, mfderiv I J p x (X x) = Y (p x))
     (hX : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))

@@ -9,68 +9,77 @@ public import TauCeti.Geometry.Manifold.Groupoid.Examples
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Submersion.TransverseSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bisections of Lie groupoids
 
-A local bisection of a Lie groupoid `C ⇉ C₀` over an open set `U` of objects is a smooth choice,
-for every object `x ∈ U`, of an arrow `σ x` with source `x`, whose target map `x ↦ t(σ x)` is a
-diffeomorphism from `U` onto an open set of objects. Here the arrow `σ x : x ⟶ φ x` is typed by
-its target `φ x`, so that the source condition `s ∘ σ = id` holds by construction and the target
-map is `φ` itself; `TauCeti.IsLocalBisection I J σ U` asks that `U` be open, that the total arrow
-`x ↦ ⟨x, φ x, σ x⟩` be smooth on `U`, and that `φ` be an injective local diffeomorphism on `U`.
+A local bisection of a Lie groupoid $`C \rightrightarrows C_0` over an open set $`U` of objects is a
+smooth choice, for every object $`x \in U`, of an arrow $`\sigma x` with source $`x`, whose target
+map $`x \mapsto t(\sigma x)` is a diffeomorphism from $`U` onto an open set of objects. Here the
+arrow $`\sigma x : x \longrightarrow \varphi x` is typed by its target $`\varphi x`, so that the
+source condition $`s \circ \sigma = id` holds by construction and the target map is $`\varphi`
+itself; {forward_lean}`TauCeti.IsLocalBisection I J σ U` asks that $`U` be open, that the total
+arrow $`x \mapsto \langle x, \varphi x, \sigma x\rangle` be smooth on $`U`, and that $`\varphi` be
+an injective local diffeomorphism on $`U`.
 
 Local bisections are the local symmetries of a Lie groupoid. They form a pseudogroup:
 
-* the units form a local bisection over all objects (`TauCeti.isLocalBisection_id`), and a local
-  bisection restricts to every open subset (`TauCeti.IsLocalBisection.mono`);
-* the pointwise product `x ↦ τ x ≫ σ (ψ x)` of two local bisections, the geometric product
-  `σ(ψ(x)) τ(x)`, is a local bisection where defined (`TauCeti.IsLocalBisection.comp`);
-* the inverse arrows `inv (σ x) : φ x ⟶ x`, indexed by their source `φ x`, form a local bisection
-  `TauCeti.bisectionInv σ U` over `φ '' U` (`TauCeti.IsLocalBisection.inv`), with object map the
-  inverse of `φ` (`Set.InjOn.leftInvOn_bisectionInvMap`, `TauCeti.mk_bisectionInv`).
+* the units form a local bisection over all objects ({forward}`TauCeti.isLocalBisection_id`), and a
+  local bisection restricts to every open subset ({forward}`TauCeti.IsLocalBisection.mono`);
+* the pointwise product $`x \mapsto \tau(x) \gg \sigma(\psi(x))` of two local bisections, the
+  geometric product $`\sigma(\psi(x)) \tau(x)`, is a local bisection where defined
+  ({forward}`TauCeti.IsLocalBisection.comp`);
+* the inverse arrows $`\operatorname{inv}(\sigma(x)) : \varphi(x) \longrightarrow x`, indexed by
+  their source $`\varphi x`, form a local bisection {forward_lean}`TauCeti.bisectionInv σ U` over
+  $`\varphi '' U` ({forward}`TauCeti.IsLocalBisection.inv`), with object map the inverse of
+  $`\varphi` ({forward}`Set.InjOn.leftInvOn_bisectionInvMap`, {forward}`TauCeti.mk_bisectionInv`).
 
-A local bisection acts on arrows by left translation `g ↦ g ≫ σ (t g)`, the geometric product
-`σ(t(g)) g` (`TauCeti.bisectionLeftMul`). Left translation preserves sources, intertwines targets
-with `φ`, and turns the pseudogroup operations into composition and inversion of maps. For a
-local bisection it is a partial diffeomorphism of the arrow manifold from `t⁻¹(U)` onto
-`t⁻¹(φ(U))`, with inverse the left translation by the inverse bisection
-(`TauCeti.IsLocalBisection.leftMulPartialDiffeomorph`). It thus carries source fibres to source
-fibres diffeomorphically while moving their targets along `φ`; this is how translations along
-bisections compare the geometry of a Lie groupoid at different arrows.
+A local bisection acts on arrows by left translation $`g \mapsto g \gg \sigma(t(g))`, the geometric
+product $`\sigma(t(g)) g` ({forward}`TauCeti.bisectionLeftMul`). Left translation preserves sources,
+intertwines targets with $`\varphi`, and turns the pseudogroup operations into composition and
+inversion of maps. For a local bisection it is a partial diffeomorphism of the arrow manifold from
+$`t^{-1}(U)` onto $`t^{-1}(\varphi(U))`, with inverse the left translation by the inverse bisection
+({forward}`TauCeti.IsLocalBisection.leftMulPartialDiffeomorph`). It thus carries source fibres to
+source fibres diffeomorphically while moving their targets along $`\varphi`; this is how
+translations along bisections compare the geometry of a Lie groupoid at different arrows.
 
-Every arrow `g` of a Lie groupoid lies on a local bisection
-(`TauCeti.IsLieGroupoid.exists_isLocalBisection`). The kernels `ker ds_g` and `ker dt_g` have the
-same dimension, so they have a common complement, and a slice through `g` in that direction is a
-local section of the source along which the target is a local diffeomorphism
-(`TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`). Such a local section is a local
-bisection once its arrows are typed by their targets (`TauCeti.exists_isLocalBisection_of_section`).
+Every arrow $`g` of a Lie groupoid lies on a local bisection
+({forward}`TauCeti.IsLieGroupoid.exists_isLocalBisection`). The kernels $`\ker ds_g` and
+$`\ker dt_g` have the same dimension, so they have a common complement, and a slice through $`g` in
+that direction is a local section of the source along which the target is a local diffeomorphism
+({name}`TauCeti.exists_contMDiffOn_section_isLocalDiffeomorphOn_comp`). Such a local section is a
+local bisection once its arrows are typed by their targets
+({forward}`TauCeti.exists_isLocalBisection_of_section`).
 
 For the pair groupoid every arrow between two objects is unique, so a local bisection is the same
 as an injective local diffeomorphism of an open set of objects
-(`TauCeti.PairGroupoid.isLocalBisection_iff`).
+({forward}`TauCeti.PairGroupoid.isLocalBisection_iff`).
 
 ## Main definitions
 
-* `TauCeti.IsLocalBisection I J σ U`: `σ` is a local bisection over the open set `U`.
-* `TauCeti.bisectionLeftMul σ`: left translation of arrows along `σ`.
-* `TauCeti.bisectionInvMap φ U`, `TauCeti.bisectionInv σ U`: the object map and the arrows of
-  the inverse of a local bisection.
-* `TauCeti.IsLocalBisection.leftMulPartialDiffeomorph`: left translation along a local bisection
-  as a partial diffeomorphism of the arrow manifold.
+* {forward_lean}`TauCeti.IsLocalBisection I J σ U`: $`\sigma` is a local bisection over the open
+  set $`U`.
+* {forward_lean}`TauCeti.bisectionLeftMul σ`: left translation of arrows along $`\sigma`.
+* {forward_lean}`TauCeti.bisectionInvMap φ U`, {forward_lean}`TauCeti.bisectionInv σ U`: the
+  object map and the arrows of the inverse of a local bisection.
+* {forward}`TauCeti.IsLocalBisection.leftMulPartialDiffeomorph`: left translation along a local
+  bisection as a partial diffeomorphism of the arrow manifold.
 
 ## Main results
 
-* `TauCeti.IsLieGroupoid.exists_isLocalBisection`: every arrow of a Lie groupoid lies on a local
-  bisection.
-* `TauCeti.exists_isLocalBisection_of_section`: a smooth local section of the source whose target
-  map is an injective local diffeomorphism is a local bisection.
+* {forward}`TauCeti.IsLieGroupoid.exists_isLocalBisection`: every arrow of a Lie groupoid lies on a
+  local bisection.
+* {forward}`TauCeti.exists_isLocalBisection_of_section`: a smooth local section of the source whose
+  target map is an injective local diffeomorphism is a local bisection.
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.4.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), Section 1.2.
 -/
 
@@ -89,12 +98,14 @@ variable {E H E' H' : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
 
-/-- A **local bisection** of a groupoid `C` with smooth object manifold (model `I`) and smooth
-arrow manifold (model `J`) over a set `U` of objects: for every object `x` an arrow
-`σ x : x ⟶ φ x` with source `x`, such that `U` is open, the total arrow `x ↦ ⟨x, φ x, σ x⟩` is
-smooth on `U`, and its target map `φ` is an injective local diffeomorphism on `U`. In particular
-`φ` is a diffeomorphism from `U` onto the open set `φ '' U`
-(`TauCeti.IsLocalBisection.isOpen_image`). Only the values of `σ` on `U` matter. -/
+/-- A *local bisection* of a groupoid {lean}`C` with smooth object manifold (model {lean}`I`) and
+smooth arrow manifold (model {lean}`J`) over a set {lean}`U` of objects: for every object $`x` an
+arrow $`\sigma x : x \longrightarrow \varphi x` with source $`x`, such that {lean}`U` is open, the
+total arrow $`x \mapsto \langle x, \varphi x, \sigma x\rangle` is smooth on {lean}`U`, and its
+target map {lean}`φ` is an injective local diffeomorphism on {lean}`U`. In particular {lean}`φ` is a
+diffeomorphism from {lean}`U` onto the open set $`\varphi '' U`
+({forward}`TauCeti.IsLocalBisection.isOpen_image`). Only the values of {lean}`σ` on {lean}`U`
+matter. -/
 structure IsLocalBisection (I : ModelWithCorners ℝ E H) (J : ModelWithCorners ℝ E' H')
     {C : Type*} [Quiver C] [TopologicalSpace C] [ChartedSpace H C]
     [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
@@ -116,13 +127,14 @@ section LeftMul
 
 variable {C : Type*} [Category C]
 
-/-- **Left translation** of arrows along a family of arrows `σ x : x ⟶ φ x`: an arrow `g` is
-followed by `σ` at its target, giving `g ≫ σ (t g)`, the geometric product `σ(t(g)) g`. -/
+/-- *Left translation* of arrows along a family of arrows $`\sigma x : x \longrightarrow \varphi x`:
+an arrow {lean}`g` is followed by {lean}`σ` at its target, giving $`g \gg \sigma(t(g))`, the
+geometric product $`\sigma(t(g)) g`. -/
 def bisectionLeftMul {φ : C → C} (σ : ∀ x, x ⟶ φ x) (g : Quiver.Total C) : Quiver.Total C :=
   ⟨g.left, φ g.right, g.hom ≫ σ g.right⟩
 
-/-- Left translation along `σ` keeps the source of an arrow and composes it with `σ` at its
-target. -/
+/-- Left translation along {lean}`σ` keeps the source of an arrow and composes it with {lean}`σ` at
+its target. -/
 theorem bisectionLeftMul_def {φ : C → C} (σ : ∀ x, x ⟶ φ x) (g : Quiver.Total C) :
     bisectionLeftMul σ g = ⟨g.left, φ g.right, g.hom ≫ σ g.right⟩ :=
   (rfl)
@@ -133,13 +145,13 @@ theorem bisectionLeftMul_left {φ : C → C} (σ : ∀ x, x ⟶ φ x) (g : Quive
     (bisectionLeftMul σ g).left = g.left :=
   (rfl)
 
-/-- Left translation along `σ` moves targets by the target map `φ` of `σ`. -/
+/-- Left translation along {lean}`σ` moves targets by the target map {lean}`φ` of {lean}`σ`. -/
 @[simp]
 theorem bisectionLeftMul_right {φ : C → C} (σ : ∀ x, x ⟶ φ x) (g : Quiver.Total C) :
     (bisectionLeftMul σ g).right = φ g.right :=
   (rfl)
 
-/-- Left translation along `σ` composes an arrow with the arrow of `σ` at its target. -/
+/-- Left translation along {lean}`σ` composes an arrow with the arrow of {lean}`σ` at its target. -/
 theorem bisectionLeftMul_eq_comp {φ : C → C} (σ : ∀ x, x ⟶ φ x) (g : Quiver.Total C) :
     bisectionLeftMul σ g = g.comp ⟨g.right, φ g.right, σ g.right⟩ rfl := by
   simp [bisectionLeftMul_def, Quiver.Total.comp_def]
@@ -167,37 +179,39 @@ section Inverse
 variable {C : Type*}
 
 open scoped Classical in
-/-- The object map of the inverse of a family of arrows `σ x : x ⟶ φ x` over `U`: the inverse of
-`φ` on `φ '' U`, and the identity elsewhere. -/
+/-- The object map of the inverse of a family of arrows $`\sigma x : x \longrightarrow \varphi x`
+over {lean}`U`: the inverse of {lean}`φ` on $`\varphi '' U`, and the identity elsewhere. -/
 def bisectionInvMap (φ : C → C) (U : Set C) (y : C) : C :=
   haveI : Nonempty C := ⟨y⟩
   if y ∈ φ '' U then invFunOn φ U y else y
 
-/-- On `φ '' U` the inverse object map is the inverse `invFunOn φ U` of `φ` on `U`. -/
+/-- On $`\varphi '' U` the inverse object map is the inverse {lean}`invFunOn φ U` of {lean}`φ` on
+{lean}`U`. -/
 theorem bisectionInvMap_of_mem [Nonempty C] {φ : C → C} {U : Set C} {y : C}
     (hy : y ∈ φ '' U) : bisectionInvMap φ U y = invFunOn φ U y := by
   rw [bisectionInvMap, ite_eq_left hy]
 
-/-- Off `φ '' U` the inverse object map is the identity. -/
+/-- Off $`\varphi '' U` the inverse object map is the identity. -/
 theorem bisectionInvMap_of_notMem {φ : C → C} {U : Set C} {y : C} (hy : y ∉ φ '' U) :
     bisectionInvMap φ U y = y := by
   rw [bisectionInvMap, ite_eq_right hy]
 
-/-- The inverse object map sends `φ '' U` into `U`. -/
+/-- The inverse object map sends $`\varphi '' U` into {lean}`U`. -/
 theorem bisectionInvMap_mem {φ : C → C} {U : Set C} {y : C} (hy : y ∈ φ '' U) :
     bisectionInvMap φ U y ∈ U := by
   have : Nonempty C := ⟨y⟩
   rw [bisectionInvMap_of_mem hy]
   exact invFunOn_mem hy
 
-/-- The inverse object map is a right inverse of `φ` on `φ '' U`. -/
+/-- The inverse object map is a right inverse of {lean}`φ` on $`\varphi '' U`. -/
 theorem apply_bisectionInvMap {φ : C → C} {U : Set C} {y : C} (hy : y ∈ φ '' U) :
     φ (bisectionInvMap φ U y) = y := by
   have : Nonempty C := ⟨y⟩
   rw [bisectionInvMap_of_mem hy]
   exact invFunOn_eq hy
 
-/-- If `φ` is injective on `U`, the inverse object map is a left inverse of `φ` on `U`. -/
+/-- If {lean}`φ` is injective on {lean}`U`, the inverse object map is a left inverse of {lean}`φ` on
+{lean}`U`. -/
 theorem _root_.Set.InjOn.leftInvOn_bisectionInvMap {φ : C → C} {U : Set C} (hφ : InjOn φ U) :
     LeftInvOn (bisectionInvMap φ U) φ U := fun x hx ↦ by
   have : Nonempty C := ⟨x⟩
@@ -207,9 +221,9 @@ theorem _root_.Set.InjOn.leftInvOn_bisectionInvMap {φ : C → C} {U : Set C} (h
 variable [Category C] [IsGroupoid C]
 
 open scoped Classical in
-/-- The arrows of the inverse of a family of arrows `σ x : x ⟶ φ x` over `U`: at `y ∈ φ '' U`,
-the inverse of the arrow of `σ` ending at `y`, read as an arrow with source `y`; the identity
-elsewhere. -/
+/-- The arrows of the inverse of a family of arrows $`\sigma x : x \longrightarrow \varphi x` over
+{lean}`U`: at $`y \in \varphi '' U`, the inverse of the arrow of {lean}`σ` ending at {lean}`y`, read
+as an arrow with source {lean}`y`; the identity elsewhere. -/
 def bisectionInv {φ : C → C} (σ : ∀ x, x ⟶ φ x) (U : Set C) (y : C) :
     y ⟶ bisectionInvMap φ U y :=
   haveI : Nonempty C := ⟨y⟩
@@ -218,8 +232,8 @@ def bisectionInv {φ : C → C} (σ : ∀ x, x ⟶ φ x) (U : Set C) (y : C) :
       (by rw [bisectionInvMap, ite_eq_left hy])
   else Quiver.homOfEq (𝟙 y) rfl (by rw [bisectionInvMap, ite_eq_right hy])
 
-/-- At `y ∈ φ '' U`, the arrow of the inverse of `σ` is the inverse of the arrow of `σ` at the
-point `bisectionInvMap φ U y` that `φ` sends to `y`. -/
+/-- At $`y \in \varphi '' U`, the arrow of the inverse of {lean}`σ` is the inverse of the arrow of
+{lean}`σ` at the point {lean}`bisectionInvMap φ U y` that {lean}`φ` sends to {lean}`y`. -/
 theorem mk_bisectionInv_of_mem {φ : C → C} (σ : ∀ x, x ⟶ φ x) {U : Set C} {y : C}
     (hy : y ∈ φ '' U) :
     (⟨y, bisectionInvMap φ U y, bisectionInv σ U y⟩ : Quiver.Total C) =
@@ -230,7 +244,7 @@ theorem mk_bisectionInv_of_mem {φ : C → C} (σ : ∀ x, x ⟶ φ x) {U : Set 
     (⟨φ (invFunOn φ U y), invFunOn φ U y, inv (σ (invFunOn φ U y))⟩ : Quiver.Total C) _ _).trans ?_
   rw [bisectionInvMap_of_mem hy]
 
-/-- Off `φ '' U` the arrow of the inverse of `σ` is the identity arrow. -/
+/-- Off $`\varphi '' U` the arrow of the inverse of {lean}`σ` is the identity arrow. -/
 theorem mk_bisectionInv_of_notMem {φ : C → C} (σ : ∀ x, x ⟶ φ x) {U : Set C} {y : C}
     (hy : y ∉ φ '' U) :
     (⟨y, bisectionInvMap φ U y, bisectionInv σ U y⟩ : Quiver.Total C) = ⟨y, y, 𝟙 y⟩ := by
@@ -238,16 +252,16 @@ theorem mk_bisectionInv_of_notMem {φ : C → C} (σ : ∀ x, x ⟶ φ x) {U : S
   rw [bisectionInv, dite_eq_right hy]
   exact Quiver.Total.mk_homOfEq (⟨y, y, 𝟙 y⟩ : Quiver.Total C) _ _
 
-/-- At `φ x`, for `x ∈ U` and `φ` injective on `U`, the inverse of `σ` is the inverse arrow
-`inv (σ x) : φ x ⟶ x`. -/
+/-- At {lean}`φ x`, for $`x \in U` and {lean}`φ` injective on {lean}`U`, the inverse of {lean}`σ` is
+the inverse arrow {lean}`inv (σ x) : φ x ⟶ x`. -/
 theorem mk_bisectionInv {φ : C → C} (σ : ∀ x, x ⟶ φ x) {U : Set C} (hφ : InjOn φ U) {x : C}
     (hx : x ∈ U) :
     (⟨φ x, bisectionInvMap φ U (φ x), bisectionInv σ U (φ x)⟩ : Quiver.Total C) =
       ⟨φ x, x, inv (σ x)⟩ := by
   rw [mk_bisectionInv_of_mem σ (mem_image_of_mem φ hx), hφ.leftInvOn_bisectionInvMap hx]
 
-/-- Left translation along the inverse of `σ` undoes left translation along `σ` on arrows with
-target in `U`, when `φ` is injective on `U`. -/
+/-- Left translation along the inverse of {lean}`σ` undoes left translation along {lean}`σ` on
+arrows with target in {lean}`U`, when {lean}`φ` is injective on {lean}`U`. -/
 theorem bisectionLeftMul_bisectionInv_bisectionLeftMul {φ : C → C} (σ : ∀ x, x ⟶ φ x)
     {U : Set C} (hφ : InjOn φ U) {g : Quiver.Total C} (hg : g.right ∈ U) :
     bisectionLeftMul (bisectionInv σ U) (bisectionLeftMul σ g) = g := by
@@ -264,8 +278,8 @@ theorem bisectionLeftMul_bisectionInv_bisectionLeftMul {φ : C → C} (σ : ∀ 
         (Quiver.Total.comp_congr rfl (Quiver.Total.comp_inv_self a) _ rfl).trans
           (Quiver.Total.comp_unit g)
 
-/-- Left translation along `σ` undoes left translation along the inverse of `σ` on arrows with
-target in `φ '' U`. -/
+/-- Left translation along {lean}`σ` undoes left translation along the inverse of {lean}`σ` on
+arrows with target in $`\varphi '' U`. -/
 theorem bisectionLeftMul_bisectionLeftMul_bisectionInv {φ : C → C} (σ : ∀ x, x ⟶ φ x)
     {U : Set C} {g : Quiver.Total C} (hg : g.right ∈ φ '' U) :
     bisectionLeftMul σ (bisectionLeftMul (bisectionInv σ U) g) = g := by
@@ -321,9 +335,10 @@ variable {E H E' H' : Type*}
   {C : Type*} [CategoryStruct C] [TopologicalSpace C] [ChartedSpace H C]
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
 
-/-- A smooth local section `β` of the source map over an open set `U` of objects, whose target map
-`x ↦ t(β x)` is an injective local diffeomorphism on `U`, is a local bisection: its arrows,
-typed by their targets as `σ x : x ⟶ φ x`, are the total arrows `β x` on `U`. -/
+/-- A smooth local section {lean}`β` of the source map over an open set {lean}`U` of objects, whose
+target map $`x \mapsto t(\beta x)` is an injective local diffeomorphism on {lean}`U`, is a local
+bisection: its arrows, typed by their targets as $`\sigma x : x \longrightarrow \varphi x`, are the
+total arrows $`\beta x` on {lean}`U`. -/
 theorem exists_isLocalBisection_of_section {β : C → Quiver.Total C} {U : Set C} (hU : IsOpen U)
     (hβ : ContMDiffOn I J ∞ β U) (hleft : ∀ x ∈ U, (β x).left = x)
     (hright : IsLocalDiffeomorphOn I I ∞ (fun x ↦ (β x).right) U)
@@ -369,9 +384,9 @@ theorem isLocalBisection_id : IsLocalBisection I J (fun x : C ↦ 𝟙 x) univ w
   injOn := injOn_id univ
 
 variable (I J) in
-/-- **Every arrow of a Lie groupoid lies on a local bisection.** For every arrow `g` there is a
-local bisection `σ` over an open neighbourhood `U` of its source whose arrow at the source of `g`
-is `g`. -/
+/-- *Every arrow of a Lie groupoid lies on a local bisection.* For every arrow {lean}`g` there is a
+local bisection $`\sigma` over an open neighbourhood $`U` of its source whose arrow at the source of
+{lean}`g` is {lean}`g`. -/
 theorem IsLieGroupoid.exists_isLocalBisection (g : Quiver.Total C) :
     ∃ (φ : C → C) (σ : ∀ x, x ⟶ φ x) (U : Set C), IsLocalBisection I J σ U ∧ g.left ∈ U ∧
       (⟨g.left, φ g.left, σ g.left⟩ : Quiver.Total C) = g := by
@@ -390,9 +405,9 @@ namespace IsLocalBisection
 
 variable {φ ψ : C → C} {σ : ∀ x, x ⟶ φ x} {τ : ∀ x, x ⟶ ψ x} {U V : Set C}
 
-/-- The pointwise product of two local bisections, `x ↦ τ x ≫ σ (ψ x)` (the geometric product
-`σ(ψ(x)) τ(x)`), is a local bisection over the set of objects where it is defined. Its target map
-is `φ ∘ ψ`. -/
+/-- The pointwise product of two local bisections, {lean}`fun x ↦ τ x ≫ σ (ψ x)` (the geometric
+product $`\sigma(\psi(x)) \tau(x)`), is a local bisection over the set of objects where it is
+defined. Its target map is $`\varphi \circ \psi`. -/
 theorem comp (hσ : IsLocalBisection I J σ U) (hτ : IsLocalBisection I J τ V) :
     IsLocalBisection I J (fun x ↦ τ x ≫ σ (ψ x)) (V ∩ ψ ⁻¹' U) where
   isOpen := hτ.isLocalDiffeomorphOn.contMDiffOn.continuousOn.isOpen_inter_preimage hτ.isOpen
@@ -409,8 +424,9 @@ theorem comp (hσ : IsLocalBisection I J σ U) (hτ : IsLocalBisection I J τ V)
       (hg := hσ.isLocalDiffeomorphOn ⟨ψ x, x.property.2⟩)
   injOn := hσ.injOn.comp (hτ.injOn.mono inter_subset_left) fun _ hx ↦ hx.2
 
-/-- The inverse of a local bisection `σ` over `U` with target map `φ` is a local bisection over
-`φ '' U`: its arrow at `φ x` is `inv (σ x)` (`TauCeti.mk_bisectionInv`). -/
+/-- The inverse of a local bisection {lean}`σ` over {lean}`U` with target map {lean}`φ` is a local
+bisection over $`\varphi '' U`: its arrow at $`\varphi x` is $`\operatorname{inv}(\sigma(x))`
+({name}`TauCeti.mk_bisectionInv`). -/
 theorem inv (h : IsLocalBisection I J σ U) : IsLocalBisection I J (bisectionInv σ U) (φ '' U) where
   isOpen := h.isOpen_image
   contMDiffOn y hy := by
@@ -434,8 +450,8 @@ theorem inv (h : IsLocalBisection I J σ U) : IsLocalBisection I J (bisectionInv
     exact (Function.invFunOn_injOn_image φ U).congr (fun z hz ↦ (bisectionInvMap_of_mem hz).symm)
       hy
 
-/-- Left translation along a local bisection over `U` is smooth on the arrows with target in
-`U`. -/
+/-- Left translation along a local bisection over {lean}`U` is smooth on the arrows with target in
+{lean}`U`. -/
 theorem contMDiffOn_bisectionLeftMul (h : IsLocalBisection I J σ U) :
     ContMDiffOn J J ∞ (bisectionLeftMul σ) (Quiver.Total.right ⁻¹' U) := by
   have hb : ContMDiffOn J J ∞
@@ -445,9 +461,10 @@ theorem contMDiffOn_bisectionLeftMul (h : IsLocalBisection I J σ U) :
   exact (contMDiffOn_id.totalComp I J C le_rfl hb fun _ ↦ rfl).congr fun g _ ↦
     bisectionLeftMul_eq_comp σ g
 
-/-- **Left translation along a local bisection** `σ` over `U` with target map `φ`, as a partial
-diffeomorphism of the arrow manifold from the arrows with target in `U` onto the arrows with
-target in `φ '' U`. Its inverse is left translation along the inverse bisection. -/
+/-- *Left translation along a local bisection* {lean}`σ` over {lean}`U` with target map {lean}`φ`,
+as a partial diffeomorphism of the arrow manifold from the arrows with target in {lean}`U` onto the
+arrows with target in $`\varphi '' U`. Its inverse is left translation along the inverse bisection.
+-/
 def leftMulPartialDiffeomorph (h : IsLocalBisection I J σ U) :
     PartialDiffeomorph J J (Quiver.Total C) (Quiver.Total C) ∞ where
   toFun := bisectionLeftMul σ
@@ -483,8 +500,8 @@ theorem coe_leftMulPartialDiffeomorph_symm (h : IsLocalBisection I J σ U) :
     ⇑h.leftMulPartialDiffeomorph.toPartialEquiv.symm = bisectionLeftMul (bisectionInv σ U) :=
   (rfl)
 
-/-- Left translation along a local bisection over `U` is a local diffeomorphism of the arrow
-manifold on the arrows with target in `U`. -/
+/-- Left translation along a local bisection over {lean}`U` is a local diffeomorphism of the arrow
+manifold on the arrows with target in {lean}`U`. -/
 theorem isLocalDiffeomorphOn_bisectionLeftMul (h : IsLocalBisection I J σ U) :
     IsLocalDiffeomorphOn J J ∞ (bisectionLeftMul σ) (Quiver.Total.right ⁻¹' U) := fun g ↦
   h.leftMulPartialDiffeomorph.isLocalDiffeomorphAt _ _ _ g.property
@@ -500,9 +517,9 @@ namespace PairGroupoid
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- In the pair groupoid of `M` there is exactly one arrow between any two objects, so a family of
-arrows `σ x : x ⟶ φ x` is a local bisection over `U` exactly when `U` is open and `φ` is an
-injective local diffeomorphism on `U`. -/
+/-- In the pair groupoid of {lean}`M` there is exactly one arrow between any two objects, so a
+family of arrows $`\sigma x : x \longrightarrow \varphi x` is a local bisection over {lean}`U`
+exactly when {lean}`U` is open and {lean}`φ` is an injective local diffeomorphism on {lean}`U`. -/
 theorem isLocalBisection_iff {φ : Codiscrete M → Codiscrete M} (σ : ∀ x, x ⟶ φ x)
     {U : Set (Codiscrete M)} :
     IsLocalBisection I (I.prod I) σ U ↔

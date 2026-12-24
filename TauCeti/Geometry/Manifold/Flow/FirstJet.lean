@@ -12,16 +12,19 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Connection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows of fields with zero first jet
 
-A jointly `C¹` time-dependent vector field whose first jet vanishes at a point
+A jointly $`C^1` time-dependent vector field whose first jet vanishes at a point
 between two times has a flow fixing that point with identity differential on its full
 ambient tangent space. The primary statements use the intrinsic first jet, without choosing a
 connection, on manifolds modelled on a complete normed space. Corollaries for finite-dimensional
 models express its vanishing using a covariant derivative.
-Both `HasMFDerivAt` and its differential and
+Both {name}`HasMFDerivAt` and its differential and
 pointwise consequences are provided. Only vanishing between the specified times is required,
 even when the vector field is not complete. A local connection suffices for the covariant
 formulations.
@@ -31,26 +34,26 @@ ambient first jet along a submanifold, rather than just its points.
 
 ## Main results
 
-* `TauCeti.hasMFDerivAt_timeDependentFlowOf_of_jet_eq_zero` and its `mfderiv` and evaluation
-  consequences give the identity differential from vanishing of the intrinsic first jet.
-* `TauCeti.timeDependentFlowOf_eq_self_of_jet_eq_zero`: the stationary-point equation
+* {forward}`TauCeti.hasMFDerivAt_timeDependentFlowOf_of_jet_eq_zero` and its {name}`mfderiv` and
+  evaluation consequences give the identity differential from vanishing of the intrinsic first jet.
+* {forward}`TauCeti.timeDependentFlowOf_eq_self_of_jet_eq_zero`: the stationary-point equation
   used to identify the source and target tangent spaces.
-* `IsCovariantDerivativeOn.hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero` and its
+* {forward}`IsCovariantDerivativeOn.hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero` and its
   differential and evaluation consequences require connection laws only on a set containing
   the point.
-* `CovariantDerivative.hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero` and its consequences
-  specialize these statements to a globally defined covariant derivative.
+* {forward}`CovariantDerivative.hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero` and its
+  consequences specialize these statements to a globally defined covariant derivative.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 9.48.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, §7 (relative Moser theorem).
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 9.48.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, §7 (relative Moser theorem).
 
 The coordinate argument uses the local representative characterized by
-`TauCeti.FirstJetBundle.jet_eq_zero_iff_localRep` and Mathlib's Grönwall estimate
-`norm_le_gronwallBound_of_norm_deriv_right_le`.
-The connection bridge uses `TauCeti.FirstJetBundle.jet_eq_zero_iff`.
+{name}`TauCeti.FirstJetBundle.jet_eq_zero_iff_localRep` and Mathlib's Grönwall estimate
+{name}`norm_le_gronwallBound_of_norm_deriv_right_le`.
+The connection bridge uses {name}`TauCeti.FirstJetBundle.jet_eq_zero_iff`.
 -/
 
 public section
@@ -327,7 +330,7 @@ private theorem hasFDerivAt_timeDependentFlowOf_chart_of_jet_eq_zero
   simpa only [hφ₀, sub_self, sub_zero, φ, one_mul, add_sub_cancel] using hres
 
 
-/-- A time-dependent field with zero first jet at `x` between two times fixes `x`
+/-- A time-dependent field with zero first jet at {lean}`x` between two times fixes {lean}`x`
 under the corresponding time map. No vanishing assumption is needed outside that interval. -/
 theorem timeDependentFlowOf_eq_self_of_jet_eq_zero
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -339,8 +342,8 @@ theorem timeDependentFlowOf_eq_self_of_jet_eq_zero
   intro u hu
   exact ((FirstJetBundle.jet_eq_zero_iff_localRep I E).1 (hjet u hu)).1
 
-/-- If a jointly `C¹` time-dependent vector field has zero first jet at `x` between
-`s` and `t`, its time map has identity derivative.
+/-- If a jointly $`C^1` time-dependent vector field has zero first jet at {lean}`x` between
+{lean}`s` and {lean}`t`, its time map has identity derivative.
 The identity is transported to the target tangent space using the stationary-point equation. No
 completeness of the vector field is required. -/
 theorem hasMFDerivAt_timeDependentFlowOf_of_jet_eq_zero
@@ -374,9 +377,9 @@ theorem hasMFDerivAt_timeDependentFlowOf_of_jet_eq_zero
   rw [hcast _ hfix.symm]
   simpa only [writtenInExtChartAt, hfix, Function.comp_def] using hcoord.hasFDerivWithinAt
 
-/-- A jointly `C¹` time-dependent field whose first jet vanishes at `x` between
-`s` and `t` has identity differential on all tangent vectors
-at `x`. The identity is transported to the tangent space at the flow image. -/
+/-- A jointly $`C^1` time-dependent field whose first jet vanishes at {lean}`x` between
+{lean}`s` and {lean}`t` has identity differential on all tangent vectors
+at {lean}`x`. The identity is transported to the tangent space at the flow image. -/
 theorem mfderiv_timeDependentFlowOf_eq_id_of_jet_eq_zero
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -387,9 +390,9 @@ theorem mfderiv_timeDependentFlowOf_eq_id_of_jet_eq_zero
           ContinuousLinearMap.id ℝ (TangentSpace I x) :=
   (hasMFDerivAt_timeDependentFlowOf_of_jet_eq_zero hX s t hjet).mfderiv
 
-/-- For a jointly `C¹` time-dependent field whose first jet vanishes at `x` between
-`s` and `t`, the linearized flow fixes each tangent vector at
-`x`, transported to the tangent space at the image. -/
+/-- For a jointly $`C^1` time-dependent field whose first jet vanishes at {lean}`x` between
+{lean}`s` and {lean}`t`, the linearized flow fixes each tangent vector at
+{lean}`x`, transported to the tangent space at the image. -/
 theorem mfderiv_timeDependentFlowOf_eq_id_of_jet_eq_zero_apply
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
@@ -422,9 +425,9 @@ variable {cov : (Π x : M, TangentSpace I x) →
     Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x}
   {U : Set M}
 
-/-- If a jointly `C¹` time-dependent field and its covariant derivative vanish at `x`
-between `s` and `t`, the time map has identity derivative. The connection laws need hold
-only on a set containing `x`. No completeness of the vector field is required. -/
+/-- If a jointly $`C^1` time-dependent field and its covariant derivative vanish at {lean}`x`
+between {lean}`s` and {lean}`t`, the time map has identity derivative. The connection laws need hold
+only on a set containing {lean}`x`. No completeness of the vector field is required. -/
 theorem hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero
     (hcov : IsCovariantDerivativeOn E cov U) (hxU : x ∈ U)
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -440,7 +443,7 @@ theorem hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero
     (((hX.comp (contMDiff_const.prodMk contMDiff_id)).mdifferentiable one_ne_zero) x)).2
       ⟨hx u hu, hcovzero u hu⟩
 
-/-- The time map of a field with zero value and covariant derivative at `x` between two
+/-- The time map of a field with zero value and covariant derivative at {lean}`x` between two
 times has identity differential, transported to the tangent space of the image. -/
 theorem mfderiv_timeDependentFlowOf_eq_id_of_forall_eq_zero
     (hcov : IsCovariantDerivativeOn E cov U) (hxU : x ∈ U)
@@ -482,8 +485,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [BoundarylessManifold I M]
   {X : ℝ → Π x : M, TangentSpace I x} {x : M}
 
-/-- If a jointly `C¹` time-dependent field and its covariant derivative vanish at `x`
-between `s` and `t`, its time map has identity derivative.
+/-- If a jointly $`C^1` time-dependent field and its covariant derivative vanish at {lean}`x`
+between {lean}`s` and {lean}`t`, its time map has identity derivative.
 No completeness of the vector field is required. -/
 theorem hasMFDerivAt_timeDependentFlowOf_of_forall_eq_zero
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

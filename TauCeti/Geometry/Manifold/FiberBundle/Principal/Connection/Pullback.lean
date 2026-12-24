@@ -7,61 +7,72 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection
 public import TauCeti.Geometry.Manifold.FiberBundle.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back connection forms along morphisms of principal bundles
 
-Let `P` be a smooth principal `G`-bundle and `Q` a smooth principal `H`-bundle, possibly over
-different bases, and let `f` be a smooth map between their total spaces which is equivariant along
-a group homomorphism `φ : G →* H`, that is `f (x · g) = f x · φ g`. A connection form `A` on `Q`
-pulls back to the `𝔥`-valued one-form `f^* A` on `P`. To turn it into a `𝔤`-valued form, apply a
-continuous linear map `L : 𝔥 → 𝔤` which
+Let $`P` be a smooth principal $`G`-bundle and $`Q` a smooth principal $`H`-bundle, possibly over
+different bases, and let $`f` be a smooth map between their total spaces which is equivariant along
+a group homomorphism $`\varphi : G \to H`, that is $`f (x \cdot g) = f x \cdot \varphi g`. A
+connection form $`A` on $`Q` pulls back to the $`\mathfrak{h}`-valued one-form $`f^* A` on $`P`. To
+turn it into a $`\mathfrak{g}`-valued form, apply a continuous linear map
+$`L : \mathfrak{h} \to \mathfrak{g}` which
 
-* is a left inverse of the differential `dφ : 𝔤 → 𝔥` at the identity, `L (dφ ξ) = ξ`, and
-* intertwines the adjoint actions, `L (Ad_{φ g} η) = Ad_g (L η)`.
+* is a left inverse of the differential $`d\varphi : \mathfrak{g} \to \mathfrak{h}` at the identity,
+  $`L(d\varphi(\xi)) = \xi`, and
+* intertwines the adjoint actions,
+  $`L(\operatorname{Ad}_{\varphi(g)} \eta) = \operatorname{Ad}_g (L(\eta))`.
 
-Then `L ∘ f^* A` is a connection form on `P`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_mpullback`). Indeed `f` carries the
-fundamental vector field of `ξ` to that of `dφ ξ`
-(`MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul`), on which `A` takes the value
-`dφ ξ`, and `L` returns `ξ`; and `f ∘ R_g = R_{φ g} ∘ f`, so the equivariance `R^*_{φ g} A =
-Ad_{φ g⁻¹} ∘ A` of `A` becomes, after `L`, the equivariance of `L ∘ f^* A` under `g`.
+Then $`L \circ f^* A` is a connection form on $`P`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_mpullback`). Indeed $`f` carries the
+fundamental vector field of $`\xi` to that of $`d\varphi(\xi)`
+({name}`MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul`), on which $`A` takes the
+value $`d\varphi(\xi)`, and $`L` returns $`\xi`; and $`f \circ R_g = R_{\varphi g} \circ f`, so the
+equivariance $`R^*_{\varphi(g)} A = \operatorname{Ad}_{\varphi(g)^{-1}} \circ A` of $`A` becomes,
+after $`L`, the equivariance of $`L \circ f^* A` under $`g`.
 
-Two choices of `L` cover the classical situations.
+Two choices of $`L` cover the classical situations.
 
-* **Homomorphisms with invertible differential.** When `dφ` is a linear isomorphism, as for a
-  covering homomorphism such as `Spinᶜ(n) → SO(n) × U(1)`, its inverse is the only possible `L`,
-  and it intertwines the adjoint actions by the naturality of `Ad`
-  (`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`). Connection forms on `Q`
-  thus lift to `P`.
-* **The identity of the structure group.** For `φ = id` and `L = id` the pullback `f^* A` along a
-  `G`-equivariant smooth map is itself a connection form
-  (`TauCeti.PrincipalBundle.IsConnectionForm.mpullback`). This covers bundle isomorphisms and the
-  canonical map from the pullback bundle `u *ᵖ P` along a smooth map `u : B' → B` to `P`, so
-  connection forms pull back to pullback bundles
-  (`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_pullbackLift`).
+* *Homomorphisms with invertible differential.* When $`d\varphi` is a linear isomorphism, as for a
+  covering homomorphism such as
+  $`\operatorname{Spin}^c(n) \to \operatorname{SO}(n) \times \operatorname{U}(1)`, its inverse is
+  the only possible $`L`, and it intertwines the adjoint actions by the naturality of
+  $`\operatorname{Ad}`
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`). Connection forms on
+  $`Q` thus lift to $`P`.
+* *The identity of the structure group.* For $`\varphi = id` and $`L = \operatorname{id}` the
+  pullback $`f^* A` along a $`G`-equivariant smooth map is itself a connection form
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback`). This covers bundle isomorphisms
+  and the canonical map from the pullback bundle {forward_lean}`u *ᵖ P` along a smooth map
+  $`u : B' \to B` to $`P`, so connection forms pull back to pullback bundles
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_pullbackLift`).
 
-For the inclusion of a reduction to a subgroup `G ⊆ H` with an `Ad(G)`-invariant complement `𝔪` of
-`𝔤` in `𝔥`, the projection of `𝔥 = 𝔤 ⊕ 𝔪` onto `𝔤` is such an `L`, so the theorem also restricts
-connection forms to reductions.
+For the inclusion of a reduction to a subgroup $`G \subseteq H` with an
+$`\operatorname{Ad}(G)`-invariant complement $`\mathfrak{m}` of $`\mathfrak{g}` in $`\mathfrak{h}`,
+the projection of $`\mathfrak{h} = \mathfrak{g} \oplus \mathfrak{m}` onto $`\mathfrak{g}` is such an
+$`L`, so the theorem also restricts connection forms to reductions.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_rightFundamentalVectorField`,
-  `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_mfderiv_op_smul`: the pullback
-  `f^* A` takes the value `dφ ξ` on `ξ♯` and transforms by `Ad(φ g⁻¹)` under right translation by
-  `g`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_mpullback`: `L ∘ f^* A` is a connection form.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`: the case of a homomorphism
-  whose differential at the identity is invertible.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback`: the pullback along an equivariant map of
-  principal `G`-bundles.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_pullbackLift`: the pullback to the pullback
-  bundle.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_rightFundamentalVectorField`,
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_apply_mfderiv_op_smul`: the pullback
+  $`f^* A` takes the value $`d\varphi(\xi)` on $`\xi^\sharp` and transforms by
+  $`\operatorname{Ad}(\varphi(g)^{-1})` under right translation by $`g`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_mpullback`: $`L \circ f^* A` is a
+  connection form.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`: the case of a
+  homomorphism whose differential at the identity is invertible.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback`: the pullback along an equivariant
+  map of principal $`G`-bundles.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_pullbackLift`: the pullback to the
+  pullback bundle.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §6 (mappings of connections, Propositions 6.1 and 6.4).
 -/
 
@@ -100,10 +111,10 @@ namespace IsConnectionForm
 variable {A : SmoothForm (IB'.prod IH) (ManifoldTotalSpace H Q) EH 1}
   {f : ManifoldTotalSpace G P → ManifoldTotalSpace H Q}
 
-/-- **The pullback along an equivariant map on fundamental vector fields.** If `f` is a smooth map
-of total spaces equivariant along a homomorphism `φ : G →* H` differentiable at the identity, then
-the pullback `f^* A` of a connection form on `Q` takes the value `dφ ξ` on the fundamental vector
-field of `ξ`. -/
+/-- *The pullback along an equivariant map on fundamental vector fields.* If {lean}`f` is a smooth
+map of total spaces equivariant along a homomorphism {lean}`φ : G →* H` differentiable at the
+identity, then the pullback $`f^* A` of a connection form on {lean}`Q` takes the value
+$`d\varphi(\xi)` on the fundamental vector field of {lean}`ξ`. -/
 theorem mpullback_apply_rightFundamentalVectorField (hA : IsConnectionForm A) (φ : G →* H)
     (hf : ContMDiff (IB.prod IG) (IB'.prod IH) ∞ f)
     (hfφ : ∀ (g : G) (x : ManifoldTotalSpace G P), f (op g • x) = op (φ g) • f x)
@@ -115,9 +126,10 @@ theorem mpullback_apply_rightFundamentalVectorField (hA : IsConnectionForm A) (�
     (mdifferentiableAt_orbit (n := ∞) (by simp) (f x) 1) (fun g ↦ hfφ g x) ξ,
     hA.apply_rightFundamentalVectorField]
 
-/-- **Equivariance of the pullback along an equivariant map.** If `f` is a smooth map of total
-spaces equivariant along a homomorphism `φ : G →* H`, then the pullback `f^* A` of a connection
-form on `Q` transforms under right translation by `g` by `Ad(φ g⁻¹)`. -/
+/-- *Equivariance of the pullback along an equivariant map.* If {lean}`f` is a smooth map of total
+spaces equivariant along a homomorphism {lean}`φ : G →* H`, then the pullback $`f^* A` of a
+connection form on {lean}`Q` transforms under right translation by {lean}`g` by
+$`\operatorname{Ad}(\varphi(g)^{-1})`. -/
 theorem mpullback_apply_mfderiv_op_smul (hA : IsConnectionForm A) (φ : G →* H)
     (hf : ContMDiff (IB.prod IG) (IB'.prod IH) ∞ f)
     (hfφ : ∀ (g : G) (x : ManifoldTotalSpace G P), f (op g • x) = op (φ g) • f x) (g : G)
@@ -138,11 +150,13 @@ theorem mpullback_apply_mfderiv_op_smul (hA : IsConnectionForm A) (φ : G →* H
   rw [hfun] at e₁
   rw [← e₁, e₂, hfφ g x, hA.apply_mfderiv_op_smul, ← map_inv]
 
-/-- **Pulling back a connection form along a morphism of principal bundles.** Let `f` be a smooth
-map of total spaces which is equivariant along a homomorphism `φ : G →* H`,
-`f (x · g) = f x · φ g`, and let `L : 𝔥 → 𝔤` be a continuous linear left inverse of the differential
-`dφ` at the identity which intertwines the adjoint actions, `L (Ad_{φ g} η) = Ad_g (L η)`. Then for
-every connection form `A` on `Q`, the form `L ∘ f^* A` is a connection form on `P`. -/
+/-- *Pulling back a connection form along a morphism of principal bundles.* Let {lean}`f` be a
+smooth map of total spaces which is equivariant along a homomorphism {lean}`φ : G →* H`,
+$`f (x \cdot g) = f x \cdot \varphi g`, and let $`L : \mathfrak{h} \to \mathfrak{g}` be a continuous
+linear left inverse of the differential $`d\varphi` at the identity which intertwines the adjoint
+actions, $`L(\operatorname{Ad}_{\varphi(g)} \eta) = \operatorname{Ad}_g (L(\eta))`. Then for every
+connection form {lean}`A` on {lean}`Q`, the form $`L \circ f^* A` is a connection form on {lean}`P`.
+-/
 theorem mapCoeff_mpullback (hA : IsConnectionForm A) (φ : G →* H)
     (hf : ContMDiff (IB.prod IG) (IB'.prod IH) ∞ f)
     (hfφ : ∀ (g : G) (x : ManifoldTotalSpace G P), f (op g • x) = op (φ g) • f x)
@@ -168,10 +182,11 @@ theorem mapCoeff_mpullback (hA : IsConnectionForm A) (φ : G →* H)
       hA.mpullback_apply_mfderiv_op_smul φ hf hfφ]
     exact hLAd g⁻¹ _
 
-/-- **Lifting connection forms along a homomorphism with invertible differential.** If the
-differential at the identity of `φ : G →* H` is a continuous linear isomorphism `e`, as for a
-covering homomorphism, then for every smooth map `f` of total spaces equivariant along `φ` and every
-connection form `A` on `Q`, the form `e⁻¹ ∘ f^* A` is a connection form on `P`. -/
+/-- *Lifting connection forms along a homomorphism with invertible differential.* If the
+differential at the identity of {lean}`φ : G →* H` is a continuous linear isomorphism {lean}`e`, as
+for a covering homomorphism, then for every smooth map {lean}`f` of total spaces equivariant along
+{lean}`φ` and every connection form {lean}`A` on {lean}`Q`, the form $`e^{-1} \circ f^* A` is a
+connection form on {lean}`P`. -/
 theorem mapCoeff_symm_mpullback (hA : IsConnectionForm A) (φ : G →* H)
     (hf : ContMDiff (IB.prod IG) (IB'.prod IH) ∞ f)
     (hfφ : ∀ (g : G) (x : ManifoldTotalSpace G P), f (op g • x) = op (φ g) • f x)
@@ -184,10 +199,10 @@ theorem mapCoeff_symm_mpullback (hA : IsConnectionForm A) (φ : G →* H)
     (fun ξ ↦ (congrArg e.symm (hd ξ)).trans (e.symm_apply_apply ξ))
     (φ.symm_adjointContinuousLinearMap_of_groupLieAlgebraMap_eq he)
 
-/-- **Pulling back a connection form along an equivariant map.** For a smooth map `f` from the
-total space of a principal `G`-bundle `P` to that of a principal `G`-bundle `Q'` with
-`f (x · g) = f x · g`, the pullback `f^* A` of a connection form on `Q'` is a connection form on
-`P`. -/
+/-- *Pulling back a connection form along an equivariant map.* For a smooth map {lean}`f` from the
+total space of a principal {lean}`G`-bundle {lean}`P` to that of a principal {lean}`G`-bundle
+{lean}`Q'` with $`f (x \cdot g) = f x \cdot g`, the pullback $`f^* A` of a connection form on
+{lean}`Q'` is a connection form on {lean}`P`. -/
 theorem mpullback {Q' : B' → Type*}
     [TopologicalSpace (TotalSpace G Q')] [∀ b, TopologicalSpace (Q' b)]
     [FiberBundle G Q'] [∀ b, MulAction Gᵐᵒᵖ (Q' b)] [PrincipalBundle G Q']
@@ -203,9 +218,9 @@ theorem mpullback {Q' : B' → Type*}
     (fun ξ ↦ by rw [MonoidHom.groupLieAlgebraMap_id]; rfl) fun _ _ ↦ rfl
   rwa [SmoothForm.mapCoeff_id, LinearMap.id_apply] at h
 
-/-- **Connection forms on pullback bundles.** For a smooth map `u : B' → B`, the pullback of a
-connection form `A` on `P` along the canonical map `Bundle.Pullback.lift u` from the total space of
-the pullback bundle `u *ᵖ P` is a connection form on `u *ᵖ P`. -/
+/-- *Connection forms on pullback bundles.* For a smooth map $`u : B' \to B`, the pullback of a
+connection form {lean}`A` on {lean}`P` along the canonical map {lean}`Bundle.Pullback.lift u` from
+the total space of the pullback bundle {lean}`u *ᵖ P` is a connection form on {lean}`u *ᵖ P`. -/
 theorem mpullback_pullbackLift [∀ b, Nonempty (P b)]
     {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} (hA : IsConnectionForm A)
     (u : C^∞⟮IB', B'; IB, B⟯) :

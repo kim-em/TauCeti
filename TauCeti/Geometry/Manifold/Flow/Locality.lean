@@ -7,48 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Flow.Basic
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows depend only on the field near a trajectory
 
-Let `v` and `w` be `C¹` vector fields on a Hausdorff boundaryless manifold. If `w` agrees with
-`v` at the points of a trajectory of `v`, then this trajectory is also a trajectory of `w`, since
-it solves the same equation, and so by uniqueness it is the maximal trajectory of `w` through the
-same point (`TauCeti.flowOf_eq_of_forall_mem_Ioo`). If `w` agrees with `v` on an open set `U`
-containing the trajectory of `x` from time `0` to time `t`, the same holds for all initial points
-and times near `(t, x)`, because the trajectories of nearby points stay in `U` for nearby times
-(`TauCeti.eventually_flowOf_eq_of_eqOn`).
+Let $`v` and $`w` be $`C^1` vector fields on a Hausdorff boundaryless manifold. If $`w` agrees with
+$`v` at the points of a trajectory of $`v`, then this trajectory is also a trajectory of $`w`, since
+it solves the same equation, and so by uniqueness it is the maximal trajectory of $`w` through the
+same point ({forward}`TauCeti.flowOf_eq_of_forall_mem_Ioo`). If $`w` agrees with $`v` on an open set
+$`U` containing the trajectory of $`x` from time $`0` to time $`t`, the same holds for all initial
+points and times near $`(t, x)`, because the trajectories of nearby points stay in $`U` for nearby
+times ({forward}`TauCeti.eventually_flowOf_eq_of_eqOn`).
 
-These statements are what makes compactly supported perturbations of a vector field local. The
-local objects built from the flow near a trajectory segment depend only on the field near it:
-hitting times and transitions (`TauCeti.flowHittingTime_eventuallyEq_of_eqOn` and
-`TauCeti.flowTransition_eventuallyEq_of_eqOn` in `TauCeti.Geometry.Manifold.Flow.HittingTime`),
-transitions whose last leg runs where the fields agree
-(`TauCeti.flowTransition_eventuallyEq_comp_of_eqOn` in
-`TauCeti.Geometry.Manifold.Flow.Transition`), and linearized return maps of closed orbits
-(`TauCeti.returnDerivative_eq_of_eqOn` in `TauCeti.Geometry.Manifold.Flow.Return.Derivative`).
+These statements are what makes compactly supported perturbations of a vector field local. The local
+objects built from the flow near a trajectory segment depend only on the field near it: hitting
+times and transitions
+({name (scope := "TauCeti.Geometry.Manifold.Flow.HittingTime")}`TauCeti.flowHittingTime_eventuallyEq_of_eqOn`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Flow.HittingTime")}`TauCeti.flowTransition_eventuallyEq_of_eqOn`
+in {module -checked}`TauCeti.Geometry.Manifold.Flow.HittingTime`), transitions whose last leg runs
+where the fields agree
+({name (scope := "TauCeti.Geometry.Manifold.Flow.Transition")}`TauCeti.flowTransition_eventuallyEq_comp_of_eqOn`
+in {module -checked}`TauCeti.Geometry.Manifold.Flow.Transition`), and linearized return maps of
+closed orbits
+({name (scope := "TauCeti.Geometry.Manifold.Flow.Return.Derivative")}`TauCeti.returnDerivative_eq_of_eqOn`
+in {module -checked}`TauCeti.Geometry.Manifold.Flow.Return.Derivative`).
 
 ## Main results
 
-* `TauCeti.flowOf_eq_of_forall_mem_Ioo`: a trajectory of `v` along which `w = v` is a trajectory
-  of `w`.
-* `TauCeti.flowOf_eq_of_forall_mem_Icc_eq`: fields agreeing along a closed orbit have the same
-  trajectory there.
-* `TauCeti.eventually_mem_flowDomain_and_mapsTo_flowOf`: the trajectories of the points near a
-  trajectory segment inside an open set stay in it.
-* `TauCeti.flowOf_eq_of_eqOn`, `TauCeti.eventually_flowOf_eq_of_eqOn`: the flows of fields
-  agreeing on an open set containing the trajectory of `x` from time `0` to `t` agree at `(t, x)`
-  and on a neighbourhood of `(t, x)`.
-* `TauCeti.mfderiv_flowOf_add_eq_of_eqOn`: after reaching the trajectory at time `τ`, the flow of
-  `w` continues as the flow of `v`, and the derivatives of the time maps compose accordingly.
+* {forward}`TauCeti.flowOf_eq_of_forall_mem_Ioo`: a trajectory of $`v` along which $`w = v` is a
+  trajectory of $`w`.
+* {forward}`TauCeti.flowOf_eq_of_forall_mem_Icc_eq`: fields agreeing along a closed orbit have the
+  same trajectory there.
+* {forward}`TauCeti.eventually_mem_flowDomain_and_mapsTo_flowOf`: the trajectories of the points
+  near a trajectory segment inside an open set stay in it.
+* {forward}`TauCeti.flowOf_eq_of_eqOn`, {forward}`TauCeti.eventually_flowOf_eq_of_eqOn`: the flows
+  of fields agreeing on an open set containing the trajectory of $`x` from time $`0` to $`t` agree
+  at $`(t, x)` and on a neighbourhood of $`(t, x)`.
+* {forward}`TauCeti.mfderiv_flowOf_add_eq_of_eqOn`: after reaching the trajectory at time $`\tau`,
+  the flow of $`w` continues as the flow of $`v`, and the derivatives of the time maps compose
+  accordingly.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 9 (uniqueness of integral curves and the fundamental theorem on flows).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (local perturbations of closed orbits in the proof of the Kupka–Smale theorem).
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
 -/
 
@@ -66,9 +75,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
   {v w : (x : M) → TangentSpace I x} {U : Set M} {x : M} {t : ℝ}
 
-/-- **A trajectory along which two fields agree.** If `w` agrees with `v` at the points of the
-trajectory of `x` under `v` for the times of an open interval around `0` on which this trajectory
-is defined, then the trajectory of `x` under `w` is defined on that interval and equals it. -/
+/-- *A trajectory along which two fields agree.* If {lean}`w` agrees with {lean}`v` at the points of
+the trajectory of {lean}`x` under {lean}`v` for the times of an open interval around $`0` on which
+this trajectory is defined, then the trajectory of {lean}`x` under {lean}`w` is defined on that
+interval and equals it. -/
 theorem flowOf_eq_of_forall_mem_Ioo (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hw : CMDiff 1 (fun y ↦ (⟨y, w y⟩ : TangentBundle I M))) {a b : ℝ} (h0 : (0 : ℝ) ∈ Ioo a b)
     (hdom : ∀ s ∈ Ioo a b, (s, x) ∈ flowDomain v)
@@ -80,9 +90,10 @@ theorem flowOf_eq_of_forall_mem_Ioo (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : Ta
   rw [flowOf_apply]
   exact hγ.eqOn_maximalIntegralCurve hw h0 (flowOf_zero v x) ht
 
-/-- **Fields agreeing along a closed orbit.** If `x` returns to itself at time `T₀ > 0` and a `C¹`
-field `w` agrees with `v` at the points `flowOf v s x`, `s ∈ [0, T₀]`, then the trajectory of `x`
-under `w` is defined for all time and is the trajectory of `x` under `v`. -/
+/-- *Fields agreeing along a closed orbit.* If {lean}`x` returns to itself at time $`T_0 > 0` and a
+$`C^1` field {lean}`w` agrees with {lean}`v` at the points $`\operatorname{flowOf}(v, s, x)`,
+$`s \in [0, T_0]`, then the trajectory of {lean}`x` under {lean}`w` is defined for all time and is
+the trajectory of {lean}`x` under {lean}`v`. -/
 theorem flowOf_eq_of_forall_mem_Icc_eq (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hw : CMDiff 1 (fun y ↦ (⟨y, w y⟩ : TangentBundle I M))) {T₀ : ℝ} (hT₀ : 0 < T₀)
     (hP : (T₀, x) ∈ flowDomain v) (hx : flowOf v T₀ x = x)
@@ -96,9 +107,10 @@ theorem flowOf_eq_of_forall_mem_Icc_eq (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ :
   rw [hsr]
   exact hvw r (Ico_subset_Icc_self hr)
 
-/-- **Trajectories near a trajectory segment stay in an open set.** On a complete model space, if
-the trajectory of `q` under a `C¹` field is defined up to time `t` and stays in an open set `O` for
-the times between `0` and `t`, then so do the trajectories of all points near `q`. -/
+/-- *Trajectories near a trajectory segment stay in an open set.* On a complete model space, if the
+trajectory of {lean}`q` under a $`C^1` field is defined up to time {lean}`t` and stays in an open
+set {lean}`O` for the times between $`0` and {lean}`t`, then so do the trajectories of all points
+near {lean}`q`. -/
 theorem eventually_mem_flowDomain_and_mapsTo_flowOf [CompleteSpace E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) {O : Set M} (hO : IsOpen O) {q : M}
     (ht : (t, q) ∈ flowDomain v) (htO : MapsTo (fun s ↦ flowOf v s q) (uIcc 0 t) O) :
@@ -118,9 +130,10 @@ variable [CompleteSpace E]
   (hw : CMDiff 1 (fun y ↦ (⟨y, w y⟩ : TangentBundle I M))) (hU : IsOpen U) (hvw : EqOn w v U)
 include hv hw hU hvw
 
-/-- **Flows of fields agreeing on an open set.** Let `w` agree with `v` on an open set `U`
-containing the trajectory of `x` under `v` from time `0` to time `t`. Then, for all initial points
-and times near `(t, x)`, the flow of `w` is defined and equals the flow of `v`. -/
+/-- *Flows of fields agreeing on an open set.* Let {lean}`w` agree with {lean}`v` on an open set
+{lean}`U` containing the trajectory of {lean}`x` under {lean}`v` from time $`0` to time {lean}`t`.
+Then, for all initial points and times near $`(t, x)`, the flow of {lean}`w` is defined and equals
+the flow of {lean}`v`. -/
 theorem eventually_flowOf_eq_of_eqOn (ht : (t, x) ∈ flowDomain v)
     (htU : MapsTo (fun s ↦ flowOf v s x) (uIcc 0 t) U) :
     ∀ᶠ y in 𝓝 (t, x), y ∈ flowDomain w ∧ flowOf w y.1 y.2 = flowOf v y.1 y.2 := by
@@ -147,18 +160,20 @@ theorem eventually_flowOf_eq_of_eqOn (ht : (t, x) ∈ flowDomain v)
   exact flowOf_eq_of_forall_mem_Ioo hv hw h0 (fun s hs ↦ (hO' s hs).1)
     (fun s hs ↦ hvw (hO' s hs).2) hy₁
 
-/-- Let `w` agree with `v` on an open set `U` containing the trajectory of `x` under `v` from
-time `0` to time `t`. Then the flow of `w` is defined at `(t, x)` and equals the flow of `v`. -/
+/-- Let {lean}`w` agree with {lean}`v` on an open set {lean}`U` containing the trajectory of
+{lean}`x` under {lean}`v` from time $`0` to time {lean}`t`. Then the flow of {lean}`w` is defined at
+$`(t, x)` and equals the flow of {lean}`v`. -/
 theorem flowOf_eq_of_eqOn (ht : (t, x) ∈ flowDomain v)
     (htU : MapsTo (fun s ↦ flowOf v s x) (uIcc 0 t) U) :
     (t, x) ∈ flowDomain w ∧ flowOf w t x = flowOf v t x :=
   (eventually_flowOf_eq_of_eqOn hv hw hU hvw ht htU).self_of_nhds
 
-/-- **Flowing on along a segment where the fields agree.** Let `w` carry `p` to `x` at time `τ`,
-and let `w` agree with `v` on an open set `U` containing the trajectory of `x` under `v` from time
-`0` to time `t`. Then `w` carries `p` at time `τ + t` to the point `flowOf v t x`, and the
-derivative of its time-`(τ + t)` map at `p` is that of its time-`τ` map followed by that of the
-time-`t` map of `v` at `x`. -/
+/-- *Flowing on along a segment where the fields agree.* Let {lean}`w` carry {lean}`p` to {lean}`x`
+at time {lean}`τ`, and let {lean}`w` agree with {lean}`v` on an open set {lean}`U` containing the
+trajectory of {lean}`x` under {lean}`v` from time $`0` to time {lean}`t`. Then {lean}`w` carries
+{lean}`p` at time $`\tau + t` to the point {lean}`flowOf v t x`, and the derivative of its
+time-$`(\tau + t)` map at {lean}`p` is that of its time-{lean}`τ` map followed by that of the
+time-{lean}`t` map of {lean}`v` at {lean}`x`. -/
 theorem mfderiv_flowOf_add_eq_of_eqOn {τ : ℝ} {p : M} (hτ : (τ, p) ∈ flowDomain w)
     (hx : flowOf w τ p = x) (ht : (t, x) ∈ flowDomain v)
     (htU : MapsTo (fun s ↦ flowOf v s x) (uIcc 0 t) U) :

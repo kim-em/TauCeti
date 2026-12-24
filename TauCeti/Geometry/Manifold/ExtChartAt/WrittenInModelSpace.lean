@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate representatives of maps into a normed space
 
-For a map into a normed space `F`, with the model `𝓘(𝕜, F)` on the target, the representative in
-the preferred extended charts is the map read in the source chart
-(`TauCeti.writtenInExtChartAt_modelWithCornersSelf`).
+For a map into a normed space $`F`, with the model $`\mathcal{I}(\mathbb{k}, F)` on the target, the
+representative in the preferred extended charts is the map read in the source chart
+({forward}`TauCeti.writtenInExtChartAt_modelWithCornersSelf`).
 -/
 
 public section

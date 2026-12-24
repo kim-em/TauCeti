@@ -6,56 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge group as a group acting on forms and on connections
 
-Let `P → B` be a smooth principal `G`-bundle, with gauge group `𝒢`
-(`TauCeti.PrincipalBundle.gaugeGroup`) acting on the total space by `Φ_u(x) = x · u(x)`. Pullback
-along `Φ_u` is a right action of `𝒢` on the forms on the total space
-(`TauCeti.PrincipalBundle.mpullback_gaugeMap_mul`). This file bundles the corresponding left
-action
+Let $`P \to B` be a smooth principal $`G`-bundle, with gauge group $`\mathcal{G}`
+({name}`TauCeti.PrincipalBundle.gaugeGroup`) acting on the total space by
+$`\Phi_u(x) = x \cdot u(x)`. Pullback along $`\Phi_u` is a right action of $`\mathcal{G}` on the
+forms on the total space ({name}`TauCeti.PrincipalBundle.mpullback_gaugeMap_mul`). This file bundles
+the corresponding left action
 
-`u • φ = (Φ_{u⁻¹})^* φ`
+$`u \cdot \varphi = (\Phi_{u^{-1}})^* \varphi`
 
-as a `DistribMulAction` of `𝒢` on the smooth forms of every degree and coefficient space
-(`TauCeti.PrincipalBundle.gaugeGroup_smul_def`), commuting with real scalars. On a connection form
-it is the left gauge action `u • A = Ad(u) A + (u⁻¹)^* θ`, for a matrix group
-`u A u⁻¹ - (du) u⁻¹`. So gauge orbits, stabilizers and orbit spaces of forms are Mathlib's
-`MulAction.orbit`, `MulAction.stabilizer` and `MulAction.orbitRel.Quotient`. The stabilizer of a
-form for this action is the stabilizer `TauCeti.PrincipalBundle.gaugeStabilizer` defined through
-pullback (`TauCeti.PrincipalBundle.stabilizer_eq_gaugeStabilizer`).
+as a {name}`DistribMulAction` of $`\mathcal{G}` on the smooth forms of every degree and coefficient
+space ({forward}`TauCeti.PrincipalBundle.gaugeGroup_smul_def`), commuting with real scalars. On a
+connection form it is the left gauge action
+$`u \cdot A = \operatorname{Ad}(u) A + (u^{-1})^* \theta`, for a matrix group
+$`u A u^{-1} - (du) u^{-1}`. So gauge orbits, stabilizers and orbit spaces of forms are Mathlib's
+{name}`MulAction.orbit`, {name}`MulAction.stabilizer` and {name}`MulAction.orbitRel.Quotient`. The
+stabilizer of a form for this action is the stabilizer
+{name}`TauCeti.PrincipalBundle.gaugeStabilizer` defined through pullback
+({forward}`TauCeti.PrincipalBundle.stabilizer_eq_gaugeStabilizer`).
 
-The connection forms are invariant (`TauCeti.PrincipalBundle.connectionForms`), and the curvature
-transforms by the adjoint action, `F_{u • A} = Ad(u) F_A`
-(`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_apply`). Hence the flat connection
-forms, the connection forms with `F_A = 0`, are invariant as well
-(`TauCeti.PrincipalBundle.flatConnectionForms`). Their orbit spaces, the moduli spaces of flat
-connections, are constructed in `TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.FlatModuli`.
+The connection forms are invariant ({forward}`TauCeti.PrincipalBundle.connectionForms`), and the
+curvature transforms by the adjoint action, $`F_{u \cdot A} = \operatorname{Ad}(u) F_A`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_apply`). Hence the flat
+connection forms, the connection forms with $`F_A = 0`, are invariant as well
+({forward}`TauCeti.PrincipalBundle.flatConnectionForms`). Their orbit spaces, the moduli spaces of
+flat connections, are constructed in
+{module -checked}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.FlatModuli`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.instDistribMulActionGaugeGroupSmoothForm`: the gauge group acts on the
-  forms on the total space by `u • φ = (Φ_{u⁻¹})^* φ`
-  (`TauCeti.PrincipalBundle.gaugeGroup_smul_def`).
-* `TauCeti.PrincipalBundle.connectionForms`: the connection forms, as a sub-action.
-* `TauCeti.PrincipalBundle.flatConnectionForms`: the flat connection forms, as a sub-action.
+* {forward}`TauCeti.PrincipalBundle.instDistribMulActionGaugeGroupSmoothForm`: the gauge group acts
+  on the forms on the total space by $`u \cdot \varphi = (\Phi_{u^{-1}})^* \varphi`
+  ({forward}`TauCeti.PrincipalBundle.gaugeGroup_smul_def`).
+* {forward}`TauCeti.PrincipalBundle.connectionForms`: the connection forms, as a sub-action.
+* {forward}`TauCeti.PrincipalBundle.flatConnectionForms`: the flat connection forms, as a
+  sub-action.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.inv_smul_eq_mpullback`: `u⁻¹ • φ = Φ_u^* φ`.
-* `TauCeti.PrincipalBundle.stabilizer_eq_gaugeStabilizer`: the stabilizer of a form for this action
-  is its stabilizer under pullback.
-* `TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_apply`: `F_{u • A} = Ad(u) F_A`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_eq_zero_iff`: flatness is gauge
-  invariant.
+* {forward}`TauCeti.PrincipalBundle.inv_smul_eq_mpullback`:
+  $`u^{-1} \cdot \varphi = \Phi_u^* \varphi`.
+* {forward}`TauCeti.PrincipalBundle.stabilizer_eq_gaugeStabilizer`: the stabilizer of a form for
+  this action is its stabilizer under pullback.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_apply`:
+  $`F_{u \cdot A} = \operatorname{Ad}(u) F_A`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_smul_eq_zero_iff`: flatness is
+  gauge invariant.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 2 (the gauge group acting on the space of
   connections).
-* D. S. Freed, *Classical Chern–Simons theory, Part 1*, Adv. Math. 113 (1995), equations (1.8)
+* D. S. Freed, _Classical Chern–Simons theory, Part 1_, Adv. Math. 113 (1995), equations (1.8)
   and (1.18)–(1.19) (gauge transformations and their action on connections and curvature).
 -/
 
@@ -80,10 +89,11 @@ variable {B G : Type*} [Group G] {P : B → Type*} [TopologicalSpace (TotalSpace
 
 /-! ### The action on forms -/
 
-/-- **The gauge group acts on the forms on the total space** by `u • φ = (Φ_{u⁻¹})^* φ`, the
-pullback along the inverse gauge transformation `x ↦ x · u(x)⁻¹`. This turns the right action by
-pullback into a left action, by linear maps. On a connection form it is the left gauge action
-`u • A = Ad(u) A + (u⁻¹)^* θ`. -/
+/-- *The gauge group acts on the forms on the total space* by
+$`u \cdot \varphi = (\Phi_{u^{-1}})^* \varphi`, the pullback along the inverse gauge transformation
+$`x \mapsto x \cdot u(x)^{-1}`. This turns the right action by pullback into a left action, by
+linear maps. On a connection form it is the left gauge action
+$`u \cdot A = \operatorname{Ad}(u) A + (u^{-1})^* \theta`. -/
 instance instDistribMulActionGaugeGroupSmoothForm :
     DistribMulAction (gaugeGroup G P IB IG)
       (SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) F k) where
@@ -110,7 +120,7 @@ theorem gaugeGroup_smul_def (u : gaugeGroup G P IB IG)
   (rfl)
 
 /-- The inverse of a gauge function acts by pullback along its gauge transformation:
-`u⁻¹ • φ = Φ_u^* φ`. -/
+$`u^{-1} \cdot \varphi = \Phi_u^* \varphi`. -/
 theorem inv_smul_eq_mpullback (u : gaugeGroup G P IB IG)
     (φ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) F k) :
     u⁻¹ • φ = SmoothForm.mpullback (gaugeMap (u : ManifoldTotalSpace G P → G))
@@ -125,8 +135,9 @@ instance instSMulCommClassGaugeGroupSmoothForm :
   smul_comm u c φ := by
     rw [gaugeGroup_smul_def, gaugeGroup_smul_def, map_smul]
 
-/-- **The stabilizer of a form for the gauge action** is its stabilizer
-`TauCeti.PrincipalBundle.gaugeStabilizer` for pullback: `u • φ = φ` exactly when `Φ_u^* φ = φ`. -/
+/-- *The stabilizer of a form for the gauge action* is its stabilizer
+{name}`TauCeti.PrincipalBundle.gaugeStabilizer` for pullback: $`u \cdot \varphi = \varphi` exactly
+when $`\Phi_u^* \varphi = \varphi`. -/
 theorem stabilizer_eq_gaugeStabilizer (φ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) F k) :
     MulAction.stabilizer (gaugeGroup G P IB IG) φ = gaugeStabilizer φ := by
   ext u
@@ -135,9 +146,9 @@ theorem stabilizer_eq_gaugeStabilizer (φ : SmoothForm (IB.prod IG) (ManifoldTot
 /-! ### Connection forms -/
 
 variable (G P IB IG) in
-/-- The **connection forms** on the total space, as a sub-action of the gauge action on
-`𝔤`-valued `1`-forms: the gauge transform of a connection form is a connection form
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap`). -/
+/-- The *connection forms* on the total space, as a sub-action of the gauge action on
+$`\mathfrak{g}`-valued $`1`-forms: the gauge transform of a connection form is a connection form
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap`). -/
 def connectionForms :
     SubMulAction (gaugeGroup G P IB IG) (SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     where
@@ -154,7 +165,7 @@ namespace IsConnectionForm
 variable [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} {β : EG →L[ℝ] EG →L[ℝ] EG}
 
-/-- **The curvature of a gauge transform**: `F_{u • A} = Ad(u) F_A`, pointwise. -/
+/-- *The curvature of a gauge transform*: $`F_{u \cdot A} = \operatorname{Ad}(u) F_A`, pointwise. -/
 theorem gaugeCurvature_smul_apply (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hA : IsConnectionForm A) (u : gaugeGroup G P IB IG) (x : ManifoldTotalSpace G P)
     (v w : TangentSpace (IB.prod IG) x) :
@@ -173,7 +184,7 @@ theorem gaugeCurvature_smul_eq_zero (hβ : ∀ a b : GroupLieAlgebra IG G, β a 
     hA.gaugeCurvature_smul_apply hβ u, hF]
   exact map_zero _
 
-/-- **Flatness is gauge invariant**: `F_{u • A} = 0` exactly when `F_A = 0`. -/
+/-- *Flatness is gauge invariant*: $`F_{u \cdot A} = 0` exactly when $`F_A = 0`. -/
 theorem gaugeCurvature_smul_eq_zero_iff (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hA : IsConnectionForm A) (u : gaugeGroup G P IB IG) :
     gaugeCurvature β (u • A) = 0 ↔ gaugeCurvature β A = 0 := by
@@ -186,9 +197,10 @@ end IsConnectionForm
 variable [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless] {β : EG →L[ℝ] EG →L[ℝ] EG}
 
 variable (G P IB IG) in
-/-- The **flat connection forms** on the total space, the connection forms `A` with `F_A = 0`, as
-a sub-action of the gauge action on `𝔤`-valued `1`-forms. Here `β` is the bracket of `𝔤`, through
-which the curvature `F_A = dA + ½ [A ∧ A]` is defined. -/
+/-- The *flat connection forms* on the total space, the connection forms $`A` with $`F_A = 0`, as a
+sub-action of the gauge action on $`\mathfrak{g}`-valued $`1`-forms. Here {lean}`β` is the bracket
+of $`\mathfrak{g}`, through which the curvature $`F_A = dA + \frac{1}{2} [A \wedge A]` is defined.
+-/
 def flatConnectionForms (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) :
     SubMulAction (gaugeGroup G P IB IG) (SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     where

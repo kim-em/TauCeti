@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls mapped into an extended chart source
 
-Two maps from a pseudometric space into a manifold which are continuous at a point `x₀` and agree
-there both send a small ball around `x₀`, inside any given neighbourhood of `x₀`, into the source
-of the extended chart at their common value
-(`TauCeti.exists_ball_subset_mapsTo_extChartAt_source`). On such a ball the two maps can be
+Two maps from a pseudometric space into a manifold which are continuous at a point $`x_0` and agree
+there both send a small ball around $`x_0`, inside any given neighbourhood of $`x_0`, into the
+source of the extended chart at their common value
+({forward}`TauCeti.exists_ball_subset_mapsTo_extChartAt_source`). On such a ball the two maps can be
 compared through their coordinate expressions in that one chart.
 -/
 
@@ -28,9 +31,9 @@ variable {𝕜 E H M X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
   [ChartedSpace H M] [PseudoMetricSpace X]
 
-/-- Let `u` and `v` be continuous at `x₀` with `u x₀ = v x₀`, and let `s` be a neighbourhood of
-`x₀`. Some ball around `x₀` lies in `s` and is mapped by both `u` and `v` into the source of the
-extended chart at `u x₀`. -/
+/-- Let {lean}`u` and {lean}`v` be continuous at {lean}`x₀` with {lean}`u x₀ = v x₀`, and let
+{lean}`s` be a neighbourhood of {lean}`x₀`. Some ball around {lean}`x₀` lies in {lean}`s` and is
+mapped by both {lean}`u` and {lean}`v` into the source of the extended chart at {lean}`u x₀`. -/
 theorem exists_ball_subset_mapsTo_extChartAt_source {s : Set X} {u v : X → M} {x₀ : X}
     (hs : s ∈ 𝓝 x₀) (hu : ContinuousAt u x₀) (hv : ContinuousAt v x₀) (h : u x₀ = v x₀) :
     ∃ r > 0, Metric.ball x₀ r ⊆ s ∧ MapsTo u (Metric.ball x₀ r) (extChartAt I (u x₀)).source ∧

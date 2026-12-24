@@ -9,28 +9,35 @@ public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product atlas on an action groupoid
 
-For an action of a monoid `G` on a manifold `X`, total arrows of the native action category
-`CategoryTheory.ActionCategory G X` carry the product charts of `G × X` in coordinates
-`(label, source)`. Open the scope `TauCeti.ActionGroupoid` to use this atlas.
+For an action of a monoid $`G` on a manifold $`X`, total arrows of the native action category
+{name}`CategoryTheory.ActionCategory` of $`G` and $`X` carry the product charts of $`G \times X` in
+coordinates $`(\operatorname{label}, \operatorname{source})`. Use
+{lit}`open scoped TauCeti.ActionGroupoid` to use this atlas.
 
-`arrowDiffeomorph` identifies total arrows with the product. The label, the source and the units
-are `C^n` without assumptions on the action, the target is `C^n` when the action is, and
-composition of `C^n` families is `C^n` when multiplication of labels is. For a group, inversion
-is `C^n` when inversion of labels and the action are. The source is a submersion whenever both
-factors are `C^n` manifolds. The functor induced by a `C^n` equivariant map along a `C^n`
-homomorphism is `C^n` on arrows (`TauCeti.ActionGroupoid.contMDiff_map_productTotal`).
+{forward (full := TauCeti.ActionGroupoid.arrowDiffeomorph)}`arrowDiffeomorph` identifies total
+arrows with the product. The label, the source and the units are $`C^n` without assumptions on the
+action, the target is $`C^n` when the action is, and composition of $`C^n` families is $`C^n` when
+multiplication of labels is. For a group, inversion is $`C^n` when inversion of labels and the
+action are. The source is a submersion whenever both factors are $`C^n` manifolds. The functor
+induced by a $`C^n` equivariant map along a $`C^n` homomorphism is $`C^n` on arrows
+({forward}`TauCeti.ActionGroupoid.contMDiff_map_productTotal`).
 
-The product arrow atlas and transport of the source submersion follow the pair-groupoid
-construction `TauCeti.PairGroupoid.arrowDiffeomorph` and `TauCeti.PairGroupoid.isLieGroupoid` in
-`TauCeti/Geometry/Manifold/Groupoid/Examples.lean`.
+The product arrow atlas and transport of the source submersion follow the pair-groupoid construction
+{name (scope := "TauCeti.Geometry.Manifold.Groupoid.Examples")}`TauCeti.PairGroupoid.arrowDiffeomorph`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Groupoid.Examples")}`TauCeti.PairGroupoid.isLieGroupoid`
+in {module -checked}`TauCeti.Geometry.Manifold.Groupoid.Examples`.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
 -/
 
 public noncomputable section
@@ -50,12 +57,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (G X : Type*) [Monoid G] [MulAction G X]
   [TopologicalSpace G] [ChartedSpace K G] [TopologicalSpace X] [ChartedSpace H X]
 
-/-- Product charts on total arrows, transported from label-source pairs `G × X`. -/
+/-- Product charts on total arrows, transported from label-source pairs $`G \times X`. -/
 scoped instance instChartedSpaceProductArrows :
     ChartedSpace (ModelProd K H) (Quiver.Total (ActionCategory G X)) :=
   (arrowHomeomorph G X).pullbackChartedSpace
 
-/-- Total arrows with the product atlas form a `C^n` manifold. -/
+/-- Total arrows with the product atlas form a $`C^n` manifold. -/
 scoped instance instIsManifoldProductArrows [IsManifold J n G] [IsManifold I n X] :
     IsManifold (J.prod I) n (Quiver.Total (ActionCategory G X)) :=
   (arrowHomeomorph G X).pullback_isManifold (J.prod I) n
@@ -136,7 +143,7 @@ theorem contMDiff_productLabel :
   (contMDiff_fst.comp (arrowDiffeomorph J I n G X).contMDiff).congr fun _ ↦ by
     simp [arrowDiffeomorph_apply]
 
-/-- The unit at an object has label `1` and source the underlying point. -/
+/-- The unit at an object has label $`1` and source the underlying point. -/
 theorem arrowDiffeomorph_unit (x : ActionCategory G X) :
     arrowDiffeomorph J I n G X ⟨x, x, 𝟙 x⟩ = (1, x.back) := by
   simp only [arrowDiffeomorph_apply, ActionCategory.id_hom]
@@ -157,7 +164,7 @@ theorem contMDiff_productUnit :
     (objectDiffeomorph I n G X).contMDiff).congr fun _ ↦ by
       simp only [Function.comp_apply, arrowDiffeomorph_unit, objectDiffeomorph_apply]
 
-/-- A jointly `C^n` action makes target smooth for the product arrow atlas. -/
+/-- A jointly $`C^n` action makes target smooth for the product arrow atlas. -/
 theorem contMDiff_productTarget [ContMDiffSMul J I n G X] :
     ContMDiff (J.prod I) I n
       (Quiver.Total.right : Quiver.Total (ActionCategory G X) → ActionCategory G X) := by
@@ -168,8 +175,8 @@ theorem contMDiff_productTarget [ContMDiffSMul J I n G X] :
 
 variable {G X}
 
-/-- Composable `C^n` families of arrows have a `C^n` composite when multiplication of labels is
-`C^n`. The action itself need not be smooth. -/
+/-- Composable $`C^n` families of arrows have a $`C^n` composite when multiplication of labels is
+$`C^n`. The action itself need not be smooth. -/
 theorem contMDiff_productComp [ContMDiffMul J n G]
     {a b : N → Quiver.Total (ActionCategory G X)}
     (ha : ContMDiff I' (J.prod I) n a) (hb : ContMDiff I' (J.prod I) n b)
@@ -187,8 +194,8 @@ variable {F' K' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [Topologi
   {J' : ModelWithCorners 𝕜 F' K'} {G' Y : Type*} [Monoid G'] [MulAction G' Y]
   [TopologicalSpace G'] [ChartedSpace K' G'] [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- The functor between action groupoids induced by a `C^n` equivariant map along a `C^n`
-homomorphism is `C^n` on arrows for the product atlases. -/
+/-- The functor between action groupoids induced by a $`C^n` equivariant map along a $`C^n`
+homomorphism is $`C^n` on arrows for the product atlases. -/
 theorem contMDiff_map_productTotal {φ : G →* G'} {f : X →ₑ[φ] Y} (hφ : ContMDiff J J' n φ)
     (hf : ContMDiff I I' n f) :
     ContMDiff (J.prod I) (J'.prod I') n (map φ f).toPrefunctor.mapTotal := by
@@ -212,14 +219,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (G X : Type*) [Group G] [MulAction G X]
   [TopologicalSpace G] [ChartedSpace K G] [TopologicalSpace X] [ChartedSpace H X]
 
-/-- Inversion in label-source coordinates sends `(g, x)` to `(g⁻¹, g • x)`. -/
+/-- Inversion in label-source coordinates sends $`(g, x)` to $`(g^{-1}, g \cdot x)`. -/
 theorem arrowDiffeomorph_inverse (a : Quiver.Total (ActionCategory G X)) :
     arrowDiffeomorph J I n G X ⟨a.right, a.left, inv a.hom⟩ =
       (a.hom.hom⁻¹, a.hom.hom • a.left.back) := by
   simp only [arrowDiffeomorph_apply, inv_hom]
   exact Prod.ext rfl a.hom.map_val.symm
 
-/-- Inversion in the product arrow atlas is `C^n` when group inversion and the action are. -/
+/-- Inversion in the product arrow atlas is $`C^n` when group inversion and the action are. -/
 theorem contMDiff_productInverse [ContMDiffSMul J I n G X]
     (hInv : ContMDiff J J n fun g : G ↦ g⁻¹) :
     ContMDiff (J.prod I) (J.prod I) n fun a : Quiver.Total (ActionCategory G X) ↦
@@ -246,7 +253,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace G] [ChartedSpace K G] [TopologicalSpace X] [ChartedSpace H X]
   [IsManifold J n G] [IsManifold I n X]
 
-/-- The source projection for the product arrow atlas is a `C^n` submersion. -/
+/-- The source projection for the product arrow atlas is a $`C^n` submersion. -/
 theorem isSubmersion_productSource :
     Manifold.IsSubmersion (J.prod I) I n
       (Quiver.Total.left : Quiver.Total (ActionCategory G X) → ActionCategory G X) := by

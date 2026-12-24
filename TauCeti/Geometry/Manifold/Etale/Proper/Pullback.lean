@@ -8,31 +8,37 @@ module
 public import TauCeti.Geometry.Manifold.Groupoid.ProperEtale
 public import TauCeti.Geometry.Manifold.InducedCategory
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of proper étale groupoids along local diffeomorphisms
 
-Let `D` be a proper étale Lie groupoid and `f : M → D` a smooth local diffeomorphism from a
-Hausdorff second-countable manifold `M`. The pullback groupoid
-`CategoryTheory.InducedCategory D f` has objects `M` and arrows `x ⟶ y` all the arrows
-`f x ⟶ f y` of `D`, with the charts of `TauCeti.Geometry.Manifold.InducedCategory`. It is again a
-proper étale Lie groupoid (`CategoryTheory.InducedCategory.isProperEtaleGroupoid`).
+Let $`D` be a proper étale Lie groupoid and $`f : M \to D` a smooth local diffeomorphism from a
+Hausdorff second-countable manifold $`M`. The pullback groupoid
+{forward_lean}`CategoryTheory.InducedCategory D f` has objects $`M` and arrows
+$`x \longrightarrow y` all the arrows $`f x \longrightarrow f y` of $`D`, with the charts of
+{module}`TauCeti.Geometry.Manifold.InducedCategory`. It is again a proper étale Lie groupoid
+({forward}`CategoryTheory.InducedCategory.isProperEtaleGroupoid`).
 
-The main instance is the refinement of `D` by a family of open sets `U i` of objects: the pullback
-along the disjoint union `Σ i, U i → D` of the inclusions, whose arrows from a point of `U i` to a
-point of `U j` are the arrows of `D` between them. For countably many open sets it is again proper
-étale (`CategoryTheory.InducedCategory.isProperEtaleGroupoid_sigma`). Every arrow of `D` between
-points of the `U i` is kept, including the isotropy that acts trivially, so the isotropy groups
-are those of `D` (Mathlib's `CategoryTheory.Functor.FullyFaithful.autMulEquivOfFullyFaithful`
-applied to `CategoryTheory.fullyFaithfulInducedFunctor`). When the open sets meet every orbit, the
-coarse space of the refinement is that of `D`
-(`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`). Taking for
-the `U i` the domains of linear charts gives the groupoid presented by an atlas of charts of `D`.
+The main instance is the refinement of $`D` by a family of open sets $`U_i` of objects: the pullback
+along the disjoint union $`\Sigma i, U i \to D` of the inclusions, whose arrows from a point of
+$`U_i` to a point of $`U_j` are the arrows of $`D` between them. For countably many open sets it is
+again proper étale ({forward}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_sigma`). Every
+arrow of $`D` between points of the $`U_i` is kept, including the isotropy that acts trivially, so
+the isotropy groups are those of $`D` (Mathlib's
+{name}`CategoryTheory.Functor.FullyFaithful.autMulEquivOfFullyFaithful` applied to
+{name}`CategoryTheory.fullyFaithfulInducedFunctor`). When the open sets meet every orbit, the coarse
+space of the refinement is that of $`D`
+({name}`CategoryTheory.InducedCategory.isHomeomorph_isomorphismClasses_map_inducedFunctor`). Taking
+for the $`U_i` the domains of linear charts gives the groupoid presented by an atlas of charts of
+$`D`.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Sections 2 and 3.
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Sections 5.3 and 5.4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Sections 2 and 3.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Sections 5.3 and 5.4.
 -/
 
 public section
@@ -55,8 +61,8 @@ variable {E H F K E' H' : Type*}
 
 include J in
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] in
-/-- For a local diffeomorphism `f` into a proper étale Lie groupoid, the induced functor of the
-pullback along `f` is a local homeomorphism on total arrows. -/
+/-- For a local diffeomorphism {lean}`f` into a proper étale Lie groupoid, the induced functor of
+the pullback along {lean}`f` is a local homeomorphism on total arrows. -/
 theorem isLocalHomeomorph_mapTotal_inducedFunctor_of_isLocalDiffeomorph {M : Type*}
     [TopologicalSpace M] [ChartedSpace H' M] {f : M → D} (hf : IsLocalDiffeomorph I' I ∞ f) :
     IsLocalHomeomorph (inducedFunctor f).toPrefunctor.mapTotal :=
@@ -64,10 +70,10 @@ theorem isLocalHomeomorph_mapTotal_inducedFunctor_of_isLocalDiffeomorph {M : Typ
     (IsProperEtaleGroupoid.isLocalHomeomorph_source I J)
     (IsLieGroupoid.contMDiff_target I J D).continuous
 
-/-- **Pullbacks of proper étale groupoids.** The pullback of a proper étale Lie groupoid along a
+/-- *Pullbacks of proper étale groupoids.* The pullback of a proper étale Lie groupoid along a
 smooth local diffeomorphism from a Hausdorff second-countable manifold, with the charts of the
-objects of `M` and the arrow charts pulled back along the induced functor, is a proper étale Lie
-groupoid. -/
+objects of {lean}`M` and the arrow charts pulled back along the induced functor, is a proper étale
+Lie groupoid. -/
 theorem isProperEtaleGroupoid {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
     [IsManifold I' ∞ M] [T2Space M] [SecondCountableTopology M] {f : M → D}
     (hf : IsLocalDiffeomorph I' I ∞ f) :
@@ -88,9 +94,9 @@ theorem isProperEtaleGroupoid {M : Type*} [TopologicalSpace M] [ChartedSpace H' 
     (isProperMap_source_target hf.isLocalHomeomorph.continuous
       (IsProperEtaleGroupoid.isProperMap_source_target (I := I) (J := J)))
 
-/-- **The groupoid presented by open sets of objects.** For a countable family `U` of open sets of
-objects of a proper étale Lie groupoid `D`, the pullback along the disjoint union of the inclusions
-`Σ i, U i → D` is a proper étale Lie groupoid. -/
+/-- *The groupoid presented by open sets of objects.* For a countable family {lean}`U` of open sets
+of objects of a proper étale Lie groupoid {lean}`D`, the pullback along the disjoint union of the
+inclusions {lean}`Σ i, U i → D` is a proper étale Lie groupoid. -/
 theorem isProperEtaleGroupoid_sigma {ι : Type*} [Countable ι] (U : ι → Opens D) :
     let := totalChartedSpace (H' := K) (fun x : Σ i, U i ↦ (x.2 : D))
       (isLocalHomeomorph_mapTotal_inducedFunctor_of_isLocalDiffeomorph I J

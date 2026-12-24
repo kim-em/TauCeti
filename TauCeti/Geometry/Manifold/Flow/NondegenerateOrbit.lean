@@ -10,73 +10,77 @@ import TauCeti.Dynamics.Flow.PeriodBound
 import TauCeti.Geometry.Manifold.Flow.LeastPeriod
 import TauCeti.Geometry.Manifold.Flow.Persistence
 import TauCeti.Geometry.Manifold.Flow.RestPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate closed orbits are isolated
 
-Let `v` be a `C¹` vector field on a boundaryless Banach manifold `M`, and let `p` be a
-point returning to itself at time `T₀`. Choose a `C¹` function `g` with `dg_p (v p) ≠ 0`, so the
-level `{g = g p}` is a local section transverse to `v`, and let `P = flowTransition v g T₀ p` be
-the return branch of this section. The closed orbit through `p` is *nondegenerate* (at return time
-`T₀`) when `1` is not an eigenvalue of the linearized return map
-`TauCeti.returnDerivative v g T₀ p`. By `TauCeti.hasEigenvalue_returnDerivative_iff` this does
-not depend on the section or on the base point, and by
-`TauCeti.hasEigenvalue_normalReturnDerivative_iff` it is the same as asking that `1` is not an
-eigenvalue of the normal return derivative.
+Let $`v` be a $`C^1` vector field on a boundaryless Banach manifold $`M`, and let $`p` be a point
+returning to itself at time $`T_0`. Choose a $`C^1` function $`g` with $`dg_p(v(p)) \neq 0`, so the
+level $`\{g = g(p)\}` is a local section transverse to $`v`, and let
+$`P = \operatorname{flowTransition}(v, g, T_0, p)` be the return branch of this section. The closed
+orbit through $`p` is _nondegenerate_ (at return time $`T_0`) when $`1` is not an eigenvalue of the
+linearized return map {forward_lean}`TauCeti.returnDerivative v g T₀ p`. By
+{name}`TauCeti.hasEigenvalue_returnDerivative_iff` this does not depend on the section or on the
+base point, and by {name}`TauCeti.hasEigenvalue_normalReturnDerivative_iff` it is the same as asking
+that $`1` is not an eigenvalue of the normal return derivative.
 
-The closed-orbit equation `Φ_t(z) = z` is underdetermined in the unknowns `(t, z)`: every point of
-a closed orbit solves it, with the same period. Restricting `z` to the section removes this time
-translation, and turns the equation into the fixed-point equation `P y = y` of the return branch,
+The closed-orbit equation $`\Phi_t(z) = z` is underdetermined in the unknowns $`(t, z)`: every point
+of a closed orbit solves it, with the same period. Restricting $`z` to the section removes this time
+translation, and turns the equation into the fixed-point equation $`P(y) = y` of the return branch,
 whose unknown and target both have the dimension of the section. Nondegeneracy says exactly that
-`p` is a nondegenerate fixed point of `P` in the sense of `TauCeti.IsNondegenerateFixedPt`
-(`TauCeti.isNondegenerateFixedPt_flowTransition_iff`). The linearized return map vanishes on
-`v p` and maps into `ker dg_p`, so `DP_p - 1` is injective on all of `T_pM` as soon as its
-restriction to `ker dg_p` is.
+$`p` is a nondegenerate fixed point of $`P` in the sense of {name}`TauCeti.IsNondegenerateFixedPt`
+({name}`TauCeti.isNondegenerateFixedPt_flowTransition_iff`). The linearized return map vanishes on
+$`v(p)` and maps into $`\ker dg_p`, so $`DP_p - 1` is injective on all of $`T_pM` as soon as its
+restriction to $`\ker dg_p` is.
 
-The fixed-point criterion in `Flow.Return.FixedPoint` works for arbitrary level functions,
-even in the constant-time case. For closed-orbit isolation we specialize
-`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd_param` to the constant family over `ℝ`.
-For the isolation and finiteness results below, assume finite dimension.
+The fixed-point criterion in {module}`TauCeti.Geometry.Manifold.Flow.Return.FixedPoint` works for
+arbitrary level functions, even in the constant-time case. For closed-orbit isolation we specialize
+{name}`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd_param` to the constant family over
+$`\mathbb{R}`. For the isolation and finiteness results below, assume finite dimension.
 
-Nondegenerate fixed points are isolated, so `p` is the only fixed point of `P` near `p`
-(`TauCeti.eventually_eq_of_isFixedPt_flowTransition`). Flowing a nearby closed orbit for a short
-time into the section, this becomes the statement that nondegenerate closed orbits are isolated
-together with their periods (`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd`): if `z` is
-close to `p`, `t` is close to `T₀` and `Φ_t(z) = z`, then `t = T₀` and `z` lies on the trajectory
-of `p`. The same holds near `k T₀` when the `k`-th power of the linearized return map has no
-eigenvalue `1` (`TauCeti.eventually_fst_eq_natCast_mul_and_exists_flowOf_eq_snd`), the
-nondegeneracy of the `k`-fold cover of the orbit.
+Nondegenerate fixed points are isolated, so $`p` is the only fixed point of $`P` near $`p`
+({forward}`TauCeti.eventually_eq_of_isFixedPt_flowTransition`). Flowing a nearby closed orbit for a
+short time into the section, this becomes the statement that nondegenerate closed orbits are
+isolated together with their periods
+({forward}`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd`): if $`z` is close to $`p`, $`t` is
+close to $`T_0` and $`\Phi_t(z) = z`, then $`t = T_0` and $`z` lies on the trajectory of $`p`. The
+same holds near $`k T_0` when the $`k`-th power of the linearized return map has no eigenvalue $`1`
+({forward}`TauCeti.eventually_fst_eq_natCast_mul_and_exists_flowOf_eq_snd`), the nondegeneracy of
+the $`k`-fold cover of the orbit.
 
-A compact set `S` of pairs `(t, z)` in the flow domain all of whose closed-orbit solutions are
-nondegenerate, typically `S = [a, b] × K` for a compact window `K` of a complete field or of a
-compact manifold, contains only finitely many
-closed orbits: there are finitely many representatives `(t, y)` such that every solution in `S`
-has one of these periods and lies on the corresponding trajectory
-(`TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`), and in particular finitely many
-periods occur (`TauCeti.finite_image_fst_setOf_flowOf_eq`). Equilibria solve `Φ_t(z) = z` for
-every `t` and have no transverse section, so the hypothesis excludes zeros of `v` from `S`.
-For a compact set `K` all of whose returns at times in `(0, A]` are nondegenerate, these return
-times are bounded away from `0`, so the closed orbits through `K` of period at most `A` are those of
-a compact window `[ε, A] × K`. They are finitely many, and can be listed by points of `K` on
-pairwise distinct orbits together with their least periods
-(`TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`).
+A compact set $`S` of pairs $`(t, z)` in the flow domain all of whose closed-orbit solutions are
+nondegenerate, typically $`S = [a, b] \times K` for a compact window $`K` of a complete field or of
+a compact manifold, contains only finitely many closed orbits: there are finitely many
+representatives $`(t, y)` such that every solution in $`S` has one of these periods and lies on the
+corresponding trajectory ({forward}`TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`),
+and in particular finitely many periods occur ({forward}`TauCeti.finite_image_fst_setOf_flowOf_eq`).
+Equilibria solve $`\Phi_t(z) = z` for every $`t` and have no transverse section, so the hypothesis
+excludes zeros of $`v` from $`S`. For a compact set $`K` all of whose returns at times in $`(0, A]`
+are nondegenerate, these return times are bounded away from $`0`, so the closed orbits through $`K`
+of period at most $`A` are those of a compact window $`[\varepsilon, A] \times K`. They are finitely
+many, and can be listed by points of $`K` on pairwise distinct orbits together with their least
+periods ({forward}`TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`).
 
-**Closed orbits of bounded period near a trajectory.** Let the trajectory of `p` be defined on
-`[0, B]`, and suppose that every return of `p` to itself at a time `t ∈ (0, B]` is nondegenerate.
-Then every closed orbit of period at most `B` through a point near `p` is the closed orbit of `p`
-itself, and there is none if `p` does not return before the time `B`: if `z` is close to `p` and
-returns to itself at a time `t ∈ (0, B]`, then `p` returns to itself at time `t` and `z` lies on
-the trajectory of `p`
-(`TauCeti.eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq`). Hence every such return of
-`z` is nondegenerate, for every section transverse to `v` at `z`
-(`TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`). The hypothesis excludes
-zeros of `v`, which return at every time. The proof covers the compact interval of times `[0, B]`
-by three kinds of neighbourhoods: near the time `0` the positive return times are bounded away from
-zero, since `v p ≠ 0` (`TauCeti.exists_pos_period_le_nhds_flowOf`); near a time at which `p` does
-not return to itself, nearby points do not return either, by continuity of the flow; and near a
-return time of `p` the isolation of nondegenerate closed orbits applies. When `p` has least period
-`T₀`, its returns are at the multiples `k T₀`, so the hypothesis asks that the covers of the orbit
-of period at most `B` be nondegenerate, a condition on the powers of one linearized return map.
+*Closed orbits of bounded period near a trajectory.* Let the trajectory of $`p` be defined on
+$`[0, B]`, and suppose that every return of $`p` to itself at a time $`t \in (0, B]` is
+nondegenerate. Then every closed orbit of period at most $`B` through a point near $`p` is the
+closed orbit of $`p` itself, and there is none if $`p` does not return before the time $`B`: if $`z`
+is close to $`p` and returns to itself at a time $`t \in (0, B]`, then $`p` returns to itself at
+time $`t` and $`z` lies on the trajectory of $`p`
+({forward}`TauCeti.eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq`). Hence every such
+return of $`z` is nondegenerate, for every section transverse to $`v` at $`z`
+({forward}`TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`). The hypothesis
+excludes zeros of $`v`, which return at every time. The proof covers the compact interval of times
+$`[0, B]` by three kinds of neighbourhoods: near the time $`0` the positive return times are bounded
+away from zero, since $`v p \ne 0` ({name}`TauCeti.exists_pos_period_le_nhds_flowOf`); near a time
+at which $`p` does not return to itself, nearby points do not return either, by continuity of the
+flow; and near a return time of $`p` the isolation of nondegenerate closed orbits applies. When $`p`
+has least period $`T_0`, its returns are at the multiples $`k T_0`, so the hypothesis asks that the
+covers of the orbit of period at most $`B` be nondegenerate, a condition on the powers of one
+linearized return map.
 
 Isolation and finiteness of nondegenerate closed orbits are the fixed-field statements of the
 Kupka–Smale theorem. Finitely many orbit representatives in a compact window allow a simultaneous
@@ -85,28 +89,31 @@ returns form a compact set of least-period returns, treated by a flow-box pertur
 
 ## Main results
 
-* `TauCeti.eventually_eq_of_isFixedPt_flowTransition`: a nondegenerate fixed point of the
+* {forward}`TauCeti.eventually_eq_of_isFixedPt_flowTransition`: a nondegenerate fixed point of the
   return branch is isolated.
-* `TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd`: a nondegenerate closed orbit is isolated,
-  and its period is locally unique.
-* `TauCeti.eventually_fst_eq_natCast_mul_and_exists_flowOf_eq_snd`: the same for an iterate.
-* `TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`,
-  `TauCeti.finite_image_fst_setOf_flowOf_eq`: a compact set of nondegenerate closed-orbit solutions
-  in the flow domain meets finitely many closed orbits, with finitely many periods.
-* `TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`: the closed orbits of bounded period
-  through a compact set are finitely many, listed by representatives with their least periods.
-* `TauCeti.eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq`: if the returns of `p` up
-  to time `B` are nondegenerate, the closed orbits of period at most `B` near `p` are that of `p`.
-* `TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`: and they are
+* {forward}`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd`: a nondegenerate closed orbit is
+  isolated, and its period is locally unique.
+* {forward}`TauCeti.eventually_fst_eq_natCast_mul_and_exists_flowOf_eq_snd`: the same for an
+  iterate.
+* {forward}`TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`,
+  {forward}`TauCeti.finite_image_fst_setOf_flowOf_eq`: a compact set of nondegenerate closed-orbit
+  solutions in the flow domain meets finitely many closed orbits, with finitely many periods.
+* {forward}`TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`: the closed orbits of bounded
+  period through a compact set are finitely many, listed by representatives with their least
+  periods.
+* {forward}`TauCeti.eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq`: if the returns of
+  $`p` up to time $`B` are nondegenerate, the closed orbits of period at most $`B` near $`p` are
+  that of $`p`.
+* {forward}`TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`: and they are
   nondegenerate.
-* `TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf`: nondegeneracy of a closed orbit
-  does not depend on the point of the orbit.
+* {forward}`TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf`: nondegeneracy of a closed
+  orbit does not depend on the point of the orbit.
 
 ## References
 
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3
   (hyperbolic closed orbits and the Kupka–Smale theorem).
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
 -/
 
@@ -132,8 +139,9 @@ include hP hp
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The fixed point of a nondegenerate return branch is isolated.** If `1` is not an eigenvalue
-of the linearized return map, then `p` is the only fixed point of the return branch near `p`. -/
+/-- *The fixed point of a nondegenerate return branch is isolated.* If $`1` is not an eigenvalue of
+the linearized return map, then {lean}`p` is the only fixed point of the return branch near
+{lean}`p`. -/
 theorem eventually_eq_of_isFixedPt_flowTransition
     (hnd : ¬(returnDerivative v g T₀ p).HasEigenvalue 1) :
     ∀ᶠ y in 𝓝 p, IsFixedPt (flowTransition v g T₀ p) y → y = p := by
@@ -147,10 +155,10 @@ theorem eventually_eq_of_isFixedPt_flowTransition
 variable (hvp : v p ≠ 0)
 include hvp
 
-/-- **Nondegenerate closed orbits are isolated.** Let `p` be a nonstationary return at
-time `T₀` and suppose the linearized return map has no eigenvalue `1`.
-If `(t, z)` is close to `(T₀, p)` and `z` returns to itself at time `t`, then `t = T₀` and `z`
-lies on the trajectory of `p`. -/
+/-- *Nondegenerate closed orbits are isolated.* Let {lean}`p` be a nonstationary return at time
+{lean}`T₀` and suppose the linearized return map has no eigenvalue $`1`. If $`(t, z)` is close to
+$`(T_0, p)` and $`z` returns to itself at time $`t`, then $`t = T_0` and $`z` lies on the trajectory
+of {lean}`p`. -/
 theorem eventually_fst_eq_and_exists_flowOf_eq_snd
     (hnd : ¬(returnDerivative v g T₀ p).HasEigenvalue 1) :
     ∀ᶠ x in 𝓝 (T₀, p), flowOf v x.1 x.2 = x.2 →
@@ -162,10 +170,10 @@ theorem eventually_fst_eq_and_exists_flowOf_eq_snd
     tendsto_const_nhds.prodMk_nhds tendsto_id
   exact (hs.eventually h).mono fun _ hy ↦ hy hp
 
-/-- **Nondegenerate iterates of closed orbits are isolated.** Let `p` be a nonstationary return
-at time `T₀` and suppose the `k`-th power of the linearized return map has no eigenvalue `1`.
-This forces `k ≠ 0`. If `(t, z)` is close to `(k T₀, p)` and `z`
-returns to itself at time `t`, then `t = k T₀` and `z` lies on the trajectory of `p`. -/
+/-- *Nondegenerate iterates of closed orbits are isolated.* Let {lean}`p` be a nonstationary return
+at time {lean}`T₀` and suppose the {lean}`k`-th power of the linearized return map has no eigenvalue
+$`1`. This forces $`k \ne 0`. If $`(t, z)` is close to $`(k T_0, p)` and $`z` returns to itself at
+time $`t`, then $`t = k T_0` and $`z` lies on the trajectory of {lean}`p`. -/
 theorem eventually_fst_eq_natCast_mul_and_exists_flowOf_eq_snd {k : ℕ}
     (hnd : ¬(returnDerivative v g T₀ p ^ k).HasEigenvalue 1) :
     ∀ᶠ x in 𝓝 ((k : ℝ) * T₀, p), flowOf v x.1 x.2 = x.2 →
@@ -189,12 +197,12 @@ variable {S : Set (ℝ × M)} (hS : IsCompact S) (hSD : S ⊆ flowDomain v)
     mvfderiv I g x.2 (v x.2) ≠ 0 ∧ ¬(returnDerivative v g x.1 x.2).HasEigenvalue 1)
 include hS hSD hnd
 
-/-- **Finitely many nondegenerate closed orbits in a compact window.** Let `S` be a compact
-subset of the flow domain, a set of pairs `(t, z)` such that whenever `z` returns to itself at
-time `t`, the closed orbit through `z` is nondegenerate at return time `t` for some transverse
-section. Then there are finitely many such pairs `(t, y)` in `S` such that every pair `(t', z)`
-in `S` with `z` returning to itself at time `t'` has `t' = t` and `z` on the trajectory of `y` for
-one of them. -/
+/-- *Finitely many nondegenerate closed orbits in a compact window.* Let {lean}`S` be a compact
+subset of the flow domain, a set of pairs $`(t, z)` such that whenever $`z` returns to itself at
+time $`t`, the closed orbit through $`z` is nondegenerate at return time $`t` for some transverse
+section. Then there are finitely many such pairs $`(t, y)` in {lean}`S` such that every pair
+$`(t', z)` in {lean}`S` with $`z` returning to itself at time $`t'` has $`t' = t` and $`z` on the
+trajectory of $`y` for one of them. -/
 theorem exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd :
     ∃ F : Finset (ℝ × M), (∀ y ∈ F, y ∈ S ∧ flowOf v y.1 y.2 = y.2) ∧
       ∀ x ∈ S, flowOf v x.1 x.2 = x.2 → ∃ y ∈ F, x.1 = y.1 ∧
@@ -218,9 +226,10 @@ theorem exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd :
   · obtain ⟨y, hyF, hxy⟩ := mem_iUnion₂.1 (hF ⟨hxS, hx⟩)
     exact ⟨y, Finset.mem_map_of_mem _ hyF, hxy hx⟩
 
-/-- **Finitely many periods of nondegenerate closed orbits in a compact window.** Under the
-hypotheses of `TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`, only finitely many
-return times `t` occur among the pairs `(t, z)` in `S` with `z` returning to itself at time `t`. -/
+/-- *Finitely many periods of nondegenerate closed orbits in a compact window.* Under the hypotheses
+of {name}`TauCeti.exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd`, only finitely many return
+times $`t` occur among the pairs $`(t, z)` in {lean}`S` with $`z` returning to itself at time $`t`.
+-/
 theorem finite_image_fst_setOf_flowOf_eq :
     (Prod.fst '' {x ∈ S | flowOf v x.1 x.2 = x.2}).Finite := by
   obtain ⟨F, -, hF⟩ := exists_finset_forall_fst_eq_and_exists_flowOf_eq_snd hv hS hSD hnd
@@ -233,10 +242,11 @@ end Compact
 
 section CompactWindow
 
-/-- **Finitely many closed orbits of bounded period through a compact set.** If every return of a
-point of the compact set `K` to itself at a time in `(0, A]` is nondegenerate, there are finitely
-many points `p` of `K` with least periods `T ∈ (0, A]`, on pairwise distinct orbits, such that
-every point of `K` returning to itself at a time in `(0, A]` lies on one of their orbits. -/
+/-- *Finitely many closed orbits of bounded period through a compact set.* If every return of a
+point of the compact set {lean}`K` to itself at a time in $`(0, A]` is nondegenerate, there are
+finitely many points $`p` of {lean}`K` with least periods $`T \in (0, A]`, on pairwise distinct
+orbits, such that every point of {lean}`K` returning to itself at a time in $`(0, A]` lies on one of
+their orbits. -/
 theorem exists_finset_forall_flowOf_eq_of_isCompact {K : Set M} (hK : IsCompact K) {A : ℝ}
     (hdom : ∀ x ∈ K, ∀ t ∈ Icc 0 A, (t, x) ∈ flowDomain v)
     (hnd : ∀ x ∈ K, ∀ t ∈ Ioc 0 A, flowOf v t x = x → ∃ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g x ∧
@@ -296,11 +306,12 @@ variable {B : ℝ} (hdom : ∀ t ∈ Icc 0 B, (t, p) ∈ flowDomain v)
     mvfderiv I g p (v p) ≠ 0 ∧ ¬(returnDerivative v g t p).HasEigenvalue 1)
 include hdom hnd
 
-/-- **Closed orbits of bounded period near a trajectory.** Let the trajectory of `p` be defined on
-`[0, B]`, and suppose that every return of `p` to itself at a time `t ∈ (0, B]` is nondegenerate
-for some section transverse to `v`. Then for `z` near `p`, every return of `z` to itself at a time
-`t ∈ (0, B]` is a return of `p` at the same time, and `z` lies on the trajectory of `p`. In
-particular, if `p` does not return to itself before the time `B`, no point near `p` does. -/
+/-- *Closed orbits of bounded period near a trajectory.* Let the trajectory of {lean}`p` be defined
+on $`[0, B]`, and suppose that every return of {lean}`p` to itself at a time $`t \in (0, B]` is
+nondegenerate for some section transverse to {lean}`v`. Then for $`z` near {lean}`p`, every return
+of $`z` to itself at a time $`t \in (0, B]` is a return of {lean}`p` at the same time, and $`z` lies
+on the trajectory of {lean}`p`. In particular, if {lean}`p` does not return to itself before the
+time {lean}`B`, no point near {lean}`p` does. -/
 theorem eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq :
     ∀ᶠ z in 𝓝 p, ∀ t ∈ Ioc 0 B, flowOf v t z = z →
       flowOf v t p = p ∧ ∃ s, (s, p) ∈ flowDomain v ∧ flowOf v s p = z := by
@@ -337,10 +348,11 @@ theorem eventually_forall_mem_Ioc_flowOf_eq_and_exists_flowOf_eq :
     fun t₀ ht₀ ↦ (continuous_swap.tendsto (p, t₀)).eventually (key t₀ ht₀)] with z hz t ht
   exact hz t (Ioc_subset_Icc_self ht) ht
 
-/-- **Closed orbits of bounded period near a trajectory are nondegenerate.** Let the trajectory of
-`p` be defined on `[0, B]`, and suppose that every return of `p` to itself at a time `t ∈ (0, B]`
-is nondegenerate for some section transverse to `v`. Then for `z` near `p`, every return of `z` to
-itself at a time `t ∈ (0, B]` is nondegenerate, for every section transverse to `v` at `z`. -/
+/-- *Closed orbits of bounded period near a trajectory are nondegenerate.* Let the trajectory of
+{lean}`p` be defined on $`[0, B]`, and suppose that every return of {lean}`p` to itself at a time
+$`t \in (0, B]` is nondegenerate for some section transverse to {lean}`v`. Then for $`z` near
+{lean}`p`, every return of $`z` to itself at a time $`t \in (0, B]` is nondegenerate, for every
+section transverse to {lean}`v` at $`z`. -/
 theorem eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative :
     ∀ᶠ z in 𝓝 p, ∀ t ∈ Ioc 0 B, flowOf v t z = z →
       ∀ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g z → mvfderiv I g z (v z) ≠ 0 →
@@ -356,9 +368,9 @@ theorem eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative :
 end BoundedPeriod
 
 omit [FiniteDimensional ℝ E] in
-/-- **Nondegeneracy does not depend on the point of the orbit.** If the closed orbit through `y`
-is nondegenerate at return time `t` for some transverse section, then so is the closed orbit
-through every point `flowOf v r y` of its trajectory. -/
+/-- *Nondegeneracy does not depend on the point of the orbit.* If the closed orbit through {lean}`y`
+is nondegenerate at return time {lean}`t` for some transverse section, then so is the closed orbit
+through every point {lean}`flowOf v r y` of its trajectory. -/
 theorem exists_not_hasEigenvalue_returnDerivative_flowOf [CompleteSpace E] {t r : ℝ} {y : M}
     (ht : (t, y) ∈ flowDomain v) (hy : flowOf v t y = y)
     (hnd : ∃ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g y ∧ mvfderiv I g y (v y) ≠ 0 ∧

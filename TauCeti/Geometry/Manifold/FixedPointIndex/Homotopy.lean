@@ -8,43 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Homotopy
 public import TauCeti.Geometry.Manifold.FixedPointIndex.Basic
 import TauCeti.Topology.Homotopy.LabelOpens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed counts of labelled fixed points along a homotopy
 
-Let `M` be a compact manifold without boundary and `Φ` a homotopy from `F₀` to `F₁` among
-continuous self-maps of `M`. The count `∑ sgn det (1 - dF_x)` of the fixed points of a self-map
-with nondegenerate fixed points is its fixed-point index
-(`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`), so it is the same for `F₀` and `F₁`. This
-file refines that count by a label. Let `ℓ` be a function on `[0, 1] × M`, with values in a
-discrete space, continuous on the fixed set `{(t, x) | Φ (t, x) = x}` of the homotopy, assumed
-compact. Then for every label `g`, the signed count of the nondegenerate fixed points of label `g`
-is the same at both ends (`TauCeti.sum_fixedPointSign_eq_of_homotopy`), although fixed points may
-be created or cancelled at intermediate times.
+Let $`M` be a compact manifold without boundary and $`\Phi` a homotopy from $`F_0` to $`F_1` among
+continuous self-maps of $`M`. The count $`\sum \operatorname{sgn} \det(1 - dF_x)` of the fixed
+points of a self-map with nondegenerate fixed points is its fixed-point index
+({name}`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`), so it is the same for $`F_0` and
+$`F_1`. This file refines that count by a label. Let $`\mathcal{l}` be a function on
+$`[0, 1] \times M`, with values in a discrete space, continuous on the fixed set
+$`\{(t, x) \mid \Phi(t, x) = x\}` of the homotopy, assumed compact. Then for every label $`g`, the
+signed count of the nondegenerate fixed points of label $`g` is the same at both ends
+({forward}`TauCeti.sum_fixedPointSign_eq_of_homotopy`), although fixed points may be created or
+cancelled at intermediate times.
 
-For example, for the iterate `F_t = ψ_t^[n]` of an isotopy of maps `ψ_t`, the label of a fixed
-point can be the class in `H₁` of the mapping torus of the closed orbit of the suspension through
+For example, for the iterate $`F_t = \psi_t^n` of an isotopy of maps $`\psi_t`, the label of a fixed
+point can be the class in $`H_1` of the mapping torus of the closed orbit of the suspension through
 it.
 
-The proof restricts each `F_t` to the open set of the points that are not fixed points of another
-label (`ContinuousMap.Homotopy.labelOpens`). There the index is the signed count of the fixed
-points of label `g` (`TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`,
-`TauCeti.IsNondegenerateFixedPt.localFixedPointIndex_eq_fixedPointSign`), and it is a homotopy
-invariant (`ContinuousMap.retractFixedPointIndex_eq_of_homotopy_of_continuousOn`).
+The proof restricts each $`F_t` to the open set of the points that are not fixed points of another
+label ({name}`ContinuousMap.Homotopy.labelOpens`). There the index is the signed count of the fixed
+points of label $`g` ({name}`TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`,
+{name}`TauCeti.IsNondegenerateFixedPt.localFixedPointIndex_eq_fixedPointSign`), and it is a homotopy
+invariant ({name}`ContinuousMap.retractFixedPointIndex_eq_of_homotopy_of_continuousOn`).
 
 ## Main results
 
-* `TauCeti.retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign`: on an open set whose
-  fixed points are exactly those of a label `g`, the index is the signed count of those points.
-* `TauCeti.retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy`: the signed count of the
-  fixed points of label `g` at the end of a homotopy is the index of its start on such an open set,
-  even if the start has degenerate fixed points.
-* `TauCeti.sum_fixedPointSign_eq_of_homotopy`: along a homotopy of self-maps of a compact manifold,
-  the signed count of the nondegenerate fixed points of each label is invariant.
+* {forward}`TauCeti.retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign`: on an open set
+  whose fixed points are exactly those of a label $`g`, the index is the signed count of those
+  points.
+* {forward}`TauCeti.retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy`: the signed count of
+  the fixed points of label $`g` at the end of a homotopy is the index of its start on such an open
+  set, even if the start has degenerate fixed points.
+* {forward}`TauCeti.sum_fixedPointSign_eq_of_homotopy`: along a homotopy of self-maps of a compact
+  manifold, the signed count of the nondegenerate fixed points of each label is invariant.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5.
 -/
 
 public section
@@ -58,10 +63,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsEuclideanNeighborhoodRetract M]
 
 variable (I) in
-/-- **The index on the points that are not fixed points of another label.** Let `ℓ` label the
-points of `M`, and let `U` be an open set whose fixed points of `F` are exactly those of label
-`g`. If the fixed points `s` of `F` of label `g` are all nondegenerate, then the fixed-point index
-of `F` on `U` is `∑_{x ∈ s} sgn det (1 - dF_x)`. -/
+/-- *The index on the points that are not fixed points of another label.* Let {lean}`ℓ` label the
+points of {lean}`M`, and let {lean}`U` be an open set whose fixed points of {lean}`F` are exactly
+those of label {lean}`g`. If the fixed points {lean}`s` of {lean}`F` of label {lean}`g` are all
+nondegenerate, then the fixed-point index of {lean}`F` on {lean}`U` is
+$`\sum_{x \in s} \operatorname{sgn} \det(1 - dF_x)`. -/
 theorem retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign {F : C(M, M)} {G : Type*}
     {ℓ : M → G} {g : G} {U : Opens M} (hU : ∀ x, F x = x → (x ∈ U ↔ ℓ x = g)) {s : Finset M}
     (hs : ∀ x, x ∈ s ↔ F x = x ∧ ℓ x = g) (h : ∀ x ∈ s, IsNondegenerateFixedPt I F x) :
@@ -72,12 +78,15 @@ theorem retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign {F : C(M, M
     exact ⟨fun ⟨hx, hℓx⟩ ↦ ⟨(hU x hx).2 hℓx, hx⟩, fun ⟨hxU, hx⟩ ↦ ⟨hx, (hU x hx).1 hxU⟩⟩
 
 variable (I) in
-/-- **The labelled count at the end of a homotopy is an index at its start.** Let `Φ` be a
-homotopy from `F₀` to `F₁` among continuous self-maps of `M`, with compact fixed set, and let `ℓ`
-be a function on `[0, 1] × M` with values in a discrete space, continuous on that fixed set. For a
-label `g`, let `U₀` be an open set whose fixed points of `F₀` are exactly those of label `g`, and
-let `s₁` be the fixed points of `F₁` of label `g`, all nondegenerate. Then the fixed-point index of
-`F₀` on `U₀` is `∑_{x ∈ s₁} sgn det (1 - dF₁_x)`. The map `F₀` may have degenerate fixed points. -/
+/-- *The labelled count at the end of a homotopy is an index at its start.* Let {lean}`Φ` be a
+homotopy from {lean}`F₀` to {lean}`F₁` among continuous self-maps of {lean}`M`, with compact fixed
+set, and let {lean}`ℓ` be a function on $`[0, 1] \times M` with values in a discrete space,
+continuous on that fixed set. For a label {lean}`g`, let {lean}`U₀` be an open set whose fixed
+points of {lean}`F₀` are exactly those of label {lean}`g`, and let {lean}`s₁` be the fixed points of
+{lean}`F₁` of label {lean}`g`, all nondegenerate. Then the fixed-point index of {lean}`F₀` on
+{lean}`U₀` is $`\sum_{x \in s_1} \operatorname{sgn} \det(1 - d(F_1)_x)`. The map {lean}`F₀` may have
+degenerate fixed points.
+-/
 theorem retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy {F₀ F₁ : C(M, M)}
     (Φ : F₀.Homotopy F₁) (hF : IsCompact {p : unitInterval × M | Φ p = p.2}) {G : Type*}
     [TopologicalSpace G] [DiscreteTopology G] {ℓ : unitInterval × M → G}
@@ -92,14 +101,16 @@ theorem retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy {F₀ F₁ : C(
     (ℓ := fun x ↦ ℓ (1, x)) hU₁ hs₁ h₁
 
 variable (I) in
-/-- **Signed counts of labelled fixed points are homotopy invariant.** Let `Φ` be a homotopy from
-`F₀` to `F₁` among continuous self-maps of a manifold `M` without boundary that is a Euclidean
-neighbourhood retract, such as a compact smooth manifold
-(`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), with compact fixed set
-`{(t, x) | Φ (t, x) = x}`, as when `M` is compact. Let `ℓ` be a function on `[0, 1] × M` with
-values in a discrete space, continuous on that fixed set. For a label `g`, let `s₀` and `s₁` be
-the fixed points of `F₀` and of `F₁` of label `g`, all nondegenerate. Then
-`∑_{x ∈ s₀} sgn det (1 - dF₀_x) = ∑_{x ∈ s₁} sgn det (1 - dF₁_x)`. -/
+/-- *Signed counts of labelled fixed points are homotopy invariant.* Let {lean}`Φ` be a homotopy
+from {lean}`F₀` to {lean}`F₁` among continuous self-maps of a manifold {lean}`M` without boundary
+that is a Euclidean neighbourhood retract, such as a compact smooth manifold
+({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+with compact fixed set {lean}`{(t, x) | Φ (t, x) = x}`, as when {lean}`M` is compact. Let {lean}`ℓ`
+be a function on $`[0, 1] \times M` with values in a discrete space, continuous on that fixed set.
+For a label {lean}`g`, let {lean}`s₀` and {lean}`s₁` be the fixed points of {lean}`F₀` and of
+{lean}`F₁` of label {lean}`g`, all nondegenerate. Then
+$`\sum_{x \in s_0} \operatorname{sgn} \det(1 - d(F_0)_x) = \sum_{x \in s_1} \operatorname{sgn} \det(1 - d(F_1)_x)`.
+-/
 theorem sum_fixedPointSign_eq_of_homotopy {F₀ F₁ : C(M, M)} (Φ : F₀.Homotopy F₁)
     (hF : IsCompact {p : unitInterval × M | Φ p = p.2}) {G : Type*} [TopologicalSpace G]
     [DiscreteTopology G] {ℓ : unitInterval × M → G} (hℓ : ContinuousOn ℓ {p | Φ p = p.2}) (g : G)

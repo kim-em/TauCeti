@@ -8,11 +8,14 @@ module
 public import TauCeti.Analysis.Calculus.Jet.Higher
 public import TauCeti.Geometry.Manifold.FiberBundle.Jet
 import TauCeti.Geometry.Manifold.VectorBundle.Jet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Section jets of a trivial bundle
 
-For a trivial bundle over a normed space, `TauCeti.FiberJetBundle.trivialEquiv`
+For a trivial bundle over a normed space, {forward}`TauCeti.FiberJetBundle.trivialEquiv`
 identifies a section jet with a jet of a map between the model spaces. The equivalence
 preserves the derivative tuple and commutes with truncation. For a section smooth at the
 base point, it takes the section jet to the jet of the fibre map.
@@ -62,7 +65,8 @@ theorem trivialEquiv_truncate {m : ℕ} (hm : m ≤ r)
   funext i
   rw [JetAt.coordinates_truncate, jetTruncate_apply, coordinates_trivialEquiv]
 
-/-- The jet of a section smooth at `t` corresponds to the jet of its fibre map at `t`. -/
+/-- The jet of a section smooth at {lean}`t` corresponds to the jet of its fibre map at {lean}`t`.
+-/
 theorem trivialEquiv_jet {q : D → E} (hq : ContDiffAt 𝕜 ∞ q t) :
     trivialEquiv 𝕜 E r t (jet 𝓘(𝕜, D) E r (V := Bundle.Trivial D E) q t) =
       JetAt.mk q hq := by

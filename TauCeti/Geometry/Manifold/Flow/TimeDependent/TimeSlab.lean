@@ -11,39 +11,55 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.Flow.NormedSpace
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent flows on an open time slab
 
-For an open set of times `J`, `timeDependentSuspensionFieldOn` puts the clock and spatial velocities
-on the product manifold `J × M`. Its maximal autonomous flow defines
-`timeDependentFlowDomainOn` and `timeDependentFlowOn`, with target time first.
-The lemma `flowOf_timeDependentSuspensionFieldOn` recovers the target time and the spatial
-flow as a pair. The identification `topSlabProdDiffeomorph` with the full time axis recovers
-`timeDependentFlowOf`, and an autonomous field there recovers `flowOf`.
+For an open set of times $`J`,
+{forward (full := TauCeti.timeDependentSuspensionFieldOn)}`timeDependentSuspensionFieldOn` puts the
+clock and spatial velocities on the product manifold $`J \times M`. Its maximal autonomous flow
+defines {forward (full := TauCeti.timeDependentFlowDomainOn)}`timeDependentFlowDomainOn` and
+{forward (full := TauCeti.timeDependentFlowOn)}`timeDependentFlowOn`, with target time first. The
+lemma
+{forward (full := TauCeti.flowOf_timeDependentSuspensionFieldOn)}`flowOf_timeDependentSuspensionFieldOn`
+recovers the target time and the spatial flow as a pair. The identification
+{forward (full := TauCeti.topSlabProdDiffeomorph)}`topSlabProdDiffeomorph` with the full time axis
+recovers {name (full := TauCeti.timeDependentFlowOf)}`timeDependentFlowOf`, and an autonomous field
+there recovers {name (full := TauCeti.flowOf)}`flowOf`.
 
-For a jointly `C¹` field `X` on `J × M`, with `M` Hausdorff and boundaryless, the suspension is a
-`C¹` vector field (`contMDiff_timeDependentSuspensionFieldOn`), and the theorems on maximal flows
-of autonomous fields give the fundamental theorem on time-dependent flows over `J`:
+For a jointly $`C^1` field $`X` on $`J \times M`, with $`M` Hausdorff and boundaryless, the
+suspension is a $`C^1` vector field
+({forward (full := TauCeti.contMDiff_timeDependentSuspensionFieldOn)}`contMDiff_timeDependentSuspensionFieldOn`),
+and the theorems on maximal flows of autonomous fields give the fundamental theorem on
+time-dependent flows over $`J`:
 
-* the domain contains every triple `(t, t, x)` and is open, and the flow is jointly `C^n` on it
-  for a `C^n` field, on a complete model space (`isOpen_timeDependentFlowDomainOn`,
-  `contMDiffOn_timeDependentFlowOn`);
-* the curves `u ↦ timeDependentFlowOn X u s x` solve the equation
-  (`hasMFDerivAt_timeDependentFlowOn`), and every solution on an open interval of `J` stays in the
-  domain and is such a curve (`mem_timeDependentFlowDomainOn_of_hasMFDerivAt`,
-  `timeDependentFlowOn_eq_of_hasMFDerivAt`);
+* the domain contains every triple $`(t, t, x)` and is open, and the flow is jointly $`C^n` on it
+  for a $`C^n` field, on a complete model space
+  ({forward (full := TauCeti.isOpen_timeDependentFlowDomainOn)}`isOpen_timeDependentFlowDomainOn`,
+  {forward (full := TauCeti.contMDiffOn_timeDependentFlowOn)}`contMDiffOn_timeDependentFlowOn`);
+* the curves $`u \mapsto \operatorname{timeDependentFlowOn}(X, u, s, x)` solve the equation
+  ({forward (full := TauCeti.hasMFDerivAt_timeDependentFlowOn)}`hasMFDerivAt_timeDependentFlowOn`),
+  and every solution on an open interval of $`J` stays in the domain and is such a curve
+  ({forward (full := TauCeti.mem_timeDependentFlowDomainOn_of_hasMFDerivAt)}`mem_timeDependentFlowDomainOn_of_hasMFDerivAt`,
+  {forward (full := TauCeti.timeDependentFlowOn_eq_of_hasMFDerivAt)}`timeDependentFlowOn_eq_of_hasMFDerivAt`);
 * the two-time composition law and the inverse law hold wherever their terms are defined
-  (`timeDependentFlowOn_trans_of_mem`, `timeDependentFlowOn_symm_of_mem`).
+  ({forward (full := TauCeti.timeDependentFlowOn_trans_of_mem)}`timeDependentFlowOn_trans_of_mem`,
+  {forward (full := TauCeti.timeDependentFlowOn_symm_of_mem)}`timeDependentFlowOn_symm_of_mem`).
 
-The flow never jumps over a gap of `J`: if it runs from `s` to `t`, every time between them lies
-in `J` (`uIcc_subset_of_mem_timeDependentFlowDomainOn`). Conversely, on a complete model space, a
-solution which stays in a fixed compact subset of `M` extends across every time interval
-contained in `J` (`mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo`). So on a compact
-manifold the flow is defined between any two times joined by an interval in `J`, and for an
-interval `J` the domain is all of `J × J × M` (`timeDependentFlowDomainOn_eq_univ`).
+The flow never jumps over a gap of $`J`: if it runs from $`s` to $`t`, every time between them lies
+in $`J`
+({forward (full := TauCeti.uIcc_subset_of_mem_timeDependentFlowDomainOn)}`uIcc_subset_of_mem_timeDependentFlowDomainOn`).
+Conversely, on a complete model space, a solution which stays in a fixed compact subset of $`M`
+extends across every time interval contained in $`J`
+({forward (full := TauCeti.mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo)}`mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo`).
+So on a compact manifold the flow is defined between any two times joined by an interval in $`J`,
+and for an interval $`J` the domain is all of $`J \times J \times M`
+({forward (full := TauCeti.timeDependentFlowDomainOn_eq_univ)}`timeDependentFlowDomainOn_eq_univ`).
 
-See J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 9.48 and Lemma 9.19.
+See J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 9.48 and Lemma 9.19.
 -/
 
 public section
@@ -59,33 +75,34 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {J : Opens ℝ}
 
-/-- The suspension on `J × M` advances the clock at unit speed and follows `X` in space. -/
+/-- The suspension on $`J \times M` advances the clock at unit speed and follows {lean}`X` in space.
+-/
 def timeDependentSuspensionFieldOn (X : J → (x : M) → TangentSpace I x) (p : J × M) :
     TangentSpace (𝓘(ℝ, ℝ).prod I) p :=
   (1, X p.1 p.2)
 
-/-- The clock component of the open-slab suspension is `1`. -/
+/-- The clock component of the open-slab suspension is $`1`. -/
 @[simp]
 theorem timeDependentSuspensionFieldOn_fst (X : J → (x : M) → TangentSpace I x) (p : J × M) :
     (timeDependentSuspensionFieldOn X p).1 = 1 := by rfl
 
-/-- The spatial component of the open-slab suspension is `X` at the given time and point. -/
+/-- The spatial component of the open-slab suspension is {lean}`X` at the given time and point. -/
 @[simp]
 theorem timeDependentSuspensionFieldOn_snd (X : J → (x : M) → TangentSpace I x) (p : J × M) :
     (timeDependentSuspensionFieldOn X p).2 = X p.1 p.2 := by rfl
 
-/-- The maximal two-time domain in target-time, initial-time, initial-point order.
-Membership of `(t, s, x)` means the suspension through `(s, x)` exists at elapsed time `t - s`. -/
+/-- The maximal two-time domain in target-time, initial-time, initial-point order. Membership of
+$`(t, s, x)` means the suspension through $`(s, x)` exists at elapsed time $`t - s`. -/
 def timeDependentFlowDomainOn (X : J → (x : M) → TangentSpace I x) : Set (J × J × M) :=
   {p | ((p.1 : ℝ) - (p.2.1 : ℝ), (p.2.1, p.2.2)) ∈ flowDomain (timeDependentSuspensionFieldOn X)}
 
-/-- The spatial component of the maximal suspended flow from `s` to `t`.
-Outside `timeDependentFlowDomainOn X` this returns the initial point `x`. -/
+/-- The spatial component of the maximal suspended flow from {lean}`s` to {lean}`t`.
+Outside {lean}`timeDependentFlowDomainOn X` this returns the initial point {lean}`x`. -/
 def timeDependentFlowOn (X : J → (x : M) → TangentSpace I x) (t s : J) (x : M) : M :=
   (flowOf (timeDependentSuspensionFieldOn X) ((t : ℝ) - (s : ℝ)) (s, x)).2
 
 /-- The two-time domain is the preimage of the suspended flow domain under the map sending
-`(t, s, x)` to `(t - s, s, x)`. This has low simp priority so the full-axis comparison
+$`(t, s, x)` to $`(t - s, s, x)`. This has low simp priority so the full-axis comparison
 can rewrite first. -/
 @[simp low]
 theorem mem_timeDependentFlowDomainOn_iff {X : J → (x : M) → TangentSpace I x}
@@ -93,8 +110,8 @@ theorem mem_timeDependentFlowDomainOn_iff {X : J → (x : M) → TangentSpace I 
     (t, s, x) ∈ timeDependentFlowDomainOn X ↔
       ((t : ℝ) - (s : ℝ), (s, x)) ∈ flowDomain (timeDependentSuspensionFieldOn X) := Iff.rfl
 
-/-- The value of `timeDependentFlowOn` is the spatial component of the suspended flow.
-This is not `@[simp]` to keep the two-time flow in its own normal form. -/
+/-- The value of {name}`timeDependentFlowOn` is the spatial component of the suspended flow.
+This is not {attr}`@[simp]` to keep the two-time flow in its own normal form. -/
 theorem timeDependentFlowOn_eq_snd_flowOf {X : J → (x : M) → TangentSpace I x} {t s : J} {x : M} :
     timeDependentFlowOn X t s x =
       (flowOf (timeDependentSuspensionFieldOn X) ((t : ℝ) - (s : ℝ)) (s, x)).2 := by rfl
@@ -105,14 +122,14 @@ theorem timeDependentFlowOn_self (X : J → (x : M) → TangentSpace I x) (t : J
     timeDependentFlowOn X t t x = x := by
   rw [timeDependentFlowOn_eq_snd_flowOf, sub_self, flowOf_zero]
 
-/-- Outside the two-time domain, `timeDependentFlowOn` returns the initial point. -/
+/-- Outside the two-time domain, {name}`timeDependentFlowOn` returns the initial point. -/
 @[simp]
 theorem timeDependentFlowOn_of_notMem {X : J → (x : M) → TangentSpace I x} {t s : J} {x : M}
     (h : (t, s, x) ∉ timeDependentFlowDomainOn X) : timeDependentFlowOn X t s x = x := by
   rw [timeDependentFlowOn_eq_snd_flowOf,
     flowOf_of_notMem (mt mem_timeDependentFlowDomainOn_iff.mpr h)]
 
-/-- The real clock coordinate of the suspended flow advances by the elapsed time `τ`. -/
+/-- The real clock coordinate of the suspended flow advances by the elapsed time {lean}`τ`. -/
 theorem fst_flowOf_timeDependentSuspensionFieldOn {X : J → (x : M) → TangentSpace I x}
     {s : J} {x : M} {τ : ℝ} (h : (τ, (s, x)) ∈ flowDomain (timeDependentSuspensionFieldOn X)) :
     ((flowOf (timeDependentSuspensionFieldOn X) τ (s, x)).1 : ℝ) = (s : ℝ) + τ := by
@@ -129,7 +146,7 @@ theorem fst_flowOf_timeDependentSuspensionFieldOn {X : J → (x : M) → Tangent
     hf.apply_flowOf (Y := fun _ ↦ (1 : ℝ))
       (contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const) hXY h
 
-/-- At elapsed time `t - s` the suspended flow reaches `(t, timeDependentFlowOn X t s x)`. -/
+/-- At elapsed time $`t - s` the suspended flow reaches {lean}`(t, timeDependentFlowOn X t s x)`. -/
 theorem flowOf_timeDependentSuspensionFieldOn {X : J → (x : M) → TangentSpace I x}
     {t s : J} {x : M} (h : (t, s, x) ∈ timeDependentFlowDomainOn X) :
     flowOf (timeDependentSuspensionFieldOn X) ((t : ℝ) - (s : ℝ)) (s, x) =
@@ -137,9 +154,10 @@ theorem flowOf_timeDependentSuspensionFieldOn {X : J → (x : M) → TangentSpac
   Prod.ext (Subtype.ext ((fst_flowOf_timeDependentSuspensionFieldOn
     (mem_timeDependentFlowDomainOn_iff.mp h)).trans (by ring))) rfl
 
-/-! ### Regularity of the suspension -/
+/-! ## Regularity of the suspension -/
 
-/-- The suspension on `J × M` of a jointly `C^n` time-dependent field is a `C^n` vector field. -/
+/-- The suspension on $`J \times M` of a jointly $`C^n` time-dependent field is a $`C^n` vector
+field. -/
 theorem contMDiff_timeDependentSuspensionFieldOn [IsManifold I 1 M] {n : ℕ∞ω}
     {X : J → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -157,9 +175,9 @@ theorem contMDiff_timeDependentSuspensionFieldOn [IsManifold I 1 M] {n : ℕ∞�
   exact (contMDiff_equivTangentBundleProd_symm (I := 𝓘(ℝ, ℝ)) (M := J) (I' := I) (M' := M)).comp
     ((hclock.comp contMDiff_fst).prodMk hX)
 
-/-- **The domain stays in the time component of the initial time.** If `(t, s, x)` lies in the
-two-time domain, every time between `s` and `t` lies in `J`: the suspended flow cannot jump over
-a gap of `J`. -/
+/-- *The domain stays in the time component of the initial time.* If $`(t, s, x)` lies in the
+two-time domain, every time between {lean}`s` and {lean}`t` lies in {lean}`J`: the suspended flow
+cannot jump over a gap of {lean}`J`. -/
 theorem uIcc_subset_of_mem_timeDependentFlowDomainOn {X : J → (x : M) → TangentSpace I x}
     {t s : J} {x : M} (h : (t, s, x) ∈ timeDependentFlowDomainOn X) :
     uIcc (s : ℝ) t ⊆ J := by
@@ -173,8 +191,9 @@ theorem uIcc_subset_of_mem_timeDependentFlowDomainOn {X : J → (x : M) → Tang
   rw [add_sub_cancel] at hfst
   exact hfst ▸ (flowOf (timeDependentSuspensionFieldOn X) (y - s) (s, x)).1.property
 
-/-- At flow time `τ` the suspended flow through `(s, x)` is at the point `(u, φ(u, s, x))` of
-`J × M`, where `u` is the time `s + τ` and `(u, s, x)` lies in the two-time domain. -/
+/-- At flow time {lean}`τ` the suspended flow through $`(s, x)` is at the point
+$`(u, \varphi(u, s, x))` of $`J \times M`, where $`u` is the time $`s + \tau` and $`(u, s, x)` lies
+in the two-time domain. -/
 private theorem exists_flowOf_timeDependentSuspensionFieldOn_eq {X : J → (x : M) → TangentSpace I x}
     {s : J} {x : M} {τ : ℝ}
     (hτ : (τ, (s, x)) ∈ flowDomain (timeDependentSuspensionFieldOn X)) :
@@ -190,9 +209,10 @@ private theorem exists_flowOf_timeDependentSuspensionFieldOn_eq {X : J → (x : 
   rw [hus] at hpt
   exact ⟨u, hu, hmem, hpt⟩
 
-/-- A solution `γ : J → M` of the time-dependent equation on an open interval `(a, b) ⊆ J`, lifted
-through its clock and started at time `s`, is an integral curve of the suspension on the elapsed
-times `(a - s, b - s)`; at elapsed time `u - s` it is at `(u, γ u)`. -/
+/-- A solution $`\gamma : J \to M` of the time-dependent equation on an open interval
+$`(a, b) \subseteq J`, lifted through its clock and started at time {lean}`s`, is an integral curve
+of the suspension on the elapsed times $`(a - s, b - s)`; at elapsed time $`u - s` it is at
+$`(u, \gamma u)`. -/
 private theorem exists_isMIntegralCurveOn_timeDependentSuspensionFieldOn
     {X : J → (x : M) → TangentSpace I x} {γ : J → M} {a b : ℝ} {s : J} (hab : Ioo a b ⊆ J)
     (hγ : ∀ u : J, (u : ℝ) ∈ Ioo a b →
@@ -235,9 +255,9 @@ private theorem exists_isMIntegralCurveOn_timeDependentSuspensionFieldOn
     exact hd.hasMFDerivWithinAt
   · simp only [add_sub_cancel, he_apply _ u.property]
 
-/-- **Solutions stay in the domain.** Let `γ : J → M` solve the time-dependent equation at every
-time of an open interval `(a, b) ⊆ J` containing `s` and `t`. Then the open-slab flow from `s` to
-`t` is defined at `γ s`. -/
+/-- *Solutions stay in the domain.* Let $`\gamma : J \to M` solve the time-dependent equation at
+every time of an open interval $`(a, b) \subseteq J` containing {lean}`s` and {lean}`t`. Then the
+open-slab flow from {lean}`s` to {lean}`t` is defined at {lean}`γ s`. -/
 theorem mem_timeDependentFlowDomainOn_of_hasMFDerivAt {X : J → (x : M) → TangentSpace I x}
     {γ : J → M} {a b : ℝ} {t s : J} (hab : Ioo a b ⊆ J)
     (hγ : ∀ u : J, (u : ℝ) ∈ Ioo a b →
@@ -255,17 +275,17 @@ section Flow
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- On a complete normed model space, the two-time domain of the open-slab flow of a jointly `C¹`
-field is open in `J × J × M`. -/
+/-- On a complete normed model space, the two-time domain of the open-slab flow of a jointly $`C^1`
+field is open in $`J \times J \times M`. -/
 theorem isOpen_timeDependentFlowDomainOn [CompleteSpace E] {X : J → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : J × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M))) :
     IsOpen (timeDependentFlowDomainOn X) :=
   (isOpen_flowDomain (contMDiff_timeDependentSuspensionFieldOn hX)).preimage (by fun_prop)
 
-/-- **Joint smoothness.** On a complete normed model space, the open-slab flow of a jointly `C^n`
-field, `1 ≤ n`, is jointly `C^n` in the target time, the initial time and the initial point on its
-domain. -/
+/-- *Joint smoothness.* On a complete normed model space, the open-slab flow of a jointly $`C^n`
+field, $`1 \le n`, is jointly $`C^n` in the target time, the initial time and the initial point on
+its domain. -/
 theorem contMDiffOn_timeDependentFlowOn [CompleteSpace E] {n : ℕ∞} (hn : 1 ≤ n)
     [IsManifold I n M] {X : J → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -288,15 +308,15 @@ variable {X : J → (x : M) → TangentSpace I x}
 include hX
 
 omit [T2Space M] in
-/-- On a complete normed model space, every triple `(t, t, x)` lies in the two-time domain. -/
+/-- On a complete normed model space, every triple $`(t, t, x)` lies in the two-time domain. -/
 theorem mem_timeDependentFlowDomainOn_self [CompleteSpace E] (t : J) (x : M) :
     (t, t, x) ∈ timeDependentFlowDomainOn X := by
   rw [mem_timeDependentFlowDomainOn_iff, sub_self]
   exact mem_flowDomain_zero (contMDiff_timeDependentSuspensionFieldOn hX (t, x))
 
-/-- **The curves of the open-slab flow solve the equation.** At every target time `t` at which it
-is defined, the curve `u ↦ timeDependentFlowOn X u s x` on `J` has velocity
-`X t (timeDependentFlowOn X t s x)`. -/
+/-- *The curves of the open-slab flow solve the equation.* At every target time {lean}`t` at which
+it is defined, the curve {lean}`fun u ↦ timeDependentFlowOn X u s x` on {lean}`J` has velocity
+{lean}`X t (timeDependentFlowOn X t s x)`. -/
 theorem hasMFDerivAt_timeDependentFlowOn (h : (t, s, x) ∈ timeDependentFlowDomainOn X) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun u : J ↦ timeDependentFlowOn X u s x) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (timeDependentFlowOn X t s x))) := by
@@ -320,9 +340,9 @@ theorem hasMFDerivAt_timeDependentFlowOn (h : (t, s, x) ∈ timeDependentFlowDom
       (ContinuousLinearMap.ext fun r ↦ Manifold.mfderiv_subtype_val_apply _ _)
   exact (hsnd.comp t hval).congr_mfderiv (ContinuousLinearMap.comp_id _)
 
-/-- **Uniqueness of solutions.** Let `γ : J → M` solve the time-dependent equation at every time of
-an open interval `(a, b) ⊆ J` containing `s` and `t`. Then the open-slab flow from `s` to `t`
-carries `γ s` to `γ t`. -/
+/-- *Uniqueness of solutions.* Let $`\gamma : J \to M` solve the time-dependent equation at every
+time of an open interval $`(a, b) \subseteq J` containing {lean}`s` and {lean}`t`. Then the
+open-slab flow from {lean}`s` to {lean}`t` carries {lean}`γ s` to {lean}`γ t`. -/
 theorem timeDependentFlowOn_eq_of_hasMFDerivAt {γ : J → M} {a b : ℝ} (hab : Ioo a b ⊆ J)
     (hγ : ∀ u : J, (u : ℝ) ∈ Ioo a b →
       HasMFDerivAt 𝓘(ℝ, ℝ) I γ u ((1 : ℝ →L[ℝ] ℝ).smulRight (X u (γ u))))
@@ -335,8 +355,9 @@ theorem timeDependentFlowOn_eq_of_hasMFDerivAt {γ : J → M} {a b : ℝ} (hab :
       ⟨by linarith [hs.1], by linarith [hs.2]⟩ hΓ0 ⟨by linarith [ht.1], by linarith [ht.2]⟩,
     hΓu t]
 
-/-- **The two-time composition law.** Flowing from time `r` to time `s` and then from `s` to `t`
-is flowing from `r` to `t`, provided both steps are defined; the composite is then defined. -/
+/-- *The two-time composition law.* Flowing from time {lean}`r` to time {lean}`s` and then from
+{lean}`s` to {lean}`t` is flowing from {lean}`r` to {lean}`t`, provided both steps are defined; the
+composite is then defined. -/
 theorem timeDependentFlowOn_trans_of_mem {r : J} (hsr : (s, r, x) ∈ timeDependentFlowDomainOn X)
     (hts : (t, s, timeDependentFlowOn X s r x) ∈ timeDependentFlowDomainOn X) :
     (t, r, x) ∈ timeDependentFlowDomainOn X ∧
@@ -354,8 +375,9 @@ theorem timeDependentFlowOn_trans_of_mem {r : J} (hsr : (s, r, x) ∈ timeDepend
   rw [timeDependentFlowOn_eq_snd_flowOf (t := t) (s := r), ← heq, hpt,
     timeDependentFlowOn_eq_snd_flowOf]
 
-/-- **Flowing back undoes the flow.** If the open-slab flow from time `s` to time `t` is defined
-at `x`, then the flow from `t` back to `s` is defined at its endpoint and returns it to `x`. -/
+/-- *Flowing back undoes the flow.* If the open-slab flow from time {lean}`s` to time {lean}`t` is
+defined at {lean}`x`, then the flow from {lean}`t` back to {lean}`s` is defined at its endpoint and
+returns it to {lean}`x`. -/
 theorem timeDependentFlowOn_symm_of_mem (h : (t, s, x) ∈ timeDependentFlowDomainOn X) :
     (s, t, timeDependentFlowOn X t s x) ∈ timeDependentFlowDomainOn X ∧
       timeDependentFlowOn X s t (timeDependentFlowOn X t s x) = x := by
@@ -373,9 +395,9 @@ theorem timeDependentFlowOn_symm_of_mem (h : (t, s, x) ∈ timeDependentFlowDoma
 
 variable [CompleteSpace E]
 
-/-- **The escape criterion, forwards in time.** Let `[s, b] ⊆ J`. If the solution through `x` at
-time `s` lies in a fixed compact set `K` at every time of `[s, b)` at which it is defined, then it
-is defined at time `b`. -/
+/-- *The escape criterion, forwards in time.* Let $`[s, b] \subseteq J`. If the solution through
+{lean}`x` at time {lean}`s` lies in a fixed compact set {lean}`K` at every time of $`[s, b)` at
+which it is defined, then it is defined at time {lean}`b`. -/
 theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo_Ico {K : Set M} (hK : IsCompact K)
     {b : J} (hsb : (s : ℝ) ≤ b) (hJ : Icc (s : ℝ) b ⊆ J)
     (hmaps : MapsTo (fun u : J ↦ timeDependentFlowOn X u s x)
@@ -395,9 +417,9 @@ theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo_Ico {K : Set M} (hK
   exact ⟨⟨by linarith [hτ.2.1], by linarith [hτ.2.2]⟩,
     hmaps ⟨hmem, by simp only [mem_preimage, mem_Ico]; constructor <;> linarith [hτ.2.1, hτ.2.2]⟩⟩
 
-/-- **The escape criterion, backwards in time.** Let `[a, s] ⊆ J`. If the solution through `x` at
-time `s` lies in a fixed compact set `K` at every time of `(a, s]` at which it is defined, then it
-is defined at time `a`. -/
+/-- *The escape criterion, backwards in time.* Let $`[a, s] \subseteq J`. If the solution through
+{lean}`x` at time {lean}`s` lies in a fixed compact set {lean}`K` at every time of $`(a, s]` at
+which it is defined, then it is defined at time {lean}`a`. -/
 theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo_Ioc {K : Set M} (hK : IsCompact K)
     {a : J} (has : (a : ℝ) ≤ s) (hJ : Icc (a : ℝ) s ⊆ J)
     (hmaps : MapsTo (fun u : J ↦ timeDependentFlowOn X u s x)
@@ -417,9 +439,10 @@ theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo_Ioc {K : Set M} (hK
   exact ⟨⟨by linarith [hτ.2.1], by linarith [hτ.2.2]⟩,
     hmaps ⟨hmem, by simp only [mem_preimage, mem_Ioc]; constructor <;> linarith [hτ.2.1, hτ.2.2]⟩⟩
 
-/-- **Existence through a time interval by compact containment.** Let every time between `s` and
-`t` lie in `J`. If the solution through `x` at time `s` lies in a fixed compact set at every time
-between `s` and `t` at which it is defined, then it is defined at time `t`. -/
+/-- *Existence through a time interval by compact containment.* Let every time between {lean}`s` and
+{lean}`t` lie in {lean}`J`. If the solution through {lean}`x` at time {lean}`s` lies in a fixed
+compact set at every time between {lean}`s` and {lean}`t` at which it is defined, then it is defined
+at time {lean}`t`. -/
 theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo {K : Set M} (hK : IsCompact K)
     (hJ : uIcc (s : ℝ) t ⊆ J)
     (hmaps : MapsTo (fun u : J ↦ timeDependentFlowOn X u s x)
@@ -433,14 +456,15 @@ theorem mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo {K : Set M} (hK : I
       (Icc_subset_uIcc'.trans hJ) (hmaps.mono_left (inter_subset_inter_right _
         (preimage_mono (Ioc_subset_Icc_self.trans Icc_subset_uIcc'))))
 
-/-- **On a compact manifold the flow exists across every interval of `J`.** If every time between
-`s` and `t` lies in `J`, the open-slab flow from `s` to `t` is defined at every point. -/
+/-- *On a compact manifold the flow exists across every interval of {lean}`J`.* If every time
+between {lean}`s` and {lean}`t` lies in {lean}`J`, the open-slab flow from {lean}`s` to {lean}`t` is
+defined at every point. -/
 theorem mem_timeDependentFlowDomainOn_of_uIcc_subset [CompactSpace M]
     (hJ : uIcc (s : ℝ) t ⊆ J) : (t, s, x) ∈ timeDependentFlowDomainOn X :=
   mem_timeDependentFlowDomainOn_of_isCompact_of_mapsTo hX isCompact_univ hJ (mapsTo_univ _ _)
 
-/-- **On a compact manifold the flow over an interval is global.** If `J` is an interval, the
-two-time domain of the open-slab flow is all of `J × J × M`. -/
+/-- *On a compact manifold the flow over an interval is global.* If {lean}`J` is an interval, the
+two-time domain of the open-slab flow is all of $`J \times J \times M`. -/
 theorem timeDependentFlowDomainOn_eq_univ [CompactSpace M] (hJ : (J : Set ℝ).OrdConnected) :
     timeDependentFlowDomainOn X = univ :=
   eq_univ_of_forall fun p ↦
@@ -448,11 +472,11 @@ theorem timeDependentFlowDomainOn_eq_univ [CompactSpace M] (hJ : (J : Set ℝ).O
 
 end Flow
 
-/-- The full time slab is identified with `ℝ × M` by coercing the time coordinate. -/
+/-- The full time slab is identified with $`\mathbb{R} \times M` by coercing the time coordinate. -/
 def topSlabProdDiffeomorph : ((⊤ : Opens ℝ) × M) ≃ₘ^1⟮𝓘(ℝ, ℝ).prod I, 𝓘(ℝ, ℝ).prod I⟯ ℝ × M :=
   (Diffeomorph.ofTop (I := 𝓘(ℝ, ℝ)) (⊤ : Opens ℝ) rfl).prodCongr (Diffeomorph.refl I M 1)
 
-/-- The identification `topSlabProdDiffeomorph` leaves the spatial coordinate unchanged. -/
+/-- The identification {name}`topSlabProdDiffeomorph` leaves the spatial coordinate unchanged. -/
 @[simp]
 theorem topSlabProdDiffeomorph_apply (p : (⊤ : Opens ℝ) × M) :
     topSlabProdDiffeomorph (I := I) p = ((p.1 : ℝ), p.2) := by
@@ -460,7 +484,8 @@ theorem topSlabProdDiffeomorph_apply (p : (⊤ : Opens ℝ) × M) :
   rw [topSlabProdDiffeomorph, Diffeomorph.coe_prodCongr, Diffeomorph.coe_ofTop,
     Diffeomorph.coe_refl, Prod.map_apply', id_eq]
 
-/-- The inverse identification inserts the unique point of `⊤` over its real coordinate. -/
+/-- The inverse identification inserts the unique point of {lean}`(⊤ : Opens ℝ)` over its real
+coordinate. -/
 @[simp]
 theorem topSlabProdDiffeomorph_symm_apply (p : ℝ × M) :
     (topSlabProdDiffeomorph (I := I)).symm p = (⟨p.1, trivial⟩, p.2) := by
@@ -468,7 +493,7 @@ theorem topSlabProdDiffeomorph_symm_apply (p : ℝ × M) :
     (topSlabProdDiffeomorph (I := I)).symm_apply_apply (⟨p.1, trivial⟩, p.2)
 
 /-- The canonical identification of the full slab carries the suspended field to
-`timeDependentSuspensionField`. -/
+{name}`timeDependentSuspensionField`. -/
 theorem mfderiv_topSlabProdDiffeomorph_timeDependentSuspensionFieldOn
     (X : ℝ → (x : M) → TangentSpace I x) (p : (⊤ : Opens ℝ) × M) :
     mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I)
@@ -491,7 +516,8 @@ theorem mfderiv_topSlabProdDiffeomorph_timeDependentSuspensionFieldOn
 
 variable {t s : (⊤ : Opens ℝ)} {x : M}
 
-/-- On the full time axis, the two-time domains agree without any regularity assumption on `X`. -/
+/-- On the full time axis, the two-time domains agree without any regularity assumption on
+{lean}`X`. -/
 @[simp]
 theorem mem_timeDependentFlowDomainOn_top_iff {X : ℝ → (x : M) → TangentSpace I x} :
     (t, s, x) ∈ timeDependentFlowDomainOn (fun u : (⊤ : Opens ℝ) ↦ X u) ↔
@@ -504,7 +530,8 @@ theorem mem_timeDependentFlowDomainOn_top_iff {X : ℝ → (x : M) → TangentSp
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- On the full time axis, the slab flow of a jointly `C¹` field is `timeDependentFlowOf`. -/
+/-- On the full time axis, the slab flow of a jointly $`C^1` field is {name}`timeDependentFlowOf`.
+-/
 theorem timeDependentFlowOn_top {X : ℝ → (x : M) → TangentSpace I x}
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
       (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M))) :
@@ -517,8 +544,8 @@ theorem timeDependentFlowOn_top {X : ℝ → (x : M) → TangentSpace I x}
   rw [timeDependentFlowOn_eq_snd_flowOf, timeDependentFlowOf_def]
   simpa only [topSlabProdDiffeomorph_apply] using congrArg Prod.snd heq
 
-/-- On the full time axis, the slab flow of an autonomous `C¹` field is its maximal flow at
-elapsed time `t - s`, including the initial-point value outside the domain. -/
+/-- On the full time axis, the slab flow of an autonomous $`C^1` field is its maximal flow at
+elapsed time $`t - s`, including the initial-point value outside the domain. -/
 theorem timeDependentFlowOn_top_const_eq_flowOf {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     timeDependentFlowOn (fun _ : (⊤ : Opens ℝ) ↦ v) t s x =

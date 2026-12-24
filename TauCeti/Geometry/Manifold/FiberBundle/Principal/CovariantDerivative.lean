@@ -11,79 +11,93 @@ public import TauCeti.Geometry.Lie.Exponential.MaurerCartan
 import TauCeti.Geometry.Lie.Adjoint.Infinitesimal
 import TauCeti.Geometry.Lie.Adjoint.InvariantForm
 import TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant derivatives of tensorial forms
 
-Let `A` be a connection form on a smooth principal `G`-bundle `P → B`, with Lie algebra `𝔤` and
-bracket `β`. The covariant derivatives `d_A ξ = dξ + [A, ξ]` of a `𝔤`-valued function
-(`TauCeti.gaugeCovariantDeriv`) and `d_A b = db + [A ∧ b]` of a `𝔤`-valued one-form
-(`TauCeti.gaugeCovariantExtDeriv`) are defined on the total space. This file shows that they map
-tensorial forms of type `Ad` (`TauCeti.PrincipalBundle.IsAdTensorialForm`) to tensorial forms, so
-that they are the covariant derivatives `Ω⁰(B; ad P) → Ω¹(B; ad P) → Ω²(B; ad P)` of the adjoint
-bundle. For the trivial bundle these are the maps `ξ ↦ d_A ξ` and `b ↦ d_A b` whose interplay
-with the Atiyah–Bott form gives the moment map equation of the gauge action.
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`P \to B`, with Lie algebra
+$`\mathfrak{g}` and bracket $`\beta`. The covariant derivatives $`d_A \xi = d\xi + [A, \xi]` of a
+$`\mathfrak{g}`-valued function ({name}`TauCeti.gaugeCovariantDeriv`) and
+$`d_A b = db + [A \land b]` of a $`\mathfrak{g}`-valued one-form
+({name}`TauCeti.gaugeCovariantExtDeriv`) are defined on the total space. This file shows that they
+map tensorial forms of type {name}`TauCeti.Lie.Ad`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm`) to tensorial forms, so that they are the
+covariant derivatives
+$`\Omega^0(B; \operatorname{ad} P) \to \Omega^1(B; \operatorname{ad} P) \to \Omega^2(B; \operatorname{ad} P)`
+of the adjoint bundle. For the trivial bundle these are the maps $`\xi \mapsto d_A \xi` and
+$`b \mapsto d_A b` whose interplay with the Atiyah–Bott form gives the moment map equation of the
+gauge action.
 
-* **Brackets.** The paired wedge `[η ∧ η']` of two tensorial forms by the bracket is tensorial
-  (`TauCeti.PrincipalBundle.IsAdTensorialForm.wedgeWith`): it is horizontal, and `Ad(g⁻¹)`
-  preserves brackets.
-* **Infinitesimal equivariance of functions.** A tensorial zero-form, an equivariant map
-  `ξ : P → 𝔤`, `ξ(x · g) = Ad(g⁻¹) ξ(x)`, satisfies `dξ(ζ♯) = -[ζ, ξ]`
-  (`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`): along
-  the integral curve `u ↦ x · exp(u ζ)` of `ζ♯` it is `Ad(exp(-u ζ)) ξ(x)`, whose velocity at `0`
-  is `[-ζ, ξ(x)]`.
-* **The covariant derivative of functions.** Hence `d_A ξ (ζ♯) = -[ζ, ξ] + [A(ζ♯), ξ] = 0`, and
-  `d_A ξ` is equivariant because pullbacks and `Ad(g⁻¹)` commute with covariant derivatives
-  (`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantDeriv`).
-* **The covariant derivative of one-forms.** For a tensorial one-form `b`, `A + b` is a connection
-  form and `F_(A + b) = F_A + d_A b + ½ [b ∧ b]` (`TauCeti.gaugeCurvature_add_smul`). The curvatures
-  and `[b ∧ b]` are tensorial, so `d_A b` is
-  (`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantExtDeriv`).
-* **The infinitesimal gauge action.** For a `𝔤`-valued function `ξ` on the total space, the maps
-  `x ↦ exp(t ξ(x))` are gauge functions when `ξ` is tensorial
-  (`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`, applied to `t • ξ`). The map
-  `Φ_t : x ↦ x · exp(t ξ(x))`, a gauge transformation when `ξ` is tensorial, pulls a connection
-  form back to
-  `Φ_t^* A = Ad(exp(-t ξ)) A + exp(t ξ)^* θ`, for the left Maurer–Cartan form `θ`. The first term
-  has velocity `-[ξ, A] = [A, ξ]` at `t = 0` and the second the differential `dξ`
-  (`TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`), so
-  `d/dt|_(t=0) Φ_t^* A = d_A ξ`
-  (`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`). For the left
-  action `g · A = Φ_(g⁻¹)^* A` the generator of `ξ` is therefore `-d_A ξ`
-  (`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_inv_mulInvariantExp_smul`), the
+* *Brackets.* The paired wedge $`[\eta \land \eta']` of two tensorial forms by the bracket is
+  tensorial ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.wedgeWith`): it is horizontal, and
+  $`\operatorname{Ad}(g^{-1})` preserves brackets.
+* *Infinitesimal equivariance of functions.* A tensorial zero-form, an equivariant map
+  $`\xi : P \to \mathfrak{g}`, $`\xi(x \cdot g) = \operatorname{Ad}(g^{-1}) \xi(x)`, satisfies
+  $`d\xi(\zeta^\sharp) = -[\zeta, \xi]`
+  ({forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`):
+  along the integral curve $`u \mapsto x \cdot \exp(u \zeta)` of $`\zeta^\sharp` it is
+  $`\operatorname{Ad}(\exp(-u \zeta)) \xi(x)`, whose velocity at $`0` is $`[-\zeta, \xi(x)]`.
+* *The covariant derivative of functions.* Hence
+  $`d_A \xi (\zeta^\sharp) = -[\zeta, \xi] + [A(\zeta^\sharp), \xi] = 0`, and $`d_A \xi` is
+  equivariant because pullbacks and $`\operatorname{Ad}(g^{-1})` commute with covariant derivatives
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantDeriv`).
+* *The covariant derivative of one-forms.* For a tensorial one-form $`b`, $`A + b` is a connection
+  form and $`F_{A + b} = F_A + d_A b + \frac{1}{2} [b \land b]`
+  ({name}`TauCeti.gaugeCurvature_add_smul`). The curvatures and $`[b \land b]` are tensorial, so
+  $`d_A b` is
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantExtDeriv`).
+* *The infinitesimal gauge action.* For a $`\mathfrak{g}`-valued function $`\xi` on the total space,
+  the maps $`x \mapsto \exp(t \xi(x))` are gauge functions when $`\xi` is tensorial
+  ({name}`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`, applied to $`t \cdot \xi`). The
+  map $`\Phi_t : x \mapsto x \cdot \exp(t \xi(x))`, a gauge transformation when $`\xi` is tensorial,
+  pulls a connection form back to
+  $`\Phi_t^* A = \operatorname{Ad}(\exp(-t \xi)) A + \exp(t \xi)^* \theta`, for the left
+  Maurer–Cartan form $`\theta`. The first term has velocity $`-[\xi, A] = [A, \xi]` at $`t = 0` and
+  the second the differential $`d\xi`
+  ({name}`TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`), so
+  $`\left.\frac{d}{dt}\right|_{t=0} \Phi_t^* A = d_A \xi`
+  ({forward}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`). For the
+  left action $`g \cdot A = \Phi_{g^{-1}}^* A` the generator of $`\xi` is therefore $`-d_A \xi`
+  ({forward}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_inv_mulInvariantExp_smul`), the
   generator of the curvature moment map in
-  `TauCeti.Geometry.Symplectic.AtiyahBott.PrincipalBundle`.
+  {module -checked}`TauCeti.Geometry.Symplectic.AtiyahBott.PrincipalBundle`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adBracket hβ`: the bracket `[η ∧ η']` of tensorial forms.
-* `TauCeti.PrincipalBundle.adCurvature hβ hA`: the curvature `F_A` as a tensorial two-form.
-* `TauCeti.PrincipalBundle.adCovariantDeriv hβ hA`,
-  `TauCeti.PrincipalBundle.adCovariantExtDeriv hβ hA`: the covariant derivatives `d_A` on tensorial
-  zero- and one-forms.
+* {forward}`TauCeti.PrincipalBundle.adBracket` hβ: the bracket $`[\eta \land \eta']` of tensorial
+  forms.
+* {forward}`TauCeti.PrincipalBundle.adCurvature` hβ hA: the curvature $`F_A` as a tensorial
+  two-form.
+* {forward}`TauCeti.PrincipalBundle.adCovariantDeriv` hβ hA,
+  {forward}`TauCeti.PrincipalBundle.adCovariantExtDeriv` hβ hA: the covariant derivatives $`d_A` on
+  tensorial zero- and one-forms.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.wedgeWith`: brackets of tensorial forms are
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.wedgeWith`: brackets of tensorial forms are
   tensorial.
-* `TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`:
-  `dξ(ζ♯) = -[ζ, ξ]` for a tensorial zero-form `ξ`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantDeriv`,
-  `TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantExtDeriv`: the
+* {forward}`TauCeti.PrincipalBundle.IsAdTensorialForm.mextDeriv_apply_rightFundamentalVectorField`:
+  $`d\xi(\zeta^\sharp) = -[\zeta, \xi]` for a tensorial zero-form $`\xi`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantDeriv`,
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCovariantExtDeriv`: the
   covariant derivatives of tensorial zero- and one-forms are tensorial.
-* `TauCeti.PrincipalBundle.adCurvature_mpullback_gaugeMap`: the curvature of `Φ_u^* A` is
-  `Φ_u^* F_A`.
-* `TauCeti.PrincipalBundle.adCurvature_add_smul`: the curvature along a line of connections,
-  `F_(A + t b) = F_A + t d_A b + (t² / 2) [b ∧ b]`.
-* `TauCeti.PrincipalBundle.adPairing_adCovariantExtDeriv`: the covariant Leibniz rule
-  `κ(d_A b, ξ)_B = d κ(b, ξ)_B + κ(-d_A ξ ∧ b)_B` for the pairing on the base.
-* `TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`,
-  `TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_inv_mulInvariantExp_smul`: the
-  infinitesimal gauge action is `d_A ξ` for the right action and `-d_A ξ` for the left action.
+* {forward}`TauCeti.PrincipalBundle.adCurvature_mpullback_gaugeMap`: the curvature of $`\Phi_u^* A`
+  is $`\Phi_u^* F_A`.
+* {forward}`TauCeti.PrincipalBundle.adCurvature_add_smul`: the curvature along a line of
+  connections, $`F_{A + t b} = F_A + t d_A b + (t^2 / 2) [b \land b]`.
+* {forward}`TauCeti.PrincipalBundle.adPairing_adCovariantExtDeriv`: the covariant Leibniz rule
+  $`\kappa(d_A b, \xi)_B = d \kappa(b, \xi)_B + \kappa(-d_A \xi \land b)_B` for the pairing on the
+  base.
+* {forward}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`,
+  {forward}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_inv_mulInvariantExp_smul`: the
+  infinitesimal gauge action is $`d_A \xi` for the right action and $`-d_A \xi` for the left action.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §5 (the exterior covariant derivative of tensorial forms).
 -/
 
@@ -122,8 +136,8 @@ namespace IsAdTensorialForm
 variable {k l : ℕ} {η : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG k}
   {η' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG l}
 
-/-- **Brackets of tensorial forms are tensorial**: the paired wedge `[η ∧ η']` of two tensorial
-forms by the bracket of the Lie algebra is tensorial of type `Ad`. -/
+/-- *Brackets of tensorial forms are tensorial*: the paired wedge $`[\eta \land \eta']` of two
+tensorial forms by the bracket of the Lie algebra is tensorial of type {name}`TauCeti.Lie.Ad`. -/
 theorem wedgeWith (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (hη : IsAdTensorialForm η) (hη' : IsAdTensorialForm η') :
     IsAdTensorialForm (SmoothForm.wedgeWith β η η') := by
@@ -139,8 +153,8 @@ end IsAdTensorialForm
 
 variable (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) {k l : ℕ}
 
-/-- The **bracket of tensorial forms** `(η, η') ↦ [η ∧ η']`, the paired wedge by the bracket of the
-Lie algebra, as a bilinear map of the spaces of tensorial forms. -/
+/-- The *bracket of tensorial forms* $`(\eta, \eta') \mapsto [\eta \land \eta']`, the paired wedge
+by the bracket of the Lie algebra, as a bilinear map of the spaces of tensorial forms. -/
 def adBracket :
     adTensorialForms G P IB IG k →ₗ[ℝ] adTensorialForms G P IB IG l →ₗ[ℝ]
       adTensorialForms G P IB IG (k + l) :=
@@ -167,9 +181,11 @@ namespace IsAdTensorialForm
 variable [IB.Boundaryless] [IG.Boundaryless]
 
 omit [IB.Boundaryless] in
-/-- **Infinitesimal equivariance of a tensorial zero-form.** An equivariant map `ξ : P → 𝔤`,
-`ξ(x · g) = Ad(g⁻¹) ξ(x)`, has derivative `dξ(ζ♯) = -[ζ, ξ]` along the fundamental vector field of
-`ζ`: along the integral curve `u ↦ x · exp(u ζ)` it is `Ad(exp(-u ζ)) ξ(x)`. -/
+/-- *Infinitesimal equivariance of a tensorial zero-form.* An equivariant map
+$`\xi : P \to \mathfrak{g}`, $`\xi(x \cdot g) = \operatorname{Ad}(g^{-1}) \xi(x)`, has derivative
+$`d\xi(\zeta^\sharp) = -[\zeta, \xi]` along the fundamental vector field of {lean}`ζ`: along the
+integral curve $`u \mapsto x \cdot \exp(u \zeta)` it is $`\operatorname{Ad}(\exp(-u \zeta)) \xi(x)`.
+-/
 theorem mextDeriv_apply_rightFundamentalVectorField
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0} (hξ : IsAdTensorialForm ξ)
@@ -216,9 +232,10 @@ variable [IB.Boundaryless] [IG.Boundaryless]
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 omit [IB.Boundaryless] in
-/-- **The covariant derivative of a tensorial zero-form is tensorial**: for a connection form `A`
-and an equivariant map `ξ : P → 𝔤`, the one-form `d_A ξ = dξ + [A, ξ]` vanishes on vertical
-vectors, since `dξ(ζ♯) = -[ζ, ξ]` and `A(ζ♯) = ζ`, and it is equivariant. -/
+/-- *The covariant derivative of a tensorial zero-form is tensorial*: for a connection form
+{lean}`A` and an equivariant map $`\xi : P \to \mathfrak{g}`, the one-form
+$`d_A \xi = d\xi + [A, \xi]` vanishes on vertical vectors, since
+$`d\xi(\zeta^\sharp) = -[\zeta, \xi]` and $`A(\zeta^\sharp) = \zeta`, and it is equivariant. -/
 theorem isAdTensorialForm_gaugeCovariantDeriv
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0} (hξ : IsAdTensorialForm ξ) :
@@ -233,9 +250,9 @@ theorem isAdTensorialForm_gaugeCovariantDeriv
   · rw [mpullback_gaugeCovariantDeriv, hA.mpullback_op_smul, hξ.mpullback_op_smul,
       mapCoeff_gaugeCovariantDeriv β β _ (Lie.adjointContinuousLinearMap_apply_of_eq_lie hβ g⁻¹)]
 
-/-- **The covariant derivative of a tensorial one-form is tensorial**: for a connection form `A`
-and a tensorial one-form `b`, `d_A b = F_(A + b) - F_A - ½ [b ∧ b]` is a combination of tensorial
-two-forms. -/
+/-- *The covariant derivative of a tensorial one-form is tensorial*: for a connection form {lean}`A`
+and a tensorial one-form {lean}`b`, $`d_A b = F_{A + b} - F_A - \frac{1}{2} [b \land b]` is a
+combination of tensorial two-forms. -/
 theorem isAdTensorialForm_gaugeCovariantExtDeriv
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     {b : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} (hb : IsAdTensorialForm b) :
@@ -262,8 +279,8 @@ variable [IB.Boundaryless] [IG.Boundaryless]
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 omit [IB.Boundaryless] in
-/-- The **covariant derivative** `ξ ↦ d_A ξ` of a connection form `A` on tensorial zero-forms, the
-sections of the adjoint bundle. -/
+/-- The *covariant derivative* $`\xi \mapsto d_A \xi` of a connection form {lean}`A` on tensorial
+zero-forms, the sections of the adjoint bundle. -/
 def adCovariantDeriv (hA : IsConnectionForm A) :
     adTensorialForms G P IB IG 0 →ₗ[ℝ] adTensorialForms G P IB IG 1 :=
   (gaugeCovariantDeriv β A).restrict fun _ hξ ↦ mem_adTensorialForms.2
@@ -277,15 +294,16 @@ theorem coe_adCovariantDeriv (hA : IsConnectionForm A) (ξ : adTensorialForms G 
   (rfl)
 
 omit [IB.Boundaryless] in
-/-- A section of the adjoint bundle lies in `H⁰_A(ad P) = ker (d_A : Ω⁰(B; ad P) → Ω¹(B; ad P))`
-exactly when `d_A ξ = 0` as a form on the total space. -/
+/-- A section of the adjoint bundle lies in
+$`H^0_A(\operatorname{ad} P) = \ker (d_A : \Omega^0(B; \operatorname{ad} P) \to \Omega^1(B; \operatorname{ad} P))`
+exactly when $`d_A \xi = 0` as a form on the total space. -/
 theorem mem_ker_adCovariantDeriv_iff (hA : IsConnectionForm A) {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ LinearMap.ker (adCovariantDeriv hβ hA) ↔ gaugeCovariantDeriv β A ξ = 0 := by
   rw [LinearMap.mem_ker, ← coe_adCovariantDeriv hβ hA]
   exact ZeroMemClass.coe_eq_zero.symm
 
-/-- The **curvature** `F_A` of a connection form `A`, as a tensorial two-form
-(`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`). -/
+/-- The *curvature* $`F_A` of a connection form {lean}`A`, as a tensorial two-form
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.isAdTensorialForm_gaugeCurvature`). -/
 def adCurvature (hA : IsConnectionForm A) : adTensorialForms G P IB IG 2 :=
   ⟨gaugeCurvature β A, mem_adTensorialForms.2 (hA.isAdTensorialForm_gaugeCurvature hβ)⟩
 
@@ -295,7 +313,7 @@ theorem coe_adCurvature (hA : IsConnectionForm A) :
       gaugeCurvature β A :=
   (rfl)
 
-/-- **The curvature under the gauge action**: the curvature of `Φ_u^* A` is `Φ_u^* F_A`. -/
+/-- *The curvature under the gauge action*: the curvature of $`\Phi_u^* A` is $`\Phi_u^* F_A`. -/
 @[simp]
 theorem adCurvature_mpullback_gaugeMap (hA : IsConnectionForm A) (u : gaugeGroup G P IB IG) :
     adCurvature hβ (hA.mpullback_gaugeMap u.property) = gaugePullback u (adCurvature hβ hA) :=
@@ -303,8 +321,8 @@ theorem adCurvature_mpullback_gaugeMap (hA : IsConnectionForm A) (u : gaugeGroup
     rw [coe_adCurvature, coe_gaugePullback, coe_adCurvature]
     exact (mpullback_gaugeCurvature β _ _ A).symm
 
-/-- The **covariant exterior derivative** `b ↦ d_A b` of a connection form `A` on tensorial
-one-forms. -/
+/-- The *covariant exterior derivative* $`b \mapsto d_A b` of a connection form {lean}`A` on
+tensorial one-forms. -/
 def adCovariantExtDeriv (hA : IsConnectionForm A) :
     adTensorialForms G P IB IG 1 →ₗ[ℝ] adTensorialForms G P IB IG 2 :=
   (gaugeCovariantExtDeriv β A).restrict fun _ hb ↦ mem_adTensorialForms.2
@@ -316,8 +334,8 @@ theorem coe_adCovariantExtDeriv (hA : IsConnectionForm A) (b : adTensorialForms 
       gaugeCovariantExtDeriv β A b :=
   (rfl)
 
-/-- **The curvature along a line of connections**, as tensorial two-forms:
-`F_(A + t b) = F_A + t d_A b + (t² / 2) [b ∧ b]`. -/
+/-- *The curvature along a line of connections*, as tensorial two-forms:
+$`F_{A + t b} = F_A + t d_A b + (t^2 / 2) [b \land b]`. -/
 theorem adCurvature_add_smul (hA : IsConnectionForm A) (b : adTensorialForms G P IB IG 1)
     (t : ℝ) :
     adCurvature hβ (hA.add_isAdTensorialForm ((mem_adTensorialForms.1 b.property).smul t)) =
@@ -327,9 +345,10 @@ theorem adCurvature_add_smul (hA : IsConnectionForm A) (b : adTensorialForms G P
     Submodule.coe_smul, coe_adCurvature, coe_adCovariantExtDeriv, coe_adBracket]
   exact gaugeCurvature_add_smul β (Lie.skew_of_eq_lie hβ) A b t
 
-/-- **The covariant Leibniz rule on the base**: for a symmetric bilinear form `κ` invariant under
-the adjoint action, `κ(d_A b, ξ)_B = d κ(b, ξ)_B + κ(-d_A ξ ∧ b)_B`, the descent of the covariant
-Leibniz rule `TauCeti.wedgeWith_gaugeCovariantExtDeriv` on the total space. -/
+/-- *The covariant Leibniz rule on the base*: for a symmetric bilinear form {lean}`κ` invariant
+under the adjoint action, $`\kappa(d_A b, \xi)_B = d \kappa(b, \xi)_B + \kappa(-d_A \xi \land b)_B`,
+the descent of the covariant Leibniz rule {name}`TauCeti.wedgeWith_gaugeCovariantExtDeriv` on the
+total space. -/
 theorem adPairing_adCovariantExtDeriv {κ : EG →L[ℝ] EG →L[ℝ] ℝ}
     (hκ : ∀ (g : G) (u v : EG), κ (Lie.adjointContinuousLinearMap (I := IG) g u)
       (Lie.adjointContinuousLinearMap (I := IG) g v) = κ u v)
@@ -361,11 +380,13 @@ variable [IB.Boundaryless] [IG.Boundaryless] [T2Space G]
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 omit [IB.Boundaryless] in
-/-- **The infinitesimal gauge action is the covariant derivative.** For a connection form `A` and a
-smooth `𝔤`-valued function `ξ` on the total space, the maps `Φ_t : x ↦ x · exp(t ξ(x))` move `A`
-with velocity `d_A ξ = dξ + [A, ξ]` at `t = 0`: `d/dt|_(t=0) (Φ_t^* A)(v) = (d_A ξ)(v)`. When `ξ`
-is tensorial, the `Φ_t` are gauge transformations
-(`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`, applied to `t • ξ`). -/
+/-- *The infinitesimal gauge action is the covariant derivative.* For a connection form {lean}`A`
+and a smooth $`\mathfrak{g}`-valued function {lean}`ξ` on the total space, the maps
+$`\Phi_t : x \mapsto x \cdot \exp(t \xi(x))` move {lean}`A` with velocity
+$`d_A \xi = d\xi + [A, \xi]` at $`t = 0`:
+$`\left.\frac{d}{dt}\right|_{t=0} (\Phi_t^* A)(v) = (d_A \xi)(v)`. When {lean}`ξ` is tensorial, the
+$`\Phi_t` are gauge transformations ({name}`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`,
+applied to $`t \cdot \xi`). -/
 theorem hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0) (x : ManifoldTotalSpace G P)
@@ -398,11 +419,12 @@ theorem hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul
   exact add_comm _ _
 
 omit [IB.Boundaryless] in
-/-- **The infinitesimal generator of the left gauge action** is `ξ_A = -d_A ξ`. With the left
-convention `g · A = Φ_(g⁻¹)^* A`, the maps `g_t = exp(t ξ)` move a connection form `A` with
-velocity `-d_A ξ` at `t = 0`: `d/dt|_(t=0) (Φ_(g_t⁻¹)^* A)(v) = -(d_A ξ)(v)`. When `ξ` is
-tensorial, the `g_t` are gauge functions
-(`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`, applied to `t • ξ`). -/
+/-- *The infinitesimal generator of the left gauge action* is $`\xi_A = -d_A \xi`. With the left
+convention $`g \cdot A = \Phi_{g^{-1}}^* A`, the maps $`g_t = \exp(t \xi)` move a connection form
+{lean}`A` with velocity $`-d_A \xi` at $`t = 0`:
+$`\left.\frac{d}{dt}\right|_{t=0} (\Phi_{g_t^{-1}}^* A)(v) = -(d_A \xi)(v)`. When {lean}`ξ` is
+tensorial, the $`g_t` are gauge functions
+({name}`TauCeti.PrincipalBundle.mulInvariantExp_mem_gaugeGroup`, applied to $`t \cdot \xi`). -/
 theorem hasDerivAt_mpullback_gaugeMap_inv_mulInvariantExp_smul
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0) (x : ManifoldTotalSpace G P)

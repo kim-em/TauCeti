@@ -13,97 +13,107 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Related
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Levi form of a distribution
 
-Let `D` be a `C¹` distribution on a manifold `M`. Its **Levi form** at a point `x` is the bilinear
-map
+Let $`D` be a $`C^1` distribution on a manifold $`M`. Its *Levi form* at a point $`x` is the
+bilinear map
 
-`L_D x : D x × D x → T_x M ⧸ D x`, `L_D x (V x, W x) = -[V, W] x mod D x`,
+$`L_D x : D x \times D x \to T_x M / D x`, $`L_D x (V x, W x) = -[V, W] x \bmod D x`,
 
-where `V` and `W` are any vector fields that are differentiable at `x` and tangent to `D` near `x`.
-The class of `[V, W] x` modulo `D x` depends only on the values `V x` and `W x`: in a local frame
-of `D`, a vector field tangent to `D` and vanishing at `x` has coefficients vanishing at `x`, and
-the product rule for the Lie bracket then puts its bracket with any vector field in `D x`. The
-Levi form is antisymmetric, and it vanishes identically exactly when `D` is involutive. A
-hyperplane field is a contact structure when its Levi form is nondegenerate. The sign is the one
-for which, when `D = ker α`, the isomorphism `T_x M ⧸ D x ≃ 𝕜` induced by `α` carries the Levi form
-to the restriction of `dα` to `D`.
+where $`V` and $`W` are any vector fields that are differentiable at $`x` and tangent to $`D` near
+$`x`. The class of $`[V, W] x` modulo $`D x` depends only on the values $`V x` and $`W x`: in a
+local frame of $`D`, a vector field tangent to $`D` and vanishing at $`x` has coefficients vanishing
+at $`x`, and the product rule for the Lie bracket then puts its bracket with any vector field in
+$`D x`. The Levi form is antisymmetric, and it vanishes identically exactly when $`D` is involutive.
+A hyperplane field is a contact structure when its Levi form is nondegenerate. The sign is the one
+for which, when $`D = \ker \alpha`, the isomorphism $`T_x M / D x \simeq \mathbb{k}` induced by
+$`\alpha` carries the Levi form to the restriction of $`d\alpha` to $`D`.
 
-The Levi form is natural: a `C²` local diffeomorphism whose differential carries `D` onto a `C¹`
-distribution `D'` near `x` carries the Levi form of `D` at `x` to that of `D'`, since it relates
-extensions of tangent vectors of `D` to extensions of their images, and the Lie bracket of related
-vector fields is related. This is what makes the Levi form, and the conformal symplectic normal
-spaces of isotropic submanifolds built from it, invariants of contactomorphisms.
+The Levi form is natural: a $`C^2` local diffeomorphism whose differential carries $`D` onto a
+$`C^1` distribution $`D'` near $`x` carries the Levi form of $`D` at $`x` to that of $`D'`, since it
+relates extensions of tangent vectors of $`D` to extensions of their images, and the Lie bracket of
+related vector fields is related. This is what makes the Levi form, and the conformal symplectic
+normal spaces of isotropic submanifolds built from it, invariants of contactomorphisms.
 
-A second form of naturality (`TauCeti.distributionLeviForm_restrict_mfderiv`) asks only for a `C²`
-map with invertible differential at `x`, mapping `D x` into `D' (f x)`, whose inverse differentials
-map `D'` into `D` near `x`, for `C¹` distributions `D` and `D'`. It follows from the naturality of
-the Lie bracket under pullback of vector fields, and is stated with the induced map of quotients.
+A second form of naturality ({forward}`TauCeti.distributionLeviForm_restrict_mfderiv`) asks only for
+a $`C^2` map with invertible differential at $`x`, mapping $`D x` into $`D' (f x)`, whose inverse
+differentials map $`D'` into $`D` near $`x`, for $`C^1` distributions $`D` and $`D'`. It follows
+from the naturality of the Lie bracket under pullback of vector fields, and is stated with the
+induced map of quotients.
 
-The Levi form takes values in the quotient bundle `TM ⧸ D`
-(`TauCeti.IsContMDiffDistribution.quotientPrebundle`), and it is a smooth section of it along
-smooth sections of `D`: for `C^(m+1)` sections `U` and `V` of a `C^n` distribution `D`, with
-`1 ≤ n` and `m ≤ n`, the section `x ↦ L_D(U x, V x) = -[U, V] x mod D x` of `TM ⧸ D` is `C^m`,
-being the image of the `C^m` vector field `[V, U]` under the `C^n` quotient map `TM → TM ⧸ D`.
+The Levi form takes values in the quotient bundle $`TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`), and it is a smooth section of it along
+smooth sections of $`D`: for $`C^{m+1}` sections $`U` and $`V` of a $`C^n` distribution $`D`, with
+$`1 \le n` and $`m \le n`, the section $`x \mapsto L_D(U x, V x) = -[U, V] x \bmod D x` of $`TM / D`
+is $`C^m`, being the image of the $`C^m` vector field $`[V, U]` under the $`C^n` quotient map
+$`TM \to TM / D`.
 
-**The Levi condition along a segment.** If `A₀` and `A₁` both map `D x` into `D' y` and carry the
-Levi form of `D` at `x` to that of `D'` at `y` through the same map of normal spaces, and the Levi
-form of `D'` vanishes on the values of `A₁ - A₀` on `D x`, then every combination
-`(1 - b) A₀ + b A₁` also carries the Levi form of `D` to that of `D'` through the same map
-(`TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`). This is the convexity step for
-gluing first-order data along isotropic submanifolds of contact manifolds by partitions of unity.
+*The Levi condition along a segment.* If $`A_0` and $`A_1` both map $`D x` into $`D' y` and carry
+the Levi form of $`D` at $`x` to that of $`D'` at $`y` through the same map of normal spaces, and
+the Levi form of $`D'` vanishes on the values of $`A_1 - A_0` on $`D x`, then every combination
+$`(1 - b) A_0 + b A_1` also carries the Levi form of $`D` to that of $`D'` through the same map
+({forward}`TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`). This is the convexity step
+for gluing first-order data along isotropic submanifolds of contact manifolds by partitions of
+unity.
 
 ## Main definitions
 
-* `TauCeti.distributionLeviForm D x`: the Levi form of `D` at `x`, computed from a `C¹` local frame
-  near `x`, and zero when there is none.
+* {forward}`TauCeti.distributionLeviForm` $`D` $`x`: the Levi form of $`D` at $`x`, computed from a
+  $`C^1` local frame near $`x`, and zero when there is none.
 
 ## Main results
 
-* `TauCeti.IsDistributionFrameOn.mlieBracket_mem_of_apply_eq_zero`: the Lie bracket at `x` of a
-  vector field tangent to `D` near `x` and vanishing at `x` with any vector field lies in `D x`.
-* `TauCeti.IsDistributionFrameOn.mlieBracket_sub_mlieBracket_mem`: modulo `D x`, the Lie bracket at
-  `x` of two vector fields tangent to `D` depends only on their values at `x`.
-* `TauCeti.IsDistributionFrameOn.distributionLeviForm_apply` and
-  `TauCeti.distributionLeviForm_apply`: the Levi form is the negated Lie bracket modulo `D`, for
-  any extensions, given a `C¹` local frame near `x` or a global `C¹` distribution structure.
-* `TauCeti.IsDistributionFrameOn.distributionLeviForm_apply_eq_zero_iff` and
-  `TauCeti.distributionLeviForm_apply_eq_zero_iff`: the Levi form vanishes on two values exactly
-  when the Lie bracket of their extensions is tangent to `D`.
-* `TauCeti.distributionLeviForm_mfderivRestrictEquiv`: the Levi form is natural under local
-  diffeomorphisms: if `f` pulls a `C¹` distribution `D'` back to `D` near `x`, then `df_x` carries
-  the Levi form of `D` at `x` to that of `D'` at `f x`, through the isomorphism of normal spaces
-  `T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)` it induces (`IsLocalDiffeomorphAt.mfderivQuotientEquiv`).
-* `TauCeti.bijective_distributionLeviForm_iff_of_isLocalDiffeomorphAt`: nondegeneracy of the Levi
-  form is invariant under local diffeomorphisms.
-* `TauCeti.IsContMDiffDistribution.contMDiffOn_totalSpace_distributionLeviForm` and
-  `TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_distributionLeviForm`: along `C^(m+1)`
-  sections of `D`, the Levi form is a `C^m` section of the quotient bundle `TM ⧸ D`.
-* `TauCeti.distributionLeviForm_swap` and `TauCeti.distributionLeviForm_self`: the Levi form is
-  antisymmetric and alternating.
-* `TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`: the Levi condition on first-order
-  data holds along a segment whose direction takes isotropic values.
-* `TauCeti.distributionLeviForm_eq_zero_iff`: vanishing at a point can be tested on local
+* {forward}`TauCeti.IsDistributionFrameOn.mlieBracket_mem_of_apply_eq_zero`: the Lie bracket at $`x`
+  of a vector field tangent to $`D` near $`x` and vanishing at $`x` with any vector field lies in
+  $`D x`.
+* {forward}`TauCeti.IsDistributionFrameOn.mlieBracket_sub_mlieBracket_mem`: modulo $`D x`, the Lie
+  bracket at $`x` of two vector fields tangent to $`D` depends only on their values at $`x`.
+* {forward}`TauCeti.IsDistributionFrameOn.distributionLeviForm_apply` and
+  {forward}`TauCeti.distributionLeviForm_apply`: the Levi form is the negated Lie bracket modulo
+  $`D`, for any extensions, given a $`C^1` local frame near $`x` or a global $`C^1` distribution
+  structure.
+* {forward}`TauCeti.IsDistributionFrameOn.distributionLeviForm_apply_eq_zero_iff` and
+  {forward}`TauCeti.distributionLeviForm_apply_eq_zero_iff`: the Levi form vanishes on two values
+  exactly when the Lie bracket of their extensions is tangent to $`D`.
+* {forward}`TauCeti.distributionLeviForm_mfderivRestrictEquiv`: the Levi form is natural under local
+  diffeomorphisms: if $`f` pulls a $`C^1` distribution $`D'` back to $`D` near $`x`, then $`df_x`
+  carries the Levi form of $`D` at $`x` to that of $`D'` at $`f x`, through the isomorphism of
+  normal spaces $`T_x M / D x \simeq T_{f x} N / D' (f x)` it induces
+  ({name}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`).
+* {forward}`TauCeti.bijective_distributionLeviForm_iff_of_isLocalDiffeomorphAt`: nondegeneracy of
+  the Levi form is invariant under local diffeomorphisms.
+* {forward}`TauCeti.IsContMDiffDistribution.contMDiffOn_totalSpace_distributionLeviForm` and
+  {forward}`TauCeti.IsContMDiffDistribution.contMDiff_totalSpace_distributionLeviForm`: along
+  $`C^{m+1}` sections of $`D`, the Levi form is a $`C^m` section of the quotient bundle $`TM / D`.
+* {forward}`TauCeti.distributionLeviForm_swap` and {forward}`TauCeti.distributionLeviForm_self`: the
+  Levi form is antisymmetric and alternating.
+* {forward}`TauCeti.distributionLeviForm_one_sub_smul_add_smul_apply`: the Levi condition on
+  first-order data holds along a segment whose direction takes isotropic values.
+* {forward}`TauCeti.distributionLeviForm_eq_zero_iff`: vanishing at a point can be tested on local
   regular tangent fields.
-* `TauCeti.isInvolutiveDistribution_iff_distributionLeviForm_eq_zero`: a `C¹` distribution is
-  involutive exactly when its Levi form vanishes at every point.
-* `TauCeti.distributionLeviForm_restrict_mfderiv`: naturality, for a `C²` map whose differentials
-  carry `D` onto `D'` near a point: the differential carries the Levi form of `D` to that of `D'`,
-  up to the induced map `T_x M ⧸ D x → T_(f x) M' ⧸ D' (f x)` of quotients.
-* `PartialDiffeomorph.distributionLeviForm_restrict_mfderiv`: a partial diffeomorphism whose
-  differentials carry `D` onto `D'` preserves Levi forms.
-* `TauCeti.distributionLeviForm_standardContactDistribution_apply` and
-  `TauCeti.distributionLeviForm_standardContactDistribution_ne_zero`: the Levi form of the standard
-  contact distribution `ker (dz - x dy)` on `ℝ³` sends its frame `∂_x`, `∂_y + x ∂_z` to
-  `-∂_z mod ker (dz - x dy)`, so it is nonzero at every point.
+* {forward}`TauCeti.isInvolutiveDistribution_iff_distributionLeviForm_eq_zero`: a $`C^1`
+  distribution is involutive exactly when its Levi form vanishes at every point.
+* {forward}`TauCeti.distributionLeviForm_restrict_mfderiv`: naturality, for a $`C^2` map whose
+  differentials carry $`D` onto $`D'` near a point: the differential carries the Levi form of $`D`
+  to that of $`D'`, up to the induced map $`T_x M / D x \to T_{f x} M' / D' (f x)` of quotients.
+* {forward}`PartialDiffeomorph.distributionLeviForm_restrict_mfderiv`: a partial diffeomorphism
+  whose differentials carry $`D` onto $`D'` preserves Levi forms.
+* {forward}`TauCeti.distributionLeviForm_standardContactDistribution_apply` and
+  {forward}`TauCeti.distributionLeviForm_standardContactDistribution_ne_zero`: the Levi form of the
+  standard contact distribution $`\ker (dz - x\, dy)` on $`\mathbb{R}^3` sends its frame
+  $`\partial_x`, $`\partial_y + x \partial_z` to $`-\partial_z \bmod \ker (dz - x\, dy)`, so it is
+  nonzero at every point.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Chapter 1 (contact structures as maximally non-integrable hyperplane fields).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19
   (local frames of distributions and involutivity).
 -/
 
@@ -133,8 +143,8 @@ private theorem mdifferentiableAt_extend (hX : IsDistributionFrameOn I n D X U) 
 
 variable [CompleteSpace E]
 
-/-- The Levi form at `x` computed from a `C¹` frame on a neighbourhood of `x`, using the
-constant-coefficient extensions of vectors of `D x`. -/
+/-- The Levi form at {lean}`x` computed from a $`C^1` frame on a neighbourhood of {lean}`x`, using
+the constant-coefficient extensions of vectors of {lean}`D x`. -/
 private def leviForm (hX : IsDistributionFrameOn I 1 D X U) (hU : U ∈ 𝓝 x) :
     D x →ₗ[𝕜] D x →ₗ[𝕜] TangentSpace I x ⧸ D x :=
   have hd := hX.mdifferentiableAt_extend le_rfl hU
@@ -149,9 +159,9 @@ private def leviForm (hX : IsDistributionFrameOn I 1 D X U) (hU : U ∈ 𝓝 x) 
 variable [IsRCLikeNormedField 𝕜]
 
 omit [Fintype ι] in
-/-- The Lie bracket at `x` of a vector field `V` with any vector field `W` lies in `D x` when `V`
-is differentiable at `x`, tangent to `D` near `x` and zero at `x`, provided `D` has a `C^n` local
-frame near `x` with `1 ≤ n`. -/
+/-- The Lie bracket at {lean}`x` of a vector field {lean}`V` with any vector field {lean}`W` lies in
+{lean}`D x` when {lean}`V` is differentiable at {lean}`x`, tangent to {lean}`D` near {lean}`x` and
+zero at {lean}`x`, provided {lean}`D` has a $`C^n` local frame near {lean}`x` with $`1 \le n`. -/
 theorem mlieBracket_mem_of_apply_eq_zero [Finite ι] (hX : IsDistributionFrameOn I n D X U)
     (hn : 1 ≤ n) (hU : U ∈ 𝓝 x) (hV : MDiffAt (T% V) x) (hVD : ∀ᶠ y in 𝓝 x, V y ∈ D y)
     (hVx : V x = 0) (W : Π y : M, TangentSpace I y) : mlieBracket I V W x ∈ D x := by
@@ -182,9 +192,10 @@ theorem mlieBracket_mem_of_apply_eq_zero [Finite ι] (hX : IsDistributionFrameOn
   exact key Finset.univ
 
 omit [Fintype ι] in
-/-- **Tensoriality of the Lie bracket modulo a distribution.** If `D` has a `C^n` local frame near
-`x` with `1 ≤ n`, and the vector fields `V, V', W, W'` are differentiable at `x` and tangent to `D`
-near `x`, with `V x = V' x` and `W x = W' x`, then `[V, W] x - [V', W'] x ∈ D x`. -/
+/-- *Tensoriality of the Lie bracket modulo a distribution.* If {lean}`D` has a $`C^n` local frame
+near {lean}`x` with $`1 \le n`, and the vector fields $`V, V', W, W'` are differentiable at
+{lean}`x` and tangent to {lean}`D` near {lean}`x`, with {lean}`V x = V' x` and {lean}`W x = W' x`,
+then $`[V, W] x - [V', W'] x \in D x`. -/
 theorem mlieBracket_sub_mlieBracket_mem [Finite ι] (hX : IsDistributionFrameOn I n D X U)
     (hn : 1 ≤ n)
     (hU : U ∈ 𝓝 x) (hV : MDiffAt (T% V) x) (hV' : MDiffAt (T% V') x) (hW : MDiffAt (T% W) x)
@@ -228,11 +239,11 @@ variable [CompleteSpace E]
 
 open scoped Classical in
 variable (D x) in
-/-- The **Levi form** of a distribution `D` at `x`: the bilinear map
-`D x × D x → T_x M ⧸ D x` sending `(V x, W x)` to the class of `-[V, W] x`, for vector fields `V`
-and `W` differentiable at `x` and tangent to `D` near `x` (`TauCeti.distributionLeviForm_apply`).
-It is computed from a `C¹` local frame of `D` on a neighbourhood of `x`, and is defined to be zero
-when there is no such frame. -/
+/-- The *Levi form* of a distribution {lean}`D` at {lean}`x`: the bilinear map
+$`D x \times D x \to T_x M / D x` sending $`(V x, W x)` to the class of $`-[V, W] x`, for vector
+fields $`V` and $`W` differentiable at {lean}`x` and tangent to {lean}`D` near {lean}`x`
+({forward}`TauCeti.distributionLeviForm_apply`). It is computed from a $`C^1` local frame of
+{lean}`D` on a neighbourhood of {lean}`x`, and is defined to be zero when there is no such frame. -/
 def distributionLeviForm : D x →ₗ[𝕜] D x →ₗ[𝕜] TangentSpace I x ⧸ D x :=
   if h : ∃ (m : ℕ) (X : Fin m → Π y : M, TangentSpace I y) (U : Set M),
       U ∈ 𝓝 x ∧ IsDistributionFrameOn I 1 D X U then
@@ -269,11 +280,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace 
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
   {D' : Π y : N, Submodule 𝕜 (TangentSpace J y)}
 
-/-- **The Levi condition is affine when the difference is isotropic.** Let `A₀` and `A₁` be linear
-maps `T_x M → T_y N` mapping `D x` into `D' y` and carrying the Levi form of `D` at `x` to that of
-`D'` at `y` through a linear map `c` of normal spaces. If the Levi form of `D'` vanishes on the
-values of `A₁ - A₀` on `D x`, then every combination `(1 - b) A₀ + b A₁` carries the Levi form in
-the same way. -/
+/-- *The Levi condition is affine when the difference is isotropic.* Let {lean}`A₀` and {lean}`A₁`
+be linear maps $`T_x M \to T_y N` mapping {lean}`D x` into {lean}`D' y` and carrying the Levi form
+of {lean}`D` at {lean}`x` to that of {lean}`D'` at {lean}`y` through a linear map {lean}`c` of
+normal spaces. If the Levi form of {lean}`D'` vanishes on the values of $`A_1 - A_0` on {lean}`D x`,
+then every combination $`(1 - b) A_0 + b A_1` carries the Levi form in the same way. -/
 theorem distributionLeviForm_one_sub_smul_add_smul_apply
     {y : N} {c : (TangentSpace I x ⧸ D x) →ₗ[𝕜] TangentSpace J y ⧸ D' y}
     {A₀ A₁ : TangentSpace I x →ₗ[𝕜] TangentSpace J y}
@@ -311,10 +322,11 @@ end Segment
 
 variable [IsRCLikeNormedField 𝕜]
 
-/-- **The Levi form is the Lie bracket modulo the distribution.** If `D` has a `C^n` local frame
-on a neighbourhood of `x`, with `1 ≤ n`, and the vector fields `V` and `W` are differentiable at
-`x` and tangent to `D` near `x`, then the Levi form of `D` at `x` sends `(V x, W x)` to the class
-of `-[V, W] x` modulo `D x`. -/
+/-- *The Levi form is the Lie bracket modulo the distribution.* If {lean}`D` has a $`C^n` local
+frame on a neighbourhood of {lean}`x`, with $`1 \le n`, and the vector fields {lean}`V` and
+{lean}`W` are differentiable at {lean}`x` and tangent to {lean}`D` near {lean}`x`, then the Levi
+form of {lean}`D` at {lean}`x` sends {lean}`(V x, W x)` to the class of $`-[V, W] x` modulo
+{lean}`D x`. -/
 theorem IsDistributionFrameOn.distributionLeviForm_apply {ι : Type*} [Finite ι]
     {X : ι → Π y : M, TangentSpace I y} {U : Set M} (hX : IsDistributionFrameOn I n D X U)
     (hn : 1 ≤ n) (hU : U ∈ 𝓝 x) {V W : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x)
@@ -332,9 +344,10 @@ theorem IsDistributionFrameOn.distributionLeviForm_apply {ι : Type*} [Finite ι
   rw [distributionLeviForm, dite_eq_left h]
   exact IsDistributionFrameOn.leviForm_apply _ _ hV hW hVD hWD
 
-/-- The Levi form of `D` vanishes on `(V x, W x)` exactly when the Lie bracket `[V, W] x` is
-tangent to `D`, for vector fields `V` and `W` differentiable at `x` and tangent to `D` near `x`,
-provided `D` has a `C^n` local frame on a neighbourhood of `x`, with `1 ≤ n`. -/
+/-- The Levi form of {lean}`D` vanishes on {lean}`(V x, W x)` exactly when the Lie bracket
+$`[V, W] x` is tangent to {lean}`D`, for vector fields {lean}`V` and {lean}`W` differentiable at
+{lean}`x` and tangent to {lean}`D` near {lean}`x`, provided {lean}`D` has a $`C^n` local frame on a
+neighbourhood of {lean}`x`, with $`1 \le n`. -/
 theorem IsDistributionFrameOn.distributionLeviForm_apply_eq_zero_iff {ι : Type*} [Finite ι]
     {X : ι → Π y : M, TangentSpace I y} {U : Set M} (hX : IsDistributionFrameOn I n D X U)
     (hn : 1 ≤ n) (hU : U ∈ 𝓝 x) {V W : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x)
@@ -344,9 +357,10 @@ theorem IsDistributionFrameOn.distributionLeviForm_apply_eq_zero_iff {ι : Type*
   rw [hX.distributionLeviForm_apply hn hU hV hW hVD hWD, neg_eq_zero, Submodule.mkQ_apply,
     Submodule.Quotient.mk_eq_zero]
 
-/-- **The Levi form is the Lie bracket modulo the distribution.** For a `C^n` distribution `D` with
-`1 ≤ n`, and vector fields `V` and `W` differentiable at `x` and tangent to `D` near `x`, the Levi
-form of `D` at `x` sends `(V x, W x)` to the class of `-[V, W] x` modulo `D x`. -/
+/-- *The Levi form is the Lie bracket modulo the distribution.* For a $`C^n` distribution {lean}`D`
+with $`1 \le n`, and vector fields {lean}`V` and {lean}`W` differentiable at {lean}`x` and tangent
+to {lean}`D` near {lean}`x`, the Levi form of {lean}`D` at {lean}`x` sends {lean}`(V x, W x)` to the
+class of $`-[V, W] x` modulo {lean}`D x`. -/
 theorem distributionLeviForm_apply (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n)
     {V W : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x) (hW : MDiffAt (T% W) x)
     (hVD : ∀ᶠ y in 𝓝 x, V y ∈ D y) (hWD : ∀ᶠ y in 𝓝 x, W y ∈ D y) :
@@ -355,8 +369,9 @@ theorem distributionLeviForm_apply (hD : IsContMDiffDistribution I n k D) (hn : 
   obtain ⟨U, hU, hxU, X, hX⟩ := isContMDiffDistribution_iff.mp hD x
   exact hX.distributionLeviForm_apply hn (hU.mem_nhds hxU) hV hW hVD hWD
 
-/-- The Levi form of `D` vanishes on `(V x, W x)` exactly when the Lie bracket `[V, W] x` is
-tangent to `D`, for vector fields `V` and `W` differentiable at `x` and tangent to `D` near `x`. -/
+/-- The Levi form of {lean}`D` vanishes on {lean}`(V x, W x)` exactly when the Lie bracket
+$`[V, W] x` is tangent to {lean}`D`, for vector fields {lean}`V` and {lean}`W` differentiable at
+{lean}`x` and tangent to {lean}`D` near {lean}`x`. -/
 theorem distributionLeviForm_apply_eq_zero_iff (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n)
     {V W : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x) (hW : MDiffAt (T% W) x)
     (hVD : ∀ᶠ y in 𝓝 x, V y ∈ D y) (hWD : ∀ᶠ y in 𝓝 x, W y ∈ D y) :
@@ -365,8 +380,8 @@ theorem distributionLeviForm_apply_eq_zero_iff (hD : IsContMDiffDistribution I n
   obtain ⟨U, hU, hxU, X, hX⟩ := isContMDiffDistribution_iff.mp hD x
   exact hX.distributionLeviForm_apply_eq_zero_iff hn (hU.mem_nhds hxU) hV hW hVD hWD
 
-/-- The Levi form vanishes at a point exactly when brackets of `C^n` local tangent fields
-belong to the distribution there, for a `C^n` distribution with `1 ≤ n`. The fields are only
+/-- The Levi form vanishes at a point exactly when brackets of $`C^n` local tangent fields
+belong to the distribution there, for a $`C^n` distribution with $`1 \le n`. The fields are only
 required to be regular and tangent on an open neighbourhood of the point. -/
 theorem distributionLeviForm_eq_zero_iff (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n) :
     distributionLeviForm D x = 0 ↔
@@ -397,9 +412,9 @@ theorem distributionLeviForm_eq_zero_iff (hD : IsContMDiffDistribution I n k D) 
       (eventually_of_mem (hU.mem_nhds hxU) hVD)
       (eventually_of_mem (hU'.mem_nhds hxU') hWD)).mpr hmem
 
-/-- **The Levi form of an involutive distribution vanishes.** No regularity of `D` is needed: the
-form is zero by definition at points without a `C¹` local frame, and is computed by brackets of
-tangent fields elsewhere. -/
+/-- *The Levi form of an involutive distribution vanishes.* No regularity of {lean}`D` is needed:
+the form is zero by definition at points without a $`C^1` local frame, and is computed by brackets
+of tangent fields elsewhere. -/
 theorem IsInvolutiveDistribution.distributionLeviForm_eq_zero
     (hinv : IsInvolutiveDistribution I D) (x : M) : distributionLeviForm D x = 0 := by
   by_cases hframe : ∃ (m : ℕ) (X : Fin m → Π y : M, TangentSpace I y) (U : Set M),
@@ -426,7 +441,7 @@ theorem IsInvolutiveDistribution.distributionLeviForm_eq_zero
   · unfold distributionLeviForm
     rw [dite_eq_right hframe]
 
-/-- **A `C¹` distribution is involutive exactly when its Levi form vanishes.** -/
+/-- *A $`C^1` distribution is involutive exactly when its Levi form vanishes.* -/
 theorem isInvolutiveDistribution_iff_distributionLeviForm_eq_zero
     (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n) :
     IsInvolutiveDistribution I D ↔ ∀ x, distributionLeviForm D x = 0 := by
@@ -447,9 +462,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace 
   {D' : Π y : N, Submodule 𝕜 (TangentSpace J y)} {f : M → N} {m : ℕ∞ω}
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace F] in
-/-- Every vector `u` of `D x` extends to a vector field `V` tangent to `D` near `x` and
-differentiable at `x`, which is `f`-related near `x` to a vector field `V'` tangent to `D'` near
-`f x` and differentiable at `f x`. -/
+/-- Every vector {lean}`u` of {lean}`D x` extends to a vector field $`V` tangent to {lean}`D` near
+{lean}`x` and differentiable at {lean}`x`, which is {lean}`f`-related near {lean}`x` to a vector
+field $`V'` tangent to {lean}`D'` near {lean}`f x` and differentiable at {lean}`f x`. -/
 private theorem exists_related_extension (hD' : IsContMDiffDistribution J n k D') (hn : 1 ≤ n)
     (hf : IsLocalDiffeomorphAt I J m f x) (hm : 2 ≤ m)
     (hDf : ∀ᶠ z in 𝓝 x, D z = (D' (f z)).comap (mfderiv I J f z).toLinearMap) (u : D x) :
@@ -476,11 +491,12 @@ private theorem exists_related_extension (hD' : IsContMDiffDistribution J n k D'
   · apply hinv.self_of_nhds.injective
     rw [hrel.self_of_nhds, hV'x]
 
-/-- **The Levi form is natural under local diffeomorphisms.** Let `f : M → N` be a `C²` local
-diffeomorphism at `x` and let `D'` be a `C¹` distribution on `N` whose preimage under the
-differential of `f` is `D` near `x`. Then `df_x` carries the Levi form of `D` at `x` to the Levi
-form of `D'` at `f x`: for `u, v ∈ D x`, `L_D' (df u, df v)` is the image of `L_D (u, v)` under the
-isomorphism `T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)` induced by `df_x`. -/
+/-- *The Levi form is natural under local diffeomorphisms.* Let $`f : M \to N` be a $`C^2` local
+diffeomorphism at {lean}`x` and let {lean}`D'` be a $`C^1` distribution on {lean}`N` whose preimage
+under the differential of {lean}`f` is {lean}`D` near {lean}`x`. Then $`df_x` carries the Levi form
+of {lean}`D` at {lean}`x` to the Levi form of {lean}`D'` at {lean}`f x`: for $`u, v \in D x`,
+$`L_{D'} (df u, df v)` is the image of $`L_D (u, v)` under the isomorphism
+$`T_x M / D x \simeq T_{f x} N / D' (f x)` induced by $`df_x`. -/
 theorem distributionLeviForm_mfderivRestrictEquiv (hD' : IsContMDiffDistribution J n k D')
     (hn : 1 ≤ n) (hf : IsLocalDiffeomorphAt I J m f x) (hm : 2 ≤ m)
     (hDf : ∀ᶠ z in 𝓝 x, D z = (D' (f z)).comap (mfderiv I J f z).toLinearMap) (u v : D x) :
@@ -511,10 +527,10 @@ theorem distributionLeviForm_mfderivRestrictEquiv (hD' : IsContMDiffDistribution
       (by rwa [minSmoothness_of_isRCLikeNormedField]) hV hW hV' hW' hVV' hWW']
   simp
 
-/-- **Nondegeneracy of the Levi form is invariant under local diffeomorphisms.** If a `C²` local
-diffeomorphism `f` at `x` pulls a `C¹` distribution `D'` back to `D` near `x`, then the Levi form
-of `D'` at `f x` is nondegenerate, in the sense that `u ↦ L_D' (u, ·)` is bijective, exactly when
-that of `D` at `x` is. -/
+/-- *Nondegeneracy of the Levi form is invariant under local diffeomorphisms.* If a $`C^2` local
+diffeomorphism {lean}`f` at {lean}`x` pulls a $`C^1` distribution {lean}`D'` back to {lean}`D` near
+{lean}`x`, then the Levi form of {lean}`D'` at {lean}`f x` is nondegenerate, in the sense that
+$`u \mapsto L_D' (u, \cdot)` is bijective, exactly when that of {lean}`D` at {lean}`x` is. -/
 theorem bijective_distributionLeviForm_iff_of_isLocalDiffeomorphAt
     (hD' : IsContMDiffDistribution J n k D') (hn : 1 ≤ n) (hf : IsLocalDiffeomorphAt I J m f x)
     (hm : 2 ≤ m) (hDf : ∀ᶠ z in 𝓝 x, D z = (D' (f z)).comap (mfderiv I J f z).toLinearMap) :
@@ -541,10 +557,11 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [Compl
   [IsManifold I' 2 M'] {k' : ℕ} {D' : Π y : M', Submodule 𝕜 (TangentSpace I' y)} {f : M → M'}
 
 omit [CompleteSpace E] [IsRCLikeNormedField 𝕜] [IsManifold I 2 M] [CompleteSpace E'] in
-/-- Every vector `u` of `D x` is the value at `x` of the pullback along `f` of a vector field `V'`
-which is differentiable at `f x`, tangent to `D'` near `f x` and equal to `df_x u` at `f x`, when
-`f` is continuous at `x` with invertible differential there and its inverse differentials map
-`D' (f y)` into `D y` near `x`. That pullback is then tangent to `D` near `x`. -/
+/-- Every vector {lean}`u` of {lean}`D x` is the value at {lean}`x` of the pullback along {lean}`f`
+of a vector field $`V'` which is differentiable at {lean}`f x`, tangent to {lean}`D'` near
+{lean}`f x` and equal to $`df_x u` at {lean}`f x`, when {lean}`f` is continuous at {lean}`x` with
+invertible differential there and its inverse differentials map $`D' (f y)` into $`D y` near
+{lean}`x`. That pullback is then tangent to {lean}`D` near {lean}`x`. -/
 private theorem exists_mpullback_apply_eq (hD' : IsContMDiffDistribution I' 1 k' D')
     (hf : ContinuousAt f x) (hfx : (mfderiv I I' f x).IsInvertible)
     (hfD : ∀ u ∈ D x, mfderiv I I' f x u ∈ D' (f x))
@@ -564,14 +581,15 @@ private theorem exists_mpullback_apply_eq (hD' : IsContMDiffDistribution I' 1 k'
   exact ⟨V', (hV'.contMDiffAt (hU.mem_nhds hxU)).mdifferentiableAt one_ne_zero,
     eventually_of_mem (hU.mem_nhds hxU) hV'D, Subtype.ext hV'x, hVD, Subtype.ext hu⟩
 
-/-- **Naturality of the Levi form.** Let `f : M → M'` be `C²` at `x` with invertible differential
-there, and let `D`, `D'` be `C¹` distributions such that `df_x` maps `D x` into `D' (f x)`, while
-near `x` the inverse differentials map `D' (f y)` into `D y`. Then `df_x` carries the Levi form of
-`D` at `x` to that of `D'` at `f x`: `L_D' (df u, df v)` is the image of `L_D (u, v)` under the map
-`T_x M ⧸ D x → T_(f x) M' ⧸ D' (f x)` induced by `df_x`.
+/-- *Naturality of the Levi form.* Let $`f : M \to M'` be $`C^2` at {lean}`x` with invertible
+differential there, and let {lean}`D`, {lean}`D'` be $`C^1` distributions such that $`df_x` maps
+{lean}`D x` into {lean}`D' (f x)`, while near {lean}`x` the inverse differentials map $`D' (f y)`
+into $`D y`. Then $`df_x` carries the Levi form of {lean}`D` at {lean}`x` to that of {lean}`D'` at
+{lean}`f x`: $`L_{D'} (df u, df v)` is the image of $`L_D (u, v)` under the map
+$`T_x M / D x \to T_{f x} M' / D' (f x)` induced by $`df_x`.
 
-The hypotheses hold at every point for a diffeomorphism whose differentials carry `D` onto `D'`,
-such as a contactomorphism of contact structures. -/
+The hypotheses hold at every point for a diffeomorphism whose differentials carry {lean}`D` onto
+{lean}`D'`, such as a contactomorphism of contact structures. -/
 theorem distributionLeviForm_restrict_mfderiv (hD : IsContMDiffDistribution I 1 k D)
     (hD' : IsContMDiffDistribution I' 1 k' D') (hf : ContMDiffAt I I' n f x) (hn : 2 ≤ n)
     (hfx : (mfderiv I I' f x).IsInvertible) (hfD : ∀ u ∈ D x, mfderiv I I' f x u ∈ D' (f x))
@@ -599,11 +617,12 @@ theorem distributionLeviForm_restrict_mfderiv (hD : IsContMDiffDistribution I 1 
       (hW'd.mpullback_vectorField hf hfx hn) hVD hWD]
   simp [hbracket]
 
-/-- **A partial diffeomorphism carrying `D` onto `D'` preserves Levi forms.** The differential of a
-`C²` partial diffeomorphism `φ` whose differentials carry `D` onto `D'` at every point of its source
-carries the Levi form of `D` at a point `x` of its source to that of `D'` at `φ x`, through the map
-of quotients it induces. The target point is read as any `y` equal to `φ x`, to avoid transporting
-tangent spaces along the equality. -/
+/-- *A partial diffeomorphism carrying {lean}`D` onto {lean}`D'` preserves Levi forms.* The
+differential of a $`C^2` partial diffeomorphism {lean}`φ` whose differentials carry {lean}`D` onto
+{lean}`D'` at every point of its source carries the Levi form of {lean}`D` at a point {lean}`x` of
+its source to that of {lean}`D'` at {lean}`φ x`, through the map of quotients it induces. The target
+point is read as any {lean}`y` equal to {lean}`φ x`, to avoid transporting tangent spaces along the
+equality. -/
 theorem _root_.PartialDiffeomorph.distributionLeviForm_restrict_mfderiv
     (φ : PartialDiffeomorph I I' M M' n) (hD : IsContMDiffDistribution I 1 k D)
     (hD' : IsContMDiffDistribution I' 1 k' D') (hn : 2 ≤ n)
@@ -633,11 +652,12 @@ section QuotientBundle
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I (n + 1) M] {r : ℕ}
   {m : ℕ∞} [IsManifold I (m + 1 + 1) M]
 
-/-- **The Levi form is a `C^m` section of `TM ⧸ D`.** Let `D` be a `C^n` distribution of rank `k`
-with `1 ≤ n`, on a manifold of dimension `k + r`, and let `U` and `V` be sections of `D` which are
-`C^(m+1)` on an open set `W`, with `m ≤ n`. Then `x ↦ L_D(U x, V x)` is a `C^m` section on `W` of
-the quotient bundle `TM ⧸ D` (`TauCeti.IsContMDiffDistribution.quotientPrebundle`); it is the
-section `x ↦ -[U, V] x mod D x` (`TauCeti.distributionLeviForm_apply`). -/
+/-- *The Levi form is a $`C^m` section of $`TM / D`.* Let {lean}`D` be a $`C^n` distribution of rank
+{lean}`k` with $`1 \le n`, on a manifold of dimension $`k + r`, and let {lean}`U` and {lean}`V` be
+sections of {lean}`D` which are $`C^{m+1}` on an open set {lean}`W`, with $`m \le n`. Then
+$`x \mapsto L_D(U x, V x)` is a $`C^m` section on {lean}`W` of the quotient bundle $`TM / D`
+({name}`TauCeti.IsContMDiffDistribution.quotientPrebundle`); it is the section
+$`x \mapsto -[U, V] x \bmod D x` ({name}`TauCeti.distributionLeviForm_apply`). -/
 theorem IsContMDiffDistribution.contMDiffOn_totalSpace_distributionLeviForm
     (hD : IsContMDiffDistribution I n k D) (hr : k + r = finrank 𝕜 E) (hn : 1 ≤ n)
     (hm : (m : ℕ∞ω) ≤ n) {W : Set M} (hW : IsOpen W) {U V : Π x : M, D x}
@@ -670,9 +690,9 @@ theorem IsContMDiffDistribution.contMDiffOn_totalSpace_distributionLeviForm
   simp only [Subtype.coe_eta] at h
   simp [h, mlieBracket_swap_apply (V := fun x ↦ (U x : TangentSpace I x))]
 
-/-- **The Levi form is a `C^m` section of `TM ⧸ D`.** For a `C^n` distribution `D` with `1 ≤ n` and
-`C^(m+1)` sections `U` and `V` of `D`, with `m ≤ n`, the section `x ↦ L_D(U x, V x)` of the quotient
-bundle `TM ⧸ D` is `C^m`. -/
+/-- *The Levi form is a $`C^m` section of $`TM / D`.* For a $`C^n` distribution {lean}`D` with
+$`1 \le n` and $`C^{m+1}` sections {lean}`U` and {lean}`V` of {lean}`D`, with $`m \le n`, the
+section $`x \mapsto L_D(U x, V x)` of the quotient bundle $`TM / D` is $`C^m`. -/
 theorem IsContMDiffDistribution.contMDiff_totalSpace_distributionLeviForm
     (hD : IsContMDiffDistribution I n k D) (hr : k + r = finrank 𝕜 E) (hn : 1 ≤ n)
     (hm : (m : ℕ∞ω) ≤ n) {U V : Π x : M, D x}
@@ -689,10 +709,11 @@ theorem IsContMDiffDistribution.contMDiff_totalSpace_distributionLeviForm
 
 end QuotientBundle
 
-/-- **The Levi form of the standard contact distribution on its frame.** At every point
-`p = (x, y, z)` of `ℝ³`, the Levi form of `ξ = ker (dz - x dy)` sends the values `(1, 0, 0)` and
-`(0, 1, x)` of the frame fields `∂_x` and `∂_y + x ∂_z` of `ξ` to the class of `-(0, 0, 1)` modulo
-`ξ_p`, since the Lie bracket of these two fields is `∂_z`. -/
+/-- *The Levi form of the standard contact distribution on its frame.* At every point
+$`p = (x, y, z)` of $`\mathbb{R}^3`, the Levi form of $`\xi = \ker(dz - x(dy))` sends the values
+$`(1, 0, 0)` and $`(0, 1, x)` of the frame fields $`\partial_x` and $`\partial_y + x \partial_z` of
+$`\xi` to the class of $`-(0, 0, 1)` modulo $`\xi_p`, since the Lie bracket of these two fields is
+$`\partial_z`. -/
 theorem distributionLeviForm_standardContactDistribution_apply (p : ℝ × ℝ × ℝ) :
     distributionLeviForm (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (standardContactDistribution ℝ) p
         ⟨((1, 0, 0) : ℝ × ℝ × ℝ), mem_standardContactDistribution.mpr (by simp)⟩
@@ -711,9 +732,9 @@ theorem distributionLeviForm_standardContactDistribution_apply (p : ℝ × ℝ �
     (Eventually.of_forall fun q ↦ mem_standardContactDistribution.mpr (by simp [V]))
     (Eventually.of_forall fun q ↦ mem_standardContactDistribution.mpr (by simp [W]))
 
-/-- The Levi form of the standard contact distribution `ker (dz - x dy)` on `ℝ³` is nonzero at
-every point: it sends the values of the tangent fields `(1, 0, 0)` and `(0, 1, x)` to the class of
-`-(0, 0, 1)`, which is not tangent to the distribution. -/
+/-- The Levi form of the standard contact distribution $`\ker (dz - x\, dy)` on $`\mathbb{R}^3` is
+nonzero at every point: it sends the values of the tangent fields $`(1, 0, 0)` and $`(0, 1, x)` to
+the class of $`-(0, 0, 1)`, which is not tangent to the distribution. -/
 theorem distributionLeviForm_standardContactDistribution_ne_zero (p : ℝ × ℝ × ℝ) :
     distributionLeviForm (I := 𝓘(ℝ, ℝ × ℝ × ℝ)) (standardContactDistribution ℝ) p ≠ 0 := by
   intro h

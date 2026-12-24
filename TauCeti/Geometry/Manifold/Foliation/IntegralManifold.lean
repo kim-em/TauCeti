@@ -10,62 +10,81 @@ public import TauCeti.Geometry.Manifold.Foliation.Leaf
 
 import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Foliation.Horizontal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leaves of a foliation as maximal integral manifolds
 
-For a foliation `F` of rank `k` of a finite-dimensional real manifold `M` with boundaryless model,
-two notions of leaf are available: the curve-theoretic leaf `F.leaf x : Set M`, consisting of all
-points joined to `x` by a finite chain of `C¹` curves tangent to `F`, and the global Frobenius leaf
-of the involutive tangent distribution `F.distribution`, a connected injectively parametrized
-`k`-dimensional integral manifold with its own intrinsic manifold topology.
+For a foliation $`F` of rank $`k` of a finite-dimensional real manifold $`M` with boundaryless
+model, two notions of leaf are available: the curve-theoretic leaf {name}`TauCeti.Foliation.leaf`
+applied to $`F` and $`x`, a {name}`Set` in $`M`, consisting of all points joined to $`x` by a finite
+chain of $`C^1` curves tangent to $`F`, and the global Frobenius leaf of the involutive tangent
+distribution {name}`TauCeti.Foliation.distribution` of $`F`, a connected injectively parametrized
+$`k`-dimensional integral manifold with its own intrinsic manifold topology.
 
-This file proves that these two descriptions agree: for every `m : ℕ∞` with `1 ≤ m` at most the
-regularity of `F` (and more generally whenever `F.distribution` is `C^m` of constant rank on a
-`C^r` ambient manifold with `m + 1 ≤ r`), the ambient image of the `C^m` Frobenius leaf through `x`
-is equal to `F.leaf x`. In particular, for a `C^m` foliation `F : Foliation I m M k` (`m : ℕ∞`),
-`F.leafIntegralManifold x` equips `F.leaf x` with a canonical connected, injectively parametrized
-`C^m` `IntegralManifold` structure that inherits Hausdorffness and second countability as typeclass
-instances from `M`, admits unique `C^n` (`n ≤ m`) factorization for horizontal maps (`1 ≤ n`)
-without `SecondCountableTopology M` and for arbitrary maps when `M` is second countable, and is
-unique up to `C^m` diffeomorphism over `M` among inclusion-maximal preconnected injective `C^m`
-integral manifolds of `F.distribution`.
+This file proves that these two descriptions agree: for every
+{forward_lean (ns := TauCeti)}`(m : ℕ∞)` with $`1 \le m` at most the regularity of $`F` (and more
+generally whenever {name}`TauCeti.Foliation.distribution` of $`F` is $`C^m` of constant rank on a
+$`C^r` ambient manifold with $`m + 1 \le r`), the ambient image of the $`C^m` Frobenius leaf through
+$`x` is equal to {name}`TauCeti.Foliation.leaf` of $`F` through $`x`. In particular, for a $`C^m`
+foliation {name}`TauCeti.Foliation` $`F` with model $`I`, regularity $`m`, on $`M`, of rank $`k`
+({forward_lean (ns := TauCeti)}`(m : ℕ∞)`), {forward}`TauCeti.Foliation.leafIntegralManifold` of
+$`F` at $`x` equips {name}`TauCeti.Foliation.leaf` of $`F` through $`x` with a canonical connected,
+injectively parametrized $`C^m` {name}`TauCeti.IntegralManifold` structure that inherits
+Hausdorffness and second countability as typeclass instances from $`M`, admits unique $`C^n`
+($`n \le m`) factorization for horizontal maps ($`1 \le n`) without {name}`SecondCountableTopology`
+on $`M` and for arbitrary maps when $`M` is second countable, and is unique up to $`C^m`
+diffeomorphism over $`M` among inclusion-maximal preconnected injective $`C^m` integral manifolds of
+{name}`TauCeti.Foliation.distribution` of $`F`.
 
 ## Main definitions
 
-* `TauCeti.Foliation.leafIntegralManifold`: the leaf of a `C^m` foliation (`m : ℕ∞`) on a
-  finite-dimensional real `C^(m + 1)` manifold `M` with boundaryless model through `x`, packaged as
-  a `k`-dimensional `C^m` `IntegralManifold` in the same universe as `M`.
+* {forward}`TauCeti.Foliation.leafIntegralManifold`: the leaf of a $`C^m` foliation
+  ({forward_lean (ns := TauCeti)}`(m : ℕ∞)`) on a finite-dimensional real $`C^{m + 1}` manifold $`M`
+  with boundaryless model through $`x`, packaged as a $`k`-dimensional $`C^m`
+  {name}`TauCeti.IntegralManifold` in the same universe as $`M`.
 
 ## Main results
 
-* `TauCeti.Foliation.range_leaf_distribution`: for any foliation `F : Foliation I n M k` and any
-  valid leaf regularity `m : ℕ∞` (`1 ≤ m`) and ambient regularity `r` (`m + 1 ≤ r`), the ambient
-  image of the `C^m` Frobenius leaf of `F.distribution` through `x` equals `F.leaf x`.
-* `TauCeti.Foliation.leafIntegralManifold_def` and
-  `TauCeti.Foliation.range_leafIntegralManifold`: unfolding `F.leafIntegralManifold x` to
-  `IsInvolutiveDistribution.leaf` and identifying its ambient image with `F.leaf x`.
-* `TauCeti.Foliation.connectedSpace_leafIntegralManifold`,
-  `TauCeti.Foliation.map_leafIntegralManifold_injective`,
-  `TauCeti.Foliation.t2Space_leafIntegralManifold`,
-  `TauCeti.Foliation.secondCountableTopology_leafIntegralManifold`, and
-  `TauCeti.Foliation.range_subset_leafIntegralManifold`: topological instances, injectivity, and
-  maximality properties of `F.leafIntegralManifold x`.
-* `TauCeti.Foliation.existsUnique_contMDiff_factor_leafIntegralManifold_of_isHorizontalMap` and
-  `TauCeti.Foliation.existsUnique_contMDiff_factor_leafIntegralManifold`: unique `C^n` (`n ≤ m`)
-  factorization of maps with image in `F.leaf x` through `(F.leafIntegralManifold x).carrier` for
-  horizontal maps (`1 ≤ n`) without `SecondCountableTopology M`, and for all maps when `M` is
-  second countable.
-* `TauCeti.Foliation.range_eq_leaf_of_maximal` and
-  `TauCeti.Foliation.exists_diffeomorph_leafIntegralManifold_of_maximal`: any inclusion-maximal
-  preconnected `C^m` integral manifold of `F.distribution` through `x` has ambient image `F.leaf x`,
-  and when injectively parametrized is `C^m` diffeomorphic to `F.leafIntegralManifold x` over `M`.
+* {forward}`TauCeti.Foliation.range_leaf_distribution`: for any foliation {name}`TauCeti.Foliation`
+  $`F` with model $`I`, regularity $`n`, on $`M`, of rank $`k` and any valid leaf regularity
+  {forward_lean (ns := TauCeti)}`(m : ℕ∞)` ($`1 \le m`) and ambient regularity $`r`
+  ($`m + 1 \le r`), the ambient image of the $`C^m` Frobenius leaf of
+  {name}`TauCeti.Foliation.distribution` of $`F` through $`x` equals {name}`TauCeti.Foliation.leaf`
+  of $`F` through $`x`.
+* {forward}`TauCeti.Foliation.leafIntegralManifold_def` and
+  {forward}`TauCeti.Foliation.range_leafIntegralManifold`: unfolding
+  {forward}`TauCeti.Foliation.leafIntegralManifold` of $`F` at $`x` to
+  {name (full := TauCeti.IsInvolutiveDistribution.leaf)}`IsInvolutiveDistribution.leaf` and
+  identifying its ambient image with {name}`TauCeti.Foliation.leaf` of $`F` through $`x`.
+* {forward}`TauCeti.Foliation.connectedSpace_leafIntegralManifold`,
+  {forward}`TauCeti.Foliation.map_leafIntegralManifold_injective`,
+  {forward}`TauCeti.Foliation.t2Space_leafIntegralManifold`,
+  {forward}`TauCeti.Foliation.secondCountableTopology_leafIntegralManifold`, and
+  {forward}`TauCeti.Foliation.range_subset_leafIntegralManifold`: topological instances,
+  injectivity, and maximality properties of {forward}`TauCeti.Foliation.leafIntegralManifold` of
+  $`F` at $`x`.
+* {forward}`TauCeti.Foliation.existsUnique_contMDiff_factor_leafIntegralManifold_of_isHorizontalMap`
+  and {forward}`TauCeti.Foliation.existsUnique_contMDiff_factor_leafIntegralManifold`: unique $`C^n`
+  ($`n \le m`) factorization of maps with image in $`\operatorname{leaf}_F(x)` through the
+  {name}`TauCeti.IntegralManifold.carrier` of {forward}`TauCeti.Foliation.leafIntegralManifold` at
+  $`F` and $`x` for horizontal maps ($`1 \le n`) without {name}`SecondCountableTopology` on $`M`,
+  and for all maps when $`M` is second countable.
+* {forward}`TauCeti.Foliation.range_eq_leaf_of_maximal` and
+  {forward}`TauCeti.Foliation.exists_diffeomorph_leafIntegralManifold_of_maximal`: any
+  inclusion-maximal preconnected $`C^m` integral manifold of {name}`TauCeti.Foliation.distribution`
+  of $`F` through $`x` has
+  ambient image {name}`TauCeti.Foliation.leaf` of $`F` through $`x`, and when injectively
+  parametrized is $`C^m` diffeomorphic to {forward}`TauCeti.Foliation.leafIntegralManifold` of $`F`
+  at $`x` over $`M`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Theorem 19.21 and
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Theorem 19.21 and
   Lemmas 19.22–19.23, pp. 502–505 (maximal integral manifolds and leaves of foliations).
-* A. Candel, L. Conlon, *Foliations I*, AMS GSM 23 (2000), Chapter 1.
+* A. Candel, L. Conlon, _Foliations I_, AMS GSM 23 (2000), Chapter 1.
 -/
 
 public section
@@ -87,10 +106,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} {k : ℕ} [IsManifold I (n + 1) M]
 
-/-- For any foliation `F : Foliation I n M k` on a finite-dimensional real manifold `M` with
-boundaryless model, and any leaf regularity `m : ℕ∞` (`1 ≤ m`) and ambient regularity `r`
-(`m + 1 ≤ r`) for which `F.distribution` is `C^m` of constant rank, the ambient image of the `C^m`
-Frobenius leaf of `F.distribution` through `x` equals the tangent-curve leaf `F.leaf x`. -/
+/-- For any foliation {lean}`F : Foliation I n M k` on a finite-dimensional real manifold {lean}`M`
+with boundaryless model, and any leaf regularity {lean}`m : ℕ∞` ($`1 \le m`) and ambient regularity
+{lean}`r` ($`m + 1 \le r`) for which {lean}`F.distribution` is $`C^m` of constant rank, the ambient
+image of the $`C^m` Frobenius leaf of {lean}`F.distribution` through {lean}`x` equals the
+tangent-curve leaf {lean}`F.leaf x`. -/
 theorem range_leaf_distribution (F : Foliation I n M k) {m : ℕ∞} (hm : 1 ≤ m)
     {r : ℕ∞ω} [IsManifold I r M] (hmr : (m : ℕ∞ω) + 1 ≤ r) {k' : ℕ}
     (hD : letI : IsManifold I 1 M := IsManifold.of_le (n := n + 1) le_add_self
@@ -146,17 +166,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {m : ℕ∞} {k : ℕ} [IsManifold I ((m : ℕ∞ω) + 1) M]
 
-/-- The leaf of a `C^m` foliation `F` (`m : ℕ∞`) on a finite-dimensional real `C^(m + 1)` manifold
-`M` with boundaryless model through `x`, packaged as a connected, injectively parametrized
-`k`-dimensional `C^m` `IntegralManifold` in the same universe as `M`. -/
+/-- The leaf of a $`C^m` foliation {lean}`F` ({lean}`m : ℕ∞`) on a finite-dimensional real
+$`C^{m + 1}` manifold {lean}`M` with boundaryless model through {lean}`x`, packaged as a connected,
+injectively parametrized {lean}`k`-dimensional $`C^m` {name}`IntegralManifold` in the same universe
+as {lean}`M`. -/
 def leafIntegralManifold (F : Foliation I m M k) (x : M) :
     IntegralManifold.{u, u} (I := I) m F.distribution k :=
   let _ : IsManifold I 1 M := IsManifold.of_le (n := (m : ℕ∞ω) + 1) le_add_self
   F.isInvolutiveDistribution.leaf (WithTop.coe_le_coe.mp F.one_le) le_rfl
     F.isContMDiffDistribution x
 
-/-- `F.leafIntegralManifold x` is the canonical global `C^m` Frobenius leaf of `F.distribution`
-through `x`. -/
+/-- {lean}`F.leafIntegralManifold x` is the canonical global $`C^m` Frobenius leaf of
+{lean}`F.distribution` through {lean}`x`. -/
 theorem leafIntegralManifold_def (F : Foliation I m M k) (x : M) :
     letI : IsManifold I 1 M := IsManifold.of_le (n := (m : ℕ∞ω) + 1) le_add_self
     F.leafIntegralManifold x =
@@ -164,28 +185,29 @@ theorem leafIntegralManifold_def (F : Foliation I m M k) (x : M) :
         F.isContMDiffDistribution x :=
   (rfl)
 
-/-- The ambient image of `F.leafIntegralManifold x` is the curve-defined leaf `F.leaf x`. -/
+/-- The ambient image of {lean}`F.leafIntegralManifold x` is the curve-defined leaf
+{lean}`F.leaf x`. -/
 @[simp]
 theorem range_leafIntegralManifold (F : Foliation I m M k) (x : M) :
     range (F.leafIntegralManifold x).map = F.leaf x :=
   F.range_leaf_distribution (WithTop.coe_le_coe.mp F.one_le) le_rfl F.isContMDiffDistribution x
 
-/-- The intrinsic carrier of `F.leafIntegralManifold x` is connected. -/
+/-- The intrinsic carrier of {lean}`F.leafIntegralManifold x` is connected. -/
 instance connectedSpace_leafIntegralManifold (F : Foliation I m M k) (x : M) :
     ConnectedSpace (F.leafIntegralManifold x).carrier := by
   let _ : IsManifold I 1 M := IsManifold.of_le (n := (m : ℕ∞ω) + 1) le_add_self
   exact F.isInvolutiveDistribution.connectedSpace_leaf (WithTop.coe_le_coe.mp F.one_le) le_rfl
     F.isContMDiffDistribution x
 
-/-- The ambient parametrization of `F.leafIntegralManifold x` is injective. -/
+/-- The ambient parametrization of {lean}`F.leafIntegralManifold x` is injective. -/
 theorem map_leafIntegralManifold_injective (F : Foliation I m M k) (x : M) :
     Injective (F.leafIntegralManifold x).map := by
   let _ : IsManifold I 1 M := IsManifold.of_le (n := (m : ℕ∞ω) + 1) le_add_self
   exact F.isInvolutiveDistribution.map_leaf_injective (WithTop.coe_le_coe.mp F.one_le) le_rfl
     F.isContMDiffDistribution x
 
-/-- When the ambient manifold is Hausdorff, the intrinsic carrier of `F.leafIntegralManifold x` is
-Hausdorff. -/
+/-- When the ambient manifold is Hausdorff, the intrinsic carrier of
+{lean}`F.leafIntegralManifold x` is Hausdorff. -/
 instance t2Space_leafIntegralManifold [T2Space M] (F : Foliation I m M k) (x : M) :
     T2Space (F.leafIntegralManifold x).carrier := by
   let _ : IsManifold I 1 M := IsManifold.of_le (n := (m : ℕ∞ω) + 1) le_add_self
@@ -193,7 +215,7 @@ instance t2Space_leafIntegralManifold [T2Space M] (F : Foliation I m M k) (x : M
     F.isContMDiffDistribution x
 
 /-- When the ambient manifold is second countable, the intrinsic carrier of
-`F.leafIntegralManifold x` is second countable. -/
+{lean}`F.leafIntegralManifold x` is second countable. -/
 instance secondCountableTopology_leafIntegralManifold [SecondCountableTopology M]
     (F : Foliation I m M k) (x : M) :
     SecondCountableTopology (F.leafIntegralManifold x).carrier := by
@@ -201,8 +223,8 @@ instance secondCountableTopology_leafIntegralManifold [SecondCountableTopology M
   exact F.isInvolutiveDistribution.secondCountableTopology_leaf (WithTop.coe_le_coe.mp F.one_le)
     le_rfl F.isContMDiffDistribution x
 
-/-- Every preconnected packaged integral manifold of `F.distribution` of regularity at least `C¹`
-whose image meets `F.leafIntegralManifold x` has its entire image contained in it. -/
+/-- Every preconnected packaged integral manifold of {lean}`F.distribution` of regularity at least
+$`C^1` whose image meets {lean}`F.leafIntegralManifold x` has its entire image contained in it. -/
 theorem range_subset_leafIntegralManifold (F : Foliation I m M k) {x : M}
     {m' : ℕ∞ω} (hm' : 1 ≤ m') (N' : IntegralManifold (I := I) m' F.distribution k)
     [PreconnectedSpace N'.carrier]
@@ -212,10 +234,10 @@ theorem range_subset_leafIntegralManifold (F : Foliation I m M k) {x : M}
   exact F.isInvolutiveDistribution.range_subset_leaf (WithTop.coe_le_coe.mp F.one_le) le_rfl
     F.isContMDiffDistribution hm' N' hmeet
 
-/-- For a `C^m` foliation `F` (`m : ℕ∞`) on a finite-dimensional real `C^(m + 1)` manifold `M` with
-boundaryless model, every horizontal `C^n` map (`1 ≤ n`, `n ≤ m`) from a `C¹` manifold into
-`F.leaf x` factors uniquely as a `C^n` map through `(F.leafIntegralManifold x).carrier`, without
-assuming second countability of `M`. -/
+/-- For a $`C^m` foliation {lean}`F` ({lean}`m : ℕ∞`) on a finite-dimensional real $`C^{m + 1}`
+manifold {lean}`M` with boundaryless model, every horizontal $`C^n` map ($`1 \le n`, $`n \le m`)
+from a $`C^1` manifold into {lean}`F.leaf x` factors uniquely as a $`C^n` map through
+{lean}`(F.leafIntegralManifold x).carrier`, without assuming second countability of {lean}`M`. -/
 theorem existsUnique_contMDiff_factor_leafIntegralManifold_of_isHorizontalMap
     (F : Foliation I m M k) {x : M}
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -231,9 +253,10 @@ theorem existsUnique_contMDiff_factor_leafIntegralManifold_of_isHorizontalMap
   exact F.isInvolutiveDistribution.existsUnique_contMDiff_factor_leaf_of_isHorizontalMap
     (WithTop.coe_le_coe.mp F.one_le) le_rfl F.isContMDiffDistribution hn hnm hg_hor hg hr
 
-/-- Over a second-countable finite-dimensional real `C^(m + 1)` manifold `M` with boundaryless
-model, every `C^n` map (`n ≤ m`) into `F.leaf x` for a `C^m` foliation `F` (`m : ℕ∞`) factors
-uniquely as a `C^n` map through `(F.leafIntegralManifold x).carrier`. -/
+/-- Over a second-countable finite-dimensional real $`C^{m + 1}` manifold {lean}`M` with
+boundaryless model, every $`C^n` map ($`n \le m`) into {lean}`F.leaf x` for a $`C^m` foliation
+{lean}`F` ({lean}`m : ℕ∞`) factors uniquely as a $`C^n` map through
+{lean}`(F.leafIntegralManifold x).carrier`. -/
 theorem existsUnique_contMDiff_factor_leafIntegralManifold [SecondCountableTopology M]
     (F : Foliation I m M k) {x : M}
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -248,8 +271,9 @@ theorem existsUnique_contMDiff_factor_leafIntegralManifold [SecondCountableTopol
   exact F.isInvolutiveDistribution.existsUnique_contMDiff_factor_leaf
     (WithTop.coe_le_coe.mp F.one_le) le_rfl F.isContMDiffDistribution hnm hg hr
 
-/-- Whenever `y ∈ F.leaf x`, the intrinsic leaf carriers `(F.leafIntegralManifold y).carrier` and
-`(F.leafIntegralManifold x).carrier` are `C^m` diffeomorphic over `M`. -/
+/-- Whenever {lean}`y ∈ F.leaf x`, the intrinsic leaf carriers
+{lean}`(F.leafIntegralManifold y).carrier` and {lean}`(F.leafIntegralManifold x).carrier` are $`C^m`
+diffeomorphic over {lean}`M`. -/
 theorem exists_diffeomorph_leafIntegralManifold_of_mem_leaf (F : Foliation I m M k) {x y : M}
     (hy : y ∈ F.leaf x) :
     ∃ e : Diffeomorph (𝓡 k) (𝓡 k)
@@ -260,10 +284,10 @@ theorem exists_diffeomorph_leafIntegralManifold_of_mem_leaf (F : Foliation I m M
   exact F.isInvolutiveDistribution.exists_diffeomorph_leaf_of_mem (WithTop.coe_le_coe.mp F.one_le)
     le_rfl F.isContMDiffDistribution hy
 
-/-- For a `C^m` foliation `F` (`m : ℕ∞`) on a finite-dimensional real `C^(m + 1)` manifold `M` with
-boundaryless model, any preconnected `C^m` integral manifold of `F.distribution` through `x` whose
-ambient image is inclusion-maximal among connected injectively parametrized `C^m` integral manifolds
-has ambient image `F.leaf x`. -/
+/-- For a $`C^m` foliation {lean}`F` ({lean}`m : ℕ∞`) on a finite-dimensional real $`C^{m + 1}`
+manifold {lean}`M` with boundaryless model, any preconnected $`C^m` integral manifold of
+{lean}`F.distribution` through {lean}`x` whose ambient image is inclusion-maximal among connected
+injectively parametrized $`C^m` integral manifolds has ambient image {lean}`F.leaf x`. -/
 theorem range_eq_leaf_of_maximal (F : Foliation I m M k) {x : M}
     (L : IntegralManifold (I := I) m F.distribution k) [PreconnectedSpace L.carrier]
     (hx : x ∈ range L.map)
@@ -275,10 +299,11 @@ theorem range_eq_leaf_of_maximal (F : Foliation I m M k) {x : M}
     (WithTop.coe_le_coe.mp F.one_le) le_rfl F.isContMDiffDistribution L hx hmax).trans
     (F.range_leafIntegralManifold x)
 
-/-- For a `C^m` foliation `F` (`m : ℕ∞`) on a finite-dimensional real `C^(m + 1)` manifold `M` with
-boundaryless model, any preconnected injectively parametrized `C^m` integral manifold of
-`F.distribution` through `x` whose ambient image is inclusion-maximal among connected injectively
-parametrized `C^m` integral manifolds is `C^m` diffeomorphic over `M` to `F.leafIntegralManifold x`.
+/-- For a $`C^m` foliation {lean}`F` ({lean}`m : ℕ∞`) on a finite-dimensional real $`C^{m + 1}`
+manifold {lean}`M` with boundaryless model, any preconnected injectively parametrized $`C^m`
+integral manifold of {lean}`F.distribution` through {lean}`x` whose ambient image is
+inclusion-maximal among connected injectively parametrized $`C^m` integral manifolds is $`C^m`
+diffeomorphic over {lean}`M` to {lean}`F.leafIntegralManifold x`.
 -/
 theorem exists_diffeomorph_leafIntegralManifold_of_maximal (F : Foliation I m M k) {x : M}
     (L : IntegralManifold (I := I) m F.distribution k) [PreconnectedSpace L.carrier]

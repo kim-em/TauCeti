@@ -10,92 +10,104 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.LocalDiffeo
 public import TauCeti.Topology.CategoryTheory.Cutoff
 import Mathlib.Topology.UrysohnsLemma
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted integration of invariant top forms on étale groupoids
 
-Let `C` be a groupoid whose objects and total arrows `Quiver.Total C` are Hausdorff manifolds, with
-source and target local diffeomorphisms, as for a proper étale presentation of an orbifold. Let `o`
-be an orientation of the objects preserved by the arrows: some orientation of the total arrows is
-carried to `o` by both the source and the target. An invariant top form `ω` on the objects, one
-with `s^*ω = t^*ω` on the total arrows, is a top form on the orbifold. Its **weighted integral**
-(`TauCeti.Quiver.weightedIntegral`) is
+Let $`C` be a groupoid whose objects and total arrows {name}`Quiver.Total` $`C` are Hausdorff
+manifolds, with source and target local diffeomorphisms, as for a proper étale presentation of an
+orbifold. Let $`o` be an orientation of the objects preserved by the arrows: some orientation of the
+total arrows is carried to $`o` by both the source and the target. An invariant top form $`\omega`
+on the objects, one with $`s^*\omega = t^*\omega` on the total arrows, is a top form on the
+orbifold. Its *weighted integral* ({forward}`TauCeti.Quiver.weightedIntegral`) is
 
-`∫ c • ω`
+$`\int c \cdot \omega`
 
-for a continuous cutoff function `c` (`TauCeti.Quiver.IsCutoff`): a nonnegative function whose
-values at the targets of the arrows with each source `x` sum to one. Every arrow is counted, the
-isotropy arrows acting trivially near their source included, so a point with isotropy group `Γ_x`
-is weighted by `1 / |Γ_x|`: for the action groupoid of a finite group `K` on a point, the only
-cutoff function is the constant `1 / |K|`. These are the weights of the chart integrals
-`|G|⁻¹ ∫_U ω` over orbifold charts `U / G`, which count the full chart group, ineffective kernel
-included (`TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock` compares them for nested
-charts).
+for a continuous cutoff function $`c` ({name}`TauCeti.Quiver.IsCutoff`): a nonnegative function
+whose values at the targets of the arrows with each source $`x` sum to one. Every arrow is counted,
+the isotropy arrows acting trivially near their source included, so a point with isotropy group
+$`\Gamma_x` is weighted by $`1 / |\Gamma_x|`: for the action groupoid of a finite group $`K` on a
+point, the only cutoff function is the constant $`1 / |K|`. These are the weights of the chart
+integrals $`|G|^{-1} \int_U \omega` over orbifold charts $`U / G`, which count the full chart group,
+ineffective kernel included
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.FiniteGroup")}`TauCeti.inv_natCard_mul_integralTopForm_eq_of_isBlock`
+compares them for nested charts).
 
 Both facts about the weighted integral proved here come from one comparison
-(`TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff`). Let `φ` be a continuous function on
-the objects such that `φ • ω` has compact support, and suppose that at every point `y` where `ω`
-does not vanish, the values of `φ` at the targets of the arrows with source `y` sum to the same
-number `N`. Then `∫ φ • ω = N ∫ c • ω` for every continuous cutoff function `c`. Indeed the weight
-`a ↦ φ (s a) * c (t a)` on the total arrows integrates `s^*ω = t^*ω` to both sides. Its sums over
-the arrows with source `x` are `φ x`, since the values of `c` there sum to one, and its sums over
-the arrows with target `y` are `N c y`, since inverting arrows exchanges the two kinds of sums
-(`Quiver.Total.finsum_mem_preimage_right_singleton_eq_finsum_mem_preimage_left_singleton`).
+({forward}`TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff`). Let $`\varphi` be a continuous
+function on the objects such that $`\varphi \cdot \omega` has compact support, and suppose that at
+every point $`y` where $`\omega` does not vanish, the values of $`\varphi` at the targets of the
+arrows with source $`y` sum to the same number $`N`. Then
+$`\int \varphi \cdot \omega = N \int c \cdot \omega` for every continuous cutoff function $`c`.
+Indeed the weight $`a \mapsto \varphi(s(a)) \cdot c(t(a))` on the total arrows integrates
+$`s^*\omega = t^*\omega` to both sides. Its sums over the arrows with source $`x` are $`\varphi x`,
+since the values of $`c` there sum to one, and its sums over the arrows with target $`y` are
+$`N c(y)`, since inverting arrows exchanges the two kinds of sums
+({name}`Quiver.Total.finsum_mem_preimage_right_singleton_eq_finsum_mem_preimage_left_singleton`).
 Integration along the source and along the target, both orientation-preserving local
 diffeomorphisms, pushes such weights forward to their fibre sums
-(`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`).
+({name}`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`).
 
-* Taking for `φ` a second cutoff function, with `N = 1`, shows that the weighted integral does not
-  depend on the cutoff function (`TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`), provided
-  `ω` is continuous and its support is *coarse-compact*: contained in the orbit of a compact set of
-  objects. Then `c • ω` has compact support (`TauCeti.Quiver.IsCutoff.isCompact_tsupport_smul`).
+* Taking for $`\varphi` a second cutoff function, with $`N = 1`, shows that the weighted integral
+  does not depend on the cutoff function
+  ({forward}`TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`), provided $`\omega` is continuous
+  and its support is _coarse-compact_: contained in the orbit of a compact set of objects. Then
+  $`c \cdot \omega` has compact support ({name}`TauCeti.Quiver.IsCutoff.isCompact_tsupport_smul`).
   Continuous cutoff functions exist for proper étale groupoids with σ-compact objects
-  (`TauCeti.Quiver.exists_isCutoff_contMDiff`).
-* **The chart formula.** Let `f : U → C` be an orientation-preserving open embedding of an
-  orbifold chart, on which a finite group `G` acts, together with a fully faithful functor
-  `G ⋉ U ⥤ C` that is `f` on objects, so that the groupoid restricted to the range of `f` is the
-  action groupoid of `G`. For an invariant form supported in the orbit of `f '' K`, `K ⊆ U`
-  compact, the weighted integral is the chart integral
-  `|G|⁻¹ ∫_U f^*ω` (`TauCeti.Quiver.weightedIntegral_eq_inv_natCard_mul_integralTopForm_mpullback`).
-  Here `φ` is a bump function supported in the range of `f` and equal to `1` on the translates of
-  `f '' K`, and `N = |G|`: the arrows from a point of the chart back into the chart are labelled by
-  the elements of `G`
-  (`CategoryTheory.ActionCategory.finsum_mem_preimage_left_singleton_eq_finsum_of_fullyFaithful`),
-  each element counted, including those acting trivially on `U`. So `|G| ∫ c • ω = ∫ φ • ω`, and
-  `∫ φ • ω = ∫_U f^*ω` by change of variables along `f`. The linear-ball charts of
-  `TauCeti.exists_linear_ball_isotropy_chart` supply such an embedding and functor, with `G` the
-  full isotropy group of a point.
+  ({name (scope := "TauCeti.Geometry.Manifold.Groupoid.Cutoff")}`TauCeti.Quiver.exists_isCutoff_contMDiff`).
+* *The chart formula.* Let $`f : U \to C` be an orientation-preserving open embedding of an orbifold
+  chart, on which a finite group $`G` acts, together with a fully faithful functor from
+  $`G \ltimes U` to $`C` that is $`f` on objects, so that the groupoid restricted to the range of
+  $`f` is the action groupoid of $`G`. For an invariant form supported in the orbit of $`f '' K`,
+  $`K \subseteq U` compact, the weighted integral is the chart integral $`|G|^{-1} \int_U f^*\omega`
+  ({forward}`TauCeti.Quiver.weightedIntegral_eq_inv_natCard_mul_integralTopForm_mpullback`). Here
+  $`\varphi` is a bump function supported in the range of $`f` and equal to $`1` on the translates
+  of $`f '' K`, and $`N = |G|`: the arrows from a point of the chart back into the chart are
+  labelled by the elements of $`G`
+  ({name}`CategoryTheory.ActionCategory.finsum_mem_preimage_left_singleton_eq_finsum_of_fullyFaithful`),
+  each element counted, including those acting trivially on $`U`. So
+  $`|G| \int c \cdot \omega = \int \varphi \cdot \omega`, and
+  $`\int \varphi \cdot \omega = \int_U f^*\omega` by change of variables along $`f`. The linear-ball
+  charts of
+  {name (scope := "TauCeti.Geometry.Manifold.Etale.Linearization")}`TauCeti.exists_linear_ball_isotropy_chart`
+  supply such an embedding and functor, with $`G` the full isotropy group of a point.
 
-The weighted integral commutes with constant multiples (`TauCeti.Quiver.weightedIntegral_smul`)
-and is additive on continuous forms with coarse-compact support
-(`TauCeti.Quiver.weightedIntegral_add`, `TauCeti.Quiver.weightedIntegral_sub`).
+The weighted integral commutes with constant multiples
+({forward}`TauCeti.Quiver.weightedIntegral_smul`) and is additive on continuous forms with
+coarse-compact support ({forward}`TauCeti.Quiver.weightedIntegral_add`,
+{forward}`TauCeti.Quiver.weightedIntegral_sub`).
 
 ## Main definitions
 
-* `TauCeti.Quiver.weightedIntegral o ω`: the integral of `c • ω` for a chosen continuous cutoff
-  function `c`.
+* {forward}`TauCeti.Quiver.weightedIntegral` applied to an orientation $`o` and a form $`\omega`:
+  the integral of $`c \cdot \omega` for a chosen continuous cutoff function $`c`.
 
 ## Main results
 
-* `TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff`: if the values of `φ` at the targets of
-  the arrows out of each point of the support of `ω` sum to `N`, then `∫ φ • ω = N ∫ c • ω`.
-* `TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`: the integral of `c • ω` does not depend on
-  the continuous cutoff function `c`.
-* `TauCeti.Quiver.weightedIntegral_eq_of_forall_isCutoff`: if the integrals of `c • ω` agree for
-  all continuous cutoff functions `c`, the weighted integral is their common value.
-* `TauCeti.Quiver.weightedIntegral_eq`: the weighted integral is the integral of `c • ω` for every
-  continuous cutoff function `c`.
-* `TauCeti.Quiver.integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback`,
-  `TauCeti.Quiver.weightedIntegral_eq_inv_natCard_mul_integralTopForm_mpullback`: the chart
-  formula `∫ c • ω = |G|⁻¹ ∫_U f^*ω` for an orbifold chart `U / G`.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff`: if the values of $`\varphi` at
+  the targets of the arrows out of each point of the support of $`\omega` sum to $`N`, then
+  $`\int \varphi \cdot \omega = N \int c \cdot \omega`.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`: the integral of $`c \cdot \omega`
+  does not depend on the continuous cutoff function $`c`.
+* {forward}`TauCeti.Quiver.weightedIntegral_eq_of_forall_isCutoff`: if the integrals of
+  $`c \cdot \omega` agree for all continuous cutoff functions $`c`, the weighted integral is their
+  common value.
+* {forward}`TauCeti.Quiver.weightedIntegral_eq`: the weighted integral is the integral of
+  $`c \cdot \omega` for every continuous cutoff function $`c`.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback`,
+  {forward}`TauCeti.Quiver.weightedIntegral_eq_inv_natCard_mul_integralTopForm_mpullback`: the chart
+  formula $`\int c \cdot \omega = |G|^{-1} \int_U f^*\omega` for an orbifold chart $`U / G`.
 
 ## References
 
-* A. Weinstein, *The volume of a differentiable stack*, Lett. Math. Phys. 90 (2009), 353–371
+* A. Weinstein, _The volume of a differentiable stack_, Lett. Math. Phys. 90 (2009), 353–371
   (integration on proper étale groupoids with cutoff functions).
-* M. Crainic and J. N. Mestre, *Measures on differentiable stacks*, J. Noncommut. Geom. 13 (2019),
+* M. Crainic and J. N. Mestre, _Measures on differentiable stacks_, J. Noncommut. Geom. 13 (2019),
   1235–1294 (cutoff functions and the independence of the integral from them).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Section 2.1 (integration on orbifolds).
 -/
 
@@ -118,25 +130,26 @@ variable {E E' H H' C : Type*}
   [IsManifold J 1 (Quiver.Total C)] {k : ℕ}
 
 open Classical in
-/-- The weighted integral of a top form `ω` on the objects of a groupoid with an orientation `o`:
-the integral of `c • ω` for a continuous cutoff function `c` chosen once and for all, and `0` when
-there is none. For an invariant continuous form with coarse-compact support on a groupoid whose
-arrows preserve `o`, it does not depend on the choice (`TauCeti.Quiver.weightedIntegral_eq`). -/
+/-- The weighted integral of a top form {lean}`ω` on the objects of a groupoid with an orientation
+{lean}`o`: the integral of $`c \cdot \omega` for a continuous cutoff function $`c` chosen once and
+for all, and $`0` when there is none. For an invariant continuous form with coarse-compact support
+on a groupoid whose arrows preserve {lean}`o`, it does not depend on the choice
+({forward}`TauCeti.Quiver.weightedIntegral_eq`). -/
 def weightedIntegral (o : Manifold.Orientation I C (Fin k)) (ω : RoughForm I C ℝ k) : ℝ :=
   if h : ∃ c : C → ℝ, IsCutoff c ∧ Continuous c then
     integralTopForm o (fun x ↦ h.choose x • ω x)
   else 0
 
 omit [IsManifold I 1 C] in
-/-- The weighted integral is `0` when the groupoid has no continuous cutoff function. -/
+/-- The weighted integral is $`0` when the groupoid has no continuous cutoff function. -/
 theorem weightedIntegral_of_not_exists (h : ¬∃ c : C → ℝ, IsCutoff c ∧ Continuous c)
     (o : Manifold.Orientation I C (Fin k)) (ω : RoughForm I C ℝ k) :
     weightedIntegral o ω = 0 := by
   rw [weightedIntegral, dite_eq_right h]
 
 omit [IsManifold I 1 C] in
-/-- If the integral of `c • ω` takes the same value `r` for every continuous cutoff function `c`,
-and there is one, then the weighted integral of `ω` is `r`. -/
+/-- If the integral of $`c \cdot \omega` takes the same value {lean}`r` for every continuous cutoff
+function $`c`, and there is one, then the weighted integral of {lean}`ω` is {lean}`r`. -/
 theorem weightedIntegral_eq_of_forall_isCutoff (o : Manifold.Orientation I C (Fin k))
     {ω : RoughForm I C ℝ k} {r : ℝ} (hcut : ∃ c : C → ℝ, IsCutoff c ∧ Continuous c)
     (h : ∀ c : C → ℝ, IsCutoff c → Continuous c → integralTopForm o (fun x ↦ c x • ω x) = r) :
@@ -146,13 +159,15 @@ theorem weightedIntegral_eq_of_forall_isCutoff (o : Manifold.Orientation I C (Fi
 
 variable [T2Space C] [T2Space (Quiver.Total C)] {n : WithTop ℕ∞}
 
-/-- **Comparison with a cutoff integral.** Let `C` be a groupoid whose source and target are `C^n`
-local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, and let `o` be an orientation of the objects
-such that the source and target are orientation-preserving from an orientation `oT` of the total
-arrows. Let `ω` be a continuous invariant top form on the objects, `s^*ω = t^*ω`, and let `φ` be a
-continuous function such that `φ • ω` has compact support. If at every point `y` where `ω` does not
-vanish the values of `φ` at the targets of the arrows with source `y` sum to `N`, then
-`∫ φ • ω = N ∫ c • ω` for every continuous cutoff function `c`. -/
+/-- *Comparison with a cutoff integral.* Let {lean}`C` be a groupoid whose source and target are
+$`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff manifolds, and let {lean}`o` be an
+orientation of the objects such that the source and target are orientation-preserving from an
+orientation {lean}`oT` of the total arrows. Let {lean}`ω` be a continuous invariant top form on the
+objects, $`s^*\omega = t^*\omega`, and let {lean}`φ` be a continuous function such that
+$`\varphi \cdot \omega` has compact support. If at every point $`y` where {lean}`ω` does not vanish
+the values of {lean}`φ` at the targets of the arrows with source $`y` sum to {lean}`N`, then
+$`\int \varphi \cdot \omega = N \int c \cdot \omega` for every continuous cutoff function {lean}`c`.
+-/
 theorem integralTopForm_smul_eq_mul_of_isCutoff
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -204,12 +219,13 @@ theorem integralTopForm_smul_eq_mul_of_isCutoff
       hN y hy, Pi.smul_apply, smul_smul, mul_comm]
   rw [← hleft, ← hright, hωinv]
 
-/-- **The weighted integral does not depend on the cutoff function.** Let `C` be a groupoid whose
-source and target are `C^n` local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, and let `o` be
-an orientation of the objects such that the source and target are orientation-preserving from an
-orientation `oT` of the total arrows. Let `ω` be a continuous top form on the objects, invariant,
-`s^*ω = t^*ω`, and with support in the orbit of a compact set `K`. Then `∫ c • ω = ∫ c' • ω` for
-any two continuous cutoff functions `c` and `c'`. -/
+/-- *The weighted integral does not depend on the cutoff function.* Let {lean}`C` be a groupoid
+whose source and target are $`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff manifolds, and
+let {lean}`o` be an orientation of the objects such that the source and target are
+orientation-preserving from an orientation {lean}`oT` of the total arrows. Let {lean}`ω` be a
+continuous top form on the objects, invariant, $`s^*\omega = t^*\omega`, and with support in the
+orbit of a compact set {lean}`K`. Then $`\int c \cdot \omega = \int c' \cdot \omega` for any two
+continuous cutoff functions {lean}`c` and {lean}`c'`. -/
 theorem integralTopForm_smul_eq_of_isCutoff
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -228,9 +244,9 @@ theorem integralTopForm_smul_eq_of_isCutoff
     (hc.isCompact_tsupport_smul ht.contMDiff.continuous hK hωK) (fun y _ ↦ hc.finsum_eq_one y) hc'
     hcc', one_mul]
 
-/-- **Characterization of the weighted integral.** Under the hypotheses of
-`TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`, the weighted integral of `ω` is the integral
-of `c • ω` for every continuous cutoff function `c`. -/
+/-- *Characterization of the weighted integral.* Under the hypotheses of
+{name}`TauCeti.Quiver.integralTopForm_smul_eq_of_isCutoff`, the weighted integral of {lean}`ω` is
+the integral of $`c \cdot \omega` for every continuous cutoff function {lean}`c`. -/
 theorem weightedIntegral_eq
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -315,14 +331,15 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   [IsManifold IM 1 M] {G : Type*} [Group G] [Finite G] [MulAction G M] [ContinuousConstSMul G M]
 
-/-- **The chart formula for cutoff integrals.** Let `C` be a groupoid whose source and target are
-`C^n` local diffeomorphisms, `n ≠ 0`, of Hausdorff manifolds, preserving an orientation `o` of the
-objects. Let `f : M → C` be an orientation-preserving open embedding of a manifold on which a finite
-group `G` acts continuously, with a fully faithful functor `F : G ⋉ M ⥤ C` that is `f` on objects:
-an orbifold chart `M / G`, whose arrows are all those of `C` between points of the range of `f`,
-ineffective isotropy included. If `ω` is a continuous invariant top form on the objects supported
-in the orbit of `f '' K` for a compact `K ⊆ M`, then `∫ c • ω = |G|⁻¹ ∫_M f^*ω` for every continuous
-cutoff function `c`. -/
+/-- *The chart formula for cutoff integrals.* Let {lean}`C` be a groupoid whose source and target
+are $`C^n` local diffeomorphisms, $`n \ne 0`, of Hausdorff manifolds, preserving an orientation
+{lean}`o` of the objects. Let $`f : M \to C` be an orientation-preserving open embedding of a
+manifold on which a finite group {lean}`G` acts continuously, with a fully faithful functor $`F`
+from $`G \ltimes M` to $`C` that is {lean}`f` on objects: an orbifold chart $`M / G`, whose arrows
+are all those of {lean}`C` between points of the range of {lean}`f`, ineffective isotropy included.
+If {lean}`ω` is a continuous invariant top form on the objects supported in the orbit of $`f '' K`
+for a compact $`K \subseteq M`, then $`\int c \cdot \omega = |G|^{-1} \int_M f^*\omega` for every
+continuous cutoff function {lean}`c`. -/
 theorem integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)
@@ -391,12 +408,13 @@ theorem integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback
   have hG : (Nat.card G : ℝ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   rw [key, ← mul_assoc, inv_mul_cancel₀ hG, one_mul]
 
-/-- **The chart formula for the weighted integral.** Under the hypotheses of
-`TauCeti.Quiver.integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback`, if the groupoid
-has a continuous cutoff function, the weighted integral of `ω` is the chart integral
-`|G|⁻¹ ∫_M f^*ω`, which weights the chart by the order of its full group `G`. Continuous cutoff
-functions exist for proper groupoids with σ-compact objects
-(`TauCeti.Quiver.exists_isCutoff_contMDiff`). -/
+/-- *The chart formula for the weighted integral.* Under the hypotheses of
+{name}`TauCeti.Quiver.integralTopForm_smul_eq_inv_natCard_mul_integralTopForm_mpullback`, if the
+groupoid has a continuous cutoff function, the weighted integral of {lean}`ω` is the chart integral
+$`|G|^{-1} \int_M f^*\omega`, which weights the chart by the order of its full group {lean}`G`.
+Continuous cutoff functions exist for proper groupoids with σ-compact objects
+({name (scope := "TauCeti.Geometry.Manifold.Groupoid.Cutoff")}`TauCeti.Quiver.exists_isCutoff_contMDiff`).
+-/
 theorem weightedIntegral_eq_inv_natCard_mul_integralTopForm_mpullback
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C)) (hn : n ≠ 0)

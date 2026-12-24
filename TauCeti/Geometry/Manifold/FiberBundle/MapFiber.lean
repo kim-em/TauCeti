@@ -9,59 +9,67 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Topology.FiberBundle.MapFiber
 import TauCeti.Geometry.Manifold.FiberBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibre bundles given by their total space
 
-Let `proj : P → B` be a map between manifolds, and let `A` be an atlas of trivializations of
-`proj` (`TauCeti.MapFiber.Atlas`), whose trivializations are `C^n` diffeomorphisms from open sets
-`proj⁻¹ U` of `P` onto the open sets `U × F` of the product manifold `B × F`
-(`TauCeti.MapFiber.Atlas.IsContMDiff`). Then the fibre bundle of `proj` built from `A` is a `C^n`
-fibre bundle (`TauCeti.MapFiber.Atlas.contMDiffFiberBundle`), and its total space, charted through
-the fibre by `TauCeti.ManifoldTotalSpace`, is `C^n` diffeomorphic to `P` by `⟨b, p⟩ ↦ p`
-(`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`). This diffeomorphism carries the bundle
-projection to `proj`, and a right action of a group `G` on `P` preserving the fibres of `proj` to
-the fibrewise action on the total space. So a bundle given by its total space `P`, as in classical
-differential geometry, is a `C^n` fibre bundle in the sense of `TauCeti.ContMDiffFiberBundle`, and
-the two smooth structures on its total space agree. When `G` is the model fibre and the
-trivializations are equivariant, it is a principal bundle (`TauCeti.MapFiber.Atlas.principalBundle`)
-presented by `P`.
+Let $`\operatorname{proj} : P \to B` be a map between manifolds, and let $`A` be an atlas of
+trivializations of $`\operatorname{proj}` ({name}`TauCeti.MapFiber.Atlas`), whose trivializations
+are $`C^n` diffeomorphisms from open sets $`\operatorname{proj}^{-1}(U)` of $`P` onto the open sets
+$`U \times F` of the product manifold $`B \times F` ({forward}`TauCeti.MapFiber.Atlas.IsContMDiff`).
+Then the fibre bundle of $`\operatorname{proj}` built from $`A` is a $`C^n` fibre bundle
+({forward}`TauCeti.MapFiber.Atlas.contMDiffFiberBundle`), and its total space, charted through the
+fibre by {name}`TauCeti.ManifoldTotalSpace`, is $`C^n` diffeomorphic to $`P` by
+$`\langle b, p\rangle \mapsto p` ({forward}`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`). This
+diffeomorphism carries the bundle projection to $`\operatorname{proj}`, and a right action of a
+group $`G` on $`P` preserving the fibres of $`\operatorname{proj}` to the fibrewise action on the
+total space. So a bundle given by its total space $`P`, as in classical differential geometry, is a
+$`C^n` fibre bundle in the sense of {name}`TauCeti.ContMDiffFiberBundle`, and the two smooth
+structures on its total space agree. When $`G` is the model fibre and the trivializations are
+equivariant, it is a principal bundle ({name}`TauCeti.MapFiber.Atlas.principalBundle`) presented by
+$`P`.
 
 Transported along this diffeomorphism, smooth descent along the bundle projection becomes descent
-along `proj` itself: for a nonempty model fibre, a map out of `B` is `C^n` exactly when its
-composite with `proj` is (`TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_comp_iff`), and a `C^n` map
-on `P` that is constant on the fibres of `proj` is the composite with `proj` of a unique `C^n` map
-on `B` (`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq`). In the principal
-case, the fibres are the orbits of `G`, so this applies to invariant maps
-(`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq_of_smul`).
+along $`\operatorname{proj}` itself: for a nonempty model fibre, a map out of $`B` is $`C^n` exactly
+when its composite with $`\operatorname{proj}` is
+({forward}`TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_comp_iff`), and a $`C^n` map on $`P` that is
+constant on the fibres of $`\operatorname{proj}` is the composite with $`\operatorname{proj}` of a
+unique $`C^n` map on $`B`
+({forward}`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq`). In the principal
+case, the fibres are the orbits of $`G`, so this applies to invariant maps
+({forward}`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq_of_smul`).
 
 ## Main definitions
 
-* `TauCeti.MapFiber.Atlas.IsContMDiff`: the trivializations of an atlas of `proj` are `C^n`
-  diffeomorphisms onto their images.
-* `TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`: the charted total space of the fibres of `proj`
-  is `C^n` diffeomorphic to `P`.
+* {forward}`TauCeti.MapFiber.Atlas.IsContMDiff`: the trivializations of an atlas of
+  $`\operatorname{proj}` are $`C^n` diffeomorphisms onto their images.
+* {forward}`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`: the charted total space of the fibres of
+  $`\operatorname{proj}` is $`C^n` diffeomorphic to $`P`.
 
 ## Main results
 
-* `TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_proj`: `proj` is `C^n`.
-* `TauCeti.MapFiber.Atlas.IsContMDiff.isRegularPoint_proj`: for `n ≠ 0`, every point of `P` is a
-  regular point of `proj`.
-* `TauCeti.MapFiber.Atlas.contMDiffFiberBundle`: the fibres of `proj` form a `C^n` fibre bundle.
-* `TauCeti.MapFiber.Atlas.proj_totalSpaceDiffeomorph`: the diffeomorphism lies over `B`.
-* `TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph_smul`: it is equivariant for a fibre-preserving
-  action on `P`.
-* `TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_comp_iff` and
-  `TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq`: smooth descent along
-  `proj`.
-* `TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq_of_smul`: an invariant
+* {forward}`TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_proj`: $`\operatorname{proj}` is $`C^n`.
+* {forward}`TauCeti.MapFiber.Atlas.IsContMDiff.isRegularPoint_proj`: for $`n \ne 0`, every point of
+  $`P` is a regular point of $`\operatorname{proj}`.
+* {forward}`TauCeti.MapFiber.Atlas.contMDiffFiberBundle`: the fibres of $`\operatorname{proj}` form
+  a $`C^n` fibre bundle.
+* {forward}`TauCeti.MapFiber.Atlas.proj_totalSpaceDiffeomorph`: the diffeomorphism lies over $`B`.
+* {forward}`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph_smul`: it is equivariant for a
+  fibre-preserving action on $`P`.
+* {forward}`TauCeti.MapFiber.Atlas.IsContMDiff.contMDiff_comp_iff` and
+  {forward}`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq`: smooth descent along
+  $`\operatorname{proj}`.
+* {forward}`TauCeti.MapFiber.Atlas.IsContMDiff.existsUnique_contMDiff_comp_eq_of_smul`: an invariant
   smooth map on the total space of a principal bundle descends to the base.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Chapter I, §5 (differentiable principal bundles given by their total space).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §9.1 and §10.2.
 -/
 
@@ -84,32 +92,32 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {proj : P → B}
 
 variable (n IB IF IP) in
-/-- An atlas of a map `proj : P → B` between manifolds is `C^n` when each of its trivializations is
-a `C^n` diffeomorphism from its source, an open set of `P`, onto its target, an open set of the
-product manifold `B × F`. -/
+/-- An atlas of a map {lean}`proj : P → B` between manifolds is $`C^n` when each of its
+trivializations is a $`C^n` diffeomorphism from its source, an open set of {lean}`P`, onto its
+target, an open set of the product manifold $`B \times F`. -/
 structure IsContMDiff (A : Atlas F proj) : Prop where
-  /-- Each trivialization of the atlas is `C^n` on its source. -/
+  /-- Each trivialization of the atlas is $`C^n` on its source. -/
   contMDiffOn : ∀ {t : Trivialization F proj}, t ∈ A.charts →
     ContMDiffOn IP (IB.prod IF) n t t.source
-  /-- The inverse of each trivialization of the atlas is `C^n` on its target. -/
+  /-- The inverse of each trivialization of the atlas is $`C^n` on its target. -/
   contMDiffOn_symm : ∀ {t : Trivialization F proj}, t ∈ A.charts →
     ContMDiffOn (IB.prod IF) IP n t.toOpenPartialHomeomorph.symm t.target
 
 variable {A : Atlas F proj}
 
-/-- Each chosen trivialization `A.trivAt b` of a `C^n` atlas is `C^n` on its source. -/
+/-- Each chosen trivialization {lean}`A.trivAt b` of a $`C^n` atlas is $`C^n` on its source. -/
 theorem IsContMDiff.contMDiffOn_trivAt (hA : A.IsContMDiff n IB IF IP) (b : B) :
     ContMDiffOn IP (IB.prod IF) n (A.trivAt b) (A.trivAt b).source :=
   hA.contMDiffOn (A.trivAt_mem_charts b)
 
-/-- The inverse of each chosen trivialization `A.trivAt b` of a `C^n` atlas is `C^n` on its
+/-- The inverse of each chosen trivialization {lean}`A.trivAt b` of a $`C^n` atlas is $`C^n` on its
 target. -/
 theorem IsContMDiff.contMDiffOn_trivAt_symm (hA : A.IsContMDiff n IB IF IP) (b : B) :
     ContMDiffOn (IB.prod IF) IP n (A.trivAt b).toOpenPartialHomeomorph.symm (A.trivAt b).target :=
   hA.contMDiffOn_symm (A.trivAt_mem_charts b)
 
-/-- The map `proj` of a `C^n` atlas is `C^n`: near each point it is the first coordinate of a
-trivialization. -/
+/-- The map {lean}`proj` of a $`C^n` atlas is $`C^n`: near each point it is the first coordinate of
+a trivialization. -/
 theorem IsContMDiff.contMDiff_proj (hA : A.IsContMDiff n IB IF IP) : ContMDiff IP IB n proj :=
   fun p ↦
     let e := A.trivAt (proj p)
@@ -118,7 +126,7 @@ theorem IsContMDiff.contMDiff_proj (hA : A.IsContMDiff n IB IF IP) : ContMDiff I
       (e.open_source.mem_nhds hp))).congr_of_eventuallyEq
       (e.coe_fst_eventuallyEq_proj hp).symm
 
-/-- **The fibres of a map with a `C^n` atlas form a `C^n` fibre bundle.** Its coordinate changes
+/-- *The fibres of a map with a $`C^n` atlas form a $`C^n` fibre bundle.* Its coordinate changes
 are those of the trivializations of the atlas. -/
 theorem contMDiffFiberBundle (hA : A.IsContMDiff n IB IF IP) :
     letI := A.fiberBundle
@@ -138,8 +146,9 @@ theorem contMDiffFiberBundle (hA : A.IsContMDiff n IB IF IP) :
     rw [mem_preimage, t'.mem_source, t.proj_symm_apply (t.mem_target.2 hy.1.1)]
     exact hy.1.2
 
-/-- For a `C^n` atlas of `proj`, the map `⟨b, p⟩ ↦ p` from the charted total space of the fibres
-to `P` is `C^n`: near a point over `b` it is the inverse of `trivAt b` after `trivAt b`. -/
+/-- For a $`C^n` atlas of {lean}`proj`, the map $`\langle b, p\rangle \mapsto p` from the charted
+total space of the fibres to {lean}`P` is $`C^n`: near a point over $`b` it is the inverse of
+$`\operatorname{trivAt}(b)` after $`\operatorname{trivAt}(b)`. -/
 private theorem contMDiff_totalSpaceHomeomorph (hA : A.IsContMDiff n IB IF IP) :
     letI := A.fiberBundle
     ContMDiff (IB.prod IF) IP n fun x : ManifoldTotalSpace F (MapFiber proj) ↦
@@ -168,9 +177,10 @@ private theorem contMDiff_totalSpaceHomeomorph (hA : A.IsContMDiff n IB IF IP) :
     hU).congr_of_eventuallyEq (eventually_of_mem hU fun y hy ↦ ?_)
   exact (t.left_inv hy).symm
 
-/-- For a `C^n` atlas of `proj`, the map `p ↦ ⟨proj p, p⟩` from `P` to the charted total space of
-the fibres is `C^n`: its projection is `proj`, and its fibre coordinate in the trivialization at
-`proj p` is that of `trivAt (proj p)`. -/
+/-- For a $`C^n` atlas of {lean}`proj`, the map
+$`p \mapsto \langle \operatorname{proj}(p), p\rangle` from {lean}`P` to the charted total space of
+the fibres is $`C^n`: its projection is {lean}`proj`, and its fibre coordinate in the trivialization
+at $`\operatorname{proj}(p)` is that of $`\operatorname{trivAt}(\operatorname{proj}(p))`. -/
 private theorem contMDiff_totalSpaceHomeomorph_symm (hA : A.IsContMDiff n IB IF IP) :
     letI := A.fiberBundle
     ContMDiff IP (IB.prod IF) n fun p : P ↦
@@ -187,9 +197,9 @@ private theorem contMDiff_totalSpaceHomeomorph_symm (hA : A.IsContMDiff n IB IF 
     ((hA.contMDiffOn_trivAt (proj p)).contMDiffAt ((A.trivAt (proj p)).open_source.mem_nhds hp))
 
 variable (A) in
-/-- **The total space of a bundle given by its total space.** For a `C^n` atlas of `proj`, the
-total space of the fibres of `proj`, charted through the fibre, is `C^n` diffeomorphic to `P` by
-`⟨b, p⟩ ↦ p`. -/
+/-- *The total space of a bundle given by its total space.* For a $`C^n` atlas of {lean}`proj`, the
+total space of the fibres of {lean}`proj`, charted through the fibre, is $`C^n` diffeomorphic to
+{lean}`P` by $`\langle b, p\rangle \mapsto p`. -/
 noncomputable def totalSpaceDiffeomorph (hA : A.IsContMDiff n IB IF IP) :
     letI := A.fiberBundle
     ManifoldTotalSpace F (MapFiber proj) ≃ₘ^n⟮IB.prod IF, IP⟯ P :=
@@ -202,8 +212,8 @@ noncomputable def totalSpaceDiffeomorph (hA : A.IsContMDiff n IB IF IP) :
 
 variable (hA : A.IsContMDiff n IB IF IP)
 
-/-- The diffeomorphism `totalSpaceDiffeomorph` sends a point of the fibre over `b` to itself, as a
-point of `P`. -/
+/-- The diffeomorphism {name}`totalSpaceDiffeomorph` sends a point of the fibre over $`b` to itself,
+as a point of {lean}`P`. -/
 theorem totalSpaceDiffeomorph_apply (x : ManifoldTotalSpace F (MapFiber proj)) :
     letI := A.fiberBundle
     A.totalSpaceDiffeomorph hA x =
@@ -217,8 +227,8 @@ theorem totalSpaceDiffeomorph_homeomorph (z : TotalSpace F (MapFiber proj)) :
       totalSpaceHomeomorph F proj z := by
   rw [totalSpaceDiffeomorph_apply, Homeomorph.symm_apply_apply]
 
-/-- The inverse of `totalSpaceDiffeomorph` sends `p` to itself, as a point of the fibre over
-`proj p`. -/
+/-- The inverse of {name}`totalSpaceDiffeomorph` sends {lean}`p` to itself, as a point of the fibre
+over {lean}`proj p`. -/
 @[simp]
 theorem totalSpaceDiffeomorph_symm_apply (p : P) :
     letI := A.fiberBundle
@@ -226,17 +236,18 @@ theorem totalSpaceDiffeomorph_symm_apply (p : P) :
       ManifoldTotalSpace.homeomorph F (MapFiber proj) ((totalSpaceHomeomorph F proj).symm p) :=
   (rfl)
 
-/-- The diffeomorphism `totalSpaceDiffeomorph` lies over `B`: it carries the bundle projection to
-`proj`. -/
+/-- The diffeomorphism {name}`totalSpaceDiffeomorph` lies over {lean}`B`: it carries the bundle
+projection to {lean}`proj`. -/
 theorem proj_totalSpaceDiffeomorph (x : ManifoldTotalSpace F (MapFiber proj)) :
     letI := A.fiberBundle
     proj (A.totalSpaceDiffeomorph hA x) =
       ((ManifoldTotalSpace.homeomorph F (MapFiber proj)).symm x).proj := by
   rw [totalSpaceDiffeomorph_apply, proj_totalSpaceHomeomorph (proj := proj)]
 
-/-- For a `C^n` atlas of `proj` with `n ≠ 0`, every point of `P` is a regular point of `proj`: the
-diffeomorphism `totalSpaceDiffeomorph` carries `proj` to the projection of the fibre bundle, which
-is regular everywhere (`TauCeti.ManifoldTotalSpace.isRegularPoint_proj`). -/
+/-- For a $`C^n` atlas of {lean}`proj` with $`n \ne 0`, every point of {lean}`P` is a regular point
+of {lean}`proj`: the diffeomorphism {name}`totalSpaceDiffeomorph` carries {lean}`proj` to the
+projection of the fibre bundle, which is regular everywhere
+({name}`TauCeti.ManifoldTotalSpace.isRegularPoint_proj`). -/
 theorem IsContMDiff.isRegularPoint_proj (hA : A.IsContMDiff n IB IF IP) (hn : n ≠ 0) (p : P) :
     IsRegularPoint IP IB proj p := by
   let := A.fiberBundle
@@ -246,8 +257,9 @@ theorem IsContMDiff.isRegularPoint_proj (hA : A.IsContMDiff n IB IF IP) (hn : n 
       (Filter.Eventually.of_forall (A.proj_totalSpaceDiffeomorph hA))
   exact ((A.totalSpaceDiffeomorph hA).isRegularPoint_comp_iff hn).1 h
 
-/-- For a right action on `P` preserving the fibres of `proj`, the diffeomorphism
-`totalSpaceDiffeomorph` carries the fibrewise action on the total space to the action on `P`. -/
+/-- For a right action on {lean}`P` preserving the fibres of {lean}`proj`, the diffeomorphism
+{name}`totalSpaceDiffeomorph` carries the fibrewise action on the total space to the action on
+{lean}`P`. -/
 theorem totalSpaceDiffeomorph_smul {α : Type*} [Monoid α] [MulAction α P]
     (hproj : ∀ (a : α) (p : P), proj (a • p) = proj p) (a : α)
     (x : ManifoldTotalSpace F (MapFiber proj)) :
@@ -261,7 +273,7 @@ theorem totalSpaceDiffeomorph_smul {α : Type*} [Monoid α] [MulAction α P]
     totalSpaceDiffeomorph_homeomorph, totalSpaceHomeomorph_apply, totalSpaceHomeomorph_apply]
   exact coe_smul hproj a z.snd
 
-/-! ### Smooth descent along `proj` -/
+/-! ### Smooth descent along {name (full := Bundle.TotalSpace.proj)}`proj` -/
 
 namespace IsContMDiff
 
@@ -269,8 +281,8 @@ section
 
 include hA
 
-/-- **Smooth maps out of the base.** For a `C^n` atlas of `proj` with nonempty model fibre, a map
-out of `B` is `C^n` exactly when its composite with `proj` is. -/
+/-- *Smooth maps out of the base.* For a $`C^n` atlas of {lean}`proj` with nonempty model fibre, a
+map out of {lean}`B` is $`C^n` exactly when its composite with {lean}`proj` is. -/
 theorem contMDiff_comp_iff [Nonempty F] {h : B → M} :
     ContMDiff IP IM n (h ∘ proj) ↔ ContMDiff IB IM n h := by
   let := A.fiberBundle
@@ -280,9 +292,9 @@ theorem contMDiff_comp_iff [Nonempty F] {h : B → M} :
   rw [← (A.totalSpaceDiffeomorph hA).contMDiff_comp_diffeomorph_iff le_rfl, hfun,
     ManifoldTotalSpace.contMDiff_comp_proj_iff (IF := IF)]
 
-/-- **Smooth descent along `proj`.** For a `C^n` atlas of `proj` with nonempty model fibre, a `C^n`
-map on `P` that is constant on the fibres of `proj` is the composite with `proj` of a unique `C^n`
-map on `B`. -/
+/-- *Smooth descent along {lean}`proj`.* For a $`C^n` atlas of {lean}`proj` with nonempty model
+fibre, a $`C^n` map on {lean}`P` that is constant on the fibres of {lean}`proj` is the composite
+with {lean}`proj` of a unique $`C^n` map on {lean}`B`. -/
 theorem existsUnique_contMDiff_comp_eq [Nonempty F] {g : P → M} (hg : ContMDiff IP IM n g)
     (hfib : FactorsThrough g proj) :
     ∃! h : B → M, ContMDiff IB IM n h ∧ h ∘ proj = g := by
@@ -304,11 +316,13 @@ end
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [ChartedSpace HF G] [MulAction Gᵐᵒᵖ P]
 
-/-- **Descent of invariant maps.** Let `A` be a `C^n` atlas of `proj : P → B` whose chosen
-trivializations `A.trivAt b` are equivariant (additional charts in `A.charts` need not be
-equivariant). Then a `C^n` map on `P` invariant under the right action of `G` is the composite with
-`proj` of a unique `C^n` map on `B`, since on each fibre `proj p = proj q` the chosen chart
-`A.trivAt (proj p)` produces a group element carrying `p` to `q`. -/
+/-- *Descent of invariant maps.* Let {lean}`A` be a $`C^n` atlas of {lean}`proj : P → B` whose
+chosen trivializations {name}`TauCeti.MapFiber.Atlas.trivAt` of {lean}`A` at $`b` are equivariant
+(additional charts in {lean}`A.charts` need not be equivariant). Then a $`C^n` map on {lean}`P`
+invariant under the right action of {lean}`G` is the composite with {lean}`proj` of a unique $`C^n`
+map on {lean}`B`, since on each fibre $`\operatorname{proj}(p) = \operatorname{proj}(q)` the chosen
+chart {name}`TauCeti.MapFiber.Atlas.trivAt` of {lean}`A` at $`\operatorname{proj}(p)` produces a
+group element carrying $`p` to $`q`. -/
 theorem existsUnique_contMDiff_comp_eq_of_smul {A : Atlas G proj}
     (hA : A.IsContMDiff n IB IF IP) (hproj : ∀ (g : Gᵐᵒᵖ) (p : P), proj (g • p) = proj p)
     (hequiv : ∀ b (p : P), proj p ∈ (A.trivAt b).baseSet → ∀ g : G,

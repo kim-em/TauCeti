@@ -8,52 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 public import TauCeti.Topology.VectorBundle.Orientation.Transverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversely oriented foliations and their Euler classes
 
-A codimension-one foliation `F` of a manifold `M` is *transversely oriented* by a continuous vector
-field `ν` that is nowhere tangent to `F`. If `M` is oriented as well, then the tangent field of `F`
-is oriented (`TauCeti.Foliation.transverseOrientation`): a basis `v₁, …, vₖ` of `T_x F` is positive
-exactly when `ν x, v₁, …, vₖ` is a positive basis of `T_x M`. This is the convention by which a
-transverse vector field orients a hypersurface of an oriented manifold. Placing `ν x` last instead
-multiplies the orientation by `(-1)ᵏ`, so for foliations of `3`-manifolds (`k = 2`) the two
-conventions agree.
+A codimension-one foliation $`F` of a manifold $`M` is _transversely oriented_ by a continuous
+vector field $`\nu` that is nowhere tangent to $`F`. If $`M` is oriented as well, then the tangent
+field of $`F` is oriented ({forward}`TauCeti.Foliation.transverseOrientation`): a basis
+$`v_1, \ldots, v_k` of $`T_x F` is positive exactly when $`\nu x, v_1, \ldots, v_k` is a positive
+basis of $`T_x M`. This is the convention by which a transverse vector field orients a hypersurface
+of an oriented manifold. Placing $`\nu x` last instead multiplies the orientation by $`(-1)^k`, so
+for foliations of $`3`-manifolds ($`k = 2`) the two conventions agree.
 
 An oriented vector bundle has a Thom class
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`). So a transversely orientable
+({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`). So a transversely orientable
 codimension-one foliation of an orientable manifold has a Thom class with coefficients in any
-commutative ring `K` (`TauCeti.Foliation.exists_isThomClass_of_transverse`), and hence an
-Euler class (`TauCeti.Foliation.exists_isEulerClass_of_transverse`). In particular a transversely
-orientable codimension-one foliation of a closed orientable `3`-manifold has an Euler class in
-`H²(M; K)`, the kind of class that Thurston's Euler class inequality bounds.
+commutative ring $`K` ({forward}`TauCeti.Foliation.exists_isThomClass_of_transverse`), and hence an
+Euler class ({forward}`TauCeti.Foliation.exists_isEulerClass_of_transverse`). In particular a
+transversely orientable codimension-one foliation of a closed orientable $`3`-manifold has an Euler
+class in $`H^2(M; K)`, the kind of class that Thurston's Euler class inequality bounds.
 
 The existence results take the manifold, its model space and the coefficient ring in any common
-universe, while the model fibre `Fin k → ℝ` of the tangent field lies in `Type`.
+universe, while the model fibre {forward_lean}`Fin k → ℝ` of the tangent field lies in {lean}`Type`.
 
 ## Main definitions
 
-* `TauCeti.Foliation.transverseOrientation`: the orientation of the tangent field of a
+* {forward}`TauCeti.Foliation.transverseOrientation`: the orientation of the tangent field of a
   codimension-one foliation induced by an orientation of the manifold and a transverse vector
   field.
 
 ## Main results
 
-* `TauCeti.Foliation.transverseOrientation_apply`: on each tangent space of the foliation it is
-  the orientation induced by the transverse vector (`Orientation.transverse`).
-* `TauCeti.Foliation.exists_isThomClass_of_transverse`: a transversely orientable
+* {forward}`TauCeti.Foliation.transverseOrientation_apply`: on each tangent space of the foliation
+  it is the orientation induced by the transverse vector ({name}`Orientation.transverse`).
+* {forward}`TauCeti.Foliation.exists_isThomClass_of_transverse`: a transversely orientable
   codimension-one foliation of an orientable manifold has a Thom class.
-* `TauCeti.Foliation.transverseOrientation_neg`: reversing the orientation of the manifold reverses
-  it.
-* `TauCeti.Foliation.exists_isEulerClass_of_transverse`: such a foliation has an Euler class.
+* {forward}`TauCeti.Foliation.transverseOrientation_neg`: reversing the orientation of the manifold
+  reverses it.
+* {forward}`TauCeti.Foliation.exists_isEulerClass_of_transverse`: such a foliation has an Euler
+  class.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition
   15.21 (the orientation of a hypersurface induced by a transverse vector field).
-* W. P. Thurston, *A norm for the homology of 3-manifolds*, Mem. Amer. Math. Soc. 59 (1986),
+* W. P. Thurston, _A norm for the homology of 3-manifolds_, Mem. Amer. Math. Soc. 59 (1986),
   no. 339 (the Euler class of a transversely oriented foliation).
-* D. Calegari, *Foliations and the Geometry of 3-Manifolds*, Oxford University Press (2007).
+* D. Calegari, _Foliations and the Geometry of 3-Manifolds_, Oxford University Press (2007).
 -/
 
 public section
@@ -76,11 +80,11 @@ variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {M : Type w} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ} [IsManifold I (n + 1) M]
   [IsManifold I 1 M] (F : Foliation I n M k)
 
-/-- **The orientation of the tangent field of a transversely oriented foliation.** For a
-foliation `F` of codimension one (of rank `k` on a manifold of dimension `k + 1`), an orientation
-`o` of the tangent bundle and a continuous vector field `ν` nowhere tangent to `F` orient the
-tangent field of `F`: a basis `v₁, …, vₖ` of `T_x F` is positive exactly when `ν x, v₁, …, vₖ` is
-a positive basis of `T_x M`. -/
+/-- *The orientation of the tangent field of a transversely oriented foliation.* For a foliation
+{lean}`F` of codimension one (of rank {lean}`k` on a manifold of dimension $`k + 1`), an orientation
+{lean}`o` of the tangent bundle and a continuous vector field {lean}`ν` nowhere tangent to {lean}`F`
+orient the tangent field of {lean}`F`: a basis $`v_1, \ldots, v_k` of $`T_x F` is positive exactly
+when $`\nu x, v_1, \ldots, v_k` is a positive basis of $`T_x M`. -/
 def transverseOrientation (hE : finrank ℝ E = k + 1)
     (o : VectorBundleOrientation E (TangentSpace I : M → Type w) (Fin (k + 1)))
     {ν : ∀ x : M, TangentSpace I x} (hν : Continuous fun x ↦ (⟨x, ν x⟩ : TangentBundle I M))
@@ -94,7 +98,7 @@ def transverseOrientation (hE : finrank ℝ E = k + 1)
     (isEmbedding_totalSpace_subbundle E (Fin k → ℝ) F.distribution).continuous o hν hνF
 
 /-- On each tangent space of the foliation, the transverse orientation is the orientation of
-`T_x F` induced by the orientation of `T_x M` and the transverse vector `ν x`. -/
+$`T_x F` induced by the orientation of $`T_x M` and the transverse vector {lean}`ν x`. -/
 theorem transverseOrientation_apply (hE : finrank ℝ E = k + 1)
     (o : VectorBundleOrientation E (TangentSpace I : M → Type w) (Fin (k + 1)))
     {ν : ∀ x : M, TangentSpace I x} (hν : Continuous fun x ↦ (⟨x, ν x⟩ : TangentBundle I M))
@@ -128,10 +132,10 @@ variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {M : Type w} [TopologicalSpace M] [ChartedSpace H M] {k : ℕ}
   [IsManifold I (n + 1) M] [IsManifold I 1 M] [Orientable I M] (F : Foliation I n M k)
 
-/-- **A transversely orientable codimension-one foliation of an orientable manifold has a Thom
-class.** If `F` has rank `k` on an orientable manifold of dimension `k + 1` and some
-continuous vector field is nowhere tangent to `F`, then the tangent field of `F` has a Thom class
-`u ∈ Hᵏ(TF, TF₀; K)` with coefficients in any commutative ring `K`. -/
+/-- *A transversely orientable codimension-one foliation of an orientable manifold has a Thom
+class.* If {lean}`F` has rank {lean}`k` on an orientable manifold of dimension $`k + 1` and some
+continuous vector field is nowhere tangent to {lean}`F`, then the tangent field of {lean}`F` has a
+Thom class $`u \in H^k(TF, TF_0; K)` with coefficients in any commutative ring {lean}`K`. -/
 theorem exists_isThomClass_of_transverse (hE : finrank ℝ E = k + 1)
     {ν : ∀ x : M, TangentSpace I x} (hν : Continuous fun x ↦ (⟨x, ν x⟩ : TangentBundle I M))
     (hνF : ∀ x, ν x ∉ F.distribution x) (K : Type w) [CommRing K] :
@@ -144,8 +148,8 @@ theorem exists_isThomClass_of_transverse (hE : finrank ℝ E = k + 1)
   obtain ⟨u, hu⟩ := (F.transverseOrientation hE o hν hνF).exists_isThomClass (by simp) K
   exact ⟨u, F.isThomClass_iff.2 hu⟩
 
-/-- **A transversely orientable codimension-one foliation of an orientable manifold has an
-Euler class** `e ∈ Hᵏ(M; K)`, with coefficients in any commutative ring `K`: the Euler class of a
+/-- *A transversely orientable codimension-one foliation of an orientable manifold has an Euler
+class* $`e \in H^k(M; K)`, with coefficients in any commutative ring {lean}`K`: the Euler class of a
 Thom class of its tangent field. -/
 theorem exists_isEulerClass_of_transverse (hE : finrank ℝ E = k + 1)
     {ν : ∀ x : M, TangentSpace I x} (hν : Continuous fun x ↦ (⟨x, ν x⟩ : TangentBundle I M))

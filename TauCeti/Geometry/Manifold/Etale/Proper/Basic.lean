@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Etale.Lie
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper étale Lie groupoids
 
-`IsProperEtaleGroupoid` is the predicate defining a presentation of a smooth orbifold on the
-native Lie groupoid carrier. It allows ineffective isotropy. Properness concerns the map from
-total arrows to pairs of objects, and étaleness of target follows from étaleness of source by
-inversion.
+{forward (full := TauCeti.IsProperEtaleGroupoid)}`IsProperEtaleGroupoid` is the predicate defining a
+presentation of a smooth orbifold on the native Lie groupoid carrier. It allows ineffective
+isotropy. Properness concerns the map from total arrows to pairs of objects, and étaleness of target
+follows from étaleness of source by inversion.
 
 ## References
 
-* I. Moerdijk, [*Orbifolds as groupoids: an introduction*](https://arxiv.org/abs/math/0203100),
+* I. Moerdijk, [_Orbifolds as groupoids: an introduction_](https://arxiv.org/abs/math/0203100),
   Sections 1 and 3.
 -/
 
@@ -30,7 +33,7 @@ namespace TauCeti
 
 /-- A proper étale Lie groupoid has Hausdorff total arrows, locally diffeomorphic source and target,
 and proper source–target map. The remaining manifold and smoothness conditions are inherited from
-`IsLieGroupoid`. Inversion gives the condition on target from the one on source. -/
+{name}`IsLieGroupoid`. Inversion gives the condition on target from the one on source. -/
 class IsProperEtaleGroupoid {E H F K : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [I.Boundaryless]

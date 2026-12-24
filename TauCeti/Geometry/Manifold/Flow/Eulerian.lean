@@ -9,50 +9,55 @@ public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eulerian velocity field of a smooth family of diffeomorphisms
 
-Let `φ_t`, `t ∈ ℝ`, be a family of bijections of a manifold `M`, jointly smooth in `(t, x)` and with
-jointly smooth inverses, such as a smooth isotopy. Its **Eulerian velocity field** is the
-time-dependent vector field
+Let $`\varphi_t`, $`t \in \mathbb{R}`, be a family of bijections of a manifold $`M`, jointly smooth
+in $`(t, x)` and with jointly smooth inverses, such as a smooth isotopy. Its *Eulerian velocity
+field* is the time-dependent vector field
 
-`X_t = (∂_t φ_t) ∘ φ_t⁻¹`, that is, `X_t(y) = ∂_u|_{u = t} φ_u(φ_t⁻¹ y)`
+$`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`, that is,
+$`X_t(y) = \partial_u|_{u = t} \varphi_u(\varphi_t^{-1} y)`
 
-(`TauCeti.eulerianField`). It is the time-dependent vector field generating the family: every curve
-`u ↦ φ_u x` has velocity `X_u (φ_u x)` (`TauCeti.hasMFDerivAt_eulerianField`). For a family
-indexed by a normed space of parameters, the field along a curve of parameters is the differential
-of the uncurried family in the parameter direction
-(`TauCeti.eulerianField_apply_eq_mfderiv_apply_mk_zero`). The field is jointly `C^m` when the
-family is `C^(m+1)` and its inverses are `C^m` (`TauCeti.contMDiff_eulerianField`). Consequently
-the suspension of `X` is complete
-(`TauCeti.isCompleteVectorField_timeDependentSuspensionField_eulerianField`), and on a Hausdorff
-boundaryless manifold, where integral curves of a `C¹` field are unique, the time-dependent flow of
-`X` from time `s` to time `t` is `φ_t ∘ φ_s⁻¹` (`TauCeti.timeDependentFlowOf_eulerianField`). This
-lets every statement about time-dependent flows be applied to smooth isotopies. Conversely, when
-the suspension of a `C¹` time-dependent field `X` is complete, the time maps of its flow from a
-fixed time form a family whose Eulerian field is `X`
-(`TauCeti.eulerianField_eq_of_coe_eq_timeDependentFlowOf`).
+({forward}`TauCeti.eulerianField`). It is the time-dependent vector field generating the family:
+every curve $`u \mapsto \varphi_u x` has velocity $`X_u (\varphi_u x)`
+({forward}`TauCeti.hasMFDerivAt_eulerianField`). For a family indexed by a normed space of
+parameters, the field along a curve of parameters is the differential of the uncurried family in the
+parameter direction ({forward}`TauCeti.eulerianField_apply_eq_mfderiv_apply_mk_zero`). The field is
+jointly $`C^m` when the family is $`C^{m+1}` and its inverses are $`C^m`
+({forward}`TauCeti.contMDiff_eulerianField`). Consequently the suspension of $`X` is complete
+({forward}`TauCeti.isCompleteVectorField_timeDependentSuspensionField_eulerianField`), and on a
+Hausdorff boundaryless manifold, where integral curves of a $`C^1` field are unique, the
+time-dependent flow of $`X` from time $`s` to time $`t` is $`\varphi_t \circ \varphi_s^{-1}`
+({forward}`TauCeti.timeDependentFlowOf_eulerianField`). This lets every statement about
+time-dependent flows be applied to smooth isotopies. Conversely, when the suspension of a $`C^1`
+time-dependent field $`X` is complete, the time maps of its flow from a fixed time form a family
+whose Eulerian field is $`X` ({forward}`TauCeti.eulerianField_eq_of_coe_eq_timeDependentFlowOf`).
 
 The field transforms under the pointwise operations on families as follows. For the pointwise
-composition `(φ ψ)_t = φ_t ∘ ψ_t` one has the **product velocity identity**
+composition $`(\varphi \psi)_t = \varphi_t \circ \psi_t` one has the *product velocity identity*
 
-`X_(φ ψ) = X_φ + (φ_t)_* X_ψ`
+$`X_{\varphi \psi} = X_{\varphi} + (\varphi_t)_* X_{\psi}`
 
-(`TauCeti.eulerianField_trans`), and for the pointwise inverse `X_(φ⁻¹) = -(φ_t⁻¹)_* X_φ`
-(`TauCeti.eulerianField_symm`). For a fixed bijection `g`, the conjugate family `g⁻¹ ∘ φ_t ∘ g`
-has Eulerian field `g^* X_φ` (`Equiv.eulerianField_conj`). A constant family has zero velocity
-(`TauCeti.eulerianField_const`).
+({forward}`TauCeti.eulerianField_trans`), and for the pointwise inverse
+$`X_{\varphi^{-1}} = -(\varphi_t^{-1})_* X_{\varphi}` ({forward}`TauCeti.eulerianField_symm`). For a
+fixed bijection $`g`, the conjugate family $`g^{-1} \circ \varphi_t \circ g` has Eulerian field
+$`g^* X_{\varphi}` ({forward}`Equiv.eulerianField_conj`). A constant family has zero velocity
+({forward}`TauCeti.eulerianField_const`).
 
 These are the identities used to define the flux of a symplectic isotopy, whose velocity one-forms
-are the contractions `ι_(X_t) ω` of the symplectic form with the Eulerian field.
+are the contractions $`\iota_{X_t} \omega` of the symplectic form with the Eulerian field.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Chapter 3 (the time-dependent vector field generating an isotopy) and Chapter 10
   (the flux homomorphism).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
   (time-dependent flows).
 -/
 
@@ -68,22 +73,24 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The **Eulerian velocity field** of a family `φ` of bijections of `M`: the time-dependent vector
-field `X_t(y) = ∂_u|_{u = t} φ_u(φ_t⁻¹ y)`, that is `X_t = (∂_t φ_t) ∘ φ_t⁻¹`. For a smooth isotopy
-it is the time-dependent vector field whose flow is the isotopy. -/
+/-- The *Eulerian velocity field* of a family {lean}`φ` of bijections of {lean}`M`: the
+time-dependent vector field $`X_t(y) = \partial_u|_{u = t} \varphi_u(\varphi_t^{-1} y)`, that is
+$`X_t = (\partial_t \varphi_t) \circ \varphi_t^{-1}`. For a smooth isotopy it is the time-dependent
+vector field whose flow is the isotopy. -/
 def eulerianField (φ : ℝ → M ≃ M) (t : ℝ) (y : M) : TangentSpace I y :=
   curveVelocity I (fun u ↦ φ u ((φ t).symm y)) t
 
 variable {I} {φ ψ : ℝ → M ≃ M} {t : ℝ}
 
-/-- The Eulerian velocity field at `y` is the velocity at time `t` of the curve
-`u ↦ φ_u(φ_t⁻¹ y)`. This restates the definition, whose body is not exposed. -/
+/-- The Eulerian velocity field at {lean}`y` is the velocity at time {lean}`t` of the curve
+$`u \mapsto \varphi_u(\varphi_t^{-1} y)`. This restates the definition, whose body is not exposed.
+-/
 theorem eulerianField_def (y : M) :
     eulerianField I φ t y = curveVelocity I (fun u ↦ φ u ((φ t).symm y)) t :=
   (rfl)
 
-/-- At the image point `φ_t x`, the Eulerian velocity field is the velocity at time `t` of the
-curve `u ↦ φ_u x`. -/
+/-- At the image point $`\varphi_t x`, the Eulerian velocity field is the velocity at time {lean}`t`
+of the curve $`u \mapsto \varphi_u x`. -/
 @[simp]
 theorem eulerianField_apply_apply (x : M) :
     eulerianField I φ t (φ t x) = curveVelocity I (fun u ↦ φ u x) t := by
@@ -91,9 +98,9 @@ theorem eulerianField_apply_apply (x : M) :
     simp only [Equiv.symm_apply_apply]
   rw [eulerianField_def, h]
 
-/-- **The Eulerian field generates the family.** If the curve `u ↦ φ_u x` is differentiable at
-time `t`, its velocity there is the Eulerian velocity field at its current position,
-`X_t (φ_t x)`. -/
+/-- *The Eulerian field generates the family.* If the curve $`u \mapsto \varphi_u x` is
+differentiable at time {lean}`t`, its velocity there is the Eulerian velocity field at its current
+position, $`X_t (\varphi_t x)`. -/
 theorem hasMFDerivAt_eulerianField {x : M}
     (h : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u ↦ φ u x) t) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun u ↦ φ u x) t
@@ -101,10 +108,10 @@ theorem hasMFDerivAt_eulerianField {x : M}
   rw [eulerianField_apply_apply]
   exact hasMFDerivAt_curveVelocity h
 
-/-- **The Eulerian field of a family along a curve of parameters.** For a family `Φ` of bijections
-indexed by a normed space `P` and a curve `g` of parameters with velocity `w` at `t`, the Eulerian
-field of `s ↦ Φ (g s)` at `Φ_(g t) y` is the differential of `(q, x) ↦ Φ_q x` at `(g t, y)`
-applied to `(w, 0)`. -/
+/-- *The Eulerian field of a family along a curve of parameters.* For a family {lean}`Φ` of
+bijections indexed by a normed space {lean}`P` and a curve {lean}`g` of parameters with velocity
+{lean}`w` at {lean}`t`, the Eulerian field of {lean}`fun s ↦ Φ (g s)` at $`\Phi_{g t} y` is the
+differential of $`(q, x) \mapsto \Phi_q x` at {lean}`(g t, y)` applied to $`(w, 0)`. -/
 theorem eulerianField_apply_eq_mfderiv_apply_mk_zero {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {Φ : P → M ≃ M} {g : ℝ → P} {w : P} {y : M}
     (hΦ : MDifferentiableAt (𝓘(ℝ, P).prod I) I (fun z : P × M ↦ Φ z.1 z.2) (g t, y))
@@ -131,9 +138,10 @@ theorem eulerianField_eq_zero_of_forall_apply_eq {x : M} (h : ∀ u, φ u x = x)
 
 /-! ### Products and inverses of families -/
 
-/-- **The product velocity identity.** The Eulerian field of the pointwise composition
-`(φ ψ)_t = φ_t ∘ ψ_t` of two families is `X_(φ ψ) = X_φ + (φ_t)_* X_ψ`: at the point `φ_t w`, it
-is the sum of `X_φ(φ_t w)` and of the image under `dφ_t` of `X_ψ(w)`. -/
+/-- *The product velocity identity.* The Eulerian field of the pointwise composition
+$`(\varphi \psi)_t = \varphi_t \circ \psi_t` of two families is
+$`X_{\varphi \psi} = X_{\varphi} + (\varphi_t)_* X_{\psi}`: at the point $`\varphi_t w`, it is the
+sum of $`X_{\varphi}(\varphi_t w)` and of the image under $`d\varphi_t` of $`X_{\psi}(w)`. -/
 theorem eulerianField_trans {w : M}
     (hφ : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I (fun p : ℝ × M ↦ φ p.1 p.2) (t, w))
     (hψ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u ↦ ψ u ((ψ t).symm w)) t) :
@@ -149,9 +157,10 @@ theorem eulerianField_trans {w : M}
     simp [γ]
   rw [eulerianField_def, hfun, h, eulerianField_apply_apply, eulerianField_def (φ := ψ) w]
 
-/-- **The inverse velocity identity.** The Eulerian field of the pointwise inverse
-`t ↦ φ_t⁻¹` of a family is `X_(φ⁻¹) = -(φ_t⁻¹)_* X_φ`: at the point `φ_t⁻¹ z`, it is minus the
-image under `d(φ_t⁻¹)` of `X_φ(z)`. -/
+/-- *The inverse velocity identity.* The Eulerian field of the pointwise inverse
+$`t \mapsto \varphi_t^{-1}` of a family is $`X_{\varphi^{-1}} = -(\varphi_t^{-1})_* X_{\varphi}`: at
+the point $`\varphi_t^{-1} z`, it is minus the image under $`d(\varphi_t^{-1})` of
+$`X_{\varphi}(z)`. -/
 theorem eulerianField_symm {z : M}
     (hφ : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I (fun p : ℝ × M ↦ (φ p.1).symm p.2) (t, z))
     (hφ' : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u ↦ φ u ((φ t).symm z)) t) :
@@ -161,9 +170,9 @@ theorem eulerianField_symm {z : M}
   simp only [Equiv.self_trans_symm, eulerianField_const, Pi.zero_apply] at h
   rw [eq_neg_iff_add_eq_zero, ← h]
 
-/-- **The conjugation identity.** For a fixed bijection `g`, the Eulerian field of the conjugate
-family `t ↦ g⁻¹ ∘ φ_t ∘ g` is `X_(g⁻¹ φ g) = g^* X_φ`: at the point `g⁻¹ z`, it is the image under
-`d(g⁻¹)` of `X_φ(z)`. -/
+/-- *The conjugation identity.* For a fixed bijection {lean}`g`, the Eulerian field of the conjugate
+family $`t \mapsto g^{-1} \circ \varphi_t \circ g` is $`X_{g^{-1} \varphi g} = g^* X_{\varphi}`: at
+the point {lean}`g⁻¹ z`, it is the image under $`d(g^{-1})` of $`X_{\varphi}(z)`. -/
 theorem _root_.Equiv.eulerianField_conj (g : M ≃ M) {z : M} (hg : MDifferentiableAt I I g.symm z)
     (hφ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u ↦ φ u ((φ t).symm z)) t) :
     eulerianField I (fun u ↦ (g.trans (φ u)).trans g.symm) t (g.symm z) =
@@ -182,9 +191,9 @@ theorem _root_.Equiv.eulerianField_conj (g : M ≃ M) {z : M} (hg : MDifferentia
 
 /-! ### Smoothness -/
 
-/-- **The Eulerian field is jointly smooth.** If the family `(t, x) ↦ φ_t x` is `C^n` and its
-inverses `(t, y) ↦ φ_t⁻¹ y` are `C^m`, with `m + 1 ≤ n`, then the Eulerian velocity field is a
-jointly `C^m` time-dependent vector field. -/
+/-- *The Eulerian field is jointly smooth.* If the family $`(t, x) \mapsto \varphi_t x` is $`C^n`
+and its inverses $`(t, y) \mapsto \varphi_t^{-1} y` are $`C^m`, with $`m + 1 \le n`, then the
+Eulerian velocity field is a jointly $`C^m` time-dependent vector field. -/
 theorem contMDiff_eulerianField [IsManifold I 1 M] {m n : ℕ∞ω} (hmn : m + 1 ≤ n)
     (hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) I n (fun p : ℝ × M ↦ φ p.1 p.2))
     (hφ' : ContMDiff (𝓘(ℝ, ℝ).prod I) I m (fun p : ℝ × M ↦ (φ p.1).symm p.2)) :
@@ -213,8 +222,8 @@ section Flow
 variable (hφ : ∀ x, MDifferentiable 𝓘(ℝ, ℝ) I fun u ↦ φ u x)
 include hφ
 
-/-- If every curve `u ↦ φ_u x` is differentiable, the suspension of the Eulerian field is complete:
-its time-dependent flow is defined for all pairs of times. -/
+/-- If every curve $`u \mapsto \varphi_u x` is differentiable, the suspension of the Eulerian field
+is complete: its time-dependent flow is defined for all pairs of times. -/
 theorem isCompleteVectorField_timeDependentSuspensionField_eulerianField :
     IsCompleteVectorField (timeDependentSuspensionField (eulerianField I φ)) := by
   refine isCompleteVectorField_iff_maximalIntegralCurveInterval.2 fun ⟨s, x⟩ ↦
@@ -226,9 +235,10 @@ theorem isCompleteVectorField_timeDependentSuspensionField_eulerianField :
     ⟨by linarith [min_le_right s (s + τ)], by linarith [le_max_right s (s + τ)]⟩
   simpa [mem_timeDependentFlowDomain] using h
 
-/-- **The isotopy is the flow of its Eulerian field.** For a family whose curves `u ↦ φ_u x` are
-differentiable and whose Eulerian field is jointly `C¹`, the time-dependent flow of that field from
-time `s` to time `t` is `φ_t ∘ φ_s⁻¹`. -/
+/-- *The isotopy is the flow of its Eulerian field.* For a family whose curves
+$`u \mapsto \varphi_u x` are differentiable and whose Eulerian field is jointly $`C^1`, the
+time-dependent flow of that field from time {lean}`s` to time {lean}`t` is
+$`\varphi_t \circ \varphi_s^{-1}`. -/
 theorem timeDependentFlowOf_eulerianField [T2Space M] [IsManifold I 1 M]
     [BoundarylessManifold I M]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -241,11 +251,11 @@ theorem timeDependentFlowOf_eulerianField [T2Space M] [IsManifold I 1 M]
 
 end Flow
 
-/-- **A time-dependent flow has Eulerian field `X`.** If the suspension of a jointly `C¹`
-time-dependent vector field `X` on a Hausdorff boundaryless manifold is complete, then any family
-of bijections `φ` whose maps are the time maps `φ_u = φ_{s,u}` of the time-dependent flow from a
-fixed time `s` has Eulerian velocity field `X`. This is the converse of
-`TauCeti.timeDependentFlowOf_eulerianField`. -/
+/-- *A time-dependent flow has Eulerian field {lean}`X`.* If the suspension of a jointly $`C^1`
+time-dependent vector field {lean}`X` on a Hausdorff boundaryless manifold is complete, then any
+family of bijections {lean}`φ` whose maps are the time maps $`\varphi_u = \varphi_{s,u}` of the
+time-dependent flow from a fixed time {lean}`s` has Eulerian velocity field {lean}`X`. This is the
+converse of {name}`TauCeti.timeDependentFlowOf_eulerianField`. -/
 theorem eulerianField_eq_of_coe_eq_timeDependentFlowOf [T2Space M] [IsManifold I 1 M]
     [BoundarylessManifold I M] {X : ℝ → (x : M) → TangentSpace I x}
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField X))

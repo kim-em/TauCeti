@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Product
 public import TauCeti.Geometry.Manifold.Groupoid.Fibers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie action groupoids
@@ -15,18 +18,21 @@ public import TauCeti.Geometry.Manifold.Groupoid.Fibers
 A smooth action of a real Lie group on a manifold gives a Lie groupoid when both models are
 finite-dimensional and boundaryless, both spaces are second-countable, and the base is Hausdorff.
 Objects retain the charts of the base; total arrows use the product atlas of labels and sources
-from `GroupAction/ActionGroupoid/Product.lean`.
+from {module}`TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Product`.
 
-Open the scope `TauCeti.ActionGroupoid` to use that atlas and the Lie groupoid instance.
-`TauCeti.ActionGroupoid.sourceFiberDiffeomorph` identifies each source fibre, with the canonical
-regular-fibre atlas of the Lie groupoid, with the acting group. The construction retains labels
-that act trivially.
+Use {lit}`open scoped TauCeti.ActionGroupoid` to get that atlas and the Lie groupoid instance.
+{forward}`TauCeti.ActionGroupoid.sourceFiberDiffeomorph` identifies each source fibre, with the
+canonical regular-fibre atlas of the Lie groupoid, with the acting group. The construction retains
+labels that act trivially.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
-* The formal construction follows `TauCeti.PairGroupoid.arrowDiffeomorph` and
-  `TauCeti.PairGroupoid.isLieGroupoid` in `Groupoid/Examples.lean`: transport the arrow atlas,
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
+* The formal construction follows
+  {name (scope := "TauCeti.Geometry.Manifold.Groupoid.Examples")}`TauCeti.PairGroupoid.arrowDiffeomorph`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.Groupoid.Examples")}`TauCeti.PairGroupoid.isLieGroupoid`
+  in {module -checked}`TauCeti.Geometry.Manifold.Groupoid.Examples`: transport the arrow atlas,
   source submersion, and smooth composition from product coordinates.
 -/
 
@@ -49,9 +55,9 @@ variable {E H F K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LieGroup J ∞ G] [IsManifold I ∞ X] [ContMDiffSMul J I ∞ G X]
   [T2Space X] [SecondCountableTopology G] [SecondCountableTopology X]
 
-/-- A smooth action on finite-dimensional boundaryless real models gives a Lie action groupoid
-when both spaces are second-countable and the base is Hausdorff. Objects are modelled on `I` and
-arrows on `J.prod I`. -/
+/-- A smooth action on finite-dimensional boundaryless real models gives a Lie action groupoid when
+both spaces are second-countable and the base is Hausdorff. Objects are modelled on {lean}`I` and
+arrows on {lean}`J.prod I`. -/
 scoped instance isLieGroupoid : IsLieGroupoid I (J.prod I) (ActionCategory G X) where
   isSubmersion_source := isSubmersion_productSource J I ∞ G X
   contMDiff_unit := contMDiff_productUnit J I ∞ G X

@@ -12,60 +12,66 @@ import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Riemannian
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal transposes for a smooth positive density
 
-Let `M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
-normed space `E`, and let `μ` be a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. The formal transpose of an
-operator `D` on `C^∞(M)` with respect to `μ` is an operator `Dᵗ` with
-`∫ (D f) g dμ = ∫ f (Dᵗ g) dμ` whenever `f` or `g` has compact support
-(`LinearMap.IsFormalTranspose`). This file proves that every differential operator of order at most
-`m`, in Grothendieck's sense (`TauCeti.differentialOperators`), has a formal transpose with respect
-to `μ`, again of order at most `m`
-(`LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
-`LinearMap.formalTranspose_mem_differentialOperators_of_hasSmoothPositiveDensity`), and that on
-differential operators transposition with respect to `μ` is an additive involution reversing
-composition, `(D₁ ∘ D₂)ᵗ = D₂ᵗ ∘ D₁ᵗ`.
+Let $`M` be a σ-compact Hausdorff manifold without boundary, modelled on a finite-dimensional real
+normed space $`E`, and let $`\mu` be a measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets. The formal transpose of
+an operator $`D` on $`C^{\infty}(M)` with respect to $`\mu` is an operator $`D^t` with
+$`\int (D f)\, g \, d\mu = \int f \,(D^t g)\, d\mu` whenever $`f` or $`g` has compact support
+({name}`LinearMap.IsFormalTranspose`). This file proves that every differential operator of order at
+most $`m`, in Grothendieck's sense ({name}`TauCeti.differentialOperators`), has a formal transpose
+with respect to $`\mu`, again of order at most $`m`
+({forward}`LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
+{forward}`LinearMap.formalTranspose_mem_differentialOperators_of_hasSmoothPositiveDensity`), and
+that on differential operators transposition with respect to $`\mu` is an additive involution
+reversing composition, $`(D_1 \circ D_2)^t = D_2^t \circ D_1^t`.
 
-No metric enters the statements. In the proof, choose a smooth Riemannian metric on `M`
-(`TauCeti.nonempty_contMDiffRiemannianMetric`); its volume `dV` has a smooth positive density
-(`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), so `μ = e^φ dV` for a smooth function `φ`
-(`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). With respect to `e^φ dV`
-differentiation along a smooth vector field `X` has the transpose `-X - (div X + X φ)`
-(`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`), of order at most one, and
-every differential operator of order at most `m` has a transpose of order at most `m` as soon as
-vector fields have transposes of order at most one
-(`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). The algebra of transposes
-then specializes the lemmas proved under the same hypothesis, such as
-`LinearMap.formalTranspose_comp_of_forall_vectorFieldDerivation`.
+No metric enters the statements. In the proof, choose a smooth Riemannian metric on $`M`
+({name}`TauCeti.nonempty_contMDiffRiemannianMetric`); its volume $`dV` has a smooth positive density
+({name}`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), so $`\mu = e^{\varphi}\, dV` for a
+smooth function $`\varphi` ({name}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). With
+respect to $`e^{\varphi}\, dV` differentiation along a smooth vector field $`X` has the transpose
+$`-X - (\operatorname{div}(X) + X(\varphi))`
+({name}`LinearMap.isFormalTranspose_vectorFieldDerivation_withDensity_exp`), of order at most one,
+and every differential operator of order at most $`m` has a transpose of order at most $`m` as soon
+as vector fields have transposes of order at most one
+({name}`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). The algebra of
+transposes then specializes the lemmas proved under the same hypothesis, such as
+{name}`LinearMap.formalTranspose_comp_of_forall_vectorFieldDerivation`.
 
-Transposition with respect to `μ` commutes with restriction to an open subset `U`, for the
-restricted measure `μ.comap Subtype.val`, which again has a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): `(D|_U)ᵗ = (Dᵗ)|_U`
-(`LinearMap.formalTranspose_restrictDifferentialOperators_of_hasSmoothPositiveDensity`).
+Transposition with respect to $`\mu` commutes with restriction to an open subset $`U`, for the
+restricted measure the pullback of $`\mu` along {name}`Subtype.val`, which again has a smooth
+positive density ({name}`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): $`(D|_U)^t = (D^t)|_U`
+({forward}`LinearMap.formalTranspose_restrictDifferentialOperators_of_hasSmoothPositiveDensity`).
 
 ## Main results
 
-* `LinearMap.exists_isFormalTranspose_of_hasSmoothPositiveDensity`: a differential operator of order
-  at most `m` has a formal transpose of order at most `m` with respect to `μ`.
-* `LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalTranspose_mem_differentialOperators_of_hasSmoothPositiveDensity`: the same for
-  the chosen transpose `LinearMap.formalTranspose D μ`.
-* `LinearMap.formalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalTranspose_add_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalTranspose_sub_of_hasSmoothPositiveDensity`,
-  `LinearMap.formalTranspose_comp_of_hasSmoothPositiveDensity`: the algebra of transposes.
-* `LinearMap.formalTranspose_restrictDifferentialOperators_of_hasSmoothPositiveDensity`: the
-  formal transpose of the restriction to an open subset is the restriction of the formal transpose.
+* {forward}`LinearMap.exists_isFormalTranspose_of_hasSmoothPositiveDensity`: a differential operator
+  of order at most $`m` has a formal transpose of order at most $`m` with respect to $`\mu`.
+* {forward}`LinearMap.isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalTranspose_mem_differentialOperators_of_hasSmoothPositiveDensity`: the
+  same for the chosen transpose $`D^t`, i.e. {name}`LinearMap.formalTranspose` applied to $`D` and
+  $`\mu`.
+* {forward}`LinearMap.formalTranspose_formalTranspose_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalTranspose_add_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalTranspose_sub_of_hasSmoothPositiveDensity`,
+  {forward}`LinearMap.formalTranspose_comp_of_hasSmoothPositiveDensity`: the algebra of transposes.
+* {forward}`LinearMap.formalTranspose_restrictDifferentialOperators_of_hasSmoothPositiveDensity`:
+  the formal transpose of the restriction to an open subset is the restriction of the formal
+  transpose.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and differential operators on manifolds, transposes with
   respect to a smooth positive density).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (densities and the divergence theorem).
 -/
 
@@ -115,9 +121,9 @@ private theorem exists_isFormalTranspose_vectorFieldDerivation_of_hasSmoothPosit
     (differentialOperators_le_succ 0 (mulLeft_mem_differentialOperators_zero _)),
     isFormalTranspose_vectorFieldDerivation_withDensity_exp X φ⟩
 
-/-- **Transposes for a smooth positive density.** With respect to a measure with a smooth positive
-density, every differential operator of order at most `m` on `C^∞(M)` has a formal transpose of
-order at most `m`. -/
+/-- *Transposes for a smooth positive density.* With respect to a measure with a smooth positive
+density, every differential operator of order at most {lean}`m` on $`C^{\infty}(M)` has a formal
+transpose of order at most {lean}`m`. -/
 theorem exists_isFormalTranspose_of_hasSmoothPositiveDensity (hμ : HasSmoothPositiveDensity E μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯
       C^∞⟮𝓘(ℝ, E), M; ℝ⟯ m) :
@@ -126,8 +132,8 @@ theorem exists_isFormalTranspose_of_hasSmoothPositiveDensity (hμ : HasSmoothPos
   exists_isFormalTranspose_of_forall_vectorFieldDerivation
     (exists_isFormalTranspose_vectorFieldDerivation_of_hasSmoothPositiveDensity hμ) hD
 
-/-- With respect to a measure with a smooth positive density, `LinearMap.formalTranspose D μ` is a
-formal transpose of a differential operator `D`. -/
+/-- With respect to a measure with a smooth positive density, {lean}`LinearMap.formalTranspose D μ`
+is a formal transpose of a differential operator {lean}`D`. -/
 theorem isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯
@@ -137,7 +143,7 @@ theorem isFormalTranspose_formalTranspose_of_hasSmoothPositiveDensity
     (exists_isFormalTranspose_vectorFieldDerivation_of_hasSmoothPositiveDensity hμ) hD
 
 /-- With respect to a measure with a smooth positive density, the formal transpose of a
-differential operator of order at most `m` has order at most `m`. -/
+differential operator of order at most {lean}`m` has order at most {lean}`m`. -/
 theorem formalTranspose_mem_differentialOperators_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯
@@ -189,7 +195,7 @@ theorem formalTranspose_sub_of_hasSmoothPositiveDensity (hμ : HasSmoothPositive
   exact formalTranspose_sub_of_forall_vectorFieldDerivation
     (exists_isFormalTranspose_vectorFieldDerivation_of_hasSmoothPositiveDensity hμ) hD₁ hD₂
 
-/-- **Transposition reverses composition.** With respect to a measure with a smooth positive
+/-- *Transposition reverses composition.* With respect to a measure with a smooth positive
 density, the formal transpose of a composition of differential operators is the composition of
 their formal transposes in the reverse order. -/
 theorem formalTranspose_comp_of_hasSmoothPositiveDensity (hμ : HasSmoothPositiveDensity E μ)
@@ -205,10 +211,10 @@ theorem formalTranspose_comp_of_hasSmoothPositiveDensity (hμ : HasSmoothPositiv
 
 /-! ### Restriction to open subsets -/
 
-/-- **Formal transposes commute with restriction.** With respect to a measure `μ` with a smooth
-positive density, the formal transpose of the restriction `D|_U` of a differential operator to an
-open subset `U`, taken for the restricted measure `μ.comap Subtype.val`, is the restriction of the
-formal transpose of `D`: `(D|_U)ᵗ = (Dᵗ)|_U`. -/
+/-- *Formal transposes commute with restriction.* With respect to a measure {lean}`μ` with a smooth
+positive density, the formal transpose of the restriction $`D|_U` of a differential operator to an
+open subset {lean}`U`, taken for the restricted measure {lean}`μ.comap Subtype.val`, is the
+restriction of the formal transpose of {lean}`D`: $`(D|_U)^t = (D^t)|_U`. -/
 theorem formalTranspose_restrictDifferentialOperators_of_hasSmoothPositiveDensity
     (hμ : HasSmoothPositiveDensity E μ)
     (D : differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ m)

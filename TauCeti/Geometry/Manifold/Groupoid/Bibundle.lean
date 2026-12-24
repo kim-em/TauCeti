@@ -8,75 +8,81 @@ module
 public import TauCeti.CategoryTheory.Groupoid.Bibundle
 public import TauCeti.Geometry.Manifold.Groupoid.Action
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal actions of Lie groupoids and the unit bibundle
 
-Let a Lie groupoid `Γ ⇉ M` (`TauCeti.IsLieGroupoid I J C`, with objects `C` and total arrows
-`Γ = Quiver.Total C`) act smoothly on a smooth map `p : X → C`
-(`TauCeti.IsLieGroupoidAction I J K p`), and let `a : X → B` be a smooth map. The action is
-**principal over** `a` (`TauCeti.IsPrincipalLieGroupoidAction J K IB p a`) when
+Let a Lie groupoid $`\Gamma \rightrightarrows M` ({name}`TauCeti.IsLieGroupoid` for $`I`, $`J` and
+$`C`, with objects $`C` and total arrows $`\Gamma` = {name}`Quiver.Total` $`C`) act smoothly on a
+smooth map $`p : X \to C` ({name}`TauCeti.IsLieGroupoidAction` for $`I`, $`J`, $`K` and $`p`),
+and let $`a : X \to B` be a smooth map. The action is *principal over* $`a`
+({forward}`TauCeti.IsPrincipalLieGroupoidAction` for $`J`, $`K`, $`IB`, $`p` and $`a`) when
 
-* it is principal over `a` as an action of groupoids (`TauCeti.GroupoidAction.IsPrincipal p a`):
-  `a` is invariant, and two points with the same image under `a` are related by exactly one
-  arrow;
-* `a` is a surjective submersion;
-* the division map `(x, y) ↦ x⁻¹ y`, the arrow carrying `x` to `y`, is smooth on the pairs of
-  points with the same image under `a`.
+* it is principal over $`a` as an action of groupoids ({name}`TauCeti.GroupoidAction.IsPrincipal`
+  for $`p` and $`a`): $`a` is invariant, and two points with the same image under $`a` are related
+  by exactly one arrow;
+* $`a` is a surjective submersion;
+* the division map $`(x, y) \mapsto x^{-1} y`, the arrow carrying $`x` to $`y`, is smooth on the
+  pairs of points with the same image under $`a`.
 
-The pairs of points with the same image under a submersion `a` form the transverse fibre product
-`X ×_B X` (`Manifold.IsSubmersion.fiberPairsChartedSpace`), a manifold of dimension
-`2 dim X - dim B`.
-The action domain `Γ ×_{s, p} X` is a manifold too
-(`TauCeti.IsLieGroupoid.actionDomainChartedSpace`). A principal action identifies the two: the
-**principal action map** `(g, x) ↦ (x, g · x)` is a diffeomorphism `Γ ×_{s, p} X ≃ X ×_B X`, with
-inverse `(x, y) ↦ (x⁻¹ y, x)` (`TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`).
-Conversely, for a surjective submersion `a`, the action is principal over `a` exactly when the
-principal action map is a diffeomorphism
-(`TauCeti.isPrincipalLieGroupoidAction_iff_exists_diffeomorph`). This is the form of principality in
-which a Lie groupoid `Λ` acting on the right of a bibundle `P` along `b : P → Λ₀` makes it right
-principal over `a : P → Γ₀`: the right action `x · k = k⁻¹ · x` corresponds to the left action, and
-`(x, k) ↦ (x, x · k)` to `(k⁻¹, x) ↦ (x, k⁻¹ · x)`. The arrow carrying one smooth family of points
-to another depends smoothly on the parameter
-(`TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`).
+The pairs of points with the same image under a submersion $`a` form the transverse fibre product
+$`X \times_B X` ({name}`Manifold.IsSubmersion.fiberPairsChartedSpace`), a manifold of dimension
+$`2 \dim X - \dim B`. The action domain $`\Gamma \times_{s, p} X` is a manifold too
+({name}`TauCeti.IsLieGroupoid.actionDomainChartedSpace`). A principal action identifies the two: the
+*principal action map* $`(g, x) \mapsto (x, g \cdot x)` is a diffeomorphism
+$`\Gamma \times_{s, p} X \simeq X \times_B X`, with inverse $`(x, y) \mapsto (x^{-1} y, x)`
+({forward}`TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`). Conversely, for a surjective
+submersion $`a`, the action is principal over $`a` exactly when the principal action map is a
+diffeomorphism ({forward}`TauCeti.isPrincipalLieGroupoidAction_iff_exists_diffeomorph`). This is the
+form of principality in which a Lie groupoid $`\Lambda` acting on the right of a bibundle $`P` along
+$`b : P \to \Lambda_0` makes it right principal over $`a : P \to \Gamma_0`: the right action
+$`x \cdot k = k^{-1} \cdot x` corresponds to the left action, and $`(x, k) \mapsto (x, x \cdot k)`
+to $`(k^{-1}, x) \mapsto (x, k^{-1} \cdot x)`. The arrow carrying one smooth family of points to
+another depends smoothly on the parameter
+({forward}`TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`).
 
-The basic example is the **unit bibundle** of a Lie groupoid, its arrow manifold `Γ`. The
+The basic example is the *unit bibundle* of a Lie groupoid, its arrow manifold $`\Gamma`. The
 groupoid acts smoothly on the targets of arrows by composing after them
-(`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`) and on their sources by composing before
-them with the inverse, `k · a = k⁻¹ ≫ a` (`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`).
-The two actions commute (`TauCeti.GroupoidAction.isBibundle_totalRight_totalLeft`), and each is
-principal over the other anchor: the action on sources is principal over the target map, with
-smooth division `(a, a') ↦ a ≫ a'⁻¹`
-(`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalLeft`), and the action on targets is
-principal over the source map, with smooth division `(a, a') ↦ a⁻¹ ≫ a'`
-(`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalRight`). So the unit bibundle is
-biprincipal, the identity Morita equivalence of `Γ`.
+({name}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalRight`) and on their sources by composing
+before them with the inverse, $`k \cdot a = k^{-1} \gg a`
+({name}`TauCeti.IsLieGroupoid.isLieGroupoidAction_totalLeft`). The two actions commute
+({name}`TauCeti.GroupoidAction.isBibundle_totalRight_totalLeft`), and each is principal over the
+other anchor: the action on sources is principal over the target map, with smooth division
+$`(a, a') \mapsto a \gg a'^{-1}`
+({forward}`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalLeft`), and the action on targets
+is principal over the source map, with smooth division $`(a, a') \mapsto a^{-1} \gg a'`
+({forward}`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalRight`). So the unit bibundle is
+biprincipal, the identity Morita equivalence of $`\Gamma`.
 
 ## Main definitions
 
-* `TauCeti.IsPrincipalLieGroupoidAction J K IB p a`: the action of a Lie groupoid on `p` is
-  principal over the surjective submersion `a`.
-* `TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`: the principal action map
-  `(g, x) ↦ (x, g · x)` as a diffeomorphism `Γ ×_{s, p} X ≃ X ×_B X`.
+* {forward}`TauCeti.IsPrincipalLieGroupoidAction` for $`J`, $`K`, $`IB`, $`p` and $`a`: the action
+  of a Lie groupoid on $`p` is principal over the surjective submersion $`a`.
+* {forward}`TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`: the principal action map
+  $`(g, x) \mapsto (x, g \cdot x)` as a diffeomorphism
+  $`\Gamma \times_{s, p} X \simeq X \times_B X`.
 
 ## Main results
 
-* `TauCeti.isPrincipalLieGroupoidAction_iff_exists_diffeomorph`: over a surjective submersion,
-  the action is principal exactly when the principal action map is a diffeomorphism.
-* `TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`: the arrow carrying one smooth family
-  of points to another depends smoothly on the parameter.
-* `TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`: the base map of a smooth principal
-  action is an open quotient map.
-* `TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalLeft`,
-  `TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalRight`: the unit bibundle is
+* {forward}`TauCeti.isPrincipalLieGroupoidAction_iff_exists_diffeomorph`: over a surjective
+  submersion, the action is principal exactly when the principal action map is a diffeomorphism.
+* {forward}`TauCeti.IsPrincipalLieGroupoidAction.contMDiff_div_comp`: the arrow carrying one smooth
+  family of points to another depends smoothly on the parameter.
+* {forward}`TauCeti.IsPrincipalLieGroupoidAction.isOpenQuotientMap`: the base map of a smooth
+  principal action is an open quotient map.
+* {forward}`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalLeft`,
+  {forward}`TauCeti.IsLieGroupoid.isPrincipalLieGroupoidAction_totalRight`: the unit bibundle is
   biprincipal.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Studies in
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Studies in
   Advanced Mathematics 91, Cambridge University Press, 2003, Sections 5.7 (principal bundles over
   Lie groupoids) and 5.4 (Morita equivalence).
-* C. Blohmann, *Stacky Lie groups*, Int. Math. Res. Not. IMRN 2008, Section 2 (bibundles and their
+* C. Blohmann, _Stacky Lie groups_, Int. Math. Res. Not. IMRN 2008, Section 2 (bibundles and their
   principality).
 -/
 
@@ -107,20 +113,20 @@ variable {E H E' H' EX HX EB HB : Type*}
 
 /-! ### Principal actions -/
 
-/-- The action of a Lie groupoid `C` on `p : X → C` is **principal over** a smooth map
-`a : X → B` when it is principal over `a` as an action of groupoids, `a` is a surjective
-submersion, and the division map `(x, y) ↦ x⁻¹ y`, the arrow carrying `x` to `y`, is smooth on
-the manifold `X ×_B X` of pairs with the same image under `a`. For a smooth action this makes the
-principal action map `(g, x) ↦ (x, g · x)` a diffeomorphism
-(`TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`). -/
+/-- The action of a Lie groupoid {lean}`C` on $`p : X \to C` is *principal over* a smooth map
+$`a : X \to B` when it is principal over {lean}`a` as an action of groupoids, {lean}`a` is a
+surjective submersion, and the division map $`(x, y) \mapsto x^{-1} y`, the arrow carrying $`x` to
+$`y`, is smooth on the manifold $`X \times_B X` of pairs with the same image under {lean}`a`. For a
+smooth action this makes the principal action map $`(g, x) \mapsto (x, g \cdot x)` a diffeomorphism
+({forward}`TauCeti.IsPrincipalLieGroupoidAction.actionDiffeomorph`). -/
 structure IsPrincipalLieGroupoidAction (p : X → C) [GroupoidAction C p] (a : X → B) : Prop where
-  /-- The action is principal over `a` as an action of groupoids. -/
+  /-- The action is principal over {lean}`a` as an action of groupoids. -/
   isPrincipal : GroupoidAction.IsPrincipal p a
-  /-- The map `a` is surjective. -/
+  /-- The map {lean}`a` is surjective. -/
   surjective : Surjective a
-  /-- The map `a` is a submersion. -/
+  /-- The map {lean}`a` is a submersion. -/
   isSubmersion : Manifold.IsSubmersion K IB ∞ a
-  /-- The division map is smooth on the pairs of points with the same image under `a`. -/
+  /-- The division map is smooth on the pairs of points with the same image under {lean}`a`. -/
   contMDiff_div :
     letI := isSubmersion.fiberPairsChartedSpace (by simp)
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ EX + finrank ℝ EX - finrank ℝ EB) → ℝ) J ∞
@@ -134,9 +140,9 @@ include hP
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsGroupoid C] [TopologicalSpace C]
   [IsManifold J ∞ (Quiver.Total C)] in
-/-- **Arrows between points depending smoothly on a parameter depend smoothly on it.** For a
-principal action and two `C^n` families of points `x y` and `x' y` with the same image under `a`,
-for `n ≤ ∞`, the arrow carrying `x y` to `x' y` is a `C^n` function of `y`. -/
+/-- *Arrows between points depending smoothly on a parameter depend smoothly on it.* For a principal
+action and two $`C^n` families of points $`x(y)` and $`x'(y)` with the same image under {lean}`a`,
+for $`n \le \infty`, the arrow carrying $`x(y)` to $`x'(y)` is a $`C^n` function of $`y`. -/
 theorem contMDiff_div_comp {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
     [TopologicalSpace HY] {L : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
     {n : ℕ∞ω} (hn : n ≤ ∞) {x x' : Y → X} (hx : ContMDiff L K n x) (hx' : ContMDiff L K n x')
@@ -152,7 +158,7 @@ theorem contMDiff_div_comp {EY HY Y : Type*} [NormedAddCommGroup EY] [NormedSpac
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsGroupoid C] [TopologicalSpace C]
   [IsManifold J ∞ (Quiver.Total C)] in
-/-- **The base map of a smooth principal action is an open quotient map**, being a surjective
+/-- *The base map of a smooth principal action is an open quotient map*, being a surjective
 submersion from a boundaryless manifold. -/
 theorem isOpenQuotientMap : IsOpenQuotientMap a :=
   ⟨hP.surjective, hP.isSubmersion.contMDiff.continuous, hP.isSubmersion.isOpenMap⟩
@@ -160,9 +166,10 @@ theorem isOpenQuotientMap : IsOpenQuotientMap a :=
 variable [IsLieGroupoidAction I J K p]
 
 variable (I) in
-/-- **The principal action map is a diffeomorphism.** For a smooth principal action of `C` on `p`
-over `a`, the map `(g, x) ↦ (x, g · x)` from the action domain `Γ ×_{s, p} X` onto the pairs of
-points with the same image under `a` is a diffeomorphism, with inverse `(x, y) ↦ (x⁻¹ y, x)`. -/
+/-- *The principal action map is a diffeomorphism.* For a smooth principal action of {lean}`C` on
+{lean}`p` over {lean}`a`, the map $`(g, x) \mapsto (x, g \cdot x)` from the action domain
+$`\Gamma \times_{s, p} X` onto the pairs of points with the same image under {lean}`a` is a
+diffeomorphism, with inverse $`(x, y) \mapsto (x^{-1} y, x)`. -/
 def actionDiffeomorph :
     letI := IsLieGroupoid.actionDomainChartedSpace I J
       (IsLieGroupoidAction.contMDiff_anchor (I := I) (J := J) (K := K) (p := p))
@@ -214,10 +221,10 @@ theorem actionDiffeomorph_symm_apply (z : {z : X × X // a z.1 = a z.2}) :
 
 end IsPrincipalLieGroupoidAction
 
-/-- **A principal action is one whose principal action map is a diffeomorphism.** Let `a` be a
-surjective submersion and let `C` act smoothly on `p`. The action is principal over `a` exactly
-when the principal action map `(g, x) ↦ (x, g · x)` is a diffeomorphism from the
-action domain onto the pairs of points with the same image under `a`. -/
+/-- *A principal action is one whose principal action map is a diffeomorphism.* Let {lean}`a` be a
+surjective submersion and let {lean}`C` act smoothly on {lean}`p`. The action is principal over
+{lean}`a` exactly when the principal action map $`(g, x) \mapsto (x, g \cdot x)` is a diffeomorphism
+from the action domain onto the pairs of points with the same image under {lean}`a`. -/
 theorem isPrincipalLieGroupoidAction_iff_exists_diffeomorph {p : X → C} [GroupoidAction C p]
     [IsLieGroupoidAction I J K p] {a : X → B} (hsurj : Surjective a)
     (ha : Manifold.IsSubmersion K IB ∞ a) :
@@ -267,9 +274,9 @@ theorem isPrincipalLieGroupoidAction_iff_exists_diffeomorph {p : X → C} [Group
 
 namespace IsLieGroupoid
 
-/-- **The action on the sources of arrows is principal over the target map.** The target map is
-a surjective submersion, and the arrow carrying `a` to an arrow `a'` with the same target is
-`a ≫ a'⁻¹`, a smooth function of `(a, a')`. -/
+/-- *The action on the sources of arrows is principal over the target map.* The target map is
+a surjective submersion, and the arrow carrying $`a` to an arrow $`a'` with the same target is
+$`a \gg a'^{-1}`, a smooth function of $`(a, a')`. -/
 theorem isPrincipalLieGroupoidAction_totalLeft :
     IsPrincipalLieGroupoidAction J J I (Quiver.Total.left : Quiver.Total C → C)
       (Quiver.Total.right : Quiver.Total C → C) where
@@ -287,9 +294,9 @@ theorem isPrincipalLieGroupoidAction_totalLeft :
     simpa only [GroupoidAction.isPrincipal_totalLeft_div] using
       hemb.fst.totalComp I J C le_rfl hinv fun z ↦ z.property
 
-/-- **The action on the targets of arrows is principal over the source map.** The source map is
-a surjective submersion, and the arrow carrying `a` to an arrow `a'` with the same source is
-`a⁻¹ ≫ a'`, a smooth function of `(a, a')`. -/
+/-- *The action on the targets of arrows is principal over the source map.* The source map is
+a surjective submersion, and the arrow carrying $`a` to an arrow $`a'` with the same source is
+$`a^{-1} \gg a'`, a smooth function of $`(a, a')`. -/
 theorem isPrincipalLieGroupoidAction_totalRight :
     IsPrincipalLieGroupoidAction J J I (Quiver.Total.right : Quiver.Total C → C)
       (Quiver.Total.left : Quiver.Total C → C) where

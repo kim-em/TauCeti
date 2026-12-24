@@ -9,64 +9,70 @@ public import TauCeti.Geometry.Manifold.Distribution.Coorientation.Pullback
 public import TauCeti.Geometry.Manifold.Distribution.Coorientation.Quotient
 public import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 import TauCeti.Geometry.Manifold.Distribution.Quotient.Dual.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling orientations of the quotient line back along local diffeomorphisms
 
-Let `f : M → N` be a local diffeomorphism, for instance a diffeomorphism or the inclusion
-of an open subset, let `D'` be a smooth hyperplane field on `N`, and let `D = f^* D'`, with
-`D x = (df_x)⁻¹ (D' (f x))`. At each point the differential induces an isomorphism of quotient
-lines `T_x M ⧸ D x ≃ T_(f x) N ⧸ D' (f x)`, `[v] ↦ [df_x v]`
-(`IsLocalDiffeomorphAt.mfderivQuotientEquiv`); for a contact structure these are the contact
-lines. Transporting fibre orientations back along these isomorphisms pulls a family `o'` of
-orientations of the lines `TN ⧸ D'` back to a family
-`IsLocalDiffeomorph.pullbackQuotientOrientation hf hD o'` of orientations of the lines `TM ⧸ D`:
-the class `[v]` is positive for it exactly when `[df_x v]` is positive for `o' (f x)`.
+Let $`f : M \to N` be a local diffeomorphism, for instance a diffeomorphism or the inclusion
+of an open subset, let $`D'` be a smooth hyperplane field on $`N`, and let $`D = f^* D'`, with
+$`D x = (df_x)^{-1} (D' (f x))`. At each point the differential induces an isomorphism of quotient
+lines $`T_x M / D(x) \simeq T_{f(x)} N / D'(f(x))`, $`[v] \mapsto [df_x v]`
+({name}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`); for a contact structure these are the contact
+lines. Transporting fibre orientations back along these isomorphisms pulls a family $`o'` of
+orientations of the lines $`TN / D'` back to a family of orientations of the lines $`TM / D`
+({forward}`IsLocalDiffeomorph.pullbackQuotientOrientation`, applied to $`o'`):
+the class $`[v]` is positive for it exactly when $`[df_x v]` is positive for $`o'(f(x))`.
 
 A coorientation of a hyperplane field is equivalently an orientation of its quotient line
-(`TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator`,
-`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`).
-This file shows that the correspondence is natural: pulling back an orientation of `TN ⧸ D'` and
-passing to the coorientation of `D` is passing to the coorientation of `D'` and pulling it back
-along `f` (`orientationQuotientEquivAnnihilator_pullbackQuotientOrientation`, in the namespace
-`TauCeti.IsContMDiffDistribution`, with `IsLocalDiffeomorph.pullbackCoorientation`). Consequently
+({name}`TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator`,
+{name}`TauCeti.IsContMDiffDistribution.isCoorientation_iff_exists_vectorBundleOrientation_quotient`).
+This file shows that the correspondence is natural: pulling back an orientation of $`TN / D'` and
+passing to the coorientation of $`D` is passing to the coorientation of $`D'` and pulling it back
+along $`f`
+({forward (full := TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator_pullbackQuotientOrientation)}`orientationQuotientEquivAnnihilator_pullbackQuotientOrientation`,
+in the namespace {name}`TauCeti.IsContMDiffDistribution`, with
+{name}`IsLocalDiffeomorph.pullbackCoorientation`). Consequently
 
-* the pullback of an orientation of the line bundle `TN ⧸ D'` is an orientation of the line
-  bundle `TM ⧸ D`
-  (`TauCeti.IsContMDiffDistribution.exists_vectorBundleOrientation_pullbackQuotientOrientation`);
-* if a one-form `β` vanishes nowhere and has kernel `D'`, the orientation of `TM ⧸ D` defined by
-  `f^* β` is the pullback of the orientation of `TN ⧸ D'` defined by `β`
-  (`TauCeti.SmoothForm.quotientOrientation_mpullback`).
+* the pullback of an orientation of the line bundle $`TN / D'` is an orientation of the line bundle
+  $`TM / D`
+  ({forward}`TauCeti.IsContMDiffDistribution.exists_vectorBundleOrientation_pullbackQuotientOrientation`);
+* if a one-form $`\beta` vanishes nowhere and has kernel $`D'`, the orientation of $`TM / D` defined
+  by $`f^* \beta` is the pullback of the orientation of $`TN / D'` defined by $`\beta`
+  ({forward}`TauCeti.SmoothForm.quotientOrientation_mpullback`).
 
 Pulling back commutes with passing to the opposite orientations
-(`IsLocalDiffeomorph.pullbackQuotientOrientation_neg`), is the identity along the identity map
-(`IsLocalDiffeomorph.pullbackQuotientOrientation_id`), and pulling back along a composite is
-pulling back twice (`IsLocalDiffeomorph.pullbackQuotientOrientation_comp`). For a diffeomorphism
-`e` these apply to `e.isLocalDiffeomorph`, and the isomorphisms of quotient lines are the fibres of
-the bundle isomorphism `TauCeti.IsContMDiffDistribution.quotientDiffeomorph`; for an open subset
-they apply to its inclusion, which pulls `D'` back to its restriction.
+({forward}`IsLocalDiffeomorph.pullbackQuotientOrientation_neg`), is the identity along the identity
+map ({forward}`IsLocalDiffeomorph.pullbackQuotientOrientation_id`), and pulling back along a
+composite is pulling back twice ({forward}`IsLocalDiffeomorph.pullbackQuotientOrientation_comp`).
+For a diffeomorphism $`e` these apply to {name}`Diffeomorph.isLocalDiffeomorph` of $`e`, and the
+isomorphisms of quotient lines are the fibres of the bundle isomorphism
+{name}`TauCeti.IsContMDiffDistribution.quotientDiffeomorph`; for an open subset they apply to its
+inclusion, which pulls $`D'` back to its restriction.
 
 ## Main definitions
 
-* `IsLocalDiffeomorph.pullbackQuotientOrientation`: the pullback of fibre orientations of the
-  quotient lines.
+* {forward}`IsLocalDiffeomorph.pullbackQuotientOrientation`: the pullback of fibre orientations of
+  the quotient lines.
 
 ## Main results
 
-* `orientationQuotientEquivAnnihilator_pullbackQuotientOrientation`, in the namespace
-  `TauCeti.IsContMDiffDistribution`: the correspondence between orientations of the quotient
-  line and coorientations commutes with pullback.
-* `TauCeti.IsContMDiffDistribution.exists_vectorBundleOrientation_pullbackQuotientOrientation`: the
-  pullback of an orientation of the quotient line bundle is an orientation of the quotient line
+* {forward (full := TauCeti.IsContMDiffDistribution.orientationQuotientEquivAnnihilator_pullbackQuotientOrientation)}`orientationQuotientEquivAnnihilator_pullbackQuotientOrientation`,
+  in the namespace {name}`TauCeti.IsContMDiffDistribution`: the correspondence between orientations
+  of the quotient line and coorientations commutes with pullback.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_vectorBundleOrientation_pullbackQuotientOrientation`:
+  the pullback of an orientation of the quotient line bundle is an orientation of the quotient line
   bundle.
-* `IsLocalDiffeomorph.pullbackQuotientOrientation_id`,
-  `IsLocalDiffeomorph.pullbackQuotientOrientation_comp`: functoriality.
-* `TauCeti.SmoothForm.quotientOrientation_mpullback`: the orientation of the quotient line defined
-  by a pulled-back defining form is the pulled-back orientation.
+* {forward}`IsLocalDiffeomorph.pullbackQuotientOrientation_id`,
+  {forward}`IsLocalDiffeomorph.pullbackQuotientOrientation_comp`: functoriality.
+* {forward}`TauCeti.SmoothForm.quotientOrientation_mpullback`: the orientation of the quotient line
+  defined by a pulled-back defining form is the pulled-back orientation.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1
   (coorientations of hyperplane fields).
 -/
 
@@ -90,17 +96,17 @@ namespace IsLocalDiffeomorph
 
 variable {n : WithTop ℕ∞}
 
-/-- The **pullback of fibre orientations** of the quotient lines `TN ⧸ D'` along a local
-diffeomorphism `f` with `D = f^* D'`: at `x`, the orientation of `T_x M ⧸ D x` obtained by
-transporting `o' (f x)` back along the isomorphism `[v] ↦ [df_x v]` of quotient lines
-(`IsLocalDiffeomorphAt.mfderivQuotientEquiv`). -/
+/-- The *pullback of fibre orientations* of the quotient lines $`TN / D'` along a local
+diffeomorphism {lean}`f` with $`D = f^* D'`: at {lean}`x`, the orientation of $`T_x M / D x`
+obtained by transporting {lean}`o' (f x)` back along the isomorphism $`[v] \mapsto [df_x v]` of
+quotient lines ({name}`IsLocalDiffeomorphAt.mfderivQuotientEquiv`). -/
 def pullbackQuotientOrientation (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (o' : Π y : N, Orientation ℝ (TangentSpace J y ⧸ D' y) (Fin 1)) (x : M) :
     Orientation ℝ (TangentSpace I x ⧸ D x) (Fin 1) :=
   Orientation.map (Fin 1) ((hf x).mfderivQuotientEquiv hn (hD x).symm).symm (o' (f x))
 
-/-- Unfolding `IsLocalDiffeomorph.pullbackQuotientOrientation`. -/
+/-- Unfolding {name}`IsLocalDiffeomorph.pullbackQuotientOrientation`. -/
 theorem pullbackQuotientOrientation_apply (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0)
     (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (o' : Π y : N, Orientation ℝ (TangentSpace J y ⧸ D' y) (Fin 1)) (x : M) :
@@ -108,9 +114,9 @@ theorem pullbackQuotientOrientation_apply (hf : IsLocalDiffeomorph I J n f) (hn 
       Orientation.map (Fin 1) ((hf x).mfderivQuotientEquiv hn (hD x).symm).symm (o' (f x)) :=
   (rfl)
 
-/-- **The pulled-back orientation on bases.** A basis `b` of the quotient line at `f x` has the
-orientation `o' (f x)` exactly when its image under the inverse of `[v] ↦ [df_x v]` has the
-pulled-back orientation. -/
+/-- *The pulled-back orientation on bases.* A basis {lean}`b` of the quotient line at {lean}`f x`
+has the orientation {lean}`o' (f x)` exactly when its image under the inverse of
+$`[v] \mapsto [df_x v]` has the pulled-back orientation. -/
 theorem orientation_map_eq_pullbackQuotientOrientation_iff (hf : IsLocalDiffeomorph I J n f)
     (hn : n ≠ 0) (hD : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (o' : Π y : N, Orientation ℝ (TangentSpace J y ⧸ D' y) (Fin 1)) {x : M}
@@ -128,7 +134,7 @@ theorem pullbackQuotientOrientation_neg (hf : IsLocalDiffeomorph I J n f) (hn : 
     hf.pullbackQuotientOrientation hn hD (-o') = -hf.pullbackQuotientOrientation hn hD o' :=
   funext fun x ↦ Orientation.map_neg _ (o' (f x))
 
-/-- **Pulling back along the identity.** Pulling fibre orientations of quotient lines back along
+/-- *Pulling back along the identity.* Pulling fibre orientations of quotient lines back along
 the identity map does not change them. -/
 @[simp]
 theorem pullbackQuotientOrientation_id (hf : IsLocalDiffeomorph I I n (id : M → M)) (hn : n ≠ 0)
@@ -145,8 +151,8 @@ theorem pullbackQuotientOrientation_id (hf : IsLocalDiffeomorph I I n (id : M �
         ContinuousLinearMap.id_apply, LinearEquiv.refl_apply]
   simp [pullbackQuotientOrientation_apply, he]
 
-/-- **Pulling back along a composite.** Pulling fibre orientations of quotient lines back along
-`g ∘ f` is pulling them back along `g` and then along `f`. -/
+/-- *Pulling back along a composite.* Pulling fibre orientations of quotient lines back along
+$`g \circ f` is pulling them back along {lean}`g` and then along {lean}`f`. -/
 theorem pullbackQuotientOrientation_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℝ G H''}
     {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
@@ -178,9 +184,10 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M
 
 namespace IsContMDiffDistribution
 
-/-- **Coorientations of quotient-line orientations are natural.** For a local diffeomorphism `f`
-with `D = f^* D'`, the coorientation of `D` corresponding to the pullback of an orientation of
-`T_(f x) N ⧸ D' (f x)` is the pullback of the coorientation of `D'` corresponding to it. -/
+/-- *Coorientations of quotient-line orientations are natural.* For a local diffeomorphism {lean}`f`
+with $`D = f^* D'`, the coorientation of {lean}`D` corresponding to the pullback of an orientation
+of $`T_{f(x)} N / D'(f(x))` is the pullback of the coorientation of {lean}`D'` corresponding to it.
+-/
 theorem orientationQuotientEquivAnnihilator_pullbackQuotientOrientation
     (hf : IsLocalDiffeomorph I J ∞ f)
     (hDf : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
@@ -216,9 +223,9 @@ theorem orientationQuotientEquivAnnihilator_pullbackQuotientOrientation
     LinearEquiv.apply_symm_apply]
   exact hpos
 
-/-- **Pulling back an orientation of the quotient line bundle.** If `o'` is an orientation of the
-line bundle `TN ⧸ D'` and `f` is a local diffeomorphism with `D = f^* D'`, then the pulled-back
-fibre orientations form an orientation of the line bundle `TM ⧸ D`. -/
+/-- *Pulling back an orientation of the quotient line bundle.* If {lean}`o'` is an orientation of
+the line bundle $`TN / D'` and {lean}`f` is a local diffeomorphism with $`D = f^* D'`, then the
+pulled-back fibre orientations form an orientation of the line bundle $`TM / D`. -/
 theorem exists_vectorBundleOrientation_pullbackQuotientOrientation
     (hf : IsLocalDiffeomorph I J ∞ f)
     (hDf : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
@@ -246,10 +253,10 @@ namespace SmoothForm
 
 variable {β : SmoothForm J N ℝ 1}
 
-/-- **The orientation of the quotient line defined by a pulled-back defining form.** If `β`
-vanishes nowhere and has kernel `D'`, the orientation of `TM ⧸ D` defined by the pullback of `β`
-along a local diffeomorphism `f` with `D = f^* D'` is the pullback of the orientation of `TN ⧸ D'`
-defined by `β`. -/
+/-- *The orientation of the quotient line defined by a pulled-back defining form.* If {lean}`β`
+vanishes nowhere and has kernel {lean}`D'`, the orientation of $`TM / D` defined by the pullback of
+{lean}`β` along a local diffeomorphism {lean}`f` with $`D = f^* D'` is the pullback of the
+orientation of $`TN / D'` defined by {lean}`β`. -/
 theorem quotientOrientation_mpullback (hf : IsLocalDiffeomorph I J ∞ f)
     (hDf : ∀ x, (D' (f x)).comap (mfderiv I J f x).toLinearMap = D x)
     (hβ : ∀ y, β.val y ≠ 0 ∧ RoughForm.ker β.val y = D' y) :

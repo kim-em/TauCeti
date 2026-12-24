@@ -16,92 +16,105 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal transpose of a differential operator
 
-Let `μ` be a measure on a manifold `M`. A linear operator `D'` on the algebra `C^∞(M)` of smooth
-real functions is a *formal transpose* of `D` with respect to `μ` (`LinearMap.IsFormalTranspose`)
-when
+Let $`\mu` be a measure on a manifold $`M`. A linear operator $`D'` on the algebra $`C^{\infty}(M)`
+of smooth real functions is a _formal transpose_ of $`D` with respect to $`\mu`
+({forward}`LinearMap.IsFormalTranspose`) when
 
-`∫ (D f) g dμ = ∫ f (D' g) dμ`
+$`\int (D f)\, g \, d\mu = \int f \,(D' g)\, d\mu`
 
-for all smooth `f` and `g` one of which has compact support. This is the operator through which
-`D` acts on distributions, `⟨D T, φ⟩ = ⟨T, D' φ⟩`, and it depends on the density `μ`: with respect
-to a weighted measure it differs from the transpose for the unweighted one. For real functions the
-transpose is also the formal adjoint for the `L²(μ)` inner product.
+for all smooth $`f` and $`g` one of which has compact support. This is the operator through which
+$`D` acts on distributions, $`\langle D T, \varphi\rangle = \langle T, D' \varphi\rangle`, and it
+depends on the density $`\mu`: with respect to a weighted measure it differs from the transpose for
+the unweighted one. For real functions the transpose is also the formal adjoint for the $`L^2(\mu)`
+inner product.
 
 Since continuous functions are determined by their integrals against compactly supported smooth
-functions, the formal transpose is unique whenever `μ` is locally finite and positive on open sets
-of a Hausdorff σ-compact manifold (`LinearMap.IsFormalTranspose.unique`), and
-`LinearMap.formalTranspose` picks it.
+functions, the formal transpose is unique whenever $`\mu` is locally finite and positive on open
+sets of a Hausdorff σ-compact manifold ({forward}`LinearMap.IsFormalTranspose.unique`), and
+{forward}`LinearMap.formalTranspose` picks it.
 
-Differential operators are taken in Grothendieck's sense (`TauCeti.differentialOperators`):
-operators all of whose `(m + 1)`-fold commutators with multiplication operators vanish. They are
+Differential operators are taken in Grothendieck's sense ({name}`TauCeti.differentialOperators`):
+operators all of whose $`(m + 1)`-fold commutators with multiplication operators vanish. They are
 local and do not enlarge supports, which makes formal transposes of differential operators reverse
-compositions. Multiplication operators are their own transposes, so
-the transpose of a commutator `[D, a]` is `-[D', a]`; hence the `m`-fold commutators of a transpose
-`D'` are `(-1) ^ m` times those of `D`, and a formal transpose of a differential operator of order
-at most `m` that is a differential operator has order at most `m`, and on a boundaryless manifold
-its principal symbol is `ξ ↦ (-1) ^ m σ(ξ)`.
+compositions. Multiplication operators are their own transposes, so the transpose of a commutator
+$`[D, a]` is $`-[D', a]`; hence the $`m`-fold commutators of a transpose $`D'` are $`(-1)^m` times
+those of $`D`, and a formal transpose of a differential operator of order at most $`m` that is a
+differential operator has order at most $`m`, and on a boundaryless manifold its principal symbol is
+$`\xi \mapsto (-1)^m \sigma(\xi)`.
 
-On a finite-dimensional real vector space `E` with an additive Haar measure, every differential
-operator `D` of order at most `m` has a formal transpose of order at most `m`, the same for every
-Haar measure. In coordinates, with `D f = ∑_{|α| ≤ m} c_α ∂^α f`, it is the operator
+On a finite-dimensional real vector space $`E` with an additive Haar measure, every differential
+operator $`D` of order at most $`m` has a formal transpose of order at most $`m`, the same for every
+Haar measure. In coordinates, with $`D f = \sum_{|\alpha| \le m} c_\alpha \partial^\alpha f`, it is
+the operator
 
-`Dᵗ g = ∑_{|α| ≤ m} (-1) ^ |α| ∂^α (c_α g)`
+$`D^{t} g = \sum_{|\alpha| \le m} (-1)^{|\alpha|} \partial^\alpha (c_\alpha g)`
 
-(`LinearMap.isFormalTranspose_coordinateOperator`): integration by parts moves each directional
-derivative `∂_v` to the other factor as `-∂_v` (`LinearMap.isFormalTranspose_lineDerivation`).
-On differential operators, `LinearMap.formalTranspose` is therefore linear, involutive and reverses
-compositions.
+({forward}`LinearMap.isFormalTranspose_coordinateOperator`): integration by parts moves each
+directional derivative $`\partial_v` to the other factor as $`-\partial_v`
+({forward}`LinearMap.isFormalTranspose_lineDerivation`). On differential operators,
+{forward}`LinearMap.formalTranspose` is therefore linear, involutive and reverses compositions.
 
 ## Main definitions
 
-* `LinearMap.IsFormalTranspose D D' μ`: `D'` is a formal transpose of `D` with respect to `μ`.
-* `LinearMap.formalTranspose D μ`: the formal transpose of `D`, if it has one, and `0` otherwise.
+* {forward}`LinearMap.IsFormalTranspose`: $`D'` is a formal transpose of $`D` with respect to
+  $`\mu`.
+* {forward}`LinearMap.formalTranspose`: the formal transpose of $`D`, if it has one, and $`0`
+  otherwise.
 
 ## Main results
 
-* `LinearMap.IsFormalTranspose.unique`: uniqueness of formal transposes.
-* `LinearMap.isFormalTranspose_self_of_mem_differentialOperators_zero`: operators of order zero,
-  that is multiplication operators, are their own transposes.
-* `LinearMap.IsFormalTranspose.smulCommutator`: the transpose of `[D, a]` is `-[D', a]`.
-* `LinearMap.IsFormalTranspose.withDensity`: if `D'` is a transpose of `D` with respect to `μ`,
-  `ρ ≥ 0` is smooth and `ρ D'' g = D' (ρ g)` for all `g`, then `D''` is a transpose of `D` with
-  respect to the weighted measure `ρ μ` (for `ρ > 0`, `D'' g = ρ⁻¹ D' (ρ g)`).
-* `LinearMap.IsFormalTranspose.mem_differentialOperators`: a formal transpose of a differential
-  operator of order at most `m` that is a differential operator has order at most `m`.
-* `LinearMap.IsFormalTranspose.smoothPrincipalSymbol_eq`: on a boundaryless manifold, its principal
-  symbol is `(-1) ^ m` times that of the operator.
-* `LinearMap.IsFormalTranspose.mem_differentialOperators_of_neg_one_pow_smul`,
-  `LinearMap.IsFormalTranspose.mem_differentialOperators_two_mul_of_self`: if `(-1) ^ m D` is a
-  formal transpose of an operator `D` of order at most `m + 1`, then `D` has order at most `m`; in
-  particular a formally self-adjoint operator of order at most `2 k + 1` has order at most `2 k`.
-* `LinearMap.isFormalTranspose_lineDerivation`: the formal transpose of `∂_v` is `-∂_v`.
-* `LinearMap.isFormalTranspose_multiIndexDeriv`,
-  `LinearMap.isFormalTranspose_coordinateOperator`, `LinearMap.formalTranspose_multiIndexDeriv`,
-  `LinearMap.formalTranspose_coordinateOperator`: the formal transposes of `∂^α` and of a
-  coordinate expression.
-* `LinearMap.isFormalTranspose_formalTranspose`,
-  `LinearMap.formalTranspose_mem_differentialOperators`: a differential operator of order at most
-  `m` has a formal transpose with respect to an additive Haar measure, again of order at most `m`;
-  by `LinearMap.formalTranspose_eq_of_isAddHaarMeasure` it does not depend on the Haar measure.
-* `LinearMap.formalTranspose_eq_iff`,
-  `LinearMap.integral_apply_mul_eq_integral_mul_formalTranspose_apply`: on differential operators,
-  `LinearMap.formalTranspose` is characterized by integration by parts.
-* `LinearMap.formalTranspose_formalTranspose`, `LinearMap.formalTranspose_comp`,
-  `LinearMap.formalTranspose_pow`, `LinearMap.formalTranspose_add`,
-  `LinearMap.formalTranspose_smul`, `LinearMap.formalTranspose_sum`: the formal transpose is a
-  linear involution of the differential operators that reverses compositions.
-* `LinearMap.formalTranspose_mulLeft_comp_lineDerivation`: the formal transpose of `c ∂_v` is
-  `-c ∂_v - (∂_v c)`, not just `-c ∂_v`.
+* {forward}`LinearMap.IsFormalTranspose.unique`: uniqueness of formal transposes.
+* {forward}`LinearMap.isFormalTranspose_self_of_mem_differentialOperators_zero`: operators of order
+  zero, that is multiplication operators, are their own transposes.
+* {forward}`LinearMap.IsFormalTranspose.smulCommutator`: the transpose of $`[D, a]` is $`-[D', a]`.
+* {forward}`LinearMap.IsFormalTranspose.withDensity`: if $`D'` is a transpose of $`D` with respect
+  to $`\mu`, $`\rho \ge 0` is smooth and $`\rho\, D'' g = D'(\rho g)` for all $`g`, then $`D''` is a
+  transpose of $`D` with respect to the weighted measure $`\rho \mu` (for $`\rho > 0`,
+  $`D'' g = \rho^{-1} D'(\rho g)`).
+* {forward}`LinearMap.IsFormalTranspose.mem_differentialOperators`: a formal transpose of a
+  differential operator of order at most $`m` that is a differential operator has order at most
+  $`m`.
+* {forward}`LinearMap.IsFormalTranspose.smoothPrincipalSymbol_eq`: on a boundaryless manifold, its
+  principal symbol is $`(-1)^m` times that of the operator.
+* {forward}`LinearMap.IsFormalTranspose.mem_differentialOperators_of_neg_one_pow_smul`,
+  {forward}`LinearMap.IsFormalTranspose.mem_differentialOperators_two_mul_of_self`: if $`(-1)^m D`
+  is a formal transpose of an operator $`D` of order at most $`m + 1`, then $`D` has order at most
+  $`m`; in particular a formally self-adjoint operator of order at most $`2k + 1` has order at most
+  $`2k`.
+* {forward}`LinearMap.isFormalTranspose_lineDerivation`: the formal transpose of $`\partial_v` is
+  $`-\partial_v`.
+* {forward}`LinearMap.isFormalTranspose_multiIndexDeriv`,
+  {forward}`LinearMap.isFormalTranspose_coordinateOperator`,
+  {forward}`LinearMap.formalTranspose_multiIndexDeriv`,
+  {forward}`LinearMap.formalTranspose_coordinateOperator`: the formal transposes of
+  $`\partial^\alpha` and of a coordinate expression.
+* {forward}`LinearMap.isFormalTranspose_formalTranspose`,
+  {forward}`LinearMap.formalTranspose_mem_differentialOperators`: a differential operator of order
+  at most $`m` has a formal transpose with respect to an additive Haar measure, again of order at
+  most $`m`; by {forward}`LinearMap.formalTranspose_eq_of_isAddHaarMeasure` it does not depend on
+  the Haar measure.
+* {forward}`LinearMap.formalTranspose_eq_iff`,
+  {forward}`LinearMap.integral_apply_mul_eq_integral_mul_formalTranspose_apply`: on differential
+  operators, {forward}`LinearMap.formalTranspose` is characterized by integration by parts.
+* {forward}`LinearMap.formalTranspose_formalTranspose`, {forward}`LinearMap.formalTranspose_comp`,
+  {forward}`LinearMap.formalTranspose_pow`, {forward}`LinearMap.formalTranspose_add`,
+  {forward}`LinearMap.formalTranspose_smul`, {forward}`LinearMap.formalTranspose_sum`: the formal
+  transpose is a linear involution of the differential operators that reverses compositions.
+* {forward}`LinearMap.formalTranspose_mulLeft_comp_lineDerivation`: the formal transpose of
+  $`c\, \partial_v` is $`-c\, \partial_v - (\partial_v c)`, not just $`-c\, \partial_v`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §§3.1 and 6.1 (formal transposes of differential operators).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -120,20 +133,21 @@ section Manifold
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [MeasurableSpace M]
 
-/-- A linear operator `D'` on `C^∞(M)` is a *formal transpose* of `D` with respect to the measure
-`μ` if `∫ (D f) g dμ = ∫ f (D' g) dμ` for all smooth functions `f` and `g` one of which has compact
-support. -/
+/-- A linear operator {lean}`D'` on $`C^{\infty}(M)` is a _formal transpose_ of {lean}`D` with
+respect to the measure {lean}`μ` if $`\int (D f)\, g \, d\mu = \int f \,(D' g)\, d\mu` for all
+smooth functions $`f` and $`g` one of which has compact support. -/
 def IsFormalTranspose (D D' : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) (μ : Measure M) :
     Prop :=
   ∀ f g : C^∞⟮I, M; ℝ⟯, HasCompactSupport f ∨ HasCompactSupport g →
     ∫ x, D f x * g x ∂μ = ∫ x, f x * D' g x ∂μ
 
 open Classical in
-/-- The formal transpose of a linear operator `D` on `C^∞(M)` with respect to the measure `μ`: an
-operator `D'` with `∫ (D f) g dμ = ∫ f (D' g) dμ` whenever `f` or `g` has compact support
-(`LinearMap.IsFormalTranspose`), if there is one, and `0` otherwise. For an additive Haar measure on
-a vector space every differential operator has a formal transpose, and it is unique
-(`LinearMap.isFormalTranspose_formalTranspose`, `LinearMap.IsFormalTranspose.formalTranspose_eq`).
+/-- The formal transpose of a linear operator {lean}`D` on $`C^{\infty}(M)` with respect to the
+measure {lean}`μ`: an operator $`D'` with $`\int (D f)\, g \, d\mu = \int f \,(D' g)\, d\mu`
+whenever $`f` or $`g` has compact support ({name}`LinearMap.IsFormalTranspose`), if there is one,
+and $`0` otherwise. For an additive Haar measure on a vector space every differential operator has a
+formal transpose, and it is unique ({forward}`LinearMap.isFormalTranspose_formalTranspose`,
+{forward}`LinearMap.IsFormalTranspose.formalTranspose_eq`).
 -/
 def formalTranspose (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) (μ : Measure M) :
     C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
@@ -141,29 +155,32 @@ def formalTranspose (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) 
 
 variable {D D' D₁ D₂ D₁' D₂' : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} {μ : Measure M}
 
-/-- Unfolding `LinearMap.IsFormalTranspose`: `D'` is a formal transpose of `D` if and only if
-`∫ (D f) g dμ = ∫ f (D' g) dμ` whenever `f` or `g` has compact support. -/
+/-- Unfolding {name}`LinearMap.IsFormalTranspose`: {lean}`D'` is a formal transpose of {lean}`D` if
+and only if $`\int (D f)\, g \, d\mu = \int f \,(D' g)\, d\mu` whenever $`f` or $`g` has compact
+support. -/
 theorem isFormalTranspose_iff : D.IsFormalTranspose D' μ ↔
     ∀ f g : C^∞⟮I, M; ℝ⟯, HasCompactSupport f ∨ HasCompactSupport g →
       ∫ x, D f x * g x ∂μ = ∫ x, f x * D' g x ∂μ :=
   Iff.rfl
 
-/-- Integration by parts against a formal transpose: if `D'` is a formal transpose of `D`, then
-`∫ (D f) g dμ = ∫ f (D' g) dμ` whenever `f` or `g` has compact support. -/
+/-- Integration by parts against a formal transpose: if {lean}`D'` is a formal transpose of
+{lean}`D`, then $`\int (D f)\, g \, d\mu = \int f \,(D' g)\, d\mu` whenever {lean}`f` or {lean}`g`
+has compact support.
+-/
 theorem IsFormalTranspose.integral_mul_eq (h : D.IsFormalTranspose D' μ)
     {f g : C^∞⟮I, M; ℝ⟯} (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     ∫ x, D f x * g x ∂μ = ∫ x, f x * D' g x ∂μ :=
   h f g hfg
 
-/-- An operator without a formal transpose has formal transpose `0` by convention. -/
+/-- An operator without a formal transpose has formal transpose $`0` by convention. -/
 theorem formalTranspose_eq_zero_of_not_exists (h : ¬∃ D', D.IsFormalTranspose D' μ) :
     D.formalTranspose μ = 0 := by
   simp [formalTranspose, h]
 
 /-! ### The algebra of formal transposes -/
 
-/-- Formal transposition is symmetric: if `D'` is a formal transpose of `D`, then `D` is one of
-`D'`. -/
+/-- Formal transposition is symmetric: if {lean}`D'` is a formal transpose of {lean}`D`, then
+{lean}`D` is one of {lean}`D'`. -/
 theorem IsFormalTranspose.symm (h : D.IsFormalTranspose D' μ) : D'.IsFormalTranspose D μ := by
   intro f g hfg
   calc ∫ x, D' f x * g x ∂μ = ∫ x, D g x * f x ∂μ := by
@@ -285,8 +302,8 @@ theorem isFormalTranspose_mulLeft (c : C^∞⟮I, M; ℝ⟯) :
   congr 1 with x
   ring
 
-/-- An operator of order zero on `C^∞(M)`, that is a multiplication operator, is its own formal
-transpose. -/
+/-- An operator of order zero on $`C^{\infty}(M)`, that is a multiplication operator, is its own
+formal transpose. -/
 theorem isFormalTranspose_self_of_mem_differentialOperators_zero
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ 0) :
     D.IsFormalTranspose D μ := by
@@ -297,9 +314,10 @@ theorem isFormalTranspose_self_of_mem_differentialOperators_zero
 
 /-! ### Change of density -/
 
-/-- **Change of density.** Let `D'` be a formal transpose of `D` with respect to `μ`, and let
-`ρ ≥ 0` be smooth. An operator `D''` with `ρ D'' g = D' (ρ g)` for every `g` is a formal transpose
-of `D` with respect to the weighted measure `ρ μ`. For `ρ > 0` this says `D'' g = ρ⁻¹ D' (ρ g)`. -/
+/-- *Change of density.* Let {lean}`D'` be a formal transpose of {lean}`D` with respect to
+{lean}`μ`, and let $`\rho \ge 0` be smooth. An operator {lean}`D''` with
+$`\rho\, D'' g = D'(\rho g)` for every {lean}`g` is a formal transpose of {lean}`D` with respect to
+the weighted measure $`\rho \mu`. For $`\rho > 0` this says $`D'' g = \rho^{-1} D'(\rho g)`. -/
 theorem IsFormalTranspose.withDensity [OpensMeasurableSpace M] (h : D.IsFormalTranspose D' μ)
     {D'' : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} {ρ : C^∞⟮I, M; ℝ⟯} (hρ : ∀ x, 0 ≤ ρ x)
     (hD'' : ∀ g, ρ * D'' g = D' (ρ * g)) :
@@ -330,9 +348,9 @@ section Unique
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [BorelSpace M]
   [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **Uniqueness of formal transposes.** With respect to a locally finite measure that is positive
-on open sets of a Hausdorff σ-compact manifold, a linear operator on `C^∞(M)` has at most one formal
-transpose. -/
+/-- *Uniqueness of formal transposes.* With respect to a locally finite measure that is positive on
+open sets of a Hausdorff σ-compact manifold, a linear operator on $`C^{\infty}(M)` has at most one
+formal transpose. -/
 theorem IsFormalTranspose.unique (h₁ : D.IsFormalTranspose D₁ μ) (h₂ : D.IsFormalTranspose D₂ μ) :
     D₁ = D₂ := by
   ext g x
@@ -351,21 +369,21 @@ theorem IsFormalTranspose.unique (h₁ : D.IsFormalTranspose D₁ μ) (h₂ : D.
       |>.integrable_of_hasCompactSupport hφc.mul_right
   exact sub_eq_zero.1 (congr_fun ((hcont.ae_eq_iff_eq μ continuous_const).1 hae) x)
 
-/-- A formal transpose of `D` is `LinearMap.formalTranspose D μ`. -/
+/-- A formal transpose of {lean}`D` is {lean}`LinearMap.formalTranspose D μ`. -/
 theorem IsFormalTranspose.formalTranspose_eq (h : D.IsFormalTranspose D' μ) :
     D.formalTranspose μ = D' := by
   have hex : ∃ D', D.IsFormalTranspose D' μ := ⟨D', h⟩
   simp only [formalTranspose, hex, ↓reduceDIte]
   exact hex.choose_spec.unique h
 
-/-- If `D` has a formal transpose `D'`, then `LinearMap.formalTranspose D μ` is characterized as
-the formal transpose of `D`. -/
+/-- If {lean}`D` has a formal transpose {lean}`D'`, then {lean}`LinearMap.formalTranspose D μ` is
+characterized as the formal transpose of {lean}`D`. -/
 theorem IsFormalTranspose.formalTranspose_eq_iff (h : D.IsFormalTranspose D' μ) :
     D.formalTranspose μ = D₁ ↔ D.IsFormalTranspose D₁ μ := by
   rw [h.formalTranspose_eq]
   exact ⟨fun h' ↦ h' ▸ h, h.unique⟩
 
-/-- If `D` has a formal transpose, then transposing twice gives back `D`. -/
+/-- If {lean}`D` has a formal transpose, then transposing twice gives back {lean}`D`. -/
 theorem IsFormalTranspose.formalTranspose_formalTranspose (h : D.IsFormalTranspose D' μ) :
     (D.formalTranspose μ).formalTranspose μ = D := by
   rw [h.formalTranspose_eq, h.symm.formalTranspose_eq]
@@ -414,7 +432,7 @@ theorem formalTranspose_smul (c : ℝ) : (c • D).formalTranspose μ = c • D.
 
 end Unique
 
-/-- If `D` has a formal transpose, then `LinearMap.formalTranspose D μ` is one. -/
+/-- If {lean}`D` has a formal transpose, then {lean}`LinearMap.formalTranspose D μ` is one. -/
 theorem IsFormalTranspose.isFormalTranspose_formalTranspose (h : D.IsFormalTranspose D' μ) :
     D.IsFormalTranspose (D.formalTranspose μ) μ := by
   have hex : ∃ D', D.IsFormalTranspose D' μ := ⟨D', h⟩
@@ -436,9 +454,10 @@ section DifferentialOperator
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
 
-/-- **The transpose of a commutator.** If `D'` is a formal transpose of `D`, both differential
-operators, then `-[D', a]` is a formal transpose of the commutator `[D, a]` with multiplication by
-`a`: multiplication operators are their own transposes and transposition reverses compositions. -/
+/-- *The transpose of a commutator.* If {lean}`D'` is a formal transpose of {lean}`D`, both
+differential operators, then $`-[D', a]` is a formal transpose of the commutator $`[D, a]` with
+multiplication by {lean}`a`: multiplication operators are their own transposes and transposition
+reverses compositions. -/
 theorem IsFormalTranspose.smulCommutator {k k' : ℕ} (h : D.IsFormalTranspose D' μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k)
     (hD' : D' ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k')
@@ -455,8 +474,8 @@ theorem IsFormalTranspose.smulCommutator {k k' : ℕ} (h : D.IsFormalTranspose D
     (tsupport_differentialOperators_apply_subset (comp_mem_differentialOperators hD' ha))
   convert h' using 1 <;> ext f x <;> simp [sub_eq_neg_add]
 
-/-- The transpose of an iterated commutator: `(-1) ^ j [⋯[D', a], …, a]` is a formal transpose of
-`[⋯[D, a], …, a]`, with `j` commutators. -/
+/-- The transpose of an iterated commutator: $`(-1)^j [\cdots[D', a], \ldots, a]` is a formal
+transpose of $`[\cdots[D, a], \ldots, a]`, with {lean}`j` commutators. -/
 theorem IsFormalTranspose.smulCommutator_pow {k k' : ℕ} (h : D.IsFormalTranspose D' μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k)
     (hD' : D' ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k')
@@ -478,8 +497,8 @@ theorem IsFormalTranspose.smulCommutator_pow {k k' : ℕ} (h : D.IsFormalTranspo
 
 variable [SigmaCompactSpace M] [BorelSpace M] [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
 
-/-- **The order of a formal transpose.** A formal transpose of a differential operator of order at
-most `m` that is a differential operator has order at most `m`. -/
+/-- *The order of a formal transpose.* A formal transpose of a differential operator of order at
+most {lean}`m` that is a differential operator has order at most {lean}`m`. -/
 theorem IsFormalTranspose.mem_differentialOperators {m k : ℕ} (h : D.IsFormalTranspose D' μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (hD' : D' ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k) :
@@ -494,12 +513,13 @@ theorem IsFormalTranspose.mem_differentialOperators {m k : ℕ} (h : D.IsFormalT
       (neg_mem (smulCommutator_mem_differentialOperators (differentialOperators_le_succ _ hD') a))
 
 omit [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] in
-/-- **The parity of a formally symmetric operator.** If `(-1) ^ m D` is a formal transpose of a
-differential operator `D` of order at most `m + 1`, then `D` has order at most `m`: the
-`(m + 1)`-fold commutators of `D` have order zero, so they are their own transposes, while
-transposition multiplies them by `(-1) ^ (m + 1) (-1) ^ m = -1`. For even `m` this says that a
-formally self-adjoint operator of odd order `m + 1` has order at most `m`, and for odd `m` that a
-formally skew-adjoint operator of even order `m + 1` has order at most `m`. -/
+/-- *The parity of a formally symmetric operator.* If $`(-1)^m D` is a formal transpose of a
+differential operator {lean}`D` of order at most $`m + 1`, then {lean}`D` has order at most
+{lean}`m`: the $`(m + 1)`-fold commutators of {lean}`D` have order zero, so they are their own
+transposes, while transposition multiplies them by $`(-1)^{m + 1} (-1)^m = -1`. For even {lean}`m`
+this says that a formally self-adjoint operator of odd order $`m + 1` has order at most {lean}`m`,
+and for odd {lean}`m` that a formally skew-adjoint operator of even order $`m + 1` has order at most
+{lean}`m`. -/
 theorem IsFormalTranspose.mem_differentialOperators_of_neg_one_pow_smul {m : ℕ}
     (h : D.IsFormalTranspose ((-1 : ℝ) ^ m • D) μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (m + 1)) :
@@ -524,17 +544,17 @@ theorem IsFormalTranspose.mem_differentialOperators_of_neg_one_pow_smul {m : ℕ
     module
 
 omit [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] in
-/-- **Formally self-adjoint operators have even order.** A formally self-adjoint differential
-operator of order at most `2 k + 1` has order at most `2 k`. -/
+/-- *Formally self-adjoint operators have even order.* A formally self-adjoint differential
+operator of order at most $`2k + 1` has order at most $`2k`. -/
 theorem IsFormalTranspose.mem_differentialOperators_two_mul_of_self {k : ℕ}
     (h : D.IsFormalTranspose D μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (2 * k + 1)) :
     D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ (2 * k) :=
   IsFormalTranspose.mem_differentialOperators_of_neg_one_pow_smul (by simpa using h) hD
 
-/-- **The principal symbol of a formal transpose.** On a boundaryless manifold, if `D'` is a formal
-transpose of `D`, both differential operators of order at most `m`, then
-`σ(D')(ξ) = (-1) ^ m σ(D)(ξ)`. -/
+/-- *The principal symbol of a formal transpose.* On a boundaryless manifold, if {lean}`D'` is a
+formal transpose of {lean}`D`, both differential operators of order at most {lean}`m`, then
+$`\sigma(D')(\xi) = (-1)^m \sigma(D)(\xi)`. -/
 theorem IsFormalTranspose.smoothPrincipalSymbol_eq [BoundarylessManifold I M] {m : ℕ}
     {D D' : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m}
     (h : (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯).IsFormalTranspose D' μ) {x : M}
@@ -569,8 +589,8 @@ variable [MeasurableSpace E] {D D' D₁ D₂ D₁' D₂' : C^∞⟮𝓘(ℝ, E),
 
 /-! ### Directional derivatives -/
 
-/-- **Integration by parts.** With respect to an additive Haar measure, the formal transpose of
-the directional derivative `∂_v` is `-∂_v`. -/
+/-- *Integration by parts.* With respect to an additive Haar measure, the formal transpose of
+the directional derivative $`\partial_v` is $`-\partial_v`. -/
 theorem isFormalTranspose_lineDerivation [FiniteDimensional ℝ E] [BorelSpace E]
     [μ.IsAddHaarMeasure] (v : E) :
     (lineDerivation ℝ v : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯).IsFormalTranspose
@@ -594,8 +614,8 @@ section Coordinates
 variable [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] {ι : Type*} [Fintype ι]
   (v : ι → E)
 
-/-- The formal transpose of the monomial `∂^α` in directional derivatives is `(-1) ^ |α| ∂^α`,
-with respect to an additive Haar measure. -/
+/-- The formal transpose of the monomial $`\partial^\alpha` in directional derivatives is
+$`(-1)^{|\alpha|} \partial^\alpha`, with respect to an additive Haar measure. -/
 theorem isFormalTranspose_multiIndexDeriv (α : ι → ℕ) :
     (multiIndexDeriv (fun i ↦ lineDerivation ℝ (v i))
         (fun i j ↦ commute_lineDerivation (v i) (v j)) α).IsFormalTranspose
@@ -617,8 +637,8 @@ theorem isFormalTranspose_multiIndexDeriv (α : ι → ℕ) :
     rw [hsign]
     exact neg_smul (M := Module.End ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯) _ _
 
-/-- The formal transpose of the monomial `∂^α` in directional derivatives is `(-1) ^ |α| ∂^α`,
-with respect to an additive Haar measure. -/
+/-- The formal transpose of the monomial $`\partial^\alpha` in directional derivatives is
+$`(-1)^{|\alpha|} \partial^\alpha`, with respect to an additive Haar measure. -/
 @[simp]
 theorem formalTranspose_multiIndexDeriv (α : ι → ℕ) :
     (multiIndexDeriv (fun i ↦ lineDerivation ℝ (v i))
@@ -627,9 +647,10 @@ theorem formalTranspose_multiIndexDeriv (α : ι → ℕ) :
         (fun i j ↦ commute_lineDerivation (v i) (v j)) α :=
   (isFormalTranspose_multiIndexDeriv v α).formalTranspose_eq
 
-/-- The formal transpose of the coordinate expression `f ↦ ∑_{|α| ≤ m} c_α ∂^α f` in directional
-derivatives is `g ↦ ∑_{|α| ≤ m} (-1) ^ |α| ∂^α (c_α g)`, with respect to an additive Haar
-measure. -/
+/-- The formal transpose of the coordinate expression
+$`f \mapsto \sum_{|\alpha| \le m} c_\alpha \partial^\alpha f` in directional derivatives is
+$`g \mapsto \sum_{|\alpha| \le m} (-1)^{|\alpha|} \partial^\alpha (c_\alpha g)`, with respect to an
+additive Haar measure. -/
 theorem isFormalTranspose_coordinateOperator [DecidableEq ι] (m : ℕ)
     (c : (ι → ℕ) → C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     (coordinateOperator (fun i ↦ lineDerivation ℝ (v i))
@@ -661,9 +682,10 @@ theorem isFormalTranspose_coordinateOperator [DecidableEq ι] (m : ℕ)
     (tsupport_multiIndexDeriv_apply_subset v α) (hmul _)
   rwa [hα.1, LinearMap.smul_comp] at h
 
-/-- The formal transpose of the coordinate expression `f ↦ ∑_{|α| ≤ m} c_α ∂^α f` in directional
-derivatives is `g ↦ ∑_{|α| ≤ m} (-1) ^ |α| ∂^α (c_α g)`, with respect to an additive Haar
-measure. -/
+/-- The formal transpose of the coordinate expression
+$`f \mapsto \sum_{|\alpha| \le m} c_\alpha \partial^\alpha f` in directional derivatives is
+$`g \mapsto \sum_{|\alpha| \le m} (-1)^{|\alpha|} \partial^\alpha (c_\alpha g)`, with respect to an
+additive Haar measure. -/
 theorem formalTranspose_coordinateOperator [DecidableEq ι] (m : ℕ)
     (c : (ι → ℕ) → C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :
     (coordinateOperator (fun i ↦ lineDerivation ℝ (v i))
@@ -681,8 +703,9 @@ section DifferentialOperator
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] {m k : ℕ}
 
-/-- **Existence of formal transposes.** A differential operator of order at most `m` on `C^∞(E)`
-has a formal transpose of order at most `m`, the same for every additive Haar measure. -/
+/-- *Existence of formal transposes.* A differential operator of order at most {lean}`m` on
+$`C^{\infty}(E)` has a formal transpose of order at most {lean}`m`, the same for every additive Haar
+measure. -/
 theorem exists_isFormalTranspose_of_mem_differentialOperators
     (hD : D ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
       C^∞⟮𝓘(ℝ, E), E; ℝ⟯ m) :
@@ -702,26 +725,27 @@ variable (μ : Measure E) [μ.IsAddHaarMeasure]
     C^∞⟮𝓘(ℝ, E), E; ℝ⟯ m)
 include hD
 
-/-- With respect to an additive Haar measure, `LinearMap.formalTranspose D μ` is a formal
-transpose of a differential operator `D`. -/
+/-- With respect to an additive Haar measure, {lean}`LinearMap.formalTranspose D μ` is a formal
+transpose of a differential operator {lean}`D`. -/
 theorem isFormalTranspose_formalTranspose : D.IsFormalTranspose (D.formalTranspose μ) μ := by
   obtain ⟨D', -, h⟩ := exists_isFormalTranspose_of_mem_differentialOperators hD
   exact (h μ).isFormalTranspose_formalTranspose
 
-/-- On differential operators, `LinearMap.formalTranspose D μ` is characterized as the formal
-transpose of `D` with respect to an additive Haar measure. -/
+/-- On differential operators, {lean}`LinearMap.formalTranspose D μ` is characterized as the formal
+transpose of {lean}`D` with respect to an additive Haar measure. -/
 theorem formalTranspose_eq_iff : D.formalTranspose μ = D' ↔ D.IsFormalTranspose D' μ :=
   (isFormalTranspose_formalTranspose μ hD).formalTranspose_eq_iff
 
-/-- **Integration by parts** for a differential operator `D`: `∫ (D f) g dμ = ∫ f (Dᵗ g) dμ`
-whenever `f` or `g` has compact support. -/
+/-- *Integration by parts* for a differential operator {lean}`D`:
+$`\int (D f)\, g \, d\mu = \int f \,(D^{t} g)\, d\mu` whenever {lean}`f` or {lean}`g` has compact
+support. -/
 theorem integral_apply_mul_eq_integral_mul_formalTranspose_apply {f g : C^∞⟮𝓘(ℝ, E), E; ℝ⟯}
     (hfg : HasCompactSupport f ∨ HasCompactSupport g) :
     ∫ x, D f x * g x ∂μ = ∫ x, f x * D.formalTranspose μ g x ∂μ :=
   (isFormalTranspose_formalTranspose μ hD).integral_mul_eq hfg
 
-/-- The formal transpose of a differential operator of order at most `m` is a differential
-operator of order at most `m`. -/
+/-- The formal transpose of a differential operator of order at most {lean}`m` is a differential
+operator of order at most {lean}`m`. -/
 theorem formalTranspose_mem_differentialOperators :
     D.formalTranspose μ ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
       C^∞⟮𝓘(ℝ, E), E; ℝ⟯ m := by
@@ -812,15 +836,15 @@ section Examples
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- The formal transpose of the directional derivative `∂_v` is `-∂_v`. -/
+/-- The formal transpose of the directional derivative $`\partial_v` is $`-\partial_v`. -/
 @[simp]
 theorem formalTranspose_lineDerivation (v : E) :
     (lineDerivation ℝ v : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯).formalTranspose μ =
       -(lineDerivation ℝ v : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯) :=
   (isFormalTranspose_lineDerivation v).formalTranspose_eq
 
-/-- The formal transpose of the power `∂_v ^ k` of a directional derivative is
-`(-1) ^ k ∂_v ^ k`. -/
+/-- The formal transpose of the power $`\partial_v^k` of a directional derivative is
+$`(-1)^k \partial_v^k`. -/
 @[simp]
 theorem formalTranspose_lineDerivation_pow (v : E) (k : ℕ) :
     ((lineDerivation ℝ v : Module.End ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯) ^ k).formalTranspose μ =
@@ -829,8 +853,8 @@ theorem formalTranspose_lineDerivation_pow (v : E) (k : ℕ) :
   exact ((isFormalTranspose_lineDerivation v).pow (tsupport_lineDerivation_apply_subset v)
     (fun g ↦ by simpa using tsupport_lineDerivation_apply_subset v g) k).formalTranspose_eq
 
-/-- The formal transpose of the first-order operator `c ∂_v` is `-c ∂_v - (∂_v c)`: integration
-by parts also differentiates the coefficient. -/
+/-- The formal transpose of the first-order operator $`c\, \partial_v` is
+$`-c\, \partial_v - (\partial_v c)`: integration by parts also differentiates the coefficient. -/
 theorem formalTranspose_mulLeft_comp_lineDerivation (c : C^∞⟮𝓘(ℝ, E), E; ℝ⟯) (v : E) :
     (mulLeft ℝ c ∘ₗ
         (lineDerivation ℝ v : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯)).formalTranspose μ =

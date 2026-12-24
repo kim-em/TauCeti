@@ -8,67 +8,77 @@ module
 public import TauCeti.Geometry.Manifold.Foliation.LeafwisePath
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.Geometry.Manifold.Foliation.Transversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slidings of leafwise paths between transversals
 
-Let `γ` be a leafwise path of a foliation `F` from a point `ι₀ z₀` of a transversal `ι₀ : N₀ → M`
-to a point of a transversal `ι₁ : N₁ → M`. A sliding of `γ` from `ι₀` to `ι₁` is a continuous
-family `Γ z` of leafwise paths, for `z` in an open neighbourhood `U` of `z₀`, with `Γ z₀ = γ` on
-`[0, 1]` and `Γ z` running from `ι₀ z` to a point `ι₁ (h z)`. The endpoint map `h` slides the
-points of `ι₀` near `z₀` along the leaves to points of `ι₁`, and its germ at `z₀` is the holonomy
-germ of `γ` (Connes; Kordyukov). In `Holonomy`, `TauCeti.Foliation.IsSliding.germ_eq_of_isSliding`
-proves that two slidings of the same path from `ι₀` to `ι₁` have equal endpoint germs under its
-regularity hypotheses. General existence of slidings remains to be proved.
-For a good foliation cover, `EndpointMap` proves that the endpoint map between
-boundaryless transversals is a local diffeomorphism throughout `U`.
+Let $`\gamma` be a leafwise path of a foliation $`F` from a point $`\iota_0 z_0` of a transversal
+$`\iota_0 : N_0 \to M` to a point of a transversal $`\iota_1 : N_1 \to M`. A sliding of $`\gamma`
+from $`\iota_0` to $`\iota_1` is a continuous family $`\Gamma z` of leafwise paths, for $`z` in an
+open neighbourhood $`U` of $`z_0`, with $`\Gamma z_0 = \gamma` on $`[0, 1]` and $`\Gamma z` running
+from $`\iota_0 z` to a point $`\iota_1(h(z))`. The endpoint map $`h` slides the points of $`\iota_0`
+near $`z_0` along the leaves to points of $`\iota_1`, and its germ at $`z_0` is the holonomy germ of
+$`\gamma` (Connes; Kordyukov). In the holonomy file,
+{name (scope := "TauCeti.Geometry.Manifold.Foliation.Holonomy")}`TauCeti.Foliation.IsSliding.germ_eq_of_isSliding`
+proves that two slidings of the same path from $`\iota_0` to $`\iota_1` have equal endpoint germs
+under its regularity hypotheses. General existence of slidings remains to be proved. For a good
+foliation cover, the endpoint-map file proves that the endpoint map between boundaryless
+transversals is a local diffeomorphism throughout $`U`.
 
-Each sliding joins `ι₀ z` and `ι₁ (h z)` by a leafwise path, so these points lie on one leaf.
-When `ι₁` is an inducing map, the endpoint map is continuous; when `ι₁` is injective, it takes
-`z₀` to the point of `ι₁` at which `γ` ends. Transversals are both. A sliding restricts to smaller
-open neighbourhoods of `z₀`, and the constant path at a point of a continuous `ι` slides from
-`ι` to itself with the identity as endpoint map. Slidings of two consecutive leafwise paths
-concatenate, when the first endpoint map is continuous, to a sliding of the concatenated path
-whose endpoint map is the composite of the two endpoint maps; this is the functoriality of
-holonomy, `hol(γ₂ · γ₁) = hol(γ₂) ∘ hol(γ₁)`, at the level of slidings.
+Each sliding joins $`\iota_0 z` and $`\iota_1(h(z))` by a leafwise path, so these points lie on one
+leaf. When $`\iota_1` is an inducing map, the endpoint map is continuous; when $`\iota_1` is
+injective, it takes $`z_0` to the point of $`\iota_1` at which $`\gamma` ends. Transversals are
+both. A sliding restricts to smaller open neighbourhoods of $`z_0`, and the constant path at a point
+of a continuous $`\iota` slides from $`\iota` to itself with the identity as endpoint map. Slidings
+of two consecutive leafwise paths concatenate, when the first endpoint map is continuous, to a
+sliding of the concatenated path whose endpoint map is the composite of the two endpoint maps; this
+is the functoriality of holonomy,
+$`\operatorname{hol}(\gamma_2 \cdot \gamma_1) = \operatorname{hol}(\gamma_2) \circ \operatorname{hol}(\gamma_1)`,
+at the level of slidings.
 
-For the foliation of a normed space by the translates of a subspace `S`, a straight leafwise
-path slides between two parallel affine transversals by translating it, and the endpoint map is a
-translation. For the lines of slope `θ` in `ℝ²`, this computes the holonomy of the leaf segment
-from the vertical axis to the line `{1} × ℝ` as `v ↦ v + θ`
-(`TauCeti.Foliation.isSliding_slope`).
+For the foliation of a normed space by the translates of a subspace $`S`, a straight leafwise path
+slides between two parallel affine transversals by translating it, and the endpoint map is a
+translation. For the lines of slope $`\theta` in $`\mathbb{R}^2`, this computes the holonomy of the
+leaf segment from the vertical axis to the line $`\{1\} \times \mathbb{R}` as
+$`v \mapsto v + \theta` ({forward}`TauCeti.Foliation.isSliding_slope`).
 
 ## Main definitions
 
-* `TauCeti.Foliation.IsSliding F ι₀ ι₁ γ z₀ U Γ h`: the family `Γ` of leafwise paths, over the open
-  neighbourhood `U` of `z₀`, slides `γ` from `ι₀` to `ι₁` with endpoint map `h`.
+* {forward}`TauCeti.Foliation.IsSliding`, applied to
+  $`F, \iota_0, \iota_1, \gamma, z_0, U, \Gamma, h`: the family $`\Gamma` of leafwise paths, over
+  the open neighbourhood $`U` of $`z_0`, slides $`\gamma` from $`\iota_0` to $`\iota_1` with
+  endpoint map $`h`.
 
 ## Main results
 
-* `TauCeti.Foliation.IsSliding.sameLeaf`: a sliding moves points along leaves.
-* `TauCeti.Foliation.IsSliding.continuousOn`: the endpoint map of a sliding into an inducing map is
-  continuous.
-* `TauCeti.Foliation.IsSliding.apply_eq_of_injective`: the endpoint map of a sliding into an
-  injective map sends `z₀` to the point at which `γ` ends.
-* `TauCeti.Foliation.IsSliding.trans`: slidings of two consecutive leafwise paths concatenate to a
-  sliding of the concatenated path, whose endpoint map is the composite of the two endpoint maps.
-* `TauCeti.Foliation.IsSliding.eventually_apply_mem`: at a fixed time, the slid path stays in any
-  given neighbourhood of the base path's point for parameters near `z₀`.
-* `TauCeti.Foliation.IsSliding.eventually_snd_eq`: near a time when the base path lies in a
+* {forward}`TauCeti.Foliation.IsSliding.sameLeaf`: a sliding moves points along leaves.
+* {forward}`TauCeti.Foliation.IsSliding.continuousOn`: the endpoint map of a sliding into an
+  inducing map is continuous.
+* {forward}`TauCeti.Foliation.IsSliding.apply_eq_of_injective`: the endpoint map of a sliding into
+  an injective map sends $`z_0` to the point at which $`\gamma` ends.
+* {forward}`TauCeti.Foliation.IsSliding.trans`: slidings of two consecutive leafwise paths
+  concatenate to a sliding of the concatenated path, whose endpoint map is the composite of the two
+  endpoint maps.
+* {forward}`TauCeti.Foliation.IsSliding.eventually_apply_mem`: at a fixed time, the slid path stays
+  in any given neighbourhood of the base path's point for parameters near $`z_0`.
+* {forward}`TauCeti.Foliation.IsSliding.eventually_snd_eq`: near a time when the base path lies in a
   foliation chart, the slid paths have the same transverse coordinate as at the original time
-  for parameters sufficiently close to `z₀`.
-* `TauCeti.Foliation.IsFoliationChart.exists_isSliding_of_snd_eq`: horizontal segments slide
-  between continuous families of points with matching transverse coordinates.
-* `TauCeti.Foliation.isSliding_const`: constant paths slide with the identity endpoint map.
-* `TauCeti.Foliation.isSliding_ofSubmodule_add_smul`: straight leafwise paths slide between
+  for parameters sufficiently close to $`z_0`.
+* {forward}`TauCeti.Foliation.IsFoliationChart.exists_isSliding_of_snd_eq`: horizontal segments
+  slide between continuous families of points with matching transverse coordinates.
+* {forward}`TauCeti.Foliation.isSliding_const`: constant paths slide with the identity endpoint map.
+* {forward}`TauCeti.Foliation.isSliding_ofSubmodule_add_smul`: straight leafwise paths slide between
   parallel affine transversals with a translation as endpoint map.
-* `TauCeti.Foliation.isSliding_slope`: the holonomy of the lines of slope `θ` from the vertical
-  axis to the line `{1} × ℝ` is `v ↦ v + θ`.
+* {forward}`TauCeti.Foliation.isSliding_slope`: the holonomy of the lines of slope $`\theta` from
+  the vertical axis to the line $`\{1\} \times \mathbb{R}` is $`v \mapsto v + \theta`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter II, §8.α, p. 123.
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008), §2.2;
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter II, §8.α, p. 123.
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008), §2.2;
   arXiv:math/0504095v2, p. 8.
 -/
 
@@ -89,10 +99,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (F : Foliation I n M k)
   {N₀ N₁ : Type*} [TopologicalSpace N₀]
 
-/-- A sliding of the leafwise path `γ` from `ι₀` to `ι₁` over `U`: `U` is an open neighbourhood of
-`z₀`, and `Γ` is a family of leafwise paths, jointly continuous on `U × [0, 1]`, with `Γ z` running
-from `ι₀ z` to `ι₁ (h z)` and `Γ z₀ = γ` on `[0, 1]`. When `ι₀` and `ι₁` are transversals, the
-germ of the endpoint map `h` at `z₀` is the holonomy germ of `γ`. -/
+/-- A sliding of the leafwise path {lean}`γ` from {lean}`ι₀` to {lean}`ι₁` over {lean}`U`: {lean}`U`
+is an open neighbourhood of {lean}`z₀`, and {lean}`Γ` is a family of leafwise paths, jointly
+continuous on $`U \times [0, 1]`, with $`\Gamma z` running from $`\iota_0 z` to $`\iota_1(h(z))` and
+{lean}`Γ z₀ = γ` on $`[0, 1]`. When {lean}`ι₀` and {lean}`ι₁` are transversals, the germ of the
+endpoint map {lean}`h` at {lean}`z₀` is the holonomy germ of {lean}`γ`. -/
 structure IsSliding (ι₀ : N₀ → M) (ι₁ : N₁ → M) (γ : ℝ → M) (z₀ : N₀) (U : Set N₀)
     (Γ : N₀ → ℝ → M) (h : N₀ → N₁) : Prop where
   /-- The parameter set of a sliding is open. -/
@@ -103,11 +114,11 @@ structure IsSliding (ι₀ : N₀ → M) (ι₁ : N₁ → M) (γ : ℝ → M) (
   continuousOn_uncurry : ContinuousOn (Function.uncurry Γ) (U ×ˢ Icc 0 1)
   /-- The paths of a sliding are leafwise. -/
   isLeafwisePath : ∀ z ∈ U, F.IsLeafwisePath (Γ z)
-  /-- The path `Γ z` of a sliding starts at `ι₀ z`. -/
+  /-- The path {lean}`Γ z` of a sliding starts at {lean}`ι₀ z`. -/
   apply_zero : ∀ z ∈ U, Γ z 0 = ι₀ z
-  /-- The path `Γ z` of a sliding ends at `ι₁ (h z)`. -/
+  /-- The path {lean}`Γ z` of a sliding ends at {lean}`ι₁ (h z)`. -/
   apply_one : ∀ z ∈ U, Γ z 1 = ι₁ (h z)
-  /-- The path of a sliding at the base point is `γ` on `[0, 1]`. -/
+  /-- The path of a sliding at the base point is {lean}`γ` on $`[0, 1]`. -/
   eqOn : EqOn (Γ z₀) γ (Icc 0 1)
 
 variable {F} {ι₀ : N₀ → M} {ι₁ : N₁ → M} {γ : ℝ → M} {z₀ : N₀} {U : Set N₀}
@@ -130,35 +141,36 @@ theorem recenter (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) {z : N₀} (hz : 
 theorem isLeafwisePath_path (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) : F.IsLeafwisePath γ :=
   (hs.isLeafwisePath z₀ hs.mem).congr fun _ ht ↦ (hs.eqOn ht).symm
 
-/-- A path that has a sliding from `ι₀` starts at `ι₀ z₀`. -/
+/-- A path that has a sliding from {lean}`ι₀` starts at {lean}`ι₀ z₀`. -/
 theorem path_zero (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) : γ 0 = ι₀ z₀ :=
   (hs.eqOn (left_mem_Icc.2 zero_le_one)).symm.trans (hs.apply_zero z₀ hs.mem)
 
-/-- A path that has a sliding to `ι₁` ends at the image under `ι₁` of the endpoint map at `z₀`. -/
+/-- A path that has a sliding to {lean}`ι₁` ends at the image under {lean}`ι₁` of the endpoint map
+at {lean}`z₀`. -/
 theorem path_one (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) : γ 1 = ι₁ (h z₀) :=
   (hs.eqOn (right_mem_Icc.2 zero_le_one)).symm.trans (hs.apply_one z₀ hs.mem)
 
-/-- When `ι₁` is injective, the endpoint map of a sliding sends `z₀` to the point of `ι₁` at which
-the path ends. -/
+/-- When {lean}`ι₁` is injective, the endpoint map of a sliding sends {lean}`z₀` to the point of
+{lean}`ι₁` at which the path ends. -/
 theorem apply_eq_of_injective (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h)
     (hι₁ : Function.Injective ι₁) {z₁ : N₁} (h₁ : γ 1 = ι₁ z₁) : h z₀ = z₁ :=
   hι₁ (hs.path_one.symm.trans h₁)
 
-/-- A sliding moves points along the leaves: `ι₀ z` and `ι₁ (h z)` lie on one leaf. -/
+/-- A sliding moves points along the leaves: {lean}`ι₀ z` and {lean}`ι₁ (h z)` lie on one leaf. -/
 theorem sameLeaf (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) {z : N₀} (hz : z ∈ U) :
     F.SameLeaf (ι₀ z) (ι₁ (h z)) := by
   rw [← hs.apply_zero z hz, ← hs.apply_one z hz]
   exact (hs.isLeafwisePath z hz).sameLeaf (left_mem_Icc.2 zero_le_one)
     (right_mem_Icc.2 zero_le_one)
 
-/-- The endpoint of the path `Γ z` depends continuously on `z`. -/
+/-- The endpoint of the path $`\Gamma z` depends continuously on $`z`. -/
 theorem continuousOn_apply_one (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) :
     ContinuousOn (fun z ↦ Γ z 1) U :=
   hs.continuousOn_uncurry.comp (continuousOn_id.prodMk continuousOn_const) fun _ hz ↦
     ⟨hz, right_mem_Icc.2 zero_le_one⟩
 
-/-- When `ι₁` is an inducing map, for instance an embedding or a transversal, the endpoint map of a
-sliding is continuous on its parameter set. -/
+/-- When {lean}`ι₁` is an inducing map, for instance an embedding or a transversal, the endpoint map
+of a sliding is continuous on its parameter set. -/
 theorem continuousOn [TopologicalSpace N₁] (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h)
     (hι₁ : IsInducing ι₁) : ContinuousOn h U :=
   hι₁.continuousOn_iff.2 <| hs.continuousOn_apply_one.congr fun z hz ↦ (hs.apply_one z hz).symm
@@ -174,14 +186,17 @@ theorem mono (hs : F.IsSliding ι₀ ι₁ γ z₀ U Γ h) {V : Set N₀} (hV : 
   apply_one z hz := hs.apply_one z (hVU hz)
   eqOn := hs.eqOn
 
-/-- **Slidings compose.** Let `Γ` slide the leafwise path `γ` from `ι₀` to `ι₁` over `U` with
-endpoint map `h`, and let `Γ₂` slide `γ₂` from `ι₁`, starting at the point `h z₀` where `γ` ends, to
-`ι₂` with endpoint map `h₂`. If `h` is continuous on `U`, which holds when `ι₁` is an inducing map
-such as a transversal (`TauCeti.Foliation.IsSliding.continuousOn`), then the concatenations
-`TauCeti.curveConcatIcc (Γ z) (Γ₂ (h z))` slide the concatenation `TauCeti.curveConcatIcc γ γ₂`
-from `ι₀` to `ι₂` over `U ∩ h ⁻¹' U₂`, with the composite `h₂ ∘ h` as endpoint map. Once holonomy
-germs are known not to depend on the sliding, this is the functoriality of holonomy,
-`hol(γ₂ · γ) = hol(γ₂) ∘ hol(γ)`. -/
+/-- *Slidings compose.* Let {lean}`Γ` slide the leafwise path {lean}`γ` from {lean}`ι₀` to
+{lean}`ι₁` over {lean}`U` with endpoint map {lean}`h`, and let {lean}`Γ₂` slide {lean}`γ₂` from
+{lean}`ι₁`, starting at the point {lean}`h z₀` where {lean}`γ` ends, to {lean}`ι₂` with endpoint map
+{lean}`h₂`. If {lean}`h` is continuous on {lean}`U`, which holds when {lean}`ι₁` is an inducing map
+such as a transversal ({name}`TauCeti.Foliation.IsSliding.continuousOn`), then the concatenations
+{lean}`fun z ↦ TauCeti.curveConcatIcc (Γ z) (Γ₂ (h z))` slide the concatenation
+{lean}`TauCeti.curveConcatIcc γ γ₂` from {lean}`ι₀` to {lean}`ι₂` over {lean}`U ∩ h ⁻¹' U₂`, with
+the composite $`h_2 \circ h` as endpoint map. Once holonomy germs are known not to depend on the
+sliding, this is the functoriality of holonomy,
+$`\operatorname{hol}(\gamma_2 \cdot \gamma) = \operatorname{hol}(\gamma_2) \circ \operatorname{hol}(\gamma)`.
+-/
 theorem trans {N₂ : Type*} [TopologicalSpace N₁] {ι₂ : N₂ → M} {γ₂ : ℝ → M} {U₂ : Set N₁}
     {Γ₂ : N₁ → ℝ → M} {h₂ : N₁ → N₂} (hs₁ : F.IsSliding ι₀ ι₁ γ z₀ U Γ h)
     (hs₂ : F.IsSliding ι₁ ι₂ γ₂ (h z₀) U₂ Γ₂ h₂) (hh : ContinuousOn h U) :
@@ -259,7 +274,7 @@ theorem eventually_snd_eq
 end IsSliding
 
 /-- If two locally continuous families of points lie in the same plaque for each parameter
-near `z₀`, horizontal segments in the chart give a sliding with endpoint map `f`. -/
+near {lean}`z₀`, horizontal segments in the chart give a sliding with endpoint map {lean}`f`. -/
 theorem IsFoliationChart.exists_isSliding_of_snd_eq
     {P Q : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup Q] [NormedSpace ℝ Q] {m : ℕ∞ω}
@@ -297,9 +312,9 @@ theorem IsFoliationChart.exists_isSliding_of_snd_eq
     simp [Δ, b, hsrc₁ z hz]
 
 variable (F) in
-/-- **Constant paths slide with the identity.** The constant path at a point `ι z₀` of a continuous
-map `ι` slides from `ι` to itself through the constant paths at the points of `ι`, with the
-identity as endpoint map. -/
+/-- *Constant paths slide with the identity.* The constant path at a point {lean}`ι z₀` of a
+continuous map {lean}`ι` slides from {lean}`ι` to itself through the constant paths at the points of
+{lean}`ι`, with the identity as endpoint map. -/
 theorem isSliding_const {ι : N₀ → M} (hι : Continuous ι) (z₀ : N₀) :
     F.IsSliding ι ι (fun _ ↦ ι z₀) z₀ univ (fun z _ ↦ ι z) id where
   isOpen := isOpen_univ
@@ -315,11 +330,11 @@ section ofSubmodule
 variable (S : Submodule ℝ E) [FiniteDimensional ℝ S] (hn : 1 ≤ n)
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Translation holonomy of a linear foliation.** In the foliation of `E` by the translates of
-`S`, let `ι₀ z = c₀ + L z` and `ι₁ z = c₁ + L z` be parallel affine maps, and let `v ∈ S` and `w`
-satisfy `c₀ + v = c₁ + L w`. Then the straight leafwise path `t ↦ ι₀ z₀ + t • v` slides from `ι₀`
-to `ι₁` through the parallel paths `t ↦ ι₀ z + t • v`, with the translation `z ↦ z + w` as endpoint
-map. -/
+/-- *Translation holonomy of a linear foliation.* In the foliation of {lean}`E` by the translates of
+{lean}`S`, let $`\iota_0 z = c_0 + L z` and $`\iota_1 z = c_1 + L z` be parallel affine maps, and
+let $`v \in S` and {lean}`w` satisfy {lean}`c₀ + v = c₁ + L w`. Then the straight leafwise path
+$`t \mapsto \iota_0 z_0 + t \cdot v` slides from $`\iota_0` to $`\iota_1` through the parallel paths
+$`t \mapsto \iota_0 z + t \cdot v`, with the translation $`z \mapsto z + w` as endpoint map. -/
 theorem isSliding_ofSubmodule_add_smul (L : G →L[ℝ] E) {c₀ c₁ v : E} (hv : v ∈ S) {w : G}
     (hw : c₀ + v = c₁ + L w) (z₀ : G) :
     (ofSubmodule S hn).IsSliding (fun z ↦ c₀ + L z) (fun z ↦ c₁ + L z)
@@ -342,10 +357,11 @@ section slope
 
 variable (hn : 1 ≤ n)
 
-/-- **Holonomy of the lines of slope `θ`.** On `ℝ²` foliated by the lines of slope `θ`, the leaf
-segment `t ↦ (t, v₀ + θ t)` from `(0, v₀)` to `(1, v₀ + θ)` slides from the vertical axis
-`{0} × ℝ` to the line `{1} × ℝ` through the parallel segments `t ↦ (t, v + θ t)`, with endpoint
-map `v ↦ v + θ`. -/
+/-- *Holonomy of the lines of slope {lean}`θ`.* On $`\mathbb{R}^2` foliated by the lines of slope
+{lean}`θ`, the leaf segment $`t \mapsto (t, v_0 + \theta t)` from $`(0, v_0)` to
+$`(1, v_0 + \theta)` slides from the vertical axis $`\{0\} \times \mathbb{R}` to the line
+$`\{1\} \times \mathbb{R}` through the parallel segments $`t \mapsto (t, v + \theta t)`, with
+endpoint map $`v \mapsto v + \theta`. -/
 theorem isSliding_slope (θ v₀ : ℝ) :
     (ofSubmodule (Submodule.span ℝ {((1 : ℝ), θ)}) hn).IsSliding
       (fun v : ℝ ↦ ((0 : ℝ), v)) (fun v : ℝ ↦ ((1 : ℝ), v)) (fun t ↦ (t, v₀ + θ * t)) v₀ univ

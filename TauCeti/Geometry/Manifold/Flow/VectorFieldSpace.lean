@@ -9,48 +9,55 @@ public import TauCeti.Geometry.Manifold.Flow.Persistence
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Evaluation
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nondegenerate closed orbits in a compact window are an open condition on `C^k` vector fields
+# Nondegenerate closed orbits in a compact window are an open condition on $`C^k` vector fields
 
-Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
-space, and `k ≥ 1`. The `C^k` vector fields on `M` are the `C^k` sections
-`Cₛ^k⟮I; E, TangentSpace I⟯` of the tangent bundle, with the frame topology
-`ContMDiffSection.frameTopology` of any covering system of smooth frames. On a compact manifold
-this topology does not depend on the frame system
-(`ContMDiffSection.frameTopology_eq_of_extChartAt_interior_cover`), and it is the topology of the
-Banach norm of any finite chart-frame atlas (`ContMDiffSection.finiteAtlasNormedAddCommGroup`,
-`ContMDiffSection.completeSpace_finiteAtlas`). For such a norm, evaluation `(X, x) ↦ X x` is
-jointly `C^k` (`ContMDiffSection.contMDiff_totalSpace_eval_finiteAtlas`), so the tautological
-family `X ↦ X`, indexed by the space of all `C^k` vector fields, is a jointly `C¹` family of vector
-fields indexed by a Banach space, to which the persistence results of
-`TauCeti.Geometry.Manifold.Flow.Persistence` apply. Every `C¹` vector field on a compact manifold
-is complete, so no flow-domain conditions remain.
+Let $`M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
+space, and $`k \ge 1`. The $`C^k` vector fields on $`M` are the $`C^k` sections
+$`C^k_s(I; E, \operatorname{TangentSpace}(I))` of the tangent bundle, with the frame topology
+{name}`ContMDiffSection.frameTopology` of any covering system of smooth frames. On a compact
+manifold this topology does not depend on the frame system
+({name}`ContMDiffSection.frameTopology_eq_of_extChartAt_interior_cover`), and it is the topology of
+the Banach norm of any finite chart-frame atlas
+({name}`ContMDiffSection.finiteAtlasNormedAddCommGroup`,
+{name}`ContMDiffSection.completeSpace_finiteAtlas`). For such a norm, evaluation
+$`(X, x) \mapsto X x` is jointly $`C^k`
+({name}`ContMDiffSection.contMDiff_totalSpace_eval_finiteAtlas`), so the tautological family
+$`X \mapsto X`, indexed by the space of all $`C^k` vector fields, is a jointly $`C^1` family of
+vector fields indexed by a Banach space, to which the persistence results of
+{module}`TauCeti.Geometry.Manifold.Flow.Persistence` apply. Every $`C^1` vector field on a compact
+manifold is complete, so no flow-domain conditions remain.
 
-A closed orbit of `X` through `x` with return time `t` is *nondegenerate* when, for some local
-section `{g = g x}` transverse to `X` at `x`, `1` is not an eigenvalue of the linearized return map
-`TauCeti.returnDerivative X g t x`; by `TauCeti.hasEigenvalue_returnDerivative_iff` this does not
-depend on the section or on the point of the orbit. A zero of `X` solves `Φ_t(x) = x` for every `t`
-and has no transverse section, so it is never nondegenerate.
+A closed orbit of $`X` through $`x` with return time $`t` is _nondegenerate_ when, for some local
+section $`\{g = g(x)\}` transverse to $`X` at $`x`, $`1` is not an eigenvalue of the linearized
+return map {name}`TauCeti.returnDerivative` applied to $`X`, $`g`, $`t` and $`x`; by
+{name}`TauCeti.hasEigenvalue_returnDerivative_iff` this does not depend on the section or on the
+point of the orbit. A zero of $`X` solves $`\Phi_t(x) = x` for every $`t` and has no transverse
+section, so it is never nondegenerate.
 
-For every compact set `S` of pairs `(t, x)`, the `C^k` vector fields all of whose closed-orbit
-solutions `Φ_t(x) = x` in `S` are nondegenerate form an open set
-(`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`). A window `S = [a, b] × K`
-contains the multiple covers of a closed orbit whose return times lie in `[a, b]`, so iterates are
-included. The windows of closed orbits contained in a compact set, on a manifold that need not be
-compact, and the `Gδ` and residual statements of the Kupka–Smale theorem for closed orbits are in
-`TauCeti.Geometry.Manifold.Flow.GenericNondegeneracy`.
+For every compact set $`S` of pairs $`(t, x)`, the $`C^k` vector fields all of whose closed-orbit
+solutions $`\Phi_t(x) = x` in $`S` are nondegenerate form an open set
+({forward}`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`). A window
+$`S = [a, b] \times K` contains the multiple covers of a closed orbit whose return times lie in
+$`[a, b]`, so iterates are included. The windows of closed orbits contained in a compact set, on a
+manifold that need not be compact, and the $`G_\delta` and residual statements of the Kupka–Smale
+theorem for closed orbits are in
+{module -checked}`TauCeti.Geometry.Manifold.Flow.GenericNondegeneracy`.
 
 ## Main results
 
-* `TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`: the `C^k` vector
+* {forward}`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative`: the $`C^k` vector
   fields whose closed orbits in a compact window are nondegenerate form an open set.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (persistence of closed orbits and the Kupka–Smale theorem).
 -/
 
@@ -81,9 +88,9 @@ variable {k : ℕ} {ι : Type*} [Fintype ι]
 
 include hK
 
-/-- The closed-orbit solutions of `X₀` in a compact window `S` that are all nondegenerate stay
-nondegenerate for every `C^k` vector field `X` near `X₀` (`k ≥ 1`) in a finite-atlas `C^k`
-norm. -/
+/-- The closed-orbit solutions of {lean}`X₀` in a compact window {lean}`S` that are all
+nondegenerate stay nondegenerate for every $`C^k` vector field $`X` near {lean}`X₀` ($`k \ge 1`) in
+a finite-atlas $`C^k` norm. -/
 private theorem eventually_forall_not_hasEigenvalue_returnDerivative_finiteAtlas (hk : 1 ≤ k)
     {S : Set (ℝ × M)} (hS : IsCompact S) {X₀ : Cₛ^k⟮I; E, TangentSpace (M := M) I⟯}
     (hX₀ : ∀ x ∈ S, flowOf X₀ x.1 x.2 = x.2 → ∃ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g x.2 ∧
@@ -108,13 +115,13 @@ variable (k : ℕ) {κ : Type*} (e : κ → Trivialization E (π E (TangentSpace
   [∀ j, MemTrivializationAtlas (e j)]
   (U : κ → Opens M) (hU : ∀ j, (U j : Set M) ⊆ (e j).baseSet)
 
-/-- **Nondegeneracy of the closed orbits in a compact window is open in the space of `C^k` vector
-fields.** Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a
-finite-dimensional real space, `k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology
-of any covering system of smooth frames, which is the topology of every finite-atlas `C^k` norm.
-For every compact set `S` of pairs `(t, x)`, the `C^k` vector fields `X` such that every
-closed-orbit solution `flowOf X t x = x` with `(t, x) ∈ S` is nondegenerate at return time `t` for
-some transverse section form an open set. -/
+/-- *Nondegeneracy of the closed orbits in a compact window is open in the space of $`C^k` vector
+fields.* Let {lean}`M` be a compact Hausdorff boundaryless smooth manifold modelled on a
+finite-dimensional real space, $`k \ge 1`, and give the $`C^k` vector fields on {lean}`M` the frame
+topology of any covering system of smooth frames, which is the topology of every finite-atlas $`C^k`
+norm. For every compact set {lean}`S` of pairs $`(t, x)`, the $`C^k` vector fields $`X` such that
+every closed-orbit solution $`\operatorname{flowOf}(X, t, x) = x` with $`(t, x) \in S` is
+nondegenerate at return time $`t` for some transverse section form an open set. -/
 theorem isOpen_setOf_forall_not_hasEigenvalue_returnDerivative (hk : 1 ≤ k)
     (hcover : ∀ y : M, ∃ j, y ∈ U j) {S : Set (ℝ × M)} (hS : IsCompact S) :
     letI := frameTopology (I := I) (n := k) e U hU

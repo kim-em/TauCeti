@@ -17,73 +17,79 @@ public import TauCeti.Topology.ContinuousMap.CompactConvergence.Group
 public import TauCeti.Topology.Homotopy.Homotopic.With
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.MappingSpace
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of periodic orbits of converging vector fields
 
-Let `X a` be a family of time-dependent vector fields on a manifold `M`, indexed by the points `a`
-of a topological space `P`, depending continuously on `(a, t, x)` as a map to the tangent bundle.
-Let `a n → a₀`, and for each `n` let `γ n` be a `1`-periodic solution of `X (a n)`. If the orbits
-stay in a compact set `K`, then a subsequence of them converges to a `1`-periodic solution `γ₀` of
-the limit field `X a₀` (`TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`). If
-the orbits `γ n` are contractible, so is `γ₀`, provided `M` is locally equiconnected
-(`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly`), as every compact
-Hausdorff boundaryless smooth manifold of finite dimension is
-(`Manifold.locallyEquiconnectedSpace`).
+Let $`X a` be a family of time-dependent vector fields on a manifold $`M`, indexed by the points
+$`a` of a topological space $`P`, depending continuously on $`(a, t, x)` as a map to the tangent
+bundle. Let $`a n \to a_0`, and for each $`n` let $`\gamma n` be a $`1`-periodic solution of
+$`X (a n)`. If the orbits stay in a compact set $`K`, then a subsequence of them converges to a
+$`1`-periodic solution $`\gamma_0` of the limit field $`X a_0`
+({forward}`TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`). If the orbits
+$`\gamma n` are contractible, so is $`\gamma_0`, provided $`M` is locally equiconnected
+({forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly`), as every
+compact Hausdorff boundaryless smooth manifold of finite dimension is
+({name}`Manifold.locallyEquiconnectedSpace`).
 
-Convergence is measured through a `C¹` map `e : M → F` into a finite-dimensional normed space,
-injective on `K` and with injective differential at the points of `K`: the loops `e ∘ γ n`
-converge uniformly to `e ∘ γ₀`, and the loops `γ n` converge pointwise in `M`. On a compact
-boundaryless manifold such a map exists by Whitney's embedding theorem, and the contractible
-`1`-periodic solutions of `X (a n)` have a subsequence converging pointwise to a contractible
-`1`-periodic solution of `X a₀`
-(`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto`). Since the velocities of
-the solutions are the values of the converging fields along them, the convergence is in fact `C¹`:
-the points with their velocities converge jointly in the time in the tangent bundle
-(`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`).
+Convergence is measured through a $`C^1` map $`e : M \to F` into a finite-dimensional normed space,
+injective on $`K` and with injective differential at the points of $`K`: the loops
+$`e \circ \gamma n` converge uniformly to $`e \circ \gamma_0`, and the loops $`\gamma n` converge
+pointwise in $`M`. On a compact boundaryless manifold such a map exists by Whitney's embedding
+theorem, and the contractible $`1`-periodic solutions of $`X (a n)` have a subsequence converging
+pointwise to a contractible $`1`-periodic solution of $`X a_0`
+({forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto`). Since the
+velocities of the solutions are the values of the converging fields along them, the convergence is
+in fact $`C^1`: the points with their velocities converge jointly in the time in the tangent bundle
+({forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`).
 
 This is the compactness step in the spectrality of Floer-theoretic spectral invariants for
-degenerate Hamiltonians: approximating a Hamiltonian `H` by nondegenerate Hamiltonians `Hₙ`, the
-values of a spectral invariant at `Hₙ` are actions of contractible `1`-periodic orbits of `Hₙ`,
+degenerate Hamiltonians: approximating a Hamiltonian $`H` by nondegenerate Hamiltonians $`H_n`, the
+values of a spectral invariant at $`H_n` are actions of contractible $`1`-periodic orbits of $`H_n`,
 and by the Arzelà–Ascoli theorem a subsequence of these orbits converges to a contractible
-`1`-periodic orbit of `H`. The family `X` is then the family of Hamiltonian vector fields, indexed
-by a space of Hamiltonians.
+$`1`-periodic orbit of $`H`. The family $`X` is then the family of Hamiltonian vector fields,
+indexed by a space of Hamiltonians.
 
 ## Implementation notes
 
-The pushforward `G (a, t, p) = d e_p (X a t p)` is continuous, hence bounded on the compact sets
-`{a n} ∪ {a₀} × [-T, T] × K`. So the loops `e ∘ γ n` have uniformly bounded velocities, and the
-Arzelà–Ascoli theorem for periodic loops
-(`TauCeti.exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le`) gives a subsequence
-converging uniformly to a periodic loop `y` in the closed set `e(K)`. The integral equations
-`e (γ n t) - e (γ n 0) = ∫₀ᵗ G (a n, τ, γ n τ) dτ` pass to the limit by dominated convergence,
-since the integrands converge pointwise (`TauCeti.hasDerivAt_of_tendsto_of_norm_le`). So `y` solves
-the pushforward of `X a₀` along `e`, and since `d e` is injective, `y = e ∘ γ₀` for a periodic
-solution `γ₀` of `X a₀` in `K` (`TauCeti.exists_mem_periodicSolutions_comp_eq`).
+The pushforward $`G(a, t, p) = d e_p (X a t p)` is continuous, hence bounded on the compact sets
+$`\{a n\} \cup \{a_0\} \times [-T, T] \times K`. So the loops $`e \circ \gamma n` have uniformly
+bounded velocities, and the Arzelà–Ascoli theorem for periodic loops
+({name}`TauCeti.exists_strictMono_tendstoUniformly_of_periodic_of_norm_deriv_le`) gives a
+subsequence converging uniformly to a periodic loop $`y` in the closed set $`e(K)`. The integral
+equations $`e(\gamma n t) - e(\gamma n 0) = \int_0^t G(a n, \tau, \gamma n \tau) \, d\tau` pass to
+the limit by dominated convergence, since the integrands converge pointwise
+({name}`TauCeti.hasDerivAt_of_tendsto_of_norm_le`). So $`y` solves the pushforward of $`X a_0` along
+$`e`, and since $`d e` is injective, $`y = e \circ \gamma_0` for a periodic solution $`\gamma_0` of
+$`X a_0` in $`K` ({name}`TauCeti.exists_mem_periodicSolutions_comp_eq`).
 
-For contractibility, the loops converge in the mapping space `C(ℝ ⧸ ℤ, M)`, measured through the
-closed embedding `e` of `K` (`IsCompact.tendsto_of_tendstoLocallyUniformly_comp`). If `M` is locally
-equiconnected, so is this mapping space (`TauCeti.instLocallyEquiconnectedSpaceContinuousMap`), so
-the path component of the limit loop is
-open, and the limit loop is joined to, hence homotopic to (`ContinuousMap.homotopic_iff_joined`),
-the contractible loops `γ n` for large `n`.
+For contractibility, the loops converge in the mapping space $`C(\mathbb{R} / \mathbb{Z}, M)`,
+measured through the closed embedding $`e` of $`K`
+({name}`IsCompact.tendsto_of_tendstoLocallyUniformly_comp`). If $`M` is locally equiconnected, so is
+this mapping space ({name}`TauCeti.instLocallyEquiconnectedSpaceContinuousMap`), so the path
+component of the limit loop is open, and the limit loop is joined to, hence homotopic to
+({name}`ContinuousMap.homotopic_iff_joined`), the contractible loops $`\gamma n` for large $`n`.
 
 ## Main results
 
-* `TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`: periodic orbits in a compact
-  set have a subsequence converging to a periodic orbit of the limit field.
-* `TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly`: the same for
-  contractible periodic orbits, on a locally equiconnected manifold.
-* `TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`: on a
+* {forward}`TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`: periodic orbits in a
+  compact set have a subsequence converging to a periodic orbit of the limit field.
+* {forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly`: the same
+  for contractible periodic orbits, on a locally equiconnected manifold.
+* {forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle`: on a
   compact boundaryless manifold, contractible periodic orbits have a subsequence converging in
-  `C¹` to a contractible periodic orbit of the limit field.
-* `TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto`: its pointwise form.
+  $`C^1` to a contractible periodic orbit of the limit field.
+* {forward}`TauCeti.exists_strictMono_mem_contractiblePeriodicSolutions_tendsto`: its pointwise
+  form.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §5.1.1, proof of Proposition 5.8.
-* M. Schwarz, *On the action spectrum for closed symplectically aspherical manifolds*, Pacific J.
+* M. Schwarz, _On the action spectrum for closed symplectically aspherical manifolds_, Pacific J.
   Math. 193 (2000), 419–461.
 -/
 
@@ -104,13 +110,13 @@ section Embedded
 variable [IsManifold I 1 M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {e : M → F}
 
-/-- **Periodic orbits of converging vector fields accumulate at a periodic orbit.** Let `X a` be a
-family of time-dependent vector fields on `M`, continuous in `(a, t, x)` as a map to the tangent
-bundle, let `a n → a₀`, and let `γ n` be `1`-periodic solutions of `X (a n)` with values in a
-compact set `K`. Let `e : M → F` be a `C¹` map into a finite-dimensional normed space, injective
-on `K` and with injective differential at the points of `K`. Then a subsequence `γ (ψ n)`
-converges to a `1`-periodic solution `γ₀` of `X a₀` in `K`: uniformly after applying `e`, and
-pointwise in `M`. -/
+/-- *Periodic orbits of converging vector fields accumulate at a periodic orbit.* Let $`X a` be a
+family of time-dependent vector fields on {lean}`M`, continuous in $`(a, t, x)` as a map to the
+tangent bundle, let $`a n \to a_0`, and let $`\gamma n` be $`1`-periodic solutions of $`X (a n)`
+with values in a compact set {lean}`K`. Let $`e : M \to F` be a $`C^1` map into a finite-dimensional
+normed space, injective on {lean}`K` and with injective differential at the points of {lean}`K`.
+Then a subsequence $`\gamma (\psi n)` converges to a $`1`-periodic solution $`\gamma_0` of
+{lean}`X a₀` in {lean}`K`: uniformly after applying {lean}`e`, and pointwise in {lean}`M`. -/
 theorem exists_strictMono_mem_periodicSolutions_tendstoUniformly
     (hX : Continuous fun q : P × ℝ × M ↦ (⟨q.2.2, X q.1 q.2.1 q.2.2⟩ : TangentBundle I M))
     (he : ContMDiff I 𝓘(ℝ, F) 1 e) {K : Set M} (hK : IsCompact K) (he_inj : InjOn e K)
@@ -168,12 +174,12 @@ theorem exists_strictMono_mem_periodicSolutions_tendstoUniformly
   refine ⟨ψ, hψ, x, hx, hxK, hconv, fun t ↦ ?_⟩
   simpa only [comp_apply, he_inj.leftInvOn_invFunOn (hxK t)] using hlim t
 
-/-- **Contractible periodic orbits of converging vector fields accumulate at a contractible
-periodic orbit.** Under the hypotheses of
-`TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`, on a locally equiconnected
-manifold, if the orbits `γ n` are contractible, then a subsequence converges to a contractible
-`1`-periodic solution `γ₀` of `X a₀` in `K`: uniformly after applying `e`, and pointwise in
-`M`. -/
+/-- *Contractible periodic orbits of converging vector fields accumulate at a contractible periodic
+orbit.* Under the hypotheses of
+{name}`TauCeti.exists_strictMono_mem_periodicSolutions_tendstoUniformly`, on a locally equiconnected
+manifold, if the orbits $`\gamma n` are contractible, then a subsequence converges to a contractible
+$`1`-periodic solution $`\gamma_0` of {lean}`X a₀` in {lean}`K`: uniformly after applying {lean}`e`,
+and pointwise in {lean}`M`. -/
 theorem exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly
     [LocallyEquiconnectedSpace M]
     (hX : Continuous fun q : P × ℝ × M ↦ (⟨q.2.2, X q.1 q.2.1 q.2.2⟩ : TangentBundle I M))
@@ -212,13 +218,14 @@ theorem exists_strictMono_mem_contractiblePeriodicSolutions_tendstoUniformly
 
 end Embedded
 
-/-- **Contractible periodic orbits of converging vector fields converge in `C¹`.** Let `M` be a
-compact boundaryless smooth manifold modelled on a finite-dimensional space, and `X a` a family of
-time-dependent vector fields on `M`, continuous in `(a, t, x)` as a map to the tangent bundle. If
-`a n → a₀` and `γ n` are contractible `1`-periodic solutions of `X (a n)`, then a subsequence
-`γ (ψ n)` converges in `C¹` to a contractible `1`-periodic solution `γ₀` of `X a₀`: for every
-`t₀`, the point `γ (ψ n) t` with its velocity tends to `γ₀ t₀` with its velocity in the tangent
-bundle as `n → ∞` and `t → t₀`. -/
+/-- *Contractible periodic orbits of converging vector fields converge in $`C^1`.* Let {lean}`M` be
+a compact boundaryless smooth manifold modelled on a finite-dimensional space, and $`X a` a family
+of time-dependent vector fields on {lean}`M`, continuous in $`(a, t, x)` as a map to the tangent
+bundle. If $`a n \to a_0` and $`\gamma n` are contractible $`1`-periodic solutions of $`X (a n)`,
+then a subsequence $`\gamma (\psi n)` converges in $`C^1` to a contractible $`1`-periodic solution
+$`\gamma_0` of {lean}`X a₀`: for every $`t_0`, the point $`\gamma (\psi n) t` with its velocity
+tends to $`\gamma_0 t_0` with its velocity in the tangent bundle as $`n \to \infty` and
+$`t \to t_0`. -/
 theorem exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundle
     [IsManifold I ∞ M] [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M]
     (hX : Continuous fun q : P × ℝ × M ↦ (⟨q.2.2, X q.1 q.2.1 q.2.2⟩ : TangentBundle I M))
@@ -247,11 +254,12 @@ theorem exists_strictMono_mem_contractiblePeriodicSolutions_tendsto_tangentBundl
   exact (hX.tendsto (a₀, t₀, γ₀ t₀)).comp
     ((ha.comp (hψ.tendsto_atTop.comp tendsto_fst)).prodMk_nhds (tendsto_snd.prodMk_nhds hjoint))
 
-/-- **Contractible periodic orbits of converging vector fields on a closed manifold.** Let `M` be
-a compact boundaryless smooth manifold modelled on a finite-dimensional space, and `X a` a family
-of time-dependent vector fields on `M`, continuous in `(a, t, x)` as a map to the tangent bundle.
-If `a n → a₀` and `γ n` are contractible `1`-periodic solutions of `X (a n)`, then a subsequence
-`γ (ψ n)` converges pointwise to a contractible `1`-periodic solution `γ₀` of `X a₀`. -/
+/-- *Contractible periodic orbits of converging vector fields on a closed manifold.* Let {lean}`M`
+be a compact boundaryless smooth manifold modelled on a finite-dimensional space, and $`X a` a
+family of time-dependent vector fields on {lean}`M`, continuous in $`(a, t, x)` as a map to the
+tangent bundle. If $`a n \to a_0` and $`\gamma n` are contractible $`1`-periodic solutions of
+$`X (a n)`, then a subsequence $`\gamma (\psi n)` converges pointwise to a contractible
+$`1`-periodic solution $`\gamma_0` of {lean}`X a₀`. -/
 theorem exists_strictMono_mem_contractiblePeriodicSolutions_tendsto [IsManifold I ∞ M]
     [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M] [T2Space M]
     (hX : Continuous fun q : P × ℝ × M ↦ (⟨q.2.2, X q.1 q.2.1 q.2.2⟩ : TangentBundle I M))

@@ -10,24 +10,26 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Submersion
 public import TauCeti.Geometry.Manifold.FiberProduct.Submersion
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # The self-fibre product of a smooth principal bundle
 
 The equal-projection subtype of the product of two principal total spaces carries the
-transverse fibre-product atlas. The principal action identifies this manifold with `P × G`
-by `(p,g) ↦ (p,p·g)`. Its inverse records the first point and the division element.
+transverse fibre-product atlas. The principal action identifies this manifold with $`P \times G`
+by $`(p,g) \mapsto (p,p\cdot g)`. Its inverse records the first point and the division element.
 In particular division is smooth on the actual self-fibre product, with its inherited topology.
 
-We use the kernel-pair atlas `Manifold.IsSubmersion.fiberPairsChartedSpace` of the bundle
+We use the kernel-pair atlas {name}`Manifold.IsSubmersion.fiberPairsChartedSpace` of the bundle
 projection, the transverse fibre-product atlas, rather than transporting an atlas along
 the action. Thus this comparison identifies the independently constructed embedded manifold
 with the principal product model. No separation or countability hypotheses are needed.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer (1993), §§10.2–10.3 (principal bundles and division).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer (2013),
   Theorem 6.30 (transverse fibre products).
 -/
 
@@ -113,7 +115,7 @@ local notation "K" => 𝓘(ℝ, Fin (Module.finrank ℝ (EB × EG) +
 
 variable (hn : 1 ≤ n)
 
-/-- Division is `C^n` on the actual principal self-fibre-product manifold. -/
+/-- Division is $`C^n` on the actual principal self-fibre-product manifold. -/
 theorem contMDiff_fiberProductDivision :
     letI := (ManifoldTotalSpace.isSubmersion_proj n G P IB IG).fiberPairsChartedSpace hn
     ContMDiff K IG n (fiberProductDivision (G := G) (P := P)) := by
@@ -131,7 +133,7 @@ theorem contMDiff_fiberProductDivision :
     simpa only [totalSpaceMk_secondInFirstFiber, Function.comp_def] using hq
   exact hp'.division hq'
 
-/-- The principal action identifies `P × G` diffeomorphically with the self-fibre product,
+/-- The principal action identifies $`P \times G` diffeomorphically with the self-fibre product,
 endowed with its transverse atlas. The inverse is first projection paired with division. -/
 noncomputable def actionDiffeomorph :
     letI := (ManifoldTotalSpace.isSubmersion_proj n G P IB IG).fiberPairsChartedSpace hn

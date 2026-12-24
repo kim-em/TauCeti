@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collaring the time parameter of a homotopy
 
-`ContinuousMap.Homotopy.exists_timeCollar` reparametrizes a continuous homotopy between `C^n`
-maps to a map on `N × ℝ` that is `C^n` near `N × {0, 1}` and agrees with the endpoint maps there.
-Its image stays in that of the original homotopy. This supplies endpoint collars for relative
-smooth approximation without requiring finite-dimensional models or `IsManifold` instances.
+{forward}`ContinuousMap.Homotopy.exists_timeCollar` reparametrizes a continuous homotopy between
+$`C^n` maps to a map on $`N \times \mathbb{R}` that is $`C^n` near $`N \times \{0, 1\}` and agrees
+with the endpoint maps there. Its image stays in that of the original homotopy. This supplies
+endpoint collars for relative smooth approximation without requiring finite-dimensional models or
+{name}`IsManifold` instances.
 
-The reparametrization clamps `3 * t - 1` to the unit interval, so the map is constant in time
-for `t < 1 / 3` and `t > 2 / 3`.
+The reparametrization clamps $`3 \cdot t - 1` to the unit interval, so the map is constant in time
+for $`t < 1 / 3` and $`t > 2 / 3`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013,
   proof of Theorem 6.29.
 -/
 
@@ -37,10 +41,11 @@ variable {E F H G M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
   [TopologicalSpace N] [ChartedSpace H N] [TopologicalSpace M] [ChartedSpace G M]
 
-/-- Reparametrizing time so that a homotopy `H` between `C^n` maps is `f₀` for `t < 1 / 3` and
-`f₁` for `t > 2 / 3` gives a map `N × ℝ → M` with image in that of `H`, which is `C^n` on a
-neighbourhood of `N × {0, 1}` and equal to `f₀` and `f₁` there. Smoothing it relative to
-`N × {0, 1}` gives a `C^n` homotopy from `f₀` to `f₁`. -/
+/-- Reparametrizing time so that a homotopy {lean}`H` between $`C^n` maps is {lean}`f₀` for
+$`t < 1 / 3` and {lean}`f₁` for $`t > 2 / 3` gives a map $`N \times \mathbb{R} \to M` with image in
+that of {lean}`H`, which is $`C^n` on a neighbourhood of $`N \times \{0, 1\}` and equal to
+{lean}`f₀` and {lean}`f₁` there. Smoothing it relative to $`N \times \{0, 1\}` gives a $`C^n`
+homotopy from {lean}`f₀` to {lean}`f₁`. -/
 theorem exists_timeCollar {f₀ f₁ : C(N, M)} (H : f₀.Homotopy f₁) (n : ℕ∞)
     (hf₀ : ContMDiff I J n f₀) (hf₁ : ContMDiff I J n f₁) :
     ∃ H' : C(N × ℝ, M), range H' ⊆ range H ∧

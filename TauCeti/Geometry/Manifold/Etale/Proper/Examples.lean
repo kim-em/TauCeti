@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Groupoid.Examples
 import TauCeti.Topology.Algebra.ProperAction.Basic
 import TauCeti.Topology.CategoryTheory.Groupoid.Constructions
 
+set_option doc.verso true
+
 /-!
 # Proper étale presentations from manifolds and group actions
 
@@ -18,8 +20,8 @@ Unit groupoids present their underlying manifolds. For a smooth action of a disc
 group, properness of the action characterizes proper étaleness of its action groupoid; no
 separation hypothesis on the manifold is needed, since a space with a proper action of a
 discrete group is Hausdorff. In particular, smooth finite-group actions on Hausdorff
-manifolds give proper étale presentations. These are the global quotient presentations `[X/G]`,
-with isotropy the full stabilizers, including the elements acting trivially on `X`.
+manifolds give proper étale presentations. These are the global quotient presentations $`[X/G]`,
+with isotropy the full stabilizers, including the elements acting trivially on $`X`.
 -/
 
 public section

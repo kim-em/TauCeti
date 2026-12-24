@@ -14,115 +14,123 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Smoothing
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SequentialFamily
 import TauCeti.Topology.FiberBundle.Separation
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic vector fields have nondegenerate closed orbits
 
-Let `M` be a σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
-space, which need not be compact, and give the `C^k` vector fields on `M` the frame topology of any
-system of smooth frames, the topology of compact convergence of all coordinate derivatives up to
-order `k` in the frame domains (when the frames cover `M`, this is the `C^k` compact-open topology).
-A closed orbit through `x` with return time `t` is nondegenerate when `1` is not an eigenvalue of
-the linearized return map of a section through `x` transverse to the field; this does not depend on
-the section or on the point of the orbit.
+Let $`M` be a σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
+space, which need not be compact, and give the $`C^k` vector fields on $`M` the frame topology of
+any system of smooth frames, the topology of compact convergence of all coordinate derivatives up to
+order $`k` in the frame domains (when the frames cover $`M`, this is the $`C^k` compact-open
+topology). A closed orbit through $`x` with return time $`t` is nondegenerate when $`1` is not an
+eigenvalue of the linearized return map of a section through $`x` transverse to the field; this does
+not depend on the section or on the point of the orbit.
 
-On a noncompact manifold the flow need not be complete, and a small change of the field far away
-may move closed orbits through a compact set arbitrarily. The windows are therefore the closed
-orbits contained in a compact set `K`, as in
-`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`. This
-file proves that for every compact set `K`, every closed set `L` of nonzero tangent vectors and
-every `A`, the `C^k` vector fields whose closed orbits of return time in `(0, A]`, contained in
-`K` and through a point with velocity in `L`, are nondegenerate, multiple covers included, form a
-dense set (`TauCeti.dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`).
-This is the perturbation half of the Kupka–Smale theorem for closed orbits. Since smooth fields are
-dense (`ContMDiffSection.dense_setOf_contMDiff`), it suffices to approximate a smooth field. The
-perturbations are smooth fields supported in compact sets, and the proof follows Peixoto's
-induction on the period bound.
+On a noncompact manifold the flow need not be complete, and a small change of the field far away may
+move closed orbits through a compact set arbitrarily. The windows are therefore the closed orbits
+contained in a compact set $`K`, as in
+{name}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`.
+This file proves that for every compact set $`K`, every closed set $`L` of nonzero tangent vectors
+and every $`A`, the $`C^k` vector fields whose closed orbits of return time in $`(0, A]`, contained
+in $`K` and through a point with velocity in $`L`, are nondegenerate, multiple covers included, form
+a dense set
+({forward}`TauCeti.dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`). This
+is the perturbation half of the Kupka–Smale theorem for closed orbits. Since smooth fields are dense
+({name}`ContMDiffSection.dense_setOf_contMDiff`), it suffices to approximate a smooth field. The
+perturbations are smooth fields supported in compact sets, and the proof follows Peixoto's induction
+on the period bound.
 
-* **Short periods.** The return times of the closed orbits contained in `K` through points with
-  velocity in `L`, where the field does not vanish, are bounded below by some `ε > 0`, so every such
-  closed orbit of return time at most `ε / 2` is vacuously nondegenerate.
-* **Doubling the bound.** Suppose that the closed orbits of a smooth field `X` of return time at
-  most `T` in the window are nondegenerate. A return time `t ∈ (T, 2 T]` is either the least
-  period of its closed orbit, or a multiple of a least period at most `T`.
-  - *Covers.* The points on the short closed orbits of `X` in the window form a compact set. A
+* *Short periods.* The return times of the closed orbits contained in $`K` through points with
+  velocity in $`L`, where the field does not vanish, are bounded below by some $`\varepsilon > 0`,
+  so every such closed orbit of return time at most $`\varepsilon / 2` is vacuously nondegenerate.
+* *Doubling the bound.* Suppose that the closed orbits of a smooth field $`X` of return time at
+  most $`T` in the window are nondegenerate. A return time $`t \in (T, 2 T]` is either the least
+  period of its closed orbit, or a multiple of a least period at most $`T`.
+  - _Covers._ The points on the short closed orbits of $`X` in the window form a compact set. A
     single generic dilation vanishes on all these orbits and makes all their returns up to time
-    `2 T` nondegenerate, by
-    `TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`.
+    $`2 T` nondegenerate, by
+    {name}`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`.
     Uniform isolation of nondegenerate closed orbits
-    (`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd_param`), applied to the line of dilated
-    fields through all closed orbits contained in `K`
-    (`TauCeti.eventually_forall_mapsTo_velocity_mem_imp`), ensures that every short closed orbit of
-    the perturbed field in the window still lies on one of these trajectories.
-  - *Least periods.* The remaining degenerate closed orbits in the window, of return time in
-    `[T, 2 T]`, form a compact set of closed orbits of least period, which a generic flow-box
+    ({name}`TauCeti.eventually_fst_eq_and_exists_flowOf_eq_snd_param`), applied to the line of
+    dilated fields through all closed orbits contained in $`K`
+    ({name}`TauCeti.eventually_forall_mapsTo_velocity_mem_imp`), ensures that every short closed
+    orbit of the perturbed field in the window still lies on one of these trajectories.
+  - _Least periods._ The remaining degenerate closed orbits in the window, of return time in
+    $`[T, 2 T]`, form a compact set of closed orbits of least period, which a generic flow-box
     translation family makes nondegenerate at once
-    (`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`), while the
-    other closed orbits in the window stay nondegenerate by persistence.
+    ({name}`TauCeti.exists_dense_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`), while
+    the other closed orbits in the window stay nondegenerate by persistence.
 
 Both perturbations are finite-dimensional smooth families of fields, which depend continuously on
-their parameters in the frame topology (`ContMDiffSection.continuous_frameTopology_of_contMDiff`).
-Nondegeneracy transfers along each orbit by
-`TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf`.
+their parameters in the frame topology
+({name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`). Nondegeneracy transfers along each
+orbit by {name}`TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf`.
 
-**Openness.** The window of a compact set `K`, a closed set `L` and a bound `A` is also open in
-the frame topology of a covering frame system, for `k ≥ 1`
-(`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`).
-The frame topology is not normable on a noncompact manifold, so the openness does not follow from a
-finite-atlas norm as in the compact case. The windows are open along every jointly `C¹` family of
-fields (`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`),
+*Openness.* The window of a compact set $`K`, a closed set $`L` and a bound $`A` is also open in the
+frame topology of a covering frame system, for $`k \ge 1`
+({forward}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`). The
+frame topology is not normable on a noncompact manifold, so the openness does not follow from a
+finite-atlas norm as in the compact case. The windows are open along every jointly $`C^1` family of
+fields
+({name}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`),
 and every convergent sequence of sections has a subsequence on such a family, so they are open in
-the frame topology (`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`). On a compact
-manifold, taking `K = M` gives the openness of the velocity windows
-(`TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`) and of the windows
-of closed orbits of bounded period through a compact set
-(`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative_period_le`).
+the frame topology ({name}`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`). On a compact
+manifold, taking $`K = M` gives the openness of the velocity windows
+({forward}`TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`) and of the
+windows of closed orbits of bounded period through a compact set
+({forward}`TauCeti.isOpen_setOf_forall_not_hasEigenvalue_returnDerivative_period_le`).
 
-**The Kupka–Smale theorem for closed orbits.** A closed orbit is compact, so it lies in a member of
-a compact exhaustion of `M`, and its velocity in a member of a countable cover of the nonzero
-tangent vectors by compact sets. Hence the `C^k` fields, `k ≥ 1`, all of whose nonstationary closed
+*The Kupka–Smale theorem for closed orbits.* A closed orbit is compact, so it lies in a member of a
+compact exhaustion of $`M`, and its velocity in a member of a countable cover of the nonzero tangent
+vectors by compact sets. Hence the $`C^k` fields, $`k \ge 1`, all of whose nonstationary closed
 orbits are nondegenerate at every positive return time in the flow domain are the intersection of
-countably many open windows, a `Gδ` set
-(`TauCeti.isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`), which is residual if and
-only if every window is dense
-(`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff`). Since the
-windows are dense, they form a residual and, the frame topology being Baire, dense
-set (`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual`,
-`TauCeti.dense_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`). The return times are
-restricted to the flow domain because, outside it, the totalized flow `TauCeti.flowOf` returns the
-initial point; on a compact manifold every trajectory is defined for all time.
+countably many open windows, a $`G_\delta` set
+({forward}`TauCeti.isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`), which is residual
+if and only if every window is dense
+({forward}`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff`). Since
+the windows are dense, they form a residual and, the frame topology being Baire, dense set
+({forward}`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual`,
+{forward}`TauCeti.dense_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`). The return times
+are restricted to the flow domain because, outside it, the totalized flow {name}`TauCeti.flowOf`
+returns the initial point; on a compact manifold every trajectory is defined for all time.
 
 ## Main results
 
-* `TauCeti.dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`: on a
-  σ-compact manifold, for a compact set `K` and a closed set `L` of nonzero tangent vectors, the
-  `C^k` fields whose closed orbits of return time in `(0, A]` contained in `K` with velocity in `L`
-  are nondegenerate are dense.
-* `TauCeti.dense_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`: on a compact
-  manifold, for a closed set `L` of nonzero tangent vectors, the `C^k` fields whose closed orbits of
-  return time in `(0, A]` with velocity in `L` are nondegenerate are dense.
-* `TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`: on
-  a σ-compact manifold, for `k ≥ 1`, a compact set `K` and a closed set `L` of tangent vectors, the
-  `C^k` fields whose closed orbits of return time in `(0, A]` contained in `K` with velocity in `L`
-  are nondegenerate form an open set.
-* `TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`: on a compact
-  manifold, for `k ≥ 1` and a closed set `L` of tangent vectors, the `C^k` fields whose closed
-  orbits of return time in `(0, A]` with velocity in `L` are nondegenerate form an open set.
-* `TauCeti.isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`: on a σ-compact manifold,
-  the `C^k` fields all of whose nonstationary closed orbits are nondegenerate form a `Gδ` set.
-* `TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff`: that set is
-  residual if and only if every window of a compact set and a closed set of nonzero tangent vectors
-  is dense.
-* `TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual`: **the Kupka–Smale
-  theorem for closed orbits** on a σ-compact manifold, the `C^k` fields all of whose nonstationary
-  closed orbits are nondegenerate form a residual set.
-* `TauCeti.dense_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`: this set is dense.
+* {forward}`TauCeti.dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`: on a
+  σ-compact manifold, for a compact set $`K` and a closed set $`L` of nonzero tangent vectors, the
+  $`C^k` fields whose closed orbits of return time in $`(0, A]` contained in $`K` with velocity in
+  $`L` are nondegenerate are dense.
+* {forward}`TauCeti.dense_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`: on a
+  compact manifold, for a closed set $`L` of nonzero tangent vectors, the $`C^k` fields whose closed
+  orbits of return time in $`(0, A]` with velocity in $`L` are nondegenerate are dense.
+* {forward}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`: on
+  a σ-compact manifold, for $`k \ge 1`, a compact set $`K` and a closed set $`L` of tangent vectors,
+  the $`C^k` fields whose closed orbits of return time in $`(0, A]` contained in $`K` with velocity
+  in $`L` are nondegenerate form an open set.
+* {forward}`TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`: on a
+  compact manifold, for $`k \ge 1` and a closed set $`L` of tangent vectors, the $`C^k` fields whose
+  closed orbits of return time in $`(0, A]` with velocity in $`L` are nondegenerate form an open
+  set.
+* {forward}`TauCeti.isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`: on a σ-compact
+  manifold, the $`C^k` fields all of whose nonstationary closed orbits are nondegenerate form a
+  $`G_\delta` set.
+* {forward}`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff`: that
+  set is residual if and only if every window of a compact set and a closed set of nonzero tangent
+  vectors is dense.
+* {forward}`TauCeti.setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual`: *the
+  Kupka–Smale theorem for closed orbits* on a σ-compact manifold, the $`C^k` fields all of whose
+  nonstationary closed orbits are nondegenerate form a residual set.
+* {forward}`TauCeti.dense_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative`: this set is
+  dense.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -141,15 +149,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section VectorFieldSpace
 
-/-- The closed orbit of `X` through `x` is nondegenerate at return time `t` for some transverse
-section `{g = g x}`. -/
+/-- The closed orbit of {lean}`X` through {lean}`x` is nondegenerate at return time {lean}`t` for
+some transverse section $`\{g = g(x)\}`. -/
 private abbrev IsNondegenerateReturn [IsManifold I 1 M] [BoundarylessManifold I M]
     [CompleteSpace E] (X : (x : M) → TangentSpace I x) (t : ℝ) (x : M) : Prop :=
   ∃ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g x ∧ mvfderiv I g x (X x) ≠ 0 ∧
     ¬(returnDerivative X g t x).HasEigenvalue 1
 
-/-- The closed orbits of `X` with return time in `(0, A]`, contained in `K` and through a point with
-velocity in `L`, are nondegenerate. -/
+/-- The closed orbits of {lean}`X` with return time in $`(0, A]`, contained in {lean}`K` and through
+a point with velocity in {lean}`L`, are nondegenerate. -/
 private abbrev IsNondegenerateWindow [IsManifold I 1 M] [BoundarylessManifold I M]
     [CompleteSpace E] (X : (x : M) → TangentSpace I x) (K : Set M) (L : Set (TangentBundle I M))
     (A : ℝ) : Prop :=
@@ -157,7 +165,7 @@ private abbrev IsNondegenerateWindow [IsManifold I 1 M] [BoundarylessManifold I 
     (⟨x, X x⟩ : TangentBundle I M) ∈ L → IsNondegenerateReturn X t x
 
 omit [T2Space M] in
-/-- A vector in a set `L` of nonzero tangent vectors is nonzero. -/
+/-- A vector in a set {lean}`L` of nonzero tangent vectors is nonzero. -/
 private theorem ne_zero_of_mem_of_subset_zeroSectionCompl {L : Set (TangentBundle I M)}
     (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) {x : M} {w : TangentSpace I x}
     (h : (⟨x, w⟩ : TangentBundle I M) ∈ L) : w ≠ 0 :=
@@ -168,7 +176,7 @@ section VelocityWindow
 variable [IsManifold I 1 M]
 
 omit [T2Space M] in
-/-- A single `C¹` field, read as a constant family indexed by `ℝ`. -/
+/-- A single $`C^1` field, read as a constant family indexed by $`\mathbb{R}`. -/
 private theorem contMDiff_totalSpace_comp_snd {X : (x : M) → TangentSpace I x}
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1 (fun z : ℝ × M ↦ (⟨z.2, X z.2⟩ : TangentBundle I M)) :=
@@ -177,8 +185,8 @@ private theorem contMDiff_totalSpace_comp_snd {X : (x : M) → TangentSpace I x}
 variable [BoundarylessManifold I M] [CompleteSpace E] {X : (x : M) → TangentSpace I x}
   {K : Set M} {L : Set (TangentBundle I M)}
 
-/-- The degenerate closed orbits contained in the compact set `K` and through points with velocity
-in the closed set `L` form a closed set of pairs `(t, x)`. -/
+/-- The degenerate closed orbits contained in the compact set {lean}`K` and through points with
+velocity in the closed set {lean}`L` form a closed set of pairs $`(t, x)`. -/
 private theorem isClosed_setOf_mapsTo_not_isNondegenerateReturn [FiniteDimensional ℝ E]
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (hK : IsCompact K)
     (hL : IsClosed L) :
@@ -203,9 +211,9 @@ private theorem isClosed_setOf_mapsTo_not_isNondegenerateReturn [FiniteDimension
     (eventually_mem_nhdsWithin (s := D))).exists
   exact hzD.2 (hz.2 hzD.1.2.2.1)
 
-/-- **No short closed orbits in the window.** The closed orbits of a `C¹` field contained in the
-compact set `K` and through points with velocity in the closed set `L` of nonzero vectors have
-return times bounded below by some `ε > 0`. -/
+/-- *No short closed orbits in the window.* The closed orbits of a $`C^1` field contained in the
+compact set {lean}`K` and through points with velocity in the closed set {lean}`L` of nonzero
+vectors have return times bounded below by some $`\varepsilon > 0`. -/
 private theorem exists_pos_forall_le_of_mapsTo
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (hK : IsCompact K)
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) :
@@ -230,8 +238,9 @@ private theorem exists_pos_isNondegenerateWindow
   exact ⟨ε / 2, half_pos hε, fun x t ht hper hmaps hxL ↦
     absurd ((hle x t ht.1 hper hmaps hxL).trans ht.2) (not_le.2 (half_lt_self hε))⟩
 
-/-- The points on the closed orbits of return time in `(0, T]`, contained in the compact set `K`
-and through points with velocity in the closed set `L` of nonzero vectors, form a compact set. -/
+/-- The points on the closed orbits of return time in $`(0, T]`, contained in the compact set
+{lean}`K` and through points with velocity in the closed set {lean}`L` of nonzero vectors, form a
+compact set. -/
 private theorem isCompact_setOf_exists_mapsTo
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (hK : IsCompact K)
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) (T : ℝ) :
@@ -249,7 +258,7 @@ private theorem isCompact_setOf_exists_mapsTo
     exact ⟨t, ⟨hε.trans_le hεt, htT⟩, hper, hmaps, hxL⟩
 
 /-- When the short covers in the window are nondegenerate, all remaining degenerate returns up to
-`2 T` in the window lie in a compact set of least-period returns. -/
+$`2 T` in the window lie in a compact set of least-period returns. -/
 private theorem exists_isCompact_leastPeriod [FiniteDimensional ℝ E]
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (hK : IsCompact K)
     (hL : IsClosed L) {T : ℝ}
@@ -292,9 +301,9 @@ private theorem exists_isCompact_leastPeriod [FiniteDimensional ℝ E]
   have hxK : x ∈ K := by simpa only [flowOf_zero] using hmaps (left_mem_Icc.2 ht.1.le)
   exact ⟨⟨⟨hTt, ht.2⟩, hxK⟩, ⟨ht.1.le, hmaps, hper, hxL⟩, hdeg⟩
 
-/-- A point on a closed orbit of return time in `(0, T]` in the window of `K` and `L` has a
-trajectory defined at all times, and its returns of time at most `T` are nondegenerate when the
-window is. -/
+/-- A point on a closed orbit of return time in $`(0, T]` in the window of {lean}`K` and {lean}`L`
+has a trajectory defined at all times, and its returns of time at most {lean}`T` are nondegenerate
+when the window is. -/
 private theorem forall_mem_flowDomain_and_isNondegenerateReturn
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M))) (hK : IsCompact K) {T : ℝ}
     (hXT : IsNondegenerateWindow X K L T) {x : M}
@@ -308,11 +317,11 @@ private theorem forall_mem_flowDomain_and_isNondegenerateReturn
     fun t ht hper ↦ hXT x t ht hper
       ((mapsTo_flowOf_univ hX hτ.1 hτD hτper hτmaps).mono_left (subset_univ _)) hxL⟩
 
-/-- **Uniform isolation in the window.** Let `v` be a `C¹` line of vector fields such that the
-closed orbits of `v 0` of return time at most `T` in the window of `K` and `L` are nondegenerate,
-and every `v a` agrees with `v 0` along them. Then for `a` near `0`, every closed orbit of `v a` of
-return time at most `T` in the window lies on the trajectory of a point of one of these closed
-orbits of `v 0`. -/
+/-- *Uniform isolation in the window.* Let {lean}`v` be a $`C^1` line of vector fields such that the
+closed orbits of {lean}`v 0` of return time at most {lean}`T` in the window of {lean}`K` and
+{lean}`L` are nondegenerate, and every $`v(a)` agrees with {lean}`v 0` along them. Then for $`a`
+near $`0`, every closed orbit of $`v(a)` of return time at most {lean}`T` in the window lies on the
+trajectory of a point of one of these closed orbits of {lean}`v 0`. -/
 private theorem eventually_exists_flowOf_eq_of_isNondegenerateWindow [FiniteDimensional ℝ E]
     {v : ℝ → (x : M) → TangentSpace I x}
     (hv : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -342,10 +351,11 @@ private theorem eventually_exists_flowOf_eq_of_isNondegenerateWindow [FiniteDime
   obtain ⟨-, r, -, hr⟩ := hz hpera hret
   exact ⟨x, ⟨t, ht, hper, hmaps, hxL⟩, r, hr⟩
 
-/-- Let the trajectory of `x` be a closed orbit of `X` of return time `τ > 0` contained in `K`, and
-let `Y` agree with `X` along it. If the closed orbit of `Y` through `x` is nondegenerate at return
-time `t` for every transverse section, then so is the closed orbit of `Y` through every point
-`flowOf Y r x` that returns to itself at time `t`. -/
+/-- Let the trajectory of {lean}`x` be a closed orbit of {lean}`X` of return time $`\tau > 0`
+contained in {lean}`K`, and let {lean}`Y` agree with {lean}`X` along it. If the closed orbit of
+{lean}`Y` through {lean}`x` is nondegenerate at return time {lean}`t` for every transverse section,
+then so is the closed orbit of {lean}`Y` through every point {lean}`flowOf Y r x` that returns to
+itself at time {lean}`t`. -/
 private theorem isNondegenerateReturn_flowOf_of_eq {Y : (x : M) → TangentSpace I x}
     (hX : CMDiff 1 (fun y ↦ (⟨y, X y⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I M))) (hK : IsCompact K) {τ t r : ℝ}
@@ -367,10 +377,10 @@ private theorem isNondegenerateReturn_flowOf_of_eq {Y : (x : M) → TangentSpace
   exact exists_not_hasEigenvalue_returnDerivative_flowOf hY (hYx t) hyper
     ⟨g, hg, hgv, hnd hyper g hg hgv⟩
 
-/-- **Persistence away from the degenerate closed orbits.** Let `v` be a `C¹` family of vector
-fields indexed by a Banach space, such that the closed orbits of `v 0` of return time in `(0, A]`
-in the window of `K` and `L` are nondegenerate outside an open set `V` of pairs `(t, x)`. Then the
-same holds for `v w` with `w` near `0`. -/
+/-- *Persistence away from the degenerate closed orbits.* Let {lean}`v` be a $`C^1` family of vector
+fields indexed by a Banach space, such that the closed orbits of {lean}`v 0` of return time in
+$`(0, A]` in the window of {lean}`K` and {lean}`L` are nondegenerate outside an open set {lean}`V`
+of pairs $`(t, x)`. Then the same holds for $`v(w)` with $`w` near $`0`. -/
 private theorem eventually_forall_isNondegenerateReturn_of_notMem [FiniteDimensional ℝ E]
     {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [CompleteSpace Λ]
     {v : Λ → (x : M) → TangentSpace I x}
@@ -404,14 +414,15 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   {U : κ → Opens M} {hU : ∀ j, (U j : Set M) ⊆ (e j).baseSet}
   {K : Set M} {L : Set (TangentBundle I M)}
 
-/-- **The step for covers of short closed orbits.** Let `X` be a smooth vector field whose closed
-orbits of return time at most `T`, contained in the compact set `K` and through points with
-velocity in the closed set `L` of nonzero vectors, are nondegenerate. Then arbitrarily close to
-`X` in the `C^k` frame topology there is a smooth field `Y` for which these closed orbits are
-nondegenerate at all their returns up to time `2 T`. The points on the short closed orbits of `X`
-in the window form a compact set; a generic dilation along them makes all their returns up to time
-`2 T` nondegenerate without moving them, and since nondegenerate closed orbits are isolated
-uniformly in the field, the short closed orbits of `Y` in the window are these orbits. -/
+/-- *The step for covers of short closed orbits.* Let {lean}`X` be a smooth vector field whose
+closed orbits of return time at most {lean}`T`, contained in the compact set {lean}`K` and through
+points with velocity in the closed set {lean}`L` of nonzero vectors, are nondegenerate. Then
+arbitrarily close to {lean}`X` in the $`C^k` frame topology there is a smooth field $`Y` for which
+these closed orbits are nondegenerate at all their returns up to time $`2 T`. The points on the
+short closed orbits of {lean}`X` in the window form a compact set; a generic dilation along them
+makes all their returns up to time $`2 T` nondegenerate without moving them, and since nondegenerate
+closed orbits are isolated uniformly in the field, the short closed orbits of $`Y` in the window are
+these orbits. -/
 private theorem exists_smooth_forall_isNondegenerateReturn_cover (hK : IsCompact K)
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) {T : ℝ}
     {X : Cₛ^k⟮I; E, TangentSpace (M := M) I⟯}
@@ -473,14 +484,14 @@ private theorem exists_smooth_forall_isNondegenerateReturn_cover (hK : IsCompact
   have hnd := hY ▸ (hgood a haC (2 * T) x hxKL τ hτ hτper).self_of_nhds t ht
   exact isNondegenerateReturn_flowOf_of_eq hX1 hY1 hK hτ.1 hτper hτmaps hagree hvx hnd hper
 
-/-- **The step for closed orbits of least period.** Let `Y` be a smooth vector field whose closed
-orbits of return time at most `T`, contained in the compact set `K` and through points with
-velocity in the closed set `L` of nonzero vectors, are nondegenerate at all their returns up to
-time `2 T`. Then arbitrarily close to `Y` in the `C^k` frame topology there is a smooth field all of
-whose closed orbits of return time at most `2 T` in this window are nondegenerate. The remaining
-degenerate closed orbits of `Y` in the window have return times in `[T, 2 T]` and least period
-equal to their return time, and a generic flow-box perturbation makes all of them nondegenerate at
-once. -/
+/-- *The step for closed orbits of least period.* Let {lean}`Y` be a smooth vector field whose
+closed orbits of return time at most {lean}`T`, contained in the compact set {lean}`K` and through
+points with velocity in the closed set {lean}`L` of nonzero vectors, are nondegenerate at all their
+returns up to time $`2 T`. Then arbitrarily close to {lean}`Y` in the $`C^k` frame topology there is
+a smooth field all of whose closed orbits of return time at most $`2 T` in this window are
+nondegenerate. The remaining degenerate closed orbits of {lean}`Y` in the window have return times
+in $`[T, 2 T]` and least period equal to their return time, and a generic flow-box perturbation
+makes all of them nondegenerate at once. -/
 private theorem exists_smooth_isNondegenerateWindow_two_mul (hK : IsCompact K)
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) {T : ℝ}
     {Y : Cₛ^k⟮I; E, TangentSpace (M := M) I⟯}
@@ -537,9 +548,9 @@ private theorem exists_smooth_isNondegenerateWindow_two_mul (hK : IsCompact K)
         hK ht.1.le hmaps) hper g hg hgv⟩
   · exact hwQ x t ht hper hmaps hxL htx
 
-/-- **Doubling the period bound.** A smooth vector field whose closed orbits of return time at most
-`T` in the window of `K` and `L` are nondegenerate is a limit of smooth vector fields whose closed
-orbits of return time at most `2 T` in this window are nondegenerate. -/
+/-- *Doubling the period bound.* A smooth vector field whose closed orbits of return time at most
+{lean}`T` in the window of {lean}`K` and {lean}`L` are nondegenerate is a limit of smooth vector
+fields whose closed orbits of return time at most $`2 T` in this window are nondegenerate. -/
 private theorem mem_closure_setOf_isNondegenerateWindow_two_mul (hK : IsCompact K)
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) {T : ℝ}
     {X : Cₛ^k⟮I; E, TangentSpace (M := M) I⟯}
@@ -557,9 +568,10 @@ private theorem mem_closure_setOf_isNondegenerateWindow_two_mul (hK : IsCompact 
     hK hL hL0 hY hYcov (interior 𝒰) (isOpen_interior.mem_nhds hY𝒰)
   exact ⟨Z, interior_subset hZ𝒰, hZ, hZT⟩
 
-/-- Every smooth vector field is a limit of `C^k` vector fields whose closed orbits of return time
-at most `A` in the window of `K` and `L` are nondegenerate: start from the period bound of
-`TauCeti.exists_pos_isNondegenerateWindow` and double it until it exceeds `A`. -/
+/-- Every smooth vector field is a limit of $`C^k` vector fields whose closed orbits of return time
+at most {lean}`A` in the window of {lean}`K` and {lean}`L` are nondegenerate: start from the period
+bound of {name}`TauCeti.exists_pos_isNondegenerateWindow` and double it until it exceeds {lean}`A`.
+-/
 private theorem mem_closure_setOf_isNondegenerateWindow (hK : IsCompact K) (hL : IsClosed L)
     (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I))
     {X : Cₛ^k⟮I; E, TangentSpace (M := M) I⟯}
@@ -596,14 +608,15 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [∀ j, MemTrivializationAtlas (e j)]
   (U : κ → Opens M) (hU : ∀ j, (U j : Set M) ⊆ (e j).baseSet)
 
-/-- **Closed orbits contained in a compact set are generically nondegenerate.** Let `M` be a
+/-- *Closed orbits contained in a compact set are generically nondegenerate.* Let {lean}`M` be a
 σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real space, which
-need not be compact, and give the `C^k` vector fields on `M` the frame topology of any system of
-smooth frames. For every compact set `K`, every closed set `L` of nonzero tangent vectors and every
-`A`, the `C^k` vector fields all of whose closed orbits with return time `t ∈ (0, A]`, multiple
-covers included, contained in `K` on `[0, t]` and through a point with velocity in `L`, are
-nondegenerate form a dense set. For `k ≥ 1` and a covering frame system it is also open
-(`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`). -/
+need not be compact, and give the $`C^k` vector fields on {lean}`M` the frame topology of any system
+of smooth frames. For every compact set {lean}`K`, every closed set {lean}`L` of nonzero tangent
+vectors and every {lean}`A`, the $`C^k` vector fields all of whose closed orbits with return time
+$`t \in (0, A]`, multiple covers included, contained in {lean}`K` on $`[0, t]` and through a point
+with velocity in {lean}`L`, are nondegenerate form a dense set. For $`k \ge 1` and a covering frame
+system it is also open
+({forward}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative`). -/
 theorem dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative
     [SigmaCompactSpace M] {K : Set M} (hK : IsCompact K) {L : Set (TangentBundle I M)}
     (hL : IsClosed L) (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) (A : ℝ) :
@@ -617,13 +630,14 @@ theorem dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivativ
   exact dense_closure.1 (hsmooth.mono fun X hX ↦
     mem_closure_setOf_isNondegenerateWindow (e := e) (hU := hU) hK hL hL0 hX A)
 
-/-- **Closed orbits with velocity in a closed set are generically nondegenerate.** Let `M` be a
+/-- *Closed orbits with velocity in a closed set are generically nondegenerate.* Let {lean}`M` be a
 compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real space, and give
-the `C^k` vector fields on `M` the frame topology of any system of smooth frames. For every closed
-set `L` of nonzero tangent vectors and every `A`, the `C^k` vector fields all of whose closed orbits
-with return time in `(0, A]`, multiple covers included, through a point with velocity in `L` are
-nondegenerate form a dense set. For `k ≥ 1` and a covering frame system it is also open
-(`TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`). -/
+the $`C^k` vector fields on {lean}`M` the frame topology of any system of smooth frames. For every
+closed set {lean}`L` of nonzero tangent vectors and every {lean}`A`, the $`C^k` vector fields all of
+whose closed orbits with return time in $`(0, A]`, multiple covers included, through a point with
+velocity in {lean}`L` are nondegenerate form a dense set. For $`k \ge 1` and a covering frame system
+it is also open
+({forward}`TauCeti.isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative`). -/
 theorem dense_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative [CompactSpace M]
     {L : Set (TangentBundle I M)} (hL : IsClosed L)
     (hL0 : L ⊆ zeroSectionCompl E (TangentSpace (M := M) I)) (A : ℝ) :
@@ -637,17 +651,17 @@ theorem dense_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative [Comp
   intro X hX x t ht hper hxL
   exact hX x t ht hper (mapsTo_univ _ _) hxL
 
-/-- **Nondegeneracy of the closed orbits contained in a compact set is an open condition.** Let `M`
-be a σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real space,
-which need not be compact, `k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology of
-any covering system of smooth frames. For every compact set `K`, every closed set `L` of tangent
-vectors and every `A`, the `C^k` vector fields all of whose closed orbits with return time
-`t ∈ (0, A]`, contained in `K` on `[0, t]` and through a point with velocity in `L`, are
-nondegenerate form an open set.
+/-- *Nondegeneracy of the closed orbits contained in a compact set is an open condition.* Let
+{lean}`M` be a σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional
+real space, which need not be compact, $`k \ge 1`, and give the $`C^k` vector fields on {lean}`M`
+the frame topology of any covering system of smooth frames. For every compact set {lean}`K`, every
+closed set {lean}`L` of tangent vectors and every {lean}`A`, the $`C^k` vector fields all of whose
+closed orbits with return time $`t \in (0, A]`, contained in {lean}`K` on $`[0, t]` and through a
+point with velocity in {lean}`L`, are nondegenerate form an open set.
 
-The condition is open along every jointly `C¹` family of fields
-(`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`), and
-so in the frame topology (`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`). -/
+The condition is open along every jointly $`C^1` family of fields
+({name}`TauCeti.isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param`),
+and so in the frame topology ({name}`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`). -/
 theorem isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative
     [SigmaCompactSpace M] (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) {K : Set M}
     (hK : IsCompact K) {L : Set (TangentBundle I M)} (hL : IsClosed L) (A : ℝ) :
@@ -662,13 +676,13 @@ theorem isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivati
           ¬(returnDerivative X g t x).HasEigenvalue 1) hk e U hU hcover fun _ hv ↦
     isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative_param hv hK hL A
 
-/-- **Nondegeneracy of the closed orbits with velocity in a closed set is open in the space of
-`C^k` vector fields.** Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a
-finite-dimensional real space, `k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology
-of any covering system of smooth frames. For every closed set `L` of tangent vectors and every `A`,
-the `C^k` vector fields `X` such that every closed orbit of `X` with return time in `(0, A]`,
-multiple covers included, through a point `x` with velocity `X x ∈ L` is nondegenerate form an open
-set. No condition on the zeros of `X` is imposed. -/
+/-- *Nondegeneracy of the closed orbits with velocity in a closed set is open in the space of $`C^k`
+vector fields.* Let {lean}`M` be a compact Hausdorff boundaryless smooth manifold modelled on a
+finite-dimensional real space, $`k \ge 1`, and give the $`C^k` vector fields on {lean}`M` the frame
+topology of any covering system of smooth frames. For every closed set {lean}`L` of tangent vectors
+and every {lean}`A`, the $`C^k` vector fields $`X` such that every closed orbit of $`X` with return
+time in $`(0, A]`, multiple covers included, through a point $`x` with velocity $`X x \in L` is
+nondegenerate form an open set. No condition on the zeros of $`X` is imposed. -/
 theorem isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative [CompactSpace M]
     (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) {L : Set (TangentBundle I M)} (hL : IsClosed L)
     (A : ℝ) :
@@ -683,13 +697,13 @@ theorem isOpen_setOf_forall_velocity_mem_not_hasEigenvalue_returnDerivative [Com
   exact ⟨fun h x t ht hper _ hxL ↦ h x t ht hper hxL,
     fun h x t ht hper hxL ↦ h x t ht hper (mapsTo_univ _ _) hxL⟩
 
-/-- **Nondegeneracy of the closed orbits of bounded period is open in the space of `C^k` vector
-fields.** Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a
-finite-dimensional real space, `k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology
-of any covering system of smooth frames. For every compact set `K ⊆ M` and every `A`, the `C^k`
-vector fields `X` such that every closed orbit through a point of `K` with return time in `(0, A]`,
-multiple covers included, is nondegenerate form an open set. For `A > 0` such a field has no zero
-on `K`. -/
+/-- *Nondegeneracy of the closed orbits of bounded period is open in the space of $`C^k` vector
+fields.* Let {lean}`M` be a compact Hausdorff boundaryless smooth manifold modelled on a
+finite-dimensional real space, $`k \ge 1`, and give the $`C^k` vector fields on {lean}`M` the frame
+topology of any covering system of smooth frames. For every compact set $`K \subseteq M` and every
+{lean}`A`, the $`C^k` vector fields $`X` such that every closed orbit through a point of {lean}`K`
+with return time in $`(0, A]`, multiple covers included, is nondegenerate form an open set. For
+$`A > 0` such a field has no zero on {lean}`K`. -/
 theorem isOpen_setOf_forall_not_hasEigenvalue_returnDerivative_period_le [CompactSpace M]
     (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) {K : Set M} (hK : IsCompact K) (A : ℝ) :
     letI := frameTopology (I := I) (n := k) e U hU
@@ -702,7 +716,7 @@ theorem isOpen_setOf_forall_not_hasEigenvalue_returnDerivative_period_le [Compac
   ext X
   exact ⟨fun h x t ht hper hxK ↦ h x hxK t ht hper, fun h x hxK t ht hper ↦ h x t ht hper hxK⟩
 
-/-- The `C^k` vector fields all of whose nonstationary closed orbits are nondegenerate are those
+/-- The $`C^k` vector fields all of whose nonstationary closed orbits are nondegenerate are those
 whose closed orbits in countably many compact windows are nondegenerate. -/
 private theorem exists_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_eq_iInter
     [SigmaCompactSpace M] (hk : 1 ≤ k) :
@@ -724,13 +738,13 @@ private theorem exists_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_e
   simp only [mem_ofPred_eq, mem_iInter, Prod.forall]
   exact hiff X (X.contMDiff.of_le (by exact_mod_cast hk))
 
-/-- **Nondegeneracy of all nonstationary closed orbits is a `Gδ` condition on `C^k` vector
-fields.** Let `M` be a σ-compact Hausdorff boundaryless smooth manifold modelled on a
-finite-dimensional real space, which need not be compact, `k ≥ 1`, and give the `C^k` vector fields
-on `M` the frame topology of any covering system of smooth frames. The `C^k` vector fields `X` such
-that every closed orbit of `X` through a point `x` with `X x ≠ 0`, at every positive return time in
-the flow domain, so with all its multiple covers, is nondegenerate form a `Gδ` set. The zeros of `X`
-are unrestricted. -/
+/-- *Nondegeneracy of all nonstationary closed orbits is a $`G_\delta` condition on $`C^k` vector
+fields.* Let {lean}`M` be a σ-compact Hausdorff boundaryless smooth manifold modelled on a
+finite-dimensional real space, which need not be compact, $`k \ge 1`, and give the $`C^k` vector
+fields on {lean}`M` the frame topology of any covering system of smooth frames. The $`C^k` vector
+fields $`X` such that every closed orbit of $`X` through a point $`x` with $`X x \ne 0`, at every
+positive return time in the flow domain, so with all its multiple covers, is nondegenerate form a
+$`G_\delta` set. The zeros of $`X` are unrestricted. -/
 theorem isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative [SigmaCompactSpace M]
     (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) :
     letI := frameTopology (I := I) (n := k) e U hU
@@ -745,14 +759,14 @@ theorem isGδ_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative [SigmaComp
     isOpen_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative k e U hU hk hcover
       (hK p.1) (hLc p.2.2).isClosed p.2.1
 
-/-- **The closed-return genericity theorem reduces to the density of the windows.** Let `M` be a
+/-- *The closed-return genericity theorem reduces to the density of the windows.* Let {lean}`M` be a
 σ-compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real space, which
-need not be compact, `k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology of any
-covering system of smooth frames. The `C^k` vector fields all of whose nonstationary closed orbits
-are nondegenerate at every positive return time in the flow domain, multiple covers included, form
-a residual set if and only if, for every compact set `K`, every closed set `L` of nonzero tangent
-vectors and every `A`, the vector fields whose closed orbits of return time in `(0, A]`, contained
-in `K` and with velocity in `L`, are nondegenerate form a dense set. -/
+need not be compact, $`k \ge 1`, and give the $`C^k` vector fields on {lean}`M` the frame topology
+of any covering system of smooth frames. The $`C^k` vector fields all of whose nonstationary closed
+orbits are nondegenerate at every positive return time in the flow domain, multiple covers included,
+form a residual set if and only if, for every compact set $`K`, every closed set $`L` of nonzero
+tangent vectors and every $`A`, the vector fields whose closed orbits of return time in $`(0, A]`,
+contained in $`K` and with velocity in $`L`, are nondegenerate form a dense set. -/
 theorem setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff
     [SigmaCompactSpace M] (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) :
     letI := frameTopology (I := I) (n := k) e U hU
@@ -786,13 +800,13 @@ theorem setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual_iff
         hcover (hK p.1) (hLc p.2.2).isClosed p.2.1)
       (h _ (hK p.1) _ (hLc p.2.2).isClosed (hL0 p.2.2) p.2.1)
 
-/-- **The Kupka–Smale theorem for closed orbits.** Let `M` be a σ-compact Hausdorff boundaryless
-smooth manifold modelled on a finite-dimensional real space, which need not be compact, `k ≥ 1`,
-and give the `C^k` vector fields on `M` the frame topology of any covering system of smooth frames.
-The `C^k` vector fields all of whose nonstationary closed orbits are nondegenerate at every
+/-- *The Kupka–Smale theorem for closed orbits.* Let {lean}`M` be a σ-compact Hausdorff boundaryless
+smooth manifold modelled on a finite-dimensional real space, which need not be compact, $`k \ge 1`,
+and give the $`C^k` vector fields on {lean}`M` the frame topology of any covering system of smooth
+frames. The $`C^k` vector fields all of whose nonstationary closed orbits are nondegenerate at every
 positive return time in the flow domain, multiple covers included, form a residual set. The
 flow-domain condition only matters on a noncompact manifold: on a compact manifold every trajectory
-is defined for all time (`TauCeti.isCompleteVectorField_of_compactSpace`). -/
+is defined for all time ({name}`TauCeti.isCompleteVectorField_of_compactSpace`). -/
 theorem setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual [SigmaCompactSpace M]
     (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) :
     letI := frameTopology (I := I) (n := k) e U hU
@@ -804,11 +818,12 @@ theorem setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative_mem_residual [Si
     fun _ hK _ hL hL0 A ↦
       dense_setOf_forall_mapsTo_velocity_mem_not_hasEigenvalue_returnDerivative k e U hU hK hL hL0 A
 
-/-- **Generic vector fields have nondegenerate closed orbits.** Let `M` be a σ-compact Hausdorff
+/-- *Generic vector fields have nondegenerate closed orbits.* Let {lean}`M` be a σ-compact Hausdorff
 boundaryless smooth manifold modelled on a finite-dimensional real space, which need not be compact,
-`k ≥ 1`, and give the `C^k` vector fields on `M` the frame topology of any covering system of
-smooth frames. The `C^k` vector fields all of whose nonstationary closed orbits are nondegenerate at
-every positive return time in the flow domain, multiple covers included, form a dense set. -/
+$`k \ge 1`, and give the $`C^k` vector fields on {lean}`M` the frame topology of any covering system
+of smooth frames. The $`C^k` vector fields all of whose nonstationary closed orbits are
+nondegenerate at every positive return time in the flow domain, multiple covers included, form a
+dense set. -/
 theorem dense_setOf_forall_ne_zero_not_hasEigenvalue_returnDerivative [SigmaCompactSpace M]
     (hk : 1 ≤ k) (hcover : ∀ y : M, ∃ j, y ∈ U j) :
     letI := frameTopology (I := I) (n := k) e U hU

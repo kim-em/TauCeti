@@ -10,68 +10,76 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.FlatModuli
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonomy.Extension
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Horizontal.Family
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connections with conjugate holonomies are gauge equivalent
 
-Let `A` and `A'` be connection forms on a smooth principal `G`-bundle `P → B` over a connected
-finite-dimensional base without boundary, and fix a point `x₀` of the total space over `b₀`. A
-gauge function `u` changes the holonomy by conjugation with its value at `x₀`: the holonomy of
-`u⁻¹ • A = Φ_u^* A`, where `Φ_u(x) = x · u(x)`, along a `C²` loop `γ` at `b₀` based at `x₀` is
-`u(x₀)⁻¹ hol^A_(x₀)(γ) u(x₀)`
-(`TauCeti.PrincipalBundle.IsConnectionForm.holonomy_mpullback_gaugeMap`). This file proves the
-converse: if for some `g ∈ G`
+Let $`A` and $`A'` be connection forms on a smooth principal $`G`-bundle $`P \to B` over a connected
+finite-dimensional base without boundary, and fix a point $`x_0` of the total space over $`b_0`. A
+gauge function $`u` changes the holonomy by conjugation with its value at $`x_0`: the holonomy of
+$`u^{-1} \cdot A = \Phi_u^* A`, where $`\Phi_u(x) = x \cdot u(x)`, along a $`C^2` loop $`\gamma` at
+$`b_0` based at $`x_0` is $`u(x_0)^{-1} \operatorname{hol}^A_{x_0}(\gamma) u(x_0)`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.holonomy_mpullback_gaugeMap`). This file proves the
+converse: if for some $`g \in G`
 
-`hol^(A')_(x₀)(γ) = g⁻¹ hol^A_(x₀)(γ) g` for every `C²` loop `γ` at `b₀`,
+$`\operatorname{hol}^{A'}_{x_0}(\gamma) = g^{-1} \operatorname{hol}^A_{x_0}(\gamma) g` for every
+$`C^2` loop $`\gamma` at $`b_0`,
 
-then `A' = u⁻¹ • A` for a gauge function `u` with `u(x₀) = g`
-(`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq`). So a
-connection is determined up to gauge by its holonomies at one point, up to conjugation
-(`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_iff`), and up to based
-gauge transformations, those with `u(x₀) = 1`, by its holonomies at `x₀` themselves. No flatness
-and no compactness of `G` or of the base is needed. For flat connections this identifies the
-points of the moduli space of flat connections, and of its framed version, through their
-holonomies (`TauCeti.PrincipalBundle.flatModuli_mk_eq_mk_iff`,
-`TauCeti.PrincipalBundle.framedFlatModuli_mk_eq_mk_iff`).
+then $`A' = u^{-1} \cdot A` for a gauge function $`u` with $`u(x_0) = g`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq`).
+So a connection is determined up to gauge by its holonomies at one point, up to conjugation
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_iff`), and up to
+based gauge transformations, those with $`u(x_0) = 1`, by its holonomies at $`x_0` themselves. No
+flatness and no compactness of $`G` or of the base is needed. For flat connections this identifies
+the points of the moduli space of flat connections, and of its framed version, through their
+holonomies ({forward}`TauCeti.PrincipalBundle.flatModuli_mk_eq_mk_iff`,
+{forward}`TauCeti.PrincipalBundle.framedFlatModuli_mk_eq_mk_iff`).
 
-**The gauge transformation.** The map `Φ` to construct sends `A'`-horizontal curves to
-`A`-horizontal ones and `x₀` to `x₀ · g`, so it must send the `A'`-transport of `x₀` along a path
-to the `A`-transport of `x₀ · g` along the same path. For a point `y`, choose a smooth path `γ` from
-`b₀` to the base point of `y`, let `z'` and `z` be the transports of `x₀` along `γ` for `A'` and
-for `A`, write `y = z' · k` and put
+*The gauge transformation.* The map $`\Phi` to construct sends $`A'`-horizontal curves to
+$`A`-horizontal ones and $`x_0` to $`x_0 \cdot g`, so it must send the $`A'`-transport of $`x_0`
+along a path to the $`A`-transport of $`x_0 \cdot g` along the same path. For a point $`y`, choose a
+smooth path $`\gamma` from $`b_0` to the base point of $`y`, let $`z'` and $`z` be the transports of
+$`x_0` along $`\gamma` for $`A'` and for $`A`, write $`y = z' \cdot k` and put
 
-`Φ(y) = z · g k`.
+$`\Phi(y) = z \cdot g k`.
 
-Another path `γ'` changes `z'` and `z` by the holonomies `h'` and `h` of one loop, the one running
-out along `γ` and back along `γ'`
-(`TauCeti.PrincipalBundle.exists_loop_forall_horizontalLift_eq_op_holonomy_smul`), so it replaces
-`z · g k` by `z h · g h'⁻¹ k`, which is the same point since `h' = g⁻¹ h g`. So `Φ` does not depend
-on the path, commutes with the right action, and carries `A'`-transport along every `C²` path to
-`A`-transport. Along a family of short paths that does not depend on the connection
-(`TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`), the transports for `A'` and
-for `A` are both smooth, which makes `Φ` smooth. It is then `Φ_u` for the gauge function `u` with
-`Φ(y) = y · u(y)`, and it maps `A'`-horizontal vectors, velocities of `A'`-horizontal lifts, to
-`A`-horizontal vectors. Hence `Φ_u^* A` and `A'` agree on `A'`-horizontal vectors, where both
-vanish, and on vertical vectors, where both are connection forms, so they are equal.
+Another path $`\gamma'` changes $`z'` and $`z` by the holonomies $`h'` and $`h` of one loop, the one
+running out along $`\gamma` and back along $`\gamma'`
+({name}`TauCeti.PrincipalBundle.exists_loop_forall_horizontalLift_eq_op_holonomy_smul`), so it
+replaces $`z \cdot g k` by $`z h \cdot g h'^{-1} k`, which is the same point since
+$`h' = g^{-1} h g`. So $`\Phi` does not depend on the path, commutes with the right action, and
+carries $`A'`-transport along every $`C^2` path to $`A`-transport. Along a family of short paths
+that does not depend on the connection
+({name}`TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`), the transports for $`A'`
+and for $`A` are both smooth, which makes $`\Phi` smooth. It is then $`\Phi_u` for the gauge
+function $`u` with $`\Phi(y) = y \cdot u(y)`, and it maps $`A'`-horizontal vectors, velocities of
+$`A'`-horizontal lifts, to $`A`-horizontal vectors. Hence $`\Phi_u^* A` and $`A'` agree on
+$`A'`-horizontal vectors, where both vanish, and on vertical vectors, where both are connection
+forms, so they are equal.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq`:
-  connections whose holonomies at `x₀` are conjugate by `g` differ by a gauge transformation with
-  value `g` at `x₀`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_iff`: the
-  characterization of the pairs of connections related by a gauge transformation with value `g`
-  at `x₀`.
-* `TauCeti.PrincipalBundle.flatModuli_mk_eq_mk_iff`: two flat connections define the same point of
-  the moduli space of flat connections exactly when their holonomies at `x₀` are conjugate.
-* `TauCeti.PrincipalBundle.framedFlatModuli_mk_eq_mk_iff`: two flat connections define the same
-  point of the framed moduli space at `x₀` exactly when they have the same holonomies at `x₀`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq`:
+  connections whose holonomies at $`x_0` are conjugate by $`g` differ by a gauge transformation with
+  value $`g` at $`x_0`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_apply_eq_and_inv_smul_eq_iff`: the
+  characterization of the pairs of connections related by a gauge transformation with value $`g`
+  at $`x_0`.
+* {forward}`TauCeti.PrincipalBundle.flatModuli_mk_eq_mk_iff`: two flat connections define the same
+  point of the moduli space of flat connections exactly when their holonomies at $`x_0` are
+  conjugate.
+* {forward}`TauCeti.PrincipalBundle.framedFlatModuli_mk_eq_mk_iff`: two flat connections define the
+  same point of the framed moduli space at $`x_0` exactly when they have the same holonomies at
+  $`x_0`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §§3, 4 and 7 (parallel displacement, the holonomy group, and the holonomy bundle).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   Theorem 11.7 (holonomy of principal connections).
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. II. The
   stratification*, Math. Z. 221 (1996), 83–92, arXiv:dg-ga/9411007v1, Theorem 2.3 and Lemma 2.4
@@ -106,9 +114,10 @@ variable {B G : Type*}
 
 variable (A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
   (x₀ : ManifoldTotalSpace G P) (g : G) in
-/-- The comparison map of the connections `A'` and `A` at `x₀` with twist `g`: at `y = z' · k`,
-where `z'` is the `A'`-transport of `x₀` along a chosen smooth path from the base point of `x₀` to
-that of `y`, the point `z · g k`, where `z` is the `A`-transport of `x₀` along the same path. -/
+/-- The comparison map of the connections {lean}`A'` and {lean}`A` at {lean}`x₀` with twist
+{lean}`g`: at $`y = z' \cdot k`, where $`z'` is the {lean}`A'`-transport of {lean}`x₀` along a
+chosen smooth path from the base point of {lean}`x₀` to that of {lean}`y`, the point $`z \cdot g k`,
+where $`z` is the {lean}`A`-transport of {lean}`x₀` along the same path. -/
 private def holonomyGaugeMap (y : ManifoldTotalSpace G P) : ManifoldTotalSpace G P :=
   let γ := (exists_contMDiff_curve (I := IB) (n := ⊤) (proj G P x₀) (proj G P y)).choose
   let fc := ManifoldTotalSpace.fiberCoord G P (proj G P y)
@@ -117,7 +126,7 @@ private def holonomyGaugeMap (y : ManifoldTotalSpace G P) : ManifoldTotalSpace G
 variable {A A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
   {x₀ : ManifoldTotalSpace G P} {g : G}
 
-/-- The chosen path of the comparison map at `y`, and its value there. -/
+/-- The chosen path of the comparison map at {lean}`y`, and its value there. -/
 private theorem holonomyGaugeMap_spec (hA' : IsConnectionForm A')
     (y : ManifoldTotalSpace G P) :
     ∃ γ : ℝ → B, ContMDiff 𝓘(ℝ, ℝ) IB 2 γ ∧ (∀ t ≤ 0, γ t = proj G P x₀) ∧
@@ -146,10 +155,10 @@ private theorem proj_holonomyGaugeMap (y : ManifoldTotalSpace G P) :
 
 include hhol
 
-/-- **The comparison map does not depend on the path.** If `y = z' · k`, where `z'` is the
-`A'`-transport of `x₀` along a `C²` path resting at the base point of `x₀` before time `0` and at
-that of `y` after time `1`, then the comparison map sends `y` to `z · g k`, for the `A`-transport
-`z` of `x₀` along the same path. -/
+/-- *The comparison map does not depend on the path.* If $`y = z' \cdot k`, where $`z'` is the
+{lean}`A'`-transport of {lean}`x₀` along a $`C^2` path resting at the base point of {lean}`x₀`
+before time $`0` and at that of {lean}`y` after time $`1`, then the comparison map sends {lean}`y`
+to $`z \cdot g k`, for the {lean}`A`-transport $`z` of {lean}`x₀` along the same path. -/
 private theorem holonomyGaugeMap_eq {y : ManifoldTotalSpace G P} {γ : ℝ → B}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) (h₀ : ∀ t ≤ 0, γ t = proj G P x₀)
     (h₁ : ∀ t, 1 ≤ t → γ t = proj G P y) {k : G} (hk : op k • horizontalLift A' γ 0 x₀ 1 = y) :
@@ -164,7 +173,7 @@ private theorem holonomyGaugeMap_eq {y : ManifoldTotalSpace G P} {γ : ℝ → B
   rw [hdef, hδA hA, smul_smul, ← op_mul, op_smul_eq_op_smul_iff, hkc', hhol δ 0 1 hδ hδ0 hδ1]
   group
 
-/-- **The comparison map is equivariant.** -/
+/-- *The comparison map is equivariant.* -/
 private theorem holonomyGaugeMap_op_smul (y : ManifoldTotalSpace G P) (h : G) :
     holonomyGaugeMap A A' x₀ g (op h • y) = op h • holonomyGaugeMap A A' x₀ g y := by
   obtain ⟨γ, hγ, h₀, h₁, k, hk, hdef⟩ := holonomyGaugeMap_spec (A := A) (g := g) hA' y
@@ -173,8 +182,8 @@ private theorem holonomyGaugeMap_op_smul (y : ManifoldTotalSpace G P) (h : G) :
       (by rw [op_mul, mul_smul, hk]),
     hdef, smul_smul, ← op_mul, mul_assoc]
 
-/-- The comparison map carries `A'`-transport along a `C²` path from time `0` to time `1`, which
-rests at its endpoints, to `A`-transport. -/
+/-- The comparison map carries {lean}`A'`-transport along a $`C^2` path from time $`0` to time $`1`,
+which rests at its endpoints, to {lean}`A`-transport. -/
 private theorem holonomyGaugeMap_horizontalLift_of_rest {y : ManifoldTotalSpace G P} {γ : ℝ → B}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) (hγ₀ : ∀ t ≤ 0, γ t = proj G P y) {b : B}
     (hγ₁ : ∀ t, 1 ≤ t → γ t = b) :
@@ -200,8 +209,8 @@ private theorem holonomyGaugeMap_horizontalLift_of_rest {y : ManifoldTotalSpace 
       hγ₁ 1 le_rfl]
     exact hγ₁ _ (by linarith)
 
-/-- **The comparison map carries `A'`-transport to `A`-transport** along every `C²` path, between
-any two times. -/
+/-- *The comparison map carries {lean}`A'`-transport to {lean}`A`-transport* along every $`C^2`
+path, between any two times. -/
 private theorem holonomyGaugeMap_horizontalLift {y : ManifoldTotalSpace G P} {γ : ℝ → B}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) {s : ℝ} (hy : proj G P y = γ s) (t : ℝ) :
     holonomyGaugeMap A A' x₀ g (horizontalLift A' γ s y t) =
@@ -211,7 +220,7 @@ private theorem holonomyGaugeMap_horizontalLift {y : ManifoldTotalSpace G P} {γ
   exact holonomyGaugeMap_horizontalLift_of_rest hA hA' hhol hγ' (fun τ hτ ↦ (h₀ τ hτ).trans hy.symm)
     h₁
 
-/-- The comparison map sends `x₀` to `x₀ · g`. -/
+/-- The comparison map sends {lean}`x₀` to $`x_0 \cdot g`. -/
 private theorem holonomyGaugeMap_self : holonomyGaugeMap A A' x₀ g x₀ = op g • x₀ := by
   have h := holonomyGaugeMap_eq hA hA' hhol (γ := fun _ ↦ proj G P x₀) (y := x₀) (k := 1)
     contMDiff_const (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
@@ -229,9 +238,10 @@ private theorem holonomy_eq_of_inv_smul_eq {u : gaugeGroup G P IB IG}
 
 variable [IB.Boundaryless] [FiniteDimensional ℝ EB]
 
-/-- **The comparison map is smooth.** Near `y₀`, write `y = σ'(π y) · h(y)`, where `σ'(b)` is the
-`A'`-transport of `y₀` along a short path to `b`; then `Φ(y) = σ(π y) · h(y)`, where `σ(b)` is the
-`A`-transport of `Φ(y₀)` along the same path, and both transports are smooth in `b`. -/
+/-- *The comparison map is smooth.* Near $`y_0`, write $`y = \sigma'(\pi y) \cdot h(y)`, where
+$`\sigma'(b)` is the {lean}`A'`-transport of $`y_0` along a short path to $`b`; then
+$`\Phi(y) = \sigma(\pi y) \cdot h(y)`, where $`\sigma(b)` is the {lean}`A`-transport of $`\Phi(y_0)`
+along the same path, and both transports are smooth in $`b`. -/
 private theorem contMDiff_holonomyGaugeMap :
     ContMDiff (IB.prod IG) (IB.prod IG) ∞ (holonomyGaugeMap A A' x₀ g) := by
   intro y₀
@@ -272,9 +282,9 @@ private theorem contMDiff_holonomyGaugeMap :
       = holonomyGaugeMap A A' x₀ g (op (h y) • σ' (proj G P y)) := by rw [hrep]
     _ = op (h y) • σ (proj G P y) := by rw [holonomyGaugeMap_op_smul hA hA' hhol, hΦσ]
 
-/-- **The comparison map carries `A'`-horizontal vectors to `A`-horizontal vectors**: a horizontal
-vector is the velocity of a horizontal lift, which the comparison map carries to a horizontal
-lift. -/
+/-- *The comparison map carries {lean}`A'`-horizontal vectors to {lean}`A`-horizontal vectors*: a
+horizontal vector is the velocity of a horizontal lift, which the comparison map carries to a
+horizontal lift. -/
 private theorem mfderiv_holonomyGaugeMap_mem {x : ManifoldTotalSpace G P}
     {v : TangentSpace (IB.prod IG) x} (hv : v ∈ horizontalDistribution A' x) :
     mfderiv (IB.prod IG) (IB.prod IG) (holonomyGaugeMap A A' x₀ g) x v ∈
@@ -307,13 +317,13 @@ private theorem mfderiv_holonomyGaugeMap_mem {x : ManifoldTotalSpace G P}
 /-! ### The gauge transformation -/
 
 variable (A A' x₀ g) in
-/-- The gauge function of the comparison map: the element `u(y)` with `Φ(y) = y · u(y)`. -/
+/-- The gauge function of the comparison map: the element $`u(y)` with $`\Phi(y) = y \cdot u(y)`. -/
 private def holonomyGauge (y : ManifoldTotalSpace G P) : G :=
   (ManifoldTotalSpace.fiberCoord G P (proj G P y) y)⁻¹ *
     ManifoldTotalSpace.fiberCoord G P (proj G P y) (holonomyGaugeMap A A' x₀ g y)
 
 omit hhol [IB.Boundaryless] [FiniteDimensional ℝ EB] in
-/-- The comparison map is `y ↦ y · u(y)`. -/
+/-- The comparison map is $`y \mapsto y \cdot u(y)`. -/
 private theorem op_holonomyGauge_smul (y : ManifoldTotalSpace G P) :
     op (holonomyGauge A A' x₀ g y) • y = holonomyGaugeMap A A' x₀ g y :=
   op_inv_fiberCoord_mul_fiberCoord_smul (proj_holonomyGaugeMap hA hA' y).symm
@@ -344,11 +354,12 @@ private theorem holonomyGauge_mem_gaugeGroup :
     rw [smul_smul, smul_smul, ← op_mul, ← op_mul, op_smul_eq_op_smul_iff] at hyh
     rw [mul_assoc, ← hyh, inv_mul_cancel_left]
 
-/-- **Connections with conjugate holonomies are gauge equivalent.** Let `A` and `A'` be connection
-forms over a connected finite-dimensional base without boundary, and `g ∈ G`. If, for every `C²`
-loop `γ` at the base point of `x₀`, the holonomy of `A'` based at `x₀` is the conjugate
-`g⁻¹ hol^A_(x₀)(γ) g` of the holonomy of `A`, then there is a gauge function `u` with `u(x₀) = g`
-and `A' = u⁻¹ • A`, the pullback of `A` along `x ↦ x · u(x)`. -/
+/-- *Connections with conjugate holonomies are gauge equivalent.* Let {lean}`A` and {lean}`A'` be
+connection forms over a connected finite-dimensional base without boundary, and $`g \in G`. If, for
+every $`C^2` loop $`\gamma` at the base point of {lean}`x₀`, the holonomy of {lean}`A'` based at
+{lean}`x₀` is the conjugate $`g^{-1} \operatorname{hol}^A_{x_0}(\gamma) g` of the holonomy of
+{lean}`A`, then there is a gauge function $`u` with $`u(x_0) = g` and $`A' = u^{-1} \cdot A`, the
+pullback of {lean}`A` along $`x \mapsto x \cdot u(x)`. -/
 theorem IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq :
     ∃ u : gaugeGroup G P IB IG, (u : ManifoldTotalSpace G P → G) x₀ = g ∧ u⁻¹ • A = A' := by
   set u : gaugeGroup G P IB IG := ⟨_, holonomyGauge_mem_gaugeGroup hA hA' hhol⟩
@@ -366,10 +377,11 @@ theorem IsConnectionForm.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq :
       hA'.apply_rightFundamentalVectorField]
 
 omit hhol in
-/-- **Gauge equivalence and holonomy.** Over a connected finite-dimensional base without boundary,
-two connection forms satisfy `A' = u⁻¹ • A` for a gauge function `u` with `u(x₀) = g` exactly when,
-for every `C²` loop `γ` at the base point of `x₀`, the holonomy of `A'` based at `x₀` is the
-conjugate `g⁻¹ hol^A_(x₀)(γ) g` of the holonomy of `A`. -/
+/-- *Gauge equivalence and holonomy.* Over a connected finite-dimensional base without boundary, two
+connection forms satisfy $`A' = u^{-1} \cdot A` for a gauge function $`u` with $`u(x_0) = g` exactly
+when, for every $`C^2` loop $`\gamma` at the base point of {lean}`x₀`, the holonomy of {lean}`A'`
+based at {lean}`x₀` is the conjugate $`g^{-1} \operatorname{hol}^A_{x_0}(\gamma) g` of the holonomy
+of {lean}`A`. -/
 theorem IsConnectionForm.exists_apply_eq_and_inv_smul_eq_iff :
     (∃ u : gaugeGroup G P IB IG, (u : ManifoldTotalSpace G P → G) x₀ = g ∧ u⁻¹ • A = A') ↔
       ∀ (γ : ℝ → B) (s t : ℝ), ContMDiff 𝓘(ℝ, ℝ) IB 2 γ → γ s = proj G P x₀ → γ t = γ s →
@@ -383,10 +395,10 @@ omit hA hA' hhol
 
 variable [FiniteDimensional ℝ EG] [IG.Boundaryless] {β : EG →L[ℝ] EG →L[ℝ] EG}
 
-/-- **Points of the moduli space of flat connections through holonomy.** Over a connected
+/-- *Points of the moduli space of flat connections through holonomy.* Over a connected
 finite-dimensional base without boundary, two flat connections define the same point of the
-moduli space of flat connections exactly when their holonomies based at a point `x₀` are
-conjugate by one element of `G`, along every `C²` loop at the base point of `x₀`. -/
+moduli space of flat connections exactly when their holonomies based at a point {lean}`x₀` are
+conjugate by one element of {lean}`G`, along every $`C^2` loop at the base point of {lean}`x₀`. -/
 theorem flatModuli_mk_eq_mk_iff (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (x₀ : ManifoldTotalSpace G P) (A A' : flatConnectionForms G P IB IG hβ) :
     (Quotient.mk'' A : flatModuli G P IB IG hβ) = Quotient.mk'' A' ↔
@@ -408,10 +420,10 @@ theorem flatModuli_mk_eq_mk_iff (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = 
     obtain ⟨u, -, huA⟩ := hA.exists_apply_eq_and_inv_smul_eq_of_holonomy_eq hA' hg
     exact ⟨u, Subtype.ext ((SubMulAction.val_smul _ _).trans (by rw [← huA, smul_inv_smul]))⟩
 
-/-- **Points of the framed moduli space through holonomy.** Over a connected finite-dimensional
-base without boundary, two flat connections define the same point of the framed moduli space at
-`x₀`, flat connections modulo the gauge functions with `u(x₀) = 1`, exactly when they have the same
-holonomies based at `x₀` along every `C²` loop at the base point of `x₀`. -/
+/-- *Points of the framed moduli space through holonomy.* Over a connected finite-dimensional base
+without boundary, two flat connections define the same point of the framed moduli space at
+{lean}`x₀`, flat connections modulo the gauge functions with $`u(x_0) = 1`, exactly when they have
+the same holonomies based at {lean}`x₀` along every $`C^2` loop at the base point of {lean}`x₀`. -/
 theorem framedFlatModuli_mk_eq_mk_iff (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
     (x₀ : ManifoldTotalSpace G P) (A A' : flatConnectionForms G P IB IG hβ) :
     (Quotient.mk'' A : framedFlatModuli IB IG hβ x₀) = Quotient.mk'' A' ↔

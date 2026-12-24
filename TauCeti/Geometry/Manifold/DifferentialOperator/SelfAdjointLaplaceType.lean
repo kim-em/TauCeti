@@ -11,43 +11,47 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formally self-adjoint operators of Laplace type on smooth functions
 
-Let `M` be a Riemannian manifold without boundary, with its Riemannian volume `dV`
-(`TauCeti.riemannianVolume`). By Green's second identity the Laplace–Beltrami operator
-`Δ = div ∘ grad` is formally self-adjoint with respect to `dV`: `∫ (Δf) g dV = ∫ f (Δg) dV`
-whenever `f` or `g` has compact support (`TauCeti.isFormalTranspose_smoothLaplaceBeltrami`).
+Let $`M` be a Riemannian manifold without boundary, with its Riemannian volume $`dV`
+({name}`TauCeti.riemannianVolume`). By Green's second identity the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` is formally self-adjoint with respect to
+$`dV`: $`\int (\Delta f)\, g \, dV = \int f \, (\Delta g) \, dV` whenever $`f` or $`g` has compact
+support ({forward}`TauCeti.isFormalTranspose_smoothLaplaceBeltrami`).
 
-An operator `D` of Laplace type with constant `c` (`TauCeti.IsLaplaceType`) and `-c Δ` have the
-same principal symbol `ξ ↦ -(c ‖ξ‖²)` in the geometric convention, so `D + c Δ` has order at most
-one (`TauCeti.forall_smoothPrincipalSymbol_eq_zero_iff`). In general this
-first-order part contains a derivation, the term that the Bochner connection of `D` absorbs. If
-`D` is formally self-adjoint for `dV`, then so is `D + c Δ`, and a formally self-adjoint operator
-of order at most one has order zero
-(`LinearMap.IsFormalTranspose.mem_differentialOperators_two_mul_of_self`). Hence a formally
-self-adjoint operator of Laplace type is a Schrödinger operator `D = -c Δ + V` with potential
-`V = D 1`, and conversely (`TauCeti.IsLaplaceType.isFormalTranspose_self_iff`). For scalar
-functions this is the statement that the Bochner connection of such an operator is the trivial
-connection `d`, which is metric, with zeroth-order remainder given by the potential.
+An operator $`D` of Laplace type with constant $`c` ({name}`TauCeti.IsLaplaceType`) and $`-c \Delta`
+have the same principal symbol $`\xi \mapsto -(c \|\xi\|^2)` in the geometric convention, so
+$`D + c \Delta` has order at most one ({name}`TauCeti.forall_smoothPrincipalSymbol_eq_zero_iff`). In
+general this first-order part contains a derivation, the term that the Bochner connection of $`D`
+absorbs. If $`D` is formally self-adjoint for $`dV`, then so is $`D + c \Delta`, and a formally
+self-adjoint operator of order at most one has order zero
+({name}`LinearMap.IsFormalTranspose.mem_differentialOperators_two_mul_of_self`). Hence a formally
+self-adjoint operator of Laplace type is a Schrödinger operator $`D = -c \Delta + V` with potential
+$`V = D(1)`, and conversely ({forward}`TauCeti.IsLaplaceType.isFormalTranspose_self_iff`). For
+scalar functions this is the statement that the Bochner connection of such an operator is the
+trivial connection $`d`, which is metric, with zeroth-order remainder given by the potential.
 
-The statement depends on the measure: it is the Riemannian volume for which `Δ` itself is
-formally self-adjoint. For a weighted measure `e^w dV`, the formally self-adjoint operators of
-Laplace type with constant `1` include `-Δ - dw(grad ·)`, whose first-order part is nonzero
-unless `w` is locally constant.
+The statement depends on the measure: it is the Riemannian volume for which $`\Delta` itself is
+formally self-adjoint. For a weighted measure $`e^w \, dV`, the formally self-adjoint operators of
+Laplace type with constant $`1` include $`-\Delta - dw(\operatorname{grad} \cdot)`, whose
+first-order part is nonzero unless $`w` is locally constant.
 
 ## Main results
 
-* `TauCeti.isFormalTranspose_smoothLaplaceBeltrami`: `Δ` is formally self-adjoint for the
-  Riemannian volume.
-* `TauCeti.IsLaplaceType.isFormalTranspose_self_iff`: an operator `D` of Laplace type with
-  constant `c` is formally self-adjoint for the Riemannian volume if and only if
-  `D = -c Δ + D 1`.
+* {forward}`TauCeti.isFormalTranspose_smoothLaplaceBeltrami`: $`\Delta` is formally self-adjoint for
+  the Riemannian volume.
+* {forward}`TauCeti.IsLaplaceType.isFormalTranspose_self_iff`: an operator $`D` of Laplace type with
+  constant $`c` is formally self-adjoint for the Riemannian volume if and only if
+  $`D = -c \Delta + D 1`.
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2, Lemma 2.1 and the paragraph following it (the Bochner
   connection of an operator of Laplace type, and its metric compatibility for formally
   self-adjoint operators).
@@ -73,9 +77,11 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Green's second identity as formal self-adjointness.** The Laplace–Beltrami operator
-`Δ = div ∘ grad` on the smooth functions of a manifold without boundary is formally self-adjoint
-for the Riemannian volume: `∫ (Δf) g dV = ∫ f (Δg) dV` whenever `f` or `g` has compact support. -/
+/-- *Green's second identity as formal self-adjointness.* The Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` on the smooth functions of a manifold
+without boundary is formally self-adjoint for the Riemannian volume:
+$`\int (\Delta f)\, g \, dV = \int f \, (\Delta g) \, dV` whenever {lean}`f` or {lean}`g` has
+compact support. -/
 theorem isFormalTranspose_smoothLaplaceBeltrami :
     (smoothLaplaceBeltrami I M).IsFormalTranspose (smoothLaplaceBeltrami I M)
       (riemannianVolume I M) := by
@@ -90,10 +96,10 @@ theorem isFormalTranspose_smoothLaplaceBeltrami :
 
 variable {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ 2} {c : ℝ}
 
-/-- **Formally self-adjoint operators of Laplace type are Schrödinger operators.** On a Riemannian
-manifold without boundary, an operator `D` of Laplace type with constant `c` is formally
-self-adjoint for the Riemannian volume if and only if `D = -c Δ + V` for the potential `V = D 1`,
-where `Δ = div ∘ grad`. -/
+/-- *Formally self-adjoint operators of Laplace type are Schrödinger operators.* On a Riemannian
+manifold without boundary, an operator {lean}`D` of Laplace type with constant {lean}`c` is formally
+self-adjoint for the Riemannian volume if and only if $`D = -c \Delta + V` for the potential
+$`V = D(1)`, where $`\Delta = \operatorname{div} \circ \operatorname{grad}`. -/
 theorem IsLaplaceType.isFormalTranspose_self_iff (hD : IsLaplaceType D c) :
     (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯).IsFormalTranspose D (riemannianVolume I M) ↔
       (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) =

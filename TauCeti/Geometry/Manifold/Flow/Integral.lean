@@ -8,51 +8,58 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Geometry.Manifold.Flow.Basic
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals along trajectories and the transport equation
 
-Let `v` be a vector field on a manifold `M`, with maximal flow `φ` (`TauCeti.flowOf`), and let
-`f : M → F` be a function with values in a Banach space. The **trajectory integral**
+Let $`v` be a vector field on a manifold $`M`, with maximal flow $`\varphi`
+({name}`TauCeti.flowOf`), and let $`f : M \to F` be a function with values in a Banach space. The
+*trajectory integral*
 
-`I(t, x) = ∫₀ᵗ f(φₛ x) ds`
+$`I(t, x) = \int_0^t f(\varphi_s x)\,ds`
 
-(`TauCeti.flowIntegral v f t x`) integrates `f` along the trajectory of `v` through `x`. On the
-domain of the flow it vanishes at `t = 0`, has time derivative `f(φₜ x)`
-(`TauCeti.hasDerivAt_flowIntegral`), and is additive along trajectories,
-`I(s + t, x) = I(s, x) + I(t, φₛ x)` (`TauCeti.flowIntegral_add`). It is as regular as `v` and `f`
-jointly in time and point (`TauCeti.contMDiffOn_flowIntegral`): adjoining the equation `r' = f(x)`
-to `x' = v(x)` gives the vector field `(r, x) ↦ (f x, v x)` on `F × M`, whose flow is
-`(r, x) ↦ (r + I(t, x), φₜ x)`, and the flow of a smooth field is smooth.
+({forward}`TauCeti.flowIntegral` applied to $`v`, $`f`, $`t` and $`x`) integrates $`f` along the
+trajectory of $`v` through $`x`. On the domain of the flow it vanishes at $`t = 0`, has time
+derivative $`f(\varphi_t x)` ({forward}`TauCeti.hasDerivAt_flowIntegral`), and is additive along
+trajectories, $`I(s + t, x) = I(s, x) + I(t, \varphi_s x)` ({forward}`TauCeti.flowIntegral_add`). It
+is as regular as $`v` and $`f` jointly in time and point
+({forward}`TauCeti.contMDiffOn_flowIntegral`): adjoining the equation $`r' = f(x)` to $`x' = v(x)`
+gives the vector field $`(r, x) \mapsto (f x, v x)` on $`F \times M`, whose flow is
+$`(r, x) \mapsto (r + I(t, x), \varphi_t x)`, and the flow of a smooth field is smooth.
 
-The trajectory integral solves the **transport equation** `v h = f`, that is `dh(v) = f`, with
-prescribed zero values on a hypersurface. Let `ι : S → M` be a map and let `e` be a partial
-diffeomorphism from an open subset of `ℝ × S` onto an open subset of `M` that agrees there with the
-flow-out `(t, s) ↦ φₜ(ι s)` of `ι`; by the flow-out theorem this is the situation near a
-hypersurface to which `v` is transverse. Reading the trajectory integral in the coordinates `e`
-gives the function `h(φₜ(ι s)) = ∫₀ᵗ f(φᵤ(ι s)) du` on the target of `e`, which is as regular as
-`v` and `f`, vanishes at the points `ι s` with `(0, s)` in the source of `e`, and satisfies
-`dh(v) = f` (`TauCeti.exists_mvfderiv_apply_eq_of_flowOut`).
+The trajectory integral solves the *transport equation* $`v h = f`, that is
+$`\operatorname{dh}(v) = f`, with prescribed zero values on a hypersurface. Let $`\iota : S \to M`
+be a map and let $`e` be a partial diffeomorphism from an open subset of $`\mathbb{R} \times S` onto
+an open subset of $`M` that agrees there with the flow-out $`(t, s) \mapsto \varphi_t(\iota s)` of
+$`\iota`; by the flow-out theorem this is the situation near a hypersurface to which $`v` is
+transverse. Reading the trajectory integral in the coordinates $`e` gives the function
+$`h(\varphi_t(\iota s)) = \int_0^t f(\varphi_u(\iota s))\,du` on the target of $`e`, which is as
+regular as $`v` and $`f`, vanishes at the points $`\iota s` with $`(0, s)` in the source of $`e`,
+and satisfies $`\operatorname{dh}(v) = f` ({forward}`TauCeti.exists_mvfderiv_apply_eq_of_flowOut`).
 
-This is how the Reeb-direction equation `R_α h = β(R_α)` of the strict contact Moser method is
-solved near a hypersurface transverse to the Reeb field.
+This is how the Reeb-direction equation $`R_{\alpha} h = \beta(R_{\alpha})` of the strict contact
+Moser method is solved near a hypersurface transverse to the Reeb field.
 
 ## Main definitions
 
-* `TauCeti.flowIntegral v f t x`: the integral of `f` along the trajectory of `v` through `x`
-  from time `0` to time `t`.
+* {forward}`TauCeti.flowIntegral` applied to $`v`, $`f`, $`t` and $`x`: the integral of $`f` along
+  the trajectory of $`v` through $`x` from time $`0` to time $`t`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_flowIntegral`: its time derivative is `f(φₜ x)`.
-* `TauCeti.flowIntegral_add`: additivity along trajectories.
-* `TauCeti.contMDiffOn_flowIntegral`: joint `C^n` regularity on the domain of the flow.
-* `TauCeti.exists_mvfderiv_apply_eq_of_flowOut`: the transport equation `dh(v) = f`, with zero
-  values on a hypersurface, has a `C^n` solution on the image of a flow-out chart.
+* {forward}`TauCeti.hasDerivAt_flowIntegral`: its time derivative is $`f(\varphi_t x)`.
+* {forward}`TauCeti.flowIntegral_add`: additivity along trajectories.
+* {forward}`TauCeti.contMDiffOn_flowIntegral`: joint $`C^n` regularity on the domain of the flow.
+* {forward}`TauCeti.exists_mvfderiv_apply_eq_of_flowOut`: the transport equation
+  $`\operatorname{dh}(v) = f`, with zero values on a hypersurface, has a $`C^n` solution on the
+  image of a flow-out chart.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 9 (flows, the flow-out theorem, and first-order partial differential
   equations solved along a flow-out).
 -/
@@ -70,18 +77,19 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **trajectory integral** `∫₀ᵗ f(φₛ x) ds` of `f` along the trajectory of the vector field
-`v` through `x`, where `φ` is the maximal flow of `v`. It is meaningful for `(t, x)` in the domain
-of the flow, where it solves `∂ₜ I = f ∘ φₜ` (`TauCeti.hasDerivAt_flowIntegral`). -/
+/-- The *trajectory integral* $`\int_0^t f(\varphi_s x)\,ds` of {lean}`f` along the trajectory of
+the vector field {lean}`v` through {lean}`x`, where $`\varphi` is the maximal flow of {lean}`v`. It
+is meaningful for $`(t, x)` in the domain of the flow, where it solves
+$`\partial_t I = f \circ \varphi_t` ({forward}`TauCeti.hasDerivAt_flowIntegral`). -/
 def flowIntegral (v : (x : M) → TangentSpace I x) (f : M → F) (t : ℝ) (x : M) : F :=
   ∫ s in (0 : ℝ)..t, f (flowOf v s x)
 
-/-- The trajectory integral is the interval integral of `f` along the trajectory. -/
+/-- The trajectory integral is the interval integral of {lean}`f` along the trajectory. -/
 theorem flowIntegral_def (v : (x : M) → TangentSpace I x) (f : M → F) (t : ℝ) (x : M) :
     flowIntegral v f t x = ∫ s in (0 : ℝ)..t, f (flowOf v s x) :=
   (rfl)
 
-/-- The trajectory integral vanishes at time `0`. -/
+/-- The trajectory integral vanishes at time $`0`. -/
 @[simp]
 theorem flowIntegral_zero (v : (x : M) → TangentSpace I x) (f : M → F) (x : M) :
     flowIntegral v f 0 x = 0 :=
@@ -92,8 +100,10 @@ variable [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [IsManifold I 
 
 variable [CompleteSpace F]
 
-/-- **The time derivative of the trajectory integral** is the value of `f` at the current point:
-`∂ₜ ∫₀ᵗ f(φₛ x) ds = f(φₜ x)`, for a continuous `f` and a time `t` of the flow domain. -/
+/-- *The time derivative of the trajectory integral* is the value of {lean}`f` at the current point:
+$`\partial_t \int_0^t f(\varphi_s x)\,ds = f(\varphi_t x)`, for a continuous {lean}`f` and a time
+{lean}`t` of the flow domain.
+-/
 theorem hasDerivAt_flowIntegral (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hf : Continuous f) {t : ℝ} {x : M} (ht : (t, x) ∈ flowDomain v) :
     HasDerivAt (fun s ↦ flowIntegral v f s x) (f (flowOf v t x)) t := by
@@ -106,8 +116,10 @@ theorem hasDerivAt_flowIntegral (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : Tangen
     (hcont.stronglyMeasurableAtFilter hopen t ht) (hcont.continuousAt (hopen.mem_nhds ht))
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **Additivity of the trajectory integral.** If time `s` is defined at `x` and time `t` is
-defined at `φₛ x`, then `∫₀^(s+t) f(φᵤ x) du = ∫₀ˢ f(φᵤ x) du + ∫₀ᵗ f(φᵤ(φₛ x)) du`. -/
+/-- *Additivity of the trajectory integral.* If time {lean}`s` is defined at {lean}`x` and time
+{lean}`t` is defined at $`\varphi_s x`, then
+$`\int_0^{s+t} f(\varphi_u x)\,du = \int_0^s f(\varphi_u x)\,du + \int_0^t f(\varphi_u(\varphi_s x))\,du`.
+-/
 theorem flowIntegral_add (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hf : Continuous f) {s t : ℝ} {x : M} (hs : (s, x) ∈ flowDomain v)
     (ht : (t, flowOf v s x) ∈ flowDomain v) :
@@ -131,21 +143,21 @@ theorem flowIntegral_add (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle
 
 /-! ### Joint regularity -/
 
-/-- The vector field `(r, x) ↦ (f x, v x)` on `F × M`: the equation `x' = v x` with the equation
-`r' = f x` of the trajectory integral adjoined. -/
+/-- The vector field $`(r, x) \mapsto (f x, v x)` on $`F \times M`: the equation $`x' = v(x)` with
+the equation $`r' = f(x)` of the trajectory integral adjoined. -/
 private def integralField (v : (x : M) → TangentSpace I x) (f : M → F) :
     (p : F × M) → TangentSpace (𝓘(ℝ, F).prod I) p :=
   fun p ↦ (f p.2, v p.2)
 
 omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [IsManifold I 1 M]
   [CompleteSpace F] in
-/-- The field `(f, v)` at `p` is `(f p.2, v p.2)`. -/
+/-- The field $`(f, v)` at {lean}`p` is {lean}`(f p.2, v p.2)`. -/
 private theorem integralField_apply (v : (x : M) → TangentSpace I x) (f : M → F) (p : F × M) :
     integralField v f p = (f p.2, v p.2) :=
   rfl
 
 omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] [CompleteSpace F] in
-/-- The field `(f, v)` is as regular as `v` and `f`. -/
+/-- The field $`(f, v)` is as regular as {lean}`v` and {lean}`f`. -/
 private theorem contMDiff_integralField {n : ℕ∞}
     (hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hf : ContMDiff I 𝓘(ℝ, F) n f) :
     ContMDiff (𝓘(ℝ, F).prod I) (𝓘(ℝ, F).prod I).tangent n
@@ -165,8 +177,9 @@ private theorem contMDiff_integralField {n : ℕ∞}
     integralField_apply]
   simp only [Function.comp_apply]
 
-/-- On an open interval of times of the flow domain at `x`, the curve
-`σ ↦ (r + I(σ, x), φ_σ x)` is an integral curve of the field `(f, v)`. -/
+/-- On an open interval of times of the flow domain at {lean}`x`, the curve
+$`\sigma \mapsto (r + I(\sigma, x), \varphi_{\sigma} x)` is an integral curve of the field
+$`(f, v)`. -/
 private theorem isMIntegralCurveOn_integralField
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hf : Continuous f) (r : F)
     {x : M} {a b : ℝ} (hab : Ioo a b ⊆ {s | (s, x) ∈ flowDomain v}) :
@@ -188,8 +201,8 @@ private theorem isMIntegralCurveOn_integralField
   rw [integralField_apply]
   rfl
 
-/-- **The flow of the field `(f, v)`.** Where the flow of `v` is defined, so is that of `(f, v)`,
-and it is `(r, x) ↦ (r + I(t, x), φₜ x)`. -/
+/-- *The flow of the field $`(f, v)`.* Where the flow of {lean}`v` is defined, so is that of
+$`(f, v)`, and it is $`(r, x) \mapsto (r + I(t, x), \varphi_t x)`. -/
 private theorem flowOf_integralField
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hf : ContMDiff I 𝓘(ℝ, F) 1 f)
     {t : ℝ} {x : M} (ht : (t, x) ∈ flowDomain v) (r : F) :
@@ -206,9 +219,9 @@ private theorem flowOf_integralField
   rw [flowOf_apply]
   exact hc.eqOn_maximalIntegralCurve (contMDiff_integralField hv hf) h0 hc0 htab
 
-/-- **The trajectory integral is jointly regular.** For a `C^n` vector field `v` and a `C^n`
-function `f`, `1 ≤ n`, the trajectory integral `(t, x) ↦ ∫₀ᵗ f(φₛ x) ds` is `C^n` on the domain
-of the flow of `v`. -/
+/-- *The trajectory integral is jointly regular.* For a $`C^n` vector field {lean}`v` and a $`C^n`
+function {lean}`f`, $`1 \le n`, the trajectory integral
+$`(t, x) \mapsto \int_0^t f(\varphi_s x)\,ds` is $`C^n` on the domain of the flow of {lean}`v`. -/
 theorem contMDiffOn_flowIntegral {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hf : ContMDiff I 𝓘(ℝ, F) n f) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) n (fun p : ℝ × M ↦ flowIntegral v f p.1 p.2)
@@ -229,12 +242,13 @@ theorem contMDiffOn_flowIntegral {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
 
 /-! ### The transport equation -/
 
-/-- **The transport equation along a flow-out.** Let `v` be a `C^n` vector field and `f` a `C^n`
-function, `1 ≤ n`, let `ι : S → M` be a `C^n` map, and let `e` be a `C^n` partial diffeomorphism
-from `ℝ × S` to `M` that agrees on its source with the flow-out `(t, s) ↦ φₜ(ι s)`. Then there is
-a function `h`, `C^n` on the target of `e`, with `h(φₜ(ι s)) = ∫₀ᵗ f(φᵤ(ι s)) du` for `(t, s)` in
-the source, so that `h` vanishes at `ι s` when `(0, s)` is in the source, and which solves the
-transport equation `dh(v) = f` on the target. -/
+/-- *The transport equation along a flow-out.* Let {lean}`v` be a $`C^n` vector field and {lean}`f`
+a $`C^n` function, $`1 \le n`, let $`\iota : S \to M` be a $`C^n` map, and let {lean}`e` be a $`C^n`
+partial diffeomorphism from $`\mathbb{R} \times S` to {lean}`M` that agrees on its source with the
+flow-out $`(t, s) \mapsto \varphi_t(\iota s)`. Then there is a function $`h`, $`C^n` on the target
+of {lean}`e`, with $`h(\varphi_t(\iota s)) = \int_0^t f(\varphi_u(\iota s))\,du` for $`(t, s)` in
+the source, so that $`h` vanishes at $`\iota s` when $`(0, s)` is in the source, and which solves
+the transport equation $`\operatorname{dh}(v) = f` on the target. -/
 theorem exists_mvfderiv_apply_eq_of_flowOut {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hf : ContMDiff I 𝓘(ℝ, F) n f)
     {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']

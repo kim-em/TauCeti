@@ -8,22 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Submersion
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 
+set_option doc.verso true
+
 /-!
 # Regular fibres of smooth bundle projections
 
 The fibre of a smooth bundle projection, as a subtype of its total space, carries the
 regular-fibre atlas. This is the embedded-submanifold structure constructed from the
 projection, not an atlas transported from a bundle trivialization. The total space is charted
-through the manifold fibre by `TauCeti.ManifoldTotalSpace`. The base `B` and model fibre `F`
+through the manifold fibre by {name}`TauCeti.ManifoldTotalSpace`. The base $`B` and model fibre $`F`
 have finite-dimensional boundaryless real models; the manifold and bundle structures are
-of class `C^n` with `1 ≤ n`.
+of class $`C^n` with $`1 \le n`.
 
 These named atlases allow comparisons with parametrizations of individual fibres, such as
 the orbit maps of principal bundles. No separation or countability hypothesis is needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer (2013),
   Corollary 5.14 and Proposition 5.38 (regular fibres).
 -/
 
@@ -73,7 +75,7 @@ variable [IsManifold IF n F] [ContMDiffFiberBundle n F P IB IF]
 local notation "K" => 𝓘(ℝ, Fin (Module.finrank ℝ (EB × EF) - Module.finrank ℝ EB) → ℝ)
 
 variable (F P IB IF) in
-/-- A fibre with the regular-fibre atlas of the bundle projection is a `C^n` manifold. -/
+/-- A fibre with the regular-fibre atlas of the bundle projection is a $`C^n` manifold. -/
 theorem isManifold_fiber (hn : 1 ≤ n) (b : B) :
     letI := fiberChartedSpace F P IB IF hn b
     IsManifold K n {x : T // π₀ x = b} :=

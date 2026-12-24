@@ -13,105 +13,115 @@ import TauCeti.Dynamics.Flow.PeriodBound
 import TauCeti.Geometry.Manifold.Flow.Related
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of families of vector fields
 
-Let `v a` be a family of vector fields on a manifold `M`, indexed by the points `a` of a
-parameter manifold `N`. Adjoining the trivial equation `a' = 0` turns it into the single
-*vertical* vector field `(a, x) ↦ (0, v a x)` on `N × M` (`TauCeti.verticalField J v`), which is
-`C^n` when the family is jointly `C^n` (`TauCeti.contMDiff_verticalField`). Its trajectories keep
-the parameter fixed and move in `M` along the field of that parameter: the maximal interval of the
-vertical field through `(a, x)` is that of `v a` through `x`
-(`TauCeti.maximalIntegralCurveInterval_verticalField`, which needs no regularity of the family),
-and when `M` is Hausdorff and boundaryless and `v a` is `C¹`,
-`flowOf (verticalField J v) t (a, x) = (a, flowOf (v a) t x)` for all `t`
-(`TauCeti.flowOf_verticalField`, which needs no regularity in the parameter). So results about one
-vector field, applied to the vertical field, become results about the family which are uniform in
-the parameter.
+Let $`v(a)` be a family of vector fields on a manifold $`M`, indexed by the points $`a` of a
+parameter manifold $`N`. Adjoining the trivial equation $`a' = 0` turns it into the single
+_vertical_ vector field $`(a, x) \mapsto (0, v a x)` on $`N \times M`
+({forward}`TauCeti.verticalField` applied to $`J` and $`v`), which is $`C^n` when the family is
+jointly $`C^n` ({forward}`TauCeti.contMDiff_verticalField`). Its trajectories keep the parameter
+fixed and move in $`M` along the field of that parameter: the maximal interval of the vertical field
+through $`(a, x)` is that of $`v(a)` through $`x`
+({forward}`TauCeti.maximalIntegralCurveInterval_verticalField`, which needs no regularity of the
+family), and when $`M` is Hausdorff and boundaryless and $`v(a)` is $`C^1`,
+$`\operatorname{flowOf}(\operatorname{verticalField}(J, v), t, (a, x)) = (a, \operatorname{flowOf}(v(a), t, x))`
+for all $`t` ({forward}`TauCeti.flowOf_verticalField`, which needs no regularity in the parameter).
+So results about one vector field, applied to the vertical field, become results about the family
+which are uniform in the parameter.
 
-A level function `G : N × M → ℝ` cuts out moving sections. At base parameter `a₀` and
-endpoint `q`, a nearby trajectory at parameter `a` must solve `G (a, x) = G (a₀, q)`.
-The comparison with individual fields uses the slice `curry G a`, that is, `x ↦ G (a, x)`.
-For example, `G (a, x) = x - a` moves the target with the parameter. Taking `G = g ∘ Prod.snd`
-recovers a fixed section.
+A level function $`G : N \times M \to \mathbb{R}` cuts out moving sections. At base parameter $`a_0`
+and endpoint $`q`, a nearby trajectory at parameter $`a` must solve $`G (a, x) = G (a_0, q)`. The
+comparison with individual fields uses the slice $`\operatorname{curry}(G, a)`, that is,
+$`x \mapsto G (a, x)`. For example, $`G(a, x) = x - a` moves the target with the parameter. Taking
+{forward_lean}`G = g ∘ Prod.snd` recovers a fixed section.
 
-The main application is the **continuation of nondegenerate closed orbits**
-(`TauCeti.exists_contMDiffAt_closedOrbit_continuation`). Let `M` be a Hausdorff boundaryless
-manifold modelled on a finite-dimensional space, `N` a Hausdorff boundaryless manifold modelled on
-a Banach space, and `v` a jointly `C^n` family with `1 ≤ n ≤ ∞` (`n : ℕ∞`). Let `p` be a point on a
-closed orbit of `v a₀` with return time `T₀` and `v a₀ p ≠ 0`. Suppose the defining function
-`G` of the moving section is `C^n` at `(a₀, p)` and that `1` is not an
-eigenvalue of the linearized return map. Then for parameters `a` near `a₀` the field `v a` has a
-closed orbit through a point `c a` with `G (a, c a) = G (a₀, p)` and return time `τ a`. Both maps
-are `C^n` at `a₀` with `c a₀ = p` and `τ a₀ = T₀`. This orbit is again nondegenerate, and it is the
-only closed orbit through the section near `(T₀, p)`. The proof applies the hitting time of the
-section to the vertical field: its transition map `flowTransition` is a `C^n` family of return
-branches of the fields `v a`, and the continuation of nondegenerate fixed points of families of
-maps (`TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`) continues the
-fixed point `p` of the return branch of `v a₀`. The only additional point is that the transition
-map of the vertical field restricts to the transition maps of the single fields `v a`, by the
+The main application is the *continuation of nondegenerate closed orbits*
+({forward}`TauCeti.exists_contMDiffAt_closedOrbit_continuation`). Let $`M` be a Hausdorff
+boundaryless manifold modelled on a finite-dimensional space, $`N` a Hausdorff boundaryless manifold
+modelled on a Banach space, and $`v` a jointly $`C^n` family with $`1 \le n \le \infty`
+({forward_lean (ns := TauCeti)}`(n : ℕ∞)`). Let $`p` be a point on a closed orbit of $`v a_0` with
+return time $`T_0` and $`v a_0 p \ne 0`. Suppose the defining function $`G` of the moving section is
+$`C^n` at $`(a_0, p)` and that $`1` is not an eigenvalue of the linearized return map. Then for
+parameters $`a` near $`a_0` the field $`v(a)` has a closed orbit through a point $`c(a)` with
+$`G(a, c(a)) = G(a_0, p)` and return time $`\tau a`. Both maps are $`C^n` at $`a_0` with
+$`c a_0 = p` and $`\tau a_0 = T_0`. This orbit is again nondegenerate, and it is the only closed
+orbit through the section near $`(T_0, p)`. The proof applies the hitting time of the section to the
+vertical field: its transition map {name}`TauCeti.flowTransition` is a $`C^n` family of return
+branches of the fields $`v(a)`, and the continuation of nondegenerate fixed points of families of
+maps ({name}`TauCeti.IsNondegenerateFixedPt.exists_contMDiffAt_fixedPt_continuation`) continues the
+fixed point $`p` of the return branch of $`v a_0`. The only additional point is that the transition
+map of the vertical field restricts to the transition maps of the single fields $`v(a)`, by the
 local uniqueness of hitting times
-(`TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField`).
+({forward}`TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField`).
 
 In the Kupka–Smale theorem, continuation is the input to the proof that nondegeneracy of the closed
 orbits of bounded period in a compact window is an open condition on the vector field.
 
 ## Main definitions
 
-* `TauCeti.verticalField J v`: the vector field `(a, x) ↦ (0, v a x)` on `N × M`.
+* {forward}`TauCeti.verticalField` applied to $`J` and $`v`: the vector field
+  $`(a, x) \mapsto (0, v a x)` on $`N \times M`.
 
 ## Main results
 
-* `TauCeti.contMDiffAt_verticalField`, `TauCeti.contMDiff_verticalField`: the vertical field of a
-  `C^n` family is `C^n`.
-* `IsMIntegralCurveOn.prodMk_verticalField`, `IsMIntegralCurveOn.fst_eq_of_verticalField`,
-  `IsMIntegralCurveOn.snd_of_verticalField`: integral curves of the vertical field are integral
-  curves of the fields of the family, paired with a constant parameter.
-* `TauCeti.maximalIntegralCurveInterval_verticalField`, `TauCeti.mem_flowDomain_verticalField_iff`,
-  `TauCeti.flowOf_verticalField`: the flow of the vertical field is the flow of the fields of the
-  family, with the parameter fixed.
-* `ContMDiff.apply_param`: the fields of a `C^n` family are `C^n`.
-* `ContMDiff.add_clm_apply_param`: a field perturbed by a linear family of fields, indexed by a
-  finite-dimensional space, is a `C^n` family.
-* `ContMDiff.add_sum_param`: a field plus a finite sum of `C^n` families is a `C^n` family.
-* `ContMDiff.add_smul_param`: the fields `v + a • w`, `a ∈ ℝ`, form a `C^n` family.
-* `TauCeti.exists_pos_eventually_period_le_of_isCompact_param`: positive return times near a compact
-  set where one field does not vanish have a uniform positive lower
-  bound for nearby parameters, without completeness of the fields.
-* `TauCeti.eventually_mem_flowDomain_param`, `TauCeti.contMDiffAt_flowOf_param`: the flow of a
-  `C^n` family is defined on an open set of parameters, times and points, and is `C^n` there.
-* `TauCeti.hasFDerivAt_extChartAt_flowOf_param` computes the joint parameter and time derivative
-  in the chart at the endpoint.
-* `TauCeti.eventually_flowOf_ne`: inequality of the totalized flow and the initial point
+* {forward}`TauCeti.contMDiffAt_verticalField`, {forward}`TauCeti.contMDiff_verticalField`: the
+  vertical field of a $`C^n` family is $`C^n`.
+* {forward}`IsMIntegralCurveOn.prodMk_verticalField`,
+  {forward}`IsMIntegralCurveOn.fst_eq_of_verticalField`,
+  {forward}`IsMIntegralCurveOn.snd_of_verticalField`: integral curves of the vertical field are
+  integral curves of the fields of the family, paired with a constant parameter.
+* {forward}`TauCeti.maximalIntegralCurveInterval_verticalField`,
+  {forward}`TauCeti.mem_flowDomain_verticalField_iff`, {forward}`TauCeti.flowOf_verticalField`: the
+  flow of the vertical field is the flow of the fields of the family, with the parameter fixed.
+* {forward}`ContMDiff.apply_param`: the fields of a $`C^n` family are $`C^n`.
+* {forward}`ContMDiff.add_clm_apply_param`: a field perturbed by a linear family of fields, indexed
+  by a finite-dimensional space, is a $`C^n` family.
+* {forward}`ContMDiff.add_sum_param`: a field plus a finite sum of $`C^n` families is a $`C^n`
+  family.
+* {forward}`ContMDiff.add_smul_param`: the fields $`v + a \cdot w`, $`a \in \mathbb{R}`, form a
+  $`C^n` family.
+* {forward}`TauCeti.exists_pos_eventually_period_le_of_isCompact_param`: positive return times near
+  a compact set where one field does not vanish have a uniform positive lower bound for nearby
+  parameters, without completeness of the fields.
+* {forward}`TauCeti.eventually_mem_flowDomain_param`, {forward}`TauCeti.contMDiffAt_flowOf_param`:
+  the flow of a $`C^n` family is defined on an open set of parameters, times and points, and is
+  $`C^n` there.
+* {forward}`TauCeti.hasFDerivAt_extChartAt_flowOf_param` computes the joint parameter and time
+  derivative in the chart at the endpoint.
+* {forward}`TauCeti.eventually_flowOf_ne`: inequality of the totalized flow and the initial point
   persists as the parameter, time and point vary. It implies flow-domain membership.
-* `TauCeti.exists_eventually_flowOf_mem_level_and_tendsto`: nearby points flow into a transverse
-  section, uniformly in the parameter.
-* `TauCeti.eventually_flowOf_ne_self_of_ne_zero`: near a point of nonzero velocity there are no
-  short nonzero returns, uniformly in the parameter.
-* `TauCeti.eventually_contMDiffAt_curry_and_mvfderiv_apply_ne_zero`: a nonzero derivative along the
-  field persists on nearby slices. For real-valued levels this expresses transversality.
-* `TauCeti.flowTransition_verticalField` computes a vertical transition at a fixed parameter.
-  `TauCeti.contMDiffAt_flowHittingTime_verticalField` and
-  `TauCeti.contMDiffAt_flowTransition_verticalField` give joint regularity.
-* `TauCeti.eventually_mem_flowDomain_flowHittingTime_verticalField` and
-  `TauCeti.tendsto_flowOf_flowHittingTime_verticalField` give nearby domain membership and
+* {forward}`TauCeti.exists_eventually_flowOf_mem_level_and_tendsto`: nearby points flow into a
+  transverse section, uniformly in the parameter.
+* {forward}`TauCeti.eventually_flowOf_ne_self_of_ne_zero`: near a point of nonzero velocity there
+  are no short nonzero returns, uniformly in the parameter.
+* {forward}`TauCeti.eventually_contMDiffAt_curry_and_mvfderiv_apply_ne_zero`: a nonzero derivative
+  along the field persists on nearby slices. For real-valued levels this expresses transversality.
+* {forward}`TauCeti.flowTransition_verticalField` computes a vertical transition at a fixed
+  parameter. {forward}`TauCeti.contMDiffAt_flowHittingTime_verticalField` and
+  {forward}`TauCeti.contMDiffAt_flowTransition_verticalField` give joint regularity.
+* {forward}`TauCeti.eventually_mem_flowDomain_flowHittingTime_verticalField` and
+  {forward}`TauCeti.tendsto_flowOf_flowHittingTime_verticalField` give nearby domain membership and
   convergence to the base endpoint for any level function.
-* At a transverse endpoint, `TauCeti.eventually_eq_flowHittingTime_verticalField_iff` and
-  `TauCeti.eventually_flowHittingTime_verticalField` give local uniqueness and landing.
-  `TauCeti.eventually_eventuallyEq_flowHittingTime_verticalField` and
-  `TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField` identify the time and
+* At a transverse endpoint, {forward}`TauCeti.eventually_eq_flowHittingTime_verticalField_iff` and
+  {forward}`TauCeti.eventually_flowHittingTime_verticalField` give local uniqueness and landing.
+  {forward}`TauCeti.eventually_eventuallyEq_flowHittingTime_verticalField` and
+  {forward}`TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField` identify the time and
   transition germs with those of the individual fields at nearby hits.
-  `TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField_at_hittingTime` gives the
-  transition germ at the chosen time.
-* `TauCeti.exists_contMDiffAt_closedOrbit_continuation`: a nondegenerate closed orbit of `v a₀`
-  continues to a unique `C^n` family of nondegenerate closed orbits of the fields `v a`.
+  {forward}`TauCeti.eventually_eventuallyEq_snd_flowTransition_verticalField_at_hittingTime` gives
+  the transition germ at the chosen time.
+* {forward}`TauCeti.exists_contMDiffAt_closedOrbit_continuation`: a nondegenerate closed orbit of
+  $`v a_0` continues to a unique $`C^n` family of nondegenerate closed orbits of the fields $`v(a)`.
 
 ## References
 
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §3
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §3
   (persistence of hyperbolic closed orbits) and §4 (the Kupka–Smale theorem).
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
 -/
 
@@ -132,31 +142,31 @@ variable {E H M F H₁ N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [To
 /-! ### The vertical field of a family -/
 
 variable (J) in
-/-- The **vertical field** of a family `v` of vector fields on `M` indexed by `N`: the vector
-field `(a, x) ↦ (0, v a x)` on `N × M`. Its trajectories keep the parameter `a` fixed and follow
-the field `v a` in `M`. -/
+/-- The *vertical field* of a family {lean}`v` of vector fields on {lean}`M` indexed by {lean}`N`:
+the vector field $`(a, x) \mapsto (0, v a x)` on $`N \times M`. Its trajectories keep the parameter
+$`a` fixed and follow the field $`v(a)` in {lean}`M`. -/
 def verticalField (v : N → (x : M) → TangentSpace I x) :
     (z : N × M) → TangentSpace (J.prod I) z :=
   fun z ↦ (0, v z.1 z.2)
 
-/-- The vertical field at `(a, x)` is `(0, v a x)`. -/
+/-- The vertical field at $`(a, x)` is $`(0, v(a)(x))`. -/
 theorem verticalField_apply (v : N → (x : M) → TangentSpace I x) (z : N × M) :
     verticalField J v z = (0, v z.1 z.2) :=
   (rfl)
 
-/-- The parameter component of the vertical field is `0`. -/
+/-- The parameter component of the vertical field is $`0`. -/
 @[simp]
 theorem verticalField_fst (v : N → (x : M) → TangentSpace I x) (z : N × M) :
     (verticalField J v z).1 = 0 :=
   (rfl)
 
-/-- The component of the vertical field at `(a, x)` along `M` is `v a x`. -/
+/-- The component of the vertical field at $`(a, x)` along {lean}`M` is $`v(a)(x)`. -/
 @[simp]
 theorem verticalField_snd (v : N → (x : M) → TangentSpace I x) (z : N × M) :
     (verticalField J v z).2 = v z.1 z.2 :=
   (rfl)
 
-/-- The vertical field of a family which is `C^n` at `z` is `C^n` at `z`. -/
+/-- The vertical field of a family which is $`C^n` at {lean}`z` is $`C^n` at {lean}`z`. -/
 theorem contMDiffAt_verticalField [IsManifold J 1 N] [IsManifold I 1 M] {n : ℕ∞ω}
     {v : N → (x : M) → TangentSpace I x} {z : N × M}
     (hv : ContMDiffAt (J.prod I) I.tangent n
@@ -174,8 +184,9 @@ theorem contMDiffAt_verticalField [IsManifold J 1 N] [IsManifold I 1 M] {n : ℕ
     ((((Bundle.contMDiff_zeroSection ℝ (TangentSpace J (M := N))).comp contMDiff_fst).contMDiffAt
       ).prodMk hv)
 
-/-- **The vertical field of a `C^n` family is `C^n`.** If the family `v` is jointly `C^n` on
-`N × M`, the vertical field `(a, x) ↦ (0, v a x)` is a `C^n` vector field on `N × M`. -/
+/-- *The vertical field of a $`C^n` family is $`C^n`.* If the family {lean}`v` is jointly $`C^n` on
+$`N \times M`, the vertical field $`(a, x) \mapsto (0, v a x)` is a $`C^n` vector field on
+$`N \times M`. -/
 theorem contMDiff_verticalField [IsManifold J 1 N] [IsManifold I 1 M] {n : ℕ∞ω}
     {v : N → (x : M) → TangentSpace I x}
     (hv : ContMDiff (J.prod I) I.tangent n
@@ -184,9 +195,9 @@ theorem contMDiff_verticalField [IsManifold J 1 N] [IsManifold I 1 M] {n : ℕ�
       (fun z : N × M ↦ (⟨z, verticalField J v z⟩ : TangentBundle (J.prod I) (N × M))) :=
   fun z ↦ contMDiffAt_verticalField (hv z)
 
-/-- Each field `v a` of a jointly `C^n` family of vector fields is a `C^n` vector field. This is
-Mathlib's `ContMDiff.curry_right` for the sections `y ↦ (y, v a y)` of the tangent bundle, whose
-uncurried form it cannot recover by unification. -/
+/-- Each field {lean}`v a` of a jointly $`C^n` family of vector fields is a $`C^n` vector field.
+This is Mathlib's {name}`ContMDiff.curry_right` for the sections $`y \mapsto (y, v a y)` of the
+tangent bundle, whose uncurried form it cannot recover by unification. -/
 theorem _root_.ContMDiff.apply_param [IsManifold I 1 M] {n : ℕ∞ω}
     {v : N → (x : M) → TangentSpace I x}
     (hv : ContMDiff (J.prod I) I.tangent n
@@ -194,10 +205,10 @@ theorem _root_.ContMDiff.apply_param [IsManifold I 1 M] {n : ℕ∞ω}
     CMDiff n (fun y ↦ (⟨y, v a y⟩ : TangentBundle I M)) :=
   ContMDiff.curry_right (f := fun a y ↦ (⟨y, v a y⟩ : TangentBundle I M)) hv
 
-/-- **A field perturbed by a linear family of fields is a smooth family.** If `v` is a `C^n` vector
-field and `w ↦ W · w` is a family of `C^n` vector fields depending linearly on `w` in a
-finite-dimensional space `Λ`, then the fields `v + W · w` form a jointly `C^n` family indexed by
-`Λ`. -/
+/-- *A field perturbed by a linear family of fields is a smooth family.* If {lean}`v` is a $`C^n`
+vector field and $`w \mapsto W \cdot w` is a family of $`C^n` vector fields depending linearly on
+$`w` in a finite-dimensional space {lean}`Λ`, then the fields $`v + W \cdot w` form a jointly $`C^n`
+family indexed by {lean}`Λ`. -/
 theorem _root_.ContMDiff.add_clm_apply_param [IsManifold I 1 M] {n : ℕ∞ω} {Λ : Type*}
     [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ]
     {v : (x : M) → TangentSpace I x} {W : (x : M) → Λ →L[ℝ] TangentSpace I x}
@@ -234,9 +245,11 @@ theorem _root_.ContMDiff.add_clm_apply_param [IsManifold I 1 M] {n : ℕ∞ω} {
   congr 2
   conv_lhs => rw [← b.sum_repr z.1]
 
-/-- **A field plus a finite sum of smooth families is a smooth family.** If `v` is a `C^n` vector
-field and the `w i`, `i ∈ s`, are jointly `C^n` families of vector fields indexed by `N`, then the
-fields `v + ∑ i ∈ s, w i a` form a jointly `C^n` family indexed by `N`. -/
+/-- *A field plus a finite sum of smooth families is a smooth family.* If {lean}`v` is a $`C^n`
+vector field and the $`w(i)`, $`i \in s`, are jointly $`C^n` families of vector fields indexed by
+{lean}`N`, then the fields $`v + \sum_{i \in s} w(i)(a)` form a jointly $`C^n` family indexed by
+{lean}`N`.
+-/
 theorem _root_.ContMDiff.add_sum_param [IsManifold I 1 M] {n : ℕ∞ω} {ι : Type*} {s : Finset ι}
     {v : (x : M) → TangentSpace I x} {w : ι → N → (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent n (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -261,9 +274,9 @@ theorem _root_.ContMDiff.add_sum_param [IsManifold I 1 M] {n : ℕ∞ω} {ι : T
   simp only [Pi.add_apply, comp_apply, ← e.continuousLinearMapAt_apply_of_mem (R := ℝ) hz,
     map_add, map_sum]
 
-/-- **The line of fields through a field in the direction of another is a smooth family.** If `v`
-and `w` are `C^n` vector fields, then the fields `v + a • w`, `a ∈ ℝ`, form a jointly `C^n` family
-indexed by `ℝ`. -/
+/-- *The line of fields through a field in the direction of another is a smooth family.* If
+{lean}`v` and {lean}`w` are $`C^n` vector fields, then the fields $`v + a \cdot w`,
+$`a \in \mathbb{R}`, form a jointly $`C^n` family indexed by $`\mathbb{R}`. -/
 theorem _root_.ContMDiff.add_smul_param [IsManifold I 1 M] {n : ℕ∞ω}
     {v w : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent n (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -275,15 +288,15 @@ theorem _root_.ContMDiff.add_smul_param [IsManifold I 1 M] {n : ℕ∞ω}
       simp only [ContinuousLinearMap.toSpanSingleton_apply]
       exact hw.const_smul_section
 
-/-- The map `x ↦ (a, x)` carries `v a` to the vertical field. -/
+/-- The map $`x \mapsto (a, x)` carries {lean}`v a` to the vertical field. -/
 theorem mfderiv_prodMk_apply_verticalField (v : N → (x : M) → TangentSpace I x) (a : N)
     (x : M) : mfderiv I (J.prod I) (Prod.mk a) x (v a x) = verticalField J v (a, x) := by
   rw [mfderiv_prod_right]
   -- `inr` sends `v a x` to `(0, v a x)` in `T_a N × T_x M = T_(a, x) (N × M)`.
   rfl
 
-/-- An integral curve of `v a` on a set, paired with the constant parameter `a`, is an integral
-curve of the vertical field on that set. -/
+/-- An integral curve of {lean}`v a` on a set, paired with the constant parameter {lean}`a`, is an
+integral curve of the vertical field on that set. -/
 theorem _root_.IsMIntegralCurveOn.prodMk_verticalField {v : N → (x : M) → TangentSpace I x}
     {a : N} {γ : ℝ → M} {s : Set ℝ} (hγ : IsMIntegralCurveOn γ (v a) s) :
     IsMIntegralCurveOn (fun t ↦ (a, γ t)) (verticalField J v) s :=
@@ -303,7 +316,7 @@ theorem _root_.IsMIntegralCurveOn.fst_eq_of_verticalField [IsManifold J 1 N]
       rfl) ht₀ ht
 
 /-- Along an integral curve of the vertical field on an open preconnected set of times, the
-component in `M` is an integral curve of the field of the (constant) parameter. -/
+component in {lean}`M` is an integral curve of the field of the (constant) parameter. -/
 theorem _root_.IsMIntegralCurveOn.snd_of_verticalField [IsManifold J 1 N]
     {v : N → (x : M) → TangentSpace I x} {γ : ℝ → N × M} {s : Set ℝ}
     (hγ : IsMIntegralCurveOn γ (verticalField J v) s) (hs : IsOpen s) (hs' : IsPreconnected s)
@@ -313,8 +326,8 @@ theorem _root_.IsMIntegralCurveOn.snd_of_verticalField [IsManifold J 1 N]
     -- The second projection sends `(0, v a x)` to `v a x`.
     rfl
 
-/-- **The maximal interval of the vertical field** through `(a, x)` is the maximal interval of
-`v a` through `x`. No regularity of the family is needed. -/
+/-- *The maximal interval of the vertical field* through $`(a, x)` is the maximal interval of
+{lean}`v a` through {lean}`x`. No regularity of the family is needed. -/
 @[simp]
 theorem maximalIntegralCurveInterval_verticalField [IsManifold J 1 N]
     (v : N → (x : M) → TangentSpace I x) (a : N) (x : M) :
@@ -330,18 +343,18 @@ theorem maximalIntegralCurveInterval_verticalField [IsManifold J 1 N]
   · exact fun h ↦ (mdifferentiable_const.prodMk mdifferentiable_id
       ).maximalIntegralCurveInterval_subset (mfderiv_prodMk_apply_verticalField v a) x h
 
-/-- **The domain of the flow of the vertical field.** The flow of the vertical field is defined at
-`(t, (a, x))` exactly when the flow of `v a` is defined at `(t, x)`. No regularity of the family
-is needed. -/
+/-- *The domain of the flow of the vertical field.* The flow of the vertical field is defined at
+$`(t, (a, x))` exactly when the flow of {lean}`v a` is defined at $`(t, x)`. No regularity of the
+family is needed. -/
 theorem mem_flowDomain_verticalField_iff [IsManifold J 1 N] {v : N → (x : M) → TangentSpace I x}
     {t : ℝ} {a : N} {x : M} :
     (t, (a, x)) ∈ flowDomain (verticalField J v) ↔ (t, x) ∈ flowDomain (v a) := by
   rw [mem_flowDomain, mem_flowDomain, maximalIntegralCurveInterval_verticalField]
 
-/-- **The flow of the vertical field** keeps the parameter fixed and follows the flow of the
-field of that parameter: if `M` is Hausdorff and boundaryless and `v a` is `C¹`, then
-`flowOf (verticalField J v) t (a, x) = (a, flowOf (v a) t x)` for all `t` and `x`. No regularity
-in the parameter is needed. -/
+/-- *The flow of the vertical field* keeps the parameter fixed and follows the flow of the field of
+that parameter: if {lean}`M` is Hausdorff and boundaryless and {lean}`v a` is $`C^1`, then
+{lean}`flowOf (verticalField J v) t (a, x) = (a, flowOf (v a) t x)` for all {lean}`t` and {lean}`x`.
+No regularity in the parameter is needed. -/
 theorem flowOf_verticalField [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
     [IsManifold J 1 N] {v : N → (x : M) → TangentSpace I x} {a : N}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v a y⟩ : TangentBundle I M))) (t : ℝ) (x : M) :
@@ -359,8 +372,8 @@ theorem flowOf_verticalField [T2Space M] [IsManifold I 1 M] [BoundarylessManifol
     rw [flowOf_apply, flowOf_apply, maximalIntegralCurve_eq_of_not_mem h,
       maximalIntegralCurve_eq_of_not_mem (by rwa [maximalIntegralCurveInterval_verticalField])]
 
-/-- The derivative of a function of the second coordinate along the vertical field at `(a, x)` is
-its derivative along `v a` at `x`. -/
+/-- The derivative of a function of the second coordinate along the vertical field at $`(a, x)` is
+its derivative along $`v(a)` at $`x`. -/
 theorem mvfderiv_comp_snd_verticalField {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {v : N → (x : M) → TangentSpace I x} {g : M → F'} {z : N × M} :
     mvfderiv (J.prod I) (g ∘ Prod.snd) z (verticalField J v z) = mvfderiv I g z.2 (v z.1 z.2) := by
@@ -393,7 +406,7 @@ variable [T2Space M] [BoundarylessManifold I M] [CompleteSpace E] [CompleteSpace
   {v : N → (x : M) → TangentSpace I x} {a₀ : N} {t : ℝ} {x : M}
 
 /-- Positive return times near a compact set are uniformly bounded
-away from zero for nearby parameters of a jointly `C¹` family, provided the reference field
+away from zero for nearby parameters of a jointly $`C^1` family, provided the reference field
 vanishes nowhere on the compact set. The fields need not be complete, and the compact set need
 not be flow invariant. The bound also holds for the totalized flow. -/
 theorem exists_pos_eventually_period_le_of_isCompact_param
@@ -419,9 +432,9 @@ theorem exists_pos_eventually_period_le_of_isCompact_param
   filter_upwards [ha] with x hx T hT hfix
   exact hx T hT (by rw [flowOf_verticalField (hv.apply_param a), hfix])
 
-/-- **The flow domain of a family is open.** If the flow of `v a₀` is defined at `(t, x)`,
-then for `(a, t', x')` near `(a₀, t, x)` the flow of `v a` is defined at `(t', x')`, provided the
-family `v` is jointly `C¹`. -/
+/-- *The flow domain of a family is open.* If the flow of {lean}`v a₀` is defined at $`(t, x)`, then
+for $`(a, t', x')` near $`(a_0, t, x)` the flow of $`v(a)` is defined at $`(t', x')`, provided the
+family {lean}`v` is jointly $`C^1`. -/
 theorem eventually_mem_flowDomain_param
     (hv : ContMDiff (J.prod I) I.tangent 1
       (fun z : N × M ↦ (⟨z.2, v z.1 z.2⟩ : TangentBundle I M)))
@@ -435,9 +448,9 @@ theorem eventually_mem_flowDomain_param
   filter_upwards [h] with y hy
   exact mem_flowDomain_verticalField_iff.1 hy
 
-/-- **The flow of a family is `C^n` in the parameter, the time and the point.** If the family `v`
-is jointly `C^n` with `1 ≤ n` and the flow of `v a₀` is defined at `(t, x)`, then
-`(a, t', x') ↦ flowOf (v a) t' x'` is `C^n` at `(a₀, t, x)`. -/
+/-- *The flow of a family is $`C^n` in the parameter, the time and the point.* If the family
+{lean}`v` is jointly $`C^n` with $`1 \le n` and the flow of {lean}`v a₀` is defined at $`(t, x)`,
+then $`(a, t', x') \mapsto \operatorname{flowOf}(v(a), t', x')` is $`C^n` at $`(a_0, t, x)`. -/
 theorem contMDiffAt_flowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M] [IsManifold J n N]
     (hv : ContMDiff (J.prod I) I.tangent n
       (fun z : N × M ↦ (⟨z.2, v z.1 z.2⟩ : TangentBundle I M)))
@@ -452,10 +465,10 @@ theorem contMDiffAt_flowOf_param {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M] 
     (Eventually.of_forall fun y ↦ ?_)
   simp only [comp_apply, flowOf_verticalField ((hv.apply_param y.1).of_le hn1)]
 
-/-- **Joint parameter and time derivative of the flow.** If the field at parameter `a`
-carries `p` to `x` at time `T₀`, read the flow starting at `p` in the extended chart at `x`.
-Its derivative in the direction `(w, s)` is `D w + s • V a x`, where `D` is the derivative
-with respect to the parameter at fixed time. -/
+/-- *Joint parameter and time derivative of the flow.* If the field at parameter {lean}`a` carries
+{lean}`p` to {lean}`x` at time {lean}`T₀`, read the flow starting at {lean}`p` in the extended chart
+at {lean}`x`. Its derivative in the direction $`(w, s)` is $`D w + s \cdot V a x`, where {lean}`D`
+is the derivative with respect to the parameter at fixed time. -/
 theorem hasFDerivAt_extChartAt_flowOf_param {Λ : Type*} [NormedAddCommGroup Λ]
     [NormedSpace ℝ Λ] [CompleteSpace Λ] {V : Λ → (y : M) → TangentSpace I y}
     {a : Λ} {T₀ : ℝ} {p : M}
@@ -486,9 +499,9 @@ theorem hasFDerivAt_extChartAt_flowOf_param {Λ : Type*} [NormedAddCommGroup Λ]
     ContinuousLinearMap.coprod_comp_inl_inr]
   exact hΨ.hasFDerivAt
 
-/-- If `x` does not return to itself at time `t` under the flow of `v a₀`, then by continuity of
-the flow, nearby points do not return to themselves at nearby times under nearby fields.
-Here non-return means inequality for the totalized flow, which implies domain membership
+/-- If {lean}`x` does not return to itself at time {lean}`t` under the flow of {lean}`v a₀`, then by
+continuity of the flow, nearby points do not return to themselves at nearby times under nearby
+fields. Here non-return means inequality for the totalized flow, which implies domain membership
 since outside the domain the totalized flow fixes the initial point. -/
 theorem eventually_flowOf_ne
     (hv : ContMDiff (J.prod I) I.tangent 1
@@ -501,9 +514,9 @@ theorem eventually_flowOf_ne
   exact ((contMDiffAt_flowOf_param le_rfl hv hD).continuousAt.ne_iff_eventually_ne
     continuous_snd.snd.continuousAt).mp hper
 
-/-- **No short returns near a point of nonzero velocity.** Let `v` be a jointly `C¹` family of
-vector fields with `v a₀ x ≠ 0`. For `(a, t, x')` close to `(a₀, 0, x)` with `t ≠ 0`,
-the point `x'` does not return to itself at time `t` under the flow of `v a`. -/
+/-- *No short returns near a point of nonzero velocity.* Let {lean}`v` be a jointly $`C^1` family of
+vector fields with {lean}`v a₀ x ≠ 0`. For $`(a, t, x')` close to $`(a_0, 0, x)` with $`t \ne 0`,
+the point $`x'` does not return to itself at time $`t` under the flow of $`v(a)`. -/
 theorem eventually_flowOf_ne_self_of_ne_zero
     (hv : ContMDiff (J.prod I) I.tangent 1
       (fun z : N × M ↦ (⟨z.2, v z.1 z.2⟩ : TangentBundle I M)))
@@ -543,7 +556,7 @@ section VerticalTransition
 
 variable [CompleteSpace E] [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- At a parameter where the field is `C¹`, the vertical transition keeps that parameter
+/-- At a parameter where the field is $`C^1`, the vertical transition keeps that parameter
 and follows its field for the chosen time. No joint regularity is required. -/
 theorem flowTransition_verticalField {a : N}
     (ha : CMDiff 1 (fun y ↦ (⟨y, v a y⟩ : TangentBundle I M))) (x : M) :
@@ -562,7 +575,7 @@ variable {n : ℕ∞} [IsManifold I n M] [IsManifold J n N] (hn : 1 ≤ n)
 
 include hn hv hg
 
-/-- The chosen time is jointly `C^n` in the parameter and initial point. Outside the
+/-- The chosen time is jointly $`C^n` in the parameter and initial point. Outside the
 transverse hitting hypotheses it is constant. -/
 theorem contMDiffAt_flowHittingTime_verticalField :
     ContMDiffAt (J.prod I) 𝓘(ℝ) n
@@ -572,8 +585,8 @@ theorem contMDiffAt_flowHittingTime_verticalField :
     (by rwa [flowOf_verticalField ((hv.apply_param a₀).of_le hn1)])
 
 include hP in
-/-- The vertical transition is jointly `C^n` at the base point when the flow is defined
-and the level function is `C^n` at the endpoint, even in the constant-time case. -/
+/-- The vertical transition is jointly $`C^n` at the base point when the flow is defined
+and the level function is $`C^n` at the endpoint, even in the constant-time case. -/
 theorem contMDiffAt_flowTransition_verticalField :
     ContMDiffAt (J.prod I) (J.prod I) n
       (flowTransition (verticalField J v) G T₀ (a₀, p)) (a₀, p) := by
@@ -705,12 +718,12 @@ theorem eventually_eventuallyEq_snd_flowTransition_verticalField_at_hittingTime 
 
 end VerticalTransition
 
-/-- **Flowing into a transverse section, uniformly in the parameter.** Let `v` be a jointly `C¹`
-family of vector fields, and let `G` be `C¹` at `(a₀, p)` with transverse slice `curry G a₀`.
-The level `{y | G (a, y) = G (a₀, p)}` moves with `a`. At `a₀` this level
-is a local section through `p` transverse to `v a₀`. Then each `x` near `p` reaches the section
-under the flow of each `v a` with `a` near `a₀`, at a time `σ (a, x)`, and the point reached tends
-to `p` as `(a, x)` tends to `(a₀, p)`. -/
+/-- *Flowing into a transverse section, uniformly in the parameter.* Let {lean}`v` be a jointly
+$`C^1` family of vector fields, and let {lean}`G` be $`C^1` at $`(a_0, p)` with transverse slice
+{lean}`curry G a₀`. The level $`\{y \mid G(a, y) = G(a_0, p)\}` moves with $`a`. At {lean}`a₀` this
+level is a local section through {lean}`p` transverse to {lean}`v a₀`. Then each $`x` near {lean}`p`
+reaches the section under the flow of each $`v(a)` with $`a` near {lean}`a₀`, at a time
+$`\sigma (a, x)`, and the point reached tends to {lean}`p` as $`(a, x)` tends to $`(a_0, p)`. -/
 theorem exists_eventually_flowOf_mem_level_and_tendsto [CompleteSpace E]
     [IsManifold I 1 M] [IsManifold J 1 N]
     (hv : ContMDiff (J.prod I) I.tangent 1
@@ -765,22 +778,24 @@ private theorem exists_transitionData [CompleteSpace E] [IsManifold I 1 M]
     exact hmap.eventually
       (eventually_eq_flowHittingTime_verticalField_iff (hv.of_le hn1) hP (hg.of_le hn1) hgv)
 
-/-- **Continuation of nondegenerate closed orbits.** Let `M` be a Hausdorff boundaryless manifold
-modelled on a finite-dimensional space, `N` a Hausdorff boundaryless manifold modelled on a Banach
-space, and `v` a jointly `C^n` family of vector fields on `M` indexed by `N`, with `1 ≤ n ≤ ∞`
-(`n : ℕ∞`). Suppose `p` returns to itself at time `T₀` under the flow of `v a₀`, that `G` is
-`C^n` at `(a₀, p)`, that `v a₀ p ≠ 0`, and that
-the closed orbit is nondegenerate: `1` is not an eigenvalue of its
-linearized return map. Then there are a return time `τ a` and a point `c a`, both `C^n` at `a₀`
-with `τ a₀ = T₀` and `c a₀ = p`, such that for every parameter `a` near `a₀`:
+/-- *Continuation of nondegenerate closed orbits.* Let {lean}`M` be a Hausdorff boundaryless
+manifold modelled on a finite-dimensional space, {lean}`N` a Hausdorff boundaryless manifold
+modelled on a Banach space, and {lean}`v` a jointly $`C^n` family of vector fields on {lean}`M`
+indexed by {lean}`N`, with $`1 \le n \le \infty` ({lean}`n : ℕ∞`). Suppose {lean}`p` returns to
+itself at time {lean}`T₀` under the flow of {lean}`v a₀`, that {lean}`G` is $`C^n` at $`(a_0, p)`,
+that {lean}`v a₀ p ≠ 0`, and that the closed orbit is nondegenerate: $`1` is not an eigenvalue of
+its linearized return map. Then there are a return time $`\tau a` and a point $`c(a)`, both $`C^n`
+at {lean}`a₀` with $`\tau a_0 = T_0` and $`c a_0 = p`, such that for every parameter $`a` near
+{lean}`a₀`:
 
-* the flow of `v a` is defined at `(τ a, c a)`, and `c a` returns to itself at time `τ a` and lies
-  on the section `{x | G (a, x) = G (a₀, p)}`, which is still transverse to `v a` there;
-* this closed orbit of `v a` is nondegenerate.
+* the flow of $`v(a)` is defined at $`(\tau a, c a)`, and $`c(a)` returns to itself at time
+  $`\tau a` and lies on the section $`\{x \mid G(a, x) = G(a_0, p)\}`, which is still transverse to
+  $`v(a)` there;
+* this closed orbit of $`v(a)` is nondegenerate.
 
-Moreover, near `(a₀, T₀, p)` these are exactly the closed orbits through the section: for
-`(a, t, x)` close to `(a₀, T₀, p)`, the point `x` lies on the section and returns to itself at
-time `t` under the flow of `v a` if and only if `t = τ a` and `x = c a`. -/
+Moreover, near $`(a_0, T_0, p)` these are exactly the closed orbits through the section: for
+$`(a, t, x)` close to $`(a_0, T_0, p)`, the point $`x` lies on the section and returns to itself at
+time $`t` under the flow of $`v(a)` if and only if $`t = \tau a` and $`x = c(a)`. -/
 theorem exists_contMDiffAt_closedOrbit_continuation [FiniteDimensional ℝ E] [IsManifold I 1 M]
     {n : ℕ∞} [IsManifold I n M] [IsManifold J n N] (hn : 1 ≤ n)
     (hv : ContMDiff (J.prod I) I.tangent n

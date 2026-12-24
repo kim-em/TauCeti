@@ -10,50 +10,54 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Dynamics.Flow.Variational
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variational equation of a flow on a manifold
 
-Let `X` be a time-dependent vector field on a boundaryless manifold `M` modelled on a
-finite-dimensional space, jointly `C¹` on `ℝ × M`, and let `Φ_{s,t} = timeDependentFlowOf X s t`
-be its maximal flow. A tangent vector `w` at `x` is carried along the orbit of `x` by the
-differentials `dΦ_{s,t} w`, which live in the varying tangent spaces `T_{Φ_{s,t} x} M`. Read in a
-fixed extended chart `e` whose source contains `Φ_{s,t₀} x`, they become a curve
-`J(t) = de(dΦ_{s,t} w)` in the model space, and this curve solves the linear equation
+Let $`X` be a time-dependent vector field on a boundaryless manifold $`M` modelled on a
+finite-dimensional space, jointly $`C^1` on $`\mathbb{R} \times M`, and let
+$`\Phi_{s,t} = \operatorname{timeDependentFlowOf}(X, s, t)` be its maximal flow. A tangent vector
+$`w` at $`x` is carried along the orbit of $`x` by the differentials $`d\Phi_{s,t} w`, which live in
+the varying tangent spaces $`T_{\Phi_{s,t} x} M`. Read in a fixed extended chart $`e` whose source
+contains $`\Phi_{s,t_0} x`, they become a curve $`J(t) = de(d\Phi_{s,t} w)` in the model space, and
+this curve solves the linear equation
 
-`J'(t) = DX^e_t(e(Φ_{s,t} x)) J(t)`,
+$`J'(t) = DX^e_t(e(\Phi_{s,t} x)) J(t)`,
 
-where `X^e_t` is the chart expression of `X t`, its pullback along `e.symm`
-(`VectorField.mpullbackWithin` on the range of the model). This is the **variational equation**
-(`TauCeti.hasDerivAt_mfderiv_extChartAt_timeDependentFlowOf_apply`), and its operator form says
-that the chart readings `d(e ∘ Φ_{s,t})_x` of the differentials solve `J' = DX^e_t J`
-(`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`). Only the spatial derivative of
-`X t` enters, and the field need only be `C¹`. The autonomous statements for a `C¹` vector field
-`v` and its maximal flow `flowOf v` are
-`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf` and
-`TauCeti.hasDerivAt_mfderiv_extChartAt_flowOf_apply`.
+where $`X^e_t` is the chart expression of $`X(t)`, its pullback along $`e^{-1}`
+({name}`VectorField.mpullbackWithin` on the range of the model). This is the *variational equation*
+({forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_timeDependentFlowOf_apply`), and its operator form
+says that the chart readings $`d(e \circ \Phi_{s,t})_x` of the differentials solve $`J' = DX^e_t J`
+({forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`). Only the spatial
+derivative of $`X(t)` enters, and the field need only be $`C^1`. The autonomous statements for a
+$`C^1` vector field $`v` and its maximal flow $`\operatorname{flowOf}(v)` are
+{forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf` and
+{forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_flowOf_apply`.
 
-The proof reduces to the initial time: near `t₀` the flow from `s` is the flow from `t₀` after the
-flow from `s` to `t₀`, and the flow from `t₀` read in the chart is a family of maps of the model
-space which is the identity at time `t₀` and whose curves solve the equation of the chart field.
-The variational equation of such a family at its initial time is
-`ContDiffAt.hasDerivAt_fderiv_of_eventually_hasDerivAt`, which cuts the chart field off to a
-globally Lipschitz one and compares with its global flow. The chart field is jointly `C¹` because
-the manifold is `C²`, so that the tangent bundle is a `C¹` vector bundle.
+The proof reduces to the initial time: near $`t_0` the flow from $`s` is the flow from $`t_0` after
+the flow from $`s` to $`t_0`, and the flow from $`t_0` read in the chart is a family of maps of the
+model space which is the identity at time $`t_0` and whose curves solve the equation of the chart
+field. The variational equation of such a family at its initial time is
+{name}`ContDiffAt.hasDerivAt_fderiv_of_eventually_hasDerivAt`, which cuts the chart field off to a
+globally Lipschitz one and compares with its global flow. The chart field is jointly $`C^1` because
+the manifold is $`C^2`, so that the tangent bundle is a $`C^1` vector bundle.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`,
-  `TauCeti.hasDerivAt_mfderiv_extChartAt_timeDependentFlowOf_apply`: the variational equation of a
-  time-dependent flow, in a chart.
-* `TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf`,
-  `TauCeti.hasDerivAt_mfderiv_extChartAt_flowOf_apply`: the variational equation of an autonomous
-  flow, in a chart.
+* {forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`,
+  {forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_timeDependentFlowOf_apply`: the variational
+  equation of a time-dependent flow, in a chart.
+* {forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf`,
+  {forward}`TauCeti.hasDerivAt_mfderiv_extChartAt_flowOf_apply`: the variational equation of an
+  autonomous flow, in a chart.
 
 ## References
 
-* P. Hartman, *Ordinary Differential Equations*, 2nd ed., SIAM, 2002, Chapter V, Theorem 3.1.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017, §3.1
+* P. Hartman, _Ordinary Differential Equations_, 2nd ed., SIAM, 2002, Chapter V, Theorem 3.1.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017, §3.1
   (the linearized Hamiltonian flow).
 -/
 
@@ -76,9 +80,10 @@ variable {X : ℝ → (x : M) → TangentSpace I x}
   {s t : ℝ} {x z : M}
 include hX
 
-/-- The flow from time `t`, read in a chart around a point `y` of its source, is at time `t` the
-identity near the chart image of `y`, and its differentials there have derivative the derivative of
-the chart field `X^e_t`. This is the variational equation at the initial time, in the chart. -/
+/-- The flow from time {lean}`t`, read in a chart around a point {lean}`y` of its source, is at time
+{lean}`t` the identity near the chart image of {lean}`y`, and its differentials there have
+derivative the derivative of the chart field $`X^e_t`. This is the variational equation at the
+initial time, in the chart. -/
 private theorem hasDerivAt_fderiv_extChartAt_timeDependentFlowOf_extChartAt_symm {y : M}
     (hy : y ∈ (extChartAt I z).source) :
     HasDerivAt (fun u ↦ fderiv ℝ (fun q ↦ extChartAt I z
@@ -124,12 +129,14 @@ private theorem hasDerivAt_fderiv_extChartAt_timeDependentFlowOf_extChartAt_symm
     (hX.contMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm
       (n := 2) (by norm_num) hz₀) hψc hψ₀ hψ
 
-/-- **The variational equation of a time-dependent flow, in a chart.** Let `X` be a jointly `C¹`
-time-dependent vector field on a `C²` boundaryless manifold modelled on a finite-dimensional space,
-and let `e = extChartAt I z` be an extended chart whose source contains `Φ_{s,t} x`, where
-`Φ = timeDependentFlowOf X` and `((s, t), x)` lies in the domain of the flow. Then the chart
-readings `u ↦ d(e ∘ Φ_{s,u})_x` of the differentials of the flow solve, at time `t`, the linear
-equation `J' = DX^e_t(e(Φ_{s,t} x)) J`, where `X^e_t` is the chart expression of `X t`. -/
+/-- *The variational equation of a time-dependent flow, in a chart.* Let {lean}`X` be a jointly
+$`C^1` time-dependent vector field on a $`C^2` boundaryless manifold modelled on a
+finite-dimensional space, and let $`e = \operatorname{extChartAt}(I, z)` be an extended chart whose
+source contains $`\Phi_{s,t} x`, where $`\Phi = \operatorname{timeDependentFlowOf}(X)` and
+$`((s, t), x)` lies in the domain of the flow. Then the chart readings
+$`u \mapsto d(e \circ \Phi_{s,u})_x` of the differentials of the flow solve, at time {lean}`t`, the
+linear equation $`J' = DX^e_t(e(\Phi_{s,t} x)) J`, where $`X^e_t` is the chart expression of
+{lean}`X t`. -/
 theorem hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf
     (h : ((s, t), x) ∈ timeDependentFlowDomain X)
     (hz : timeDependentFlowOf X s t x ∈ (extChartAt I z).source) :
@@ -184,10 +191,10 @@ theorem hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf
   rw [ContinuousLinearMap.comp_zero, add_zero] at hfinal
   exact hfinal.congr_of_eventuallyEq hrel
 
-/-- **The variational equation of a time-dependent flow, applied to a tangent vector.** In the
-setting of `TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`, the chart coordinates
-`J(u) = de(dΦ_{s,u} w)` of the image of a tangent vector `w` at `x` under the differentials of the
-flow satisfy `J'(t) = DX^e_t(e(Φ_{s,t} x)) J(t)`. -/
+/-- *The variational equation of a time-dependent flow, applied to a tangent vector.* In the setting
+of {name}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_timeDependentFlowOf`, the chart coordinates
+$`J(u) = de(d\Phi_{s,u} w)` of the image of a tangent vector {lean}`w` at {lean}`x` under the
+differentials of the flow satisfy $`J'(t) = DX^e_t(e(\Phi_{s,t} x)) J(t)`. -/
 theorem hasDerivAt_mfderiv_extChartAt_timeDependentFlowOf_apply
     (h : ((s, t), x) ∈ timeDependentFlowDomain X)
     (hz : timeDependentFlowOf X s t x ∈ (extChartAt I z).source) (w : TangentSpace I x) :
@@ -228,12 +235,13 @@ variable {v : (x : M) → TangentSpace I x}
   (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {t : ℝ} {x z : M}
 include hv
 
-/-- **The variational equation of an autonomous flow, in a chart.** Let `v` be a `C¹` vector field
-on a `C²` boundaryless manifold modelled on a finite-dimensional space, `(t, x)` a point of the
-domain of its flow `φ = flowOf v`, and `e = extChartAt I z` an extended chart whose source
-contains `φ_t x`. Then the chart readings `u ↦ d(e ∘ φ_u)_x` of the differentials of the flow
-solve, at time `t`, the linear equation `J' = Dv^e(e(φ_t x)) J`, where `v^e` is the chart expression
-of `v`. -/
+/-- *The variational equation of an autonomous flow, in a chart.* Let {lean}`v` be a $`C^1` vector
+field on a $`C^2` boundaryless manifold modelled on a finite-dimensional space, $`(t, x)` a point of
+the domain of its flow $`\varphi = \operatorname{flowOf}(v)`, and
+$`e = \operatorname{extChartAt}(I, z)` an extended chart whose source contains $`\varphi_t x`. Then
+the chart readings $`u \mapsto d(e \circ \varphi_u)_x` of the differentials of the flow solve, at
+time {lean}`t`, the linear equation $`J' = Dv^e(e(\varphi_t x)) J`, where $`v^e` is the chart
+expression of {lean}`v`. -/
 theorem hasDerivAt_mfderiv_extChartAt_comp_flowOf (h : (t, x) ∈ flowDomain v)
     (hz : flowOf v t x ∈ (extChartAt I z).source) :
     HasDerivAt (fun u ↦ (mfderiv I 𝓘(ℝ, E) (extChartAt I z ∘ flowOf v u) x : E →L[ℝ] E))
@@ -258,10 +266,10 @@ theorem hasDerivAt_mfderiv_extChartAt_comp_flowOf (h : (t, x) ∈ flowDomain v)
   exact congrArg₂ (fun q (L : E →L[ℝ] E) ↦ (fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I
     (extChartAt I z).symm v (range I)) q).comp L) (by rw [heq]) hmf.self_of_nhds.symm
 
-/-- **The variational equation of an autonomous flow, applied to a tangent vector.** In the setting
-of `TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf`, the chart coordinates `J(u) = de(dφ_u w)`
-of the image of a tangent vector `w` at `x` under the differentials of the flow satisfy
-`J'(t) = Dv^e(e(φ_t x)) J(t)`. -/
+/-- *The variational equation of an autonomous flow, applied to a tangent vector.* In the setting of
+{name}`TauCeti.hasDerivAt_mfderiv_extChartAt_comp_flowOf`, the chart coordinates
+$`J(u) = de(d\varphi_u w)` of the image of a tangent vector {lean}`w` at {lean}`x` under the
+differentials of the flow satisfy $`J'(t) = Dv^e(e(\varphi_t x)) J(t)`. -/
 theorem hasDerivAt_mfderiv_extChartAt_flowOf_apply (h : (t, x) ∈ flowDomain v)
     (hz : flowOf v t x ∈ (extChartAt I z).source) (w : TangentSpace I x) :
     HasDerivAt (fun u ↦ (mfderiv I 𝓘(ℝ, E) (extChartAt I z) (flowOf v u x)

@@ -8,16 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.CurveJet
 public import TauCeti.Geometry.Manifold.FiberBundle.Jet.Trivial
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curve jets as jets of coordinate sections
 
-In a chart `φ` through `x`, `TauCeti.Manifold.CurveJetAt.sectionJet` reads a manifold
-curve jet as a section jet of the trivial bundle over time. For a curve `γ` smooth
-at `t` with `γ t = x`, this is the jet of the section given by `φ ∘ γ`.
+In a chart $`\varphi` through $`x`, {forward}`TauCeti.Manifold.CurveJetAt.sectionJet` reads a
+manifold curve jet as a section jet of the trivial bundle over time. For a curve $`\gamma` smooth at
+$`t` with $`\gamma t = x`, this is the jet of the section given by $`\varphi \circ \gamma`.
 
 The identification is fibrewise and commutes with truncation.
-`TauCeti.Manifold.CurveJetAt.sectionJet_map` transforms the entire symmetric
+{forward}`TauCeti.Manifold.CurveJetAt.sectionJet_map` transforms the entire symmetric
 derivative tuple under simultaneous changes of time and chart.
 -/
 

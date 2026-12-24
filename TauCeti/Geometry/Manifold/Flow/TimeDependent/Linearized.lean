@@ -9,65 +9,75 @@ public import TauCeti.Geometry.Manifold.Flow.Periodic
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized flow along a solution
 
-Let `X` be a jointly `C¹` time-dependent vector field on a boundaryless manifold `M` modelled on a
-complete normed space, and let `γ : ℝ → M` be a solution defined for all time,
-`γ' u = X u (γ u)`. The time map `φ_{0,t} = TauCeti.timeDependentFlowOf X 0 t` is defined near
-`γ 0` and carries it to `γ t`, and it is a local diffeomorphism there, with local inverse the time
-map from `t` back to `0` (`TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`). Its differential
-is therefore a continuous linear equivalence
+Let $`X` be a jointly $`C^1` time-dependent vector field on a boundaryless manifold $`M` modelled on
+a complete normed space, and let $`\gamma : \mathbb{R} \to M` be a solution defined for all time,
+$`\gamma'(u) = X(u, \gamma(u))`. The time map $`\varphi_{0,t}`, the value of
+{name}`TauCeti.timeDependentFlowOf` at $`X`, $`0` and $`t`, is defined near $`\gamma 0` and carries
+it to $`\gamma t`, and it is a local diffeomorphism there, with local inverse the time map from $`t`
+back to $`0` ({name}`TauCeti.isLocalDiffeomorphAt_timeDependentFlowOf`). Its differential is
+therefore a continuous linear equivalence
 
-`Φ(t) = dφ_{0,t}(γ 0) : T_(γ 0) M ≃ T_(γ t) M`,
+$`\Phi(t) = d\varphi_{0,t}(\gamma(0)) : T_{\gamma(0)} M \simeq T_{\gamma(t)} M`,
 
-the **linearized flow along `γ`** (`TauCeti.linearizedFlowAlong`). Unlike
-`TauCeti.timeDependentFlowMFDerivEquiv`, which is defined at every point for a field with complete
-suspension, no completeness of the field is needed: only the flow along `γ` is used. It starts at
-the identity (`TauCeti.linearizedFlowAlong_zero`), and the tangent vector `Φ(t) v` at `γ t`
-depends continuously on the pair `(t, v)` (`TauCeti.continuous_linearizedFlowAlong`): this is the
-regularity of `Φ` as a family of linear maps along the curve that the Conley–Zehnder index of a
-capped orbit takes as input.
+the *linearized flow along $`\gamma`* ({forward}`TauCeti.linearizedFlowAlong`). Unlike
+{name}`TauCeti.timeDependentFlowMFDerivEquiv`, which is defined at every point for a field with
+complete suspension, no completeness of the field is needed: only the flow along $`\gamma` is used.
+It starts at the identity ({forward}`TauCeti.linearizedFlowAlong_zero`), and the tangent vector
+$`\Phi(t) v` at $`\gamma t` depends continuously on the pair $`(t, v)`
+({forward}`TauCeti.continuous_linearizedFlowAlong`): this is the regularity of $`\Phi` as a family
+of linear maps along the curve that the Conley–Zehnder index of a capped orbit takes as input.
 
-For a solution with `γ T = γ 0` (for instance a `T`-periodic one), `Φ(T)` is the differential of
-the return map `φ_{0,T}` at its fixed point `γ 0`, and the solution is nondegenerate, in the sense
-that `γ 0` is a nondegenerate fixed point of the return map, exactly when `Φ(T)` fixes no nonzero
-tangent vector (`TauCeti.isNondegenerateFixedPt_iff_linearizedFlowAlong`).
+For a solution with $`\gamma T = \gamma 0` (for instance a $`T`-periodic one), $`\Phi(T)` is the
+differential of the return map $`\varphi_{0,T}` at its fixed point $`\gamma 0`, and the solution is
+nondegenerate, in the sense that $`\gamma 0` is a nondegenerate fixed point of the return map,
+exactly when $`\Phi(T)` fixes no nonzero tangent vector
+({forward}`TauCeti.isNondegenerateFixedPt_iff_linearizedFlowAlong`).
 
-For a contractible `1`-periodic solution `x`, the family `Φ(t)`, `t ∈ [0, 1]`, is read along the
-based loop `TauCeti.orbitLoop x` of the orbit (`TauCeti.orbitLinearizedFlow`), the form in which
-the Conley–Zehnder index of the cap classes of the orbit takes it.
+For a contractible $`1`-periodic solution $`x`, the family $`\Phi(t)`, $`t \in [0, 1]`, is read
+along the based loop $`\operatorname{orbitLoop}(x)` of the orbit
+({forward}`TauCeti.orbitLinearizedFlow`), the form in which the Conley–Zehnder index of the cap
+classes of the orbit takes it.
 
-Running the solution backwards, `γ' u = γ (θ - u)`, solves the equation of the field
-`X' u = -X (θ - u)`. When the suspension of `X` is complete, the flow of `X'` is the flow of `X`
-with reversed times, so the linearized flow along `γ'` satisfies `Φ'(t) ∘ Φ(θ) = Φ(θ - t)`
-(`TauCeti.linearizedFlowAlong_comp_const_sub_apply`). Along the loop of the reflected orbit
-`TauCeti.reflectOrbit` this reads `Φ'(t) ∘ Φ(1) = Φ(1 - t)`
-(`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`), the relation under which reflecting a capped
-orbit negates its Conley–Zehnder index.
+Running the solution backwards, $`\gamma' u = \gamma (\theta - u)`, solves the equation of the field
+$`X' u = -X (\theta - u)`. When the suspension of $`X` is complete, the flow of $`X'` is the flow of
+$`X` with reversed times, so the linearized flow along $`\gamma'` satisfies
+$`\Phi'(t) \circ \Phi(\theta) = \Phi(\theta - t)`
+({forward}`TauCeti.linearizedFlowAlong_comp_const_sub_apply`). Along the loop of the reflected orbit
+{name}`TauCeti.reflectOrbit` this reads $`\Phi'(t) \circ \Phi(1) = \Phi(1 - t)`
+({forward}`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`), the relation under which reflecting a
+capped orbit negates its Conley–Zehnder index.
 
 ## Main definitions
 
-* `TauCeti.linearizedFlowAlong`: the linearized flow along a solution.
-* `TauCeti.orbitLinearizedFlow`: the linearized flow along the loop of a contractible orbit.
+* {forward}`TauCeti.linearizedFlowAlong`: the linearized flow along a solution.
+* {forward}`TauCeti.orbitLinearizedFlow`: the linearized flow along the loop of a contractible
+  orbit.
 
 ## Main results
 
-* `TauCeti.linearizedFlowAlong_apply`: it is the differential of the time map of the flow.
-* `TauCeti.continuous_linearizedFlowAlong`: it is continuous as a family of tangent vectors.
-* `TauCeti.isNondegenerateFixedPt_iff_linearizedFlowAlong`: nondegeneracy of a solution returning
-  to its starting point, in terms of its linearized flow up to the return time.
-* `TauCeti.continuous_orbitLinearizedFlow`,
-  `TauCeti.isNondegenerateFixedPt_iff_orbitLinearizedFlow`: the same along the loop of an orbit.
-* `TauCeti.linearizedFlowAlong_comp_const_sub_apply`,
-  `TauCeti.orbitLinearizedFlow_reflectOrbit_apply`: the linearized flow along the solution run
-  backwards, and along the loop of the reflected orbit.
+* {forward}`TauCeti.linearizedFlowAlong_apply`: it is the differential of the time map of the flow.
+* {forward}`TauCeti.continuous_linearizedFlowAlong`: it is continuous as a family of tangent
+  vectors.
+* {forward}`TauCeti.isNondegenerateFixedPt_iff_linearizedFlowAlong`: nondegeneracy of a solution
+  returning to its starting point, in terms of its linearized flow up to the return time.
+* {forward}`TauCeti.continuous_orbitLinearizedFlow`,
+  {forward}`TauCeti.isNondegenerateFixedPt_iff_orbitLinearizedFlow`: the same along the loop of an
+  orbit.
+* {forward}`TauCeti.linearizedFlowAlong_comp_const_sub_apply`,
+  {forward}`TauCeti.orbitLinearizedFlow_reflectOrbit_apply`: the linearized flow along the solution
+  run backwards, and along the loop of the reflected orbit.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the linearized flow along a periodic orbit, whose
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the linearized flow along a periodic orbit, whose
   Conley–Zehnder index grades the orbit).
 -/
 
@@ -86,11 +96,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
     (fun p : ℝ × M ↦ (⟨p.2, X p.1 p.2⟩ : TangentBundle I M)))
   {γ : ℝ → M} (hγ : ∀ u, HasMFDerivAt 𝓘(ℝ, ℝ) I γ u ((1 : ℝ →L[ℝ] ℝ).smulRight (X u (γ u))))
 
-/-- The **linearized flow along a solution** `γ` of a jointly `C¹` time-dependent field `X`: the
-differential `dφ_{0,t}(γ 0) : T_(γ 0) M ≃ T_(γ t) M` of the time map of the flow from `0` to `t`,
-which is a local diffeomorphism at `γ 0` carrying it to `γ t`. Tangent spaces of `M` are the model
-space `E` by definition, so the differential, valued in the tangent space at `φ_{0,t}(γ 0)`, is
-read in the tangent space at the same point `γ t`. -/
+/-- The *linearized flow along a solution* {lean}`γ` of a jointly $`C^1` time-dependent field
+{lean}`X`: the differential $`d\varphi_{0,t}(\gamma(0)) : T_{\gamma(0)} M \simeq T_{\gamma(t)} M` of
+the time map of the flow from $`0` to {lean}`t`, which is a local diffeomorphism at {lean}`γ 0`
+carrying it to {lean}`γ t`. Tangent spaces of {lean}`M` are the model space {lean}`E` by definition,
+so the differential, valued in the tangent space at $`\varphi_{0,t}(\gamma 0)`, is read in the
+tangent space at the same point {lean}`γ t`. -/
 def linearizedFlowAlong (t : ℝ) : TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t) :=
   (isLocalDiffeomorphAt_timeDependentFlowOf le_rfl hX
     (mem_timeDependentFlowDomain_of_forall_hasMFDerivAt hγ 0 t)).mfderivToContinuousLinearEquiv
@@ -108,8 +119,8 @@ theorem linearizedFlowAlong_zero (v : TangentSpace I (γ 0)) :
   rw [linearizedFlowAlong_apply, mfderiv_timeDependentFlowOf_self]
   exact ContinuousLinearMap.id_apply v
 
-/-- **The linearized flow is continuous along the solution.** The tangent vector `Φ(t) v` at
-`γ t` is a continuous function of the time `t` and the vector `v`. -/
+/-- *The linearized flow is continuous along the solution.* The tangent vector $`\Phi(t) v` at
+$`\gamma t` is a continuous function of the time $`t` and the vector $`v`. -/
 theorem continuous_linearizedFlowAlong :
     Continuous fun q : ℝ × TangentSpace I (γ 0) ↦
       (⟨γ q.1, linearizedFlowAlong hX hγ q.1 q.2⟩ : TangentBundle I M) := by
@@ -121,10 +132,11 @@ theorem continuous_linearizedFlowAlong :
   -- The flow carries `γ 0` to `γ t`, so the two tangent vectors have the same base point.
   rw [linearizedFlowAlong_apply, timeDependentFlowOf_eq_of_forall_hasMFDerivAt hX hγ 0 p.1]
 
-/-- **Nondegeneracy of a returning solution through its linearized flow.** A solution `γ` that
-returns to its starting point at time `T` (for instance a `T`-periodic solution) is nondegenerate,
-in the sense that `γ 0` is a nondegenerate fixed point of the return map `φ_{0,T}`, exactly when the
-linearized flow up to time `T` fixes no nonzero tangent vector. -/
+/-- *Nondegeneracy of a returning solution through its linearized flow.* A solution {lean}`γ` that
+returns to its starting point at time {lean}`T` (for instance a {lean}`T`-periodic solution) is
+nondegenerate, in the sense that {lean}`γ 0` is a nondegenerate fixed point of the return map
+$`\varphi_{0,T}`, exactly when the linearized flow up to time {lean}`T` fixes no nonzero tangent
+vector. -/
 theorem isNondegenerateFixedPt_iff_linearizedFlowAlong {T : ℝ} (hγT : γ T = γ 0) :
     IsNondegenerateFixedPt I (timeDependentFlowOf X 0 T) (γ 0) ↔
       ∀ v : TangentSpace I (γ 0), linearizedFlowAlong hX hγ T v = v → v = 0 := by
@@ -137,11 +149,13 @@ theorem isNondegenerateFixedPt_iff_linearizedFlowAlong {T : ℝ} (hγT : γ T = 
   -- both of which are the model space `E`.
   exact Iff.rfl
 
-/-- **The linearized flow along the solution run backwards.** If the suspension of `X` is complete,
-`X'` is `X` run backwards from the time `θ`, `X' u = -X (θ - u)`, and `γ'` is the solution
-`u ↦ γ (θ - u)` of `X'`, then the linearized flow `Φ'` along `γ'` is read off the linearized flow
-`Φ` along `γ`: `Φ'(t) (Φ(θ) v) = Φ(θ - t) v`. Both sides are the differential at `γ 0` of the flow
-of `X` from `0` to `θ - t`, the left side factored through the time `θ`. -/
+/-- *The linearized flow along the solution run backwards.* If the suspension of {lean}`X` is
+complete, {lean}`X'` is {lean}`X` run backwards from the time {lean}`θ`, $`X' u = -X (\theta - u)`,
+and $`\gamma'` is the solution $`u \mapsto \gamma (\theta - u)` of {lean}`X'`, then the linearized
+flow $`\Phi'` along $`\gamma'` is read off the linearized flow $`\Phi` along {lean}`γ`:
+$`\Phi'(t) (\Phi(\theta) v) = \Phi(\theta - t) v`. Both sides are the differential at {lean}`γ 0` of
+the flow of {lean}`X` from $`0` to $`\theta - t`, the left side factored through the time {lean}`θ`.
+-/
 theorem linearizedFlowAlong_comp_const_sub_apply
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField X))
     {X' : ℝ → (x : M) → TangentSpace I x}
@@ -176,10 +190,11 @@ omit hγ
 
 /-! ### The linearized flow along the loop of a contractible orbit -/
 
-/-- The **linearized flow along the loop of a contractible `1`-periodic solution** `x`: the
-linearized flow `Φ(t) : T_(x 0) M ≃ T_(x t) M` along `x` (`TauCeti.linearizedFlowAlong`), for the
-times `t ∈ [0, 1]` that parametrize the loop `TauCeti.orbitLoop x`. Tangent spaces of `M` are the
-model space `E` by definition, so it is read between the tangent spaces at the points of the loop.
+/-- The *linearized flow along the loop of a contractible $`1`-periodic solution* {lean}`x`: the
+linearized flow $`\Phi(t) : T_{x 0} M \simeq T_{x t} M` along {lean}`x`
+({name}`TauCeti.linearizedFlowAlong`), for the times $`t \in [0, 1]` that parametrize the loop
+{lean}`TauCeti.orbitLoop x`. Tangent spaces of {lean}`M` are the model space {lean}`E` by
+definition, so it is read between the tangent spaces at the points of the loop.
 -/
 def orbitLinearizedFlow (x : contractiblePeriodicSolutions X 1) (t : unitInterval) :
     TangentSpace I (orbitLoop x 0) ≃L[ℝ] TangentSpace I (orbitLoop x t) :=
@@ -199,8 +214,9 @@ theorem orbitLinearizedFlow_zero (x : contractiblePeriodicSolutions X 1)
     (v : TangentSpace I (orbitLoop x 0)) : orbitLinearizedFlow hX x 0 v = v :=
   linearizedFlowAlong_zero hX _ v
 
-/-- **The linearized flow is continuous along the loop of an orbit.** The tangent vector `Φ(t) v`
-at the point `t` of the loop of `x` is a continuous function of `t ∈ [0, 1]` and of `v`. -/
+/-- *The linearized flow is continuous along the loop of an orbit.* The tangent vector $`\Phi(t) v`
+at the point $`t` of the loop of {lean}`x` is a continuous function of $`t \in [0, 1]` and of $`v`.
+-/
 theorem continuous_orbitLinearizedFlow (x : contractiblePeriodicSolutions X 1) :
     Continuous fun q : unitInterval × TangentSpace I (orbitLoop x 0) ↦
       (⟨orbitLoop x q.1, orbitLinearizedFlow hX x q.1 q.2⟩ : TangentBundle I M) := by
@@ -214,22 +230,23 @@ theorem continuous_orbitLinearizedFlow (x : contractiblePeriodicSolutions X 1) :
     rfl
   exact h _ _ (orbitLoop_apply x q.1)
 
-/-- **Nondegeneracy of a contractible orbit through its linearized flow.** A contractible
-`1`-periodic solution `x` is nondegenerate, in the sense that `x 0` is a nondegenerate fixed point
-of the return map `φ_{0,1}`, exactly when the linearized flow at the end of its loop fixes no
-nonzero tangent vector. -/
+/-- *Nondegeneracy of a contractible orbit through its linearized flow.* A contractible
+$`1`-periodic solution {lean}`x` is nondegenerate, in the sense that {lean}`x.val 0` is a
+nondegenerate fixed point of the return map $`\varphi_{0,1}`, exactly when the linearized flow at
+the end of its loop fixes no nonzero tangent vector. -/
 theorem isNondegenerateFixedPt_iff_orbitLinearizedFlow (x : contractiblePeriodicSolutions X 1) :
     IsNondegenerateFixedPt I (timeDependentFlowOf X 0 1) (x.val 0) ↔
       ∀ v : TangentSpace I (orbitLoop x 0), orbitLinearizedFlow hX x 1 v = v → v = 0 :=
   isNondegenerateFixedPt_iff_linearizedFlowAlong hX _ <| by
     simpa using (mem_periodicSolutions.1 (contractiblePeriodicSolutions_subset x.property)).2 0
 
-/-- **The linearized flow along the reflected orbit.** If the suspension of `X` is complete and
-`X' t = -X (1 - t)`, the linearized flow `Φ'` along the loop of the reflected orbit
-`TauCeti.reflectOrbit`, `t ↦ x (1 - t)`, is read off the linearized flow `Φ` along the loop of
-`x`: `Φ'(t) ∘ Φ(1) = Φ(1 - t)`. This is the relation between the two families under which the
-Conley–Zehnder indices of reflected caps are opposite
-(`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex_reflect`). -/
+/-- *The linearized flow along the reflected orbit.* If the suspension of {lean}`X` is complete and
+{lean}`X' t = -X (1 - t)`, the linearized flow $`\Phi'` along the loop of the reflected orbit
+{name}`TauCeti.reflectOrbit`, $`t \mapsto x (1 - t)`, is read off the linearized flow $`\Phi` along
+the loop of {lean}`x`: $`\Phi'(t) \circ \Phi(1) = \Phi(1 - t)`. This is the relation between the two
+families under which the Conley–Zehnder indices of reflected caps are opposite
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Grading")}`TauCeti.Floer.SphericalCapClass.conleyZehnderIndex_reflect`).
+-/
 theorem orbitLinearizedFlow_reflectOrbit_apply
     (hcomplete : IsCompleteVectorField (timeDependentSuspensionField X))
     {X' : ℝ → (x : M) → TangentSpace I x}

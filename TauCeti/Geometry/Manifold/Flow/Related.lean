@@ -6,33 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Flow.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of maximal flows under related maps
 
-A differentiable map `f` relating vector fields `X` and `Y` sends each integral curve of `X`
-to one of `Y`. Consequently the maximal interval through `x` is contained in the maximal
-interval through `f x`. If `Y` has unique integral curves, the maximal flows intertwine
-on the source flow domain. Surjectivity of `f` therefore lets completeness descend from
-`X` to `Y`, without requiring an inverse or a submersion hypothesis.
+A differentiable map $`f` relating vector fields $`X` and $`Y` sends each integral curve of $`X`
+to one of $`Y`. Consequently the maximal interval through $`x` is contained in the maximal
+interval through $`f(x)`. If $`Y` has unique integral curves, the maximal flows intertwine
+on the source flow domain. Surjectivity of $`f` therefore lets completeness descend from
+$`X` to $`Y`, without requiring an inverse or a submersion hypothesis.
 
 Unlike the diffeomorphism case, the flow identity is only asserted on the source domain:
 a related map can collapse an escaping trajectory to a stationary point, so the target
 flow may exist longer. Outside the source domain its junk value need not intertwine.
 
-A **proper** map rules this out when both fields are `C¹`. Over a compact time interval the
-integral curve of `X` through `x` stays in the preimage of a compact arc of the integral curve
-of `Y` through `f x`. That preimage is compact, so by the escape lemma the two maximal intervals
-coincide (`MDifferentiable.maximalIntegralCurveInterval_eq_of_isProperMap`). Hence the flow
-domain of `X` is the preimage of that of `Y`, the flows intertwine at every time, and
-completeness lifts from `Y` to `X` (`MDifferentiable.isCompleteVectorField_of_isProperMap`).
+A *proper* map rules this out when both fields are $`C^1`. Over a compact time interval the integral
+curve of $`X` through $`x` stays in the preimage of a compact arc of the integral curve of $`Y`
+through $`f(x)`. That preimage is compact, so by the escape lemma the two maximal intervals coincide
+({forward}`MDifferentiable.maximalIntegralCurveInterval_eq_of_isProperMap`). Hence the flow domain
+of $`X` is the preimage of that of $`Y`, the flows intertwine at every time, and completeness lifts
+from $`Y` to $`X` ({forward}`MDifferentiable.isCompleteVectorField_of_isProperMap`).
 
-The proofs use `IsMIntegralCurveOn.map_of_mfderiv_eq` and the witness and uniqueness
-characterizations of `maximalIntegralCurve`.
+The proofs use {name}`IsMIntegralCurveOn.map_of_mfderiv_eq` and the witness and uniqueness
+characterizations of {name}`maximalIntegralCurve`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 9,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 9,
   Proposition 9.6 (naturality of integral curves).
 -/
 
@@ -78,8 +81,8 @@ theorem isCompleteVectorField_of_surjective (hf : MDifferentiable I I' f)
 
 variable [T2Space M'] [IsManifold I' 1 M'] [BoundarylessManifold I' M']
 
-/-- A differentiable map relating `X` to a `C¹` field `Y` intertwines their maximal flows
-at every time in the source flow domain. No smoothness of `X` is required. -/
+/-- A differentiable map relating {lean}`X` to a $`C^1` field {lean}`Y` intertwines their maximal
+flows at every time in the source flow domain. No smoothness of {lean}`X` is required. -/
 theorem apply_flowOf (hf : MDifferentiable I I' f)
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
     (hXY : ∀ x, mfderiv I I' f x (X x) = Y (f x)) {t : ℝ} {x : M}
@@ -94,9 +97,10 @@ theorem apply_flowOf (hf : MDifferentiable I I' f)
 
 variable [CompleteSpace E] [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- **Related integral curves over a proper map live equally long.** If a proper differentiable
-map relates a `C¹` field `X` to a `C¹` field `Y`, the maximal integral curve of `X` through `x` is
-defined exactly on the maximal interval of the integral curve of `Y` through `f x`. -/
+/-- *Related integral curves over a proper map live equally long.* If a proper differentiable map
+relates a $`C^1` field {lean}`X` to a $`C^1` field {lean}`Y`, the maximal integral curve of
+{lean}`X` through {lean}`x` is defined exactly on the maximal interval of the integral curve of
+{lean}`Y` through {lean}`f x`. -/
 theorem maximalIntegralCurveInterval_eq_of_isProperMap (hf : MDifferentiable I I' f)
     (hfp : IsProperMap f) (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
@@ -124,8 +128,8 @@ theorem maximalIntegralCurveInterval_eq_of_isProperMap (hf : MDifferentiable I I
   · exact mem_maximalIntegralCurveInterval_of_isCompact_of_mapsTo_Ioc hX hK h fun s hs ↦
       hmaps hs.1 (Icc_subset_uIcc' ⟨hs.2.1.le, hs.2.2⟩)
 
-/-- If a proper differentiable map relates a `C¹` field `X` to a `C¹` field `Y`, the flow domain
-of `X` is the preimage of that of `Y`. -/
+/-- If a proper differentiable map relates a $`C^1` field {lean}`X` to a $`C^1` field {lean}`Y`, the
+flow domain of {lean}`X` is the preimage of that of {lean}`Y`. -/
 theorem flowDomain_eq_preimage_of_isProperMap (hf : MDifferentiable I I' f)
     (hfp : IsProperMap f) (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
@@ -135,8 +139,8 @@ theorem flowDomain_eq_preimage_of_isProperMap (hf : MDifferentiable I I' f)
   simp only [mem_flowDomain, mem_preimage, Prod.map_apply, id_eq,
     hf.maximalIntegralCurveInterval_eq_of_isProperMap hfp hX hY hXY]
 
-/-- A proper differentiable map relating a `C¹` field `X` to a `C¹` field `Y` intertwines their
-maximal flows at every time `t`, inside and outside the flow domains. -/
+/-- A proper differentiable map relating a $`C^1` field {lean}`X` to a $`C^1` field {lean}`Y`
+intertwines their maximal flows at every time {lean}`t`, inside and outside the flow domains. -/
 theorem apply_flowOf_of_isProperMap (hf : MDifferentiable I I' f) (hfp : IsProperMap f)
     (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))
@@ -148,8 +152,8 @@ theorem apply_flowOf_of_isProperMap (hf : MDifferentiable I I' f) (hfp : IsPrope
       rwa [hf.flowDomain_eq_preimage_of_isProperMap hfp hX hY hXY] at ht
     rw [flowOf_of_notMem ht, flowOf_of_notMem ht']
 
-/-- Completeness lifts through a proper differentiable map relating a `C¹` field `X` to a
-complete `C¹` field `Y`. -/
+/-- Completeness lifts through a proper differentiable map relating a $`C^1` field {lean}`X` to a
+complete $`C^1` field {lean}`Y`. -/
 theorem isCompleteVectorField_of_isProperMap (hf : MDifferentiable I I' f) (hfp : IsProperMap f)
     (hX : CMDiff 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
     (hY : CMDiff 1 (fun y ↦ (⟨y, Y y⟩ : TangentBundle I' M')))

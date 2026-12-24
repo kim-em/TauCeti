@@ -7,28 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Classification
 public import TauCeti.Topology.FiberBundle.Principal.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth extension of the structure group of a principal bundle
 
-For a `C^n` principal `G`-bundle `P` over `B` and a `C^n` group homomorphism `ρ : G →* H` into a
-group `H` with `C^n` multiplication, `TauCeti.PrincipalBundle.Extend P ρ hρ` (`P ×_ρ H`) is a `C^n`
-fibre bundle (`TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle`). Because the source model `IG`
-and the smoothness proof `ContMDiff IG IH n ρ` cannot be recovered by typeclass synthesis,
-`Extend.contMDiffFiberBundle` is a theorem rather than a global instance: callers that need
-`ContMDiffFiberBundle` or `IsManifold` on `ManifoldTotalSpace H (Extend P ρ hρ)` should install it
-locally (e.g. `haveI := Extend.contMDiffFiberBundle IG hρ'`).
+For a $`C^n` principal $`G`-bundle $`P` over $`B` and a $`C^n` group homomorphism $`\rho` from $`G`
+to $`H` into a group $`H` with $`C^n` multiplication, {name}`TauCeti.PrincipalBundle.Extend` P ρ hρ
+($`P \times_{\rho} H`) is a $`C^n` fibre bundle
+({forward}`TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle`). Because the source model $`IG` and
+the smoothness proof {name}`ContMDiff` IG IH n ρ cannot be recovered by typeclass synthesis,
+{forward (full := TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle)}`Extend.contMDiffFiberBundle`
+is a theorem rather than a global instance: callers that need
+{forward_lean (ns := TauCeti.PrincipalBundle.Extend)}`ContMDiffFiberBundle` or {name}`IsManifold` on
+{name}`TauCeti.ManifoldTotalSpace` H (Extend P ρ hρ) should install it locally (e.g.
+{tactic}`haveI := Extend.contMDiffFiberBundle IG hρ'`).
 
-We prove `C^n` smoothness of `(p, h) ↦ [p, h]` and `p ↦ [p, 1]` in fibre charts, smooth universal
-comparison (`diffeomorphOfEquivariant`), congruence (`congrDiffeomorph`), functoriality under
-identity and composition (`idDiffeomorph`, `compDiffeomorph`), pullback (`pullbackDiffeomorph`),
-associated-bundle identification (`associatedDiffeomorph`), and compatibility with pushforward on
-nonabelian Čech `H¹` (`TauCeti.NonabelianCechH1.mk_coordChange_extend`).
+We prove $`C^n` smoothness of $`(p, h) \mapsto [p, h]` and $`p \mapsto [p, 1]` in fibre charts,
+smooth universal comparison
+({forward (full := TauCeti.PrincipalBundle.Extend.diffeomorphOfEquivariant)}`diffeomorphOfEquivariant`),
+congruence ({forward (full := TauCeti.PrincipalBundle.Extend.congrDiffeomorph)}`congrDiffeomorph`),
+functoriality under identity and composition
+({forward (full := TauCeti.PrincipalBundle.Extend.idDiffeomorph)}`idDiffeomorph`,
+{forward (full := TauCeti.PrincipalBundle.Extend.compDiffeomorph)}`compDiffeomorph`), pullback
+({forward (full := TauCeti.PrincipalBundle.Extend.pullbackDiffeomorph)}`pullbackDiffeomorph`),
+associated-bundle identification
+({forward (full := TauCeti.PrincipalBundle.Extend.associatedDiffeomorph)}`associatedDiffeomorph`),
+and compatibility with pushforward on nonabelian Čech $`H^1`
+({forward}`TauCeti.NonabelianCechH1.mk_coordChange_extend`).
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963, Ch. I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963, Ch. I, §5.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §§10.5–10.7.
 -/
 
@@ -57,12 +70,14 @@ variable {H M EG HG EH HH EM HM : Type*}
   [TopologicalSpace M] [ChartedSpace HM M]
 
 variable (IG) in
-/-- **Smooth structure-group extension.** When `P` is a `C^n` principal `G`-bundle, `H` has `C^n`
-multiplication, and `ρ : G →* H` is `C^n`, `Extend P ρ hρ` is a `C^n` fibre bundle.
+/-- *Smooth structure-group extension.* When {lean}`P` is a $`C^n` principal {lean}`G`-bundle,
+{lean}`H` has $`C^n` multiplication, and {lean}`ρ : G →* H` is $`C^n`, {lean}`Extend P ρ hρ` is a
+$`C^n` fibre bundle.
 
-This is a theorem rather than a global instance because `IG` and `ContMDiff IG IH n ρ` cannot be
-synthesized from the target type; install it locally with `haveI := Extend.contMDiffFiberBundle ...`
-when `ContMDiffFiberBundle` or `IsManifold` is needed. -/
+This is a theorem rather than a global instance because {lean}`IG` and {lean}`ContMDiff IG IH n ρ`
+cannot be synthesized from the target type; install it locally with
+{tactic}`haveI := Extend.contMDiffFiberBundle _` when {name}`ContMDiffFiberBundle` or
+{name}`IsManifold` is needed. -/
 theorem TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle [ContMDiffFiberBundle n G P IB IG]
     {ρ : G →* H} {hρ : Continuous ρ} (hρ' : ContMDiff IG IH n ρ) :
     ContMDiffFiberBundle n H (Extend P ρ hρ) IB IH := by
@@ -79,7 +94,8 @@ theorem TauCeti.PrincipalBundle.Extend.contMDiffFiberBundle [ContMDiffFiberBundl
 section
 variable {ρ : G →* H} {f : M → B} {p : ∀ x, P (f x)} {h : M → H} {s : Set M} {x₀ : M}
 
-/-- `C^n` regularity within a set at a point of `x ↦ ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩`. -/
+/-- $`C^n` regularity within a set at a point of
+{lean}`fun x ↦ (⟨f x, Extend.mk ρ hρ (p x) (h x)⟩ : TotalSpace H (Extend P ρ hρ))`. -/
 theorem ContMDiffWithinAt.totalSpaceMk_extendMk (hρ : Continuous ρ)
     (hp : ContMDiffWithinAt IM (IB.prod IG) n (fun x ↦ homeomorph G P ⟨f x, p x⟩) s x₀)
     (hh : ContMDiffWithinAt IM IH n h s x₀) (hρ' : ContMDiff IG IH n ρ) :
@@ -93,7 +109,8 @@ theorem ContMDiffWithinAt.totalSpaceMk_extendMk (hρ : Continuous ρ)
     ((trivializationAt G P (f x₀)).open_baseSet.mem_nhds hx₀)] with x hx
   exact Extend.trivializationAt_mk_snd ρ hρ hx _ _
 
-/-- `C^n` regularity at a point of `x ↦ ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩`. -/
+/-- $`C^n` regularity at a point of
+{lean}`fun x ↦ (⟨f x, Extend.mk ρ hρ (p x) (h x)⟩ : TotalSpace H (Extend P ρ hρ))`. -/
 theorem ContMDiffAt.totalSpaceMk_extendMk (hρ : Continuous ρ)
     (hp : ContMDiffAt IM (IB.prod IG) n (fun x ↦ homeomorph G P ⟨f x, p x⟩) x₀)
     (hh : ContMDiffAt IM IH n h x₀) (hρ' : ContMDiff IG IH n ρ) :
@@ -101,7 +118,8 @@ theorem ContMDiffAt.totalSpaceMk_extendMk (hρ : Continuous ρ)
       (fun x ↦ homeomorph H (Extend P ρ hρ) ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩) x₀ :=
   ContMDiffWithinAt.totalSpaceMk_extendMk hρ hp hh hρ'
 
-/-- `C^n` regularity on a set of `x ↦ ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩`. -/
+/-- $`C^n` regularity on a set of
+{lean}`fun x ↦ (⟨f x, Extend.mk ρ hρ (p x) (h x)⟩ : TotalSpace H (Extend P ρ hρ))`. -/
 theorem ContMDiffOn.totalSpaceMk_extendMk (hρ : Continuous ρ)
     (hp : ContMDiffOn IM (IB.prod IG) n (fun x ↦ homeomorph G P ⟨f x, p x⟩) s)
     (hh : ContMDiffOn IM IH n h s) (hρ' : ContMDiff IG IH n ρ) :
@@ -109,7 +127,8 @@ theorem ContMDiffOn.totalSpaceMk_extendMk (hρ : Continuous ρ)
       (fun x ↦ homeomorph H (Extend P ρ hρ) ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩) s :=
   fun x hx ↦ (hp x hx).totalSpaceMk_extendMk hρ (hh x hx) hρ'
 
-/-- Global `C^n` regularity of `x ↦ ⟨f x, Extend.mk ρ hρ (p x) (h x)⟩`. -/
+/-- Global $`C^n` regularity of
+{lean}`fun x ↦ (⟨f x, Extend.mk ρ hρ (p x) (h x)⟩ : TotalSpace H (Extend P ρ hρ))`. -/
 theorem ContMDiff.totalSpaceMk_extendMk (hρ : Continuous ρ)
     (hp : ContMDiff IM (IB.prod IG) n fun x ↦ homeomorph G P ⟨f x, p x⟩)
     (hh : ContMDiff IM IH n h) (hρ' : ContMDiff IG IH n ρ) :
@@ -119,8 +138,8 @@ theorem ContMDiff.totalSpaceMk_extendMk (hρ : Continuous ρ)
 end
 
 namespace TauCeti.PrincipalBundle.Extend
-/-- The quotient map `ManifoldTotalSpace G P × H → ManifoldTotalSpace H (Extend P ρ hρ)` is
-`C^n`. -/
+/-- The quotient map {lean}`ManifoldTotalSpace G P × H → ManifoldTotalSpace H (Extend P ρ hρ)` is
+$`C^n`. -/
 theorem contMDiff_totalSpaceMk_mk {ρ : G →* H} (hρ : Continuous ρ) (hρ' : ContMDiff IG IH n ρ) :
     ContMDiff ((IB.prod IG).prod IH) (IB.prod IH) n
       (fun x : ManifoldTotalSpace G P × H ↦ homeomorph H (Extend P ρ hρ)
@@ -129,8 +148,9 @@ theorem contMDiff_totalSpaceMk_mk {ρ : G →* H} (hρ : Continuous ρ) (hρ' : 
     simp only [TotalSpace.eta, Homeomorph.apply_symm_apply]).totalSpaceMk_extendMk
     hρ contMDiff_snd hρ'
 
-/-- The canonical `ρ`-equivariant map `inl : ManifoldTotalSpace G P → ManifoldTotalSpace H
-(Extend P ρ hρ)` is `C^n`. -/
+/-- The canonical {lean}`ρ`-equivariant map
+$`\operatorname{inl} : \operatorname{ManifoldTotalSpace}(G, P) \to \operatorname{ManifoldTotalSpace}(H, \operatorname{Extend}(P, \rho, h\rho))`
+is $`C^n`. -/
 theorem contMDiff_inl {ρ : G →* H} (hρ : Continuous ρ) (hρ' : ContMDiff IG IH n ρ) :
     ContMDiff (IB.prod IG) (IB.prod IH) n
       (fun x : ManifoldTotalSpace G P ↦ homeomorph H (Extend P ρ hρ)
@@ -157,8 +177,11 @@ variable {H EG HG EH HH : Type*}
   (hφc : ContMDiff (IB.prod IG) (IB.prod IH) n (fun x : ManifoldTotalSpace G P ↦ homeomorph H Q
     ⟨((homeomorph G P).symm x).proj, φ _ ((homeomorph G P).symm x).snd⟩))
 
-/-- **Smooth universal comparison.** When `H` is a `C^n` Lie group, any `C^n` `ρ`-equivariant map
-`φ : P → Q` extends to an `H`-equivariant `C^n` diffeomorphism `Extend P ρ hρ ≃ₘ^n Q` over `B`. -/
+/-- *Smooth universal comparison.* When {lean}`H` is a $`C^n` Lie group, any $`C^n`
+{lean}`ρ`-equivariant map $`\varphi : P \to Q` extends to an {lean}`H`-equivariant $`C^n`
+diffeomorphism
+{lean}`ManifoldTotalSpace H (Extend P ρ hρ) ≃ₘ^n⟮IB.prod IH, IB.prod IH⟯ ManifoldTotalSpace H Q`
+over {lean}`B`. -/
 def diffeomorphOfEquivariant :
     ManifoldTotalSpace H (Extend P ρ hρ) ≃ₘ^n⟮IB.prod IH, IB.prod IH⟯ ManifoldTotalSpace H Q :=
   PrincipalBundle.diffeomorphOfEquivariant H (fun b ↦ equivOfEquivariant ρ hρ φ hφ b)
@@ -226,7 +249,7 @@ section Congr
 variable {H EH HH : Type*} [NormedAddCommGroup EH] [NormedSpace 𝕜 EH] [TopologicalSpace HH]
   {IH : ModelWithCorners 𝕜 EH HH} [Group H] [TopologicalSpace H] [ContinuousMul H]
   [ChartedSpace HH H] {ρ₁ ρ₂ : G →* H} (h : ρ₁ = ρ₂) (hρ₁ : Continuous ρ₁) (hρ₂ : Continuous ρ₂)
-/-- Equal homomorphisms produce canonically `C^n`-diffeomorphic extended total spaces. -/
+/-- Equal homomorphisms produce canonically $`C^n`-diffeomorphic extended total spaces. -/
 def congrDiffeomorph :
     ManifoldTotalSpace H (Extend P ρ₁ hρ₁) ≃ₘ^n⟮IB.prod IH, IB.prod IH⟯
       ManifoldTotalSpace H (Extend P ρ₂ hρ₂) :=
@@ -271,8 +294,8 @@ end Congr
 section Id
 variable {EG HG : Type*} [NormedAddCommGroup EG] [NormedSpace 𝕜 EG] [TopologicalSpace HG]
   {IG : ModelWithCorners 𝕜 EG HG} [ContinuousMul G] [ChartedSpace HG G]
-/-- **Smooth identity extension.** `Extend P (MonoidHom.id G) continuous_id` is canonically `C^n`
-diffeomorphic to `P` over `B` in the charts through the fibre. -/
+/-- *Smooth identity extension.* {lean}`Extend P (MonoidHom.id G) continuous_id` is canonically
+$`C^n` diffeomorphic to {lean}`P` over {lean}`B` in the charts through the fibre. -/
 def idDiffeomorph :
     ManifoldTotalSpace G (Extend P (MonoidHom.id G) continuous_id)
       ≃ₘ^n⟮IB.prod IG, IB.prod IG⟯ ManifoldTotalSpace G P :=
@@ -317,7 +340,7 @@ variable {H K EK HK : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
   [NormedAddCommGroup EK] [NormedSpace 𝕜 EK] [TopologicalSpace HK] {IK : ModelWithCorners 𝕜 EK HK}
   [Group K] [TopologicalSpace K] [ContinuousMul K] [ChartedSpace HK K]
   (ρ : G →* H) (hρ : Continuous ρ) (σ : H →* K) (hσ : Continuous σ)
-/-- **Smooth functoriality of structure-group extension under composition.** -/
+/-- *Smooth functoriality of structure-group extension under composition.* -/
 def compDiffeomorph :
     ManifoldTotalSpace K (Extend (Extend P ρ hρ) σ hσ) ≃ₘ^n⟮IB.prod IK, IB.prod IK⟯
       ManifoldTotalSpace K (Extend P (σ.comp ρ) (hσ.comp hρ)) :=
@@ -370,8 +393,9 @@ variable {H F EF HF : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
   [TopologicalSpace F] [ChartedSpace HF F]
   [MulAction H F] [ContinuousSMul H F] [MulAction G F] [ContinuousSMul G F]
   (ρ : G →* H) (hρ : Continuous ρ) (hF : ∀ (g : G) (v : F), g • v = ρ g • v)
-/-- **Smooth associated bundle of an extended principal bundle.** `(P ×_ρ H) ×_H F ≃ₘ^n P ×_G F`
-when `G` acts on `F` through `ρ`. -/
+/-- *Smooth associated bundle of an extended principal bundle.*
+$`(P \times_{\rho} H) \times_H F \simeq_{m}^{n} P \times_G F` when {lean}`G` acts on {lean}`F`
+through {lean}`ρ`. -/
 def associatedDiffeomorph :
     ManifoldTotalSpace F (AssociatedBundle H (Extend P ρ hρ) F) ≃ₘ^n⟮IB.prod IF, IB.prod IF⟯
       ManifoldTotalSpace F (AssociatedBundle G P F) :=
@@ -418,8 +442,9 @@ variable {ι H EG HG EH HH : Type*}
   [NormedAddCommGroup EH] [NormedSpace 𝕜 EH] [TopologicalSpace HH] {IH : ModelWithCorners 𝕜 EH HH}
   [Group H] [TopologicalSpace H] [ChartedSpace HH H] [ContinuousMul H] [LieGroup IH n H]
 
-/-- The nonabelian Čech `H¹` transition-cocycle class of the extended principal bundle
-`Extend P ρ hρ` is the pushforward along `ρ` of the transition-cocycle class of `P`. -/
+/-- The nonabelian Čech $`H^1` transition-cocycle class of the extended principal bundle
+{lean}`Extend P ρ hρ` is the pushforward along {lean}`ρ` of the transition-cocycle class of
+{lean}`P`. -/
 theorem mk_coordChange_extend (u : ι → B) {U : ι → Set B}
     (hu : ∀ i, U i ⊆ (trivializationAt G P (u i)).baseSet)
     (ρ : G →* H) (hρ : Continuous ρ) (hρ' : ContMDiff IG IH n ρ) :
@@ -452,7 +477,7 @@ variable {n : ℕ∞ω} {𝕜 B B' G H EB' HB' EH HH : Type*} [NontriviallyNorme
   [PrincipalBundle G P] {M : Type*} [FunLike M B' B] [ContinuousMapClass M B' B]
   (f : M) (ρ : G →* H) (hρ : Continuous ρ)
 
-/-- **Smooth pullback comparison for structure-group extension.** -/
+/-- *Smooth pullback comparison for structure-group extension.* -/
 def pullbackDiffeomorph :
     ManifoldTotalSpace H (Extend ((f : B' → B) *ᵖ P) ρ hρ) ≃ₘ^n⟮IB'.prod IH, IB'.prod IH⟯
       ManifoldTotalSpace H ((f : B' → B) *ᵖ (Extend P ρ hρ)) :=

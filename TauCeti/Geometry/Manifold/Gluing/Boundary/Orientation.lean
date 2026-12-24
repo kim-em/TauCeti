@@ -11,50 +11,56 @@ public import TauCeti.Geometry.Manifold.Orientation.Glue
 public import TauCeti.Geometry.Manifold.Orientation.Interior
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of manifolds glued along their boundaries
 
-Let `M` and `N` be manifolds modelled on `𝓡∂ (n + 1)` with smooth collars `c` and `d`, and let
-`e : ∂M ≃ ∂N` be a diffeomorphism, so that `M ∪_e N` is a boundaryless manifold
-(`TauCeti.BoundaryPushout.isManifold`). Let `o₁` and `o₂` orient `M` and `N`. If `e` reverses the
-induced boundary orientations, `M ∪_e N` carries an orientation that restricts to `o₁` and `o₂`
-on the interiors of `M` and `N` (`TauCeti.BoundaryPushout.orientation`). The interiors determine
-it (`TauCeti.BoundaryPushout.eq_orientation_iff`).
+Let $`M` and $`N` be manifolds modelled on $`\mathcal{R}\partial (n + 1)` with smooth collars $`c`
+and $`d`, and let $`e : \partial M \simeq \partial N` be a diffeomorphism, so that $`M \cup_e N` is
+a boundaryless manifold ({name}`TauCeti.BoundaryPushout.isManifold`). Let $`o_1` and $`o_2` orient
+$`M` and $`N`. If $`e` reverses the induced boundary orientations, $`M \cup_e N` carries an
+orientation that restricts to $`o_1` and $`o_2` on the interiors of $`M` and $`N`
+({forward}`TauCeti.BoundaryPushout.orientation`). The interiors determine it
+({forward}`TauCeti.BoundaryPushout.eq_orientation_iff`).
 
-It is glued (`TauCeti.Manifold.Orientation.glue`) from two pieces:
-* the disjoint union of the interiors, oriented by `o₁` and `o₂`;
-* the cylinder `∂M × (-1, 1)` around the seam, mapped in by the seam collar.
+It is glued ({name}`TauCeti.Manifold.Orientation.glue`) from two pieces:
+* the disjoint union of the interiors, oriented by $`o_1` and $`o_2`;
+* the cylinder $`\partial M \times (-1, 1)` around the seam, mapped in by the seam collar.
 
-The cylinder carries the product of the induced orientation of `∂M` and the standard orientation of
-`(-1, 1)`, with the sign `(-1) ^ (n + 1)` (`TauCeti.BoundaryPushout.seamOrientation`). At positive
-depth the seam collar is the collar of `M` read through the depth `t ↦ t`. This preserves
-orientations because a collar carries the product orientation to `(-1) ^ (n + 1) o₁`
-(`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`). At negative depth
-it is the collar of `N`, read through `e` and through `t ↦ -t`. Both reverse orientations, so their
-product preserves them.
+The cylinder carries the product of the induced orientation of $`\partial M` and the standard
+orientation of $`(-1, 1)`, with the sign $`(-1)^{n + 1}`
+({forward}`TauCeti.BoundaryPushout.seamOrientation`). At positive depth the seam collar is the
+collar of $`M` read through the depth $`t \mapsto t`. This preserves orientations because a collar
+carries the product orientation to $`(-1)^{n + 1} o_1`
+({name}`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`). At negative
+depth it is the collar of $`N`, read through $`e` and through $`t \mapsto -t`. Both reverse
+orientations, so their product preserves them.
 
 ## Main definitions
 
-* `TauCeti.BoundaryPushout.signedDepthOrientation`: the standard orientation of `(-1, 1)`.
-* `TauCeti.BoundaryPushout.seamOrientation`: the orientation of the seam cylinder.
-* `TauCeti.BoundaryPushout.orientation`: the orientation of `M ∪_e N` glued from `o₁` and `o₂`.
+* {forward}`TauCeti.BoundaryPushout.signedDepthOrientation`: the standard orientation of $`(-1, 1)`.
+* {forward}`TauCeti.BoundaryPushout.seamOrientation`: the orientation of the seam cylinder.
+* {forward}`TauCeti.BoundaryPushout.orientation`: the orientation of $`M \cup_e N` glued from $`o_1`
+  and $`o_2`.
 
 ## Main results
 
-* `TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_inl`,
-  `TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_inr`: at interior points, the
-  inclusions of `M` and `N` preserve orientations from `o₁` and `o₂`.
-* `TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_seamCollar`: the seam collar
-  preserves orientations from the seam orientation.
-* `TauCeti.BoundaryPushout.eq_orientation_iff`: the glued orientation is the only one for which the
-  inclusions of the interiors preserve orientations.
+* {forward}`TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_inl`,
+  {forward}`TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_inr`: at interior points,
+  the inclusions of $`M` and $`N` preserve orientations from $`o_1` and $`o_2`.
+* {forward}`TauCeti.BoundaryPushout.isOrientationPreservingAt_orientation_seamCollar`: the seam
+  collar preserves orientations from the seam orientation.
+* {forward}`TauCeti.BoundaryPushout.eq_orientation_iff`: the glued orientation is the only one for
+  which the inclusions of the interiors preserve orientations.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.29
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.29
   (gluing along boundaries) and Proposition 15.24 (the induced boundary orientation).
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8.
 -/
 
 public noncomputable section
@@ -72,18 +78,18 @@ open _root_.TauCeti.EuclideanHalfSpace Manifold.Orientation
 
 namespace BoundaryPushout
 
-/-- The standard orientation of the signed depths `(-1, 1)`, in which the positive direction of
-`ℝ` is positive. -/
+/-- The standard orientation of the signed depths $`(-1, 1)`, in which the positive direction of
+$`\mathbb{R}` is positive. -/
 def signedDepthOrientation : Manifold.Orientation 𝓘(ℝ) signedDepth (Fin 1) :=
   Manifold.Orientation.real.restrict signedDepth
 
-/-- At every signed depth, the standard orientation is the one of the unit vector `1`. -/
+/-- At every signed depth, the standard orientation is the one of the unit vector $`1`. -/
 @[simp]
 theorem orientationAt_signedDepthOrientation (t : signedDepth) :
     signedDepthOrientation.orientationAt t = (Module.Basis.singleton (Fin 1) ℝ).orientation := by
   rw [signedDepthOrientation, orientationAt_restrict, orientationAt_real]
 
-/-- At a positive signed depth, `depthPos` preserves orientations. -/
+/-- At a positive signed depth, {name}`depthPos` preserves orientations. -/
 theorem isOrientationPreservingAt_depthPos {t : signedDepth} (ht : 0 < (t : ℝ)) :
     IsOrientationPreservingAt signedDepthOrientation normalIioOrientation depthPos t := by
   rw [signedDepthOrientation, normalIioOrientation_def,
@@ -104,7 +110,7 @@ theorem isOrientationPreservingAt_depthPos {t : signedDepth} (ht : 0 < (t : ℝ)
   fin_cases j
   simp
 
-/-- At a negative signed depth, `depthNeg` reverses orientations. -/
+/-- At a negative signed depth, {name}`depthNeg` reverses orientations. -/
 theorem isOrientationReversingAt_depthNeg {t : signedDepth} (ht : (t : ℝ) < 0) :
     IsOrientationReversingAt signedDepthOrientation normalIioOrientation depthNeg t := by
   rw [signedDepthOrientation, normalIioOrientation_def,
@@ -160,17 +166,18 @@ variable {n : ℕ} {k : ℕ∞ω} {M N : Type u} [TopologicalSpace M] [Topologic
   (o₁ : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1)))
   (o₂ : Manifold.Orientation (𝓡∂ (n + 1)) N (Fin (n + 1)))
 
-/-- The orientation of the cylinder `∂M × (-1, 1)` around the seam determined by an orientation
-`o₁` of `M`: the product of the induced boundary orientation and the standard orientation of the
-signed depth, with the sign `(-1) ^ (n + 1)` that makes the collar of `M` preserve orientations
-(`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`). -/
+/-- The orientation of the cylinder $`\partial M \times (-1, 1)` around the seam determined by an
+orientation {lean}`o₁` of {lean}`M`: the product of the induced boundary orientation and the
+standard orientation of the signed depth, with the sign $`(-1)^{n + 1}` that makes the collar of
+{lean}`M` preserve orientations
+({name}`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`). -/
 def seamOrientation : Manifold.Orientation ((𝓡 n).prod 𝓘(ℝ))
     (↥((𝓡∂ (n + 1)).boundary M) × signedDepth) (Fin (n + 1)) :=
   if Even n then -(boundaryOrientation o₁).prod signedDepthOrientation
   else (boundaryOrientation o₁).prod signedDepthOrientation
 
 /-- A map preserves orientations from the seam orientation when it does from the product
-orientation into `o`, negated in even boundary dimension, the sign of the collar lemma. -/
+orientation into {lean}`o`, negated in even boundary dimension, the sign of the collar lemma. -/
 private theorem isOrientationPreservingAt_seamOrientation_of_ite {X : Type u}
     [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace (n + 1)) X]
     [IsManifold (𝓡∂ (n + 1)) 1 X] {o : Manifold.Orientation (𝓡∂ (n + 1)) X (Fin (n + 1))}
@@ -187,8 +194,8 @@ private theorem isOrientationPreservingAt_seamOrientation_of_ite {X : Type u}
     exact h
 
 include hk in
-/-- At a positive depth, the collar of `M` read on the seam cylinder preserves orientations from
-the seam orientation to `o₁`. -/
+/-- At a positive depth, the collar of {lean}`M` read on the seam cylinder preserves orientations
+from the seam orientation to {lean}`o₁`. -/
 theorem isOrientationPreservingAt_seamOrientation_collar
     {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth} (hp : 0 < (p.2 : ℝ)) :
     IsOrientationPreservingAt (seamOrientation o₁) o₁ (fun q ↦ c (q.1, depthPos q.2)) p := by
@@ -199,9 +206,9 @@ theorem isOrientationPreservingAt_seamOrientation_collar
   exact isOrientationPreservingAt_seamOrientation_of_ite (h := h)
 
 include hk in
-/-- At a negative depth, the collar of `N` read on the seam cylinder through `e` preserves
-orientations from the seam orientation to `o₂`, if `e` reverses the induced boundary
-orientations. -/
+/-- At a negative depth, the collar of {lean}`N` read on the seam cylinder through {lean}`e`
+preserves orientations from the seam orientation to {lean}`o₂`, if {lean}`e` reverses the induced
+boundary orientations. -/
 theorem isOrientationPreservingAt_seamOrientation_collar_of_reversing
     (he : ∀ x, IsOrientationReversingAt (boundaryOrientation o₁) (boundaryOrientation o₂) e x)
     {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth} (hp : (p.2 : ℝ) < 0) :
@@ -213,7 +220,7 @@ theorem isOrientationPreservingAt_seamOrientation_collar_of_reversing
 
 /-! ### The orientation of the glued manifold -/
 
-/-- The orientation of the disjoint union of the interiors of `M` and `N`. -/
+/-- The orientation of the disjoint union of the interiors of {lean}`M` and {lean}`N`. -/
 private def interiorsOrientation :
     Manifold.Orientation (𝓡 (n + 1)) ((𝓡∂ (n + 1)).interior M ⊕ (𝓡∂ (n + 1)).interior N)
       (Fin (n + 1)) :=
@@ -221,7 +228,7 @@ private def interiorsOrientation :
     isLocalDiffeomorph_sumInl isLocalDiffeomorph_sumInr Sum.inl_injective Sum.inr_injective
     (by ext (x | y) <;> simp) (fun _ _ h ↦ (Sum.inl_ne_inr h).elim)
 
-/-- The inclusions of the interiors of `M` and `N` into `M ∪_e N`. -/
+/-- The inclusions of the interiors of {lean}`M` and {lean}`N` into $`M \cup_e N`. -/
 private def interiorsMap :
     (𝓡∂ (n + 1)).interior M ⊕ (𝓡∂ (n + 1)).interior N → BoundaryPushout e.toHomeomorph :=
   Sum.elim
@@ -269,7 +276,7 @@ private theorem range_interiorsMap_union_range_seamCollar :
   · exact .inl ⟨.inl ⟨x, hx⟩, rfl⟩
   · exact .inl ⟨.inr ⟨y, hy⟩, rfl⟩
 
-/-- A map into the interior of `X` preserves orientations from `oX.interior` when its
+/-- A map into the interior of {lean}`X` preserves orientations from {lean}`oX.interior` when its
 composite with the inclusion does. -/
 private theorem isOrientationPreservingAt_interior_of_val {X : Type u}
     [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace (n + 1)) X]
@@ -284,7 +291,7 @@ private theorem isOrientationPreservingAt_interior_of_val {X : Type u}
       ).mdifferentiableAt
 
 include hk in
-/-- The overlap compatibility of the interior of `M` with the seam cylinder. -/
+/-- The overlap compatibility of the interior of {lean}`M` with the seam cylinder. -/
 private theorem map_orientationAt_interiorsMap_inl_eq :
     letI := chartedSpace c d e
     haveI := (isManifold c d e).of_le hk
@@ -329,7 +336,7 @@ private theorem map_orientationAt_interiorsMap_inl_eq :
   exact key
 
 include hk in
-/-- The overlap compatibility of the interior of `N` with the seam cylinder. -/
+/-- The overlap compatibility of the interior of {lean}`N` with the seam cylinder. -/
 private theorem map_orientationAt_interiorsMap_inr_eq
     (he : ∀ x, IsOrientationReversingAt (boundaryOrientation o₁) (boundaryOrientation o₂) e x) :
     letI := chartedSpace c d e
@@ -391,10 +398,10 @@ private theorem map_orientationAt_interiorsMap_eq
   · exact map_orientationAt_interiorsMap_inl_eq c d e hk o₁ o₂ x p hap
   · exact map_orientationAt_interiorsMap_inr_eq c d e hk o₁ o₂ he y p hap
 
-/-- **The orientation of a manifold glued along the boundary.** Let `o₁` and `o₂` orient `M`
-and `N`, and let the diffeomorphism `e : ∂M ≃ ∂N` reverse the induced boundary orientations. Then
-`M ∪_e N` carries the orientation in which the interiors of `M` and `N` keep the orientations `o₁`
-and `o₂`. -/
+/-- *The orientation of a manifold glued along the boundary.* Let {lean}`o₁` and {lean}`o₂` orient
+{lean}`M` and {lean}`N`, and let the diffeomorphism $`e : \partial M \simeq \partial N` reverse the
+induced boundary orientations. Then $`M \cup_e N` carries the orientation in which the interiors of
+{lean}`M` and {lean}`N` keep the orientations {lean}`o₁` and {lean}`o₂`. -/
 def orientation
     (he : ∀ x, IsOrientationReversingAt (boundaryOrientation o₁) (boundaryOrientation o₂) e x) :
     letI := chartedSpace c d e
@@ -421,8 +428,8 @@ theorem isOrientationPreservingAt_orientation_seamCollar
   have := (isManifold c d e).of_le hk
   exact isOrientationPreservingAt_glue_right _ _ _ _ _ _ p
 
-/-- At the interior points of `M`, the inclusion of `M` into `M ∪_e N` preserves orientations
-from `o₁` to the glued orientation. -/
+/-- At the interior points of {lean}`M`, the inclusion of {lean}`M` into $`M \cup_e N` preserves
+orientations from {lean}`o₁` to the glued orientation. -/
 theorem isOrientationPreservingAt_orientation_inl {x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).interior M) :
     letI := chartedSpace c d e
@@ -440,8 +447,8 @@ theorem isOrientationPreservingAt_orientation_inl {x : M}
   exact h.of_comp_right (f := Subtype.val) (isOrientationPreservingAt_interior o₁ _)
     (((contMDiff_inl c d e).of_le hk).mdifferentiable one_ne_zero x)
 
-/-- At the interior points of `N`, the inclusion of `N` into `M ∪_e N` preserves orientations
-from `o₂` to the glued orientation. -/
+/-- At the interior points of {lean}`N`, the inclusion of {lean}`N` into $`M \cup_e N` preserves
+orientations from {lean}`o₂` to the glued orientation. -/
 theorem isOrientationPreservingAt_orientation_inr {y : N}
     (hy : y ∈ (𝓡∂ (n + 1)).interior N) :
     letI := chartedSpace c d e
@@ -459,9 +466,9 @@ theorem isOrientationPreservingAt_orientation_inr {y : N}
   exact h.of_comp_right (f := Subtype.val) (isOrientationPreservingAt_interior o₂ _)
     (((contMDiff_inr c d e).of_le hk).mdifferentiable one_ne_zero y)
 
-/-- **The glued orientation is determined by the interiors.** An orientation of `M ∪_e N` is the
-glued orientation exactly when the inclusions of `M` and `N` preserve orientations from `o₁` and
-`o₂` at the interior points. -/
+/-- *The glued orientation is determined by the interiors.* An orientation of $`M \cup_e N` is the
+glued orientation exactly when the inclusions of {lean}`M` and {lean}`N` preserve orientations from
+{lean}`o₁` and {lean}`o₂` at the interior points. -/
 theorem eq_orientation_iff
     {O : letI := chartedSpace c d e
       Manifold.Orientation (𝓡 (n + 1)) (BoundaryPushout e.toHomeomorph) (Fin (n + 1))} :

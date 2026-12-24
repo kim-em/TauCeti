@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.Sets.Compacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local compactness of model spaces from compact coordinate pieces
 
-If an extended chart target `(extChartAt I x).target` contains a compact subset `S` with nonempty
-relative interior, then because `(extChartAt I x).target` lies in the closure of its interior in
-`E` (`extChartAt_target_subset_closure_interior`), the compact image `Subtype.val '' S` is a
-neighbourhood of a point of `E`, so `E` is locally compact by
-`IsCompact.locallyCompactSpace_of_mem_nhds_of_addGroup`
-(`ModelWithCorners.locallyCompactSpace_of_nonempty_interior_extChartAt_target`). In particular,
-whenever a nonempty manifold is covered by the relative interiors of compact subsets of inherited
-extended chart targets, the model space is locally compact
-(`ModelWithCorners.locallyCompactSpace_of_extChartAt_interior_cover`).
+If an extended chart target {name}`PartialEquiv.target` of {name}`extChartAt` $`I` $`x` contains a
+compact subset $`S` with nonempty relative interior, then because {name}`PartialEquiv.target` of
+{name}`extChartAt` $`I` $`x` lies in the closure of its interior in $`E`
+({name}`extChartAt_target_subset_closure_interior`), the compact image
+{forward_lean}`Subtype.val '' S` is a neighbourhood of a point of $`E`, so $`E` is locally compact
+by {name}`IsCompact.locallyCompactSpace_of_mem_nhds_of_addGroup`
+({forward}`ModelWithCorners.locallyCompactSpace_of_nonempty_interior_extChartAt_target`). In
+particular, whenever a nonempty manifold is covered by the relative interiors of compact subsets of
+inherited extended chart targets, the model space is locally compact
+({forward}`ModelWithCorners.locallyCompactSpace_of_extChartAt_interior_cover`).
 
 No smoothness, Hausdorffness, or boundarylessness assumption is needed.
 
 ## Main results
 
-* `ModelWithCorners.locallyCompactSpace_of_nonempty_interior_extChartAt_target`: a compact subset
-  with nonempty relative interior in an extended chart target forces local compactness of the model
-  space.
-* `ModelWithCorners.locallyCompactSpace_of_extChartAt_interior_cover`: a covering family of compact
-  pieces with covering relative interiors in inherited extended chart targets on a nonempty manifold
-  forces local compactness of the model space.
+* {forward}`ModelWithCorners.locallyCompactSpace_of_nonempty_interior_extChartAt_target`: a compact
+  subset with nonempty relative interior in an extended chart target forces local compactness of the
+  model space.
+* {forward}`ModelWithCorners.locallyCompactSpace_of_extChartAt_interior_cover`: a covering family of
+  compact pieces with covering relative interiors in inherited extended chart targets on a nonempty
+  manifold forces local compactness of the model space.
 -/
 
 public section

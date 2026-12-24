@@ -10,80 +10,90 @@ public import TauCeti.Geometry.Manifold.Etale.Proper.Slice.PrincipalBundle
 public import TauCeti.Geometry.Manifold.GroupAction.ActionGroupoid.Lie.Basic
 public import TauCeti.Geometry.Manifold.Groupoid.Bibundle
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morita bibundle of a slice presentation
 
-Let a group `G` act on `M` and let `σ : X → M` be a map. The pullback `Γ_σ` of the action groupoid
-`G ⋉ M` along `σ`, the induced category `CategoryTheory.InducedCategory (ActionCategory G M) σ`,
-has the points of `X` as objects and the elements `h ∈ G` with `h • σ x = σ y` as arrows from `x`
-to `y`. Its arrows act on the principal bundle `P = X × G`, an arrow `h : x ⟶ y` sending `(x, t)`
-to `(y, h t)` (`TauCeti.GroupoidAction.instInducedActionCategoryProd`), and the map
-`π : P → M`, `(x, t) ↦ t⁻¹ • σ x` (`TauCeti.sliceBundleMap`), is invariant.
+Let a group $`G` act on $`M` and let $`\sigma : X \to M` be a map. The pullback $`\Gamma_{\sigma}`
+of the action groupoid $`G \ltimes M` along $`\sigma`, the induced category
+$`\operatorname{InducedCategory}(\operatorname{ActionCategory}(G, M), \sigma)`, has the points of
+$`X` as objects and the elements $`h \in G` with $`h \cdot \sigma x = \sigma y` as arrows from $`x`
+to $`y`. Its arrows act on the principal bundle $`P = X \times G`, an arrow
+$`h : x \longrightarrow y` sending $`(x, t)` to $`(y, h t)`
+({name}`TauCeti.GroupoidAction.instInducedActionCategoryProd`), and the map $`\pi : P \to M`,
+$`(x, t) \mapsto t^{-1} \cdot \sigma x` ({name}`TauCeti.sliceBundleMap`), is invariant.
 
-This file shows that `P` is a bibundle between `Γ_σ` and `G ⋉ M` which is principal on both sides,
-the Morita bibundle comparing the slice presentation of `M ⧸ G` with the action groupoid.
+This file shows that $`P` is a bibundle between $`\Gamma_{\sigma}` and $`G \ltimes M` which is
+principal on both sides, the Morita bibundle comparing the slice presentation of $`M / G` with the
+action groupoid.
 
-* **The action groupoid acts on `P` along `π`.** The arrow of `G ⋉ M` from `z` to `g • z` sends a
-  point `(x, t)` over `z` to `(x, t g⁻¹)`, which lies over `g • z`
-  (`TauCeti.GroupoidAction.instActionCategorySliceBundleMap`). This is the right action
-  `(x, t) · k = (x, t k)` of `G` on `P`, written as a left action of `G ⋉ M`.
-* **The two actions commute** (`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`):
-  `Γ_σ` multiplies the group coordinate on the left and `G ⋉ M` on the right, each preserving the
+* *The action groupoid acts on $`P` along $`\pi`.* The arrow of $`G \ltimes M` from $`z` to
+  $`g \cdot z` sends a point $`(x, t)` over $`z` to $`(x, t g^{-1})`, which lies over $`g \cdot z`
+  ({forward}`TauCeti.GroupoidAction.instActionCategorySliceBundleMap`). This is the right action
+  $`(x, t) \cdot k = (x, t k)` of $`G` on $`P`, written as a left action of $`G \ltimes M`.
+* *The two actions commute*
+  ({forward}`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`): $`\Gamma_{\sigma}`
+  multiplies the group coordinate on the left and $`G \ltimes M` on the right, each preserving the
   other's anchor.
-* **The action of `Γ_σ` is principal over `π`**
-  (`TauCeti.GroupoidAction.isPrincipal_inducedActionCategoryProd`): two points of `P` with the
-  same image in `M` are related by exactly one arrow, the arrow from `x` to `y` labelled `s t⁻¹`
-  carrying `(x, t)` to `(y, s)`.
-* **The action of `G ⋉ M` is principal over the projection `P → X`**
-  (`TauCeti.GroupoidAction.isPrincipal_actionCategory_sliceBundleMap`): two points `(x, t)` and
-  `(x, s)` over the same object are related by exactly one arrow, the one labelled `s⁻¹ t` out of
-  `π (x, t)`.
+* *The action of $`\Gamma_{\sigma}` is principal over $`\pi`*
+  ({forward}`TauCeti.GroupoidAction.isPrincipal_inducedActionCategoryProd`): two points of $`P` with
+  the same image in $`M` are related by exactly one arrow, the arrow from $`x` to $`y` labelled
+  $`s t^{-1}` carrying $`(x, t)` to $`(y, s)`.
+* *The action of $`G \ltimes M` is principal over the projection $`P \to X`*
+  ({forward}`TauCeti.GroupoidAction.isPrincipal_actionCategory_sliceBundleMap`): two points
+  $`(x, t)` and $`(x, s)` over the same object are related by exactly one arrow, the one labelled
+  $`s^{-1} t` out of $`\pi (x, t)`.
 
-So `P` is a biprincipal bibundle, in the sense of `TauCeti.GroupoidAction.IsBibundle` and
-`TauCeti.GroupoidAction.IsPrincipal`, between the slice presentation and the action groupoid.
-Principality over `π` needs no hypothesis; for `π` to be onto, as a principal bundle requires,
-the slices must meet every orbit (`TauCeti.surjective_sliceBundleMap_iff`).
+So $`P` is a biprincipal bibundle, in the sense of {name}`TauCeti.GroupoidAction.IsBibundle` and
+{name}`TauCeti.GroupoidAction.IsPrincipal`, between the slice presentation and the action groupoid.
+Principality over $`\pi` needs no hypothesis; for $`\pi` to be onto, as a principal bundle requires,
+the slices must meet every orbit ({name}`TauCeti.surjective_sliceBundleMap_iff`).
 
-**Smoothness.** Let `G` be a Lie group acting smoothly on `M`. With the product atlas of labels and
-sources on the arrows of the Lie groupoid `G ⋉ M`, its action on `P` is smooth
-(`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`) and principal over the projection
-`P → X`, a surjective submersion: the arrow carrying `(x, t)` to `(x, s)` depends smoothly on the
-pair (`TauCeti.isPrincipalLieGroupoidAction_actionCategory_sliceBundleMap`). If the slice map
-`(h, y) ↦ h • σ y` is a smooth local diffeomorphism `G × X → M` and the slices meet every orbit,
-the action of `Γ_σ` on `P` is principal over `π`, a surjective submersion, and the arrow carrying
-one point of a fibre of `π` to another depends smoothly on the pair
-(`TauCeti.isPrincipalLieGroupoidAction_inducedActionCategoryProd`). When the action of `G` is
-moreover continuous and proper, `Γ_σ` is a proper étale Lie groupoid acting smoothly on `P`
-(`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). So `P` is then a principal bundle over
-`M` for `Γ_σ` and a principal bundle over `X` for `G ⋉ M`, with commuting actions: the Morita
-equivalence between the slice presentation of the orbit space `M ⧸ G` and the action groupoid.
-The slice presentation of a locally free level of a moment map is an instance.
+*Smoothness.* Let $`G` be a Lie group acting smoothly on $`M`. With the product atlas of labels and
+sources on the arrows of the Lie groupoid $`G \ltimes M`, its action on $`P` is smooth
+({forward}`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`) and principal over the
+projection $`P \to X`, a surjective submersion: the arrow carrying $`(x, t)` to $`(x, s)` depends
+smoothly on the pair
+({forward}`TauCeti.isPrincipalLieGroupoidAction_actionCategory_sliceBundleMap`). If the slice map
+$`(h, y) \mapsto h \cdot \sigma y` is a smooth local diffeomorphism $`G \times X \to M` and the
+slices meet every orbit, the action of $`\Gamma_{\sigma}` on $`P` is principal over $`\pi`, a
+surjective submersion, and the arrow carrying one point of a fibre of $`\pi` to another depends
+smoothly on the pair ({forward}`TauCeti.isPrincipalLieGroupoidAction_inducedActionCategoryProd`).
+When the action of $`G` is moreover continuous and proper, $`\Gamma_{\sigma}` is a proper étale Lie
+groupoid acting smoothly on $`P` ({name}`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). So
+$`P` is then a principal bundle over $`M` for $`\Gamma_{\sigma}` and a principal bundle over $`X`
+for $`G \ltimes M`, with commuting actions: the Morita equivalence between the slice presentation of
+the orbit space $`M / G` and the action groupoid. The slice presentation of a locally free level of
+a moment map is an instance.
 
 ## Main definitions
 
-* `TauCeti.GroupoidAction.instActionCategorySliceBundleMap`: the action of `G ⋉ M` on `P` along
-  `π`.
+* {forward}`TauCeti.GroupoidAction.instActionCategorySliceBundleMap`: the action of $`G \ltimes M`
+  on $`P` along $`\pi`.
 
 ## Main results
 
-* `TauCeti.GroupoidAction.isPrincipal_inducedActionCategoryProd`: the arrows of the slice
-  presentation act principally over `π`.
-* `TauCeti.GroupoidAction.isPrincipal_actionCategory_sliceBundleMap`: the arrows of `G ⋉ M` act
-  principally over the projection to `X`.
-* `TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`: the two actions commute.
-* `TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`: the action of `G ⋉ M` on `P` is
-  smooth.
-* `TauCeti.isPrincipalLieGroupoidAction_inducedActionCategoryProd`,
-  `TauCeti.isPrincipalLieGroupoidAction_actionCategory_sliceBundleMap`: both actions are smoothly
-  principal.
+* {forward}`TauCeti.GroupoidAction.isPrincipal_inducedActionCategoryProd`: the arrows of the slice
+  presentation act principally over $`\pi`.
+* {forward}`TauCeti.GroupoidAction.isPrincipal_actionCategory_sliceBundleMap`: the arrows of
+  $`G \ltimes M` act principally over the projection to $`X`.
+* {forward}`TauCeti.GroupoidAction.isBibundle_sliceBundleProj_sliceBundleMap`: the two actions
+  commute.
+* {forward}`TauCeti.isLieGroupoidAction_actionCategory_sliceBundleMap`: the action of $`G \ltimes M`
+  on $`P` is smooth.
+* {forward}`TauCeti.isPrincipalLieGroupoidAction_inducedActionCategoryProd`,
+  {forward}`TauCeti.isPrincipalLieGroupoidAction_actionCategory_sliceBundleMap`: both actions are
+  smoothly principal.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Studies in
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Studies in
   Advanced Mathematics 91, Cambridge University Press, 2003, Sections 5.4 and 5.7 (principal
   bundles and Morita equivalence of Lie groupoids).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Contemp. Math. 310 (2002), Section 2
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Contemp. Math. 310 (2002), Section 2
   (the étale groupoid of a locally free proper action, built from slices, and its Morita
   equivalence with the action groupoid).
 -/
@@ -101,9 +111,9 @@ variable {G M X : Type*} [Group G] [MulAction G M] {σ : X → M}
 
 /-! ### The action of the slice presentation -/
 
-/-- **The arrows of a slice presentation act principally over `π`.** Two points `(x, t)` and
-`(y, s)` of `X × G` with `t⁻¹ • σ x = s⁻¹ • σ y` are related by exactly one arrow, the arrow from
-`x` to `y` labelled `s t⁻¹`. -/
+/-- *The arrows of a slice presentation act principally over $`\pi`.* Two points $`(x, t)` and
+$`(y, s)` of $`X \times G` with $`t^{-1} \cdot \sigma x = s^{-1} \cdot \sigma y` are related by
+exactly one arrow, the arrow from $`x` to $`y` labelled $`s t^{-1}`. -/
 theorem isPrincipal_inducedActionCategoryProd :
     IsPrincipal (sliceBundleProj G σ) (sliceBundleMap σ) where
   apply_act := sliceBundleMap_act
@@ -116,7 +126,7 @@ theorem isPrincipal_inducedActionCategoryProd :
     exact ActionCategory.inducedCategory_total_ext (hb.trans ha.symm) hbq.1
       (mul_right_cancel hbq.2)
 
-/-- The arrow of the slice presentation carrying `(x, t)` to `(y, s)` is labelled `s t⁻¹`. -/
+/-- The arrow of the slice presentation carrying $`(x, t)` to $`(y, s)` is labelled $`s t^{-1}`. -/
 @[simp]
 theorem isPrincipal_inducedActionCategoryProd_div_hom {q q' : X × G}
     (h : sliceBundleMap σ q = sliceBundleMap σ q') :
@@ -128,10 +138,11 @@ theorem isPrincipal_inducedActionCategoryProd_div_hom {q q' : X × G}
 /-! ### The action of the action groupoid -/
 
 variable (σ) in
-/-- **The action groupoid acts on the principal bundle of a slice presentation.** The arrow of
-`G ⋉ M` labelled `g`, from `z` to `g • z`, sends a point `(x, t)` of `X × G` lying over `z`,
-`t⁻¹ • σ x = z`, to `(x, t g⁻¹)`, which lies over `g • z`. This is the right action
-`(x, t) · k = (x, t k)` of `G`, written as a left action of `G ⋉ M` along `π`. -/
+/-- *The action groupoid acts on the principal bundle of a slice presentation.* The arrow of
+$`G \ltimes M` labelled $`g`, from $`z` to $`g \cdot z`, sends a point $`(x, t)` of $`X \times G`
+lying over $`z`, $`t^{-1} \cdot \sigma x = z`, to $`(x, t g^{-1})`, which lies over $`g \cdot z`.
+This is the right action $`(x, t) \cdot k = (x, t k)` of {lean}`G`, written as a left action of
+$`G \ltimes M` along $`\pi`. -/
 instance instActionCategorySliceBundleMap :
     GroupoidAction (ActionCategory G M)
       fun q : X × G ↦ ActionCategory.objEquiv G M (sliceBundleMap σ q) where
@@ -149,7 +160,7 @@ instance instActionCategorySliceBundleMap :
   act_comp a b q _ hab := by
     simp only [ActionCategory.comp_hom_hom, mul_inv_rev, mul_assoc]
 
-/-- The arrow of `G ⋉ M` labelled `g` sends `(x, t)` to `(x, t g⁻¹)`. -/
+/-- The arrow of $`G \ltimes M` labelled $`g` sends $`(x, t)` to $`(x, t g^{-1})`. -/
 @[simp]
 theorem act_actionCategory_sliceBundleMap (a : Quiver.Total (ActionCategory G M)) (q : X × G)
     (h : a.left = ActionCategory.objEquiv G M (sliceBundleMap σ q)) :
@@ -157,9 +168,9 @@ theorem act_actionCategory_sliceBundleMap (a : Quiver.Total (ActionCategory G M)
       (q.1, q.2 * (a.hom.hom : G)⁻¹) :=
   (rfl)
 
-/-- **The arrows of `G ⋉ M` act principally over the projection to `X`.** Two points `(x, t)` and
-`(x, s)` over the same object are related by exactly one arrow of `G ⋉ M`, the arrow labelled
-`s⁻¹ t` out of `π (x, t) = t⁻¹ • σ x`. -/
+/-- *The arrows of $`G \ltimes M` act principally over the projection to {lean}`X`.* Two points
+$`(x, t)` and $`(x, s)` over the same object are related by exactly one arrow of $`G \ltimes M`, the
+arrow labelled $`s^{-1} t` out of $`\pi (x, t) = t^{-1} \cdot \sigma x`. -/
 theorem isPrincipal_actionCategory_sliceBundleMap :
     IsPrincipal (fun q : X × G ↦ ActionCategory.objEquiv G M (sliceBundleMap σ q))
       (sliceBundleProj G σ) where
@@ -175,8 +186,8 @@ theorem isPrincipal_actionCategory_sliceBundleMap :
     refine Prod.ext ?_ ((congrArg ActionCategory.back hb).trans (ActionCategory.coe_back _))
     rw [← hbq.2, mul_inv_rev, inv_inv, inv_mul_cancel_right]
 
-/-- The arrow of `G ⋉ M` carrying `(x, t)` to `(x, s)` is the arrow labelled `s⁻¹ t` out of
-`π (x, t)`. -/
+/-- The arrow of $`G \ltimes M` carrying $`(x, t)` to $`(x, s)` is the arrow labelled $`s^{-1} t`
+out of $`\pi (x, t)`. -/
 @[simp]
 theorem isPrincipal_actionCategory_sliceBundleMap_div {q q' : X × G}
     (h : sliceBundleProj G σ q = sliceBundleProj G σ q') :
@@ -186,9 +197,9 @@ theorem isPrincipal_actionCategory_sliceBundleMap_div {q q' : X × G}
     ⟨ActionCategory.totalEquiv_symm_apply_left _, Prod.ext h ?_⟩).symm
   simp
 
-/-- **The principal bundle of a slice presentation is a bibundle.** The arrows of the slice
-presentation and of `G ⋉ M` act on `X × G` on the left and on the right of the group coordinate,
-each preserving the other's anchor, so the two actions commute. -/
+/-- *The principal bundle of a slice presentation is a bibundle.* The arrows of the slice
+presentation and of $`G \ltimes M` act on $`X \times G` on the left and on the right of the group
+coordinate, each preserving the other's anchor, so the two actions commute. -/
 theorem isBibundle_sliceBundleProj_sliceBundleMap :
     IsBibundle (sliceBundleProj G σ)
       fun q : X × G ↦ ActionCategory.objEquiv G M (sliceBundleMap σ q) where
@@ -216,15 +227,16 @@ variable {G M X : Type*} [Group G] [MulAction G M] {σ : X → M}
   [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M]
   [TopologicalSpace X] [ChartedSpace K X] [IsManifold J ∞ X]
 
-/-- **The slice presentation acts principally on its principal bundle.** Let `G` be a Lie group,
-let the slice map `(h, y) ↦ h • σ y` be a smooth local diffeomorphism `G × X → M`, and let every
-orbit meet the image of `σ`. Give the total arrows of the pullback `Γ_σ` of `G ⋉ M` along `σ` the
-charts of `X` pulled back along the source. Then the action of the arrows of `Γ_σ` on `X × G` is
-principal over the surjective submersion `π (x, t) = t⁻¹ • σ x`: the arrow carrying `(x, t)` to a
-point `(y, s)` of the same fibre, labelled `s t⁻¹`, depends smoothly on the pair. When `G` acts
-properly, `Γ_σ` is a proper étale Lie groupoid
-(`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`) and this action
-is smooth (`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). -/
+/-- *The slice presentation acts principally on its principal bundle.* Let {lean}`G` be a Lie group,
+let the slice map $`(h, y) \mapsto h \cdot \sigma y` be a smooth local diffeomorphism
+$`G \times X \to M`, and let every orbit meet the image of {lean}`σ`. Give the total arrows of the
+pullback $`\Gamma_{\sigma}` of $`G \ltimes M` along {lean}`σ` the charts of {lean}`X` pulled back
+along the source. Then the action of the arrows of $`\Gamma_{\sigma}` on $`X \times G` is principal
+over the surjective submersion $`\pi (x, t) = t^{-1} \cdot \sigma x`: the arrow carrying $`(x, t)`
+to a point $`(y, s)` of the same fibre, labelled $`s t^{-1}`, depends smoothly on the pair. When
+{lean}`G` acts properly, $`\Gamma_{\sigma}` is a proper étale Lie groupoid
+({name}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`) and this
+action is smooth ({name}`TauCeti.isLieGroupoidAction_inducedActionCategoryProd`). -/
 theorem isPrincipalLieGroupoidAction_inducedActionCategoryProd
     (hΦ : IsLocalDiffeomorph (I.prod J) I' ∞ fun p : G × X ↦ p.1 • σ p.2)
     (hsurj : ∀ y : M, ∃ g : G, ∃ x : X, g • σ x = y) :
@@ -268,10 +280,11 @@ theorem isPrincipalLieGroupoidAction_inducedActionCategoryProd
     exact GroupoidAction.isPrincipal_inducedActionCategoryProd.div_left z.property
 
 open scoped ActionGroupoid in
-/-- **The action groupoid acts smoothly on the principal bundle.** For a smooth action of a Lie
-group `G` on `M` and a smooth `σ`, the action of the Lie groupoid `G ⋉ M`, with the product atlas
-of labels and sources on its arrows, on `X × G` along `π (x, t) = t⁻¹ • σ x`, the arrow labelled
-`g` sending `(x, t)` to `(x, t g⁻¹)`, is smooth. -/
+/-- *The action groupoid acts smoothly on the principal bundle.* For a smooth action of a Lie group
+{lean}`G` on {lean}`M` and a smooth {lean}`σ`, the action of the Lie groupoid $`G \ltimes M`, with
+the product atlas of labels and sources on its arrows, on $`X \times G` along
+$`\pi (x, t) = t^{-1} \cdot \sigma x`, the arrow labelled $`g` sending $`(x, t)` to
+$`(x, t g^{-1})`, is smooth. -/
 theorem isLieGroupoidAction_actionCategory_sliceBundleMap [ContMDiffSMul I I' ∞ G M] [T2Space M]
     [SecondCountableTopology G] [SecondCountableTopology M] (hσ : ContMDiff J I' ∞ σ) :
     IsLieGroupoidAction I' (I.prod I') (J.prod I)
@@ -287,10 +300,11 @@ theorem isLieGroupoidAction_actionCategory_sliceBundleMap [ContMDiffSMul I I' �
 
 omit [FiniteDimensional ℝ E'] [I'.Boundaryless] [IsManifold I' ∞ M] in
 open scoped ActionGroupoid in
-/-- **The action groupoid acts principally on the principal bundle.** For a smooth action of a Lie
-group `G` on `M`, the action of the Lie groupoid `G ⋉ M` on `X × G` along `π` is principal over
-the projection `X × G → X`, a surjective submersion: the arrow carrying `(x, t)` to `(x, s)`,
-labelled `s⁻¹ t` out of `π (x, t)`, depends smoothly on the pair. -/
+/-- *The action groupoid acts principally on the principal bundle.* For a smooth action of a Lie
+group {lean}`G` on {lean}`M`, the action of the Lie groupoid $`G \ltimes M` on $`X \times G` along
+$`\pi` is principal over the projection $`X \times G \to X`, a surjective submersion: the arrow
+carrying $`(x, t)` to $`(x, s)`, labelled $`s^{-1} t` out of $`\pi (x, t)`, depends smoothly on the
+pair. -/
 theorem isPrincipalLieGroupoidAction_actionCategory_sliceBundleMap [ContMDiffSMul I I' ∞ G M]
     (hσ : ContMDiff J I' ∞ σ) :
     IsPrincipalLieGroupoidAction (I.prod I') (J.prod I) J

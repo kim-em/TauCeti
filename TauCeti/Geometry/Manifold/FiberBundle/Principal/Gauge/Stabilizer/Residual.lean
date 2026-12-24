@@ -9,89 +9,98 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Center.C
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.IneffectiveKernel.LieAlgebra
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer.LieAlgebra
 import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lie algebra of the residual stabilizer of a connection: `H⁰_A(𝔨_ss, P)`
+# The Lie algebra of the residual stabilizer of a connection: $`H^0_A(\mathfrak{k}_{ss}, P)`
 
-Let `P → B` be a smooth principal `K`-bundle whose structure group `K` is a compact Lie group,
-possibly disconnected, with Lie algebra `𝔨 = 𝔷 ⊕ 𝔨_ss`, where `𝔷` is the centre and
-`𝔨_ss = [𝔨, 𝔨]` the derived algebra, and let `A` be a connection form on `P`. The stabilizer
-`Stab(A)` of `A` in the gauge group (`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the
-ineffective kernel `I_P` of the gauge action on connections
-(`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`). On the level of one-parameter groups `exp(t ξ)`
-of sections `ξ` of the adjoint bundle:
+Let $`P \to B` be a smooth principal $`K`-bundle whose structure group $`K` is a compact Lie group,
+possibly disconnected, with Lie algebra $`\mathfrak{k} = \mathfrak{z} \oplus \mathfrak{k}_{ss}`,
+where $`\mathfrak{z}` is the centre and $`\mathfrak{k}_{ss} = [\mathfrak{k}, \mathfrak{k}]` the
+derived algebra, and let $`A` be a connection form on $`P`. The stabilizer $`\operatorname{Stab}(A)`
+of $`A` in the gauge group ({name}`TauCeti.PrincipalBundle.gaugeStabilizer`) contains the
+ineffective kernel $`I_P` of the gauge action on connections
+({name}`TauCeti.PrincipalBundle.gaugeIneffectiveKernel`). On the level of one-parameter groups
+$`\exp(t \xi)` of sections $`\xi` of the adjoint bundle:
 
-* `exp(t ξ)` lies in `Stab(A)` for every `t` exactly when `ξ` lies in
-  `H⁰_A(ad P) = ker (d_A : Ω⁰(ad P) → Ω¹(ad P))`
-  (`TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`);
-* `exp(t ξ)` lies in `I_P` for every `t` exactly when `ξ` is locally constant, over a Hausdorff
-  σ-compact finite-dimensional base of positive dimension
-  (`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant` in
-  `TauCeti.PrincipalBundle`). These sections are the closed central zero-forms
-  (`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`), the space
-  `H⁰(B; 𝔷_P)` of parallel sections of the flat bundle `𝔷_P = P ×_Ad 𝔷`
-  (`TauCeti.PrincipalBundle.adCenterClosedForms`).
+* $`\exp(t \xi)` lies in $`\operatorname{Stab}(A)` for every $`t` exactly when $`\xi` lies in
+  $`H^0_A(ad P) = \ker (d_A : \Omega^0(ad P) \to \Omega^1(ad P))`
+  ({name}`TauCeti.PrincipalBundle.IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff`);
+* $`\exp(t \xi)` lies in $`I_P` for every $`t` exactly when $`\xi` is locally constant, over a
+  Hausdorff σ-compact finite-dimensional base of positive dimension
+  ({name (full := TauCeti.PrincipalBundle.forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant)}`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant`
+  in {name}`TauCeti.PrincipalBundle`). These sections are the closed central zero-forms
+  ({forward}`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`), the space
+  $`H^0(B; \mathfrak{z}_P)` of parallel sections of the flat bundle
+  $`\mathfrak{z}_P = P \times_{\operatorname{Ad}} \mathfrak{z}`
+  ({name}`TauCeti.PrincipalBundle.adCenterClosedForms`).
 
 This file identifies the quotient of these two spaces, as a real vector space, with the parallel
-sections `H⁰_A(𝔨_ss, P)` of the bundle `P ×_Ad 𝔨_ss`
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero`). This is the expected Lie algebra of the
-residual stabilizer `Stab(A) / I_P`; the file does not construct the quotient group, and relates
-it to `H⁰_A(𝔨_ss, P)` only through the one-parameter groups `exp(t ξ)` above. The projection
-`p_𝔷` of `𝔨` onto `𝔷` along `𝔨_ss` commutes with the adjoint action of every element of `K`, so
-it acts on sections of the adjoint bundle (`TauCeti.PrincipalBundle.adCenterProjection`), and
-it commutes with `d_A` (`TauCeti.PrincipalBundle.adCenterProjection_adCovariantDeriv`). Hence a
-parallel section `ξ` splits as the sum of its central part `p_𝔷 ξ`, which is parallel with
-central values and so locally constant, and of `ξ - p_𝔷 ξ`, which is parallel with values in
-`𝔨_ss`:
+sections $`H^0_A(\mathfrak{k}_{ss}, P)` of the bundle
+$`P \times_{\operatorname{Ad}} \mathfrak{k}_{ss}`
+({forward}`TauCeti.PrincipalBundle.adDerivedCohomologyZero`). This is the expected Lie algebra of
+the residual stabilizer $`\operatorname{Stab}(A) / I_P`; the file does not construct the quotient
+group, and relates it to $`H^0_A(\mathfrak{k}_{ss}, P)` only through the one-parameter groups
+$`\exp(t \xi)` above. The projection $`p_{\mathfrak{z}}` of $`\mathfrak{k}` onto $`\mathfrak{z}`
+along $`\mathfrak{k}_{ss}` commutes with the adjoint action of every element of $`K`, so it acts on
+sections of the adjoint bundle ({name}`TauCeti.PrincipalBundle.adCenterProjection`), and it commutes
+with $`d_A` ({name}`TauCeti.PrincipalBundle.adCenterProjection_adCovariantDeriv`). Hence a parallel
+section $`\xi` splits as the sum of its central part $`p_{\mathfrak{z}} \xi`, which is parallel with
+central values and so locally constant, and of $`\xi - p_{\mathfrak{z}} \xi`, which is parallel with
+values in $`\mathfrak{k}_{ss}`:
 
-`H⁰_A(ad P) = H⁰(B; 𝔷_P) ⊕ H⁰_A(𝔨_ss, P)`
+$`H^0_A(ad P) = H^0(B; \mathfrak{z}_P) \oplus H^0_A(\mathfrak{k}_{ss}, P)`
 
-(`TauCeti.PrincipalBundle.adCenterClosedForms_zero_sup_adDerivedCohomologyZero`,
-`TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`), and
-`ξ ↦ ξ - p_𝔷 ξ` induces a linear isomorphism
-`H⁰_A(ad P) / H⁰(B; 𝔷_P) ≃ H⁰_A(𝔨_ss, P)`
-(`TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`).
+({forward}`TauCeti.PrincipalBundle.adCenterClosedForms_zero_sup_adDerivedCohomologyZero`,
+{forward}`TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`), and
+$`\xi \mapsto \xi - p_{\mathfrak{z}} \xi` induces a linear isomorphism
+$`H^0_A(ad P) / H^0(B; \mathfrak{z}_P) \simeq H^0_A(\mathfrak{k}_{ss}, P)`
+({forward}`TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`).
 
-In particular, on the *regular semisimple locus* `H⁰_A(𝔨_ss, P) = 0` one has
-`H⁰_A(ad P) = H⁰(B; 𝔷_P)`
-(`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff`). Over a Hausdorff
-σ-compact finite-dimensional base of positive dimension, `H⁰_A(𝔨_ss, P) = 0` holds exactly when
-every one-parameter group `exp(t ξ)` of gauge transformations fixing `A` lies in the ineffective
-kernel `I_P` (`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`). For `K = U(1)` the
-derived algebra is zero and every connection lies in this locus
-(`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot`); for `K = SO(3)` the centre is zero,
-`H⁰_A(ad P) = H⁰_A(𝔨_ss, P)`
-(`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adDerivedCohomologyZero`), and the locus consists
-of the connections with `H⁰_A(ad P) = 0`.
+In particular, on the _regular semisimple locus_ $`H^0_A(\mathfrak{k}_{ss}, P) = 0` one has
+$`H^0_A(ad P) = H^0(B; \mathfrak{z}_P)`
+({forward}`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff`). Over a
+Hausdorff σ-compact finite-dimensional base of positive dimension,
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0` holds exactly when every one-parameter group $`\exp(t \xi)` of
+gauge transformations fixing $`A` lies in the ineffective kernel $`I_P`
+({forward}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`). For $`K = U(1)` the derived
+algebra is zero and every connection lies in this locus
+({forward}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot`); for $`K = \operatorname{SO}(3)`
+the centre is zero, $`H^0_A(ad P) = H^0_A(\mathfrak{k}_{ss}, P)`
+({forward}`TauCeti.PrincipalBundle.ker_adCovariantDeriv_eq_adDerivedCohomologyZero`), and the locus
+consists of the connections with $`H^0_A(ad P) = 0`.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.adDerivedCohomologyZero`: the space `H⁰_A(𝔨_ss, P)` of `A`-parallel
-  sections of the adjoint bundle with values in the derived algebra.
-* `TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`: the linear isomorphism
-  `H⁰_A(ad P) / H⁰(B; 𝔷_P) ≃ H⁰_A(𝔨_ss, P)`.
+* {forward}`TauCeti.PrincipalBundle.adDerivedCohomologyZero`: the space
+  $`H^0_A(\mathfrak{k}_{ss}, P)` of $`A`-parallel sections of the adjoint bundle with values in the
+  derived algebra.
+* {forward}`TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`: the linear isomorphism
+  $`H^0_A(ad P) / H^0(B; \mathfrak{z}_P) \simeq H^0_A(\mathfrak{k}_{ss}, P)`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`: `H⁰(B; 𝔷_P)`
-  consists of the locally constant sections of the adjoint bundle.
-* `TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff`: `H⁰(B; 𝔷_P)` is the part of
-  `H⁰_A(ad P)` fixed by the central projection, for every connection form `A`.
-* `TauCeti.PrincipalBundle.adCenterClosedForms_zero_sup_adDerivedCohomologyZero`,
-  `TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`:
-  `H⁰_A(ad P) = H⁰(B; 𝔷_P) ⊕ H⁰_A(𝔨_ss, P)`.
-* `TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`: `H⁰_A(𝔨_ss, P) = 0` exactly when
-  every one-parameter group `exp(t ξ)` of gauge transformations fixing `A` lies in the ineffective
-  kernel.
+* {forward}`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff_isLocallyConstant`:
+  $`H^0(B; \mathfrak{z}_P)` consists of the locally constant sections of the adjoint bundle.
+* {forward}`TauCeti.PrincipalBundle.mem_adCenterClosedForms_zero_iff`: $`H^0(B; \mathfrak{z}_P)` is
+  the part of $`H^0_A(ad P)` fixed by the central projection, for every connection form $`A`.
+* {forward}`TauCeti.PrincipalBundle.adCenterClosedForms_zero_sup_adDerivedCohomologyZero`,
+  {forward}`TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`:
+  $`H^0_A(ad P) = H^0(B; \mathfrak{z}_P) \oplus H^0_A(\mathfrak{k}_{ss}, P)`.
+* {forward}`TauCeti.PrincipalBundle.adDerivedCohomologyZero_eq_bot_iff`:
+  $`H^0_A(\mathfrak{k}_{ss}, P) = 0` exactly when every one-parameter group $`\exp(t \xi)` of gauge
+  transformations fixing $`A` lies in the ineffective kernel.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2, p. 5 (the stabilizer of
-  a connection, its Lie algebra `H⁰_A(ad P)`, and the semisimple part of the stabilizer).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+  a connection, its Lie algebra $`H^0_A(ad P)`, and the semisimple part of the stabilizer).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers in the gauge group and
-  their Lie algebras `H⁰`).
+  their Lie algebras $`H^0`).
 -/
 
 public section
@@ -116,7 +125,7 @@ variable {B G : Type*} {P : B → Type*}
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)]
   [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG]
 
-/-! ### The parallel sections of `𝔷_P` -/
+/-! ### The parallel sections of $`\mathfrak{z}_P` -/
 
 section Connection
 
@@ -124,13 +133,13 @@ variable [PrincipalBundle G P] [FiniteDimensional ℝ EG] [IG.Boundaryless] [Com
   {β : EG →L[ℝ] EG →L[ℝ] EG} (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
   {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **`H⁰(B; 𝔷_P)` consists of the locally constant sections of the adjoint bundle**: a section
-`ξ` is a closed central zero-form exactly when it is locally constant. A locally constant section
-has zero derivative and takes values in the centre `𝔷`
-(`TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`). Over a Hausdorff
-σ-compact finite-dimensional base of positive dimension these are the sections `ξ` whose
-one-parameter groups `exp(t ξ)` lie in the ineffective kernel of the gauge action
-(`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant`). -/
+/-- *$`H^0(B; \mathfrak{z}_P)` consists of the locally constant sections of the adjoint bundle*: a
+section {lean}`ξ` is a closed central zero-form exactly when it is locally constant. A locally
+constant section has zero derivative and takes values in the centre $`\mathfrak{z}`
+({name}`TauCeti.PrincipalBundle.IsAdTensorialForm.mem_center_of_isLocallyConstant`). Over a
+Hausdorff σ-compact finite-dimensional base of positive dimension these are the sections {lean}`ξ`
+whose one-parameter groups $`\exp(t \xi)` lie in the ineffective kernel of the gauge action
+({name}`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant`). -/
 theorem mem_adCenterClosedForms_zero_iff_isLocallyConstant {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ adCenterClosedForms G P IB IG 0 ↔
       IsLocallyConstant fun x ↦
@@ -147,9 +156,10 @@ theorem mem_adCenterClosedForms_zero_iff_isLocallyConstant {ξ : adTensorialForm
   rw [Subsingleton.elim v 0]
   exact (mem_adTensorialForms.1 ξ.property).mem_center_of_isLocallyConstant hc x
 
-/-- **`H⁰(B; 𝔷_P)` is the part of `H⁰_A(ad P)` fixed by the central projection**: for every
-connection form `A`, a section `ξ` of the adjoint bundle is a closed central zero-form exactly when
-`d_A ξ = 0` and `p_𝔷 ξ = ξ`. On sections with central values `d_A ξ = dξ`. -/
+/-- *$`H^0(B; \mathfrak{z}_P)` is the part of $`H^0_A(ad P)` fixed by the central projection*: for
+every connection form {lean}`A`, a section {lean}`ξ` of the adjoint bundle is a closed central
+zero-form exactly when $`d_A \xi = 0` and $`p_{\mathfrak{z}} \xi = \xi`. On sections with central
+values $`d_A \xi = d\xi`. -/
 theorem mem_adCenterClosedForms_zero_iff (hA : IsConnectionForm A)
     {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ adCenterClosedForms G P IB IG 0 ↔
@@ -167,33 +177,38 @@ theorem mem_adCenterClosedForms_zero_iff (hA : IsConnectionForm A)
   rw [← ZeroMemClass.coe_eq_zero (x := adCovariantDeriv hβ hA ξ), coe_adCovariantDeriv, h]
 
 /-- The closed central zero-forms are parallel for every connection form:
-`H⁰(B; 𝔷_P) ≤ H⁰_A(ad P)`. -/
+$`H^0(B; \mathfrak{z}_P) \le H^0_A(ad P)`. -/
 theorem adCenterClosedForms_zero_le_ker_adCovariantDeriv (hA : IsConnectionForm A) :
     adCenterClosedForms G P IB IG 0 ≤ LinearMap.ker (adCovariantDeriv hβ hA) :=
   fun _ hξ ↦ ((mem_adCenterClosedForms_zero_iff hβ hA).1 hξ).1
 
-/-! ### The parallel sections of `P ×_Ad 𝔨_ss` and the splitting -/
+/-! ### The parallel sections of $`P \times_{\operatorname{Ad}} \mathfrak{k}_{ss}` and the splitting
+-/
 
 variable (hA : IsConnectionForm A)
 
-/-- The space `H⁰_A(𝔨_ss, P)` of **parallel sections of the bundle `P ×_Ad 𝔨_ss`** for a
-connection form `A`: the sections `ξ` of the adjoint bundle with `d_A ξ = 0` and values in the
-derived algebra `𝔨_ss = [𝔨, 𝔨]`, equivalently with vanishing central part `p_𝔷 ξ`
-(`TauCeti.PrincipalBundle.mem_adDerivedCohomologyZero_iff_mem_derivedSeries`). It complements
-`H⁰(B; 𝔷_P)` in `H⁰_A(ad P)`, so it is linearly isomorphic to `H⁰_A(ad P) / H⁰(B; 𝔷_P)`
-(`TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`); this is the expected Lie algebra of
-the residual stabilizer `Stab(A) / I_P`. -/
+/-- The space $`H^0_A(\mathfrak{k}_{ss}, P)` of *parallel sections of the bundle
+$`P \times_{\operatorname{Ad}} \mathfrak{k}_{ss}`* for a connection form {lean}`A`: the sections
+$`\xi` of the adjoint bundle with $`d_A \xi = 0` and values in the derived algebra
+$`\mathfrak{k}_{ss} = [\mathfrak{k}, \mathfrak{k}]`, equivalently with vanishing central part
+$`p_{\mathfrak{z}} \xi`
+({forward}`TauCeti.PrincipalBundle.mem_adDerivedCohomologyZero_iff_mem_derivedSeries`). It
+complements $`H^0(B; \mathfrak{z}_P)` in $`H^0_A(ad P)`, so it is linearly isomorphic to
+$`H^0_A(ad P) / H^0(B; \mathfrak{z}_P)`
+({forward}`TauCeti.PrincipalBundle.quotientAdCenterClosedFormsEquiv`); this is the expected Lie
+algebra of the residual stabilizer $`\operatorname{Stab}(A) / I_P`. -/
 def adDerivedCohomologyZero : Submodule ℝ (adTensorialForms G P IB IG 0) :=
   LinearMap.ker (adCovariantDeriv hβ hA) ⊓ LinearMap.ker (adCenterProjection G P IB IG 0)
 
-/-- Membership in `H⁰_A(𝔨_ss, P)`: `d_A ξ = 0` and `p_𝔷 ξ = 0`. -/
+/-- Membership in $`H^0_A(\mathfrak{k}_{ss}, P)`: $`d_A \xi = 0` and $`p_{\mathfrak{z}} \xi = 0`. -/
 @[simp]
 theorem mem_adDerivedCohomologyZero {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ adDerivedCohomologyZero hβ hA ↔
       adCovariantDeriv hβ hA ξ = 0 ∧ adCenterProjection G P IB IG 0 ξ = 0 := by
   rw [adDerivedCohomologyZero, Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_ker]
 
-/-- **`H⁰_A(𝔨_ss, P)` consists of the parallel sections with values in the derived algebra.** -/
+/-- *$`H^0_A(\mathfrak{k}_{ss}, P)` consists of the parallel sections with values in the derived
+algebra.* -/
 theorem mem_adDerivedCohomologyZero_iff_mem_derivedSeries {ξ : adTensorialForms G P IB IG 0} :
     ξ ∈ adDerivedCohomologyZero hβ hA ↔
       adCovariantDeriv hβ hA ξ = 0 ∧
@@ -204,13 +219,14 @@ theorem mem_adDerivedCohomologyZero_iff_mem_derivedSeries {ξ : adTensorialForms
   exact and_congr_right' (forall_congr' fun x ↦
     ⟨fun h ↦ h 0, fun h v ↦ Subsingleton.elim v 0 ▸ h⟩)
 
-/-- `H⁰_A(𝔨_ss, P) ≤ H⁰_A(ad P)`. -/
+/-- $`H^0_A(\mathfrak{k}_{ss}, P) \le H^0_A(ad P)`. -/
 theorem adDerivedCohomologyZero_le_ker_adCovariantDeriv :
     adDerivedCohomologyZero hβ hA ≤ LinearMap.ker (adCovariantDeriv hβ hA) :=
   inf_le_left
 
-/-- **The central part of a parallel section is locally constant**: if `d_A ξ = 0`, then
-`d_A (p_𝔷 ξ) = p_𝔷 (d_A ξ) = 0`, and `p_𝔷 ξ` has central values. -/
+/-- *The central part of a parallel section is locally constant*: if $`d_A \xi = 0`, then
+$`d_A (p_{\mathfrak{z}} \xi) = p_{\mathfrak{z}} (d_A \xi) = 0`, and $`p_{\mathfrak{z}} \xi` has
+central values. -/
 theorem adCenterProjection_mem_adCenterClosedForms_zero_of_mem_ker
     {ξ : adTensorialForms G P IB IG 0} (hξ : ξ ∈ LinearMap.ker (adCovariantDeriv hβ hA)) :
     adCenterProjection G P IB IG 0 ξ ∈ adCenterClosedForms G P IB IG 0 :=
@@ -218,8 +234,8 @@ theorem adCenterProjection_mem_adCenterClosedForms_zero_of_mem_ker
     ⟨by rw [LinearMap.mem_ker, ← adCenterProjection_adCovariantDeriv, LinearMap.mem_ker.1 hξ,
       map_zero], adCenterProjection_adCenterProjection ξ⟩
 
-/-- **The semisimple part of a parallel section**: if `d_A ξ = 0`, then `ξ - p_𝔷 ξ` lies in
-`H⁰_A(𝔨_ss, P)`. -/
+/-- *The semisimple part of a parallel section*: if $`d_A \xi = 0`, then
+$`\xi - p_{\mathfrak{z}} \xi` lies in $`H^0_A(\mathfrak{k}_{ss}, P)`. -/
 theorem sub_adCenterProjection_mem_adDerivedCohomologyZero {ξ : adTensorialForms G P IB IG 0}
     (hξ : ξ ∈ LinearMap.ker (adCovariantDeriv hβ hA)) :
     ξ - adCenterProjection G P IB IG 0 ξ ∈ adDerivedCohomologyZero hβ hA :=
@@ -228,10 +244,10 @@ theorem sub_adCenterProjection_mem_adDerivedCohomologyZero {ξ : adTensorialForm
       sub_zero],
     by rw [map_sub, adCenterProjection_adCenterProjection, sub_self]⟩
 
-/-- **The parallel sections of the adjoint bundle split**,
-`H⁰_A(ad P) = H⁰(B; 𝔷_P) + H⁰_A(𝔨_ss, P)`: a parallel section `ξ` is `p_𝔷 ξ + (ξ - p_𝔷 ξ)`.
-The sum is direct by
-`TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`. -/
+/-- *The parallel sections of the adjoint bundle split*,
+$`H^0_A(ad P) = H^0(B; \mathfrak{z}_P) + H^0_A(\mathfrak{k}_{ss}, P)`: a parallel section $`\xi` is
+$`p_{\mathfrak{z}} \xi + (\xi - p_{\mathfrak{z}} \xi)`. The sum is direct by
+{forward}`TauCeti.PrincipalBundle.disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero`. -/
 theorem adCenterClosedForms_zero_sup_adDerivedCohomologyZero :
     adCenterClosedForms G P IB IG 0 ⊔ adDerivedCohomologyZero hβ hA =
       LinearMap.ker (adCovariantDeriv hβ hA) :=
@@ -240,16 +256,16 @@ theorem adCenterClosedForms_zero_sup_adDerivedCohomologyZero :
       Submodule.mem_sup.2 ⟨_, adCenterProjection_mem_adCenterClosedForms_zero_of_mem_ker hβ hA hξ,
         _, sub_adCenterProjection_mem_adDerivedCohomologyZero hβ hA hξ, add_sub_cancel _ _⟩
 
-/-- **The splitting of the parallel sections is direct**: a section in both `H⁰(B; 𝔷_P)` and
-`H⁰_A(𝔨_ss, P)` satisfies `ξ = p_𝔷 ξ = 0`. -/
+/-- *The splitting of the parallel sections is direct*: a section in both $`H^0(B; \mathfrak{z}_P)`
+and $`H^0_A(\mathfrak{k}_{ss}, P)` satisfies $`\xi = p_{\mathfrak{z}} \xi = 0`. -/
 theorem disjoint_adCenterClosedForms_zero_adDerivedCohomologyZero :
     Disjoint (adCenterClosedForms G P IB IG 0) (adDerivedCohomologyZero hβ hA) :=
   Submodule.disjoint_def.2 fun _ h₁ h₂ ↦
     ((mem_adCenterClosedForms_zero_iff hβ hA).1 h₁).2.symm.trans
       ((mem_adDerivedCohomologyZero hβ hA).1 h₂).2
 
-/-- The splitting `H⁰_A(ad P) = H⁰(B; 𝔷_P) ⊕ H⁰_A(𝔨_ss, P)`, as complementary submodules of
-`H⁰_A(ad P)`. -/
+/-- The splitting $`H^0_A(ad P) = H^0(B; \mathfrak{z}_P) \oplus H^0_A(\mathfrak{k}_{ss}, P)`, as
+complementary submodules of $`H^0_A(ad P)`. -/
 private theorem isCompl_comap_adCenterClosedForms_zero_adDerivedCohomologyZero :
     IsCompl ((adCenterClosedForms G P IB IG 0).comap
         (LinearMap.ker (adCovariantDeriv hβ hA)).subtype)
@@ -263,15 +279,19 @@ private theorem isCompl_comap_adCenterClosedForms_zero_adDerivedCohomologyZero :
     ⟨⟨y, adCenterClosedForms_zero_le_ker_adCovariantDeriv hβ hA hy⟩, hy,
       ⟨z, adDerivedCohomologyZero_le_ker_adCovariantDeriv hβ hA hz⟩, hz, Subtype.ext hyz⟩
 
-/-- **The linear isomorphism `H⁰_A(ad P) / H⁰(B; 𝔷_P) ≃ H⁰_A(𝔨_ss, P)`**, the quotient by the
-complement `H⁰(B; 𝔷_P)` of `H⁰_A(𝔨_ss, P)` in `H⁰_A(ad P)`; it is induced by the semisimple part
-`ξ ↦ ξ - p_𝔷 ξ` (`TauCeti.PrincipalBundle.coe_quotientAdCenterClosedFormsEquiv_mk`). Over a
-Hausdorff σ-compact finite-dimensional base of positive dimension, `H⁰_A(ad P)` and `H⁰(B; 𝔷_P)`
-consist of the generators of the one-parameter groups `exp(t ξ)` in `Stab(A)` and in `I_P`
-(`IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`,
-`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant` and
-`mem_adCenterClosedForms_zero_iff_isLocallyConstant`, all in `TauCeti.PrincipalBundle`), which
-motivates reading `H⁰_A(𝔨_ss, P)` as the Lie algebra of the residual stabilizer `Stab(A) / I_P`. -/
+/-- *The linear isomorphism
+$`H^0_A(ad P) / H^0(B; \mathfrak{z}_P) \simeq H^0_A(\mathfrak{k}_{ss}, P)`*, the quotient by the
+complement $`H^0(B; \mathfrak{z}_P)` of $`H^0_A(\mathfrak{k}_{ss}, P)` in $`H^0_A(ad P)`; it is
+induced by the semisimple part $`\xi \mapsto \xi - p_{\mathfrak{z}} \xi`
+({forward}`TauCeti.PrincipalBundle.coe_quotientAdCenterClosedFormsEquiv_mk`). Over a Hausdorff
+σ-compact finite-dimensional base of positive dimension, $`H^0_A(ad P)` and
+$`H^0(B; \mathfrak{z}_P)` consist of the generators of the one-parameter groups $`\exp(t \xi)` in
+$`\operatorname{Stab}(A)` and in $`I_P`
+({name}`IsConnectionForm.forall_mulInvariantExp_smul_mem_gaugeStabilizer_iff_mem_ker_adCovariantDeriv`,
+{name}`forall_mulInvariantExp_smul_mem_gaugeIneffectiveKernel_iff_isLocallyConstant` and
+{name}`mem_adCenterClosedForms_zero_iff_isLocallyConstant`, all in {name}`TauCeti.PrincipalBundle`),
+which motivates reading $`H^0_A(\mathfrak{k}_{ss}, P)` as the Lie algebra of the residual stabilizer
+$`\operatorname{Stab}(A) / I_P`. -/
 def quotientAdCenterClosedFormsEquiv :
     (LinearMap.ker (adCovariantDeriv hβ hA) ⧸
       (adCenterClosedForms G P IB IG 0).comap (LinearMap.ker (adCovariantDeriv hβ hA)).subtype)
@@ -298,8 +318,9 @@ theorem coe_quotientAdCenterClosedFormsEquiv_mk (ξ : LinearMap.ker (adCovariant
   rw [quotientAdCenterClosedFormsEquiv, LinearEquiv.trans_apply, hξ,
     Submodule.quotientEquivOfIsCompl_apply_mk_right, LinearEquiv.apply_symm_apply]
 
-/-- **The regular semisimple locus.** The parallel sections of the adjoint bundle are exactly the
-locally constant ones, `H⁰_A(ad P) = H⁰(B; 𝔷_P)`, exactly when `H⁰_A(𝔨_ss, P) = 0`. -/
+/-- *The regular semisimple locus.* The parallel sections of the adjoint bundle are exactly the
+locally constant ones, $`H^0_A(ad P) = H^0(B; \mathfrak{z}_P)`, exactly when
+$`H^0_A(\mathfrak{k}_{ss}, P) = 0`. -/
 theorem ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff :
     LinearMap.ker (adCovariantDeriv hβ hA) = adCenterClosedForms G P IB IG 0 ↔
       adDerivedCohomologyZero hβ hA = ⊥ := by
@@ -309,9 +330,10 @@ theorem ker_adCovariantDeriv_eq_adCenterClosedForms_zero_iff :
       (h ▸ adDerivedCohomologyZero_le_ker_adCovariantDeriv hβ hA hξ) hξ
   · rw [← adCenterClosedForms_zero_sup_adDerivedCohomologyZero hβ hA, h, sup_bot_eq]
 
-/-- **Abelian structure groups lie in the regular semisimple locus.** If the Lie algebra `𝔨` is
-abelian, for instance for a torus, every value of a section is central, so `p_𝔷 ξ = ξ` and
-`H⁰_A(𝔨_ss, P) = 0` for every connection form `A`. -/
+/-- *Abelian structure groups lie in the regular semisimple locus.* If the Lie algebra
+$`\mathfrak{k}` is abelian, for instance for a torus, every value of a section is central, so
+$`p_{\mathfrak{z}} \xi = \xi` and $`H^0_A(\mathfrak{k}_{ss}, P) = 0` for every connection form
+{lean}`A`. -/
 theorem adDerivedCohomologyZero_eq_bot [IsLieAbelian (GroupLieAlgebra IG G)] :
     adDerivedCohomologyZero hβ hA = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun ξ hξ ↦ ?_
@@ -322,9 +344,10 @@ theorem adDerivedCohomologyZero_eq_bot [IsLieAbelian (GroupLieAlgebra IG G)] :
   rw [hz]
   exact LieSubmodule.mem_top (R := ℝ) (L := GroupLieAlgebra IG G) (_ : GroupLieAlgebra IG G)
 
-/-- **Centreless structure groups.** If the centre of `𝔨` is zero, for instance for `SO(3)`, the
-derived algebra is all of `𝔨`, the central projection vanishes, and every parallel section lies in
-`H⁰_A(𝔨_ss, P)`: `H⁰_A(ad P) = H⁰_A(𝔨_ss, P)`. -/
+/-- *Centreless structure groups.* If the centre of $`\mathfrak{k}` is zero, for instance for
+$`\operatorname{SO}(3)`, the derived algebra is all of $`\mathfrak{k}`, the central projection
+vanishes, and every parallel section lies in $`H^0_A(\mathfrak{k}_{ss}, P)`:
+$`H^0_A(ad P) = H^0_A(\mathfrak{k}_{ss}, P)`. -/
 theorem ker_adCovariantDeriv_eq_adDerivedCohomologyZero
     (hz : LieAlgebra.center ℝ (GroupLieAlgebra IG G) = ⊥) :
     LinearMap.ker (adCovariantDeriv hβ hA) = adDerivedCohomologyZero hβ hA := by
@@ -337,10 +360,10 @@ theorem ker_adCovariantDeriv_eq_adDerivedCohomologyZero
   rw [hd]
   exact LieSubmodule.mem_top (R := ℝ) (L := GroupLieAlgebra IG G) (_ : GroupLieAlgebra IG G)
 
-/-- **`H⁰_A(𝔨_ss, P) = 0` exactly when every one-parameter group `exp(t ξ)` fixing `A` lies in the
-ineffective kernel**, over a Hausdorff σ-compact finite-dimensional base of positive dimension:
-the regular semisimple locus is where every one-parameter group `exp(t ξ)` of gauge
-transformations fixing `A` lies in the ineffective kernel of the gauge action. -/
+/-- *$`H^0_A(\mathfrak{k}_{ss}, P) = 0` exactly when every one-parameter group $`\exp(t \xi)` fixing
+{lean}`A` lies in the ineffective kernel*, over a Hausdorff σ-compact finite-dimensional base of
+positive dimension: the regular semisimple locus is where every one-parameter group $`\exp(t \xi)`
+of gauge transformations fixing {lean}`A` lies in the ineffective kernel of the gauge action. -/
 theorem adDerivedCohomologyZero_eq_bot_iff [T2Space G] [Nontrivial EB] [FiniteDimensional ℝ EB]
     [T2Space B] [SigmaCompactSpace B] :
     adDerivedCohomologyZero hβ hA = ⊥ ↔

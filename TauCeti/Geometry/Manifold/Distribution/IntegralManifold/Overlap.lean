@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Basic
 
 import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.LocalUniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Overlaps of integral parametrizations
@@ -21,22 +24,23 @@ A factorization between integral immersions through an injective target parametr
 local diffeomorphism. In particular, two injective integral parametrizations with the same image
 are diffeomorphic over the ambient manifold, even when their images are not embedded. These
 results supply the compatibility of the intrinsic charts used in the construction of leaves.
-The ambient manifold is finite-dimensional and real, of class `C^r`; the sources are `C^m`,
-where `1 ≤ m` and `m + 1 ≤ r`. The global overlap results concern boundaryless manifolds.
+The ambient manifold is finite-dimensional and real, of class $`C^r`; the sources are $`C^m`,
+where $`1 \le m` and $`m + 1 \le r`. The global overlap results concern boundaryless manifolds.
 
 ## Main results
 
-* `TauCeti.IsIntegralManifold.isOpen_preimage_image`: overlap openness for open parameter sets.
-* `TauCeti.IsIntegralManifold.isLocalDiffeomorphAt_of_comp_eq`: local smoothness and invertibility
-  of a transition through an injective integral parametrization.
-* `TauCeti.IsIntegralManifold.exists_diffeomorph_of_range_eq`: uniqueness of the intrinsic
+* {forward}`TauCeti.IsIntegralManifold.isOpen_preimage_image`: overlap openness for open parameter
+  sets.
+* {forward}`TauCeti.IsIntegralManifold.isLocalDiffeomorphAt_of_comp_eq`: local smoothness and
+  invertibility of a transition through an injective integral parametrization.
+* {forward}`TauCeti.IsIntegralManifold.exists_diffeomorph_of_range_eq`: uniqueness of the intrinsic
   smooth structure on an injectively parametrized integral submanifold.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Lemma 19.22,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Lemma 19.22,
   pp. 503–504 (open overlaps of integral submanifolds and compatibility of their charts).
-* `TauCeti.IsIntegralManifold.exists_partialDiffeomorph`, for local integral uniqueness.
+* {name}`TauCeti.IsIntegralManifold.exists_partialDiffeomorph`, for local integral uniqueness.
 -/
 
 public section

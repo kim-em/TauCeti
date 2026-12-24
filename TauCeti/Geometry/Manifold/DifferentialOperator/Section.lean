@@ -13,62 +13,68 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators between sections of vector bundles
 
-Let `V` and `W` be real vector bundles over a finite-dimensional Hausdorff smooth manifold `M`.
-The smooth sections `Γ(V)` and `Γ(W)` are modules over `C^∞(M)`, so Grothendieck's algebraic
-notion of a differential operator of order `r` (`TauCeti.differentialOperators`) applies to real
-linear maps `P : Γ(V) → Γ(W)`. This file reads that notion pointwise through the ideals `I_x` of
-smooth functions vanishing at `x`.
+Let $`V` and $`W` be real vector bundles over a finite-dimensional Hausdorff smooth manifold $`M`.
+The smooth sections $`\Gamma(V)` and $`\Gamma(W)` are modules over $`C^{\infty}(M)`, so
+Grothendieck's algebraic notion of a differential operator of order $`r`
+({name}`TauCeti.differentialOperators`) applies to real linear maps $`P : \Gamma(V) \to \Gamma(W)`.
+This file reads that notion pointwise through the ideals $`I_x` of smooth functions vanishing at
+$`x`.
 
-A differential operator of order `r` sends `I_x ^ (r + 1) Γ(V)` into `I_x Γ(W)`. A section that
-vanishes near `x` lies in every `I_x ^ (r + 1) Γ(V)`, and a section in `I_x Γ(W)` vanishes at `x`,
-so differential operators are local. For a finite-rank smooth bundle `W` the sections vanishing at
-`x` are exactly `I_x Γ(W)`, and the algebraic criterion
-`TauCeti.mem_differentialOperators_iff_forall_apply_mem_smul_top` shows that `P` has order `r`
-exactly when `(P s) x = 0` for every `x` and every `s ∈ I_x ^ (r + 1) Γ(V)`. Neither fact needs
-compactness, any assumption on `V`, or any assumption on the boundary of `M`.
+A differential operator of order $`r` sends $`I_x^{r + 1} \Gamma(V)` into $`I_x \Gamma(W)`. A
+section that vanishes near $`x` lies in every $`I_x^{r + 1} \Gamma(V)`, and a section in
+$`I_x \Gamma(W)` vanishes at $`x`, so differential operators are local. For a finite-rank smooth
+bundle $`W` the sections vanishing at $`x` are exactly $`I_x \Gamma(W)`, and the algebraic criterion
+{name}`TauCeti.mem_differentialOperators_iff_forall_apply_mem_smul_top` shows that $`P` has order
+$`r` exactly when $`P(s)(x) = 0` for every $`x` and every $`s \in I_x^{r + 1} \Gamma(V)`. Neither
+fact needs compactness, any assumption on $`V`, or any assumption on the boundary of $`M`.
 
-Peetre's theorem (`TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Section`) supplies the
-converse to locality: on a compact manifold every local operator has finite order.
+Peetre's theorem ({module -checked}`TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Section`)
+supplies the converse to locality: on a compact manifold every local operator has finite order.
 
-The operators of order `0` are the maps linear over the smooth functions. Every smooth bundle map,
-a family of fibrewise linear maps `ϕ x : V x → W x` whose map of total spaces is smooth, acts on
-sections by `s ↦ (x ↦ ϕ x (s x))` (`ContMDiffSection.mapLinearMap`) as an operator of order `0`;
-this holds for `C^n` bundle maps acting on `C^n` sections over any nontrivially normed field.
-Conversely, when `V` has finite rank, every operator of order `0` is of this form: it is pointwise,
-with fibre maps `TauCeti.smoothSectionFiberMap`, and this family of fibre maps is smooth because it
-sends smooth sections to smooth sections (`TauCeti.Manifold.contMDiff_hom_iff`). This is the tensor
-characterization lemma, the algebraic description of bundle homomorphisms used for the zeroth-order
-terms of differential operators.
+The operators of order $`0` are the maps linear over the smooth functions. Every smooth bundle map,
+a family of fibrewise linear maps $`\phi x : V x \to W x` whose map of total spaces is smooth, acts
+on sections by $`s \mapsto (x \mapsto \phi(x)(s(x)))` ({name}`ContMDiffSection.mapLinearMap`) as an
+operator of order $`0`; this holds for $`C^n` bundle maps acting on $`C^n` sections over any
+nontrivially normed field. Conversely, when $`V` has finite rank, every operator of order $`0` is of
+this form: it is pointwise, with fibre maps {name}`TauCeti.smoothSectionFiberMap`, and this family
+of fibre maps is smooth because it sends smooth sections to smooth sections
+({name}`TauCeti.Manifold.contMDiff_hom_iff`). This is the tensor characterization lemma, the
+algebraic description of bundle homomorphisms used for the zeroth-order terms of differential
+operators.
 
 ## Main results
 
-* `TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`: differential operators
-  between sections are local.
-* `TauCeti.tsupport_differentialOperators_section_apply_subset`: differential operators do not
-  enlarge the closed supports of sections, since local maps do not
-  (`TauCeti.tsupport_apply_subset_of_local`). Composites and sums of local
-  operators are local (`TauCeti.apply_eq_zero_of_local_comp`, `TauCeti.apply_eq_zero_of_local_add`).
-* `TauCeti.tsupport_smulCommutator_section_apply_subset`: commutators with multiplication by
-  smooth functions preserve the property of not enlarging supports.
-* `TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`: a linear map between
-  sections has order `r` exactly when it kills `I_x ^ (r + 1) Γ(V)` at every point `x`.
-* `TauCeti.mem_differentialOperators_section_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`:
-  an operator whose value at each point only depends on the derivatives of order at most `m` of
-  sections read in a chart and a frame has order `m`.
-* `TauCeti.mapLinearMap_mem_differentialOperators_zero`: `C^n` bundle maps act on `C^n` sections
-  as operators of order `0`.
-* `TauCeti.mem_differentialOperators_zero_iff_exists_eq_mapLinearMap`: for `V` of finite rank, the
-  operators of order `0` are exactly the actions of smooth bundle maps, whose fibre maps are
-  unique (`ContMDiffSection.mapLinearMap_inj`).
+* {forward}`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`: differential
+  operators between sections are local.
+* {forward}`TauCeti.tsupport_differentialOperators_section_apply_subset`: differential operators do
+  not enlarge the closed supports of sections, since local maps do not
+  ({name}`TauCeti.tsupport_apply_subset_of_local`). Composites and sums of local operators are local
+  ({forward}`TauCeti.apply_eq_zero_of_local_comp`, {forward}`TauCeti.apply_eq_zero_of_local_add`).
+* {forward}`TauCeti.tsupport_smulCommutator_section_apply_subset`: commutators with multiplication
+  by smooth functions preserve the property of not enlarging supports.
+* {forward}`TauCeti.mem_differentialOperators_section_iff_forall_apply_eq_zero`: a linear map
+  between sections has order $`r` exactly when it kills $`I_x^{r + 1} \Gamma(V)` at every point
+  $`x`.
+* {forward}`TauCeti.mem_differentialOperators_section_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`:
+  an operator whose value at each point only depends on the derivatives of order at most $`m` of
+  sections read in a chart and a frame has order $`m`.
+* {forward}`TauCeti.mapLinearMap_mem_differentialOperators_zero`: $`C^n` bundle maps act on $`C^n`
+  sections as operators of order $`0`.
+* {forward}`TauCeti.mem_differentialOperators_zero_iff_exists_eq_mapLinearMap`: for $`V` of finite
+  rank, the operators of order $`0` are exactly the actions of smooth bundle maps, whose fibre maps
+  are unique ({name}`ContMDiffSection.mapLinearMap_inj`).
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (linear differential operators between vector bundles).
 -/
 
@@ -98,8 +104,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   [∀ x, AddCommGroup (W x)] [∀ x, Module 𝕜 (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle 𝕜 F' W]
 
-/-- **Bundle maps are operators of order zero.** A `C^n` bundle map `ϕ`, acting on `C^n` sections
-by `s ↦ (x ↦ ϕ x (s x))`, is linear over the `C^n` functions. -/
+/-- *Bundle maps are operators of order zero.* A $`C^n` bundle map {lean}`ϕ`, acting on $`C^n`
+sections by $`s \mapsto (x \mapsto \phi(x)(s(x)))`, is linear over the $`C^n` functions. -/
 theorem mapLinearMap_mem_differentialOperators_zero (ϕ : ∀ x, V x →ₗ[𝕜] W x)
     (hϕ : ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F')) n
       (fun p : TotalSpace F V ↦ (⟨p.proj, ϕ p.proj p.snd⟩ : TotalSpace F' W))) :
@@ -125,8 +131,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (U x)] [∀ x, Module ℝ (U x)] [∀ x, TopologicalSpace (U x)]
   [FiberBundle F'' U] [VectorBundle ℝ F'' U]
 
-/-- **Differential operators between sections are local.** If `P : Γ(V) → Γ(W)` is a differential
-operator of order `r` in Grothendieck's sense and `s` vanishes near `x`, then `(P s) x = 0`. -/
+/-- *Differential operators between sections are local.* If $`P : \Gamma(V) \to \Gamma(W)` is a
+differential operator of order {lean}`r` in Grothendieck's sense and {lean}`s` vanishes near
+{lean}`x`, then {lean}`(P s) x = 0`. -/
 theorem differentialOperators_section_apply_eq_zero_of_eventuallyEq
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r)
@@ -134,8 +141,8 @@ theorem differentialOperators_section_apply_eq_zero_of_eventuallyEq
   apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top (apply_mem_smul_top_of_mem_pow_smul_top hP _
     (mem_smoothVanishingIdeal_pow_smul_top_of_eventuallyEq_zero hs (r + 1)))
 
-/-- Differential operators between sections do not enlarge supports: the closed support of `P s`
-lies in that of `s`. -/
+/-- Differential operators between sections do not enlarge supports: the closed support of
+{lean}`P s` lies in that of {lean}`s`. -/
 theorem tsupport_differentialOperators_section_apply_subset
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ r)
@@ -144,8 +151,8 @@ theorem tsupport_differentialOperators_section_apply_subset
     (fun _ _ hs ↦ differentialOperators_section_apply_eq_zero_of_eventuallyEq hP hs) s
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- A composite of local operators is local: if `Q s` and `P s` vanish at `x` whenever `s`
-vanishes near `x`, then so does `(Q ∘ₗ P) s`. -/
+/-- A composite of local operators is local: if $`Q(s)` and {lean}`P s` vanish at {lean}`x` whenever
+{lean}`s` vanishes near {lean}`x`, then so does {lean}`(Q ∘ₗ P) s`. -/
 theorem apply_eq_zero_of_local_comp {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     {Q : Cₛ^∞⟮I; F', W⟯ →ₗ[ℝ] Cₛ^∞⟮I; F'', U⟯}
     (hQ : ∀ (s : Cₛ^∞⟮I; F', W⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → Q s x = 0)
@@ -154,8 +161,8 @@ theorem apply_eq_zero_of_local_comp {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^
   hQ _ x (hs.eventually_nhds.mono fun y hy ↦ hP s y hy)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- A sum of local operators is local: if `P s` and `P' s` vanish at `x` whenever `s` vanishes
-near `x`, then so does `(P + P') s`. -/
+/-- A sum of local operators is local: if {lean}`P s` and {lean}`P' s` vanish at {lean}`x` whenever
+{lean}`s` vanishes near {lean}`x`, then so does {lean}`(P + P') s`. -/
 theorem apply_eq_zero_of_local_add {P P' : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯}
     (hP : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
     (hP' : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P' s x = 0)
@@ -163,8 +170,8 @@ theorem apply_eq_zero_of_local_add {P P' : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] C�
   simp [hP s x hs, hP' s x hs]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- If a linear map `Q : Γ(V) → Γ(W)` does not enlarge supports, neither does its commutator
-`[Q, a]` with multiplication by a smooth function `a`. -/
+/-- If a linear map $`Q : \Gamma(V) \to \Gamma(W)` does not enlarge supports, neither does its
+commutator $`[Q, a]` with multiplication by a smooth function {lean}`a`. -/
 theorem tsupport_smulCommutator_section_apply_subset
     {Q : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} (hQ : ∀ s, (Q s).tsupport ⊆ s.tsupport)
     (a : C^∞⟮I, M; ℝ⟯) (s : Cₛ^∞⟮I; F, V⟯) : (smulCommutator ℝ a Q s).tsupport ⊆ s.tsupport := by
@@ -174,10 +181,10 @@ theorem tsupport_smulCommutator_section_apply_subset
   have h₂ := (Q s).eq_zero_of_notMem_tsupport fun h ↦ hx (hQ s h)
   simp [smulCommutator_apply_apply, h₁, h₂]
 
-/-- **Differential operators between sections, pointwise.** For a smooth real vector bundle `W` of
-finite rank, a linear map `P : Γ(V) → Γ(W)` is a differential operator of order `r` in
-Grothendieck's sense if and only if `(P s) x = 0` for every point `x` and every
-`s ∈ I_x ^ (r + 1) Γ(V)`. -/
+/-- *Differential operators between sections, pointwise.* For a smooth real vector bundle {lean}`W`
+of finite rank, a linear map $`P : \Gamma(V) \to \Gamma(W)` is a differential operator of order
+{lean}`r` in Grothendieck's sense if and only if $`P(s)(x) = 0` for every point $`x` and every
+$`s \in I_x^{r + 1} \Gamma(V)`. -/
 theorem mem_differentialOperators_section_iff_forall_apply_eq_zero
     [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} {r : ℕ} :
@@ -191,10 +198,11 @@ theorem mem_differentialOperators_section_iff_forall_apply_eq_zero
 
 /-! ### Operators of order zero -/
 
-/-- **The tensor characterization lemma.** For a smooth bundle `V` of finite rank, a linear map
-`P : Γ(V) → Γ(W)` between smooth sections is an operator of order `0`, that is linear over the
-smooth functions, if and only if it is the action `s ↦ (x ↦ ϕ x (s x))` of a smooth bundle map
-`ϕ`: a family of fibrewise linear maps `ϕ x : V x → W x` whose map of total spaces is smooth. -/
+/-- *The tensor characterization lemma.* For a smooth bundle {lean}`V` of finite rank, a linear map
+$`P : \Gamma(V) \to \Gamma(W)` between smooth sections is an operator of order $`0`, that is linear
+over the smooth functions, if and only if it is the action $`s \mapsto (x \mapsto \phi(x)(s(x)))` of
+a smooth bundle map $`\phi`: a family of fibrewise linear maps $`\phi x : V x \to W x` whose map of
+total spaces is smooth. -/
 theorem mem_differentialOperators_zero_iff_exists_eq_mapLinearMap
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' W I]
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯} :
@@ -249,11 +257,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W 𝓘(ℝ, E)]
 
-/-- **Operators between bundles depending on jets in charts are differential operators.** If every
-point `x` lies in the source of a chart `e` of the maximal atlas and in the base set of a frame `tV`
-of `V` such that `(P s)(x) = 0` whenever the frame coefficients `tV s ∘ e⁻¹` of `s`, read in the
-chart, have vanishing derivatives of order at most `m` at `e x`, then `P : Γ(V) → Γ(W)` is a
-differential operator of order at most `m` in Grothendieck's sense. -/
+/-- *Operators between bundles depending on jets in charts are differential operators.* If every
+point $`x` lies in the source of a chart $`e` of the maximal atlas and in the base set of a frame
+$`\operatorname{tV}` of {lean}`V` such that $`P(s)(x) = 0` whenever the frame coefficients
+$`\operatorname{tV}(s) \circ e^{-1}` of $`s`, read in the chart, have vanishing derivatives of order
+at most {lean}`m` at $`e(x)`, then $`P : \Gamma(V) \to \Gamma(W)` is a differential operator of
+order at most {lean}`m` in Grothendieck's sense. -/
 theorem mem_differentialOperators_section_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero
     {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯} {m : ℕ}
     (h : ∀ x : M, ∃ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, x ∈ e.source ∧

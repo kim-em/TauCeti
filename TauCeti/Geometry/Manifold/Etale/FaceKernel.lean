@@ -13,36 +13,41 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 import TauCeti.Geometry.Manifold.GroupAction.FaceKernel
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of corner groupoids have the ambient ineffective kernel
 
-Let `C` be a proper étale groupoid with Hausdorff arrow space and boundaryless object charts over a
-real Banach space, and let `ρ : ι → C → ℝ` be finitely many arrow-invariant functions on objects.
-The corner domain `0 ≤ ρ i` and its labelled faces are full restrictions of `C`
-(`TauCeti.cornerFace`). At an object `x` of the face of a set `s` of labels, suppose each `ρ i` is
-`C¹` at `x` and the differentials of the labels active at `x` are linearly independent.
+Let $`C` be a proper étale groupoid with Hausdorff arrow space and boundaryless object charts over a
+real Banach space, and let $`\rho : \iota \to C \to \mathbb{R}` be finitely many arrow-invariant
+functions on objects. The corner domain $`0 \le \rho i` and its labelled faces are full restrictions
+of $`C` ({name}`TauCeti.cornerFace`). At an object $`x` of the face of a set $`s` of labels, suppose
+each $`\rho i` is $`C^1` at $`x` and the differentials of the labels active at $`x` are linearly
+independent.
 
-Then an isotropy arrow at `x` is ineffective in the face groupoid, that is it induces the identity
-germ on the face, exactly when it is ineffective in `C`
-(`TauCeti.mem_ineffectiveArrows_cornerFace_iff`). So the isotropy arrows at `x` forming the
-ineffective kernel of a labelled face, or of a labelled intersection of faces, through `x` are
-exactly those of the ambient ineffective kernel `TauCeti.ineffectiveKernel`, including at corners
-where further labels are active: the full inclusion of the face carries its ineffective kernel
-onto the ambient one (`TauCeti.map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace`). In
-particular the kernel order seen from every face through `x` is the ambient one
-(`TauCeti.card_ineffectiveKernel_cornerFace`).
+Then an isotropy arrow at $`x` is ineffective in the face groupoid, that is it induces the identity
+germ on the face, exactly when it is ineffective in $`C`
+({forward}`TauCeti.mem_ineffectiveArrows_cornerFace_iff`). So the isotropy arrows at $`x` forming
+the ineffective kernel of a labelled face, or of a labelled intersection of faces, through $`x` are
+exactly those of the ambient ineffective kernel {name}`TauCeti.ineffectiveKernel`, including at
+corners where further labels are active: the full inclusion of the face carries its ineffective
+kernel onto the ambient one
+({forward}`TauCeti.map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace`). In particular the
+kernel order seen from every face through $`x` is the ambient one
+({forward}`TauCeti.card_ineffectiveKernel_cornerFace`).
 
-The proof reads the isotropy action at `x` in a retained-arrow local chart
-(`TauCeti.exists_contMDiff_isotropy_action_of_proper_source_target`) and applies the
+The proof reads the isotropy action at $`x` in a retained-arrow local chart
+({name}`TauCeti.exists_contMDiff_isotropy_action_of_proper_source_target`) and applies the
 corresponding statement for finite smooth actions with invariant defining functions
-(`TauCeti.eventually_nhdsWithin_face_smul_eq_iff`). Arrow invariance of each `ρ i` is
+({name}`TauCeti.eventually_nhdsWithin_face_smul_eq_iff`). Arrow invariance of each $`\rho i` is
 essential: no arrow exchanges two labelled faces.
 
 ## References
 
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 1.
 -/
 
@@ -61,12 +66,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [TopologicalSpace (Quiver.Total C)] [ChartedSpace H' (Quiver.Total C)]
   [T2Space (Quiver.Total C)] {ι : Type*} [Finite ι] {ρ : ι → C → ℝ}
 
-/-- **Faces detect the ineffective kernel.** In a proper étale groupoid with Hausdorff arrow
-space, boundaryless object charts over a real Banach space, continuous units and composition,
-and `C^n` source and target local diffeomorphisms (`1 ≤ n`), let `ρ` be finitely many
-arrow-invariant functions. At an object `x` of the labelled face of `s`, where each `ρ i` is `C¹`
-and the differentials of the active labels are linearly independent, an isotropy arrow at `x` is
-ineffective in the face groupoid exactly when it is ineffective in the ambient groupoid. -/
+/-- *Faces detect the ineffective kernel.* In a proper étale groupoid with Hausdorff arrow space,
+boundaryless object charts over a real Banach space, continuous units and composition, and $`C^n`
+source and target local diffeomorphisms ($`1 \le n`), let {lean}`ρ` be finitely many arrow-invariant
+functions. At an object {lean}`x` of the labelled face of {lean}`s`, where each $`\rho i` is $`C^1`
+and the differentials of the active labels are linearly independent, an isotropy arrow at {lean}`x`
+is ineffective in the face groupoid exactly when it is ineffective in the ambient groupoid. -/
 theorem mem_ineffectiveArrows_cornerFace_iff
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
@@ -130,13 +135,14 @@ theorem mem_ineffectiveArrows_cornerFace_iff
   filter_upwards [hgerm] with y hy
   exact (hl gA y).trans ((congrArg Subtype.val hy).symm.trans (hr gA y).symm)
 
-/-- **Faces have the ambient ineffective kernel.** In a proper étale topological groupoid with
-Hausdorff arrow space, boundaryless object charts over a real Banach space, and `C^n` source and
-target local diffeomorphisms (`1 ≤ n`), let `ρ` be finitely many arrow-invariant functions. At an
-object `x` of the labelled face of `s`, where each `ρ i` is `C¹` and the differentials of the
-active labels are linearly independent, the full inclusion of the face identifies its ineffective
-kernel at `x` with the ambient ineffective kernel at `x`. The face source is a local homeomorphism
-by `TauCeti.isLocalHomeomorph_source_fullSubcategory_of_isClosedUnderIsomorphisms`. -/
+/-- *Faces have the ambient ineffective kernel.* In a proper étale topological groupoid with
+Hausdorff arrow space, boundaryless object charts over a real Banach space, and $`C^n` source and
+target local diffeomorphisms ($`1 \le n`), let {lean}`ρ` be finitely many arrow-invariant functions.
+At an object {lean}`x` of the labelled face of {lean}`s`, where each $`\rho i` is $`C^1` and the
+differentials of the active labels are linearly independent, the full inclusion of the face
+identifies its ineffective kernel at {lean}`x` with the ambient ineffective kernel at {lean}`x`. The
+face source is a local homeomorphism by
+{name}`TauCeti.isLocalHomeomorph_source_fullSubcategory_of_isClosedUnderIsomorphisms`. -/
 theorem map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace [IsTopologicalGroupoid C]
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
@@ -154,9 +160,9 @@ theorem map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace [IsTopologic
   exact mem_ineffectiveArrows_cornerFace_iff hp hs ht IsTopologicalGroupoid.continuous_unit
     IsTopologicalGroupoid.continuous_comp hn hρinv hx hρ hlin g.asIso.hom
 
-/-- **Faces have the ambient kernel order.** Under the hypotheses of
-`TauCeti.map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace`, the ineffective kernel of
-the labelled face at `x` has the order of the ambient ineffective kernel at `x`. -/
+/-- *Faces have the ambient kernel order.* Under the hypotheses of
+{name}`TauCeti.map_autMulEquivOfFullyFaithful_ineffectiveKernel_cornerFace`, the ineffective kernel
+of the labelled face at {lean}`x` has the order of the ambient ineffective kernel at {lean}`x`. -/
 theorem card_ineffectiveKernel_cornerFace [IsTopologicalGroupoid C]
     (hp : IsProperMap fun a : Quiver.Total C ↦ (a.left, a.right))
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))

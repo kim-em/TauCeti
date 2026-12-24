@@ -11,46 +11,49 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Geometry.Manifold.Boundary.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions at interior points of manifolds with boundary
 
-`ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv` turns a split differential into the
-immersion normal form for maps between *boundaryless* manifolds. This file proves the same
-criterion for manifolds modelled on arbitrary models with corners, at a point `x` which is an
-interior point of the source and whose image `f x` is an interior point of the target.
+{name}`ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv` turns a split differential into the
+immersion normal form for maps between _boundaryless_ manifolds. This file proves the same
+criterion for manifolds modelled on arbitrary models with corners, at a point $`x` which is an
+interior point of the source and whose image $`f(x)` is an interior point of the target.
 
-The immersion normal form of a map `f` asks for charts of the maximal atlases in which `f` reads
-as `u ↦ L (u, 0)` for a continuous linear equivalence `L`. Read in the preferred extended charts,
-`f` becomes a map `g` between open subsets of the model vector spaces, and the boundaryless
-criterion gives `g` a normal form in charts of these vector spaces. Those charts need not take
-values in the ranges of the models, so they cannot directly be pulled back to charts of the
+The immersion normal form of a map $`f` asks for charts of the maximal atlases in which $`f` reads
+as $`u \mapsto L (u, 0)` for a continuous linear equivalence $`L`. Read in the preferred extended
+charts, $`f` becomes a map $`g` between open subsets of the model vector spaces, and the
+boundaryless criterion gives $`g` a normal form in charts of these vector spaces. Those charts need
+not take values in the ranges of the models, so they cannot directly be pulled back to charts of the
 manifolds. They are first recentred: an affine change of the source chart moves the point to a
-prescribed nonzero point `a`, and an affine change of the target chart, whose linear part is a
-continuous linear automorphism carrying `L (a, 0)` to a prescribed nonzero point `b`, keeps the
-normal form linear. Choosing `a` and `b` in the interiors of the ranges of the models, and
+prescribed nonzero point $`a`, and an affine change of the target chart, whose linear part is a
+continuous linear automorphism carrying $`L(a, 0)` to a prescribed nonzero point $`b`, keeps the
+normal form linear. Choosing $`a` and $`b` in the interiors of the ranges of the models, and
 shrinking the charts there, the charts become charts of the manifolds through the inverse of
-`ModelWithCorners.interiorChart`
-(`OpenPartialHomeomorph.trans_interiorChart_symm_mem_maximalAtlas`).
+{name}`ModelWithCorners.interiorChart`
+({name}`OpenPartialHomeomorph.trans_interiorChart_symm_mem_maximalAtlas`).
 
 The hypothesis that the source model space is nontrivial cannot be dropped: a map from a point
 to an interior point of a half-space has no normal form in this sense, since the normal form
-sends the image point to `L (0, 0) = 0`, a boundary point of the half-space.
+sends the image point to $`L(0, 0) = 0`, a boundary point of the half-space.
 
 ## Main results
 
-* `Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt_of_isInteriorPoint`: a normal form
-  of `f` read in the preferred extended charts is a normal form of `f`, with the same complement,
-  at an interior point mapped to an interior point.
-* `ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv_of_isInteriorPoint`: a `C^n` map, `1 ≤ n`,
-  whose manifold derivative at an interior point has a continuous linear left inverse is an
-  immersion there, provided the image point is interior.
-* `ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_isInteriorPoint`: the same with an injective
-  manifold derivative, for a finite-dimensional target model.
+* {forward}`Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt_of_isInteriorPoint`: a normal
+  form of $`f` read in the preferred extended charts is a normal form of $`f`, with the same
+  complement, at an interior point mapped to an interior point.
+* {forward}`ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv_of_isInteriorPoint`: a $`C^n` map,
+  $`1 \le n`, whose manifold derivative at an interior point has a continuous linear left inverse is
+  an immersion there, provided the image point is interior.
+* {forward}`ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_isInteriorPoint`: the same with an
+  injective manifold derivative, for a finite-dimensional target model.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, §3 (the local immersion
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, §3 (the local immersion
   theorem) and §4 (manifolds with boundary).
 -/
 
@@ -70,11 +73,12 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {n : ℕ∞ω} {g : E → E'} {p : E}
 
-/-- **Recentring an immersion normal form between vector spaces.** If `g` has an immersion normal
-form at `p`, then for all nonzero `a` and `b` there are charts `σ` near `p` and `ρ` near `g p` of
-the maximal atlases, sending `p` to `a` and `g p` to `b`, in which `g` reads as `u ↦ L (u, 0)` for a
-continuous linear equivalence `L`. The charts are those of the normal form followed by affine
-changes of coordinates. -/
+/-- *Recentring an immersion normal form between vector spaces.* If {lean}`g` has an immersion
+normal form at {lean}`p`, then for all nonzero {lean}`a` and {lean}`b` there are charts $`\sigma`
+near {lean}`p` and $`\rho` near {lean}`g p` of the maximal atlases, sending {lean}`p` to {lean}`a`
+and {lean}`g p` to {lean}`b`, in which {lean}`g` reads as $`u \mapsto L (u, 0)` for a continuous
+linear equivalence $`L`. The charts are those of the normal form followed by affine changes of
+coordinates. -/
 private theorem exists_affine_recentred_charts
     (h : IsImmersionAtOfComplement F 𝓘(𝕜, E) 𝓘(𝕜, E') n g p) {a : E} {b : E'} (ha : a ≠ 0)
     (hb : b ≠ 0) :
@@ -136,11 +140,13 @@ private theorem exists_affine_recentred_charts
   rw [hT₂, hW _ hu', hgp, ← map_sub, key, map_sub, map_sub, hA]
   simp
 
-/-- **Recentring and shrinking an immersion normal form between vector spaces.** If `g` has an
-immersion normal form at `p`, then for all nonzero `a` and `b` and open neighbourhoods `U` of `a`
-and `V` of `b` there are charts `σ` near `p` and `ρ` near `g p` of the maximal atlases, sending `p`
-to `a` and `g p` to `b`, in which `g` reads as `u ↦ L (u, 0)` for a continuous linear equivalence
-`L`, and such that `σ` takes values in `U` and `L (u, 0) ∈ V` for every `u` in the target of `σ`. -/
+/-- *Recentring and shrinking an immersion normal form between vector spaces.* If {lean}`g` has an
+immersion normal form at {lean}`p`, then for all nonzero {lean}`a` and {lean}`b` and open
+neighbourhoods {lean}`U` of {lean}`a` and {lean}`V` of {lean}`b` there are charts $`\sigma` near
+{lean}`p` and $`\rho` near {lean}`g p` of the maximal atlases, sending {lean}`p` to {lean}`a` and
+{lean}`g p` to {lean}`b`, in which {lean}`g` reads as $`u \mapsto L (u, 0)` for a continuous linear
+equivalence $`L`, and such that $`\sigma` takes values in {lean}`U` and $`L (u, 0) \in V` for every
+$`u` in the target of $`\sigma`. -/
 private theorem exists_recentred_charts
     (h : IsImmersionAtOfComplement F 𝓘(𝕜, E) 𝓘(𝕜, E') n g p) {a : E} {b : E'} (ha : a ≠ 0)
     (hb : b ≠ 0) {U : Set E} {V : Set E'} (hU : IsOpen U) (haU : a ∈ U) (hV : IsOpen V)
@@ -180,11 +186,12 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} {f : M → N} {x : M}
 
-/-- **Immersion normal forms at interior points.** Let `x` be an interior point of `M` which `f`
-maps to an interior point of `N`, and let `f` be continuous at `x`. An immersion normal form of `f`
-read in the preferred extended charts, a map between open subsets of the model vector spaces, is
-an immersion normal form of `f` itself, with the same complement. The models may have boundary or
-corners; the source model space must be nontrivial. -/
+/-- *Immersion normal forms at interior points.* Let {lean}`x` be an interior point of {lean}`M`
+which {lean}`f` maps to an interior point of {lean}`N`, and let {lean}`f` be continuous at
+{lean}`x`. An immersion normal form of {lean}`f` read in the preferred extended charts, a map
+between open subsets of the model vector spaces, is an immersion normal form of {lean}`f` itself,
+with the same complement. The models may have boundary or corners; the source model space must be
+nontrivial. -/
 theorem of_writtenInExtChartAt_of_isInteriorPoint [Nontrivial E] [IsManifold I n M]
     [IsManifold J n N] (hf : ContinuousAt f x) (hx : I.IsInteriorPoint x)
     (hfx : J.IsInteriorPoint (f x))
@@ -265,9 +272,9 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [Nontrivial E] [IsManifold I n M] [IsManifold J n N]
   {f : M → N} {s : Set M} {x : M}
 
-/-- A `C^n` map on an open set, `1 ≤ n`, is an immersion at an interior point `x` mapped to an
-interior point, as soon as its manifold derivative at `x` admits a continuous linear left inverse.
-The models may have boundary or corners; the source model space must be nontrivial. -/
+/-- A $`C^n` map on an open set, $`1 \le n`, is an immersion at an interior point {lean}`x` mapped
+to an interior point, as soon as its manifold derivative at {lean}`x` admits a continuous linear
+left inverse. The models may have boundary or corners; the source model space must be nontrivial. -/
 theorem ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv_of_isInteriorPoint
     (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n)
     (hxi : I.IsInteriorPoint x) (hfxi : J.IsInteriorPoint (f x))
@@ -297,9 +304,9 @@ theorem ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv_of_isInteriorPoint
     hfxi h.isImmersionAtOfComplement_complement).isImmersionAt
 
 omit [CompleteSpace E'] in
-/-- For a finite-dimensional target model, a `C^n` map on an open set, `1 ≤ n`, is an immersion at
-an interior point `x` mapped to an interior point, as soon as its manifold derivative at `x` is
-injective. -/
+/-- For a finite-dimensional target model, a $`C^n` map on an open set, $`1 \le n`, is an immersion
+at an interior point {lean}`x` mapped to an interior point, as soon as its manifold derivative at
+{lean}`x` is injective. -/
 theorem ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_isInteriorPoint
     [FiniteDimensional 𝕜 E'] (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s)
     (hn : 1 ≤ n) (hxi : I.IsInteriorPoint x) (hfxi : J.IsInteriorPoint (f x))

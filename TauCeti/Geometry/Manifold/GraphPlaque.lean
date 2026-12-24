@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph plaques in extended charts
@@ -15,20 +18,26 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 Local stable and unstable manifolds are built as graphs in charts whose model space is aligned
 with a tangent splitting. This file packages such a graph as a plaque on the manifold.
 
-A graph `φ : U → S` over one coordinate factor, centered at the coordinates of a point `x` in
-the extended chart indexed by `c`, gives the coordinate map `graphPlaqueCoord` into a model space
-`E ≃ U × S` and, through the inverse chart, the plaque `graphPlaque`. Each plaque has its own
-center, so one chart can parametrize graphs through several points of its source.
+A graph $`\varphi : U \to S` over one coordinate factor, centered at the coordinates of a point $`x`
+in the extended chart indexed by $`c`, gives the coordinate map
+{forward (full := TauCeti.graphPlaqueCoord)}`graphPlaqueCoord` into a model space
+$`E \simeq U \times S` and, through the inverse chart, the plaque
+{forward (full := TauCeti.graphPlaque)}`graphPlaque`. Each plaque has its own center, so one chart
+can parametrize graphs through several points of its source.
 
 ## Main results
 
-* `contMDiffOn_graphPlaque`: a smooth graph gives a smooth plaque.
-* `isClosedEmbedding_graphPlaque`: a continuous graph on a compact domain whose coordinates stay
-  in the chart target gives a closed embedding into a Hausdorff manifold.
-* `hasMFDerivWithinAt_graphPlaque`: the plaque tangent map is the derivative of the coordinate
-  graph followed by the derivative of the inverse chart.
-* `exists_graphPlaqueCoord_closedBall`: on a boundaryless manifold, a graph through zero has its
-  coordinates in the chart target on a small closed ball.
+* {forward (full := TauCeti.contMDiffOn_graphPlaque)}`contMDiffOn_graphPlaque`: a smooth graph gives
+  a smooth plaque.
+* {forward (full := TauCeti.isClosedEmbedding_graphPlaque)}`isClosedEmbedding_graphPlaque`: a
+  continuous graph on a compact domain whose coordinates stay in the chart target gives a closed
+  embedding into a Hausdorff manifold.
+* {forward (full := TauCeti.hasMFDerivWithinAt_graphPlaque)}`hasMFDerivWithinAt_graphPlaque`: the
+  plaque tangent map is the derivative of the coordinate graph followed by the derivative of the
+  inverse chart.
+* {forward (full := TauCeti.exists_graphPlaqueCoord_closedBall)}`exists_graphPlaqueCoord_closedBall`:
+  on a boundaryless manifold, a graph through zero has its coordinates in the chart target on a
+  small closed ball.
 -/
 
 public section
@@ -45,7 +54,8 @@ variable {𝕜 U S E H M : Type*} [NontriviallyNormedField 𝕜]
   (I : ModelWithCorners 𝕜 E H) [TopologicalSpace M] [ChartedSpace H M]
   (c x : M) (e : (U × S) ≃L[𝕜] E) (φ : U → S)
 
-/-- The graph centered at the coordinates of `x` in the extended chart indexed by `c`. -/
+/-- The graph centered at the coordinates of {lean}`x` in the extended chart indexed by {lean}`c`.
+-/
 noncomputable def graphPlaqueCoord (u : U) : E := extChartAt I c x + e (u, φ u)
 
 /-- The graph parametrized by the inverse extended chart. -/
@@ -67,8 +77,8 @@ theorem graphPlaqueCoord_zero (hφ : φ 0 = 0) :
     graphPlaqueCoord I c x e φ 0 = extChartAt I c x := by
   rw [graphPlaqueCoord_apply, hφ, Prod.mk_zero_zero, map_zero, add_zero]
 
-/-- A graph through zero parametrizes a plaque through its chosen center in the chart. The
-source hypothesis is stated for `chartAt`, the simp normal form of the extended chart source. -/
+/-- A graph through zero parametrizes a plaque through its chosen center in the chart. The source
+hypothesis is stated for {name}`chartAt`, the simp normal form of the extended chart source. -/
 @[simp]
 theorem graphPlaque_zero (hx : x ∈ (chartAt H c).source) (hφ : φ 0 = 0) :
     graphPlaque I c x e φ 0 = x := by
@@ -105,7 +115,7 @@ theorem extChartAt_graphPlaque (hD : MapsTo (graphPlaqueCoord I c x e φ) D (ext
     extChartAt I c (graphPlaque I c x e φ u) = graphPlaqueCoord I c x e φ u := by
   rw [graphPlaque_apply, (extChartAt I c).right_inv (hD hu)]
 
-/-- Applying the fixed chart to the plaque and recentring recovers the graph in `U × S`. -/
+/-- Applying the fixed chart to the plaque and recentring recovers the graph in $`U \times S`. -/
 theorem extChartAt_graphPlaque_sub
     (hD : MapsTo (graphPlaqueCoord I c x e φ) D (extChartAt I c).target) {u : U} (hu : u ∈ D) :
     extChartAt I c (graphPlaque I c x e φ u) - extChartAt I c x = e (u, φ u) := by

@@ -9,27 +9,33 @@ public import TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic
 public import TauCeti.Geometry.Symplectic.Complex.Module.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-complex obstructions for real-codimension-one immersions
 
-For any `C^n` (`n ≠ 0`) real immersion `f : H → M` of real codimension one
-(`Module.finrank ℝ EH + 1 = Module.finrank ℝ EM`), real-dimension parity obstructs almost complex
-and compatible complex structures on both the tangent image and the normal fibres:
+For any $`C^n` ($`n \ne 0`) real immersion $`f : H \to M` of real codimension one
+($`\operatorname{finrank}_{\mathbb{R}}(EH) + 1 = \operatorname{finrank}_{\mathbb{R}}(EM)`),
+real-dimension parity obstructs almost complex and compatible complex structures on both the tangent
+image and the normal fibres:
 
-* `Manifold.IsImmersion.not_forall_almostComplexStructure_mem_tangentRange`: no pointwise almost
-  complex structure `Jx` on `TangentSpace J (f x)` preserves `hf.tangentRange x hn`, since `Jx`
-  forces both the ambient tangent space and any `Jx`-invariant subspace to have even real dimension.
-* `Manifold.IsImmersion.isEmpty_almostComplexStructure_normalSpace`: each normal fibre
-  `hf.NormalSpace x hn` has real dimension `1` and therefore admits no almost complex structure.
-* `Manifold.IsImmersion.not_exists_module_complex_isScalarTower_normalSpace`: consequently, no
-  normal fibre `hf.NormalSpace x hn` admits a `ℂ`-module structure compatible with its `ℝ`-module
-  structure.
+* {forward}`Manifold.IsImmersion.not_forall_almostComplexStructure_mem_tangentRange`: no pointwise
+  almost complex structure $`J_x` on {name}`TangentSpace` of $`J` at $`f(x)` preserves
+  {name}`Manifold.IsImmersion.tangentRange` of $`hf` at $`x` (with $`hn`), since $`J_x` forces both
+  the ambient tangent space and any $`J_x`-invariant subspace to have even real dimension.
+* {forward}`Manifold.IsImmersion.isEmpty_almostComplexStructure_normalSpace`: each normal fibre
+  {name}`Manifold.IsImmersion.NormalSpace` of $`hf` at $`x` (with $`hn`) has real dimension $`1` and
+  therefore admits no almost complex structure.
+* {forward}`Manifold.IsImmersion.not_exists_module_complex_isScalarTower_normalSpace`: consequently,
+  no normal fibre {name}`Manifold.IsImmersion.NormalSpace` of $`hf` at $`x` (with $`hn`) admits a
+  $`\mathbb{C}`-module structure compatible with its $`\mathbb{R}`-module structure.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.1.
-* Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*, AMS, 2012,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.1.
+* Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_, AMS, 2012,
   Section 2.1.
 -/
 
@@ -50,10 +56,11 @@ variable {EH EM HH HM H M : Type*}
 
 include hcodim
 
-/-- **A real-codimension-one immersion never has `J`-invariant tangent spaces.** For any `C^n`
-(`n ≠ 0`) real immersion `f : H → M` of real codimension one (`finrank ℝ EH + 1 = finrank ℝ EM`)
-and any almost complex structure `Jx` on the ambient tangent space `TangentSpace J (f x)`, the
-tangent image `hf.tangentRange x hn` is not preserved by `Jx`. -/
+/-- *A real-codimension-one immersion never has {lean}`J`-invariant tangent spaces.* For any $`C^n`
+($`n \ne 0`) real immersion $`f : H \to M` of real codimension one
+({lean}`Module.finrank ℝ EH + 1 = Module.finrank ℝ EM`) and any almost complex structure {lean}`Jx`
+on the ambient tangent space {lean}`TangentSpace J (f x)`, the tangent image
+{lean}`hf.tangentRange x hn` is not preserved by {lean}`Jx`. -/
 theorem not_forall_almostComplexStructure_mem_tangentRange
     (Jx : AlmostComplexStructure (TangentSpace J (f x))) :
     ¬ ∀ v ∈ hf.tangentRange x hn, Jx v ∈ hf.tangentRange x hn := by
@@ -66,17 +73,18 @@ theorem not_forall_almostComplexStructure_mem_tangentRange
     rw [← finrank_tangentSpace (I := J) (x := f x)]; exact Jx.even_finrank_real
   obtain ⟨a, ha⟩ := hEH; obtain ⟨b, hb⟩ := hEM; omega
 
-/-- **The normal space of a real-codimension-one immersion admits no almost complex structure.** For
-any `C^n` (`n ≠ 0`) real immersion `f : H → M` of real codimension one
-(`finrank ℝ EH + 1 = finrank ℝ EM`), each normal fibre `hf.NormalSpace x hn` is one-dimensional
-over `ℝ` and therefore carries no almost complex structure. -/
+/-- *The normal space of a real-codimension-one immersion admits no almost complex structure.* For
+any $`C^n` ($`n \ne 0`) real immersion $`f : H \to M` of real codimension one
+({lean}`Module.finrank ℝ EH + 1 = Module.finrank ℝ EM`), each normal fibre
+{lean}`hf.NormalSpace x hn` is one-dimensional over $`\mathbb{R}` and therefore carries no almost
+complex structure. -/
 theorem isEmpty_almostComplexStructure_normalSpace :
     IsEmpty (AlmostComplexStructure (hf.NormalSpace x hn)) :=
   AlmostComplexStructure.isEmpty_of_odd_finrank
     (hf.finrank_normalSpace_eq_one hn hcodim x ▸ odd_one)
 
-/-- **The normal space of a real-codimension-one immersion admits no compatible `ℂ`-module
-structure.** In particular, the quotient normal fibres of a real-smooth hypersurface cannot be given
+/-- *The normal space of a real-codimension-one immersion admits no compatible $`\mathbb{C}`-module
+structure.* In particular, the quotient normal fibres of a real-smooth hypersurface cannot be given
 any complex vector-space structure compatible with their real scalar multiplication. -/
 theorem not_exists_module_complex_isScalarTower_normalSpace :
     ¬ ∃ m : Module ℂ (hf.NormalSpace x hn),

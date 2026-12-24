@@ -13,35 +13,39 @@ import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Topology.LocallyConstant.Lindelof
 import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak embeddedness of integral manifolds
 
 An injective integral immersion of an involutive constant-rank distribution with a
-second-countable intrinsic carrier is weakly embedded: every `C^n` map (`n ≤ m`) into its image
-has a `C^n` factorization through that carrier. The factor is continuous even for a continuous
+second-countable intrinsic carrier is weakly embedded: every $`C^n` map ($`n \le m`) into its image
+has a $`C^n` factorization through that carrier. The factor is continuous even for a continuous
 test map from a locally connected space. Without assuming second countability of the carrier, any
-horizontal differentiable map from a `C¹` manifold into the image has a continuous lift, and any
-horizontal `C^n` map (`1 ≤ n`, `n ≤ m`) from a `C¹` manifold into the image has a `C^n`
+horizontal differentiable map from a $`C^1` manifold into the image has a continuous lift, and any
+horizontal $`C^n` map ($`1 \le n`, $`n \le m`) from a $`C^1` manifold into the image has a $`C^n`
 factorization through the carrier.
 
 The ambient normed model is finite dimensional and real. The integral immersion has regularity
-`m ≥ 1` (`m : ℕ∞`), and the ambient manifold has regularity `r` with `m + 1 ≤ r`. Both manifolds
-are boundaryless, but their models may have boundary. The carrier retains its given topology.
+$`m \ge 1` ($`m` of type {lean}`ℕ∞`), and the ambient manifold has regularity $`r` with
+$`m + 1 \le r`. Both manifolds are boundaryless, but their models may have boundary. The carrier
+retains its given topology.
 
 ## Main results
 
-* `TauCeti.IsIntegralManifold.continuous_of_comp_eq_of_isHorizontalMap`: continuity of the
+* {forward}`TauCeti.IsIntegralManifold.continuous_of_comp_eq_of_isHorizontalMap`: continuity of the
   intrinsic lift of a horizontal differentiable map, without carrier second countability.
-* `TauCeti.IsIntegralManifold.exists_contMDiff_factor_of_isHorizontalMap`: `C^n` factorization of a
-  horizontal map (`1 ≤ n`, `n ≤ m`), without carrier second countability.
-* `TauCeti.IsIntegralManifold.continuous_of_comp_eq`: continuity of the intrinsic lift when the
-  carrier is second countable.
-* `TauCeti.IsIntegralManifold.exists_contMDiff_factor`: weak embeddedness when the carrier is
-  second countable.
+* {forward}`TauCeti.IsIntegralManifold.exists_contMDiff_factor_of_isHorizontalMap`: $`C^n`
+  factorization of a horizontal map ($`1 \le n`, $`n \le m`), without carrier second countability.
+* {forward}`TauCeti.IsIntegralManifold.continuous_of_comp_eq`: continuity of the intrinsic lift when
+  the carrier is second countable.
+* {forward}`TauCeti.IsIntegralManifold.exists_contMDiff_factor`: weak embeddedness when the carrier
+  is second countable.
 
 ## References
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Proposition 19.16
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Proposition 19.16
   and Theorem 19.17, pp. 500–501 (local slices and weak embeddedness).
 -/
 
@@ -161,9 +165,9 @@ private theorem continuousAt_factor_of_flatChart [IsManifold I (m : ℕ∞ω) M]
   exact hccont.congr hlift
 
 omit [SecondCountableTopology N] in
-/-- A lift of a horizontal differentiable map from a `C¹` manifold into an injective `C^m` integral
-immersion (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m` constant-rank distribution on a
-finite-dimensional real `C^r` manifold (`m + 1 ≤ r`) is continuous, without assuming second
+/-- A lift of a horizontal differentiable map from a $`C^1` manifold into an injective $`C^m`
+integral immersion ({lean}`m : ℕ∞`, $`1 \le m`) of an involutive $`C^m` constant-rank distribution
+on a finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) is continuous, without assuming second
 countability of the integral carrier. Both the integral and ambient manifolds are boundaryless, and
 the test source may use any real model with corners. -/
 theorem IsIntegralManifold.continuous_of_comp_eq_of_isHorizontalMap
@@ -200,11 +204,12 @@ theorem IsIntegralManifold.continuous_of_comp_eq_of_isHorizontalMap
     hg_diff.continuous hcomp hxΦ hstay (hΦinj _ ((hpoint x).symm ▸ hxΦ))
 
 omit [SecondCountableTopology N] in
-/-- A horizontal `C^n` map (`1 ≤ n`, `n ≤ m`) from a `C¹` manifold into the image of an injective
-`C^m` integral immersion (`m : ℕ∞`, `1 ≤ m`) of an involutive `C^m` constant-rank distribution on a
-finite-dimensional real `C^r` manifold (`m + 1 ≤ r`) has a `C^n` factorization through its
-intrinsic carrier, without assuming second countability of that carrier. Both the integral and
-ambient manifolds are boundaryless, and the test source may use any real model with corners. -/
+/-- A horizontal $`C^n` map ($`1 \le n`, $`n \le m`) from a $`C^1` manifold into the image of an
+injective $`C^m` integral immersion ({lean}`m : ℕ∞`, $`1 \le m`) of an involutive $`C^m`
+constant-rank distribution on a finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) has a
+$`C^n` factorization through its intrinsic carrier, without assuming second countability of that
+carrier. Both the integral and ambient manifolds are boundaryless, and the test source may use any
+real model with corners. -/
 theorem IsIntegralManifold.exists_contMDiff_factor_of_isHorizontalMap
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hinj : Injective f)
     (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -233,8 +238,8 @@ theorem IsIntegralManifold.exists_contMDiff_factor_of_isHorizontalMap
 
 /-- A factor of a continuous map through an injective integral immersion of an involutive
 constant-rank distribution is continuous when the integral carrier is second countable and the
-source is locally connected. The manifolds are boundaryless; the integral immersion is `C^m`,
-with `1 ≤ m`, and the ambient manifold is `C^r`, with `m + 1 ≤ r`. -/
+source is locally connected. The manifolds are boundaryless; the integral immersion is $`C^m`,
+with $`1 \le m`, and the ambient manifold is $`C^r`, with $`m + 1 \le r`. -/
 theorem IsIntegralManifold.continuous_of_comp_eq
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hinj : Injective f)
     (hmr : (m : ℕ∞ω) + 1 ≤ r)
@@ -262,11 +267,11 @@ theorem IsIntegralManifold.continuous_of_comp_eq
   exact continuousAt_factor_of_flatChart hf hm hinj Φ hΦopen hΦsmooth W hflatΦ
     hg hcomp hxΦ hstay (hΦinj _ ((hpoint x).symm ▸ hxΦ))
 
-/-- A `C^n` map (`n ≤ m`) into the image of an injective `C^m` integral immersion (`m : ℕ∞`,
-`1 ≤ m`) of an involutive `C^m` constant-rank distribution on a finite-dimensional real `C^r`
-manifold (`m + 1 ≤ r`) has a `C^n` factorization through its intrinsic carrier when that carrier is
-second countable. Both the integral and ambient manifolds are boundaryless, and the test source may
-use any real model with corners. -/
+/-- A $`C^n` map ($`n \le m`) into the image of an injective $`C^m` integral immersion
+({lean}`m : ℕ∞`, $`1 \le m`) of an involutive $`C^m` constant-rank distribution on a
+finite-dimensional real $`C^r` manifold ($`m + 1 \le r`) has a $`C^n` factorization through its
+intrinsic carrier when that carrier is second countable. Both the integral and ambient manifolds are
+boundaryless, and the test source may use any real model with corners. -/
 theorem IsIntegralManifold.exists_contMDiff_factor
     (hf : IsIntegralManifold J m D f) (hm : 1 ≤ m) (hinj : Injective f)
     (hmr : (m : ℕ∞ω) + 1 ≤ r)

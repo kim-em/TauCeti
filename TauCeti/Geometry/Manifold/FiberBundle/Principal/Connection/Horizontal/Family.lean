@@ -8,57 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Horizontal.Lift
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne.Velocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel transport along smooth families of paths
 
-Let `A` be a connection form on a smooth principal `G`-bundle `P → B`, whose structure group is
-modelled on a complete space without boundary. Parallel transport along a `C²` path `γ` of the base
-is the horizontal lift `TauCeti.PrincipalBundle.horizontalLift A γ s p₀`. For `1 ≤ n` it is
-`C^n` in the time when `γ` is `C^(n + 1)`, so it is smooth in the time when `γ` is smooth
-(`TauCeti.PrincipalBundle.IsConnectionForm.contMDiff_horizontalLift`). This file proves that along
-smooth paths it is also smooth in the path: for a family of paths `Γ c` depending smoothly on a
-parameter `c` in a normed space `F` with smooth bump functions, and starting points
-`S c` over `Γ c s` depending smoothly on `c`, the transports `horizontalLift A (Γ c) s (S c) t`
-depend smoothly on `(c, t)`
-(`TauCeti.PrincipalBundle.IsConnectionForm.contMDiffOn_horizontalLift_param`). The statement is
-local in the base: the paths stay in the base set of one trivialization, which is how it is used to
-build smooth local sections by transport along short paths: over a finite-dimensional base without
-boundary, every point `y₀` of the total space has a local section, smooth at the base point of `y₀`,
-whose values are transports of `y₀` along smooth paths from its base point that rest at their
-endpoints (`TauCeti.PrincipalBundle.IsConnectionForm.exists_contMDiffAt_section_eq_horizontalLift`).
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`P \to B`, whose structure group is
+modelled on a complete space without boundary. Parallel transport along a $`C^2` path $`\gamma` of
+the base is the horizontal lift $`\operatorname{horizontalLift}(A, \gamma, s, p_0)`. For $`1 \le n`
+it is $`C^n` in the time when $`\gamma` is $`C^{n + 1}`, so it is smooth in the time when $`\gamma`
+is smooth ({name}`TauCeti.PrincipalBundle.IsConnectionForm.contMDiff_horizontalLift`). This file
+proves that along smooth paths it is also smooth in the path: for a family of paths $`\Gamma c`
+depending smoothly on a parameter $`c` in a normed space $`F` with smooth bump functions, and
+starting points $`S(c)` over $`\Gamma c s` depending smoothly on $`c`, the transports
+$`\operatorname{horizontalLift}(A, \Gamma(c), s, S(c), t)` depend smoothly on $`(c, t)`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.contMDiffOn_horizontalLift_param`). The
+statement is local in the base: the paths stay in the base set of one trivialization, which is how
+it is used to build smooth local sections by transport along short paths: over a finite-dimensional
+base without boundary, every point $`y_0` of the total space has a local section, smooth at the base
+point of $`y_0`, whose values are transports of $`y_0` along smooth paths from its base point that
+rest at their endpoints
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_contMDiffAt_section_eq_horizontalLift`).
 The paths can be chosen independently of the connection
-(`TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`), so that transports of two
-connections along the same paths are smooth together.
+({forward}`TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`), so that transports of
+two connections along the same paths are smooth together.
 
 The proof follows the existence proof of horizontal lifts. Over the base set of the preferred
-trivialization at a point `b₀`, write `σ (c, t)` for the point over `Γ c t` with coordinate `1`.
-A curve `t ↦ σ (c, t) · g t` is horizontal exactly when `g` solves the group equation
-`g' = dR_g (a (c, t))` with coefficient `a (c, t) = -A (∂ₜ σ (c, t))`
-(`mfderiv_op_smul_rightEvolution_mem_horizontalDistribution`, in the namespace
-`TauCeti.PrincipalBundle.IsConnectionForm`).
-This coefficient is jointly smooth in `(c, t)`
-(`TauCeti.SmoothForm.contDiffOn_apply_mfderiv_param`), and so, after a cutoff in `c`
-(`ContDiffOn.exists_contDiff_eqOn_ball_prod_univ`), are the
-solutions of the group equation, the right evolutions
-(`TauCeti.contMDiff_rightEvolution_param`), by the smooth dependence of flows on parameters.
+trivialization at a point $`b_0`, write $`\sigma (c, t)` for the point over $`\Gamma c t` with
+coordinate $`1`. A curve $`t \mapsto \sigma (c, t) \cdot g t` is horizontal exactly when $`g` solves
+the group equation $`g' = dR_g(a(c, t))` with coefficient $`a(c, t) = -A(\partial_t \sigma(c, t))`
+({name (full := TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_rightEvolution_mem_horizontalDistribution)}`mfderiv_op_smul_rightEvolution_mem_horizontalDistribution`,
+in the namespace {name}`TauCeti.PrincipalBundle.IsConnectionForm`). This coefficient is jointly
+smooth in $`(c, t)` ({name}`TauCeti.SmoothForm.contDiffOn_apply_mfderiv_param`), and so, after a
+cutoff in $`c` ({name}`ContDiffOn.exists_contDiff_eqOn_ball_prod_univ`), are the solutions of the
+group equation, the right evolutions ({name}`TauCeti.contMDiff_rightEvolution_param`), by the smooth
+dependence of flows on parameters.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.contMDiffOn_horizontalLift_param`: parallel transport
-  depends smoothly on the parameter of a smooth family of paths and starting points.
-* `TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`: near every point of the base
-  there is a family of short paths, independent of the connection, along which parallel transport
-  is smooth for every connection.
-* `TauCeti.PrincipalBundle.IsConnectionForm.exists_contMDiffAt_section_eq_horizontalLift`: every
-  point has a local section, smooth at its base point, whose values are transports of that point
-  along smooth paths resting at their endpoints.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.contMDiffOn_horizontalLift_param`: parallel
+  transport depends smoothly on the parameter of a smooth family of paths and starting points.
+* {forward}`TauCeti.PrincipalBundle.exists_forall_contMDiffAt_horizontalLift`: near every point of
+  the base there is a family of short paths, independent of the connection, along which parallel
+  transport is smooth for every connection.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.exists_contMDiffAt_section_eq_horizontalLift`:
+  every point has a local section, smooth at its base point, whose values are transports of that
+  point along smooth paths resting at their endpoints.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §3 (horizontal lifts through the equation in a local section).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Appendix D (smooth dependence of solutions of ordinary differential equations on
   parameters).
 -/
@@ -90,12 +93,13 @@ namespace IsConnectionForm
 
 variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **Parallel transport depends smoothly on the path.** Let `Γ c` be a family of paths of the
-base, indexed by the points `c` of an open set `W` of a complete normed space `F` with smooth bump
-functions, which is jointly smooth in `(c, t)` and stays in the base set of the preferred
-trivialization at a point `b₀`, and let `S c` be smooth starting points over `Γ c s`. Then the
-parallel transport `horizontalLift A (Γ c) s (S c) t` of `S c` along `Γ c` from time `s` to time
-`t` is jointly smooth in `(c, t)`. -/
+/-- *Parallel transport depends smoothly on the path.* Let $`\Gamma c` be a family of paths of the
+base, indexed by the points $`c` of an open set {lean}`W` of a complete normed space {lean}`F` with
+smooth bump functions, which is jointly smooth in $`(c, t)` and stays in the base set of the
+preferred trivialization at a point {lean}`b₀`, and let $`S(c)` be smooth starting points over
+$`\Gamma c s`. Then the parallel transport
+$`\operatorname{horizontalLift}(A, \Gamma(c), s, S(c), t)` of $`S(c)` along $`\Gamma c` from time
+{lean}`s` to time $`t` is jointly smooth in $`(c, t)`. -/
 theorem contMDiffOn_horizontalLift_param (hA : IsConnectionForm A)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [HasContDiffBump F]
     {Γ : F → ℝ → B} {W : Set F} (hW : IsOpen W) {b₀ : B}
@@ -160,13 +164,13 @@ theorem contMDiffOn_horizontalLift_param (hA : IsConnectionForm A)
 end IsConnectionForm
 
 variable (G P IG) in
-/-- **Smooth families of short paths for parallel transport.** Over a finite-dimensional base
-without boundary, every point `b₀` has a family of smooth paths `Γ b` from `b₀` to the points `b`
-near `b₀`, resting at `b₀` up to time `0` and at `b` from time `1` on, along which parallel
-transport is smooth for every connection: for every connection form `A` and every point `y₀` over
-`b₀`, the transport of `y₀` along `Γ b` from time `0` to time `1` is smooth in `b` at `b₀`. The
-family does not depend on the connection, so transports for two connections along the same paths
-can be compared. -/
+/-- *Smooth families of short paths for parallel transport.* Over a finite-dimensional base without
+boundary, every point {lean}`b₀` has a family of smooth paths $`\Gamma b` from {lean}`b₀` to the
+points $`b` near {lean}`b₀`, resting at {lean}`b₀` up to time $`0` and at $`b` from time $`1` on,
+along which parallel transport is smooth for every connection: for every connection form $`A` and
+every point $`y_0` over {lean}`b₀`, the transport of $`y_0` along $`\Gamma b` from time $`0` to time
+$`1` is smooth in $`b` at {lean}`b₀`. The family does not depend on the connection, so transports
+for two connections along the same paths can be compared. -/
 theorem exists_forall_contMDiffAt_horizontalLift [IB.Boundaryless] [FiniteDimensional ℝ EB]
     (b₀ : B) :
     ∃ Γ : B → ℝ → B, (∀ᶠ b in 𝓝 b₀, ContMDiff 𝓘(ℝ, ℝ) IB ∞ (Γ b) ∧ (∀ t ≤ 0, Γ b t = b₀) ∧
@@ -218,10 +222,11 @@ namespace IsConnectionForm
 
 variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **Smooth local sections by parallel transport.** Over a finite-dimensional base without
-boundary, every point `y₀` of the total space has a local section `σ` near its base point `b₀`,
-smooth at `b₀`, whose value at each `b` near `b₀` is the parallel transport of `y₀` along a smooth
-path from `b₀` to `b` which rests at `b₀` up to time `0` and at `b` from time `1` on. -/
+/-- *Smooth local sections by parallel transport.* Over a finite-dimensional base without boundary,
+every point {lean}`y₀` of the total space has a local section $`\sigma` near its base point $`b_0`,
+smooth at $`b_0`, whose value at each $`b` near $`b_0` is the parallel transport of {lean}`y₀` along
+a smooth path from $`b_0` to $`b` which rests at $`b_0` up to time $`0` and at $`b` from time $`1`
+on. -/
 theorem exists_contMDiffAt_section_eq_horizontalLift [IB.Boundaryless] [FiniteDimensional ℝ EB]
     (hA : IsConnectionForm A) (y₀ : ManifoldTotalSpace G P) :
     ∃ σ : B → ManifoldTotalSpace G P, ContMDiffAt IB (IB.prod IG) ∞ σ (proj G P y₀) ∧

@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.GroupAction.LocallyFree
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints.Null
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic isotropy algebras of compact commutative Lie group actions
 
-Let a compact commutative Lie group `G`, such as a torus, act smoothly on a connected Hausdorff
-σ-compact manifold `M` without boundary, and let `𝔨 = {ξ | ξ_M = 0}` be the kernel of the
-infinitesimal action, the Lie algebra of the kernel `⋂ₓ G_x` of the action. Every isotropy algebra
-`𝔤_x = {ξ | ξ_M(x) = 0}` contains `𝔨` (`TauCeti.InfinitesimalAction.ker_toLinearMap_le_isotropy`).
-This file proves that `𝔤_x = 𝔨` outside a null set (`TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`):
-almost every point has isotropy algebra `𝔨`, for Lebesgue measure in the charts and so for every
-measure with densities, such as a Liouville measure.
+Let a compact commutative Lie group $`G`, such as a torus, act smoothly on a connected Hausdorff
+σ-compact manifold $`M` without boundary, and let $`\mathfrak{k} = \{\xi \mid \xi_M = 0\}` be the
+kernel of the infinitesimal action, the Lie algebra of the kernel $`\bigcap_x G_x` of the action.
+Every isotropy algebra $`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` contains $`\mathfrak{k}`
+({name}`TauCeti.InfinitesimalAction.ker_toLinearMap_le_isotropy`). This file proves that
+$`\mathfrak{g}_x = \mathfrak{k}` outside a null set
+({forward}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`): almost every point has isotropy algebra
+$`\mathfrak{k}`, for Lebesgue measure in the charts and so for every measure with densities, such as
+a Liouville measure.
 
-A point `x` with `𝔤_x ≠ 𝔨` is fixed by an element `g` of finite order of `G` which moves some
-point of `M` (`TauCeti.Lie.exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy`). There
-are countably many elements of finite order in `G` (`TauCeti.Lie.countable_setOf_isOfFinOrder`).
-The fixed set of each such `g` has clopen interior, which on the connected manifold `M` is empty
-since `g` acts nontrivially (`TauCeti.interior_fixedBy_eq_empty`), so it is a null set
-(`TauCeti.isNullSet_fixedBy_iff_of_compactSpace`). Hence the points with `𝔤_x ≠ 𝔨` lie in a
-countable union of null sets.
+A point $`x` with $`\mathfrak{g}_x \ne \mathfrak{k}` is fixed by an element $`g` of finite order of
+$`G` which moves some point of $`M`
+({name}`TauCeti.Lie.exists_isOfFinOrder_smul_eq_exists_smul_ne_of_mem_isotropy`). There are
+countably many elements of finite order in $`G` ({name}`TauCeti.Lie.countable_setOf_isOfFinOrder`).
+The fixed set of each such $`g` has clopen interior, which on the connected manifold $`M` is empty
+since $`g` acts nontrivially ({name}`TauCeti.interior_fixedBy_eq_empty`), so it is a null set
+({name}`TauCeti.isNullSet_fixedBy_iff_of_compactSpace`). Hence the points with
+$`\mathfrak{g}_x \ne \mathfrak{k}` lie in a countable union of null sets.
 
-For an effective action `𝔨 = 0`, so the action is locally free outside a null set
-(`TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`). This strengthens the density of the locally free
-points (`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`).
+For an effective action $`\mathfrak{k} = 0`, so the action is locally free outside a null set
+({forward}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`). This strengthens the density of the
+locally free points ({name}`TauCeti.Lie.exists_isOpen_dense_forall_isotropy_eq_bot`).
 
 ## Main results
 
-* `TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`: the points whose isotropy algebra is not the
-  kernel of the infinitesimal action form a null set.
-* `TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`: for an effective action, the points with
+* {forward}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`: the points whose isotropy algebra is not
+  the kernel of the infinitesimal action form a null set.
+* {forward}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`: for an effective action, the points with
   nontrivial isotropy algebra form a null set.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972, Chapter IV,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972, Chapter IV,
   § 3 (principal orbits).
 -/
 
@@ -63,10 +69,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [T2Space M]
   [SigmaCompactSpace M] [MulAction G M] [ContMDiffSMul I I' ∞ G M]
 
-/-- **The generic isotropy algebra is the kernel of the infinitesimal action.** For a smooth
-action of a compact commutative Lie group, such as a torus, on a connected Hausdorff σ-compact
-manifold without boundary, the points whose isotropy algebra `𝔤_x = {ξ | ξ_M(x) = 0}` differs
-from the kernel `𝔨 = {ξ | ξ_M = 0}` of the infinitesimal action form a null set. -/
+/-- *The generic isotropy algebra is the kernel of the infinitesimal action.* For a smooth action of
+a compact commutative Lie group, such as a torus, on a connected Hausdorff σ-compact manifold
+without boundary, the points whose isotropy algebra $`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}`
+differs from the kernel $`\mathfrak{k} = \{\xi \mid \xi_M = 0\}` of the infinitesimal action form a
+null set. -/
 theorem isNullSet_setOf_isotropy_ne_ker [CompactSpace G] [IsMulCommutative G]
     [PreconnectedSpace M] :
     IsNullSet I' {x : M | ((InfinitesimalAction.fundamental I G I' M).isotropy x).toSubmodule ≠
@@ -88,7 +95,7 @@ theorem isNullSet_setOf_isotropy_ne_ker [CompactSpace G] [IsMulCommutative G]
       (mt (InfinitesimalAction.mem_ker_toLinearMap_iff _).2 hξk)
     exact mem_iUnion₂.2 ⟨g, ⟨hg, hgy⟩, hgx⟩
 
-/-- **Effective actions of compact commutative Lie groups are locally free almost everywhere.**
+/-- *Effective actions of compact commutative Lie groups are locally free almost everywhere.*
 For an effective smooth action of a compact commutative Lie group, such as a torus, on a connected
 Hausdorff σ-compact manifold without boundary, the points with nontrivial isotropy algebra form a
 null set. -/

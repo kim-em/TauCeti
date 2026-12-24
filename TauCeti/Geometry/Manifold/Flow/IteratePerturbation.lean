@@ -10,85 +10,91 @@ public import TauCeti.Geometry.Manifold.Flow.Locality
 public import TauCeti.Geometry.Manifold.Flow.NondegenerateOrbit
 import TauCeti.Geometry.Manifold.Flow.LeastPeriod
 import TauCeti.Geometry.Manifold.Flow.RestPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making the closed orbits of bounded period near a closed orbit nondegenerate
 
-Let `v` be a smooth vector field on a smooth manifold with finite-dimensional boundaryless model,
-and let `p` lie on a closed orbit of `v` of least period `T₀ > 0`. This file shows that a generic
-flow-box dilation of `v` near `p` makes every closed orbit near `p` of period at most `B`
-nondegenerate, for every bound `B`: the iterates of the orbit through `p` included, and the
-closed orbits through points near `p` included. This is the finite-iterate perturbation step of
-the Kupka–Smale theorem for nondegenerate closed orbits. It then treats finitely many closed
-orbits at once, and all the closed orbits of bounded period through a compact set.
+Let $`v` be a smooth vector field on a smooth manifold with finite-dimensional boundaryless model,
+and let $`p` lie on a closed orbit of $`v` of least period $`T_0 > 0`. This file shows that a
+generic flow-box dilation of $`v` near $`p` makes every closed orbit near $`p` of period at most
+$`B` nondegenerate, for every bound $`B`: the iterates of the orbit through $`p` included, and the
+closed orbits through points near $`p` included. This is the finite-iterate perturbation step of the
+Kupka–Smale theorem for nondegenerate closed orbits. It then treats finitely many closed orbits at
+once, and all the closed orbits of bounded period through a compact set.
 
-Nondegeneracy of a closed orbit, the absence of the eigenvalue `1` from its linearized return map,
-does not pass to its covers: for the linearized return map `-1`, the orbit is nondegenerate but its
-double cover is not. Neither does making the orbit through `p` nondegenerate control the closed
-orbits near it of period near a multiple of `T₀`, which need not be covers of nearby orbits. The
+Nondegeneracy of a closed orbit, the absence of the eigenvalue $`1` from its linearized return map,
+does not pass to its covers: for the linearized return map $`-1`, the orbit is nondegenerate but its
+double cover is not. Neither does making the orbit through $`p` nondegenerate control the closed
+orbits near it of period near a multiple of $`T_0`, which need not be covers of nearby orbits. The
 argument therefore treats every iterate at once.
 
-**Returns of a point of least period.** If `p` returns to itself at time `T₀ > 0` and not before,
-its returns to itself at positive times are at the multiples `k T₀`, `k ≠ 0`
-(`TauCeti.exists_natCast_mul_eq_of_flowOf_eq`), and a field `w` agreeing with `v` on
-`{Φ_t(p) : 0 ≤ t ≤ T₀}` has the same trajectory through `p`
-(`TauCeti.flowOf_eq_of_forall_mem_Icc_eq`), so `p` has least period `T₀` for `w` as well.
+*Returns of a point of least period.* If $`p` returns to itself at time $`T_0 > 0` and not before,
+its returns to itself at positive times are at the multiples $`k T_0`, $`k \ne 0`
+({name}`TauCeti.exists_natCast_mul_eq_of_flowOf_eq`), and a field $`w` agreeing with $`v` on
+$`\{\Phi_t(p) : 0 \le t \le T_0\}` has the same trajectory through $`p`
+({name}`TauCeti.flowOf_eq_of_forall_mem_Icc_eq`), so $`p` has least period $`T_0` for $`w` as well.
 
-**The perturbation.** The flow-box dilation `W` of
-`TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow` vanishes along the orbit of `p`,
-so `p` has least period `T₀` for every `v + a • W`, while the linearized return map of `v + a • W`
-at time `T₀` is `exp a` times that of `v`. For all but countably many `a`, no positive power of it
-has the eigenvalue `1`. For such `a`, the returns of `p` under `v + a • W` are at the times `k T₀`,
-where the linearized return map is the `k`-th power of the one at time `T₀`
-(`TauCeti.returnDerivative_natCast_mul`), so every return of `p` is nondegenerate. By
-`TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`, every closed orbit of
-`v + a • W` of period at most `B` through a point near `p` is then nondegenerate
-(`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul`).
+*The perturbation.* The flow-box dilation $`W` of
+{name}`TauCeti.exists_contMDiff_countable_setOf_hasEigenvalue_one_pow` vanishes along the orbit of
+$`p`, so $`p` has least period $`T_0` for every $`v + a \cdot W`, while the linearized return map of
+$`v + a \cdot W` at time $`T_0` is $`\exp a` times that of $`v`. For all but countably many $`a`, no
+positive power of it has the eigenvalue $`1`. For such $`a`, the returns of $`p` under
+$`v + a \cdot W` are at the times $`k T_0`, where the linearized return map is the $`k`-th power of
+the one at time $`T_0` ({name}`TauCeti.returnDerivative_natCast_mul`), so every return of $`p` is
+nondegenerate. By {name}`TauCeti.eventually_forall_mem_Ioc_not_hasEigenvalue_returnDerivative`,
+every closed orbit of $`v + a \cdot W` of period at most $`B` through a point near $`p` is then
+nondegenerate
+({forward}`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul`).
 
-**Finitely many orbits.** For finitely many pairwise distinct closed orbits of least periods
-`T i`, through points `p i`, the dilations `W i` at the points `p i` can be chosen with supports
-avoiding the other orbits, which are compact. Their sum `W` vanishes along every orbit, and near
-the orbit of `p j` the field `v + a • W` is `v + a • W j`, so the linearized return maps of the two
-fields at `p j` agree (`TauCeti.returnDerivative_eq_of_eqOn`). The bad parameters of the sum are
-the countable union of those of the `W i`. The returns of a point `q` of the orbit of `p j` are
-returns of `p j`, so `TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf` transports
-nondegeneracy to `q`. Consequently the closed orbits of period at most `B` near
-every point of every orbit become nondegenerate
-(`TauCeti.exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_add_smul`). The
-single-orbit statement is the case of one orbit.
+*Finitely many orbits.* For finitely many pairwise distinct closed orbits of least periods $`T(i)`,
+through points $`p(i)`, the dilations $`W(i)` at the points $`p(i)` can be chosen with supports
+avoiding the other orbits, which are compact. Their sum $`W` vanishes along every orbit, and near
+the orbit of $`p(j)` the field $`v + a \cdot W` is $`v + a \cdot W j`, so the linearized return maps
+of the two fields at $`p(j)` agree ({name}`TauCeti.returnDerivative_eq_of_eqOn`). The bad parameters
+of the sum are the countable union of those of the $`W(i)`. The returns of a point $`q` of the orbit
+of $`p(j)` are returns of $`p(j)`, so
+{name}`TauCeti.exists_not_hasEigenvalue_returnDerivative_flowOf` transports nondegeneracy to $`q`.
+Consequently the closed orbits of period at most $`B` near every point of every orbit become
+nondegenerate
+({forward}`TauCeti.exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_add_smul`).
+The single-orbit statement is the case of one orbit.
 
-**A compact window.** Let `K` be a compact set such that every return of a point of `K` to itself
-at a time in `(0, A]` is nondegenerate. The field has no zero on `K`, so these return times are at
-least some `ε > 0`, and the closed orbits through `K` of period at most `A` are those of the
-compact window `[ε, A] × K`. There they are finitely many, each with a least period
-(`TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`), and the previous step applies to them
-(`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`).
-The perturbed field keeps these orbits, and makes all their covers up to any period `B`
-nondegenerate, which the hypothesis does not give beyond the period `A`, together with every
-closed orbit of period at most `B` passing near the points of `K` on these orbits. In the
-induction of the Kupka–Smale theorem on the period bound, this is the step that treats the covers
-of the orbits already known to be nondegenerate, before the remaining closed orbits, of least
-period, are treated by
-`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`.
+*A compact window.* Let $`K` be a compact set such that every return of a point of $`K` to itself at
+a time in $`(0, A]` is nondegenerate. The field has no zero on $`K`, so these return times are at
+least some $`\varepsilon > 0`, and the closed orbits through $`K` of period at most $`A` are those
+of the compact window $`[\varepsilon, A] \times K`. There they are finitely many, each with a least
+period ({name}`TauCeti.exists_finset_forall_flowOf_eq_of_isCompact`), and the previous step applies
+to them
+({forward}`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`).
+The perturbed field keeps these orbits, and makes all their covers up to any period $`B`
+nondegenerate, which the hypothesis does not give beyond the period $`A`, together with every closed
+orbit of period at most $`B` passing near the points of $`K` on these orbits. In the induction of
+the Kupka–Smale theorem on the period bound, this is the step that treats the covers of the orbits
+already known to be nondegenerate, before the remaining closed orbits, of least period, are treated
+by
+{name (scope := "TauCeti.Geometry.Manifold.Flow.KupkaSmale")}`TauCeti.exists_ae_not_hasEigenvalue_returnDerivative_flowOf_add_of_isCompact`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul`: a smooth field
-  `W`, vanishing outside a compact subset of any prescribed neighbourhood of `p` and along the
-  orbit, such that for all but countably many `a` and every `B`, the closed orbits of `v + a • W`
-  of period at most `B` through the points near `p` are nondegenerate.
-* `TauCeti.exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_add_smul`: the
-  same for finitely many distinct closed orbits at once, near every point of each orbit.
-* `TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`:
-  if the closed orbits through a compact set `K` of period at most `A` are nondegenerate, a single
-  generic dilation keeps them and makes the closed orbits of period at most `B` near the points of
-  `K` on them nondegenerate, for every `B`.
+* {forward}`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul`: a
+  smooth field $`W`, vanishing outside a compact subset of any prescribed neighbourhood of $`p` and
+  along the orbit, such that for all but countably many $`a` and every $`B`, the closed orbits of
+  $`v + a \cdot W` of period at most $`B` through the points near $`p` are nondegenerate.
+* {forward}`TauCeti.exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_add_smul`:
+  the same for finitely many distinct closed orbits at once, near every point of each orbit.
+* {forward}`TauCeti.exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact`:
+  if the closed orbits through a compact set $`K` of period at most $`A` are nondegenerate, a single
+  generic dilation keeps them and makes the closed orbits of period at most $`B` near the points of
+  $`K` on them nondegenerate, for every $`B`.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -108,11 +114,12 @@ section Perturbation
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] {T₀ : ℝ}
 
 omit [IsManifold I ∞ M] in
-/-- **Nondegeneracy near an orbit from a field agreeing with the given one near it.** Let `p` lie
-on a closed orbit of `V` of least period `T > 0`, and let `w` agree with `V` on an open set
-containing the orbit. If no positive power of the linearized return map of `w` at `p` at time `T`
-has the eigenvalue `1`, then for every point `q` of the orbit, every closed orbit of `V` of period
-at most `B` through a point near `q` is nondegenerate. -/
+/-- *Nondegeneracy near an orbit from a field agreeing with the given one near it.* Let {lean}`p`
+lie on a closed orbit of {lean}`V` of least period $`T > 0`, and let {lean}`w` agree with {lean}`V`
+on an open set containing the orbit. If no positive power of the linearized return map of {lean}`w`
+at {lean}`p` at time {lean}`T` has the eigenvalue $`1`, then for every point $`q` of the orbit,
+every closed orbit of {lean}`V` of period at most {lean}`B` through a point near $`q` is
+nondegenerate. -/
 private theorem eventually_not_hasEigenvalue_returnDerivative_of_eqOn [IsManifold I 1 M]
     {V w : (x : M) → TangentSpace I x} (hV : CMDiff 1 (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)))
     (hw : CMDiff 1 (fun y ↦ (⟨y, w y⟩ : TangentBundle I M))) {U : Set M} (hU : IsOpen U)
@@ -142,7 +149,7 @@ private theorem eventually_not_hasEigenvalue_returnDerivative_of_eqOn [IsManifol
   exact hpow k hk
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- A neighbourhood of a point `p i` of one of finitely many pairwise distinct closed orbits
+/-- A neighbourhood of a point {lean}`p i` of one of finitely many pairwise distinct closed orbits
 contains a neighbourhood avoiding all the other orbits. -/
 private theorem inter_mem_nhds_forall_ne_flowOf [IsManifold I 1 M] {ι : Type*} [Finite ι]
     {v : (x : M) → TangentSpace I x} (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
@@ -161,15 +168,16 @@ private theorem inter_mem_nhds_forall_ne_flowOf [IsManifold I 1 M] {ι : Type*} 
   obtain ⟨r, hr, hsr⟩ := (periodic_flowOf_of_flowOf_eq hv (hP j) (hp j)).exists_mem_Ico₀ (hT j) s
   exact ⟨r, Ico_subset_Icc_self hr, hsr.symm.trans hs⟩
 
-/-- **The closed orbits of bounded period near finitely many closed orbits become nondegenerate
-under one generic flow-box dilation.** Let `v` be a smooth vector field on a smooth manifold with
-finite-dimensional boundaryless model, and let `p i`, for `i` in a finite type, lie on pairwise
-distinct closed orbits of `v` of least periods `T i > 0`. For every neighbourhood `N` of the points
-`p i` there are a smooth vector field `W`, vanishing outside a compact subset of `N` and along each
-of the orbits, and a countable set `C` of reals, such that for every `a ∉ C` and every bound `B`:
-for each point `q` of each of the orbits and for `z` near `q`, every return of `z` to itself under
-`v + a • W` at a time `t ∈ (0, B]` is nondegenerate, for every section transverse to `v + a • W` at
-`z`. This includes the covers of the orbits, of periods `k * T i ≤ B`. -/
+/-- *The closed orbits of bounded period near finitely many closed orbits become nondegenerate under
+one generic flow-box dilation.* Let {lean}`v` be a smooth vector field on a smooth manifold with
+finite-dimensional boundaryless model, and let $`p(i)`, for $`i` in a finite type, lie on pairwise
+distinct closed orbits of {lean}`v` of least periods $`T(i) > 0`. For every neighbourhood {lean}`N`
+of the points $`p(i)` there are a smooth vector field $`W`, vanishing outside a compact subset of
+{lean}`N` and along each of the orbits, and a countable set $`C` of reals, such that for every
+$`a \notin C` and every bound $`B`: for each point $`q` of each of the orbits and for $`z` near
+$`q`, every return of $`z` to itself under $`v + a \cdot W` at a time $`t \in (0, B]` is
+nondegenerate, for every section transverse to $`v + a \cdot W` at $`z`. This includes the covers of
+the orbits, of periods $`k \cdot T(i) \le B`. -/
 theorem exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_add_smul
     {ι : Type*} [Finite ι] {v : (x : M) → TangentSpace I x} {p : ι → M} {T : ι → ℝ}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -236,14 +244,15 @@ theorem exists_contMDiff_forall_eventually_not_hasEigenvalue_returnDerivative_ad
   obtain ⟨i, hij, hi⟩ := mem_iUnion₂.1 h
   exact (hKN i hi).2 j (mem_compl_singleton_iff.1 hij).symm t (htraj t).2.symm
 
-/-- **The closed orbits of bounded period near a closed orbit become nondegenerate under a generic
-flow-box dilation.** Let `v` be a smooth vector field on a smooth manifold with finite-dimensional
-boundaryless model, with a closed orbit through `p` of least period `T₀ > 0`. For every
-neighbourhood `N` of `p` there are a smooth vector field `W`, vanishing outside a compact subset of
-`N` and along the orbit, and a countable set `C` of reals, such that for every `a ∉ C` and every
-bound `B`: for `z` near `p`, every return of `z` to itself under `v + a • W` at a time
-`t ∈ (0, B]` is nondegenerate, for every section transverse to `v + a • W` at `z`. This includes
-the covers of the orbit through `p`, of period `k * T₀ ≤ B`. -/
+/-- *The closed orbits of bounded period near a closed orbit become nondegenerate under a generic
+flow-box dilation.* Let {lean}`v` be a smooth vector field on a smooth manifold with
+finite-dimensional boundaryless model, with a closed orbit through {lean}`p` of least period
+$`T_0 > 0`. For every neighbourhood {lean}`N` of {lean}`p` there are a smooth vector field $`W`,
+vanishing outside a compact subset of {lean}`N` and along the orbit, and a countable set $`C` of
+reals, such that for every $`a \notin C` and every bound $`B`: for $`z` near {lean}`p`, every return
+of $`z` to itself under $`v + a \cdot W` at a time $`t \in (0, B]` is nondegenerate, for every
+section transverse to $`v + a \cdot W` at $`z`. This includes the covers of the orbit through
+{lean}`p`, of period $`k \cdot T_0 \le B`. -/
 theorem exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul
     {v : (x : M) → TangentSpace I x} {p : M}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -263,19 +272,20 @@ theorem exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul
   refine ⟨W, hW, hWK, fun t _ ↦ hWorb () t, C, hC, fun a ha B ↦ ?_⟩
   simpa only [flowOf_zero] using hgood a ha B () 0
 
-/-- **The covers of the short closed orbits through a compact set become nondegenerate under one
-generic flow-box dilation.** Let `v` be a smooth vector field on a smooth manifold with
-finite-dimensional boundaryless model, let `K` be a compact set and `A` a time such that the
-trajectories of the points of `K` are defined on `[0, A]`, and suppose that every return of a
-point of `K` to itself at a time in `(0, A]` is nondegenerate. Let `N` be a neighbourhood of each
-point of `K` returning to itself at a time in `(0, A]`. Then there are a smooth vector field `W`,
-vanishing outside a compact subset of `N` and along each of these closed orbits, and a countable
-set `C` of reals, such that for every `a ∉ C` and every bound `B`: for each point `x` of `K`
-returning to itself at a time in `(0, A]` and for `z` near `x`, every return of `z` to itself under
-`v + a • W` at a time `t ∈ (0, B]` is nondegenerate, for every section transverse to `v + a • W` at
-`z`. So the closed orbits through `K` of period at most `A` stay closed orbits of `v + a • W`, now
-with all their covers up to period `B` nondegenerate, and every closed orbit of period at most `B`
-passing near the points of `K` on these orbits is nondegenerate. -/
+/-- *The covers of the short closed orbits through a compact set become nondegenerate under one
+generic flow-box dilation.* Let {lean}`v` be a smooth vector field on a smooth manifold with
+finite-dimensional boundaryless model, let {lean}`K` be a compact set and {lean}`A` a time such that
+the trajectories of the points of {lean}`K` are defined on $`[0, A]`, and suppose that every return
+of a point of {lean}`K` to itself at a time in $`(0, A]` is nondegenerate. Let {lean}`N` be a
+neighbourhood of each point of {lean}`K` returning to itself at a time in $`(0, A]`. Then there are
+a smooth vector field $`W`, vanishing outside a compact subset of {lean}`N` and along each of these
+closed orbits, and a countable set $`C` of reals, such that for every $`a \notin C` and every bound
+$`B`: for each point $`x` of {lean}`K` returning to itself at a time in $`(0, A]` and for $`z` near
+$`x`, every return of $`z` to itself under $`v + a \cdot W` at a time $`t \in (0, B]` is
+nondegenerate, for every section transverse to $`v + a \cdot W` at $`z`. So the closed orbits
+through {lean}`K` of period at most {lean}`A` stay closed orbits of $`v + a \cdot W`, now with all
+their covers up to period $`B` nondegenerate, and every closed orbit of period at most $`B` passing
+near the points of {lean}`K` on these orbits is nondegenerate. -/
 theorem exists_contMDiff_eventually_not_hasEigenvalue_returnDerivative_add_smul_of_isCompact
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))

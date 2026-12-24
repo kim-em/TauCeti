@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.Basis
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.TestFunction
 import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis-adapted Euclidean coordinates for extended charts
 
-The equivalence `Module.Basis.euclideanEquivL` identifies a finite-dimensional real model
-space with Euclidean space. In these coordinates `TauCeti.Manifold.chartInvMap` reads a point
-back on the manifold and `TauCeti.Manifold.chartSet` is the part of the chart source over an open
-set of coordinates. A compactly supported smooth function supported there determines a test
-function on that open set.
+The equivalence {name}`Module.Basis.euclideanEquivL` identifies a finite-dimensional real model
+space with Euclidean space. In these coordinates {forward}`TauCeti.Manifold.chartInvMap` reads a
+point back on the manifold and {forward}`TauCeti.Manifold.chartSet` is the part of the chart source
+over an open set of coordinates. A compactly supported smooth function supported there determines a
+test function on that open set.
 
 The coordinate construction is adapted from
 [TauCetiProject/TauCeti#40536](https://github.com/TauCetiProject/TauCeti/pull/40536).
@@ -35,24 +38,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The inverse chart map `(extChartAt I p).symm ∘ (finBasis ℝ E).euclideanEquivL.symm`. -/
+/-- The inverse chart map {lean}`(extChartAt I p).symm ∘ (finBasis ℝ E).euclideanEquivL.symm`. -/
 def chartInvMap (p : M) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) : M :=
   (extChartAt I p).symm ((finBasis ℝ E).euclideanEquivL.symm y)
 
-/-- Unfolding lemma for `chartInvMap`. -/
+/-- Unfolding lemma for {name}`chartInvMap`. -/
 @[simp]
 theorem chartInvMap_apply (p : M) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) :
     chartInvMap (I := I) p y = (extChartAt I p).symm ((finBasis ℝ E).euclideanEquivL.symm y) :=
   (rfl)
 
-/-- The open subset of `(extChartAt I p).source` corresponding to an open coordinate set `Ω`. It
-is an open neighbourhood of `p` whenever `(finBasis ℝ E).euclideanEquivL (extChartAt I p p) ∈ Ω`
-(`mem_chartSet_self`). -/
+/-- The open subset of {lean}`(extChartAt I p).source` corresponding to an open coordinate set
+{lean}`Ω`. It is an open neighbourhood of {lean}`p` whenever
+{lean}`(finBasis ℝ E).euclideanEquivL (extChartAt I p p) ∈ Ω` ({forward}`mem_chartSet_self`). -/
 def chartSet (p : M) (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))) : Set M :=
   (extChartAt I p).source ∩ extChartAt I p ⁻¹' ((finBasis ℝ E).euclideanEquivL.symm '' (Ω : Set _))
 
-/-- A point `x` lies in `chartSet p Ω` if and only if it belongs to `(extChartAt I p).source`
-and its coordinate image `(finBasis ℝ E).euclideanEquivL (extChartAt I p x)` lies in `Ω`. -/
+/-- A point {lean}`x` lies in {lean}`chartSet (I := I) p Ω` if and only if it belongs to
+{lean}`(extChartAt I p).source` and its coordinate image
+{lean}`(finBasis ℝ E).euclideanEquivL (extChartAt I p x)` lies in {lean}`Ω`. -/
 @[simp]
 theorem mem_chartSet_iff {p : M} {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))} {x : M} :
     x ∈ chartSet (I := I) p Ω ↔
@@ -88,31 +92,33 @@ theorem chartInvMap_mem_chartSet {p : M} {Ω : Opens (EuclideanSpace ℝ (Fin (f
   mem_chartSet_iff.2 ⟨(extChartAt I p).map_target (hΩ hy), by
     rwa [euclideanEquivL_extChartAt_chartInvMap (hΩ hy)]⟩
 
-/-- The open chart set corresponding to an open coordinate set `Ω` is open in `M`. -/
+/-- The open chart set corresponding to an open coordinate set {lean}`Ω` is open in {lean}`M`. -/
 theorem isOpen_chartSet (p : M) (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))) :
     IsOpen (chartSet (I := I) p Ω) :=
   isOpen_extChartAt_preimage' p
     ((finBasis ℝ E).euclideanEquivL.symm.toHomeomorph.isOpenMap _ Ω.isOpen)
 
-/-- If the coordinate image of `p` lies in `Ω`, then `p` belongs to `chartSet p Ω`. -/
+/-- If the coordinate image of {lean}`p` lies in {lean}`Ω`, then {lean}`p` belongs to
+{lean}`chartSet (I := I) p Ω`. -/
 theorem mem_chartSet_self (p : M) {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hpΩ : (finBasis ℝ E).euclideanEquivL (extChartAt I p p) ∈ Ω) :
     p ∈ chartSet (I := I) p Ω :=
   mem_chartSet_iff.2 ⟨mem_extChartAt_source p, hpΩ⟩
 
-/-- Every open chart set `chartSet p Ω` is contained in the chart source at `p`. -/
+/-- Every open chart set {lean}`chartSet (I := I) p Ω` is contained in the chart source at
+{lean}`p`. -/
 theorem chartSet_subset_source (p : M) (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))) :
     chartSet (I := I) p Ω ⊆ (extChartAt I p).source :=
   inter_subset_left
 
-/-- The basis-adapted chart coordinates map `chartSet p Ω` into `Ω`. -/
+/-- The basis-adapted chart coordinates map {lean}`chartSet (I := I) p Ω` into {lean}`Ω`. -/
 theorem mapsTo_euclideanEquivL_extChartAt_chartSet (p : M)
     (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))) :
     MapsTo (fun x ↦ (finBasis ℝ E).euclideanEquivL (extChartAt I p x)) (chartSet (I := I) p Ω) Ω :=
   fun _ hx ↦ (mem_chartSet_iff.1 hx).2
 
-/-- The inverse chart `chartInvMap p` maps coordinates in the chart target into the base set of
-the tangent trivialization at `p`. -/
+/-- The inverse chart {lean}`chartInvMap (I := I) p` maps coordinates in the chart target into the
+base set of the tangent trivialization at {lean}`p`. -/
 theorem mapsTo_chartInvMap_baseSet [IsManifold I 1 M] (p : M)
     {s : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hs : MapsTo (finBasis ℝ E).euclideanEquivL.symm s (extChartAt I p).target) :
@@ -128,7 +134,8 @@ theorem continuousOn_chartInvMap (p : M) {s : Set (EuclideanSpace ℝ (Fin (finr
   (continuousOn_extChartAt_symm p).comp
     (finBasis ℝ E).euclideanEquivL.symm.continuous.continuousOn hs
 
-/-- The inverse chart map `chartInvMap p` is smooth on any set mapped into the chart target. -/
+/-- The inverse chart map {lean}`chartInvMap (I := I) p` is smooth on any set mapped into the chart
+target. -/
 theorem contMDiffOn_chartInvMap [IsManifold I ∞ M] (p : M)
     {s : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hs : MapsTo (finBasis ℝ E).euclideanEquivL.symm s (extChartAt I p).target) :
@@ -136,8 +143,8 @@ theorem contMDiffOn_chartInvMap [IsManifold I ∞ M] (p : M)
   (contMDiffOn_extChartAt_symm p).comp
     (finBasis ℝ E).euclideanEquivL.symm.contDiff.contMDiff.contMDiffOn hs
 
-/-- A smooth function of the coordinates on `Ω`, read on `M` through the chart at `p`, is smooth
-on `chartSet p Ω`. -/
+/-- A smooth function of the coordinates on {lean}`Ω`, read on {lean}`M` through the chart at
+{lean}`p`, is smooth on {lean}`chartSet (I := I) p Ω`. -/
 theorem contMDiffOn_comp_euclideanEquivL_extChartAt [IsManifold I ∞ M] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {G : EuclideanSpace ℝ (Fin (finrank ℝ E)) → ℝ} (hG : ContDiffOn ℝ ∞ G Ω) :
@@ -148,8 +155,8 @@ theorem contMDiffOn_comp_euclideanEquivL_extChartAt [IsManifold I ∞ M] (p : M)
       (extChartAt_source I p ▸ chartSet_subset_source p Ω)))
     (mapsTo_euclideanEquivL_extChartAt_chartSet p Ω)
 
-/-- A compactly supported smooth function supported in `chartSet p U` is read in coordinates as a
-test function on `U`. -/
+/-- A compactly supported smooth function supported in {lean}`chartSet (I := I) p U` is read in
+coordinates as a test function on {lean}`U`. -/
 theorem exists_testFunction_eq_chartInvMap [IsManifold I ∞ M]
     (p : M) {U : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hUt : MapsTo (finBasis ℝ E).euclideanEquivL.symm U (extChartAt I p).target) {Φ : C^∞⟮I, M; ℝ⟯}

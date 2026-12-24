@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Foliation.GoodCover
 public import TauCeti.Geometry.Manifold.Foliation.Sliding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plaque chains in a good cover
@@ -15,19 +18,21 @@ A finite list of intermediate charts determines a partial diffeomorphism between
 coordinates of two charts of a good cover. Its source consists of the plaques that can be
 followed along the entire chain. For a countable cover these composites form a countable family.
 
-In the namespace `TauCeti.Foliation.IsGoodFoliationCover`:
+In the namespace {name}`TauCeti.Foliation.IsGoodFoliationCover`:
 
-* `exists_transitionChain_of_isSliding` gives a single composite computing the transverse
-  coordinates of the endpoints of a sliding for all nearby parameters.
-* `exists_isSliding_of_transitionChain` realizes a composite by a sliding between prescribed
-  continuous families of endpoints. The path at the base parameter is constructed along the
-  chain, so this does not prescribe a sliding of a given path.
-* `sameLeaf_iff_exists_transitionChain` identifies the leaves with the orbits of these maps
-  in transverse coordinates.
+* {forward (full := TauCeti.Foliation.IsGoodFoliationCover.exists_transitionChain_of_isSliding)}`exists_transitionChain_of_isSliding`
+  gives a single composite computing the transverse coordinates of the endpoints of a sliding for
+  all nearby parameters.
+* {forward (full := TauCeti.Foliation.IsGoodFoliationCover.exists_isSliding_of_transitionChain)}`exists_isSliding_of_transitionChain`
+  realizes a composite by a sliding between prescribed continuous families of endpoints. The path at
+  the base parameter is constructed along the chain, so this does not prescribe a sliding of a given
+  path.
+* {forward (full := TauCeti.Foliation.IsGoodFoliationCover.sameLeaf_iff_exists_transitionChain)}`sameLeaf_iff_exists_transitionChain`
+  identifies the leaves with the orbits of these maps in transverse coordinates.
 
 ## References
 
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008),
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008),
   §2.2, arXiv:math/0504095v2, pp. 8–11 (holonomy and transverse transition maps).
 -/
 
@@ -48,8 +53,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {φ : α → PartialDiffeomorph I 𝓘(ℝ, P × Q) M (P × Q) m}
   (h : F.IsGoodFoliationCover φ)
 
-/-- Compose transverse transitions from `i` to `j`, visiting the listed intermediate charts
-in order. The empty list gives the direct transition on the overlap of `i` and `j`. -/
+/-- Compose transverse transitions from {lean}`i` to {lean}`j`, visiting the listed intermediate
+charts in order. The empty list gives the direct transition on the overlap of {lean}`i` and
+{lean}`j`. -/
 def transitionChain (h : F.IsGoodFoliationCover φ) (i j : α) :
     List α → PartialDiffeomorph 𝓘(ℝ, Q) 𝓘(ℝ, Q) Q Q m
   | [] => h.transition i j
@@ -149,7 +155,7 @@ private theorem exists_isSliding_to_overlap (hm : 1 ≤ m)
 /-- If two locally continuous families of points are related in transverse coordinates by
 a fixed transition chain near the base parameter, there is a sliding between them with the
 prescribed endpoint map. On the target side continuity is required only of the composite
-`ι₁ ∘ f`. -/
+$`\iota_1 \circ f`. -/
 theorem exists_isSliding_of_transitionChain (hm : 1 ≤ m)
     (h₀ : ∀ᶠ z in 𝓝 z₀, ContinuousAt ι₀ z) (h₁ : ∀ᶠ z in 𝓝 z₀, ContinuousAt (ι₁ ∘ f) z)
     (hi : ι₀ z₀ ∈ (φ i).source) (hj : ι₁ (f z₀) ∈ (φ j).source) {l : List α}

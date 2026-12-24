@@ -9,76 +9,91 @@ public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Manifold.Flow.Locality
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse shifts in a flow box
 
-In a flow box a nonvanishing vector field is a constant field `u` on a real normed space `E`. Fix
-a continuous linear functional `ℓ` with `ℓ u = 1`, so that `s = ℓ z` is the time coordinate along
-`u` and `P z = z - ℓ z • u` is the transverse coordinate, in `ker ℓ`. For a function `Ψ : ℝ → ℝ`
-and a vector `w : E`, the **transverse shift field**
+In a flow box a nonvanishing vector field is a constant field $`u` on a real normed space $`E`. Fix
+a continuous linear functional $`\mathcal{l}` with $`\mathcal{l} u = 1`, so that
+$`s = \mathcal{l} z` is the time coordinate along $`u` and $`P z = z - \mathcal{l} z \cdot u` is the
+transverse coordinate, in $`\ker \mathcal{l}`. For a function $`\Psi : \mathbb{R} \to \mathbb{R}`
+and a vector $`w : E`, the *transverse shift field*
 
-`V_w(z) = u + Ψ'(ℓ z) • (w - ℓ w • u)`  (`TauCeti.transverseShiftField u ℓ Ψ w`)
+$`V_w(z) = u + \Psi'(\mathcal{l} z) \cdot (w - \mathcal{l} w \cdot u)`
+($`\operatorname{transverseShiftField}(u, \ell, \Psi, w)`)
 
-keeps the speed `1` in the time coordinate and pushes the transverse coordinate in the direction
-`P w` at the rate `Ψ'(s)`. Its flow is explicit (`TauCeti.flowOf_transverseShiftField`):
+keeps the speed $`1` in the time coordinate and pushes the transverse coordinate in the direction
+$`P w` at the rate $`\Psi'(s)`. Its flow is explicit
+({forward}`TauCeti.flowOf_transverseShiftField`):
 
-`φ_t(z) = z + t • u + (Ψ(ℓ z + t) - Ψ(ℓ z)) • (w - ℓ w • u)`
+$`\varphi_t(z) = z + t \cdot u + (\Psi(\mathcal{l} z + t) - \Psi(\mathcal{l} z)) \cdot (w - \mathcal{l} w \cdot u)`
 
-(`TauCeti.transverseShift u ℓ Ψ w t z`). The time coordinate advances by `t` and the transverse
-coordinate is translated by `(Ψ(ℓ z + t) - Ψ(ℓ z)) • P w`. In particular the field is complete
-(`TauCeti.isCompleteVectorField_transverseShiftField`), and for a step `Ψ` from `0` to `1` the
-time map across the slab where `Ψ' ≠ 0` is the translation by `P w` followed by the flow of `u`
-(`TauCeti.transverseShift_eq_add_add`). The field depends linearly on `w` up to the constant `u`,
-and its time maps are smooth jointly in `w`, the time and the point
-(`TauCeti.contDiff_transverseShift_uncurry`), with derivative `(Ψ(ℓ z + t) - Ψ(ℓ z)) • P` in `w`
-(`TauCeti.hasFDerivAt_transverseShift_param`). Only the field near a trajectory segment matters:
-any `C¹` field agreeing with the shift field on an open set containing the segment from `z` to
-`φ_t(z)` has the same time-`t` map near `z` (`TauCeti.flowOf_eventuallyEq_transverseShift_of_eqOn`).
+($`\operatorname{transverseShift}(u, \ell, \Psi, w, t, z)`). The time coordinate advances by $`t`
+and the transverse coordinate is translated by
+$`(\Psi(\mathcal{l} z + t) - \Psi(\mathcal{l} z)) \cdot P w`. In particular the field is complete
+({forward}`TauCeti.isCompleteVectorField_transverseShiftField`), and for a step $`\Psi` from $`0` to
+$`1` the time map across the slab where $`\Psi' \ne 0` is the translation by $`P w` followed by the
+flow of $`u` ({forward}`TauCeti.transverseShift_eq_add_add`). The field depends linearly on $`w` up
+to the constant $`u`, and its time maps are smooth jointly in $`w`, the time and the point
+({forward}`TauCeti.contDiff_transverseShift_uncurry`), with derivative
+$`(\Psi(\mathcal{l} z + t) - \Psi(\mathcal{l} z)) \cdot P` in $`w`
+({forward}`TauCeti.hasFDerivAt_transverseShift_param`). Only the field near a trajectory segment
+matters: any $`C^1` field agreeing with the shift field on an open set containing the segment from
+$`z` to $`\varphi_t(z)` has the same time-$`t` map near $`z`
+({forward}`TauCeti.flowOf_eventuallyEq_transverseShift_of_eqOn`).
 
-**Cut-off shifts along an axis segment.** Let `v` be a `C¹` field on a finite-dimensional space
-equal to `u` on an open set `U` containing the axis segment `[0, σ] • u`, as in a chart
+*Cut-off shifts along an axis segment.* Let $`v` be a $`C^1` field on a finite-dimensional space
+equal to $`u` on an open set $`U` containing the axis segment $`[0, \sigma] \cdot u`, as in a chart
 straightening a vector field along a trajectory. There is a smooth compactly supported family of
-linear maps `Z : E → (E →L[ℝ] E)`, supported in `U` and in the middle third
-`σ / 3 < ℓ z < 2 σ / 3` of the slab, such that for all small `w` and `z` the trajectory of `z` under
-the field `x ↦ v x + Z x w` stays in `U` up to time `σ`, and its time-`σ` map is
+continuous linear maps $`Z : E \to (E \to_{L[\mathbb{R}]} E)`,
+supported in $`U` and in the middle third
+$`\sigma / 3 < \mathcal{l} z < 2 \sigma / 3` of the slab, such that for all small $`w` and $`z` the
+trajectory of $`z` under the field $`x \mapsto v x + Z x w` stays in $`U` up to time $`\sigma`, and
+its time-$`\sigma` map is
 
-`z ↦ z + σ • u + (w - ℓ w • u)`
+$`z \mapsto z + \sigma \cdot u + (w - \mathcal{l} w \cdot u)`
 
-(`TauCeti.exists_contDiff_flowOf_add_apply_eq`). The family is linear in the parameter `w`, equal
-to `v` at `w = 0`, and its time-`σ` map is the time-`σ` map of `u` followed by a translation in the
-transverse direction `P w`. Its derivative in `w` is the projection `P = 1 - ℓ.smulRight u` onto
-`ker ℓ`, which is onto `ker ℓ`: these variations move the time-`σ` image of a point in every
-direction transverse to the field. This is the property used in the Kupka–Smale theorem to make
-the fixed-point equation of the return map of a closed orbit transverse by a finite-dimensional
-family of perturbations, whereas the dilations of
-`TauCeti.Geometry.Manifold.Flow.Transverse.Dilation` keep the orbit and rescale its linearized
-return map.
+({forward}`TauCeti.exists_contDiff_flowOf_add_apply_eq`). The family is linear in the parameter
+$`w`, equal to $`v` at $`w = 0`, and its time-$`\sigma` map is the time-$`\sigma` map of $`u`
+followed by a translation in the transverse direction $`P w`. Its derivative in $`w` is the
+projection $`P`, given by $`P(x) = x - \ell(x) \cdot u` onto $`\ker \mathcal{l}`, which is onto
+$`\ker \mathcal{l}`: these variations move the time-$`\sigma` image of a point in every direction
+transverse to the field. This is the property used in the Kupka–Smale theorem to make the
+fixed-point equation of the return map of a closed orbit transverse by a finite-dimensional family
+of perturbations, whereas the dilations of
+{module -checked}`TauCeti.Geometry.Manifold.Flow.Transverse.Dilation` keep the orbit and rescale its
+linearized return map.
 
 ## Main definitions
 
-* `TauCeti.transverseShiftField u ℓ Ψ w`: the field `z ↦ u + Ψ'(ℓ z) • (w - ℓ w • u)`.
-* `TauCeti.transverseShift u ℓ Ψ w t`: its explicit time-`t` map.
+* $`\operatorname{transverseShiftField}(u, \ell, \Psi, w)`: the field
+  $`z \mapsto u + \Psi'(\mathcal{l} z) \cdot (w - \mathcal{l} w \cdot u)`.
+* $`\operatorname{transverseShift}(u, \ell, \Psi, w, t)`: its explicit time-$`t` map.
 
 ## Main results
 
-* `TauCeti.flowOf_transverseShiftField`: the maximal flow of the shift field is `transverseShift`.
-* `TauCeti.isCompleteVectorField_transverseShiftField`: the shift field is complete.
-* `TauCeti.hasFDerivAt_transverseShift`, `TauCeti.hasFDerivAt_transverseShift_param`,
-  `TauCeti.contDiff_transverseShift_uncurry`: the derivatives of the time maps in the point and in
-  the parameter, and their joint smoothness.
-* `TauCeti.flowOf_eq_transverseShift_of_eqOn`,
-  `TauCeti.flowOf_eventuallyEq_transverseShift_of_eqOn`: the same time map for every `C¹` field
-  agreeing with the shift field near a trajectory segment.
-* `TauCeti.exists_contDiff_flowOf_add_apply_eq`: a smooth compactly supported family, linear in
-  the parameter `w`, of variations of a field equal to `u` near an axis segment, whose time-`σ`
-  maps near `0` are `z ↦ z + σ • u + (w - ℓ w • u)`.
+* {forward}`TauCeti.flowOf_transverseShiftField`: the maximal flow of the shift field is
+  {forward (full := TauCeti.transverseShift)}`transverseShift`.
+* {forward}`TauCeti.isCompleteVectorField_transverseShiftField`: the shift field is complete.
+* {forward}`TauCeti.hasFDerivAt_transverseShift`,
+  {forward}`TauCeti.hasFDerivAt_transverseShift_param`,
+  {forward}`TauCeti.contDiff_transverseShift_uncurry`: the derivatives of the time maps in the point
+  and in the parameter, and their joint smoothness.
+* {forward}`TauCeti.flowOf_eq_transverseShift_of_eqOn`,
+  {forward}`TauCeti.flowOf_eventuallyEq_transverseShift_of_eqOn`: the same time map for every $`C^1`
+  field agreeing with the shift field near a trajectory segment.
+* {forward}`TauCeti.exists_contDiff_flowOf_add_apply_eq`: a smooth compactly supported family,
+  linear in the parameter $`w`, of variations of a field equal to $`u` near an axis segment, whose
+  time-$`\sigma` maps near $`0` are $`z \mapsto z + \sigma \cdot u + (w - \mathcal{l} w \cdot u)`.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations 3
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations 3
   (1967), 214–227, §2 (local perturbations of closed orbits in flow boxes).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3, §§3–4
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3, §§3–4
   (the Kupka–Smale theorem).
 -/
 
@@ -97,9 +112,11 @@ section Definitions
 
 variable (u : E) (ℓ : E →L[ℝ] ℝ) (Ψ : ℝ → ℝ)
 
-/-- The **transverse shift field** `z ↦ u + Ψ'(ℓ z) • (w - ℓ w • u)`. When `ℓ u = 1` it moves
-the time coordinate `ℓ z` at speed `1` and pushes the transverse coordinate `z - ℓ z • u` in the
-direction `w - ℓ w • u` at the rate `Ψ'(ℓ z)`; where `Ψ' = 0` it is the constant field `u`. -/
+/-- The *transverse shift field*
+$`z \mapsto u + \Psi'(\mathcal{l} z) \cdot (w - \mathcal{l} w \cdot u)`. When {lean}`ℓ u = 1` it
+moves the time coordinate {lean}`ℓ z` at speed $`1` and pushes the transverse coordinate
+{lean}`z - ℓ z • u` in the direction {lean}`w - ℓ w • u` at the rate $`\Psi'(\mathcal{l} z)`; where
+$`\Psi' = 0` it is the constant field {lean}`u`. -/
 def transverseShiftField (w z : E) : E :=
   u + deriv Ψ (ℓ z) • (w - ℓ w • u)
 
@@ -107,8 +124,9 @@ theorem transverseShiftField_apply (w z : E) :
     transverseShiftField u ℓ Ψ w z = u + deriv Ψ (ℓ z) • (w - ℓ w • u) :=
   (rfl)
 
-/-- The explicit time-`t` map `z ↦ z + t • u + (Ψ(ℓ z + t) - Ψ(ℓ z)) • (w - ℓ w • u)` of the
-transverse shift field (`TauCeti.flowOf_transverseShiftField`). -/
+/-- The explicit time-{lean}`t` map
+$`z \mapsto z + t \cdot u + (\Psi(\mathcal{l} z + t) - \Psi(\mathcal{l} z)) \cdot (w - \mathcal{l} w \cdot u)`
+of the transverse shift field ({forward}`TauCeti.flowOf_transverseShiftField`). -/
 def transverseShift (w : E) (t : ℝ) (z : E) : E :=
   z + t • u + (Ψ (ℓ z + t) - Ψ (ℓ z)) • (w - ℓ w • u)
 
@@ -122,29 +140,29 @@ variable {u : E} {ℓ : E →L[ℝ] ℝ} {Ψ : ℝ → ℝ}
 
 section Field
 
-/-- Where `Ψ'` vanishes, the transverse shift field is the constant field `u`. -/
+/-- Where $`\Psi'` vanishes, the transverse shift field is the constant field {lean}`u`. -/
 theorem transverseShiftField_eq_of_deriv_eq_zero (w : E) {z : E} (h : deriv Ψ (ℓ z) = 0) :
     transverseShiftField u ℓ Ψ w z = u := by
   simp [transverseShiftField_apply, h]
 
-/-- The shift field in the direction `0` is the constant field `u`. -/
+/-- The shift field in the direction $`0` is the constant field {lean}`u`. -/
 @[simp]
 theorem transverseShiftField_zero (z : E) : transverseShiftField u ℓ Ψ 0 z = u := by
   simp [transverseShiftField_apply]
 
-/-- A `C^(n+1)` profile gives a transverse shift field that is `C^n` jointly in the direction and
+/-- A $`C^{n+1}` profile gives a transverse shift field that is $`C^n` jointly in the direction and
 the point. -/
 theorem contDiff_transverseShiftField_uncurry {n : WithTop ℕ∞} (hΨ : ContDiff ℝ (n + 1) Ψ) :
     ContDiff ℝ n fun p : E × E ↦ transverseShiftField u ℓ Ψ p.1 p.2 :=
   contDiff_const.add ((hΨ.deriv'.comp (ℓ.contDiff.comp contDiff_snd)).smul
     (contDiff_fst.sub ((ℓ.contDiff.comp contDiff_fst).smul contDiff_const)))
 
-/-- A `C^(n+1)` profile gives a `C^n` transverse shift field. -/
+/-- A $`C^{n+1}` profile gives a $`C^n` transverse shift field. -/
 theorem contDiff_transverseShiftField {n : WithTop ℕ∞} (hΨ : ContDiff ℝ (n + 1) Ψ) (w : E) :
     ContDiff ℝ n (transverseShiftField u ℓ Ψ w) :=
   (contDiff_transverseShiftField_uncurry hΨ).comp (contDiff_const.prodMk contDiff_id)
 
-/-- A `C^(n+1)` profile gives a `C^n` transverse shift field, as a section of the tangent
+/-- A $`C^{n+1}` profile gives a $`C^n` transverse shift field, as a section of the tangent
 bundle. -/
 theorem contMDiff_transverseShiftField {n : WithTop ℕ∞} (hΨ : ContDiff ℝ (n + 1) Ψ) (w : E) :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent n
@@ -156,37 +174,37 @@ end Field
 
 section Map
 
-/-- The time-`t` map advances the time coordinate by `t`. -/
+/-- The time-{lean}`t` map advances the time coordinate by {lean}`t`. -/
 @[simp]
 theorem apply_transverseShift (hu : ℓ u = 1) (w : E) (t : ℝ) (z : E) :
     ℓ (transverseShift u ℓ Ψ w t z) = ℓ z + t := by
   simp [transverseShift_apply, hu]
 
-/-- The shift in the direction `0` is the flow of the constant field `u`. -/
+/-- The shift in the direction $`0` is the flow of the constant field {lean}`u`. -/
 @[simp]
 theorem transverseShift_zero (t : ℝ) (z : E) : transverseShift u ℓ Ψ 0 t z = z + t • u := by
   simp [transverseShift_apply]
 
-/-- If `Ψ` takes the same value at `ℓ z` and `ℓ z + t`, the time-`t` map translates `z` by
-`t • u`, as the flow of the constant field `u` does. -/
+/-- If {lean}`Ψ` takes the same value at {lean}`ℓ z` and {lean}`ℓ z + t`, the time-{lean}`t` map
+translates {lean}`z` by $`t \cdot u`, as the flow of the constant field {lean}`u` does. -/
 theorem transverseShift_eq_add_smul (w : E) {t : ℝ} {z : E} (h : Ψ (ℓ z + t) = Ψ (ℓ z)) :
     transverseShift u ℓ Ψ w t z = z + t • u := by
   simp [transverseShift_apply, h]
 
-/-- At time `0` the map `transverseShift` is the identity. -/
+/-- At time $`0` the map {name}`transverseShift` is the identity. -/
 @[simp]
 theorem transverseShift_time_zero (w z : E) : transverseShift u ℓ Ψ w 0 z = z :=
   (transverseShift_eq_add_smul w (by simp)).trans (by simp)
 
-/-- **Crossing the slab.** If `Ψ` is `0` at `ℓ z` and `1` at `ℓ z + t`, the time-`t` map is the
-flow of `u` followed by the translation by `w - ℓ w • u`. -/
+/-- *Crossing the slab.* If {lean}`Ψ` is $`0` at {lean}`ℓ z` and $`1` at {lean}`ℓ z + t`, the
+time-{lean}`t` map is the flow of {lean}`u` followed by the translation by {lean}`w - ℓ w • u`. -/
 theorem transverseShift_eq_add_add (w : E) {t : ℝ} {z : E} (h₀ : Ψ (ℓ z) = 0)
     (h₁ : Ψ (ℓ z + t) = 1) :
     transverseShift u ℓ Ψ w t z = z + t • u + (w - ℓ w • u) := by
   simp [transverseShift_apply, h₀, h₁]
 
-/-- Each orbit `t ↦ transverseShift u ℓ Ψ w t z` of a differentiable profile is an integral curve
-of the transverse shift field. -/
+/-- Each orbit {lean}`fun t ↦ transverseShift u ℓ Ψ w t z` of a differentiable profile is an
+integral curve of the transverse shift field. -/
 theorem isMIntegralCurve_transverseShift (hu : ℓ u = 1) (hΨ : Differentiable ℝ Ψ) (w z : E) :
     IsMIntegralCurve (I := 𝓘(ℝ, E)) (fun t ↦ transverseShift u ℓ Ψ w t z)
       (transverseShiftField u ℓ Ψ w) := by
@@ -203,8 +221,10 @@ theorem isMIntegralCurve_transverseShift (hu : ℓ u = 1) (hΨ : Differentiable 
   refine (h.congr_deriv ?_).hasFDerivAt.hasMFDerivAt
   rw [transverseShiftField_apply, apply_transverseShift hu]
 
-/-- **The derivative in the point.** The time-`t` map of a profile differentiable at `ℓ z` and
-`ℓ z + t` has derivative `ζ ↦ ζ + (Ψ'(ℓ z + t) - Ψ'(ℓ z)) ℓ ζ • (w - ℓ w • u)` at `z`. -/
+/-- *The derivative in the point.* The time-{lean}`t` map of a profile differentiable at {lean}`ℓ z`
+and {lean}`ℓ z + t` has derivative
+$`\zeta \mapsto \zeta + (\Psi'(\mathcal{l} z + t) - \Psi'(\mathcal{l} z)) \mathcal{l} \zeta \cdot (w - \mathcal{l} w \cdot u)`
+at {lean}`z`. -/
 theorem hasFDerivAt_transverseShift (w : E) {t : ℝ} {z : E} (hΨz : DifferentiableAt ℝ Ψ (ℓ z))
     (hΨzt : DifferentiableAt ℝ Ψ (ℓ z + t)) :
     HasFDerivAt (transverseShift u ℓ Ψ w t)
@@ -220,15 +240,15 @@ theorem hasFDerivAt_transverseShift (w : E) {t : ℝ} {z : E} (hΨz : Differenti
   · ext ζ
     simp [mul_smul]
 
-/-- Where `Ψ'` vanishes at both ends, the time-`t` map has derivative the identity. -/
+/-- Where $`\Psi'` vanishes at both ends, the time-{lean}`t` map has derivative the identity. -/
 theorem hasFDerivAt_transverseShift_of_deriv_eq_zero (w : E) {t : ℝ} {z : E}
     (hΨz : DifferentiableAt ℝ Ψ (ℓ z)) (hΨzt : DifferentiableAt ℝ Ψ (ℓ z + t))
     (h₀ : deriv Ψ (ℓ z) = 0) (h₁ : deriv Ψ (ℓ z + t) = 0) :
     HasFDerivAt (transverseShift u ℓ Ψ w t) (1 : E →L[ℝ] E) z := by
   simpa [h₀, h₁] using hasFDerivAt_transverseShift w hΨz hΨzt
 
-/-- **The derivative in the direction.** The time-`t` map is affine in the direction `w`, with
-linear part `(Ψ(ℓ z + t) - Ψ(ℓ z)) • (1 - ℓ.smulRight u)`. -/
+/-- *The derivative in the direction.* The time-{lean}`t` map is affine in the direction {lean}`w`,
+with linear part {lean}`(Ψ (ℓ z + t) - Ψ (ℓ z)) • (1 - ℓ.smulRight u)`. -/
 theorem hasFDerivAt_transverseShift_param (w : E) (t : ℝ) (z : E) :
     HasFDerivAt (fun w ↦ transverseShift u ℓ Ψ w t z)
       ((Ψ (ℓ z + t) - Ψ (ℓ z)) • (1 - ℓ.smulRight u)) w := by
@@ -237,7 +257,7 @@ theorem hasFDerivAt_transverseShift_param (w : E) (t : ℝ) (z : E) :
   funext w
   simp [transverseShift_apply]
 
-/-- A `C^n` profile gives time maps that are `C^n` jointly in the direction, the time and the
+/-- A $`C^n` profile gives time maps that are $`C^n` jointly in the direction, the time and the
 point. -/
 theorem contDiff_transverseShift_uncurry {n : WithTop ℕ∞} (hΨ : ContDiff ℝ n Ψ) :
     ContDiff ℝ n fun p : E × ℝ × E ↦ transverseShift u ℓ Ψ p.1 p.2.1 p.2.2 := by
@@ -251,8 +271,9 @@ end Map
 
 section Flow
 
-/-- **The flow of the transverse shift field** of a `C²` profile is the explicit map
-`z ↦ z + t • u + (Ψ(ℓ z + t) - Ψ(ℓ z)) • (w - ℓ w • u)`. -/
+/-- *The flow of the transverse shift field* of a $`C^2` profile is the explicit map
+$`z \mapsto z + t \cdot u + (\Psi(\mathcal{l} z + t) - \Psi(\mathcal{l} z)) \cdot (w - \mathcal{l} w \cdot u)`.
+-/
 @[simp]
 theorem flowOf_transverseShiftField (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2 Ψ) (w : E) (t : ℝ)
     (z : E) :
@@ -260,7 +281,7 @@ theorem flowOf_transverseShiftField (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2 Ψ) (
   simpa using flowOf_eq_of_isMIntegralCurve (contMDiff_transverseShiftField hΨ w)
     (isMIntegralCurve_transverseShift hu (hΨ.differentiable two_ne_zero) w z) t
 
-/-- The transverse shift field of a `C²` profile is complete. -/
+/-- The transverse shift field of a $`C^2` profile is complete. -/
 theorem isCompleteVectorField_transverseShiftField (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2 Ψ) (w : E) :
     IsCompleteVectorField (I := 𝓘(ℝ, E)) (transverseShiftField u ℓ Ψ w) :=
   (isCompleteVectorField_iff_exists_isMIntegralCurve (contMDiff_transverseShiftField hΨ w)).mpr
@@ -269,9 +290,9 @@ theorem isCompleteVectorField_transverseShiftField (hu : ℓ u = 1) (hΨ : ContD
 
 variable [CompleteSpace E] {W : E → E} {U : Set E}
 
-/-- A `C¹` field agreeing with the transverse shift field of a `C²` profile on an open set
-containing the trajectory segment of the shift field from `z` to its time-`t` image has, near
-`(t, z)`, the same flow as the transverse shift field. -/
+/-- A $`C^1` field agreeing with the transverse shift field of a $`C^2` profile on an open set
+containing the trajectory segment of the shift field from {lean}`z` to its time-{lean}`t` image has,
+near $`(t, z)`, the same flow as the transverse shift field. -/
 private theorem eventually_flowOf_eq_transverseShiftField_of_eqOn (hu : ℓ u = 1)
     (hΨ : ContDiff ℝ 2 Ψ) {w : E}
     (hW : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
@@ -285,10 +306,10 @@ private theorem eventually_flowOf_eq_transverseShiftField_of_eqOn (hu : ℓ u = 
     ((isCompleteVectorField_transverseShiftField hu hΨ w).mem_flowDomain t z)
     fun τ hτ ↦ by simpa [flowOf_transverseShiftField hu hΨ] using hzU τ hτ
 
-/-- **Locality at a point.** Let `W` be a `C¹` field agreeing with the transverse shift field of a
-`C²` profile on an open set `U` containing the trajectory segment of the shift field from `z` to
-its time-`t` image. Then the flow of `W` is defined at `(t, z)` and carries `z` to the same
-point `transverseShift u ℓ Ψ w t z`. -/
+/-- *Locality at a point.* Let {lean}`W` be a $`C^1` field agreeing with the transverse shift field
+of a $`C^2` profile on an open set {lean}`U` containing the trajectory segment of the shift field
+from {lean}`z` to its time-{lean}`t` image. Then the flow of {lean}`W` is defined at $`(t, z)` and
+carries {lean}`z` to the same point {lean}`transverseShift u ℓ Ψ w t z`. -/
 theorem flowOf_eq_transverseShift_of_eqOn (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2 Ψ) {w : E}
     (hW : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
       (fun z : E ↦ (⟨z, W z⟩ : TangentBundle 𝓘(ℝ, E) E)))
@@ -300,10 +321,10 @@ theorem flowOf_eq_transverseShift_of_eqOn (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2
     (eventually_flowOf_eq_transverseShiftField_of_eqOn hu hΨ hW hU hWU hzU).self_of_nhds
   exact ⟨hdom, heq.trans (flowOf_transverseShiftField hu hΨ w t z)⟩
 
-/-- **Locality near a point.** Let `W` be a `C¹` field agreeing with the transverse shift field of
-a `C²` profile on an open set `U` containing the trajectory segment of the shift field from `z` to
-its time-`t` image. Then near `z` the time-`t` map of `W` is the explicit map
-`transverseShift u ℓ Ψ w t`. -/
+/-- *Locality near a point.* Let {lean}`W` be a $`C^1` field agreeing with the transverse shift
+field of a $`C^2` profile on an open set {lean}`U` containing the trajectory segment of the shift
+field from {lean}`z` to its time-{lean}`t` image. Then near {lean}`z` the time-{lean}`t` map of
+{lean}`W` is the explicit map {lean}`transverseShift u ℓ Ψ w t`. -/
 theorem flowOf_eventuallyEq_transverseShift_of_eqOn (hu : ℓ u = 1) (hΨ : ContDiff ℝ 2 Ψ) {w : E}
     (hW : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1
       (fun z : E ↦ (⟨z, W z⟩ : TangentBundle 𝓘(ℝ, E) E)))
@@ -322,8 +343,8 @@ variable [FiniteDimensional ℝ E] {U : Set E}
 
 omit [FiniteDimensional ℝ E] in
 /-- The points of the trajectory segments of the shift field starting near the axis stay near the
-axis: `transverseShift u ℓ Ψ w τ z` is within `‖z‖ + 2 ‖P‖ ‖w‖` of `τ • u` when `|Ψ| ≤ 1`, for the
-transverse projection `P = 1 - ℓ.smulRight u`. -/
+axis: {lean}`transverseShift u ℓ Ψ w τ z` is within $`\|z\| + 2 \|P\| \|w\|` of $`\tau \cdot u` when
+$`|\Psi| \le 1`, for the transverse projection $`P`, that is {lean}`1 - ℓ.smulRight u`. -/
 private theorem dist_transverseShift_smul_le (hΨb : ∀ r, |Ψ r| ≤ 1) (w : E) (τ : ℝ) (z : E) :
     dist (transverseShift u ℓ Ψ w τ z) (τ • u) ≤ ‖z‖ + 2 * ‖1 - ℓ.smulRight u‖ * ‖w‖ := by
   have hc : |Ψ (ℓ z + τ) - Ψ (ℓ z)| ≤ 2 :=
@@ -344,9 +365,11 @@ private theorem dist_transverseShift_smul_le (hΨb : ∀ r, |Ψ r| ≤ 1) (w : E
     _ = ‖z‖ + 2 * ‖1 - ℓ.smulRight u‖ * ‖w‖ := by ring
 
 omit [FiniteDimensional ℝ E] in
-/-- Where `v = u`, the field `x ↦ v x + χ x • Ψ'(ℓ x) • (w - ℓ w • u)` is the shift field of `Ψ` in
-the direction `w` at the points near which `χ = 1`, and at the points outside the closed slab
-`a ≤ ℓ x ≤ b` when `Ψ'` vanishes outside `(a, b)`. -/
+/-- Where $`v = u`, the field
+$`x \mapsto v x + \chi x \cdot \Psi'(\mathcal{l} x) \cdot (w - \mathcal{l} w \cdot u)` is the shift
+field of {lean}`Ψ` in the direction {lean}`w` at the points near which $`\chi = 1`, and at the
+points outside the closed slab $`a \le \mathcal{l} x \le b` when $`\Psi'` vanishes outside
+$`(a, b)`. -/
 private theorem eqOn_add_apply_transverseShiftField {v : E → E} (hvU : ∀ z ∈ U, v z = u)
     {a b : ℝ} (hΨ' : ∀ r ∉ Ioo a b, deriv Ψ r = 0) (χ : E → ℝ) (w : E) :
     EqOn (fun x ↦ v x + (χ x • (deriv Ψ (ℓ x) • (1 - ℓ.smulRight u))) w)
@@ -358,9 +381,10 @@ private theorem eqOn_add_apply_transverseShiftField {v : E → E} (hvU : ∀ z �
   · simp [hΨ' _ fun h ↦ hx (Ioo_subset_Icc_self h)]
 
 omit [FiniteDimensional ℝ E] in
-/-- A trajectory segment of the shift field staying within `min ε₀ ε₁` of the axis lies in a set
-`A` containing the `ε₀`-thickening of the axis segment `[0, σ] • u`, and lies near the axis segment
-`[a - ℓ z, b - ℓ z] • u` while it crosses the slab `a ≤ ℓ x ≤ b`. -/
+/-- A trajectory segment of the shift field staying within {lean}`min ε₀ ε₁` of the axis lies in a
+set {lean}`A` containing the {lean}`ε₀`-thickening of the axis segment $`[0, \sigma] \cdot u`, and
+lies near the axis segment $`[a - \mathcal{l} z, b - \mathcal{l} z] \cdot u` while it crosses the
+slab $`a \le \mathcal{l} x \le b`. -/
 private theorem transverseShift_mem_inter_union (hu : ℓ u = 1) {w z : E} {σ a b ε₀ ε₁ : ℝ}
     {A B : Set E} (hA : thickening ε₀ ((fun s : ℝ ↦ s • u) '' Icc 0 σ) ⊆ A)
     (hB : thickening ε₁ ((fun s : ℝ ↦ s • u) '' Icc (a - ℓ z) (b - ℓ z)) ⊆ B)
@@ -375,13 +399,15 @@ private theorem transverseShift_mem_inter_union (hu : ℓ u = 1) {w z : E} {σ a
       rfl⟩, (hnear τ).trans_le (min_le_right _ _)⟩))
   · exact Or.inr hs
 
-/-- **Realizing transverse shifts.** Let `v` be a `C¹` field on a finite-dimensional space, equal to
-the constant field `u` on an open set `U` containing the axis segment `[0, σ] • u`, with
-`ℓ u = 1` and `σ > 0`. There is a smooth compactly supported family `Z : E → (E →L[ℝ] E)` of linear
-maps, supported in `U` and vanishing outside the middle third `σ / 3 < ℓ z < 2 σ / 3` of the slab,
-such that for all `w` and `z` of norm less than some `δ > 0` the time-`σ` map of the field
-`x ↦ v x + Z x w` is defined at `z`, the trajectory of `z` stays in `U` up to time `σ`, and the
-time-`σ` map carries `z` to `z + σ • u + (w - ℓ w • u)`. -/
+/-- *Realizing transverse shifts.* Let {lean}`v` be a $`C^1` field on a finite-dimensional space,
+equal to the constant field {lean}`u` on an open set {lean}`U` containing the axis segment
+$`[0, \sigma] \cdot u`, with {lean}`ℓ u = 1` and $`\sigma > 0`. There is a smooth compactly
+supported family $`Z`, a map from $`E` to the continuous $`\mathbb{R}`-linear maps from $`E` to
+$`E`, of linear maps, supported in {lean}`U` and vanishing outside the middle third
+$`\sigma / 3 < \mathcal{l} z < 2 \sigma / 3` of the slab, such that for all $`w` and $`z` of norm
+less than some $`\delta > 0` the time-{lean}`σ` map of the field $`x \mapsto v x + Z x w` is defined
+at $`z`, the trajectory of $`z` stays in {lean}`U` up to time {lean}`σ`, and the time-{lean}`σ` map
+carries $`z` to $`z + \sigma \cdot u + (w - \mathcal{l} w \cdot u)`. -/
 theorem exists_contDiff_flowOf_add_apply_eq (hu : ℓ u = 1) {v : E → E}
     (hv : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent 1 (fun z : E ↦ (⟨z, v z⟩ : TangentBundle 𝓘(ℝ, E) E)))
     (hU : IsOpen U) (hvU : ∀ z ∈ U, v z = u) {σ : ℝ} (hσ : 0 < σ)

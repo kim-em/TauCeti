@@ -10,79 +10,88 @@ public import TauCeti.Geometry.Manifold.GroupAction.Slice.Tube
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Exponential
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Exponential
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of proper actions from equivariant local additions
 
-Let a real Lie group `G` act smoothly and properly on a manifold `M`, and let `K` be the stabilizer
-of a point `x`. A *local addition* is a smooth map `η` from a neighbourhood of the zero section in
-the tangent bundle to `M` with `η 0_y = y`, such as the exponential map of a Riemannian metric
-(Kriegl–Michor, §42.4). Following Diez–Rudolph, a slice at `x` is obtained by moving from `x` in
-the directions normal to the orbit along such an `η`:
+Let a real Lie group $`G` act smoothly and properly on a manifold $`M`, and let $`K` be the
+stabilizer of a point $`x`. A _local addition_ is a smooth map $`\eta` from a neighbourhood of the
+zero section in the tangent bundle to $`M` with $`\eta 0_y = y`, such as the exponential map of a
+Riemannian metric (Kriegl–Michor, §42.4). Following Diez–Rudolph, a slice at $`x` is obtained by
+moving from $`x` in the directions normal to the orbit along such an $`\eta`:
 
-`S = {η v | v ∈ N_x, v small}`,
+$`S = \{\eta(v) \mid v \in N_x,\ v \text{ small}\}`,
 
-for a `K`-invariant complement `N_x` of the orbit tangent space `𝔤 · x` in `T_x M`. This file
-proves that this works for every local addition that is equivariant at `x` and adapted to the
-orbit: let `L : V → T_x M` be a `K`-equivariant linear map from a representation `V` of `K`, onto
-the normal directions, and let
+for a $`K`-invariant complement $`N_x` of the orbit tangent space $`\mathfrak{g} \cdot x` in
+$`T_x M`. This file proves that this works for every local addition that is equivariant at $`x` and
+adapted to the orbit: let $`L : V \to T_x M` be a $`K`-equivariant linear map from a representation
+$`V` of $`K`, onto the normal directions, and let
 
-* `η 0_x = x`, and `η` be smooth near `0_x` in the tangent bundle;
-* `η (dk_x v) = k • η v` for `k ∈ K` and `v ∈ T_x M` near `0` (equivariance at `x`);
-* the differential at `0` of `v ↦ η (L v)` be injective with range a complement of `𝔤 · x`
-  (`η` is adapted to the orbit along `L`).
+* $`\eta 0_x = x`, and $`\eta` be smooth near $`0_x` in the tangent bundle;
+* $`\eta(dk_x(v)) = k \cdot \eta(v)` for $`k \in K` and $`v \in T_x M` near $`0` (equivariance at
+  $`x`);
+* the differential at $`0` of $`v \mapsto \eta(L(v))` be injective with range a complement of
+  $`\mathfrak{g} \cdot x` ($`\eta` is adapted to the orbit along $`L`).
 
-**The slice.** On Banach manifolds, if `K` is an embedded Lie subgroup whose Lie algebra contains
-the isotropy algebra `𝔤_x`, then `v ↦ η (L v)` restricts to a linear slice at `x` on a
-`K`-invariant open neighbourhood `W` of `0` in `V` (`TauCeti.exists_isLinearSlice_localAddition`):
-`S = η (L W)` is a slice at `x` in the sense of Diez–Rudolph, `K`-equivariantly diffeomorphic to the
-open subset `W` of the representation `V`. This is the general slice theorem of Diez–Rudolph
-(§3.1), with equivariance of `η` required only under `K` and at `x`, by the slice theorem
-`TauCeti.exists_isLinearSlice_of_eventually` applied to `v ↦ η (L v)`.
+*The slice.* On Banach manifolds, if $`K` is an embedded Lie subgroup whose Lie algebra contains the
+isotropy algebra $`\mathfrak{g}_x`, then $`v \mapsto \eta(L(v))` restricts to a linear slice at $`x`
+on a $`K`-invariant open neighbourhood $`W` of $`0` in $`V`
+({forward}`TauCeti.exists_isLinearSlice_localAddition`): $`S = \eta(L(W))` is a slice at $`x` in the
+sense of Diez–Rudolph, $`K`-equivariantly diffeomorphic to the open subset $`W` of the
+representation $`V`. This is the general slice theorem of Diez–Rudolph (§3.1), with equivariance of
+$`\eta` required only under $`K` and at $`x`, by the slice theorem
+{name}`TauCeti.exists_isLinearSlice_of_eventually` applied to $`v \mapsto \eta(L(v))`.
 
-**The tube.** In finite dimensions, the slice is moreover the fibre of a tube:
-`[g, v] ↦ g • η (L v)` is a `G`-equivariant diffeomorphism from `G ×_K W` onto an open
-`G`-invariant neighbourhood of the orbit `G • x`
-(`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_localAddition`), the tube of the slice
-(`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`). The manifold structure
-of `G ×_K W` is that of the quotient by a free proper action of `K`, which is available in finite
-dimensions. There the hypotheses on `K` are automatic: the stabilizer is closed, hence an embedded
-Lie subgroup with Lie algebra `𝔤_x` (`TauCeti.exists_isLinearSlice_of_finiteDimensional`), and
-`𝔤 · x` has a `K`-invariant complement
-(`TauCeti.exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer`). The proof
-applies `TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually` to `v ↦ η (L v)`.
+*The tube.* In finite dimensions, the slice is moreover the fibre of a tube:
+$`[g, v] \mapsto g \cdot \eta(L(v))` is a $`G`-equivariant diffeomorphism from $`G \times_K W` onto
+an open $`G`-invariant neighbourhood of the orbit $`G \cdot x`
+({forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_localAddition`), the tube of the
+slice ({name}`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`). The manifold
+structure of $`G \times_K W` is that of the quotient by a free proper action of $`K`, which is
+available in finite dimensions. There the hypotheses on $`K` are automatic: the stabilizer is
+closed, hence an embedded Lie subgroup with Lie algebra $`\mathfrak{g}_x`
+({name}`TauCeti.exists_isLinearSlice_of_finiteDimensional`), and $`\mathfrak{g} \cdot x` has a
+$`K`-invariant complement
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.EquivariantSlice")}`TauCeti.exists_isCompl_orbitTangent_contRepresentation_of_isCompact_stabilizer`).
+The proof applies {name}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually` to
+$`v \mapsto \eta(L(v))`.
 
-**The Riemannian exponential map.** For a Riemannian metric preserved by the action of `K`, the
-exponential map is such a local addition: it is smooth near the zero section, `exp_x 0 = x`, an
-isometry fixing `x` intertwines `exp_x` with its differential
-(`TauCeti.riemannianExp_mfderiv_smul_of_smul_eq`), and the differential of `exp_x` at `0` is the
-identity. So for an injective `K`-equivariant `L` with range a complement of `𝔤 · x`, for
-instance the inclusion of the orthogonal complement of `𝔤 · x`, the map
-`[g, v] ↦ g • exp_x (L v)` is a `G`-equivariant diffeomorphism from `G ×_K W` onto an open
-`G`-invariant neighbourhood of the orbit
-(`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_riemannianExp`). A metric invariant
-under the compact group `K` is the Haar average of any metric.
+*The Riemannian exponential map.* For a Riemannian metric preserved by the action of $`K`, the
+exponential map is such a local addition: it is smooth near the zero section, $`\exp_x 0 = x`, an
+isometry fixing $`x` intertwines $`\exp_x` with its differential
+({name}`TauCeti.riemannianExp_mfderiv_smul_of_smul_eq`), and the differential of $`\exp_x` at $`0`
+is the identity. So for an injective $`K`-equivariant $`L` with range a complement of
+$`\mathfrak{g} \cdot x`, for instance the inclusion of the orthogonal complement of
+$`\mathfrak{g} \cdot x`, the map $`[g, v] \mapsto g \cdot \exp_x(L(v))` is a $`G`-equivariant
+diffeomorphism from $`G \times_K W` onto an open $`G`-invariant neighbourhood of the orbit
+({forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_riemannianExp`). A metric
+invariant under the compact group $`K` is the Haar average of any metric.
 
 ## Main results
 
-* `TauCeti.eventually_contMDiffAt_and_map_smul_localAddition`: `v ↦ η (L v)` is smooth and
-  `K`-equivariant near `0` for a local addition `η` equivariant at `x`.
-* `TauCeti.exists_isLinearSlice_localAddition`: on Banach manifolds, `v ↦ η (L v)` restricts to a
-  linear slice for a local addition `η` equivariant at `x` and adapted to the orbit.
-* `TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_localAddition`: the tube
-  `[g, v] ↦ g • η (L v)` of a local addition `η` equivariant at `x` and adapted to the orbit.
-* `TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_riemannianExp`: the tube
-  `[g, v] ↦ g • exp_x (L v)` of a Riemannian metric preserved by the stabilizer.
+* {forward}`TauCeti.eventually_contMDiffAt_and_map_smul_localAddition`: $`v \mapsto \eta(L(v))` is
+  smooth and $`K`-equivariant near $`0` for a local addition $`\eta` equivariant at $`x`.
+* {forward}`TauCeti.exists_isLinearSlice_localAddition`: on Banach manifolds,
+  $`v \mapsto \eta(L(v))` restricts to a linear slice for a local addition $`\eta` equivariant at
+  $`x` and adapted to the orbit.
+* {forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_localAddition`: the tube
+  $`[g, v] \mapsto g \cdot \eta(L(v))` of a local addition $`\eta` equivariant at $`x` and adapted
+  to the orbit.
+* {forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_riemannianExp`: the tube
+  $`[g, v] \mapsto g \cdot \exp_x(L(v))` of a Riemannian metric preserved by the stabilizer.
 
 ## References
 
-* T. Diez and G. Rudolph, *Slice theorem and orbit type stratification in infinite dimensions*,
-  Differential Geometry and its Applications **65** (2019), Section 3.1 (local additions adapted
+* T. Diez and G. Rudolph, _Slice theorem and orbit type stratification in infinite dimensions_,
+  Differential Geometry and its Applications *65* (2019), Section 3.1 (local additions adapted
   to a submanifold, and the general slice theorem).
-* A. Kriegl and P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys
+* A. Kriegl and P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys
   and Monographs 53, American Mathematical Society, 1997, Section 42.4 (local additions).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
-  Theorem 1.25 and its proof (the slice `exp_x (B)` for an invariant metric).
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
+  Theorem 1.25 and its proof (the slice $`\exp_x (B)` for an invariant metric).
 -/
 
 public section
@@ -102,10 +111,11 @@ variable {G : Type*} [Group G] {K : Subgroup G}
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   [IsManifold IM ∞ M] [MulAction G M]
 
-/-- **The slice map of a local addition near `0`.** Let `η` be a map from the tangent bundle to `M`
-with `η 0_x = x`, smooth near `0_x`, and `K`-equivariant near `0` in `T_x M`, and let
-`L : V → T_x M` be a continuous linear map intertwining the actions of `K`. Then `v ↦ η (L v)`
-sends `0` to `x`, and it is smooth and `K`-equivariant near `0`. -/
+/-- *The slice map of a local addition near $`0`.* Let {lean}`η` be a map from the tangent bundle to
+{lean}`M` with $`\eta 0_x = x`, smooth near $`0_x`, and {lean}`K`-equivariant near $`0` in $`T_x M`,
+and let $`L : V \to T_x M` be a continuous linear map intertwining the actions of {lean}`K`. Then
+$`v \mapsto \eta(L(v))` sends $`0` to {lean}`x`, and it is smooth and {lean}`K`-equivariant near
+$`0`. -/
 theorem eventually_contMDiffAt_and_map_smul_localAddition {x : M}
     (L : V →L[ℝ] TangentSpace IM x)
     (hL : ∀ (k : K) (v : V), L (k • v) = mfderiv IM IM (fun y : M ↦ (k : G) • y) x (L v))
@@ -142,20 +152,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M] [MulAction G M]
   [ContMDiffSMul I IM ∞ G M]
 
-/-- **The slice theorem for a local addition** (Diez–Rudolph, §3.1). Let `G` act properly on a
-Banach manifold `M`, let `K` be the stabilizer of `x`, an embedded Lie subgroup whose Lie algebra
-contains the isotropy algebra `𝔤_x`, and let `L : V → T_x M` be a linear map from a Banach space
-`V` on which `K` acts continuously and linearly, intertwining this action with the tangent
-representation at `x`: `L (k • v) = dk_x (L v)`. Let `η` be a map from the tangent bundle to `M`,
-such as a local addition, with
+/-- *The slice theorem for a local addition* (Diez–Rudolph, §3.1). Let {lean}`G` act properly on a
+Banach manifold {lean}`M`, let {lean}`K` be the stabilizer of {lean}`x`, an embedded Lie subgroup
+whose Lie algebra contains the isotropy algebra $`\mathfrak{g}_x`, and let $`L : V \to T_x M` be a
+linear map from a Banach space {lean}`V` on which {lean}`K` acts continuously and linearly,
+intertwining this action with the tangent representation at {lean}`x`: $`L(k \cdot v) = dk_x(L(v))`.
+Let {lean}`η` be a map from the tangent bundle to {lean}`M`, such as a local addition, with
 
-* `η 0_x = x`, and `η` smooth near `0_x`;
-* `η (dk_x v) = k • η v` for `k ∈ K` and `v ∈ T_x M` near `0`;
-* the differential at `0` of `v ↦ η (L v)` injective with range a complement of the orbit tangent
-  space `𝔤 · x`.
+* $`\eta 0_x = x`, and {lean}`η` smooth near $`0_x`;
+* $`\eta(dk_x(v)) = k \cdot \eta(v)` for $`k \in K` and $`v \in T_x M` near $`0`;
+* the differential at $`0` of $`v \mapsto \eta(L(v))` injective with range a complement of the orbit
+  tangent space $`\mathfrak{g} \cdot x`.
 
-Then `v ↦ η (L v)` restricts to a linear slice at `x` on a `K`-invariant open neighbourhood of `0`
-in `V`. -/
+Then $`v \mapsto \eta(L(v))` restricts to a linear slice at {lean}`x` on a {lean}`K`-invariant open
+neighbourhood of $`0` in {lean}`V`. -/
 theorem exists_isLinearSlice_localAddition [ProperSMul G M] (d : Lie.EmbeddedLieSubgroupData I K F)
     {x : M} (hK : (K : Set G) = stabilizer G x)
     (hiso : let _ := d.chartedSpace
@@ -195,21 +205,23 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M] [IsManifold IM ∞ M] [MulAction G M] [ContMDiffSMul I IM ∞ G M]
 
-/-- **The tube for an equivariant local addition.** Let `G` act properly on a boundaryless manifold
-`M`, let `K` be the stabilizer of `x`, with a Lie group structure, and let `L : V → T_x M` be a
-linear map from a finite-dimensional representation `V` of `K` intertwining the action of `K` on
-`V` with its tangent representation at `x`: `L (k • v) = dk_x (L v)`. Let `η` be a map from the
-tangent bundle to `M`, such as a local addition, with
+/-- *The tube for an equivariant local addition.* Let {lean}`G` act properly on a boundaryless
+manifold {lean}`M`, let {lean}`K` be the stabilizer of {lean}`x`, with a Lie group structure, and
+let $`L : V \to T_x M` be a linear map from a finite-dimensional representation {lean}`V` of
+{lean}`K` intertwining the action of {lean}`K` on {lean}`V` with its tangent representation at
+{lean}`x`: $`L(k \cdot v) = dk_x(L(v))`. Let {lean}`η` be a map from the tangent bundle to
+{lean}`M`, such as a local addition, with
 
-* `η 0_x = x`, and `η` smooth near `0_x`;
-* `η (dk_x v) = k • η v` for `k ∈ K` and `v ∈ T_x M` near `0`;
-* the differential at `0` of `v ↦ η (L v)` injective with range a complement of the orbit tangent
-  space `𝔤 · x`.
+* $`\eta 0_x = x`, and {lean}`η` smooth near $`0_x`;
+* $`\eta(dk_x(v)) = k \cdot \eta(v)` for $`k \in K` and $`v \in T_x M` near $`0`;
+* the differential at $`0` of $`v \mapsto \eta(L(v))` injective with range a complement of the orbit
+  tangent space $`\mathfrak{g} \cdot x`.
 
-Then there are a `K`-invariant open neighbourhood `W` of `0` in `V` and a partial diffeomorphism
-`Φ` of `G ×_K V` into `M`, with source the classes `[g, v]` with `v ∈ W`, given there by
-`Φ [g, v] = g • η (L v)`, with target the open `G`-invariant neighbourhood `G • η (L W)` of the
-orbit `G • x`, and with `G`-equivariant inverse. -/
+Then there are a {lean}`K`-invariant open neighbourhood $`W` of $`0` in {lean}`V` and a partial
+diffeomorphism $`\Phi` of $`G \times_K V` into {lean}`M`, with source the classes $`[g, v]` with
+$`v \in W`, given there by $`\Phi([g, v]) = g \cdot \eta(L(v))`, with target the open
+{lean}`G`-invariant neighbourhood $`G \cdot \eta(L(W))` of the orbit $`G \cdot x`, and with
+{lean}`G`-equivariant inverse. -/
 theorem exists_partialDiffeomorph_smul_localAddition [CompleteSpace EM] [ProperSMul G M]
     [BoundarylessManifold IM M] {x : M} (hK : (K : Set G) = stabilizer G x)
     (L : V →L[ℝ] TangentSpace IM x)
@@ -238,15 +250,16 @@ section Exponential
 variable [FiniteDimensional ℝ EM] [IM.Boundaryless] [RiemannianBundle fun y : M ↦ TangentSpace IM y]
   [IsContMDiffRiemannianBundle IM ∞ EM fun y : M ↦ TangentSpace IM y]
 
-/-- **The tube for the Riemannian exponential map.** Let `G` act properly on a Riemannian
-manifold `M`, let `K` be the stabilizer of `x`, with a Lie group structure, acting by isometries,
-and let `L : V → T_x M` be an injective linear map from a finite-dimensional representation `V` of
-`K`, with range a complement of the orbit tangent space `𝔤 · x`, intertwining the action of `K` on
-`V` with its tangent representation at `x`: `L (k • v) = dk_x (L v)`. Then there are a
-`K`-invariant open neighbourhood `W` of `0` in `V` and a partial diffeomorphism `Φ` of `G ×_K V`
-into `M`, with source the classes `[g, v]` with `v ∈ W`, given there by
-`Φ [g, v] = g • exp_x (L v)`, with target the open `G`-invariant neighbourhood `G • exp_x (L W)`
-of the orbit `G • x`, and with `G`-equivariant inverse. -/
+/-- *The tube for the Riemannian exponential map.* Let {lean}`G` act properly on a Riemannian
+manifold {lean}`M`, let {lean}`K` be the stabilizer of {lean}`x`, with a Lie group structure, acting
+by isometries, and let $`L : V \to T_x M` be an injective linear map from a finite-dimensional
+representation {lean}`V` of {lean}`K`, with range a complement of the orbit tangent space
+$`\mathfrak{g} \cdot x`, intertwining the action of {lean}`K` on {lean}`V` with its tangent
+representation at {lean}`x`: $`L(k \cdot v) = dk_x(L(v))`. Then there are a {lean}`K`-invariant open
+neighbourhood $`W` of $`0` in {lean}`V` and a partial diffeomorphism $`\Phi` of $`G \times_K V` into
+{lean}`M`, with source the classes $`[g, v]` with $`v \in W`, given there by
+$`\Phi([g, v]) = g \cdot \exp_x(L(v))`, with target the open {lean}`G`-invariant neighbourhood
+$`G \cdot \exp_x(L(W))` of the orbit $`G \cdot x`, and with {lean}`G`-equivariant inverse. -/
 theorem exists_partialDiffeomorph_smul_riemannianExp [ProperSMul G M] {x : M}
     (hK : (K : Set G) = stabilizer G x)
     (hiso : ∀ (k : K) (y : M) (v w : TangentSpace IM y),

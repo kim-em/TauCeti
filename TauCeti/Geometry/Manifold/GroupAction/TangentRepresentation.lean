@@ -15,68 +15,74 @@ import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent representation of an isotropy group
 
-Let a group `G` act on a manifold `M`, and let `x : M`. If every element of the stabilizer of `x`
-acts by a map differentiable at `x`, the chain rule makes `g ↦ mfderiv I I (g • ·) x` a continuous
-representation `TauCeti.tangentRepresentation` of the stabilizer on the tangent space `T_x M`.
-Moving `x` along its orbit by `h` conjugates this representation: the derivative of `h • ·` at `x`
-intertwines it with the tangent representation at `h • x`, along Mathlib's conjugation isomorphism
-`MulAction.stabilizerEquivStabilizer` of the two stabilizers. When `G` is a manifold acting by a
-`C¹` map `G × M → M`, the tangent representation is continuous in the group element. When the
-action is smooth, it is smooth for every smooth structure on the stabilizer whose inclusion into
-`G` is smooth, such as the structure of an embedded Lie subgroup given by the closed-subgroup
-theorem.
+Let a group $`G` act on a manifold $`M`, and let $`x : M`. If every element of the stabilizer of
+$`x` acts by a map differentiable at $`x`, the chain rule makes
+$`g \mapsto \operatorname{mfderiv}(I, I, (g \cdot \cdot), x)` a continuous representation
+{forward}`TauCeti.tangentRepresentation` of the stabilizer on the tangent space $`T_x M`. Moving
+$`x` along its orbit by $`h` conjugates this representation: the derivative of $`h \cdot \cdot` at
+$`x` intertwines it with the tangent representation at $`h \cdot x`, along Mathlib's conjugation
+isomorphism {name}`MulAction.stabilizerEquivStabilizer` of the two stabilizers. When $`G` is a
+manifold acting by a $`C^1` map $`G \times M \to M`, the tangent representation is continuous in the
+group element. When the action is smooth, it is smooth for every smooth structure on the stabilizer
+whose inclusion into $`G` is smooth, such as the structure of an embedded Lie subgroup given by the
+closed-subgroup theorem.
 
-For a finite stabilizer acting by `C¹` maps on a manifold without boundary over `ℝ` or `ℂ`,
-Bochner linearization identifies this representation with the linear action in an equivariant
-chart. Hence an element of the stabilizer has derivative the identity at `x` exactly when it acts
-as the identity near `x`: the kernel of the tangent representation is the germ kernel at `x`, the
-ineffective part of the isotropy. No faithfulness is assumed, and elements acting trivially are
-retained as elements of the stabilizer. On a connected Hausdorff manifold the identity principle
-for finite-order actions upgrades this to the elements acting trivially on all of `M`. So for an
-effective action the tangent representation is faithful: an element fixing a point and a frame
-there is the identity. This is the freeness of the action on frames used to present an effective
-orbifold as a quotient of its frame bundle by an orthogonal group.
+For a finite stabilizer acting by $`C^1` maps on a manifold without boundary over $`\mathbb{R}` or
+$`\mathbb{C}`, Bochner linearization identifies this representation with the linear action in an
+equivariant chart. Hence an element of the stabilizer has derivative the identity at $`x` exactly
+when it acts as the identity near $`x`: the kernel of the tangent representation is the germ kernel
+at $`x`, the ineffective part of the isotropy. No faithfulness is assumed, and elements acting
+trivially are retained as elements of the stabilizer. On a connected Hausdorff manifold the identity
+principle for finite-order actions upgrades this to the elements acting trivially on all of $`M`. So
+for an effective action the tangent representation is faithful: an element fixing a point and a
+frame there is the identity. This is the freeness of the action on frames used to present an
+effective orbifold as a quotient of its frame bundle by an orthogonal group.
 
 ## Main definitions
 
-* `TauCeti.tangentRepresentation`: the representation of the stabilizer of `x` on `T_x M` by
-  derivatives at `x`.
-* `TauCeti.tangentAut`: the tangent representation as a homomorphism to the linear automorphisms
-  of `T_x M`.
-* `TauCeti.tangentRepresentationOfMemFixedPoints`: at a point fixed by the whole group, the
-  representation of the whole group on `T_x M`.
+* {forward}`TauCeti.tangentRepresentation`: the representation of the stabilizer of $`x` on $`T_x M`
+  by derivatives at $`x`.
+* {forward}`TauCeti.tangentAut`: the tangent representation as a homomorphism to the linear
+  automorphisms of $`T_x M`.
+* {forward}`TauCeti.tangentRepresentationOfMemFixedPoints`: at a point fixed by the whole group, the
+  representation of the whole group on $`T_x M`.
 
 ## Main results
 
-* `TauCeti.mem_invariants_tangentRepresentation_iff`: the invariant vectors are the tangent vectors
-  fixed by the differential of every element of the stabilizer.
-* `TauCeti.mem_invariants_tangentRepresentation_iff_of_mem_fixedPoints`: at a point fixed by the
-  whole group, they are the tangent vectors fixed by the differential of every group element.
-* `TauCeti.mfderiv_smul_comp_tangentRepresentation`: the tangent representations at `x` and
-  `h • x` are intertwined by the derivative of `h • ·`.
-* `TauCeti.continuous_tangentRepresentation`: for a jointly `C¹` action of a manifold group, the
-  tangent representation is continuous.
-* `TauCeti.contMDiff_tangentRepresentation`: for a smooth action of a Lie group, the tangent
-  representation is smooth for every smooth structure on the stabilizer whose inclusion into the
-  group is smooth.
-* `TauCeti.tangentRepresentation_eq_one_iff`, `TauCeti.ker_tangentRepresentation`: the kernel of
-  the tangent representation of a finite stabilizer acting by `C¹` maps is the germ kernel.
-* `TauCeti.tangentRepresentation_eq_one_iff_forall_smul_eq`: on a connected Hausdorff manifold, an
-  element of a finite stabilizer has derivative the identity at `x` exactly when it acts trivially.
-* `TauCeti.injective_tangentRepresentation`: for a faithful action on a connected Hausdorff
+* {forward}`TauCeti.mem_invariants_tangentRepresentation_iff`: the invariant vectors are the tangent
+  vectors fixed by the differential of every element of the stabilizer.
+* {forward}`TauCeti.mem_invariants_tangentRepresentation_iff_of_mem_fixedPoints`: at a point fixed
+  by the whole group, they are the tangent vectors fixed by the differential of every group element.
+* {forward}`TauCeti.mfderiv_smul_comp_tangentRepresentation`: the tangent representations at $`x`
+  and $`h \cdot x` are intertwined by the derivative of $`h \cdot \cdot`.
+* {forward}`TauCeti.continuous_tangentRepresentation`: for a jointly $`C^1` action of a manifold
+  group, the tangent representation is continuous.
+* {forward}`TauCeti.contMDiff_tangentRepresentation`: for a smooth action of a Lie group, the
+  tangent representation is smooth for every smooth structure on the stabilizer whose inclusion into
+  the group is smooth.
+* {forward}`TauCeti.tangentRepresentation_eq_one_iff`, {forward}`TauCeti.ker_tangentRepresentation`:
+  the kernel of the tangent representation of a finite stabilizer acting by $`C^1` maps is the germ
+  kernel.
+* {forward}`TauCeti.tangentRepresentation_eq_one_iff_forall_smul_eq`: on a connected Hausdorff
+  manifold, an element of a finite stabilizer has derivative the identity at $`x` exactly when it
+  acts trivially.
+* {forward}`TauCeti.injective_tangentRepresentation`: for a faithful action on a connected Hausdorff
   manifold, the tangent representation of a finite stabilizer is injective.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381.
-* I. Moerdijk and D. A. Pronk, *Orbifolds, sheaves and groupoids*, K-Theory 12 (1997), 3–21, for
+* I. Moerdijk and D. A. Pronk, _Orbifolds, sheaves and groupoids_, K-Theory 12 (1997), 3–21, for
   the frame bundle of an effective orbifold and the freeness of the action on frames.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Ch. 1, for the linear isotropy action and the
   ineffective kernel.
 -/
@@ -94,9 +100,9 @@ variable {𝕜 E H M G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
   [ChartedSpace H M] [Group G] [MulAction G M] {x : M}
 
-/-- The tangent representation of the stabilizer of `x` on `T_x M`: an element `g` of the
-stabilizer acts by the derivative of `g • ·` at `x`, which maps `T_x M` to `T_{g • x} M = T_x M`.
-Multiplicativity is the chain rule at the fixed point `x`. -/
+/-- The tangent representation of the stabilizer of {lean}`x` on $`T_x M`: an element $`g` of the
+stabilizer acts by the derivative of $`g \cdot \cdot` at {lean}`x`, which maps $`T_x M` to
+$`T_{g \cdot x} M = T_x M`. Multiplicativity is the chain rule at the fixed point {lean}`x`. -/
 noncomputable def tangentRepresentation
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x) :
     ContRepresentation 𝕜 (stabilizer G x) (TangentSpace I x) :=
@@ -120,8 +126,8 @@ theorem tangentRepresentation_apply
     tangentRepresentation hd g = mfderiv I I (fun y : M ↦ (g : G) • y) x :=
   (rfl)
 
-/-- The tangent representation of the stabilizer of `x`, as a homomorphism to the group of linear
-automorphisms of `T_x M`. -/
+/-- The tangent representation of the stabilizer of {lean}`x`, as a homomorphism to the group of
+linear automorphisms of $`T_x M`. -/
 noncomputable def tangentAut
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x) :
     stabilizer G x →* TangentSpace I x ≃ₗ[𝕜] TangentSpace I x :=
@@ -142,8 +148,8 @@ theorem tangentAut_symm_apply
     (tangentAut hd g).symm v = tangentRepresentation hd g⁻¹ v :=
   (rfl)
 
-/-- The invariant vectors of the tangent representation at `x` are the tangent vectors fixed by
-the differential at `x` of every element of the stabilizer of `x`. -/
+/-- The invariant vectors of the tangent representation at {lean}`x` are the tangent vectors fixed
+by the differential at {lean}`x` of every element of the stabilizer of {lean}`x`. -/
 theorem mem_invariants_tangentRepresentation_iff
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x)
     {v : TangentSpace I x} :
@@ -164,8 +170,9 @@ theorem mem_invariants_tangentRepresentation_iff_of_mem_fixedPoints
   rw [mem_invariants_tangentRepresentation_iff]
   exact ⟨fun h g ↦ h g (hx g), fun h g _ ↦ h g⟩
 
-/-- The tangent representation of the whole group `G` on `T_x M` at a point `x` fixed by `G`,
-whose stabilizer is all of `G`: `g` acts by the derivative of `g • ·` at `x`. -/
+/-- The tangent representation of the whole group {lean}`G` on $`T_x M` at a point {lean}`x` fixed
+by {lean}`G`, whose stabilizer is all of {lean}`G`: $`g` acts by the derivative of $`g \cdot \cdot`
+at {lean}`x`. -/
 noncomputable def tangentRepresentationOfMemFixedPoints (hx : x ∈ fixedPoints G M)
     (hd : ∀ g : G, MDifferentiableAt I I (fun y : M ↦ g • y) x) :
     Representation 𝕜 G (TangentSpace I x) :=
@@ -178,9 +185,10 @@ theorem tangentRepresentationOfMemFixedPoints_apply (hx : x ∈ fixedPoints G M)
     tangentRepresentationOfMemFixedPoints hx hd g v = mfderiv I I (fun y : M ↦ g • y) x v :=
   (rfl)
 
-/-- **Conjugation of tangent representations along an orbit.** The derivative at `x` of the action
-of `h` intertwines the tangent representation at `x` with the tangent representation at `h • x`,
-along the conjugation isomorphism `g ↦ h * g * h⁻¹` between the stabilizers. -/
+/-- *Conjugation of tangent representations along an orbit.* The derivative at {lean}`x` of the
+action of {lean}`h` intertwines the tangent representation at {lean}`x` with the tangent
+representation at $`h \cdot x`, along the conjugation isomorphism
+$`g \mapsto h \cdot g \cdot h^{-1}` between the stabilizers. -/
 theorem mfderiv_smul_comp_tangentRepresentation {h : G}
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x)
     (hd' : ∀ g ∈ stabilizer G (h • x), MDifferentiableAt I I (fun y : M ↦ g • y) (h • x))
@@ -208,9 +216,10 @@ variable {𝕜 E H M F HG G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCo
   [TopologicalSpace HG] [TopologicalSpace G] [ChartedSpace HG G] [Group G] [MulAction G M] {x : M}
 
 omit [TopologicalSpace G] in
-/-- On the stabilizer of `x`, the differential of `g • ·` at `x`, read in the tangent coordinates
-around any `g₀` of the stabilizer of the base points `x` and `g • x`, is the tangent
-representation: both base points are `x`, so the coordinate changes are the identity. -/
+/-- On the stabilizer of {lean}`x`, the differential of $`g \cdot \cdot` at {lean}`x`, read in the
+tangent coordinates around any {lean}`g₀` of the stabilizer of the base points {lean}`x` and
+$`g \cdot x`, is the tangent representation: both base points are {lean}`x`, so the coordinate
+changes are the identity. -/
 theorem inTangentCoordinates_comp_subtypeVal_eq_tangentRepresentation
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x)
     (g₀ : stabilizer G x) :
@@ -220,9 +229,9 @@ theorem inTangentCoordinates_comp_subtypeVal_eq_tangentRepresentation
   funext fun g ↦ (Manifold.inTangentCoordinates_eq_self_of_eq (x₀ := (g₀ : G)) (x := g) _ _ _
     rfl (g.property.trans g₀.property.symm)).trans (tangentRepresentation_apply hd g).symm
 
-/-- **Continuity of the tangent representation.** If a group `G`, modelled on `IG`, acts on `M`
-by a map `G × M → M` that is jointly `C¹`, then the tangent representation of the stabilizer of
-`x` is continuous for the subspace topology of the stabilizer. -/
+/-- *Continuity of the tangent representation.* If a group {lean}`G`, modelled on {lean}`IG`, acts
+on {lean}`M` by a map $`G \times M \to M` that is jointly $`C^1`, then the tangent representation of
+the stabilizer of {lean}`x` is continuous for the subspace topology of the stabilizer. -/
 theorem continuous_tangentRepresentation (IG : ModelWithCorners 𝕜 F HG) [IsManifold IG 1 G]
     [ContMDiffSMul IG I 1 G M]
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x) :
@@ -251,10 +260,10 @@ variable {𝕜 E H M F HG G FK HK : Type*} [NontriviallyNormedField 𝕜] [Norme
   [NormedAddCommGroup FK] [NormedSpace 𝕜 FK] [TopologicalSpace HK]
   {J : ModelWithCorners 𝕜 FK HK} {x : M} [ChartedSpace HK (stabilizer G x)]
 
-/-- **Smoothness of the tangent representation.** If a group `G` acts smoothly on `M`, then for
-every smooth structure on the stabilizer `G_x` whose inclusion into `G` is smooth, the tangent
-representation `g ↦ dg_x` of `G_x` is a smooth map into the continuous linear endomorphisms of the
-model space `E = T_x M`. -/
+/-- *Smoothness of the tangent representation.* If a group {lean}`G` acts smoothly on {lean}`M`,
+then for every smooth structure on the stabilizer $`G_x` whose inclusion into {lean}`G` is smooth,
+the tangent representation $`g \mapsto dg_x` of $`G_x` is a smooth map into the continuous linear
+endomorphisms of the model space $`E = T_x M`. -/
 theorem contMDiff_tangentRepresentation
     (hd : ∀ g ∈ stabilizer G x, MDifferentiableAt I I (fun y : M ↦ g • y) x)
     (hsub : ContMDiff J IG ∞ (Subtype.val : stabilizer G x → G)) :
@@ -283,10 +292,10 @@ variable {𝕜 E H M G : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
   {x : M} [Finite (stabilizer G x)]
 
 omit [CompleteSpace E] in
-/-- **The tangent representation detects the ineffective kernel.** Let the finite stabilizer of
-`x` act by maps that are `C¹` at `x` on a manifold without boundary. An element of the stabilizer
-has derivative the identity at `x` exactly when it acts as the identity near `x`, that is, lies in
-the germ kernel at `x`. -/
+/-- *The tangent representation detects the ineffective kernel.* Let the finite stabilizer of
+{lean}`x` act by maps that are $`C^1` at {lean}`x` on a manifold without boundary. An element of the
+stabilizer has derivative the identity at {lean}`x` exactly when it acts as the identity near
+{lean}`x`, that is, lies in the germ kernel at {lean}`x`. -/
 theorem tangentRepresentation_eq_one_iff
     (hs : ∀ g ∈ stabilizer G x, ContMDiffAt I I 1 (fun y : M ↦ g • y) x) (g : stabilizer G x) :
     tangentRepresentation (fun g hg ↦ (hs g hg).mdifferentiableAt one_ne_zero) g = 1 ↔
@@ -318,8 +327,8 @@ theorem tangentRepresentation_eq_one_iff
   simp only [mem_germKernel, Subgroup.smul_def]
 
 omit [CompleteSpace E] in
-/-- The kernel of the tangent representation of a finite stabilizer acting by maps that are `C¹`
-at `x` is the germ kernel at `x`, viewed as a subgroup of the stabilizer. -/
+/-- The kernel of the tangent representation of a finite stabilizer acting by maps that are $`C^1`
+at {lean}`x` is the germ kernel at {lean}`x`, viewed as a subgroup of the stabilizer. -/
 theorem ker_tangentRepresentation
     (hs : ∀ g ∈ stabilizer G x, ContMDiffAt I I 1 (fun y : M ↦ g • y) x) :
     (tangentRepresentation (fun g hg ↦ (hs g hg).mdifferentiableAt one_ne_zero)).toMonoidHom.ker =
@@ -328,9 +337,9 @@ theorem ker_tangentRepresentation
   rw [MonoidHom.mem_ker, ContRepresentation.toMonoidHom_apply, Subgroup.mem_subgroupOf,
     tangentRepresentation_eq_one_iff hs]
 
-/-- **The tangent representation detects trivially acting elements.** For a finite stabilizer
-acting by `C¹` maps on a connected Hausdorff manifold without boundary, an element of the
-stabilizer of `x` has derivative the identity at `x` exactly when it acts trivially on `M`. -/
+/-- *The tangent representation detects trivially acting elements.* For a finite stabilizer acting
+by $`C^1` maps on a connected Hausdorff manifold without boundary, an element of the stabilizer of
+{lean}`x` has derivative the identity at {lean}`x` exactly when it acts trivially on {lean}`M`. -/
 theorem tangentRepresentation_eq_one_iff_forall_smul_eq [T2Space M] [PreconnectedSpace M]
     (hs : ∀ g ∈ stabilizer G x, ContMDiff I I 1 fun y : M ↦ g • y) (g : stabilizer G x) :
     tangentRepresentation (fun g hg ↦ (hs g hg).mdifferentiableAt one_ne_zero) g = 1 ↔
@@ -345,9 +354,9 @@ theorem tangentRepresentation_eq_one_iff_forall_smul_eq [T2Space M] [Preconnecte
   · rw [(Set.eq_univ_iff_forall (s := fixedBy M (g : G))).mpr h, interior_univ]
     exact mem_univ x
 
-/-- **Effective actions act freely on frames.** For a faithful action by `C¹` maps on a connected
+/-- *Effective actions act freely on frames.* For a faithful action by $`C^1` maps on a connected
 Hausdorff manifold without boundary, the tangent representation of a finite stabilizer is
-injective: the only element fixing `x` with derivative the identity at `x` is `1`. -/
+injective: the only element fixing {lean}`x` with derivative the identity at {lean}`x` is $`1`. -/
 theorem injective_tangentRepresentation [T2Space M] [PreconnectedSpace M] [FaithfulSMul G M]
     (hs : ∀ g ∈ stabilizer G x, ContMDiff I I 1 fun y : M ↦ g • y) :
     Function.Injective

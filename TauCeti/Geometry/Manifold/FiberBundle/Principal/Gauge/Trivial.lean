@@ -8,58 +8,68 @@ module
 public import TauCeti.Geometry.Lie.Tangent.Bracket
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge transformations on the trivial principal bundle
 
-On the trivial smooth principal `G`-bundle `Bundle.Trivial B G` over a manifold `B`, every smooth
-map `O : B → G` defines an element `u(b, g) = g⁻¹ O(b) g` of the gauge group
-(`TauCeti.PrincipalBundle.trivialGauge`), whose bundle automorphism is left multiplication
-`Φ_u(b, g) = (b, O(b) g)` (`TauCeti.PrincipalBundle.gaugeMap_trivialGauge_homeomorph`).
-Conversely, restricting any gauge transformation to `unitSection B G` recovers the map `B → G`,
-yielding a multiplicative equivalence `C^∞⟮IB, B; IG, G⟯ ≃* gaugeGroup G (Bundle.Trivial B G) IB IG`
-(`TauCeti.PrincipalBundle.trivialGaugeEquiv`).
+On the trivial smooth principal $`G`-bundle {forward_lean}`Bundle.Trivial B G` over a manifold $`B`,
+every smooth map $`O : B \to G` defines an element $`u(b, g) = g^{-1} O(b) g` of the gauge group
+({forward}`TauCeti.PrincipalBundle.trivialGauge`), whose bundle automorphism is left multiplication
+$`\Phi_u(b, g) = (b, O(b) g)` ({forward}`TauCeti.PrincipalBundle.gaugeMap_trivialGauge_homeomorph`).
+Conversely, restricting any gauge transformation to $`\operatorname{unitSection}(B, G)` recovers the
+map $`B \to G`, yielding a multiplicative equivalence
+$`C^\infty_{IB, IG}(B, G) \simeq_{*} \operatorname{gaugeGroup}(G, \operatorname{Bundle.Trivial}(B, G), IB, IG)`
+({forward}`TauCeti.PrincipalBundle.trivialGaugeEquiv`).
 
-Under the inverse-pullback left action `ω ↦ (Φ_{u⁻¹})^* ω` on
-`ω = unitSectionConnectionForm IG G a`, specializing the local-potential transformation law
-`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply` along the
-unit section `s₁` gives
+Under the inverse-pullback left action $`\omega \mapsto (\Phi_{u^{-1}})^* \omega` on
+$`\omega = \operatorname{unitSectionConnectionForm}(IG, G, a)`, specializing the local-potential
+transformation law
+{name}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply` along
+the unit section $`s_1` gives
 
-`s₁^* ((Φ_{u⁻¹})^* ω) = Ad(O) a + (O⁻¹)^* θ`
+$`s_1^* ((\Phi_{u^{-1}})^* \omega) = \operatorname{Ad}(O) a + (O^{-1})^* \theta`
 
-(`mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`),
-which for a matrix group is `Ad(O) a - (dO) O⁻¹`.
+({forward (full := TauCeti.PrincipalBundle.mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`),
+which for a matrix group is $`\operatorname{Ad}(O) a - (dO) O^{-1}`.
 
-When `EG` is finite-dimensional and both `IB` and `IG` are boundaryless, specializing
-`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_apply` to the canonical
-Lie bracket `GroupLieAlgebra.bracketCLM IG G` shows that the local curvature transforms by `Ad(O)`
-(`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`).
+When $`EG` is finite-dimensional and both $`IB` and $`IG` are boundaryless, specializing
+{name}`TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_apply` to the
+canonical Lie bracket {name}`GroupLieAlgebra.bracketCLM` applied to $`IG` and $`G` shows that the
+local curvature transforms by $`\operatorname{Ad}(O)`
+({forward (full := TauCeti.PrincipalBundle.mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.trivialGauge`: the gauge transformation `u(b, g) = g⁻¹ O(b) g`
-  determined by a smooth map `O : B → G`.
-* `TauCeti.PrincipalBundle.trivialGaugeEquiv`: the multiplicative equivalence
-  `C^∞⟮IB, B; IG, G⟯ ≃* gaugeGroup G (Bundle.Trivial B G) IB IG` identifying gauge transformations
-  with smooth `G`-valued maps on `B` via restriction to `unitSection`.
+* {forward}`TauCeti.PrincipalBundle.trivialGauge`: the gauge transformation
+  $`u(b, g) = g^{-1} O(b) g` determined by a smooth map $`O : B \to G`.
+* {forward}`TauCeti.PrincipalBundle.trivialGaugeEquiv`: the multiplicative equivalence
+  $`C^\infty_{IB, IG}(B, G) \simeq_{*} \operatorname{gaugeGroup}(G, \operatorname{Bundle.Trivial}(B, G), IB, IG)`
+  identifying gauge transformations with smooth $`G`-valued maps on $`B` via restriction to
+  {name (full := TauCeti.ManifoldTotalSpace.unitSection)}`unitSection`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.gaugeMap_trivialGauge_homeomorph`: `Φ_u(b, g) = (b, O(b) g)`.
-* `mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`:
-  the left gauge action of `trivialGauge hO` sends the local potential `a` to `Ad(O) a + (O⁻¹)^* θ`
-  (specializing `IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`).
-* `mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`:
-  for a finite-dimensional Lie algebra and boundaryless base and group models, the left gauge
-  action of `trivialGauge hO` sends the local curvature `F_a` (computed with
-  `GroupLieAlgebra.bracketCLM IG G`) to `Ad(O) F_a` (specializing
-  `IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_apply`).
+* {forward}`TauCeti.PrincipalBundle.gaugeMap_trivialGauge_homeomorph`:
+  $`\Phi_u(b, g) = (b, O(b) g)`.
+* {forward (full := TauCeti.PrincipalBundle.mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`:
+  the left gauge action of {forward}`TauCeti.PrincipalBundle.trivialGauge` applied to $`hO` sends
+  the local potential $`a` to $`\operatorname{Ad}(O) a + (O^{-1})^* \theta` (specializing
+  {name (full := TauCeti.PrincipalBundle.IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply)}`IsConnectionForm.mpullback_op_smul_apply_sub_mpullback_apply`).
+* {forward (full := TauCeti.PrincipalBundle.mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`:
+  for a finite-dimensional Lie algebra and boundaryless base and group models, the left gauge action
+  of {forward}`TauCeti.PrincipalBundle.trivialGauge` applied to $`hO` sends the local curvature
+  $`F_a` (computed with {name}`GroupLieAlgebra.bracketCLM` applied to $`IG` and $`G`) to
+  $`\operatorname{Ad}(O) F_a` (specializing
+  {name (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_apply)}`IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_apply`).
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1 and §5.
-* D. S. Freed, *Classical Chern–Simons theory, Part 1*, Adv. Math. 113 (1995), §1.
+* D. S. Freed, _Classical Chern–Simons theory, Part 1_, Adv. Math. 113 (1995), §1.
 -/
 
 public section
@@ -87,9 +97,9 @@ variable {B G : Type*}
   [Group G] [TopologicalSpace G] [ChartedSpace HG G]
   [LieGroup IG ∞ G]
 
-/-- **The gauge transformation on `Bundle.Trivial B G` determined by a smooth map `O : B → G`**:
-the equivariant map `u(b, g) = g⁻¹ O(b) g`, whose bundle automorphism is left multiplication
-`(b, g) ↦ (b, O(b) g)`. -/
+/-- *The gauge transformation on {lean}`Bundle.Trivial B G` determined by a smooth map
+$`O : B \to G`*: the equivariant map $`u(b, g) = g^{-1} O(b) g`, whose bundle automorphism is left
+multiplication $`(b, g) \mapsto (b, O(b) g)`. -/
 def trivialGauge {O : B → G} (hO : ContMDiff IB IG ∞ O) :
     gaugeGroup G (Bundle.Trivial B G) IB IG where
   val x := (trivialFiberCoord B G x)⁻¹ * O (proj G (Bundle.Trivial B G) x) *
@@ -101,14 +111,15 @@ def trivialGauge {O : B → G} (hO : ContMDiff IB IG ∞ O) :
     simp only [trivialFiberCoord_op_smul, proj_smul]
     group
 
-/-- The value of `trivialGauge hO` is the base gauge map conjugated by the fibre coordinate. -/
+/-- The value of {lean}`trivialGauge hO` is the base gauge map conjugated by the fibre coordinate.
+-/
 theorem trivialGauge_apply {O : B → G} (hO : ContMDiff IB IG ∞ O)
     (x : ManifoldTotalSpace G (Bundle.Trivial B G)) :
     (trivialGauge hO).val x =
       (trivialFiberCoord B G x)⁻¹ * O (proj G (Bundle.Trivial B G) x) * trivialFiberCoord B G x :=
   (rfl)
 
-/-- Evaluating `trivialGauge hO` at `(b, g)` gives `g⁻¹ * O b * g`. -/
+/-- Evaluating {lean}`trivialGauge hO` at $`(b, g)` gives {lean}`g⁻¹ * O b * g`. -/
 @[simp]
 theorem trivialGauge_apply_homeomorph {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B) (g : G) :
     (trivialGauge (IB := IB) (IG := IG) hO :
@@ -117,7 +128,7 @@ theorem trivialGauge_apply_homeomorph {O : B → G} (hO : ContMDiff IB IG ∞ O)
       g⁻¹ * O b * g := by
   simp [trivialGauge_apply]
 
-/-- Along the unit section, `trivialGauge hO` evaluates to `O`. -/
+/-- Along the unit section, {lean}`trivialGauge hO` evaluates to {lean}`O`. -/
 @[simp]
 theorem trivialGauge_apply_unitSection {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B) :
     (trivialGauge (IB := IB) (IG := IG) hO :
@@ -125,8 +136,8 @@ theorem trivialGauge_apply_unitSection {O : B → G} (hO : ContMDiff IB IG ∞ O
       (unitSection B G b) = O b := by
   simp [unitSection_def]
 
-/-- The bundle automorphism `Φ_u` of `trivialGauge hO` acts on `(b, g)` by left multiplication
-`(b, O b * g)`. -/
+/-- The bundle automorphism $`\Phi_u` of {lean}`trivialGauge hO` acts on $`(b, g)` by left
+multiplication {lean}`(b, O b * g)`. -/
 theorem gaugeMap_trivialGauge_homeomorph {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B) (g : G) :
     gaugeMap (trivialGauge (IB := IB) (IG := IG) hO :
         ManifoldTotalSpace G (Bundle.Trivial B G) → G)
@@ -137,22 +148,22 @@ theorem gaugeMap_trivialGauge_homeomorph {O : B → G} (hO : ContMDiff IB IG ∞
   refine TotalSpace.ext rfl (heq_of_eq ?_)
   exact (op_smul_eq_mul _ g).trans (by group)
 
-/-- The bundle automorphism `Φ_u` of `trivialGauge hO` sends `unitSection B G b` to
-`unitSection B G b · O b`. -/
+/-- The bundle automorphism $`\Phi_u` of {lean}`trivialGauge hO` sends {lean}`unitSection B G b` to
+$`\operatorname{unitSection}(B, G, b) \cdot O(b)`. -/
 theorem gaugeMap_trivialGauge_unitSection {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B) :
     gaugeMap (trivialGauge (IB := IB) (IG := IG) hO :
         ManifoldTotalSpace G (Bundle.Trivial B G) → G)
       (unitSection B G b) = op (O b) • unitSection B G b := by
   rw [gaugeMap_apply, trivialGauge_apply_unitSection]
 
-/-- The constant map `1` gives the identity gauge transformation. -/
+/-- The constant map $`1` gives the identity gauge transformation. -/
 @[simp]
 theorem trivialGauge_one :
     trivialGauge (B := B) (IB := IB) (IG := IG) (contMDiff_const (c := (1 : G))) = 1 := by
   ext x
   simp [trivialGauge_apply]
 
-/-- Pointwise multiplication of maps `B → G` corresponds to multiplication in the gauge group. -/
+/-- Pointwise multiplication of maps $`B \to G` corresponds to multiplication in the gauge group. -/
 @[simp]
 theorem trivialGauge_mul {O O' : B → G} (hO : ContMDiff IB IG ∞ O) (hO' : ContMDiff IB IG ∞ O') :
     trivialGauge (IB := IB) (IG := IG) (hO.mul hO') =
@@ -161,7 +172,7 @@ theorem trivialGauge_mul {O O' : B → G} (hO : ContMDiff IB IG ∞ O) (hO' : Co
   simp only [trivialGauge_apply, Subgroup.coe_mul, Pi.mul_apply]
   group
 
-/-- Pointwise inversion of a map `B → G` corresponds to inversion in the gauge group. -/
+/-- Pointwise inversion of a map $`B \to G` corresponds to inversion in the gauge group. -/
 @[simp]
 theorem trivialGauge_inv {O : B → G} (hO : ContMDiff IB IG ∞ O) :
     trivialGauge (IB := IB) (IG := IG) hO.inv = (trivialGauge (IB := IB) (IG := IG) hO)⁻¹ := by
@@ -169,8 +180,8 @@ theorem trivialGauge_inv {O : B → G} (hO : ContMDiff IB IG ∞ O) :
   simp only [trivialGauge_apply, Subgroup.coe_inv, Pi.inv_apply]
   group
 
-/-- Every gauge transformation on `Bundle.Trivial B G` is `trivialGauge` of its restriction to
-`unitSection B G`. -/
+/-- Every gauge transformation on {lean}`Bundle.Trivial B G` is {name}`trivialGauge` of its
+restriction to {lean}`unitSection B G`. -/
 theorem eq_trivialGauge_comp_unitSection (u : gaugeGroup G (Bundle.Trivial B G) IB IG) :
     u = trivialGauge (IB := IB) (IG := IG)
       ((contMDiff_of_mem_gaugeGroup u.property).comp
@@ -182,8 +193,8 @@ theorem eq_trivialGauge_comp_unitSection (u : gaugeGroup G (Bundle.Trivial B G) 
   rw [trivialGauge_apply, Function.comp_apply]
   exact heq
 
-/-- Two gauge transformations on `Bundle.Trivial B G` are equal if they agree along
-`unitSection B G`. -/
+/-- Two gauge transformations on {lean}`Bundle.Trivial B G` are equal if they agree along
+{lean}`unitSection B G`. -/
 theorem gaugeGroup_trivial_ext {u v : gaugeGroup G (Bundle.Trivial B G) IB IG}
     (h : ∀ b : B, u.val (unitSection B G b) = v.val (unitSection B G b)) : u = v := by
   rw [eq_trivialGauge_comp_unitSection u, eq_trivialGauge_comp_unitSection v]
@@ -191,9 +202,9 @@ theorem gaugeGroup_trivial_ext {u v : gaugeGroup G (Bundle.Trivial B G) IB IG}
   simp only [trivialGauge_apply, Function.comp_apply, h]
 
 variable (B G IB IG) in
-/-- **Multiplicative equivalence between smooth maps `B → G` and the gauge group of the trivial
-principal bundle `Bundle.Trivial B G`**: forward is `trivialGauge` and inverse is restriction to
-`unitSection B G`. -/
+/-- *Multiplicative equivalence between smooth maps $`B \to G` and the gauge group of the trivial
+principal bundle {lean}`Bundle.Trivial B G`*: forward is {name}`trivialGauge` and inverse is
+restriction to {lean}`unitSection B G`. -/
 def trivialGaugeEquiv :
     C^∞⟮IB, B; IG, G⟯ ≃* gaugeGroup G (Bundle.Trivial B G) IB IG where
   toFun O := trivialGauge O.contMDiff
@@ -205,13 +216,14 @@ def trivialGaugeEquiv :
   right_inv u := (eq_trivialGauge_comp_unitSection u).symm
   map_mul' O O' := trivialGauge_mul O.contMDiff O'.contMDiff
 
-/-- `trivialGaugeEquiv` sends a smooth map `O` to `trivialGauge O.contMDiff`. -/
+/-- {name}`trivialGaugeEquiv` sends a smooth map {lean}`O` to {lean}`trivialGauge O.contMDiff`. -/
 @[simp]
 theorem trivialGaugeEquiv_apply (O : C^∞⟮IB, B; IG, G⟯) :
     trivialGaugeEquiv B G IB IG O = trivialGauge O.contMDiff :=
   (rfl)
 
-/-- The inverse of `trivialGaugeEquiv` restricts a gauge transformation to `unitSection B G`. -/
+/-- The inverse of {name}`trivialGaugeEquiv` restricts a gauge transformation to
+{lean}`unitSection B G`. -/
 @[simp]
 theorem trivialGaugeEquiv_symm_apply (u : gaugeGroup G (Bundle.Trivial B G) IB IG) (b : B) :
     (trivialGaugeEquiv B G IB IG).symm u b = u.val (unitSection B G b) :=
@@ -219,9 +231,10 @@ theorem trivialGaugeEquiv_symm_apply (u : gaugeGroup G (Bundle.Trivial B G) IB I
 
 variable [IsManifold IB ∞ B]
 
-/-- **Left gauge action on local potentials**: pulling back `unitSectionConnectionForm a` along the
-inverse gauge automorphism `Φ_{u⁻¹}` (where `u = trivialGauge hO`) and restricting to the unit
-section yields `Ad(O) a + (O⁻¹)^* θ`. -/
+/-- *Left gauge action on local potentials*: pulling back
+$`\operatorname{unitSectionConnectionForm}(a)` along the inverse gauge automorphism $`\Phi_{u^{-1}}`
+(where $`u` being {lean}`trivialGauge hO`) and restricting to the unit section yields
+$`\operatorname{Ad}(O) a + (O^{-1})^* \theta`. -/
 theorem mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply
     (a : SmoothForm IB B EG 1) {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B)
     (v : TangentSpace IB b) :
@@ -256,9 +269,10 @@ theorem mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_a
     SmoothForm.coe_mpullback, SmoothForm.coe_mpullback]
   exact eq_add_of_sub_eq h
 
-/-- **Left gauge action on local curvature**: for a finite-dimensional Lie algebra and boundaryless
-base and group models, the curvature (with `GroupLieAlgebra.bracketCLM IG G`) of
-`(Φ_{u⁻¹})^* (unitSectionConnectionForm a)` pulled back along `unitSection` is `Ad(O) F_a`. -/
+/-- *Left gauge action on local curvature*: for a finite-dimensional Lie algebra and boundaryless
+base and group models, the curvature (with {lean}`GroupLieAlgebra.bracketCLM IG G`) of
+$`(\Phi_{u^{-1}})^* (\operatorname{unitSectionConnectionForm}(a))` pulled back along
+{name}`unitSection` is $`\operatorname{Ad}(O) F_a`. -/
 theorem mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply
     [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
     (a : SmoothForm IB B EG 1) {O : B → G} (hO : ContMDiff IB IG ∞ O) (b : B)

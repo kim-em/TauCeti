@@ -9,28 +9,32 @@ public import TauCeti.Geometry.Manifold.GroupAction.Quotient
 import TauCeti.Geometry.Lie.Subgroup.Stabilizer
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submersions whose fibres are the orbits of a free proper action
 
-Let a finite-dimensional Lie group `G` act smoothly, freely and properly on a boundaryless manifold
-`Q`. The orbit projection `Q → Q ⧸ G` is a submersion whose fibres are the orbits, but the orbit
-space is often known under another name: a manifold `B` with a surjective submersion
-`ρ : Q → B` whose fibres are the `G`-orbits, such as the target of a surjective homomorphism of
-Lie groups whose kernel acts by left multiplication. Such a `ρ` has the infinitesimal properties
-of the orbit projection.
+Let a finite-dimensional Lie group $`G` act smoothly, freely and properly on a boundaryless manifold
+$`Q`. The orbit projection $`Q \to Q / G` is a submersion whose fibres are the orbits, but the orbit
+space is often known under another name: a manifold $`B` with a surjective submersion
+$`\rho : Q \to B` whose fibres are the $`G`-orbits, such as the target of a surjective homomorphism
+of Lie groups whose kernel acts by left multiplication. Such a $`\rho` has the infinitesimal
+properties of the orbit projection.
 
-* Its vertical tangent vectors are the orbit directions: `ker dρ_q = 𝔤 · q`
-  (`ProperSMul.ker_mfderiv_eq_orbitTangent_of_isSubmersion`).
-* Its target has dimension `dim Q - dim G`: `dim Q = dim B + dim G` as soon as `Q` is nonempty
-  (`ProperSMul.finrank_eq_add_of_isSubmersion`).
+* Its vertical tangent vectors are the orbit directions: $`\ker d\rho_q = \mathfrak{g} \cdot q`
+  ({forward}`ProperSMul.ker_mfderiv_eq_orbitTangent_of_isSubmersion`).
+* Its target has dimension $`\dim Q - \dim G`: $`\dim Q = \dim B + \dim G` as soon as $`Q` is
+  nonempty ({forward}`ProperSMul.finrank_eq_add_of_isSubmersion`).
 
-A surjective `C^m` submersion `ρ` with these fibres and `m ≤ ∞` induces the diffeomorphism
-`ProperSMul.diffeomorphOfOrbitSubmersion` from the orbit manifold to its target, sending `[x]` to
-`ρ x`. The additive version is `ProperVAdd.diffeomorphOfOrbitSubmersion`.
+A surjective $`C^m` submersion $`\rho` with these fibres and $`m \le \infty` induces the
+diffeomorphism {forward}`ProperSMul.diffeomorphOfOrbitSubmersion` from the orbit manifold to its
+target, sending $`[x]` to $`\rho x`. The additive version is
+{forward}`ProperVAdd.diffeomorphOfOrbitSubmersion`.
 
 These are the hypotheses under which reduction of cotangent bundles at zero can be presented by
-`ρ` instead of the orbit projection.
+$`\rho` instead of the orbit projection.
 -/
 
 public section
@@ -56,8 +60,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {ρ : Q → B}
 
 variable (I) in
-/-- **The vertical tangent vectors of an orbit projection are the orbit directions.** For a free
-proper action, a submersion `ρ : Q → B` whose fibres are the `G`-orbits has `ker dρ_q = 𝔤 · q`. -/
+/-- *The vertical tangent vectors of an orbit projection are the orbit directions.* For a free
+proper action, a submersion $`\rho : Q \to B` whose fibres are the {lean}`G`-orbits has
+$`\ker d\rho_q = \mathfrak{g} \cdot q`. -/
 theorem ker_mfderiv_eq_orbitTangent_of_isSubmersion (hρ : IsSubmersion I' IB ∞ ρ)
     (hfib : ∀ q q', ρ q = ρ q' ↔ ∃ g : G, g • q = q') (q : Q) :
     (mfderiv I' IB ρ q).ker = (InfinitesimalAction.fundamental I G I' Q).orbitTangent q :=
@@ -68,9 +73,9 @@ theorem ker_mfderiv_eq_orbitTangent_of_isSubmersion (hρ : IsSubmersion I' IB �
     (Filter.Eventually.of_forall fun x hx ↦ (hfib x.2 x.1).1 hx.symm)
 
 include I in
-/-- **Dimension count for an orbit projection.** For a free proper action on a nonempty manifold,
-a submersion `ρ : Q → B` whose fibres are the `G`-orbits has `dim Q = dim B + dim G`: the kernel
-of `dρ_q` is the orbit tangent space, of dimension `dim G`. -/
+/-- *Dimension count for an orbit projection.* For a free proper action on a nonempty manifold, a
+submersion $`\rho : Q \to B` whose fibres are the {lean}`G`-orbits has $`\dim Q = \dim B + \dim G`:
+the kernel of $`d\rho_q` is the orbit tangent space, of dimension $`\dim G`. -/
 theorem finrank_eq_add_of_isSubmersion [Nonempty Q]
     (hρ : IsSubmersion I' IB ∞ ρ) (hfib : ∀ q q', ρ q = ρ q' ↔ ∃ g : G, g • q = q') :
     finrank ℝ E' = finrank ℝ EB + finrank ℝ E := by
@@ -93,10 +98,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞
   {m : ℕ∞ω}
 
 variable (I) in
-/-- **Canonical `C^m` diffeomorphism with any `C^m` orbit submersion.** For a free proper smooth
-Lie group action of `G` on a boundaryless manifold `M` and `m ≤ ∞`, if `p : M → Q` is a surjective
-`C^m` submersion whose fibres are the `G`-orbits (`p x = p y ↔ ∃ g : G, g • y = x`), then `p`
-descends to a `C^m` diffeomorphism `(M ⧸ G) ≃ₘ^m Q` sending `[x]` to `p x`. -/
+/-- *Canonical $`C^m` diffeomorphism with any $`C^m` orbit submersion.* For a free proper smooth Lie
+group action of {lean}`G` on a boundaryless manifold {lean}`M` and $`m \le \infty`, if
+$`p : M \to Q` is a surjective $`C^m` submersion whose fibres are the {lean}`G`-orbits
+({lean}`∀ x y : M, p x = p y ↔ ∃ g : G, g • y = x`), then {lean}`p` descends to a $`C^m`
+diffeomorphism from $`M / G` to $`Q` sending $`[x]` to $`p(x)`. -/
 def diffeomorphOfOrbitSubmersion
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -115,7 +121,7 @@ def diffeomorphOfOrbitSubmersion
     Quotient.mk_surjective hp (funext fun _ ↦ rfl)
 
 variable (I) in
-/-- `diffeomorphOfOrbitSubmersion` sends the orbit `[x]` to `p x`. -/
+/-- {name}`diffeomorphOfOrbitSubmersion` sends the orbit $`[x]` to {lean}`p x`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -132,7 +138,7 @@ theorem diffeomorphOfOrbitSubmersion_mk
   rfl
 
 variable (I) in
-/-- Composing `diffeomorphOfOrbitSubmersion` with the orbit projection recovers `p`. -/
+/-- Composing {name}`diffeomorphOfOrbitSubmersion` with the orbit projection recovers {lean}`p`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_comp_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -147,7 +153,7 @@ theorem diffeomorphOfOrbitSubmersion_comp_mk
   exact diffeomorphOfOrbitSubmersion_mk I hm p hp hp_surj hfib x
 
 variable (I) in
-/-- The inverse of `diffeomorphOfOrbitSubmersion` sends `p x` back to `[x]`. -/
+/-- The inverse of {name}`diffeomorphOfOrbitSubmersion` sends {lean}`p x` back to $`[x]`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_symm_apply
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -179,9 +185,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {m : ℕ∞ω}
 
 variable (I) in
-/-- For a free proper smooth action of an additive Lie group `G` on a boundaryless manifold `M` and
-`m ≤ ∞`, the canonical `C^m` diffeomorphism between `AddAction.orbitRel.Quotient G M` and the
-target of any surjective `C^m` submersion `p : M → Q` whose fibres are the additive `G`-orbits. -/
+/-- For a free proper smooth action of an additive Lie group {lean}`G` on a boundaryless manifold
+{lean}`M` and $`m \le \infty`, the canonical $`C^m` diffeomorphism between
+{lean}`AddAction.orbitRel.Quotient G M` and the target of any surjective $`C^m` submersion
+$`p : M \to Q` whose fibres are the additive {lean}`G`-orbits. -/
 def diffeomorphOfOrbitSubmersion
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -196,7 +203,7 @@ def diffeomorphOfOrbitSubmersion
       fun x y ↦ (hfib x y).trans Multiplicative.ofAdd.exists_congr_left)
 
 variable (I) in
-/-- `diffeomorphOfOrbitSubmersion` sends the additive orbit `[x]` to `p x`. -/
+/-- {name}`diffeomorphOfOrbitSubmersion` sends the additive orbit $`[x]` to {lean}`p x`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -210,7 +217,8 @@ theorem diffeomorphOfOrbitSubmersion_mk
   simp [diffeomorphOfOrbitSubmersion]
 
 variable (I) in
-/-- Composing `diffeomorphOfOrbitSubmersion` with the additive orbit projection recovers `p`. -/
+/-- Composing {name}`diffeomorphOfOrbitSubmersion` with the additive orbit projection recovers
+{lean}`p`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_comp_mk
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
@@ -225,7 +233,7 @@ theorem diffeomorphOfOrbitSubmersion_comp_mk
   exact diffeomorphOfOrbitSubmersion_mk I hm p hp hp_surj hfib x
 
 variable (I) in
-/-- The inverse of `diffeomorphOfOrbitSubmersion` sends `p x` back to `[x]`. -/
+/-- The inverse of {name}`diffeomorphOfOrbitSubmersion` sends {lean}`p x` back to $`[x]`. -/
 @[simp]
 theorem diffeomorphOfOrbitSubmersion_symm_apply
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]

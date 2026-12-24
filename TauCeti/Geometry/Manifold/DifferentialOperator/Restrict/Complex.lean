@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Restrict.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
 public import TauCeti.Geometry.Manifold.VectorField.ComplexDerivation
 
+set_option doc.verso true
+
 /-!
 # Open restriction of complex derivations on a real manifold
 
@@ -19,8 +21,8 @@ multiplication by smooth complex functions and with Lie brackets. Under the corr
 between complex derivations and complexified vector fields, it is the complex-linear extension
 of vector-field restriction.
 
-We use `Derivation.complexifyEquiv` to extend the real restriction map
-`TopologicalSpace.Opens.restrictDerivation` by scalars from ℝ to ℂ.
+We use {name}`Derivation.complexifyEquiv` to extend the real restriction map
+{name}`TopologicalSpace.Opens.restrictDerivation` by scalars from ℝ to ℂ.
 -/
 
 public noncomputable section

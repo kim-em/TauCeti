@@ -8,15 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 public import TauCeti.Topology.Category.TopCat.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of glued manifold atlases
 
 For two open gluings, pairs of canonical inclusions form an open cover of the product of their
-existing glued carriers. `TopCat.GlueData.prodChartedSpace` glues the product charts of the
+existing glued carriers. {forward}`TopCat.GlueData.prodChartedSpace` glues the product charts of the
 pieces along this cover. If both gluings are compatible, the result is a manifold and the
 identity map identifies it diffeomorphically with the ordinary product of the two glued
-manifolds (`TopCat.GlueData.IsCompatible.prodDiffeomorph`). Thus forming the glued atlas
+manifolds ({forward}`TopCat.GlueData.IsCompatible.prodDiffeomorph`). Thus forming the glued atlas
 commutes with products, without changing the topological carrier or assuming that the
 chosen charts in the two constructions coincide.
 
@@ -26,9 +29,9 @@ separation or countability assumptions are needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 1
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 1
   (the smooth manifold chart lemma and products of manifolds).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
 -/
 
 public section

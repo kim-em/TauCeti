@@ -7,69 +7,75 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Horizontal.Lift
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of a connection embeds in the structure group
 
-Let `P → B` be a smooth principal `G`-bundle and `A` a connection form on `P`. Its stabilizer in
-the gauge group (`TauCeti.PrincipalBundle.gaugeStabilizer A`) consists of the gauge functions
-`u : P → G`, `u(x · g) = g⁻¹ u(x) g`, with `Φ_u^* A = A` for `Φ_u(x) = x · u(x)`. This file shows
-that such a `u` is determined by its value at a single point of `P` when the base is connected.
+Let $`P \to B` be a smooth principal $`G`-bundle and $`A` a connection form on $`P`. Its stabilizer
+in the gauge group ({name}`TauCeti.PrincipalBundle.gaugeStabilizer` of $`A`) consists of the gauge
+functions $`u : P \to G`, $`u(x \cdot g) = g^{-1} u(x) g`, with $`\Phi_u^* A = A` for
+$`\Phi_u(x) = x \cdot u(x)`. This file shows that such a $`u` is determined by its value at a single
+point of $`P` when the base is connected.
 
-**Parallel gauge functions.** Since `Φ_u^* A = Ad(u⁻¹) A + u^* θ`, a gauge function fixing `A` has
-`θ(du v) = 0`, hence `du v = 0`, on every horizontal vector `v` (one with `A(v) = 0`). Conversely,
-`Φ_u^* A` and `A` are both connection forms, so they always agree on vertical vectors, and if
-`du` kills the horizontal vectors they agree on those as well. So the stabilizer of `A` is the
-group of gauge functions whose derivative vanishes on the horizontal distribution
-(`TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero`).
+*Parallel gauge functions.* Since $`\Phi_u^* A = \operatorname{Ad}(u^{-1}) A + u^* \theta`, a gauge
+function fixing $`A` has $`\theta(du v) = 0`, hence $`\operatorname{du}(v) = 0`, on every horizontal
+vector $`v` (one with $`A(v) = 0`). Conversely, $`\Phi_u^* A` and $`A` are both connection forms, so
+they always agree on vertical vectors, and if $`du` kills the horizontal vectors they agree on those
+as well. So the stabilizer of $`A` is the group of gauge functions whose derivative vanishes on the
+horizontal distribution
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero`).
 Such a function is constant along every horizontal curve
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mem_gaugeStabilizer_of_isHorizontalMap`),
-in particular along the horizontal lift of a `C²` path: `u` is invariant under parallel transport
-(`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_mem_gaugeStabilizer`).
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_eq_of_mem_gaugeStabilizer_of_isHorizontalMap`),
+in particular along the horizontal lift of a $`C^2` path: $`u` is invariant under parallel transport
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_mem_gaugeStabilizer`).
 
-**Based gauge transformations.** Over a preconnected base, every point `y` of `P` is the right
-translate `y = z · g` of the parallel transport `z` of a fixed point `x₀` along a smooth path
-from the base point of `x₀` to that of `y`
-(`TauCeti.PrincipalBundle.IsConnectionForm.exists_op_smul_horizontalLift_eq`). If `u` fixes `A`
-then `u(z) = u(x₀)`, so `u(y) = g⁻¹ u(x₀) g`. Hence a gauge transformation fixing a connection
-and a point, `u(x₀) = 1`, is the identity
-(`TauCeti.PrincipalBundle.IsConnectionForm.eq_one_of_mem_gaugeStabilizer_of_apply_eq_one`), and
-evaluation at `x₀`, a homomorphism from the stabilizer to `G`
-(`TauCeti.PrincipalBundle.evalGaugeStabilizer`), is injective
-(`TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`). This is the
-statement that the based gauge group acts freely on connections, and it identifies the
-stabilizer of `A` with a subgroup of `G`. No flatness or irreducibility of `A` and no compactness
-of `G` or of the base is needed; as for the existence of horizontal lifts, `G` is modelled on a
-complete space and has no boundary. For the trivial bundle whose gauge group is the group of units
-of the smooth functions into a normed algebra, the same statement is
-`TauCeti.eq_one_of_mgaugeAction_eq_self`, proved there by uniqueness for linear differential
-equations; here the bundle may be nontrivial and `G` is an arbitrary Lie group.
+*Based gauge transformations.* Over a preconnected base, every point $`y` of $`P` is the right
+translate $`y = z \cdot g` of the parallel transport $`z` of a fixed point $`x_0` along a smooth
+path from the base point of $`x_0` to that of $`y`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.exists_op_smul_horizontalLift_eq`). If $`u` fixes
+$`A` then $`u(z) = u(x_0)`, so $`u(y) = g^{-1} u(x_0) g`. Hence a gauge transformation fixing a
+connection and a point, $`u(x_0) = 1`, is the identity
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_one_of_mem_gaugeStabilizer_of_apply_eq_one`),
+and evaluation at $`x_0`, a homomorphism from the stabilizer to $`G`
+({forward}`TauCeti.PrincipalBundle.evalGaugeStabilizer`), is injective
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`). This is the
+statement that the based gauge group acts freely on connections, and it identifies the stabilizer of
+$`A` with a subgroup of $`G`. No flatness or irreducibility of $`A` and no compactness of $`G` or of
+the base is needed; as for the existence of horizontal lifts, $`G` is modelled on a complete space
+and has no boundary. For the trivial bundle whose gauge group is the group of units of the smooth
+functions into a normed algebra, the same statement is
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Gauge.Evaluation")}`TauCeti.eq_one_of_mgaugeAction_eq_self`,
+proved there by uniqueness for linear differential equations; here the bundle may be nontrivial and
+$`G` is an arbitrary Lie group.
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.evalGaugeStabilizer`: evaluation of the stabilizer of a connection
-  form at a point of the total space, a homomorphism to the structure group.
+* {forward}`TauCeti.PrincipalBundle.evalGaugeStabilizer`: evaluation of the stabilizer of a
+  connection form at a point of the total space, a homomorphism to the structure group.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero`: a
-  gauge function fixes a connection form exactly when its derivative vanishes on horizontal
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero`:
+  a gauge function fixes a connection form exactly when its derivative vanishes on horizontal
   vectors.
-* `TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_mem_gaugeStabilizer`: a gauge
-  function fixing `A` is invariant under parallel transport.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eq_one_of_mem_gaugeStabilizer_of_apply_eq_one`: over a
-  preconnected base, a gauge transformation fixing `A` and equal to `1` at one point is the
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.apply_horizontalLift_of_mem_gaugeStabilizer`: a
+  gauge function fixing $`A` is invariant under parallel transport.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_one_of_mem_gaugeStabilizer_of_apply_eq_one`:
+  over a preconnected base, a gauge transformation fixing $`A` and equal to $`1` at one point is the
   identity.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_gaugeStabilizer_of_apply_eq`,
-  `TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`: over a preconnected
-  base, elements of the stabilizer are determined by their value at one point.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_gaugeStabilizer_of_apply_eq`,
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`: over a
+  preconnected base, elements of the stabilizer are determined by their value at one point.
 
 ## References
 
 * J. Huebschmann, *The singularities of Yang–Mills connections for bundles on a surface. I. The
   local model*, Math. Z. 220 (1995), 595–609, arXiv:dg-ga/9411006, §1.2 and §2 (the stabilizer of
   a connection and the based gauge group).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (stabilizers in the gauge group).
 -/
 
@@ -97,14 +103,15 @@ variable {B G : Type*}
 /-! ### Evaluation at a point -/
 
 variable (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1) in
-/-- **Evaluation of the stabilizer of a form at a point** `x₀` of the total space, a homomorphism
-to the structure group: the restriction of `TauCeti.PrincipalBundle.evalGauge x₀`. For a
-connection form over a preconnected base it is injective
-(`TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`). -/
+/-- *Evaluation of the stabilizer of a form at a point* {lean}`x₀` of the total space, a
+homomorphism to the structure group: the restriction of
+{lean}`TauCeti.PrincipalBundle.evalGauge G P IB IG x₀`. For a connection form over a preconnected
+base it is injective
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalGaugeStabilizer_injective`). -/
 def evalGaugeStabilizer (x₀ : ManifoldTotalSpace G P) : gaugeStabilizer A →* G :=
   (evalGauge G P IB IG x₀).comp (gaugeStabilizer A).subtype
 
-/-- Evaluation of the stabilizer at `x₀` is the value of the gauge function at `x₀`. -/
+/-- Evaluation of the stabilizer at {lean}`x₀` is the value of the gauge function at {lean}`x₀`. -/
 @[simp]
 theorem evalGaugeStabilizer_apply (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (x₀ : ManifoldTotalSpace G P) (u : gaugeStabilizer A) :
@@ -118,9 +125,10 @@ variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 /-! ### Parallel gauge functions -/
 
 omit [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P] in
-/-- The adjoint action of any element of `G` vanishes on the value of a form at a horizontal
-vector. The value lies in the model space `EG`, which is the Lie algebra by definition, and `Ad` is
-linear on the Lie algebra; the zero is stated in `EG`, where the forms take their values. -/
+/-- The adjoint action of any element of {lean}`G` vanishes on the value of a form at a horizontal
+vector. The value lies in the model space {lean}`EG`, which is the Lie algebra by definition, and
+{name}`TauCeti.Lie.Ad` is linear on the Lie algebra; the zero is stated in {lean}`EG`, where the
+forms take their values. -/
 private theorem adjointContinuousLinearMap_apply_eq_zero_of_mem_horizontalDistribution (g : G)
     {x : ManifoldTotalSpace G P} {v : TangentSpace (IB.prod IG) x}
     (hv : v ∈ horizontalDistribution A x) :
@@ -128,9 +136,10 @@ private theorem adjointContinuousLinearMap_apply_eq_zero_of_mem_horizontalDistri
   rw [show A.val x ![v] = (0 : GroupLieAlgebra IG G) from mem_horizontalDistribution.mp hv]
   exact map_zero _
 
-/-- **A gauge function fixing a connection form has zero derivative on horizontal vectors**: the
-gauge transformation formula `Φ_u^* A = Ad(u⁻¹) A + u^* θ` reduces to `θ(du v) = 0` on a vector
-`v` with `A(v) = 0`, and the Maurer–Cartan form is injective. -/
+/-- *A gauge function fixing a connection form has zero derivative on horizontal vectors*: the gauge
+transformation formula $`\Phi_u^* A = \operatorname{Ad}(u^{-1}) A + u^* \theta` reduces to
+$`\theta(du v) = 0` on a vector {lean}`v` with $`A(v) = 0`, and the Maurer–Cartan form is injective.
+-/
 theorem mfderiv_apply_eq_zero_of_mem_gaugeStabilizer (hA : IsConnectionForm A)
     {u : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A) {x : ManifoldTotalSpace G P}
     {v : TangentSpace (IB.prod IG) x} (hv : v ∈ horizontalDistribution A x) :
@@ -143,10 +152,10 @@ theorem mfderiv_apply_eq_zero_of_mem_gaugeStabilizer (hA : IsConnectionForm A)
   -- `h` reads `-θ(du v) = 0`, with the zero of the Lie algebra, which is the model space `EG`.
   exact leftMaurerCartanForm_apply_eq_zero_iff.mp (neg_eq_zero.mp h)
 
-/-- **The stabilizer of a connection form is the group of horizontally constant gauge
-functions**: a gauge function `u` fixes `A` exactly when its derivative vanishes on every
-horizontal vector. Both `Φ_u^* A` and `A` are connection forms, so they agree on vertical vectors,
-and on a horizontal vector `Φ_u^* A` takes the value `θ(du v)`. -/
+/-- *The stabilizer of a connection form is the group of horizontally constant gauge functions*: a
+gauge function {lean}`u` fixes {lean}`A` exactly when its derivative vanishes on every horizontal
+vector. Both $`\Phi_u^* A` and {lean}`A` are connection forms, so they agree on vertical vectors,
+and on a horizontal vector $`\Phi_u^* A` takes the value $`\theta(du v)`. -/
 theorem mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero (hA : IsConnectionForm A)
     {u : gaugeGroup G P IB IG} :
     u ∈ gaugeStabilizer A ↔ ∀ (x : ManifoldTotalSpace G P),
@@ -167,9 +176,9 @@ theorem mem_gaugeStabilizer_iff_forall_mfderiv_apply_eq_zero (hA : IsConnectionF
     have hver := hA'.sub_apply_rightFundamentalVectorField_eq_zero hA x ξ
     rwa [Submodule.coe_sub, Pi.sub_apply, _root_.sub_apply, sub_eq_zero] at hver
 
-/-- **A gauge function fixing a connection form is constant along horizontal curves**: if
-`c : N → P` is a differentiable map from a preconnected real manifold all of whose tangent
-vectors are horizontal for `A`, then `u ∘ c` is constant. -/
+/-- *A gauge function fixing a connection form is constant along horizontal curves*: if
+$`c : N \to P` is a differentiable map from a preconnected real manifold all of whose tangent
+vectors are horizontal for {lean}`A`, then $`u \circ c` is constant. -/
 theorem apply_eq_of_mem_gaugeStabilizer_of_isHorizontalMap (hA : IsConnectionForm A)
     {u : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A)
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
@@ -192,8 +201,8 @@ namespace IsConnectionForm
 
 variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
-/-- **A gauge function fixing a connection form is invariant under parallel transport**: its
-value at the horizontal lift through `p₀` of a `C²` path is its value at `p₀`. -/
+/-- *A gauge function fixing a connection form is invariant under parallel transport*: its
+value at the horizontal lift through {lean}`p₀` of a $`C^2` path is its value at {lean}`p₀`. -/
 theorem apply_horizontalLift_of_mem_gaugeStabilizer (hA : IsConnectionForm A)
     {u : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A) {γ : ℝ → B}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) IB 2 γ) {s : ℝ} {p₀ : ManifoldTotalSpace G P}
@@ -204,8 +213,8 @@ theorem apply_horizontalLift_of_mem_gaugeStabilizer (hA : IsConnectionForm A)
     ((contMDiff_of_mem_gaugeGroup u.property).mdifferentiable (by simp))
     (fun _ _ ↦ hA.mfderiv_apply_eq_zero_of_mem_gaugeStabilizer hu) hγ hp₀ t
 
-/-- **A based gauge transformation fixing a connection is the identity.** Over a preconnected
-base, a gauge function which fixes the connection form `A` and takes the value `1` at one point of
+/-- *A based gauge transformation fixing a connection is the identity.* Over a preconnected base, a
+gauge function which fixes the connection form {lean}`A` and takes the value $`1` at one point of
 the total space is the identity: the based gauge group acts freely on connections. -/
 theorem eq_one_of_mem_gaugeStabilizer_of_apply_eq_one [PreconnectedSpace B]
     (hA : IsConnectionForm A) {u : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A)
@@ -217,7 +226,7 @@ theorem eq_one_of_mem_gaugeStabilizer_of_apply_eq_one [PreconnectedSpace B]
     hA.apply_horizontalLift_of_mem_gaugeStabilizer hu hγ hp₀, h]
   simp
 
-/-- **Elements of the stabilizer of a connection form are determined by one value**, over a
+/-- *Elements of the stabilizer of a connection form are determined by one value*, over a
 preconnected base. -/
 theorem eq_of_mem_gaugeStabilizer_of_apply_eq [PreconnectedSpace B] (hA : IsConnectionForm A)
     {u v : gaugeGroup G P IB IG} (hu : u ∈ gaugeStabilizer A) (hv : v ∈ gaugeStabilizer A)
@@ -227,7 +236,7 @@ theorem eq_of_mem_gaugeStabilizer_of_apply_eq [PreconnectedSpace B] (hA : IsConn
     (mul_mem (inv_mem hv) hu) (x₀ := x₀) ?_)).symm
   simp [h]
 
-/-- **Evaluation at a point is injective on the stabilizer of a connection form**, over a
+/-- *Evaluation at a point is injective on the stabilizer of a connection form*, over a
 preconnected base: the stabilizer is isomorphic to a subgroup of the structure group. -/
 theorem evalGaugeStabilizer_injective [PreconnectedSpace B] (hA : IsConnectionForm A)
     (x₀ : ManifoldTotalSpace G P) : Injective (evalGaugeStabilizer A x₀) := fun u v h ↦

@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts moved by a homeomorphism of the model vector space
 
-For a boundaryless model `I`, a chart `c` read in the model vector space and then moved by a
-homeomorphism `Ψ` is again a chart, `OpenPartialHomeomorph.extendTrans`. When the charts lie in the
-maximal atlas and `Ψ` is smooth with smooth inverse, the transition maps between such charts are
-smooth; such charts are recorded by `OpenPartialHomeomorph.IsExtendTransChart`.
+For a boundaryless model $`I`, a chart $`c` read in the model vector space and then moved by a
+homeomorphism $`\Psi` is again a chart, {forward}`OpenPartialHomeomorph.extendTrans`. When the
+charts lie in the maximal atlas and $`\Psi` is smooth with smooth inverse, the transition maps
+between such charts are smooth; such charts are recorded by
+{forward}`OpenPartialHomeomorph.IsExtendTransChart`.
 
 ## Main results
 
-* `OpenPartialHomeomorph.extendTrans` and `OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`:
-  charts read in the model vector space and moved by a homeomorphism, and their smooth transition
-  maps.
-* `OpenPartialHomeomorph.coe_extendTrans`, `OpenPartialHomeomorph.coe_extendTrans_symm`,
-  `OpenPartialHomeomorph.extendTrans_target'` and
-  `OpenPartialHomeomorph.toPartialEquiv_extendTrans_refl` relate them to
-  `OpenPartialHomeomorph.extend`.
-* `OpenPartialHomeomorph.IsExtendTransChart`, with its characterisation
-  `OpenPartialHomeomorph.isExtendTransChart_iff` and its intro lemma
-  `OpenPartialHomeomorph.isExtendTransChart_extendTrans`.
+* {forward}`OpenPartialHomeomorph.extendTrans` and
+  {forward}`OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`: charts read in the model vector
+  space and moved by a homeomorphism, and their smooth transition maps.
+* {forward}`OpenPartialHomeomorph.coe_extendTrans`,
+  {forward}`OpenPartialHomeomorph.coe_extendTrans_symm`,
+  {forward}`OpenPartialHomeomorph.extendTrans_target'` and
+  {forward}`OpenPartialHomeomorph.toPartialEquiv_extendTrans_refl` relate them to
+  {name}`OpenPartialHomeomorph.extend`.
+* {forward}`OpenPartialHomeomorph.IsExtendTransChart`, with its characterisation
+  {forward}`OpenPartialHomeomorph.isExtendTransChart_iff` and its intro lemma
+  {forward}`OpenPartialHomeomorph.isExtendTransChart_extendTrans`.
 
 The smoothness of these charts and of their inverses on the manifold is in
-`TauCeti.Geometry.Manifold.ContMDiff.Atlas`.
+{module -checked}`TauCeti.Geometry.Manifold.ContMDiff.Atlas`.
 -/
 
 public section
@@ -44,8 +49,9 @@ variable {𝕜 E F H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [TopologicalSpace F] [TopologicalSpace H]
   [TopologicalSpace M]
 
-/-- A chart `c` of `M`, read in the vector space `E` of a boundaryless model `I` and then moved to
-`F` by a homeomorphism `Ψ`. Its coordinates are `Ψ ∘ c.extend I`. -/
+/-- A chart {lean}`c` of {lean}`M`, read in the vector space {lean}`E` of a boundaryless model
+{lean}`I` and then moved to {lean}`F` by a homeomorphism {lean}`Ψ`. Its coordinates are
+{lean}`Ψ ∘ c.extend I`. -/
 noncomputable def extendTrans (c : OpenPartialHomeomorph M H) (I : ModelWithCorners 𝕜 E H)
     [I.Boundaryless] (Ψ : E ≃ₜ F) : OpenPartialHomeomorph M F :=
   (c.trans I.toHomeomorph.toOpenPartialHomeomorph).trans Ψ.toOpenPartialHomeomorph
@@ -53,54 +59,59 @@ noncomputable def extendTrans (c : OpenPartialHomeomorph M H) (I : ModelWithCorn
 variable (c : OpenPartialHomeomorph M H) (I : ModelWithCorners 𝕜 E H) [I.Boundaryless]
   (Ψ : E ≃ₜ F)
 
-/-- The source of `c.extendTrans I Ψ` is the source of `c`. -/
+/-- The source of {lean}`c.extendTrans I Ψ` is the source of {lean}`c`. -/
 @[simp]
 theorem extendTrans_source : (c.extendTrans I Ψ).source = c.source := by
   simp [extendTrans, mfld_simps]
 
-/-- The target of `c.extendTrans I Ψ` is the target of `c`, read in `E` and moved by `Ψ`. -/
+/-- The target of {lean}`c.extendTrans I Ψ` is the target of {lean}`c`, read in {lean}`E` and moved
+by {lean}`Ψ`. -/
 @[simp]
 theorem extendTrans_target :
     (c.extendTrans I Ψ).target = Ψ.symm ⁻¹' (I.symm ⁻¹' c.target) := by
   ext v
   simp [extendTrans, mfld_simps, ModelWithCorners.toHomeomorph_symm_apply]
 
-/-- The target of `c.extendTrans I Ψ` is the target of the extended chart `c.extend I`, moved
-by `Ψ`. -/
+/-- The target of {lean}`c.extendTrans I Ψ` is the target of the extended chart {lean}`c.extend I`,
+moved by {lean}`Ψ`. -/
 theorem extendTrans_target' : (c.extendTrans I Ψ).target = Ψ.symm ⁻¹' (c.extend I).target := by
   rw [extendTrans_target, c.extend_target, I.range_eq_univ, Set.inter_univ]
 
-/-- The chart `c.extendTrans I Ψ` reads a point through `c`, then `I`, then `Ψ`. -/
+/-- The chart {lean}`c.extendTrans I Ψ` reads a point through {lean}`c`, then {lean}`I`, then
+{lean}`Ψ`. -/
 @[simp]
 theorem extendTrans_apply (w : M) : c.extendTrans I Ψ w = Ψ (I (c w)) := by
   simp [extendTrans, mfld_simps, ModelWithCorners.toHomeomorph_apply]
 
-/-- The inverse of `c.extendTrans I Ψ` is the inverse of `Ψ`, then of `I`, then of `c`. -/
+/-- The inverse of {lean}`c.extendTrans I Ψ` is the inverse of {lean}`Ψ`, then of {lean}`I`, then of
+{lean}`c`. -/
 @[simp]
 theorem extendTrans_symm_apply (v : F) :
     (c.extendTrans I Ψ).symm v = c.symm (I.symm (Ψ.symm v)) := by
   simp [extendTrans, mfld_simps, ModelWithCorners.toHomeomorph_symm_apply]
 
-/-- The coordinates of `c.extendTrans I Ψ` are those of the extended chart `c.extend I`, moved
-by `Ψ`. -/
+/-- The coordinates of {lean}`c.extendTrans I Ψ` are those of the extended chart {lean}`c.extend I`,
+moved by {lean}`Ψ`. -/
 theorem coe_extendTrans : ⇑(c.extendTrans I Ψ) = Ψ ∘ c.extend I := funext fun _ ↦ by simp
 
-/-- The inverse of `c.extendTrans I Ψ` is the inverse of `Ψ`, then that of the extended chart
-`c.extend I`. -/
+/-- The inverse of {lean}`c.extendTrans I Ψ` is the inverse of {lean}`Ψ`, then that of the extended
+chart {lean}`c.extend I`. -/
 theorem coe_extendTrans_symm : ⇑(c.extendTrans I Ψ).symm = (c.extend I).symm ∘ Ψ.symm :=
   funext fun _ ↦ by simp
 
-/-- Moved by the identity, the chart `c.extendTrans I` is the extended chart `c.extend I`. -/
+/-- Moved by the identity, the chart {name}`OpenPartialHomeomorph.extendTrans` of {lean}`c` and
+{lean}`I` is the extended chart {lean}`c.extend I`. -/
 theorem toPartialEquiv_extendTrans_refl :
     (c.extendTrans I (Homeomorph.refl E)).toPartialEquiv = c.extend I :=
   PartialEquiv.ext (fun w ↦ by simp) (fun v ↦ by simp) (by simp)
 
-/-- Moved by the identity, the coordinates of `c.extendTrans I` are those of the extended chart
-`c.extend I`. -/
+/-- Moved by the identity, the coordinates of the chart {name}`OpenPartialHomeomorph.extendTrans` of
+{lean}`c` and {lean}`I` are those of the extended chart {lean}`c.extend I`. -/
 theorem coe_extendTrans_refl : ⇑(c.extendTrans I (Homeomorph.refl E)) = c.extend I :=
   congrArg (⇑) (c.toPartialEquiv_extendTrans_refl I)
 
-/-- Moved by the identity, the inverse of `c.extendTrans I` is that of `c.extend I`. -/
+/-- Moved by the identity, the inverse of the chart {name}`OpenPartialHomeomorph.extendTrans` of
+{lean}`c` and {lean}`I` is that of {lean}`c.extend I`. -/
 theorem coe_extendTrans_refl_symm :
     ⇑(c.extendTrans I (Homeomorph.refl E)).symm = (c.extend I).symm :=
   congrArg (fun e : PartialEquiv M E ↦ ⇑e.symm) (c.toPartialEquiv_extendTrans_refl I)
@@ -120,8 +131,9 @@ variable {𝕜 E F H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H]
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The transition map between maximal-atlas charts `c₁`, `c₂` moved by `Ψ₁`, `Ψ₂` is `C^m` when
-`Ψ₁.symm` is `C^m` on the target of `c₁.extendTrans I Ψ₁` and `Ψ₂` on that of `c₂.extend I`. -/
+/-- The transition map between maximal-atlas charts {lean}`c₁`, {lean}`c₂` moved by {lean}`Ψ₁`,
+{lean}`Ψ₂` is $`C^m` when {lean}`Ψ₁.symm` is $`C^m` on the target of {lean}`c₁.extendTrans I Ψ₁` and
+{lean}`Ψ₂` on that of {lean}`c₂.extend I`. -/
 theorem contDiffOn_extendTrans_comp_symm (I : ModelWithCorners 𝕜 E H) [I.Boundaryless] {m : ℕ∞ω}
     {c₁ c₂ : OpenPartialHomeomorph M H} (hc₁ : c₁ ∈ IsManifold.maximalAtlas I m M)
     (hc₂ : c₂ ∈ IsManifold.maximalAtlas I m M) {Ψ₁ Ψ₂ : E ≃ₜ F}
@@ -138,10 +150,11 @@ theorem contDiffOn_extendTrans_comp_symm (I : ModelWithCorners 𝕜 E H) [I.Boun
     hmaps) fun _ hv ↦ ((I.extendCoordChange c₁ c₂).map_source (hmaps hv)).1).congr fun v _ ↦ ?_
   simp [mfld_simps]
 
-/-- `e` is a chart `c.extendTrans I Ψ`: a chart `c` of `M` from its maximal atlas for `C^m`, read in
-the model vector space `E` and moved to `F` by a `C^m` homeomorphism `Ψ` with `C^m` inverse. The
-transition maps between such charts are `C^m`
-(`OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`). -/
+/-- {lean}`e` is a chart
+{lean}`fun (c : OpenPartialHomeomorph M H) (Ψ : E ≃ₜ F) => c.extendTrans I Ψ`: a chart $`c` of
+{lean}`M` from its maximal atlas for $`C^m`, read in the model vector space {lean}`E` and moved to
+{lean}`F` by a $`C^m` homeomorphism $`\Psi` with $`C^m` inverse. The transition maps between such
+charts are $`C^m` ({name}`OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`). -/
 def IsExtendTransChart (e : OpenPartialHomeomorph M F) (I : ModelWithCorners 𝕜 E H)
     [I.Boundaryless] (m : ℕ∞ω) : Prop :=
   ∃ (c : OpenPartialHomeomorph M H) (Ψ : E ≃ₜ F),
@@ -150,16 +163,17 @@ def IsExtendTransChart (e : OpenPartialHomeomorph M F) (I : ModelWithCorners �
 
 variable {I : ModelWithCorners 𝕜 E H} [I.Boundaryless] {m : ℕ∞ω}
 
-/-- Characterisation of `OpenPartialHomeomorph.IsExtendTransChart`: `e` is `c.extendTrans I Ψ` for
-a chart `c` from the maximal atlas for `C^m` and a `C^m` homeomorphism `Ψ` with `C^m` inverse. -/
+/-- Characterisation of {name}`OpenPartialHomeomorph.IsExtendTransChart`: {lean}`e` is
+{lean}`fun (c : OpenPartialHomeomorph M H) (Ψ : E ≃ₜ F) => c.extendTrans I Ψ` for a chart $`c` from
+the maximal atlas for $`C^m` and a $`C^m` homeomorphism $`\Psi` with $`C^m` inverse. -/
 theorem isExtendTransChart_iff {e : OpenPartialHomeomorph M F} :
     e.IsExtendTransChart I m ↔ ∃ (c : OpenPartialHomeomorph M H) (Ψ : E ≃ₜ F),
       c ∈ IsManifold.maximalAtlas I m M ∧ ContDiff 𝕜 m Ψ ∧ ContDiff 𝕜 m Ψ.symm ∧
         e = c.extendTrans I Ψ :=
   Iff.rfl
 
-/-- A chart `c` from the maximal atlas for `C^m`, moved by a `C^m` homeomorphism `Ψ` with `C^m`
-inverse, satisfies `OpenPartialHomeomorph.IsExtendTransChart`. -/
+/-- A chart {lean}`c` from the maximal atlas for $`C^m`, moved by a $`C^m` homeomorphism {lean}`Ψ`
+with $`C^m` inverse, satisfies {name}`OpenPartialHomeomorph.IsExtendTransChart`. -/
 theorem isExtendTransChart_extendTrans {c : OpenPartialHomeomorph M H}
     (hc : c ∈ IsManifold.maximalAtlas I m M) {Ψ : E ≃ₜ F} (hΨ : ContDiff 𝕜 m Ψ)
     (hΨ' : ContDiff 𝕜 m Ψ.symm) : (c.extendTrans I Ψ).IsExtendTransChart I m :=

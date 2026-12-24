@@ -17,107 +17,116 @@ import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.Distribution.WaveFrontSet.DifferentialOperator
 import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators on bundles and wave front sets
 
-Let `E` be a finite-dimensional real inner product space. On a manifold `M` modelled on `E`, a
-differential operator `P : Γ(V) → Γ(W)` between smooth sections of finite-rank vector bundles acts
-on bundle tests (`TauCeti.BundleTest.localOperatorCLM`), and its transpose `T ↦ T ∘ P`
-(`TauCeti.BundleTest.localOperatorDualCLM`) acts on functionals on bundle tests, for instance on
-distributional sections of a bundle. This file proves that the transpose does not enlarge wave
-front sets (Hörmander I, §8.1 and §8.2): if `T` is microlocally smooth at a covector, so is `T ∘ P`
-(`TauCeti.BundleTest.IsMicrolocallySmoothAt.localOperatorDualCLM`), hence
-`WF(T ∘ P) ⊆ WF(T)` (`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`) and the
-singular support of `T ∘ P` lies in that of `T`
-(`TauCeti.BundleTest.singularSupport_localOperatorDualCLM_subset`). This is the case of
+Let $`E` be a finite-dimensional real inner product space. On a manifold $`M` modelled on $`E`, a
+differential operator $`P : \Gamma(V) \to \Gamma(W)` between smooth sections of finite-rank vector
+bundles acts on bundle tests ({name}`TauCeti.BundleTest.localOperatorCLM`), and its transpose
+$`T \mapsto T \circ P` ({name}`TauCeti.BundleTest.localOperatorDualCLM`) acts on functionals on
+bundle tests, for instance on distributional sections of a bundle. This file proves that the
+transpose does not enlarge wave front sets (Hörmander I, §8.1 and §8.2): if $`T` is microlocally
+smooth at a covector, so is $`T \circ P`
+({forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.localOperatorDualCLM`), hence
+$`\operatorname{WF}(T \circ P) \subseteq \operatorname{WF}(T)`
+({forward}`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`) and the singular support of
+$`T \circ P` lies in that of $`T`
+({forward}`TauCeti.BundleTest.singularSupport_localOperatorDualCLM_subset`). This is the case of
 differential operators of the microlocality of properly supported pseudodifferential operators on
 bundles.
 
-Conversely, `T` is as regular as `T ∘ P` at the covectors where `P` is elliptic for this action:
-if the principal symbol `σ(P)(ξ) : V_x → W_x` (`TauCeti.sectionPrincipalSymbol`) is surjective
-and `T ∘ P` is microlocally smooth at `ξ`, then so is `T`
-(`TauCeti.BundleTest.IsMicrolocallySmoothAt.of_localOperatorDualCLM`), and
-`WF(T) ⊆ WF(T ∘ P) ∪ Char(P)`, where `Char(P)` is the set of covectors at which `σ(P)(ξ)` is not
-surjective (`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_localOperatorDualCLM_union`).
-Since `T ∘ P` is the transpose of `P` applied to `T`, surjectivity of `σ(P)(ξ)` is injectivity of
-the principal symbol of the transpose. When `V` and `W` have the same rank this is invertibility of
-`σ(P)(ξ)`, the usual ellipticity of `P`, and when `W` has rank one it says that `σ(P)(ξ)` does not
-vanish; scalar operators act on the sections of the trivial line bundle.
+Conversely, $`T` is as regular as $`T \circ P` at the covectors where $`P` is elliptic for this
+action: if the principal symbol $`\sigma(P)(\xi) : V_x \to W_x`
+({name}`TauCeti.sectionPrincipalSymbol`) is surjective and $`T \circ P` is microlocally smooth at
+$`\xi`, then so is $`T`
+({forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.of_localOperatorDualCLM`), and
+$`\operatorname{WF}(T) \subseteq \operatorname{WF}(T \circ P) \cup \operatorname{Char}(P)`, where
+$`\operatorname{Char}(P)` is the set of covectors at which $`\sigma(P)(\xi)` is not surjective
+({forward}`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_localOperatorDualCLM_union`). Since
+$`T \circ P` is the transpose of $`P` applied to $`T`, surjectivity of $`\sigma(P)(\xi)` is
+injectivity of the principal symbol of the transpose. When $`V` and $`W` have the same rank this is
+invertibility of $`\sigma(P)(\xi)`, the usual ellipticity of $`P`, and when $`W` has rank one it
+says that $`\sigma(P)(\xi)` does not vanish; scalar operators act on the sections of the trivial
+line bundle.
 
-A differential operator of order at most `r` costs at most `r` orders of Sobolev regularity: if `T`
-is microlocally `H^s` at a covector, then `T ∘ P` is microlocally `H^(s - r)` there
-(`TauCeti.BundleTest.IsMicrolocallySobolevAt.localOperatorDualCLM`), so that
-`WF_(s - r)(T ∘ P) ⊆ WF_s(T)`
-(`TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_subset`), and if `T` is `H^s` near a
-point, then `T ∘ P` is `H^(s - r)` near it
-(`TauCeti.BundleTest.IsLocallySobolevAt.localOperatorDualCLM`), so that the `H^(s - r)` singular
-support of `T ∘ P` lies in the `H^s` singular support of `T`
-(`TauCeti.BundleTest.sobolevSingularSupport_localOperatorDualCLM_subset`).
+A differential operator of order at most $`r` costs at most $`r` orders of Sobolev regularity: if
+$`T` is microlocally $`H^s` at a covector, then $`T \circ P` is microlocally $`H^{s - r}` there
+({forward}`TauCeti.BundleTest.IsMicrolocallySobolevAt.localOperatorDualCLM`), so that
+$`\operatorname{WF}_{s - r}(T \circ P) \subseteq \operatorname{WF}_s(T)`
+({forward}`TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_subset`), and if $`T` is
+$`H^s` near a point, then $`T \circ P` is $`H^{s - r}` near it
+({forward}`TauCeti.BundleTest.IsLocallySobolevAt.localOperatorDualCLM`), so that the $`H^{s - r}`
+singular support of $`T \circ P` lies in the $`H^s` singular support of $`T`
+({forward}`TauCeti.BundleTest.sobolevSingularSupport_localOperatorDualCLM_subset`).
 
 ## The argument
 
-Fix a chart `c` of the maximal atlas at `x` over which both bundles are trivial, frames `tV`, `tW`
-of `V` and `W` over its source, and a cutoff `χ` equal to `1` on a neighbourhood `B` of `c x`. For a
-test function `φ` supported in `B` and a vector `v` of the model fibre of `V`, `P` sends the test
-`φ • v`, extended through the chart and the frame `tV`, to the extension through `tW` of the test
-function whose coefficient along a basis vector `bᵢ` of the model fibre of `W` is `Dᵢ φ`, for the
-`(bᵢ*, v)` entry `Dᵢ` of the chart compression of `P` by `χ` and `χ`
-(`OpenPartialHomeomorph.sectionChartCompression`,
-`TauCeti.BundleTest.localOperatorCLM_chartTestCLM`). So over `B`, the component of `T ∘ P` along
-`v` is `∑ᵢ (φ ↦ Sᵢ (Dᵢ φ))`, where `Sᵢ` is the component of `T` along `bᵢ`. Each `Dᵢ` is a
-differential operator on `C^∞(E)`
-(`OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`), so the Euclidean
+Fix a chart $`c` of the maximal atlas at $`x` over which both bundles are trivial, frames $`tV`,
+$`tW` of $`V` and $`W` over its source, and a cutoff $`\chi` equal to $`1` on a neighbourhood $`B`
+of $`c(x)`. For a test function $`\varphi` supported in $`B` and a vector $`v` of the model fibre of
+$`V`, $`P` sends the test $`\varphi \cdot v`, extended through the chart and the frame $`tV`, to the
+extension through $`tW` of the test function whose coefficient along a basis vector $`b_i` of the
+model fibre of $`W` is $`D_i \varphi`, for the $`(b_i^*, v)` entry $`D_i` of the chart compression
+of $`P` by $`\chi` and $`\chi` ({name}`OpenPartialHomeomorph.sectionChartCompression`,
+{forward}`TauCeti.BundleTest.localOperatorCLM_chartTestCLM`). So over $`B`, the component of
+$`T \circ P` along $`v` is $`\sum_i (\varphi \mapsto S_i(D_i(\varphi)))`, where $`S_i` is the
+component of $`T` along $`b_i`. Each $`D_i` is a differential operator on $`C^{\infty}(E)`
+({name}`OpenPartialHomeomorph.sectionChartCompression_mem_differentialOperators`), so the Euclidean
 statements
-`Distribution.exists_forall_apply_eq_and_isMicrolocallySmoothAt_of_mem_differentialOperators` and
-`Distribution.exists_forall_apply_eq_and_isMicrolocallySobolevAt_of_mem_differentialOperators`
-apply to every term (`TauCeti.BundleTest.chartComponent_localOperatorDualCLM_apply`).
+{name}`Distribution.exists_forall_apply_eq_and_isMicrolocallySmoothAt_of_mem_differentialOperators`
+and
+{name}`Distribution.exists_forall_apply_eq_and_isMicrolocallySobolevAt_of_mem_differentialOperators`
+apply to every term ({forward}`TauCeti.BundleTest.chartComponent_localOperatorDualCLM_apply`).
 
-If `σ(P)(ξ)` is surjective, choose vectors `v k` of the model fibre of `V` such that `σ(P)(ξ)`
-sends the vector of `V_x` with coefficients `v k` to the vector of `W_x` with coefficients `b k`.
-Over `B`, the components of `T ∘ P` along the `v k` form the square system
-`φ ↦ ∑ᵢ Sᵢ (D i k φ)`, for the `(bᵢ*, v k)` entries `D i k` of the chart compression. The
-principal symbol of `D i k` at `c x` is the `bᵢ` coordinate of `σ(P)(ξ)` applied to the vector of
-`V_x` with coefficients `v k`
-(`OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`), so
-the principal symbol matrix of the system is the identity, and microlocal elliptic regularity for
-systems (`Distribution.IsMicrolocallySmoothAt.of_forall_mem_differentialOperators`) applies to
-the components `Sᵢ` of `T`.
+If $`\sigma(P)(\xi)` is surjective, choose vectors $`v(k)` of the model fibre of $`V` such that
+$`\sigma(P)(\xi)` sends the vector of $`V_x` with coefficients $`v(k)` to the vector of $`W_x` with
+coefficients $`b(k)`. Over $`B`, the components of $`T \circ P` along the $`v(k)` form the square
+system $`\varphi \mapsto \sum_i S_i(D(i, k, \varphi))`, for the $`(b_i^*, v k)` entries $`D(i, k)`
+of the chart compression. The principal symbol of $`D(i, k)` at $`c(x)` is the $`b_i` coordinate of
+$`\sigma(P)(\xi)` applied to the vector of $`V_x` with coefficients $`v(k)`
+({name}`OpenPartialHomeomorph.smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators`),
+so the principal symbol matrix of the system is the identity, and microlocal elliptic regularity for
+systems ({name}`Distribution.IsMicrolocallySmoothAt.of_forall_mem_differentialOperators`) applies to
+the components $`S_i` of $`T`.
 
 ## Main results
 
-* `TauCeti.BundleTest.localOperatorCLM_chartTestCLM`: a local operator between bundles in a chart,
-  in terms of the entries of its chart compression.
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt.localOperatorDualCLM`: the transpose of a
+* {forward}`TauCeti.BundleTest.localOperatorCLM_chartTestCLM`: a local operator between bundles in a
+  chart, in terms of the entries of its chart compression.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.localOperatorDualCLM`: the transpose of a
   differential operator between bundles preserves microlocal smoothness.
-* `TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`,
-  `TauCeti.BundleTest.singularSupport_localOperatorDualCLM_subset`: it does not enlarge wave front
-  sets or singular supports.
-* `TauCeti.BundleTest.chartComponent_localOperatorDualCLM_apply`: the components of the transpose
-  in a chart, in terms of the entries of the chart compression.
-* `TauCeti.BundleTest.restrictCLM_chartComponent_localOperatorDualCLM_apply`: near a point of a
-  chart, the component of the transpose is the sum of the transposes of the components by the
+* {forward}`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_subset`,
+  {forward}`TauCeti.BundleTest.singularSupport_localOperatorDualCLM_subset`: it does not enlarge
+  wave front sets or singular supports.
+* {forward}`TauCeti.BundleTest.chartComponent_localOperatorDualCLM_apply`: the components of the
+  transpose in a chart, in terms of the entries of the chart compression.
+* {forward}`TauCeti.BundleTest.restrictCLM_chartComponent_localOperatorDualCLM_apply`: near a point
+  of a chart, the component of the transpose is the sum of the transposes of the components by the
   entries of the chart compression.
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt.of_localOperatorDualCLM`,
-  `TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_localOperatorDualCLM_union`: microlocal
-  elliptic regularity for differential operators between bundles, at the covectors where the
-  principal symbol is surjective.
-* `TauCeti.BundleTest.IsMicrolocallySobolevAt.localOperatorDualCLM`,
-  `TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_subset`: a differential operator of
-  order at most `r` costs at most `r` orders of microlocal Sobolev regularity.
-* `TauCeti.BundleTest.IsLocallySobolevAt.localOperatorDualCLM`,
-  `TauCeti.BundleTest.sobolevSingularSupport_localOperatorDualCLM_subset`: it costs at most `r`
-  orders of local Sobolev regularity.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.of_localOperatorDualCLM`,
+  {forward}`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_localOperatorDualCLM_union`:
+  microlocal elliptic regularity for differential operators between bundles, at the covectors where
+  the principal symbol is surjective.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySobolevAt.localOperatorDualCLM`,
+  {forward}`TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_subset`: a differential
+  operator of order at most $`r` costs at most $`r` orders of microlocal Sobolev regularity.
+* {forward}`TauCeti.BundleTest.IsLocallySobolevAt.localOperatorDualCLM`,
+  {forward}`TauCeti.BundleTest.sobolevSingularSupport_localOperatorDualCLM_subset`: it costs at most
+  $`r` orders of local Sobolev regularity.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1 (differential operators with smooth coefficients do not enlarge wave front
   sets), Theorem 8.3.1 (microlocal elliptic regularity) and §8.2 (wave front sets on manifolds and
   bundles).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set and its behaviour under differential operators).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7.
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set and its behaviour under differential operators).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7.
 -/
 
 public section
@@ -144,12 +153,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W 𝓘(ℝ, E)]
   {P : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', W⟯}
 
-/-- **A local operator in a chart.** Let `c` be a chart of the maximal atlas, with frames `tV` and
-`tW` over its source, `v` a vector of the model fibre of `V` and `φ` a test function on the chart
-target. If a cutoff `χ` equals `1` on the support of `φ`, then `P` sends the extension of `φ • v`
-through the chart and the frame `tV` to the extension through `tW` of the test function whose
-coefficient along `b i` is the `(b i)*, v` entry of the chart compression of `P` by `χ` and `χ`,
-applied to `φ`. -/
+/-- *A local operator in a chart.* Let {lean}`c` be a chart of the maximal atlas, with frames
+{lean}`tV` and {lean}`tW` over its source, {lean}`v` a vector of the model fibre of {lean}`V` and
+{lean}`φ` a test function on the chart target. If a cutoff {lean}`χ` equals $`1` on the support of
+{lean}`φ`, then {lean}`P` sends the extension of $`\varphi \cdot v` through the chart and the frame
+{lean}`tV` to the extension through {lean}`tW` of the test function whose coefficient along $`b(i)`
+is the $`(b(i)^*, v)` entry of the chart compression of {lean}`P` by {lean}`χ` and {lean}`χ`,
+applied to {lean}`φ`. -/
 theorem localOperatorCLM_chartTestCLM
     (hP : ∀ (s : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
     {c : OpenPartialHomeomorph M E} (he : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -212,11 +222,12 @@ theorem localOperatorCLM_chartTestCLM
     obtain ⟨y, hy, rfl⟩ := hsupp h
     exact c.map_target (φ.tsupport_subset hy)
 
-/-- **The transpose by a local operator in a chart.** Let `c` be a chart of the maximal atlas with
-frames `tV` and `tW` over its source, and `φ` a test function on the chart target on whose support a
-cutoff `χ` equals `1`. The component along `v` of the transpose `T ∘ P` pairs with `φ` as the sum,
-over a basis `b` of the model fibre of `W`, of the components of `T` along `b i` paired with the
-`(b i)*, v` entries of the chart compression of `P` by `χ` and `χ` applied to `φ`. -/
+/-- *The transpose by a local operator in a chart.* Let {lean}`c` be a chart of the maximal atlas
+with frames {lean}`tV` and {lean}`tW` over its source, and {lean}`φ` a test function on the chart
+target on whose support a cutoff {lean}`χ` equals $`1`. The component along {lean}`v` of the
+transpose $`T \circ P` pairs with {lean}`φ` as the sum, over a basis {lean}`b` of the model fibre of
+{lean}`W`, of the components of {lean}`T` along $`b(i)` paired with the $`(b(i)^*, v)` entries of
+the chart compression of {lean}`P` by {lean}`χ` and {lean}`χ` applied to {lean}`φ`. -/
 theorem chartComponent_localOperatorDualCLM_apply
     (hP : ∀ (s : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
     {c : OpenPartialHomeomorph M E} (he : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -235,12 +246,13 @@ theorem chartComponent_localOperatorDualCLM_apply
     localOperatorCLM_chartTestCLM hP he hV hW hχ hf v b ψ hψ]
   simp [chartComponent_apply]
 
-/-- **A differential operator in a chart.** Let `c` be a chart of the maximal atlas with frames `tV`
-and `tW` over its source, and `y` a point of its target. Over some open neighbourhood `B` of `y`,
-the component along `v` of the local representative of the transpose `T ∘ P` by a differential
-operator `P` of order at most `r` is a sum of transposes of the components of `T` along the basis
-vectors `b i` of the model fibre of `W`, by differential operators `D i` of order at most `r` on
-`C^∞(E)`: those of any distributions `R i` with `R i φ = S_{b i} (D i φ)` agree over `B` with it. -/
+/-- *A differential operator in a chart.* Let {lean}`c` be a chart of the maximal atlas with frames
+{lean}`tV` and {lean}`tW` over its source, and {lean}`y` a point of its target. Over some open
+neighbourhood $`B` of {lean}`y`, the component along {lean}`v` of the local representative of the
+transpose $`T \circ P` by a differential operator {lean}`P` of order at most {lean}`r` is a sum of
+transposes of the components of {lean}`T` along the basis vectors $`b(i)` of the model fibre of
+{lean}`W`, by differential operators $`D(i)` of order at most {lean}`r` on $`C^{\infty}(E)`: those
+of any distributions $`R(i)` with $`R i \varphi = S_{b i} (D i \varphi)` agree over $`B` with it. -/
 private theorem exists_restrictCLM_chartComponent_localOperatorDualCLM_eq_sum {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -288,10 +300,10 @@ private theorem exists_restrictCLM_chartComponent_localOperatorDualCLM_eq_sum {r
   simp only [_root_.sum_apply, Distribution.restrictCLM_apply]
   exact Finset.sum_congr rfl fun i _ ↦ (hR i φ (ψ i) _ rfl (hψ i)).symm
 
-/-- **A differential operator in a chart.** In a chart `c` of the maximal atlas with frames `tV` and
-`tW` over its source, if every component of the local representative of `T` is microlocally smooth
-at `(y, η)`, then so is every component of that of its transpose `T ∘ P` by a differential
-operator `P`. -/
+/-- *A differential operator in a chart.* In a chart {lean}`c` of the maximal atlas with frames
+{lean}`tV` and {lean}`tW` over its source, if every component of the local representative of
+{lean}`T` is microlocally smooth at $`(y, \eta)`, then so is every component of that of its
+transpose $`T \circ P` by a differential operator {lean}`P`. -/
 private theorem isMicrolocallySmoothAt_chartComponent_localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -315,9 +327,9 @@ private theorem isMicrolocallySmoothAt_chartComponent_localOperatorDualCLM {r : 
   exact Distribution.IsMicrolocallySmoothAt.sum _ hyB fun i _ ↦
     (Distribution.isMicrolocallySmoothAt_restrictCLM_iff hBt hyB).2 (hR' i _ _ (hT _))
 
-/-- **Differential operators do not enlarge wave front sets.** If a functional `T` on the bundle
-tests of `W` is microlocally smooth at a covector `ξ`, then so is its transpose `T ∘ P` by a
-differential operator `P : Γ(V) → Γ(W)`. -/
+/-- *Differential operators do not enlarge wave front sets.* If a functional {lean}`T` on the bundle
+tests of {lean}`W` is microlocally smooth at a covector {lean}`ξ`, then so is its transpose
+$`T \circ P` by a differential operator $`P : \Gamma(V) \to \Gamma(W)`. -/
 theorem IsMicrolocallySmoothAt.localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -335,9 +347,10 @@ theorem IsMicrolocallySmoothAt.localOperatorDualCLM {r : ℕ}
     (isMicrolocallySmoothAt_chartComponent_localOperatorDualCLM hP he hV hW
       (c.map_source hxc) ((isMicrolocallySmoothAt_iff T hc hcs hW hxc ξ).1 h))
 
-/-- **Differential operators do not enlarge wave front sets** (Hörmander I, §8.1 and §8.2). The
-wave front set of the transpose `T ∘ P` of a functional `T` on the bundle tests of `W` by a
-differential operator `P : Γ(V) → Γ(W)` lies in the wave front set of `T`. -/
+/-- *Differential operators do not enlarge wave front sets* (Hörmander I, §8.1 and §8.2). The wave
+front set of the transpose $`T \circ P` of a functional {lean}`T` on the bundle tests of {lean}`W`
+by a differential operator $`P : \Gamma(V) \to \Gamma(W)` lies in the wave front set of {lean}`T`.
+-/
 theorem waveFrontSet_localOperatorDualCLM_subset {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -348,9 +361,9 @@ theorem waveFrontSet_localOperatorDualCLM_subset {r : ℕ}
   fun _ hp ↦ mem_waveFrontSet_iff.2 ⟨(mem_waveFrontSet_iff.1 hp).1,
     fun h ↦ (mem_waveFrontSet_iff.1 hp).2 (h.localOperatorDualCLM hP)⟩
 
-/-- **Differential operators do not enlarge singular supports.** The singular support of the
-transpose `T ∘ P` of a functional `T` on the bundle tests of `W` by a differential operator
-`P : Γ(V) → Γ(W)` lies in the singular support of `T`. -/
+/-- *Differential operators do not enlarge singular supports.* The singular support of the transpose
+$`T \circ P` of a functional {lean}`T` on the bundle tests of {lean}`W` by a differential operator
+$`P : \Gamma(V) \to \Gamma(W)` lies in the singular support of {lean}`T`. -/
 theorem singularSupport_localOperatorDualCLM_subset [MeasurableSpace E] [BorelSpace E] {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -364,12 +377,13 @@ theorem singularSupport_localOperatorDualCLM_subset [MeasurableSpace E] [BorelSp
 /-! ### Microlocal elliptic regularity -/
 
 omit [LindelofSpace M] in
-/-- **The principal symbols of the entries of the chart compression.** Let `P : Γ(V) → Γ(W)` be a
-differential operator and `c` a chart of the maximal atlas at `x` with frames `tV` and `tW` over
-its source. The `(b i)*, v` entry of the chart compression of `P` by a cutoff `χ` with
-`χ (c x) = 1` has principal symbol at `c x`, at a covector `ξ` at `x` read in the chart, the
-`b i` coordinate in the frame `tW` of `σ(P)(ξ)` applied to the vector of `V_x` with coefficients
-`v` in the frame `tV`. -/
+/-- *The principal symbols of the entries of the chart compression.* Let
+$`P : \Gamma(V) \to \Gamma(W)` be a differential operator and {lean}`c` a chart of the maximal atlas
+at {lean}`x` with frames {lean}`tV` and {lean}`tW` over its source. The $`(b(i)^*, v)` entry of the
+chart compression of {lean}`P` by a cutoff {lean}`χ` with {lean}`χ (c x) = 1` has principal symbol
+at {lean}`c x`, at a covector {lean}`ξ` at {lean}`x` read in the chart, the {lean}`b i` coordinate
+in the frame {lean}`tW` of $`\sigma(P)(\xi)` applied to the vector of $`V_x` with coefficients
+{lean}`v` in the frame {lean}`tV`. -/
 private theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperators_eq {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -408,13 +422,14 @@ private theorem smoothPrincipalSymbol_sectionChartCompressionDifferentialOperato
       (congrArg ξ hd)
   exact hcov ▸ h1
 
-/-- **The transpose by a differential operator in a chart, near a point.** Let `c` be a chart of
-the maximal atlas with frames `tV` and `tW` over its source, `b` a finite basis of the model fibre
-of `W`, and `χ` a cutoff on the chart target equal to `1` on an open set `U`. Restricted to `U`, the
-component along `v` of the transpose `T ∘ P` by a differential operator `P` is
-`φ ↦ ∑ i, S i (D i φ)`, for the components `S i` of `T` along `b i` and the `(b i)*, v` entries
-`D i` of the chart compression of `P` by `χ` and `χ`. For a basis indexed by a type with one element
-this is the transpose `φ ↦ S (D φ)` of a single component. -/
+/-- *The transpose by a differential operator in a chart, near a point.* Let {lean}`c` be a chart of
+the maximal atlas with frames {lean}`tV` and {lean}`tW` over its source, {lean}`b` a finite basis of
+the model fibre of {lean}`W`, and {lean}`χ` a cutoff on the chart target equal to $`1` on an open
+set {lean}`U`. Restricted to {lean}`U`, the component along {lean}`v` of the transpose $`T \circ P`
+by a differential operator {lean}`P` is $`\varphi \mapsto \sum_i S(i, D(i, \varphi))`, for the
+components $`S(i)` of {lean}`T` along $`b(i)` and the $`(b(i)^*, v)` entries $`D(i)` of the chart
+compression of {lean}`P` by {lean}`χ` and {lean}`χ`. For a basis indexed by a type with one element
+this is the transpose $`\varphi \mapsto S(D(\varphi))` of a single component. -/
 theorem restrictCLM_chartComponent_localOperatorDualCLM_apply {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -441,15 +456,15 @@ theorem restrictCLM_chartComponent_localOperatorDualCLM_apply {r : ℕ}
       v b (fun i ↦ TestFunction.monoCLM ℝ (ψ i)) fun i ↦ by simpa [hU] using hψ i]
   simp
 
-/-- **Microlocal elliptic regularity in a chart.** Let `P : Γ(V) → Γ(W)` be a differential
-operator, `c` a chart of the maximal atlas at `x` with frames `tV` and `tW` over its source, and
-`b` the basis `Module.finBasis` of the model fibre of `W`. Let `v k` be vectors of the model fibre
-of `V` such that the principal symbol of `P` at a covector `ξ` at `x` sends the vector of `V_x`
-with coefficients `v k` to the vector of `W_x` with coefficients `b k`. If the components along
-every `v k` of the
-transpose `T ∘ P` are microlocally smooth at `c x` in the direction of `ξ` read in the chart, then
-so is every component of `T`: the chart compression of `P` is a square system of differential
-operators whose principal symbol matrix at `c x` is the identity. -/
+/-- *Microlocal elliptic regularity in a chart.* Let $`P : \Gamma(V) \to \Gamma(W)` be a
+differential operator, {lean}`c` a chart of the maximal atlas at {lean}`x` with frames {lean}`tV`
+and {lean}`tW` over its source, and $`b` the basis {name}`Module.finBasis` of the model fibre of
+{lean}`W`. Let $`v(k)` be vectors of the model fibre of {lean}`V` such that the principal symbol of
+{lean}`P` at a covector {lean}`ξ` at {lean}`x` sends the vector of $`V_x` with coefficients $`v(k)`
+to the vector of $`W_x` with coefficients $`b(k)`. If the components along every $`v(k)` of the
+transpose $`T \circ P` are microlocally smooth at {lean}`c x` in the direction of {lean}`ξ` read in
+the chart, then so is every component of {lean}`T`: the chart compression of {lean}`P` is a square
+system of differential operators whose principal symbol matrix at {lean}`c x` is the identity. -/
 private theorem isMicrolocallySmoothAt_chartComponent_of_localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -508,14 +523,15 @@ private theorem isMicrolocallySmoothAt_chartComponent_of_localOperatorDualCLM {r
   rw [chartComponent_eq_sum tW c hc hW b T w]
   exact Distribution.IsMicrolocallySmoothAt.sum _ hy fun i _ ↦ (hS i).smul _
 
-/-- **Microlocal elliptic regularity for differential operators between bundles** (Hörmander I,
-Theorem 8.3.1 and §8.2). Let `P : Γ(V) → Γ(W)` be a differential operator of order at most `r`,
-and `ξ` a covector at `x` at which the principal symbol `σ(P)(ξ) : V_x → W_x` is surjective. If
-the transpose `T ∘ P` of a functional `T` on the bundle tests of `W` is microlocally smooth at
-`ξ`, then so is `T`. Surjectivity of `σ(P)(ξ)` is injectivity of the principal symbol of the
-transpose, so this is microlocal elliptic regularity for the transpose; when `V` and `W` have the
-same rank it says that `σ(P)(ξ)` is invertible, and when `W` has rank one that it does not
-vanish. -/
+/-- *Microlocal elliptic regularity for differential operators between bundles* (Hörmander I,
+Theorem 8.3.1 and §8.2). Let $`P : \Gamma(V) \to \Gamma(W)` be a differential operator of order at
+most {lean}`r`, and {lean}`ξ` a covector at {lean}`x` at which the principal symbol
+$`\sigma(P)(\xi) : V_x \to W_x` is surjective. If the transpose $`T \circ P` of a functional
+{lean}`T` on the bundle tests of {lean}`W` is microlocally smooth at {lean}`ξ`, then so is
+{lean}`T`. Surjectivity of $`\sigma(P)(\xi)` is injectivity of the principal symbol of the
+transpose, so this is microlocal elliptic regularity for the transpose; when {lean}`V` and {lean}`W`
+have the same rank it says that $`\sigma(P)(\xi)` is invertible, and when {lean}`W` has rank one
+that it does not vanish. -/
 theorem IsMicrolocallySmoothAt.of_localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -540,10 +556,11 @@ theorem IsMicrolocallySmoothAt.of_localOperatorDualCLM {r : ℕ}
       fun k ↦ (isMicrolocallySmoothAt_iff _ hc hcs hV hxc ξ).1 h _)
   rw [(trivializationAt F V x).symmL_continuousLinearMapAt (R := ℝ) (hV hxc), hu k]
 
-/-- **Microlocal elliptic regularity for differential operators between bundles**: if
-`P : Γ(V) → Γ(W)` is a differential operator, then `WF(T) ⊆ WF(T ∘ P) ∪ Char(P)` for every
-functional `T` on the bundle tests of `W`, where `Char(P)` is the set of covectors at which the
-principal symbol `σ(P)(ξ) : V_x → W_x` is not surjective. -/
+/-- *Microlocal elliptic regularity for differential operators between bundles*: if
+$`P : \Gamma(V) \to \Gamma(W)` is a differential operator, then
+$`\operatorname{WF}(T) \subseteq \operatorname{WF}(T \circ P) \cup \operatorname{Char}(P)` for every
+functional {lean}`T` on the bundle tests of {lean}`W`, where $`\operatorname{Char}(P)` is the set of
+covectors at which the principal symbol $`\sigma(P)(\xi) : V_x \to W_x` is not surjective. -/
 theorem waveFrontSet_subset_waveFrontSet_localOperatorDualCLM_union {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -563,11 +580,11 @@ section Sobolev
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **A differential operator in a chart costs its order in microlocal Sobolev regularity.** In a
-chart `c` of the maximal atlas with frames `tV` and `tW` over its source, if every component of the
-local representative of `T` is microlocally `H^s` at `(y, η)`, then every component of that of its
-transpose `T ∘ P` by a differential operator `P` of order at most `r` is microlocally `H^(s - r)`
-there. -/
+/-- *A differential operator in a chart costs its order in microlocal Sobolev regularity.* In a
+chart {lean}`c` of the maximal atlas with frames {lean}`tV` and {lean}`tW` over its source, if every
+component of the local representative of {lean}`T` is microlocally $`H^s` at $`(y, \eta)`, then
+every component of that of its transpose $`T \circ P` by a differential operator {lean}`P` of order
+at most {lean}`r` is microlocally $`H^{s - r}` there. -/
 private theorem isMicrolocallySobolevAt_chartComponent_localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -591,10 +608,11 @@ private theorem isMicrolocallySobolevAt_chartComponent_localOperatorDualCLM {r :
   exact Distribution.IsMicrolocallySobolevAt.sum _ hyB fun i _ ↦
     (Distribution.isMicrolocallySobolevAt_restrictCLM_iff hBt hyB).2 (hR' i s y η (hT _))
 
-/-- **A differential operator in a chart costs its order in local Sobolev regularity.** In a chart
-`c` of the maximal atlas with frames `tV` and `tW` over its source, if every component of the local
-representative of `T` is `H^s` near `y`, then every component of that of its transpose `T ∘ P` by a
-differential operator `P` of order at most `r` is `H^(s - r)` near `y`. -/
+/-- *A differential operator in a chart costs its order in local Sobolev regularity.* In a chart
+{lean}`c` of the maximal atlas with frames {lean}`tV` and {lean}`tW` over its source, if every
+component of the local representative of {lean}`T` is $`H^s` near {lean}`y`, then every component of
+that of its transpose $`T \circ P` by a differential operator {lean}`P` of order at most {lean}`r`
+is $`H^{s - r}` near {lean}`y`. -/
 private theorem isLocallySobolevAt_chartComponent_localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -618,10 +636,10 @@ private theorem isLocallySobolevAt_chartComponent_localOperatorDualCLM {r : ℕ}
   exact Distribution.IsLocallySobolevAt.sum hyB fun i _ ↦
     (Distribution.isLocallySobolevAt_restrictCLM_iff hBt hyB).2 (hR' i s y (hT _))
 
-/-- **Differential operators cost their order in microlocal Sobolev regularity.** If a functional
-`T` on the bundle tests of `W` is microlocally `H^s` at a covector `ξ`, then its transpose `T ∘ P`
-by a differential operator `P : Γ(V) → Γ(W)` of order at most `r` is microlocally `H^(s - r)`
-there. -/
+/-- *Differential operators cost their order in microlocal Sobolev regularity.* If a functional
+{lean}`T` on the bundle tests of {lean}`W` is microlocally $`H^s` at a covector {lean}`ξ`, then its
+transpose $`T \circ P` by a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most
+{lean}`r` is microlocally $`H^{s - r}` there. -/
 theorem IsMicrolocallySobolevAt.localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -639,10 +657,11 @@ theorem IsMicrolocallySobolevAt.localOperatorDualCLM {r : ℕ}
     (isMicrolocallySobolevAt_chartComponent_localOperatorDualCLM hP he hV hW
       (c.map_source hxc) ((isMicrolocallySobolevAt_iff T hc hcs hW hxc ξ).1 h))
 
-/-- **Differential operators shift the Sobolev wave front set by their order** (Hörmander,
-*Lectures on Nonlinear Hyperbolic Differential Equations*, §11.1). The `H^(s - r)` wave front set
-of the transpose `T ∘ P` of a functional `T` on the bundle tests of `W` by a differential operator
-`P : Γ(V) → Γ(W)` of order at most `r` lies in the `H^s` wave front set of `T`. -/
+/-- *Differential operators shift the Sobolev wave front set by their order* (Hörmander, _Lectures
+on Nonlinear Hyperbolic Differential Equations_, §11.1). The $`H^{s - r}` wave front set of the
+transpose $`T \circ P` of a functional {lean}`T` on the bundle tests of {lean}`W` by a differential
+operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`r` lies in the $`H^s` wave front set
+of {lean}`T`. -/
 theorem sobolevWaveFrontSet_localOperatorDualCLM_subset {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -653,9 +672,10 @@ theorem sobolevWaveFrontSet_localOperatorDualCLM_subset {r : ℕ}
   fun _ hp ↦ mem_sobolevWaveFrontSet_iff.2 ⟨(mem_sobolevWaveFrontSet_iff.1 hp).1,
     fun h ↦ (mem_sobolevWaveFrontSet_iff.1 hp).2 (h.localOperatorDualCLM hP)⟩
 
-/-- **Differential operators cost their order in local Sobolev regularity.** If a functional `T` on
-the bundle tests of `W` is `H^s` near `x`, then its transpose `T ∘ P` by a differential operator
-`P : Γ(V) → Γ(W)` of order at most `r` is `H^(s - r)` near `x`. -/
+/-- *Differential operators cost their order in local Sobolev regularity.* If a functional {lean}`T`
+on the bundle tests of {lean}`W` is $`H^s` near {lean}`x`, then its transpose $`T \circ P` by a
+differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`r` is $`H^{s - r}` near
+{lean}`x`. -/
 theorem IsLocallySobolevAt.localOperatorDualCLM {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)
@@ -672,10 +692,10 @@ theorem IsLocallySobolevAt.localOperatorDualCLM {r : ℕ}
     (isLocallySobolevAt_chartComponent_localOperatorDualCLM hP he hV hW
       (c.map_source hxc) ((isLocallySobolevAt_iff T hc hcs hW hxc).1 h))
 
-/-- **Differential operators shift the Sobolev singular support by their order.** The
-`H^(s - r)` singular support of the transpose `T ∘ P` of a functional `T` on the bundle tests of
-`W` by a differential operator `P : Γ(V) → Γ(W)` of order at most `r` lies in the `H^s` singular
-support of `T`. -/
+/-- *Differential operators shift the Sobolev singular support by their order.* The $`H^{s - r}`
+singular support of the transpose $`T \circ P` of a functional {lean}`T` on the bundle tests of
+{lean}`W` by a differential operator $`P : \Gamma(V) \to \Gamma(W)` of order at most {lean}`r` lies
+in the $`H^s` singular support of {lean}`T`. -/
 theorem sobolevSingularSupport_localOperatorDualCLM_subset {r : ℕ}
     (hP : P ∈ differentialOperators ℝ C^∞⟮𝓘(ℝ, E), M; ℝ⟯ Cₛ^∞⟮𝓘(ℝ, E); F, V⟯
       Cₛ^∞⟮𝓘(ℝ, E); F', W⟯ r)

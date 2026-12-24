@@ -9,45 +9,48 @@ public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of time-dependent flows
 
-This file establishes properties of the spatial differential `dφ_{s, t}` of the maximal
-time-dependent flow `φ_{s, t} = TauCeti.timeDependentFlowOf X s t` without requiring completeness
-of the suspension:
+This file establishes properties of the spatial differential $`d\varphi_{s, t}` of the maximal
+time-dependent flow $`\varphi_{s, t}` = {forward_lean}`TauCeti.timeDependentFlowOf X s t` without
+requiring completeness of the suspension:
 
 * the chain rule for the two-time composition law
-  (`TauCeti.mfderiv_timeDependentFlowOf_trans_of_mem`);
+  ({forward}`TauCeti.mfderiv_timeDependentFlowOf_trans_of_mem`);
 * propagation of short-time invariance of a time-dependent family of tangent subspaces along every
-  trajectory (`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually` and
-  `TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`), also when the invariance is only
-  known at the times of an interval and at the points of the trajectory
-  (`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`);
-* `C^m` regularity of the linearized flow `(u, v) ↦ dφ_{s, u} v` into the tangent bundle when `X` is
-  jointly `C^n` with `m + 1 ≤ n`
-  (`TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod` and
-  `TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf`).
+  trajectory ({forward}`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually` and
+  {forward}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`), also when the invariance is
+  only known at the times of an interval and at the points of the trajectory
+  ({forward}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`);
+* $`C^m` regularity of the linearized flow $`(u, v) \mapsto d\varphi_{s, u}(v)` into the tangent
+  bundle when $`X` is jointly $`C^n` with $`m + 1 \le n`
+  ({forward}`TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod` and
+  {forward}`TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf`).
 
 ## Main results
 
-* `TauCeti.mfderiv_timeDependentFlowOf_trans_of_mem`: the chain rule for the two-time composition
-  law.
-* `TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually` and
-  `TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`: a family of subspaces of the tangent
-  spaces which the flow carries along over short times is carried along every trajectory.
-* `TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem` and
-  `TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`: the same between two times of
-  an interval, assuming short-time invariance only from the times of that interval and the points
-  of a set containing the trajectory at those times.
-* `TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod` and
-  `TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf`: along a trajectory, the
-  linearized flow `(u, v) ↦ dφ_{s, u} v` and `u ↦ dφ_{s, u} v` are one degree less regular than the
-  field.
+* {forward}`TauCeti.mfderiv_timeDependentFlowOf_trans_of_mem`: the chain rule for the two-time
+  composition law.
+* {forward}`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually` and
+  {forward}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually`: a family of subspaces of the
+  tangent spaces which the flow carries along over short times is carried along every trajectory.
+* {forward}`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem` and
+  {forward}`TauCeti.map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem`: the same between two
+  times of an interval, assuming short-time invariance only from the times of that interval and the
+  points of a set containing the trajectory at those times.
+* {forward}`TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod` and
+  {forward}`TauCeti.contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf`: along a trajectory, the
+  linearized flow $`(u, v) \mapsto d\varphi_{s, u}(v)` and $`u \mapsto d\varphi_{s, u}(v)` are one
+  degree less regular than the field.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.48
   (the fundamental theorem on time-dependent flows).
 -/
 
@@ -63,10 +66,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {X : ℝ → (x : M) → TangentSpace I x} {s t : ℝ} {x : M}
 
-/-- **The chain rule for the two-time composition law.** On a complete normed model space, if the
-flow of a `C¹` field is defined from time `s` to time `t` at `x`, and from time `t` to time `u` at
-its image, then the differential of the flow map from `s` to `u` at `x` is the composite of the
-differentials of the two steps. -/
+/-- *The chain rule for the two-time composition law.* On a complete normed model space, if the flow
+of a $`C^1` field is defined from time {lean}`s` to time {lean}`t` at {lean}`x`, and from time
+{lean}`t` to time {lean}`u` at its image, then the differential of the flow map from {lean}`s` to
+{lean}`u` at {lean}`x` is the composite of the differentials of the two steps. -/
 theorem mfderiv_timeDependentFlowOf_trans_of_mem [CompleteSpace E] [T2Space M]
     [BoundarylessManifold I M] [IsManifold I 1 M]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent 1
@@ -112,13 +115,14 @@ variable (hJ : J.OrdConnected) {A : Set (ℝ × M)}
       mfderiv I I (timeDependentFlowOf X u u₀) (timeDependentFlowOf X u₀ u y₀) v ∈ ξ u₀ y₀)
 include hX hJ hloc
 
-/-- **Short-time invariance of a family of subspaces propagates along trajectories, within an
-interval of times.** Let `ξ_t` be a time-dependent family of subspaces of the tangent spaces, and
-let `X` be a jointly `C¹` time-dependent vector field whose flow, over short times starting at a
-time `u₀` of an order-connected set `J` and a point `y₀` with `(u₀, y₀) ∈ A`, maps the subspace
-`ξ_{u₀}` at `y₀` into `ξ_u` and back. Then for times `s` and `t` of `J`, along a trajectory which
-stays in `A` at the times of `J`, the differential of the flow from `s` to `t` maps `ξ_s` into
-`ξ_t`. Nothing is assumed at times outside `J` or at points outside `A`. -/
+/-- *Short-time invariance of a family of subspaces propagates along trajectories, within an
+interval of times.* Let $`\xi_t` be a time-dependent family of subspaces of the tangent spaces, and
+let {lean}`X` be a jointly $`C^1` time-dependent vector field whose flow, over short times starting
+at a time $`u_0` of an order-connected set {lean}`J` and a point $`y_0` with $`(u_0, y_0) \in A`,
+maps the subspace $`\xi_{u_0}` at $`y_0` into $`\xi_u` and back. Then for times {lean}`s` and
+{lean}`t` of {lean}`J`, along a trajectory which stays in {lean}`A` at the times of {lean}`J`, the
+differential of the flow from {lean}`s` to {lean}`t` maps $`\xi_s` into $`\xi_t`. Nothing is assumed
+at times outside {lean}`J` or at points outside {lean}`A`. -/
 theorem map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem (hs : s ∈ J) (ht : t ∈ J)
     (hA : ∀ u ∈ J, ((s, u), x) ∈ timeDependentFlowDomain X →
       (u, timeDependentFlowOf X s u x) ∈ A)
@@ -163,10 +167,11 @@ theorem map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem (hs : s ∈ J) (
       exact hbc _ rfl _ (hab _ rfl w hw)
   exact hP x (timeDependentFlowOf_self X s x).symm v hv
 
-/-- **Short-time invariance of a family of subspaces gives invariance along trajectories, within
-an interval of times.** Under the hypotheses of
-`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem`, for times `s` and `t` of `J` the
-differential of the flow from `s` to `t` at `x` maps `ξ_s` at `x` onto `ξ_t` at the image of `x`. -/
+/-- *Short-time invariance of a family of subspaces gives invariance along trajectories, within an
+interval of times.* Under the hypotheses of
+{name}`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem`, for times {lean}`s` and
+{lean}`t` of {lean}`J` the differential of the flow from {lean}`s` to {lean}`t` at {lean}`x` maps
+$`\xi_s` at {lean}`x` onto $`\xi_t` at the image of {lean}`x`. -/
 theorem map_mfderiv_timeDependentFlowOf_eq_of_eventually_of_mem (hs : s ∈ J) (ht : t ∈ J)
     (hA : ∀ u ∈ J, ((s, u), x) ∈ timeDependentFlowDomain X →
       (u, timeDependentFlowOf X s u x) ∈ A)
@@ -205,11 +210,11 @@ variable (hloc : ∀ u₀ y₀, ∀ᶠ u in 𝓝 u₀,
       mfderiv I I (timeDependentFlowOf X u u₀) (timeDependentFlowOf X u₀ u y₀) v ∈ ξ u₀ y₀)
 include hX hloc
 
-/-- **Short-time invariance of a family of subspaces propagates along trajectories.** Let `ξ_t` be
-a time-dependent family of subspaces of the tangent spaces, and let `X` be a jointly `C¹`
-time-dependent vector field whose flow, over short times, maps each subspace `ξ_{u₀}` into `ξ_u`
-and back. Then along every trajectory the differential of the flow from `s` to `t` maps `ξ_s` into
-`ξ_t`. -/
+/-- *Short-time invariance of a family of subspaces propagates along trajectories.* Let $`\xi_t` be
+a time-dependent family of subspaces of the tangent spaces, and let {lean}`X` be a jointly $`C^1`
+time-dependent vector field whose flow, over short times, maps each subspace $`\xi_{u_0}` into
+$`\xi_u` and back. Then along every trajectory the differential of the flow from {lean}`s` to
+{lean}`t` maps $`\xi_s` into $`\xi_t`. -/
 theorem map_mfderiv_timeDependentFlowOf_le_of_eventually
     (h : ((s, t), x) ∈ timeDependentFlowDomain X) :
     (ξ s x).map (mfderiv I I (timeDependentFlowOf X s t) x).toLinearMap ≤
@@ -217,9 +222,10 @@ theorem map_mfderiv_timeDependentFlowOf_le_of_eventually
   map_mfderiv_timeDependentFlowOf_le_of_eventually_of_mem hX Set.ordConnected_univ
     (A := Set.univ) (fun u₀ _ y₀ _ ↦ hloc u₀ y₀) trivial trivial (fun _ _ _ ↦ trivial) h
 
-/-- **Short-time invariance of a family of subspaces gives invariance along trajectories.** Under
-the hypotheses of `TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually`, the differential of
-the flow from `s` to `t` at `x` maps `ξ_s` at `x` onto `ξ_t` at the image of `x`. -/
+/-- *Short-time invariance of a family of subspaces gives invariance along trajectories.* Under the
+hypotheses of {name}`TauCeti.map_mfderiv_timeDependentFlowOf_le_of_eventually`, the differential of
+the flow from {lean}`s` to {lean}`t` at {lean}`x` maps $`\xi_s` at {lean}`x` onto $`\xi_t` at the
+image of {lean}`x`. -/
 theorem map_mfderiv_timeDependentFlowOf_eq_of_eventually
     (h : ((s, t), x) ∈ timeDependentFlowDomain X) :
     (ξ s x).map (mfderiv I I (timeDependentFlowOf X s t) x).toLinearMap =
@@ -235,10 +241,10 @@ section Regularity
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] [CompleteSpace E]
 
-/-- **The linearized flow is jointly `C^m` in time and in the tangent vector.** Let `X` be
-jointly `C^n`, with `m + 1 ≤ n`. At every time `t` at which the flow from `(s, x)` is defined, the
-tangent vector `dφ_{s, u} v` at `φ_{s, u}(x)` is a `C^m` function of the pair `(u, v)` into the
-tangent bundle. -/
+/-- *The linearized flow is jointly $`C^m` in time and in the tangent vector.* Let {lean}`X` be
+jointly $`C^n`, with $`m + 1 \le n`. At every time {lean}`t` at which the flow from $`(s, x)` is
+defined, the tangent vector $`d\varphi_{s, u}(v)` at $`\varphi_{s, u}(x)` is a $`C^m` function of
+the pair $`(u, v)` into the tangent bundle. -/
 theorem contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod {m n : ℕ∞} (hmn : m + 1 ≤ n)
     [IsManifold I n M]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -267,9 +273,10 @@ theorem contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf_prod {m n : ℕ∞}
     ((contMDiffAt_uncurry_timeDependentFlowOf hn hX hp).mdifferentiableAt
       (by exact_mod_cast (one_pos.trans_le hn).ne')) p.2).symm
 
-/-- **The linearized flow is `C^m` in time.** Let `X` be jointly `C^n`, with `m + 1 ≤ n`.
-At every time `t` at which the flow from `(s, x)` is defined, the tangent vector
-`dφ_{s, u} v` at `φ_{s, u}(x)` is a `C^m` function of `u` into the tangent bundle. -/
+/-- *The linearized flow is $`C^m` in time.* Let {lean}`X` be jointly $`C^n`, with $`m + 1 \le n`.
+At every time {lean}`t` at which the flow from $`(s, x)` is defined, the tangent vector
+$`d\varphi_{s, u}(v)` at $`\varphi_{s, u}(x)` is a $`C^m` function of $`u` into the tangent bundle.
+-/
 theorem contMDiffAt_totalSpaceMk_mfderiv_timeDependentFlowOf {m n : ℕ∞} (hmn : m + 1 ≤ n)
     [IsManifold I n M]
     (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n

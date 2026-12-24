@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.ModelChange
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Changing the model of a compatible open gluing
 
@@ -16,21 +18,21 @@ Compatible overlap maps remain compatible after a continuous linear change of mo
 or restriction of scalars. In particular, holomorphic gluing gives the same underlying real
 smooth manifold as gluing the underlying real pieces.
 
-In both operations the chart spaces and their charted-space instances are unchanged. The named
-atlas `TopCat.GlueData.chartedSpace` depends only on those instances and on the topological gluing
-data, not on the scalar field or the model with corners. Thus it is literally the same atlas
-before and after either operation, rather than a competing atlas on a new carrier.
+In both operations the chart spaces and their charted-space instances are unchanged. The named atlas
+{name}`TopCat.GlueData.chartedSpace` depends only on those instances and on the topological gluing
+data, not on the scalar field or the model with corners. Thus it is literally the same atlas before
+and after either operation, rather than a competing atlas on a new carrier.
 
-Apply `TopCat.GlueData.IsCompatible.isManifold` to the resulting compatibility proof to obtain
+Apply {name}`TopCat.GlueData.IsCompatible.isManifold` to the resulting compatibility proof to obtain
 the manifold structure. For a linear model change, Mathlib's
-`ContinuousLinearEquiv.toTransContinuousLinearEquiv` supplies the identity comparison
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` supplies the identity comparison
 diffeomorphism on the glued carrier, just as on each piece. The same theorem on local
 diffeomorphisms also applies to the canonical inclusions and their local inverses.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Chapter 1 (underlying real manifolds).
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Chapter 1 (underlying real manifolds).
 -/
 
 public section

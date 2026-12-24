@@ -9,45 +9,50 @@ public import TauCeti.Geometry.Manifold.GroupAction.TransverseSlice
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sigma
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable families of slices of locally free actions
 
-Let a Lie group `G` act smoothly and locally freely on a manifold `M`: every isotropy algebra
-`𝔤_x = {ξ | ξ_M(x) = 0}` is trivial. Fix a model space `F` with `dim F + dim G = dim M`. This file
-shows that `M` is swept out by countably many slices modelled on `F`: there are a countable set
-`S` of points, open sets `U z ⊆ F` and maps `σ_z : F → M` such that, on the disjoint union
-`X = Σ z : S, U z` with `σ ⟨z, u⟩ = σ_z u`, the slice map
+Let a Lie group $`G` act smoothly and locally freely on a manifold $`M`: every isotropy algebra
+$`\mathfrak{g}_x = \{\xi \mid \xi_M(x) = 0\}` is trivial. Fix a model space $`F` with
+$`\dim F + \dim G = \dim M`. This file shows that $`M` is swept out by countably many slices
+modelled on $`F`: there are a countable set $`S` of points, open sets $`U z \subseteq F` and maps
+$`\sigma_z : F \to M` such that, on the disjoint union $`X = \Sigma z : S, U z` with
+$`\sigma \langle z, u\rangle = \sigma_z u`, the slice map
 
-`G × X → M`, `(g, x) ↦ g • σ x`,
+$`G \times X \to M`, $`(g, x) \mapsto g \cdot \sigma x`,
 
-is a smooth local diffeomorphism and every orbit meets the image of `σ`
-(`TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`). These are the data of the
-étale presentation of the orbit space by slices
-(`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`, for a proper
-action).
+is a smooth local diffeomorphism and every orbit meets the image of $`\sigma`
+({forward}`TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`). These are the data of
+the étale presentation of the orbit space by slices
+({name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice")}`CategoryTheory.InducedCategory.isProperEtaleGroupoid_of_isLocalDiffeomorph_smul`,
+for a proper action).
 
-At a single locally free point `x`, the chart slice along a complement `W` of the orbit tangent
-space `𝔤 · x` gives a slice map that is a local diffeomorphism at `(1, 0)`
-(`TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`). Since `𝔤_x = 0`, `W` has the dimension of
-`F`, so the slice can be parametrised by `F`, and by equivariance its slice map is a local
-diffeomorphism at `(g, u)` for every `g` and every `u` in a neighbourhood `U` of `0`
-(`TauCeti.exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot`). The images of the
-tubes `G × U` are open and cover `M`, so countably many of them do when `M` is second countable.
-No properness and no freeness of the action is used.
+At a single locally free point $`x`, the chart slice along a complement $`W` of the orbit tangent
+space $`\mathfrak{g} \cdot x` gives a slice map that is a local diffeomorphism at $`(1, 0)`
+({name}`TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`). Since $`\mathfrak{g}_x = 0`, $`W` has
+the dimension of $`F`, so the slice can be parametrised by $`F`, and by equivariance its slice map
+is a local diffeomorphism at $`(g, u)` for every $`g` and every $`u` in a neighbourhood $`U` of $`0`
+({forward}`TauCeti.exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot`). The images
+of the tubes $`G \times U` are open and cover $`M`, so countably many of them do when $`M` is second
+countable. No properness and no freeness of the action is used.
 
 ## Main results
 
-* `TauCeti.exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot`: a slice through a
-  locally free point, modelled on `F`, whose slice map is a local diffeomorphism on a tube.
-* `TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`: a countable family of such
-  slices sweeping out `M`.
+* {forward}`TauCeti.exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot`: a slice
+  through a locally free point, modelled on $`F`, whose slice map is a local diffeomorphism on a
+  tube.
+* {forward}`TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`: a countable family of
+  such slices sweeping out $`M`.
 
 ## References
 
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Section 1.6 (locally free actions and orbifold charts).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -69,11 +74,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffSMul I I' ∞ G M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **A slice through a locally free point, modelled on `F`.** If the isotropy algebra of `x` is
-trivial and `dim F + dim G = dim M`, there are a map `σ : F → M` and an open set `U ⊆ F` such that
-`x` lies in the image of the tube `G × U` under the slice map `(g, u) ↦ g • σ u`, which is a smooth
-local diffeomorphism at every point of the tube. The slice is the chart slice along a complement
-of the orbit tangent space `𝔤 · x`, parametrised by `F`. -/
+/-- *A slice through a locally free point, modelled on {lean}`F`.* If the isotropy algebra of
+{lean}`x` is trivial and $`\dim F + \dim G = \dim M`, there are a map $`\sigma : F \to M` and an
+open set $`U \subseteq F` such that {lean}`x` lies in the image of the tube $`G \times U` under the
+slice map $`(g, u) \mapsto g \cdot \sigma u`, which is a smooth local diffeomorphism at every point
+of the tube. The slice is the chart slice along a complement of the orbit tangent space
+$`\mathfrak{g} \cdot x`, parametrised by {lean}`F`. -/
 theorem exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot {x : M}
     (hx : (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥)
     (hF : Module.finrank ℝ F + Module.finrank ℝ E = Module.finrank ℝ E') :
@@ -112,11 +118,13 @@ theorem exists_isOpen_forall_isLocalDiffeomorphAt_smul_of_isotropy_eq_bot {x : M
   refine ⟨σ, U, hU, ⟨((1 : G), (0 : F)), ⟨mem_univ _, h0U⟩, ?_⟩, hUg⟩
   simp [σ]
 
-/-- **Countably many slices sweep out a locally free action.** If every isotropy algebra of a
-smooth action of `G` on a second countable manifold `M` is trivial, and `dim F + dim G = dim M`,
-there are a countable set `S ⊆ M`, open sets `U z ⊆ F` for `z ∈ S` and a map `σ` from the disjoint
-union `Σ z : S, U z` to `M` such that the slice map `(g, x) ↦ g • σ x` is a smooth local
-diffeomorphism `G × (Σ z : S, U z) → M` and every point of `M` is `g • σ x` for some `g` and `x`. -/
+/-- *Countably many slices sweep out a locally free action.* If every isotropy algebra of a smooth
+action of {lean}`G` on a second countable manifold {lean}`M` is trivial, and
+$`\dim F + \dim G = \dim M`, there are a countable set $`S \subseteq M`, open sets
+$`U z \subseteq F` for $`z \in S` and a map $`\sigma` from the disjoint union $`\Sigma z : S, U z`
+to {lean}`M` such that the slice map $`(g, x) \mapsto g \cdot \sigma x` is a smooth local
+diffeomorphism $`G \times (\Sigma z : S, U z) \to M` and every point of {lean}`M` is
+$`g \cdot \sigma x` for some $`g` and $`x`. -/
 theorem exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot [SecondCountableTopology M]
     (hfree : ∀ x : M, (InfinitesimalAction.fundamental I G I' M).isotropy x = ⊥)
     (hF : Module.finrank ℝ F + Module.finrank ℝ E = Module.finrank ℝ E') :

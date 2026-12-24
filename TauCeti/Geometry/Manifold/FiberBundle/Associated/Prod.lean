@@ -8,13 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Topology.FiberBundle.Associated.Prod
 
+set_option doc.verso true
+
 /-!
 # Smooth families in products of associated bundles
 
-A family in `P ×_G (F₁ × F₂)` is smooth exactly when its two associated components are smooth.
-Together with `AssociatedBundle.prodHomeomorph`, this identifies association of a product with
-the native fibrewise product, both topologically and on smooth families. In particular, smooth
-operations on two associated inputs can be checked in a common principal frame.
+A family in $`P \times_G (F_1 \times F_2)` is smooth exactly when its two associated components are
+smooth. Together with
+{name (full := TauCeti.AssociatedBundle.prodHomeomorph)}`AssociatedBundle.prodHomeomorph`, this
+identifies association of a product with the native fibrewise product, both topologically and on
+smooth families. In particular, smooth operations on two associated inputs can be checked in a
+common principal frame.
 
 The statements use the existing charts through the fibre. They do not require linear actions,
 finite-dimensional fibres, or smoothness of the principal transition functions: they compare the
@@ -23,7 +27,7 @@ bundles themselves follows separately from smooth principal transitions and smoo
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_,
   Springer, 1993, §§10.7 and 10.9.
 -/
 
@@ -52,8 +56,8 @@ variable {n : ℕ∞ω} {𝕜 B G F₁ F₂ M : Type*} [NontriviallyNormedField 
   [FiberBundle G P] [∀ b, MulAction Gᵐᵒᵖ (P b)] [PrincipalBundle G P]
   {f : M → B} {v : ∀ x, AssociatedBundle G P (F₁ × F₂) (f x)} {s : Set M} {x₀ : M}
 
-/-- In the associated product, a family is `C^n` within a set at a point exactly when both
-associated component families are `C^n` there. -/
+/-- In the associated product, a family is $`C^n` within a set at a point exactly when both
+associated component families are $`C^n` there. -/
 theorem contMDiffWithinAt_prodEquiv_iff :
     ContMDiffWithinAt IM (IB.prod (IF₁.prod IF₂)) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (F₁ × F₂) (AssociatedBundle G P (F₁ × F₂))
@@ -85,8 +89,8 @@ theorem contMDiffWithinAt_prodEquiv_iff :
   · rintro ⟨⟨hf, hv⟩, ⟨_, hw⟩⟩
     exact ⟨hf, (hv.prodMk hw).congr_of_eventuallyEq (hcoord hf).symm h₀.symm⟩
 
-/-- A family in the associated product is `C^n` at a point exactly when both component
-families are `C^n` there. -/
+/-- A family in the associated product is $`C^n` at a point exactly when both component
+families are $`C^n` there. -/
 theorem contMDiffAt_prodEquiv_iff :
     ContMDiffAt IM (IB.prod (IF₁.prod IF₂)) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (F₁ × F₂) (AssociatedBundle G P (F₁ × F₂))
@@ -99,8 +103,8 @@ theorem contMDiffAt_prodEquiv_iff :
           ⟨f x, (prodEquiv (f x) (v x)).2⟩) x₀ :=
   contMDiffWithinAt_prodEquiv_iff
 
-/-- A family in the associated product is `C^n` on a set exactly when both component
-families are `C^n` on that set. -/
+/-- A family in the associated product is $`C^n` on a set exactly when both component
+families are $`C^n` on that set. -/
 theorem contMDiffOn_prodEquiv_iff :
     ContMDiffOn IM (IB.prod (IF₁.prod IF₂)) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (F₁ × F₂) (AssociatedBundle G P (F₁ × F₂))
@@ -113,8 +117,8 @@ theorem contMDiffOn_prodEquiv_iff :
           ⟨f x, (prodEquiv (f x) (v x)).2⟩) s := by
   simp only [ContMDiffOn, contMDiffWithinAt_prodEquiv_iff, forall_and]
 
-/-- A family in the associated product is `C^n` exactly when both associated components
-are `C^n`. -/
+/-- A family in the associated product is $`C^n` exactly when both associated components
+are $`C^n`. -/
 theorem contMDiff_prodEquiv_iff :
     ContMDiff IM (IB.prod (IF₁.prod IF₂)) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (F₁ × F₂) (AssociatedBundle G P (F₁ × F₂))

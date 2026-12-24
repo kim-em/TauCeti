@@ -7,44 +7,52 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative.Parallel.Flat
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.DeformationComplex.Framed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of the framed deformation space through the holonomy representation
 
-Let `A` be a flat connection form on a smooth principal `G`-bundle `P → B` over a connected
-finite-dimensional base without boundary, with Lie algebra `𝔤`, and fix a point `x₀` of the total
-space over `b`. Its framed deformation space
-`T_fr = ker (d_A : Ω¹ → Ω²) / d_A {ξ ∈ Ω⁰ | ξ(x₀) = 0}`
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace`) is the first-order deformation space of the
-framed moduli of flat connections at `A`, and it sits in the short exact sequence
-`0 → 𝔤 / ev(H⁰_A) → T_fr → H¹_A → 0`, where `ev(H⁰_A)` is the space of values at `x₀` of the
-parallel sections of the adjoint bundle
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`). Over a connected
-base `ev(H⁰_A)` is a copy of `H⁰_A`, so `dim T_fr + dim H⁰_A = dim H¹_A + dim 𝔤`
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`),
-for finite-dimensional `H¹_A(B; ad P)`. This file writes the dimension count in terms of the
-holonomy representation.
+Let $`A` be a flat connection form on a smooth principal $`G`-bundle $`P \to B` over a connected
+finite-dimensional base without boundary, with Lie algebra $`\mathfrak{g}`, and fix a point $`x_0`
+of the total space over $`b`. Its framed deformation space
+$`T_{\mathrm{fr}} = \ker(d_A : \Omega^1 \to \Omega^2) / d_A \{\xi \in \Omega^0 \mid \xi(x_0) = 0\}`
+({name}`TauCeti.PrincipalBundle.adFramedDeformationSpace`) is the first-order deformation space of
+the framed moduli of flat connections at $`A`, and it sits in the short exact sequence
+$`0 \to \mathfrak{g} / \operatorname{ev}(H^0_A) \to T_{\mathrm{fr}} \to H^1_A \to 0`, where
+$`ev(H^0_A)` is the space of values at $`x_0` of the parallel sections of the adjoint bundle
+({name}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_map_eq`). Over a
+connected base $`ev(H^0_A)` is a copy of $`H^0_A`, so
+$`\dim T_{\mathrm{fr}} + \dim H^0_A = \dim H^1_A + \dim \mathfrak{g}`
+({name}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_ker_adCovariantDeriv_eq`),
+for finite-dimensional $`H^1_A(B; \operatorname{ad} P)`. This file writes the dimension count in
+terms of the holonomy representation.
 
-The values at `x₀` of the parallel sections are the invariants `𝔤^(Ad ρ)` of the adjoint action of
-the holonomy representation `ρ : π₁(B, b) →* G` based at `x₀`
-(`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv_eq_invariants`), so
-`dim T_fr + dim 𝔤^(Ad ρ) = dim H¹_A + dim 𝔤`
-(`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_invariants_eq`), for
-finite-dimensional `H¹_A`. Here `𝔤 / 𝔤^(Ad ρ)` is the space of group coboundaries
-`B¹(π₁(B, b); 𝔤_(Ad ρ))`, the image of `v ↦ (γ ↦ Ad(ρ(γ)) v - v)`, so this count has the same form
-as the dimension count of the sequence `0 → 𝔤 / H⁰ → Z¹ → H¹ → 0` of group cohomology. The
-identification of `T_fr` with the group cocycles `Z¹(π₁(B, b); 𝔤_(Ad ρ))` is not proved here.
+The values at $`x_0` of the parallel sections are the invariants
+$`\mathfrak{g}^{\operatorname{Ad} \rho}` of the adjoint action of the holonomy representation
+$`\rho : \pi_1(B, b) \to G`, a monoid homomorphism, based at $`x_0`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv_eq_invariants`), so
+$`\dim T_{\mathrm{fr}} + \dim \mathfrak{g}^{\operatorname{Ad} \rho} = \dim H^1_A + \dim \mathfrak{g}`
+({forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_invariants_eq`), for
+finite-dimensional $`H^1_A`. Here $`\mathfrak{g} / \mathfrak{g}^{\operatorname{Ad} \rho}` is the
+space of group coboundaries $`B^1(\pi_1(B, b); \mathfrak{g}_{\operatorname{Ad} \rho})`, the image of
+$`v \mapsto (\gamma \mapsto \operatorname{Ad}(\rho(\gamma))(v) - v)`, so this count has the same
+form as the dimension count of the sequence $`0 \to \mathfrak{g} / H^0 \to Z^1 \to H^1 \to 0` of
+group cohomology. The identification of $`T_{\mathrm{fr}}` with the group cocycles
+$`Z^1(\pi_1(B, b); \mathfrak{g}_{\operatorname{Ad} \rho})` is not proved here.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_invariants_eq`:
-  `dim T_fr + dim 𝔤^(Ad ρ) = dim H¹_A + dim 𝔤` for finite-dimensional `H¹_A`.
+* {forward}`TauCeti.PrincipalBundle.adFramedDeformationSpace.finrank_add_finrank_invariants_eq`:
+  $`\dim T_{\mathrm{fr}} + \dim \mathfrak{g}^{\operatorname{Ad} \rho} = \dim H^1_A + \dim \mathfrak{g}`
+  for finite-dimensional $`H^1_A`.
 
 ## References
 
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke Math. J. 80
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke Math. J. 80
   (1995), 737–756, §2 (the based gauge group and the framed moduli space).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans.
   Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (the deformation complex of a flat
   connection).
 -/
@@ -75,10 +83,11 @@ variable {B G : Type*}
   (x₀ : ManifoldTotalSpace G P) (hF : gaugeCurvature β A = 0)
 
 include hF in
-/-- **The dimension of the framed deformation space through the holonomy representation**, over a
-connected base and for finite-dimensional `H¹_A(B; ad P)`:
-`dim T_fr + dim 𝔤^(Ad ρ) = dim H¹_A + dim 𝔤`, where `𝔤^(Ad ρ)` is the space of
-invariants of the adjoint action of the holonomy representation `ρ` of `π₁(B, b)` based at `x₀`. -/
+/-- *The dimension of the framed deformation space through the holonomy representation*, over a
+connected base and for finite-dimensional $`H^1_A(B; \operatorname{ad} P)`:
+$`\dim T_{\mathrm{fr}} + \dim \mathfrak{g}^{\operatorname{Ad} \rho} = \dim H^1_A + \dim \mathfrak{g}`,
+where $`\mathfrak{g}^{\operatorname{Ad} \rho}` is the space of invariants of the adjoint action of
+the holonomy representation $`\rho` of $`\pi_1(B, b)` based at {lean}`x₀`. -/
 theorem finrank_add_finrank_invariants_eq [CompleteSpace EG] [BoundarylessManifold IG G]
     [FiniteDimensional ℝ (adCohomologyOne hβ hA)]
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}

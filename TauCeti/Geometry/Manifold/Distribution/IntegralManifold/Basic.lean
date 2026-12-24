@@ -17,51 +17,56 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Submodule
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral manifolds of a distribution
 
-An integral manifold of a tangent distribution `D` is a `C^n` immersion of a nonempty charted space
-whose differential has image exactly `D` at every point.  The source has its own topology and
+An integral manifold of a tangent distribution $`D` is a $`C^n` immersion of a nonempty charted
+space whose differential has image exactly $`D` at every point. The source has its own topology and
 charted-space structure: it is not given the subspace topology from the ambient manifold, and the
-immersion need not be injective.  This is the notion needed by the Frobenius theorem and by the
+immersion need not be injective. This is the notion needed by the Frobenius theorem and by the
 construction of immersed Lie subgroups.
 
-This file provides both the unbundled predicate `TauCeti.IsIntegralManifold` for a specified
-immersion and `TauCeti.IntegralManifold`, which packages a `k`-dimensional source manifold and its
-parametrization.  The rank theorem shows that, for regularity `n ≠ 0`, the dimension of any
-finite-dimensional source equals the rank of the distribution at any image point; it is not extra
-data hidden in the definition. For regularity at least one, integral immersions of a
+This file provides both the unbundled predicate {forward}`TauCeti.IsIntegralManifold` for a
+specified immersion and {forward}`TauCeti.IntegralManifold`, which packages a $`k`-dimensional
+source manifold and its parametrization. The rank theorem shows that, for regularity $`n \ne 0`, the
+dimension of any finite-dimensional source equals the rank of the distribution at any image point;
+it is not extra data hidden in the definition. For regularity at least one, integral immersions of a
 finite-dimensional constant distribution have partial-diffeomorphism charts into its direction
-subspace near interior source points. These charts give local changes of parameter between
-interior source points with the same ambient image, intertwining the two integral immersions.
+subspace near interior source points. These charts give local changes of parameter between interior
+source points with the same ambient image, intertwining the two integral immersions.
 
 ## Main definitions
 
-* `TauCeti.IsIntegralManifold`: an immersion of a nonempty charted space whose tangent image equals
-  the given distribution.
-* `TauCeti.IntegralManifold`: a packaged integral manifold with Euclidean model of dimension `k`.
+* {forward}`TauCeti.IsIntegralManifold`: an immersion of a nonempty charted space whose tangent
+  image equals the given distribution.
+* {forward}`TauCeti.IntegralManifold`: a packaged integral manifold with Euclidean model of
+  dimension $`k`.
 
 ## Main results
 
-* `TauCeti.IsIntegralManifold.finrank_model_eq`: for regularity `n ≠ 0`, the source model
-  dimension equals the rank of the distribution at any image point.
-* `TauCeti.isIntegralManifold_id`: the identity is an integral manifold of the full tangent
+* {forward}`TauCeti.IsIntegralManifold.finrank_model_eq`: for regularity $`n \ne 0`, the source
+  model dimension equals the rank of the distribution at any image point.
+* {forward}`TauCeti.isIntegralManifold_id`: the identity is an integral manifold of the full tangent
   distribution.
-* `TauCeti.IsIntegralManifold.comp_isLocalDiffeomorph` and
-  `TauCeti.IsIntegralManifold.comp_subtypeVal`: precomposition with a local diffeomorphism and
-  restriction to a nonempty open subset preserve `IsIntegralManifold` for `n ≠ 0`.
-* `TauCeti.IsIntegralManifold.eventually_sub_mem`: an integral immersion, of regularity at least
-  one, of a constant distribution with closed direction subspace locally stays in one affine
+* {forward}`TauCeti.IsIntegralManifold.comp_isLocalDiffeomorph` and
+  {forward}`TauCeti.IsIntegralManifold.comp_subtypeVal`: precomposition with a local diffeomorphism
+  and restriction to a nonempty open subset preserve
+  {forward (full := TauCeti.IsIntegralManifold)}`IsIntegralManifold` for $`n \ne 0`.
+* {forward}`TauCeti.IsIntegralManifold.eventually_sub_mem`: an integral immersion, of regularity at
+  least one, of a constant distribution with closed direction subspace locally stays in one affine
   plaque, including at boundary source points.
-* `TauCeti.IsIntegralManifold.exists_plaque_chart`: a local chart in an affine plaque with the
-  prescribed ambient inclusion.
-* `TauCeti.IsIntegralManifold.exists_plaque_transition`: a local change of integral parameters
-  intertwining their ambient maps.
+* {forward}`TauCeti.IsIntegralManifold.exists_plaque_chart`: a local chart in an affine plaque with
+  the prescribed ambient inclusion.
+* {forward}`TauCeti.IsIntegralManifold.exists_plaque_transition`: a local change of integral
+  parameters intertwining their ambient maps.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19,
   Proposition 19.16 (Local Structure of Integral Manifolds), p. 500.
 -/
 
@@ -83,9 +88,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Unbundled
 
-/-- A map is an **integral manifold** of `D` when its source is a nonempty charted space, it is a
-`C^n` immersion, and the image of its differential at every point is exactly the prescribed tangent
-subspace.
+/-- A map is an *integral manifold* of {lean}`D` when its source is a nonempty charted space, it is
+a $`C^n` immersion, and the image of its differential at every point is exactly the prescribed
+tangent subspace.
 
 Nonemptiness rules out the empty map, which would otherwise satisfy the remaining conditions
 vacuously for every distribution.
@@ -126,13 +131,13 @@ theorem IsIntegralManifold.range_mfderiv (hf : IsIntegralManifold J n D f) (y : 
     LinearMap.range (mfderiv J I f y).toLinearMap = D (f y) :=
   hf.2.2 y
 
-/-- The parametrization of an integral manifold is of class `C^n`. -/
+/-- The parametrization of an integral manifold is of class $`C^n`. -/
 theorem IsIntegralManifold.contMDiff (hf : IsIntegralManifold J n D f) :
     ContMDiff J I n f :=
   hf.isImmersion.contMDiff
 
-/-- For regularity `n ≠ 0`, the model dimension of an integral manifold `f` equals the rank of
-the distribution at the image point `f y` of any source point `y`. -/
+/-- For regularity $`n \ne 0`, the model dimension of an integral manifold {lean}`f` equals the rank
+of the distribution at the image point {lean}`f y` of any source point {lean}`y`. -/
 theorem IsIntegralManifold.finrank_model_eq
     (hf : IsIntegralManifold J n D f) (hn : n ≠ 0) (y : N)
     (hD : Module.finrank ℝ (D (f y)) = k) : Module.finrank ℝ E' = k := by
@@ -149,8 +154,8 @@ theorem isIntegralManifold_id [IsManifold I n M] [Nonempty M] :
   rw [mfderiv_id]
   exact LinearMap.range_id
 
-/-- Precomposing an integral manifold of regularity `n ≠ 0` with a `C^n` local diffeomorphism of a
-nonempty `C^n` manifold with the same source model gives an integral manifold. -/
+/-- Precomposing an integral manifold of regularity $`n \ne 0` with a $`C^n` local diffeomorphism of
+a nonempty $`C^n` manifold with the same source model gives an integral manifold. -/
 theorem IsIntegralManifold.comp_isLocalDiffeomorph
     {N' : Type*} [TopologicalSpace N'] [ChartedSpace H' N'] [IsManifold J n N'] [Nonempty N']
     {g : N' → N} (hf : IsIntegralManifold J n D f) (hn : n ≠ 0) (hg : IsLocalDiffeomorph J J n g) :
@@ -158,8 +163,8 @@ theorem IsIntegralManifold.comp_isLocalDiffeomorph
   ⟨inferInstance, isImmersion_comp_isLocalDiffeomorph hg hf.isImmersion,
     fun y ↦ ((hg y).range_mfderiv_comp hn).trans (hf.range_mfderiv (g y))⟩
 
-/-- Restricting an integral manifold of regularity `n ≠ 0` of a `C^n` manifold to a nonempty open
-subset gives an integral manifold. -/
+/-- Restricting an integral manifold of regularity $`n \ne 0` of a $`C^n` manifold to a nonempty
+open subset gives an integral manifold. -/
 theorem IsIntegralManifold.comp_subtypeVal [IsManifold J n N]
     {U : TopologicalSpace.Opens N} [Nonempty U]
     (hf : IsIntegralManifold J n D f) (hn : n ≠ 0) :
@@ -170,26 +175,26 @@ end Unbundled
 
 section Bundled
 
-/-- A packaged `k`-dimensional integral manifold of `D`.
+/-- A packaged {lean}`k`-dimensional integral manifold of {lean}`D`.
 
-Its carrier is nonempty and has an independent `C^n` manifold structure modelled on `ℝ^k`; the
-map into the ambient manifold is only required to be an immersion.  Injectivity,
+Its carrier is nonempty and has an independent $`C^n` manifold structure modelled on
+$`\mathbb{R}^k`; the map into the ambient manifold is only required to be an immersion. Injectivity,
 embeddedness, connectedness, and maximality are deliberately separate properties. -/
 structure IntegralManifold (n : ℕ∞ω)
     (D : ∀ x : M, Submodule ℝ (TangentSpace I x)) (k : ℕ) where
   /-- The carrier of the integral manifold. -/
   carrier : Type v
-  /-- The topology of the carrier, which need not be the subspace topology from `M`. -/
+  /-- The topology of the carrier, which need not be the subspace topology from {lean}`M`. -/
   [topologicalSpace : TopologicalSpace carrier]
-  /-- The carrier is charted by the `k`-dimensional Euclidean model. -/
+  /-- The carrier is charted by the {lean}`k`-dimensional Euclidean model. -/
   [chartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin k)) carrier]
-  /-- The carrier is a manifold of regularity `n`. -/
+  /-- The carrier is a manifold of regularity {lean}`n`. -/
   [isManifold : IsManifold (𝓡 k) n carrier]
   /-- The carrier is nonempty, so a packaged integral manifold is never vacuous. -/
   [nonempty : Nonempty carrier]
   /-- The parametrizing immersion into the ambient manifold. -/
   map : carrier → M
-  /-- The parametrization is a `C^n` immersion. -/
+  /-- The parametrization is a $`C^n` immersion. -/
   isImmersion : Manifold.IsImmersion (𝓡 k) I n map
   /-- The image of the differential is exactly the distribution fiber. -/
   range_mfderiv : ∀ y,
@@ -209,7 +214,7 @@ theorem isIntegralManifold (N : IntegralManifold (I := I) n D k) :
     IsIntegralManifold (𝓡 k) n D N.map :=
   ⟨N.nonempty, N.isImmersion, N.range_mfderiv⟩
 
-/-- The map of a packaged integral manifold is of class `C^n`. -/
+/-- The map of a packaged integral manifold is of class $`C^n`. -/
 theorem contMDiff_map (N : IntegralManifold (I := I) n D k) :
     ContMDiff (𝓡 k) I n N.map :=
   N.isImmersion.contMDiff

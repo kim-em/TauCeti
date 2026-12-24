@@ -26,85 +26,101 @@ import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.LinearAlgebra.LinearMap.Comp
 import TauCeti.Topology.Algebra.GroupAction.SliceChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient manifold theorem
 
-Let a finite-dimensional real Lie group `G` act smoothly, freely and properly on a
-finite-dimensional boundaryless smooth manifold `M`. The **quotient manifold theorem** says that
-the orbit space `M ⧸ G` (with its quotient topology) is a smooth manifold of dimension
-`dim M - dim G` for which the orbit projection `π : M → M ⧸ G` is a smooth submersion with fibre
-complement `E` (the model space of `G`) and vertical tangent space `ker dπ_x = 𝔤 · x`. This file
-proves the theorem for both multiplicative and additive Lie group actions. The additive version
-applies, for example, to a torus `(ℝ / 2πℤ)^k` acting freely and properly on `M`. Examples of
-orbit manifolds include symplectic reduced spaces, Delzant quotients and homogeneous spaces.
+Let a finite-dimensional real Lie group $`G` act smoothly, freely and properly on a
+finite-dimensional boundaryless smooth manifold $`M`. The *quotient manifold theorem* says that the
+orbit space $`M / G` (with its quotient topology) is a smooth manifold of dimension
+$`\dim M - \dim G` for which the orbit projection $`\pi : M \to M / G` is a smooth submersion with
+fibre complement $`E` (the model space of $`G`) and vertical tangent space
+$`\ker d\pi_x = \mathfrak{g} \cdot x`. This file proves the theorem for both multiplicative and
+additive Lie group actions. The additive version applies, for example, to a torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^k` acting freely and properly on $`M`. Examples of orbit manifolds
+include symplectic reduced spaces, Delzant quotients and homogeneous spaces.
 
-The charts come from transverse slices. At `x : M`, choose a complement `W` of the orbit tangent
-space `𝔤 · x` in the model space `E'` of `M` and a linear isomorphism `e` of `ℝ^(dim M - dim G)`
-with `W`. The slice through `x` is `τ v = φ⁻¹ (φ x + e v)` for the extended chart `φ` at `x`.
-The slice map `(g, v) ↦ g • τ v` is a local diffeomorphism at `(1, 0)`
-(`TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`), and properness with trivial stabilizer
-shrinks the slice to an open neighbourhood `U` of `0` where it is injective and a smooth local
-diffeomorphism on all of `G × U` (`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`). The chart of
-`M ⧸ G` at the orbit of `x` is the inverse of `v ↦ [τ v]` on `U`
-(`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`). Its transitions are smooth by
-`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`.
+The charts come from transverse slices. At $`x : M`, choose a complement $`W` of the orbit tangent
+space $`\mathfrak{g} \cdot x` in the model space $`E'` of $`M` and a linear isomorphism $`e` of
+$`\mathbb{R}^{\dim M - \dim G}` with $`W`. The slice through $`x` is
+$`\tau(v) = \varphi^{-1}(\varphi(x) + e(v))` for the extended chart $`\varphi` at $`x`. The slice
+map $`(g, v) \mapsto g \cdot \tau v` is a local diffeomorphism at $`(1, 0)`
+({name}`TauCeti.isLocalDiffeomorphAt_smul_extChartAt_symm`), and properness with trivial stabilizer
+shrinks the slice to an open neighbourhood $`U` of $`0` where it is injective and a smooth local
+diffeomorphism on all of $`G \times U` ({name}`IsLocalDiffeomorphAt.exists_isOpen_smul_slice`). The
+chart of $`M / G` at the orbit of $`x` is the inverse of $`v \mapsto [\tau v]` on $`U`
+({name}`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`). Its transitions are smooth by
+{name}`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`.
 
-The model space is `ℝ^(dim M - dim G)`, the Euclidean space
-`ProperSMul.QuotientModelSpace E E'` for the model spaces `E` of `G` and `E'` of `M`
-(`ProperSMul.finrank_quotientModelSpace`). The charted space
-`ProperSMul.orbitRelQuotientChartedSpace` (and its additive counterpart
-`ProperVAdd.orbitRelQuotientChartedSpace`) is marked `@[instance_reducible]`, not a global
-instance, because its model depends on the model with corners of `G`, which instance search cannot
-recover from the orbit space, and because for discrete `G` a global instance would create a diamond
-with `MulAction.instChartedSpaceQuotient`. Once it is in place, the manifold structure is found by
-instance search.
+The model space is $`\mathbb{R}^{\dim M - \dim G}`, the Euclidean space
+{forward}`ProperSMul.QuotientModelSpace` of $`E` and $`E'` for the model spaces $`E` of $`G` and
+$`E'` of $`M` ({forward}`ProperSMul.finrank_quotientModelSpace`). The charted space
+{forward}`ProperSMul.orbitRelQuotientChartedSpace` (and its additive counterpart
+{forward}`ProperVAdd.orbitRelQuotientChartedSpace`) is marked {attr}`@[instance_reducible]`, not a
+global instance, because its model depends on the model with corners of $`G`, which instance search
+cannot recover from the orbit space, and because for discrete $`G` a global instance would create a
+diamond with
+{name (scope := "Mathlib.Geometry.Manifold.Instances.Quotient")}`MulAction.instChartedSpaceQuotient`.
+Once it is in place, the manifold structure is found by instance search.
 
-Neither Hausdorffness nor second-countability needs to be assumed, and `M` may be empty:
-`T2Space G` follows from the Lie group structure (`ModelWithCorners.t2Space_of_lieGroup`),
-`T2Space M` and `T2Space (MulAction.orbitRel.Quotient G M)` follow from properness
-(`t2Space_of_properSMul_of_t1Group`, `t2Space_quotient_mulAction_of_properSMul`), and when `M` is
-nonempty `dim G ≤ dim M` (`TauCeti.finrank_le_of_properSMul_of_isCancelSMul`,
-`TauCeti.finrank_le_of_properVAdd_of_isCancelVAdd`).
+Neither Hausdorffness nor second-countability needs to be assumed, and $`M` may be empty:
+{name}`T2Space` for $`G` follows from the Lie group structure
+({name}`ModelWithCorners.t2Space_of_lieGroup`), {name}`T2Space` for $`M` and
+for the orbit space {name}`MulAction.orbitRel.Quotient` follow from properness
+({name}`t2Space_of_properSMul_of_t1Group`, {name}`t2Space_quotient_mulAction_of_properSMul`), and
+when $`M` is nonempty $`\dim G \le \dim M`
+({name}`TauCeti.finrank_le_of_properSMul_of_isCancelSMul`,
+{name}`TauCeti.finrank_le_of_properVAdd_of_isCancelVAdd`).
 
 ## Main definitions
 
-* `ProperSMul.QuotientModelSpace`: the model space `EuclideanSpace ℝ (Fin (dim E' - dim E))`.
-* `ProperSMul.orbitRelQuotientChartedSpace`: the slice charts on `M ⧸ G`.
-* `ProperVAdd.orbitRelQuotientChartedSpace` and
-  `ProperVAdd.orbitRelQuotientDiffeomorphMultiplicative`: the additive orbit manifold and its
-  identification with the orbit manifold for `Multiplicative G`.
+* {forward}`ProperSMul.QuotientModelSpace`: the model space
+  $`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(\dim E' - \dim E))`.
+* {forward}`ProperSMul.orbitRelQuotientChartedSpace`: the slice charts on $`M / G`.
+* {forward}`ProperVAdd.orbitRelQuotientChartedSpace` and
+  {forward}`ProperVAdd.orbitRelQuotientDiffeomorphMultiplicative`: the additive orbit manifold and
+  its identification with the orbit manifold for {forward_lean}`Multiplicative G`.
 
 ## Main results
 
-* `ProperSMul.instIsManifoldOrbitRelQuotient`, `ProperVAdd.instIsManifoldOrbitRelQuotient`: the
-  slice charts form a smooth manifold.
-* `ProperSMul.contMDiff_quotientMk`, `ProperSMul.surjective_mfderiv_quotientMk`,
-  `ProperSMul.isSubmersionOfComplement_quotientMk`, `ProperSMul.isSubmersion_quotientMk`,
-  `ProperSMul.exists_contMDiffOn_section_quotientMk`,
-  `ProperSMul.exists_orbitRelQuotient_isSubmersion` (and their `ProperVAdd.*` counterparts): the
-  orbit projection is a smooth submersion with fibre complement `E` and smooth local sections.
-* `ProperSMul.ker_mfderiv_eq_orbitTangent_fundamental_of_isSubmersionAt`,
-  `ProperVAdd.ker_mfderiv_eq_orbitTangent_fundamental_multiplicative_of_isSubmersionAt`: for a
-  proper smooth (multiplicative or additive) Lie group action and a point `x` with trivial
-  stabilizer (no global freeness needed), identification of `ker dp_x` with `𝔤 · x` for any `C^m`
-  (`m ≠ 0`) submersion at `x` that is locally invariant along the orbit of `x` and whose fibres
-  near `(x, x)` lie in single orbits.
-* `ProperSMul.ker_mfderiv_quotientMk`, `ProperVAdd.ker_mfderiv_quotientMk`: the kernel of the
-  differential of the orbit projection at `y` is the orbit tangent space `𝔤 · y`.
-* `ProperSMul.isLocalDiffeomorphAt_smul_section`: a smooth local section `s` of the orbit
-  projection is a transverse slice, so `(g, q) ↦ g • s q` is a local diffeomorphism.
+* {forward}`ProperSMul.instIsManifoldOrbitRelQuotient`,
+  {forward}`ProperVAdd.instIsManifoldOrbitRelQuotient`: the slice charts form a smooth manifold.
+* {forward}`ProperSMul.contMDiff_quotientMk`, {forward}`ProperSMul.surjective_mfderiv_quotientMk`,
+  {forward}`ProperSMul.isSubmersionOfComplement_quotientMk`,
+  {forward}`ProperSMul.isSubmersion_quotientMk`,
+  {forward}`ProperSMul.exists_contMDiffOn_section_quotientMk`,
+  {forward}`ProperSMul.exists_orbitRelQuotient_isSubmersion` (and their
+  {forward}`ProperVAdd.contMDiff_quotientMk`, {forward}`ProperVAdd.surjective_mfderiv_quotientMk`,
+  {forward}`ProperVAdd.isSubmersionOfComplement_quotientMk`,
+  {forward}`ProperVAdd.isSubmersion_quotientMk`,
+  {forward}`ProperVAdd.exists_contMDiffOn_section_quotientMk`,
+  {forward}`ProperVAdd.exists_orbitRelQuotient_isSubmersion` counterparts): the orbit projection is
+  a smooth submersion with fibre complement $`E` and smooth local sections.
+* {forward}`ProperSMul.ker_mfderiv_eq_orbitTangent_fundamental_of_isSubmersionAt`,
+  {forward}`ProperVAdd.ker_mfderiv_eq_orbitTangent_fundamental_multiplicative_of_isSubmersionAt`:
+  for a proper smooth (multiplicative or additive) Lie group action and a point $`x` with trivial
+  stabilizer (no global freeness needed), identification of $`\ker dp_x` with
+  $`\mathfrak{g} \cdot x` for any $`C^m` ($`m \ne 0`) submersion at $`x` that is locally invariant
+  along the orbit of $`x` and whose fibres near $`(x, x)` lie in single orbits.
+* {forward}`ProperSMul.ker_mfderiv_quotientMk`, {forward}`ProperVAdd.ker_mfderiv_quotientMk`: the
+  kernel of the differential of the orbit projection at $`y` is the orbit tangent space
+  $`\mathfrak{g} \cdot y`.
+* {forward}`ProperSMul.isLocalDiffeomorphAt_smul_section`: a smooth local section $`s` of the orbit
+  projection is a transverse slice, so $`(g, q) \mapsto g \cdot s q` is a local diffeomorphism.
 
 Smooth descent and equivariant maps are developed in
-`TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent`. The canonical identification with the
-target of any surjective submersion with orbit fibres is in
-`TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion`.
+{module -checked}`TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent`. The canonical
+identification with the target of any surjective submersion with orbit fibres is in
+{module -checked}`TauCeti.Geometry.Manifold.GroupAction.Quotient.Submersion`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
   (uniqueness of quotient manifold structures) and Theorem 21.10 (the quotient manifold theorem).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.21.
 -/
 
@@ -120,13 +136,13 @@ namespace ProperSMul
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- The model space `ℝ^(dim E' - dim E)` of the orbit space of a free proper action of a Lie group
-modelled on `E` on a manifold modelled on `E'`. -/
+/-- The model space $`\mathbb{R}^{\dim E' - \dim E}` of the orbit space of a free proper action of a
+Lie group modelled on {lean}`E` on a manifold modelled on {lean}`E'`. -/
 abbrev QuotientModelSpace (E E' : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] : Type :=
   EuclideanSpace ℝ (Fin (finrank ℝ E' - finrank ℝ E))
 
-/-- The model space of the orbit space has dimension `dim E' - dim E`. -/
+/-- The model space of the orbit space has dimension $`\dim E' - \dim E`. -/
 theorem finrank_quotientModelSpace {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] :
     finrank ℝ (QuotientModelSpace E E') = finrank ℝ E' - finrank ℝ E :=
@@ -144,7 +160,7 @@ section Slice
 
 omit [I'.Boundaryless] [ProperSMul G M] [IsCancelSMul G M] in
 variable (I G I') in
-/-- The complement of the orbit tangent space along which the slice through `x` runs. -/
+/-- The complement of the orbit tangent space along which the slice through {lean}`x` runs. -/
 private def sliceComplement (x : M) : Submodule ℝ E' :=
   (Submodule.exists_isCompl
     ((InfinitesimalAction.fundamental I G I' M).orbitTangent x)).choose
@@ -173,14 +189,16 @@ private theorem finrank_sliceComplement {x : M} (hx : _root_.MulAction.stabilize
 
 omit [IsCancelSMul G M] in
 variable (I G I') in
-/-- Linear coordinates `ℝ^(dim M - dim G) ≃ W` on the complement along the slice through `x`. -/
+/-- Linear coordinates $`\mathbb{R}^{\dim M - \dim G} \simeq W` on the complement along the slice
+through {lean}`x`. -/
 private def sliceEquiv {x : M} (hx : _root_.MulAction.stabilizer G x = ⊥) :
     QuotientModelSpace E E' ≃L[ℝ] sliceComplement I G I' x :=
   ContinuousLinearEquiv.ofFinrankEq (finrank_sliceComplement hx)
 
 omit [IsCancelSMul G M] in
 variable (I G I') in
-/-- The slice through `x`, `v ↦ φ⁻¹ (φ x + e v)`, for the extended chart `φ` at `x`. -/
+/-- The slice through {lean}`x`, $`v \mapsto \varphi^{-1}(\varphi(x) + e(v))`, for the extended
+chart $`\varphi` at {lean}`x`. -/
 private def slice {x : M} (hx : _root_.MulAction.stabilizer G x = ⊥)
     (v : QuotientModelSpace E E') : M :=
   (extChartAt I' x).symm (extChartAt I' x x + sliceEquiv I G I' hx v)
@@ -191,7 +209,8 @@ private theorem slice_zero {x : M} (hx : _root_.MulAction.stabilizer G x = ⊥) 
   simp [slice]
 
 omit [IsCancelSMul G M] in
-/-- The slice map of the slice through a free point `x` is a local diffeomorphism at `(1, 0)`. -/
+/-- The slice map of the slice through a free point {lean}`x` is a local diffeomorphism at
+$`(1, 0)`. -/
 private theorem isLocalDiffeomorphAt_smul_slice {x : M}
     (hx : _root_.MulAction.stabilizer G x = ⊥) :
     IsLocalDiffeomorphAt (I.prod 𝓘(ℝ, QuotientModelSpace E E')) I' ∞
@@ -207,9 +226,9 @@ private theorem isLocalDiffeomorphAt_smul_slice {x : M}
     ((Diffeomorph.refl I G ∞).isLocalDiffeomorph 1).prodMap (e.toDiffeomorph.isLocalDiffeomorph 0))
 
 omit [IsCancelSMul G M] in
-/-- Properness and trivial stabilizer at `x` give an open neighbourhood `U` of `0` on which the
-slice through `x` is smooth and over which the slice map is injective and a local diffeomorphism on
-all of `G × U`. -/
+/-- Properness and trivial stabilizer at {lean}`x` give an open neighbourhood $`U` of $`0` on which
+the slice through {lean}`x` is smooth and over which the slice map is injective and a local
+diffeomorphism on all of $`G \times U`. -/
 private theorem exists_sliceDomain {x : M} (hx : _root_.MulAction.stabilizer G x = ⊥) :
     ∃ U : Set (QuotientModelSpace E E'), IsOpen U ∧ 0 ∈ U ∧
       ContMDiffOn 𝓘(ℝ, QuotientModelSpace E E') I' ∞ (slice I G I' hx) U ∧
@@ -230,9 +249,10 @@ private theorem exists_sliceDomain {x : M} (hx : _root_.MulAction.stabilizer G x
     fun ⟨⟨g, v⟩, _, hv⟩ ↦ hlocOn ⟨(g, v), mem_univ _, hv.1⟩⟩
 
 omit [IsCancelSMul G M] in
-/-- Near a point `x : M` with trivial stabilizer, the transverse-slice coordinate
-`t : M → QuotientModelSpace E E'` is smooth at `x`, identifies points on the same `G`-orbit near
-`(x, x)`, and has vertical tangent kernel `(mfderiv I' _ t x).ker = 𝔤 · x`. -/
+/-- Near a point $`x : M` with trivial stabilizer, the transverse-slice coordinate $`t` from $`M` to
+{lean}`QuotientModelSpace E E'` is smooth at {lean}`x`, identifies points on the same
+{lean}`G`-orbit near $`(x, x)`, and has vertical tangent kernel
+$`\ker \operatorname{mfderiv}(I', \_, t, x) = \mathfrak{g} \cdot x`. -/
 private theorem exists_contMDiffAt_ker_mfderiv_eq_orbitTangent {x : M}
     (hx : _root_.MulAction.stabilizer G x = ⊥) :
     ∃ t : M → QuotientModelSpace E E',
@@ -285,7 +305,7 @@ private theorem exists_contMDiffAt_ker_mfderiv_eq_orbitTangent {x : M}
   omega
 
 variable (I G I') in
-/-- The domain of the slice chart at `x`. -/
+/-- The domain of the slice chart at {lean}`x`. -/
 private def sliceDomain (x : M) : Set (QuotientModelSpace E E') :=
   (exists_sliceDomain (I := I) (G := G) (I' := I') (IsCancelSMul.stabilizer_eq_bot x)).choose
 
@@ -314,7 +334,7 @@ private theorem isLocalDiffeomorphOn_sliceDomain (x : M) :
   (exists_sliceDomain (IsCancelSMul.stabilizer_eq_bot x)).choose_spec.2.2.2.2
 
 variable (I G I') in
-/-- The slice chart at `x`: the inverse of `v ↦ [τ v]` on the slice domain. -/
+/-- The slice chart at {lean}`x`: the inverse of $`v \mapsto [\tau v]` on the slice domain. -/
 private def sliceChart (x : M) :
     OpenPartialHomeomorph (_root_.MulAction.orbitRel.Quotient G M) (QuotientModelSpace E E') :=
   (OpenPartialHomeomorph.ofContinuousOpenRestrict
@@ -341,7 +361,8 @@ private theorem mem_sliceChart_source (x : M) :
   ⟨0, zero_mem_sliceDomain x,
     congrArg (Quotient.mk _) (slice_zero (IsCancelSMul.stabilizer_eq_bot x))⟩
 
-/-- In the slice chart at `x`, the orbit of `f z'` depends smoothly on `z'` wherever `f` does. -/
+/-- In the slice chart at {lean}`x`, the orbit of $`f(z')` depends smoothly on $`z'` wherever
+{lean}`f` does. -/
 private theorem contMDiffAt_sliceChart_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {K : Type*} [TopologicalSpace K] {L : ModelWithCorners ℝ F K} {P : Type*}
     [TopologicalSpace P] [ChartedSpace K P] {f : P → M} {z : P} (hf : ContMDiffAt L I' ∞ f z)
@@ -361,11 +382,11 @@ private theorem contMDiffAt_sliceChart_comp {F : Type*} [NormedAddCommGroup F]
 end Slice
 
 variable (I G I' M) in
-/-- **The charts of the quotient manifold.** For a free proper smooth action of a
-finite-dimensional Lie group `G` on a boundaryless manifold `M`, the orbit space `M ⧸ G` is
-charted by transverse slices: the chart at an orbit `q` is the inverse of `v ↦ [τ v]` on a small
-open neighbourhood of `0` in `ℝ^(dim M - dim G)`, for a slice `τ` through a representative of
-`q` transverse to its orbit. -/
+/-- *The charts of the quotient manifold.* For a free proper smooth action of a finite-dimensional
+Lie group {lean}`G` on a boundaryless manifold {lean}`M`, the orbit space $`M / G` is charted by
+transverse slices: the chart at an orbit $`q` is the inverse of $`v \mapsto [\tau v]` on a small
+open neighbourhood of $`0` in $`\mathbb{R}^{\dim M - \dim G}`, for a slice $`\tau` through a
+representative of $`q` transverse to its orbit. -/
 @[instance_reducible]
 def orbitRelQuotientChartedSpace :
     ChartedSpace (QuotientModelSpace E E') (_root_.MulAction.orbitRel.Quotient G M) where
@@ -386,9 +407,9 @@ private theorem extChartAt_orbitRelQuotient (q : _root_.MulAction.orbitRel.Quoti
     ⇑(extChartAt 𝓘(ℝ, QuotientModelSpace E E') q) = sliceChart I G I' q.out :=
   rfl
 
-/-- **The quotient manifold theorem.** The orbit space of a free proper smooth action of a
-finite-dimensional Lie group `G` on a boundaryless smooth manifold `M` is a smooth manifold for
-the slice charts `ProperSMul.orbitRelQuotientChartedSpace`. -/
+/-- *The quotient manifold theorem.* The orbit space of a free proper smooth action of a
+finite-dimensional Lie group {lean}`G` on a boundaryless smooth manifold {lean}`M` is a smooth
+manifold for the slice charts {name}`ProperSMul.orbitRelQuotientChartedSpace`. -/
 instance instIsManifoldOrbitRelQuotient :
     letI := orbitRelQuotientChartedSpace I G I' M
     IsManifold 𝓘(ℝ, QuotientModelSpace E E') ∞ (_root_.MulAction.orbitRel.Quotient G M) := by
@@ -409,7 +430,7 @@ instance instIsManifoldOrbitRelQuotient :
     q'.out hv₂
   exact (contMDiffAt_iff_contDiffAt.1 h).contDiffWithinAt
 
-/-- **The orbit projection is smooth** for the slice charts on `M ⧸ G`. -/
+/-- *The orbit projection is smooth* for the slice charts on $`M / G`. -/
 theorem contMDiff_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     ContMDiff I' 𝓘(ℝ, QuotientModelSpace E E') ∞ (Quotient.mk (_root_.MulAction.orbitRel G M)) := by
@@ -426,8 +447,8 @@ theorem contMDiff_quotientMk :
   exact h
 
 /-- The differential of the orbit projection is surjective: the slice through a representative,
-moved to `y` by the action, is a smooth section whose composite with the projection is the inverse
-of the chart at the orbit of `y`. -/
+moved to {lean}`y` by the action, is a smooth section whose composite with the projection is the
+inverse of the chart at the orbit of {lean}`y`. -/
 theorem surjective_mfderiv_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     Surjective
@@ -470,9 +491,9 @@ theorem surjective_mfderiv_quotientMk (y : M) :
   rw [hderiv] at h
   exact h.symm
 
-/-- **The orbit projection is a smooth submersion with fibre complement `E`.** Even when `M` is
-empty, the orbit projection has the submersion normal form with complement `E`, the model space
-of `G`. -/
+/-- *The orbit projection is a smooth submersion with fibre complement {lean}`E`.* Even when
+{lean}`M` is empty, the orbit projection has the submersion normal form with complement {lean}`E`,
+the model space of {lean}`G`. -/
 theorem isSubmersionOfComplement_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     IsSubmersionOfComplement E I' 𝓘(ℝ, QuotientModelSpace E E') ∞
@@ -492,9 +513,9 @@ theorem isSubmersionOfComplement_quotientMk :
   · rw [not_nonempty_iff] at hM
     exact isSubmersionOfComplement_iff.2 fun x ↦ isEmptyElim x
 
-/-- **The orbit projection is a smooth submersion** for the slice charts on `M ⧸ G`. In
-particular a map out of `M ⧸ G` is smooth exactly when its composite with the projection is
-(`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
+/-- *The orbit projection is a smooth submersion* for the slice charts on $`M / G`. In
+particular a map out of $`M / G` is smooth exactly when its composite with the projection is
+({name}`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
 theorem isSubmersion_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     IsSubmersion I' 𝓘(ℝ, QuotientModelSpace E E') ∞
@@ -502,8 +523,8 @@ theorem isSubmersion_quotientMk :
   letI := orbitRelQuotientChartedSpace I G I' M
   (isSubmersionOfComplement_quotientMk (I := I) (G := G) (I' := I') (M := M)).isSubmersion
 
-/-- Over an open neighbourhood of `[y]` in `M ⧸ G`, the orbit projection admits a smooth local
-section sending `[y]` to `y`. -/
+/-- Over an open neighbourhood of $`[y]` in $`M / G`, the orbit projection admits a smooth local
+section sending $`[y]` to {lean}`y`. -/
 theorem exists_contMDiffOn_section_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     ∃ U : Set (_root_.MulAction.orbitRel.Quotient G M),
@@ -517,11 +538,11 @@ theorem exists_contMDiffOn_section_quotientMk (y : M) :
     y).exists_contMDiffOn_section
 
 omit [IsCancelSMul G M] in
-/-- For a proper smooth action of a finite-dimensional real Lie group `G` on a boundaryless
-manifold `M` and a point `x : M` with trivial stabilizer (no global freeness needed), if
-`p : M → Q` is a `C^m` (`m ≠ 0`) submersion at `x` that is locally invariant along the orbit of
-`x` and whose fibres near `(x, x)` lie in single `G`-orbits, then its vertical tangent space at
-`x` is the orbit tangent space `ker dp_x = 𝔤 · x`. -/
+/-- For a proper smooth action of a finite-dimensional real Lie group {lean}`G` on a boundaryless
+manifold {lean}`M` and a point $`x : M` with trivial stabilizer (no global freeness needed), if
+$`p : M \to Q` is a $`C^m` ($`m \ne 0`) submersion at {lean}`x` that is locally invariant along the
+orbit of {lean}`x` and whose fibres near $`(x, x)` lie in single {lean}`G`-orbits, then its vertical
+tangent space at {lean}`x` is the orbit tangent space $`\ker dp_x = \mathfrak{g} \cdot x`. -/
 theorem ker_mfderiv_eq_orbitTangent_fundamental_of_isSubmersionAt
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -555,8 +576,9 @@ theorem ker_mfderiv_eq_orbitTangent_fundamental_of_isSubmersionAt
   rw [← ht_ker, ht_congr.mfderiv]
   exact (LinearMap.ker_le_ker_comp _ _).trans (LinearMap.ker_le_ker_comp _ _)
 
-/-- **The vertical directions of the orbit projection are the orbit directions.** The kernel of
-the differential at `y` of the projection `M → M ⧸ G` is the orbit tangent space `𝔤 · y`. -/
+/-- *The vertical directions of the orbit projection are the orbit directions.* The kernel of the
+differential at {lean}`y` of the projection $`M \to M / G` is the orbit tangent space
+$`\mathfrak{g} \cdot y`. -/
 theorem ker_mfderiv_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     (mfderiv I' 𝓘(ℝ, QuotientModelSpace E E')
@@ -570,10 +592,10 @@ theorem ker_mfderiv_quotientMk (y : M) :
     (Eventually.of_forall fun _ h ↦
       _root_.MulAction.mem_orbit_iff.1 (_root_.MulAction.orbitRel_apply.1 (Quotient.exact h)))
 
-/-- **Smooth local sections are slices.** Let `s` be a smooth section of the orbit projection over
-an open set `U` of `M ⧸ G`. Then the slice map `(g, q) ↦ g • s q` is a smooth local
-diffeomorphism at every point of `G × U`: the range of `ds` is a complement of the orbit tangent
-space `𝔤 · s q`, the kernel of the differential of the projection. -/
+/-- *Smooth local sections are slices.* Let {lean}`s` be a smooth section of the orbit projection
+over an open set {lean}`U` of $`M / G`. Then the slice map $`(g, q) \mapsto g \cdot s q` is a smooth
+local diffeomorphism at every point of $`G \times U`: the range of $`ds` is a complement of the
+orbit tangent space $`\mathfrak{g} \cdot s q`, the kernel of the differential of the projection. -/
 theorem isLocalDiffeomorphAt_smul_section {U : Set (_root_.MulAction.orbitRel.Quotient G M)}
     {s : _root_.MulAction.orbitRel.Quotient G M → M} (hU : IsOpen U)
     (hs : letI := orbitRelQuotientChartedSpace I G I' M
@@ -612,12 +634,13 @@ theorem isLocalDiffeomorphAt_smul_section {U : Set (_root_.MulAction.orbitRel.Qu
         exact hcompl.symm⟩
   exact hslice.eventually_forall_smul_slice.self_of_nhds g
 
-/-- **The quotient manifold theorem for free proper Lie group actions (existential form).** Let a
-finite-dimensional real Lie group `G` act smoothly, freely and properly on a finite-dimensional
-boundaryless smooth real manifold `M`. Then `MulAction.orbitRel.Quotient G M`, with its quotient
-topology, admits a smooth (`C^∞`) manifold structure modelled on `QuotientModelSpace E E'` for
-which the orbit projection is a smooth submersion. No explicit separation or countability
-hypotheses are needed, and `M` may be empty. -/
+/-- *The quotient manifold theorem for free proper Lie group actions (existential form).* Let a
+finite-dimensional real Lie group {lean}`G` act smoothly, freely and properly on a
+finite-dimensional boundaryless smooth real manifold {lean}`M`. Then
+{lean}`MulAction.orbitRel.Quotient G M`, with its quotient topology, admits a smooth ($`C^{\infty}`)
+manifold structure modelled on {lean}`QuotientModelSpace E E'` for which the orbit projection is a
+smooth submersion. No explicit separation or countability hypotheses are needed, and {lean}`M` may
+be empty. -/
 theorem exists_orbitRelQuotient_isSubmersion
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -657,10 +680,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffVAdd I I' ∞ G M] [ProperVAdd G M] [IsCancelVAdd G M]
 
 variable (I G I' M) in
-/-- **The transverse-slice atlas on `AddAction.orbitRel.Quotient G M`.** Pulled back from
-`ProperSMul.orbitRelQuotientChartedSpace I (Multiplicative G) I' M` along
-`TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative`, for a free proper smooth action of an
-additive Lie group `G` (such as a torus `(ℝ / 2πℤ)^k` or a closed Lie subgroup thereof). -/
+/-- *The transverse-slice atlas on {lean}`AddAction.orbitRel.Quotient G M`.* Pulled back from
+{lean}`ProperSMul.orbitRelQuotientChartedSpace I (Multiplicative G) I' M` along
+{name}`TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative`, for a free proper smooth action
+of an additive Lie group {lean}`G` (such as a torus $`(\mathbb{R} / 2\pi\mathbb{Z})^k` or a closed
+Lie subgroup thereof).
+-/
 @[instance_reducible]
 def orbitRelQuotientChartedSpace :
     ChartedSpace (QuotientModelSpace E E') (_root_.AddAction.orbitRel.Quotient G M) :=
@@ -668,8 +693,9 @@ def orbitRelQuotientChartedSpace :
   (TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative
     (G := G) (X := M)).pullbackChartedSpace
 
-/-- **The additive quotient manifold theorem.** Equipped with
-`ProperVAdd.orbitRelQuotientChartedSpace`, `AddAction.orbitRel.Quotient G M` is a smooth manifold.
+/-- *The additive quotient manifold theorem.* Equipped with
+{name}`ProperVAdd.orbitRelQuotientChartedSpace`, {lean}`AddAction.orbitRel.Quotient G M` is a smooth
+manifold.
 -/
 instance instIsManifoldOrbitRelQuotient :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -679,8 +705,8 @@ instance instIsManifoldOrbitRelQuotient :
     (G := G) (X := M)).pullback_isManifold _ ∞
 
 variable (I G I' M) in
-/-- **Canonical `C^m` diffeomorphism between the additive orbit manifold and its `Multiplicative`
-counterpart.** -/
+/-- *Canonical $`C^m` diffeomorphism between the additive orbit manifold and its
+{name}`Multiplicative` counterpart.* -/
 def orbitRelQuotientDiffeomorphMultiplicative (m : ℕ∞ω) :
     letI := orbitRelQuotientChartedSpace I G I' M
     letI := ProperSMul.orbitRelQuotientChartedSpace I (Multiplicative G) I' M
@@ -691,8 +717,8 @@ def orbitRelQuotientDiffeomorphMultiplicative (m : ℕ∞ω) :
     (G := G) (X := M)).pullbackDiffeomorph 𝓘(ℝ, QuotientModelSpace E E') m
 
 variable (I G I' M) in
-/-- The underlying homeomorphism of `orbitRelQuotientDiffeomorphMultiplicative` is
-`TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative`. -/
+/-- The underlying homeomorphism of {name}`orbitRelQuotientDiffeomorphMultiplicative` is
+{name}`TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphMultiplicative_toHomeomorph (m : ℕ∞ω) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -704,8 +730,8 @@ theorem orbitRelQuotientDiffeomorphMultiplicative_toHomeomorph (m : ℕ∞ω) :
     (G := G) (X := M)).pullbackDiffeomorph_toHomeomorph _ m
 
 variable (I G I' M) in
-/-- The underlying equivalence of `orbitRelQuotientDiffeomorphMultiplicative` is
-`TauCeti.AddAction.orbitRelQuotientEquivMultiplicative`. -/
+/-- The underlying equivalence of {name}`orbitRelQuotientDiffeomorphMultiplicative` is
+{name}`TauCeti.AddAction.orbitRelQuotientEquivMultiplicative`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphMultiplicative_toEquiv (m : ℕ∞ω) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -719,8 +745,8 @@ theorem orbitRelQuotientDiffeomorphMultiplicative_toEquiv (m : ℕ∞ω) :
     TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative_toEquiv]
 
 variable (I G I' M) in
-/-- `orbitRelQuotientDiffeomorphMultiplicative` sends the additive orbit `[x]` to the
-`Multiplicative G`-orbit `[x]`. -/
+/-- {name}`orbitRelQuotientDiffeomorphMultiplicative` sends the additive orbit $`[x]` to the
+{lean}`Multiplicative G`-orbit $`[x]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphMultiplicative_mk (m : ℕ∞ω) (x : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -733,8 +759,8 @@ theorem orbitRelQuotientDiffeomorphMultiplicative_mk (m : ℕ∞ω) (x : M) :
     TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative_mk]
 
 variable (I G I' M) in
-/-- The inverse of `orbitRelQuotientDiffeomorphMultiplicative` sends the `Multiplicative G`-orbit
-`[x]` to the additive orbit `[x]`. -/
+/-- The inverse of {name}`orbitRelQuotientDiffeomorphMultiplicative` sends the
+{lean}`Multiplicative G`-orbit $`[x]` to the additive orbit $`[x]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphMultiplicative_symm_mk (m : ℕ∞ω) (x : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
@@ -746,8 +772,8 @@ theorem orbitRelQuotientDiffeomorphMultiplicative_symm_mk (m : ℕ∞ω) (x : M)
   rw [orbitRelQuotientDiffeomorphMultiplicative, Homeomorph.coe_pullbackDiffeomorph_symm,
     TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative_symm_mk]
 
-/-- The additive orbit projection `M → AddAction.orbitRel.Quotient G M` is a smooth submersion with
-fibre complement `E`. -/
+/-- The additive orbit projection {lean}`M → AddAction.orbitRel.Quotient G M` is a smooth submersion
+with fibre complement {lean}`E`. -/
 theorem isSubmersionOfComplement_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     IsSubmersionOfComplement E I' 𝓘(ℝ, QuotientModelSpace E E') ∞
@@ -765,7 +791,8 @@ theorem isSubmersionOfComplement_quotientMk :
       ((ProperSMul.isSubmersionOfComplement_quotientMk
         (I := I) (G := Multiplicative G) (I' := I') (M := M)).isSubmersionAt x)
 
-/-- The additive orbit projection `M → AddAction.orbitRel.Quotient G M` is a smooth submersion. -/
+/-- The additive orbit projection {lean}`M → AddAction.orbitRel.Quotient G M` is a smooth
+submersion. -/
 theorem isSubmersion_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     IsSubmersion I' 𝓘(ℝ, QuotientModelSpace E E') ∞
@@ -773,7 +800,7 @@ theorem isSubmersion_quotientMk :
   letI := orbitRelQuotientChartedSpace I G I' M
   (isSubmersionOfComplement_quotientMk (I := I) (G := G) (I' := I') (M := M)).isSubmersion
 
-/-- The additive orbit projection `M → AddAction.orbitRel.Quotient G M` is smooth. -/
+/-- The additive orbit projection {lean}`M → AddAction.orbitRel.Quotient G M` is smooth. -/
 theorem contMDiff_quotientMk :
     letI := orbitRelQuotientChartedSpace I G I' M
     ContMDiff I' 𝓘(ℝ, QuotientModelSpace E E') ∞
@@ -781,7 +808,7 @@ theorem contMDiff_quotientMk :
   letI := orbitRelQuotientChartedSpace I G I' M
   (isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).contMDiff
 
-/-- At every `y : M`, the differential of the additive orbit projection is surjective. -/
+/-- At every $`y : M`, the differential of the additive orbit projection is surjective. -/
 theorem surjective_mfderiv_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     Surjective (mfderiv I' 𝓘(ℝ, QuotientModelSpace E E')
@@ -790,8 +817,8 @@ theorem surjective_mfderiv_quotientMk (y : M) :
   ((isSubmersion_quotientMk (I := I) (G := G) (I' := I') (M := M)).isSubmersionAt
     y).surjective_mfderiv (by simp)
 
-/-- Over an open neighbourhood of `[y]` in `AddAction.orbitRel.Quotient G M`, the additive orbit
-projection admits a smooth local section sending `[y]` to `y`. -/
+/-- Over an open neighbourhood of $`[y]` in {lean}`AddAction.orbitRel.Quotient G M`, the additive
+orbit projection admits a smooth local section sending $`[y]` to {lean}`y`. -/
 theorem exists_contMDiffOn_section_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     ∃ U : Set (_root_.AddAction.orbitRel.Quotient G M),
@@ -805,11 +832,12 @@ theorem exists_contMDiffOn_section_quotientMk (y : M) :
     y).exists_contMDiffOn_section
 
 omit [IsCancelVAdd G M] in
-/-- For a proper smooth action of a finite-dimensional additive real Lie group `G` on a
-boundaryless manifold `M` and a point `x : M` with trivial stabilizer (no global freeness needed),
-if `p : M → Q` is a `C^m` (`m ≠ 0`) submersion at `x` that is locally invariant along the additive
-orbit of `x` and whose fibres near `(x, x)` lie in single additive `G`-orbits, then `ker dp_x` is
-the orbit tangent space of `Multiplicative G` at `x`. -/
+/-- For a proper smooth action of a finite-dimensional additive real Lie group {lean}`G` on a
+boundaryless manifold {lean}`M` and a point $`x : M` with trivial stabilizer (no global freeness
+needed), if $`p : M \to Q` is a $`C^m` ($`m \ne 0`) submersion at {lean}`x` that is locally
+invariant along the additive orbit of {lean}`x` and whose fibres near $`(x, x)` lie in single
+additive {lean}`G`-orbits, then $`\ker dp_x` is the orbit tangent space of {lean}`Multiplicative G`
+at {lean}`x`. -/
 theorem ker_mfderiv_eq_orbitTangent_fundamental_multiplicative_of_isSubmersionAt
     {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -824,8 +852,8 @@ theorem ker_mfderiv_eq_orbitTangent_fundamental_multiplicative_of_isSubmersionAt
     ((continuous_toAdd.tendsto (1 : Multiplicative G)).eventually hinv)
     (hfib.mono fun _ hyz h ↦ Multiplicative.ofAdd.exists_congr_left.1 (hyz h))
 
-/-- At every `y : M`, the kernel of the differential of the additive orbit projection is the orbit
-tangent space of `Multiplicative G` at `y`. -/
+/-- At every $`y : M`, the kernel of the differential of the additive orbit projection is the orbit
+tangent space of {lean}`Multiplicative G` at {lean}`y`. -/
 theorem ker_mfderiv_quotientMk (y : M) :
     letI := orbitRelQuotientChartedSpace I G I' M
     (mfderiv I' 𝓘(ℝ, QuotientModelSpace E E')
@@ -839,12 +867,12 @@ theorem ker_mfderiv_quotientMk (y : M) :
     (Eventually.of_forall fun _ h ↦
       _root_.AddAction.mem_orbit_iff.1 (_root_.AddAction.orbitRel_apply.1 (Quotient.exact h)))
 
-/-- **The additive quotient manifold theorem (existential form).** Let a finite-dimensional
-additive real Lie group `G` act smoothly, freely and properly on a finite-dimensional boundaryless
-smooth real manifold `M`. Then `AddAction.orbitRel.Quotient G M`, with its quotient topology,
-admits a smooth (`C^∞`) manifold structure modelled on `QuotientModelSpace E E'` for which the
-orbit projection is a smooth submersion. No explicit separation or countability hypotheses are
-needed, and `M` may be empty. -/
+/-- *The additive quotient manifold theorem (existential form).* Let a finite-dimensional additive
+real Lie group {lean}`G` act smoothly, freely and properly on a finite-dimensional boundaryless
+smooth real manifold {lean}`M`. Then {lean}`AddAction.orbitRel.Quotient G M`, with its quotient
+topology, admits a smooth ($`C^{\infty}`) manifold structure modelled on
+{lean}`QuotientModelSpace E E'` for which the orbit projection is a smooth submersion. No explicit
+separation or countability hypotheses are needed, and {lean}`M` may be empty. -/
 theorem exists_orbitRelQuotient_isSubmersion
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)

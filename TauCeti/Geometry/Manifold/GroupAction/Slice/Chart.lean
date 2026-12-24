@@ -10,37 +10,41 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.GroupTheory.GroupAction.Defs
 import TauCeti.Topology.Algebra.GroupAction.SliceChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth transitions of orbit-space slice charts
 
-Let a group `G` act on a manifold `M`, and let `τ : S → M` be a slice whose slice map
-`(g, s) ↦ g • τ s` is injective on `G × U` and a `C^n` local diffeomorphism at every point of
-`G × U`, for an open set `U ⊆ S`. Then `s ↦ [τ s]` is a chart of the orbit space `M ⧸ G`
-(`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`). This file shows that the slice coordinate
-of the orbit of a point inherits its regularity: for every map `f` into `M` that is `C^n` at `z`,
-with `f z` in an orbit through `τ (U)`, the point of `U` on the orbit of `f z'` is given near `z`
-by a function `t` that is `C^n` at `z` (`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`). It
-is the second component of the local inverse of the slice map applied to `f`.
+Let a group $`G` act on a manifold $`M`, and let $`\tau : S \to M` be a slice whose slice map
+$`(g, s) \mapsto g \cdot \tau s` is injective on $`G \times U` and a $`C^n` local diffeomorphism at
+every point of $`G \times U`, for an open set $`U \subseteq S`. Then $`s \mapsto [\tau s]` is a
+chart of the orbit space $`M / G` ({name}`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`). This
+file shows that the slice coordinate of the orbit of a point inherits its regularity: for every map
+$`f` into $`M` that is $`C^n` at $`z`, with $`f(z)` in an orbit through $`\tau (U)`, the point of
+$`U` on the orbit of $`f(z')` is given near $`z` by a function $`t` that is $`C^n` at $`z`
+({forward}`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`). It is the second component of the
+local inverse of the slice map applied to $`f`.
 
-Applied to the slice `σ` of a second such chart, with `f = σ`, this says that the transition maps
-between these charts of `M ⧸ G` are `C^n`. For a free proper smooth action of a Lie group,
-transverse slices through every point give such charts, and these smooth transitions are what
-make the orbit space a smooth manifold (the quotient manifold theorem).
+Applied to the slice $`\sigma` of a second such chart, with $`f = \sigma`, this says that the
+transition maps between these charts of $`M / G` are $`C^n`. For a free proper smooth action of a
+Lie group, transverse slices through every point give such charts, and these smooth transitions are
+what make the orbit space a smooth manifold (the quotient manifold theorem).
 
-The underlying lifting step needs no injectivity: if the slice map is a `C^n` local diffeomorphism
-at `(g, s)` and `f z = g • τ s`, then near `z` the map `f` lifts through the slice map to a group
-element `γ z'` and a slice point `t z'`, both `C^n` at `z`, with `γ z' • τ (t z') = f z'`
-(`TauCeti.exists_contMDiffAt_smul_slice_eq`). For a slice on which the slice map is injective
-modulo a set `K` of group elements, such as a finite stabilizer acting on the slice, this gives
-`C^n` transitions into its orbit-space chart, determined up to `K`
-(`TauCeti.exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff`).
+The underlying lifting step needs no injectivity: if the slice map is a $`C^n` local diffeomorphism
+at $`(g, s)` and $`f z = g \cdot \tau s`, then near $`z` the map $`f` lifts through the slice map to
+a group element $`\gamma z'` and a slice point $`t(z')`, both $`C^n` at $`z`, with
+$`\gamma(z') \cdot \tau(t(z')) = f(z')` ({forward}`TauCeti.exists_contMDiffAt_smul_slice_eq`). For a
+slice on which the slice map is injective modulo a set $`K` of group elements, such as a finite
+stabilizer acting on the slice, this gives $`C^n` transitions into its orbit-space chart, determined
+up to $`K` ({forward}`TauCeti.exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, proof of Theorem 21.10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, proof of Theorem 21.10
   (the quotient manifold theorem).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003, proof of
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003, proof of
   Theorem 1.21.
 -/
 
@@ -62,11 +66,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {K : Type*} [TopologicalSpace K] {J : ModelWithCorners 𝕜 F K}
   {S : Type*} [TopologicalSpace S] [ChartedSpace K S]
 
-/-- **Local smooth lifts through a slice map.** Let the slice map `(g, s) ↦ g • τ s` be a `C^n`
-local diffeomorphism at `(g, s)`, and let `f : P → M` be `C^n` at `z` with `f z = g • τ s`. Then
-near `z` the map `f` lifts through the slice map: there are `γ : P → G` and `t : P → S`, both `C^n`
-at `z`, with `γ z = g`, `t z = s` and `γ z' • τ (t z') = f z'` for `z'` near `z`. They are the
-components of the local inverse of the slice map composed with `f`. -/
+/-- *Local smooth lifts through a slice map.* Let the slice map $`(g, s) \mapsto g \cdot \tau s` be
+a $`C^n` local diffeomorphism at $`(g, s)`, and let $`f : P \to M` be $`C^n` at {lean}`z` with
+{lean}`f z = g • τ s`. Then near {lean}`z` the map {lean}`f` lifts through the slice map: there are
+$`\gamma : P \to G` and $`t : P \to S`, both $`C^n` at {lean}`z`, with $`\gamma z = g`, $`t(z) = s`
+and $`\gamma(z') \cdot \tau(t(z')) = f(z')` for $`z'` near {lean}`z`. They are the components of the
+local inverse of the slice map composed with {lean}`f`. -/
 theorem exists_contMDiffAt_smul_slice_eq {n : ℕ∞ω} {τ : S → M} {g : G} {s : S}
     (hl : IsLocalDiffeomorphAt (I.prod J) I' n (fun p : G × S ↦ p.1 • τ p.2) (g, s))
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
@@ -88,15 +93,18 @@ theorem exists_contMDiffAt_smul_slice_eq {n : ℕ∞ω} {τ : S → M} {g : G} {
     (hl.localInverse_open_source.mem_nhds (hgs ▸ hl.localInverse_mem_source))] with z' hz'
   exact hl.localInverse_right_inv hz'
 
-/-- **Transitions into a slice with finite isotropy.** Let `σ₂ : S → M` be a slice whose slice map
-`(g, w) ↦ g • σ₂ w` is a `C^n` local diffeomorphism on `G × U₂`, for an open `U₂`, and on which an
-element `g` carries `σ₂ v` to `σ₂ w`, for `v, w ∈ U₂`, exactly when `g` lies in a set `K₂`, such as
-a finite stabilizer, and `A g v = w` for a given action `A` of `K₂` on slice parameters. Let
-`τ : P → M` be `C^n` at `v₁`, and `g • τ v₁ = σ₂ v₂` with `v₂ ∈ U₂`. Then near `v₁` there are maps
-`γ` to `G` and `φ` to `U₂`, `C^n` at `v₁`, with `γ v₁ = g`, `φ v₁ = v₂` and
-`γ v • τ v = σ₂ (φ v)`; and `h • τ v = σ₂ w` with `w ∈ U₂` holds exactly when `h (γ v)⁻¹ ∈ K₂` and
-`A (h (γ v)⁻¹) (φ v) = w`. So the transition from `τ` into the slice `σ₂` is `C^n`, and unique up
-to `K₂`. -/
+/-- *Transitions into a slice with finite isotropy.* Let $`\sigma_2 : S \to M` be a slice whose
+slice map $`(g, w) \mapsto g \cdot \sigma_2 w` is a $`C^n` local diffeomorphism on $`G \times U_2`,
+for an open {lean}`U₂`, and on which an element {lean}`g` carries $`\sigma_2 v` to $`\sigma_2 w`,
+for $`v, w \in U_2`, exactly when {lean}`g` lies in a set {lean}`K₂`, such as a finite stabilizer,
+and $`A(g, v) = w` for a given action {lean}`A` of {lean}`K₂` on slice parameters. Let
+$`\tau : P \to M` be $`C^n` at {lean}`v₁`, and {lean}`g • τ v₁ = σ₂ v₂` with $`v_2 \in U_2`. Then
+near {lean}`v₁` there are maps $`\gamma` to {lean}`G` and $`\varphi` to {lean}`U₂`, $`C^n` at
+{lean}`v₁`, with $`\gamma v_1 = g`, $`\varphi v_1 = v_2` and
+$`\gamma(v) \cdot \tau(v) = \sigma_2(\varphi(v))`; and $`h \cdot \tau v = \sigma_2 w` with
+$`w \in U_2` holds exactly when $`h (\gamma v)^{-1} \in K_2` and
+$`A (h (\gamma v)^{-1}) (\varphi v) = w`. So the transition from {lean}`τ` into the slice {lean}`σ₂`
+is $`C^n`, and unique up to {lean}`K₂`. -/
 theorem exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff {n : ℕ∞ω} [LieGroup I n G]
     {σ₂ : S → M} {U₂ : Set S} (hU₂ : IsOpen U₂)
     (hloc : IsLocalDiffeomorphOn (I.prod J) I' n (fun p : G × S ↦ p.1 • σ₂ p.2) (univ ×ˢ U₂))
@@ -123,13 +131,14 @@ theorem exists_contMDiffAt_smul_eq_slice_and_smul_eq_slice_iff {n : ℕ∞ω} [L
   -- `h • τ v = σ₂ w` says that `h (γ v)⁻¹` carries `σ₂ (φ v)` to `σ₂ w`.
   rw [← hiff _ _ hφU _ hw, ← hrel', smul_smul, inv_mul_cancel_right]
 
-/-- **Smooth transitions of slice charts.** Let the slice map `(g, s) ↦ g • τ s` be injective on
-`G × U` and a `C^n` local diffeomorphism at every point of `G × U`, for an open set `U`, so that
-`s ↦ [τ s]` is a chart of the orbit space. Let `f : P → M` be `C^n` at `z`, with `f z` in the orbit
-of `τ s` for some `s ∈ U`. Then the point of `U` on the orbit of `f z'` is given near `z` by a map
-`t` that is `C^n` at `z`: we have `t z = s`, and for `z'` near `z` the points `s' ∈ U` with
-`[τ s'] = [f z']` are exactly `t z'`. Applied to the slice of another chart, this is
-the smoothness of the chart transitions of the orbit space. -/
+/-- *Smooth transitions of slice charts.* Let the slice map $`(g, s) \mapsto g \cdot \tau s` be
+injective on $`G \times U` and a $`C^n` local diffeomorphism at every point of $`G \times U`, for an
+open set {lean}`U`, so that $`s \mapsto [\tau s]` is a chart of the orbit space. Let $`f : P \to M`
+be $`C^n` at {lean}`z`, with {lean}`f z` in the orbit of {lean}`τ s` for some $`s \in U`. Then the
+point of {lean}`U` on the orbit of $`f(z')` is given near {lean}`z` by a map $`t` that is $`C^n` at
+{lean}`z`: we have $`t(z) = s`, and for $`z'` near {lean}`z` the points $`s' \in U` with
+$`[\tau s'] = [f z']` are exactly $`t(z')`. Applied to the slice of another chart, this is the
+smoothness of the chart transitions of the orbit space. -/
 theorem exists_contMDiffAt_quotientMk_slice_eq_iff {n : ℕ∞ω} {τ : S → M} {U : Set S} (hU : IsOpen U)
     (hinj : InjOn (fun p : G × S ↦ p.1 • τ p.2) (univ ×ˢ U))
     (hloc : IsLocalDiffeomorphOn (I.prod J) I' n (fun p : G × S ↦ p.1 • τ p.2) (univ ×ˢ U))

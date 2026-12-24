@@ -8,36 +8,41 @@ module
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Topology.Category.TopCat.GlueData.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star gluings of manifolds
 
-The star gluing `TauCeti.starGlueData ψ` attaches pieces `U i` to a centre `X` by homeomorphisms
-`ψ i : W i ≃ₜ A i` between open subsets, and glues two pieces along the points they attach to the
-same points of `X`. When `X` and the pieces are charted spaces, every piece carries its own atlas
-and every overlap the atlas of an open subset of its piece. If every `ψ i` is a `C^n` local
-diffeomorphism, hence a `C^n` diffeomorphism from `W i` onto `A i`, then the star gluing is a
-compatible gluing (`TauCeti.isCompatible_starGlueData`): both maps out of an overlap are, after
-following the attaching maps into `X`, inclusions of open subsets of `X`.
+The star gluing {forward}`TauCeti.starGlueData` of $`\psi` attaches pieces $`U_i` to a centre
+$`X` by homeomorphisms $`\psi_i : W_i \simeq_t A_i` between open subsets, and glues two pieces
+along the points they attach to the same points of $`X`. When $`X` and the pieces are charted
+spaces, every piece carries its own atlas and every overlap the atlas of an open subset of its
+piece. If every $`\psi i` is a $`C^n` local diffeomorphism, hence a $`C^n` diffeomorphism from
+$`W_i` onto $`A_i`, then the star gluing is a compatible gluing
+({forward}`TauCeti.isCompatible_starGlueData`): both maps out of an overlap are, after following
+the attaching maps into $`X`, inclusions of open subsets of $`X`.
 
 The general results on compatible gluings then apply to star gluings without further work. If the
-pieces are `C^n` manifolds, `TopCat.GlueData.IsCompatible.isManifold` makes the glued space a
-`C^n` manifold for the glued atlas `TopCat.GlueData.chartedSpace`, and
-`TopCat.GlueData.IsCompatible.isLocalDiffeomorph_ι` makes every canonical map from a piece a
-`C^n` local diffeomorphism. Taking a hub, the centre itself attached by the identity, together
-with finitely many arms gives the finite star gluings, whose arms with disjoint images in the hub
-meet only the hub (`TauCeti.nonempty_starGlueData_V_iff`). For `𝕜 = ℂ` these glue complex
-manifolds along biholomorphisms.
+pieces are $`C^n` manifolds, {name}`TopCat.GlueData.IsCompatible.isManifold` makes the glued space a
+$`C^n` manifold for the glued atlas {name}`TopCat.GlueData.chartedSpace`, and
+{name}`TopCat.GlueData.IsCompatible.isLocalDiffeomorph_ι` makes every canonical map from a piece a
+$`C^n` local diffeomorphism. Taking a hub, the centre itself attached by the identity, together with
+finitely many arms gives the finite star gluings, whose arms with disjoint images in the hub meet
+only the hub ({name}`TauCeti.nonempty_starGlueData_V_iff`). For $`\mathbb{k} = \mathbb{C}` these
+glue complex manifolds along biholomorphisms.
 
 ## Main declarations
 
-* `TauCeti.isLocalDiffeomorph_starTransition`: the transitions of a star gluing along local
+* {forward}`TauCeti.isLocalDiffeomorph_starTransition`: the transitions of a star gluing along local
   diffeomorphisms are local diffeomorphisms.
-* `TauCeti.isCompatible_starGlueData`: a star gluing along local diffeomorphisms is compatible.
+* {forward}`TauCeti.isCompatible_starGlueData`: a star gluing along local diffeomorphisms is
+  compatible.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 1 (the smooth manifold chart lemma).
 -/
 
@@ -65,21 +70,21 @@ noncomputable instance instChartedSpaceStarGlueDataU (i : (starGlueData ψ).J) :
     ChartedSpace H ((starGlueData ψ).U i) :=
   (inferInstance : ∀ i, ChartedSpace H (U i)) i
 
-/-- The overlap of the pieces `i` and `j` of a star gluing carries the atlas of the open subset
-`starOverlap ψ i j` of the piece `i`. -/
+/-- The overlap of the pieces $`i` and $`j` of a star gluing carries the atlas of the open subset
+$`\operatorname{starOverlap}(\psi, i, j)` of the piece $`i`. -/
 noncomputable instance instChartedSpaceStarGlueDataV
     (p : (starGlueData ψ).J × (starGlueData ψ).J) : ChartedSpace H ((starGlueData ψ).V p) :=
   (inferInstance : ∀ i j, ChartedSpace H (starOverlap ψ i j)) p.1 p.2
 
-/-- Each piece of a star gluing of `C^n` manifolds is a `C^n` manifold. -/
+/-- Each piece of a star gluing of $`C^n` manifolds is a $`C^n` manifold. -/
 instance instIsManifoldStarGlueDataU [∀ i, IsManifold I n (U i)] (i : (starGlueData ψ).J) :
     IsManifold I n ((starGlueData ψ).U i) :=
   (inferInstance : ∀ i, IsManifold I n (U i)) i
 
 variable {ψ}
 
-/-- On the overlap of distinct pieces `i` and `j`, the attaching map `ψ i` into the centre is a
-`C^n` local diffeomorphism, if `ψ i` is one. -/
+/-- On the overlap of distinct pieces {lean}`i` and {lean}`j`, the attaching map {lean}`ψ i` into
+the centre is a $`C^n` local diffeomorphism, if {lean}`ψ i` is one. -/
 private theorem isLocalDiffeomorph_apply_inclusion_starOverlap {i j : J} (hij : i ≠ j)
     (hψ : IsLocalDiffeomorph I I n (ψ i)) :
     IsLocalDiffeomorph I I n fun y : starOverlap ψ i j ↦
@@ -88,8 +93,9 @@ private theorem isLocalDiffeomorph_apply_inclusion_starOverlap {i j : J} (hij : 
     isLocalDiffeomorph_inclusion _ y
   exact (hincl.comp (hg := hψ _)).comp (hg := isLocalDiffeomorph_subtype_val _)
 
-/-- **The transitions of a star gluing are local diffeomorphisms.** If every attaching map `ψ i` is
-a `C^n` local diffeomorphism, then so is every transition `ψ j⁻¹ ∘ ψ i` between overlaps. -/
+/-- *The transitions of a star gluing are local diffeomorphisms.* If every attaching map {lean}`ψ i`
+is a $`C^n` local diffeomorphism, then so is every transition $`\psi j^{-1} \circ \psi i` between
+overlaps. -/
 theorem isLocalDiffeomorph_starTransition (hψ : ∀ i, IsLocalDiffeomorph I I n (ψ i)) (i j : J) :
     IsLocalDiffeomorph I I n (starTransition ψ i j) := by
   by_cases hij : i = j
@@ -108,9 +114,9 @@ theorem isLocalDiffeomorph_starTransition (hψ : ∀ i, IsLocalDiffeomorph I I n
   rw [h]
   exact isLocalDiffeomorph_apply_inclusion_starOverlap hij (hψ i) x
 
-/-- **Star gluings along local diffeomorphisms are compatible.** If every attaching map `ψ i` is a
-`C^n` local diffeomorphism from the open subset `W i` of its piece onto the open subset `A i` of
-the centre, then the pieces and overlaps of the star gluing are `C^n` compatible. -/
+/-- *Star gluings along local diffeomorphisms are compatible.* If every attaching map $`\psi i` is a
+$`C^n` local diffeomorphism from the open subset $`W_i` of its piece onto the open subset $`A_i` of
+the centre, then the pieces and overlaps of the star gluing are $`C^n` compatible. -/
 theorem isCompatible_starGlueData (hψ : ∀ i, IsLocalDiffeomorph I I n (ψ i)) :
     (starGlueData ψ).IsCompatible I n :=
   -- By `starGlueData_f` and `starGlueData_t`, each map `f i j` is the inclusion of the open

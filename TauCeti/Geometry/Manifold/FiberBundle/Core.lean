@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 import TauCeti.Topology.FiberBundle.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibre bundles glued from a fibre bundle core
 
-A fibre bundle core `Z` over a manifold `B`, whose model fibre `F` is a manifold, glues to a fibre
-bundle `Z.Fiber`. It is a `C^n` fibre bundle (`TauCeti.ContMDiffFiberBundle`) as soon as the
-prescribed coordinate changes `(b, v) ↦ Z.coordChange i j b v` are `C^n` maps of `B × F` over the
-overlaps of the base sets (`FiberBundleCore.contMDiffFiberBundle`). This is the analogue for
-fibre bundles with arbitrary transition functions of Mathlib's
-`VectorBundleCore.instContMDiffVectorBundle`.
+A fibre bundle core $`Z` over a manifold $`B`, whose model fibre $`F` is a manifold, glues to a
+fibre bundle {name}`FiberBundleCore.Fiber` of $`Z`. It is a $`C^n` fibre bundle
+({name}`TauCeti.ContMDiffFiberBundle`) as soon as the prescribed coordinate changes
+$`(b, v) \mapsto \operatorname{coordChange}_Z(i, j, b, v)` ({name}`FiberBundleCore.coordChange`) are
+$`C^n` maps of $`B \times F` over the overlaps of the base sets
+({forward}`FiberBundleCore.contMDiffFiberBundle`). This is the analogue for fibre bundles with
+arbitrary transition functions of Mathlib's {name}`VectorBundleCore.instContMDiffVectorBundle`.
 -/
 
 public section
@@ -32,10 +36,10 @@ variable {n : ℕ∞ω} {𝕜 ι B F : Type*} [NontriviallyNormedField 𝕜]
   {EF : Type*} [NormedAddCommGroup EF] [NormedSpace 𝕜 EF] {HF : Type*} [TopologicalSpace HF]
   {IF : ModelWithCorners 𝕜 EF HF} [TopologicalSpace F] [ChartedSpace HF F]
 
-/-- A fibre bundle glued from a fibre bundle core is a `C^n` fibre bundle as soon as the
-coordinate changes of the core are `C^n` maps of `B × F` over the overlaps of their base sets: the
-trivializations of its atlas are the local trivializations of the core, whose coordinate changes
-are those of the core (`FiberBundleCore.localTriv_coordChange`). -/
+/-- A fibre bundle glued from a fibre bundle core is a $`C^n` fibre bundle as soon as the coordinate
+changes of the core are $`C^n` maps of $`B \times F` over the overlaps of their base sets: the
+trivializations of its atlas are the local trivializations of the core, whose coordinate changes are
+those of the core ({name}`FiberBundleCore.localTriv_coordChange`). -/
 theorem contMDiffFiberBundle (Z : FiberBundleCore ι B F)
     (h : ∀ i j, ContMDiffOn (IB.prod IF) IF n (fun p : B × F ↦ Z.coordChange i j p.1 p.2)
       ((Z.baseSet i ∩ Z.baseSet j) ×ˢ univ)) :

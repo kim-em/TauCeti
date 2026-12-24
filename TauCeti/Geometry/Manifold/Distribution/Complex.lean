@@ -9,53 +9,59 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex vector fields and involutive complex distributions
 
-A *complex vector field* on a real manifold `M` is a section `Z` of the complexified tangent
-bundle, assigning to every point `x` a vector `Z x` of `ℂ ⊗[ℝ] T_x M`. It is the combination
-`Z = X + i Y` of its real and imaginary parts, the real vector fields
-`X y = TauCeti.realPart _ (Z y)` and `Y y = TauCeti.imaginaryPart _ (Z y)`, and it is
+A _complex vector field_ on a real manifold $`M` is a section $`Z` of the complexified tangent
+bundle, assigning to every point $`x` a vector $`Z(x)` of $`\mathbb{C} \otimes_{\mathbb{R}} T_x M`.
+It is the combination $`Z = X + iY` of its real and imaginary parts, the real vector fields
+$`X(y) = \operatorname{realPart}(Z(y))`, with {name}`TauCeti.realPart` and
+$`Y(y) = \operatorname{imaginaryPart}(Z(y))`, with {name}`TauCeti.imaginaryPart`, and it is
 differentiable when they are. The Lie bracket of real vector fields extends complex-bilinearly to
-complex vector fields:
-`[X + i Y, X' + i Y'] = ([X, X'] - [Y, Y']) + i ([X, Y'] + [Y, X'])`.
+complex vector fields: $`[X + iY, X' + iY'] = ([X, X'] - [Y, Y']) + i([X, Y'] + [Y, X'])`.
 
-A *complex distribution* assigns to every point `x` a complex subspace `D x` of `ℂ ⊗[ℝ] T_x M`.
-It is *involutive* when the complex Lie bracket of two complex vector fields tangent to `D` is again
-tangent to `D`. The basic examples are the eigenbundles `T^(1,0) M` and `T^(0,1) M` of an almost
-complex structure, whose involutivity is equivalent to the vanishing of its Nijenhuis tensor; this
-is the integrability condition of the Newlander–Nirenberg theorem.
+A _complex distribution_ assigns to every point $`x` a complex subspace $`D(x)` of
+$`\mathbb{C} \otimes_{\mathbb{R}} T_x M`. It is _involutive_ when the complex Lie bracket of two
+complex vector fields tangent to $`D` is again tangent to $`D`. The basic examples are the
+eigenbundles $`T^{1,0} M` and $`T^{0,1} M` of an almost complex structure, whose involutivity is
+equivalent to the vanishing of its Nijenhuis tensor; this is the integrability condition of the
+Newlander–Nirenberg theorem.
 
 ## Main definitions
 
-* `TauCeti.complexMlieBracket`: the Lie bracket of complex vector fields.
-* `TauCeti.IsInvolutiveComplexDistribution`: a complex distribution is involutive.
+* {forward}`TauCeti.complexMlieBracket`: the Lie bracket of complex vector fields.
+* {forward}`TauCeti.IsInvolutiveComplexDistribution`: a complex distribution is involutive.
 
 ## Main results
 
-* `TauCeti.complexMlieBracket_one_tmul_add_I_tmul`: the complex Lie bracket of `X + i Y` and
-  `X' + i Y'` is `([X, X'] - [Y, Y']) + i ([X, Y'] + [Y, X'])`.
-* `TauCeti.realPart_complexMlieBracket` and `TauCeti.imaginaryPart_complexMlieBracket`: the
-  real and imaginary parts of the complex Lie bracket of arbitrary complex vector fields.
-* `TauCeti.complexMlieBracket_one_tmul`: on real vector fields it is the Lie bracket.
-* `TauCeti.complexMlieBracket_swap`: it is antisymmetric.
-* `TauCeti.complexMlieBracket_add_left` and `TauCeti.complexMlieBracket_const_smul_left`, with
-  their right-hand forms: it is complex-bilinear on differentiable complex vector fields.
-* `TauCeti.complexMlieBracket_congr`: its value at a point depends only on the germs of
+* {forward}`TauCeti.complexMlieBracket_one_tmul_add_I_tmul`: the complex Lie bracket of $`X + iY`
+  and $`X' + iY'` is $`([X, X'] - [Y, Y']) + i([X, Y'] + [Y, X'])`.
+* {forward}`TauCeti.realPart_complexMlieBracket` and
+  {forward}`TauCeti.imaginaryPart_complexMlieBracket`: the real and imaginary parts of the complex
+  Lie bracket of arbitrary complex vector fields.
+* {forward}`TauCeti.complexMlieBracket_one_tmul`: on real vector fields it is the Lie bracket.
+* {forward}`TauCeti.complexMlieBracket_swap`: it is antisymmetric.
+* {forward}`TauCeti.complexMlieBracket_add_left` and
+  {forward}`TauCeti.complexMlieBracket_const_smul_left`, with their right-hand forms: it is
+  complex-bilinear on differentiable complex vector fields.
+* {forward}`TauCeti.complexMlieBracket_congr`: its value at a point depends only on the germs of
   the complex vector fields there.
 
 ## Implementation notes
 
-As for `TauCeti.IsInvolutiveDistribution`, involutivity quantifies over complex vector fields that
-are only differentiable on the open set where they are tangent to `D`: one derivative is all the
-Lie bracket uses.
+As for {name (scope := "TauCeti.Geometry.Manifold.Distribution")}`TauCeti.IsInvolutiveDistribution`,
+involutivity quantifies over complex vector fields that are only differentiable on the open set
+where they are tangent to $`D`: one derivative is all the Lie bracket uses.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry*, Vol. II,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry_, Vol. II,
   Interscience, 1969, Chapter IX, Section 2.
 -/
 
@@ -74,9 +80,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (I) in
 /-- The Lie bracket of complex vector fields on a real manifold, the complex-bilinear extension of
-the Lie bracket of real vector fields: for `Z = X + i Y` and `W = X' + i Y'`, with `X, Y, X', Y'`
-the real and imaginary parts, it is `([X, X'] - [Y, Y']) + i ([X, Y'] + [Y, X'])`
-(`TauCeti.complexMlieBracket_one_tmul_add_I_tmul`). -/
+the Lie bracket of real vector fields: for $`Z = X + iY` and $`W = X' + iY'`, with $`X, Y, X', Y'`
+the real and imaginary parts, it is $`([X, X'] - [Y, Y']) + i([X, Y'] + [Y, X'])`
+({forward}`TauCeti.complexMlieBracket_one_tmul_add_I_tmul`). -/
 def complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x) (x : M) :
     ℂ ⊗[ℝ] TangentSpace I x :=
   (1 : ℂ) ⊗ₜ[ℝ]
@@ -90,7 +96,8 @@ def complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x) (x : M) :
         mlieBracket I (fun y ↦ imaginaryPart (TangentSpace I y) (Z y))
           (fun y ↦ realPart (TangentSpace I y) (W y)) x)
 
-/-- The real part of the complex Lie bracket of `X + i Y` and `X' + i Y'` is `[X, X'] - [Y, Y']`. -/
+/-- The real part of the complex Lie bracket of $`X + iY` and $`X' + iY'` is $`[X, X'] - [Y, Y']`.
+-/
 @[simp]
 theorem realPart_complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x) (x : M) :
     realPart (TangentSpace I x) (complexMlieBracket I Z W x) =
@@ -100,8 +107,8 @@ theorem realPart_complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I
           (fun y ↦ imaginaryPart (TangentSpace I y) (W y)) x := by
   simp [complexMlieBracket]
 
-/-- The imaginary part of the complex Lie bracket of `X + i Y` and `X' + i Y'` is
-`[X, Y'] + [Y, X']`. -/
+/-- The imaginary part of the complex Lie bracket of $`X + iY` and $`X' + iY'` is
+$`[X, Y'] + [Y, X']`. -/
 @[simp]
 theorem imaginaryPart_complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x) (x : M) :
     imaginaryPart (TangentSpace I x) (complexMlieBracket I Z W x) =
@@ -111,8 +118,8 @@ theorem imaginaryPart_complexMlieBracket (Z W : Π x : M, ℂ ⊗[ℝ] TangentSp
           (fun y ↦ realPart (TangentSpace I y) (W y)) x := by
   simp [complexMlieBracket]
 
-/-- **The complex Lie bracket in real coordinates.** The complex Lie bracket of `X + i Y` and
-`X' + i Y'` is `([X, X'] - [Y, Y']) + i ([X, Y'] + [Y, X'])`. -/
+/-- *The complex Lie bracket in real coordinates.* The complex Lie bracket of $`X + iY` and
+$`X' + iY'` is $`([X, X'] - [Y, Y']) + i([X, Y'] + [Y, X'])`. -/
 theorem complexMlieBracket_one_tmul_add_I_tmul (X Y X' Y' : Π x : M, TangentSpace I x) (x : M) :
     complexMlieBracket I (fun y ↦ (1 : ℂ) ⊗ₜ[ℝ] X y + Complex.I ⊗ₜ[ℝ] Y y)
         (fun y ↦ (1 : ℂ) ⊗ₜ[ℝ] X' y + Complex.I ⊗ₜ[ℝ] Y' y) x =
@@ -149,8 +156,8 @@ theorem complexMlieBracket_swap (Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x) 
     complexMlieBracket I Z W = -complexMlieBracket I W Z :=
   funext (complexMlieBracket_swap_apply Z W)
 
-/-- The complex Lie bracket at `x` depends only on the germs at `x` of the complex vector
-fields. -/
+/-- The complex Lie bracket at {lean}`x` depends only on the germs at {lean}`x` of the complex
+vector fields. -/
 theorem complexMlieBracket_congr {Z₁ Z W₁ W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x} {x : M}
     (hZ : ∀ᶠ y in 𝓝 x, Z₁ y = Z y) (hW : ∀ᶠ y in 𝓝 x, W₁ y = W y) :
     complexMlieBracket I Z₁ W₁ x = complexMlieBracket I Z W x := by
@@ -237,9 +244,10 @@ end Linearity
 variable [IsManifold I 1 M] {D : Π x : M, Submodule ℂ (ℂ ⊗[ℝ] TangentSpace I x)}
 
 variable (I) in
-/-- A complex distribution `D`, a complex subspace `D x` of `ℂ ⊗[ℝ] T_x M` at every point `x`, is
-involutive: whenever two complex vector fields, with real and imaginary parts differentiable on an
-open set `U`, are tangent to `D` on `U`, their complex Lie bracket is tangent to `D` on `U`. -/
+/-- A complex distribution {lean}`D`, a complex subspace $`D(x)` of
+$`\mathbb{C} \otimes_{\mathbb{R}} T_x M` at every point $`x`, is involutive: whenever two complex
+vector fields, with real and imaginary parts differentiable on an open set $`U`, are tangent to
+{lean}`D` on $`U`, their complex Lie bracket is tangent to {lean}`D` on $`U`. -/
 def IsInvolutiveComplexDistribution (D : Π x : M, Submodule ℂ (ℂ ⊗[ℝ] TangentSpace I x)) :
     Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → ∀ ⦃Z W : Π x : M, ℂ ⊗[ℝ] TangentSpace I x⦄,

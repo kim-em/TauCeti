@@ -9,51 +9,56 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.LocallyFiniteSum
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of formal transposes on manifolds
 
-Let `μ` be a measure on a boundaryless manifold `M`. A formal transpose of a linear operator `D`
-on `C^∞(M)` is an operator `D'` with `∫ (D f) g dμ = ∫ f (D' g) dμ` whenever `f` or `g` has compact
-support (`LinearMap.IsFormalTranspose`); it is the operator through which `D` acts on
-distributions. This file proves that every differential operator of order at most `m`, in
-Grothendieck's sense (`TauCeti.differentialOperators`), has a formal transpose of order at most `m`,
-as soon as this holds for differentiation along smooth vector fields
-(`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). Under the same hypothesis,
-transposition is an additive involution on differential operators that reverses composition
-(`LinearMap.formalTranspose_formalTranspose_of_forall_vectorFieldDerivation`,
-`LinearMap.formalTranspose_add_of_forall_vectorFieldDerivation`,
-`LinearMap.formalTranspose_comp_of_forall_vectorFieldDerivation`). For the Riemannian volume
-the transposes of vector fields come from the divergence theorem, which gives the transposes of all
-differential operators
-(`LinearMap.isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOperators`).
+Let $`\mu` be a measure on a boundaryless manifold $`M`. A formal transpose of a linear operator
+$`D` on $`C^{\infty}(M)` is an operator $`D'` with
+$`\int D(f)\, g \, d\mu = \int f \, D'(g) \, d\mu` whenever $`f` or $`g` has compact support
+({name}`LinearMap.IsFormalTranspose`); it is the operator through which $`D` acts on distributions.
+This file proves that every differential operator of order at most $`m`, in Grothendieck's sense
+({name}`TauCeti.differentialOperators`), has a formal transpose of order at most $`m`, as soon as
+this holds for differentiation along smooth vector fields
+({forward}`LinearMap.exists_isFormalTranspose_of_forall_vectorFieldDerivation`). Under the same
+hypothesis, transposition is an additive involution on differential operators that reverses
+composition ({forward}`LinearMap.formalTranspose_formalTranspose_of_forall_vectorFieldDerivation`,
+{forward}`LinearMap.formalTranspose_add_of_forall_vectorFieldDerivation`,
+{forward}`LinearMap.formalTranspose_comp_of_forall_vectorFieldDerivation`). For the Riemannian
+volume the transposes of vector fields come from the divergence theorem, which gives the transposes
+of all differential operators
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Riemannian")}`LinearMap.isFormalTranspose_formalTranspose_riemannianVolume_of_mem_differentialOperators`).
 
 ## The argument
 
-Formal transposes glue (`LinearMap.exists_isFormalTranspose_of_forall_exists_nhds`): if near every
-point `x` an operator `T_x` of order at most `m` satisfies `∫ (D f) g dμ = ∫ f (T_x g) dμ` for test
-functions `g` supported near `x`, then for a smooth partition of unity `ρ_i` subordinate to these
-neighbourhoods, with compact supports, `g ↦ ∑ᶠ i, T_i (ρ_i g)` is a formal transpose of `D` of
-order at most `m`.
+Formal transposes glue ({forward}`LinearMap.exists_isFormalTranspose_of_forall_exists_nhds`): if
+near every point $`x` an operator $`T_x` of order at most $`m` satisfies
+$`\int D(f)\, g \, d\mu = \int f \, T_x(g) \, d\mu` for test functions $`g` supported near $`x`,
+then for a smooth partition of unity $`\rho_i` subordinate to these neighbourhoods, with compact
+supports, $`g \mapsto \sum_i T_i(\rho_i g)` is a formal transpose of $`D` of order at most $`m`.
 
-The local transposes are built by induction on the order. Near `x`, the cut-off coordinate
-functions `u_j` and coordinate vector fields `X_j` of a chart are dual
-(`TauCeti.Manifold.exists_eventually_sum_smul_mvfderiv_eq`), so the principal symbol of an
-operator `D` of order at most `k` is that of
+The local transposes are built by induction on the order. Near $`x`, the cut-off coordinate
+functions $`u_j` and coordinate vector fields $`X_j` of a chart are dual
+({name}`TauCeti.Manifold.exists_eventually_sum_smul_mvfderiv_eq`), so the principal symbol of an
+operator $`D` of order at most $`k` is that of
 
-`P = (1 / k!) ∑ᵢ [⋯[D, u_{i 0}], …, u_{i (k - 1)}] 1 · X_{i 0} ∘ ⋯ ∘ X_{i (k - 1)}`,
+$`P = \frac{1}{k!} \sum_i [\cdots[D, u_{i(0)}], \ldots, u_{i(k - 1)}](1) \cdot X_{i(0)} \circ \cdots \circ X_{i(k - 1)}`,
 
-summed over all `i : Fin k → Fin n`. The operator `P` has a formal transpose, as a sum of composites
-of multiplication operators and vector fields. For a cutoff `χ` equal to `1` near `x` and supported
-where the frame is dual, `(D - P) ∘ χ` has vanishing principal symbol, so it has order at most
-`k - 1` and a formal transpose by induction. Hence so does `D ∘ χ`, and its transpose is a transpose
-of `D` for test functions supported where `χ = 1`, since `D` is local.
+summed over all $`i \colon \operatorname{Fin}(k) \to \operatorname{Fin}(n)`. The operator $`P` has a
+formal transpose, as a sum of composites of multiplication operators and vector fields. For a cutoff
+$`\chi` equal to $`1` near $`x` and supported where the frame is dual, $`(D - P) \circ \chi` has
+vanishing principal symbol, so it has order at most $`k - 1` and a formal transpose by induction.
+Hence so does $`D \circ \chi`, and its transpose is a transpose of $`D` for test functions supported
+where $`\chi = 1`, since $`D` is local.
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §2 (differential operators and their adjoints).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and differential operators on manifolds).
 -/
 
@@ -82,15 +87,15 @@ variable {ι : Type*} (ρ : SmoothPartitionOfUnity ι I M univ)
   (T : ι → C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) (hT : ∀ i g, tsupport (T i g) ⊆ tsupport g)
 
 include hT in
-/-- The pieces `T i (ρ i * g)` of a glued operator are supported in the supports of the functions
-of the partition of unity, so they form a locally finite family. -/
+/-- The pieces $`T(i, \rho(i) \cdot g)` of a glued operator are supported in the supports of the
+functions of the partition of unity, so they form a locally finite family. -/
 private theorem locallyFinite_support_glue (g : C^∞⟮I, M; ℝ⟯) :
     LocallyFinite fun i ↦ Function.support (T i (ρ i * g)) :=
   ρ.locallyFinite.closure.subset fun i ↦ (subset_tsupport _).trans <| (hT i _).trans
     ContMDiffMap.tsupport_mul_subset_left
 
-/-- The operator `g ↦ ∑ᶠ i, T i (ρ i * g)` glued from the operators `T i` along a smooth partition
-of unity `ρ`, as a locally finite sum. -/
+/-- The operator {lean}`fun g : C^∞⟮I, M; ℝ⟯ ↦ ∑ᶠ i, T i (ρ i * g)` glued from the operators $`T(i)`
+along a smooth partition of unity {lean}`ρ`, as a locally finite sum. -/
 private def glue : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯ :=
   ContMDiffMap.locallyFiniteSum (fun i ↦ T i ∘ₗ mulLeft ℝ (ρ i)) fun g ↦ by
     simpa only [comp_apply, mulLeft_apply] using locallyFinite_support_glue ρ T hT g
@@ -99,8 +104,8 @@ private theorem glue_apply (g : C^∞⟮I, M; ℝ⟯) (y : M) :
     glue ρ T hT g y = ∑ᶠ i, T i (ρ i * g) y := by
   simp only [glue, ContMDiffMap.locallyFiniteSum_apply, comp_apply, mulLeft_apply]
 
-/-- Gluing operators of order at most `m` gives an operator of order at most `m`: if `g` lies in
-`I_x ^ (m + 1)`, so does each `ρ i * g`, and every piece vanishes at `x`. -/
+/-- Gluing operators of order at most {lean}`m` gives an operator of order at most {lean}`m`: if
+$`g` lies in $`I_x^{m + 1}`, so does each $`\rho(i) \cdot g`, and every piece vanishes at $`x`. -/
 private theorem glue_mem_differentialOperators {m : ℕ}
     (hTm : ∀ i, T i ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     glue ρ T hT ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m := by
@@ -112,8 +117,8 @@ private theorem glue_mem_differentialOperators {m : ℕ}
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- The glued operator is a formal transpose of `D` as soon as each `T i` is one for test
-functions supported in the compact support of `ρ i`. -/
+/-- The glued operator is a formal transpose of {lean}`D` as soon as each $`T(i)` is one for test
+functions supported in the compact support of $`\rho i`. -/
 private theorem isFormalTranspose_glue [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} (hD : ∀ f, tsupport (D f) ⊆ tsupport f)
     (hρ : ∀ i, HasCompactSupport (ρ i))
@@ -159,10 +164,11 @@ end Partition
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- **Formal transposes glue.** Let `D` be an operator on `C^∞(M)` that does not enlarge supports.
-If near every point `D` has a formal transpose of order at most `m` for test functions supported
-in a neighbourhood of that point, then `D` has a formal transpose of order at most `m` on all of
-`M`. It is glued from the local transposes along a smooth partition of unity. -/
+/-- *Formal transposes glue.* Let {lean}`D` be an operator on $`C^{\infty}(M)` that does not enlarge
+supports. If near every point {lean}`D` has a formal transpose of order at most {lean}`m` for test
+functions supported in a neighbourhood of that point, then {lean}`D` has a formal transpose of order
+at most {lean}`m` on all of {lean}`M`. It is glued from the local transposes along a smooth
+partition of unity. -/
 theorem exists_isFormalTranspose_of_forall_exists_nhds [SigmaCompactSpace M]
     [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ] {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} (hD : ∀ f, tsupport (D f) ⊆ tsupport f)
@@ -193,8 +199,8 @@ end Glue
 
 /-! ### Composites of vector fields -/
 
-/-- The composite `X (i 0) ∘ ⋯ ∘ X (i (k - 1))` of the derivations along the vector fields
-`X (i l)`. -/
+/-- The composite $`X (i 0) \circ \cdots \circ X (i (k - 1))` of the derivations along the vector
+fields $`X(i(l))`. -/
 private def vectorFieldProd {ι : Type*} (X : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     {k : ℕ} → (Fin k → ι) → C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯
   | 0, _ => LinearMap.id
@@ -221,7 +227,9 @@ private theorem vectorFieldProd_mem {ι : Type*}
       (vectorFieldProd_mem X (Fin.tail i))
     rwa [Nat.add_comm 1 k, ← vectorFieldProd_succ] at h
 
-/-- The principal symbol of `X (i 0) ∘ ⋯ ∘ X (i (k - 1))` is `ξ ↦ ∏ l, ξ (X (i l) y)`. -/
+/-- The principal symbol of $`X (i 0) \circ \cdots \circ X (i (k - 1))` is
+$`\xi \mapsto \prod_l \xi(X(i(l))(y))`.
+-/
 private theorem smoothPrincipalSymbol_vectorFieldProd {ι : Type*}
     (X : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {y : M} (hy : I.IsInteriorPoint y)
     (ξ : TangentSpace I y →L[ℝ] ℝ) :
@@ -244,10 +252,11 @@ private theorem smoothPrincipalSymbol_vectorFieldProd {ι : Type*}
 
 /-! ### Matching the principal symbol near a point -/
 
-/-- The operator `(1 / k!) ∑ᵢ cᵢ X (i 0) ∘ ⋯ ∘ X (i (k - 1))`, summed over all `i : Fin k → ι`,
-with coefficients `cᵢ = [⋯[D, u (i 0)], …, u (i (k - 1))] 1`. Where the differentials of the
-functions `u j` form the dual coframe of the vector fields `X j`, it has the principal symbol
-of `D`. -/
+/-- The operator $`\frac{1}{k!} \sum_i c_i \, X(i(0)) \circ \cdots \circ X(i(k - 1))`, summed over
+all $`i \colon \operatorname{Fin}(k) \to \iota`, with coefficients
+$`c_i = [\cdots[D, u (i 0)], \ldots, u (i (k - 1))] 1`. Where the differentials of the functions
+$`u(j)` form the dual coframe of the vector fields $`X(j)`, it has the principal symbol of
+{lean}`D`. -/
 private def symbolOperator {ι : Type*} [Fintype ι] {k : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k)
     (u : ι → C^∞⟮I, M; ℝ⟯) (X : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -296,8 +305,8 @@ private theorem smoothPrincipalSymbol_symbolOperator {ι : Type*} [Fintype ι] {
     smoothPrincipalSymbol_vectorFieldProd]
   simp
 
-/-- Where `ξ = ∑ j, ξ (X j y) du_j(y)` for every covector `ξ`, the principal symbol of `D` at `y`
-is that of `symbolOperator D u X`. -/
+/-- Where $`\xi = \sum_j \xi(X(j)(y)) \, du_j(y)` for every covector {lean}`ξ`, the principal symbol
+of {lean}`D` at {lean}`y` is that of {lean}`symbolOperator D u X`. -/
 private theorem smoothPrincipalSymbol_eq_symbolOperator {ι : Type*} [Fintype ι] {k : ℕ}
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k)
     (u : ι → C^∞⟮I, M; ℝ⟯) (X : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {y : M}
@@ -324,8 +333,8 @@ variable [MeasurableSpace M] {μ : Measure M}
 
 /-! ### Operators with transposes of a given order -/
 
-/-- `D` has a formal transpose with respect to `μ` which is a differential operator of order at
-most `m`. -/
+/-- {lean}`D` has a formal transpose with respect to {lean}`μ` which is a differential operator of
+order at most {lean}`m`. -/
 private def HasTranspose (μ : Measure M) (m : ℕ) (D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯) : Prop :=
   ∃ D' ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m,
     D.IsFormalTranspose D' μ
@@ -395,8 +404,8 @@ private theorem hasTranspose_vectorFieldProd {ι : Type*}
       (vectorFieldProd_mem X (Fin.tail i))
     rwa [Nat.add_comm 1 k, ← vectorFieldProd_succ] at h
 
-/-- If `D ∘ χ` has a formal transpose `T`, then `T` is a formal transpose of `D` for test functions
-supported where `χ = 1`, since `D` is local. -/
+/-- If $`D \circ \chi` has a formal transpose {lean}`T`, then {lean}`T` is a formal transpose of
+{lean}`D` for test functions supported where $`\chi = 1`, since {lean}`D` is local. -/
 private theorem integral_apply_mul_eq_of_isFormalTranspose_comp_mulLeft {m : ℕ}
     {D T : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -416,10 +425,11 @@ private theorem integral_apply_mul_eq_of_isFormalTranspose_comp_mulLeft {m : ℕ
 
 variable [BoundarylessManifold I M] [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
 
-/-- **The local step.** If every operator of order at most `m` has a transpose of order at most
-`m`, then an operator `D` of order at most `m + 1` has one near each point. Near `x`, the operator
-`symbolOperator` has the principal symbol of `D`, so after a cutoff `χ` equal to `1` near `x` the
-difference `(D - symbolOperator) ∘ χ` has order at most `m`. -/
+/-- *The local step.* If every operator of order at most {lean}`m` has a transpose of order at most
+{lean}`m`, then an operator {lean}`D` of order at most $`m + 1` has one near each point. Near
+{lean}`x`, the operator {name}`symbolOperator` has the principal symbol of {lean}`D`, so after a
+cutoff $`\chi` equal to $`1` near {lean}`x` the difference
+$`(D - \operatorname{symbolOperator}) \circ \chi` has order at most {lean}`m`. -/
 private theorem exists_nhds_integral_apply_mul_eq
     (hX : ∀ X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
       HasTranspose μ 1 (vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯))
@@ -472,8 +482,8 @@ private theorem exists_nhds_integral_apply_mul_eq
   refine ⟨_, interior_mem_nhds.2 χ.eventuallyEq_one, T, hT, fun f g hg hgU ↦
     integral_apply_mul_eq_of_isFormalTranspose_comp_mulLeft hD hDT hg hgU⟩
 
-/-- Every operator of order at most `m` has a formal transpose of order at most `m`, given this
-for vector fields. -/
+/-- Every operator of order at most {lean}`m` has a formal transpose of order at most {lean}`m`,
+given this for vector fields. -/
 private theorem hasTranspose_of_mem_differentialOperators [SigmaCompactSpace M]
     (hX : ∀ X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
       HasTranspose μ 1 (vectorFieldDerivation X : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯)) :
@@ -485,10 +495,10 @@ private theorem hasTranspose_of_mem_differentialOperators [SigmaCompactSpace M]
       (exists_nhds_integral_apply_mul_eq hX (fun _ ↦ hasTranspose_of_mem_differentialOperators hX)
         hD)
 
-/-- **Existence of formal transposes.** On a boundaryless manifold, if differentiation along every
-smooth vector field has a formal transpose of order at most one with respect to `μ`, then every
-differential operator of order at most `m` on `C^∞(M)` has a formal transpose of order at most
-`m` with respect to `μ`. -/
+/-- *Existence of formal transposes.* On a boundaryless manifold, if differentiation along every
+smooth vector field has a formal transpose of order at most one with respect to {lean}`μ`, then
+every differential operator of order at most {lean}`m` on $`C^{\infty}(M)` has a formal transpose of
+order at most {lean}`m` with respect to {lean}`μ`. -/
 theorem exists_isFormalTranspose_of_forall_vectorFieldDerivation [SigmaCompactSpace M]
     (hX : ∀ X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
       ∃ D' ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ 1,
@@ -516,8 +526,8 @@ include hX
 
 omit [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure] in
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then `LinearMap.formalTranspose D μ` is a formal transpose of every
-differential operator `D`. -/
+with respect to {lean}`μ`, then {lean}`LinearMap.formalTranspose D μ` is a formal transpose of every
+differential operator {lean}`D`. -/
 theorem isFormalTranspose_formalTranspose_of_forall_vectorFieldDerivation
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     D.IsFormalTranspose (D.formalTranspose μ) μ :=
@@ -525,8 +535,8 @@ theorem isFormalTranspose_formalTranspose_of_forall_vectorFieldDerivation
   h.isFormalTranspose_formalTranspose
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal transpose of a differential operator of order at most `m` has
-order at most `m`. -/
+with respect to {lean}`μ`, then the formal transpose of a differential operator of order at most
+{lean}`m` has order at most {lean}`m`. -/
 theorem formalTranspose_mem_differentialOperators_of_forall_vectorFieldDerivation
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     D.formalTranspose μ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m := by
@@ -534,7 +544,7 @@ theorem formalTranspose_mem_differentialOperators_of_forall_vectorFieldDerivatio
   rwa [h.formalTranspose_eq]
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then transposing a differential operator twice gives it back. -/
+with respect to {lean}`μ`, then transposing a differential operator twice gives it back. -/
 theorem formalTranspose_formalTranspose_of_forall_vectorFieldDerivation
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) :
     (D.formalTranspose μ).formalTranspose μ = D :=
@@ -542,8 +552,8 @@ theorem formalTranspose_formalTranspose_of_forall_vectorFieldDerivation
     hD).formalTranspose_formalTranspose
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal transpose of a sum of differential operators is the sum of
-their formal transposes. -/
+with respect to {lean}`μ`, then the formal transpose of a sum of differential operators is the sum
+of their formal transposes. -/
 theorem formalTranspose_add_of_forall_vectorFieldDerivation
     (hD₁ : D₁ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (hD₂ : D₂ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k) :
@@ -559,8 +569,8 @@ theorem formalTranspose_add_of_forall_vectorFieldDerivation
         hD₂))).formalTranspose_eq
 
 /-- If differentiation along every smooth vector field has a formal transpose of order at most one
-with respect to `μ`, then the formal transpose of a difference of differential operators is the
-difference of their formal transposes. -/
+with respect to {lean}`μ`, then the formal transpose of a difference of differential operators is
+the difference of their formal transposes. -/
 theorem formalTranspose_sub_of_forall_vectorFieldDerivation
     (hD₁ : D₁ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
     (hD₂ : D₂ ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k) :
@@ -575,8 +585,8 @@ theorem formalTranspose_sub_of_forall_vectorFieldDerivation
       (formalTranspose_mem_differentialOperators_of_forall_vectorFieldDerivation hX
         hD₂))).formalTranspose_eq
 
-/-- **Transposition reverses composition.** If differentiation along every smooth vector field has
-a formal transpose of order at most one with respect to `μ`, then the formal transpose of a
+/-- *Transposition reverses composition.* If differentiation along every smooth vector field has
+a formal transpose of order at most one with respect to {lean}`μ`, then the formal transpose of a
 composition of differential operators is the composition of their formal transposes in the reverse
 order. -/
 theorem formalTranspose_comp_of_forall_vectorFieldDerivation

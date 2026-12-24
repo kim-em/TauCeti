@@ -17,53 +17,60 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.LinearAlgebra.Projection.ProdEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Foliation charts and plaques
 
-A foliation chart of a foliation `F` of rank `k` is a chart `φ : U → P × Q` onto a product
-`A × B` of a convex set `A ⊆ P` with a set `B ⊆ Q`, whose differential carries the tangent space
-of `F` at every point of `U` onto the horizontal subspace `P × {0}`. Here `P` has dimension `k`,
-the leaf dimension, and `Q` the codimension of `F`. The plaques of the chart are the slices
-`φ⁻¹(A × {v})`, and the second coordinate `y ↦ (φ y).2` is its transverse projection. Foliation
-charts are the local building blocks of the holonomy of a foliation: leafwise paths are slid along
-plaques from one chart to the next.
+A foliation chart of a foliation $`F` of rank $`k` is a chart $`\varphi : U \to P \times Q` onto a
+product $`A \times B` of a convex set $`A \subseteq P` with a set $`B \subseteq Q`, whose
+differential carries the tangent space of $`F` at every point of $`U` onto the horizontal subspace
+$`P \times \{0\}`. Here $`P` has dimension $`k`, the leaf dimension, and $`Q` the codimension of
+$`F`. The plaques of the chart are the slices $`\varphi^{-1}(A \times \{v\})`, and the second
+coordinate $`y \mapsto (\varphi(y))_2` is its transverse projection. Foliation charts are the local
+building blocks of the holonomy of a foliation: leafwise paths are slid along plaques from one chart
+to the next.
 
-The usual definition asks for a product of open balls; a convex horizontal factor is what the
-plaque argument uses, and it also admits global linear charts such as `(x, y) ↦ (x, y - θx)` for
-the lines of slope `θ` in `ℝ²`, whose target is all of `ℝ × ℝ`. The charts constructed here
-through every point do have a ball, centred at the image of the point, as target.
+The usual definition asks for a product of open balls; a convex horizontal factor is what the plaque
+argument uses, and it also admits global linear charts such as $`(x, y) \mapsto (x, y - \theta x)`
+for the lines of slope $`\theta` in $`\mathbb{R}^2`, whose target is all of
+$`\mathbb{R} \times \mathbb{R}`. The charts constructed here through every point do have a ball,
+centred at the image of the point, as target.
 
 ## Main definitions
 
-* `TauCeti.Foliation.IsFoliationChart F φ`: the partial diffeomorphism `φ : M → P × Q` is a
-  foliation chart of `F`. Its plaques are the sets `φ.plaque v`, see `PartialEquiv.plaque` in
-  `TauCeti.Logic.Equiv.PartialEquiv`.
+* {forward_lean}`TauCeti.Foliation.IsFoliationChart F φ`: the partial diffeomorphism
+  $`\varphi : M \to P \times Q` is a foliation chart of $`F`. Its plaques are the sets
+  $`\operatorname{plaque}(\varphi, v)`, see {name}`PartialEquiv.plaque` in
+  {module}`TauCeti.Logic.Equiv.PartialEquiv`.
 
 ## Main results
 
-* `TauCeti.Foliation.IsFoliationChart.mem_distribution_iff`: a tangent vector at a point of the
-  domain of a foliation chart is tangent to the foliation exactly when the chart sends it to a
+* {forward}`TauCeti.Foliation.IsFoliationChart.mem_distribution_iff`: a tangent vector at a point of
+  the domain of a foliation chart is tangent to the foliation exactly when the chart sends it to a
   horizontal vector.
-* `TauCeti.Foliation.IsFoliationChart.sameLeaf_of_snd_eq`: two points of the domain of a
+* {forward}`TauCeti.Foliation.IsFoliationChart.sameLeaf_of_snd_eq`: two points of the domain of a
   foliation chart with the same transverse coordinate lie on the same leaf, so that every plaque
-  lies in one leaf (`TauCeti.Foliation.IsFoliationChart.sameLeaf_of_mem_plaque`).
-* `TauCeti.Foliation.IsFoliationChart.snd_eq_of_mdifferentiableOn_of_tangent`: a curve tangent to
-  `F` which stays in the domain of a foliation chart keeps a constant transverse coordinate, so it
-  stays in one plaque (`TauCeti.Foliation.IsFoliationChart.mapsTo_plaque_of_tangent`).
-* `TauCeti.Foliation.exists_isFoliationChart_of_map_mfderiv_eq_ker_snd`: a chart flattening `F`
-  onto the horizontal subspace restricts to a foliation chart about any point of its domain.
-* `TauCeti.Foliation.exists_isFoliationChart`: on a finite-dimensional manifold with
+  lies in one leaf ({forward}`TauCeti.Foliation.IsFoliationChart.sameLeaf_of_mem_plaque`).
+* {forward}`TauCeti.Foliation.IsFoliationChart.snd_eq_of_mdifferentiableOn_of_tangent`: a curve
+  tangent to $`F` which stays in the domain of a foliation chart keeps a constant transverse
+  coordinate, so it stays in one plaque
+  ({forward}`TauCeti.Foliation.IsFoliationChart.mapsTo_plaque_of_tangent`).
+* {forward}`TauCeti.Foliation.exists_isFoliationChart_of_map_mfderiv_eq_ker_snd`: a chart flattening
+  $`F` onto the horizontal subspace restricts to a foliation chart about any point of its domain.
+* {forward}`TauCeti.Foliation.exists_isFoliationChart`: on a finite-dimensional manifold with
   boundaryless model, every point lies in the domain of a foliation chart whose target is a ball.
-* `TauCeti.Foliation.isFoliationChart_ofSubmodule`: a linear equivalence carrying `S` onto the
-  horizontal subspace is a global foliation chart of the foliation by the translates of `S`.
+* {forward}`TauCeti.Foliation.isFoliationChart_ofSubmodule`: a linear equivalence carrying $`S` onto
+  the horizontal subspace is a global foliation chart of the foliation by the translates of $`S`.
 
 ## References
 
-* Yu. A. Kordyukov, *Noncommutative geometry of foliations*, J. K-Theory 2 (2008), 219–327,
+* Yu. A. Kordyukov, _Noncommutative geometry of foliations_, J. K-Theory 2 (2008), 219–327,
   Section 2 (foliated charts and plaques).
-* A. Candel, L. Conlon, *Foliations I*, AMS GSM 23 (2000), Chapter 1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19.
+* A. Candel, L. Conlon, _Foliations I_, AMS GSM 23 (2000), Chapter 1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19.
 -/
 
 public section
@@ -84,10 +91,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P Q : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Q]
   [NormedSpace ℝ Q] {m : ℕ∞ω}
 
-/-- The partial diffeomorphism `φ : M → P × Q` is a foliation chart of the foliation `F`: its target
-is a product `A ×ˢ B` with `A` convex, and at every point of its source its differential carries
-the tangent space of `F` onto the horizontal subspace `P × {0}`. The plaques of `φ` are the sets of
-points of its source with a given second coordinate, see `PartialEquiv.plaque`. -/
+/-- The partial diffeomorphism $`\varphi : M \to P \times Q` is a foliation chart of the foliation
+{lean}`F`: its target is a product {forward_lean}`A ×ˢ B` with $`A` convex, and at every point of
+its source its differential carries the tangent space of {lean}`F` onto the horizontal subspace
+$`P \times \{0\}`. The plaques of {lean}`φ` are the sets of points of its source with a given second
+coordinate, see {name}`PartialEquiv.plaque`. -/
 structure IsFoliationChart (F : Foliation I n M k)
     (φ : PartialDiffeomorph I 𝓘(ℝ, P × Q) M (P × Q) m) : Prop where
   /-- The target of the chart is a product of a convex horizontal factor with a transverse
@@ -160,7 +168,7 @@ theorem segment_subset_target_of_snd_eq (hφ : F.IsFoliationChart φ) {a b : P �
       ⟨ha.1, rfl⟩ ⟨hb.1, mem_singleton_iff.2 h.symm⟩
   exact hseg.trans (prod_mono subset_rfl (singleton_subset_iff.2 ha.2))
 
-/-- **Plaques lie in leaves.** Two points of the domain of a foliation chart with the same
+/-- *Plaques lie in leaves.* Two points of the domain of a foliation chart with the same
 transverse coordinate lie on the same leaf. -/
 theorem sameLeaf_of_snd_eq (hφ : F.IsFoliationChart φ) (hm : 1 ≤ m) {y z : M}
     (hy : y ∈ φ.source) (hz : z ∈ φ.source) (h : (φ y).2 = (φ z).2) : F.SameLeaf y z := by
@@ -170,14 +178,14 @@ theorem sameLeaf_of_snd_eq (hφ : F.IsFoliationChart φ) (hm : 1 ≤ m) {y z : M
     (right_mem_Icc.2 zero_le_one)
   simpa [hy, hz] using heq
 
-/-- **Plaques lie in leaves.** Two points of the same plaque of a foliation chart lie on the same
+/-- *Plaques lie in leaves.* Two points of the same plaque of a foliation chart lie on the same
 leaf. -/
 theorem sameLeaf_of_mem_plaque (hφ : F.IsFoliationChart φ) (hm : 1 ≤ m) {v : Q} {y z : M}
     (hy : y ∈ φ.plaque v) (hz : z ∈ φ.plaque v) : F.SameLeaf y z := by
   rw [PartialEquiv.mem_plaque] at hy hz
   exact hφ.sameLeaf_of_snd_eq hm hy.1 hz.1 (hy.2.trans hz.2.symm)
 
-/-- **A leafwise path in a chart stays in one plaque.** A curve which is differentiable on a
+/-- *A leafwise path in a chart stays in one plaque.* A curve which is differentiable on a
 compact interval, tangent to the foliation there, and stays in the domain of a foliation chart has
 a constant transverse coordinate. -/
 theorem snd_eq_of_mdifferentiableOn_of_tangent (hφ : F.IsFoliationChart φ) (hm : m ≠ 0)
@@ -207,9 +215,9 @@ theorem snd_eq_of_mdifferentiableOn_of_tangent (hφ : F.IsFoliationChart φ) (hm
     have ht' : t = a := le_antisymm (hab ▸ ht.2) ht.1
     rw [hs', ht']
 
-/-- **A leafwise path in a chart stays in one plaque.** A curve which is differentiable on a
-compact interval `[a, b]`, tangent to the foliation there, and stays in the domain of a foliation
-chart maps `[a, b]` into the plaque of its starting point. -/
+/-- *A leafwise path in a chart stays in one plaque.* A curve which is differentiable on a
+compact interval $`[a, b]`, tangent to the foliation there, and stays in the domain of a foliation
+chart maps $`[a, b]` into the plaque of its starting point. -/
 theorem mapsTo_plaque_of_tangent (hφ : F.IsFoliationChart φ) (hm : m ≠ 0)
     {γ : ℝ → M} {a b : ℝ} (hγ : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Icc a b))
     (htan : ∀ u ∈ Icc a b, curveVelocityWithin I γ (Icc a b) u ∈ F.distribution (γ u))
@@ -277,9 +285,10 @@ theorem exists_mem_nhds_snd_eq_iff (hφ : F.IsFoliationChart φ) (hψ : F.IsFoli
 
 end IsFoliationChart
 
-/-- A partial diffeomorphism `Φ : M → P × Q` whose differential carries the tangent space of `F`
-onto the horizontal subspace `P × {0}` throughout its source restricts, around any point `x` of its
-source, to a foliation chart of `F` whose target is a ball centred at `Φ x`. -/
+/-- A partial diffeomorphism $`\Phi : M \to P \times Q` whose differential carries the tangent space
+of {lean}`F` onto the horizontal subspace $`P \times \{0\}` throughout its source restricts, around
+any point {lean}`x` of its source, to a foliation chart of {lean}`F` whose target is a ball centred
+at {lean}`Φ x`. -/
 theorem exists_isFoliationChart_of_map_mfderiv_eq_ker_snd (F : Foliation I n M k)
     (Φ : PartialDiffeomorph I 𝓘(ℝ, P × Q) M (P × Q) m)
     (hΦ : ∀ y ∈ Φ.source, (F.distribution y).map (mfderiv I 𝓘(ℝ, P × Q) Φ y).toLinearMap =
@@ -309,9 +318,9 @@ theorem exists_isFoliationChart_of_map_mfderiv_eq_ker_snd (F : Foliation I n M k
     hsub, hφ⟩
   rw [htarget, ball_prod_same]
 
-/-- If the differential of `ψ` carries the tangent spaces of `F` onto the horizontal subspace,
-then the domains of its restrictions to balls centred at `ψ x` form a neighbourhood basis at `x`.
-Each restriction is a foliation chart. -/
+/-- If the differential of {lean}`ψ` carries the tangent spaces of {lean}`F` onto the horizontal
+subspace, then the domains of its restrictions to balls centred at {lean}`ψ x` form a neighbourhood
+basis at {lean}`x`. Each restriction is a foliation chart. -/
 theorem nhds_basis_isFoliationChart_of_map_mfderiv_eq_ker_snd (F : Foliation I n M k)
     {ψ : PartialDiffeomorph I 𝓘(ℝ, P × Q) M (P × Q) m}
     (hψ : ∀ y ∈ ψ.source, (F.distribution y).map (mfderiv I 𝓘(ℝ, P × Q) ψ y).toLinearMap =
@@ -333,11 +342,11 @@ theorem nhds_basis_isFoliationChart_of_map_mfderiv_eq_ker_snd (F : Foliation I n
   exact ⟨φ, ⟨hφ, hxφ, ⟨r, hr, hball⟩, hsub.trans inter_subset_left,
     he.trans (ψ.coe_restrOpen hU)⟩, hsub.trans inter_subset_right⟩
 
-/-- **Foliation charts exist.** On a manifold modelled on a finite-dimensional real space without
-boundary, every point `x` lies in the domain of a `C^m` foliation chart of a `C^n` foliation `F`
-of rank `k`, for `1 ≤ m ≤ n`, with values in any product `P × Q` where `P` has the leaf dimension
-`k` and `P × Q` has the dimension of the model (so `Q` has the codimension); its target is a ball
-centred at the image of `x`. -/
+/-- *Foliation charts exist.* On a manifold modelled on a finite-dimensional real space without
+boundary, every point {lean}`x` lies in the domain of a $`C^m` foliation chart of a $`C^n` foliation
+{lean}`F` of rank {lean}`k`, for $`1 \le m \le n`, with values in any product $`P \times Q` where
+{lean}`P` has the leaf dimension {lean}`k` and $`P \times Q` has the dimension of the model (so
+{lean}`Q` has the codimension); its target is a ball centred at the image of {lean}`x`. -/
 theorem exists_isFoliationChart [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ P]
     [FiniteDimensional ℝ Q] (F : Foliation I n M k) {m : ℕ∞} (hm : 1 ≤ m) (hmn : (m : ℕ∞ω) ≤ n)
     (hP : finrank ℝ P = k) (hPQ : finrank ℝ P + finrank ℝ Q = finrank ℝ E) (x : M) :
@@ -379,9 +388,9 @@ theorem exists_isFoliationChart [FiniteDimensional ℝ E] [I.Boundaryless] [Fini
     exists_isFoliationChart_of_map_mfderiv_eq_ker_snd F Φ hΦ (hΦsrc ▸ hxe)
   exact ⟨φ, r, hφ, hxφ, hr, htarget⟩
 
-/-- **Linear foliation charts.** A linear equivalence `L : E ≃ P × Q` carrying the subspace `S`
-onto the horizontal subspace `P × {0}` is a foliation chart, defined on all of `E`, of the
-foliation of `E` by the translates of `S`. -/
+/-- *Linear foliation charts.* A linear equivalence $`L : E \simeq P \times Q` carrying the subspace
+{lean}`S` onto the horizontal subspace $`P \times \{0\}` is a foliation chart, defined on all of
+{lean}`E`, of the foliation of {lean}`E` by the translates of {lean}`S`. -/
 theorem isFoliationChart_ofSubmodule (S : Submodule ℝ E) [FiniteDimensional ℝ S] (hn : 1 ≤ n)
     (L : E ≃L[ℝ] P × Q) (hL : S.map (L : E →L[ℝ] P × Q).toLinearMap =
       LinearMap.ker (LinearMap.snd ℝ P Q)) :

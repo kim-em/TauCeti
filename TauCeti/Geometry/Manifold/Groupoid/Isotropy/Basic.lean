@@ -12,52 +12,57 @@ public import TauCeti.Geometry.Manifold.PullbackGroupoid
 public import TauCeti.Topology.CategoryTheory.Groupoid.Isotropy
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy Lie groups of a Lie groupoid
 
-The isotropy group `TauCeti.Isotropy C x` of a groupoid `C` at an object `x` consists of the total
-arrows with source and target `x`, with product `g * h = h ≫ g` (see
-`TauCeti.CategoryTheory.Groupoid.Isotropy`) and the subspace topology of the total arrows (see
-`TauCeti.Topology.CategoryTheory.Groupoid.Isotropy`).
+The isotropy group {name}`TauCeti.Isotropy` $`C` $`x` of a groupoid $`C` at an object $`x` consists
+of the total arrows with source and target $`x`, with product $`g \cdot h = h \gg g` (see
+{module}`TauCeti.CategoryTheory.Groupoid.Isotropy`) and the subspace topology of the total arrows
+(see {module}`TauCeti.Topology.CategoryTheory.Groupoid.Isotropy`).
 
-For a Lie groupoid `C` with object model `I` and arrow model `J`, the isotropy group at `x` is the
-level over `x` of the target map `t` restricted to the source fibre `s⁻¹(x)`. This restriction has
-constant rank, the **anchor rank** `TauCeti.IsLieGroupoid.anchorRank I J x`
-(`TauCeti.IsLieGroupoid.mfderivRank_target_sourceFiber_eq_anchorRank`, see
-`TauCeti.Geometry.Manifold.Groupoid.AnchorRank`).
+For a Lie groupoid $`C` with object model $`I` and arrow model $`J`, the isotropy group at $`x` is
+the level over $`x` of the target map $`t` restricted to the source fibre $`s^{-1}(x)`. This
+restriction has constant rank, the *anchor rank* {name}`TauCeti.IsLieGroupoid.anchorRank` $`I` $`J`
+$`x` ({name}`TauCeti.IsLieGroupoid.mfderivRank_target_sourceFiber_eq_anchorRank`, see
+{module}`TauCeti.Geometry.Manifold.Groupoid.AnchorRank`).
 
-The constant-rank level theorem `TauCeti.exists_constantRankFiber_smoothEmbedding` therefore makes
-the isotropy group an embedded submanifold of the source fibre
-(`TauCeti.IsLieGroupoid.isotropyChartedSpace`,
-`TauCeti.IsLieGroupoid.isSmoothEmbedding_isotropyToSourceFiber`), tangent to the kernel of the
-differential of `t` on the source fibre
-(`TauCeti.IsLieGroupoid.range_mfderiv_isotropyToSourceFiber`). Its tangent space at `g` inside the
-tangent space of the arrows is `ker ds_g ⊓ ker dt_g`
-(`TauCeti.IsLieGroupoid.range_mfderiv_isotropyArrow`). It is closed in the source fibre, Hausdorff
-and second-countable, and maps into it are `C^n` exactly when they are `C^n` into the arrows
-(`TauCeti.IsLieGroupoid.contMDiff_isotropy_iff`, and on a set
-`TauCeti.IsLieGroupoid.contMDiffOn_isotropy_iff`). Composition and inversion of arrows are smooth,
-so the isotropy group is a Lie group (`TauCeti.IsLieGroupoid.lieGroup_isotropy`). No
-Hausdorffness of the total arrows is needed: the source fibres of a Lie groupoid are Hausdorff by
+The constant-rank level theorem {name}`TauCeti.exists_constantRankFiber_smoothEmbedding` therefore
+makes the isotropy group an embedded submanifold of the source fibre
+({forward}`TauCeti.IsLieGroupoid.isotropyChartedSpace`,
+{forward}`TauCeti.IsLieGroupoid.isSmoothEmbedding_isotropyToSourceFiber`), tangent to the kernel of
+the differential of $`t` on the source fibre
+({forward}`TauCeti.IsLieGroupoid.range_mfderiv_isotropyToSourceFiber`). Its tangent space at $`g`
+inside the tangent space of the arrows is $`\ker ds_g \sqcap \ker dt_g`
+({forward}`TauCeti.IsLieGroupoid.range_mfderiv_isotropyArrow`). It is closed in the source fibre,
+Hausdorff and second-countable, and maps into it are $`C^n` exactly when they are $`C^n` into the
+arrows ({forward}`TauCeti.IsLieGroupoid.contMDiff_isotropy_iff`, and on a set
+{forward}`TauCeti.IsLieGroupoid.contMDiffOn_isotropy_iff`). Composition and inversion of arrows are
+smooth, so the isotropy group is a Lie group ({forward}`TauCeti.IsLieGroupoid.lieGroup_isotropy`).
+No Hausdorffness of the total arrows is needed: the source fibres of a Lie groupoid are Hausdorff by
 definition.
 
-For the same reason conjugation `g ↦ f g f⁻¹` along an arrow `f : x ⟶ y`, the group isomorphism
-`TauCeti.Isotropy.conj f`, is smooth (`TauCeti.IsLieGroupoid.contMDiff_isotropyConj`), so it is an
-isomorphism of Lie groups from the isotropy group at `x` onto the isotropy group at `y`
-(`TauCeti.IsLieGroupoid.isotropyConjDiffeomorph`). Changing `f` changes it by an inner automorphism
-of the isotropy group at `y` (`TauCeti.Isotropy.conj_eq_trans_mulAutConj`).
+For the same reason conjugation $`g \mapsto f g f^{-1}` along an arrow $`f : x \longrightarrow y`,
+the group isomorphism {name}`TauCeti.Isotropy.conj` $`f`, is smooth
+({forward}`TauCeti.IsLieGroupoid.contMDiff_isotropyConj`), so it is an isomorphism of Lie groups
+from the isotropy group at $`x` onto the isotropy group at $`y`
+({forward}`TauCeti.IsLieGroupoid.isotropyConjDiffeomorph`). Changing $`f` changes it by an inner
+automorphism of the isotropy group at $`y` ({name}`TauCeti.Isotropy.conj_eq_trans_mulAutConj`).
 
 ## Main definitions
 
-* `TauCeti.IsLieGroupoid.isotropyChartedSpace I J x`: the constant-rank level atlas on the isotropy
-  group at `x`.
-* `TauCeti.IsLieGroupoid.isotropyConjDiffeomorph I J f`: conjugation along an arrow `f : x ⟶ y`,
-  as a diffeomorphism between the isotropy groups at `x` and `y`.
+* {forward}`TauCeti.IsLieGroupoid.isotropyChartedSpace` $`I` $`J` $`x`: the constant-rank level
+  atlas on the isotropy group at $`x`.
+* {forward}`TauCeti.IsLieGroupoid.isotropyConjDiffeomorph` $`I` $`J` $`f`: conjugation along an
+  arrow $`f : x \longrightarrow y`, as a diffeomorphism between the isotropy groups at $`x` and
+  $`y`.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Theorem 5.4.
 -/
 
@@ -81,8 +86,8 @@ variable {E H E' H' : Type*}
   [IsManifold J ∞ (Quiver.Total C)]
   [IsLieGroupoid I J C]
 
-/-- The constant-rank level atlas on the level over `x` of the target map on the source fibre over
-`x`. -/
+/-- The constant-rank level atlas on the level over {lean}`x` of the target map on the source fibre
+over {lean}`x`. -/
 @[instance_reducible]
 private noncomputable def levelChartedSpace (x : C) :
     ChartedSpace (Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) - anchorRank I J x) → ℝ)
@@ -134,9 +139,10 @@ private theorem range_mfderiv_coe_level (x : C) :
     isOpen_univ (by simp) (fun _ _ ↦ Set.mem_univ _)
     (fun a _ ↦ mfderivRank_target_sourceFiber_eq_anchorRank I J x a)
 
-/-- The smooth atlas on the isotropy group at `x`, pulled back from the constant-rank level
-manifold `TauCeti.constantRankFiberChartedSpace` of the target map on the source fibre over `x`.
-Its dimension is `dim(arrows) - dim(objects) - anchorRank I J x`. It is not a global instance. -/
+/-- The smooth atlas on the isotropy group at {lean}`x`, pulled back from the constant-rank level
+manifold {name}`TauCeti.constantRankFiberChartedSpace` of the target map on the source fibre over
+{lean}`x`. Its dimension is $`\dim(\mathrm{arrows}) - \dim(\mathrm{objects}) -`
+{lean}`anchorRank I J x`. It is not a global instance. -/
 @[instance_reducible]
 noncomputable def isotropyChartedSpace (x : C) :
     ChartedSpace (Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) - anchorRank I J x) → ℝ)
@@ -144,7 +150,7 @@ noncomputable def isotropyChartedSpace (x : C) :
   letI := levelChartedSpace I J x
   (Isotropy.homeomorphLevel x).pullbackChartedSpace
 
-/-- The isotropy group at `x`, with its constant-rank level atlas, is a smooth manifold. -/
+/-- The isotropy group at {lean}`x`, with its constant-rank level atlas, is a smooth manifold. -/
 theorem isManifold_isotropy (x : C) :
     letI := isotropyChartedSpace I J x
     IsManifold 𝓘(ℝ, Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) - anchorRank I J x) → ℝ)
@@ -153,7 +159,8 @@ theorem isManifold_isotropy (x : C) :
   haveI := isManifold_level I J x
   (Isotropy.homeomorphLevel x).pullback_isManifold _ _
 
-/-- The isotropy group at `x` is a smoothly embedded submanifold of the source fibre over `x`. -/
+/-- The isotropy group at {lean}`x` is a smoothly embedded submanifold of the source fibre over
+{lean}`x`. -/
 theorem isSmoothEmbedding_isotropyToSourceFiber (x : C) :
     letI := isotropyChartedSpace I J x
     letI := sourceFiberChartedSpace I J x
@@ -169,8 +176,8 @@ theorem isSmoothEmbedding_isotropyToSourceFiber (x : C) :
     ((Isotropy.homeomorphLevel x).pullbackDiffeomorph _ _) (isSmoothEmbedding_coe_level I J x)
   rwa [Homeomorph.coe_pullbackDiffeomorph, Isotropy.val_comp_homeomorphLevel] at h
 
-/-- Inside the tangent space of the source fibre over `x`, the tangent space of the isotropy group
-at `g` is the kernel of the differential of the target map on the source fibre. -/
+/-- Inside the tangent space of the source fibre over {lean}`x`, the tangent space of the isotropy
+group at {lean}`g` is the kernel of the differential of the target map on the source fibre. -/
 theorem range_mfderiv_isotropyToSourceFiber (x : C) (g : Isotropy C x) :
     letI := isotropyChartedSpace I J x
     letI := sourceFiberChartedSpace I J x
@@ -191,9 +198,9 @@ theorem range_mfderiv_isotropyToSourceFiber (x : C) (g : Isotropy C x) :
     range_mfderiv_coe_level, Isotropy.coe_homeomorphLevel_apply] at h
   exact h
 
-/-- **Universal property of the isotropy group, on a set.** A map into the isotropy group at `x` is
-`C^n` on a set, for `n ≤ ∞`, exactly when the underlying arrows are a `C^n` function of the point on
-that set. -/
+/-- *Universal property of the isotropy group, on a set.* A map into the isotropy group at {lean}`x`
+is $`C^n` on a set, for $`n \le \infty`, exactly when the underlying arrows are a $`C^n` function of
+the point on that set. -/
 theorem contMDiffOn_isotropy_iff (x : C) {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {K : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {n : ℕ∞ω} (hn : n ≤ ∞) {f : X → Isotropy C x} {s : Set X} :
@@ -210,8 +217,9 @@ theorem contMDiffOn_isotropy_iff (x : C) {F G X : Type*} [NormedAddCommGroup F] 
     ((isSmoothEmbedding_coe_sourceFiber I J x).of_le hn).contMDiffOn_iff_comp]
   simp only [Function.comp_def, Isotropy.coe_toSourceFiber]
 
-/-- **Universal property of the isotropy group.** A map into the isotropy group at `x` is `C^n`,
-for `n ≤ ∞`, exactly when the underlying arrows are a `C^n` function of the point. -/
+/-- *Universal property of the isotropy group.* A map into the isotropy group at {lean}`x` is
+$`C^n`, for $`n \le \infty`, exactly when the underlying arrows are a $`C^n` function of the point.
+-/
 theorem contMDiff_isotropy_iff (x : C) {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace G] {K : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
     {n : ℕ∞ω} (hn : n ≤ ∞) {f : X → Isotropy C x} :
@@ -223,7 +231,7 @@ theorem contMDiff_isotropy_iff (x : C) {F G X : Type*} [NormedAddCommGroup F] [N
   let := isotropyChartedSpace I J x
   rw [← contMDiffOn_univ, contMDiffOn_isotropy_iff I J x hn, contMDiffOn_univ]
 
-/-- The underlying arrow map of the isotropy group at `x` is smooth. -/
+/-- The underlying arrow map of the isotropy group at {lean}`x` is smooth. -/
 theorem contMDiff_isotropyArrow (x : C) :
     letI := isotropyChartedSpace I J x
     ContMDiff 𝓘(ℝ, Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) - anchorRank I J x) → ℝ)
@@ -231,8 +239,9 @@ theorem contMDiff_isotropyArrow (x : C) :
   letI := isotropyChartedSpace I J x
   (contMDiff_isotropy_iff I J x le_rfl).1 contMDiff_id
 
-/-- **The isotropy group of a Lie groupoid is a Lie group.** With its constant-rank level atlas,
-the isotropy group at `x` has smooth multiplication `(g, h) ↦ h ≫ g` and smooth inversion. -/
+/-- *The isotropy group of a Lie groupoid is a Lie group.* With its constant-rank level atlas, the
+isotropy group at {lean}`x` has smooth multiplication $`(g, h) \mapsto h \gg g` and smooth
+inversion. -/
 theorem lieGroup_isotropy (x : C) :
     letI := isotropyChartedSpace I J x
     LieGroup 𝓘(ℝ, Fin (finrank ℝ (Fin (finrank ℝ E' - finrank ℝ E) → ℝ) - anchorRank I J x) → ℝ)
@@ -247,8 +256,8 @@ theorem lieGroup_isotropy (x : C) :
       contMDiff_inv := (contMDiff_isotropy_iff I J x le_rfl).2 <|
         (contMDiff_inverse (I := I) (J := J) (C := C)).comp harrow }
 
-/-- Conjugation `g ↦ f g f⁻¹` along an arrow `f : x ⟶ y` is smooth from the isotropy group at `x`
-to the isotropy group at `y`. -/
+/-- Conjugation $`g \mapsto f g f^{-1}` along an arrow $`f : x \longrightarrow y` is smooth from the
+isotropy group at {lean}`x` to the isotropy group at {lean}`y`. -/
 theorem contMDiff_isotropyConj {x y : C} (f : x ⟶ y) :
     letI := isotropyChartedSpace I J x
     letI := isotropyChartedSpace I J y
@@ -264,10 +273,11 @@ theorem contMDiff_isotropyConj {x y : C} (f : x ⟶ y) :
     (ContMDiff.totalComp I J C le_rfl contMDiff_const harrow fun g ↦ g.left_eq.symm)
     contMDiff_const fun g ↦ (Quiver.Total.comp_right _ _ _).trans g.right_eq
 
-/-- **Conjugation along an arrow is an isomorphism of isotropy Lie groups.** For an arrow
-`f : x ⟶ y`, conjugation `g ↦ f g f⁻¹` is a diffeomorphism from the isotropy group at `x` onto the
-isotropy group at `y`. Its underlying map is the group isomorphism `TauCeti.Isotropy.conj f`
-(`TauCeti.IsLieGroupoid.coe_isotropyConjDiffeomorph`). -/
+/-- *Conjugation along an arrow is an isomorphism of isotropy Lie groups.* For an arrow
+$`f : x \longrightarrow y`, conjugation $`g \mapsto f g f^{-1}` is a diffeomorphism from the
+isotropy group at {lean}`x` onto the isotropy group at {lean}`y`. Its underlying map is the group
+isomorphism {lean}`TauCeti.Isotropy.conj f`
+({forward}`TauCeti.IsLieGroupoid.coe_isotropyConjDiffeomorph`). -/
 noncomputable def isotropyConjDiffeomorph {x y : C} (f : x ⟶ y) :
     letI := isotropyChartedSpace I J x
     letI := isotropyChartedSpace I J y
@@ -284,7 +294,7 @@ noncomputable def isotropyConjDiffeomorph {x y : C} (f : x ⟶ y) :
       rwa [← Isotropy.conj_symm, ← MulEquiv.coe_toEquiv_symm] at h }
 
 /-- The underlying map of the isotropy conjugation diffeomorphism is the group isomorphism
-`TauCeti.Isotropy.conj f`. -/
+{lean}`TauCeti.Isotropy.conj f`. -/
 @[simp]
 theorem coe_isotropyConjDiffeomorph {x y : C} (f : x ⟶ y) :
     letI := isotropyChartedSpace I J x
@@ -292,7 +302,7 @@ theorem coe_isotropyConjDiffeomorph {x y : C} (f : x ⟶ y) :
     ⇑(isotropyConjDiffeomorph I J f) = Isotropy.conj f :=
   (rfl)
 
-/-- The inverse of conjugation along `f` is conjugation along `inv f`. -/
+/-- The inverse of conjugation along {lean}`f` is conjugation along {lean}`inv f`. -/
 @[simp]
 theorem isotropyConjDiffeomorph_symm {x y : C} (f : x ⟶ y) :
     letI := isotropyChartedSpace I J x
@@ -304,8 +314,8 @@ theorem isotropyConjDiffeomorph_symm {x y : C} (f : x ⟶ y) :
     rw [Diffeomorph.apply_symm_apply, coe_isotropyConjDiffeomorph, coe_isotropyConjDiffeomorph,
       ← Isotropy.conj_symm, MulEquiv.apply_symm_apply]
 
-/-- **The tangent space of the isotropy group.** Inside the tangent space of the arrows at an
-isotropy arrow `g`, the tangent space of the isotropy group is `ker ds_g ⊓ ker dt_g`. -/
+/-- *The tangent space of the isotropy group.* Inside the tangent space of the arrows at an isotropy
+arrow {lean}`g`, the tangent space of the isotropy group is $`\ker ds_g \sqcap \ker dt_g`. -/
 theorem range_mfderiv_isotropyArrow (x : C) (g : Isotropy C x) :
     letI := isotropyChartedSpace I J x
     LinearMap.range (mfderiv
@@ -344,20 +354,21 @@ theorem range_mfderiv_isotropyArrow (x : C) (g : Isotropy C x) :
       (congrArg (· ⊓ _) (range_mfderiv_coe_sourceFiber I J x g.toSourceFiber))
 
 include I J in
-/-- The isotropy group at `x` is Hausdorff, as a subspace of the Hausdorff source fibre over `x`. -/
+/-- The isotropy group at {lean}`x` is Hausdorff, as a subspace of the Hausdorff source fibre over
+{lean}`x`. -/
 theorem t2Space_isotropy (x : C) : T2Space (Isotropy C x) :=
   have := t2Space_sourceFiber (I := I) (J := J) (C := C) x
   Isotropy.isEmbedding_toSourceFiber.t2Space
 
 include I J in
-/-- The isotropy group at `x` is second-countable, as a subspace of the arrows. -/
+/-- The isotropy group at {lean}`x` is second-countable, as a subspace of the arrows. -/
 theorem secondCountableTopology_isotropy (x : C) : SecondCountableTopology (Isotropy C x) :=
   have := secondCountableTopology_arrows (I := I) (J := J) (C := C)
   Isotropy.isEmbedding_arrow.secondCountableTopology
 
 include I J in
-/-- The isotropy group at `x` is a closed subspace of the source fibre over `x`: it is the level
-over `x` of the target map into the Hausdorff object manifold. -/
+/-- The isotropy group at {lean}`x` is a closed subspace of the source fibre over {lean}`x`: it is
+the level over {lean}`x` of the target map into the Hausdorff object manifold. -/
 theorem isClosedEmbedding_isotropyToSourceFiber (x : C) :
     IsClosedEmbedding
       (Isotropy.toSourceFiber : Isotropy C x → {a : Quiver.Total C // a.left = x}) :=

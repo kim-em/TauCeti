@@ -11,78 +11,85 @@ import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne.Kernel
 import TauCeti.Geometry.Manifold.FiberBundle.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection forms and equivariant horizontal complements
 
-Let `P` be a smooth principal `G`-bundle over a manifold `B`, with charted total space
-`TauCeti.ManifoldTotalSpace G P` and projection `π`, and write `ξ♯` for the fundamental vector
-field of `ξ` in the Lie algebra `𝔤` of `G`. A connection on `P` can be given in two equivalent
-ways:
+Let $`P` be a smooth principal $`G`-bundle over a manifold $`B`, with charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P` and projection $`\pi`, and write $`\xi^\sharp` for
+the fundamental vector field of $`\xi` in the Lie algebra $`\mathfrak{g}` of $`G`. A connection on
+$`P` can be given in two equivalent ways:
 
-* by a **connection form** (`TauCeti.PrincipalBundle.IsConnectionForm`), a smooth `𝔤`-valued
-  one-form `A` with `A(ξ♯) = ξ` and `R_g^* A = Ad(g⁻¹) ∘ A`;
-* by an **equivariant horizontal complement**: an Ehresmann connection on `π`
-  (`TauCeti.IsEhresmannConnection`), a smooth distribution `D` complementary to the vertical
-  spaces `ker dπ`, which is invariant under the right action, `d(R_g) (D x) ⊆ D (x · g)`: every
-  right translation `R_g`, over the identity of the base, is a morphism of Ehresmann connections
-  from `D` to itself (`TauCeti.IsEhresmannConnectionHom`).
+* by a *connection form* ({name}`TauCeti.PrincipalBundle.IsConnectionForm`), a smooth
+  $`\mathfrak{g}`-valued one-form $`A` with $`A(\xi^\sharp) = \xi` and
+  $`R_g^* A = \operatorname{Ad}(g^{-1}) \circ A`;
+* by an *equivariant horizontal complement*: an Ehresmann connection on $`\pi`
+  ({name}`TauCeti.IsEhresmannConnection`), a smooth distribution $`D` complementary to the vertical
+  spaces $`\ker d\pi`, which is invariant under the right action,
+  $`d(R_g) (D x) \subseteq D (x \cdot g)`: every right translation $`R_g`, over the identity of the
+  base, is a morphism of Ehresmann connections from $`D` to itself
+  ({name}`TauCeti.IsEhresmannConnectionHom`).
 
 This file proves that the two descriptions correspond to each other.
 
-**From forms to complements.** The horizontal distribution `ker A` of a one-form `A`
-(`TauCeti.PrincipalBundle.horizontalDistribution`) of a connection form is a complement of the
-vertical spaces: the vertical spaces are the spaces of fundamental vectors, `A(ξ♯) = ξ` vanishes
-only for `ξ = 0`, and `v = (v - A(v)♯) + A(v)♯`. It is smooth of rank `dim B`, as the kernel of
-a one-form onto `𝔤` at every point
-(`TauCeti.SmoothForm.isContMDiffDistribution_ker_degreeOneEquiv`); so it is an Ehresmann connection
-(`TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnection`).
-Equivariance of `A` makes it invariant under the right action. A connection form is determined by
-its horizontal distribution, since it takes the value `ξ` on `v` exactly when `v - ξ♯` is
-horizontal.
+*From forms to complements.* The horizontal distribution $`\ker A` of a one-form $`A`
+({forward}`TauCeti.PrincipalBundle.horizontalDistribution`) of a connection form is a complement of
+the vertical spaces: the vertical spaces are the spaces of fundamental vectors,
+$`A(\xi^\sharp) = \xi` vanishes only for $`\xi = 0`, and $`v = (v - A(v)^\sharp) + A(v)^\sharp`. It
+is smooth of rank $`\dim B`, as the kernel of a one-form onto $`\mathfrak{g}` at every point
+({name}`TauCeti.SmoothForm.isContMDiffDistribution_ker_degreeOneEquiv`); so it is an Ehresmann
+connection ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnection`). Equivariance
+of $`A` makes it invariant under the right action. A connection form is determined by its horizontal
+distribution, since it takes the value $`\xi` on $`v` exactly when $`v - \xi^\sharp` is horizontal.
 
-**From complements to forms.** Conversely, an Ehresmann connection `D` on `π` defines the one-form
-`A_D` (`TauCeti.IsEhresmannConnection.connectionForm`) sending `v` to the element `ξ` of `𝔤`
-whose fundamental vector `ξ♯` is the vertical part of `v` along `D`, through the identification
-`𝔤 ≃ ker dπ` of `TauCeti.PrincipalBundle.verticalLinearEquiv`. It vanishes exactly on `D` and
-takes the value `ξ` on `ξ♯`. It is smooth: near each point, a smooth frame of `D` together with
-the fundamental vector fields of a basis of `𝔤` is a smooth frame of the tangent bundle of the
-total space, and on this frame `A_D` reads off the coefficients of the fundamental vector fields.
-When `D` is invariant under the right action, `A_D` is equivariant, because `d(R_g)` carries
-`ξ♯` to `(Ad(g⁻¹) ξ)♯`; so it is a connection form
-(`TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm`).
+*From complements to forms.* Conversely, an Ehresmann connection $`D` on $`\pi` defines the one-form
+$`A_D` ({forward}`TauCeti.IsEhresmannConnection.connectionForm`) sending $`v` to the element $`\xi`
+of $`\mathfrak{g}` whose fundamental vector $`\xi^\sharp` is the vertical part of $`v` along $`D`,
+through the identification $`\mathfrak{g} \simeq \ker d\pi` of
+{name}`TauCeti.PrincipalBundle.verticalLinearEquiv`. It vanishes exactly on $`D` and takes the value
+$`\xi` on $`\xi^\sharp`. It is smooth: near each point, a smooth frame of $`D` together with the
+fundamental vector fields of a basis of $`\mathfrak{g}` is a smooth frame of the tangent bundle of
+the total space, and on this frame $`A_D` reads off the coefficients of the fundamental vector
+fields. When $`D` is invariant under the right action, $`A_D` is equivariant, because $`d(R_g)`
+carries $`\xi^\sharp` to $`(\operatorname{Ad}(g^{-1}) \xi)^\sharp`; so it is a connection form
+({forward}`TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm`).
 
 ## Main definitions
 
-* `TauCeti.PrincipalBundle.horizontalDistribution A`: the distribution `x ↦ ker A_x`.
-* `TauCeti.IsEhresmannConnection.connectionForm`: the `𝔤`-valued one-form of an Ehresmann
-  connection on a principal bundle, the vertical part of a tangent vector read in `𝔤`.
+* {forward}`TauCeti.PrincipalBundle.horizontalDistribution` applied to $`A`: the distribution
+  $`x \mapsto \ker A_x`.
+* {forward}`TauCeti.IsEhresmannConnection.connectionForm`: the $`\mathfrak{g}`-valued one-form of an
+  Ehresmann connection on a principal bundle, the vertical part of a tangent vector read in
+  $`\mathfrak{g}`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnection`: the horizontal distribution
-  of a connection form is an Ehresmann connection.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_horizontalDistribution_of_mfderiv_proj_eq`:
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnection`: the horizontal
+  distribution of a connection form is an Ehresmann connection.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_mem_horizontalDistribution_of_mfderiv_proj_eq`:
   a horizontal vector is determined by its image under the derivative of the projection.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution` and
-  `TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnectionHom_op_smul`: it is invariant
-  under the right action.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eq_of_horizontalDistribution_eq`: a connection form
-  is determined by its horizontal distribution.
-* `TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm` and
-  `TauCeti.IsEhresmannConnection.horizontalDistribution_connectionForm`: an invariant Ehresmann
-  connection is the horizontal distribution of the connection form it defines.
-* `TauCeti.PrincipalBundle.exists_isConnectionForm_horizontalDistribution_eq_iff` and
-  `TauCeti.PrincipalBundle.existsUnique_isConnectionForm_horizontalDistribution_eq`: the
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution` and
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isEhresmannConnectionHom_op_smul`: it is
+  invariant under the right action.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_horizontalDistribution_eq`: a connection
+  form is determined by its horizontal distribution.
+* {forward}`TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm` and
+  {forward}`TauCeti.IsEhresmannConnection.horizontalDistribution_connectionForm`: an invariant
+  Ehresmann connection is the horizontal distribution of the connection form it defines.
+* {forward}`TauCeti.PrincipalBundle.exists_isConnectionForm_horizontalDistribution_eq_iff` and
+  {forward}`TauCeti.PrincipalBundle.existsUnique_isConnectionForm_horizontalDistribution_eq`: the
   horizontal distributions of connection forms are exactly the invariant Ehresmann connections,
   each of which comes from exactly one connection form.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §1, Proposition 1.1 (connections as invariant horizontal distributions and their
   connection forms).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §11.1 (principal connections as equivariant horizontal projections and connection forms).
 -/
 
@@ -107,14 +114,14 @@ variable {B G : Type*}
   [FiberBundle G P]
   [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG]
 
-/-- The **horizontal distribution** of a `𝔤`-valued one-form `A` on the total space of a principal
-bundle: at each point `x`, the kernel of `A_x`. For a connection form it is the horizontal
-complement of the vertical tangent space. -/
+/-- The *horizontal distribution* of a $`\mathfrak{g}`-valued one-form {lean}`A` on the total space
+of a principal bundle: at each point {lean}`x`, the kernel of $`A_x`. For a connection form it is
+the horizontal complement of the vertical tangent space. -/
 def horizontalDistribution (A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1)
     (x : ManifoldTotalSpace G P) : Submodule ℝ (TangentSpace (IB.prod IG) x) :=
   (SmoothForm.degreeOneEquiv A x).ker
 
-/-- A tangent vector is horizontal for `A` exactly when `A` vanishes on it. -/
+/-- A tangent vector is horizontal for {lean}`A` exactly when {lean}`A` vanishes on it. -/
 @[simp]
 theorem mem_horizontalDistribution {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
     {x : ManifoldTotalSpace G P} {v : TangentSpace (IB.prod IG) x} :
@@ -157,10 +164,10 @@ theorem eq_of_mem_horizontalDistribution_of_mfderiv_proj_eq [PrincipalBundle G P
     v = w :=
   LinearMap.injOn_of_disjoint_ker le_rfl (hA.isCompl_horizontalDistribution x).disjoint hv hw h
 
-/-- **A one-form is determined by its values on horizontal and on fundamental vectors**: for a
-connection form `A`, every tangent vector `v` is the sum of the horizontal vector `v - A(v)♯` and
-the fundamental vector `A(v)♯`, so two one-forms that agree on the horizontal distribution of `A`
-and on every fundamental vector field are equal. -/
+/-- *A one-form is determined by its values on horizontal and on fundamental vectors*: for a
+connection form {lean}`A`, every tangent vector $`v` is the sum of the horizontal vector
+$`v - A(v)^\sharp` and the fundamental vector $`A(v)^\sharp`, so two one-forms that agree on the
+horizontal distribution of {lean}`A` and on every fundamental vector field are equal. -/
 theorem smoothForm_ext (hA : IsConnectionForm A) {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {φ ψ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) F 1}
     (hhor : ∀ (x : ManifoldTotalSpace G P), ∀ v ∈ horizontalDistribution A x,
@@ -176,15 +183,15 @@ theorem smoothForm_ext (hA : IsConnectionForm A) {F : Type*} [NormedAddCommGroup
   rw [ContinuousAlternatingMap.map_vecCons_sub, ContinuousAlternatingMap.map_vecCons_sub] at h
   exact sub_left_inj.mp (h.trans (congrArg (ψ.val x ![v] - ·) (hver x _).symm))
 
-/-- A connection form maps every tangent space onto the Lie algebra: `A(ξ♯) = ξ`. -/
+/-- A connection form maps every tangent space onto the Lie algebra: $`A(\xi^\sharp) = \xi`. -/
 theorem degreeOneEquiv_surjective (hA : IsConnectionForm A) (x : ManifoldTotalSpace G P) :
     Surjective (SmoothForm.degreeOneEquiv A x) := fun ξ ↦
   ⟨rightFundamentalVectorField (I := IG) (G := G) (IB.prod IG) ξ x,
     (SmoothForm.degreeOneEquiv_apply_apply_vec A x _).trans
       (hA.apply_rightFundamentalVectorField x ξ)⟩
 
-/-- **The horizontal distribution of a connection form is smooth**, of the rank `dim B` of the
-base: it is the kernel of the one-form `A`, which maps every tangent space onto `𝔤`. -/
+/-- *The horizontal distribution of a connection form is smooth*, of the rank $`\dim B` of the base:
+it is the kernel of the one-form {lean}`A`, which maps every tangent space onto $`\mathfrak{g}`. -/
 theorem isContMDiffDistribution_horizontalDistribution [FiniteDimensional ℝ EB]
     [FiniteDimensional ℝ EG] (hA : IsConnectionForm A) :
     IsContMDiffDistribution (IB.prod IG) ∞ (finrank ℝ EB) (horizontalDistribution A) := by
@@ -192,7 +199,7 @@ theorem isContMDiffDistribution_horizontalDistribution [FiniteDimensional ℝ EB
     hA.degreeOneEquiv_surjective
   rwa [Module.finrank_prod, Nat.add_sub_cancel] at h
 
-/-- **A connection form defines an Ehresmann connection**: its horizontal distribution is a smooth
+/-- *A connection form defines an Ehresmann connection*: its horizontal distribution is a smooth
 complement of the vertical tangent spaces of the bundle projection. -/
 theorem isEhresmannConnection [PrincipalBundle G P] [FiniteDimensional ℝ EB]
     [FiniteDimensional ℝ EG] (hA : IsConnectionForm A) :
@@ -203,9 +210,9 @@ theorem isEhresmannConnection [PrincipalBundle G P] [FiniteDimensional ℝ EB]
     (ManifoldTotalSpace.isSubmersion_proj ∞ G P IB IG).surjective_mfderiv (by simp)
   isContMDiffDistribution := hA.isContMDiffDistribution_horizontalDistribution
 
-/-- **The horizontal distribution of a connection form is invariant under the right action**: the
-derivative of right translation by `g` maps horizontal vectors at `x` to horizontal vectors at
-`x · g`. -/
+/-- *The horizontal distribution of a connection form is invariant under the right action*: the
+derivative of right translation by {lean}`g` maps horizontal vectors at {lean}`x` to horizontal
+vectors at $`x \cdot g`. -/
 theorem mfderiv_op_smul_mem_horizontalDistribution (hA : IsConnectionForm A) (g : G)
     {x : ManifoldTotalSpace G P} {v : TangentSpace (IB.prod IG) x}
     (hv : v ∈ horizontalDistribution A x) :
@@ -215,9 +222,9 @@ theorem mfderiv_op_smul_mem_horizontalDistribution (hA : IsConnectionForm A) (g 
   rw [hA.apply_mfderiv_op_smul, hv]
   exact map_zero _
 
-/-- **Right translations preserve the horizontal distribution of a connection form**:
-for every `g`, right translation by `g` over the identity of the base is a morphism of Ehresmann
-connections from `ker A` to itself. -/
+/-- *Right translations preserve the horizontal distribution of a connection form*: for every
+{lean}`g`, right translation by {lean}`g` over the identity of the base is a morphism of Ehresmann
+connections from $`\ker A` to itself. -/
 theorem isEhresmannConnectionHom_op_smul [PrincipalBundle G P] (hA : IsConnectionForm A) (g : G) :
     IsEhresmannConnectionHom (IB.prod IG) IB (IB.prod IG) IB (proj G P) (horizontalDistribution A)
       (proj G P) (horizontalDistribution A) (fun y ↦ op g • y) id where
@@ -226,7 +233,7 @@ theorem isEhresmannConnectionHom_op_smul [PrincipalBundle G P] (hA : IsConnectio
   comp_eq := funext fun x ↦ ManifoldTotalSpace.proj_smul (op g) x
   mfderiv_mem _ _ hv := hA.mfderiv_op_smul_mem_horizontalDistribution g hv
 
-/-- **A connection form is determined by its horizontal distribution.** -/
+/-- *A connection form is determined by its horizontal distribution.* -/
 theorem eq_of_horizontalDistribution_eq
     {A' : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1} (hA : IsConnectionForm A)
     (hA' : IsConnectionForm A')
@@ -261,8 +268,8 @@ variable {B G : Type*}
 
 include hD
 
-/-- At `x`, the vertical part of a tangent vector along `D x`, read in the Lie algebra through the
-fundamental vector fields. -/
+/-- At {lean}`x`, the vertical part of a tangent vector along {lean}`D x`, read in the Lie algebra
+through the fundamental vector fields. -/
 private def connectionFormAt (x : ManifoldTotalSpace G P) :
     TangentSpace (IB.prod IG) x →L[ℝ] EG :=
   haveI : FiniteDimensional ℝ (TangentSpace (IB.prod IG) x) :=
@@ -271,7 +278,7 @@ private def connectionFormAt (x : ManifoldTotalSpace G P) :
     ((verticalLinearEquiv IB IG x).symm.toLinearMap ∘ₗ
       (mfderiv (IB.prod IG) IB (proj G P) x).ker.projectionOnto (D x) (hD.isCompl_ker x).symm)
 
-/-- The fundamental vector of `connectionFormAt hD x v` is the vertical part of `v`. -/
+/-- The fundamental vector of {lean}`connectionFormAt hD x v` is the vertical part of {lean}`v`. -/
 private theorem rightFundamentalVectorField_connectionFormAt (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) :
     rightFundamentalVectorField (I := IG) (G := G) (IB.prod IG) (connectionFormAt hD x v) x =
@@ -279,8 +286,8 @@ private theorem rightFundamentalVectorField_connectionFormAt (x : ManifoldTotalS
   rw [← hD.projection_ker_apply]
   exact rightFundamentalVectorField_verticalLinearEquiv_symm x _
 
-/-- `connectionFormAt hD x` vanishes on `D x` and takes the value `ξ` on `ξ♯`: it is the unique
-linear map with these properties. -/
+/-- {lean}`connectionFormAt hD x` vanishes on {lean}`D x` and takes the value {lean}`ξ` on
+$`\xi^\sharp`: it is the unique linear map with these properties. -/
 private theorem connectionFormAt_eq_iff (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) (ξ : GroupLieAlgebra IG G) :
     connectionFormAt hD x v = ξ ↔ v - rightFundamentalVectorField (IB.prod IG) ξ x ∈ D x := by
@@ -302,13 +309,14 @@ private theorem connectionFormAt_eq_iff (x : ManifoldTotalSpace G P)
     rightFundamentalVectorField_eq_iff] at h0
   exact h0
 
-/-- `connectionFormAt hD` vanishes on `D`. -/
+/-- {lean}`connectionFormAt hD` vanishes on {lean}`D`. -/
 private theorem connectionFormAt_eq_zero {x : ManifoldTotalSpace G P}
     {v : TangentSpace (IB.prod IG) x} (hv : v ∈ D x) : connectionFormAt hD x v = 0 := by
   refine (connectionFormAt_eq_iff hD x v 0).2 ?_
   rwa [rightFundamentalVectorField_zero, Pi.zero_apply, sub_zero]
 
-/-- `connectionFormAt hD` takes the value `ξ` on the fundamental vector `ξ♯`. -/
+/-- {lean}`connectionFormAt hD` takes the value {lean}`ξ` on the fundamental vector $`\xi^\sharp`.
+-/
 private theorem connectionFormAt_rightFundamentalVectorField (x : ManifoldTotalSpace G P)
     (ξ : GroupLieAlgebra IG G) :
     connectionFormAt hD x (rightFundamentalVectorField (IB.prod IG) ξ x) = ξ := by
@@ -316,8 +324,8 @@ private theorem connectionFormAt_rightFundamentalVectorField (x : ManifoldTotalS
   rw [sub_self]
   exact zero_mem _
 
-/-- Near every point, a smooth frame of `D` together with the fundamental vector fields of a basis
-of the Lie algebra is a smooth frame of the tangent bundle of the total space. -/
+/-- Near every point, a smooth frame of {lean}`D` together with the fundamental vector fields of a
+basis of the Lie algebra is a smooth frame of the tangent bundle of the total space. -/
 private theorem exists_isLocalFrameOn_sumElim (x₀ : ManifoldTotalSpace G P) {ι : Type*}
     [Finite ι] (b : Module.Basis ι ℝ (GroupLieAlgebra IG G)) :
     ∃ U : Set (ManifoldTotalSpace G P), IsOpen U ∧ x₀ ∈ U ∧
@@ -352,10 +360,10 @@ private theorem exists_isLocalFrameOn_sumElim (x₀ : ManifoldTotalSpace G P) {�
       rintro _ ⟨j, rfl⟩
       exact (range_rightFundamentalLinearMap_eq_ker_mfderiv_proj x).le ⟨b j, rfl⟩
 
-/-- **Smoothness of the vertical part.** `connectionFormAt hD` is a smooth section of the bundle
-of linear maps from the tangent bundle to the trivial bundle with fibre `𝔤`. On a frame of `D`
-completed by fundamental vector fields of a basis of `𝔤`, it reads off the coefficients of the
-fundamental vector fields, which are smooth. -/
+/-- *Smoothness of the vertical part.* {lean}`connectionFormAt hD` is a smooth section of the bundle
+of linear maps from the tangent bundle to the trivial bundle with fibre $`\mathfrak{g}`. On a frame
+of {lean}`D` completed by fundamental vector fields of a basis of $`\mathfrak{g}`, it reads off the
+coefficients of the fundamental vector fields, which are smooth. -/
 private theorem contMDiff_connectionFormAt :
     ContMDiff (IB.prod IG) ((IB.prod IG).prod 𝓘(ℝ, EB × EG →L[ℝ] EG)) ∞
       (fun x ↦ TotalSpace.mk' (EB × EG →L[ℝ] EG)
@@ -403,12 +411,12 @@ private theorem contMDiff_connectionFormAt :
   simp only [id, Trivial.eq_trivialization, Trivial.trivialization_apply]
   exact ⟨contMDiffWithinAt_id, (hsmooth y hy).congr (fun z hz ↦ heq z hz) (heq y hy)⟩
 
-/-- **The connection form of an Ehresmann connection** `D` on a smooth principal bundle: the
-smooth `𝔤`-valued one-form `A` on the total space with `A(v) = ξ` when the vertical part of `v`
-along `D` is the fundamental vector `ξ♯`. It vanishes exactly on `D`
-(`TauCeti.IsEhresmannConnection.horizontalDistribution_connectionForm`), takes the value `ξ` on
-`ξ♯`, and is a connection form when `D` is invariant under the right action
-(`TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm`). -/
+/-- *The connection form of an Ehresmann connection* {lean}`D` on a smooth principal bundle: the
+smooth $`\mathfrak{g}`-valued one-form $`A` on the total space with $`A(v) = \xi` when the vertical
+part of $`v` along {lean}`D` is the fundamental vector $`\xi^\sharp`. It vanishes exactly on
+{lean}`D` ({forward}`TauCeti.IsEhresmannConnection.horizontalDistribution_connectionForm`), takes
+the value $`\xi` on $`\xi^\sharp`, and is a connection form when {lean}`D` is invariant under the
+right action ({forward}`TauCeti.IsEhresmannConnection.isConnectionForm_connectionForm`). -/
 def connectionForm : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1 :=
   SmoothForm.degreeOneEquiv.symm ⟨connectionFormAt hD, contMDiff_connectionFormAt hD⟩
 
@@ -418,15 +426,16 @@ private theorem connectionForm_apply (x : ManifoldTotalSpace G P)
   rw [← SmoothForm.degreeOneEquiv_apply_apply_vec, connectionForm, LinearEquiv.apply_symm_apply,
     ContMDiffSection.coeFn_mk]
 
-/-- The connection form of `D` takes the value `ξ` on `v` exactly when `v - ξ♯` lies in `D`. -/
+/-- The connection form of {lean}`D` takes the value {lean}`ξ` on {lean}`v` exactly when
+$`v - \xi^\sharp` lies in {lean}`D`. -/
 theorem connectionForm_apply_eq_iff (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) (ξ : GroupLieAlgebra IG G) :
     hD.connectionForm.val x ![v] = ξ ↔ v - rightFundamentalVectorField (IB.prod IG) ξ x ∈ D x := by
   rw [connectionForm_apply]
   exact connectionFormAt_eq_iff hD x v ξ
 
-/-- The fundamental vector of the value of the connection form of `D` on `v` is the vertical part
-`v - h(dπ v)` of `v`, where `h` is the horizontal lift. -/
+/-- The fundamental vector of the value of the connection form of {lean}`D` on {lean}`v` is the
+vertical part $`v - h(d\pi(v))` of {lean}`v`, where $`h` is the horizontal lift. -/
 theorem rightFundamentalVectorField_connectionForm_apply (x : ManifoldTotalSpace G P)
     (v : TangentSpace (IB.prod IG) x) :
     rightFundamentalVectorField (I := IG) (G := G) (IB.prod IG) (hD.connectionForm.val x ![v]) x =
@@ -434,7 +443,8 @@ theorem rightFundamentalVectorField_connectionForm_apply (x : ManifoldTotalSpace
   rw [connectionForm_apply]
   exact rightFundamentalVectorField_connectionFormAt hD x v
 
-/-- The connection form of `D` takes the value `ξ` on the fundamental vector `ξ♯`. -/
+/-- The connection form of {lean}`D` takes the value {lean}`ξ` on the fundamental vector
+$`\xi^\sharp`. -/
 @[simp]
 theorem connectionForm_apply_rightFundamentalVectorField (x : ManifoldTotalSpace G P)
     (ξ : GroupLieAlgebra IG G) :
@@ -442,7 +452,7 @@ theorem connectionForm_apply_rightFundamentalVectorField (x : ManifoldTotalSpace
   rw [connectionForm_apply]
   exact connectionFormAt_rightFundamentalVectorField hD x ξ
 
-/-- The horizontal distribution of the connection form of `D` is `D`. -/
+/-- The horizontal distribution of the connection form of {lean}`D` is {lean}`D`. -/
 @[simp]
 theorem horizontalDistribution_connectionForm : horizontalDistribution hD.connectionForm = D := by
   ext x v
@@ -451,10 +461,10 @@ theorem horizontalDistribution_connectionForm : horizontalDistribution hD.connec
   rw [rightFundamentalVectorField_zero, Pi.zero_apply, sub_zero] at h
   exact h
 
-/-- **Invariant Ehresmann connections define connection forms.** If every right translation is a
-morphism of Ehresmann connections from `D` to itself, that is, its derivative maps `D` into itself,
-the connection form of `D` is a connection form: it reproduces the generators of fundamental vector
-fields and is equivariant. -/
+/-- *Invariant Ehresmann connections define connection forms.* If every right translation is a
+morphism of Ehresmann connections from {lean}`D` to itself, that is, its derivative maps {lean}`D`
+into itself, the connection form of {lean}`D` is a connection form: it reproduces the generators of
+fundamental vector fields and is equivariant. -/
 theorem isConnectionForm_connectionForm
     (hinv : ∀ g : G, IsEhresmannConnectionHom (IB.prod IG) IB (IB.prod IG) IB (proj G P) D
       (proj G P) D (fun y ↦ op g • y) id) :
@@ -483,11 +493,11 @@ variable {B G : Type*}
   [IsManifold IB ∞ B] [LieGroup IG ∞ G] [ContMDiffFiberBundle ∞ G P IB IG]
   {D : Π x : ManifoldTotalSpace G P, Submodule ℝ (TangentSpace (IB.prod IG) x)}
 
-/-- **Connection forms are equivariant horizontal complements.** A distribution `D` on the total
+/-- *Connection forms are equivariant horizontal complements.* A distribution {lean}`D` on the total
 space of a smooth principal bundle is the horizontal distribution of a connection form exactly when
 it is a smooth complement of the vertical tangent spaces, an Ehresmann connection, which is
 invariant under the right action: every right translation is a morphism of Ehresmann connections
-from `D` to itself. -/
+from {lean}`D` to itself. -/
 theorem exists_isConnectionForm_horizontalDistribution_eq_iff :
     (∃ A, IsConnectionForm A ∧ horizontalDistribution A = D) ↔
       IsEhresmannConnection (IB.prod IG) IB ∞ (proj G P) D ∧
@@ -498,8 +508,8 @@ theorem exists_isConnectionForm_horizontalDistribution_eq_iff :
   rintro ⟨A, hA, rfl⟩
   exact ⟨hA.isEhresmannConnection, hA.isEhresmannConnectionHom_op_smul⟩
 
-/-- **An invariant Ehresmann connection is the horizontal distribution of exactly one connection
-form**, its connection form `TauCeti.IsEhresmannConnection.connectionForm`. -/
+/-- *An invariant Ehresmann connection is the horizontal distribution of exactly one connection
+form*, its connection form {name}`TauCeti.IsEhresmannConnection.connectionForm`. -/
 theorem existsUnique_isConnectionForm_horizontalDistribution_eq
     (hD : IsEhresmannConnection (IB.prod IG) IB ∞ (proj G P) D)
     (hinv : ∀ g : G, IsEhresmannConnectionHom (IB.prod IG) IB (IB.prod IG) IB (proj G P) D

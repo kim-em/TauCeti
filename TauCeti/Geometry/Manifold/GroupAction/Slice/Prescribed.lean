@@ -7,77 +7,84 @@ module
 
 public import TauCeti.Geometry.Manifold.GroupAction.Slice.Tube
 import TauCeti.Geometry.Manifold.GroupAction.EquivariantSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tubes around orbits with a prescribed linear slice
 
-Let a finite-dimensional real Lie group `G` act smoothly and properly on a manifold `M`, let `p` be
-a point with stabilizer `K = G_p`, and let `Z` be a finite-dimensional representation of `K`. A
-`K`-equivariant linear map `L : Z → T_p M`,
+Let a finite-dimensional real Lie group $`G` act smoothly and properly on a manifold $`M`, let $`p`
+be a point with stabilizer $`K = G_p`, and let $`Z` be a finite-dimensional representation of $`K`.
+A $`K`-equivariant linear map $`L : Z \to T_p M`,
 
-`L (k • z) = dk_p (L z)`,
+$`L(k \cdot z) = dk_p(L(z))`,
 
-which is injective with range a complement of the orbit tangent space `𝔤 · p`, is a linear model
-of a slice at `p`. This file realizes it by an actual slice and the resulting tube.
+which is injective with range a complement of the orbit tangent space $`\mathfrak{g} \cdot p`, is a
+linear model of a slice at $`p`. This file realizes it by an actual slice and the resulting tube.
 
-**The slice.** For any compact Lie group `K` acting smoothly on `M` with fixed point `p`, and
-smoothly and linearly on `Z`, an equivariant linear `L : Z → T_p M` is the differential at `0` of
-a smooth `K`-equivariant map `ι : Z → M` with `ι 0 = p`
-(`TauCeti.exists_equivariant_contMDiff_mfderiv_eq`, in
-`TauCeti.Geometry.Manifold.GroupAction.EquivariantSlice`); the stabilizer of a point of a proper
-action is such a group. It is `ι z = e⁻¹ (χ z • L z)`, where
-`e` is a Bochner chart at `p`, in which `K` acts linearly by `k ↦ dk_p`
-(`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`), and `χ` is a smooth
-`K`-invariant cutoff equal to `1` near `0` that keeps `χ z • L z` inside a ball in the target of
-`e` (`TauCeti.exists_invariant_cutoff_smul_mem_ball`). Unlike `e⁻¹ ∘ L`, this
-map is defined and `K`-equivariant on the whole of `Z`, so the action map `[g, z] ↦ g • ι z` is
-defined on all of `G ×_K Z`.
+*The slice.* For any compact Lie group $`K` acting smoothly on $`M` with fixed point $`p`, and
+smoothly and linearly on $`Z`, an equivariant linear $`L : Z \to T_p M` is the differential at $`0`
+of a smooth $`K`-equivariant map $`\iota : Z \to M` with $`\iota 0 = p`
+({name}`TauCeti.exists_equivariant_contMDiff_mfderiv_eq`, in
+{module}`TauCeti.Geometry.Manifold.GroupAction.EquivariantSlice`); the stabilizer of a point of a
+proper action is such a group. It is $`\iota(z) = e^{-1}(\chi(z) \cdot L(z))`, where $`e` is a
+Bochner chart at $`p`, in which $`K` acts linearly by $`k \mapsto dk_p`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.CompactLinearization")}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`),
+and $`\chi` is a smooth $`K`-invariant cutoff equal to $`1` near $`0` that keeps $`\chi z \cdot L z`
+inside a ball in the target of $`e`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.InvariantCutoff")}`TauCeti.exists_invariant_cutoff_smul_mem_ball`).
+Unlike $`e^{-1} \circ L`, this map is defined and $`K`-equivariant on the whole of $`Z`, so the
+action map $`[g, z] \mapsto g \cdot \iota z` is defined on all of $`G \times_K Z`.
 
-**The tube.** By the slice theorem (`TauCeti.exists_isLinearSlice_of_finiteDimensional`), `ι`
-restricts to a linear slice on a `K`-invariant open neighbourhood `V` of `0`, which is the fibre of
-a tube (`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`): a `G`-equivariant
-diffeomorphism `Φ : G ×_K V ≅ G • ι(V)`, `Φ [g, z] = g • ι z`, with `Φ [1, 0] = p`. Its
-differential at `[1, 0]`
-is prescribed by `L`: for the projection `q : G × Z → G ×_K Z`,
+*The tube.* By the slice theorem ({name}`TauCeti.exists_isLinearSlice_of_finiteDimensional`),
+$`\iota` restricts to a linear slice on a $`K`-invariant open neighbourhood $`V` of $`0`, which is
+the fibre of a tube ({name}`TauCeti.IsLinearSlice.exists_partialDiffeomorph_liftRightTranslation`):
+a $`G`-equivariant diffeomorphism $`\Phi : G \times_K V \cong G \cdot \iota(V)`,
+$`\Phi [g, z] = g \cdot \iota z`, with $`\Phi [1, 0] = p`. Its differential at $`[1, 0]` is
+prescribed by $`L`: for the projection $`q : G \times Z \to G \times_K Z`,
 
-`dΦ_{[1, 0]} (dq_{(1, 0)} (ξ, z)) = ξ_M(p) + L z`
+$`d\Phi_{[1, 0]}(dq_{(1, 0)}(\xi, z)) = \xi_M(p) + L(z)`
 
-(`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`). This is the
-general formula `dΦ_{[1, z₀]} (dq (ξ, v)) = ξ_M(ι z₀) + dι_{z₀} v` for the descended action map of
-any smooth equivariant `ι`
-(`TauCeti.BalancedProduct.mfderiv_liftRightTranslation_mfderiv_quotientMk_one`, in
-`TauCeti.Geometry.Manifold.GroupAction.Slice.Theorem`).
+({forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`). This
+is the general formula $`d\Phi_{[1, z_0]}(dq(\xi, v)) = \xi_M(\iota(z_0)) + d\iota_{z_0}(v)` for the
+descended action map of any smooth equivariant $`\iota`
+({name}`TauCeti.BalancedProduct.mfderiv_liftRightTranslation_mfderiv_quotientMk_one`, in
+{module}`TauCeti.Geometry.Manifold.GroupAction.Slice.Theorem`).
 
-So a linear identification of `T_p M` with the tangent space of a model `G ×_K Z` at `[1, 0]`,
-which sends the orbit directions `ξ` to `ξ_M(p)` and the fibre directions by an equivariant `L`,
-is the differential of a `G`-equivariant tube. For a Hamiltonian action, the linear normal form
-at `p` is such an identification for the local model `G ×_K (𝔪* × V)`; this tube is the
-comparison of that model with a neighbourhood of the orbit through `p`, matching the symplectic
-tensor at `p`.
+So a linear identification of $`T_p M` with the tangent space of a model $`G \times_K Z` at
+$`[1, 0]`, which sends the orbit directions $`\xi` to $`\xi_M(p)` and the fibre directions by an
+equivariant $`L`, is the differential of a $`G`-equivariant tube. For a Hamiltonian action, the
+linear normal form at $`p` is such an identification for the local model
+$`G \times_K (\mathfrak{m}^* \times V)`; this tube is the comparison of that model with a
+neighbourhood of the orbit through $`p`, matching the symplectic tensor at $`p`.
 
-**Transporting a linear slice.** A linear map `A : T_p M → T_q N` which sends each orbit
-direction `ξ_M(p)` to `ξ_N(q)` carries the orbit tangent space `𝔤 · p` onto `𝔤 · q`
-(`TauCeti.orbitTangent_fundamental_eq_map`), and if `A` is injective, `p` and `q` have the same
-isotropy algebra (`TauCeti.isotropy_fundamental_eq_of_apply_fundamental_eq`); both are in
-`TauCeti.Geometry.Lie.FundamentalVectorField`. If `A` is an isomorphism, `A ∘ L` is a complement
-of `𝔤 · q` whenever `L` is one of `𝔤 · p` (`TauCeti.isCompl_orbitTangent_range_comp`). If `A` also
-intertwines the tangent representations of `K`, then so does `A ∘ L`
-(`TauCeti.comp_smul_eq_mfderiv_smul_comp`). Thus `A ∘ L` is a linear slice at `q`, and the two
-tubes can be compared on the common model `G ×_K Z`.
+*Transporting a linear slice.* A linear map $`A : T_p M \to T_q N` which sends each orbit direction
+$`\xi_M(p)` to $`\xi_N(q)` carries the orbit tangent space $`\mathfrak{g} \cdot p` onto
+$`\mathfrak{g} \cdot q` ({name}`TauCeti.orbitTangent_fundamental_eq_map`), and if $`A` is injective,
+$`p` and $`q` have the same isotropy algebra
+({name}`TauCeti.isotropy_fundamental_eq_of_apply_fundamental_eq`); both are in
+{module}`TauCeti.Geometry.Lie.FundamentalVectorField`. If $`A` is an isomorphism, $`A \circ L` is a
+complement of $`\mathfrak{g} \cdot q` whenever $`L` is one of $`\mathfrak{g} \cdot p`
+({forward}`TauCeti.isCompl_orbitTangent_range_comp`). If $`A` also intertwines the tangent
+representations of $`K`, then so does $`A \circ L`
+({forward}`TauCeti.comp_smul_eq_mfderiv_smul_comp`). Thus $`A \circ L` is a linear slice at $`q`,
+and the two tubes can be compared on the common model $`G \times_K Z`.
 
 ## Main results
 
-* `TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`: the tube
-  `G ×_K V ≅ G • ι(V)` of a proper action with prescribed differential at `[1, 0]`.
-* `TauCeti.isCompl_orbitTangent_range_comp`, `TauCeti.comp_smul_eq_mfderiv_smul_comp`: a linear
-  slice composed with an isomorphism matching the orbit directions and the action of `K` is a
-  linear slice.
+* {forward}`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`: the
+  tube $`G \times_K V \cong G \cdot \iota(V)` of a proper action with prescribed differential at
+  $`[1, 0]`.
+* {forward}`TauCeti.isCompl_orbitTangent_range_comp`,
+  {forward}`TauCeti.comp_smul_eq_mfderiv_smul_comp`: a linear slice composed with an isomorphism
+  matching the orbit directions and the action of $`K` is a linear slice.
 
 ## References
 
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, §2.
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003,
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003,
   Theorem 1.25 and its proof.
 -/
 
@@ -106,20 +113,23 @@ namespace BalancedProduct
 variable [I.Boundaryless] [IsClosed (K : Set G)] [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **The tube of a proper action with a prescribed linear slice.** Let `G` act properly on `M`,
-let `K` be the stabilizer of `p`, with a Lie group structure, and let `L : Z → T_p M` be an
-injective linear map from a finite-dimensional representation `Z` of `K`, with range a complement
-of the orbit tangent space `𝔤 · p`, intertwining the action of `K` on `Z` with its tangent
-representation at `p`: `L (k • z) = dk_p (L z)`. Then there are
+/-- *The tube of a proper action with a prescribed linear slice.* Let {lean}`G` act properly on
+{lean}`M`, let {lean}`K` be the stabilizer of {lean}`p`, with a Lie group structure, and let
+$`L : Z \to T_p M` be an injective linear map from a finite-dimensional representation $`Z` of
+{lean}`K`, with range a complement of the orbit tangent space $`\mathfrak{g} \cdot p`, intertwining
+the action of {lean}`K` on $`Z` with its tangent representation at {lean}`p`:
+$`L(k \cdot z) = dk_p(L(z))`. Then there are
 
-* a smooth `K`-equivariant slice `ι : Z → M` with `ι 0 = p` and differential `L` at `0`;
-* a `K`-invariant open neighbourhood `V` of `0`;
-* a partial diffeomorphism `Φ` of `G ×_K Z` into `M`, the descended action map
-  `[g, z] ↦ g • ι z` on the source `G ×_K V`, with target the open `G`-invariant neighbourhood
-  `G • ι(V)` of the orbit `G • p` and `G`-equivariant inverse,
+* a smooth {lean}`K`-equivariant slice $`\iota : Z \to M` with $`\iota 0 = p` and differential
+  {lean}`L` at $`0`;
+* a {lean}`K`-invariant open neighbourhood $`V` of $`0`;
+* a partial diffeomorphism $`\Phi` of $`G \times_K Z` into {lean}`M`, the descended action map
+  $`[g, z] \mapsto g \cdot \iota z` on the source $`G \times_K V`, with target the open
+  {lean}`G`-invariant neighbourhood $`G \cdot \iota(V)` of the orbit $`G \cdot p` and
+  {lean}`G`-equivariant inverse,
 
-such that the differential of `Φ` at `[1, 0]` is prescribed by `L`: for the projection
-`q : G × Z → G ×_K Z`, `dΦ_{[1, 0]} (dq_{(1, 0)} (ξ, z)) = ξ_M(p) + L z`. -/
+such that the differential of $`\Phi` at $`[1, 0]` is prescribed by {lean}`L`: for the projection
+$`q : G \times Z \to G \times_K Z`, $`d\Phi_{[1, 0]}(dq_{(1, 0)}(\xi, z)) = \xi_M(p) + L(z)`. -/
 theorem exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq [CompleteSpace EM]
     [IM.Boundaryless] [ProperSMul G M] {p : M} (hK : (K : Set G) = stabilizer G p)
     (L : EZ →L[ℝ] TangentSpace IM p) (hLinj : Injective L)
@@ -185,9 +195,10 @@ variable [CompleteSpace E] [CompleteSpace EM]
 
 omit [ChartedSpace F K] [LieGroup 𝓘(ℝ, F) ∞ K] [FiniteDimensional ℝ EZ] [DistribMulAction K EZ]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, EZ) ∞ K EZ] in
-/-- If the range of `L : Z → T_p M` is a complement of the orbit tangent space `𝔤 · p`, and the
-linear isomorphism `A : T_p M ≃ T_q N` sends each orbit direction `ξ_M(p)` to `ξ_N(q)`, then the
-range of `A ∘ L` is a complement of `𝔤 · q`. -/
+/-- If the range of $`L : Z \to T_p M` is a complement of the orbit tangent space
+$`\mathfrak{g} \cdot p`, and the linear isomorphism $`A : T_p M \simeq T_q N` sends each orbit
+direction $`\xi_M(p)` to $`\xi_N(q)`, then the range of $`A \circ L` is a complement of
+$`\mathfrak{g} \cdot q`. -/
 theorem isCompl_orbitTangent_range_comp {A : TangentSpace IM p ≃L[ℝ] TangentSpace IN q}
     {L : EZ →L[ℝ] TangentSpace IM p}
     (hLc : IsCompl ((InfinitesimalAction.fundamental I G IM M).orbitTangent p)
@@ -203,9 +214,10 @@ theorem isCompl_orbitTangent_range_comp {A : TangentSpace IM p ≃L[ℝ] Tangent
 omit [TopologicalSpace G] [CompleteSpace E] [CompleteSpace EM] [CompleteSpace EN]
   [ChartedSpace F K] [LieGroup 𝓘(ℝ, F) ∞ K] [FiniteDimensional ℝ EZ]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, EZ) ∞ K EZ] [IsManifold IM ∞ M] [IsManifold IN ∞ N] in
-/-- If `L : Z → T_p M` intertwines the action of `K` on `Z` with its tangent representation at
-`p`, and the linear map `A : T_p M → T_q N` intertwines the tangent representations of `K` at `p`
-and `q`, then `A ∘ L` intertwines the action on `Z` with the tangent representation at `q`. -/
+/-- If $`L : Z \to T_p M` intertwines the action of {lean}`K` on $`Z` with its tangent
+representation at {lean}`p`, and the linear map $`A : T_p M \to T_q N` intertwines the tangent
+representations of {lean}`K` at {lean}`p` and {lean}`q`, then $`A \circ L` intertwines the action on
+$`Z` with the tangent representation at {lean}`q`. -/
 theorem comp_smul_eq_mfderiv_smul_comp {A : TangentSpace IM p →L[ℝ] TangentSpace IN q}
     {L : EZ →L[ℝ] TangentSpace IM p}
     (hL : ∀ (k : K) (z : EZ), L (k • z) = mfderiv IM IM (fun y : M ↦ (k : G) • y) p (L z))

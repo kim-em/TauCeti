@@ -8,54 +8,64 @@ module
 public import TauCeti.Geometry.Manifold.Groupoid.Examples
 public import TauCeti.Geometry.Manifold.Groupoid.Prod
 public import TauCeti.Topology.CategoryTheory.Functor.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functors and smooth natural transformations of Lie groupoids
 
-A functor `F : C ⥤ D` between categories whose objects and total arrows carry manifold structures
-is `C^n` (`CategoryTheory.Functor.IsContMDiff`) when it is `C^n` on objects and on total arrows,
-the map `F.toPrefunctor.mapTotal : Quiver.Total C → Quiver.Total D`. This is the smooth
-counterpart of `CategoryTheory.Functor.IsTopologicallyContinuous`, and a `C^n` functor is
-continuous in that sense. A natural transformation `α : F ⟶ G` is `C^n` when its components
-`α.totalApp : C → Quiver.Total D` depend `C^n` on the object. Smooth functors and natural
-transformations are the morphisms and 2-morphisms of Lie groupoids, and the morphisms that the
-Lie functor differentiates to morphisms of Lie algebroids.
+A functor $`F : C \to D` between categories whose objects and total arrows carry manifold structures
+is $`C^n` ({forward}`CategoryTheory.Functor.IsContMDiff`) when it is $`C^n` on objects and on total
+arrows, the map $`\operatorname{mapTotal}(F) : \operatorname{Total}(C) \to \operatorname{Total}(D)`.
+This is the smooth counterpart of {name}`CategoryTheory.Functor.IsTopologicallyContinuous`, and a
+$`C^n` functor is continuous in that sense. A natural transformation $`\alpha : F \longrightarrow G`
+is $`C^n` when its components (the map {name}`CategoryTheory.NatTrans.totalApp` of $`\alpha`, from
+$`C` to {name}`Quiver.Total` $`D`) depend $`C^n` on the object. Smooth functors and natural
+transformations are the morphisms and 2-morphisms of Lie groupoids, and the morphisms that the Lie
+functor differentiates to morphisms of Lie algebroids.
 
 ## Main results
 
-* `CategoryTheory.Functor.isContMDiff_id`, `CategoryTheory.Functor.IsContMDiff.comp`: identities
-  and composites of `C^n` functors are `C^n`.
-* `CategoryTheory.Functor.isContMDiff_fst`, `CategoryTheory.Functor.isContMDiff_snd`,
-  `CategoryTheory.Functor.isContMDiff_iff_proj`, `CategoryTheory.Functor.IsContMDiff.prod'`,
-  `CategoryTheory.Functor.IsContMDiff.prod`: the functors of products of manifold categories.
-* `TauCeti.contMDiff_id_totalApp`, `TauCeti.contMDiff_comp_totalApp`,
-  `TauCeti.contMDiff_inv_totalApp`, `TauCeti.contMDiff_whiskerLeft_totalApp`,
-  `TauCeti.contMDiff_whiskerRight_totalApp`, `TauCeti.contMDiff_hcomp_totalApp`: identities,
-  vertical composites, inverses, whiskerings and horizontal composites of `C^n` natural
-  transformations are `C^n`; for transformations into Lie groupoids, this holds for `n ≤ ∞`.
-* `CategoryTheory.Functor.isContMDiff_iff_contMDiff_mapTotal_of_contMDiff_unit_source`,
-  `CategoryTheory.Functor.isContMDiff_iff_contMDiff_mapTotal`: when the source category has `C^n`
-  units and the target category a `C^n` source map, as between Lie groupoids for `n ≤ ∞`, a
-  functor is `C^n` as soon as it is `C^n` on total arrows, since the object map is recovered from
-  the arrow map through the units and the source map.
-* `CategoryTheory.Functor.isContMDiff_iff_of_natTrans`: for `n ≤ ∞`, two functors into a Lie
-  groupoid related by a `C^n` natural transformation are `C^n` together, since each is the
-  conjugate of the other by the components. The source category only needs `C^n` source and
+* {forward}`CategoryTheory.Functor.isContMDiff_id`,
+  {forward}`CategoryTheory.Functor.IsContMDiff.comp`: identities and composites of $`C^n` functors
+  are $`C^n`.
+* {forward}`CategoryTheory.Functor.isContMDiff_fst`,
+  {forward}`CategoryTheory.Functor.isContMDiff_snd`,
+  {forward}`CategoryTheory.Functor.isContMDiff_iff_proj`,
+  {forward}`CategoryTheory.Functor.IsContMDiff.prod'`,
+  {forward}`CategoryTheory.Functor.IsContMDiff.prod`: the functors of products of manifold
+  categories.
+* {forward}`TauCeti.contMDiff_id_totalApp`, {forward}`TauCeti.contMDiff_comp_totalApp`,
+  {forward}`TauCeti.contMDiff_inv_totalApp`, {forward}`TauCeti.contMDiff_whiskerLeft_totalApp`,
+  {forward}`TauCeti.contMDiff_whiskerRight_totalApp`, {forward}`TauCeti.contMDiff_hcomp_totalApp`:
+  identities, vertical composites, inverses, whiskerings and horizontal composites of $`C^n` natural
+  transformations are $`C^n`; for transformations into Lie groupoids, this holds for
+  $`n \le \infty`.
+* {forward}`CategoryTheory.Functor.isContMDiff_iff_contMDiff_mapTotal_of_contMDiff_unit_source`,
+  {forward}`CategoryTheory.Functor.isContMDiff_iff_contMDiff_mapTotal`: when the source category has
+  $`C^n` units and the target category a $`C^n` source map, as between Lie groupoids for
+  $`n \le \infty`, a functor is $`C^n` as soon as it is $`C^n` on total arrows, since the object map
+  is recovered from the arrow map through the units and the source map.
+* {forward}`CategoryTheory.Functor.isContMDiff_iff_of_natTrans`: for $`n \le \infty`, two functors
+  into a Lie groupoid related by a $`C^n` natural transformation are $`C^n` together, since each is
+  the conjugate of the other by the components. The source category only needs $`C^n` source and
   target maps.
 
-For the examples of `TauCeti.Geometry.Manifold.Groupoid.Examples`, smoothness of a functor is
-smoothness of the underlying map: a functor between unit groupoids or between pair groupoids is
-`C^n` exactly when it is `C^n` on objects (`TauCeti.UnitGroupoid.isContMDiff_iff`,
-`TauCeti.PairGroupoid.isContMDiff_iff`), and the functor `SingleObj.mapHom f` of a monoid
-homomorphism `f` is `C^n` exactly when `f` is (`TauCeti.OneObjectGroupoid.isContMDiff_mapHom_iff`).
-A natural transformation between functors into a pair groupoid is `C^n` exactly when both functors
-are `C^n` on objects (`TauCeti.PairGroupoid.contMDiff_totalApp_iff`).
+For the examples of {module}`TauCeti.Geometry.Manifold.Groupoid.Examples`, smoothness of a functor
+is smoothness of the underlying map: a functor between unit groupoids or between pair groupoids is
+$`C^n` exactly when it is $`C^n` on objects ({forward}`TauCeti.UnitGroupoid.isContMDiff_iff`,
+{forward}`TauCeti.PairGroupoid.isContMDiff_iff`), and the functor
+{name}`CategoryTheory.SingleObj.mapHom` $`f` of a monoid homomorphism $`f` is $`C^n` exactly when
+$`f` is ({forward}`TauCeti.OneObjectGroupoid.isContMDiff_mapHom_iff`). A natural transformation
+between functors into a pair groupoid is $`C^n` exactly when both functors are $`C^n` on objects
+({forward}`TauCeti.PairGroupoid.contMDiff_totalApp_iff`).
 
 ## References
 
-* K. C. H. Mackenzie, *General Theory of Lie Groupoids and Lie Algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General Theory of Lie Groupoids and Lie Algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Section 1.2.
-* I. Moerdijk and J. Mrčun, *Introduction to Foliations and Lie Groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to Foliations and Lie Groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.1.
 -/
 
@@ -83,26 +93,26 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω}
 
 variable (I I' J J' n) in
-/-- A functor between categories whose objects (modelled on `I` and `I'`) and total arrows
-(modelled on `J` and `J'`) are manifolds is `C^n` when it is `C^n` on objects and on total arrows.
-Smoothness on total arrows controls arrows whose endpoints vary. -/
+/-- A functor between categories whose objects (modelled on {lean}`I` and {lean}`I'`) and total
+arrows (modelled on {lean}`J` and {lean}`J'`) are manifolds is $`C^n` when it is $`C^n` on objects
+and on total arrows. Smoothness on total arrows controls arrows whose endpoints vary. -/
 structure IsContMDiff (K : C ⥤ D) : Prop where
-  /-- The object map is `C^n`. -/
+  /-- The object map is $`C^n`. -/
   contMDiff_obj : ContMDiff I I' n K.obj
-  /-- The map of total arrows is `C^n`. -/
+  /-- The map of total arrows is $`C^n`. -/
   contMDiff_mapTotal : ContMDiff J J' n K.toPrefunctor.mapTotal
 
-/-- The identity functor is `C^n`. -/
+/-- The identity functor is $`C^n`. -/
 @[simp]
 theorem isContMDiff_id : (𝟭 C).IsContMDiff I I J J n :=
   ⟨contMDiff_id, contMDiff_id⟩
 
-/-- A `C^n` functor is `C^m` for `m ≤ n`. -/
+/-- A $`C^n` functor is $`C^m` for $`m \le n`. -/
 theorem IsContMDiff.of_le {m : ℕ∞ω} {K : C ⥤ D} (hK : K.IsContMDiff I I' J J' n) (h : m ≤ n) :
     K.IsContMDiff I I' J J' m :=
   ⟨hK.contMDiff_obj.of_le h, hK.contMDiff_mapTotal.of_le h⟩
 
-/-- A `C^n` functor is continuous on objects and on total arrows. -/
+/-- A $`C^n` functor is continuous on objects and on total arrows. -/
 theorem IsContMDiff.isTopologicallyContinuous {K : C ⥤ D} (hK : K.IsContMDiff I I' J J' n) :
     K.IsTopologicallyContinuous :=
   ⟨hK.contMDiff_obj.continuous, hK.contMDiff_mapTotal.continuous⟩
@@ -113,14 +123,14 @@ variable {E'' H'' F'' G'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'
   [Category B] [TopologicalSpace B] [ChartedSpace H'' B] [TopologicalSpace (Quiver.Total B)]
   [ChartedSpace G'' (Quiver.Total B)]
 
-/-- A composite of `C^n` functors is `C^n`. -/
+/-- A composite of $`C^n` functors is $`C^n`. -/
 theorem IsContMDiff.comp {K : C ⥤ D} {L : D ⥤ B} (hK : K.IsContMDiff I I' J J' n)
     (hL : L.IsContMDiff I' I'' J' J'' n) : (K ⋙ L).IsContMDiff I I'' J J'' n :=
   ⟨hL.contMDiff_obj.comp hK.contMDiff_obj, hL.contMDiff_mapTotal.comp hK.contMDiff_mapTotal⟩
 
 /-! ### Products -/
 
-/-- The first projection of a product of manifold categories is `C^n`. -/
+/-- The first projection of a product of manifold categories is $`C^n`. -/
 @[simp]
 theorem isContMDiff_fst :
     (CategoryTheory.Prod.fst C D).IsContMDiff (I.prod I') I (J.prod J') J n :=
@@ -128,7 +138,7 @@ theorem isContMDiff_fst :
   -- definition of `Prefunctor.mapTotal`, so this is the first half of the smoothness of `id`.
   ⟨contMDiff_fst, (contMDiff_totalProd_iff.1 contMDiff_id).1⟩
 
-/-- The second projection of a product of manifold categories is `C^n`. -/
+/-- The second projection of a product of manifold categories is $`C^n`. -/
 @[simp]
 theorem isContMDiff_snd :
     (CategoryTheory.Prod.snd C D).IsContMDiff (I.prod I') I' (J.prod J') J' n :=
@@ -136,7 +146,7 @@ theorem isContMDiff_snd :
   -- definition of `Prefunctor.mapTotal`, so this is the second half of the smoothness of `id`.
   ⟨contMDiff_snd, (contMDiff_totalProd_iff.1 contMDiff_id).2⟩
 
-/-- A functor into a product of manifold categories is `C^n` exactly when both of its components
+/-- A functor into a product of manifold categories is $`C^n` exactly when both of its components
 are. -/
 theorem isContMDiff_iff_proj (K : B ⥤ C × D) :
     K.IsContMDiff I'' (I.prod I') J'' (J.prod J') n ↔
@@ -148,13 +158,13 @@ theorem isContMDiff_iff_proj (K : B ⥤ C × D) :
   -- projections, by definition of the composite prefunctors.
   exact contMDiff_totalProd_iff.2 ⟨h₁.contMDiff_mapTotal, h₂.contMDiff_mapTotal⟩
 
-/-- Pairing `C^n` functors with a common source gives a `C^n` functor. -/
+/-- Pairing $`C^n` functors with a common source gives a $`C^n` functor. -/
 theorem IsContMDiff.prod' {K : B ⥤ C} {L : B ⥤ D} (hK : K.IsContMDiff I'' I J'' J n)
     (hL : L.IsContMDiff I'' I' J'' J' n) :
     (K.prod' L).IsContMDiff I'' (I.prod I') J'' (J.prod J') n :=
   (isContMDiff_iff_proj _).2 ⟨hK, hL⟩
 
-/-- The product of two `C^n` functors is `C^n`. -/
+/-- The product of two $`C^n` functors is $`C^n`. -/
 theorem IsContMDiff.prod {E₃ H₃ F₃ G₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃]
     [TopologicalSpace H₃] {I₃ : ModelWithCorners 𝕜 E₃ H₃} [NormedAddCommGroup F₃]
     [NormedSpace 𝕜 F₃] [TopologicalSpace G₃] {J₃ : ModelWithCorners 𝕜 F₃ G₃} {A : Type*}
@@ -164,8 +174,8 @@ theorem IsContMDiff.prod {E₃ H₃ F₃ G₃ : Type*} [NormedAddCommGroup E₃]
     (K.prod L).IsContMDiff (I''.prod I₃) (I.prod I') (J''.prod J₃) (J.prod J') n :=
   (isContMDiff_fst.comp hK).prod' (isContMDiff_snd.comp hL)
 
-/-- With `C^n` units on the source category and a `C^n` source map on the target category, a
-functor is `C^n` as soon as it is `C^n` on total arrows: the image of an object is the source of
+/-- With $`C^n` units on the source category and a $`C^n` source map on the target category, a
+functor is $`C^n` as soon as it is $`C^n` on total arrows: the image of an object is the source of
 the image of its unit. No invertibility of arrows is needed. -/
 theorem isContMDiff_iff_contMDiff_mapTotal_of_contMDiff_unit_source (K : C ⥤ D)
     (hu : ContMDiff I J n fun x : C ↦ (⟨x, x, 𝟙 x⟩ : Quiver.Total C))
@@ -194,16 +204,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (Quiver.Total D)] [ChartedSpace G (Quiver.Total D)]
   {n : ℕ∞ω}
 
-/-- Left whiskering a `C^n` natural transformation by a functor which is `C^n` on objects gives a
-`C^n` natural transformation. -/
+/-- Left whiskering a $`C^n` natural transformation by a functor which is $`C^n` on objects gives a
+$`C^n` natural transformation. -/
 theorem contMDiff_whiskerLeft_totalApp [TopologicalSpace C] [ChartedSpace H'' C]
     {I' : ModelWithCorners 𝕜 E'' H''} {L : B ⥤ C} {K K' : C ⥤ D} {α : K ⟶ K'}
     (hL : ContMDiff I I' n L.obj) (hα : ContMDiff I' J' n α.totalApp) :
     ContMDiff I J' n (Functor.whiskerLeft L α).totalApp :=
   (hα.comp hL).congr fun x ↦ NatTrans.whiskerLeft_totalApp L α x
 
-/-- Right whiskering a `C^n` natural transformation by a functor which is `C^n` on total arrows
-gives a `C^n` natural transformation. -/
+/-- Right whiskering a $`C^n` natural transformation by a functor which is $`C^n` on total arrows
+gives a $`C^n` natural transformation. -/
 theorem contMDiff_whiskerRight_totalApp [TopologicalSpace (Quiver.Total C)]
     [ChartedSpace H'' (Quiver.Total C)] {J'' : ModelWithCorners 𝕜 E'' H''} {K K' : B ⥤ C}
     {α : K ⟶ K'} {L : C ⥤ D} (hα : ContMDiff I J'' n α.totalApp)
@@ -230,24 +240,24 @@ variable [FiniteDimensional ℝ F] [I'.Boundaryless] [FiniteDimensional ℝ F'] 
   {C : Type*} [Category C] [TopologicalSpace C] [ChartedSpace H C] {K L P : C ⥤ D}
 
 include J' in
-/-- For `n ≤ ∞`, the identity transformation of a functor into a Lie groupoid which is `C^n` on
-objects is `C^n`: its components are the units at the images of objects. -/
+/-- For $`n \le \infty`, the identity transformation of a functor into a Lie groupoid which is
+$`C^n` on objects is $`C^n`: its components are the units at the images of objects. -/
 theorem contMDiff_id_totalApp (hn : n ≤ ∞) (hK : ContMDiff I I' n K.obj) :
     ContMDiff I J' n (NatTrans.totalApp (𝟙 K)) :=
   (((IsLieGroupoid.contMDiff_unit (I := I') (J := J') (C := D)).of_le hn).comp hK).congr
     fun x ↦ NatTrans.id_totalApp K x
 
 include I' in
-/-- For `n ≤ ∞`, the vertical composite of two `C^n` natural transformations into a Lie groupoid is
-`C^n`: its components are composites of the components. -/
+/-- For $`n \le \infty`, the vertical composite of two $`C^n` natural transformations into a Lie
+groupoid is $`C^n`: its components are composites of the components. -/
 theorem contMDiff_comp_totalApp (hn : n ≤ ∞) {α : K ⟶ L} {β : L ⟶ P}
     (hα : ContMDiff I J' n α.totalApp) (hβ : ContMDiff I J' n β.totalApp) :
     ContMDiff I J' n (α ≫ β).totalApp :=
   (ContMDiff.totalComp I' J' D hn hα hβ fun _ ↦ rfl).congr fun x ↦ NatTrans.comp_totalApp α β x
 
 include I' in
-/-- For `n ≤ ∞`, the inverse of a `C^n` natural isomorphism between functors into a Lie groupoid is
-`C^n`: its components are the inverses of the components. -/
+/-- For $`n \le \infty`, the inverse of a $`C^n` natural isomorphism between functors into a Lie
+groupoid is $`C^n`: its components are the inverses of the components. -/
 theorem contMDiff_inv_totalApp (hn : n ≤ ∞) {α : K ⟶ L} [IsIso α]
     (hα : ContMDiff I J' n α.totalApp) : ContMDiff I J' n (inv α).totalApp :=
   (((IsLieGroupoid.contMDiff_inverse (I := I') (J := J') (C := D)).of_le hn).comp hα).congr
@@ -271,9 +281,9 @@ variable {E'' H'' F'' G'' : Type*}
   [IsManifold J'' ∞ (Quiver.Total D')] [IsLieGroupoid I'' J'' D']
 
 include I'' in
-/-- For `n ≤ ∞`, the horizontal composite `α ◫ β` of `C^n` natural transformations, with `β`
-between functors into a Lie groupoid, is `C^n` when the source functor of `β` is `C^n` on total
-arrows and the target functor of `α` is `C^n` on objects. -/
+/-- For $`n \le \infty`, the horizontal composite {lean}`α ◫ β` of $`C^n` natural transformations,
+with {lean}`β` between functors into a Lie groupoid, is $`C^n` when the source functor of {lean}`β`
+is $`C^n` on total arrows and the target functor of {lean}`α` is $`C^n` on objects. -/
 theorem contMDiff_hcomp_totalApp (hn : n ≤ ∞) {K K' : C ⥤ D} {L L' : D ⥤ D'} {α : K ⟶ K'}
     {β : L ⟶ L'} (hα : ContMDiff I J' n α.totalApp) (hβ : ContMDiff I' J'' n β.totalApp)
     (hL : ContMDiff J' J'' n L.toPrefunctor.mapTotal) (hK' : ContMDiff I I' n K'.obj) :
@@ -304,8 +314,8 @@ variable {E H E' H' F G F' G' : Type*}
   [IsManifold J' ∞ (Quiver.Total D)] [IsLieGroupoid I' J' D]
   {n : ℕ∞ω}
 
-/-- For `n ≤ ∞`, a functor between Lie groupoids is `C^n` as soon as it is `C^n` on total arrows:
-the image of an object is the source of the image of its unit. -/
+/-- For $`n \le \infty`, a functor between Lie groupoids is $`C^n` as soon as it is $`C^n` on total
+arrows: the image of an object is the source of the image of its unit. -/
 theorem isContMDiff_iff_contMDiff_mapTotal [FiniteDimensional ℝ E] [I.Boundaryless]
     [FiniteDimensional ℝ E'] [J.Boundaryless] [IsGroupoid C] [IsManifold I ∞ C]
     [IsManifold J ∞ (Quiver.Total C)] [IsLieGroupoid I J C] (hn : n ≤ ∞) (K : C ⥤ D) :
@@ -314,11 +324,11 @@ theorem isContMDiff_iff_contMDiff_mapTotal [FiniteDimensional ℝ E] [I.Boundary
     ((IsLieGroupoid.contMDiff_unit (I := I) (J := J) (C := C)).of_le hn)
     ((IsLieGroupoid.contMDiff_source (I := I') (J := J') (C := D)).of_le hn)
 
-/-- For `n ≤ ∞`, a functor into a Lie groupoid related to a `C^n` functor by a `C^n` natural
-transformation `α` is `C^n`: the image of an object is the target of the component of `α` there,
-and the image of an arrow `a` under the second functor is its image under the first, conjugated by
-the components of `α` at the endpoints of `a`. The source category only needs `C^n` source and
-target maps. -/
+/-- For $`n \le \infty`, a functor into a Lie groupoid related to a $`C^n` functor by a $`C^n`
+natural transformation {lean}`α` is $`C^n`: the image of an object is the target of the component of
+{lean}`α` there, and the image of an arrow $`a` under the second functor is its image under the
+first, conjugated by the components of {lean}`α` at the endpoints of $`a`. The source category only
+needs $`C^n` source and target maps. -/
 theorem IsContMDiff.of_natTrans (hn : n ≤ ∞)
     (hs : ContMDiff J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : ContMDiff J I n (Quiver.Total.right : Quiver.Total C → C)) {K L : C ⥤ D} (α : K ⟶ L)
@@ -332,8 +342,8 @@ theorem IsContMDiff.of_natTrans (hn : n ≤ ∞)
     fun a ↦ (Quiver.Total.comp_left (K.toPrefunctor.mapTotal a) (α.totalApp a.right) rfl).symm
     ).congr fun a ↦ NatTrans.mapTotal_eq_comp_comp α a
 
-/-- For `n ≤ ∞`, two functors into a Lie groupoid related by a `C^n` natural transformation are
-`C^n` together. The source category only needs `C^n` source and target maps. -/
+/-- For $`n \le \infty`, two functors into a Lie groupoid related by a $`C^n` natural transformation
+are $`C^n` together. The source category only needs $`C^n` source and target maps. -/
 theorem isContMDiff_iff_of_natTrans (hn : n ≤ ∞)
     (hs : ContMDiff J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : ContMDiff J I n (Quiver.Total.right : Quiver.Total C → C)) {K L : C ⥤ D} (α : K ⟶ L)
@@ -356,7 +366,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   {n : ℕ∞ω}
 
-/-- A functor between unit groupoids is `C^n` exactly when it is `C^n` on objects, since every
+/-- A functor between unit groupoids is $`C^n` exactly when it is $`C^n` on objects, since every
 arrow is the unit at its source. -/
 theorem UnitGroupoid.isContMDiff_iff (K : Discrete M ⥤ Discrete N) :
     K.IsContMDiff I I' I I' n ↔ ContMDiff I I' n K.obj := by
@@ -367,8 +377,8 @@ theorem UnitGroupoid.isContMDiff_iff (K : Discrete M ⥤ Discrete N) :
     (objectDiffeomorph I n M).symm.contMDiff).congr fun x ↦ ?_
   simp
 
-/-- A functor between pair groupoids is `C^n` exactly when it is `C^n` on objects, since the arrow
-from `x` to `y` is the pair `(y, x)`. -/
+/-- A functor between pair groupoids is $`C^n` exactly when it is $`C^n` on objects, since the arrow
+from $`x` to $`y` is the pair $`(y, x)`. -/
 theorem PairGroupoid.isContMDiff_iff (K : Codiscrete M ⥤ Codiscrete N) :
     K.IsContMDiff I I' (I.prod I) (I'.prod I') n ↔ ContMDiff I I' n K.obj := by
   refine ⟨fun hK ↦ hK.contMDiff_obj, fun hK ↦ ⟨hK, ?_⟩⟩
@@ -379,8 +389,9 @@ theorem PairGroupoid.isContMDiff_iff (K : Codiscrete M ⥤ Codiscrete N) :
   refine (hf.prodMap hf).congr fun p ↦ ?_
   simp [Prod.map]
 
-/-- A natural transformation between functors into a pair groupoid is `C^n` exactly when both
-functors are `C^n` on objects: its component at `x` is the unique arrow `K.obj x ⟶ L.obj x`. -/
+/-- A natural transformation between functors into a pair groupoid is $`C^n` exactly when both
+functors are $`C^n` on objects: its component at $`x` is the unique arrow
+$`K(x) \longrightarrow L(x)`. -/
 theorem PairGroupoid.contMDiff_totalApp_iff {E'' H'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace 𝕜 E''] [TopologicalSpace H''] {J : ModelWithCorners 𝕜 E'' H''} {C : Type*}
     [Category C] [TopologicalSpace C] [ChartedSpace H'' C] {K L : C ⥤ Codiscrete N}
@@ -391,8 +402,8 @@ theorem PairGroupoid.contMDiff_totalApp_iff {E'' H'' : Type*} [NormedAddCommGrou
     ← (objectDiffeomorph I' n N).contMDiff_diffeomorph_comp_iff le_rfl (f := L.obj), and_comm]
   exact and_congr (contMDiff_congr fun x ↦ by simp) (contMDiff_congr fun x ↦ by simp)
 
-/-- The functor `SingleObj.mapHom f` between one-object groupoids of a monoid homomorphism `f` is
-`C^n` exactly when `f` is `C^n`. -/
+/-- The functor {name}`CategoryTheory.SingleObj.mapHom` $`f` between one-object groupoids of a
+monoid homomorphism {lean}`f` is $`C^n` exactly when {lean}`f` is $`C^n`. -/
 theorem OneObjectGroupoid.isContMDiff_mapHom_iff {G G' : Type*} [TopologicalSpace G]
     [ChartedSpace H G] [TopologicalSpace G'] [ChartedSpace H' G'] [Monoid G] [Monoid G']
     (f : G →* G') :

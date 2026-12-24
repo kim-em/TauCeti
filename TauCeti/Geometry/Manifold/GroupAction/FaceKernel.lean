@@ -11,47 +11,51 @@ import TauCeti.Analysis.Calculus.GroupAction.FaceKernel
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Geometry.Manifold.GroupAction.Straightening
 import TauCeti.Topology.OpenPartialHomeomorph.CornerFace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces detect the ineffective kernel of a finite smooth action
 
-Let a finite group `G` act by `C^n` maps, `1 ≤ n`, on a manifold `M` without boundary, modelled
-on a real Banach space, and let `x` be a common fixed point. Let `ρ : ι → M → ℝ` be finitely many
-locally invariant functions, `C¹` at `x`, whose differentials at `x` are linearly independent for
-the labels active at `x`, that is, those with `ρ i x = 0`. For a set `s` of labels, the face
-`{y | (∀ i, 0 ≤ ρ i y) ∧ ∀ i ∈ s, ρ i y = 0}` is a corner of the domain cut out by the
-inequalities `0 ≤ ρ i`.
+Let a finite group $`G` act by $`C^n` maps, $`1 \le n`, on a manifold $`M` without boundary,
+modelled on a real Banach space, and let $`x` be a common fixed point. Let
+$`\rho : \iota \to M \to \mathbb{R}` be finitely many locally invariant functions, $`C^1` at $`x`,
+whose differentials at $`x` are linearly independent for the labels active at $`x`, that is, those
+with $`\rho i x = 0`. For a set $`s` of labels, the face
+$`\{y \mid (\forall i, 0 \le \rho(i, y)) \land \forall i \in s, \rho(i, y) = 0\}` is a corner of the
+domain cut out by the inequalities $`0 \le \rho i`.
 
-If `x` lies on this face, an element of `G` acts as the identity near `x` exactly when it acts as
-the identity on the face near `x` (`TauCeti.eventually_nhdsWithin_face_smul_eq_iff`). So the
-germ kernel of the action at `x`, the subgroup of elements acting as the identity near `x`, is
-also the germ kernel of the action on every face through `x`, including faces of codimension
-greater than one and at corners where further labels are active. No faithfulness is assumed:
-the statement concerns the actual group elements, including those acting trivially everywhere.
+If $`x` lies on this face, an element of $`G` acts as the identity near $`x` exactly when it acts as
+the identity on the face near $`x` ({forward}`TauCeti.eventually_nhdsWithin_face_smul_eq_iff`). So
+the germ kernel of the action at $`x`, the subgroup of elements acting as the identity near $`x`, is
+also the germ kernel of the action on every face through $`x`, including faces of codimension
+greater than one and at corners where further labels are active. No faithfulness is assumed: the
+statement concerns the actual group elements, including those acting trivially everywhere.
 
-Preserving each `ρ i` individually is essential. A reflection fixing a hypersurface pointwise is
+Preserving each $`\rho i` individually is essential. A reflection fixing a hypersurface pointwise is
 not the identity near it; it does not preserve a defining function of that hypersurface, it
 negates it.
 
-The proof combines three local results. Smooth Bochner linearization and equivariant
-straightening of the active defining functions give a chart at `x` in which `G` acts linearly and
-these functions are linear coordinates (`TauCeti.exists_equivariant_straightened_chart`). So near
-`x` the face is the image of a convex cone in the kernel of its normal coordinates
-(`OpenPartialHomeomorph.tendsto_symm_nhdsWithin_face`), with nonempty interior there
-(`TauCeti.uniqueDiffOn_ker_setOf_nonneg`). Finally, an element of finite order preserving linear
-normal coordinates and fixing such a cone near the origin is the identity near the origin
-(`OpenPartialHomeomorph.eventually_smul_eq_iff_on_ker`).
+The proof combines three local results. Smooth Bochner linearization and equivariant straightening
+of the active defining functions give a chart at $`x` in which $`G` acts linearly and these
+functions are linear coordinates ({name}`TauCeti.exists_equivariant_straightened_chart`). So near
+$`x` the face is the image of a convex cone in the kernel of its normal coordinates
+({name}`OpenPartialHomeomorph.tendsto_symm_nhdsWithin_face`), with nonempty interior there
+({name}`TauCeti.uniqueDiffOn_ker_setOf_nonneg`). Finally, an element of finite order preserving
+linear normal coordinates and fixing such a cone near the origin is the identity near the origin
+({name}`OpenPartialHomeomorph.eventually_smul_eq_iff_on_ker`).
 
 ## Main results
 
-* `TauCeti.eventually_nhdsWithin_face_smul_eq_iff`: an element acts as the identity near `x`
-  exactly when it acts as the identity on a face through `x` near `x`.
+* {forward}`TauCeti.eventually_nhdsWithin_face_smul_eq_iff`: an element acts as the identity near
+  $`x` exactly when it acts as the identity on a face through $`x` near $`x`.
 
 ## References
 
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46
   (1945), 372–381.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 1.
 -/
 
@@ -67,11 +71,11 @@ variable {E H M G ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Comple
   [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞} [IsManifold I n M]
   [Group G] [Finite G] [MulAction G M] [Finite ι]
 
-/-- **Faces detect the germ kernel.** Let a finite group act by `C^n` maps, `1 ≤ n`, fixing `x`,
-and let the functions `ρ i` be locally invariant and `C¹` at `x`, with linearly independent
-differentials at `x` for the labels active at `x`. If `x` lies on the face of a set `s` of labels,
-then an element `g` acts as the identity on this face near `x` exactly when it acts as the
-identity near `x`. -/
+/-- *Faces detect the germ kernel.* Let a finite group act by $`C^n` maps, $`1 \le n`, fixing
+{lean}`x`, and let the functions $`\rho i` be locally invariant and $`C^1` at {lean}`x`, with
+linearly independent differentials at {lean}`x` for the labels active at {lean}`x`. If {lean}`x`
+lies on the face of a set {lean}`s` of labels, then an element {lean}`g` acts as the identity on
+this face near {lean}`x` exactly when it acts as the identity near {lean}`x`. -/
 theorem eventually_nhdsWithin_face_smul_eq_iff
     (hsmooth : ∀ g : G, ContMDiff I I n fun y : M ↦ g • y) (hn : 1 ≤ n)
     {x : M} (hx : ∀ g : G, g • x = x) {ρ : ι → M → ℝ}

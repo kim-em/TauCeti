@@ -11,73 +11,83 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonom
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative.Parallel.Holonomy
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel sections of a flat connection are the invariants of its holonomy representation
 
-Let `A` be a flat connection form on a smooth principal `G`-bundle `P → B` over a connected
-finite-dimensional base without boundary, with Lie algebra `𝔤`, and fix a point `x₀` of the total
-space over `b`. Its holonomy representation `ρ : π₁(B, b) →* G`
-(`TauCeti.PrincipalBundle.WithHorizontalLeafTopology.holonomy`) is defined on homotopy classes of
-continuous loops, through the covering of the base by the total space with the leaf topology of
-`A`. Composed with the adjoint representation it makes `𝔤` a representation `𝔤_(Ad ρ)` of the
-fundamental group. This file proves that evaluation at `x₀` identifies the parallel sections of the
-adjoint bundle, the space `H⁰_A(B; ad P) = ker (d_A : Ω⁰(B; ad P) → Ω¹(B; ad P))`, with the
-invariants of this representation, the degree-zero group cohomology `H⁰(π₁(B, b); 𝔤_(Ad ρ))`:
+Let $`A` be a flat connection form on a smooth principal $`G`-bundle $`P \to B` over a connected
+finite-dimensional base without boundary, with Lie algebra $`\mathfrak{g}`, and fix a point $`x_0`
+of the total space over $`b`. Its holonomy representation $`\rho`, a group homomorphism from
+$`\pi_1(B, b)` to $`G` ({name}`TauCeti.PrincipalBundle.WithHorizontalLeafTopology.holonomy`) is
+defined on homotopy classes of continuous loops, through the covering of the base by the total space
+with the leaf topology of $`A`. Composed with the adjoint representation it makes $`\mathfrak{g}` a
+representation $`\mathfrak{g}_{\operatorname{Ad} \rho}` of the fundamental group. This file proves
+that evaluation at $`x_0` identifies the parallel sections of the adjoint bundle, the space
+$`H^0_A(B; \operatorname{ad} P) = \ker(d_A : \Omega^0(B; \operatorname{ad} P) \to \Omega^1(B; \operatorname{ad} P))`,
+with the invariants of this representation, the degree-zero group cohomology
+$`H^0(\pi_1(B, b); \mathfrak{g}_{\operatorname{Ad} \rho})`:
 
-`H⁰_A(B; ad P) ≃ 𝔤^(Ad ρ)`
+$`H^0_A(B; \operatorname{ad} P) \simeq \mathfrak{g}^{\operatorname{Ad} \rho}`
 
-(`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivInvariants`). This is the
-comparison of the de Rham cohomology of the deformation complex of a flat connection with the
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivInvariants`). This is
+the comparison of the de Rham cohomology of the deformation complex of a flat connection with the
 group cohomology of its holonomy representation, in degree zero.
 
-Evaluation at `x₀` already identifies `H⁰_A(B; ad P)` with the holonomy invariants
-(`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`), the elements of `𝔤`
-fixed by the adjoint action of the holonomies along `C²` loops
-(`TauCeti.PrincipalBundle.holonomyInvariants`). So it suffices to compare the two ways of fixing
-`𝔤`, by the holonomies of `C²` loops and by the holonomy representation of the classes of all
-continuous loops.
+Evaluation at $`x_0` already identifies $`H^0_A(B; \operatorname{ad} P)` with the holonomy
+invariants ({name}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv`), the
+elements of $`\mathfrak{g}` fixed by the adjoint action of the holonomies along $`C^2` loops
+({name}`TauCeti.PrincipalBundle.holonomyInvariants`). So it suffices to compare the two ways of
+fixing $`\mathfrak{g}`, by the holonomies of $`C^2` loops and by the holonomy representation of the
+classes of all continuous loops.
 
-* **`C²` holonomies are values of the holonomy representation.** A `C²` loop from time `s` to
-  time `t`, reparametrized affinely to `[0, 1]`, is a continuous loop whose class the holonomy
-  representation sends to the holonomy of the `C²` loop
-  (`TauCeti.PrincipalBundle.WithHorizontalLeafTopology.holonomySet_subset_range_holonomy`, in the
-  file on the holonomy representation).
-* **Parallel sections are locally constant on the leaves.** On the image of a horizontal local
-  section `s` over an open set `U`, a parallel section `ξ` has zero derivative along `ds`, so
-  `ξ ∘ s` is locally constant; these images form a basis of the leaf topology of a flat
-  connection, so `ξ` is locally constant for the leaf topology
-  (`WithHorizontalLeafTopology.isLocallyConstant_apply_of_gaugeCovariantDeriv_eq_zero`, in the
-  namespace `TauCeti.PrincipalBundle`).
-* **Parallel sections are invariant under the holonomy representation.** The lift through `x₀` of a
-  continuous loop is continuous for the leaf topology and ends at `x₀ · ρ(γ)`, so
-  `ξ(x₀) = ξ(x₀ · ρ(γ)) = Ad(ρ(γ)⁻¹) ξ(x₀)`
-  (`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_mem_invariants`). No `C²`
-  representative of the loop is needed.
+* *$`C^2` holonomies are values of the holonomy representation.* A $`C^2` loop from time $`s` to
+  time $`t`, reparametrized affinely to $`[0, 1]`, is a continuous loop whose class the holonomy
+  representation sends to the holonomy of the $`C^2` loop
+  ({name}`TauCeti.PrincipalBundle.WithHorizontalLeafTopology.holonomySet_subset_range_holonomy`, in
+  the file on the holonomy representation).
+* *Parallel sections are locally constant on the leaves.* On the image of a horizontal local section
+  $`s` over an open set $`U`, a parallel section $`\xi` has zero derivative along $`ds`, so
+  $`\xi \circ s` is locally constant; these images form a basis of the leaf topology of a flat
+  connection, so $`\xi` is locally constant for the leaf topology
+  ({forward (full := TauCeti.PrincipalBundle.WithHorizontalLeafTopology.isLocallyConstant_apply_of_gaugeCovariantDeriv_eq_zero)}`WithHorizontalLeafTopology.isLocallyConstant_apply_of_gaugeCovariantDeriv_eq_zero`,
+  in the namespace {name}`TauCeti.PrincipalBundle`).
+* *Parallel sections are invariant under the holonomy representation.* The lift through $`x_0` of a
+  continuous loop is continuous for the leaf topology and ends at $`x_0 \cdot \rho(\gamma)`, so
+  $`\xi(x_0) = \xi(x_0 \cdot \rho(\gamma)) = \operatorname{Ad}(\rho(\gamma)^{-1}) \xi(x_0)`
+  ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_mem_invariants`). No
+  $`C^2` representative of the loop is needed.
 
-Together, the holonomy invariants are exactly the invariants of `𝔤_(Ad ρ)`
-(`TauCeti.PrincipalBundle.IsConnectionForm.holonomyInvariants_eq_invariants`), and
-`dim H⁰_A(B; ad P) = dim 𝔤^(Ad ρ)`
-(`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq_finrank_invariants`).
+Together, the holonomy invariants are exactly the invariants of
+$`\mathfrak{g}_{\operatorname{Ad} \rho}`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.holonomyInvariants_eq_invariants`), and
+$`\dim H^0_A(B; \operatorname{ad} P) = \dim \mathfrak{g}^{\operatorname{Ad} \rho}`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.finrank_ker_adCovariantDeriv_eq_finrank_invariants`).
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_mem_invariants`: the value at
-  `x₀` of a parallel section is an invariant of `𝔤_(Ad ρ)`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.holonomyInvariants_eq_invariants`: the holonomy
-  invariants of a flat connection are the invariants of `𝔤_(Ad ρ)`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv_eq_invariants`: the
-  values at `x₀` of the parallel sections of the adjoint bundle are the invariants of `𝔤_(Ad ρ)`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivInvariants`: evaluation at
-  `x₀` as a linear isomorphism `H⁰_A(B; ad P) ≃ 𝔤^(Ad ρ)`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.evalKerAdCovariantDeriv_mem_invariants`: the
+  value at $`x_0` of a parallel section is an invariant of $`\mathfrak{g}_{\operatorname{Ad} \rho}`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.holonomyInvariants_eq_invariants`: the holonomy
+  invariants of a flat connection are the invariants of $`\mathfrak{g}_{\operatorname{Ad} \rho}`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.range_evalKerAdCovariantDeriv_eq_invariants`:
+  the values at $`x_0` of the parallel sections of the adjoint bundle are the invariants of
+  $`\mathfrak{g}_{\operatorname{Ad} \rho}`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.kerAdCovariantDerivEquivInvariants`: evaluation
+  at $`x_0` as a linear isomorphism
+  $`H^0_A(B; \operatorname{ad} P) \simeq \mathfrak{g}^{\operatorname{Ad} \rho}`.
 
 ## References
 
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philos. Trans.
-  Roy. Soc. London Ser. A 308 (1983), 523–615, Section 6 (the deformation complex of a flat
-  connection and the cohomology of the fundamental group with coefficients in `𝔤_(Ad ρ)`).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke Math. J. 80
-  (1995), 737–756, §1 (the de Rham and group cohomology of `𝔤_(Ad ρ)` in low degrees).
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philos. Trans. Roy.
+  Soc. London Ser. A 308 (1983), 523–615, Section 6 (the deformation complex of a flat connection
+  and the cohomology of the fundamental group with coefficients in
+  $`\mathfrak{g}_{\operatorname{Ad} \rho}`).
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke Math. J. 80
+  (1995), 737–756, §1 (the de Rham and group cohomology of $`\mathfrak{g}_{\operatorname{Ad} \rho}`
+  in low degrees).
 -/
 
 public section
@@ -111,9 +121,9 @@ section Flat
 
 variable [FiniteDimensional ℝ EB] [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
 
-/-- **A parallel section is locally constant on the leaves of a flat connection**: for a flat
-connection form `A` and a zero-form `ξ` with `d_A ξ = 0`, the map `ξ` is locally constant on the
-total space with the leaf topology of `A`. -/
+/-- *A parallel section is locally constant on the leaves of a flat connection*: for a flat
+connection form {lean}`A` and a zero-form {lean}`ξ` with $`d_A \xi = 0`, the map {lean}`ξ` is
+locally constant on the total space with the leaf topology of {lean}`A`. -/
 theorem isLocallyConstant_apply_of_gaugeCovariantDeriv_eq_zero
     (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆) (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0) {ξ : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 0}
@@ -140,16 +150,17 @@ end Flat
 
 end WithHorizontalLeafTopology
 
-/-! ### The parallel sections are the invariants of `𝔤_(Ad ρ)` -/
+/-! ### The parallel sections are the invariants of $`\mathfrak{g}_{\operatorname{Ad} \rho}` -/
 
 namespace IsConnectionForm
 
 variable [FiniteDimensional ℝ EB] [FiniteDimensional ℝ EG] [IB.Boundaryless] [IG.Boundaryless]
   (hβ : ∀ a b : GroupLieAlgebra IG G, β a b = ⁅a, b⁆)
 
-/-- **A parallel section is invariant under the holonomy representation**: for a flat connection
-form `A`, a parallel section `ξ` of the adjoint bundle and a point `x₀` over `b`, the value `ξ(x₀)`
-is fixed by the adjoint action of the holonomy `ρ(γ)` of every class `γ ∈ π₁(B, b)`. -/
+/-- *A parallel section is invariant under the holonomy representation*: for a flat connection form
+{lean}`A`, a parallel section {lean}`ξ` of the adjoint bundle and a point {lean}`x₀` over {lean}`b`,
+the value $`\xi(x_0)` is fixed by the adjoint action of the holonomy $`\rho(\gamma)` of every class
+$`\gamma \in \pi_1(B, b)`. -/
 theorem evalKerAdCovariantDeriv_mem_invariants (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0)
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}
@@ -187,10 +198,11 @@ theorem evalKerAdCovariantDeriv_mem_invariants (hA : IsConnectionForm A)
 variable [CompleteSpace EG] [T2Space G] [BoundarylessManifold IG G]
 
 include hβ in
-/-- **The holonomy invariants of a flat connection are the invariants of `𝔤_(Ad ρ)`.** Over a
-connected finite-dimensional base without boundary, an element of the Lie algebra is fixed by the
-adjoint action of the holonomies of `A` along the `C²` loops based at `x₀` exactly when it is
-fixed by the adjoint action of the holonomy representation `ρ` of `π₁(B, b)` based at `x₀`. -/
+/-- *The holonomy invariants of a flat connection are the invariants of
+$`\mathfrak{g}_{\operatorname{Ad} \rho}`.* Over a connected finite-dimensional base without
+boundary, an element of the Lie algebra is fixed by the adjoint action of the holonomies of
+{lean}`A` along the $`C^2` loops based at {lean}`x₀` exactly when it is fixed by the adjoint action
+of the holonomy representation $`\rho` of $`\pi_1(B, b)` based at {lean}`x₀`. -/
 theorem holonomyInvariants_eq_invariants [PreconnectedSpace B] (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0)
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}
@@ -211,10 +223,11 @@ theorem holonomyInvariants_eq_invariants [PreconnectedSpace B] (hA : IsConnectio
     simpa only [MonoidHom.comp_apply, Lie.adjointRepresentation_apply] using
       (Representation.mem_invariants _ _).1 hv γ
 
-/-- **The values of the parallel sections are the invariants of `𝔤_(Ad ρ)`.** Over a connected
-finite-dimensional base without boundary, the values at `x₀` of the parallel sections of the
-adjoint bundle of a flat connection are exactly the elements of the Lie algebra fixed by the
-adjoint action of its holonomy representation based at `x₀`. -/
+/-- *The values of the parallel sections are the invariants of
+$`\mathfrak{g}_{\operatorname{Ad} \rho}`.* Over a connected finite-dimensional base without
+boundary, the values at {lean}`x₀` of the parallel sections of the adjoint bundle of a flat
+connection are exactly the elements of the Lie algebra fixed by the adjoint action of its holonomy
+representation based at {lean}`x₀`. -/
 theorem range_evalKerAdCovariantDeriv_eq_invariants [PreconnectedSpace B]
     (hA : IsConnectionForm A) (hF : gaugeCurvature β A = 0)
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}
@@ -225,10 +238,11 @@ theorem range_evalKerAdCovariantDeriv_eq_invariants [PreconnectedSpace B]
   (hA.range_evalKerAdCovariantDeriv hβ x₀).trans
     (hA.holonomyInvariants_eq_invariants hβ hF hp x₀ hx₀)
 
-/-- **`H⁰_A(B; ad P) ≃ H⁰(π₁(B, b); 𝔤_(Ad ρ))`.** Over a connected finite-dimensional base without
-boundary, evaluation at `x₀` is a linear isomorphism from the parallel sections of the adjoint
-bundle of a flat connection onto the invariants of the adjoint action of its holonomy
-representation based at `x₀`. -/
+/-- *$`H^0_A(B; \operatorname{ad} P) \simeq`
+$`H^0(\pi_1(B, b); \mathfrak{g}_{\operatorname{Ad} \rho})`.*
+Over a connected finite-dimensional base without boundary, evaluation at {lean}`x₀` is a linear
+isomorphism from the parallel sections of the adjoint bundle of a flat connection onto the
+invariants of the adjoint action of its holonomy representation based at {lean}`x₀`. -/
 def kerAdCovariantDerivEquivInvariants [PreconnectedSpace B] (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0)
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}
@@ -239,8 +253,8 @@ def kerAdCovariantDerivEquivInvariants [PreconnectedSpace B] (hA : IsConnectionF
   (hA.kerAdCovariantDerivEquivHolonomyInvariants hβ x₀).trans
     (LinearEquiv.ofEq _ _ (hA.holonomyInvariants_eq_invariants hβ hF hp x₀ hx₀))
 
-/-- The isomorphism of `H⁰_A(B; ad P)` with the invariants of `𝔤_(Ad ρ)` is evaluation at
-`x₀`. -/
+/-- The isomorphism of $`H^0_A(B; \operatorname{ad} P)` with the invariants of
+$`\mathfrak{g}_{\operatorname{Ad} \rho}` is evaluation at {lean}`x₀`. -/
 @[simp]
 theorem kerAdCovariantDerivEquivInvariants_apply [PreconnectedSpace B] (hA : IsConnectionForm A)
     (hF : gaugeCurvature β A = 0)
@@ -252,9 +266,10 @@ theorem kerAdCovariantDerivEquivInvariants_apply [PreconnectedSpace B] (hA : IsC
   rw [kerAdCovariantDerivEquivInvariants, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     kerAdCovariantDerivEquivHolonomyInvariants_apply]
 
-/-- **`dim H⁰_A(B; ad P) = dim 𝔤^(Ad ρ)`**: over a connected finite-dimensional base without
-boundary, the parallel sections of the adjoint bundle of a flat connection form a space of the
-dimension of the invariants of the adjoint action of its holonomy representation. -/
+/-- *$`\dim H^0_A(B; \operatorname{ad} P) = \dim \mathfrak{g}^{\operatorname{Ad} \rho}`*: over a
+connected finite-dimensional base without boundary, the parallel sections of the adjoint bundle of a
+flat connection form a space of the dimension of the invariants of the adjoint action of its
+holonomy representation. -/
 theorem finrank_ker_adCovariantDeriv_eq_finrank_invariants [PreconnectedSpace B]
     (hA : IsConnectionForm A) (hF : gaugeCurvature β A = 0)
     (hp : IsQuotientCoveringMap (WithHorizontalLeafTopology.proj (A := A)) Gᵐᵒᵖ) {b : B}

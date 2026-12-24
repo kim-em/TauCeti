@@ -18,70 +18,78 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
 import TauCeti.Geometry.Manifold.ModelTransport.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing two manifolds with boundary along their boundaries
 
-Let `M` and `N` be `C^k` manifolds modelled on the half-space `𝓡∂ (n + 1)`, with smooth collars
-`c` of `M` and `d` of `N`, and let `e : ∂M ≃ ∂N` be a `C^k` diffeomorphism of their boundaries.
-The topological gluing `M ∪_e N` is `TauCeti.BoundaryPushout e`, the pushout of the two boundary
-inclusions. This file makes it a boundaryless `C^k` manifold modelled on `ℝⁿ⁺¹`.
+Let $`M` and $`N` be $`C^k` manifolds modelled on the half-space $`\mathcal{R}\partial (n + 1)`,
+with smooth collars $`c` of $`M` and $`d` of $`N`, and let $`e : \partial M \simeq \partial N` be a
+$`C^k` diffeomorphism of their boundaries. The topological gluing $`M \cup_e N` is
+{name}`TauCeti.BoundaryPushout` applied to $`e`, the pushout of the two boundary inclusions. This
+file makes it a boundaryless $`C^k` manifold modelled on $`\mathbb{R}^{n+1}`.
 
-The atlas is `TauCeti.chartedSpaceOfIsOpenEmbedding` for the cover of `M ∪_e N` by three open
-pieces: the interiors of `M` and `N`, each a boundaryless manifold, and the open cylinder
-`∂M × (-1, 1)` around the seam. The cylinder embeds through the seam collar
-`TauCeti.BoundaryPushout.seamCollar`, which is `c (x, t)` at depths `t ≥ 0` and `d (e x, -t)` at
-depths `t ≤ 0`; it is the signed collar `TauCeti.SmoothCollar.glueHomeomorph` with its depth
-interval read as an open subset of `ℝ`, so that the cylinder is a product manifold. Its charts are
-moved from `ℝⁿ × ℝ` to `ℝⁿ⁺¹` along the linear isomorphism that puts the depth first. The
-transitions between the cylinder and the interiors are the collars themselves away from depth
-zero, which are local diffeomorphisms, and the two interiors do not meet. So the glued atlas is a
-`C^k` manifold (`TauCeti.BoundaryPushout.isManifold`) in which the inclusions of both interiors
-and the seam collar are `C^k` local diffeomorphisms, and these three properties determine its
-maximal atlas (`TauCeti.BoundaryPushout.maximalAtlas_chartedSpace_eq`). The inclusions of `M` and
-`N` themselves are `C^k`: near the boundary they are the seam collar composed with the inverses of
-the collars.
+The atlas is {name}`TauCeti.chartedSpaceOfIsOpenEmbedding` for the cover of $`M \cup_e N` by three
+open pieces: the interiors of $`M` and $`N`, each a boundaryless manifold, and the open cylinder
+$`\partial M \times (-1, 1)` around the seam. The cylinder embeds through the seam collar
+{forward}`TauCeti.BoundaryPushout.seamCollar`, which is $`c(x, t)` at depths $`t \ge 0` and
+$`d(e(x), -t)` at depths $`t \le 0`; it is the signed collar
+{name}`TauCeti.SmoothCollar.glueHomeomorph` with its depth interval read as an open subset of
+$`\mathbb{R}`, so that the cylinder is a product manifold. Its charts are moved from
+$`\mathbb{R}^n \times \mathbb{R}` to $`\mathbb{R}^{n+1}` along the linear isomorphism that puts the
+depth first. The transitions between the cylinder and the interiors are the collars themselves away
+from depth zero, which are local diffeomorphisms, and the two interiors do not meet. So the glued
+atlas is a $`C^k` manifold ({forward}`TauCeti.BoundaryPushout.isManifold`) in which the inclusions
+of both interiors and the seam collar are $`C^k` local diffeomorphisms, and these three properties
+determine its maximal atlas ({forward}`TauCeti.BoundaryPushout.maximalAtlas_chartedSpace_eq`). The
+inclusions of $`M` and $`N` themselves are $`C^k`: near the boundary they are the seam collar
+composed with the inverses of the collars.
 
-For `1 ≤ k` the inclusion of `M` is moreover a smooth embedding
-(`TauCeti.BoundaryPushout.isSmoothEmbedding_inl`). It is a closed topological embedding, and an
-immersion: at an interior point of `M` its differential is injective, and at a boundary point it is
-read through the collar of `M`. Composed with the collar, it is the inclusion of `∂M × [0, 1)` into
-the cylinder `∂M × (-1, 1)` followed by the seam collar. With both products charted in `ℝⁿ⁺¹`, the
-depth put first, that inclusion is the identity of the half-space in coordinates, so an immersion.
+For $`1 \le k` the inclusion of $`M` is moreover a smooth embedding
+({forward}`TauCeti.BoundaryPushout.isSmoothEmbedding_inl`). It is a closed topological embedding,
+and an immersion: at an interior point of $`M` its differential is injective, and at a boundary
+point it is read through the collar of $`M`. Composed with the collar, it is the inclusion of
+$`\partial M \times [0, 1)` into the cylinder $`\partial M \times (-1, 1)` followed by the seam
+collar. With both products charted in $`\mathbb{R}^{n+1}`, the depth put first, that inclusion is
+the identity of the half-space in coordinates, so an immersion.
 
 ## Main definitions
 
-* `TauCeti.BoundaryPushout.signedDepth`: the open interval `(-1, 1)` of signed depths.
-* `TauCeti.BoundaryPushout.seamCollar`: the open embedding of the cylinder `∂M × (-1, 1)` around
-  the seam.
-* `TauCeti.BoundaryPushout.chartedSpace`: the atlas of `M ∪_e N`, modelled on `ℝⁿ⁺¹`.
+* {forward}`TauCeti.BoundaryPushout.signedDepth`: the open interval $`(-1, 1)` of signed depths.
+* {forward}`TauCeti.BoundaryPushout.seamCollar`: the open embedding of the cylinder
+  $`\partial M \times (-1, 1)` around the seam.
+* {forward}`TauCeti.BoundaryPushout.chartedSpace`: the atlas of $`M \cup_e N`, modelled on
+  $`\mathbb{R}^{n+1}`.
 
 ## Main results
 
-* `TauCeti.BoundaryPushout.seamCollar_of_nonneg`, `TauCeti.BoundaryPushout.seamCollar_of_nonpos`:
-  the seam collar is the collar of `M` at nonnegative depths and the collar of `N` at nonpositive
-  ones.
-* `TauCeti.BoundaryPushout.range_seamCollar`: the image of the seam collar is the seam
-  neighbourhood `TauCeti.SmoothCollar.opensGlue`.
-* `TauCeti.BoundaryPushout.isManifold`: the glued space is a boundaryless `C^k` manifold.
-* `TauCeti.BoundaryPushout.isLocalDiffeomorph_inl_interior`,
-  `TauCeti.BoundaryPushout.isLocalDiffeomorph_inr_interior`: the interiors of `M` and `N` are
-  included by `C^k` local diffeomorphisms.
-* `TauCeti.BoundaryPushout.isLocalDiffeomorph_seamCollar`: the seam collar is a `C^k` local
-  diffeomorphism from the product manifold `∂M × (-1, 1)`.
-* `TauCeti.BoundaryPushout.maximalAtlas_chartedSpace_eq`: these local diffeomorphisms determine the
-  smooth structure of `M ∪_e N`.
-* `TauCeti.BoundaryPushout.contMDiff_iff`: a map out of `M ∪_e N` is `C^k` exactly when it is
-  `C^k` on the two interiors and along the seam collar.
-* `TauCeti.BoundaryPushout.contMDiff_inl`, `TauCeti.BoundaryPushout.contMDiff_inr`: the inclusions
-  of `M` and `N` into `M ∪_e N` are `C^k`.
-* `TauCeti.BoundaryPushout.isSmoothEmbedding_inl`: for `1 ≤ k`, the inclusion of `M` into
-  `M ∪_e N` is a smooth embedding.
+* {forward}`TauCeti.BoundaryPushout.seamCollar_of_nonneg`,
+  {forward}`TauCeti.BoundaryPushout.seamCollar_of_nonpos`: the seam collar is the collar of $`M` at
+  nonnegative depths and the collar of $`N` at nonpositive ones.
+* {forward}`TauCeti.BoundaryPushout.range_seamCollar`: the image of the seam collar is the seam
+  neighbourhood {name}`TauCeti.SmoothCollar.opensGlue`.
+* {forward}`TauCeti.BoundaryPushout.isManifold`: the glued space is a boundaryless $`C^k` manifold.
+* {forward}`TauCeti.BoundaryPushout.isLocalDiffeomorph_inl_interior`,
+  {forward}`TauCeti.BoundaryPushout.isLocalDiffeomorph_inr_interior`: the interiors of $`M` and $`N`
+  are included by $`C^k` local diffeomorphisms.
+* {forward}`TauCeti.BoundaryPushout.isLocalDiffeomorph_seamCollar`: the seam collar is a $`C^k`
+  local diffeomorphism from the product manifold $`\partial M \times (-1, 1)`.
+* {forward}`TauCeti.BoundaryPushout.maximalAtlas_chartedSpace_eq`: these local diffeomorphisms
+  determine the smooth structure of $`M \cup_e N`.
+* {forward}`TauCeti.BoundaryPushout.contMDiff_iff`: a map out of $`M \cup_e N` is $`C^k` exactly
+  when it is $`C^k` on the two interiors and along the seam collar.
+* {forward}`TauCeti.BoundaryPushout.contMDiff_inl`,
+  {forward}`TauCeti.BoundaryPushout.contMDiff_inr`: the inclusions of $`M` and $`N` into
+  $`M \cup_e N` are $`C^k`.
+* {forward}`TauCeti.BoundaryPushout.isSmoothEmbedding_inl`: for $`1 \le k`, the inclusion of $`M`
+  into $`M \cup_e N` is a smooth embedding.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, Theorem 2.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.29.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, Theorem 2.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 9.29.
 -/
 
 public noncomputable section
@@ -97,18 +105,19 @@ universe u
 
 namespace BoundaryPushout
 
-/-- The open interval `(-1, 1)` of signed depths across the seam, as an open subset of `ℝ`. -/
+/-- The open interval $`(-1, 1)` of signed depths across the seam, as an open subset of
+$`\mathbb{R}`. -/
 def signedDepth : Opens ℝ := ⟨Ioo (-1) 1, isOpen_Ioo⟩
 
-/-- A signed depth is a real number in `(-1, 1)`. -/
+/-- A signed depth is a real number in $`(-1, 1)`. -/
 @[simp]
 theorem mem_signedDepth {t : ℝ} : t ∈ signedDepth ↔ t ∈ Ioo (-1 : ℝ) 1 := Iff.rfl
 
-/-- A signed depth is larger than `-1`. -/
+/-- A signed depth is larger than $`-1`. -/
 theorem neg_one_lt_signedDepth (t : signedDepth) : -1 < (t : ℝ) :=
   (mem_signedDepth.1 t.property).1
 
-/-- A signed depth is smaller than `1`. -/
+/-- A signed depth is smaller than $`1`. -/
 theorem signedDepth_lt_one (t : signedDepth) : (t : ℝ) < 1 :=
   (mem_signedDepth.1 t.property).2
 
@@ -123,21 +132,22 @@ variable {n : ℕ} {k : ℕ∞ω} {M N : Type u} [TopologicalSpace M] [Topologic
 
 /-! ### The seam collar -/
 
-/-- The cylinder `∂M × (-1, 1)` around the seam of `M ∪_e N`: the point `(x, t)` is `c (x, t)` for
-`t ≥ 0` and `d (e x, -t)` for `t ≤ 0`. This is `TauCeti.SmoothCollar.glueHomeomorph` with its
-depth interval read as the open subset `signedDepth` of `ℝ`. -/
+/-- The cylinder $`\partial M \times (-1, 1)` around the seam of $`M \cup_e N`: the point $`(x, t)`
+is $`c(x, t)` for $`t \ge 0` and $`d(e(x), -t)` for $`t \le 0`. This is
+{name}`TauCeti.SmoothCollar.glueHomeomorph` with its depth interval read as the open subset
+{name}`signedDepth` of $`\mathbb{R}`. -/
 def seamCollar (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :
     BoundaryPushout e.toHomeomorph :=
   SmoothCollar.glueHomeomorph c d e.toHomeomorph (p.1, ⟨p.2, mem_signedDepth.1 p.2.property⟩)
 
-/-- The seam collar is the signed collar `TauCeti.SmoothCollar.glueHomeomorph`, read at the signed
-depth in `(-1, 1)`. -/
+/-- The seam collar is the signed collar {name}`TauCeti.SmoothCollar.glueHomeomorph`, read at the
+signed depth in $`(-1, 1)`. -/
 theorem seamCollar_apply (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :
     seamCollar c d e p =
       SmoothCollar.glueHomeomorph c d e.toHomeomorph (p.1, ⟨p.2, mem_signedDepth.1 p.2.property⟩) :=
   (rfl)
 
-/-- At nonnegative depth, the seam collar is the collar of `M`. -/
+/-- At nonnegative depth, the seam collar is the collar of {lean}`M`. -/
 theorem seamCollar_of_nonneg (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth)
     (hp : 0 ≤ (p.2 : ℝ)) :
     seamCollar c d e p = pushout.inl (seamInl M) (seamInr e.toHomeomorph)
@@ -149,7 +159,7 @@ theorem seamCollar_of_nonneg (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDep
       (Subtype.ext (by rw [IsCollar.coe_signedInl_snd]))
   rw [seamCollar_apply, hq, SmoothCollar.coe_glueHomeomorph_signedInl]
 
-/-- At nonpositive depth, the seam collar is the collar of `N` over the identified boundary
+/-- At nonpositive depth, the seam collar is the collar of {lean}`N` over the identified boundary
 point, at the opposite depth. -/
 theorem seamCollar_of_nonpos (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth)
     (hp : (p.2 : ℝ) ≤ 0) :
@@ -176,7 +186,7 @@ theorem isOpenEmbedding_seamCollar : IsOpenEmbedding (seamCollar c d e) := by
   exact (SmoothCollar.opensGlue c d e.toHomeomorph).isOpen.isOpenEmbedding_subtypeVal.comp
     ((SmoothCollar.glueHomeomorph c d e.toHomeomorph).isOpenEmbedding.comp h)
 
-/-- The image of the seam collar is the seam neighbourhood `SmoothCollar.opensGlue`. -/
+/-- The image of the seam collar is the seam neighbourhood {name}`SmoothCollar.opensGlue`. -/
 theorem range_seamCollar :
     range (seamCollar c d e) = SmoothCollar.opensGlue c d e.toHomeomorph := by
   refine Subset.antisymm ?_ fun z hz ↦ ?_
@@ -187,31 +197,31 @@ theorem range_seamCollar :
     exact ⟨(q.1, ⟨q.2, mem_signedDepth.2 q.2.property⟩), by
       rw [seamCollar_apply]; exact congrArg Subtype.val hq⟩
 
-/-- The seam collar covers every point of the seam neighbourhood `SmoothCollar.opensGlue`. -/
+/-- The seam collar covers every point of the seam neighbourhood {name}`SmoothCollar.opensGlue`. -/
 theorem exists_seamCollar_eq {z : BoundaryPushout e.toHomeomorph}
     (hz : z ∈ SmoothCollar.opensGlue c d e.toHomeomorph) : ∃ p, seamCollar c d e p = z :=
   (range_seamCollar c d e).ge hz
 
 /-! ### Depths read in the collar parameter -/
 
-/-- The depth `max t 0` of a signed depth, in the collar parameter `[0, 1)`. -/
+/-- The depth {forward_lean}`max t 0` of a signed depth, in the collar parameter $`[0, 1)`. -/
 def depthPos (t : signedDepth) : normalIioOpens 1 :=
   ⟨normalRay t, by
     rw [mem_normalIioOpens, normalRay_coe_apply]
     exact max_lt (signedDepth_lt_one t) one_pos⟩
 
-/-- The depth `max (-t) 0` of a signed depth, in the collar parameter `[0, 1)`. -/
+/-- The depth {forward_lean}`max (-t) 0` of a signed depth, in the collar parameter $`[0, 1)`. -/
 def depthNeg (t : signedDepth) : normalIioOpens 1 :=
   ⟨normalRay (-t), by
     rw [mem_normalIioOpens, normalRay_coe_apply]
     exact max_lt (by linarith [neg_one_lt_signedDepth t]) one_pos⟩
 
-/-- `depthPos t` is the normal ray at `t`. -/
+/-- {lean}`depthPos t` is the normal ray at {lean}`t`. -/
 @[simp]
 theorem coe_depthPos (t : signedDepth) : (depthPos t : EuclideanHalfSpace 1) = normalRay t :=
   (rfl)
 
-/-- `depthNeg t` is the normal ray at `-t`. -/
+/-- {lean}`depthNeg t` is the normal ray at $`-t`. -/
 @[simp]
 theorem coe_depthNeg (t : signedDepth) : (depthNeg t : EuclideanHalfSpace 1) = normalRay (-t) :=
   (rfl)
@@ -222,14 +232,14 @@ private theorem continuous_depthPos : Continuous depthPos :=
 private theorem continuous_depthNeg : Continuous depthNeg :=
   (continuous_normalRay.comp continuous_subtypeVal.neg).subtype_mk _
 
-/-- At a positive signed depth, `depthPos` is a local diffeomorphism. -/
+/-- At a positive signed depth, {name}`depthPos` is a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_depthPos {t : signedDepth} (ht : 0 < (t : ℝ)) :
     IsLocalDiffeomorphAt 𝓘(ℝ) (𝓡∂ 1) k depthPos t := by
   have h : IsLocalDiffeomorphAt 𝓘(ℝ) (𝓡∂ 1) k (Subtype.val ∘ depthPos) t :=
     (isLocalDiffeomorph_subtype_val t).comp (hg := isLocalDiffeomorphAt_normalRay ht)
   exact h.of_comp_left (isLocalDiffeomorph_subtype_val _) continuous_depthPos.continuousAt
 
-/-- At a negative signed depth, `depthNeg` is a local diffeomorphism. -/
+/-- At a negative signed depth, {name}`depthNeg` is a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_depthNeg {t : signedDepth} (ht : (t : ℝ) < 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ) (𝓡∂ 1) k depthNeg t := by
   have hneg : IsLocalDiffeomorphAt 𝓘(ℝ) 𝓘(ℝ) k (fun s : signedDepth ↦ -(s : ℝ)) t :=
@@ -240,12 +250,12 @@ theorem isLocalDiffeomorphAt_depthNeg {t : signedDepth} (ht : (t : ℝ) < 0) :
     hneg.comp (hg := isLocalDiffeomorphAt_normalRay (neg_pos.2 ht))
   exact h.of_comp_left (isLocalDiffeomorph_subtype_val _) continuous_depthNeg.continuousAt
 
-/-- At nonnegative depth, `depthPos` is the interval reading of the depth. -/
+/-- At nonnegative depth, {name}`depthPos` is the interval reading of the depth. -/
 private theorem depthPos_eq (t : signedDepth) (ht : 0 ≤ (t : ℝ)) :
     depthPos t = (homeomorphNormalIioOpens 1).symm ⟨t, ht, signedDepth_lt_one t⟩ :=
   Subtype.ext (by rw [coe_homeomorphNormalIioOpens_symm]; rfl)
 
-/-- At nonpositive depth, `depthNeg` is the interval reading of the opposite depth. -/
+/-- At nonpositive depth, {name}`depthNeg` is the interval reading of the opposite depth. -/
 private theorem depthNeg_eq (t : signedDepth) (ht : (t : ℝ) ≤ 0) :
     depthNeg t = (homeomorphNormalIioOpens 1).symm
       ⟨-(t : ℝ), neg_nonneg.2 ht, by linarith [neg_one_lt_signedDepth t]⟩ :=
@@ -253,11 +263,12 @@ private theorem depthNeg_eq (t : signedDepth) (ht : (t : ℝ) ≤ 0) :
 
 /-! ### The two collars read on the cylinder -/
 
-/-- The collar of `M` read on the cylinder, through the depth `max t 0`. -/
+/-- The collar of {lean}`M` read on the cylinder, through the depth {forward_lean}`max t 0`. -/
 private def leftCollar (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) : M :=
   c (p.1, depthPos p.2)
 
-/-- The collar of `N` read on the cylinder, through `e` and the depth `max (-t) 0`. -/
+/-- The collar of {lean}`N` read on the cylinder, through {lean}`e` and the depth
+{forward_lean}`max (-t) 0`. -/
 private def rightCollar (p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth) : N :=
   d (e p.1, depthNeg p.2)
 
@@ -273,36 +284,37 @@ private theorem isLocalDiffeomorphAt_rightCollar {p : ↥((𝓡∂ (n + 1)).boun
   ((e.isLocalDiffeomorph p.1).prodMap (isLocalDiffeomorphAt_depthNeg hp)).comp
     (hg := d.isLocalDiffeomorph _)
 
-/-- At nonnegative depth, the seam collar is the collar of `M` at the depth `depthPos`. -/
+/-- At nonnegative depth, the seam collar is the collar of {lean}`M` at the depth {name}`depthPos`.
+-/
 theorem seamCollar_eq_inl_depthPos {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hp : 0 ≤ (p.2 : ℝ)) :
     seamCollar c d e p =
       pushout.inl (seamInl M) (seamInr e.toHomeomorph) (c (p.1, depthPos p.2)) := by
   rw [seamCollar_of_nonneg c d e p hp, depthPos_eq p.2 hp]
 
-/-- At nonpositive depth, the seam collar is the collar of `N` over the identified boundary point,
-at the depth `depthNeg`. -/
+/-- At nonpositive depth, the seam collar is the collar of {lean}`N` over the identified boundary
+point, at the depth {name}`depthNeg`. -/
 theorem seamCollar_eq_inr_depthNeg {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hp : (p.2 : ℝ) ≤ 0) :
     seamCollar c d e p =
       pushout.inr (seamInl M) (seamInr e.toHomeomorph) (d (e p.1, depthNeg p.2)) := by
   rw [seamCollar_of_nonpos c d e p hp, depthNeg_eq p.2 hp]
 
-/-- At positive depth, the collar of `M` lands in the interior of `M`. -/
+/-- At positive depth, the collar of {lean}`M` lands in the interior of {lean}`M`. -/
 theorem apply_depthPos_mem_interior {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hp : 0 < (p.2 : ℝ)) : c (p.1, depthPos p.2) ∈ (𝓡∂ (n + 1)).interior M := by
   rw [c.apply_mem_interior_iff]
   simpa only [depthPos, normalRay_coe_apply, max_eq_left hp.le] using hp.ne'
 
-/-- At negative depth, the collar of `N` over the identified boundary point lands in the
-interior of `N`. -/
+/-- At negative depth, the collar of {lean}`N` over the identified boundary point lands in the
+interior of {lean}`N`. -/
 theorem apply_depthNeg_mem_interior {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hp : (p.2 : ℝ) < 0) : d (e p.1, depthNeg p.2) ∈ (𝓡∂ (n + 1)).interior N := by
   rw [d.apply_mem_interior_iff]
   simpa only [depthNeg, normalRay_coe_apply, max_eq_left (neg_nonneg.2 hp.le)] using
     (neg_pos.2 hp).ne'
 
-/-- A point of the cylinder sent into the interior of `M` has positive depth. -/
+/-- A point of the cylinder sent into the interior of {lean}`M` has positive depth. -/
 theorem pos_of_seamCollar_eq_inl {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     {x : (𝓡∂ (n + 1)).interior M}
     (h : seamCollar c d e p = pushout.inl (seamInl M) (seamInr e.toHomeomorph) x) :
@@ -315,7 +327,7 @@ theorem pos_of_seamCollar_eq_inl {p : ↥((𝓡∂ (n + 1)).boundary M) × signe
     exact mem_image_of_mem _ x.property
   exact hx ⟨_, h⟩
 
-/-- A point of the cylinder sent into the interior of `N` has negative depth. -/
+/-- A point of the cylinder sent into the interior of {lean}`N` has negative depth. -/
 theorem neg_of_seamCollar_eq_inr {p : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     {y : (𝓡∂ (n + 1)).interior N}
     (h : seamCollar c d e p = pushout.inr (seamInl M) (seamInr e.toHomeomorph) y) :
@@ -328,10 +340,10 @@ theorem neg_of_seamCollar_eq_inr {p : ↥((𝓡∂ (n + 1)).boundary M) × signe
     exact mem_image_of_mem _ y.property
   exact hy ⟨_, h⟩
 
-/-! ### The cylinder as a manifold modelled on `ℝⁿ⁺¹` -/
+/-! ### The cylinder as a manifold modelled on $`\mathbb{R}^{n+1}` -/
 
-/-- `EuclideanSpace.swapConsDiffeomorph` as a `C^k` diffeomorphism whose underlying equivalence does
-not depend on `k`, so that the charts below serve every `k`. -/
+/-- {name}`EuclideanSpace.swapConsDiffeomorph` as a $`C^k` diffeomorphism whose underlying
+equivalence does not depend on {lean}`k`, so that the charts below serve every {lean}`k`. -/
 private def cylinderModelDiffeomorph (n : ℕ) (k : ℕ∞ω) :
     ModelProd (EuclideanSpace ℝ (Fin n)) ℝ ≃ₘ^k⟮(𝓡 n).prod 𝓘(ℝ), 𝓡 (n + 1)⟯
       EuclideanSpace ℝ (Fin (n + 1)) where
@@ -345,8 +357,9 @@ private theorem cylinderModelDiffeomorph_apply (n : ℕ) (k : ℕ∞ω)
     cylinderModelDiffeomorph n k z = EuclideanSpace.swapConsDiffeomorph n ⊤ z :=
   rfl
 
-/-- The charts of the cylinder `∂M × (-1, 1)` in `ℝⁿ⁺¹`: its product charts followed by
-`EuclideanSpace.swapConsDiffeomorph`, which makes the depth the zeroth coordinate. -/
+/-- The charts of the cylinder $`\partial M \times (-1, 1)` in $`\mathbb{R}^{n+1}`: its product
+charts followed by {name}`EuclideanSpace.swapConsDiffeomorph`, which makes the depth the zeroth
+coordinate. -/
 @[instance_reducible]
 private def cylinderChartedSpace :
     ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) (↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :=
@@ -354,7 +367,7 @@ private def cylinderChartedSpace :
 
 attribute [local instance] cylinderChartedSpace
 
-/-- The identity of the cylinder, from its charts in `ℝⁿ⁺¹` to its product charts. -/
+/-- The identity of the cylinder, from its charts in $`\mathbb{R}^{n+1}` to its product charts. -/
 private def cylinderDiffeomorph :
     (↥((𝓡∂ (n + 1)).boundary M) × signedDepth) ≃ₘ^k⟮𝓡 (n + 1), (𝓡 n).prod 𝓘(ℝ)⟯
       (↥((𝓡∂ (n + 1)).boundary M) × signedDepth) :=
@@ -375,7 +388,7 @@ private theorem isManifold_cylinder [IsManifold (𝓡∂ (n + 1)) k M] :
 
 /-! ### The three pieces -/
 
-/-- The three open pieces covering `M ∪_e N`: the two interiors and the cylinder around the
+/-- The three open pieces covering $`M \cup_e N`: the two interiors and the cylinder around the
 seam. -/
 private inductive Piece
   | left
@@ -410,7 +423,7 @@ private instance Piece.instIsManifold [IsManifold (𝓡∂ (n + 1)) k M]
   | .right => inferInstanceAs (IsManifold _ k ((𝓡∂ (n + 1)).interior N))
   | .seam => isManifold_cylinder
 
-/-- The open embeddings of the pieces into `M ∪_e N`. -/
+/-- The open embeddings of the pieces into $`M \cup_e N`. -/
 private def pieceMap : (j : Piece) → Piece.carrier n M N j → BoundaryPushout e.toHomeomorph
   | .left => ((𝓡∂ (n + 1)).interior M).domRestrict
       (pushout.inl (seamInl M) (seamInr e.toHomeomorph))
@@ -455,15 +468,16 @@ private theorem exists_pieceMap_eq (z : BoundaryPushout e.toHomeomorph) :
 
 /-! ### The glued atlas -/
 
-/-- **The atlas of `M ∪_e N`**, modelled on `ℝⁿ⁺¹`: the charts of the interiors of `M` and `N`
-and of the cylinder `∂M × (-1, 1)`, carried along their open embeddings into `M ∪_e N`. -/
+/-- *The atlas of $`M \cup_e N`*, modelled on $`\mathbb{R}^{n+1}`: the charts of the interiors of
+{lean}`M` and {lean}`N` and of the cylinder $`\partial M \times (-1, 1)`, carried along their open
+embeddings into $`M \cup_e N`. -/
 @[instance_reducible]
 def chartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) (BoundaryPushout e.toHomeomorph) :=
   chartedSpaceOfIsOpenEmbedding (isOpenEmbedding_pieceMap c d e) (exists_pieceMap_eq c d e)
 
-/-- The transitions between the cylinder and the interior of one side `X` are `C^k` near a point
-`y` of the cylinder at which the seam collar is read, through the open embedding `φ` of the
-interior of `X`, as a local diffeomorphism `f` into `X`. -/
+/-- The transitions between the cylinder and the interior of one side {lean}`X` are $`C^k` near a
+point {lean}`y` of the cylinder at which the seam collar is read, through the open embedding
+{lean}`φ` of the interior of {lean}`X`, as a local diffeomorphism {lean}`f` into {lean}`X`. -/
 private theorem transitions_of_eventually_eq {X : Type u} [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) X] [IsManifold (𝓡∂ (n + 1)) k X]
     {φ : (𝓡∂ (n + 1)).interior X → BoundaryPushout e.toHomeomorph} (hφ : IsOpenEmbedding φ)
@@ -510,7 +524,7 @@ private theorem transitions_of_eventually_eq {X : Type u} [TopologicalSpace X]
 variable [IsManifold (𝓡∂ (n + 1)) k M] [IsManifold (𝓡∂ (n + 1)) k N]
 
 omit [IsManifold (𝓡∂ (n + 1)) k N] in
-/-- The transitions between the cylinder and the interior of `M`. -/
+/-- The transitions between the cylinder and the interior of {lean}`M`. -/
 private theorem transitions_left {x : (𝓡∂ (n + 1)).interior M}
     {y : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hxy : pieceMap c d e .left x = seamCollar c d e y) :
@@ -528,7 +542,7 @@ private theorem transitions_left {x : (𝓡∂ (n + 1)).interior M}
   exact ⟨apply_depthPos_mem_interior c hp, seamCollar_eq_inl_depthPos c d e hp.le⟩
 
 omit [IsManifold (𝓡∂ (n + 1)) k M] in
-/-- The transitions between the cylinder and the interior of `N`. -/
+/-- The transitions between the cylinder and the interior of {lean}`N`. -/
 private theorem transitions_right {x : (𝓡∂ (n + 1)).interior N}
     {y : ↥((𝓡∂ (n + 1)).boundary M) × signedDepth}
     (hxy : pieceMap c d e .right x = seamCollar c d e y) :
@@ -546,7 +560,7 @@ private theorem transitions_right {x : (𝓡∂ (n + 1)).interior N}
   exact ⟨apply_depthNeg_mem_interior d e hp, seamCollar_eq_inr_depthNeg c d e hp.le⟩
 
 omit [IsManifold (𝓡∂ (n + 1)) k M] [IsManifold (𝓡∂ (n + 1)) k N] in
-/-- The interiors of `M` and `N` do not meet in `M ∪_e N`. -/
+/-- The interiors of {lean}`M` and {lean}`N` do not meet in $`M \cup_e N`. -/
 private theorem pieceMap_left_ne_right (x : (𝓡∂ (n + 1)).interior M)
     (y : (𝓡∂ (n + 1)).interior N) : pieceMap c d e .left x ≠ pieceMap c d e .right y := by
   intro h
@@ -554,7 +568,7 @@ private theorem pieceMap_left_ne_right (x : (𝓡∂ (n + 1)).interior M)
   exact disjoint_left.1 (disjoint_image_inl_interior_image_inr_interior e.toHomeomorph)
     ⟨x, x.property, rfl⟩ ⟨y, y.property, h.symm⟩
 
-/-- The pieces of `M ∪_e N` are glued along `C^k` maps. -/
+/-- The pieces of $`M \cup_e N` are glued along $`C^k` maps. -/
 private theorem exists_transition (j j' : Piece) (x : Piece.carrier n M N j)
     (y : Piece.carrier n M N j') (hxy : pieceMap c d e j x = pieceMap c d e j' y) :
     ∃ T : Piece.carrier n M N j → Piece.carrier n M N j',
@@ -569,36 +583,38 @@ private theorem exists_transition (j j' : Piece) (x : Piece.carrier n M N j)
   case seam.left => exact (transitions_left c d e hxy.symm).1
   case seam.right => exact (transitions_right c d e hxy.symm).1
 
-/-- **Two manifolds with boundary glued along their boundaries form a manifold.** For `C^k`
-collars of `M` and `N` and a `C^k` diffeomorphism `e : ∂M ≃ ∂N`, the glued space `M ∪_e N` is a
-boundaryless `C^k` manifold modelled on `ℝⁿ⁺¹` for the atlas `BoundaryPushout.chartedSpace`. -/
+/-- *Two manifolds with boundary glued along their boundaries form a manifold.* For $`C^k` collars
+of {lean}`M` and {lean}`N` and a $`C^k` diffeomorphism $`e : \partial M \simeq \partial N`, the
+glued space $`M \cup_e N` is a boundaryless $`C^k` manifold modelled on $`\mathbb{R}^{n+1}` for the
+atlas {name}`BoundaryPushout.chartedSpace`. -/
 theorem isManifold :
     letI := chartedSpace c d e
     IsManifold (𝓡 (n + 1)) k (BoundaryPushout e.toHomeomorph) :=
   isManifold_chartedSpaceOfIsOpenEmbedding _ _ (exists_transition c d e)
 
-/-- The interior of `M` is included in `M ∪_e N` by a `C^k` local diffeomorphism. -/
+/-- The interior of {lean}`M` is included in $`M \cup_e N` by a $`C^k` local diffeomorphism. -/
 theorem isLocalDiffeomorph_inl_interior :
     letI := chartedSpace c d e
     IsLocalDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1)) k
       (((𝓡∂ (n + 1)).interior M).domRestrict (pushout.inl (seamInl M) (seamInr e.toHomeomorph))) :=
   isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding _ _ (exists_transition c d e) Piece.left
 
-/-- The interior of `N` is included in `M ∪_e N` by a `C^k` local diffeomorphism. -/
+/-- The interior of {lean}`N` is included in $`M \cup_e N` by a $`C^k` local diffeomorphism. -/
 theorem isLocalDiffeomorph_inr_interior :
     letI := chartedSpace c d e
     IsLocalDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1)) k
       (((𝓡∂ (n + 1)).interior N).domRestrict (pushout.inr (seamInl M) (seamInr e.toHomeomorph))) :=
   isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding _ _ (exists_transition c d e) Piece.right
 
-/-- On the cylinder with its charts in `ℝⁿ⁺¹`, the seam collar is a local diffeomorphism. -/
+/-- On the cylinder with its charts in $`\mathbb{R}^{n+1}`, the seam collar is a local
+diffeomorphism. -/
 private theorem isLocalDiffeomorph_seamCollar_cylinder :
     letI := chartedSpace c d e
     IsLocalDiffeomorph (𝓡 (n + 1)) (𝓡 (n + 1)) k (seamCollar c d e) :=
   isLocalDiffeomorph_chartedSpaceOfIsOpenEmbedding _ _ (exists_transition c d e) Piece.seam
 
-/-- The cylinder `∂M × (-1, 1)`, a product manifold, is mapped onto a neighbourhood of the seam of
-`M ∪_e N` by the seam collar, a `C^k` local diffeomorphism. -/
+/-- The cylinder $`\partial M \times (-1, 1)`, a product manifold, is mapped onto a neighbourhood of
+the seam of $`M \cup_e N` by the seam collar, a $`C^k` local diffeomorphism. -/
 theorem isLocalDiffeomorph_seamCollar :
     letI := chartedSpace c d e
     IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k (seamCollar c d e) := by
@@ -609,9 +625,10 @@ theorem isLocalDiffeomorph_seamCollar :
     (Eventually.of_forall fun q ↦ ?_)
   rw [Function.comp_apply, coe_cylinderDiffeomorph_symm, id_eq]
 
-/-- **Uniqueness of the glued smooth structure.** A `C^k` manifold structure on `M ∪_e N`,
-modelled on `ℝⁿ⁺¹`, in which the inclusions of the interiors of `M` and `N` and the seam collar
-are `C^k` local diffeomorphisms has the same maximal atlas as `BoundaryPushout.chartedSpace`. -/
+/-- *Uniqueness of the glued smooth structure.* A $`C^k` manifold structure on $`M \cup_e N`,
+modelled on $`\mathbb{R}^{n+1}`, in which the inclusions of the interiors of {lean}`M` and {lean}`N`
+and the seam collar are $`C^k` local diffeomorphisms has the same maximal atlas as
+{name}`BoundaryPushout.chartedSpace`. -/
 theorem maximalAtlas_chartedSpace_eq
     {C : ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) (BoundaryPushout e.toHomeomorph)}
     (hC : letI := C; IsManifold (𝓡 (n + 1)) k (BoundaryPushout e.toHomeomorph))
@@ -635,11 +652,11 @@ theorem maximalAtlas_chartedSpace_eq
     -- The embedding of the cylinder piece is the seam collar, by definition of `pieceMap`.
     rfl
 
-/-! ### Smooth maps out of `M ∪_e N` -/
+/-! ### Smooth maps out of $`M \cup_e N` -/
 
-/-- **Smooth maps out of `M ∪_e N`.** A map out of the glued manifold is `C^k` exactly when its
-restrictions to the interiors of `M` and `N` and its composite with the seam collar, on the
-product manifold `∂M × (-1, 1)`, are `C^k`. -/
+/-- *Smooth maps out of $`M \cup_e N`.* A map out of the glued manifold is $`C^k` exactly when its
+restrictions to the interiors of {lean}`M` and {lean}`N` and its composite with the seam collar, on
+the product manifold $`\partial M \times (-1, 1)`, are $`C^k`. -/
 theorem contMDiff_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace X] [ChartedSpace H' X]
     {F : BoundaryPushout e.toHomeomorph → X} :
@@ -670,14 +687,14 @@ theorem contMDiff_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ
       -- the cylinder `∂M × (-1, 1)` by definition.
       rfl
 
-/-! ### Smoothness of the inclusions of `M` and `N` -/
+/-! ### Smoothness of the inclusions of $`M` and $`N` -/
 
-/-- The depth of a collar parameter `t ∈ [0, 1)`, as a signed depth. -/
+/-- The depth of a collar parameter $`t \in [0, 1)`, as a signed depth. -/
 private def depthOfNormal (t : normalIioOpens 1) : signedDepth :=
   ⟨(t : EuclideanHalfSpace 1).val 0, mem_signedDepth.2 ⟨by
     linarith [(t : EuclideanHalfSpace 1).property], mem_normalIioOpens.1 t.property⟩⟩
 
-/-- The opposite of the depth of a collar parameter `t ∈ [0, 1)`, as a signed depth. -/
+/-- The opposite of the depth of a collar parameter $`t \in [0, 1)`, as a signed depth. -/
 private def negDepthOfNormal (t : normalIioOpens 1) : signedDepth :=
   ⟨-(t : EuclideanHalfSpace 1).val 0, mem_signedDepth.2 ⟨by
     linarith [mem_normalIioOpens.1 t.property], by
@@ -709,8 +726,8 @@ private theorem depthNeg_negDepthOfNormal (t : normalIioOpens 1) :
   Subtype.ext (by simp only [depthNeg, negDepthOfNormal, neg_neg, normalRay_normalCoord])
 
 omit [IsManifold (𝓡∂ (n + 1)) k M] [IsManifold (𝓡∂ (n + 1)) k N] in
-/-- Composed with the collar of `M`, the inclusion of `M` into `M ∪_e N` is the seam collar at the
-collar parameter read as a signed depth. -/
+/-- Composed with the collar of {lean}`M`, the inclusion of {lean}`M` into $`M \cup_e N` is the seam
+collar at the collar parameter read as a signed depth. -/
 private theorem inl_collar_eq (q : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     pushout.inl (seamInl M) (seamInr e.toHomeomorph) (c q) =
       seamCollar c d e (Prod.map id depthOfNormal q) := by
@@ -720,7 +737,7 @@ private theorem inl_collar_eq (q : ↥((𝓡∂ (n + 1)).boundary M) × normalIi
   rw [Prod.map_apply, id_eq, seamCollar_eq_inl_depthPos c d e (p := (q.1, depthOfNormal q.2)) hq,
     depthPos_depthOfNormal]
 
-/-- **The inclusion of `M` into `M ∪_e N` is `C^k`.** -/
+/-- *The inclusion of {lean}`M` into $`M \cup_e N` is $`C^k`.* -/
 theorem contMDiff_inl :
     letI := chartedSpace c d e
     ContMDiff (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (pushout.inl (seamInl M) (seamInr e.toHomeomorph)) := by
@@ -729,7 +746,7 @@ theorem contMDiff_inl :
   exact ((isLocalDiffeomorph_seamCollar c d e).contMDiff.comp
     (contMDiff_id.prodMap contMDiff_depthOfNormal)).congr fun q ↦ inl_collar_eq c d e q
 
-/-- **The inclusion of `N` into `M ∪_e N` is `C^k`.** -/
+/-- *The inclusion of {lean}`N` into $`M \cup_e N` is $`C^k`.* -/
 theorem contMDiff_inr :
     letI := chartedSpace c d e
     ContMDiff (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (pushout.inr (seamInl M) (seamInr e.toHomeomorph)) := by
@@ -745,22 +762,23 @@ theorem contMDiff_inr :
     seamCollar_eq_inr_depthNeg c d e (p := (e.symm q.1, negDepthOfNormal q.2)) hq,
     Diffeomorph.apply_symm_apply, depthNeg_negDepthOfNormal]
 
-/-! ### The inclusion of `M` is a smooth embedding
+/-! ### The inclusion of $`M` is a smooth embedding
 
-The inclusion of `N` is handled in `Gluing/Boundary/Diffeomorph.lean`, by transport along the
+The inclusion of $`N` is handled in
+{module -checked}`TauCeti.Geometry.Manifold.Gluing.Boundary.Diffeomorph`, by transport along the
 swap diffeomorphism. -/
 
-/-- The charts of the collar domain `∂M × [0, 1)` in the half-space of `ℝⁿ⁺¹`: its product charts
-followed by `EuclideanHalfSpace.collarModelDiffeomorph`, which makes the depth the zeroth
-coordinate. -/
+/-- The charts of the collar domain $`\partial M \times [0, 1)` in the half-space of
+$`\mathbb{R}^{n+1}`: its product charts followed by
+{name}`EuclideanHalfSpace.collarModelDiffeomorph`, which makes the depth the zeroth coordinate. -/
 @[instance_reducible]
 private def collarDomainChartedSpace :
     ChartedSpace (EuclideanHalfSpace (n + 1)) (↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :=
   (collarModelDiffeomorph n ⊤).toHomeomorph.chartedSpaceComp _
 
 omit [IsManifold (𝓡∂ (n + 1)) k M] in
-/-- The identity of the collar domain, from its charts in the half-space of `ℝⁿ⁺¹` to its product
-charts, is a local diffeomorphism. -/
+/-- The identity of the collar domain, from its charts in the half-space of $`\mathbb{R}^{n+1}` to
+its product charts, is a local diffeomorphism. -/
 private theorem isLocalDiffeomorph_id_collarDomain :
     letI := collarDomainChartedSpace (n := n) (M := M)
     IsLocalDiffeomorph (𝓡∂ (n + 1)) ((𝓡 n).prod (𝓡∂ 1)) k
@@ -787,9 +805,9 @@ private theorem isManifold_collarDomain :
 private theorem continuous_depthOfNormal : Continuous depthOfNormal :=
   (contMDiff_depthOfNormal (k := 0)).continuous
 
-/-- Read in the charts of the collar domain and of the cylinder in `ℝⁿ⁺¹`, the map
-`(x, t) ↦ (x, t)` from `∂M × [0, 1)` to `∂M × (-1, 1)` is the identity of the half-space, so it is
-an immersion. -/
+/-- Read in the charts of the collar domain and of the cylinder in $`\mathbb{R}^{n+1}`, the map
+$`(x, t) \mapsto (x, t)` from $`\partial M \times [0, 1)` to $`\partial M \times (-1, 1)` is the
+identity of the half-space, so it is an immersion. -/
 private theorem isImmersionAt_prodMap_depthOfNormal
     (p : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k (Prod.map id depthOfNormal) p := by
@@ -827,9 +845,9 @@ private theorem isImmersionAt_prodMap_depthOfNormal
   · rw [euclideanHalfSpaceBoundaryNormalEquiv_apply_zero, collarAmbientEquiv_apply_zero]
   · rw [euclideanHalfSpaceBoundaryNormalEquiv_apply_succ, collarAmbientEquiv_apply_succ]
 
-/-- At a point of the collar of `M`, the inclusion of `M` into `M ∪_e N` is an immersion: composed
-with the collar, read in the half-space of `ℝⁿ⁺¹`, it is the seam collar, a local diffeomorphism,
-after `Prod.map id depthOfNormal`, an immersion. -/
+/-- At a point of the collar of {lean}`M`, the inclusion of {lean}`M` into $`M \cup_e N` is an
+immersion: composed with the collar, read in the half-space of $`\mathbb{R}^{n+1}`, it is the seam
+collar, a local diffeomorphism, after {lean}`Prod.map id depthOfNormal`, an immersion. -/
 private theorem isImmersionAt_inl_collar (q : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     letI := chartedSpace c d e
     Manifold.IsImmersionAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k
@@ -844,9 +862,9 @@ private theorem isImmersionAt_inl_collar (q : ↥((𝓡∂ (n + 1)).boundary M) 
     (isImmersionAt_prodMap_depthOfNormal q)).congr_of_eventuallyEq
     (Eventually.of_forall fun q ↦ (inl_collar_eq c d e q).symm)
 
-/-- At an interior point of `M`, the inclusion of `M` into `M ∪_e N` is an immersion: its
-differential is injective, since composed with the inclusion of the interior of `M`, a local
-diffeomorphism, it is a local diffeomorphism. -/
+/-- At an interior point of {lean}`M`, the inclusion of {lean}`M` into $`M \cup_e N` is an
+immersion: its differential is injective, since composed with the inclusion of the interior of
+{lean}`M`, a local diffeomorphism, it is a local diffeomorphism. -/
 private theorem isImmersionAt_inl_of_mem_interior (hk : 1 ≤ k) {x : M}
     (hx : x ∈ (𝓡∂ (n + 1)).interior M) :
     letI := chartedSpace c d e
@@ -870,8 +888,8 @@ private theorem isImmersionAt_inl_of_mem_interior (hk : 1 ≤ k) {x : M}
   rw [hv.mfderiv_comp hk₀] at h
   exact congrArg _ (h hvw)
 
-/-- **The inclusion of `M` into `M ∪_e N` is a smooth embedding**, for `1 ≤ k`: a `C^k` immersion
-which is a homeomorphism onto its image, the closed subset `M` of `M ∪_e N`. -/
+/-- *The inclusion of {lean}`M` into $`M \cup_e N` is a smooth embedding*, for $`1 \le k`: a $`C^k`
+immersion which is a homeomorphism onto its image, the closed subset {lean}`M` of $`M \cup_e N`. -/
 theorem isSmoothEmbedding_inl (hk : 1 ≤ k) :
     letI := chartedSpace c d e
     Manifold.IsSmoothEmbedding (𝓡∂ (n + 1)) (𝓡 (n + 1)) k

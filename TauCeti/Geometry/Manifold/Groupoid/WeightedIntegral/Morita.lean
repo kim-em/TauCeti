@@ -12,63 +12,71 @@ import TauCeti.Geometry.Manifold.Category.InvariantForm
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Topology.CategoryTheory.Functor.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the weighted integral under essential equivalences
 
-Let `C` and `D` be groupoids whose objects and total arrows are Hausdorff manifolds, with source
+Let $`C` and $`D` be groupoids whose objects and total arrows are Hausdorff manifolds, with source
 and target local diffeomorphisms, as for proper étale presentations of orbifolds, and let
-`F : C ⥤ D` be a fully faithful functor which is essentially surjective in the topological sense
-(`CategoryTheory.Functor.IsTopologicallyEssSurj`) and whose object map is an
-orientation-preserving local diffeomorphism. For instance `C` may be the restriction of `D` to an
-open set of objects meeting every orbit, or a refinement of `D` along an open cover; two
+$`F \colon C \to D` be a fully faithful functor which is essentially surjective in the topological
+sense ({name}`CategoryTheory.Functor.IsTopologicallyEssSurj`) and whose object map is an
+orientation-preserving local diffeomorphism. For instance $`C` may be the restriction of $`D` to an
+open set of objects meeting every orbit, or a refinement of $`D` along an open cover; two
 presentations of the same orbifold are related by a span of such functors. An invariant top form
-`ω` on the objects of `D` pulls back to an invariant top form `F^*ω` on the objects of `C`, and
+$`\omega` on the objects of $`D` pulls back to an invariant top form $`F^*\omega` on the objects of
+$`C`, and
 
-`∫_C F^*ω = ∫_D ω`
+$`\int_C F^*\omega = \int_D \omega`
 
-for the weighted integrals of `TauCeti.Quiver.weightedIntegral`
-(`TauCeti.Quiver.weightedIntegral_mpullback_obj`). So the weighted integral of an orbifold does
-not depend on its presentation.
+for the weighted integrals of {name}`TauCeti.Quiver.weightedIntegral`
+({forward}`TauCeti.Quiver.weightedIntegral_mpullback_obj`). So the weighted integral of an orbifold
+does not depend on its presentation.
 
-The proof compares cutoff functions `c` on `C` and `d` on `D`. Integrating along the local
-diffeomorphism `F.obj` pushes `c` forward to its fibre sums `φ y = ∑ᶠ x ∈ F.obj ⁻¹' {y}, c x`:
+The proof compares cutoff functions $`c` on $`C` and $`d` on $`D`. Integrating along the local
+diffeomorphism {name}`Prefunctor.obj` of $`F` pushes $`c` forward to its fibre sums
+$`\varphi(y) = \sum_{x \in F^{-1}\{y\}} c(x)`:
 
-`∫_C c • F^*ω = ∫_D φ • ω`
+$`\int_C c \cdot F^*\omega = \int_D \varphi \cdot \omega`
 
-(`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`). Since `F` is fully faithful and
-essentially surjective, the values of `φ` at the targets of the arrows out of every object sum to
-one (`TauCeti.Quiver.IsCutoff.finsum_mem_preimage_left_singleton_finsum_mem_preimage_obj_eq_one`),
-and `φ` is continuous (`TauCeti.Quiver.IsCutoff.continuous_finsum_mem_preimage_obj`). The comparison
-`TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff` then gives `∫_D φ • ω = ∫_D d • ω`
-(`TauCeti.Quiver.integralTopForm_smul_mpullback_obj_eq_of_isCutoff`). The function `φ` itself
-need not be a cutoff function of `D`.
+({name}`IsLocalDiffeomorph.integralTopForm_fun_smul_mpullback`). Since $`F` is fully faithful and
+essentially surjective, the values of $`\varphi` at the targets of the arrows out of every object
+sum to one
+({name}`TauCeti.Quiver.IsCutoff.finsum_mem_preimage_left_singleton_finsum_mem_preimage_obj_eq_one`),
+and $`\varphi` is continuous ({name}`TauCeti.Quiver.IsCutoff.continuous_finsum_mem_preimage_obj`).
+The comparison {name}`TauCeti.Quiver.integralTopForm_smul_eq_mul_of_isCutoff` then gives
+$`\int_D \varphi \cdot \omega = \int_D d \cdot \omega`
+({forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_obj_eq_of_isCutoff`). The function
+$`\varphi` itself need not be a cutoff function of $`D`.
 
-The pulled-back form is again admissible on `C`:
+The pulled-back form is again admissible on $`C`:
 
-* if `F` is smooth on total arrows, `F^*ω` is invariant, since `F.obj` intertwines the source and
-  target maps of `C` and `D` with the map of `F` on total arrows
-  (`Prefunctor.mpullback_left_mpullback_obj_eq_mpullback_right`);
-* if `ω` is supported in the orbit of a compact set `K` of objects of `D`, then `F^*ω` is
-  supported in the orbit of a compact set `K'` of objects of `C` with every point of `K` the
-  target of an arrow out of the image of a point of `K'`
-  (`CategoryTheory.Functor.tsupport_mpullback_obj_subset`), and such a `K'` exists
-  (`CategoryTheory.Functor.IsTopologicallyEssSurj.exists_isCompact_forall_mem_exists_nonempty_hom`).
+* if $`F` is smooth on total arrows, $`F^*\omega` is invariant, since {name}`Prefunctor.obj` of $`F`
+  intertwines the source and target maps of $`C` and $`D` with the map of $`F` on total arrows
+  ({name}`Prefunctor.mpullback_left_mpullback_obj_eq_mpullback_right`);
+* if $`\omega` is supported in the orbit of a compact set $`K` of objects of $`D`, then $`F^*\omega`
+  is supported in the orbit of a compact set $`K'` of objects of $`C` with every point of $`K` the
+  target of an arrow out of the image of a point of $`K'`
+  ({forward}`CategoryTheory.Functor.tsupport_mpullback_obj_subset`), and such a $`K'` exists
+  ({name}`CategoryTheory.Functor.IsTopologicallyEssSurj.exists_isCompact_forall_mem_exists_nonempty_hom`).
 
 ## Main results
 
-* `TauCeti.Quiver.integralTopForm_smul_mpullback_obj_eq_of_isCutoff`: `∫_C c • F^*ω = ∫_D d • ω`
-  for continuous cutoff functions `c` of `C` and `d` of `D`.
-* `TauCeti.Quiver.weightedIntegral_mpullback_obj`: the weighted integral of `F^*ω` over `C` is
-  that of `ω` over `D`.
+* {forward}`TauCeti.Quiver.integralTopForm_smul_mpullback_obj_eq_of_isCutoff`:
+  $`\int_C c \cdot F^*\omega = \int_D d \cdot \omega` for continuous cutoff functions $`c` of $`C`
+  and $`d` of $`D`.
+* {forward}`TauCeti.Quiver.weightedIntegral_mpullback_obj`: the weighted integral of $`F^*\omega`
+  over $`C` is that of $`\omega` over $`D`.
 
 ## References
 
-* A. Weinstein, *The volume of a differentiable stack*, Lett. Math. Phys. 90 (2009), 353–371
+* A. Weinstein, _The volume of a differentiable stack_, Lett. Math. Phys. 90 (2009), 353–371
   (the volume of a proper étale groupoid is invariant under Morita equivalence).
-* M. Crainic and J. N. Mestre, *Measures on differentiable stacks*, J. Noncommut. Geom. 13 (2019),
+* M. Crainic and J. N. Mestre, _Measures on differentiable stacks_, J. Noncommut. Geom. 13 (2019),
   1235–1294.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Section 2.1 (integration on orbifolds).
 -/
 
@@ -87,10 +95,10 @@ variable {E H ED HD C D : Type*}
 
 open TauCeti
 
-/-- **Coarse-compact support of a pullback.** Let `F : C ⥤ D` be a full functor with continuous
-object map, and let `ω` be a form on the objects of `D` supported in the orbit of a set `K`. If
-every point of `K` is the target of an arrow out of the image of a point of `K'`, then `F^*ω` is
-supported in the orbit of `K'`. -/
+/-- *Coarse-compact support of a pullback.* Let {lean}`F : C ⥤ D` be a full functor with continuous
+object map, and let {lean}`ω` be a form on the objects of {lean}`D` supported in the orbit of a set
+{lean}`K`. If every point of {lean}`K` is the target of an arrow out of the image of a point of
+{lean}`K'`, then $`F^*\omega` is supported in the orbit of {lean}`K'`. -/
 theorem tsupport_mpullback_obj_subset (F : C ⥤ D) [F.Full] (hFo : Continuous F.obj)
     {ω : RoughForm ID D ℝ k} {K : Set D} {K' : Set C}
     (hKK' : ∀ y ∈ K, ∃ x ∈ K', Nonempty (F.obj x ⟶ y))
@@ -129,14 +137,15 @@ section Category
 
 variable [Category C] [TopologicalSpace (Quiver.Total C)]
 
-/-- **Cutoff integrals under an essential equivalence.** Let `F : C ⥤ D` be a fully faithful,
-topologically essentially surjective functor whose object map is a `C^n` local diffeomorphism,
-`n ≠ 0`, preserving orientation from `oC` to `o`. Let `D` be a groupoid whose source and target
-are `C^n` local diffeomorphisms of Hausdorff manifolds preserving `o`, and `C` a category on a
-Hausdorff manifold of objects whose source is a local homeomorphism and whose target is
-continuous. Let `ω` be a continuous invariant top form on the objects of `D` supported in the orbit
-of a compact set. Then `∫_C c • F^*ω = ∫_D d • ω` for continuous cutoff functions `c` of `C` and
-`d` of `D`. -/
+/-- *Cutoff integrals under an essential equivalence.* Let {lean}`F : C ⥤ D` be a fully faithful,
+topologically essentially surjective functor whose object map is a $`C^n` local diffeomorphism,
+$`n \ne 0`, preserving orientation from {lean}`oC` to {lean}`o`. Let {lean}`D` be a groupoid whose
+source and target are $`C^n` local diffeomorphisms of Hausdorff manifolds preserving {lean}`o`, and
+{lean}`C` a category on a Hausdorff manifold of objects whose source is a local homeomorphism and
+whose target is continuous. Let {lean}`ω` be a continuous invariant top form on the objects of
+{lean}`D` supported in the orbit of a compact set. Then
+$`\int_C c \cdot F^*\omega = \int_D d \cdot \omega` for continuous cutoff functions {lean}`c` of
+{lean}`C` and {lean}`d` of {lean}`D`. -/
 theorem integralTopForm_smul_mpullback_obj_eq_of_isCutoff
     (hs : IsLocalHomeomorph (Quiver.Total.left : Quiver.Total C → C))
     (ht : Continuous (Quiver.Total.right : Quiver.Total C → C))
@@ -188,13 +197,14 @@ end Category
 variable [CategoryTheory.Groupoid C] [TopologicalSpace (Quiver.Total C)]
   [ChartedSpace H' (Quiver.Total C)] [IsManifold J 1 (Quiver.Total C)] [T2Space (Quiver.Total C)]
 
-/-- **The weighted integral is invariant under essential equivalences.** Let `F : C ⥤ D` be a
+/-- *The weighted integral is invariant under essential equivalences.* Let {lean}`F : C ⥤ D` be a
 fully faithful, topologically essentially surjective functor, smooth on total arrows, whose object
-map is a `C^n` local diffeomorphism, `n ≠ 0`, preserving orientation from `oC` to `o`. The
-groupoids have source and target `C^n` local diffeomorphisms of Hausdorff manifolds, preserving
-the orientations `oC` and `o` of their objects, and continuous cutoff functions. Then for every
-continuous invariant top form `ω` on the objects of `D` supported in the orbit of a compact set,
-the weighted integral of `F^*ω` over `C` is the weighted integral of `ω` over `D`. -/
+map is a $`C^n` local diffeomorphism, $`n \ne 0`, preserving orientation from {lean}`oC` to
+{lean}`o`. The groupoids have source and target $`C^n` local diffeomorphisms of Hausdorff manifolds,
+preserving the orientations {lean}`oC` and {lean}`o` of their objects, and continuous cutoff
+functions. Then for every continuous invariant top form {lean}`ω` on the objects of {lean}`D`
+supported in the orbit of a compact set, the weighted integral of $`F^*\omega` over {lean}`C` is the
+weighted integral of {lean}`ω` over {lean}`D`. -/
 theorem weightedIntegral_mpullback_obj
     (hs : IsLocalDiffeomorph J I n (Quiver.Total.left : Quiver.Total C → C))
     (ht : IsLocalDiffeomorph J I n (Quiver.Total.right : Quiver.Total C → C))

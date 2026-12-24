@@ -13,51 +13,57 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.ComapSubtype
 import TauCeti.MeasureTheory.Measure.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal transposes of restricted differential operators
 
-Let `μ` be a measure on a finite-dimensional Hausdorff smooth manifold `M` and `U ⊆ M` an open
-subset, carrying the restricted measure `μ.comap Subtype.val`. If `D'` is a formal transpose of
-the differential operator `D` with respect to `μ`, that is
+Let $`\mu` be a measure on a finite-dimensional Hausdorff smooth manifold $`M` and $`U \subseteq M`
+an open subset, carrying the restricted measure $`\mu` restricted along the inclusion
+$`U \hookrightarrow M` (the comap of $`\mu` under {name}`Subtype.val`). If $`D'` is a formal
+transpose of the differential operator $`D` with respect to $`\mu`, that is
 
-`∫ (D f) g dμ = ∫ f (D' g) dμ`
+$`\int D(f)\, g \, d\mu = \int f \, D'(g) \, d\mu`
 
-whenever `f` or `g` has compact support (`LinearMap.IsFormalTranspose`), and `D'` is a
-differential operator, then the restriction `D'|_U` is a formal transpose of `D|_U` with respect
-to the restricted measure (`LinearMap.IsFormalTranspose.restrictDifferentialOperators`). So formal
-transposition commutes with restriction to open subsets, and the transpose of a global operator
-can be computed on chart domains, where differential operators are coordinate expressions.
+whenever $`f` or $`g` has compact support ({name}`LinearMap.IsFormalTranspose`), and $`D'` is a
+differential operator, then the restriction $`D'|_U` is a formal transpose of $`D|_U` with respect
+to the restricted measure ({forward}`LinearMap.IsFormalTranspose.restrictDifferentialOperators`). So
+formal transposition commutes with restriction to open subsets, and the transpose of a global
+operator can be computed on chart domains, where differential operators are coordinate expressions.
 
-For `f` with compact support in `U`, choose a smooth cutoff `σ`, equal to `1` near the support of
-`f` and with compact support in `U` (`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`). The
-functions `σ f` and `σ g`, extended by zero off `U`, are smooth on `M`; they agree with `f` on `U`
-and with `g` near the support of `f`. Differential operators are local, so the two integrals over
-`U` are the integrals over `M` of `D (σ f) · σ g` and `σ f · D' (σ g)`, which agree by
-integration by parts on `M`. The case where `g` has compact support follows by symmetry.
+For $`f` with compact support in $`U`, choose a smooth cutoff $`\sigma`, equal to $`1` near the
+support of $`f` and with compact support in $`U`
+({name}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset`). The functions $`\sigma f` and
+$`\sigma g`, extended by zero off $`U`, are smooth on $`M`; they agree with $`f` on $`U` and with
+$`g` near the support of $`f`. Differential operators are local, so the two integrals over $`U` are
+the integrals over $`M` of $`D(\sigma f) \cdot \sigma g` and $`\sigma f \cdot D'(\sigma g)`, which
+agree by integration by parts on $`M`. The case where $`g` has compact support follows by symmetry.
 
 Formal transposes are unique for a locally finite measure that is positive on open sets of a
-σ-compact manifold, and these properties pass to `U` and `μ.comap Subtype.val`, so the formal
-transpose of `D|_U` is then `D'|_U`
-(`LinearMap.IsFormalTranspose.formalTranspose_restrictDifferentialOperators`). With respect to the
-Riemannian volume `dV`, for which every differential operator has a formal transpose, this reads
-`(D|_U)ᵗ = (Dᵗ)|_U` for the measure `dV.comap Subtype.val` on `U`
-(`LinearMap.formalTranspose_riemannianVolume_restrictDifferentialOperators`).
+σ-compact manifold, and these properties pass to $`U` and $`\mu` restricted along the inclusion
+$`U \hookrightarrow M` (the comap of $`\mu` under {name}`Subtype.val`), so the formal transpose of
+$`D|_U` is then $`D'|_U`
+({forward}`LinearMap.IsFormalTranspose.formalTranspose_restrictDifferentialOperators`). With respect
+to the Riemannian volume $`dV`, for which every differential operator has a formal transpose, this
+reads $`(D|_U)^t = (D^t)|_U` for the measure the comap of $`dV` under {name}`Subtype.val` on $`U`
+({forward}`LinearMap.formalTranspose_riemannianVolume_restrictDifferentialOperators`).
 
 ## Main results
 
-* `LinearMap.IsFormalTranspose.restrictDifferentialOperators`: the restriction of a formal
+* {forward}`LinearMap.IsFormalTranspose.restrictDifferentialOperators`: the restriction of a formal
   transpose is a formal transpose of the restriction.
-* `LinearMap.IsFormalTranspose.formalTranspose_restrictDifferentialOperators`: the formal
+* {forward}`LinearMap.IsFormalTranspose.formalTranspose_restrictDifferentialOperators`: the formal
   transpose of the restriction is the restriction of a formal transpose.
-* `LinearMap.formalTranspose_riemannianVolume_restrictDifferentialOperators`: with respect to the
-  Riemannian volume, `(D|_U)ᵗ = (Dᵗ)|_U`.
+* {forward}`LinearMap.formalTranspose_riemannianVolume_restrictDifferentialOperators`: with respect
+  to the Riemannian volume, $`(D|_U)^t = (D^t)|_U`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and differential operators on manifolds).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §19 (locality of linear differential operators).
 -/
 
@@ -74,7 +80,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {U : Opens M}
 
-/-- If `σ = 1` on the support of `f`, then the extension `σ f` restricts to `f` on `U`. -/
+/-- If $`\sigma = 1` on the support of {lean}`f`, then the extension $`\sigma f` restricts to
+{lean}`f` on {lean}`U`. -/
 private theorem restrict_cutoffExtend {σ : M → ℝ} (hσ : ContMDiffOn I 𝓘(ℝ) ∞ σ U)
     (hσU : tsupport σ ⊆ U) {f : C^∞⟮I, U; ℝ⟯} (hσf : ∀ x ∈ tsupport f, σ x = 1) :
     (ContMDiffMap.cutoffExtend hσ hσU f).restrict U = f := by
@@ -87,7 +94,8 @@ private theorem restrict_cutoffExtend {σ : M → ℝ} (hσ : ContMDiffOn I 𝓘
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} {m k : ℕ}
 
-/-- The integration by parts identity for the restrictions to `U`, when `f` has compact support. -/
+/-- The integration by parts identity for the restrictions to {lean}`U`, when {lean}`f` has compact
+support. -/
 private theorem integral_restrict_mul_eq_of_hasCompactSupport
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m}
     {D' : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k}
@@ -147,10 +155,10 @@ private theorem integral_restrict_mul_eq_of_hasCompactSupport
           (ae_restrict_of_forall_mem hU.compl fun x hx ↦ ?_)
         simp [F, ContMDiffMap.cutoffExtend_apply_of_notMem hσ.contMDiffOn hσU f hx]
 
-/-- **Formal transposes commute with restriction to open subsets.** If the differential operator
-`D'` is a formal transpose of the differential operator `D` with respect to `μ`, then on an open
-subset `U` the restriction `D'|_U` is a formal transpose of `D|_U` with respect to the restricted
-measure `μ.comap Subtype.val`. -/
+/-- *Formal transposes commute with restriction to open subsets.* If the differential operator
+{lean}`D'` is a formal transpose of the differential operator {lean}`D` with respect to {lean}`μ`,
+then on an open subset {lean}`U` the restriction $`D'|_U` is a formal transpose of $`D|_U` with
+respect to the restricted measure {lean}`μ.comap Subtype.val`. -/
 theorem IsFormalTranspose.restrictDifferentialOperators
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m}
     {D' : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ k}
@@ -162,10 +170,11 @@ theorem IsFormalTranspose.restrictDifferentialOperators
   · exact integral_restrict_mul_eq_of_hasCompactSupport h hf
   · simpa only [mul_comm] using (integral_restrict_mul_eq_of_hasCompactSupport h.symm hg).symm
 
-/-- **The formal transpose of a restriction.** If the differential operator `D'` is a formal
-transpose of the differential operator `D` with respect to a locally finite measure `μ` that is
-positive on open sets of a σ-compact manifold, then on an open subset `U` the formal transpose of
-`D|_U` with respect to the restricted measure `μ.comap Subtype.val` is `D'|_U`. -/
+/-- *The formal transpose of a restriction.* If the differential operator {lean}`D'` is a formal
+transpose of the differential operator {lean}`D` with respect to a locally finite measure {lean}`μ`
+that is positive on open sets of a σ-compact manifold, then on an open subset {lean}`U` the formal
+transpose of $`D|_U` with respect to the restricted measure {lean}`μ.comap Subtype.val` is $`D'|_U`.
+-/
 theorem IsFormalTranspose.formalTranspose_restrictDifferentialOperators [SigmaCompactSpace M]
     [BorelSpace M] [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
     {D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m}
@@ -190,10 +199,10 @@ local instance isContinuousRiemannianBundle_tangentSpace_restrict :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Formal transposes agree with restriction.** With respect to the Riemannian volume `dV` of a
-σ-compact boundaryless manifold, the formal transpose of the restriction `D|_U` of a differential
-operator to an open subset `U`, taken for the restricted measure `dV.comap Subtype.val`, is the
-restriction of the formal transpose of `D`. -/
+/-- *Formal transposes agree with restriction.* With respect to the Riemannian volume $`dV` of a
+σ-compact boundaryless manifold, the formal transpose of the restriction $`D|_U` of a differential
+operator to an open subset {lean}`U`, taken for the restricted measure the comap of $`dV` under
+{name}`Subtype.val`, is the restriction of the formal transpose of {lean}`D`. -/
 theorem formalTranspose_riemannianVolume_restrictDifferentialOperators
     (D : differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) (U : Opens M) :
     (U.restrictDifferentialOperators m D : C^∞⟮I, U; ℝ⟯ →ₗ[ℝ] C^∞⟮I, U; ℝ⟯).formalTranspose

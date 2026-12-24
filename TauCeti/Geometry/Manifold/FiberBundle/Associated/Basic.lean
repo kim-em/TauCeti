@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.FiberBundle.GroupCocycle
 public import TauCeti.Topology.FiberBundle.Associated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth associated bundles
 
-Let `P` be a `C^n` principal `G`-bundle over a manifold `B` modelled on `IB`, with structure group
-`G` modelled on `IG`, and let `G` act `C^n`-smoothly on the left on a manifold `F` modelled on
-`IF`. The associated bundle `TauCeti.AssociatedBundle G P F = P ×_G F` is glued from the transition
-functions `b ↦ e.coordChange e' b 1` of `P` acting on `F`. These transition functions are `C^n`,
-as restrictions of the `C^n` coordinate changes of `P`, so the associated bundle is a `C^n` fibre
-bundle (`TauCeti.AssociatedBundle.contMDiffFiberBundle`). Its total space, charted through the
-fibre by `TauCeti.ManifoldTotalSpace`, is then a `C^n` manifold modelled on `IB.prod IF`, and its
-projection is a `C^n` submersion (`TauCeti.ManifoldTotalSpace.isSubmersion_proj`). The base may
-have boundary: no hypothesis on the model `IB` is made.
+Let $`P` be a $`C^n` principal $`G`-bundle over a manifold $`B` modelled on $`\mathit{IB}`, with
+structure group $`G` modelled on $`\mathit{IG}`, and let $`G` act $`C^n`-smoothly on the left on a
+manifold $`F` modelled on $`\mathit{IF}`. The associated bundle
+$`\operatorname{AssociatedBundle}(G, P, F) = P \times_G F` is glued from the transition functions
+$`b \mapsto \operatorname{coordChange}(e, e', b, 1)` of $`P` acting on $`F`. These transition
+functions are $`C^n`, as restrictions of the $`C^n` coordinate changes of $`P`, so the associated
+bundle is a $`C^n` fibre bundle ({forward}`TauCeti.AssociatedBundle.contMDiffFiberBundle`). Its
+total space, charted through the fibre by {name}`TauCeti.ManifoldTotalSpace`, is then a $`C^n`
+manifold modelled on $`\mathit{IB} \times \mathit{IF}`, and its projection is a $`C^n` submersion
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Submersion")}`TauCeti.ManifoldTotalSpace.isSubmersion_proj`).
+The base may have boundary: no hypothesis on the model $`\mathit{IB}` is made.
 
-In these charts the class `[p, v]` depends `C^n`-smoothly on the pair: in the chart at a base
-point it reads `(e p).2 • v`, which is `C^n` in `p` and `v`
-(`ContMDiffWithinAt.totalSpaceMk_associatedBundleMk`). In particular the quotient map
-`(p, v) ↦ [p, v]` from `P × F` onto `P ×_G F` is `C^n`
-(`TauCeti.AssociatedBundle.contMDiff_totalSpaceMk_mk`).
+In these charts the class $`[p, v]` depends $`C^n`-smoothly on the pair: in the chart at a base
+point it reads $`e(p)_2 \cdot v`, which is $`C^n` in $`p` and $`v`
+({forward}`ContMDiffWithinAt.totalSpaceMk_associatedBundleMk`). In particular the quotient map
+$`(p, v) \mapsto [p, v]` from $`P \times F` onto $`P \times_G F` is $`C^n`
+({forward}`TauCeti.AssociatedBundle.contMDiff_totalSpaceMk_mk`).
 
 ## Main results
 
-* `TauCeti.AssociatedBundle.contMDiffFiberBundle`: the associated bundle of a `C^n` principal
-  bundle and a `C^n` action is a `C^n` fibre bundle.
-* `ContMDiffWithinAt.totalSpaceMk_associatedBundleMk`,
-  `ContMDiffAt.totalSpaceMk_associatedBundleMk`, `ContMDiffOn.totalSpaceMk_associatedBundleMk`
-  and `ContMDiff.totalSpaceMk_associatedBundleMk`: the class of a `C^n` family of pairs is a `C^n`
-  family.
-* `TauCeti.AssociatedBundle.contMDiff_totalSpaceMk_mk`: the quotient map `(p, v) ↦ [p, v]` is
-  `C^n`.
+* {forward}`TauCeti.AssociatedBundle.contMDiffFiberBundle`: the associated bundle of a $`C^n`
+  principal bundle and a $`C^n` action is a $`C^n` fibre bundle.
+* {forward}`ContMDiffWithinAt.totalSpaceMk_associatedBundleMk`,
+  {forward}`ContMDiffAt.totalSpaceMk_associatedBundleMk`,
+  {forward}`ContMDiffOn.totalSpaceMk_associatedBundleMk` and
+  {forward}`ContMDiff.totalSpaceMk_associatedBundleMk`: the class of a $`C^n` family of pairs is a
+  $`C^n` family.
+* {forward}`TauCeti.AssociatedBundle.contMDiff_totalSpaceMk_mk`: the quotient map
+  $`(p, v) \mapsto [p, v]` is $`C^n`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.7 (associated bundles of smooth principal bundles and smooth actions).
 -/
 
@@ -65,10 +71,10 @@ variable {n : ℕ∞ω} {𝕜 B G F M : Type*} [NontriviallyNormedField 𝕜]
 /-! ### The smooth structure -/
 
 variable (IG) in
-/-- **Smooth associated bundles.** The bundle associated with a `C^n` principal bundle and a `C^n`
-action of its structure group is a `C^n` fibre bundle: its transition functions are those of the
-principal bundle, acting on the fibre. The model `IG` of the structure group does not appear in
-the conclusion, so this is not an instance. -/
+/-- *Smooth associated bundles.* The bundle associated with a $`C^n` principal bundle and a $`C^n`
+action of its structure group is a $`C^n` fibre bundle: its transition functions are those of the
+principal bundle, acting on the fibre. The model {lean}`IG` of the structure group does not appear
+in the conclusion, so this is not an instance. -/
 theorem TauCeti.AssociatedBundle.contMDiffFiberBundle [ContMDiffSMul IG IF n G F]
     [ContMDiffFiberBundle n G P IB IG] :
     ContMDiffFiberBundle n F (AssociatedBundle G P F) IB IF := by
@@ -82,9 +88,10 @@ theorem TauCeti.AssociatedBundle.contMDiffFiberBundle [ContMDiffSMul IG IF n G F
 
 variable {f : M → B} {p : ∀ x, P (f x)} {v : M → F} {s : Set M} {x₀ : M}
 
-/-- **Classes depend smoothly on the pair**, for the charts through the fibre: for a `C^n` family
-of points `⟨f x, p x⟩` of the total space of `P` and a `C^n` family `v x` of points of `F`, the
-classes `[p x, v x]` form a `C^n` family in the total space of the associated bundle. -/
+/-- *Classes depend smoothly on the pair*, for the charts through the fibre: for a $`C^n` family of
+points $`\langle f x, p x\rangle` of the total space of {lean}`P` and a $`C^n` family $`v(x)` of
+points of {lean}`F`, the classes $`[p(x), v(x)]` form a $`C^n` family in the total space of the
+associated bundle. -/
 theorem ContMDiffWithinAt.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
     (hp : ContMDiffWithinAt IM (IB.prod IG) n
       (fun x ↦ ManifoldTotalSpace.homeomorph G P ⟨f x, p x⟩) s x₀)
@@ -103,7 +110,7 @@ theorem ContMDiffWithinAt.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n
     ((trivializationAt G P (f x₀)).open_baseSet.mem_nhds hx₀)] with x hx
   exact trivializationAt_mk_snd hx _ _
 
-/-- The class of a family of pairs `C^n` at a point is `C^n` at that point, for the charts through
+/-- The class of a family of pairs $`C^n` at a point is $`C^n` at that point, for the charts through
 the fibre. -/
 theorem ContMDiffAt.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
     (hp : ContMDiffAt IM (IB.prod IG) n
@@ -114,7 +121,7 @@ theorem ContMDiffAt.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
         ⟨f x, AssociatedBundle.mk G (p x) (v x)⟩) x₀ :=
   ContMDiffWithinAt.totalSpaceMk_associatedBundleMk hp hv
 
-/-- The class of a family of pairs `C^n` on a set is `C^n` on that set, for the charts through the
+/-- The class of a family of pairs $`C^n` on a set is $`C^n` on that set, for the charts through the
 fibre. -/
 theorem ContMDiffOn.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
     (hp : ContMDiffOn IM (IB.prod IG) n
@@ -125,7 +132,7 @@ theorem ContMDiffOn.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
         ⟨f x, AssociatedBundle.mk G (p x) (v x)⟩) s :=
   fun x hx ↦ (hp x hx).totalSpaceMk_associatedBundleMk (hv x hx)
 
-/-- The class of a `C^n` family of pairs is a `C^n` family, for the charts through the fibre. -/
+/-- The class of a $`C^n` family of pairs is a $`C^n` family, for the charts through the fibre. -/
 theorem ContMDiff.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
     (hp : ContMDiff IM (IB.prod IG) n fun x ↦ ManifoldTotalSpace.homeomorph G P ⟨f x, p x⟩)
     (hv : ContMDiff IM IF n v) :
@@ -136,9 +143,9 @@ theorem ContMDiff.totalSpaceMk_associatedBundleMk [ContMDiffSMul IG IF n G F]
 namespace TauCeti.AssociatedBundle
 
 variable (n G P F IB IG IF) in
-/-- **The quotient map onto the associated bundle is smooth.** For the charts through the fibre,
-the map `(p, v) ↦ [p, v]` from pairs of points of the total space of `P` and of `F` onto the total
-space of the associated bundle is `C^n`. -/
+/-- *The quotient map onto the associated bundle is smooth.* For the charts through the fibre, the
+map $`(p, v) \mapsto [p, v]` from pairs of points of the total space of {lean}`P` and of {lean}`F`
+onto the total space of the associated bundle is $`C^n`. -/
 theorem contMDiff_totalSpaceMk_mk [ContMDiffSMul IG IF n G F] :
     ContMDiff ((IB.prod IG).prod IF) (IB.prod IF) n fun x : ManifoldTotalSpace G P × F ↦
       ManifoldTotalSpace.homeomorph F (AssociatedBundle G P F)

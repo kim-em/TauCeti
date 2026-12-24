@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Linear splitting coordinates for distributions
 
@@ -23,14 +25,14 @@ written locally as a graph distribution.
 
 ## Main results
 
-* TauCeti.IsContMDiffDistribution.exists_splitCoordinates: product coordinates in which the
-  pulled-back distribution has horizontal base fibre.
+* {forward}`TauCeti.IsContMDiffDistribution.exists_splitCoordinates`: product coordinates in
+  which the pulled-back distribution has horizontal base fibre.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19,
   proof of Theorem 19.12.
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191 (1999), Chapter VI, §1.
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191 (1999), Chapter VI, §1.
 -/
 
 public section
@@ -44,8 +46,8 @@ section Splitting
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- In splitting coordinates, the pulled-back distribution has fibre `⊤ × ⊥` at the image of the
-base point `p`. -/
+/-- In splitting coordinates, the pulled-back distribution has fibre $`\top \times \bot` at the
+image of the base point {lean}`p`. -/
 private lemma distributionModelFiber_comap_prodEquivOfIsCompl
     {D : (x : E) → Submodule 𝕜 (TangentSpace 𝓘(𝕜, E) x)} (p : E) (T : Submodule 𝕜 E)
     (hT : IsCompl (distributionModelFiber D p) T) :
@@ -87,7 +89,7 @@ private lemma distributionModelFiber_comap_prodEquivOfIsCompl
     (Submodule.prodEquivOfIsCompl_symm_apply_snd_eq_zero
       (distributionModelFiber D p) T hT (x := e q)).symm
 
-/-- A `C^m` involutive distribution on a finite-dimensional normed space admits linear product
+/-- A $`C^m` involutive distribution on a finite-dimensional normed space admits linear product
 coordinates at any chosen point in which its fibre is the horizontal subspace.
 
 The horizontal factor is the fibre itself, transported to the model vector space, and the vertical

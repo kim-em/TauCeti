@@ -12,103 +12,114 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.FixedPointIndex.Commutat
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.ExtChartAt.ExtendTrans
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local fixed-point index of a self-map of a manifold
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real normed space `E`,
-and let `f : M → M` be continuous. In a chart `c` of `M`, extended to `E` by the model with
-corners, `f` reads as the continuous map `z ↦ c (f (c⁻¹ z))` on the open set of coordinates `z`
-whose image under `f` stays in the chart (`TauCeti.chartFixedPointMap`). The fixed points of
-`f` in the chart are the fixed points of this map, so a fixed point `x` of `f` has a local
-fixed-point index in the chart (`TauCeti.chartLocalFixedPointIndex`): the local fixed-point index
-of the coordinate expression at the coordinate of `x`
-(`ContinuousMap.localFixedPointIndex`), the local degree of the displacement `z ↦ z - g z`. The
-**local fixed-point index** of `f` at `x` (`TauCeti.localFixedPointIndex`) is the index read in
-the preferred chart at `x`.
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real normed space $`E`, and
+let $`f : M \to M` be continuous. In a chart $`c` of $`M`, extended to $`E` by the model with
+corners, $`f` reads as the continuous map $`z \mapsto c(f(c^{-1}(z)))` on the open set of
+coordinates $`z` whose image under $`f` stays in the chart ({forward}`TauCeti.chartFixedPointMap`).
+The fixed points of $`f` in the chart are the fixed points of this map, so a fixed point $`x` of
+$`f` has a local fixed-point index in the chart ({forward}`TauCeti.chartLocalFixedPointIndex`): the
+local fixed-point index of the coordinate expression at the coordinate of $`x`
+({name}`ContinuousMap.localFixedPointIndex`), the local degree of the displacement
+$`z \mapsto z - g z`. The *local fixed-point index* of $`f` at $`x`
+({forward}`TauCeti.localFixedPointIndex`) is the index read in the preferred chart at $`x`.
 
-The local index of a map of open subsets of `E` is invariant under every change of coordinates
+The local index of a map of open subsets of $`E` is invariant under every change of coordinates
 by a homeomorphism of open sets, differentiable or not and orientation-preserving or not
-(`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`). This makes the local index
+({name}`ContinuousMap.localFixedPointIndex_eq_of_openPartialHomeomorph`). This makes the local index
 on the manifold intrinsic, and no smooth structure is used:
 
-* **Chart independence.** The index can be read in any chart whose source contains `x`
-  (`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`), since the transition maps are
-  homeomorphisms of open sets. The chart need not belong to a smooth atlas: the piecewise linear
-  charts of a triangulation, in which a simplicial approximation of `f` is read, are allowed. No
-  orientation of `M` is used, so the index is defined on nonorientable manifolds as well.
-* **Conjugation invariance.** A homeomorphism `Φ` from an open neighbourhood of a fixed point `x`
-  of `f` onto an open subset of `N`, which conjugates `f` near `x` to a self-map `g` of `N`,
-  `Φ ∘ f = g ∘ Φ` near `x`, carries the index of `f` at `x` to that of `g` at `Φ x`
-  (`OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semiconj`). In particular so do a
-  homeomorphism `M ≃ₜ N` (`Homeomorph.localFixedPointIndex_eq_of_semiconj`) and a local
-  diffeomorphism at `x` (`IsLocalDiffeomorphAt.localFixedPointIndex_eq_of_eventually_semiconj`).
-* **Locality.** The index depends only on the germ of `f` at `x`
-  (`TauCeti.localFixedPointIndex_congr`); it vanishes at points which are not fixed
-  (`TauCeti.localFixedPointIndex_of_ne`) and at fixed points which are not isolated
-  (`TauCeti.localFixedPointIndex_of_frequently_eq`).
-* **Normalization.** At a fixed point where `f` is differentiable and `det (1 - df_x) ≠ 0`, the
-  index is the Lefschetz sign `sgn det (1 - df_x)`
-  (`TauCeti.localFixedPointIndex_eq_fixedPointSign`),
-  in particular at every nondegenerate fixed point
-  (`TauCeti.IsNondegenerateFixedPt.localFixedPointIndex_eq_fixedPointSign`). In dimension zero
-  every fixed point has index `1` (`TauCeti.localFixedPointIndex_of_subsingleton`).
-* **The model space.** On `E` itself, with its trivial chart, the index is the local fixed-point
-  index of `f` on any open set containing `x` (`TauCeti.localFixedPointIndex_modelSpace`).
-* **The index of a finite fixed set.** If `M` is a Euclidean neighbourhood retract, as every
-  compact Hausdorff smooth manifold is (`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), the
-  restriction of `f` to an open set `U` has Dold's fixed-point index
-  `ContinuousMap.retractFixedPointIndex`. When `f` has finitely many fixed points in `U`, this
-  index is the sum of the local indices at them
-  (`TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`); in particular the local index
-  at a fixed point `x` is the index of the restriction of `f` to any open neighbourhood of `x`
-  containing no other fixed point (`TauCeti.retractFixedPointIndex_eq_localFixedPointIndex`). The
-  global index brings the commutativity and homotopy invariance of Dold's index to the local
-  indices. When all the fixed points of `f` are nondegenerate, the index of `f` on all of `M`
-  (`ContinuousMap.globalFixedPointIndex`) is therefore the count of its fixed points with their
-  signs `sgn det (1 - df_x)` (`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`).
+* *Chart independence.* The index can be read in any chart whose source contains $`x`
+  ({forward}`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`), since the transition maps
+  are homeomorphisms of open sets. The chart need not belong to a smooth atlas: the piecewise linear
+  charts of a triangulation, in which a simplicial approximation of $`f` is read, are allowed. No
+  orientation of $`M` is used, so the index is defined on nonorientable manifolds as well.
+* *Conjugation invariance.* A homeomorphism $`\Phi` from an open neighbourhood of a fixed point $`x`
+  of $`f` onto an open subset of $`N`, which conjugates $`f` near $`x` to a self-map $`g` of $`N`,
+  $`\Phi \circ f = g \circ \Phi` near $`x`, carries the index of $`f` at $`x` to that of $`g` at
+  $`\Phi x` ({forward}`OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semiconj`). In
+  particular so do a homeomorphism $`M \simeq_{t} N`
+  ({forward}`Homeomorph.localFixedPointIndex_eq_of_semiconj`) and a local diffeomorphism at $`x`
+  ({forward}`IsLocalDiffeomorphAt.localFixedPointIndex_eq_of_eventually_semiconj`).
+* *Locality.* The index depends only on the germ of $`f` at $`x`
+  ({forward}`TauCeti.localFixedPointIndex_congr`); it vanishes at points which are not fixed
+  ({forward}`TauCeti.localFixedPointIndex_of_ne`) and at fixed points which are not isolated
+  ({forward}`TauCeti.localFixedPointIndex_of_frequently_eq`).
+* *Normalization.* At a fixed point where $`f` is differentiable and $`\det (1 - df_x) \ne 0`, the
+  index is the Lefschetz sign $`\operatorname{sgn} \det (1 - df_x)`
+  ({forward}`TauCeti.localFixedPointIndex_eq_fixedPointSign`), in particular at every nondegenerate
+  fixed point ({forward}`TauCeti.IsNondegenerateFixedPt.localFixedPointIndex_eq_fixedPointSign`). In
+  dimension zero every fixed point has index $`1`
+  ({forward}`TauCeti.localFixedPointIndex_of_subsingleton`).
+* *The model space.* On $`E` itself, with its trivial chart, the index is the local fixed-point
+  index of $`f` on any open set containing $`x`
+  ({forward}`TauCeti.localFixedPointIndex_modelSpace`).
+* *The index of a finite fixed set.* If $`M` is a Euclidean neighbourhood retract, as every compact
+  Hausdorff smooth manifold is
+  ({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+  the restriction of $`f` to an open set $`U` has Dold's fixed-point index
+  {name}`ContinuousMap.retractFixedPointIndex`. When $`f` has finitely many fixed points in $`U`,
+  this index is the sum of the local indices at them
+  ({forward}`TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`); in particular the local
+  index at a fixed point $`x` is the index of the restriction of $`f` to any open neighbourhood of
+  $`x` containing no other fixed point
+  ({forward}`TauCeti.retractFixedPointIndex_eq_localFixedPointIndex`). The global index brings the
+  commutativity and homotopy invariance of Dold's index to the local indices. When all the fixed
+  points of $`f` are nondegenerate, the index of $`f` on all of $`M`
+  ({name}`ContinuousMap.globalFixedPointIndex`) is therefore the count of its fixed points with
+  their signs $`\operatorname{sgn} \det (1 - df_x)`
+  ({forward}`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`).
 
 These local indices are the terms of the Lefschetz fixed-point formula
-`∑ₓ i(f, x) = ∑ₙ (-1) ^ n tr (f_* | Hₙ(M; k))`, over a field `k` in the universe of `M` (so over
-`ℚ` when `M : Type`), for a self-map with finitely many fixed points of a boundaryless manifold `M`
-which is a compact Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
-(`TauCeti.intCast_finsum_localFixedPointIndex_eq_lefschetzNumber`). Applied to the
-iterates of a surface map, that formula identifies the Lefschetz numbers of the iterates with counts
-of periodic points weighted by these indices.
+$`\sum_x i(f, x) = \sum_n (-1)^n \operatorname{tr}(f_* \mid H_n(M; k))`, over a field $`k` in the
+universe of $`M` (so over $`\mathbb{Q}` when {forward_lean}`M : Type`), for a self-map with finitely
+many fixed points of a boundaryless manifold $`M` which is a compact Euclidean neighbourhood
+retract, such as a compact Hausdorff smooth manifold
+({name (scope := "TauCeti.Geometry.Manifold.FixedPointIndex.Lefschetz")}`TauCeti.intCast_finsum_localFixedPointIndex_eq_lefschetzNumber`).
+Applied to the iterates of a surface map, that formula identifies the Lefschetz numbers of the
+iterates with counts of periodic points weighted by these indices.
 
 ## Main definitions
 
-* `TauCeti.chartFixedPointMap I c f`: the coordinate expression of `f` in the chart `c`, on the
-  open set `TauCeti.chartFixedPointDomain I c f`.
-* `TauCeti.chartLocalFixedPointIndex I c f x`: the local fixed-point index of `f` at `x` read in
-  the chart `c`.
-* `TauCeti.localFixedPointIndex I f x`: the local fixed-point index of `f` at `x`.
+* {forward}`TauCeti.chartFixedPointMap` applied to $`I`, $`c` and $`f`: the coordinate expression of
+  $`f` in the chart $`c`, on the open set {forward}`TauCeti.chartFixedPointDomain` applied to $`I`,
+  $`c` and $`f`.
+* {forward}`TauCeti.chartLocalFixedPointIndex` applied to $`I`, $`c`, $`f` and $`x`: the local
+  fixed-point index of $`f` at $`x` read in the chart $`c`.
+* {forward}`TauCeti.localFixedPointIndex` applied to $`I`, $`f` and $`x`: the local fixed-point
+  index of $`f` at $`x`.
 
 ## Main results
 
-* `TauCeti.chartLocalFixedPointIndex_eq_of_openPartialHomeomorph`: the indices of two maps
+* {forward}`TauCeti.chartLocalFixedPointIndex_eq_of_openPartialHomeomorph`: the indices of two maps
   conjugate near a fixed point by a homeomorphism of open sets agree, read in any charts.
-* `TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`: chart independence, for every
-  chart.
-* `OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semiconj`,
-  `Homeomorph.localFixedPointIndex_eq_of_semiconj`,
-  `IsLocalDiffeomorphAt.localFixedPointIndex_eq_of_eventually_semiconj`: invariance under
+* {forward}`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`: chart independence, for
+  every chart.
+* {forward}`OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semiconj`,
+  {forward}`Homeomorph.localFixedPointIndex_eq_of_semiconj`,
+  {forward}`IsLocalDiffeomorphAt.localFixedPointIndex_eq_of_eventually_semiconj`: invariance under
   conjugation.
-* `TauCeti.localFixedPointIndex_eq_fixedPointSign`: the index at a fixed point with
-  `det (1 - df_x) ≠ 0` is `sgn det (1 - df_x)`.
-* `TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`: on a Euclidean neighbourhood
-  retract, the fixed-point index of a map with finitely many fixed points is the sum of their
-  local indices.
-* `TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`: the fixed-point index of a self-map whose
-  fixed points are finitely many and nondegenerate is their signed count.
-* `TauCeti.globalFixedPointIndex_eq_finsum_sign_det`: on a compact manifold, the fixed-point index
-  of a self-map whose fixed points are nondegenerate is their signed count.
+* {forward}`TauCeti.localFixedPointIndex_eq_fixedPointSign`: the index at a fixed point with
+  $`\det (1 - df_x) \ne 0` is $`\operatorname{sgn} \det (1 - df_x)`.
+* {forward}`TauCeti.retractFixedPointIndex_eq_sum_localFixedPointIndex`: on a Euclidean
+  neighbourhood retract, the fixed-point index of a map with finitely many fixed points is the sum
+  of their local indices.
+* {forward}`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`: the fixed-point index of a
+  self-map whose fixed points are finitely many and nondegenerate is their signed count.
+* {forward}`TauCeti.globalFixedPointIndex_eq_finsum_sign_det`: on a compact manifold, the
+  fixed-point index of a self-map whose fixed points are nondegenerate is their signed count.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5 (the fixed-point
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5 (the fixed-point
   index and its invariance under commutation and conjugation).
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter IV.
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter IV.
 -/
 
 public section
@@ -129,8 +140,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Chart
 
 variable (I) in
-/-- The domain of the coordinate expression of a continuous map `f : M → M` in the chart `c`: the
-open set of coordinates `z` of points of the chart whose image under `f` lies in the chart. -/
+/-- The domain of the coordinate expression of a continuous map $`f : M \to M` in the chart
+{lean}`c`: the open set of coordinates $`z` of points of the chart whose image under {lean}`f` lies
+in the chart. -/
 def chartFixedPointDomain (c : OpenPartialHomeomorph M H) (f : C(M, M)) : Opens E where
   carrier := (c.extend I).target ∩ (c.extend I).symm ⁻¹' (f ⁻¹' c.source)
   is_open' := c.isOpen_extend_target_inter_preimage (c.open_source.preimage f.continuous)
@@ -141,17 +153,18 @@ theorem mem_chartFixedPointDomain {c : OpenPartialHomeomorph M H} {f : C(M, M)} 
       z ∈ (c.extend I).target ∧ f ((c.extend I).symm z) ∈ c.source :=
   (Iff.rfl)
 
-/-- The coordinate of a point `x` of the chart `c` whose image `f x` lies in the chart belongs to
-the domain of the coordinate expression of `f`. -/
+/-- The coordinate of a point {lean}`x` of the chart {lean}`c` whose image {lean}`f x` lies in the
+chart belongs to the domain of the coordinate expression of {lean}`f`. -/
 theorem extend_mem_chartFixedPointDomain {c : OpenPartialHomeomorph M H} {f : C(M, M)} {x : M}
     (hx : x ∈ c.source) (hfx : f x ∈ c.source) : c.extend I x ∈ chartFixedPointDomain I c f :=
   ⟨(c.extend I).map_source (by rwa [c.extend_source]), by
     rwa [mem_preimage, mem_preimage, c.extend_left_inv hx]⟩
 
 variable (I) in
-/-- The **coordinate expression** `z ↦ c (f (c⁻¹ z))` of a continuous map `f : M → M` in the chart
-`c`, extended to the model space `E`, on the open set `TauCeti.chartFixedPointDomain I c f` where it
-is defined. Its fixed points are the coordinates of the fixed points of `f` in the chart. -/
+/-- The *coordinate expression* $`z \mapsto c(f(c^{-1}(z)))` of a continuous map $`f : M \to M` in
+the chart {lean}`c`, extended to the model space {lean}`E`, on the open set
+{lean}`TauCeti.chartFixedPointDomain I c f` where it is defined. Its fixed points are the
+coordinates of the fixed points of {lean}`f` in the chart. -/
 def chartFixedPointMap (c : OpenPartialHomeomorph M H) (f : C(M, M)) :
     C(chartFixedPointDomain I c f, E) where
   toFun z := c.extend I (f ((c.extend I).symm z))
@@ -165,8 +178,8 @@ theorem chartFixedPointMap_apply (c : OpenPartialHomeomorph M H) (f : C(M, M))
     chartFixedPointMap I c f z = c.extend I (f ((c.extend I).symm z)) :=
   (rfl)
 
-/-- The fixed points of the coordinate expression of `f` in the chart `c` are the coordinates of
-the fixed points of `f` in the chart. -/
+/-- The fixed points of the coordinate expression of {lean}`f` in the chart {lean}`c` are the
+coordinates of the fixed points of {lean}`f` in the chart. -/
 theorem chartFixedPointMap_apply_eq_self_iff {c : OpenPartialHomeomorph M H} {f : C(M, M)}
     {z : chartFixedPointDomain I c f} :
     chartFixedPointMap I c f z = z ↔ f ((c.extend I).symm z) = (c.extend I).symm z := by
@@ -178,18 +191,19 @@ variable [FiniteDimensional ℝ E]
 
 variable (I) in
 open scoped Classical in
-/-- The **local fixed-point index of `f` at `x` read in the chart `c`**: the local fixed-point
-index of the coordinate expression `TauCeti.chartFixedPointMap I c f` at the coordinate of `x`,
-when `x` and `f x` lie in the chart, and `0` otherwise. It does not depend on the chart
-containing `x` (`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`). -/
+/-- The *local fixed-point index of {lean}`f` at {lean}`x` read in the chart {lean}`c`*: the local
+fixed-point index of the coordinate expression {lean}`TauCeti.chartFixedPointMap I c f` at the
+coordinate of {lean}`x`, when {lean}`x` and {lean}`f x` lie in the chart, and $`0` otherwise. It
+does not depend on the chart containing {lean}`x`
+({forward}`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`). -/
 def chartLocalFixedPointIndex (c : OpenPartialHomeomorph M H) (f : C(M, M)) (x : M) : ℤ :=
   if h : x ∈ c.source ∧ f x ∈ c.source then
     (chartFixedPointMap I c f).localFixedPointIndex
       ⟨c.extend I x, extend_mem_chartFixedPointDomain h.1 h.2⟩
   else 0
 
-/-- When `x` and `f x` lie in the chart `c`, the index read in `c` is the local fixed-point index of
-the coordinate expression of `f` at the coordinate of `x`. -/
+/-- When {lean}`x` and {lean}`f x` lie in the chart {lean}`c`, the index read in {lean}`c` is the
+local fixed-point index of the coordinate expression of {lean}`f` at the coordinate of {lean}`x`. -/
 theorem chartLocalFixedPointIndex_of_mem {c : OpenPartialHomeomorph M H} {f : C(M, M)} {x : M}
     (hx : x ∈ c.source) (hfx : f x ∈ c.source) :
     chartLocalFixedPointIndex I c f x =
@@ -197,7 +211,8 @@ theorem chartLocalFixedPointIndex_of_mem {c : OpenPartialHomeomorph M H} {f : C(
         ⟨c.extend I x, extend_mem_chartFixedPointDomain hx hfx⟩ := by
   simp only [chartLocalFixedPointIndex, hx, hfx, and_self, ↓reduceDIte]
 
-/-- The index read in the chart `c` is `0` unless `x` and `f x` lie in the chart. -/
+/-- The index read in the chart {lean}`c` is $`0` unless {lean}`x` and {lean}`f x` lie in the chart.
+-/
 @[simp]
 theorem chartLocalFixedPointIndex_of_notMem {c : OpenPartialHomeomorph M H} {f : C(M, M)} {x : M}
     (h : ¬(x ∈ c.source ∧ f x ∈ c.source)) : chartLocalFixedPointIndex I c f x = 0 := by
@@ -213,11 +228,12 @@ theorem chartLocalFixedPointIndex_of_ne (c : OpenPartialHomeomorph M H) {f : C(M
     rwa [chartFixedPointMap_apply_eq_self_iff, c.extend_left_inv h.1] at heq
   · exact chartLocalFixedPointIndex_of_notMem h
 
-/-- **Comparison of local indices read in charts.** Let `x` be a fixed point of `f : M → M`, and
-let a homeomorphism `Φ` from an open neighbourhood `Φ.source` of `x` onto an open subset of `N`
-conjugate `f` near `x` to `g : N → N`. Then the index of `g` at `Φ x` read in a chart `c'` at `Φ x`
-is the index of `f` at `x` read in a chart `c` at `x`. Neither `Φ` nor the charts need to be
-smooth, and `Φ` need not preserve orientation. -/
+/-- *Comparison of local indices read in charts.* Let {lean}`x` be a fixed point of $`f : M \to M`,
+and let a homeomorphism {lean}`Φ` from an open neighbourhood {lean}`Φ.source` of {lean}`x` onto an
+open subset of {lean}`N` conjugate {lean}`f` near {lean}`x` to $`g : N \to N`. Then the index of
+{lean}`g` at {lean}`Φ x` read in a chart {lean}`c'` at {lean}`Φ x` is the index of {lean}`f` at
+{lean}`x` read in a chart {lean}`c` at {lean}`x`. Neither {lean}`Φ` nor the charts need to be
+smooth, and {lean}`Φ` need not preserve orientation. -/
 theorem chartLocalFixedPointIndex_eq_of_openPartialHomeomorph {E' : Type}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {H' N : Type*}
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace N]
@@ -264,10 +280,11 @@ end Chart
 variable [FiniteDimensional ℝ E] [ChartedSpace H M]
 
 variable (I) in
-/-- The **local fixed-point index** of a continuous self-map `f` of a manifold without boundary at a
-point `x`: the local fixed-point index of the coordinate expression of `f` in the preferred chart
-at `x`. It vanishes when `x` is not a fixed point or not an isolated one, and it can be read in
-any chart containing `x` (`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`). -/
+/-- The *local fixed-point index* of a continuous self-map {lean}`f` of a manifold without boundary
+at a point {lean}`x`: the local fixed-point index of the coordinate expression of {lean}`f` in the
+preferred chart at {lean}`x`. It vanishes when {lean}`x` is not a fixed point or not an isolated
+one, and it can be read in any chart containing {lean}`x`
+({forward}`TauCeti.chartLocalFixedPointIndex_eq_localFixedPointIndex`). -/
 def localFixedPointIndex (f : C(M, M)) (x : M) : ℤ :=
   chartLocalFixedPointIndex I (chartAt H x) f x
 
@@ -282,7 +299,7 @@ theorem localFixedPointIndex_of_ne {f : C(M, M)} {x : M} (hfx : f x ≠ x) :
   chartLocalFixedPointIndex_of_ne _ hfx
 
 /-- At a fixed point, the local fixed-point index is the local fixed-point index of the coordinate
-expression of `f` in the preferred chart at `x`, at the coordinate of `x`. -/
+expression of {lean}`f` in the preferred chart at {lean}`x`, at the coordinate of {lean}`x`. -/
 theorem localFixedPointIndex_eq_localFixedPointIndex_chartFixedPointMap {f : C(M, M)} {x : M}
     (hfx : f x = x) :
     localFixedPointIndex I f x =
@@ -291,8 +308,8 @@ theorem localFixedPointIndex_eq_localFixedPointIndex_chartFixedPointMap {f : C(M
           (by rw [hfx]; exact mem_chart_source H x)⟩ :=
   chartLocalFixedPointIndex_of_mem (mem_chart_source H x) (by rw [hfx]; exact mem_chart_source H x)
 
-/-- **The local fixed-point index only depends on the germ of the map**: maps agreeing near `x`
-have the same local fixed-point index at `x`. -/
+/-- *The local fixed-point index only depends on the germ of the map*: maps agreeing near {lean}`x`
+have the same local fixed-point index at {lean}`x`. -/
 theorem localFixedPointIndex_congr {f g : C(M, M)} {x : M} (hfg : ⇑f =ᶠ[𝓝 x] g) :
     localFixedPointIndex I f x = localFixedPointIndex I g x := by
   by_cases hfx : f x = x
@@ -341,10 +358,10 @@ theorem localFixedPointIndex_of_frequently_eq {f : C(M, M)} {x : M}
     rwa [chartFixedPointMap_apply_eq_self_iff, hzψ, c.extend_left_inv hzV.1]
   · exact localFixedPointIndex_of_ne hfx
 
-/-- **The local fixed-point index at a fixed point with `det (1 - df_x) ≠ 0`** is the Lefschetz sign
-`sgn det (1 - df_x)`: if `f` is differentiable at the fixed point `x` and
-`fixedPointDet I f x = det (1 - df_x)` does not vanish, the local fixed-point index of `f` at `x`
-is `fixedPointSign I f x`. -/
+/-- *The local fixed-point index at a fixed point with $`\det (1 - df_x) \ne 0`* is the Lefschetz
+sign $`\operatorname{sgn} \det (1 - df_x)`: if {lean}`f` is differentiable at the fixed point
+{lean}`x` and $`\operatorname{fixedPointDet}(I, f, x) = \det(1 - df_x)` does not vanish, the local
+fixed-point index of {lean}`f` at {lean}`x` is {lean}`fixedPointSign I f x`. -/
 theorem localFixedPointIndex_eq_fixedPointSign {f : C(M, M)} {x : M} (hfx : f x = x)
     (hf : MDifferentiableAt I I f x) (hdet : fixedPointDet I f x ≠ 0) :
     localFixedPointIndex I f x = fixedPointSign I f x := by
@@ -370,23 +387,23 @@ theorem localFixedPointIndex_eq_fixedPointSign {f : C(M, M)} {x : M} (hfx : f x 
   simp only [chartFixedPointMap_apply, extChartAt, (chartAt H x).extend_left_inv
     (mem_chart_source H x), hfx]
 
-/-- **The local fixed-point index at a nondegenerate fixed point** is the Lefschetz sign
-`sgn det (1 - df_x)`. -/
+/-- *The local fixed-point index at a nondegenerate fixed point* is the Lefschetz sign
+$`\operatorname{sgn} \det (1 - df_x)`. -/
 theorem IsNondegenerateFixedPt.localFixedPointIndex_eq_fixedPointSign {f : C(M, M)} {x : M}
     (h : IsNondegenerateFixedPt I f x) : localFixedPointIndex I f x = fixedPointSign I f x :=
   TauCeti.localFixedPointIndex_eq_fixedPointSign h.isFixedPt h.mdifferentiableAt
     h.fixedPointDet_ne_zero
 
 /-- On a manifold modelled on a zero-dimensional space every fixed point has local fixed-point
-index `1`. -/
+index $`1`. -/
 theorem localFixedPointIndex_of_subsingleton [Subsingleton E] {f : C(M, M)} {x : M}
     (hfx : f x = x) : localFixedPointIndex I f x = 1 := by
   rw [localFixedPointIndex_eq_localFixedPointIndex_chartFixedPointMap hfx]
   exact ContinuousMap.localFixedPointIndex_of_subsingleton _ _
 
-/-- **The local fixed-point index on the model space**: for a continuous self-map `f` of `E`, with
-its trivial chart, the local fixed-point index at `x` is the local fixed-point index at `x` of the
-restriction of `f` to any open set containing `x`. -/
+/-- *The local fixed-point index on the model space*: for a continuous self-map {lean}`f` of
+{lean}`E`, with its trivial chart, the local fixed-point index at {lean}`x` is the local fixed-point
+index at {lean}`x` of the restriction of {lean}`f` to any open set containing {lean}`x`. -/
 theorem localFixedPointIndex_modelSpace (f : C(E, E)) {U : Opens E} {x : E} (hx : x ∈ U) :
     localFixedPointIndex 𝓘(ℝ, E) f x = ContinuousMap.localFixedPointIndex (U := U)
       (f.restrict U) ⟨x, hx⟩ := by
@@ -399,8 +416,8 @@ theorem localFixedPointIndex_modelSpace (f : C(E, E)) {U : Opens E} {x : E} (hx 
     · simpa [chartFixedPointMap_apply] using f.restrict_apply U ⟨_, hz⟩
   · rw [localFixedPointIndex_of_ne hfx, ContinuousMap.localFixedPointIndex_of_ne _ hfx]
 
-/-- **Chart independence of the local fixed-point index.** The local fixed-point index of `f` at
-`x` can be read in any chart whose source contains `x`, smooth or not. -/
+/-- *Chart independence of the local fixed-point index.* The local fixed-point index of {lean}`f` at
+{lean}`x` can be read in any chart whose source contains {lean}`x`, smooth or not. -/
 theorem chartLocalFixedPointIndex_eq_localFixedPointIndex {c : OpenPartialHomeomorph M H}
     {f : C(M, M)} {x : M} (hx : x ∈ c.source) :
     chartLocalFixedPointIndex I c f x = localFixedPointIndex I f x := by
@@ -416,12 +433,13 @@ section Retract
 variable [IsEuclideanNeighborhoodRetract M]
 
 variable (I) in
-/-- **The fixed-point index at an isolated fixed point is the local index.** Let `M` be a Euclidean
-neighbourhood retract, such as a compact Hausdorff smooth manifold
-(`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), and let `f : U → M` be the restriction of
-a continuous self-map `F` of `M` to an open set `U ∋ x`. If `x` is the only possible fixed point of
-`f`, the fixed-point index `ContinuousMap.retractFixedPointIndex` of `f` is the local fixed-point
-index of `F` at `x`. -/
+/-- *The fixed-point index at an isolated fixed point is the local index.* Let {lean}`M` be a
+Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
+({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+and let $`f : U \to M` be the restriction of a continuous self-map {lean}`F` of {lean}`M` to an open
+set $`U \ni x`. If {lean}`x` is the only possible fixed point of {lean}`f`, the fixed-point index
+{name}`ContinuousMap.retractFixedPointIndex` of {lean}`f` is the local fixed-point index of
+{lean}`F` at {lean}`x`. -/
 theorem retractFixedPointIndex_eq_localFixedPointIndex {U : Opens M} {f : C(U, M)} {F : C(M, M)}
     (hf : ∀ y : U, f y = F y) {x : M} (hxU : x ∈ U) (hfix : ∀ y : U, f y = y → (y : M) = x) :
     f.retractFixedPointIndex = localFixedPointIndex I F x := by
@@ -474,12 +492,13 @@ theorem retractFixedPointIndex_eq_localFixedPointIndex {U : Opens M} {f : C(U, M
   exact congrArg _ (Subtype.ext (hincl _))
 
 variable (I) in
-/-- **The fixed-point index of a finite fixed set is the sum of the local indices.** Let `M` be a
-Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
-(`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), and let `f : U → M` be the restriction of
-a continuous self-map `F` of `M` to an open set `U`. If the fixed points of `F` in `U` are the
-points of a finite set `s`, the fixed-point index `ContinuousMap.retractFixedPointIndex` of `f` is
-the sum over `s` of the local fixed-point indices of `F`. -/
+/-- *The fixed-point index of a finite fixed set is the sum of the local indices.* Let {lean}`M` be
+a Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
+({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+and let $`f : U \to M` be the restriction of a continuous self-map {lean}`F` of {lean}`M` to an open
+set {lean}`U`. If the fixed points of {lean}`F` in {lean}`U` are the points of a finite set
+{lean}`s`, the fixed-point index {name}`ContinuousMap.retractFixedPointIndex` of {lean}`f` is the
+sum over {lean}`s` of the local fixed-point indices of {lean}`F`. -/
 theorem retractFixedPointIndex_eq_sum_localFixedPointIndex {U : Opens M} {f : C(U, M)}
     {F : C(M, M)} (hf : ∀ y : U, f y = F y) {s : Finset M}
     (hs : ∀ x, x ∈ s ↔ x ∈ U ∧ F x = x) :
@@ -521,12 +540,14 @@ theorem retractFixedPointIndex_eq_sum_localFixedPointIndex {U : Opens M} {f : C(
       exact (hV.subset hyV).2 ((Finset.mem_insert.1 (hmem y hy)).resolve_left (hW.subset hyW).2)
 
 variable (I) in
-/-- **The fixed-point index of a self-map with nondegenerate fixed points** is the signed count of
-its fixed points. Let `M` be a Euclidean neighbourhood retract, such as a compact Hausdorff smooth
-manifold (`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), and let `f` be a continuous
-self-map of `M` whose fixed points are the points of a finite set `s`, all of them nondegenerate.
-Then the fixed-point index `ContinuousMap.globalFixedPointIndex` of `f` is
-`∑_{x ∈ s} sgn det (1 - df_x)`. -/
+/-- *The fixed-point index of a self-map with nondegenerate fixed points* is the signed count of its
+fixed points. Let {lean}`M` be a Euclidean neighbourhood retract, such as a compact Hausdorff smooth
+manifold
+({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+and let {lean}`f` be a continuous self-map of {lean}`M` whose fixed points are the points of a
+finite set {lean}`s`, all of them nondegenerate. Then the fixed-point index
+{name}`ContinuousMap.globalFixedPointIndex` of {lean}`f` is
+$`\sum_{x \in s} \operatorname{sgn} \det (1 - df_x)`. -/
 theorem globalFixedPointIndex_eq_sum_fixedPointSign {f : C(M, M)} {s : Finset M}
     (hs : ∀ x, x ∈ s ↔ f x = x) (h : ∀ x ∈ s, IsNondegenerateFixedPt I f x) :
     f.globalFixedPointIndex = ∑ x ∈ s, fixedPointSign I f x := by
@@ -536,12 +557,13 @@ theorem globalFixedPointIndex_eq_sum_fixedPointSign {f : C(M, M)} {s : Finset M}
   exact Finset.sum_congr rfl fun x hx ↦ (h x hx).localFixedPointIndex_eq_fixedPointSign
 
 variable (I) in
-/-- **The fixed-point index of a self-map of a compact manifold with nondegenerate fixed points.**
-Let `M` be a compact Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
-(`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`), and let `f` be a continuous self-map of
-`M` all of whose fixed points are nondegenerate. They are then finitely many, and the fixed-point
-index `ContinuousMap.globalFixedPointIndex` of `f` is the count of its fixed points `x` with their
-signs `sgn det (1 - df_x)`, for the differential read as an endomorphism of `T_x M`. -/
+/-- *The fixed-point index of a self-map of a compact manifold with nondegenerate fixed points.* Let
+{lean}`M` be a compact Euclidean neighbourhood retract, such as a compact Hausdorff smooth manifold
+({name (scope := "TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract")}`TauCeti.IsEuclideanNeighborhoodRetract.of_isManifold`),
+and let {lean}`f` be a continuous self-map of {lean}`M` all of whose fixed points are nondegenerate.
+They are then finitely many, and the fixed-point index {name}`ContinuousMap.globalFixedPointIndex`
+of {lean}`f` is the count of its fixed points $`x` with their signs
+$`\operatorname{sgn} \det (1 - df_x)`, for the differential read as an endomorphism of $`T_x M`. -/
 theorem globalFixedPointIndex_eq_finsum_sign_det [CompactSpace M] {f : C(M, M)}
     (h : ∀ x, f x = x → IsNondegenerateFixedPt I f x) :
     f.globalFixedPointIndex = ∑ᶠ x : {x : M // f x = x},
@@ -567,11 +589,12 @@ variable {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensi
   {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}
 
-/-- **Invariance of the local fixed-point index under conjugation by a local homeomorphism.** If a
-homeomorphism `Φ` from an open neighbourhood `Φ.source` of a fixed point `x` of `f` onto an open
-subset of `N` conjugates `f` near `x` to `g`, that is `Φ (f z) = g (Φ z)` for `z` near `x`, then the
-local fixed-point index of `g` at `Φ x` is that of `f` at `x`. Neither `Φ` nor the manifolds need to
-be smooth, and `Φ` need not preserve orientation. -/
+/-- *Invariance of the local fixed-point index under conjugation by a local homeomorphism.* If a
+homeomorphism {lean}`Φ` from an open neighbourhood {lean}`Φ.source` of a fixed point {lean}`x` of
+{lean}`f` onto an open subset of {lean}`N` conjugates {lean}`f` near {lean}`x` to {lean}`g`, that is
+$`\Phi(f(z)) = g(\Phi(z))` for $`z` near {lean}`x`, then the local fixed-point index of {lean}`g` at
+{lean}`Φ x` is that of {lean}`f` at {lean}`x`. Neither {lean}`Φ` nor the manifolds need to be
+smooth, and {lean}`Φ` need not preserve orientation. -/
 theorem _root_.OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semiconj
     (Φ : OpenPartialHomeomorph M N) {x : M} (hx : x ∈ Φ.source) {f : C(M, M)} {g : C(N, N)}
     (hfx : f x = x) (h : ∀ᶠ z in 𝓝 x, Φ (f z) = g (Φ z)) :
@@ -579,9 +602,9 @@ theorem _root_.OpenPartialHomeomorph.localFixedPointIndex_eq_of_eventually_semic
   chartLocalFixedPointIndex_eq_of_openPartialHomeomorph hfx (mem_chart_source H x) hx
     (mem_chart_source H' (Φ x)) h
 
-/-- **Invariance of the local fixed-point index under conjugation by a homeomorphism.** If a
-homeomorphism `Φ : M ≃ₜ N` conjugates `f` to `g`, then the local fixed-point index of `g` at `Φ x`
-is that of `f` at `x`, for every `x`. -/
+/-- *Invariance of the local fixed-point index under conjugation by a homeomorphism.* If a
+homeomorphism {lean}`Φ : M ≃ₜ N` conjugates {lean}`f` to {lean}`g`, then the local fixed-point index
+of {lean}`g` at {lean}`Φ x` is that of {lean}`f` at {lean}`x`, for every {lean}`x`. -/
 theorem _root_.Homeomorph.localFixedPointIndex_eq_of_semiconj (Φ : M ≃ₜ N) {f : C(M, M)}
     {g : C(N, N)} (h : Semiconj Φ f g) (x : M) :
     localFixedPointIndex J g (Φ x) = localFixedPointIndex I f x := by
@@ -592,10 +615,11 @@ theorem _root_.Homeomorph.localFixedPointIndex_eq_of_semiconj (Φ : M ≃ₜ N) 
     rw [← h x]
     exact Φ.injective.ne hfx
 
-/-- **Invariance of the local fixed-point index under conjugation by a local diffeomorphism.** If a
-`C^n` local diffeomorphism `Φ : M → N` at a fixed point `x` of `f` conjugates `f` near `x` to `g`,
-that is `Φ (f z) = g (Φ z)` for `z` near `x`, then the local fixed-point index of `g` at `Φ x` is
-that of `f` at `x`. This holds whether or not `Φ` preserves orientation. -/
+/-- *Invariance of the local fixed-point index under conjugation by a local diffeomorphism.* If a
+$`C^n` local diffeomorphism $`\Phi : M \to N` at a fixed point {lean}`x` of {lean}`f` conjugates
+{lean}`f` near {lean}`x` to {lean}`g`, that is $`\Phi(f(z)) = g(\Phi(z))` for $`z` near {lean}`x`,
+then the local fixed-point index of {lean}`g` at {lean}`Φ x` is that of {lean}`f` at {lean}`x`. This
+holds whether or not {lean}`Φ` preserves orientation. -/
 theorem _root_.IsLocalDiffeomorphAt.localFixedPointIndex_eq_of_eventually_semiconj {Φ : M → N}
     {x : M} (hΦ : IsLocalDiffeomorphAt I J n Φ x) {f : C(M, M)} {g : C(N, N)} (hfx : f x = x)
     (h : ∀ᶠ z in 𝓝 x, Φ (f z) = g (Φ z)) :

@@ -13,24 +13,27 @@ public import TauCeti.Geometry.Manifold.Immersion.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing immersions with local diffeomorphisms
 
-Mathlib defines `Manifold.IsImmersion` by a normal form in charts and lists the composition of
-immersions as a `TODO` in `Mathlib/Geometry/Manifold/Immersion.lean`. The composition with a
-diffeomorphism on either side is in `TauCeti.Geometry.Manifold.Immersion.Basic`. This file treats
-the local version: composing with a `C^n` **local diffeomorphism**, on either side, preserves the
-immersion normal form at a point, with the same complement.
+Mathlib defines {name}`Manifold.IsImmersion` by a normal form in charts and lists the composition of
+immersions as a TODO in {module}`Mathlib.Geometry.Manifold.Immersion`. The composition with a
+diffeomorphism on either side is in {module}`TauCeti.Geometry.Manifold.Immersion.Basic`. This file
+treats the local version: composing with a $`C^n` *local diffeomorphism*, on either side, preserves
+the immersion normal form at a point, with the same complement.
 
-As for diffeomorphisms, nothing has to be recombined. A partial diffeomorphism `Φ` of the source
-carries a chart `ψ` of the maximal atlas to the chart `Φ ≫ ψ`, and `f ∘ Φ` read in it is `f` read
-in `ψ`. On the target, a partial diffeomorphism `Θ` near `f x` pulls a chart `χ` back to
-`Θ⁻¹ ≫ χ`, and `Θ ∘ f` read in it is `f` read in `χ`, once the source chart is shrunk so that `f`
-maps it into the source of `Θ`.
+As for diffeomorphisms, nothing has to be recombined. A partial diffeomorphism $`\Phi` of the source
+carries a chart $`\psi` of the maximal atlas to the chart $`\Phi \gg \psi`, and $`f \circ \Phi` read
+in it is $`f` read in $`\psi`. On the target, a partial diffeomorphism $`\Theta` near $`f(x)` pulls
+a chart $`\chi` back to $`\Theta^{-1} \gg \chi`, and $`\Theta \circ f` read in it is $`f` read in
+$`\chi`, once the source chart is shrunk so that $`f` maps it into the source of $`\Theta`.
 
 Since the inclusion of an open subset is a local diffeomorphism
-(`TauCeti.isLocalDiffeomorph_subtype_val`), being an immersion at a point can be tested after
+({name}`TauCeti.isLocalDiffeomorph_subtype_val`), being an immersion at a point can be tested after
 restricting the source, or corestricting the target, to an open subset.
 
 Together with a topological embedding condition, this gives smooth embeddings: precomposing a
@@ -38,40 +41,44 @@ smooth embedding with a local diffeomorphism which is a topological embedding, o
 it with a map that is a local diffeomorphism along its image and a topological embedding on a set
 containing the image, gives a smooth embedding. Charts of the maximal atlas and their inverses
 are the basic examples of the latter
-(`OpenPartialHomeomorph.isLocalDiffeomorphAt_of_mem_maximalAtlas` and
-`OpenPartialHomeomorph.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas`).
+({name}`OpenPartialHomeomorph.isLocalDiffeomorphAt_of_mem_maximalAtlas` and
+{name}`OpenPartialHomeomorph.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas`).
 
 ## Main results
 
-* `TauCeti.isImmersionAtOfComplement_comp_isLocalDiffeomorphAt`,
-  `TauCeti.isImmersionAtOfComplement_isLocalDiffeomorphAt_comp`: the pointwise normal form with a
-  fixed complement survives composing with a local diffeomorphism on the source or on the target.
-* `TauCeti.isImmersionAtOfComplement_comp_isLocalDiffeomorphAt_iff`,
-  `TauCeti.isImmersionAt_comp_isLocalDiffeomorphAt_iff`: on the source, precomposing with a local
-  diffeomorphism also reflects the pointwise normal form, since a local inverse is again a local
-  diffeomorphism.
-* `TauCeti.isImmersion_comp_isLocalDiffeomorph`, `TauCeti.isImmersion_isLocalDiffeomorphAt_comp`:
-  the corresponding statements for immersions.
-* `TauCeti.isSmoothEmbedding_comp_isLocalDiffeomorph`,
-  `TauCeti.isSmoothEmbedding_isLocalDiffeomorphAt_comp`: the corresponding statements for smooth
-  embeddings.
-* `TauCeti.isImmersionAt_comp_subtypeVal_iff`,
-  `TauCeti.isImmersionAtOfComplement_codRestrict_opens_iff`,
-  `TauCeti.isImmersionAt_codRestrict_opens_iff`: immersions at a point, restricted to an open
-  subset of the source or corestricted to an open subset of the target.
-* `TauCeti.isImmersion_comp_subtypeVal_iff`, `TauCeti.isImmersion_iff_of_isOpenCover`:
-  restriction to open source subsets and locality on open covers for finite-dimensional targets.
-* `Manifold.IsImmersion.codRestrict`: an immersion with image in an open subset is an immersion
-  into that open submanifold.
-* `TauCeti.isImmersion_subtypeVal_comp_iff`, `TauCeti.isSmoothEmbedding_subtypeVal_comp_iff`,
-  `Manifold.IsSmoothEmbedding.comp_subtypeVal`: immersions and smooth embeddings into an open
-  submanifold, and smooth embeddings restricted to an open subset of the source.
-* `Manifold.IsImmersion.isLocalDiffeomorph`: an immersion of a boundaryless manifold into a
+* {forward}`TauCeti.isImmersionAtOfComplement_comp_isLocalDiffeomorphAt`,
+  {forward}`TauCeti.isImmersionAtOfComplement_isLocalDiffeomorphAt_comp`: the pointwise normal form
+  with a fixed complement survives composing with a local diffeomorphism on the source or on the
+  target.
+* {forward}`TauCeti.isImmersionAtOfComplement_comp_isLocalDiffeomorphAt_iff`,
+  {forward}`TauCeti.isImmersionAt_comp_isLocalDiffeomorphAt_iff`: on the source, precomposing with a
+  local diffeomorphism also reflects the pointwise normal form, since a local inverse is again a
+  local diffeomorphism.
+* {forward}`TauCeti.isImmersion_comp_isLocalDiffeomorph`,
+  {forward}`TauCeti.isImmersion_isLocalDiffeomorphAt_comp`: the corresponding statements for
+  immersions.
+* {forward}`TauCeti.isSmoothEmbedding_comp_isLocalDiffeomorph`,
+  {forward}`TauCeti.isSmoothEmbedding_isLocalDiffeomorphAt_comp`: the corresponding statements for
+  smooth embeddings.
+* {forward}`TauCeti.isImmersionAt_comp_subtypeVal_iff`,
+  {forward}`TauCeti.isImmersionAtOfComplement_codRestrict_opens_iff`,
+  {forward}`TauCeti.isImmersionAt_codRestrict_opens_iff`: immersions at a point, restricted to an
+  open subset of the source or corestricted to an open subset of the target.
+* {forward}`TauCeti.isImmersion_comp_subtypeVal_iff`,
+  {forward}`TauCeti.isImmersion_iff_of_isOpenCover`: restriction to open source subsets and locality
+  on open covers for finite-dimensional targets.
+* {forward}`Manifold.IsImmersion.codRestrict`: an immersion with image in an open subset is an
+  immersion into that open submanifold.
+* {forward}`TauCeti.isImmersion_subtypeVal_comp_iff`,
+  {forward}`TauCeti.isSmoothEmbedding_subtypeVal_comp_iff`,
+  {forward}`Manifold.IsSmoothEmbedding.comp_subtypeVal`: immersions and smooth embeddings into an
+  open submanifold, and smooth embeddings restricted to an open subset of the source.
+* {forward}`Manifold.IsImmersion.isLocalDiffeomorph`: an immersion of a boundaryless manifold into a
   manifold modelled on a space of the same finite dimension is a local diffeomorphism.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, for immersions and their
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, for immersions and their
   behaviour under composition.
 -/
 
@@ -164,8 +171,8 @@ theorem isSmoothEmbedding_comp_isLocalDiffeomorph [IsManifold I n M']
   ⟨isImmersion_comp_isLocalDiffeomorph hg h.isImmersion, h.isEmbedding.comp hge⟩
 
 /-- Precomposing with a local diffeomorphism of the source neither creates nor destroys the
-immersion normal form at a point: `f ∘ g` is an immersion at `x`, with complement `F`, exactly
-when `f` is one at `g x`. -/
+immersion normal form at a point: $`f \circ g` is an immersion at {lean}`x`, with complement
+{lean}`F`, exactly when {lean}`f` is one at {lean}`g x`. -/
 theorem isImmersionAtOfComplement_comp_isLocalDiffeomorphAt_iff [IsManifold I n M]
     [IsManifold I n M'] {g : M' → M} {x : M'} (hg : IsLocalDiffeomorphAt I I n g x) :
     IsImmersionAtOfComplement F I J n (f ∘ g) x ↔ IsImmersionAtOfComplement F I J n f (g x) := by
@@ -177,8 +184,9 @@ theorem isImmersionAtOfComplement_comp_isLocalDiffeomorphAt_iff [IsManifold I n 
     hg.localInverse_isLocalDiffeomorphAt h).congr_of_eventuallyEq
     (hg.localInverse_eventuallyEq_right.fun_comp f)
 
-/-- Precomposing with a local diffeomorphism of the source neither creates nor destroys
-immersions at a point: `f ∘ g` is an immersion at `x` exactly when `f` is one at `g x`. -/
+/-- Precomposing with a local diffeomorphism of the source neither creates nor destroys immersions
+at a point: $`f \circ g` is an immersion at {lean}`x` exactly when {lean}`f` is one at {lean}`g x`.
+-/
 theorem isImmersionAt_comp_isLocalDiffeomorphAt_iff [IsManifold I n M] [IsManifold I n M']
     {g : M' → M} {x : M'} (hg : IsLocalDiffeomorphAt I I n g x) :
     IsImmersionAt I J n (f ∘ g) x ↔ IsImmersionAt I J n f (g x) :=
@@ -294,7 +302,7 @@ theorem isImmersion_iff_of_isOpenCover [CompleteSpace 𝕜] [FiniteDimensional �
     obtain ⟨i, hi⟩ := hU.exists_mem x
     exact h i x hi⟩
 
-/-- A map into an open subset of a manifold is an immersion at a point, with complement `F`,
+/-- A map into an open subset of a manifold is an immersion at a point, with complement {lean}`F`,
 exactly when its composition with the inclusion of the subset is. -/
 theorem isImmersionAtOfComplement_codRestrict_opens_iff [IsManifold J n N]
     {U : TopologicalSpace.Opens N} (hf : ∀ y, f y ∈ U) {x : M} :
@@ -327,23 +335,23 @@ theorem isImmersionAt_codRestrict_opens_iff [IsManifold J n N] {U : TopologicalS
 
 /-! ### Codomain restriction and the inverse function theorem -/
 
-/-- An immersion with image in an open subset `U` stays an immersion into the open submanifold
-`U`. -/
+/-- An immersion with image in an open subset {lean}`U` stays an immersion into the open submanifold
+{lean}`U`. -/
 theorem _root_.Manifold.IsImmersion.codRestrict [IsManifold J n N] (hf : IsImmersion I J n f)
     (U : TopologicalSpace.Opens N) (h : ∀ x, f x ∈ U) :
     IsImmersion I J n fun x ↦ (⟨f x, h x⟩ : U) :=
   IsImmersionOfComplement.isImmersion fun x ↦
     (isImmersionAtOfComplement_codRestrict_opens_iff h).2 (hf.isImmersionOfComplement_complement x)
 
-/-- A map into an open submanifold `U` is an immersion exactly when its composition with the
-inclusion of `U` is. -/
+/-- A map into an open submanifold {lean}`U` is an immersion exactly when its composition with the
+inclusion of {lean}`U` is. -/
 theorem isImmersion_subtypeVal_comp_iff [IsManifold J n N] {U : TopologicalSpace.Opens N}
     {g : M → U} : IsImmersion I J n (Subtype.val ∘ g) ↔ IsImmersion I J n g :=
   ⟨fun h ↦ h.codRestrict U fun x ↦ (g x).property,
     isImmersion_isLocalDiffeomorphAt_comp fun _ ↦ isLocalDiffeomorph_subtype_val _⟩
 
-/-- A map into an open submanifold `U` is a smooth embedding exactly when its composition with the
-inclusion of `U` is. -/
+/-- A map into an open submanifold {lean}`U` is a smooth embedding exactly when its composition with
+the inclusion of {lean}`U` is. -/
 theorem isSmoothEmbedding_subtypeVal_comp_iff [IsManifold J n N] {U : TopologicalSpace.Opens N}
     {g : M → U} : IsSmoothEmbedding I J n (Subtype.val ∘ g) ↔ IsSmoothEmbedding I J n g := by
   rw [isSmoothEmbedding_iff, isSmoothEmbedding_iff, isImmersion_subtypeVal_comp_iff,

@@ -8,61 +8,66 @@ module
 public import TauCeti.Geometry.Manifold.Flow.RestPoint
 public import TauCeti.Geometry.Manifold.Flow.Return.Derivative
 public import TauCeti.Geometry.Manifold.MFDeriv.Localized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed orbits of vector fields in dimensions zero and one
 
-A closed orbit of a vector field `v` through a point `p` returning to itself at time `T` is
-*nondegenerate* when, for a section `{g = g p}` transverse to `v` at `p`, `1` is not an eigenvalue
-of the linearized return map `TauCeti.returnDerivative v g T p`; by
-`TauCeti.hasEigenvalue_returnDerivative_iff` this does not depend on the section or on the point
-of the orbit. The return times of `p` include all positive multiples of its period, so this
-covers every positive iterate of a primitive closed orbit. In general nondegeneracy of all closed
-orbits only holds for generic fields, and needs a perturbation. This file treats the two
+A closed orbit of a vector field $`v` through a point $`p` returning to itself at time $`T` is
+_nondegenerate_ when, for a section $`\{g = g(p)\}` transverse to $`v` at $`p`, $`1` is not an
+eigenvalue of the linearized return map {name}`TauCeti.returnDerivative` of $`v`, $`g`, $`T` and
+$`p`; by {name}`TauCeti.hasEigenvalue_returnDerivative_iff` this does not depend on the section or
+on the point of the orbit. The return times of $`p` include all positive multiples of its period, so
+this covers every positive iterate of a primitive closed orbit. In general nondegeneracy of all
+closed orbits only holds for generic fields, and needs a perturbation. This file treats the two
 dimensions in which it holds for every field, with no perturbation.
 
-**Dimension zero.** On a manifold modelled on a space of dimension `0` every tangent vector
-vanishes, so every point is a rest point and every trajectory is constant
-(`TauCeti.flowOf_eq_self_of_finrank_eq_zero`): there is no nonstationary closed orbit, and no
-section is transverse to the field.
+*Dimension zero.* On a manifold modelled on a space of dimension $`0` every tangent vector vanishes,
+so every point is a rest point and every trajectory is constant
+({forward}`TauCeti.flowOf_eq_self_of_finrank_eq_zero`): there is no nonstationary closed orbit, and
+no section is transverse to the field.
 
-**Dimension one.** On a manifold modelled on a line, a section through a nonstationary point `p`
-is transverse to `v` when `dg_p (v p) ≠ 0`, and then its tangent space `ker dg_p` is zero
-(`TauCeti.ker_mvfderiv_eq_bot_of_finrank_eq_one`). The linearized return map takes values in that
-tangent space, so it vanishes (`TauCeti.returnDerivative_eq_zero_of_finrank_eq_one`) and has no
-nonzero eigenvalue (`TauCeti.not_hasEigenvalue_returnDerivative_of_finrank_eq_one`): every closed
-orbit, and every positive iterate of it, is nondegenerate. The normal return derivative acts on
-the zero space, so it has no eigenvalue at all
-(`TauCeti.not_hasEigenvalue_normalReturnDerivative_of_finrank_eq_one`), and `det (1 - N) = 1` by
-the convention that the determinant of an endomorphism of the zero space is `1`
-(`TauCeti.det_one_sub_normalReturnDerivative_of_finrank_eq_one`). Correspondingly the derivative
-`DΦ_T` of the time-`T` map at `p`, the monodromy of the orbit, is the identity
-(`TauCeti.mfderiv_flowOf_apply_of_finrank_eq_one`): it fixes `v p`, which spans `T_p M`. Its only
-Floquet multiplier is the trivial multiplier `1` of the flow direction. On a smooth manifold every
-nonstationary point has a transverse section, so every closed orbit of a `C¹` field is
-nondegenerate in the sense used by `TauCeti.Geometry.Manifold.Flow.Persistence`
-(`TauCeti.exists_not_hasEigenvalue_one_returnDerivative_of_finrank_eq_one`).
+*Dimension one.* On a manifold modelled on a line, a section through a nonstationary point $`p` is
+transverse to $`v` when $`dg_p(v(p)) \ne 0`, and then its tangent space $`\ker dg_p` is zero
+({forward}`TauCeti.ker_mvfderiv_eq_bot_of_finrank_eq_one`). The linearized return map takes values
+in that tangent space, so it vanishes
+({forward}`TauCeti.returnDerivative_eq_zero_of_finrank_eq_one`) and has no nonzero eigenvalue
+({forward}`TauCeti.not_hasEigenvalue_returnDerivative_of_finrank_eq_one`): every closed orbit, and
+every positive iterate of it, is nondegenerate. The normal return derivative acts on the zero space,
+so it has no eigenvalue at all
+({forward}`TauCeti.not_hasEigenvalue_normalReturnDerivative_of_finrank_eq_one`), and
+$`\det (1 - N) = 1` by the convention that the determinant of an endomorphism of the zero space is
+$`1` ({forward}`TauCeti.det_one_sub_normalReturnDerivative_of_finrank_eq_one`). Correspondingly the
+derivative $`D\Phi_T` of the time-$`T` map at $`p`, the monodromy of the orbit, is the identity
+({forward}`TauCeti.mfderiv_flowOf_apply_of_finrank_eq_one`): it fixes $`v(p)`, which spans $`T_p M`.
+Its only Floquet multiplier is the trivial multiplier $`1` of the flow direction. On a smooth
+manifold every nonstationary point has a transverse section, so every closed orbit of a $`C^1` field
+is nondegenerate in the sense used by {module -checked}`TauCeti.Geometry.Manifold.Flow.Persistence`
+({forward}`TauCeti.exists_not_hasEigenvalue_one_returnDerivative_of_finrank_eq_one`).
 
 ## Main results
 
-* `TauCeti.flowOf_eq_self_of_finrank_eq_zero`: in dimension zero every trajectory is constant.
-* `TauCeti.returnDerivative_eq_zero_of_finrank_eq_one`: in dimension one the linearized return
-  map of a closed orbit vanishes.
-* `TauCeti.not_hasEigenvalue_returnDerivative_of_finrank_eq_one`: in dimension one every closed
-  orbit, at every return time, is nondegenerate.
-* `TauCeti.det_one_sub_normalReturnDerivative_of_finrank_eq_one`: in dimension one
-  `det (1 - N) = 1` for the normal return derivative `N`.
-* `TauCeti.mfderiv_flowOf_apply_of_finrank_eq_one`: in dimension one the monodromy of a closed
-  orbit is the identity.
-* `TauCeti.exists_not_hasEigenvalue_one_returnDerivative_of_finrank_eq_one`: in dimension one
-  every closed orbit through a nonstationary point is nondegenerate for some transverse section.
+* {forward}`TauCeti.flowOf_eq_self_of_finrank_eq_zero`: in dimension zero every trajectory is
+  constant.
+* {forward}`TauCeti.returnDerivative_eq_zero_of_finrank_eq_one`: in dimension one the linearized
+  return map of a closed orbit vanishes.
+* {forward}`TauCeti.not_hasEigenvalue_returnDerivative_of_finrank_eq_one`: in dimension one every
+  closed orbit, at every return time, is nondegenerate.
+* {forward}`TauCeti.det_one_sub_normalReturnDerivative_of_finrank_eq_one`: in dimension one
+  $`\det (1 - N) = 1` for the normal return derivative $`N`.
+* {forward}`TauCeti.mfderiv_flowOf_apply_of_finrank_eq_one`: in dimension one the monodromy of a
+  closed orbit is the identity.
+* {forward}`TauCeti.exists_not_hasEigenvalue_one_returnDerivative_of_finrank_eq_one`: in dimension
+  one every closed orbit through a nonstationary point is nondegenerate for some transverse section.
 
 ## References
 
-* M. M. Peixoto, *On an approximation theorem of Kupka and Smale*, J. Differential Equations
-  **3** (1967), 214–227 (closed-return genericity of vector fields).
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, AMS Graduate Studies in
-  Mathematics **140**, 2012, §12.2 (Poincaré maps and Floquet multipliers of periodic orbits).
+* M. M. Peixoto, _On an approximation theorem of Kupka and Smale_, J. Differential Equations
+  *3* (1967), 214–227 (closed-return genericity of vector fields).
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, AMS Graduate Studies in
+  Mathematics *140*, 2012, §12.2 (Poincaré maps and Floquet multipliers of periodic orbits).
 -/
 
 public section
@@ -79,9 +84,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Dimension zero -/
 
-/-- **In dimension zero every trajectory is constant.** On a manifold modelled on a space of
-dimension `0`, every vector field vanishes, so every time-`t` map of its flow fixes every point.
-In particular there is no nonstationary closed orbit. -/
+/-- *In dimension zero every trajectory is constant.* On a manifold modelled on a space of dimension
+$`0`, every vector field vanishes, so every time-{lean}`t` map of its flow fixes every point. In
+particular there is no nonstationary closed orbit. -/
 theorem flowOf_eq_self_of_finrank_eq_zero (hE : finrank ℝ E = 0)
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) (p : M) :
     flowOf v t p = p :=
@@ -96,17 +101,18 @@ variable (hE : finrank ℝ E = 1)
 include hE
 
 omit [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] in
-/-- **In dimension one a transverse section has zero tangent space.** If `dg_p (v p) ≠ 0` on a
-manifold modelled on a line, then `dg_p` is a nonzero linear form between lines, hence injective. -/
+/-- *In dimension one a transverse section has zero tangent space.* If $`dg_p(v(p)) \ne 0` on a
+manifold modelled on a line, then $`dg_p` is a nonzero linear form between lines, hence injective.
+-/
 theorem ker_mvfderiv_eq_bot_of_finrank_eq_one (hgv : mvfderiv I g p (v p) ≠ 0) :
     LinearMap.ker (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ) = ⊥ :=
   LinearMap.ker_eq_bot.2 <|
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (hE.trans (finrank_self ℝ).symm)).2 <|
       LinearMap.surjective_of_ne_zero fun h0 ↦ hgv (LinearMap.congr_fun h0 (v p))
 
-/-- **In dimension one the normal return derivative has no eigenvalue.** If `p` returns to itself
-at time `T` on a manifold modelled on a line, the normal return derivative of a section transverse
-to `v` at `p` acts on the zero space. -/
+/-- *In dimension one the normal return derivative has no eigenvalue.* If {lean}`p` returns to
+itself at time {lean}`T` on a manifold modelled on a line, the normal return derivative of a section
+transverse to {lean}`v` at {lean}`p` acts on the zero space. -/
 theorem not_hasEigenvalue_normalReturnDerivative_of_finrank_eq_one
     (hgv : mvfderiv I g p (v p) ≠ 0)
     {h : LinearMap.range (returnDerivative v g T p) ≤
@@ -118,9 +124,9 @@ theorem not_hasEigenvalue_normalReturnDerivative_of_finrank_eq_one
     simpa [ker_mvfderiv_eq_bot_of_finrank_eq_one hE hgv] using w.property
   exact hw.2 (Subtype.ext hw0)
 
-/-- **In dimension one `det (1 - N) = 1`.** If `p` returns to itself at time `T` on a manifold
-modelled on a line, the normal return derivative `N` of a section transverse to `v` at `p` acts on
-the zero space, so `det (1 - N)` is the empty determinant `1`. -/
+/-- *In dimension one $`\det (1 - N) = 1`.* If {lean}`p` returns to itself at time {lean}`T` on a
+manifold modelled on a line, the normal return derivative $`N` of a section transverse to {lean}`v`
+at {lean}`p` acts on the zero space, so $`\det (1 - N)` is the empty determinant $`1`. -/
 theorem det_one_sub_normalReturnDerivative_of_finrank_eq_one (hgv : mvfderiv I g p (v p) ≠ 0)
     {h : LinearMap.range (returnDerivative v g T p) ≤
       LinearMap.ker (mvfderiv I g p : TangentSpace I p →ₗ[ℝ] ℝ)} :
@@ -132,9 +138,10 @@ variable (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
   (hT : (T, p) ∈ flowDomain v) (hp : flowOf v T p = p)
 include hv hT hp
 
-/-- **In dimension one the linearized return map vanishes.** If `p` returns to itself at time `T`
-on a manifold modelled on a line, the linearized return map of a section transverse to `v` at `p`
-is zero: it takes values in the tangent space of the section, which is zero. -/
+/-- *In dimension one the linearized return map vanishes.* If {lean}`p` returns to itself at time
+{lean}`T` on a manifold modelled on a line, the linearized return map of a section transverse to
+{lean}`v` at {lean}`p` is zero: it takes values in the tangent space of the section, which is zero.
+-/
 theorem returnDerivative_eq_zero_of_finrank_eq_one (hg : ContMDiffAt I 𝓘(ℝ) 1 g p)
     (hgv : mvfderiv I g p (v p) ≠ 0) :
     returnDerivative v g T p = 0 :=
@@ -142,10 +149,11 @@ theorem returnDerivative_eq_zero_of_finrank_eq_one (hg : ContMDiffAt I 𝓘(ℝ)
     (range_returnDerivative_le_ker hv hT hp hg hgv).trans
       (ker_mvfderiv_eq_bot_of_finrank_eq_one hE hgv).le
 
-/-- **In dimension one every closed orbit is nondegenerate.** If `p` returns to itself at time `T`
-on a manifold modelled on a line, the linearized return map of a section transverse to `v` at `p`
-has no nonzero eigenvalue; in particular `1` is not an eigenvalue. Every positive multiple of a
-return time is a return time, so this holds for every positive iterate of the orbit. -/
+/-- *In dimension one every closed orbit is nondegenerate.* If {lean}`p` returns to itself at time
+{lean}`T` on a manifold modelled on a line, the linearized return map of a section transverse to
+{lean}`v` at {lean}`p` has no nonzero eigenvalue; in particular $`1` is not an eigenvalue. Every
+positive multiple of a return time is a return time, so this holds for every positive iterate of the
+orbit. -/
 theorem not_hasEigenvalue_returnDerivative_of_finrank_eq_one (hg : ContMDiffAt I 𝓘(ℝ) 1 g p)
     (hgv : mvfderiv I g p (v p) ≠ 0) {μ : ℝ} (hμ : μ ≠ 0) :
     ¬(returnDerivative v g T p).HasEigenvalue μ := by
@@ -156,9 +164,10 @@ theorem not_hasEigenvalue_returnDerivative_of_finrank_eq_one (hg : ContMDiffAt I
       LinearMap.zero_apply]
   exact hw.2 ((smul_eq_zero.1 hμw).resolve_left hμ)
 
-/-- **In dimension one the monodromy of a closed orbit is the identity.** If a nonstationary point
-`p` returns to itself at time `T` on a manifold modelled on a line, the derivative at `p` of the
-time-`T` map of the flow fixes every tangent vector: it fixes `v p`, which spans `T_p M`. -/
+/-- *In dimension one the monodromy of a closed orbit is the identity.* If a nonstationary point
+{lean}`p` returns to itself at time {lean}`T` on a manifold modelled on a line, the derivative at
+{lean}`p` of the time-{lean}`T` map of the flow fixes every tangent vector: it fixes {lean}`v p`,
+which spans $`T_p M`. -/
 theorem mfderiv_flowOf_apply_of_finrank_eq_one (hvp : v p ≠ 0) (w : TangentSpace I p) :
     -- The derivative lands in the tangent space at `flowOf v T p`, which is `p` only
     -- propositionally; both tangent spaces are the model space `E`, so the equation is well typed.
@@ -168,11 +177,13 @@ theorem mfderiv_flowOf_apply_of_finrank_eq_one (hvp : v p ≠ 0) (w : TangentSpa
   -- As above, `congrArg v hp` is an equation of vectors in `E`.
   exact congrArg (c • ·) (congrArg v hp)
 
-/-- **In dimension one every closed orbit is nondegenerate for some transverse section.** On a
-smooth manifold modelled on a line, if a nonstationary point `p` returns to itself at time `T`
-under the flow of a `C¹` field `v`, there is a section through `p` transverse to `v` whose
-linearized return map does not have the eigenvalue `1`. This is the nondegeneracy condition of
-`TauCeti.isOpen_setOf_subset_flowDomain_and_forall_not_hasEigenvalue_returnDerivative`. -/
+/-- *In dimension one every closed orbit is nondegenerate for some transverse section.* On a smooth
+manifold modelled on a line, if a nonstationary point {lean}`p` returns to itself at time {lean}`T`
+under the flow of a $`C^1` field {lean}`v`, there is a section through {lean}`p` transverse to
+{lean}`v` whose linearized return map does not have the eigenvalue $`1`. This is the nondegeneracy
+condition of
+{name (scope := "TauCeti.Geometry.Manifold.Flow.Persistence")}`TauCeti.isOpen_setOf_subset_flowDomain_and_forall_not_hasEigenvalue_returnDerivative`.
+-/
 theorem exists_not_hasEigenvalue_one_returnDerivative_of_finrank_eq_one [IsManifold I ∞ M]
     (hvp : v p ≠ 0) :
     ∃ g : M → ℝ, ContMDiffAt I 𝓘(ℝ) 1 g p ∧ mvfderiv I g p (v p) ≠ 0 ∧

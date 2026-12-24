@@ -16,50 +16,52 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Geometry.Manifold.IsManifold.Interior.Chart
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersion normal forms from split differentials
 
 A map from a real or complex normed space to a Banach space with a continuous left inverse to
-its derivative has the local normal form of an immersion. The map need only be `C^n` on
-an open neighbourhood, with `1 ≤ n`. This turns a differential splitting into
+its derivative has the local normal form of an immersion. The map need only be $`C^n` on
+an open neighbourhood, with $`1 \le n`. This turns a differential splitting into
 actual slice charts, as needed to extend data from the image of an embedded map.
 
 The construction adds a closed complement to the source and applies the inverse
 function theorem to the resulting map. It uses Mathlib's
-`ContinuousLinearMap.HasLeftInverse.complement` and
-`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`, and Tau Ceti's smooth inverse
+{name}`ContinuousLinearMap.HasLeftInverse.complement` and
+{name}`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`, and Tau Ceti's smooth inverse
 function theorem on an open neighbourhood.
 
-The same criterion holds for maps between manifolds without boundary. A normal form of a map read
-in the preferred extended charts is carried back to the manifolds by composing its charts with the
-preferred charts (`Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt`); on a boundaryless
-model the manifold derivative is the derivative of the map read in these charts. So, for a
-finite-dimensional target model, a smooth map with injective differential everywhere is an
-immersion (`ContMDiff.isImmersion_of_injective_mfderiv`). A parameter-preserving map
-`(p, x) ↦ (p, G (p, x))` is then an immersion at every point where its slice `x ↦ G (p, x)` is
-one in the sense of differentials, as for the space-time track of a moving embedded submanifold.
-Immersions and smooth embeddings of class `C^n`, `1 ≤ n`, between manifolds whose source and final
-target are boundaryless, the latter with finite-dimensional model, compose
-(`Manifold.IsImmersion.comp`, `Manifold.IsSmoothEmbedding.comp`).
-Likewise, postcomposing an immersion with a diffeomorphism onto a manifold
-with a different finite-dimensional model gives an immersion (`Diffeomorph.isImmersion_comp`), for
-example after exchanging the factors of a product.
-In particular, a `C^n` map with a left inverse near a point, differentiable at the image of that
-point, is an immersion there (`ContMDiffOn.isImmersionAt_of_comp_eventuallyEq_id`), and a `C^n`
-map with a global left inverse differentiable along its image is an immersion
-(`ContMDiff.isImmersion_of_leftInverse`). More generally, a `C^n` map into a manifold with
+The same criterion holds for maps between manifolds without boundary. A normal form of a map read in
+the preferred extended charts is carried back to the manifolds by composing its charts with the
+preferred charts ({forward}`Manifold.IsImmersionAtOfComplement.of_writtenInExtChartAt`); on a
+boundaryless model the manifold derivative is the derivative of the map read in these charts. So,
+for a finite-dimensional target model, a smooth map with injective differential everywhere is an
+immersion ({forward}`ContMDiff.isImmersion_of_injective_mfderiv`). A parameter-preserving map
+$`(p, x) \mapsto (p, G (p, x))` is then an immersion at every point where its slice
+$`x \mapsto G (p, x)` is one in the sense of differentials, as for the space-time track of a moving
+embedded submanifold. Immersions and smooth embeddings of class $`C^n`, $`1 \le n`, between
+manifolds whose source and final target are boundaryless, the latter with finite-dimensional model,
+compose ({forward}`Manifold.IsImmersion.comp`, {forward}`Manifold.IsSmoothEmbedding.comp`).
+Likewise, postcomposing an immersion with a diffeomorphism onto a manifold with a different
+finite-dimensional model gives an immersion ({forward}`Diffeomorph.isImmersion_comp`), for example
+after exchanging the factors of a product. In particular, a $`C^n` map with a left inverse near a
+point, differentiable at the image of that point, is an immersion there
+({forward}`ContMDiffOn.isImmersionAt_of_comp_eventuallyEq_id`), and a $`C^n` map with a global left
+inverse differentiable along its image is an immersion
+({forward}`ContMDiff.isImmersion_of_leftInverse`). More generally, a $`C^n` map into a manifold with
 finite-dimensional model is an immersion when its composite with a map differentiable along its
-image is one
-(`ContMDiff.isImmersion_of_isImmersion_comp`). So a map whose composite with a smooth embedding is
-an immersion is itself one, with no separate smoothness hypothesis
-(`Manifold.IsSmoothEmbedding.isImmersion_of_isImmersion_comp`). Pairing an immersion with any
-`C^n` map into a finite-dimensional manifold gives an immersion (`Manifold.IsImmersion.prodMk`).
-Conversely, since its differential is injective, an immersion into a manifold with
-finite-dimensional model has finite-dimensional tangent spaces
-(`Manifold.IsImmersion.finiteDimensional_tangentSpace`).
+image is one ({forward}`ContMDiff.isImmersion_of_isImmersion_comp`). So a map whose composite with a
+smooth embedding is an immersion is itself one, with no separate smoothness hypothesis
+({forward}`Manifold.IsSmoothEmbedding.isImmersion_of_isImmersion_comp`). Pairing an immersion with
+any $`C^n` map into a finite-dimensional manifold gives an immersion
+({forward}`Manifold.IsImmersion.prodMk`). Conversely, since its differential is injective, an
+immersion into a manifold with finite-dimensional model has finite-dimensional tangent spaces
+({forward}`Manifold.IsImmersion.finiteDimensional_tangentSpace`).
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 1, §3 (the local immersion
+Reference: M. Hirsch, _Differential Topology_, Chapter 1, §3 (the local immersion
 theorem), and Chapter 8, §1 (its use in isotopy extension).
 -/
 
@@ -77,7 +79,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   {n : ℕ∞ω} {f : E → F} {s : Set E} {x : E}
 
-/-- A `C^n` map on an open set has an immersion normal form at any point where its
+/-- A $`C^n` map on an open set has an immersion normal form at any point where its
 derivative admits a continuous linear left inverse. Both spaces may be infinite dimensional. -/
 theorem ContDiffOn.isImmersionAt_of_hasLeftInverse
     (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n)
@@ -128,7 +130,7 @@ theorem ContDiffOn.isImmersionAt_of_hasLeftInverse
     have h := Θ.left_inv (hφtarget ▸ hy)
     simpa [φ, ψ, hΘ, g, mfld_simps] using congrArg e h
 
-/-- For a `C^n` map on an open subset of a normed space with values in a Banach space, the
+/-- For a $`C^n` map on an open subset of a normed space with values in a Banach space, the
 immersion normal form is equivalent to the derivative having a continuous linear left inverse. -/
 theorem ContDiffOn.isImmersionAt_iff_hasLeftInverse
     (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
@@ -149,7 +151,7 @@ theorem ContDiffOn.isImmersionAt_iff_hasLeftInverse
     congrArg (NormedSpace.fromTangentSpace (𝕜 := 𝕜) x) hleft
 
 omit [CompleteSpace F] in
-/-- For a finite-dimensional target, a `C^n` map on an open set has the immersion
+/-- For a finite-dimensional target, a $`C^n` map on an open set has the immersion
 normal form exactly when its derivative is injective. -/
 theorem ContDiffOn.isImmersionAt_iff_injective_fderiv [FiniteDimensional 𝕜 F]
     (hf : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n) :
@@ -223,7 +225,7 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [I.Boundaryless] [J.Boundaryless] [IsManifold I n M] [IsManifold J n N]
   {f : M → N} {s : Set M} {x : M}
 
-/-- A `C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
+/-- A $`C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
 manifold, is an immersion at any point where its manifold derivative admits a continuous linear
 left inverse. -/
 theorem ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv
@@ -251,7 +253,7 @@ theorem ContMDiffOn.isImmersionAt_of_hasLeftInverse_mfderiv
   exact (IsImmersionAtOfComplement.of_writtenInExtChartAt hfx.continuousAt
     h.isImmersionAtOfComplement_complement).isImmersionAt
 
-/-- For a `C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
+/-- For a $`C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
 manifold, the immersion normal form is equivalent to the manifold derivative having a continuous
 linear left inverse. -/
 theorem ContMDiffOn.isImmersionAt_iff_hasLeftInverse_mfderiv
@@ -262,7 +264,7 @@ theorem ContMDiffOn.isImmersionAt_iff_hasLeftInverse_mfderiv
     hf.isImmersionAt_of_hasLeftInverse_mfderiv hs hx hn⟩
 
 omit [CompleteSpace E'] in
-/-- For a finite-dimensional target model, a `C^n` map on an open subset of a boundaryless
+/-- For a finite-dimensional target model, a $`C^n` map on an open subset of a boundaryless
 manifold, with values in a boundaryless manifold, has the immersion normal form exactly when its
 manifold derivative is injective. -/
 theorem ContMDiffOn.isImmersionAt_iff_injective_mfderiv [FiniteDimensional 𝕜 E']
@@ -277,7 +279,7 @@ theorem ContMDiffOn.isImmersionAt_iff_injective_mfderiv [FiniteDimensional 𝕜 
     (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional hdf)
 
 omit [CompleteSpace E'] in
-/-- A `C^n` map between boundaryless manifolds, with a finite-dimensional target model, is an
+/-- A $`C^n` map between boundaryless manifolds, with a finite-dimensional target model, is an
 immersion when its manifold derivative is injective at every point. -/
 theorem ContMDiff.isImmersion_of_injective_mfderiv [FiniteDimensional 𝕜 E']
     (hf : ContMDiff I J n f) (hn : 1 ≤ n) (hdf : ∀ x, Injective (mfderiv I J f x)) :
@@ -285,10 +287,10 @@ theorem ContMDiff.isImmersion_of_injective_mfderiv [FiniteDimensional 𝕜 E']
   TauCeti.isImmersion_iff_forall_isImmersionAt.mpr fun x =>
     (hf.contMDiffOn.isImmersionAt_iff_injective_mfderiv isOpen_univ (mem_univ x) hn).mpr (hdf x)
 
-/-- A `C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
-manifold, is an immersion at any point `x` near which it has a left inverse `g` differentiable at
-`f x`: the manifold derivative of `g` at `f x` is then a continuous linear left inverse of that of
-`f` at `x`. -/
+/-- A $`C^n` map on an open subset of a boundaryless manifold, with values in a boundaryless
+manifold, is an immersion at any point {lean}`x` near which it has a left inverse {lean}`g`
+differentiable at {lean}`f x`: the manifold derivative of {lean}`g` at {lean}`f x` is then a
+continuous linear left inverse of that of {lean}`f` at {lean}`x`. -/
 theorem ContMDiffOn.isImmersionAt_of_comp_eventuallyEq_id {g : N → M}
     (hf : ContMDiffOn I J n f s) (hs : IsOpen s) (hx : x ∈ s) (hn : 1 ≤ n)
     (hg : MDifferentiableAt J I g (f x)) (hgf : g ∘ f =ᶠ[𝓝 x] id) :
@@ -299,7 +301,7 @@ theorem ContMDiffOn.isImmersionAt_of_comp_eventuallyEq_id {g : N → M}
   exact hf.isImmersionAt_of_hasLeftInverse_mfderiv hs hx hn ⟨_, fun u ↦ congr($hcomp u).symm⟩
 
 omit [CompleteSpace E'] in
-/-- A `C^n` map between boundaryless manifolds, with `1 ≤ n`, which has a left inverse
+/-- A $`C^n` map between boundaryless manifolds, with $`1 \le n`, which has a left inverse
 differentiable along its image is an immersion. -/
 theorem ContMDiff.isImmersion_of_leftInverse [FiniteDimensional 𝕜 E'] {g : N → M}
     (hf : ContMDiff I J n f) (hn : 1 ≤ n) (hg : ∀ x, MDifferentiableAt J I g (f x))
@@ -310,9 +312,9 @@ theorem ContMDiff.isImmersion_of_leftInverse [FiniteDimensional 𝕜 E'] {g : N 
       (Filter.Eventually.of_forall hgf)
 
 omit [CompleteSpace E'] in
-/-- A `C^n` map between boundaryless manifolds, with finite-dimensional target model and `1 ≤ n`,
-is an immersion when its composite with some map differentiable along its image is an immersion:
-the differential of the composite factors through that of the map. -/
+/-- A $`C^n` map between boundaryless manifolds, with finite-dimensional target model and
+$`1 \le n`, is an immersion when its composite with some map differentiable along its image is an
+immersion: the differential of the composite factors through that of the map. -/
 theorem ContMDiff.isImmersion_of_isImmersion_comp [FiniteDimensional 𝕜 E'] {EP HP P : Type*}
     [NormedAddCommGroup EP] [NormedSpace 𝕜 EP] [TopologicalSpace HP]
     {IP : ModelWithCorners 𝕜 EP HP} [TopologicalSpace P] [ChartedSpace HP P] {g : N → P}
@@ -326,8 +328,8 @@ theorem ContMDiff.isImmersion_of_isImmersion_comp [FiniteDimensional 𝕜 E'] {E
         ((hf x).mdifferentiableAt hn0) (hg x)))
 
 omit [CompleteSpace E'] in
-/-- A map between boundaryless manifolds, with finite-dimensional target model and `1 ≤ n`, is a
-`C^n` immersion when its composite with a `C^n` smooth embedding is one. -/
+/-- A map between boundaryless manifolds, with finite-dimensional target model and $`1 \le n`, is a
+$`C^n` immersion when its composite with a $`C^n` smooth embedding is one. -/
 theorem Manifold.IsSmoothEmbedding.isImmersion_of_isImmersion_comp [FiniteDimensional 𝕜 E']
     {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace 𝕜 EP] [TopologicalSpace HP]
     {IP : ModelWithCorners 𝕜 EP HP} [TopologicalSpace P] [ChartedSpace HP P] {φ : N → P}
@@ -342,10 +344,10 @@ variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace 𝕜 EP] [Comple
   [IP.Boundaryless] [IsManifold IP n P]
 
 omit [CompleteSpace E'] [J.Boundaryless] in
-/-- **Composites of immersions.** For `C^n` immersions `f : M → N` and `g : N → P`, with `1 ≤ n`,
-`M` and `P` boundaryless and `P` modelled on a finite-dimensional space, the composite `g ∘ f` is a
-`C^n` immersion: at every point the
-differential `dg ∘ df` has a continuous linear left inverse, since `dg` and `df` do. -/
+/-- *Composites of immersions.* For $`C^n` immersions $`f : M \to N` and $`g : N \to P`, with
+$`1 \le n`, {lean}`M` and {lean}`P` boundaryless and {lean}`P` modelled on a finite-dimensional
+space, the composite $`g \circ f` is a $`C^n` immersion: at every point the differential
+$`dg \circ df` has a continuous linear left inverse, since $`dg` and $`df` do. -/
 theorem Manifold.IsImmersion.comp [FiniteDimensional 𝕜 EP] {g : N → P}
     (hg : IsImmersion J IP n g)
     (hf : IsImmersion I J n f) (hn : 1 ≤ n) : IsImmersion I IP n (g ∘ f) := by
@@ -356,17 +358,17 @@ theorem Manifold.IsImmersion.comp [FiniteDimensional 𝕜 EP] {g : N → P}
         (hg.isDiffImmersionAt hn0 (f x)).comp (hf.isDiffImmersionAt hn0 x)
 
 omit [CompleteSpace E'] [J.Boundaryless] in
-/-- **Composites of smooth embeddings.** For `C^n` smooth embeddings `f : M → N` and `g : N → P`,
-with `1 ≤ n`, `M` and `P` boundaryless and `P` modelled on a finite-dimensional space, the
-composite `g ∘ f` is a `C^n` smooth embedding. -/
+/-- *Composites of smooth embeddings.* For $`C^n` smooth embeddings $`f : M \to N` and
+$`g : N \to P`, with $`1 \le n`, {lean}`M` and {lean}`P` boundaryless and {lean}`P` modelled on a
+finite-dimensional space, the composite $`g \circ f` is a $`C^n` smooth embedding. -/
 theorem Manifold.IsSmoothEmbedding.comp [FiniteDimensional 𝕜 EP] {g : N → P}
     (hg : IsSmoothEmbedding J IP n g)
     (hf : IsSmoothEmbedding I J n f) (hn : 1 ≤ n) : IsSmoothEmbedding I IP n (g ∘ f) :=
   ⟨hg.isImmersion.comp hf.isImmersion hn, hg.isEmbedding.comp hf.isEmbedding⟩
 
-/-- A `C^n` parameter-preserving map `(p, x) ↦ (p, G (p, x))` between boundaryless manifolds is an
-immersion at every point where its slice at the fixed parameter is an immersion in the sense of
-differentials. -/
+/-- A $`C^n` parameter-preserving map $`(p, x) \mapsto (p, G (p, x))` between boundaryless manifolds
+is an immersion at every point where its slice at the fixed parameter is an immersion in the sense
+of differentials. -/
 theorem ContMDiff.isImmersionAt_fst_prod {G : P × M → N} (hG : ContMDiff (IP.prod I) J n G)
     (hn : 1 ≤ n) {q : P × M} (hq : IsDiffImmersionAt I J (fun x => G (q.1, x)) q.2) :
     IsImmersionAt (IP.prod I) (IP.prod J) n (fun q => (q.1, G q)) q := by
@@ -389,9 +391,9 @@ theorem Diffeomorph.isImmersion_comp [FiniteDimensional 𝕜 EP] (Φ : N ≃ₘ^
   exact (Φ.mfderivToContinuousLinearEquiv hn0 (f x)).injective.comp (hf.mfderiv_injective hn0 x)
 
 omit [CompleteSpace E'] [CompleteSpace EP] in
-/-- Pairing an immersion from a boundaryless manifold with a `C^n` map, both with values in
+/-- Pairing an immersion from a boundaryless manifold with a $`C^n` map, both with values in
 boundaryless manifolds with finite-dimensional models, gives an immersion
-`x ↦ (f x, g x)`. -/
+$`x \mapsto (f x, g x)`. -/
 theorem Manifold.IsImmersion.prodMk [FiniteDimensional 𝕜 E'] [FiniteDimensional 𝕜 EP]
     {g : M → P} (hf : IsImmersion I J n f) (hg : ContMDiff I IP n g) (hn : 1 ≤ n) :
     IsImmersion I (J.prod IP) n (fun x ↦ (f x, g x)) := by

@@ -8,35 +8,42 @@ module
 public import TauCeti.Geometry.Manifold.FiberBundle.Basic
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 public import TauCeti.Geometry.Manifold.RegularValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of a smooth fibre bundle with manifold fibre is a submersion
 
-Let `E` be a fibre bundle over a manifold `B` modelled on `IB`, whose model fibre `F` is a manifold
-modelled on `IF`, and chart its total space `TauCeti.ManifoldTotalSpace F E` by the trivializations
-of its atlas followed by product charts of `B × F`. In such a chart and the chart of the base at the
-same base point, the bundle projection is the first projection `(u, w) ↦ u`
-(`TauCeti.ManifoldTotalSpace.extChartAt_proj_extChartAt_symm`). Hence, for a `C^n` fibre bundle
-over a `C^n` manifold with a `C^n` manifold as fibre, the projection is a `C^n` submersion in the
-sense of `Manifold.IsSubmersion`, with the model space `EF` of the fibre as a complement.
+Let $`E` be a fibre bundle over a manifold $`B` modelled on $`\mathit{IB}`, whose model fibre $`F`
+is a manifold modelled on $`\mathit{IF}`, and chart its total space
+{forward_lean}`TauCeti.ManifoldTotalSpace F E` by the trivializations of its atlas followed by
+product charts of $`B \times F`. In such a chart and the chart of the base at the same base point,
+the bundle projection is the first projection $`(u, w) \mapsto u`
+({name}`TauCeti.ManifoldTotalSpace.extChartAt_proj_extChartAt_symm`). Hence, for a $`C^n` fibre
+bundle over a $`C^n` manifold with a $`C^n` manifold as fibre, the projection is a $`C^n` submersion
+in the sense of {name}`Manifold.IsSubmersion`, with the model space $`\mathit{EF}` of the fibre as a
+complement.
 
 Smooth descent along the projection, which needs no submersion theory, is in
-`TauCeti.Geometry.Manifold.FiberBundle.Basic`.
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Basic`.
 
 ## Main results
 
-* `TauCeti.ManifoldTotalSpace.isSubmersionOfComplement_proj` and `isSubmersion_proj`: the projection
-  of a `C^n` fibre bundle is a `C^n` submersion.
-* `TauCeti.ManifoldTotalSpace.isRegularValue_proj`: every base point is a regular value
+* {forward}`TauCeti.ManifoldTotalSpace.isSubmersionOfComplement_proj` and
+  {forward (full := TauCeti.ManifoldTotalSpace.isSubmersion_proj)}`isSubmersion_proj`: the
+  projection of a $`C^n` fibre bundle is a $`C^n` submersion.
+* {forward}`TauCeti.ManifoldTotalSpace.isRegularValue_proj`: every base point is a regular value
   of the projection, without smoothness assumptions on the bundle's coordinate changes.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §9.1 (fibre bundles; the projection is a surjective submersion).
 * The construction of the submersion structure generalizes the chart-based proof of
-  `Bundle.isSubmersionOfComplement_proj` in `TauCeti.Geometry.Manifold.VectorBundle.Submersion`
-  from the normed-space fibre charts of `FiberBundle.chartedSpace` to a manifold fibre.
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Submersion")}`Bundle.isSubmersionOfComplement_proj`
+  in {module}`TauCeti.Geometry.Manifold.VectorBundle.Submersion` from the normed-space fibre charts
+  of {name}`FiberBundle.chartedSpace` to a manifold fibre.
 -/
 public section
 
@@ -54,7 +61,7 @@ variable {n : ℕ∞ω} {𝕜 B F : Type*} {E : B → Type*} [NontriviallyNormed
   [IsManifold IB n B] [IsManifold IF n F] [ContMDiffFiberBundle n F E IB IF]
 
 variable (n F E IB IF) in
-/-- The projection of a `C^n` fibre bundle with a manifold fibre is a `C^n` submersion, with the
+/-- The projection of a $`C^n` fibre bundle with a manifold fibre is a $`C^n` submersion, with the
 model space of the fibre as complement: in the preferred charts of the total space and of the base,
 it is the first projection. -/
 theorem isSubmersionOfComplement_proj :
@@ -70,7 +77,7 @@ theorem isSubmersionOfComplement_proj :
   simpa using extChartAt_proj_extChartAt_symm x hy
 
 variable (n F E IB IF) in
-/-- The projection of a `C^n` fibre bundle with a manifold fibre is a `C^n` submersion. -/
+/-- The projection of a $`C^n` fibre bundle with a manifold fibre is a $`C^n` submersion. -/
 theorem isSubmersion_proj :
     Manifold.IsSubmersion (IB.prod IF) IB n
       fun x : ManifoldTotalSpace F E ↦ ((homeomorph F E).symm x).proj :=

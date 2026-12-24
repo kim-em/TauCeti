@@ -8,27 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.IntegralManifold.Basic
 import TauCeti.Geometry.Manifold.Distribution.Levi
 import TauCeti.Geometry.Manifold.VectorField.Immersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrable distributions are involutive
 
-A distribution of class at least `C¹` is involutive when every point lies in an integral
-manifold of regularity at least `C²`. This is the necessity direction of the Frobenius
+A distribution of class at least $`C^1` is involutive when every point lies in an integral
+manifold of regularity at least $`C^2`. This is the necessity direction of the Frobenius
 integrability criterion: failure of involutivity obstructs integral manifolds through
 every point.
 
-The ambient manifold is at least `C²` and has a complete real model. It may have corners;
+The ambient manifold is at least $`C^2` and has a complete real model. It may have corners;
 Hausdorffness and finite ambient dimension are not assumed. Integral manifolds carry their own
 manifold structures; their maps need not be injective.
 
 ## Main results
 
-* `TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_of_forall_exists_integralManifold`:
+* {forward}`TauCeti.IsContMDiffDistribution.isInvolutiveDistribution_of_forall_exists_integralManifold`:
   integral manifolds through every point imply involutivity.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Proposition 19.3, pp. 492–493 (integrability implies involutivity), using Corollary 8.32
   (tangent vector fields are closed under the Lie bracket).
 -/
@@ -46,10 +49,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 private local instance : IsManifold I 1 M := .of_le (n := 2) (by norm_num)
 
-/-- A distribution of class at least `C¹` is involutive if every point belongs to a `C^m` integral
-manifold with `2 ≤ m`, including smooth and analytic integral manifolds. The ambient manifold
-is at least `C²` and its real model is complete. Finite dimensionality, separation axioms and
-boundarylessness are not required. -/
+/-- A distribution of class at least $`C^1` is involutive if every point belongs to a $`C^m`
+integral manifold with $`2 \le m`, including smooth and analytic integral manifolds. The ambient
+manifold is at least $`C^2` and its real model is complete. Finite dimensionality, separation axioms
+and boundarylessness are not required. -/
 theorem IsContMDiffDistribution.isInvolutiveDistribution_of_forall_exists_integralManifold
     {n : ℕ∞ω} {k : ℕ} {D : ∀ x : M, Submodule ℝ (TangentSpace I x)}
     (hD : IsContMDiffDistribution I n k D) (hn : 1 ≤ n) {m : ℕ∞ω} (hm : 2 ≤ m)

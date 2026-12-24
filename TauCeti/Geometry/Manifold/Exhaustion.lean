@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth proper exhaustion functions
@@ -17,25 +20,26 @@ A finite-dimensional, sigma-compact Hausdorff smooth manifold admits a nonnegati
 proper real-valued function. Thus its closed sublevels are compact, and its strict sublevels
 exhaust the manifold. No compactness or boundaryless-model hypothesis is needed.
 
-The construction can be controlled by any specified `CompactExhaustion K`: the function
-dominates the first index at which a point enters `K`. Consequently its sublevel at height
-`n : ℕ` is contained in `K n`. This control is useful when choosing perturbations on successive
-compact sets. Composing with a smooth truncation, the function can moreover be chosen to vanish on
-a prescribed relatively compact set, and these are exactly the sets on which such a function can
-vanish (`TauCeti.exists_contMDiffMap_isProperMap_nonneg_eqOn_zero_iff_isCompact_closure`). Adding
-it to a `C^n` function `g` with a relatively compact strict sublevel gives a `C^n` exhaustion
-agreeing with `g` on that sublevel for any `n ≤ ∞`
-(`ContMDiff.exists_exhaustion_of_isCompact_closure_lt`).
+The construction can be controlled by any specified {name}`CompactExhaustion` $`K`: the function
+dominates the first index at which a point enters $`K`. Consequently its sublevel at height
+$`n : \mathbb{N}` is contained in $`K(n)`. This control is useful when choosing perturbations on
+successive compact sets. Composing with a smooth truncation, the function can moreover be chosen to
+vanish on a prescribed relatively compact set, and these are exactly the sets on which such a
+function can vanish
+({forward}`TauCeti.exists_contMDiffMap_isProperMap_nonneg_eqOn_zero_iff_isCompact_closure`). Adding
+it to a $`C^n` function $`g` with a relatively compact strict sublevel gives a $`C^n` exhaustion
+agreeing with $`g` on that sublevel for any $`n \le \infty`
+({forward}`ContMDiff.exists_exhaustion_of_isCompact_closure_lt`).
 
 The construction uses Mathlib's
-`exists_contMDiffMap_forall_mem_convex_of_local_const`, which glues locally constant upper
+{name}`exists_contMDiffMap_forall_mem_convex_of_local_const`, which glues locally constant upper
 bounds by a smooth partition of unity. It is the usual compact-exhaustion construction of a
-smooth exhaustion function; see J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+smooth exhaustion function; see J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Chapter 2, on smooth partitions of unity and smooth exhaustion functions.
 
 Finite-dimensionality is necessary: a nonempty manifold admitting a proper map to a weakly locally
 compact space, such as a proper real-valued function, is locally compact, so its model vector space
-is finite-dimensional (`IsProperMap.finiteDimensional_of_manifold`).
+is finite-dimensional ({forward}`IsProperMap.finiteDimensional_of_manifold`).
 -/
 
 public section
@@ -66,7 +70,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A prescribed compact exhaustion admits a smooth proper real-valued function dominating
 its first-entry index. In particular, the function is nonnegative, and its sublevel at any
-natural height `n` lies in `K n`. -/
+natural height $`n` lies in $`K(n)`. -/
 theorem _root_.CompactExhaustion.exists_contMDiffMap_isProperMap (K : CompactExhaustion M)
     (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M] :
     ∃ f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯, IsProperMap f ∧ ∀ x, (K.find x : ℝ) ≤ f x := by
@@ -99,7 +103,7 @@ theorem exists_contMDiffMap_isProperMap_nonneg (I : ModelWithCorners ℝ E H) [I
   obtain ⟨f, hp, hf⟩ := (CompactExhaustion.choice M).exists_contMDiffMap_isProperMap I
   exact ⟨f, hp, fun x ↦ (Nat.cast_nonneg _).trans (hf x)⟩
 
-/-- On a finite-dimensional sigma-compact Hausdorff smooth manifold, a set `K` is relatively
+/-- On a finite-dimensional sigma-compact Hausdorff smooth manifold, a set {lean}`K` is relatively
 compact if and only if some nonnegative smooth proper function vanishes on it. -/
 theorem exists_contMDiffMap_isProperMap_nonneg_eqOn_zero_iff_isCompact_closure
     (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M] [SigmaCompactSpace M] {K : Set M} :
@@ -133,9 +137,9 @@ theorem exists_contMDiffMap_isProperMap_nonneg_eqOn_zero_iff_isCompact_closure
   · have hPx : P x ≤ p := hp (mem_image_of_mem P (subset_closure hx))
     simp [ψ, smoothLowerTruncation_of_le_left (lt_add_one p).le hPx]
 
-/-- If the strict sublevel `{g < b}` of a `C^n` function has compact closure, one can raise
-`g` outside this sublevel to obtain a `C^n` function with compact sublevels. The order `n` can
-be finite or infinite. -/
+/-- If the strict sublevel $`\{g < b\}` of a $`C^n` function has compact closure, one can raise
+{lean}`g` outside this sublevel to obtain a $`C^n` function with compact sublevels. The order
+{lean}`n` can be finite or infinite. -/
 theorem _root_.ContMDiff.exists_exhaustion_of_isCompact_closure_lt
     {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M] [SigmaCompactSpace M]
     {n : ℕ∞ω} [ENat.LEInfty n] {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) n g) {b : ℝ}

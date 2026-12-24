@@ -9,75 +9,81 @@ public import TauCeti.Geometry.Manifold.Distribution.Horizontal
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Horizontal.Basic
 import TauCeti.Geometry.Manifold.FiberBundle.Principal.LocalPotential
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal maps into a principal bundle and the group equation
 
-Let `A` be a connection form on a smooth principal `G`-bundle `P → B`
-(`TauCeti.PrincipalBundle.IsConnectionForm`), with charted total space
-`TauCeti.ManifoldTotalSpace G P` and horizontal distribution `ker A`
-(`TauCeti.PrincipalBundle.horizontalDistribution`). A map `p` from a manifold `M` into the total
-space is horizontal when its differential takes values in `ker A`
-(`TauCeti.IsHorizontalMap`); for `M` an interval of `ℝ`, the horizontal curves over a path `γ` in
-`B` are its horizontal lifts. This file reduces horizontality to an equation in the structure
-group, and proves that horizontal maps over the same map to the base differ by a constant element
-of `G`.
+Let $`A` be a connection form on a smooth principal $`G`-bundle $`P \to B`
+({name}`TauCeti.PrincipalBundle.IsConnectionForm`), with charted total space
+{forward_lean}`TauCeti.ManifoldTotalSpace G P` and horizontal distribution $`\ker A`
+({name}`TauCeti.PrincipalBundle.horizontalDistribution`). A map $`p` from a manifold $`M` into the
+total space is horizontal when its differential takes values in $`\ker A`
+({name}`TauCeti.IsHorizontalMap`); for $`M` an interval of $`\mathbb{R}`, the horizontal curves over
+a path $`\gamma` in $`B` are its horizontal lifts. This file reduces horizontality to an equation in
+the structure group, and proves that horizontal maps over the same map to the base differ by a
+constant element of $`G`.
 
-**The group equation.** Write a map into the total space as `y ↦ s y · g y`, for `s` a map into the
-total space (for instance a local section composed with a path in the base) and `g` a map into
-`G`. By the transformation law of local potentials,
-`A (d(s · g) v) = Ad(g⁻¹) (A (ds v)) + θ (dg v)`, where `θ` is the left Maurer–Cartan form, and
-`θ` sends the right-invariant vector `ξ^R(g) = d(R_g)_1 ξ` to `Ad(g⁻¹) ξ`
-(`TauCeti.leftMaurerCartanForm_apply_mulRightInvariantVectorField`). Since `θ_g` is injective,
-`s · g` is horizontal along `v` exactly when
+*The group equation.* Write a map into the total space as $`y \mapsto s y \cdot g y`, for $`s` a map
+into the total space (for instance a local section composed with a path in the base) and $`g` a map
+into $`G`. By the transformation law of local potentials,
+$`A(d(s \cdot g)(v)) = \operatorname{Ad}(g^{-1})(A(ds(v))) + \theta(dg(v))`, where $`\theta` is the
+left Maurer–Cartan form, and $`\theta` sends the right-invariant vector $`\xi^R(g) = d(R_g)_1 \xi`
+to $`\operatorname{Ad}(g^{-1}) \xi`
+({name}`TauCeti.leftMaurerCartanForm_apply_mulRightInvariantVectorField`). Since $`\theta_g` is
+injective, $`s \cdot g` is horizontal along $`v` exactly when
 
-`dg v = -(A (ds v))^R (g) = -d(R_g) (A (ds v))`
+$`dg v = -(A (ds v))^R (g) = -d(R_g) (A (ds v))`
 
-(`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff`). For a
-curve `s ∘ γ` through a local section `s` this is the time-dependent group equation
-`g' = -d(R_g) (A (γ'))` for the local potential `s^* A`, whose solutions in local trivializations
-are the horizontal lifts of `γ`.
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff`).
+For a curve $`s \circ \gamma` through a local section $`s` this is the time-dependent group equation
+$`g' = -d(R_g) (A (\gamma'))` for the local potential $`s^* A`, whose solutions in local
+trivializations are the horizontal lifts of $`\gamma`.
 
-**Uniqueness.** When `s` itself is horizontal along `v`, the right-hand side vanishes, so `s · g`
-is horizontal along `v` exactly when `dg v = 0`
-(`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem`).
-Two maps `p` and `q` over the same map to the base differ by a family `k` of elements of `G`,
-`q = p · k`, given by the division map of the bundle (`TauCeti.PrincipalBundle.division`) and
-therefore differentiable
-(`TauCeti.PrincipalBundle.exists_mdifferentiableOn_eqOn_op_smul_of_proj_eq`). If both are
-horizontal, then `dk = 0`, and on a preconnected open set `k` is constant. Hence `q = p · g` for a
-single `g` as soon as this holds at one point
-(`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_op_smul_of_mfderiv_mem_horizontalDistribution`),
+*Uniqueness.* When $`s` itself is horizontal along $`v`, the right-hand side vanishes, so
+$`s \cdot g` is horizontal along $`v` exactly when $`\operatorname{dg}(v) = 0`
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem`).
+Two maps $`p` and $`q` over the same map to the base differ by a family $`k` of elements of $`G`,
+$`q = p \cdot k`, given by the division map of the bundle ({name}`TauCeti.PrincipalBundle.division`)
+and therefore differentiable
+({name}`TauCeti.PrincipalBundle.exists_mdifferentiableOn_eqOn_op_smul_of_proj_eq`). If both are
+horizontal, then $`dk = 0`, and on a preconnected open set $`k` is constant. Hence $`q = p \cdot g`
+for a single $`g` as soon as this holds at one point
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_op_smul_of_mfderiv_mem_horizontalDistribution`),
 and two horizontal maps over the same map which agree at one point agree on the whole preconnected
-open set (`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_of_mfderiv_mem_horizontalDistribution`):
-a horizontal lift of a path is determined by its initial point. Constant right translations preserve
-horizontality (`TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff`), so the
-horizontal lift through `p₀ · g` is the right translate by `g` of the horizontal lift through
-`p₀`.
+open set
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_of_mfderiv_mem_horizontalDistribution`): a
+horizontal lift of a path is determined by its initial point. Constant right translations preserve
+horizontality ({forward}`TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff`), so
+the horizontal lift through $`p_0 \cdot g` is the right translate by $`g` of the horizontal lift
+through $`p_0`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff`:
-  `s · g` is horizontal along `v` exactly when `dg v = -(A (ds v))^R (g)`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff_mfderiv_eq`: the same
-  characterization for maps horizontal everywhere.
-* `TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem`:
-  for `s` horizontal along `v`, `s · g` is horizontal along `v` exactly when `dg v = 0`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff`: `p · g` is horizontal
-  exactly when `p` is, for a constant `g`.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eqOn_op_smul_of_mfderiv_mem_horizontalDistribution`:
-  two horizontal maps over the same map to the base, related by `g` at one point of a preconnected
-  open set, are related by `g` on the whole set.
-* `TauCeti.PrincipalBundle.IsConnectionForm.eqOn_of_mfderiv_mem_horizontalDistribution`,
-  `TauCeti.PrincipalBundle.IsConnectionForm.eq_of_isHorizontalMap`: uniqueness of horizontal maps
-  over a given map with a given value at one point.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff`:
+  $`s \cdot g` is horizontal along $`v` exactly when $`dg v = -(A (ds v))^R (g)`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff_mfderiv_eq`: the
+  same characterization for maps horizontal everywhere.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem`:
+  for $`s` horizontal along $`v`, $`s \cdot g` is horizontal along $`v` exactly when
+  $`\operatorname{dg}(v) = 0`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.isHorizontalMap_op_smul_iff`: $`p \cdot g` is
+  horizontal exactly when $`p` is, for a constant $`g`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_op_smul_of_mfderiv_mem_horizontalDistribution`:
+  two horizontal maps over the same map to the base, related by $`g` at one point of a preconnected
+  open set, are related by $`g` on the whole set.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eqOn_of_mfderiv_mem_horizontalDistribution`,
+  {forward}`TauCeti.PrincipalBundle.IsConnectionForm.eq_of_isHorizontalMap`: uniqueness of
+  horizontal maps over a given map with a given value at one point.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, §3, Proposition 3.1 (uniqueness of horizontal lifts, and the equation for the
-  `G`-component of a lift in a local section).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+  $`G`-component of a lift in a local section).
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   Theorem 11.6 (parallel transport of principal connections).
 -/
 
@@ -111,14 +117,14 @@ variable {A : SmoothForm (IB.prod IG) (ManifoldTotalSpace G P) EG 1}
 
 /-! ### The group equation -/
 
-/-- **The group equation.** Let `A` be a connection form, and `s` and `g` maps from a manifold into
-the total space and into the structure group, differentiable at `x`. The map `y ↦ s y · g y` is
-horizontal along a tangent vector `v` at `x` exactly when
+/-- *The group equation.* Let {lean}`A` be a connection form, and {lean}`s` and {lean}`g` maps from
+a manifold into the total space and into the structure group, differentiable at {lean}`x`. The map
+$`y \mapsto s y \cdot g y` is horizontal along a tangent vector {lean}`v` at {lean}`x` exactly when
 
-`dg v = -(A (ds v))^R (g x) = -d(R_{g x}) (A (ds v))`.
+$`dg(v) = -(A(ds(v)))^R(g(x)) = -d(R_{g(x)})(A(ds(v)))`.
 
-For a curve through a local section this is the equation `g' = -d(R_g) (A (γ'))` whose solutions
-are the horizontal lifts of `γ` in a local trivialization. -/
+For a curve through a local section this is the equation $`g' = -d(R_g) (A (\gamma'))` whose
+solutions are the horizontal lifts of $`\gamma` in a local trivialization. -/
 theorem mfderiv_op_smul_mem_horizontalDistribution_iff (hA : IsConnectionForm A)
     {s : M → ManifoldTotalSpace G P} {g : M → G} {x : M}
     (hs : MDifferentiableAt IM (IB.prod IG) s x) (hg : MDifferentiableAt IM IG g x)
@@ -142,9 +148,10 @@ theorem mfderiv_op_smul_mem_horizontalDistribution_iff (hA : IsConnectionForm A)
   -- All the values lie in the model space `EG` of `G`, where `w = 0 ↔ t = -(w - t)`.
   exact (fun w t ↦ by grind : ∀ w t : EG, w = 0 ↔ t = -(w - t)) _ _
 
-/-- **The group equation for horizontal maps.** For maps `s` into the total space and `g` into the
-structure group which are differentiable everywhere, `y ↦ s y · g y` is horizontal exactly when
-`dg v = -(A (ds v))^R (g y)` for every tangent vector `v` at every point `y`. -/
+/-- *The group equation for horizontal maps.* For maps {lean}`s` into the total space and {lean}`g`
+into the structure group which are differentiable everywhere, $`y \mapsto s y \cdot g y` is
+horizontal exactly when $`dg v = -(A (ds v))^R (g y)` for every tangent vector $`v` at every point
+$`y`. -/
 theorem isHorizontalMap_op_smul_iff_mfderiv_eq (hA : IsConnectionForm A)
     {s : M → ManifoldTotalSpace G P} {g : M → G} (hs : MDifferentiable IM (IB.prod IG) s)
     (hg : MDifferentiable IM IG g) :
@@ -155,8 +162,9 @@ theorem isHorizontalMap_op_smul_iff_mfderiv_eq (hA : IsConnectionForm A)
   exact forall_congr' fun y ↦ forall_congr' fun v ↦
     hA.mfderiv_op_smul_mem_horizontalDistribution_iff (hs y) (hg y) v
 
-/-- **Horizontal maps differ by constants, infinitesimally.** If `s` is horizontal along `v`, then
-`y ↦ s y · g y` is horizontal along `v` exactly when `dg v = 0`. -/
+/-- *Horizontal maps differ by constants, infinitesimally.* If {lean}`s` is horizontal along
+{lean}`v`, then $`y \mapsto s y \cdot g y` is horizontal along {lean}`v` exactly when
+$`\operatorname{dg}(v) = 0`. -/
 theorem mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem (hA : IsConnectionForm A)
     {s : M → ManifoldTotalSpace G P} {g : M → G} {x : M}
     (hs : MDifferentiableAt IM (IB.prod IG) s x) (hg : MDifferentiableAt IM IG g x)
@@ -173,8 +181,8 @@ theorem mfderiv_op_smul_mem_horizontalDistribution_iff_of_mem (hA : IsConnection
     exact (mulRightInvariantVectorField_apply (I := IG) 0 (g x)).trans (map_zero _)
   rw [hA.mfderiv_op_smul_mem_horizontalDistribution_iff hs hg, h0, neg_zero]
 
-/-- **Right translations preserve horizontal maps.** For a constant `g`, the map `y ↦ s y · g` is
-horizontal exactly when `s` is. -/
+/-- *Right translations preserve horizontal maps.* For a constant {lean}`g`, the map
+$`y \mapsto s y \cdot g` is horizontal exactly when {lean}`s` is. -/
 theorem isHorizontalMap_op_smul_iff (hA : IsConnectionForm A) {s : M → ManifoldTotalSpace G P}
     (hs : MDifferentiable IM (IB.prod IG) s) (g : G) :
     IsHorizontalMap IM (horizontalDistribution A) (fun y ↦ op g • s y) ↔
@@ -196,10 +204,10 @@ theorem isHorizontalMap_op_smul_iff (hA : IsConnectionForm A) {s : M → Manifol
 
 variable [IsManifold IM 1 M]
 
-/-- **Horizontal maps over the same map differ by a constant.** Let `p` and `q` be maps into the
-total space, differentiable and horizontal on a preconnected open set `s`, and lying over the same
-points of the base. If `q x₀ = p x₀ · g` at one point `x₀` of `s`, then `q x = p x · g` for every
-`x` in `s`. -/
+/-- *Horizontal maps over the same map differ by a constant.* Let {lean}`p` and {lean}`q` be maps
+into the total space, differentiable and horizontal on a preconnected open set {lean}`s`, and lying
+over the same points of the base. If $`q x_0 = p x_0 \cdot g` at one point {lean}`x₀` of {lean}`s`,
+then $`q x = p x \cdot g` for every {lean}`x` in {lean}`s`. -/
 theorem eqOn_op_smul_of_mfderiv_mem_horizontalDistribution (hA : IsConnectionForm A)
     {p q : M → ManifoldTotalSpace G P} {s : Set M} (hs : IsOpen s) (hs' : IsPreconnected s)
     (hp : MDifferentiableOn IM (IB.prod IG) p s) (hq : MDifferentiableOn IM (IB.prod IG) q s)
@@ -232,10 +240,10 @@ theorem eqOn_op_smul_of_mfderiv_mem_horizontalDistribution (hA : IsConnectionFor
   beta_reduce
   rw [MDifferentiableOn.apply_eq_of_mfderiv_eq_zero hk hs hs' hk0 hx hx₀, hkg]
 
-/-- **Uniqueness of horizontal maps.** Two maps into the total space, differentiable and horizontal
-on a preconnected open set `s` and lying over the same points of the base, which agree at one
-point of `s`, agree on `s`. In particular a horizontal lift of a path in the base is determined by
-its initial point. -/
+/-- *Uniqueness of horizontal maps.* Two maps into the total space, differentiable and horizontal on
+a preconnected open set {lean}`s` and lying over the same points of the base, which agree at one
+point of {lean}`s`, agree on {lean}`s`. In particular a horizontal lift of a path in the base is
+determined by its initial point. -/
 theorem eqOn_of_mfderiv_mem_horizontalDistribution (hA : IsConnectionForm A)
     {p q : M → ManifoldTotalSpace G P} {s : Set M} (hs : IsOpen s) (hs' : IsPreconnected s)
     (hp : MDifferentiableOn IM (IB.prod IG) p s) (hq : MDifferentiableOn IM (IB.prod IG) q s)
@@ -248,7 +256,7 @@ theorem eqOn_of_mfderiv_mem_horizontalDistribution (hA : IsConnectionForm A)
     (g := 1) (by rw [op_one, one_smul, h]) hx
   simpa using this.symm
 
-/-- **Uniqueness of horizontal maps on a preconnected manifold.** Two differentiable horizontal
+/-- *Uniqueness of horizontal maps on a preconnected manifold.* Two differentiable horizontal
 maps from a preconnected manifold into the total space, lying over the same map to the base and
 agreeing at one point, are equal. -/
 theorem eq_of_isHorizontalMap [PreconnectedSpace M] (hA : IsConnectionForm A)
