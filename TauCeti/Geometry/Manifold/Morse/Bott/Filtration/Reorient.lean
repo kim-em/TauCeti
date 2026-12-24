@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.FirstDifferential
 public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value spectral sequence under a change of orientations
 
-The chains of a Bott complex on a component `C` have coefficients in the orientation line of its
+The chains of a Bott complex on a component $`C` have coefficients in the orientation line of its
 negative normal bundle, so the complex depends on a choice of these orientations. Reversing the
-orientations of the components with `ε C = -1`, for signs `ε : ι → ℤˣ`, replaces the Bott data `B`
-by `B.reorient ε`, and negating the chains on those components is an isomorphism of Bott complexes
-(`TauCeti.BottChainData.chainComplexReorientIso`). This file shows that such sign changes respect
-the critical-value filtrations, so that the critical-value spectral sequences are natural under
-changes of orientations.
+orientations of the components with $`\varepsilon C = -1`, for signs
+$`\varepsilon : \iota \to \mathbb{Z}^x`, replaces the Bott data $`B` by its reorientation along
+$`\varepsilon` ({name}`TauCeti.BottChainData.reorient`), and negating the chains on those
+components is an isomorphism of Bott complexes
+({name}`TauCeti.BottChainData.chainComplexReorientIso`). This file shows that such sign changes
+respect the critical-value filtrations, so that the critical-value spectral sequences are natural
+under changes of orientations.
 
-* **Sign changes preserve sublevels.** A chain map of Bott complexes on the same components that
-  multiplies the chain on each component `C` by a sign `ε C` sends a chain supported on the
-  components of value at most `b` to a chain supported on the same components
-  (`TauCeti.BottChainData.mapsSublevel_of_f_apply_eq_smul`). On each band it induces the same sign
-  change (`TauCeti.BottChainData.bandMap_f_apply_coe_of_f_apply_eq_smul`), so by
-  `TauCeti.BottChainData.spectralSequenceFirstPageXIso_hom_naturality` the induced morphism of
-  critical-value spectral sequences is, on the first page, the map in homology of the sign change
-  of each band. For Bott data with zero boundaries, whose first pages are the chains of the bands
-  (`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), it is the sign change itself
-  (`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_spectralSequenceMap_apply`).
-* **The spectral sequences.** Hence the orientation-change isomorphism induces an isomorphism of
-  critical-value spectral sequences (`TauCeti.BottChainData.spectralSequenceReorientIso`), for
-  every critical-value function and every choice of cut values. On the abutment it is the map in
+* *Sign changes preserve sublevels.* A chain map of Bott complexes on the same components that
+  multiplies the chain on each component $`C` by a sign $`\varepsilon C` sends a chain supported on
+  the components of value at most $`b` to a chain supported on the same components
+  ({forward}`TauCeti.BottChainData.mapsSublevel_of_f_apply_eq_smul`). On each band it induces the
+  same sign change ({forward}`TauCeti.BottChainData.bandMap_f_apply_coe_of_f_apply_eq_smul`), so by
+  {name}`TauCeti.BottChainData.spectralSequenceFirstPageXIso_hom_naturality` the induced morphism of
+  critical-value spectral sequences is, on the first page, the map in homology of the sign change of
+  each band. For Bott data with zero boundaries, whose first pages are the chains of the bands
+  ({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), it is the sign change itself
+  ({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_spectralSequenceMap_apply`).
+* *The spectral sequences.* Hence the orientation-change isomorphism induces an isomorphism of
+  critical-value spectral sequences ({forward}`TauCeti.BottChainData.spectralSequenceReorientIso`),
+  for every critical-value function and every choice of cut values. On the abutment it is the map in
   homology of the orientation-change isomorphism, by
-  `TauCeti.BottChainData.filtrationAbutmentIso_hom_naturality`.
+  {name}`TauCeti.BottChainData.filtrationAbutmentIso_hom_naturality`.
 
 ## Main definitions
 
-* `TauCeti.BottChainData.spectralSequenceReorientIso`: the isomorphism of critical-value spectral
-  sequences induced by a change of orientations.
+* {forward}`TauCeti.BottChainData.spectralSequenceReorientIso`: the isomorphism of critical-value
+  spectral sequences induced by a change of orientations.
 
 ## Main results
 
-* `TauCeti.BottChainData.mapsSublevel_of_f_apply_eq_smul`: a sign change on each component
+* {forward}`TauCeti.BottChainData.mapsSublevel_of_f_apply_eq_smul`: a sign change on each component
   preserves every sublevel.
-* `TauCeti.BottChainData.bandMap_f_apply_coe_of_f_apply_eq_smul`: its band maps are the same sign
-  changes.
-* `TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_spectralSequenceMap_apply`: with zero
-  boundaries, the induced morphism on the first page of chains is the same sign change.
+* {forward}`TauCeti.BottChainData.bandMap_f_apply_coe_of_f_apply_eq_smul`: its band maps are the
+  same sign changes.
+* {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_spectralSequenceMap_apply`:
+  with zero boundaries, the induced morphism on the first page of chains is the same sign change.
 
 ## References
 
@@ -84,19 +89,20 @@ variable {B B' : BottChainData R ι M}
   {φ : B.chainComplex hboundary hpushforward ⟶ B'.chainComplex hboundary' hpushforward'}
   {ε} {v' : ι → ℝ}
 
-/-- **A sign change on each component preserves every sublevel.** A chain map of Bott complexes on
-the same components which multiplies the chain on each component `C` by a sign `ε C` sends a chain
-supported on the components of value at most `b` to a chain supported on the same components, for
-critical values `v'` of the target agreeing with the critical values `v` of the source. -/
+/-- *A sign change on each component preserves every sublevel.* A chain map of Bott complexes on the
+same components which multiplies the chain on each component $`C` by a sign $`\varepsilon C` sends a
+chain supported on the components of value at most {lean}`b` to a chain supported on the same
+components, for critical values {lean}`v'` of the target agreeing with the critical values {lean}`v`
+of the source. -/
 theorem mapsSublevel_of_f_apply_eq_smul (hvv : ∀ C, v' C = v C)
     (hφ : ∀ k (x : B.totalDegree S k),
       ((φ.f k).hom x : B'.totalDegree S k).val = fun C ↦ ε C • x.val C) (b : ℝ) :
     MapsSublevel v v' φ b b :=
   (mapsSublevel_iff _ _).2 fun k x hx D hD ↦ by simp [hφ k x, hx D (hvv D ▸ hD)]
 
-/-- **The band maps of a sign change are the same sign change.** If a chain map of Bott complexes
-multiplies the chain on each component `C` by a sign `ε C`, so does the chain map it induces on the
-Bott complexes of each band `Ioc b₀ b₁`. -/
+/-- *The band maps of a sign change are the same sign change.* If a chain map of Bott complexes
+multiplies the chain on each component $`C` by a sign $`\varepsilon C`, so does the chain map it
+induces on the Bott complexes of each band {lean}`Ioc b₀ b₁`. -/
 theorem bandMap_f_apply_coe_of_f_apply_eq_smul (hv : ∀ C D, v C ≤ v D → B.pushforward C D = 0)
     (hv' : ∀ C D, v' C ≤ v' D → B'.pushforward C D = 0) (hvv : ∀ C, v' C = v C)
     (hφ : ∀ k (x : B.totalDegree S k),
@@ -121,11 +127,11 @@ theorem bandMap_f_apply_coe_of_f_apply_eq_smul (hv : ∀ C D, v C ≤ v D → B.
   · rfl
   · rw [B.apply_eq_zero_of_mem_restrict_totalDegree _ _ x.property (hvv C ▸ hC), smul_zero]
 
-/-- **A sign change on the first page of chains.** For Bott data with zero boundaries, whose first
+/-- *A sign change on the first page of chains.* For Bott data with zero boundaries, whose first
 pages are identified with the chains of the bands
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), the morphism of critical-value spectral
-sequences induced by a chain map multiplying the chain on each component `C` by a sign `ε C`
-multiplies the chains of the first page by the same signs. -/
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), the morphism of critical-value
+spectral sequences induced by a chain map multiplying the chain on each component $`C` by a sign
+$`\varepsilon C` multiplies the chains of the first page by the same signs. -/
 theorem spectralSequenceFirstPageXIsoX_hom_spectralSequenceMap_apply
     (hv : ∀ C D, v C ≤ v D → B.pushforward C D = 0)
     (hv' : ∀ C D, v' C ≤ v' D → B'.pushforward C D = 0) (hvv : ∀ C, v' C = v C) {a : ℤ → ℝ}
@@ -176,11 +182,11 @@ variable (B : BottChainData R ι M) (hboundary : ∀ C j, ∀ x ∈ S C j, B.bou
     B.pushforward C D x ∈ S D (j + bottDegreeShift B.rank C D))
   (hv : ∀ C D, v C ≤ v D → B.pushforward C D = 0) {a : ℤ → ℝ} (ha : Monotone a)
 
-/-- **The critical-value spectral sequence does not depend on the orientations.** Negating the
-chains on the components with `ε C = -1`
-(`TauCeti.BottChainData.chainComplexReorientIso`) respects the critical-value filtrations, so it
-induces an isomorphism from the critical-value spectral sequence of `B` to that of `B.reorient ε`,
-for every critical-value function `v` and every monotone choice of cut values `a`. -/
+/-- *The critical-value spectral sequence does not depend on the orientations.* Negating the chains
+on the components with $`\varepsilon C = -1` ({name}`TauCeti.BottChainData.chainComplexReorientIso`)
+respects the critical-value filtrations, so it induces an isomorphism from the critical-value
+spectral sequence of {lean}`B` to that of {lean}`B.reorient ε`, for every critical-value function
+{lean}`v` and every monotone choice of cut values {lean}`a`. -/
 noncomputable def spectralSequenceReorientIso :
     B.spectralSequence v hv hboundary hpushforward ha ≅
       (B.reorient ε).spectralSequence v

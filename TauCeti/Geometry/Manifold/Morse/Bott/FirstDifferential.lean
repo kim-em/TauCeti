@@ -9,68 +9,79 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Sequence
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.FirstPage
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first differential of the critical-value spectral sequence of the Bott complex
 
-Let `B` be Bott chain data whose pushforwards strictly lower a value `v` of the critical components
-(`TauCeti.BottChainData.filtration`). For cut values `b₀ ≤ b₁ ≤ b₂`, the components with value in
-`Ioc b₀ b₁` form a lower part of those with value in `Ioc b₀ b₂`, with complement the components
-with value in `Ioc b₁ b₂`, which gives the short exact sequence of two adjacent bands
-`C(Ioc b₀ b₁) → C(Ioc b₀ b₂) → C(Ioc b₁ b₂)` (`TauCeti.BottChainData.adjacentBandSequence`). Its
-connecting map sends the class of a cycle `x` of the upper band to the class of the part of its Bott
-differential on the lower band, the sum of the trajectory correspondences `F_CD (x C)` from the
-components `C` of the upper band to the components `D` of the lower one
-(`TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`).
+Let $`B` be Bott chain data whose pushforwards strictly lower a value $`v` of the critical
+components ({name}`TauCeti.BottChainData.filtration`). For cut values $`b_0 \le b_1 \le b_2`, the
+components with value in {forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc (b₀ : ℝ) b₁` form a
+lower part of those with value in {forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc (b₀ : ℝ) b₂`,
+with complement the components with value in
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc (b₁ : ℝ) b₂`, which gives the short exact
+sequence of two adjacent bands
+$`C(\operatorname{Ioc}(b_0, b_1)) \to C(\operatorname{Ioc}(b_0, b_2)) \to C(\operatorname{Ioc}(b_1, b_2))`
+({name}`TauCeti.BottChainData.adjacentBandSequence`). Its connecting map sends the class of a cycle
+$`x` of the upper band to the class of the part of its Bott differential on the lower band, the sum
+of the trajectory correspondences $`F_{CD}(x(C))` from the components $`C` of the upper band to the
+components $`D` of the lower one
+({name}`TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`).
 
-For monotone cut values `a`, let `G_i` be the stage of the components with value at most `a i`.
-For `i ≤ j ≤ k` the quotients `G_j/G_i` and `G_k/G_j` are the Bott complexes of the bands
-`Ioc (a i) (a j)` and `Ioc (a j) (a k)` (`TauCeti.BottChainData.filtrationCokernelIsoOfLE`), and the
-connecting map of the short exact sequence `G_j/G_i → G_k/G_i → G_k/G_j` is the connecting map of
-these two adjacent bands
-(`TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`).
+For monotone cut values $`a`, let $`G_i` be the stage of the components with value at most
+{forward_lean (ns := TauCeti.BottChainData)}`(a : ℤ → ℝ) i`. For $`i \le j \le k` the quotients
+$`G_j/G_i` and $`G_k/G_j` are the Bott complexes of the bands
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) i) (a j)` and
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) j) (a k)`
+({name}`TauCeti.BottChainData.filtrationCokernelIsoOfLE`), and the connecting map of the short exact
+sequence $`G_j/G_i \to G_k/G_i \to G_k/G_j` is the connecting map of these two adjacent bands
+({forward}`TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`).
 
-The first page of the critical-value spectral sequence has at `(p, q)` the homology of the band
-`Ioc (a q) (a (q + 1))`
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIso`). This file shows that, under these
-identifications, the differential of the first page from `(p, q + 1)` to `(p + 2, q)` is the
-connecting map of the two adjacent bands `Ioc (a q) (a (q + 1))` and `Ioc (a (q + 1)) (a (q + 2))`
-(`TauCeti.BottChainData.spectralSequence_first_page_d_eq_δ`). Hence it sends the class of a cycle
-of the upper band to the class of the correspondences from that band to the lower one
-(`TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`): the first differential counts
-the trajectories between the components of adjacent bands. When the bands are the levels of the
-negative-normal rank, so that adjacent bands differ in rank by one, these are the correspondences
-`F_CD` with `λ_C - λ_D = 1`, which preserve the chain degree.
+The first page of the critical-value spectral sequence has at $`(p, q)` the homology of the band
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) q) (a (q + 1))`
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`). This file shows that, under these
+identifications, the differential of the first page from $`(p, q + 1)` to $`(p + 2, q)` is the
+connecting map of the two adjacent bands
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) q) (a (q + 1))` and
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) (q + 1)) (a (q + 2))`
+({forward}`TauCeti.BottChainData.spectralSequence_first_page_d_eq_δ`). Hence it sends the class of a
+cycle of the upper band to the class of the correspondences from that band to the lower one
+({forward}`TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`): the first differential
+counts the trajectories between the components of adjacent bands. When the bands are the levels of
+the negative-normal rank, so that adjacent bands differ in rank by one, these are the
+correspondences $`F_{CD}` with $`\lambda_C - \lambda_D = 1`, which preserve the chain degree.
 
-**A single component.** If a band contains a single component `C`, the direct sum of homologies of
+*A single component.* If a band contains a single component $`C`, the direct sum of homologies of
 components describing the first page there
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`) has the single summand `C`, so the
-first page is the shifted homology `H_(n - λ_C)(C)` of the chains on `C`
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`).
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`) has the single summand $`C`,
+so the first page is the shifted homology $`H_{n - \lambda_C}(C)` of the chains on $`C`
+({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`).
 
-**Zero boundary.** In the finite Bott models whose chains on a component are its homology, the
+*Zero boundary.* In the finite Bott models whose chains on a component are its homology, the
 internal boundaries vanish. A band of a single value then has zero differential
-(`TauCeti.BottChainData.complexOn_d_eq_zero`), so its homology is its module of chains
-(`HomologicalComplex.XIsoHomologyOfDEqZero`), and so is the first page
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`). Under these identifications the first
-differential sends a chain of the upper band to the part of its Bott differential on the lower band
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_page_two_d`).
+({forward}`TauCeti.BottChainData.complexOn_d_eq_zero`), so its homology is its module of chains
+({name}`HomologicalComplex.XIsoHomologyOfDEqZero`), and so is the first page
+({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`). Under these identifications the
+first differential sends a chain of the upper band to the part of its Bott differential on the lower
+band ({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_page_two_d`).
 
 ## Main results
 
-* `TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`:
+* {forward}`TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`:
   the connecting maps of three stages are those of two adjacent bands.
-* `TauCeti.BottChainData.spectralSequence_first_page_d_eq_δ`: the first differential of the
+* {forward}`TauCeti.BottChainData.spectralSequence_first_page_d_eq_δ`: the first differential of the
   critical-value spectral sequence is the connecting map of adjacent bands.
-* `TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`: the first differential sends the
-  class of a cycle of a band to the class of its correspondences to the band below.
-* `TauCeti.BottChainData.spectralSequence_page_two_d_eq_zero`: the first differential vanishes
-  when the correspondences of every cycle of a band are boundaries in the band below.
-* `TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`: at a band of a single component,
-  the first page is the shifted homology of the chains on that component.
-* `TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`,
-  `TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_page_two_d`: for zero boundary, the
-  first page is the module of chains of the bands, and the first differential is the part of the
+* {forward}`TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`: the first differential
+  sends the class of a cycle of a band to the class of its correspondences to the band below.
+* {forward}`TauCeti.BottChainData.spectralSequence_page_two_d_eq_zero`: the first differential
+  vanishes when the correspondences of every cycle of a band are boundaries in the band below.
+* {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`: at a band of a single
+  component, the first page is the shifted homology of the chains on that component.
+* {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`,
+  {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX_hom_page_two_d`: for zero boundary,
+  the first page is the module of chains of the bands, and the first differential is the part of the
   Bott differential between adjacent bands.
 
 ## References
@@ -78,7 +89,7 @@ differential sends a chain of the upper band to the part of its Bott differentia
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 (the first differential of the spectral sequence of a filtered complex).
 -/
 
@@ -102,7 +113,7 @@ variable {a : ℤ → ℝ} (ha : Monotone a)
 
 /-! ### The connecting maps of three stages -/
 
-/-- The stage `a i` restricts to zero on the bands above `a i`. -/
+/-- The stage {lean}`a i` restricts to zero on the bands above {lean}`a i`. -/
 private theorem filtrationFunctor_map_comp_map_comp_stageIso_hom_comp_eq_zero {i j k : ℤ}
     (hij : i ≤ j) (hjk : j ≤ k) :
     (CochainComplex.filtrationFunctor _ (B.monotone_filtration v hv hboundary hpushforward ha)).map
@@ -151,12 +162,12 @@ private theorem stageIso_hom_comp_adjacentBandSequence_g {i j k : ℤ} (hij : i 
   simp only [π_filtrationCokernelIsoOfLE_hom, ← restrictionMap_comp]
   rw [B.bandSequence_g_comp_adjacentBandSequence_g v hv hboundary hpushforward (ha hij) (ha hjk)]
 
-/-- **The connecting maps of three stages are those of two adjacent bands.** For `i ≤ j ≤ k`,
+/-- *The connecting maps of three stages are those of two adjacent bands.* For $`i \le j \le k`,
 under the identifications of the quotients of stages with band complexes
-(`TauCeti.BottChainData.filtrationCokernelIsoOfLE`), the connecting map of the short exact
-sequence `G_j/G_i → G_k/G_i → G_k/G_j` of quotients of stages is the connecting map of the
-sequence of the two adjacent bands `Ioc (a i) (a j)` and `Ioc (a j) (a k)`
-(`TauCeti.BottChainData.adjacentBandSequence`), regraded along `n ↦ -n`. -/
+({name}`TauCeti.BottChainData.filtrationCokernelIsoOfLE`), the connecting map of the short exact
+sequence $`G_j/G_i \to G_k/G_i \to G_k/G_j` of quotients of stages is the connecting map of the
+sequence of the two adjacent bands {lean}`Ioc (a i) (a j)` and {lean}`Ioc (a j) (a k)`
+({name}`TauCeti.BottChainData.adjacentBandSequence`), regraded along $`n \mapsto -n`. -/
 theorem cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom {i j k : ℤ}
     (hij : i ≤ j) (hjk : j ≤ k) (m m' : ℤ) (hm : m + 1 = m') :
     (cokernelCompSequence_shortExact
@@ -202,12 +213,12 @@ theorem cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom {
 
 /-! ### The first differential -/
 
-/-- **The first differential of the critical-value spectral sequence is the connecting map of
-adjacent bands.** Under the identifications of the first page with the homology of the bands
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIso`), the differential of the first page from
-`(p, q + 1)` to `(p + 2, q)`, where `p + q + 1 = -(k + 1)`, is the connecting map
-`H_(k+1)(C(Ioc (a (q + 1)) (a (q + 2)))) → H_k(C(Ioc (a q) (a (q + 1))))` of the sequence of the
-two adjacent bands (`TauCeti.BottChainData.adjacentBandSequence`). -/
+/-- *The first differential of the critical-value spectral sequence is the connecting map of
+adjacent bands.* Under the identifications of the first page with the homology of the bands
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`), the differential of the first page
+from $`(p, q + 1)` to $`(p + 2, q)`, where $`p + q + 1 = -(k + 1)`, is the connecting map
+$`H_{k+1}(C(\operatorname{Ioc}(a(q + 1), a(q + 2)))) \to H_k(C(\operatorname{Ioc}(a(q), a(q + 1))))`
+of the sequence of the two adjacent bands ({name}`TauCeti.BottChainData.adjacentBandSequence`). -/
 theorem spectralSequence_first_page_d_eq_δ (p q k : ℤ) (hn : p + (q + 1) = -(k + 1)) :
     (B.spectralSequenceFirstPageXIso v hv hboundary hpushforward ha (p, q + 1) (k + 1) hn).inv ≫
         ((B.spectralSequence v hv hboundary hpushforward ha).page 2).d (p, q + 1) (p + 2, q) ≫
@@ -233,13 +244,13 @@ theorem spectralSequence_first_page_d_eq_δ (p q k : ℤ) (hn : p + (q + 1) = -(
   exact (Iso.inv_comp_eq _).2 ((B.adjacentBandSequence_shortExact v hv hboundary hpushforward _ _
     ).restriction_δ_comp_restrictionHomologyIso_hom ComplexShape.embeddingUpIntDownInt ..)
 
-/-- **The first differential of the critical-value spectral sequence on classes.** The
-differential of the first page from `(p, q + 1)` to `(p + 2, q)`, where `p + q + 1 = -(k + 1)`,
-sends the class of a cycle `x` of the band `Ioc (a (q + 1)) (a (q + 2))` in total degree `k + 1`
-to the class of the part of its Bott differential on the band `Ioc (a q) (a (q + 1))` below, that is
-of the chain `∑_C F_CD (x C)` on the components `D` of the lower band, summed over the components
-`C` of the upper band. The cycle `z'` of the lower band is given with this chain as underlying
-chain. -/
+/-- *The first differential of the critical-value spectral sequence on classes.* The differential of
+the first page from $`(p, q + 1)` to $`(p + 2, q)`, where $`p + q + 1 = -(k + 1)`, sends the class
+of a cycle $`x` of the band {lean}`Ioc (a (q + 1)) (a (q + 2))` in total degree $`k + 1` to the
+class of the part of its Bott differential on the band {lean}`Ioc (a q) (a (q + 1))` below, that is
+of the chain $`\sum_C F_{CD}(x(C))` on the components $`D` of the lower band, summed over the
+components $`C` of the upper band. The cycle {lean}`z'` of the lower band is given with this chain
+as underlying chain. -/
 theorem spectralSequence_first_page_d_homologyπ (p q k : ℤ) (hn : p + (q + 1) = -(k + 1))
     (z : (B.complexOn v hv hboundary hpushforward (Ioc (a (q + 1)) (a (q + 1 + 1)))).cycles (k + 1))
     (z' : (B.complexOn v hv hboundary hpushforward (Ioc (a q) (a (q + 1)))).cycles k)
@@ -267,12 +278,12 @@ theorem spectralSequence_first_page_d_homologyπ (p q k : ℤ) (hn : p + (q + 1)
   rw [h]
   exact B.chainComplexOnShortComplex_δ_homologyπ _ _ _ _ _ _ _ _ _ _ k z z' hz'
 
-/-- **The first differential vanishes when the correspondences of every cycle are boundaries.**
-The differential of the first page from `(p, q + 1)` to `(p + 2, q)`, where
-`p + q + 1 = -(k + 1)`, vanishes if, for every cycle `z` of the band `Ioc (a (q + 1)) (a (q + 2))`
-in total degree `k + 1`, the part of its Bott differential on the band `Ioc (a q) (a (q + 1))` below
-is the underlying chain of a cycle `z'` of that band whose class vanishes
-(`TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`). -/
+/-- *The first differential vanishes when the correspondences of every cycle are boundaries.* The
+differential of the first page from $`(p, q + 1)` to $`(p + 2, q)`, where $`p + q + 1 = -(k + 1)`,
+vanishes if, for every cycle $`z` of the band {lean}`Ioc (a (q + 1)) (a (q + 2))` in total degree
+$`k + 1`, the part of its Bott differential on the band {lean}`Ioc (a q) (a (q + 1))` below is the
+underlying chain of a cycle $`z'` of that band whose class vanishes
+({name}`TauCeti.BottChainData.spectralSequence_first_page_d_homologyπ`). -/
 theorem spectralSequence_page_two_d_eq_zero (p q k : ℤ) (hn : p + (q + 1) = -(k + 1))
     (h : ∀ z : (B.complexOn v hv hboundary hpushforward
         (Ioc (a (q + 1)) (a (q + 1 + 1)))).cycles (k + 1),
@@ -311,8 +322,8 @@ theorem spectralSequence_page_two_d_eq_zero (p q k : ℤ) (hn : p + (q + 1) = -(
   exact hd
 
 include hboundary hpushforward in
-/-- The part on a band `t` of the Bott differential of a chain of total degree `k + 1` is a chain
-of total degree `k` on the band. -/
+/-- The part on a band {lean}`t` of the Bott differential of a chain of total degree $`k + 1` is a
+chain of total degree {lean}`k` on the band. -/
 theorem restrictProj_differential_mem_totalDegree (t : Set ℝ) [t.OrdConnected]
     [DecidablePred (· ∈ t)] {k : ℤ} {x : ∀ C, M C} (hx : x ∈ B.totalDegree S (k + 1)) :
     restrictProj R (fun C ↦ v C ∈ t) (B.differential x) ∈
@@ -327,11 +338,13 @@ theorem restrictProj_differential_mem_totalDegree (t : Set ℝ) [t.OrdConnected]
 
 /-! ### Bands of a single component -/
 
-/-- **The first page at a band of a single component.** If `C` is the only component with value in
-the band `Ioc (a q) (a (q + 1))`, the object at `(p, q)` on the first page, with `p + q = -n`, is
-the homology `H_(n - λ_C)(C)` of the chains on `C` (`TauCeti.BottChainData.componentChains`), lifted
-to the universe of the Bott complex: the direct sum of
-`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct` has the single summand `C`. -/
+/-- *The first page at a band of a single component.* If {lean}`C` is the only component with value
+in the band {forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) q) (a (q + 1))`, the
+object at $`(p, q)` on the first page, with $`p + q = -n`, is the homology $`H_{n - \lambda_C}(C)`
+of the chains on {lean}`C` ({name}`TauCeti.BottChainData.componentChains`), lifted to the universe
+of the Bott complex: the direct sum of
+{name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct` has the single summand
+{lean}`C`. -/
 noncomputable def spectralSequenceFirstPageXIsoComponent [DecidableEq ι] (pq : ℤ × ℤ) (n : ℤ)
     (hn : pq.1 + pq.2 = -n) (C : ι) (hC : ∀ D, v D ∈ Ioc (a pq.2) (a (pq.2 + 1)) ↔ D = C) :
     ((B.spectralSequence v hv hboundary hpushforward ha).page 2).X pq ≅
@@ -344,10 +357,11 @@ noncomputable def spectralSequenceFirstPageXIsoComponent [DecidableEq ι] (pq : 
       (Equiv.subtypeEquivRight hC) (fun _ ↦ Iso.refl _) ≪≫
     biproductUniqueIso _
 
-/-- The identification of the first page at a band of a single component `C` is the identification
-with a direct sum of homologies of components
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`), reindexed by the components equal
-to `C`, followed by the identification of a direct sum of a single summand with that summand. -/
+/-- The identification of the first page at a band of a single component {lean}`C` is the
+identification with a direct sum of homologies of components
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`), reindexed by the components
+equal to {lean}`C`, followed by the identification of a direct sum of a single summand with that
+summand. -/
 theorem spectralSequenceFirstPageXIsoComponent_def [DecidableEq ι] (pq : ℤ × ℤ) (n : ℤ)
     (hn : pq.1 + pq.2 = -n) (C : ι) (hC : ∀ D, v D ∈ Ioc (a pq.2) (a (pq.2 + 1)) ↔ D = C) :
     B.spectralSequenceFirstPageXIsoComponent v hv hboundary hpushforward ha pq n hn C hC =
@@ -367,7 +381,7 @@ section ZeroBoundary
 variable (hB : ∀ C, B.boundary C = 0)
 
 include hB in
-/-- **A band of a single value of Bott data with zero boundary has zero differential.** There are
+/-- *A band of a single value of Bott data with zero boundary has zero differential.* There are
 no trajectories between components of the same value, and the internal boundaries vanish. -/
 theorem complexOn_d_eq_zero (s : Set ℝ) [s.OrdConnected] [DecidablePred (· ∈ s)]
     (hs : ∀ C D, v C ∈ s → v D ∈ s → v C = v D) (i j : ℤ) :
@@ -384,10 +398,10 @@ theorem complexOn_d_eq_zero (s : Set ℝ) [s.OrdConnected] [DecidablePred (· �
       (restrictGrading (fun C ↦ v C ∈ s) S) j)).symm D
   · exact (B.complexOn v hv hboundary hpushforward s).shape i j hij
 
-/-- **The first page of the critical-value spectral sequence of Bott data with zero boundary.** If
-the band `Ioc (a q) (a (q + 1))` contains a single critical value, the object at `(p, q)` on the
-first page, with `p + q = -n`, is the module of chains of total degree `n` on the components of the
-band. -/
+/-- *The first page of the critical-value spectral sequence of Bott data with zero boundary.* If the
+band {forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) q) (a (q + 1))` contains a
+single critical value, the object at $`(p, q)` on the first page, with $`p + q = -n`, is the module
+of chains of total degree {lean}`n` on the components of the band. -/
 noncomputable def spectralSequenceFirstPageXIsoX (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1 + pq.2 = -n)
     (hband : ∀ C D, v C ∈ Ioc (a pq.2) (a (pq.2 + 1)) → v D ∈ Ioc (a pq.2) (a (pq.2 + 1)) →
       v C = v D) :
@@ -399,7 +413,7 @@ noncomputable def spectralSequenceFirstPageXIsoX (pq : ℤ × ℤ) (n : ℤ) (hn
       (B.complexOn_d_eq_zero v hv hboundary hpushforward hB _ hband _ _)).symm
 
 /-- The identification of the first page with the chains of a band is the identification with the
-homology of the band (`TauCeti.BottChainData.spectralSequenceFirstPageXIso`), followed by the
+homology of the band ({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`), followed by the
 identification of the homology of a complex with zero differential with its chains. -/
 theorem spectralSequenceFirstPageXIsoX_def (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1 + pq.2 = -n)
     (hband : ∀ C D, v C ∈ Ioc (a pq.2) (a (pq.2 + 1)) → v D ∈ Ioc (a pq.2) (a (pq.2 + 1)) →
@@ -411,8 +425,8 @@ theorem spectralSequenceFirstPageXIsoX_def (pq : ℤ × ℤ) (n : ℤ) (hn : pq.
           (B.complexOn_d_eq_zero v hv hboundary hpushforward hB _ hband _ _)).symm :=
   (rfl)
 
-/-- The first differential of Bott data with zero boundary, between the positions `(p, q + 1)` and
-`(p + 2, q)`. -/
+/-- The first differential of Bott data with zero boundary, between the positions $`(p, q + 1)` and
+$`(p + 2, q)`. -/
 private theorem spectralSequenceFirstPageXIsoX_hom_page_two_d_aux (p q k : ℤ)
     (hn : p + (q + 1) = -(k + 1))
     (hband₀ : ∀ C D, v C ∈ Ioc (a q) (a (q + 1)) → v D ∈ Ioc (a q) (a (q + 1)) → v C = v D)
@@ -458,12 +472,16 @@ private theorem spectralSequenceFirstPageXIsoX_hom_page_two_d_aux (p q k : ℤ)
   rw [hd, ← ModuleCat.comp_apply _ (Iso.inv _), isoHomologyπ_hom_inv_id, ModuleCat.id_apply, hz',
     hy]
 
-/-- **The first differential of the critical-value spectral sequence of Bott data with zero
-boundary.** If the bands `Ioc (a q) (a (q + 1))` and `Ioc (a (q + 1)) (a (q + 2))` each contain a
-single critical value, then under the identifications of the first page with the chains of the bands
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), the differential from `(p, q + 1)` to
-`(p + 2, q)` sends the class of a chain `x` of the upper band to the part on the lower band of its
-Bott differential, the chain `∑_C F_CD (x C)` on the components `D` of the lower band. -/
+/-- *The first differential of the critical-value spectral sequence of Bott data with zero
+boundary.* If the bands
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) q) (a (q + 1))` and
+{forward_lean (ns := TauCeti.BottChainData)}`Set.Ioc ((a : ℤ → ℝ) (q + 1)) (a (q + 2))` each contain
+a single critical value, then under the identifications of the first page with the chains of the
+bands ({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoX`), the differential from
+$`(p, q + 1)` to $`(p + 2, q)` sends the class of a chain {lean}`x` of the upper band to the part on
+the lower band of its Bott differential, the chain $`\sum_C F_{CD}(x(C))` on the components $`D` of
+the lower band.
+-/
 theorem spectralSequenceFirstPageXIsoX_hom_page_two_d {pq pq' : ℤ × ℤ} {n n' : ℤ}
     (hp : pq'.1 = pq.1 + 2) (hq : pq.2 = pq'.2 + 1) (hn : pq.1 + pq.2 = -n)
     (hn' : pq'.1 + pq'.2 = -n')

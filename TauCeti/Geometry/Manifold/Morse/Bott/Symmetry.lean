@@ -8,69 +8,84 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.TrajectorySpace
 import TauCeti.Geometry.Manifold.Morse.Bott.Flow.Related
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of a Morse–Bott pseudo-gradient acting on trajectory spaces
 
-Let `X` be a pseudo-gradient adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M`, and let `C` and `D`
-be pieces of the critical set. A *symmetry* of `X` is a differentiable map `σ : M → M` with
-`dσ (X y) = X (σ y)`. It commutes with the flow of `X`, so it carries the backward and forward
-endpoints of an orbit to those of its image (the case `Y = X`, `π = σ` of `apply_flow`,
-`apply_unstableEndpoint` and `apply_stableEndpoint` in `Bott/Flow/Related`), and, when it
-maps `C` and `D` into themselves, it preserves `W^u(C) ∩ W^s(D)` and induces a continuous map
-`trajectoryMap` of the space `𝓜(C, D)` of unparametrized trajectories, compatible with the source
-and target maps. The declarations named in this docstring are in the namespace
-`TauCeti.IsBottAdaptedPseudoGradient`.
+Let $`X` be a pseudo-gradient adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M`, and let $`C`
+and $`D` be pieces of the critical set. A _symmetry_ of $`X` is a differentiable map
+$`\sigma : M \to M` with $`d\sigma(X(y)) = X(\sigma(y))`. It commutes with the flow of $`X`, so it
+carries the backward and forward endpoints of an orbit to those of its image (the case $`Y = X`,
+$`\pi = \sigma` of {name (full := TauCeti.IsBottAdaptedPseudoGradient.apply_flow)}`apply_flow`,
+{name (full := TauCeti.IsBottAdaptedPseudoGradient.apply_unstableEndpoint)}`apply_unstableEndpoint`
+and {name (full := TauCeti.IsBottAdaptedPseudoGradient.apply_stableEndpoint)}`apply_stableEndpoint`
+in {module}`TauCeti.Geometry.Manifold.Morse.Bott.Flow.Related`), and, when it maps $`C` and $`D`
+into themselves, it preserves $`W^u(C) \cap W^s(D)` and induces a continuous map
+{forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap)}`trajectoryMap` of the space
+$`\mathcal{M}(C, D)` of unparametrized trajectories, compatible with the source and target maps. The
+declarations named in this docstring are in the namespace
+{name}`TauCeti.IsBottAdaptedPseudoGradient`.
 
-If moreover `σ` preserves `f` and `C`, `D` are disjoint, then `σ` fixes the class of a trajectory
-only if it fixes the trajectory pointwise (`trajectoryMap_mk_eq_mk_iff`): a time translate `Φ_t y`
-of `y` with `f (Φ_t y) = f y` is `y` itself, since `f` strictly decreases along the trajectory. So
-a symmetry moving a trajectory still moves it after the time translations are divided out.
+If moreover $`\sigma` preserves $`f` and $`C`, $`D` are disjoint, then $`\sigma` fixes the class of
+a trajectory only if it fixes the trajectory pointwise
+({forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap_mk_eq_mk_iff)}`trajectoryMap_mk_eq_mk_iff`):
+a time translate $`\Phi_t y` of $`y` with $`f(\Phi_t y) = f(y)` is $`y` itself, since $`f` strictly
+decreases along the trajectory. So a symmetry moving a trajectory still moves it after the time
+translations are divided out.
 
 This is the input for Frankel's situation, a circle action whose fixed points are the critical
-points of an invariant Morse–Bott function `f`, such as the moment map of a Hamiltonian circle
-action. Let a monoid `G`, preconnected as a topological space and acting continuously on `M`, act
-through symmetries of `X` preserving `f`, `C` and `D`, and suppose every point of `M` fixed by all
-of `G` is critical. Every point of `W^u(C) ∩ W^s(D)` is regular, hence moved by some element of
-`G`, so the orbit of each trajectory is a preconnected subset of `𝓜(C, D)` with more than one
-point. Consequently:
+points of an invariant Morse–Bott function $`f`, such as the moment map of a Hamiltonian circle
+action. Let a monoid $`G`, preconnected as a topological space and acting continuously on $`M`, act
+through symmetries of $`X` preserving $`f`, $`C` and $`D`, and suppose every point of $`M` fixed by
+all of $`G` is critical. Every point of $`W^u(C) \cap W^s(D)` is regular, hence moved by some
+element of $`G`, so the orbit of each trajectory is a preconnected subset of $`\mathcal{M}(C, D)`
+with more than one point. Consequently:
 
-* a `G`-invariant totally disconnected subset of `S × 𝓜(C, D)`, for `G` acting on the second
-  factor, is empty (`eq_empty_of_isTotallyDisconnected`);
-* if `G` fixes `C` pointwise, then for every map `ι : S → M` the fibre product
-  `{(a, γ) | ι a = source γ}` of an input `ι` with the source map is empty as soon as it is
-  totally disconnected, for instance a manifold of dimension `0`
-  (`setOf_apply_eq_trajectorySource_eq_empty`);
-* if `G` fixes `C` and `D` pointwise, then in this fibre product the set of points with the same
+* a $`G`-invariant totally disconnected subset of $`S \times \mathcal{M}(C, D)`, for $`G` acting on
+  the second factor, is empty
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.eq_empty_of_isTotallyDisconnected)}`eq_empty_of_isTotallyDisconnected`);
+* if $`G` fixes $`C` pointwise, then for every map $`\iota : S \to M` the fibre product
+  $`\{(a, \gamma) \mid \iota(a) = \operatorname{source}(\gamma)\}` of an input $`\iota` with the
+  source map is empty as soon as it is totally disconnected, for instance a manifold of dimension
+  $`0`
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.setOf_apply_eq_trajectorySource_eq_empty)}`setOf_apply_eq_trajectorySource_eq_empty`);
+* if $`G` fixes $`C` and $`D` pointwise, then in this fibre product the set of points with the same
   input point and the same target as a given point is never totally disconnected
-  (`not_isTotallyDisconnected_setOf_fst_eq_and_trajectoryTarget_eq`); in particular, with the
-  input point fixed, the target map is not injective on the fibre product;
-* if `𝓜(C, D)` is totally disconnected it is empty (`isEmpty_of_totallyDisconnectedSpace`); in
-  particular, when `W^u(C)` and `W^s(D)` meet transversally with `ind(-f) = k` on `C`,
-  `ind f = l` on `D` and `dim M = k + l + 1`, so that `𝓜(C, D)` is a manifold of dimension `0`,
-  there is no trajectory from `C` to `D`
-  (`biUnion_unstableSet_inter_biUnion_stableSet_eq_empty`).
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.not_isTotallyDisconnected_setOf_fst_eq_and_trajectoryTarget_eq)}`not_isTotallyDisconnected_setOf_fst_eq_and_trajectoryTarget_eq`);
+  in particular, with the input point fixed, the target map is not injective on the fibre product;
+* if $`\mathcal{M}(C, D)` is totally disconnected it is empty
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.isEmpty_of_totallyDisconnectedSpace)}`isEmpty_of_totallyDisconnectedSpace`);
+  in particular, when $`W^u(C)` and $`W^s(D)` meet transversally with $`\operatorname{ind}(-f) = k`
+  on $`C`, $`\operatorname{ind}(f) = l` on $`D` and $`\dim M = k + l + 1`, so that
+  $`\mathcal{M}(C, D)` is a manifold of dimension $`0`, there is no trajectory from $`C` to $`D`
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_inter_biUnion_stableSet_eq_empty)}`biUnion_unstableSet_inter_biUnion_stableSet_eq_empty`).
 
 ## Main definitions
 
-* `trajectoryMap`: the map of `𝓜(C, D)` induced by a symmetry of the pseudo-gradient mapping `C`
-  and `D` into themselves.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap)}`trajectoryMap`: the map of
+  $`\mathcal{M}(C, D)` induced by a symmetry of the pseudo-gradient mapping $`C` and $`D` into
+  themselves.
 
 ## Main results
 
-* `mapsTo_biUnion_unstableSet`, `mapsTo_biUnion_stableSet`: a symmetry mapping `s` into `t` maps
-  the unstable and stable sets of `s` into those of `t`.
-* `trajectoryMap_mk_eq_mk_iff`: an `f`-invariant symmetry fixes the class of a trajectory exactly
-  when it fixes the trajectory.
-* `eq_empty_of_isTotallyDisconnected` and its consequences listed above.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.mapsTo_biUnion_unstableSet)}`mapsTo_biUnion_unstableSet`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.mapsTo_biUnion_stableSet)}`mapsTo_biUnion_stableSet`:
+  a symmetry mapping $`s` into $`t` maps the unstable and stable sets of $`s` into those of $`t`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap_mk_eq_mk_iff)}`trajectoryMap_mk_eq_mk_iff`:
+  an $`f`-invariant symmetry fixes the class of a trajectory exactly when it fixes the trajectory.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.eq_empty_of_isTotallyDisconnected)}`eq_empty_of_isTotallyDisconnected`
+  and its consequences listed above.
 
 ## References
 
-* T. Frankel, *Fixed points and torsion on Kähler manifolds*, Ann. of Math. **70** (1959), 1–8
+* T. Frankel, _Fixed points and torsion on Kähler manifolds_, Ann. of Math. *70* (1959), 1–8
   (the Hamiltonian of a circle action is a Morse–Bott function whose critical set is the fixed
   point set).
-* D. M. Austin and P. J. Braam, *Morse–Bott theory and equivariant cohomology*, in *The Floer
+* D. M. Austin and P. J. Braam, _Morse–Bott theory and equivariant cohomology_, in *The Floer
   memorial volume*, Progr. Math. 133, Birkhäuser, 1995, Section 3 (trajectory spaces between
   critical submanifolds and their endpoint maps).
 -/
@@ -99,15 +114,15 @@ variable {σ : M → M} (hσ : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) σ)
   (hσX : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ y (X y) = X (σ y))
 include hX hσ hσX
 
-/-- A symmetry of the pseudo-gradient mapping `s` into `t` maps the unstable set of `s` into that
-of `t`. -/
+/-- A symmetry of the pseudo-gradient mapping {lean}`s` into {lean}`t` maps the unstable set of
+{lean}`s` into that of {lean}`t`. -/
 theorem mapsTo_biUnion_unstableSet (hst : MapsTo σ s t) :
     MapsTo σ (⋃ p ∈ s, hX.flow.unstableSet p) (⋃ p ∈ t, hX.flow.unstableSet p) := by
   rw [mapsTo_iff_subset_preimage, ← hX.biUnion_unstableSet_preimage hX hσ hσX]
   exact biUnion_subset_biUnion_left hst
 
-/-- A symmetry of the pseudo-gradient mapping `s` into `t` maps the stable set of `s` into that of
-`t`. -/
+/-- A symmetry of the pseudo-gradient mapping {lean}`s` into {lean}`t` maps the stable set of
+{lean}`s` into that of {lean}`t`. -/
 theorem mapsTo_biUnion_stableSet (hst : MapsTo σ s t) :
     MapsTo σ (⋃ p ∈ s, hX.flow.stableSet p) (⋃ p ∈ t, hX.flow.stableSet p) := by
   rw [mapsTo_iff_subset_preimage, ← hX.biUnion_stableSet_preimage hX hσ hσX]
@@ -115,11 +130,12 @@ theorem mapsTo_biUnion_stableSet (hst : MapsTo σ s t) :
 
 variable (hσC : MapsTo σ C C) (hσD : MapsTo σ D D)
 
-/-- **The map of trajectory spaces induced by a symmetry.** A symmetry `σ` of the pseudo-gradient,
-`dσ (X y) = X (σ y)`, mapping `C` and `D` into themselves, maps `W^u(C) ∩ W^s(D)` into itself and
-commutes with time translation, so it induces a map of the space `𝓜(C, D)` of unparametrized
-trajectories from `C` to `D`, sending the class of `y` to that of `σ y`
-(`TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap_mk`). -/
+/-- *The map of trajectory spaces induced by a symmetry.* A symmetry {lean}`σ` of the
+pseudo-gradient, $`d\sigma(X(y)) = X(\sigma(y))`, mapping {lean}`C` and {lean}`D` into themselves,
+maps $`W^u(C) \cap W^s(D)` into itself and commutes with time translation, so it induces a map of
+the space $`\mathcal{M}(C, D)` of unparametrized trajectories from {lean}`C` to {lean}`D`, sending
+the class of $`y` to that of $`\sigma y`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.trajectoryMap_mk`). -/
 noncomputable def trajectoryMap :
     Quotient (hX.flow.orbitRelOn
       ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) →
@@ -132,8 +148,8 @@ noncomputable def trajectoryMap :
       obtain ⟨t, ht⟩ := (Flow.orbitRelOn_apply x y).1 hxy
       exact (Flow.orbitRelOn_apply _ _).2 ⟨t, by rw [← hX.apply_flow hX hσ hσX, ht]⟩
 
-/-- The symmetry sends the class of the trajectory through `y` to the class of the trajectory
-through `σ y`. -/
+/-- The symmetry sends the class of the trajectory through {lean}`y` to the class of the trajectory
+through {lean}`σ y`. -/
 @[simp]
 theorem trajectoryMap_mk
     (y : ↥((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) :
@@ -165,10 +181,11 @@ topologies. -/
 theorem continuous_trajectoryMap : Continuous (hX.trajectoryMap hσ hσX hσC hσD) :=
   (hσ.continuous.comp continuous_subtypeVal).subtype_mk _ |>.quotient_map' _
 
-/-- **A symmetry preserving `f` fixes only the trajectories it fixes pointwise.** If `σ` preserves
-`f` and `C` and `D` are disjoint, then `σ` fixes the class in `𝓜(C, D)` of the trajectory through
-`y` exactly when `σ y = y`: a time translate `Φ_t y` with `f (Φ_t y) = f y` is `y` itself, since
-`f` strictly decreases along the trajectory. -/
+/-- *A symmetry preserving {lean}`f` fixes only the trajectories it fixes pointwise.* If {lean}`σ`
+preserves {lean}`f` and {lean}`C` and {lean}`D` are disjoint, then {lean}`σ` fixes the class in
+$`\mathcal{M}(C, D)` of the trajectory through {lean}`y` exactly when {lean}`σ y = y`: a time
+translate $`\Phi_t y` with $`f(\Phi_t y) = f(y)` is {lean}`y` itself, since {lean}`f` strictly
+decreases along the trajectory. -/
 theorem trajectoryMap_mk_eq_mk_iff (hf : ∀ y, f (σ y) = f y) (hCD : Disjoint C D)
     (y : ↥((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) :
     hX.trajectoryMap hσ hσX hσC hσD (Quotient.mk _ y) = Quotient.mk _ y ↔ σ y = y := by
@@ -221,13 +238,14 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] [PreconnectedSpace G] [MulA
   (hCD : Disjoint C D)
 
 include hGf hfix hCD in
-/-- **A connected symmetry group leaves no totally disconnected invariant set of trajectories.**
-Let a preconnected monoid `G` act continuously on `M` through symmetries of the pseudo-gradient
-that preserve `f` and map `C` and `D` into themselves, and suppose that every point of `M` fixed by
-all of `G` is a critical point of `f`, as for the circle action generated by a moment map. Let `G`
-act on `S × 𝓜(C, D)` through the second factor. Then every `G`-invariant totally disconnected
-subset of `S × 𝓜(C, D)` is empty: the orbit of a trajectory is a preconnected set, which is not a
-single point since the points of `W^u(C) ∩ W^s(D)` are regular. -/
+/-- *A connected symmetry group leaves no totally disconnected invariant set of trajectories.* Let a
+preconnected monoid {lean}`G` act continuously on {lean}`M` through symmetries of the
+pseudo-gradient that preserve {lean}`f` and map {lean}`C` and {lean}`D` into themselves, and suppose
+that every point of {lean}`M` fixed by all of {lean}`G` is a critical point of {lean}`f`, as for the
+circle action generated by a moment map. Let {lean}`G` act on $`S \times \mathcal{M}(C, D)` through
+the second factor. Then every {lean}`G`-invariant totally disconnected subset of
+$`S \times \mathcal{M}(C, D)` is empty: the orbit of a trajectory is a preconnected set, which is
+not a single point since the points of $`W^u(C) \cap W^s(D)` are regular. -/
 theorem eq_empty_of_isTotallyDisconnected (hGC : ∀ g : G, MapsTo (fun y : M ↦ g • y) C C)
     (hGD : ∀ g : G, MapsTo (fun y : M ↦ g • y) D D) {S : Type*} [TopologicalSpace S]
     {P : Set (S × Quotient (hX.flow.orbitRelOn
@@ -259,10 +277,11 @@ theorem eq_empty_of_isTotallyDisconnected (hGC : ∀ g : G, MapsTo (fun y : M �
       (by simpa only [trajectoryMap_mk] using hg)
 
 include hGd hGX hGf hfix hCD in
-/-- **No rigid trajectories with a fixed input.** If the symmetries also fix `C` pointwise, then
-for every map `ι : S → M`, the fibre product `{(a, γ) | ι a = source γ}` of `ι` with the source
-map of `𝓜(C, D)` is empty as soon as it is totally disconnected, for instance a manifold of
-dimension `0`: the symmetries move each trajectory without moving its source. -/
+/-- *No rigid trajectories with a fixed input.* If the symmetries also fix {lean}`C` pointwise, then
+for every map $`\iota : S \to M`, the fibre product
+$`\{(a, \gamma) \mid \iota(a) = \operatorname{source}(\gamma)\}` of {lean}`ι` with the source map of
+$`\mathcal{M}(C, D)` is empty as soon as it is totally disconnected, for instance a manifold of
+dimension $`0`: the symmetries move each trajectory without moving its source. -/
 theorem setOf_apply_eq_trajectorySource_eq_empty (hGC : ∀ g : G, ∀ p ∈ C, g • p = p)
     (hGD : ∀ g : G, MapsTo (fun y : M ↦ g • y) D D) {S : Type*} [TopologicalSpace S] (ι : S → M)
     (hPd : IsTotallyDisconnected {x : S × Quotient (hX.flow.orbitRelOn
@@ -278,12 +297,13 @@ theorem setOf_apply_eq_trajectorySource_eq_empty (hGC : ∀ g : G, ∀ p ∈ C, 
   exact hx
 
 include hGd hGX hGf hfix hCD in
-/-- **The fibres of the target map on a fibre product with a fixed input are not totally
-disconnected.** If the symmetries fix `C` and `D` pointwise, then for every map `ι : S → M` and
-every point `x` of the fibre product `{(a, γ) | ι a = source γ}`, the set of points of the fibre
-product with the same input point and the same target as `x` is not totally disconnected: it
-contains the orbit of `x`, a preconnected set with more than one point. This is a topological form
-of the statement that the target map drops rank on this fibre product; no smooth structure is
+/-- *The fibres of the target map on a fibre product with a fixed input are not totally
+disconnected.* If the symmetries fix {lean}`C` and {lean}`D` pointwise, then for every map
+$`\iota : S \to M` and every point {lean}`x` of the fibre product
+$`\{(a, \gamma) \mid \iota(a) = \operatorname{source}(\gamma)\}`, the set of points of the fibre
+product with the same input point and the same target as {lean}`x` is not totally disconnected: it
+contains the orbit of {lean}`x`, a preconnected set with more than one point. This is a topological
+form of the statement that the target map drops rank on this fibre product; no smooth structure is
 used. -/
 theorem not_isTotallyDisconnected_setOf_fst_eq_and_trajectoryTarget_eq
     (hGC : ∀ g : G, ∀ p ∈ C, g • p = p) (hGD : ∀ g : G, ∀ q ∈ D, g • q = q) {S : Type*}
@@ -308,10 +328,10 @@ theorem not_isTotallyDisconnected_setOf_fst_eq_and_trajectoryTarget_eq
     exact hx't
 
 include hGd hGX hGf hfix hCD in
-/-- **A totally disconnected space of invariant trajectories is empty.** If a preconnected monoid
-acts through symmetries of the pseudo-gradient that preserve `f`, `C` and `D`, with only critical
-points fixed by all of it, and the space `𝓜(C, D)` of unparametrized trajectories is totally
-disconnected, for instance discrete, then it is empty. -/
+/-- *A totally disconnected space of invariant trajectories is empty.* If a preconnected monoid acts
+through symmetries of the pseudo-gradient that preserve {lean}`f`, {lean}`C` and {lean}`D`, with
+only critical points fixed by all of it, and the space $`\mathcal{M}(C, D)` of unparametrized
+trajectories is totally disconnected, for instance discrete, then it is empty. -/
 theorem isEmpty_of_totallyDisconnectedSpace (hGC : ∀ g : G, MapsTo (fun y : M ↦ g • y) C C)
     (hGD : ∀ g : G, MapsTo (fun y : M ↦ g • y) D D)
     [TotallyDisconnectedSpace (Quotient (hX.flow.orbitRelOn
@@ -324,13 +344,14 @@ theorem isEmpty_of_totallyDisconnectedSpace (hGC : ∀ g : G, MapsTo (fun y : M 
   exact (eq_empty_iff_forall_notMem.1 h) ((), γ) (mem_univ _)
 
 include hGd hGX hGf hfix hCD in
-/-- **No invariant trajectories in dimension zero.** Let `C` and `D` be disjoint pieces of the
-critical set on the levels `c` and `d`, each containing every critical point near each of its
-points, with the Morse index of `-f` equal to `k` on `C` and that of `f` equal to `l` on `D`, and
-suppose that `W^u(C)` and `W^s(D)` meet transversally and `dim M = k + l + 1`, so that the space of
-unparametrized trajectories from `C` to `D` is a manifold of dimension `0`. If a preconnected
-monoid acts through symmetries of the pseudo-gradient that preserve `f`, `C` and `D`, with only
-critical points fixed by all of it, then there is no trajectory from `C` to `D`. -/
+/-- *No invariant trajectories in dimension zero.* Let {lean}`C` and {lean}`D` be disjoint pieces of
+the critical set on the levels {lean}`c` and {lean}`d`, each containing every critical point near
+each of its points, with the Morse index of $`-f` equal to {lean}`k` on {lean}`C` and that of
+{lean}`f` equal to {lean}`l` on {lean}`D`, and suppose that $`W^u(C)` and $`W^s(D)` meet
+transversally and $`\dim M = k + l + 1`, so that the space of unparametrized trajectories from
+{lean}`C` to {lean}`D` is a manifold of dimension $`0`. If a preconnected monoid acts through
+symmetries of the pseudo-gradient that preserve {lean}`f`, {lean}`C` and {lean}`D`, with only
+critical points fixed by all of it, then there is no trajectory from {lean}`C` to {lean}`D`. -/
 theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_empty (hC : ∀ p ∈ C, f p = c)
     (hD : ∀ q ∈ D, f q = d) (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hCo : ∀ p ∈ C, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ C)

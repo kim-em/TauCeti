@@ -16,36 +16,44 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Comp
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of maps read in a chart of the maximal atlas
 
-Let `ψ` be a chart of the maximal `C^n` atlas of a manifold `M'` modelled on `E'`, and `P` a
-continuous linear map out of `E'`, for instance the projection onto a complement of the model
-subspace of a slice chart. For a one-parameter family `Φ : 𝕜 → M → M'` of maps of a boundaryless
-manifold `M` modelled on `E`, jointly `C^n` with `n ≥ 1`, reading the point in the extended chart
-`χ` at `y₀` makes `(λ, u) ↦ P (ψ (Φ λ (χ⁻¹ u)))` a map on an open subset of `𝕜 × E`. It is `C^n`
-there, with Fréchet derivative `P ∘ dψ ∘ dΦ` at `(s₀, χ y₀)`
-(`TauCeti.isOpen_and_contDiffOn_and_hasFDerivAt_chart_comp_extChartAt_symm`). This is the form in
-which the implicit function theorem of normed spaces applies to the equation `P (ψ (Φ λ y)) = 0`.
-It reduces to the unparametrized statement `TauCeti.contMDiffOn_and_hasMFDerivAt_chart_comp`
-for the map `P ∘ ψ ∘ uncurry Φ`.
+Let $`\psi` be a chart of the maximal $`C^n` atlas of a manifold $`M'` modelled on $`E'`, and $`P` a
+continuous linear map out of $`E'`, for instance the projection onto a complement of the model
+subspace of a slice chart. For a one-parameter family $`\Phi : \mathbb{k} \to M \to M'` of maps of a
+boundaryless manifold $`M` modelled on $`E`, jointly $`C^n` with $`n \ge 1`, reading the point in
+the extended chart $`\chi` at $`y_0` makes
+$`(\lambda, u) \mapsto P(\psi(\Phi(\lambda, \chi^{-1}(u))))` a map on an open subset of
+$`\mathbb{k} \times E`. It is $`C^n` there, with Fréchet derivative $`P \circ d\psi \circ d\Phi` at
+$`(s_0, \chi y_0)`
+({forward}`TauCeti.isOpen_and_contDiffOn_and_hasFDerivAt_chart_comp_extChartAt_symm`). This is the
+form in which the implicit function theorem of normed spaces applies to the equation
+$`P(\psi(\Phi(\lambda, y))) = 0`. It reduces to the unparametrized statement
+{name}`TauCeti.contMDiffOn_and_hasMFDerivAt_chart_comp` for the map
+$`P \circ \psi \circ \operatorname{uncurry}(\Phi)`.
 
 Reading a family in the extended chart at a fixed point also compares its derivatives at nearby
-points. For a function `G` on `P × M`, `C¹` at `z₀`, and linear maps `Lₙ` into the tangent spaces
-of `M` at points `zₙ.2`, the derivatives `dG_{zₙ} ∘ (id × Lₙ)` converge to `dG_{z₀} ∘ (id × L₀)`
-as soon as `zₙ → z₀` and the maps `Lₙ`, read in the extended chart of `M` at `z₀.2`, converge to
-`L₀` (`TauCeti.tendsto_mvfderiv_comp_prodMap_of_tendsto`). The composites are maps between fixed
+points. For a function $`G` on $`P \times M`, $`C^1` at $`z_0`, and linear maps $`L_n` into the
+tangent spaces of $`M` at points $`(z_n)_2`, the derivatives
+$`dG_{z_n} \circ (\operatorname{id} \times L_n)` converge to
+$`dG_{z_0} \circ (\operatorname{id} \times L_0)` as soon as $`z_n \to z_0` and the maps $`L_n`, read
+in the extended chart of $`M` at $`(z_0)_2`, converge to $`L_0`
+({forward}`TauCeti.tendsto_mvfderiv_comp_prodMap_of_tendsto`). The composites are maps between fixed
 spaces, so this convergence does not depend on charts at the moving points; it is how frames
 converging along a sequence, as in the λ-lemma, are tested against a family of functions.
 
 ## Main results
 
-* `TauCeti.isOpen_and_contDiffOn_and_hasFDerivAt_chart_comp_extChartAt_symm`: `P ∘ ψ ∘ Φ`, read
-  in the extended chart of the source, is `C^n` on an open subset of `𝕜 × E` with derivative
-  `P ∘ dψ ∘ dΦ`.
-* `TauCeti.tendsto_mvfderiv_comp_prodMap_of_tendsto`: the derivatives of a family along linear
-  maps converging in a chart converge.
+* {forward}`TauCeti.isOpen_and_contDiffOn_and_hasFDerivAt_chart_comp_extChartAt_symm`:
+  $`P \circ \psi \circ \Phi`, read in the extended chart of the source, is $`C^n` on an open subset
+  of $`\mathbb{k} \times E` with derivative $`P \circ d\psi \circ d\Phi`.
+* {forward}`TauCeti.tendsto_mvfderiv_comp_prodMap_of_tendsto`: the derivatives of a family along
+  linear maps converging in a chart converge.
 -/
 
 public section
@@ -63,10 +71,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(𝕜, E) n M]
 
-/-- **Normal coordinates along a family, read in a chart.** For `(λ, y) ↦ Φ λ y` jointly `C^n`
-with `n ≥ 1`, a chart `ψ` of the maximal `C^n` atlas of `M'` at `Φ s₀ y₀` and a continuous linear
-map `P`, the map `H (λ, u) = P (ψ (Φ λ (χ⁻¹ u)))`, for `χ` the extended chart at `y₀`, is `C^n` on
-the open set where it is defined, with derivative `P ∘ dψ ∘ dΦ` at `(s₀, χ y₀)`. -/
+/-- *Normal coordinates along a family, read in a chart.* For
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` jointly $`C^n` with $`n \ge 1`, a chart {lean}`ψ` of the
+maximal $`C^n` atlas of {lean}`M'` at {lean}`Φ s₀ y₀` and a continuous linear map {lean}`P`, the map
+$`H(\lambda, u) = P(\psi(\Phi(\lambda, \chi^{-1}(u))))`, for $`\chi` the extended chart at
+{lean}`y₀`, is $`C^n` on the open set where it is defined, with derivative
+$`P \circ d\psi \circ d\Phi` at $`(s_0, \chi y_0)`. -/
 theorem isOpen_and_contDiffOn_and_hasFDerivAt_chart_comp_extChartAt_symm (hn : 1 ≤ n)
     {Φ : 𝕜 → M → M'} (hΦ : ContMDiff (𝓘(𝕜).prod 𝓘(𝕜, E)) 𝓘(𝕜, E') n (uncurry Φ))
     {ψ : OpenPartialHomeomorph M' E'} (hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E') n M')
@@ -122,13 +132,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Derivatives of a family along converging linear maps.** Let `G` be a function on `P × M`
-which is `C¹` at `z₀`, and let `zₙ → z₀`. Let `Lₙ` be linear maps from a fixed space `V` into the
-tangent spaces of `M` at the points `zₙ.2` which, read in the extended chart of `M` at `z₀.2`,
-converge to `L₀` read in the same chart. Then the derivatives of `G` at `zₙ` on parameter
-velocities and on the vectors of `Lₙ`, `dG_{zₙ} ∘ (id × Lₙ)`, converge to `dG_{z₀} ∘ (id × L₀)`.
-The convergence of the maps `Lₙ` is stated through the derivative of the extended chart, the form
-in which the λ-lemmas of Morse theory produce it. -/
+/-- *Derivatives of a family along converging linear maps.* Let {lean}`G` be a function on
+$`P \times M` which is $`C^1` at {lean}`z₀`, and let $`z_n \to z_0`. Let $`L_n` be linear maps from
+a fixed space {lean}`V` into the tangent spaces of {lean}`M` at the points $`(z_n)_2` which, read in
+the extended chart of {lean}`M` at {lean}`z₀.2`, converge to {lean}`L₀` read in the same chart. Then
+the derivatives of {lean}`G` at $`z_n` on parameter velocities and on the vectors of $`L_n`,
+$`dG_{z_n} \circ (\operatorname{id} \times L_n)`, converge to
+$`dG_{z_0} \circ (\operatorname{id} \times L_0)`. The convergence of the maps $`L_n` is stated
+through the derivative of the extended chart, the form in which the λ-lemmas of Morse theory produce
+it. -/
 theorem tendsto_mvfderiv_comp_prodMap_of_tendsto {G : P × M → F} {z₀ : P × M}
     (hG : ContMDiffAt (𝓘(𝕜, P).prod 𝓘(𝕜, E)) 𝓘(𝕜, F) 1 G z₀) {V : Type*}
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] {ι : Type*} {l : Filter ι} {z : ι → P × M}

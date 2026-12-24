@@ -7,98 +7,107 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Sign
 public import TauCeti.LinearAlgebra.Finsupp.IntMatrixMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse boundary
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a pseudo-gradient
-adapted to `f`. The integral Morse boundary counts the trajectories of `X` between critical points
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+adapted to $`f`. The integral Morse boundary counts the trajectories of $`X` between critical points
 of consecutive index with signs, once the unstable manifold of every critical point is oriented.
-This file packages these choices and defines the boundary, over `ℤ` and more generally over any
-ring of coefficients.
+This file packages these choices and defines the boundary, over $`\mathbb{Z}` and more generally
+over any ring of coefficients.
 
-A `TauCeti.MorseOrientation f X` chooses, at every critical point `p` of `f`, a Morse chart in
-which `X` is linear and an orientation of its space of coordinates of negative weight, which is an
-orientation of the unstable manifold of `p` at `p`. Such choices always exist
-(`TauCeti.IsAdaptedPseudoGradient.nonempty_morseOrientation`).
+A {forward}`TauCeti.MorseOrientation` for $`f` and $`X` chooses, at every critical point $`p` of
+$`f`, a Morse chart in which $`X` is linear and an orientation of its space of coordinates of
+negative weight, which is an orientation of the unstable manifold of $`p` at $`p`. Such choices
+always exist ({forward}`TauCeti.IsAdaptedPseudoGradient.nonempty_morseOrientation`).
 
-The coefficient of `q` in the boundary of `p`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff`) is the signed count of the
-trajectories from `p` to `q` (`TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount`) when
-`ind p = ind q + 1`, and `0` otherwise. The boundary
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`) is its linear extension to the free
-`R`-module on the critical points, for any ring `R`. It lowers the index by one and the critical
-value; in particular it anticommutes with the sign `p ↦ (-1) ^ ind p • p`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signEquiv`). It is compatible with
-every change of coefficients along an additive map
-(`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`); in particular the integral
-boundary is the boundary with coefficients in `ℤ`. Under the Morse–Smale condition, the boundary
-with coefficients in `ZMod 2` is the mod-two Morse boundary, whatever the orientations
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_morseBoundary`), so that the
-integral boundary reduces modulo two to the mod-two boundary.
+The coefficient of $`q` in the boundary of $`p`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff`) is the signed count of the
+trajectories from $`p` to $`q` ({name}`TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount`) when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and $`0` otherwise. The boundary
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`) is its linear extension to the free
+$`R`-module on the critical points, for any ring $`R`. It lowers the index by one and the critical
+value; in particular it anticommutes with the sign $`p \mapsto (-1)^{\operatorname{ind}(p)} \cdot p`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signEquiv`). It is compatible
+with every change of coefficients along an additive map
+({forward}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`); in particular the
+integral boundary is the boundary with coefficients in $`\mathbb{Z}`. Under the Morse–Smale
+condition, the boundary with coefficients in {lean}`ZMod 2` is the mod-two Morse boundary, whatever
+the orientations
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_morseBoundary`), so
+that the integral boundary reduces modulo two to the mod-two boundary.
 
-The definitions and the signed-sum formulas hold for any adapted pseudo-gradient. A trajectory
-with a nonbijective comparison contributes `0`, and `finsum` returns `0` on infinite support.
-For Morse–Smale data the coefficient counts finitely many trajectories with signs in `{±1}`.
+The definitions and the signed-sum formulas hold for any adapted pseudo-gradient. A trajectory with
+a nonbijective comparison contributes $`0`, and {name}`finsum` returns $`0` on infinite support. For
+Morse–Smale data the coefficient counts finitely many trajectories with signs in $`\{\pm 1\}`.
 
-Reversing the orientations at the critical points of a set `S` (`TauCeti.MorseOrientation.reverse`)
-conjugates the boundary by the involution of the chains that negates the coefficients of the
-points of `S` (`Finsupp.signReversal`,
-`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_reverse`). Any two choices of orientations
-in the same Morse charts differ in this way (`TauCeti.MorseOrientation.exists_reverse_eq`), so
-the boundaries they define are isomorphic.
+Reversing the orientations at the critical points of a set $`S`
+({forward}`TauCeti.MorseOrientation.reverse`) conjugates the boundary by the involution of the
+chains that negates the coefficients of the points of $`S` ({name}`Finsupp.signReversal`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_reverse`). Any two choices of
+orientations in the same Morse charts differ in this way
+({forward}`TauCeti.MorseOrientation.exists_reverse_eq`), so the boundaries they define are
+isomorphic.
 
-That the integral boundary squares to zero, which needs the orientations of the compactified
-spaces of index-two trajectories, is not proved here but in
-`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`);
+That the integral boundary squares to zero, which needs the orientations of the compactified spaces
+of index-two trajectories, is not proved here but in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`);
 the mod-two statement is
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary`.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Differential")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary`.
 
 ## Main definitions
 
-* `TauCeti.MorseOrientation f X`: Morse charts in which `X` is linear, with orientations of their
-  unstable coordinates, at all critical points of `f`.
-* `TauCeti.MorseOrientation.reverse`: the reversal of these orientations on a set of critical
-  points.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff`: the signed count of the trajectories
-  from `p` to `q`, or `0` unless `ind p = ind q + 1`.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`: the Morse boundary with coefficients in a
-  ring `R`.
+* {forward}`TauCeti.MorseOrientation` for $`f` and $`X`: Morse charts in which $`X` is linear, with
+  orientations of their unstable coordinates, at all critical points of $`f`.
+* {forward}`TauCeti.MorseOrientation.reverse`: the reversal of these orientations on a set of
+  critical points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff`: the signed count of the
+  trajectories from $`p` to $`q`, or $`0` unless
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`: the Morse boundary with
+  coefficients in a ring $`R`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.nonempty_morseOrientation`: orientation data exist.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_finsum_mem`: the boundary
+* {forward}`TauCeti.IsAdaptedPseudoGradient.nonempty_morseOrientation`: orientation data exist.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_finsum_mem`: the boundary
   coefficient as a sum of trajectory signs over the trajectory slice.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_one_or_eq_neg_one_of_ncard_eq_one`:
-  a single trajectory between critical points of consecutive index counts `±1`.
-* `TauCeti.IsAdaptedPseudoGradient.map_finsum_trajectorySign_smul`: an additive map commutes
-  with a signed sum if the images of the unsigned terms vanish together. In particular one
-  can evaluate a signed sum of linear equivalences pointwise or sum a constant family by
-  multiplying by the signed boundary coefficient.
-* `TauCeti.IsAdaptedPseudoGradient.morseIndex_eq_add_one_of_signedMorseBoundaryCoeff_ne_zero`:
-  the boundary lowers the index by one. Its form for the coefficients of `signedMorseBoundary`
-  is `morseIndex_eq_add_one_of_signedMorseBoundary_single_apply_ne_zero`, in the same namespace.
-* `TauCeti.IsAdaptedPseudoGradient.value_lt_of_signedMorseBoundaryCoeff_ne_zero`: the boundary
-  lowers the critical value.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signEquiv`: the boundary anticommutes
-  with the parity sign.
-* `TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`: change of coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_morseBoundary`: with
-  coefficients in `ZMod 2` it is the mod-two Morse boundary.
-* `TauCeti.MorseOrientation.reverse_eq_mk` and `TauCeti.MorseOrientation.exists_reverse_eq`: two
-  choices of orientations in the same charts differ by a reversal.
-* `TauCeti.IsAdaptedPseudoGradient.trajectorySign_reverse`: reversing orientations at the critical
-  points of `S` multiplies the sign of a trajectory by `-1` for each of its ends in `S`.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_reverse`: reversing orientations conjugates
-  the boundary by `Finsupp.signReversal`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_one_or_eq_neg_one_of_ncard_eq_one`:
+  a single trajectory between critical points of consecutive index counts $`\pm1`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.map_finsum_trajectorySign_smul`: an additive map
+  commutes with a signed sum if the images of the unsigned terms vanish together. In particular one
+  can evaluate a signed sum of linear equivalences pointwise or sum a constant family by multiplying
+  by the signed boundary coefficient.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseIndex_eq_add_one_of_signedMorseBoundaryCoeff_ne_zero`:
+  the boundary lowers the index by one. Its form for the coefficients of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary)}`signedMorseBoundary` is
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseIndex_eq_add_one_of_signedMorseBoundary_single_apply_ne_zero)}`morseIndex_eq_add_one_of_signedMorseBoundary_single_apply_ne_zero`,
+  in the same namespace.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.value_lt_of_signedMorseBoundaryCoeff_ne_zero`: the
+  boundary lowers the critical value.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signEquiv`: the boundary
+  anticommutes with the parity sign.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`: change of coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_morseBoundary`: with
+  coefficients in {lean}`ZMod 2` it is the mod-two Morse boundary.
+* {forward}`TauCeti.MorseOrientation.reverse_eq_mk` and
+  {forward}`TauCeti.MorseOrientation.exists_reverse_eq`: two choices of orientations in the same
+  charts differ by a reversal.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_reverse`: reversing orientations at the
+  critical points of $`S` multiplies the sign of a trajectory by $`-1` for each of its ends in $`S`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_reverse`: reversing orientations
+  conjugates the boundary by {name}`Finsupp.signReversal`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients and its independence of the choice of
   orientations).
 -/
@@ -115,15 +124,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
 variable (f X) in
-/-- **Orientation data for the integral Morse boundary.** At every critical point `p` of `f`, a
-Morse chart in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`, and an orientation of its space of
-coordinates of negative weight. The chart identifies this space with the tangent space at `p` of
-the unstable manifold of `p`, so the orientation orients the unstable manifold. -/
+/-- *Orientation data for the integral Morse boundary.* At every critical point $`p` of {lean}`f`, a
+Morse chart in which {lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i`, and an orientation of
+its space of coordinates of negative weight. The chart identifies this space with the tangent space
+at $`p` of the unstable manifold of $`p`, so the orientation orients the unstable manifold. -/
 @[ext]
 structure MorseOrientation where
   /-- The Morse chart at each critical point. -/
   chart (p : criticalPoints 𝓘(ℝ, E) f) : MorseChart E f p
-  /-- In each chart, `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. -/
+  /-- In each chart, {lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i`. -/
   coord_mfderiv_chart (p : criticalPoints 𝓘(ℝ, E) f) : ∀ y ∈ (chart p).toChart.source,
     (chart p).coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chart p).toChart y (X y)) =
       fun i ↦ -((chart p).weight i * (chart p).coord ((chart p).toChart y) i)
@@ -136,7 +145,7 @@ namespace MorseOrientation
 variable (𝔬 : MorseOrientation f X) (S : Set (criticalPoints 𝓘(ℝ, E) f)) [DecidablePred (· ∈ S)]
 
 /-- The orientation data with the same Morse charts and the orientations reversed at the critical
-points of `S`. -/
+points of {lean}`S`. -/
 -- The body is exposed: the type of `orientation` depends on `chart`, and stating
 -- `reverse_orientation` needs `(𝔬.reverse S).chart` to reduce to `𝔬.chart`.
 @[expose]
@@ -150,7 +159,7 @@ def reverse : MorseOrientation f X where
 theorem reverse_chart : (𝔬.reverse S).chart = 𝔬.chart :=
   rfl
 
-/-- The reversed orientation at a critical point: negated on `S`, unchanged off `S`. -/
+/-- The reversed orientation at a critical point: negated on {lean}`S`, unchanged off {lean}`S`. -/
 @[simp]
 theorem reverse_orientation (p : criticalPoints 𝓘(ℝ, E) f) :
     (𝔬.reverse S).orientation p = if p ∈ S then -𝔬.orientation p else 𝔬.orientation p :=
@@ -162,7 +171,7 @@ theorem reverse_empty : 𝔬.reverse ∅ = 𝔬 := by
   cases 𝔬
   simp [reverse]
 
-/-- Reversing the orientations on `S` twice gives back the original orientations. -/
+/-- Reversing the orientations on {lean}`S` twice gives back the original orientations. -/
 @[simp]
 theorem reverse_reverse : (𝔬.reverse S).reverse S = 𝔬 := by
   cases 𝔬 with
@@ -176,10 +185,10 @@ theorem reverse_reverse : (𝔬.reverse S).reverse S = 𝔬 := by
     · simp only [hS, ↓reduceIte]
       rfl
 
-/-- **Orientations in the same Morse charts differ by a reversal**: reversing the orientations of
-`𝔬` at the critical points where they disagree with orientations `o` in the same charts gives the
-orientation data with orientations `o`, since any two orientations of a finite-dimensional real
-vector space are equal or opposite. -/
+/-- *Orientations in the same Morse charts differ by a reversal*: reversing the orientations of
+{lean}`𝔬` at the critical points where they disagree with orientations {lean}`o` in the same charts
+gives the orientation data with orientations {lean}`o`, since any two orientations of a
+finite-dimensional real vector space are equal or opposite. -/
 theorem reverse_eq_mk (o : (p : criticalPoints 𝓘(ℝ, E) f) →
       Orientation ℝ ({i // (𝔬.chart p).weight i < 0} → ℝ)
         (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))
@@ -196,8 +205,8 @@ theorem reverse_eq_mk (o : (p : criticalPoints 𝓘(ℝ, E) f) →
         (𝔬.chart p).card_fin_manifoldMorseIndex_eq_finrank)).resolve_left hp).symm
 
 open scoped Classical in
-/-- **Any two choices of orientations in the same Morse charts differ by a reversal**, on the set
-of critical points where they disagree (`TauCeti.MorseOrientation.reverse_eq_mk`). -/
+/-- *Any two choices of orientations in the same Morse charts differ by a reversal*, on the set
+of critical points where they disagree ({name}`TauCeti.MorseOrientation.reverse_eq_mk`). -/
 theorem exists_reverse_eq {𝔬' : MorseOrientation f X} (h : 𝔬.chart = 𝔬'.chart) :
     ∃ S : Set (criticalPoints 𝓘(ℝ, E) f), 𝔬.reverse S = 𝔬' := by
   obtain ⟨chart', hc', o⟩ := 𝔬'
@@ -211,10 +220,11 @@ namespace IsAdaptedPseudoGradient
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
   (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X)
 
-/-- The coefficient of the critical point `q` in the integral Morse boundary of the critical point
-`p`: `TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount` when `ind p = ind q + 1`, and `0`
-otherwise. When `X` is Morse–Smale, this is the number of trajectories from `p` to `q` counted
-with their signs. In general, it is `0` if infinitely many trajectories have a nonzero sign. -/
+/-- The coefficient of the critical point {lean}`q` in the integral Morse boundary of the critical
+point {lean}`p`: {name}`TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount` when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and $`0` otherwise. When {lean}`X` is
+Morse–Smale, this is the number of trajectories from {lean}`p` to {lean}`q` counted with their
+signs. In general, it is $`0` if infinitely many trajectories have a nonzero sign. -/
 noncomputable def signedMorseBoundaryCoeff (p q : criticalPoints 𝓘(ℝ, E) f) : ℤ :=
   if hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1 then
     hX.signedTrajectoryCount (𝔬.chart p) (𝔬.chart q) (𝔬.orientation p) (𝔬.orientation q) hpq
@@ -243,10 +253,11 @@ theorem signedMorseBoundaryCoeff_eq_finsum_mem {p q : criticalPoints 𝓘(ℝ, E
   rw [signedMorseBoundaryCoeff_of_morseIndex_eq_add_one hpq, signedTrajectoryCount_def]
   exact finsum_mem_congr rfl fun _ _ ↦ by rw [dite_eq_left hpq]
 
-/-- **A single trajectory counts `±1`.** If `X` is Morse–Smale and exactly one trajectory joins
-critical points `p` and `q` of consecutive index, then the boundary coefficient of `q` in the
-boundary of `p` is `±1`, the sign of that trajectory. This is the situation of a pair of critical
-points about to die, or just born, in a generic one-parameter family. -/
+/-- *A single trajectory counts $`\pm1`.* If {lean}`X` is Morse–Smale and exactly one trajectory
+joins critical points {lean}`p` and {lean}`q` of consecutive index, then the boundary coefficient of
+{lean}`q` in the boundary of {lean}`p` is $`\pm1`, the sign of that trajectory. This is the
+situation of a pair of critical points about to die, or just born, in a generic one-parameter
+family. -/
 theorem signedMorseBoundaryCoeff_eq_one_or_eq_neg_one_of_ncard_eq_one (hMS : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q : criticalPoints 𝓘(ℝ, E) f}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
@@ -268,8 +279,9 @@ theorem signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one
     hX.signedMorseBoundaryCoeff 𝔬 p q = 0 :=
   dite_eq_right hpq
 
-/-- Along a boundary coefficient `∂(p, q)`, which vanishes unless `ind p = ind q + 1`, the sign
-`(-1) ^ (k * ind p)` is `(-1) ^ (k * ind q) * (-1) ^ k`. -/
+/-- Along a boundary coefficient $`\partial(p, q)`, which vanishes unless
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, the sign
+$`(-1)^{k \cdot \operatorname{ind}(p)}` is $`(-1)^{k \cdot \operatorname{ind}(q)} \cdot (-1)^k`. -/
 theorem neg_one_pow_mul_morseIndex_mul_signedMorseBoundaryCoeff (k : ℕ)
     (p q : criticalPoints 𝓘(ℝ, E) f) :
     (-1 : ℤ) ^ (k * manifoldMorseIndex 𝓘(ℝ, E) f p) * hX.signedMorseBoundaryCoeff 𝔬 p q =
@@ -279,7 +291,7 @@ theorem neg_one_pow_mul_morseIndex_mul_signedMorseBoundaryCoeff (k : ℕ)
   · rw [h, mul_add, mul_one, pow_add]
   · rw [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one h, mul_zero, mul_zero]
 
-/-- **The integral boundary lowers the index by one**: a nonzero boundary coefficient joins
+/-- *The integral boundary lowers the index by one*: a nonzero boundary coefficient joins
 critical points whose indices differ by one. -/
 theorem morseIndex_eq_add_one_of_signedMorseBoundaryCoeff_ne_zero
     {p q : criticalPoints 𝓘(ℝ, E) f} (hpq : hX.signedMorseBoundaryCoeff 𝔬 p q ≠ 0) :
@@ -305,9 +317,9 @@ theorem signedMorseBoundaryCoeff_eq_zero_of_value_le {p q : criticalPoints 𝓘(
   by_contra hne
   exact (value_lt_of_signedMorseBoundaryCoeff_ne_zero hne).not_ge hpq
 
-/-- **Reversing orientations changes the signs of the trajectories.** Reversing the orientations
-at the critical points of `S` multiplies the sign of a trajectory from `p` to `q` by `-1` for each
-of `p` and `q` that lies in `S`. -/
+/-- *Reversing orientations changes the signs of the trajectories.* Reversing the orientations at
+the critical points of {lean}`S` multiplies the sign of a trajectory from {lean}`p` to {lean}`q` by
+$`-1` for each of {lean}`p` and {lean}`q` that lies in {lean}`S`. -/
 theorem trajectorySign_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f)) [DecidablePred (· ∈ S)]
     {p q : criticalPoints 𝓘(ℝ, E) f}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) (y : M) :
@@ -318,10 +330,11 @@ theorem trajectorySign_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f)) [Decida
   rw [MorseOrientation.reverse_orientation, MorseOrientation.reverse_orientation]
   by_cases hp : p ∈ S <;> by_cases hq : q ∈ S <;> simp [hp, hq, MorseOrientation.reverse_chart]
 
-/-- **Reversing orientations changes the signs of the boundary coefficients.** Reversing the
-orientations at the critical points of `S` multiplies the coefficient of `q` in the boundary of `p`
-by `-1` for each of `p` and `q` that lies in `S`: the coefficient is negated when exactly one of
-`p` and `q` lies in `S`, and unchanged otherwise. -/
+/-- *Reversing orientations changes the signs of the boundary coefficients.* Reversing the
+orientations at the critical points of {lean}`S` multiplies the coefficient of {lean}`q` in the
+boundary of {lean}`p` by $`-1` for each of {lean}`p` and {lean}`q` that lies in {lean}`S`: the
+coefficient is negated when exactly one of {lean}`p` and {lean}`q` lies in {lean}`S`, and unchanged
+otherwise. -/
 theorem signedMorseBoundaryCoeff_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f))
     [DecidablePred (· ∈ S)] (p q : criticalPoints 𝓘(ℝ, E) f) :
     hX.signedMorseBoundaryCoeff (𝔬.reverse S) p q =
@@ -383,7 +396,7 @@ theorem finsum_trajectorySign_smul_apply {p q : criticalPoints 𝓘(ℝ, E) f}
     (fun y ↦ (T y).toLinearMap) (fun y ↦ T y a) (fun _ ↦ rfl)
     fun y z hy ↦ (T z).map_eq_zero_iff.mpr ((T y).map_eq_zero_iff.mp hy)
 
-/-- The signed sum of a constant family is the action of `signedMorseBoundaryCoeff`. -/
+/-- The signed sum of a constant family is the action of {name}`signedMorseBoundaryCoeff`. -/
 theorem finsum_trajectorySign_smul_const {p q : criticalPoints 𝓘(ℝ, E) f}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
     {A : Type*} [AddCommGroup A] (a : A) :
@@ -403,11 +416,12 @@ theorem finsum_trajectorySign_smul_const {p q : criticalPoints 𝓘(ℝ, E) f}
 section Boundary
 
 variable (hX 𝔬) in
-/-- **The Morse boundary with coefficients in a ring `R`.** The `R`-linear endomorphism of the free
-module on the critical points of `f` sending a critical point `p` to the sum of the critical points
-`q` with `ind q = ind p - 1`, each weighted by `signedMorseBoundaryCoeff`. When `X` is
-Morse–Smale, that weight is the number of trajectories from `p` to `q` counted with their signs,
-and for `R = ℤ` this is the integral Morse boundary. -/
+/-- *The Morse boundary with coefficients in a ring {lean}`R`.* The {lean}`R`-linear endomorphism of
+the free module on the critical points of {lean}`f` sending a critical point $`p` to the sum of the
+critical points $`q` with $`\operatorname{ind}(q) = \operatorname{ind}(p) - 1`, each weighted by
+{name}`signedMorseBoundaryCoeff`. When {lean}`X` is Morse–Smale, that weight is the number of
+trajectories from $`p` to $`q` counted with their signs, and for $`R = \mathbb{Z}` this is the
+integral Morse boundary. -/
 noncomputable def signedMorseBoundary (hf : IsMorse 𝓘(ℝ, E) f) (R : Type*) [Ring R] :
     (criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] (criticalPoints 𝓘(ℝ, E) f →₀ R) :=
   haveI := hf.finite_criticalPoints.to_subtype
@@ -415,9 +429,9 @@ noncomputable def signedMorseBoundary (hf : IsMorse 𝓘(ℝ, E) f) (R : Type*) 
 
 variable (hf : IsMorse 𝓘(ℝ, E) f) {R : Type*} [Ring R]
 
-/-- The coefficient of `q` in the Morse boundary of a chain `c` is the sum over the critical
-points `p` of `c p` times the boundary coefficient `signedMorseBoundaryCoeff` of `q` in the
-boundary of `p`. -/
+/-- The coefficient of {lean}`q` in the Morse boundary of a chain {lean}`c` is the sum over the
+critical points $`p` of $`c(p)` times the boundary coefficient {name}`signedMorseBoundaryCoeff` of
+{lean}`q` in the boundary of $`p`. -/
 theorem signedMorseBoundary_apply (c : criticalPoints 𝓘(ℝ, E) f →₀ R)
     (q : criticalPoints 𝓘(ℝ, E) f) :
     hX.signedMorseBoundary 𝔬 hf R c q =
@@ -425,8 +439,8 @@ theorem signedMorseBoundary_apply (c : criticalPoints 𝓘(ℝ, E) f →₀ R)
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_apply _ c q
 
-/-- The coefficient of `q` in the Morse boundary of `a • p` is `a` times the boundary coefficient
-`signedMorseBoundaryCoeff` of `q` in the boundary of `p`. -/
+/-- The coefficient of {lean}`q` in the Morse boundary of $`a \cdot p` is {lean}`a` times the
+boundary coefficient {name}`signedMorseBoundaryCoeff` of {lean}`q` in the boundary of {lean}`p`. -/
 @[simp]
 theorem signedMorseBoundary_single_apply (p q : criticalPoints 𝓘(ℝ, E) f) (a : R) :
     hX.signedMorseBoundary 𝔬 hf R (Finsupp.single p a) q =
@@ -435,7 +449,7 @@ theorem signedMorseBoundary_single_apply (p q : criticalPoints 𝓘(ℝ, E) f) (
   Finsupp.intMatrixMap_single_apply _ p a q
 
 variable {hf} in
-/-- **The integral boundary lowers the index by one**: a nonzero coefficient of the boundary of a
+/-- *The integral boundary lowers the index by one*: a nonzero coefficient of the boundary of a
 critical point joins critical points whose indices differ by one. -/
 theorem morseIndex_eq_add_one_of_signedMorseBoundary_single_apply_ne_zero
     {p q : criticalPoints 𝓘(ℝ, E) f} {a : R}
@@ -445,9 +459,10 @@ theorem morseIndex_eq_add_one_of_signedMorseBoundary_single_apply_ne_zero
     h ?_
   rw [signedMorseBoundary_single_apply, h0, Int.cast_zero, mul_zero]
 
-/-- **`∂² = 0` on the boundary coefficients.** If the integral Morse boundary squares to zero, then
-for all critical points `r` and `q` the products of the boundary coefficients from `r` to `p` and
-from `p` to `q` sum to zero over `p`: this sum is the coefficient of `q` in `∂ ∂ r`. -/
+/-- *$`\partial^2 = 0` on the boundary coefficients.* If the integral Morse boundary squares to
+zero, then for all critical points {lean}`r` and {lean}`q` the products of the boundary coefficients
+from {lean}`r` to $`p` and from $`p` to {lean}`q` sum to zero over $`p`: this sum is the coefficient
+of {lean}`q` in $`\partial \partial r`. -/
 theorem finsum_signedMorseBoundaryCoeff_mul_eq_zero
     (hsq : hX.signedMorseBoundary 𝔬 hf ℤ ∘ₗ hX.signedMorseBoundary 𝔬 hf ℤ = 0)
     (r q : criticalPoints 𝓘(ℝ, E) f) :
@@ -460,7 +475,7 @@ theorem finsum_signedMorseBoundaryCoeff_mul_eq_zero
   rw [finsum_eq_sum_of_fintype]
   simpa [signedMorseBoundary_single_apply] using h
 
-/-- The integral Morse boundary of a critical point of index `0` vanishes: no critical point has
+/-- The integral Morse boundary of a critical point of index $`0` vanishes: no critical point has
 index one less. -/
 theorem signedMorseBoundary_single_eq_zero_of_morseIndex_eq_zero {p : criticalPoints 𝓘(ℝ, E) f}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = 0) (a : R) :
@@ -469,9 +484,10 @@ theorem signedMorseBoundary_single_eq_zero_of_morseIndex_eq_zero {p : criticalPo
   rw [signedMorseBoundary_single_apply, signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one
     (by omega), Int.cast_zero, mul_zero, FunLike.coe_zero, Pi.zero_apply]
 
-/-- **Change of coefficients.** An additive map `g : R → R'`, for instance a ring homomorphism,
-applied to the coefficients of the chains, intertwines the Morse boundaries with coefficients in `R`
-and in `R'`: the boundary coefficients are integers, and `g` commutes with integer multiples. -/
+/-- *Change of coefficients.* An additive map $`g : R \to R'`, for instance a ring homomorphism,
+applied to the coefficients of the chains, intertwines the Morse boundaries with coefficients in
+{lean}`R` and in {lean}`R'`: the boundary coefficients are integers, and {lean}`g` commutes with
+integer multiples. -/
 theorem mapRange_signedMorseBoundary {R' F : Type*} [Ring R'] [FunLike F R R']
     [AddMonoidHomClass F R R'] (g : F) (c : criticalPoints 𝓘(ℝ, E) f →₀ R) :
     Finsupp.mapRange g (map_zero g) (hX.signedMorseBoundary 𝔬 hf R c) =
@@ -479,10 +495,10 @@ theorem mapRange_signedMorseBoundary {R' F : Type*} [Ring R'] [FunLike F R R']
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.mapRange_intMatrixMap _ g c
 
-/-- **Reversing orientations conjugates the boundary.** The Morse boundary for the orientations
-reversed at the critical points of `S` is the conjugate of the original boundary by the
-involution `Finsupp.signReversal` negating the coefficients on `S`. In particular, the two
-boundaries are isomorphic. -/
+/-- *Reversing orientations conjugates the boundary.* The Morse boundary for the orientations
+reversed at the critical points of {lean}`S` is the conjugate of the original boundary by the
+involution {name}`Finsupp.signReversal` negating the coefficients on {lean}`S`. In particular, the
+two boundaries are isomorphic. -/
 theorem signedMorseBoundary_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f))
     [DecidablePred (· ∈ S)] :
     hX.signedMorseBoundary (𝔬.reverse S) hf R =
@@ -491,10 +507,10 @@ theorem signedMorseBoundary_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f))
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_eq_signReversal_comp _ S S (signedMorseBoundaryCoeff_reverse S)
 
-/-- **The integral boundary anticommutes with the parity sign.** The boundary lowers the Morse
-index by one, so composing it with the sign change `p ↦ (-1) ^ ind p • p` (`Finsupp.signEquiv`)
-on either side gives opposite results. This is the identity that makes the Koszul sign of a
-tensor product of Morse complexes cancel the mixed terms of its square. -/
+/-- *The integral boundary anticommutes with the parity sign.* The boundary lowers the Morse index
+by one, so composing it with the sign change $`p \mapsto (-1)^{\operatorname{ind}(p)} \cdot p`
+({name}`Finsupp.signEquiv`) on either side gives opposite results. This is the identity that makes
+the Koszul sign of a tensor product of Morse complexes cancel the mixed terms of its square. -/
 theorem signedMorseBoundary_comp_signEquiv :
     hX.signedMorseBoundary 𝔬 hf R ∘ₗ (Finsupp.signEquiv (A := R) R
         fun p : criticalPoints 𝓘(ℝ, E) f ↦ (-1) ^ manifoldMorseIndex 𝓘(ℝ, E) f p).toLinearMap =
@@ -509,10 +525,10 @@ theorem signedMorseBoundary_comp_signEquiv :
   · simp [hpq, pow_succ, mul_assoc]
   · simp [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hpq]
 
-/-- **The mod-two reduction of the boundary coefficients.** Under the Morse–Smale condition, the
-integral boundary coefficient `signedMorseBoundaryCoeff` of `q` in the boundary of `p`, reduced
-modulo two, is the coefficient of `q` in the mod-two Morse boundary of `p`, whatever the
-orientations. -/
+/-- *The mod-two reduction of the boundary coefficients.* Under the Morse–Smale condition, the
+integral boundary coefficient {name}`signedMorseBoundaryCoeff` of {lean}`q` in the boundary of
+{lean}`p`, reduced modulo two, is the coefficient of {lean}`q` in the mod-two Morse boundary of
+{lean}`p`, whatever the orientations. -/
 theorem IsMorseSmale.intCast_signedMorseBoundaryCoeff (h : hX.IsMorseSmale)
     (p q : criticalPoints 𝓘(ℝ, E) f) :
     (hX.signedMorseBoundaryCoeff 𝔬 p q : ZMod 2) = h.morseBoundaryCoeff hf p q := by
@@ -523,10 +539,10 @@ theorem IsMorseSmale.intCast_signedMorseBoundaryCoeff (h : hX.IsMorseSmale)
   · rw [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hpq,
       h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf hpq, Int.cast_zero]
 
-/-- **With coefficients in `ZMod 2`, the Morse boundary is the mod-two Morse boundary.** Under the
-Morse–Smale condition, the signs of the trajectories disappear modulo two, so the boundary does
+/-- *With coefficients in {lean}`ZMod 2`, the Morse boundary is the mod-two Morse boundary.* Under
+the Morse–Smale condition, the signs of the trajectories disappear modulo two, so the boundary does
 not depend on the orientations. Together with
-`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`, this says that the integral
+{name}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundary`, this says that the integral
 boundary reduces modulo two to the mod-two boundary. -/
 theorem IsMorseSmale.signedMorseBoundary_eq_morseBoundary (h : hX.IsMorseSmale) :
     hX.signedMorseBoundary 𝔬 hf (ZMod 2) = h.morseBoundary hf :=
@@ -537,7 +553,7 @@ theorem IsMorseSmale.signedMorseBoundary_eq_morseBoundary (h : hX.IsMorseSmale) 
 end Boundary
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] in
-/-- **Orientation data exist.** For an adapted pseudo-gradient, every critical point has a Morse
+/-- *Orientation data exist.* For an adapted pseudo-gradient, every critical point has a Morse
 chart in which the pseudo-gradient is linear, and every finite-dimensional real vector space has
 an orientation. -/
 theorem nonempty_morseOrientation (hX : IsAdaptedPseudoGradient f X) :

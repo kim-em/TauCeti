@@ -8,60 +8,69 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafExchange
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the Morse cup product on cohomology
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with adapted
-pseudo-gradients `X₀`, `X₁` and `X₂`. The Morse cup product of `(X₀; X₁, X₂)` counts the Y-shaped
-flow lines with root at a critical point of `f₀` and leaves at critical points of `f₁` and `f₂`.
-Exchanging the two leaves gives the cup product of `(X₀; X₂, X₁)`, a product
-`H^j(f₂) × H^i(f₁) → H^(i+j)(f₀)` in the other order. This file shows that the two products agree
-on cohomology up to the Koszul sign:
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+adapted pseudo-gradients $`X_0`, $`X_1` and $`X_2`. The Morse cup product of $`(X_0; X_1, X_2)`
+counts the Y-shaped flow lines with root at a critical point of $`f_0` and leaves at critical points
+of $`f_1` and $`f_2`. Exchanging the two leaves gives the cup product of $`(X_0; X_2, X_1)`, a
+product $`H^j(f_2) \times H^i(f_1) \to H^{i+j}(f_0)` in the other order. This file shows that the
+two products agree on cohomology up to the Koszul sign:
 
-`b ∪' a = (-1) ^ (i j) a ∪ b`
+$`b \cup' a = (-1)^{i j} a \cup b`
 
-for classes `a` of degree `i` and `b` of degree `j`, where `∪` is the cup product of
-`(X₀; X₁, X₂)` and `∪'` that of `(X₀; X₂, X₁)`.
+for classes $`a` of degree $`i` and $`b` of degree $`j`, where $`\cup` is the cup product of
+$`(X_0; X_1, X_2)` and $`\cup'` that of $`(X_0; X_2, X_1)`.
 
-* **Modulo two** the sign is `1`. For a Morse–Smale triple `(X₀, X₁, X₂)`, the triple
-  `(X₀, X₂, X₁)` is Morse–Smale as well (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.swap`),
-  and its cup product of mod-two cochains is that of `(X₀, X₁, X₂)` with the arguments exchanged
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainCupProduct_swap`, from
-  `TauCeti.morseCupProduct_swap`). Hence so are the products on cohomology
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_swap`).
-* **Over the integers**, with orientation data and coefficients in a commutative ring `R`, the
-  cup products of integral cochains satisfy `b ∪' a = (-1) ^ (i j) a ∪ b`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct_swap`, from the Koszul sign of the
-  exchange `TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_swap_of_degree`). When the
-  integral diagonal of `(X₀; X₁, X₂)` is a chain map, so is that of `(X₀; X₂, X₁)`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_swap_comp_signedMorseBoundary_eq_iff`),
+* *Modulo two* the sign is $`1`. For a Morse–Smale triple $`(X_0, X_1, X_2)`, the triple
+  $`(X_0, X_2, X_1)` is Morse–Smale as well
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.swap`), and its cup product of mod-two
+  cochains is that of $`(X_0, X_1, X_2)` with the arguments exchanged
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainCupProduct_swap`, from
+  {name}`TauCeti.morseCupProduct_swap`). Hence so are the products on cohomology
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_swap`).
+* *Over the integers*, with orientation data and coefficients in a commutative ring $`R`, the cup
+  products of integral cochains satisfy $`b \cup' a = (-1)^{i j} a \cup b`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct_swap`, from the Koszul
+  sign of the exchange
+  {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_swap_of_degree`). When the integral
+  diagonal of $`(X_0; X_1, X_2)` is a chain map, so is that of $`(X_0; X_2, X_1)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_swap_comp_signedMorseBoundary_eq_iff`),
   both products descend to cohomology, and there they satisfy the same identity
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_swap`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_swap`).
 
 In both cases the statement on cohomology follows from the identity of cochains by
-`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm`. The two products are formed with different
-leaf data, so this is graded commutativity up to the identification of the products of
-`(X₀; X₁, X₂)` and `(X₀; X₂, X₁)`; with `f₁ = f₂` and a single pseudo-gradient for both leaves the
-Y-slices are in general not transverse, and comparing the products of two choices of data needs
-continuation maps, which are not treated here. The Koszul sign is also visible for a single
-product: on the two-torus, `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus` shows
-`(a ∪ b)[T] = 1` and `(b ∪ a)[T] = -1` for one fixed cup product `∪`, with degree-one cochains
-placed on swapped leaves; that computation does not use the exchanged triple `(X₀; X₂, X₁)`.
+{name}`TauCeti.CochainComplex.moduleCatHomologyMap₂_comm`. The two products are formed with
+different leaf data, so this is graded commutativity up to the identification of the products of
+$`(X_0; X_1, X_2)` and $`(X_0; X_2, X_1)`; with $`f_1 = f_2` and a single pseudo-gradient for both
+leaves the Y-slices are in general not transverse, and comparing the products of two choices of data
+needs continuation maps, which are not treated here. The Koszul sign is also visible for a single
+product: on the two-torus,
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus` shows
+$`(a \cup b)[T] = 1` and $`(b \cup a)[T] = -1` for one fixed cup product $`\cup`, with degree-one
+cochains placed on swapped leaves; that computation does not use the exchanged triple
+$`(X_0; X_2, X_1)`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.morseCochainCupProduct_swap`,
-  `IsMorseSmaleTriple.morseCohomologyCupProduct_swap`: exchanging the leaves of the mod-two cup
-  product, on cochains and on cohomology.
-* `signedMorseCochainCupProduct_swap`, `signedMorseCohomologyCupProduct_swap`: the Koszul sign
-  `(-1) ^ (i j)` of the exchange for the integral cup product, on cochains and on cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainCupProduct_swap)}`IsMorseSmale.morseCochainCupProduct_swap`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_swap)}`IsMorseSmaleTriple.morseCohomologyCupProduct_swap`:
+  exchanging the leaves of the mod-two cup product, on cochains and on cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct_swap)}`signedMorseCochainCupProduct_swap`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_swap)}`signedMorseCohomologyCupProduct_swap`:
+  the Koszul sign $`(-1)^{i j}` of the exchange for the integral cup product, on cochains and on
+  cohomology.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (the cup product on Morse cohomology
   induced by Y-shaped flow trees).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -92,9 +101,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 
-/-- **Exchanging the leaves of the cup product of mod-two cochains.** For cochains `a` of degree `i`
-of `f₁` and `b` of degree `j` of `f₂`, the cup product `b ∪' a` for `(X₀; X₂, X₁)` is the cup
-product `a ∪ b` for `(X₀; X₁, X₂)`. -/
+/-- *Exchanging the leaves of the cup product of mod-two cochains.* For cochains {lean}`a` of degree
+{lean}`i` of {lean}`f₁` and {lean}`b` of degree {lean}`j` of {lean}`f₂`, the cup product
+$`b \cup' a` for $`(X_0; X_2, X_1)` is the cup product $`a \cup b` for $`(X_0; X_1, X_2)`. -/
 theorem IsMorseSmale.morseCochainCupProduct_swap {i j n : ℕ} (hn : i + j = n)
     (a : (h₁.morseCochainComplex hf₁).X i) (b : (h₂.morseCochainComplex hf₂).X j) :
     h₀.morseCochainCupProduct h₂ h₁ hf₀ hf₂ hf₁ j i n ((add_comm j i).trans hn) b a =
@@ -105,9 +114,10 @@ theorem IsMorseSmale.morseCochainCupProduct_swap {i j n : ℕ} (hn : i + j = n)
   rw [← morseYSlice_swap hX₀ hX₁ hX₂, morseCupProduct_swap (hX₀.morseYSlice hX₁ hX₂) hf₁ hf₂]
 
 variable {h₀ h₁ h₂ hf₀ hf₁ hf₂} in
-/-- **Exchanging the leaves of the mod-two Morse cup product on cohomology.** For a Morse–Smale
-triple `(X₀, X₁, X₂)` and classes `x` of degree `i` and `y` of degree `j`, the cup product `y ∪' x`
-for the exchanged triple `(X₀, X₂, X₁)` is the cup product `x ∪ y` for `(X₀, X₁, X₂)`. -/
+/-- *Exchanging the leaves of the mod-two Morse cup product on cohomology.* For a Morse–Smale triple
+$`(X_0, X_1, X_2)` and classes {lean}`x` of degree {lean}`i` and {lean}`y` of degree {lean}`j`, the
+cup product $`y \cup' x` for the exchanged triple $`(X_0, X_2, X_1)` is the cup product $`x \cup y`
+for $`(X_0, X_1, X_2)`. -/
 theorem IsMorseSmaleTriple.morseCohomologyCupProduct_swap (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     {i j n : ℕ} (hn : i + j = n) (x : (h₁.morseCochainComplex hf₁).homology i)
     (y : (h₂.morseCochainComplex hf₂).homology j) :
@@ -131,9 +141,10 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {hf₀ : IsMorse 𝓘(ℝ, E) f₀} {hf₁ : IsMorse 𝓘(ℝ, E) f₁} {hf₂ : IsMorse 𝓘(ℝ, E) f₂}
   {R : Type v} [CommRing R]
 
-/-- **The Koszul sign of the cup product of integral cochains.** For integral cochains `a` of
-degree `i` of `f₁` and `b` of degree `j` of `f₂`, the cup product `b ∪' a` for `(X₀; X₂, X₁)` is
-`(-1) ^ (i j)` times the cup product `a ∪ b` for `(X₀; X₁, X₂)`. -/
+/-- *The Koszul sign of the cup product of integral cochains.* For integral cochains {lean}`a` of
+degree {lean}`i` of {lean}`f₁` and {lean}`b` of degree {lean}`j` of {lean}`f₂`, the cup product
+$`b \cup' a` for $`(X_0; X_2, X_1)` is $`(-1)^{i j}` times the cup product $`a \cup b` for
+$`(X_0; X_1, X_2)`. -/
 theorem signedMorseCochainCupProduct_swap {i j n : ℕ} (hn : i + j = n)
     (a : ({q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = i} →₀ ℤ) →ₗ[ℤ] R)
     (b : ({r : criticalPoints 𝓘(ℝ, E) f₂ // manifoldMorseIndex 𝓘(ℝ, E) f₂ r = j} →₀ ℤ) →ₗ[ℤ] R) :
@@ -156,12 +167,13 @@ variable (hΔ : hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂
       hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R)
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
 
-/-- **Graded commutativity of the integral Morse cup product on cohomology.** For Morse–Smale
-pseudo-gradients, when the integral Morse diagonal of `(X₀; X₁, X₂)` is a chain map for the Koszul
-differential, the cup products on cohomology of `(X₀; X₂, X₁)` and of
-`(X₀; X₁, X₂)` satisfy `y ∪' x = (-1) ^ (i j) x ∪ y` for classes `x` of degree `i` and `y` of
-degree `j`. The diagonal of `(X₀; X₂, X₁)` is a chain map by
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_swap_comp_signedMorseBoundary_eq_iff`. -/
+/-- *Graded commutativity of the integral Morse cup product on cohomology.* For Morse–Smale
+pseudo-gradients, when the integral Morse diagonal of $`(X_0; X_1, X_2)` is a chain map for the
+Koszul differential, the cup products on cohomology of $`(X_0; X_2, X_1)` and of $`(X_0; X_1, X_2)`
+satisfy $`y \cup' x = (-1)^{i j} x \cup y` for classes {lean}`x` of degree {lean}`i` and {lean}`y`
+of degree {lean}`j`. The diagonal of $`(X_0; X_2, X_1)` is a chain map by
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_swap_comp_signedMorseBoundary_eq_iff`.
+-/
 theorem signedMorseCohomologyCupProduct_swap {i j n : ℕ} (hn : i + j = n)
     (x : (h₁.signedMorseCochainComplex 𝔬₁ hf₁ R).homology i)
     (y : (h₂.signedMorseCochainComplex 𝔬₂ hf₂ R).homology j) :

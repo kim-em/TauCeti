@@ -10,67 +10,90 @@ public import Mathlib.Topology.UnitInterval
 public import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial normalization of a fibrewise linear map on the negative disc bundle
 
-Let `i : S → M` be a critical submanifold of `f`, with normal Hessian `Hessₛ` and a fibre metric
-`g` on its normal bundle, which selects the negative normal spaces `ν⁻`, on which `Hessₛ` is
-negative definite. Let `A` be a fibrewise linear map of the normal bundle which does not raise the
-normal Hessian on `ν⁻`: `Hessₛ (A v, A v) ≤ Hessₛ (v, v)`. It therefore does not shrink the norm
-`√(-Hessₛ)` on `ν⁻`, so even when it maps `ν⁻` into itself it need not map the negative disc bundle
-`D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}` into itself. Rescaling `A v` along its ray by the factor
-`r v = √(Hessₛ (v, v) / Hessₛ (A v, A v)) ∈ [0, 1]` brings it back to the level of `v`. This file
-studies the linear interpolation in the factor,
+Let $`i : S \to M` be a critical submanifold of $`f`, with normal Hessian $`\operatorname{Hess}_s`
+and a fibre metric $`g` on its normal bundle, which selects the negative normal spaces $`\nu^-`, on
+which $`\operatorname{Hess}_s` is negative definite. Let $`A` be a fibrewise linear map of the
+normal bundle which does not raise the normal Hessian on $`\nu^-`:
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v)`. It therefore does not shrink the
+norm $`\sqrt{-\operatorname{Hess}_s}` on $`\nu^-`, so even when it maps $`\nu^-` into itself it need
+not map the negative disc bundle
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+into itself. Rescaling $`A v` along its ray by the factor
+$`r v = \sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(A v, A v)} \in [0, 1]` brings it
+back to the level of $`v`. This file studies the linear interpolation in the factor,
 
-`N_t v = (1 - t + t r v) • A v`,  `t ∈ [0, 1]`
+$`N_t v = (1 - t + t r v) \cdot A v`,  $`t \in [0, 1]`
 
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation`), the radial deformation of
-`A`, which runs from `A` at `t = 0` (`radialDeformation_zero`) to its radial normalization `N₁` at
-`t = 1` (`radialDeformation_one`). Unqualified names here are in the namespace
-`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`.
+({forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation`), the radial deformation
+of $`A`, which runs from $`A` at $`t = 0`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation_zero)}`radialDeformation_zero`)
+to its radial normalization $`N_1` at $`t = 1`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation_one)}`radialDeformation_one`).
+Unqualified names here are in the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`.
 
-* **The normal Hessian along the interpolation.** `Hessₛ (N_t v, N_t v)` is `(1 - t + t r v)²`
-  times `Hessₛ (A v, A v)` (`normalHessian_radialDeformation`). For `t ∈ [0, 1]` it lies between
-  `Hessₛ (A v, A v)` and `Hessₛ (v, v)` (`normalHessian_le_normalHessian_radialDeformation`,
-  `normalHessian_radialDeformation_le`), so the interpolation never moves a vector of `ν⁻` closer
-  to the zero section than `v`, nor further out than `A v`; at `t = 1` it equals `Hessₛ (v, v)`
-  (`normalHessian_radialDeformation_one`). A nonzero vector of `ν⁻` stays nonzero
-  (`radialDeformation_snd_ne_zero`).
-* **The normalization is a map of disc-sphere pairs.** If `A` also maps `ν⁻` into itself, `N₁`
-  maps the negative disc bundle `D_ε` into itself and the negative sphere bundle `S_ε` into itself
-  (`mapsTo_radialDeformation_one_negativeDiscBundle`,
-  `mapsTo_radialDeformation_one_negativeSphereBundle`).
-* **Continuity.** If `A` is continuous on the total space, `(t, v) ↦ N_t v` is continuous on
-  `[0, 1] × ν⁻` (`continuousOn_radialDeformation`), including along the zero section, where the
-  factor `r` itself need not be continuous: it is bounded by `1` and multiplies a vector tending
-  to zero.
-* **The homotopy through a normal form.** Let `Θ` be continuous on an open neighbourhood `O` of
-  the zero section, in the normal form `f (Θ x) = c + ½ Hessₛ (x, x)` on `O`. Over a compact
-  nondegenerate critical submanifold, for every small `ε`, `(t, v) ↦ Θ (N_t v)` is a homotopy on
-  `D_ε` from `Θ ∘ A` to `Θ ∘ N₁` along which `f (Θ (N_t v)) ≤ c + ½ Hessₛ (v, v)`
-  (`IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscBundle_radialDeformation`).
-  So it keeps the negative sphere bundle `S_ε` in the sublevel `{f ≤ c - ε}`, and it is a homotopy
-  of maps of pairs `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` from `Θ ∘ A` to `Θ ∘ N₁`, whose
-  endpoint factors through the self-map `N₁` of the pair `(D_ε, S_ε)`.
+* *The normal Hessian along the interpolation.* $`\operatorname{Hess}_s(N_t v, N_t v)` is
+  $`(1 - t + t r v)^2` times $`\operatorname{Hess}_s(A v, A v)`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_radialDeformation)}`normalHessian_radialDeformation`).
+  For $`t \in [0, 1]` it lies between $`\operatorname{Hess}_s(A v, A v)` and
+  $`\operatorname{Hess}_s(v, v)`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_le_normalHessian_radialDeformation)}`normalHessian_le_normalHessian_radialDeformation`,
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_radialDeformation_le)}`normalHessian_radialDeformation_le`),
+  so the interpolation never moves a vector of $`\nu^-` closer to the zero section than $`v`, nor
+  further out than $`A v`; at $`t = 1` it equals $`\operatorname{Hess}_s(v, v)`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_radialDeformation_one)}`normalHessian_radialDeformation_one`).
+  A nonzero vector of $`\nu^-` stays nonzero
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation_snd_ne_zero)}`radialDeformation_snd_ne_zero`).
+* *The normalization is a map of disc-sphere pairs.* If $`A` also maps $`\nu^-` into itself, $`N_1`
+  maps the negative disc bundle $`D_{\varepsilon}` into itself and the negative sphere bundle
+  $`S_{\varepsilon}` into itself
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mapsTo_radialDeformation_one_negativeDiscBundle)}`mapsTo_radialDeformation_one_negativeDiscBundle`,
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mapsTo_radialDeformation_one_negativeSphereBundle)}`mapsTo_radialDeformation_one_negativeSphereBundle`).
+* *Continuity.* If $`A` is continuous on the total space, $`(t, v) \mapsto N_t v` is continuous on
+  $`[0, 1] \times \nu^-`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.continuousOn_radialDeformation)}`continuousOn_radialDeformation`),
+  including along the zero section, where the factor $`r` itself need not be continuous: it is
+  bounded by $`1` and multiplies a vector tending to zero.
+* *The homotopy through a normal form.* Let $`\Theta` be continuous on an open neighbourhood $`O` of
+  the zero section, in the normal form
+  $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on $`O`. Over a compact
+  nondegenerate critical submanifold, for every small $`\varepsilon`,
+  $`(t, v) \mapsto \Theta(N_t v)` is a homotopy on $`D_{\varepsilon}` from $`\Theta \circ A` to
+  $`\Theta \circ N_1` along which
+  $`f(\Theta(N_t v)) \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscBundle_radialDeformation)}`IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscBundle_radialDeformation`).
+  So it keeps the negative sphere bundle $`S_{\varepsilon}` in the sublevel
+  $`\{f \le c - \varepsilon\}`, and it is a homotopy of maps of pairs
+  $`(D_{\varepsilon}, S_{\varepsilon}) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+  from $`\Theta \circ A` to $`\Theta \circ N_1`, whose endpoint factors through the self-map $`N_1`
+  of the pair $`(D_{\varepsilon}, S_{\varepsilon})`.
 
 When two Morse–Bott normal forms of the same critical submanifold are compared, as Milnor compares
 the cells attached by two Morse charts, the attaching map of one of them is deformed to the other
-composed with a fibrewise linear map of `ν⁻` not shrinking `√(-Hessₛ)`. The radial normalization
-turns that composite into the other normal form composed with a self-map of the disc-sphere pair
-`(D_ε, S_ε)`. For a nonzero `v ∈ ν⁻` every `N_t v` is a positive multiple of `A v`, so the same
-interpolation is a homotopy from `A` to `N₁` through maps of the Thom pair `(ν⁻, ν⁻ ∖ 0)`
-(`continuousOn_radialDeformation`, `radialDeformation_snd_ne_zero`). Milnor, and the
-coordinate comparison `HasFDerivAt.exists_negativeDisc_homotopy` for Morse charts, deform the
-linear map to its polar factor instead, an isometry for a fixed inner product; on a bundle the
-quadratic form `-Hessₛ` varies from fibre to fibre, and the radial deformation needs no polar
-decomposition of fibrewise operators.
+composed with a fibrewise linear map of $`\nu^-` not shrinking $`\sqrt{-\operatorname{Hess}_s}`. The
+radial normalization turns that composite into the other normal form composed with a self-map of the
+disc-sphere pair $`(D_{\varepsilon}, S_{\varepsilon})`. For a nonzero $`v \in \nu^-` every $`N_t v`
+is a positive multiple of $`A v`, so the same interpolation is a homotopy from $`A` to $`N_1`
+through maps of the Thom pair $`(\nu^-, \nu^- \setminus 0)`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.continuousOn_radialDeformation)}`continuousOn_radialDeformation`,
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.radialDeformation_snd_ne_zero)}`radialDeformation_snd_ne_zero`).
+Milnor, and the coordinate comparison
+{name (scope := "TauCeti.Analysis.Calculus.Morse.NegativeDisc")}`HasFDerivAt.exists_negativeDisc_homotopy`
+for Morse charts, deform the linear map to its polar factor instead, an isometry for a fixed inner
+product; on a bundle the quadratic form $`-\operatorname{Hess}_s` varies from fibre to fibre, and
+the radial deformation needs no polar decomposition of fibrewise operators.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -84,14 +107,16 @@ namespace TauCeti.SmoothEmbedding
 
 /-! ### The radial factor -/
 
-/-- For `p ≤ q ≤ 0`, the square of the radial factor `√(q / p)` times `p` is `q`. -/
+/-- For $`p \le q \le 0`, the square of the radial factor $`\sqrt{q / p}` times {lean}`p` is
+{lean}`q`. -/
 private theorem sq_sqrt_div_mul {p q : ℝ} (hpq : p ≤ q) (hq : q ≤ 0) : √(q / p) ^ 2 * p = q := by
   rcases (hpq.trans hq).lt_or_eq with hp | rfl
   · rw [Real.sq_sqrt (div_nonneg_of_nonpos hq hp.le), div_mul_cancel₀ _ hp.ne]
   · rw [le_antisymm hq hpq, mul_zero]
 
-/-- For `p ≤ q ≤ 0` and `t ∈ [0, 1]`, the interpolated factor `σ = 1 - t + t √(q / p)` lies in
-`[√(q / p), 1]`, hence `σ² p` lies between `p` and `q`. -/
+/-- For $`p \le q \le 0` and $`t \in [0, 1]`, the interpolated factor
+$`\sigma = 1 - t + t \sqrt{q / p}` lies in $`[\sqrt{q / p}, 1]`, hence $`\sigma^2 p` lies between
+{lean}`p` and {lean}`q`. -/
 private theorem radialFactor_bounds {p q t : ℝ} (hpq : p ≤ q) (hq : q ≤ 0) (ht : t ∈ Icc 0 1) :
     0 ≤ 1 - t + t * √(q / p) ∧ 1 - t + t * √(q / p) ≤ 1 ∧
       (1 - t + t * √(q / p)) ^ 2 * p ≤ q ∧ p ≤ (1 - t + t * √(q / p)) ^ 2 * p := by
@@ -119,12 +144,15 @@ namespace IsCriticalSubmanifold
 variable (h : i.IsCriticalSubmanifold f)
   (A : ∀ s, i.isImmersion.NormalSpace s hn →ₗ[ℝ] i.isImmersion.NormalSpace s hn)
 
-/-- The **radial deformation** of a fibrewise linear map `A` of the normal bundle, from `A` to
-its radial normalization: at time `t` it sends a normal vector `v` to `(1 - t + t r v) • A v`, where
-`r v = √(Hessₛ (v, v) / Hessₛ (A v, A v))` and `Hessₛ` is the normal Hessian. At `t = 0` it is `A`
-(`radialDeformation_zero`). When `Hessₛ (A v, A v) ≤ Hessₛ (v, v) ≤ 0`, at `t = 1` it rescales
-`A v` along its ray to the value `Hessₛ (v, v)` of the normal Hessian
-(`normalHessian_radialDeformation_one`). -/
+/-- The *radial deformation* of a fibrewise linear map {lean}`A` of the normal bundle, from
+{lean}`A` to its radial normalization: at time {lean}`t` it sends a normal vector $`v` to
+$`(1 - t + t r v) \cdot A v`, where
+$`r v = \sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(A v, A v)}` and
+$`\operatorname{Hess}_s` is the normal Hessian. At $`t = 0` it is {lean}`A`
+({forward}`radialDeformation_zero`). When
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v) \le 0`, at $`t = 1` it rescales
+$`A v` along its ray to the value $`\operatorname{Hess}_s(v, v)` of the normal Hessian
+({forward}`normalHessian_radialDeformation_one`). -/
 @[expose] def radialDeformation (t : ℝ) (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :
     TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn :=
   TotalSpace.mk' P x.proj ((1 - t + t * √(h.normalHessian hn x.proj x.snd x.snd /
@@ -151,21 +179,22 @@ theorem radialDeformation_snd (t : ℝ)
         h.normalHessian hn x.proj (A x.proj x.snd) (A x.proj x.snd))) • A x.proj x.snd :=
   (rfl)
 
-/-- At time `0` the radial deformation of `A` is `A`. -/
+/-- At time $`0` the radial deformation of {lean}`A` is {lean}`A`. -/
 @[simp]
 theorem radialDeformation_zero (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :
     h.radialDeformation hn A 0 x = TotalSpace.mk' P x.proj (A x.proj x.snd) := by
   rw [radialDeformation_def, zero_mul, sub_zero, add_zero, one_smul]
 
-/-- At time `1` the radial deformation rescales `A v` by `√(Hessₛ (v, v) / Hessₛ (A v, A v))`. -/
+/-- At time $`1` the radial deformation rescales $`A v` by
+$`\sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(A v, A v)}`. -/
 theorem radialDeformation_one (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :
     h.radialDeformation hn A 1 x =
       TotalSpace.mk' P x.proj (√(h.normalHessian hn x.proj x.snd x.snd /
         h.normalHessian hn x.proj (A x.proj x.snd) (A x.proj x.snd)) • A x.proj x.snd) := by
   rw [radialDeformation_def, sub_self, zero_add, one_mul]
 
-/-- **The normal Hessian along the radial deformation**: it is the square of the interpolated
-factor `1 - t + t r v` times `Hessₛ (A v, A v)`. -/
+/-- *The normal Hessian along the radial deformation*: it is the square of the interpolated
+factor $`1 - t + t r v` times $`\operatorname{Hess}_s(A v, A v)`. -/
 theorem normalHessian_radialDeformation (t : ℝ)
     (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :
     h.normalHessian hn (h.radialDeformation hn A t x).proj
@@ -181,9 +210,10 @@ theorem normalHessian_radialDeformation (t : ℝ)
       simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
       ring
 
-/-- **The radial deformation does not move a vector closer to the zero section.** If
-`Hessₛ (A v, A v) ≤ Hessₛ (v, v) ≤ 0`, then for `t ∈ [0, 1]` the normal Hessian of the radial
-normalization at time `t` is at most `Hessₛ (v, v)`. -/
+/-- *The radial deformation does not move a vector closer to the zero section.* If
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v) \le 0`, then for $`t \in [0, 1]`
+the normal Hessian of the radial normalization at time {lean}`t` is at most
+$`\operatorname{Hess}_s(v, v)`. -/
 theorem normalHessian_radialDeformation_le {t : ℝ} (ht : t ∈ Icc 0 1)
     {x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn}
     (hq : h.normalHessian hn x.proj x.snd x.snd ≤ 0)
@@ -195,9 +225,10 @@ theorem normalHessian_radialDeformation_le {t : ℝ} (ht : t ∈ Icc 0 1)
   rw [normalHessian_radialDeformation]
   exact (radialFactor_bounds hpq hq ht).2.2.1
 
-/-- **The radial deformation does not move a vector further out than `A`.** If
-`Hessₛ (A v, A v) ≤ Hessₛ (v, v) ≤ 0`, then for `t ∈ [0, 1]` the normal Hessian of the radial
-normalization at time `t` is at least `Hessₛ (A v, A v)`. -/
+/-- *The radial deformation does not move a vector further out than {lean}`A`.* If
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v) \le 0`, then for $`t \in [0, 1]`
+the normal Hessian of the radial normalization at time {lean}`t` is at least
+$`\operatorname{Hess}_s(A v, A v)`. -/
 theorem normalHessian_le_normalHessian_radialDeformation {t : ℝ} (ht : t ∈ Icc 0 1)
     {x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn}
     (hq : h.normalHessian hn x.proj x.snd x.snd ≤ 0)
@@ -209,9 +240,9 @@ theorem normalHessian_le_normalHessian_radialDeformation {t : ℝ} (ht : t ∈ I
   rw [normalHessian_radialDeformation]
   exact (radialFactor_bounds hpq hq ht).2.2.2
 
-/-- **The radial deformation restores the normal Hessian.** If
-`Hessₛ (A v, A v) ≤ Hessₛ (v, v) ≤ 0`, the radial deformation at time `1` has the same normal
-Hessian as `v`. -/
+/-- *The radial deformation restores the normal Hessian.* If
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v) \le 0`, the radial deformation at
+time $`1` has the same normal Hessian as $`v`. -/
 theorem normalHessian_radialDeformation_one
     {x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn}
     (hq : h.normalHessian hn x.proj x.snd x.snd ≤ 0)
@@ -223,9 +254,9 @@ theorem normalHessian_radialDeformation_one
   rw [normalHessian_radialDeformation, sub_self, zero_add, one_mul]
   exact sq_sqrt_div_mul hpq hq
 
-/-- **The radial deformation keeps nonzero vectors nonzero.** If
-`Hessₛ (A v, A v) ≤ Hessₛ (v, v) < 0`, then for `t ∈ [0, 1]` the radial deformation of `v` at
-time `t` is nonzero. -/
+/-- *The radial deformation keeps nonzero vectors nonzero.* If
+$`\operatorname{Hess}_s(A v, A v) \le \operatorname{Hess}_s(v, v) < 0`, then for $`t \in [0, 1]` the
+radial deformation of $`v` at time {lean}`t` is nonzero. -/
 theorem radialDeformation_snd_ne_zero {t : ℝ} (ht : t ∈ Icc 0 1)
     {x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn}
     (hq : h.normalHessian hn x.proj x.snd x.snd < 0)
@@ -250,10 +281,10 @@ theorem radialDeformation_snd_mem_negativeNormalSpace (t : ℝ)
 variable [FiniteDimensional ℝ E]
 
 variable {g} in
-/-- **The radial normalization of a map preserving `ν⁻` stays in `ν⁻` at the same level.** If `A`
-maps the negative normal spaces into themselves and does not raise the normal Hessian on them, then
-for `v ∈ ν⁻` its radial deformation at time `1` lies in `ν⁻` and has the same normal Hessian as
-`v`. -/
+/-- *The radial normalization of a map preserving $`\nu^-` stays in $`\nu^-` at the same level.* If
+{lean}`A` maps the negative normal spaces into themselves and does not raise the normal Hessian on
+them, then for $`v \in \nu^-` its radial deformation at time $`1` lies in $`\nu^-` and has the same
+normal Hessian as $`v`. -/
 private theorem radialDeformation_one_mem_negativeNormalSpace_and_normalHessian_eq
     (hAν : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s, A s v ∈ h.negativeNormalSpace hn g s)
     (hAQ : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s,
@@ -270,9 +301,9 @@ private theorem radialDeformation_one_mem_negativeNormalSpace_and_normalHessian_
       (h.normalHessian_apply_self_nonpos_of_mem_negativeNormalSpace hn g hx) (hAQ _ _ hx)⟩
 
 variable {g} in
-/-- **The radial normalization is a self-map of the negative disc bundle.** If `A` maps the
+/-- *The radial normalization is a self-map of the negative disc bundle.* If {lean}`A` maps the
 negative normal spaces into themselves and does not raise the normal Hessian on them, its radial
-deformation at time `1` maps the negative disc bundle `D_ε` into itself. -/
+deformation at time $`1` maps the negative disc bundle $`D_{\varepsilon}` into itself. -/
 theorem mapsTo_radialDeformation_one_negativeDiscBundle
     (hAν : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s, A s v ∈ h.negativeNormalSpace hn g s)
     (hAQ : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s,
@@ -285,9 +316,9 @@ theorem mapsTo_radialDeformation_one_negativeDiscBundle
   exact ⟨hν, hQ ▸ hx.2⟩
 
 variable {g} in
-/-- **The radial normalization is a self-map of the negative sphere bundle.** If `A` maps the
+/-- *The radial normalization is a self-map of the negative sphere bundle.* If {lean}`A` maps the
 negative normal spaces into themselves and does not raise the normal Hessian on them, its radial
-deformation at time `1` maps the negative sphere bundle `S_ε` into itself. -/
+deformation at time $`1` maps the negative sphere bundle $`S_{\varepsilon}` into itself. -/
 theorem mapsTo_radialDeformation_one_negativeSphereBundle
     (hAν : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s, A s v ∈ h.negativeNormalSpace hn g s)
     (hAQ : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s,
@@ -315,11 +346,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsCriticalSubmanifold
 
-/-- **The radial deformation is continuous on the negative normal bundle.** Let `A` be a
+/-- *The radial deformation is continuous on the negative normal bundle.* Let {lean}`A` be a
 fibrewise linear map of the normal bundle of a critical submanifold, continuous on the total space,
-which does not raise the normal Hessian on the negative normal spaces of a fibre metric `g`. Then
-`(t, v) ↦ N_t v`, the radial deformation of `A` at time `t`, is continuous on `[0, 1]` times the
-negative normal vectors. -/
+which does not raise the normal Hessian on the negative normal spaces of a fibre metric {lean}`g`.
+Then $`(t, v) \mapsto N_t v`, the radial deformation of {lean}`A` at time $`t`, is continuous on
+$`[0, 1]` times the negative normal vectors. -/
 theorem continuousOn_radialDeformation (h : i.IsCriticalSubmanifold f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
@@ -384,8 +415,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 namespace IsNondegenerateCriticalSubmanifold
 
 /-- Over a compact Morse–Bott submanifold, the radial deformation of a fibrewise linear map
-preserving the negative normal bundle and not raising the normal Hessian on it maps `[0, 1]` times
-every small negative disc bundle into a given open neighbourhood `O` of the zero section. -/
+preserving the negative normal bundle and not raising the normal Hessian on it maps $`[0, 1]` times
+every small negative disc bundle into a given open neighbourhood {lean}`O` of the zero section. -/
 private theorem exists_pos_radialDeformation_mem
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -439,20 +470,22 @@ private theorem exists_pos_radialDeformation_mem
   simp only [U, mem_ofPred_eq] at hU
   linarith
 
-/-- **Radially normalizing a fibrewise linear map, read through a normal form.** Let `i`
-be a compact nondegenerate critical submanifold of a smooth function `f` on a boundaryless
-manifold, with a smooth fibre metric `g` on its normal bundle. Let `Θ` be a map from the total
-space of the normal bundle to `M`, continuous on an open neighbourhood `O` of the zero section,
-with `f (Θ x) = c + ½ Hessₛ (x, x)` on `O`. Let `A` be a fibrewise linear map of the normal bundle,
-continuous on the total space, mapping the negative normal bundle into itself and not raising the
-normal Hessian on it.
+/-- *Radially normalizing a fibrewise linear map, read through a normal form.* Let {lean}`i` be a
+compact nondegenerate critical submanifold of a smooth function {lean}`f` on a boundaryless
+manifold, with a smooth fibre metric {lean}`g` on its normal bundle. Let {lean}`Θ` be a map from the
+total space of the normal bundle to {lean}`M`, continuous on an open neighbourhood {lean}`O` of the
+zero section, with $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on {lean}`O`. Let
+{lean}`A` be a fibrewise linear map of the normal bundle, continuous on the total space, mapping the
+negative normal bundle into itself and not raising the normal Hessian on it.
 
-Then there is a `δ > 0` such that for every `ε ≤ δ` the radial deformation `N_t` of `A` maps
-`[0, 1]` times the negative disc bundle `D_ε` into `O`, and `(t, v) ↦ Θ (N_t v)` is a homotopy
-`H` on `D_ε` from `v ↦ Θ (A v)` to `v ↦ Θ (N₁ v)` with `f (H (t, v)) ≤ c + ½ Hessₛ (v, v)`. In
-particular `H` keeps the negative sphere bundle `S_ε` in the sublevel `{f ≤ c - ε}`, while `N₁`
-maps `D_ε` and `S_ε` into themselves
-(`IsCriticalSubmanifold.mapsTo_radialDeformation_one_negativeDiscBundle`). -/
+Then there is a $`\delta > 0` such that for every $`\varepsilon \le \delta` the radial deformation
+$`N_t` of {lean}`A` maps $`[0, 1]` times the negative disc bundle $`D_{\varepsilon}` into {lean}`O`,
+and $`(t, v) \mapsto \Theta(N_t v)` is a homotopy {lean}`H` on $`D_{\varepsilon}` from
+$`v \mapsto \Theta(A v)` to $`v \mapsto \Theta(N_1 v)` with
+$`f(H(t, v)) \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. In particular {lean}`H` keeps the
+negative sphere bundle $`S_{\varepsilon}` in the sublevel $`\{f \le c - \varepsilon\}`, while $`N_1`
+maps $`D_{\varepsilon}` and $`S_{\varepsilon}` into themselves
+({name}`IsCriticalSubmanifold.mapsTo_radialDeformation_one_negativeDiscBundle`). -/
 theorem exists_homotopy_negativeDiscBundle_radialDeformation
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')

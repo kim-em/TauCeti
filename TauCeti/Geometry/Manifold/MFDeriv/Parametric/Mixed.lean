@@ -10,31 +10,35 @@ import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed derivatives of parametrized maps on manifolds
 
-Let `F : G → M → F'` be a family of functions on a manifold `M`, parametrized by a normed space
-`G` and jointly `C²` at `(a, x)`. The differential of `F r` at `x`, applied to a tangent vector
-`v`, is a function of the parameter `r`, and the parameter derivative `y ↦ ∂_b F (a, y)` in a
-direction `b` is a function on `M`. This file proves that the two mixed derivatives agree:
+Let $`F : G \to M \to F'` be a family of functions on a manifold $`M`, parametrized by a normed
+space $`G` and jointly $`C^2` at $`(a, x)`. The differential of $`F(r)` at $`x`, applied to a
+tangent vector $`v`, is a function of the parameter $`r`, and the parameter derivative
+$`y \mapsto \partial_b F(a, y)` in a direction $`b` is a function on $`M`. This file proves that the
+two mixed derivatives agree:
 
-`∂_b (d (F r) x v) |_(r = a) = d (∂_b F (a, ·)) x v`
+$`\partial_b \, d(F(r), x, v) \big|_{r = a} = d(\partial_b F(a, \cdot), x, v)`
 
-(`TauCeti.Manifold.fderiv_mvfderiv_apply`). It is the symmetry of the mixed second derivative of
-a function on the product `G × M`, read with the manifold differential in the `M` variable. The
-proof restricts the family to the line `t ↦ a + t • b` through `a` and applies the one-parameter
-statement `TauCeti.Manifold.hasDerivAt_mvfderiv_apply`. By induction on the order, parameter
-derivatives of every order `n` commute with the differential in the `M` variable for a jointly
-`C^(n + 2)` family:
+({forward}`TauCeti.Manifold.fderiv_mvfderiv_apply`). It is the symmetry of the mixed second
+derivative of a function on the product $`G \times M`, read with the manifold differential in the
+$`M` variable. The proof restricts the family to the line $`t \mapsto a + t \cdot b` through $`a`
+and applies the one-parameter statement {name}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply`. By
+induction on the order, parameter derivatives of every order $`n` commute with the differential in
+the $`M` variable for a jointly $`C^{n + 2}` family:
 
-`∂_b^n (d (F r) x v) |_(r = a) = d (∂_b^n F (a, ·)) x v`
+$`\partial_b^n \, d(F(r), x, v) \big|_{r = a} = d(\partial_b^n F(a, \cdot), x, v)`
 
-(`TauCeti.Manifold.iteratedFDeriv_mvfderiv_apply`).
+({forward}`TauCeti.Manifold.iteratedFDeriv_mvfderiv_apply`).
 
-For a manifold parameter, `TauCeti.Manifold.mdifferentiableAt_mvfderiv_param_apply` gives spatial
-differentiability of the parameter derivative in any tangent direction.
-`TauCeti.Manifold.hasDerivAt_mvfderiv_apply_comp` commutes spatial differentiation with the
+For a manifold parameter, {forward}`TauCeti.Manifold.mdifferentiableAt_mvfderiv_param_apply` gives
+spatial differentiability of the parameter derivative in any tangent direction.
+{forward}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply_comp` commutes spatial differentiation with the
 derivative along a differentiable parameter path.
 
 ## References
@@ -58,10 +62,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {F : G → M → F'} {a : G} {x : M}
 
-/-- **Mixed derivatives in a vector-space parameter.** If a family `F : G → M → F'` is jointly
-`C²` at `(a, x)` (analytic, over a field other than `ℝ` or `ℂ`), then the derivative at `a` in
-the direction `b` of the differential of `F r` at `x`, applied to `v`, is the differential at `x`
-of the parameter derivative `y ↦ ∂_b F (a, y)`, applied to `v`. -/
+/-- *Mixed derivatives in a vector-space parameter.* If a family $`F : G \to M \to F'` is jointly
+$`C^2` at $`(a, x)` (analytic, over a field other than $`\mathbb{R}` or $`\mathbb{C}`), then the
+derivative at {lean}`a` in the direction {lean}`b` of the differential of $`F(r)` at {lean}`x`,
+applied to {lean}`v`, is the differential at {lean}`x` of the parameter derivative
+$`y \mapsto \partial_b F(a, y)`, applied to {lean}`v`. -/
 theorem fderiv_mvfderiv_apply
     (hF : ContMDiffAt (𝓘(𝕜, G).prod I) 𝓘(𝕜, F') (minSmoothness 𝕜 2) (uncurry F) (a, x))
     (v : TangentSpace I x) (b : G) :
@@ -104,10 +109,11 @@ theorem fderiv_mvfderiv_apply
     exact (hy'.hasFDerivAt.comp_hasDerivAt_of_eq 0 (hline 0) (by simp)).deriv
   rw [hgerm.mvfderiv_eq]
 
-/-- **Iterated mixed derivatives in a vector-space parameter.** If a family `F : G → M → F'` is
-jointly `C^(n + 2)` (analytic, over a field other than `ℝ` or `ℂ`), then the `n`-th derivative at
-`a` in the directions `b` of the differential of `F r` at `x`, applied to `v`, is the differential
-at `x` of the `n`-th parameter derivative `y ↦ ∂_b^n F (a, y)`, applied to `v`. -/
+/-- *Iterated mixed derivatives in a vector-space parameter.* If a family $`F : G \to M \to F'` is
+jointly $`C^{n + 2}` (analytic, over a field other than $`\mathbb{R}` or $`\mathbb{C}`), then the
+{lean}`n`-th derivative at {lean}`a` in the directions {lean}`b` of the differential of $`F(r)` at
+{lean}`x`, applied to {lean}`v`, is the differential at {lean}`x` of the {lean}`n`-th parameter
+derivative $`y \mapsto \partial_b^n F(a, y)`, applied to {lean}`v`. -/
 theorem iteratedFDeriv_mvfderiv_apply {n : ℕ}
     (hF : ContMDiff (𝓘(𝕜, G).prod I) 𝓘(𝕜, F') (minSmoothness 𝕜 (n + 2)) (uncurry F))
     (v : TangentSpace I x) (b : Fin n → G) :

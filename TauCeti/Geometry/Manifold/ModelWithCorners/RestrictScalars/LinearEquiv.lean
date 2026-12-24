@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars and linear changes of model coordinates
 
@@ -17,7 +19,7 @@ linear equivalence. The model equality identifies both atlases on their existing
 after rewriting it, their comparison is Mathlib's identity diffeomorphism.
 
 For changes of manifold model coordinates, see Kobayashi--Nomizu,
-*Foundations of Differential Geometry*, Volume I, Chapter I.
+_Foundations of Differential Geometry_, Volume I, Chapter I.
 -/
 
 public section

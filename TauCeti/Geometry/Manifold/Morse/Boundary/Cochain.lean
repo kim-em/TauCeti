@@ -12,85 +12,110 @@ import TauCeti.Algebra.Category.ModuleCat.Injective.Semisimple
 import TauCeti.Algebra.Homology.CochainComplex.Antidiagonal
 import TauCeti.Geometry.Manifold.Morse.Boundary.Duality
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse cochain complex and duality for the opposite function
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n` and `X` a
-Morse–Smale pseudo-gradient adapted to `f`. The **mod-two Morse cochain complex**
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex`) is the cochain complex
-`Hom(CM_*(f), 𝔽₂)` of linear forms on the mod-two Morse chains, with differential `δa = a ∘ ∂`,
-Mathlib's `ChainComplex.linearYonedaObj` of the Morse chain complex. Its cohomology is the mod-two
-Morse cohomology of `(f, X)`. A cochain of degree `i` extends by zero to a linear form on all
-Morse chains (`IsMorseSmale.morseCochainExtension`), and a linear form on all Morse chains
-restricts to a cochain of each degree (`IsMorseSmale.morseCochainRestriction`); since the total
-Morse boundary lowers the index by exactly one, both intertwine the coboundary with
-precomposition by the total Morse boundary. Since `𝔽₂` is a field, the Kronecker pairing
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n` and $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`. The *mod-two Morse cochain complex*
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex`) is the cochain complex
+$`\operatorname{Hom}(CM_*(f), \mathbb{F}_2)` of linear forms on the mod-two Morse chains, with
+differential $`\delta a = a \circ \partial`, Mathlib's {name}`ChainComplex.linearYonedaObj` of the
+Morse chain complex. Its cohomology is the mod-two Morse cohomology of $`(f, X)`. A cochain of
+degree $`i` extends by zero to a linear form on all Morse chains
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension)}`IsMorseSmale.morseCochainExtension`),
+and a linear form on all Morse chains restricts to a cochain of each degree
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainRestriction)}`IsMorseSmale.morseCochainRestriction`);
+since the total Morse boundary lowers the index by exactly one, both intertwine the coboundary with
+precomposition by the total Morse boundary. Since $`\mathbb{F}_2` is a field, the Kronecker pairing
 identifies the Morse cohomology with the dual of the mod-two Morse homology
-(`IsMorseSmale.morseCohomologyEquiv`), so the two have the same dimension in each degree.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquiv)}`IsMorseSmale.morseCohomologyEquiv`),
+so the two have the same dimension in each degree.
 
-The opposite function `-f`, with the pseudo-gradient `-X`, has the same critical points, with
-Morse indices `n - ind_f`, and the trajectories of `-X` are those of `X` run backwards
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Opposite`). Reading a cochain of `f` in degree `i` as
-the chain of `-f` with the same values on the critical points
-(`IsMorseSmale.morseCochainToNegChain`) identifies the cochain module of `f` in degree `i` with the
-chain module of `-f` in degree `k` whenever `i + k = n`
-(`IsMorseSmale.bijective_morseCochainToNegChain`). There it inverts the identification of chains
-of `-f` with cochains of `f` of `TauCeti.Geometry.Manifold.Morse.Boundary.Duality`, built on the
-index reversal `TauCeti.IsMorse.criticalPointsIndexNegEquiv`
-(`IsMorseSmale.toDual_domLCongr_morseCochainToNegChain`), so the transposition identity
-`IsMorseSmale.toDual_comp_morseBoundaryAt_neg` shows that it carries the Morse coboundary of `f`
-to the Morse boundary of `-f` (`IsMorseSmale.morseCochainToNegChain_d_comp`). Hence the Morse
-cohomology of `f` in degree `i` is isomorphic to the Morse homology of `-f` in degree `n - i`
-(`IsMorseSmale.morseCohomologyEquivNegHomology`, an instance of
-`CochainComplex.homologyIsoOfAntidiagonal`): the Morse complex of `-f` is the dual of the Morse
-complex of `f`, reindexed by `k ↦ n - k`. This refines the equality of dimensions
-`IsMorseSmale.finrank_homology_morseComplex_neg` of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Duality`, proved there by rank–nullity, to an explicit
-isomorphism with the Morse cohomology of `f`. This comparison of `-f` with `f` needs no
-orientation of `M`; with integral coefficients it also involves the orientations of the unstable
+The opposite function $`-f`, with the pseudo-gradient $`-X`, has the same critical points, with
+Morse indices $`n - \operatorname{ind}_f`, and the trajectories of $`-X` are those of $`X` run
+backwards ({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Opposite`). Reading a cochain of $`f`
+in degree $`i` as the chain of $`-f` with the same values on the critical points
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainToNegChain)}`IsMorseSmale.morseCochainToNegChain`)
+identifies the cochain module of $`f` in degree $`i` with the chain module of $`-f` in degree $`k`
+whenever $`i + k = n`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.bijective_morseCochainToNegChain)}`IsMorseSmale.bijective_morseCochainToNegChain`).
+There it inverts the identification of chains of $`-f` with cochains of $`f` of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Duality`, built on the index reversal
+{name}`TauCeti.IsMorse.criticalPointsIndexNegEquiv`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_domLCongr_morseCochainToNegChain)}`IsMorseSmale.toDual_domLCongr_morseCochainToNegChain`),
+so the transposition identity
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundaryAt_neg)}`IsMorseSmale.toDual_comp_morseBoundaryAt_neg`
+shows that it carries the Morse coboundary of $`f` to the Morse boundary of $`-f`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainToNegChain_d_comp)}`IsMorseSmale.morseCochainToNegChain_d_comp`).
+Hence the Morse cohomology of $`f` in degree $`i` is isomorphic to the Morse homology of $`-f` in
+degree $`n - i`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquivNegHomology)}`IsMorseSmale.morseCohomologyEquivNegHomology`,
+an instance of {name}`CochainComplex.homologyIsoOfAntidiagonal`): the Morse complex of $`-f` is the
+dual of the Morse complex of $`f`, reindexed by $`k \mapsto n - k`. This refines the equality of
+dimensions
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_morseComplex_neg)}`IsMorseSmale.finrank_homology_morseComplex_neg`
+of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Duality`, proved there by rank–nullity, to an
+explicit isomorphism with the Morse cohomology of $`f`. This comparison of $`-f` with $`f` needs no
+orientation of $`M`; with integral coefficients it also involves the orientations of the unstable
 manifolds.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `morseCochainComplex`: the mod-two Morse cochain complex, with
-  `morseCochainComplex_d_hom_hom_apply` evaluating the coboundary `δa = a ∘ ∂` on a chain.
-* `morseCochainExtension`: a cochain of degree `i` extended by zero to a linear form on all Morse
-  chains, with `morseCochainExtension_d`: the extension of `δa` is the extension of `a` composed
-  with the total Morse boundary.
-* `morseCochainRestriction`: a linear form on all Morse chains restricted to a cochain of degree
-  `n`, with `morseCochainComplex_d_morseCochainRestriction`: the coboundary of a restriction is the
-  restriction of the composite with the total Morse boundary, and
-  `morseCochainExtension_morseCochainRestriction`: extension by zero undoes restriction on forms
-  vanishing off index `n`.
-* `morseCochainExtension_comp_morseBoundary_eq_zero_iff`: a cochain is a cocycle exactly when its
-  extension by zero vanishes on boundaries, and
-  `morseCochainRestriction_comp_morseBoundary_mem_range`: the restriction of a form composed with
-  the total Morse boundary is a coboundary.
-* `morseCohomologyEquiv`: the Kronecker pairing identifies the Morse cohomology in degree `i` with
-  the dual of the Morse homology in degree `i` (`morseCohomologyEquiv_apply`).
-* `finrank_homology_morseCochainComplex`: the Morse cohomology and homology have the same
-  dimension in each degree.
-* `isZero_homology_morseCochainComplex_of_finrank_lt`: the Morse cohomology vanishes above the
-  dimension.
-* `morseCochainToNegChain`: a cochain of `f` read as a chain of `-f`.
-* `toDual_domLCongr_morseCochainToNegChain`: in complementary degrees it inverts the
-  identification of chains of `-f` with cochains of `f` of `toDual_comp_morseBoundaryAt_neg`.
-* `bijective_morseCochainToNegChain`: in complementary degrees it is an isomorphism.
-* `morseCochainToNegChain_d_comp`, `morseCochainComplex_d_comp_ofHom`: it carries the Morse
-  coboundary of `f` to the Morse boundary of `-f`.
-* `morseCohomologyEquivNegHomology`: the Morse cohomology of `f` in degree `i` is the Morse homology
-  of `-f` in degree `k`, for `i + k = n`; `morseCohomologyEquivNegHomology_homologyπ` computes it
-  on the class of a cocycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex)}`morseCochainComplex`:
+  the mod-two Morse cochain complex, with
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex_d_hom_hom_apply)}`morseCochainComplex_d_hom_hom_apply`
+  evaluating the coboundary $`\delta a = a \circ \partial` on a chain.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension)}`morseCochainExtension`:
+  a cochain of degree $`i` extended by zero to a linear form on all Morse chains, with
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension_d)}`morseCochainExtension_d`:
+  the extension of $`\delta a` is the extension of $`a` composed with the total Morse boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainRestriction)}`morseCochainRestriction`:
+  a linear form on all Morse chains restricted to a cochain of degree $`n`, with
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex_d_morseCochainRestriction)}`morseCochainComplex_d_morseCochainRestriction`:
+  the coboundary of a restriction is the restriction of the composite with the total Morse boundary,
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension_morseCochainRestriction)}`morseCochainExtension_morseCochainRestriction`:
+  extension by zero undoes restriction on forms vanishing off index $`n`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension_comp_morseBoundary_eq_zero_iff)}`morseCochainExtension_comp_morseBoundary_eq_zero_iff`:
+  a cochain is a cocycle exactly when its extension by zero vanishes on boundaries, and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainRestriction_comp_morseBoundary_mem_range)}`morseCochainRestriction_comp_morseBoundary_mem_range`:
+  the restriction of a form composed with the total Morse boundary is a coboundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquiv)}`morseCohomologyEquiv`:
+  the Kronecker pairing identifies the Morse cohomology in degree $`i` with the dual of the Morse
+  homology in degree $`i`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquiv_apply)}`morseCohomologyEquiv_apply`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_morseCochainComplex)}`finrank_homology_morseCochainComplex`:
+  the Morse cohomology and homology have the same dimension in each degree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isZero_homology_morseCochainComplex_of_finrank_lt)}`isZero_homology_morseCochainComplex_of_finrank_lt`:
+  the Morse cohomology vanishes above the dimension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainToNegChain)}`morseCochainToNegChain`:
+  a cochain of $`f` read as a chain of $`-f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_domLCongr_morseCochainToNegChain)}`toDual_domLCongr_morseCochainToNegChain`:
+  in complementary degrees it inverts the identification of chains of $`-f` with cochains of $`f` of
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundaryAt_neg)}`toDual_comp_morseBoundaryAt_neg`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.bijective_morseCochainToNegChain)}`bijective_morseCochainToNegChain`:
+  in complementary degrees it is an isomorphism.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainToNegChain_d_comp)}`morseCochainToNegChain_d_comp`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainComplex_d_comp_ofHom)}`morseCochainComplex_d_comp_ofHom`:
+  it carries the Morse coboundary of $`f` to the Morse boundary of $`-f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquivNegHomology)}`morseCohomologyEquivNegHomology`:
+  the Morse cohomology of $`f` in degree $`i` is the Morse homology of $`-f` in degree $`k`, for
+  $`i + k = n`;
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquivNegHomology_homologyπ)}`morseCohomologyEquivNegHomology_homologyπ`
+  computes it on the class of a cocycle.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` is the dual complex,
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` is the dual complex,
   and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex and Poincaré duality).
 -/
 
@@ -116,11 +141,12 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
 
 /-! ### The Morse cochain complex -/
 
-/-- **The mod-two Morse cochain complex.** The cochain complex of `ZMod 2`-vector spaces whose term
-in degree `i` is the space of linear forms on the mod-two Morse chains of index `i`, with
-differential `δa = a ∘ ∂` given by precomposition with the Morse boundary. Its cohomology is the
-mod-two Morse cohomology of `f` and the pseudo-gradient. The coefficients `ULift (ZMod 2)` are
-`ZMod 2` lifted to the universe of `M`, in which the Morse chains live. -/
+/-- *The mod-two Morse cochain complex.* The cochain complex of {lean}`ZMod 2`-vector spaces whose
+term in degree $`i` is the space of linear forms on the mod-two Morse chains of index $`i`, with
+differential $`\delta a = a \circ \partial` given by precomposition with the Morse boundary. Its
+cohomology is the mod-two Morse cohomology of {lean}`f` and the pseudo-gradient. The coefficients
+{lean}`ULift (ZMod 2)` are {lean}`ZMod 2` lifted to the universe of {lean}`M`, in which the Morse
+chains live. -/
 -- The body is exposed so that the terms of the complex compute to spaces of linear forms on the
 -- Morse chains, which the statements of `morseCochainComplex_X` and `morseCochainComplex_d_apply`
 -- need.
@@ -128,24 +154,24 @@ mod-two Morse cohomology of `f` and the pseudo-gradient. The coefficients `ULift
 noncomputable def morseCochainComplex : CochainComplex (ModuleCat (ZMod 2)) ℕ :=
   (h.morseComplex hf).linearYonedaObj (ZMod 2) (ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2)))
 
-/-- The term of the Morse cochain complex in degree `i` is the space of linear forms on the Morse
-chains of index `i`. -/
+/-- The term of the Morse cochain complex in degree {lean}`i` is the space of linear forms on the
+Morse chains of index {lean}`i`. -/
 @[simp]
 theorem morseCochainComplex_X (i : ℕ) :
     (h.morseCochainComplex hf).X i = ModuleCat.of (ZMod 2)
       ((h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) :=
   (rfl)
 
-/-- The Morse coboundary of a cochain `a` of index `i` is `a ∘ ∂`, its composite with the Morse
-boundary from index `i + 1`. -/
+/-- The Morse coboundary of a cochain {lean}`a` of index {lean}`i` is $`a \circ \partial`, its
+composite with the Morse boundary from index $`i + 1`. -/
 @[simp]
 theorem morseCochainComplex_d_apply (i : ℕ)
     (a : (h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) :
     (h.morseCochainComplex hf).d i (i + 1) a = (h.morseComplex hf).d (i + 1) i ≫ a :=
   (rfl)
 
-/-- The Morse coboundary of a cochain `a` of index `i`, evaluated on a chain `c` of index `i + 1`,
-is the value of `a` on the graded Morse boundary of `c`. -/
+/-- The Morse coboundary of a cochain {lean}`a` of index {lean}`i`, evaluated on a chain {lean}`c`
+of index $`i + 1`, is the value of {lean}`a` on the graded Morse boundary of {lean}`c`. -/
 @[simp]
 theorem morseCochainComplex_d_hom_hom_apply (i : ℕ) (a : (h.morseCochainComplex hf).X i)
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i + 1} →₀ ZMod 2) :
@@ -155,9 +181,9 @@ theorem morseCochainComplex_d_hom_hom_apply (i : ℕ) (a : (h.morseCochainComple
   -- than syntactically a morphism, so the rewrites only match up to unfolding these coercions.
   erw [h.morseCochainComplex_d_apply hf i a, ConcreteCategory.comp_apply, morseComplex_d_apply]
 
-/-- **Morse cohomology is dual to Morse homology.** The Kronecker pairing identifies the mod-two
-Morse cohomology in degree `i` with the space of linear forms on the mod-two Morse homology in
-degree `i`. -/
+/-- *Morse cohomology is dual to Morse homology.* The Kronecker pairing identifies the mod-two
+Morse cohomology in degree {lean}`i` with the space of linear forms on the mod-two Morse homology in
+degree {lean}`i`. -/
 noncomputable def morseCohomologyEquiv (i : ℕ) :
     (h.morseCochainComplex hf).homology i ≃ₗ[ZMod 2]
       ((h.morseComplex hf).homology i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) :=
@@ -178,7 +204,7 @@ instance finite_homology_morseCochainComplex (i : ℕ) :
     Module.Finite (ZMod 2) ((h.morseCochainComplex hf).homology i) :=
   Module.Finite.equiv ((h.morseCohomologyEquiv hf i).trans ModuleCat.homLinearEquiv).symm
 
-/-- **The mod-two Morse cohomology and homology have the same dimension** in each degree. -/
+/-- *The mod-two Morse cohomology and homology have the same dimension* in each degree. -/
 theorem finrank_homology_morseCochainComplex (i : ℕ) :
     finrank (ZMod 2) ((h.morseCochainComplex hf).homology i) =
       finrank (ZMod 2) ((h.morseComplex hf).homology i) := by
@@ -186,7 +212,7 @@ theorem finrank_homology_morseCochainComplex (i : ℕ) :
     (LinearEquiv.congrRight ULift.moduleEquiv))).finrank_eq]
   exact Subspace.dual_finrank_eq
 
-/-- The mod-two Morse cohomology vanishes above the dimension of `M`: it is dual to the Morse
+/-- The mod-two Morse cohomology vanishes above the dimension of {lean}`M`: it is dual to the Morse
 homology, which vanishes there. -/
 theorem isZero_homology_morseCochainComplex_of_finrank_lt {i : ℕ} (hi : finrank ℝ E < i) :
     IsZero ((h.morseCochainComplex hf).homology i) := by
@@ -199,9 +225,9 @@ theorem isZero_homology_morseCochainComplex_of_finrank_lt {i : ℕ} (hi : finran
 
 /-! ### Cochains as linear forms on all Morse chains -/
 
-/-- **A Morse cochain as a linear form on all Morse chains.** A mod-two Morse cochain of degree `i`
-extended by zero to a linear form on all mod-two Morse chains: its value on a chain is its value on
-the part of index `i` of the chain (`morseCochainExtension_apply`). -/
+/-- *A Morse cochain as a linear form on all Morse chains.* A mod-two Morse cochain of degree
+{lean}`i` extended by zero to a linear form on all mod-two Morse chains: its value on a chain is its
+value on the part of index {lean}`i` of the chain ({forward}`morseCochainExtension_apply`). -/
 noncomputable def morseCochainExtension (i : ℕ) :
     (h.morseCochainComplex hf).X i →ₗ[ZMod 2]
       ((criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) where
@@ -210,8 +236,8 @@ noncomputable def morseCochainExtension (i : ℕ) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The value of the extension by zero of a cochain `a` of degree `i` on a chain `c` is the value
-of `a` on the part of index `i` of `c`. -/
+/-- The value of the extension by zero of a cochain {lean}`a` of degree {lean}`i` on a chain
+{lean}`c` is the value of {lean}`a` on the part of index {lean}`i` of {lean}`c`. -/
 theorem morseCochainExtension_apply (i : ℕ) (a : (h.morseCochainComplex hf).X i)
     (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) :
     h.morseCochainExtension hf i a c =
@@ -220,8 +246,8 @@ theorem morseCochainExtension_apply (i : ℕ) (a : (h.morseCochainComplex hf).X 
   unfold morseCochainExtension
   rfl
 
-/-- The extension by zero of a cochain `a` of degree `i` takes at a critical point `q` of index `i`
-the value of `a` at `q`. -/
+/-- The extension by zero of a cochain {lean}`a` of degree {lean}`i` takes at a critical point
+{lean}`q` of index {lean}`i` the value of {lean}`a` at {lean}`q`. -/
 @[simp]
 theorem morseCochainExtension_single_of_eq (i : ℕ) (a : (h.morseCochainComplex hf).X i)
     {q : criticalPoints 𝓘(ℝ, E) f} (hq : manifoldMorseIndex 𝓘(ℝ, E) f q = i) :
@@ -230,8 +256,8 @@ theorem morseCochainExtension_single_of_eq (i : ℕ) (a : (h.morseCochainComplex
   rw [morseCochainExtension_apply, Finsupp.subtypeDomain_single_of_pos
     (p := fun x : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f x = i) hq]
 
-/-- The extension by zero of a cochain of degree `i` vanishes at the critical points of index other
-than `i`. -/
+/-- The extension by zero of a cochain of degree {lean}`i` vanishes at the critical points of index
+other than {lean}`i`. -/
 @[simp]
 theorem morseCochainExtension_single_of_ne (i : ℕ) (a : (h.morseCochainComplex hf).X i)
     {q : criticalPoints 𝓘(ℝ, E) f} (hq : manifoldMorseIndex 𝓘(ℝ, E) f q ≠ i) :
@@ -240,8 +266,8 @@ theorem morseCochainExtension_single_of_ne (i : ℕ) (a : (h.morseCochainComplex
     (p := fun x : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f x = i) hq]
   exact congrArg ULift.down (map_zero a.hom)
 
-/-- A linear form on all mod-two Morse chains restricted to the chains of index `n`, as a Morse
-cochain of degree `n`. -/
+/-- A linear form on all mod-two Morse chains restricted to the chains of index {lean}`n`, as a
+Morse cochain of degree {lean}`n`. -/
 noncomputable def morseCochainRestriction (n : ℕ) :
     ((criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) →ₗ[ZMod 2]
       (h.morseCochainComplex hf).X n where
@@ -250,8 +276,8 @@ noncomputable def morseCochainRestriction (n : ℕ) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The value of the restriction of a linear form `φ` on a chain `c` of index `n` is the value of
-`φ` on `c` read as a chain on all critical points. -/
+/-- The value of the restriction of a linear form {lean}`φ` on a chain {lean}`c` of index {lean}`n`
+is the value of {lean}`φ` on {lean}`c` read as a chain on all critical points. -/
 @[simp]
 theorem morseCochainRestriction_hom_apply (n : ℕ)
     (φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
@@ -260,8 +286,8 @@ theorem morseCochainRestriction_hom_apply (n : ℕ)
   unfold morseCochainRestriction
   rfl
 
-/-- **Restriction undoes extension by zero.** Restricting to the chains of index `i` the extension
-by zero of a cochain `a` of degree `i` gives back `a`. -/
+/-- *Restriction undoes extension by zero.* Restricting to the chains of index {lean}`i` the
+extension by zero of a cochain {lean}`a` of degree {lean}`i` gives back {lean}`a`. -/
 @[simp]
 theorem morseCochainRestriction_morseCochainExtension (i : ℕ) (a : (h.morseCochainComplex hf).X i) :
     h.morseCochainRestriction hf i (h.morseCochainExtension hf i a) = a := by
@@ -270,9 +296,9 @@ theorem morseCochainRestriction_morseCochainExtension (i : ℕ) (a : (h.morseCoc
   rw [morseCochainRestriction_hom_apply, morseCochainExtension_apply,
     Finsupp.subtypeDomain_mapDomain_subtype]
 
-/-- **Extension by zero undoes restriction on forms of a single degree.** A linear form `φ` on all
-Morse chains which vanishes at the critical points of index other than `n` is the extension by zero
-of its restriction to the chains of index `n`. -/
+/-- *Extension by zero undoes restriction on forms of a single degree.* A linear form {lean}`φ` on
+all Morse chains which vanishes at the critical points of index other than {lean}`n` is the
+extension by zero of its restriction to the chains of index {lean}`n`. -/
 theorem morseCochainExtension_morseCochainRestriction (n : ℕ)
     {φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2}
     (hφ : ∀ p : criticalPoints 𝓘(ℝ, E) f, manifoldMorseIndex 𝓘(ℝ, E) f p ≠ n →
@@ -285,9 +311,9 @@ theorem morseCochainExtension_morseCochainRestriction (n : ℕ)
       Finsupp.mapDomain_single]
   · rw [morseCochainExtension_single_of_ne _ _ _ _ hp, hφ p hp]
 
-/-- **Restricting to index zero kills boundaries.** The restriction to the chains of index `0` of
-a linear form composed with the total Morse boundary vanishes, since chains of index `0` are
-cycles (`morseBoundary_mapDomain_eq_zero_of_index_zero`). -/
+/-- *Restricting to index zero kills boundaries.* The restriction to the chains of index $`0` of
+a linear form composed with the total Morse boundary vanishes, since chains of index $`0` are
+cycles ({name}`morseBoundary_mapDomain_eq_zero_of_index_zero`). -/
 @[simp]
 theorem morseCochainRestriction_zero_comp_morseBoundary
     (φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) :
@@ -302,8 +328,9 @@ theorem morseCochainRestriction_zero_comp_morseBoundary
   -- the hom-set and `ULift` wrappers by `rfl` is needed to close `0 = (0.hom c).down`.
   rfl
 
-/-- **Extension by zero and the coboundary.** The extension by zero of the coboundary `δa = a ∘ ∂`
-of a cochain `a` is the extension of `a` composed with the total mod-two Morse boundary. -/
+/-- *Extension by zero and the coboundary.* The extension by zero of the coboundary
+$`\delta a = a \circ \partial` of a cochain {lean}`a` is the extension of {lean}`a` composed with
+the total mod-two Morse boundary. -/
 theorem morseCochainExtension_d (i : ℕ) (a : (h.morseCochainComplex hf).X i) :
     h.morseCochainExtension hf (i + 1) (((h.morseCochainComplex hf).d i (i + 1)).hom a) =
       h.morseCochainExtension hf i a ∘ₗ h.morseBoundary hf := by
@@ -311,8 +338,8 @@ theorem morseCochainExtension_d (i : ℕ) (a : (h.morseCochainComplex hf).X i) :
   rw [LinearMap.comp_apply, morseCochainExtension_apply, morseCochainExtension_apply,
     morseCochainComplex_d_hom_hom_apply, morseBoundaryAt_subtypeDomain]
 
-/-- The coboundary of the restriction of a linear form `φ` is the restriction of `φ` composed with
-the total Morse boundary. -/
+/-- The coboundary of the restriction of a linear form {lean}`φ` is the restriction of {lean}`φ`
+composed with the total Morse boundary. -/
 theorem morseCochainComplex_d_morseCochainRestriction (n : ℕ)
     (φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) :
     ((h.morseCochainComplex hf).d n (n + 1)).hom (h.morseCochainRestriction hf n φ) =
@@ -322,8 +349,8 @@ theorem morseCochainComplex_d_morseCochainRestriction (n : ℕ)
   rw [morseCochainComplex_d_hom_hom_apply, morseCochainRestriction_hom_apply,
     morseCochainRestriction_hom_apply, LinearMap.comp_apply, mapDomain_morseBoundaryAt]
 
-/-- **Cocycles extend to forms vanishing on boundaries.** The extension by zero of a cochain `a`
-vanishes on boundaries exactly when `a` is a cocycle. -/
+/-- *Cocycles extend to forms vanishing on boundaries.* The extension by zero of a cochain {lean}`a`
+vanishes on boundaries exactly when {lean}`a` is a cocycle. -/
 theorem morseCochainExtension_comp_morseBoundary_eq_zero_iff {i : ℕ}
     (a : (h.morseCochainComplex hf).X i) :
     h.morseCochainExtension hf i a ∘ₗ h.morseBoundary hf = 0 ↔
@@ -332,9 +359,9 @@ theorem morseCochainExtension_comp_morseBoundary_eq_zero_iff {i : ℕ}
   exact ⟨fun h0 ↦ by rw [← h.morseCochainRestriction_morseCochainExtension hf (i + 1)
     (((h.morseCochainComplex hf).d i (i + 1)).hom a), h0, map_zero], fun h0 ↦ by rw [h0, map_zero]⟩
 
-/-- **Restrictions of forms composed with the boundary are coboundaries.** The restriction to the
-chains of index `n` of a linear form composed with the total Morse boundary is the coboundary of a
-cochain of degree `n - 1`; for `n = 0` it vanishes. -/
+/-- *Restrictions of forms composed with the boundary are coboundaries.* The restriction to the
+chains of index {lean}`n` of a linear form composed with the total Morse boundary is the coboundary
+of a cochain of degree $`n - 1`; for $`n = 0` it vanishes. -/
 theorem morseCochainRestriction_comp_morseBoundary_mem_range (n : ℕ)
     (φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) :
     h.morseCochainRestriction hf n (φ ∘ₗ h.morseBoundary hf) ∈
@@ -344,14 +371,15 @@ theorem morseCochainRestriction_comp_morseBoundary_mem_range (n : ℕ)
     exact Submodule.zero_mem _
   · exact ⟨h.morseCochainRestriction hf n φ, h.morseCochainComplex_d_morseCochainRestriction hf n φ⟩
 
-/-! ### Cochains of `f` as chains of `-f` -/
+/-! ### Cochains of $`f` as chains of $`-f` -/
 
-/-- **A cochain of `f` read as a chain of `-f`.** The coefficient at a critical point `q` of index
-`k` for `-f` of the chain associated with a cochain `a` of `f` of index `i` is the value of `a` on
-`q` when `q` has index `i` for `f`, and `0` otherwise. When `i + k = n` every critical point of
-index `k` for `-f` has index `i` for `f`, and this is an isomorphism
-(`IsMorseSmale.bijective_morseCochainToNegChain`); otherwise it is zero
-(`IsMorseSmale.morseCochainToNegChain_eq_zero`). -/
+/-- *A cochain of {lean}`f` read as a chain of $`-f`.* The coefficient at a critical point $`q` of
+index {lean}`k` for $`-f` of the chain associated with a cochain $`a` of {lean}`f` of index
+{lean}`i` is the value of $`a` on $`q` when $`q` has index {lean}`i` for {lean}`f`, and $`0`
+otherwise. When $`i + k = n` every critical point of index {lean}`k` for $`-f` has index {lean}`i`
+for {lean}`f`, and this is an isomorphism
+({forward}`IsMorseSmale.bijective_morseCochainToNegChain`); otherwise it is zero
+({forward}`IsMorseSmale.morseCochainToNegChain_eq_zero`). -/
 noncomputable def morseCochainToNegChain (i k : ℕ) :
     ((h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) →ₗ[ZMod 2]
       ({q : criticalPoints 𝓘(ℝ, E) (-f) // manifoldMorseIndex 𝓘(ℝ, E) (-f) q = k} →₀ ZMod 2) :=
@@ -381,8 +409,9 @@ noncomputable def morseCochainToNegChain (i k : ℕ) :
         exact (congrArg ULift.down (Pi.smul_apply c (⇑a.hom) _)).trans (ULift.smul_down _ c)
       · simp [hq] }
 
-/-- The coefficient at `q` of the chain of `-f` associated with a cochain `a` of `f` of index `i`
-is the value of `a` on `q` if `q` has index `i` for `f`, and `0` otherwise. -/
+/-- The coefficient at {lean}`q` of the chain of $`-f` associated with a cochain {lean}`a` of
+{lean}`f` of index {lean}`i` is the value of {lean}`a` on {lean}`q` if {lean}`q` has index {lean}`i`
+for {lean}`f`, and $`0` otherwise. -/
 @[simp]
 theorem morseCochainToNegChain_apply {i k : ℕ}
     (a : (h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2)))
@@ -393,8 +422,8 @@ theorem morseCochainToNegChain_apply {i k : ℕ}
       else 0 :=
   (rfl)
 
-/-- When `i + k = n`, the coefficient at `q` of the chain of `-f` associated with a cochain `a` of
-`f` of index `i` is the value of `a` on `q`. -/
+/-- When $`i + k = n`, the coefficient at {lean}`q` of the chain of $`-f` associated with a cochain
+{lean}`a` of {lean}`f` of index {lean}`i` is the value of {lean}`a` on {lean}`q`. -/
 theorem morseCochainToNegChain_apply_of_add_eq {i k : ℕ} (hik : i + k = finrank ℝ E)
     (a : (h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2)))
     (q : {q : criticalPoints 𝓘(ℝ, E) (-f) // manifoldMorseIndex 𝓘(ℝ, E) (-f) q = k}) :
@@ -410,8 +439,8 @@ theorem morseCochainToNegChain_apply_of_add_eq {i k : ℕ} (hik : i + k = finran
   · exact absurd
       (by simpa using (hf.criticalPointsIndexNegEquiv ((add_comm k i).trans hik) q).property) hq
 
-/-- Outside complementary degrees, a cochain of `f` gives the zero chain of `-f`: no critical
-point has index `k` for `-f` and index `i` for `f` unless `i + k = n`. -/
+/-- Outside complementary degrees, a cochain of {lean}`f` gives the zero chain of $`-f`: no critical
+point has index {lean}`k` for $`-f` and index {lean}`i` for {lean}`f` unless $`i + k = n`. -/
 theorem morseCochainToNegChain_eq_zero {i k : ℕ} (hik : i + k ≠ finrank ℝ E) :
     h.morseCochainToNegChain hf i k = 0 := by
   ext a q
@@ -422,9 +451,10 @@ theorem morseCochainToNegChain_eq_zero {i k : ℕ} (hik : i + k ≠ finrank ℝ 
     exact absurd (by rw [← this, q.property, hq, add_comm]) hik
   · rfl
 
-/-- In complementary degrees `i + k = n`, the chain of `-f` associated with a cochain `a` of `f` of
-index `i` is sent back to `a`, with values in `ZMod 2`, by the identification of chains of `-f` with
-cochains of `f` of `IsMorseSmale.toDual_comp_morseBoundaryAt_neg`. -/
+/-- In complementary degrees $`i + k = n`, the chain of $`-f` associated with a cochain {lean}`a` of
+{lean}`f` of index {lean}`i` is sent back to {lean}`a`, with values in {lean}`ZMod 2`, by the
+identification of chains of $`-f` with cochains of {lean}`f` of
+{name}`IsMorseSmale.toDual_comp_morseBoundaryAt_neg`. -/
 theorem toDual_domLCongr_morseCochainToNegChain [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
     {i k : ℕ} (hik : i + k = finrank ℝ E)
     (a : (h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) :
@@ -439,8 +469,8 @@ theorem toDual_domLCongr_morseCochainToNegChain [DecidableEq (criticalPoints �
   change _ = (a (Finsupp.single p 1)).down
   simp [morseCochainToNegChain_apply_of_add_eq h hf hik]
 
-/-- **Cochains of `f` are chains of `-f`.** In complementary degrees `i + k = n`, reading a cochain
-of `f` of index `i` as a chain of `-f` of index `k` is an isomorphism. -/
+/-- *Cochains of {lean}`f` are chains of $`-f`.* In complementary degrees $`i + k = n`, reading a
+cochain of {lean}`f` of index {lean}`i` as a chain of $`-f` of index {lean}`k` is an isomorphism. -/
 theorem bijective_morseCochainToNegChain {i k : ℕ} (hik : i + k = finrank ℝ E) :
     Function.Bijective (h.morseCochainToNegChain hf i k) := by
   classical
@@ -458,10 +488,11 @@ theorem bijective_morseCochainToNegChain {i k : ℕ} (hik : i + k = finrank ℝ 
   rw [he]
   exact e.symm.bijective.comp ψ.bijective
 
-/-- **The coboundary of `f` is the boundary of `-f`.** Reading cochains of `f` as chains of `-f`
-carries the Morse coboundary `a ↦ a ∘ ∂` of `f` from index `i` to index `i + 1` to the mod-two
-Morse boundary of `-f` from index `k + 1` to index `k`. Both count, modulo two, the trajectories of
-`X` between critical points of index `i + 1` and `i` for `f`. -/
+/-- *The coboundary of {lean}`f` is the boundary of $`-f`.* Reading cochains of {lean}`f` as chains
+of $`-f` carries the Morse coboundary $`a \mapsto a \circ \partial` of {lean}`f` from index
+{lean}`i` to index $`i + 1` to the mod-two Morse boundary of $`-f` from index $`k + 1` to index
+{lean}`k`. Both count, modulo two, the trajectories of {lean}`X` between critical points of index
+$`i + 1` and {lean}`i` for {lean}`f`. -/
 theorem morseCochainToNegChain_d_comp (i k : ℕ)
     (a : (h.morseComplex hf).X i ⟶ ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2))) :
     h.morseCochainToNegChain hf (i + 1) k ((h.morseComplex hf).d (i + 1) i ≫ a) =
@@ -489,10 +520,11 @@ theorem morseCochainToNegChain_d_comp (i k : ℕ)
     rw [h.morseCochainToNegChain_eq_zero hf (by omega), h.morseCochainToNegChain_eq_zero hf hik,
       LinearMap.zero_apply, LinearMap.zero_apply, map_zero]
 
-/-- **Reading cochains of `f` as chains of `-f` commutes with the differentials.** It intertwines
-the coboundary of the Morse cochain complex of `f` from index `i` to index `i + 1` with the
-differential of the Morse chain complex of `-f` from index `k + 1` to index `k`. The maps are
-bijective only in complementary degrees (`IsMorseSmale.bijective_morseCochainToNegChain`). -/
+/-- *Reading cochains of {lean}`f` as chains of $`-f` commutes with the differentials.* It
+intertwines the coboundary of the Morse cochain complex of {lean}`f` from index {lean}`i` to index
+$`i + 1` with the differential of the Morse chain complex of $`-f` from index $`k + 1` to index
+{lean}`k`. The maps are bijective only in complementary degrees
+({name}`IsMorseSmale.bijective_morseCochainToNegChain`). -/
 theorem morseCochainComplex_d_comp_ofHom (i k : ℕ) :
     (h.morseCochainComplex hf).d i (i + 1) ≫
         ModuleCat.ofHom (h.morseCochainToNegChain hf (i + 1) k) =
@@ -502,11 +534,12 @@ theorem morseCochainComplex_d_comp_ofHom (i k : ℕ) :
   ext a : 2
   exact h.morseCochainToNegChain_d_comp hf i k a
 
-/-! ### Morse cohomology of `f` is Morse homology of `-f` -/
+/-! ### Morse cohomology of $`f` is Morse homology of $`-f` -/
 
-/-- **Morse cohomology of `f` is Morse homology of `-f`.** For `i + k = n`, reading cochains of `f`
-as chains of `-f` identifies the mod-two Morse cohomology of `f` in degree `i` with the mod-two
-Morse homology of `-f`, for the pseudo-gradient `-X`, in degree `k`. -/
+/-- *Morse cohomology of {lean}`f` is Morse homology of $`-f`.* For $`i + k = n`, reading cochains
+of {lean}`f` as chains of $`-f` identifies the mod-two Morse cohomology of {lean}`f` in degree
+{lean}`i` with the mod-two Morse homology of $`-f`, for the pseudo-gradient $`-X`, in degree
+{lean}`k`. -/
 noncomputable def morseCohomologyEquivNegHomology {i k : ℕ} (hik : i + k = finrank ℝ E) :
     (h.morseCochainComplex hf).homology i ≃ₗ[ZMod 2]
       ((h.neg hf).morseComplex hf.neg).homology k :=
@@ -521,7 +554,8 @@ noncomputable def morseCohomologyEquivNegHomology {i k : ℕ} (hik : i + k = fin
       exact ⟨fun a b ↦ (h.isZero_morseComplex_X_of_finrank_lt hf (by omega)).eq_of_src a b⟩)
     ((h.neg hf).isZero_morseComplex_X_of_finrank_lt hf.neg (by omega)) hik).toLinearEquiv
 
-/-- A cocycle of `f` of index `i`, read as a chain of `-f` of index `k`, is a cycle of `-f`. -/
+/-- A cocycle of {lean}`f` of index {lean}`i`, read as a chain of $`-f` of index {lean}`k`, is a
+cycle of $`-f`. -/
 theorem iCycles_comp_ofHom_morseCochainToNegChain_comp_d (i k : ℕ) :
     ((h.morseCochainComplex hf).iCycles i ≫ ModuleCat.ofHom (h.morseCochainToNegChain hf i k)) ≫
       ((h.neg hf).morseComplex hf.neg).d k (k - 1) = 0 :=
@@ -529,9 +563,9 @@ theorem iCycles_comp_ofHom_morseCochainToNegChain_comp_d (i k : ℕ) :
     (fun i k ↦ ModuleCat.ofHom (h.morseCochainToNegChain hf i k))
     (h.morseCochainComplex_d_comp_ofHom hf) i k
 
-/-- **The identification of Morse cohomology of `f` with Morse homology of `-f` on classes.** For
-`i + k = n`, it sends the class of a cocycle of `f` to the class of the same cocycle read as a
-cycle of `-f`. -/
+/-- *The identification of Morse cohomology of {lean}`f` with Morse homology of $`-f` on classes.*
+For $`i + k = n`, it sends the class of a cocycle of {lean}`f` to the class of the same cocycle read
+as a cycle of $`-f`. -/
 theorem morseCohomologyEquivNegHomology_homologyπ {i k : ℕ} (hik : i + k = finrank ℝ E)
     (x : (h.morseCochainComplex hf).cycles i) :
     h.morseCohomologyEquivNegHomology hf hik ((h.morseCochainComplex hf).homologyπ i x) =

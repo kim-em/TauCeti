@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homology across a Morse–Bott level is that of the negative disc-sphere pair
 
-Let `i : S → M` be a critical submanifold of a function `f` on a Hausdorff, finite-dimensional,
-boundaryless manifold, and let `g` be a fibre metric on its normal bundle. For `ε > 0` let
-`(D_ε, S_ε)` be the negative disc-sphere pair
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePair`).
+Let $`i : S \to M` be a critical submanifold of a function $`f` on a Hausdorff, finite-dimensional,
+boundaryless manifold, and let $`g` be a fibre metric on its normal bundle. For $`\varepsilon > 0`
+let $`(D_{\varepsilon}, S_{\varepsilon})` be the negative disc-sphere pair
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePair`).
 
-* Let `f` be continuous, suppose that the negative normal spaces have continuous local frames, and
-  let `ε > 0` be such that `D_ε` is compact. If a map `Θ` is continuous and injective on `D_ε` and
-  puts `f` there in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, then `(D_ε, S_ε)`
-  has the homology of the lower sublevel with `Θ(D_ε)` attached,
-  `Hₖ(D_ε, S_ε) ≅ Hₖ({f ≤ c - ε} ∪ Θ(D_ε), {f ≤ c - ε})`
-  (`IsCriticalSubmanifold.nonempty_singularHomology_negativeDiscSpherePair_iso_union`).
-* If `i` is a nondegenerate critical submanifold of a smooth `f` on the level `f = c`, `a < c < b`,
-  the band `f⁻¹[a, b]` is compact and all its critical points lie on `i`, then for all small
-  `ε > 0` the relative homology across the level is that of the negative disc-sphere pair,
-  `Hₖ({f ≤ b}, {f ≤ a}) ≅ Hₖ(D_ε, S_ε)`, with coefficients in any abelian category with
-  coproducts (`nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair`, in the namespace
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+* Let $`f` be continuous, suppose that the negative normal spaces have continuous local frames, and
+  let $`\varepsilon > 0` be such that $`D_{\varepsilon}` is compact. If a map $`\Theta` is
+  continuous and injective on $`D_{\varepsilon}` and puts $`f` there in the Morse–Bott normal form
+  $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_S(v, v)`, then
+  $`(D_{\varepsilon}, S_{\varepsilon})` has the homology of the lower sublevel with
+  $`\Theta(D_{\varepsilon})` attached,
+  $`H_k(D_{\varepsilon}, S_{\varepsilon}) \cong H_k(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\})`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.nonempty_singularHomology_negativeDiscSpherePair_iso_union)}`IsCriticalSubmanifold.nonempty_singularHomology_negativeDiscSpherePair_iso_union`).
+* If $`i` is a nondegenerate critical submanifold of a smooth $`f` on the level $`f = c`,
+  $`a < c < b`, the band $`f^{-1}[a, b]` is compact and all its critical points lie on $`i`, then
+  for all small $`\varepsilon > 0` the relative homology across the level is that of the negative
+  disc-sphere pair, $`H_k(\{f \le b\}, \{f \le a\}) \cong H_k(D_{\varepsilon}, S_{\varepsilon})`,
+  with coefficients in any abelian category with coproducts
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair)}`nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair`,
+  in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 Both come from the attachment theorem for the negative disc bundle
-(`IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle` in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair`) and, for the second, the attachment of `D_ε`
-across the level through a Morse–Bott normal form
-(`nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle)}`IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle`
+in {module}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair`) and, for the second, the attachment of
+$`D_{\varepsilon}` across the level through a Morse–Bott normal form
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -69,14 +75,17 @@ variable [IsManifold I 2 M] [IsManifold J 1 S] {n : ℕ∞ω} {i : SmoothEmbeddi
       (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
   {Θ : TotalSpace P (fun s ↦ i.isImmersion.NormalSpace s hn) → M} {c ε : ℝ}
 
-/-- **The negative disc-sphere pair has the homology of its attachment across the level.** Let `i`
-be a critical submanifold of a continuous function `f` on a Hausdorff manifold, let `g` be a fibre
-metric on its normal bundle, and suppose that the negative normal spaces have continuous local
-frames of size `r` and that the negative disc bundle `D_ε`, `ε > 0`, is compact. Let `Θ` be
-continuous and injective on `D_ε` and put `f` there in the Morse–Bott normal form
-`f (Θ v) = c + ½ Hessₛ (v, v)`. Then `(D_ε, S_ε)` has the relative homology of the lower sublevel
-`L = {f ≤ c - ε}` with `Θ(D_ε)` attached: `Hₖ(D_ε, S_ε) ≅ Hₖ(L ∪ Θ(D_ε), L)`, with coefficients in
-any abelian category with coproducts, in every degree. -/
+/-- *The negative disc-sphere pair has the homology of its attachment across the level.* Let
+{lean}`i` be a critical submanifold of a continuous function {lean}`f` on a Hausdorff manifold, let
+{lean}`g` be a fibre metric on its normal bundle, and suppose that the negative normal spaces have
+continuous local frames of size {lean}`r` and that the negative disc bundle $`D_{\varepsilon}`,
+$`\varepsilon > 0`, is compact. Let {lean}`Θ` be continuous and injective on $`D_{\varepsilon}` and
+put {lean}`f` there in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_S(v, v)`. Then
+$`(D_{\varepsilon}, S_{\varepsilon})` has the relative homology of the lower sublevel
+$`L = \{f \le c - \varepsilon\}` with $`\Theta(D_{\varepsilon})` attached:
+$`H_k(D_{\varepsilon}, S_{\varepsilon}) \cong H_k(L \cup \Theta(D_{\varepsilon}), L)`, with
+coefficients in any abelian category with coproducts, in every degree. -/
 theorem nonempty_singularHomology_negativeDiscSpherePair_iso_union (hf : Continuous f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {r : ℕ}
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -130,15 +139,16 @@ namespace IsNondegenerateCriticalSubmanifold
 variable [IsManifold I ∞ M] [SecondCountableTopology M] [J.Boundaryless] [IsManifold J ∞ S]
   [Nonempty S] {i : SmoothEmbedding J I ∞ S M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The relative homology across a Morse–Bott level is that of the negative disc-sphere pair.**
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, with `S` nonempty and `f = c` along
-`i`, and let `g` be a smooth fibre metric on its normal bundle. Let `a < c < b` be such that the
-band `f⁻¹[a, b]` is compact and all its critical points lie on `i`, and suppose that the negative
-normal spaces relative to `g` have continuous local frames of size `r`. Then there is an `ε₀ > 0`
-such that for every `0 < ε < ε₀` the relative homology `Hₖ({f ≤ b}, {f ≤ a})` is isomorphic to
-the homology `Hₖ(D_ε, S_ε)` of the negative disc-sphere pair, with coefficients in any abelian
-category with coproducts, in every degree. -/
+/-- *The relative homology across a Morse–Bott level is that of the negative disc-sphere pair.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` nonempty and
+$`f = c` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on its normal bundle. Let
+$`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and all its critical points lie on
+{lean}`i`, and suppose that the negative normal spaces relative to {lean}`g` have continuous local
+frames of size {lean}`r`. Then there is an $`\varepsilon_0 > 0` such that for every
+$`0 < \varepsilon < \varepsilon_0` the relative homology $`H_k(\{f \le b\}, \{f \le a\})` is
+isomorphic to the homology $`H_k(D_{\varepsilon}, S_{\varepsilon})` of the negative disc-sphere
+pair, with coefficients in any abelian category with coproducts, in every degree. -/
 theorem nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
     (hc : ∀ s, f (i s) = c) (hac : a < c) (hcb : c < b) (hcompact : IsCompact (f ⁻¹' Icc a b))

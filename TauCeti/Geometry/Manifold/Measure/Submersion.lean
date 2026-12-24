@@ -10,45 +10,49 @@ public import TauCeti.Geometry.Manifold.Measure.AE
 public import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.Geometry.Manifold.Measure.Atlas
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submersions pull null sets back to null sets
 
-Let `M` be a manifold modelled on a finite-dimensional real normed space and let `f : M → N` be a
-`C^n` submersion, `1 ≤ n`, in the sense of Mathlib's chart normal form
-(`Manifold.IsSubmersionAt`). Then the preimage under `f` of a null set of `N`
-(`TauCeti.IsNullSet`) is null in `M`, so a property holding almost everywhere on `N` holds at
-`f x` for almost every `x` in `M`. The source and target may have different dimensions, and
-`f` need not be injective, proper or surjective.
+Let $`M` be a manifold modelled on a finite-dimensional real normed space and let $`f : M \to N` be
+a $`C^n` submersion, $`1 \le n`, in the sense of Mathlib's chart normal form
+({name}`Manifold.IsSubmersionAt`). Then the preimage under $`f` of a null set of $`N`
+({name}`TauCeti.IsNullSet`) is null in $`M`, so a property holding almost everywhere on $`N` holds
+at $`f(x)` for almost every $`x` in $`M`. The source and target may have different dimensions, and
+$`f` need not be injective, proper or surjective.
 
-In the normal-form charts `f` reads as a surjective linear projection, which pulls back Haar-null
-sets to Haar-null sets (`LinearMap.quasiMeasurePreserving_of_surjective`); nullity is local
-(`TauCeti.isNullSet_iff_forall_exists_nhds`), so the chart statements assemble without a
-countability assumption on `M`. For maps between finite-dimensional manifolds with boundaryless
+In the normal-form charts $`f` reads as a surjective linear projection, which pulls back Haar-null
+sets to Haar-null sets ({name}`LinearMap.quasiMeasurePreserving_of_surjective`); nullity is local
+({name}`TauCeti.isNullSet_iff_forall_exists_nhds`), so the chart statements assemble without a
+countability assumption on $`M`. For maps between finite-dimensional manifolds with boundaryless
 source, the normal form is supplied by surjectivity of the differential
-(`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv`).
+({name}`ContMDiffOn.isSubmersionAtOfComplement_of_surjective_mfderiv`).
 
-The hypothesis `1 ≤ n` cannot be dropped: a `C⁰` submersion is a topological projection, and
-homeomorphisms of `ℝ` need not preserve null sets. Nor can submersions be replaced by `C¹` maps: a
-constant map `ℝ → ℝ` has the non-null preimage `ℝ` of a point.
+The hypothesis $`1 \le n` cannot be dropped: a $`C^0` submersion is a topological projection, and
+homeomorphisms of $`\mathbb{R}` need not preserve null sets. Nor can submersions be replaced by
+$`C^1` maps: a constant map $`\mathbb{R} \to \mathbb{R}` has the non-null preimage $`\mathbb{R}` of
+a point.
 
 ## Main results
 
-* `TauCeti.IsNullSet.inter_preimage_of_isSubmersionAt`: the points of `f ⁻¹' s` at which `f` is a
-  submersion form a null set, when `s` is null.
-* `TauCeti.IsNullSet.preimage_of_isSubmersionAt`: a map that is a submersion at every point has
-  null preimages of null sets.
-* `Manifold.IsSubmersion.isNullSet_preimage`, `Manifold.IsSubmersion.tendsto_ae`: a submersion has
-  null preimages of null sets, and pulls back the almost-everywhere filter.
-* `TauCeti.IsNullSet.inter_preimage_of_surjective_mfderiv`: the same for a map that is `C¹` on an
-  open set, at the points where its differential is surjective, between finite-dimensional
-  manifolds with boundaryless source.
-* `IsLocalDiffeomorph.isNullSet_preimage`: a `C¹` local diffeomorphism with boundaryless
+* {forward}`TauCeti.IsNullSet.inter_preimage_of_isSubmersionAt`: the points of
+  {forward_lean}`f ⁻¹' s` at which $`f` is a submersion form a null set, when $`s` is null.
+* {forward}`TauCeti.IsNullSet.preimage_of_isSubmersionAt`: a map that is a submersion at every point
+  has null preimages of null sets.
+* {forward}`Manifold.IsSubmersion.isNullSet_preimage`, {forward}`Manifold.IsSubmersion.tendsto_ae`:
+  a submersion has null preimages of null sets, and pulls back the almost-everywhere filter.
+* {forward}`TauCeti.IsNullSet.inter_preimage_of_surjective_mfderiv`: the same for a map that is
+  $`C^1` on an open set, at the points where its differential is surjective, between
+  finite-dimensional manifolds with boundaryless source.
+* {forward}`IsLocalDiffeomorph.isNullSet_preimage`: a $`C^1` local diffeomorphism with boundaryless
   finite-dimensional source has null preimages of null sets.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 6 (sets of measure zero in manifolds).
 -/
 
@@ -88,9 +92,9 @@ private theorem IsNullSet.preimage_inter_domChart_source {F : Type*} [NormedAddC
   rintro _ ⟨y, ⟨hys, hy⟩, rfl⟩
   exact ⟨f y, ⟨hys, h.source_subset_preimage_source hy⟩, h.codChart_extend_apply hy⟩
 
-/-- **Submersions pull null sets back to null sets.** If `s` is null in `N`, the points of `t`
-mapped into `s` form a null set of `M`, provided `f` is a `C^n` submersion, `1 ≤ n`, at each of
-them. -/
+/-- *Submersions pull null sets back to null sets.* If {lean}`s` is null in {lean}`N`, the points of
+{lean}`t` mapped into {lean}`s` form a null set of {lean}`M`, provided {lean}`f` is a $`C^n`
+submersion, $`1 \le n`, at each of them. -/
 theorem IsNullSet.inter_preimage_of_isSubmersionAt (hs : IsNullSet J s) (hn : 1 ≤ n)
     {t : Set M} (hf : ∀ x ∈ t ∩ f ⁻¹' s, Manifold.IsSubmersionAt I J n f x) :
     IsNullSet I (t ∩ f ⁻¹' s) := by
@@ -99,26 +103,26 @@ theorem IsNullSet.inter_preimage_of_isSubmersionAt (hs : IsNullSet J s) (hn : 1 
   exact ⟨h.domChart.source, h.domChart.open_source.mem_nhds h.mem_domChart_source,
     (hs.preimage_inter_domChart_source hn h).mono fun y hy ↦ ⟨hy.1.2, hy.2⟩⟩
 
-/-- A map that is a `C^n` submersion, `1 ≤ n`, at every point pulls null sets back to null sets.
+/-- A map that is a $`C^n` submersion, $`1 \le n`, at every point pulls null sets back to null sets.
 The complements in the normal forms may vary from point to point. -/
 theorem IsNullSet.preimage_of_isSubmersionAt (hs : IsNullSet J s)
     (hf : ∀ x, Manifold.IsSubmersionAt I J n f x) (hn : 1 ≤ n) : IsNullSet I (f ⁻¹' s) := by
   simpa using hs.inter_preimage_of_isSubmersionAt hn (t := univ) fun x _ ↦ hf x
 
-/-- A `C^n` submersion, `1 ≤ n`, pulls null sets back to null sets. -/
+/-- A $`C^n` submersion, $`1 \le n`, pulls null sets back to null sets. -/
 theorem _root_.Manifold.IsSubmersion.isNullSet_preimage (hf : Manifold.IsSubmersion I J n f)
     (hn : 1 ≤ n) (hs : IsNullSet J s) : IsNullSet I (f ⁻¹' s) :=
   hs.preimage_of_isSubmersionAt hf.isSubmersionAt hn
 
-/-- A `C^n` submersion, `1 ≤ n`, pulls back the almost-everywhere filter: if a property holds
-almost everywhere on `N`, it holds at `f x` for almost every `x` in `M`. -/
+/-- A $`C^n` submersion, $`1 \le n`, pulls back the almost-everywhere filter: if a property holds
+almost everywhere on {lean}`N`, it holds at {lean}`f x` for almost every {lean}`x` in {lean}`M`. -/
 theorem _root_.Manifold.IsSubmersion.tendsto_ae (hf : Manifold.IsSubmersion I J n f)
     (hn : 1 ≤ n) : Tendsto f (TauCeti.Manifold.ae I M) (TauCeti.Manifold.ae J N) := fun _ ht ↦
   TauCeti.Manifold.mem_ae_iff.2 <| hf.isNullSet_preimage hn (TauCeti.Manifold.mem_ae_iff.1 ht)
 
-/-- Let `f` be `C¹` on an open set `U` of a manifold with boundaryless finite-dimensional model,
-and let `s` be null. If the differential of `f` is surjective at each point of `U` mapped into
-`s`, then these points form a null set. -/
+/-- Let {lean}`f` be $`C^1` on an open set {lean}`U` of a manifold with boundaryless
+finite-dimensional model, and let {lean}`s` be null. If the differential of {lean}`f` is surjective
+at each point of {lean}`U` mapped into {lean}`s`, then these points form a null set. -/
 theorem IsNullSet.inter_preimage_of_surjective_mfderiv [I.Boundaryless] (hs : IsNullSet J s)
     {U : Set M} (hf : ContMDiffOn I J 1 f U) (hU : IsOpen U)
     (hsurj : ∀ x ∈ U ∩ f ⁻¹' s, Surjective (mfderiv I J f x)) : IsNullSet I (U ∩ f ⁻¹' s) := by
@@ -129,8 +133,9 @@ theorem IsNullSet.inter_preimage_of_surjective_mfderiv [I.Boundaryless] (hs : Is
   exact (hf.isSubmersionAtOfComplement_of_surjective_mfderiv hU hx.1 le_rfl
     (hsurj x hx)).isSubmersionAt
 
-/-- A `C^n` local diffeomorphism, `1 ≤ n`, out of a manifold with boundaryless finite-dimensional
-model pulls null sets back to null sets: its differential is surjective everywhere. -/
+/-- A $`C^n` local diffeomorphism, $`1 \le n`, out of a manifold with boundaryless
+finite-dimensional model pulls null sets back to null sets: its differential is surjective
+everywhere. -/
 theorem _root_.IsLocalDiffeomorph.isNullSet_preimage [I.Boundaryless]
     (hf : IsLocalDiffeomorph I J n f) (hn : 1 ≤ n) (hs : IsNullSet J s) :
     IsNullSet I (f ⁻¹' s) := by

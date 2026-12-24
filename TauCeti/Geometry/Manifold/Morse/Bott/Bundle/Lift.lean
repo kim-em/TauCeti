@@ -18,45 +18,48 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.Bott.Chart.Descent
 import TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient.Prod
 import TauCeti.Geometry.Manifold.Morse.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a Morse–Bott pseudo-gradient to a fibre bundle
 
-Let `π : Z → B` be a smooth fibre bundle with fibre `N`, presented by trivializations
-`e_b : π⁻¹ U_b ≃ U_b × N` around the points `b` of the base, each smooth with smooth inverse. Let
-`X` be a pseudo-gradient adapted in the Morse–Bott sense to a function `f` on `B` with finitely many
-critical points, such as a pseudo-gradient of a Morse function on a compact manifold. This file
-constructs a pseudo-gradient `Y` on `Z`, adapted to the pullback `f ∘ π` in the Morse–Bott sense,
-which lifts `X`, `dπ (Y z) = X (π z)`, and which near the fibre over each critical point `a` of `f`
-is the field `(X, 0)` in the coordinates of `e_a`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_isBottAdaptedPseudoGradient_comp`). Near the critical
-fibres, `Y` is therefore the horizontal lift of `X` for the product connection of `e_a`. The
-critical submanifolds of `f ∘ π` are the fibres over the critical points of `f`, and `Y` has the
-standard normal form of Morse–Bott theory near them. Such a lift is the input of the description
-of the trajectories of a pulled-back Morse function in
-`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.Transversality`.
+Let $`\pi : Z \to B` be a smooth fibre bundle with fibre $`N`, presented by trivializations
+$`e_b : \pi^{-1} U_b \simeq U_b \times N` around the points $`b` of the base, each smooth with
+smooth inverse. Let $`X` be a pseudo-gradient adapted in the Morse–Bott sense to a function $`f` on
+$`B` with finitely many critical points, such as a pseudo-gradient of a Morse function on a compact
+manifold. This file constructs a pseudo-gradient $`Y` on $`Z`, adapted to the pullback
+$`f \circ \pi` in the Morse–Bott sense, which lifts $`X`, $`d\pi(Y(z)) = X(\pi(z))`, and which near
+the fibre over each critical point $`a` of $`f` is the field $`(X, 0)` in the coordinates of $`e_a`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_isBottAdaptedPseudoGradient_comp`). Near the
+critical fibres, $`Y` is therefore the horizontal lift of $`X` for the product connection of $`e_a`.
+The critical submanifolds of $`f \circ \pi` are the fibres over the critical points of $`f`, and
+$`Y` has the standard normal form of Morse–Bott theory near them. Such a lift is the input of the
+description of the trajectories of a pulled-back Morse function in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.Transversality`.
 
-In the coordinates of a trivialization `e`, the field `(X, 0)` of `B × N` pulls back to the field
-`de⁻¹ (X, 0)` on the source of `e`, which lifts `X`. These local lifts of the smooth field `X` are
-glued by a smooth partition of unity on `Z` into a lift equal to the pullback of `(X, 0)` by `e_a`
-over a closed neighbourhood `K_a` of each critical point `a`, the `K_a` being pairwise disjoint
-(`TauCeti.exists_contMDiff_lift_eq_mpullback_prodVectorField`). Since `dπ` is onto, the critical
-points of `f ∘ π` are the points over critical points of `f`
-(`TauCeti.IsRegularPoint.mem_criticalPoints_comp_iff`). At a point `z` over a critical point `a`,
-`(X, 0)` is linear in a Morse–Bott chart of `f ∘ Prod.fst` at `e_a z`
-(`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`), and this chart descends along the inverse of
-`e_a` to a Morse–Bott chart of `f ∘ π` at `z` in which `Y` is linear
-(`TauCeti.MorseBottChart.descend`).
+In the coordinates of a trivialization $`e`, the field $`(X, 0)` of $`B \times N` pulls back to the
+field $`de^{-1} (X, 0)` on the source of $`e`, which lifts $`X`. These local lifts of the smooth
+field $`X` are glued by a smooth partition of unity on $`Z` into a lift equal to the pullback of
+$`(X, 0)` by $`e_a` over a closed neighbourhood $`K_a` of each critical point $`a`, the $`K_a` being
+pairwise disjoint ({name}`TauCeti.exists_contMDiff_lift_eq_mpullback_prodVectorField`). Since
+$`d\pi` is onto, the critical points of $`f \circ \pi` are the points over critical points of $`f`
+({name}`TauCeti.IsRegularPoint.mem_criticalPoints_comp_iff`). At a point $`z` over a critical point
+$`a`, $`(X, 0)` is linear in a Morse–Bott chart of {forward_lean}`f ∘ Prod.fst` at $`e_a z`
+({name}`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`), and this chart descends along the inverse of
+$`e_a` to a Morse–Bott chart of $`f \circ \pi` at $`z` in which $`Y` is linear
+({name}`TauCeti.MorseBottChart.descend`).
 
-The product `B × N` is charted by the product charts with values in `E × E'`
-(`TauCeti.chartedSpaceProd`, a local instance), as for
-`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`.
+The product $`B \times N` is charted by the product charts with values in $`E \times E'`
+({name}`TauCeti.chartedSpaceProd`, a local instance), as for
+{name}`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`.
 
 ## Main results
 
-* `TauCeti.IsBottAdaptedPseudoGradient.exists_isBottAdaptedPseudoGradient_comp`: a Morse–Bott
-  pseudo-gradient with finitely many zeros lifts to a pseudo-gradient adapted to the pullback, equal
-  to `(X, 0)` in the given trivializations near the critical fibres.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_isBottAdaptedPseudoGradient_comp`: a
+  Morse–Bott pseudo-gradient with finitely many zeros lifts to a pseudo-gradient adapted to the
+  pullback, equal to $`(X, 0)` in the given trivializations near the critical fibres.
 
 ## References
 
@@ -96,8 +99,9 @@ variable {e : Bundle.Trivialization N π}
   (he : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E × E') ∞ e e.source)
   (he' : ContMDiffOn 𝓘(ℝ, E × E') 𝓘(ℝ, F) ∞ e.toOpenPartialHomeomorph.symm e.target)
 
-/-- On an open set `G` of the target of `e`, a field `W` equal to `(X, 0)` is linear in a Morse–Bott
-chart of `f ∘ π ∘ e⁻¹ = f ∘ Prod.fst` at each point of `G` over a critical point of `f`. -/
+/-- On an open set {lean}`G` of the target of {lean}`e`, a field {lean}`W` equal to $`(X, 0)` is
+linear in a Morse–Bott chart of $`f \circ \pi \circ e^{-1}` = {lean}`f ∘ Prod.fst` at each point of
+{lean}`G` over a critical point of {lean}`f`. -/
 private theorem exists_morseBottChart_comp_symm [FiniteDimensional ℝ E']
     (hX : IsBottAdaptedPseudoGradient f X) {G : Set (B × N)} (hG : IsOpen G)
     (hGe : G ⊆ e.target) {W : (w : B × N) → TangentSpace 𝓘(ℝ, E × E') w}
@@ -133,9 +137,9 @@ private theorem exists_morseBottChart_comp_symm [FiniteDimensional ℝ E']
   exact hφ w hw.1
 
 include he he' in
-/-- Near a critical fibre over which `Y` is the pullback of `(X, 0)` along `e`, `Y` is linear in a
-Morse–Bott chart of `f ∘ π`: a chart of `f ∘ Prod.fst` in which `(X, 0)` is linear descends along
-the inverse of `e`. -/
+/-- Near a critical fibre over which {lean}`Y` is the pullback of $`(X, 0)` along {lean}`e`,
+{lean}`Y` is linear in a Morse–Bott chart of $`f \circ \pi`: a chart of {lean}`f ∘ Prod.fst` in
+which $`(X, 0)` is linear descends along the inverse of {lean}`e`. -/
 private theorem exists_morseBottChart_comp [FiniteDimensional ℝ E']
     (hX : IsBottAdaptedPseudoGradient f X) {U : Set B} (hU : IsOpen U) (hUe : U ⊆ e.baseSet)
     {Y : (z : Z) → TangentSpace 𝓘(ℝ, F) z}
@@ -188,13 +192,14 @@ end Lift
 
 /-! ### The lift -/
 
-/-- **Lifting a Morse–Bott pseudo-gradient to a fibre bundle.** Let `π : Z → B` be a fibre bundle
-with fibre `N`, with a trivialization `e b` around each point `b` of the base which is smooth with
-smooth inverse, and let `X` be a pseudo-gradient adapted to `f` on `B` in the Morse–Bott sense,
-where `f` has finitely many critical points. Then there is a pseudo-gradient `Y` on `Z` adapted to
-`f ∘ π` in the Morse–Bott sense which lifts `X`, `dπ (Y z) = X (π z)`, and which near the fibre over
-each critical point `b` of `f` is the field `(X, 0)` in the coordinates of `e b`: it is the
-horizontal lift of `X` for the product connection of `e b` there. -/
+/-- *Lifting a Morse–Bott pseudo-gradient to a fibre bundle.* Let $`\pi : Z \to B` be a fibre bundle
+with fibre {lean}`N`, with a trivialization $`e(b)` around each point $`b` of the base which is
+smooth with smooth inverse, and let {lean}`X` be a pseudo-gradient adapted to {lean}`f` on {lean}`B`
+in the Morse–Bott sense, where {lean}`f` has finitely many critical points. Then there is a
+pseudo-gradient $`Y` on {lean}`Z` adapted to $`f \circ \pi` in the Morse–Bott sense which lifts
+{lean}`X`, $`d\pi(Y(z)) = X(\pi(z))`, and which near the fibre over each critical point $`b` of
+{lean}`f` is the field $`(X, 0)` in the coordinates of $`e(b)`: it is the horizontal lift of
+{lean}`X` for the product connection of $`e(b)` there. -/
 theorem IsBottAdaptedPseudoGradient.exists_isBottAdaptedPseudoGradient_comp
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [FiniteDimensional ℝ F]
     [T2Space B] [T2Space Z] [SigmaCompactSpace Z]

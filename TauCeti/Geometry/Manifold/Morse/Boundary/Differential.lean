@@ -7,45 +7,55 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Gluing
 import TauCeti.Geometry.Manifold.Boundary.LocalModels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse boundary squares to zero
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a pseudo-gradient
-field adapted to `f` satisfying the Morse–Smale condition. This file proves that the mod-two Morse
-boundary `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary` satisfies `∂ ∘ ∂ = 0`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+field adapted to $`f` satisfying the Morse–Smale condition. This file proves that the mod-two Morse
+boundary {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary` satisfies
+$`\partial \circ \partial = 0`.
 
-By `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary_eq_zero_iff`,
-this amounts to showing that, between critical points `p` and `r` with `ind p = ind r + 2`, the
-broken trajectories are even in number. Record the trajectories from `p` to `r` by their points
-on two levels `c₁` and `c₂` separating the intermediate critical values, as in
-`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The closure of the unbroken pairs in
-`M × M` is a compact Hausdorff space in which
+By
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary_eq_zero_iff`,
+this amounts to showing that, between critical points $`p` and $`r` with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, the broken trajectories are even in number.
+Record the trajectories from $`p` to $`r` by their points on two levels $`c_1` and $`c_2` separating
+the intermediate critical values, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The closure of the unbroken pairs in
+$`M \times M` is a compact Hausdorff space in which
 
-* every unbroken pair has a neighbourhood homeomorphic to an open subset of `ℝ`
-  (`IsMorseSmale.exists_nhds_homeomorph_of_mem_morseTrajectoryPairs`), and
-* every broken pair has a neighbourhood homeomorphic to a half-open interval `[0, δ)`, sending
-  `0` to it (`IsMorseSmale.exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs`).
+* every unbroken pair has a neighbourhood homeomorphic to an open subset of $`\mathbb{R}`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_nhds_homeomorph_of_mem_morseTrajectoryPairs)}`IsMorseSmale.exists_nhds_homeomorph_of_mem_morseTrajectoryPairs`),
+  and
+* every broken pair has a neighbourhood homeomorphic to a half-open interval $`[0, \delta)`, sending
+  $`0` to it
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs)}`IsMorseSmale.exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs`).
 
 So the broken pairs are the endpoints of a compact one-dimensional manifold with boundary, and
-there is an even number of them (`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`).
+there is an even number of them ({name}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `even_ncard_morseBrokenTrajectoryPairs`: the broken index-two trajectories recorded on two
-  levels are even in number.
-* `even_ncard_morseBrokenTrajectorySet`: between any two critical points the broken index-two
-  trajectories are even in number.
-* `morseBoundary_comp_morseBoundary`: the mod-two Morse boundary squares to zero.
-* `sum_morseBoundaryCoeff_mul_morseBoundaryCoeff`: the same, in terms of the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.even_ncard_morseBrokenTrajectoryPairs)}`even_ncard_morseBrokenTrajectoryPairs`:
+  the broken index-two trajectories recorded on two levels are even in number.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.even_ncard_morseBrokenTrajectorySet)}`even_ncard_morseBrokenTrajectorySet`:
+  between any two critical points the broken index-two trajectories are even in number.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary)}`morseBoundary_comp_morseBoundary`:
+  the mod-two Morse boundary squares to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.sum_morseBoundaryCoeff_mul_morseBoundaryCoeff)}`sum_morseBoundaryCoeff_mul_morseBoundaryCoeff`:
+  the same, in terms of the coefficients.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Chapter 3 (the compactified space of index-two trajectories is a compact manifold with boundary
-  whose boundary consists of the broken trajectories) and Chapter 4 (`∂ ∘ ∂ = 0`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 3
+  (the compactified space of index-two trajectories is a compact manifold with boundary whose
+  boundary consists of the broken trajectories) and Chapter 4 ($`\partial \circ \partial = 0`).
 -/
 
 public section
@@ -67,10 +77,11 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
 include h hf in
-/-- **Broken trajectories come in pairs.** Let `p` and `r` be critical points with
-`ind p = ind r + 2`, and let the levels `f r < c₂ < c₁ < f p` separate every critical value
-strictly between `f r` and `f p` from `f r` and `f p`. Then the trajectories from `p` to `r`
-broken once, recorded by their points on these levels, are even in number. -/
+/-- *Broken trajectories come in pairs.* Let {lean}`p` and {lean}`r` be critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and let the levels $`f r < c_2 < c_1 < f p`
+separate every critical value strictly between {lean}`f r` and {lean}`f p` from {lean}`f r` and
+{lean}`f p`. Then the trajectories from {lean}`p` to {lean}`r` broken once, recorded by their points
+on these levels, are even in number. -/
 theorem even_ncard_morseBrokenTrajectoryPairs {p r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2) {c₁ c₂ : ℝ}
     (hr₂ : f r < c₂) (h₂₁ : c₂ < c₁) (h₁p : c₁ < f p)
@@ -88,8 +99,9 @@ theorem even_ncard_morseBrokenTrajectoryPairs {p r : M}
     ((h.closure_morseTrajectoryPairs_subset hf hind hr₂ h₂₁ h₁p hgap w.property).resolve_right hw)
 
 include h hf in
-/-- **Broken index-two trajectories come in pairs.** Between any two critical points `p` and `r`,
-the broken index-two trajectories `morseBrokenTrajectorySet p r` are even in number. -/
+/-- *Broken index-two trajectories come in pairs.* Between any two critical points {lean}`p` and
+{lean}`r`, the broken index-two trajectories $`\operatorname{morseBrokenTrajectorySet}(p, r)` are
+even in number. -/
 theorem even_ncard_morseBrokenTrajectorySet (p r : criticalPoints 𝓘(ℝ, E) f) :
     Even (hX.morseBrokenTrajectorySet p r).ncard := by
   rcases (hX.morseBrokenTrajectorySet p r).eq_empty_or_nonempty with h0 | ⟨⟨q, z₁, z₂⟩, hx⟩
@@ -106,20 +118,20 @@ theorem even_ncard_morseBrokenTrajectorySet (p r : criticalPoints 𝓘(ℝ, E) f
   rw [← hX.ncard_morseBrokenTrajectoryPairs p r hr₂ h₁p hgap]
   exact h.even_ncard_morseBrokenTrajectoryPairs hf (by omega) hr₂ h₂₁ h₁p hgap
 
-/-- **The mod-two Morse boundary squares to zero.** For a Morse function on a compact
-boundaryless manifold and a Morse–Smale adapted pseudo-gradient, `∂ ∘ ∂ = 0`. -/
+/-- *The mod-two Morse boundary squares to zero.* For a Morse function on a compact
+boundaryless manifold and a Morse–Smale adapted pseudo-gradient, $`\partial \circ \partial = 0`. -/
 theorem morseBoundary_comp_morseBoundary : h.morseBoundary hf ∘ₗ h.morseBoundary hf = 0 :=
   (h.morseBoundary_comp_morseBoundary_eq_zero_iff hf).2 (h.even_ncard_morseBrokenTrajectorySet hf)
 
-/-- **The mod-two Morse boundary squares to zero**, applied to a chain. -/
+/-- *The mod-two Morse boundary squares to zero*, applied to a chain. -/
 @[simp]
 theorem morseBoundary_morseBoundary (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) :
     h.morseBoundary hf (h.morseBoundary hf c) = 0 :=
   LinearMap.congr_fun (h.morseBoundary_comp_morseBoundary hf) c
 
-/-- **The mod-two Morse boundary squares to zero**, in terms of the coefficients: summed over the
-intermediate critical points `q`, the trajectories from `p` to `q` times those from `q` to `r`
-vanish modulo two. -/
+/-- *The mod-two Morse boundary squares to zero*, in terms of the coefficients: summed over the
+intermediate critical points $`q`, the trajectories from {lean}`p` to $`q` times those from $`q` to
+{lean}`r` vanish modulo two. -/
 theorem sum_morseBoundaryCoeff_mul_morseBoundaryCoeff
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (p r : criticalPoints 𝓘(ℝ, E) f) :
     ∑ q, h.morseBoundaryCoeff hf p q * h.morseBoundaryCoeff hf q r = 0 := by

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Calculus.FDeriv.Matrix
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps whose differentials are integer multiples of those of a local diffeomorphism
 
-Let `M` be a boundaryless manifold modelled on a finite-dimensional real space, and let
-`a : M → ℝ^ι` be a `C¹` map all of whose differentials are bijective, so that `a` is a local
-diffeomorphism. Let `f : M → ℝ^ι` be a `C¹` map whose differential at each point `x` is
-`N_x ∘ da_x` for an integer matrix `N_x`. If `M` is preconnected, then `N_x` does not depend on
-`x` and `f = N a + b` for a constant integer matrix `N` and a constant vector `b`
-(`TauCeti.exists_eq_mulVec_add_of_forall_exists_mfderiv_eq`). In particular `f` is constant on
-the fibres of `a`.
+Let $`M` be a boundaryless manifold modelled on a finite-dimensional real space, and let
+$`a : M \to \mathbb{R}^{\iota}` be a $`C^1` map all of whose differentials are bijective, so that
+$`a` is a local diffeomorphism. Let $`f : M \to \mathbb{R}^{\iota}` be a $`C^1` map whose
+differential at each point $`x` is $`N_x \circ da_x` for an integer matrix $`N_x`. If $`M` is
+preconnected, then $`N_x` does not depend on $`x` and $`f = N a + b` for a constant integer matrix
+$`N` and a constant vector $`b`
+({forward}`TauCeti.exists_eq_mulVec_add_of_forall_exists_mfderiv_eq`). In particular $`f` is
+constant on the fibres of $`a`.
 
-This is the manifold version of `TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`, which
-is applied on a ball in the domain of a local inverse of `a`. There `f` becomes an integral affine
-map, so the matrices `N_x` are locally constant, and so is `f - N a`; preconnectedness of `M`
-makes both constant.
+This is the manifold version of {name}`TauCeti.exists_eq_mulVec_add_of_forall_exists_fderiv_eq`,
+which is applied on a ball in the domain of a local inverse of $`a`. There $`f` becomes an integral
+affine map, so the matrices $`N_x` are locally constant, and so is $`f - N a`; preconnectedness of
+$`M` makes both constant.
 
 The statement describes the indeterminacy of action coordinates of a Lagrangian torus fibration
-whose period lattice is spanned by the differentials of a global developing map `a`: any other
-functions whose differentials lie in that lattice are integral affine functions of `a`.
+whose period lattice is spanned by the differentials of a global developing map $`a`: any other
+functions whose differentials lie in that lattice are integral affine functions of $`a`.
 -/
 
 public section
@@ -41,8 +45,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I 1 M] {ι : Type*} [Fintype ι] {a f : M → ι → ℝ}
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
-/-- Read through a local inverse `ψ` of `a`, a map `f` whose differentials are `N_x ∘ da_x` has
-derivative `N_(ψ y)` at each point `y` of the domain of `ψ`. -/
+/-- Read through a local inverse $`\psi` of {lean}`a`, a map {lean}`f` whose differentials are
+$`N_x \circ da_x` has derivative $`N_{\psi y}` at each point {lean}`y` of the domain of $`\psi`. -/
 private theorem fderiv_comp_localInverse_apply (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hf : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 f) {N : M → Matrix ι ι ℤ}
     (hN : ∀ x v, mfderiv I 𝓘(ℝ, ι → ℝ) f x v = (N x).map (↑) *ᵥ mfderiv I 𝓘(ℝ, ι → ℝ) a x v)
@@ -66,8 +70,8 @@ private theorem fderiv_comp_localInverse_apply (ha : ContMDiff I 𝓘(ℝ, ι �
   rw [hfd, mfderiv_comp y (hf.mdifferentiableAt one_ne_zero) hψy]
   exact (hN (ψ y) _).trans (congrArg _ hid)
 
-/-- **The local step.** Near an interior point `x₀`, a map `f` whose differentials are `N_x ∘ da_x`
-for integer matrices `N_x` is `N_(x₀) a + b`, and `N_x = N_(x₀)`. -/
+/-- *The local step.* Near an interior point {lean}`x₀`, a map {lean}`f` whose differentials are
+$`N_x \circ da_x` for integer matrices $`N_x` is $`N_{x_0} a + b`, and $`N_x = N_{x_0}`. -/
 private theorem exists_eventually_eq_mulVec_add (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hda : ∀ x, Bijective (mfderiv I 𝓘(ℝ, ι → ℝ) a x)) (hf : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 f)
     {N : M → Matrix ι ι ℤ}
@@ -117,11 +121,11 @@ private theorem exists_eventually_eq_mulVec_add (ha : ContMDiff I 𝓘(ℝ, ι �
     exact hbx
   · rw [hN₀, ← hNy (a x) hxD, hψx]
 
-/-- **Differentials related by integer matrices force an integral affine relation on a
-manifold.** Let `a : M → ℝ^ι` be a `C¹` map on a preconnected boundaryless manifold with bijective
-differentials, and let `f : M → ℝ^ι` be a `C¹` map whose differential at each point `x` is
-`N_x ∘ da_x` for some integer matrix `N_x`. Then `f = N a + b` for a constant integer matrix `N`
-and a constant vector `b`. -/
+/-- *Differentials related by integer matrices force an integral affine relation on a manifold.* Let
+$`a : M \to \mathbb{R}^{\iota}` be a $`C^1` map on a preconnected boundaryless manifold with
+bijective differentials, and let $`f : M \to \mathbb{R}^{\iota}` be a $`C^1` map whose differential
+at each point $`x` is $`N_x \circ da_x` for some integer matrix $`N_x`. Then $`f = N a + b` for a
+constant integer matrix $`N` and a constant vector $`b`. -/
 theorem exists_eq_mulVec_add_of_forall_exists_mfderiv_eq [BoundarylessManifold I M]
     [PreconnectedSpace M] (ha : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 a)
     (hda : ∀ x, Bijective (mfderiv I 𝓘(ℝ, ι → ℝ) a x)) (hf : ContMDiff I 𝓘(ℝ, ι → ℝ) 1 f)

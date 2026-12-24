@@ -12,38 +12,42 @@ public import TauCeti.Topology.OpenPartialHomeomorph.Basic
 
 import Mathlib.Order.Zorn
 import TauCeti.Order.SupClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris induction over convex chart domains
 
-The Mayer–Vietoris induction principle `TauCeti.mayerVietoris_induction` needs a basis of the
-topology that is closed under finite intersections. On a charted space `M` over a model with
-corners `I : ModelWithCorners 𝕜 E H`, the natural sets on which a comparison map can be checked
-directly are the *convex chart domains*
+The Mayer–Vietoris induction principle {name}`TauCeti.mayerVietoris_induction` needs a basis of the
+topology that is closed under finite intersections. On a charted space $`M` over a model with
+corners $`I` (a {name}`ModelWithCorners` over $`𝕜` embedding $`H` into $`E`), the natural sets on
+which a comparison map can be checked directly are the _convex chart domains_
 
-`U = (chartAt H x).source ∩ (extChartAt I x)⁻¹' C`,
+$`U = \operatorname{source}(\operatorname{chartAt}(H, x)) \cap \operatorname{extChartAt}(I, x)^{-1}(C)`,
 
-for a point `x`, a convex open set `C ⊆ E` and `C ∩ range I ⊆ (extChartAt I x).target`. The
-extended chart at `x` maps such a `U` bijectively onto `C ∩ range I`, which is convex because
-`range I` is (`ModelWithCorners.convex_range`), so for instance it contracts onto any of its
-points along straight lines in the chart. These sets do not form an intersection-stable
-family, since the intersection of convex domains in two different charts need not be convex in
-either chart.
+for a point $`x`, a convex open set $`C \subseteq E` and
+$`C \cap \operatorname{range}(I) \subseteq \operatorname{target}(\operatorname{extChartAt}(I, x))`.
+The extended chart at $`x` maps such a $`U` bijectively onto
+{forward_lean (ns := TauCeti)}`C ∩ Set.range I`, which is convex because
+{forward_lean (ns := TauCeti)}`Set.range I` is ({name}`ModelWithCorners.convex_range`), so for
+instance it contracts onto any of its points along straight lines in the chart. These sets do not
+form an intersection-stable family, since the intersection of convex domains in two different charts
+need not be convex in either chart.
 
-This file proves the induction principle with only the nonempty sets of this form as base
-cases, in two steps.
-Inside the source of one chart, the convex chart domains of that chart are a basis closed under
-intersections, so Mayer–Vietoris induction below an open set
-(`TauCeti.mayerVietoris_induction_le`) proves the property for every open subset of the chart
-source (`TauCeti.mayerVietoris_induction_subset_chartAt_source`). The open sets contained in some
-chart source are then an intersection-stable basis of `M`, so ordinary Mayer–Vietoris induction
-proves the property for every open subset of `M`
-(`TauCeti.mayerVietoris_induction_extChartAt`).
+This file proves the induction principle with only the nonempty sets of this form as base cases, in
+two steps. Inside the source of one chart, the convex chart domains of that chart are a basis closed
+under intersections, so Mayer–Vietoris induction below an open set
+({name}`TauCeti.mayerVietoris_induction_le`) proves the property for every open subset of the chart
+source ({forward}`TauCeti.mayerVietoris_induction_subset_chartAt_source`). The open sets contained
+in some chart source are then an intersection-stable basis of $`M`, so ordinary Mayer–Vietoris
+induction proves the property for every open subset of $`M`
+({forward}`TauCeti.mayerVietoris_induction_extChartAt`).
 
-Second countability of `M` can be traded for stability under directed unions of open sets
-(`TauCeti.mayerVietoris_induction_extChartAt_of_directed`). By Zorn's lemma, applied to the
-unions of chains, an open set `U` contains a maximal open subset with the property; if a point `x`
-of `U` were missing from it, the part of `U` in the chart at `x` and its intersection with the
+Second countability of $`M` can be traded for stability under directed unions of open sets
+({forward}`TauCeti.mayerVietoris_induction_extChartAt_of_directed`). By Zorn's lemma, applied to the
+unions of chains, an open set $`U` contains a maximal open subset with the property; if a point $`x`
+of $`U` were missing from it, the part of $`U` in the chart at $`x` and its intersection with the
 maximal subset both have the property by the one-chart step, and so does their union, against
 maximality. This is the form of the argument that applies to manifolds which are not second
 countable, as in Hatcher's proof of Poincaré duality.
@@ -51,32 +55,32 @@ countable, as in Hatcher's proof of Poincaré duality.
 Typical properties are that a natural map between two (co)homology theories of open subsets is an
 isomorphism, such as the inclusion of smooth singular chains into singular chains, the de Rham
 homomorphism, or the Poincaré duality map. Each has a Mayer–Vietoris sequence and turns countable
-disjoint unions into direct sums or products, and is verified directly on convex chart domains,
-for instance by a contraction. Boundary and corners are allowed. The one-chart step only needs
-`E` to be locally compact. The only hypotheses on `M` in the global step are those of
-`TauCeti.mayerVietoris_induction`; a Hausdorff σ-compact manifold over a finite-dimensional model
-satisfies them (`Manifold.locallyCompact_of_finiteDimensional`,
-`ChartedSpace.secondCountable_of_sigmaCompact`). On the model space `E` itself, the chart
+disjoint unions into direct sums or products, and is verified directly on convex chart domains, for
+instance by a contraction. Boundary and corners are allowed. The one-chart step only needs $`E` to
+be locally compact. The only hypotheses on $`M` in the global step are those of
+{name}`TauCeti.mayerVietoris_induction`; a Hausdorff σ-compact manifold over a finite-dimensional
+model satisfies them ({name}`Manifold.locallyCompact_of_finiteDimensional`,
+{name}`ChartedSpace.secondCountable_of_sigmaCompact`). On the model space $`E` itself, the chart
 restricted to a convex chart domain is an open embedding onto its convex set
-(`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), which is how the base cases are
-verified on a topological manifold.
+({forward}`TauCeti.isOpenEmbedding_domRestrict_chartAt_and_convex_range`), which is how the base
+cases are verified on a topological manifold.
 
 ## Main results
 
-* `TauCeti.mayerVietoris_induction_subset_chartAt_source`: induction over the convex chart
+* {forward}`TauCeti.mayerVietoris_induction_subset_chartAt_source`: induction over the convex chart
   domains of one chart proves a property for every open subset of its source.
-* `TauCeti.mayerVietoris_induction_extChartAt`: induction over all convex chart domains proves a
-  property for every open subset of a second-countable `M`.
-* `TauCeti.mayerVietoris_induction_extChartAt_of_directed`: the same for every `M`, for a property
-  which is also stable under directed unions.
+* {forward}`TauCeti.mayerVietoris_induction_extChartAt`: induction over all convex chart domains
+  proves a property for every open subset of a second-countable $`M`.
+* {forward}`TauCeti.mayerVietoris_induction_extChartAt_of_directed`: the same for every $`M`, for a
+  property which is also stable under directed unions.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 18, proof of the de Rham
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 18, proof of the de Rham
   theorem (Theorem 18.14).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, §5, the Mayer–Vietoris
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, §5, the Mayer–Vietoris
   argument for Poincaré duality.
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the proof of Lemma 3.36, whose last step is the
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the proof of Lemma 3.36, whose last step is the
   Zorn's lemma argument.
 -/
 
@@ -93,13 +97,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Mayer–Vietoris induction in one chart.** Let `x` be a point of a charted space `M` over a
-locally compact model space `E`. A property of open subsets of `M` holds on every open subset of
-the source of the chart at `x` if it holds on the empty set and on the nonempty convex chart
-domains `(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for convex open `C ⊆ E` with
-`C ∩ range I ⊆ (extChartAt I x).target`, is preserved by binary unions of open subsets of the
-chart source when it holds on their intersection, and is preserved by countable disjoint unions of
-open subsets of the chart source. -/
+/-- *Mayer–Vietoris induction in one chart.* Let {lean}`x` be a point of a charted space {lean}`M`
+over a locally compact model space {lean}`E`. A property of open subsets of {lean}`M` holds on every
+open subset of the source of the chart at {lean}`x` if it holds on the empty set and on the nonempty
+convex chart domains
+$`\operatorname{source}(\operatorname{chartAt}(H, x)) \cap \operatorname{extChartAt}(I, x)^{-1}(C)`,
+for convex open $`C \subseteq E` with
+$`C \cap \operatorname{range}(I) \subseteq \operatorname{target}(\operatorname{extChartAt}(I, x))`,
+is preserved by binary unions of open subsets of the chart source when it holds on their
+intersection, and is preserved by countable disjoint unions of open subsets of the chart source. -/
 theorem mayerVietoris_induction_subset_chartAt_source [LocallyCompactSpace E]
     (I : ModelWithCorners 𝕜 E H) (x : M) (P : Opens M → Prop) (hbot : P ⊥)
     (hbase : ∀ (C : Set E) (U : Opens M), IsOpen C → Convex ℝ C →
@@ -163,12 +169,14 @@ theorem mayerVietoris_induction_subset_chartAt_source [LocallyCompactSpace E]
   · rintro U ⟨C, hC, hCc, hCt, hU⟩ - hne
     exact hbase C U hC hCc hCt hU hne
 
-/-- **Mayer–Vietoris induction over convex chart domains.** On a second-countable locally compact
-Hausdorff charted space `M`, a property of open subsets holds on every open subset if it holds on
-the empty set and on the nonempty convex chart domains
-`(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for points `x` and convex open `C ⊆ E` with
-`C ∩ range I ⊆ (extChartAt I x).target`, is preserved by binary unions when it holds on the
-intersection, and is preserved by countable disjoint unions. -/
+/-- *Mayer–Vietoris induction over convex chart domains.* On a second-countable locally compact
+Hausdorff charted space {lean}`M`, a property of open subsets holds on every open subset if it holds
+on the empty set and on the nonempty convex chart domains
+$`\operatorname{source}(\operatorname{chartAt}(H, x)) \cap \operatorname{extChartAt}(I, x)^{-1}(C)`,
+for points $`x` and convex open $`C \subseteq E` with
+$`C \cap \operatorname{range}(I) \subseteq \operatorname{target}(\operatorname{extChartAt}(I, x))`,
+is preserved by binary unions when it holds on the intersection, and is preserved by countable
+disjoint unions. -/
 theorem mayerVietoris_induction_extChartAt [T2Space M] [LocallyCompactSpace M]
     [SecondCountableTopology M] (I : ModelWithCorners 𝕜 E H) (P : Opens M → Prop)
     (hbot : P ⊥)
@@ -193,14 +201,16 @@ theorem mayerVietoris_induction_extChartAt [T2Space M] [LocallyCompactSpace M]
     exact mayerVietoris_induction_subset_chartAt_source I x P hbot (hbase x)
       (fun U V _ _ ↦ hsup U V) (fun s _ ↦ hdisjoint s) U hx
 
-/-- **Mayer–Vietoris induction over convex chart domains, without countability.** On a charted
-space `M` over a locally compact model space `E`, a property of open subsets holds on every open
-subset if it holds on the empty set and on the nonempty convex chart domains
-`(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for points `x` and convex open `C ⊆ E` with
-`C ∩ range I ⊆ (extChartAt I x).target`, is preserved by binary unions when it holds on the
-intersection, and by directed unions. Disjoint unions need no separate hypothesis: they are
-directed unions of finite disjoint unions, which are binary unions with empty intersection. No
-countability, local compactness or separation property of `M` is needed. -/
+/-- *Mayer–Vietoris induction over convex chart domains, without countability.* On a charted space
+{lean}`M` over a locally compact model space {lean}`E`, a property of open subsets holds on every
+open subset if it holds on the empty set and on the nonempty convex chart domains
+$`\operatorname{source}(\operatorname{chartAt}(H, x)) \cap \operatorname{extChartAt}(I, x)^{-1}(C)`,
+for points $`x` and convex open $`C \subseteq E` with
+$`C \cap \operatorname{range}(I) \subseteq \operatorname{target}(\operatorname{extChartAt}(I, x))`,
+is preserved by binary unions when it holds on the intersection, and by directed unions. Disjoint
+unions need no separate hypothesis: they are directed unions of finite disjoint unions, which are
+binary unions with empty intersection. No countability, local compactness or separation property of
+{lean}`M` is needed. -/
 theorem mayerVietoris_induction_extChartAt_of_directed [LocallyCompactSpace E]
     (I : ModelWithCorners 𝕜 E H) (P : Opens M → Prop) (hbot : P ⊥)
     (hbase : ∀ (x : M) (C : Set E) (U : Opens M), IsOpen C → Convex ℝ C →
@@ -237,8 +247,9 @@ theorem mayerVietoris_induction_extChartAt_of_directed [LocallyCompactSpace E]
     (Opens.mem_sup.2 (Or.inr ⟨hxU, mem_chart_source H x⟩))
 
 omit [NormedSpace ℝ E] in
-/-- On a charted space over the model space `E` itself, the chart at `x` restricted to the convex
-chart domain `U = (chartAt E x).source ∩ (extChartAt 𝓘(𝕜, E) x)⁻¹' C` has range `C`. -/
+/-- On a charted space over the model space {lean}`E` itself, the chart at {lean}`x` restricted to
+the convex chart domain {lean}`U = (chartAt E x).source ∩ (extChartAt 𝓘(𝕜, E) x)⁻¹' C` has range
+{lean}`C`. -/
 theorem range_domRestrict_chartAt_of_eq_inter_preimage {N : Type*} [TopologicalSpace N]
     [ChartedSpace E N] {x : N} {C : Set E} {U : Set N}
     (hCt : C ∩ range 𝓘(𝕜, E) ⊆ (extChartAt 𝓘(𝕜, E) x).target)
@@ -248,10 +259,11 @@ theorem range_domRestrict_chartAt_of_eq_inter_preimage {N : Type*} [TopologicalS
   simp only [range_domRestrict, hU, extChartAt_coe, modelWithCornersSelf_coe, Function.id_comp]
   rw [image_inter_preimage, (chartAt E x).image_source_eq_target, inter_eq_right.2 hCt']
 
-/-- On a charted space over the model space `E` itself, the chart at `x` restricted to the convex
-chart domain `U = (chartAt E x).source ∩ (extChartAt 𝓘(𝕜, E) x)⁻¹' C`, for a convex open `C`, is
-an open embedding with convex range. This is the base case of Mayer–Vietoris induction over
-convex chart domains (`TauCeti.mayerVietoris_induction_extChartAt`) on a topological manifold. -/
+/-- On a charted space over the model space {lean}`E` itself, the chart at {lean}`x` restricted to
+the convex chart domain {lean}`U = (chartAt E x).source ∩ (extChartAt 𝓘(𝕜, E) x)⁻¹' C`, for a convex
+open {lean}`C`, is an open embedding with convex range. This is the base case of Mayer–Vietoris
+induction over convex chart domains ({name}`TauCeti.mayerVietoris_induction_extChartAt`) on a
+topological manifold. -/
 theorem isOpenEmbedding_domRestrict_chartAt_and_convex_range {N : Type*} [TopologicalSpace N]
     [ChartedSpace E N] {x : N} {C : Set E} {U : Set N} (hC : IsOpen C) (hCc : Convex ℝ C)
     (hCt : C ∩ range 𝓘(𝕜, E) ⊆ (extChartAt 𝓘(𝕜, E) x).target)

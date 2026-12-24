@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.Measure.MemLpLoc
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction and locality of local `Lᵖ` functions on a manifold
+# Restriction and locality of local $`L^p` functions on a manifold
 
-A locally `Lᵖ` function `u` on `M` (`TauCeti.MemLpLocM`) restricts to a locally `Lᵖ` function on
-every open subset `U`, for the charts that `U` inherits from `M`
-(`TauCeti.MemLpLocM.comp_subtypeVal`): the inherited chart targets are subsets of the ambient
-ones, on which the representatives agree. Conversely, on a boundaryless `C¹` manifold, the class is
-local: a function is locally `Lᵖ` when it is so on the open sets of some cover
-(`TauCeti.memLpLocM_of_forall_exists_opens`, `TauCeti.memLpLocM_iff_of_iSup_eq_top`). The proof
-reads the restriction near a point `z ∈ U` in the restricted chart `(chartAt H z).restr U`, which
-lies in the maximal atlas of `M` and has the target of the chart at `z` that `U` inherits
-(`TopologicalSpace.Opens.extend_restr_chartAt_target`), and then uses the independence of the
-atlas (`TauCeti.memLpLoc_extend_of_forall_exists`).
+A locally $`L^p` function $`u` on $`M` ({name}`TauCeti.MemLpLocM`) restricts to a locally $`L^p`
+function on every open subset $`U`, for the charts that $`U` inherits from $`M`
+({forward}`TauCeti.MemLpLocM.comp_subtypeVal`): the inherited chart targets are subsets of the
+ambient ones, on which the representatives agree. Conversely, on a boundaryless $`C^1` manifold, the
+class is local: a function is locally $`L^p` when it is so on the open sets of some cover
+({forward}`TauCeti.memLpLocM_of_forall_exists_opens`,
+{forward}`TauCeti.memLpLocM_iff_of_iSup_eq_top`). The proof reads the restriction near a point
+$`z \in U` in the restricted chart, the restriction
+({name}`OpenPartialHomeomorph.restr`) of the chart {name}`chartAt` at $`z` to $`U`, which lies in
+the maximal atlas of $`M` and has the target of the chart at $`z` that $`U` inherits
+({name}`TopologicalSpace.Opens.extend_restr_chartAt_target`), and then uses the independence of the
+atlas ({name}`TauCeti.memLpLoc_extend_of_forall_exists`).
 
 ## Main results
 
-* `TauCeti.MemLpLocM.comp_subtypeVal`: restriction to an open subset.
-* `TauCeti.memLpLocM_iff_forall_exists_opens`, `TauCeti.memLpLocM_iff_of_iSup_eq_top`: locality
-  on boundaryless `C¹` manifolds.
+* {forward}`TauCeti.MemLpLocM.comp_subtypeVal`: restriction to an open subset.
+* {forward}`TauCeti.memLpLocM_iff_forall_exists_opens`,
+  {forward}`TauCeti.memLpLocM_iff_of_iSup_eq_top`: locality on boundaryless $`C^1` manifolds.
 -/
 
 public section
@@ -40,8 +45,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSp
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] {p : ℝ≥0∞} {u : M → F}
 
-/-- The restriction of a locally `Lᵖ` function on `M` to an open subset `U` is locally `Lᵖ` on
-`U`, for the charts that `U` inherits from `M`. -/
+/-- The restriction of a locally $`L^p` function on {lean}`M` to an open subset {lean}`U` is locally
+$`L^p` on {lean}`U`, for the charts that {lean}`U` inherits from {lean}`M`. -/
 theorem MemLpLocM.comp_subtypeVal [OpensMeasurableSpace E] (hu : MemLpLocM I p u) (U : Opens M) :
     MemLpLocM I p (u ∘ ((↑) : U → M)) := by
   refine memLpLocM_iff.2 fun x ↦ ?_
@@ -51,8 +56,8 @@ theorem MemLpLocM.comp_subtypeVal [OpensMeasurableSpace E] (hu : MemLpLocM I p u
 variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
   [I.Boundaryless] [IsManifold I 1 M]
 
-/-- **Locality.** On a boundaryless `C¹` manifold, a function is locally `Lᵖ` when every point has
-an open neighbourhood `U` on which its restriction is locally `Lᵖ`. -/
+/-- *Locality.* On a boundaryless $`C^1` manifold, a function is locally $`L^p` when every point has
+an open neighbourhood $`U` on which its restriction is locally $`L^p`. -/
 theorem memLpLocM_of_forall_exists_opens
     (h : ∀ x : M, ∃ U : Opens M, x ∈ U ∧ MemLpLocM I p (u ∘ ((↑) : U → M))) :
     MemLpLocM I p u := by
@@ -66,14 +71,14 @@ theorem memLpLocM_of_forall_exists_opens
   refine (memLpLocM_iff.1 hU ⟨z, hzU⟩).congr fun w hw ↦ ?_
   simp only [Function.comp_apply, U.extend_restr_chartAt_symm_apply hzU hw]
 
-/-- **Locality.** On a boundaryless `C¹` manifold, local `Lᵖ` membership is membership of the
+/-- *Locality.* On a boundaryless $`C^1` manifold, local $`L^p` membership is membership of the
 restrictions to the open sets of some open cover. -/
 theorem memLpLocM_iff_forall_exists_opens :
     MemLpLocM I p u ↔ ∀ x : M, ∃ U : Opens M, x ∈ U ∧ MemLpLocM I p (u ∘ ((↑) : U → M)) :=
   ⟨fun hu _ ↦ ⟨⊤, trivial, hu.comp_subtypeVal ⊤⟩, memLpLocM_of_forall_exists_opens⟩
 
-/-- **Sheaf property.** On a boundaryless `C¹` manifold covered by open sets `U i`, a function is
-locally `Lᵖ` exactly when each restriction is. -/
+/-- *Sheaf property.* On a boundaryless $`C^1` manifold covered by open sets $`U_i`, a function is
+locally $`L^p` exactly when each restriction is. -/
 theorem memLpLocM_iff_of_iSup_eq_top {ι : Sort*} {U : ι → Opens M} (hU : iSup U = ⊤) :
     MemLpLocM I p u ↔ ∀ i, MemLpLocM I p (u ∘ ((↑) : U i → M)) := by
   refine ⟨fun hu i ↦ hu.comp_subtypeVal (U i), fun h ↦ memLpLocM_of_forall_exists_opens

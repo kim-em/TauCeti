@@ -12,73 +12,87 @@ import TauCeti.Geometry.Manifold.Boundary.LocalModels
 import Mathlib.Geometry.Manifold.Metrizable
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse diagonal is a chain map
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-Morse–Smale pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and forming a Morse–Smale triple
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`). The Morse diagonal `Δ` counts the Y-flow
-lines, recorded by their vertices, the points of the Y-slices
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` (`TauCeti.IsAdaptedPseudoGradient.morseYSlice`). By
-`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff`, `Δ` is a chain map modulo two
-exactly when, for `ind p = ind q + ind r + 1`, the Y-flow lines broken at the root, at the first
-leaf and at the second leaf (`TauCeti.morseRootBrokenDiagonalSet`,
-`TauCeti.morseFirstLeafBrokenDiagonalSet`, `TauCeti.morseSecondLeafBrokenDiagonalSet`) are evenly
-many in total. This file proves that they are
-(`IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`): they are the
-endpoints of the compactified one-dimensional Y-slice. Hence the Morse diagonal is a chain map
-(`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary`) and the Morse cup product satisfies the
-Leibniz rule `δ(a ∪ b) = δa ∪ b + a ∪ δb` (`IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary`).
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+Morse–Smale pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and forming a Morse–Smale
+triple ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`). The Morse diagonal $`\Delta`
+counts the Y-flow lines, recorded by their vertices, the points of the Y-slices
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSlice`). By
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff)}`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff`,
+$`\Delta` is a chain map modulo two exactly when, for
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the Y-flow lines
+broken at the root, at the first leaf and at the second leaf
+({name}`TauCeti.morseRootBrokenDiagonalSet`, {name}`TauCeti.morseFirstLeafBrokenDiagonalSet`,
+{name}`TauCeti.morseSecondLeafBrokenDiagonalSet`) are evenly many in total. This file proves that
+they are
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf)}`IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`):
+they are the endpoints of the compactified one-dimensional Y-slice. Hence the Morse diagonal is a
+chain map
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary)}`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary`)
+and the Morse cup product satisfies the Leibniz rule
+$`\delta(a \cup b) = \delta a \cup b + a \cup \delta b`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary)}`IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary`).
 
-The compactification is built inside `M × M × M × M`, as for a Morse–Smale pair in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`. Choose a level `c₀` below `f₀ p` and
-above every critical value of `f₀` below `f₀ p`, and levels `cᵢ` above `f₁ q`, respectively `f₂ r`,
-and below every critical value of `fᵢ` above it. A point `x` of the Y-slice is recorded by the
-quadruple of
+The compactification is built inside $`M \times M \times M \times M`, as for a Morse–Smale pair in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`. Choose a level $`c_0`
+below $`f_0 p` and above every critical value of $`f_0` below $`f_0 p`, and levels $`c_i` above
+$`f_1 q`, respectively $`f_2 r`, and below every critical value of $`f_i` above it. A point $`x` of
+the Y-slice is recorded by the quadruple of
 
-* the point of its `X₀`-orbit on the level `max (f₀ x) c₀`,
-* the point `x` itself,
-* the point of its `X₁`-orbit on the level `min (f₁ x) c₁`, and
-* the point of its `X₂`-orbit on the level `min (f₂ x) c₂`.
+* the point of its $`X_0`-orbit on the level $`\max(f_0(x), c_0)`,
+* the point $`x` itself,
+* the point of its $`X_1`-orbit on the level $`\min(f_1(x), c_1)`, and
+* the point of its $`X_2`-orbit on the level $`\min(f_2(x), c_2)`.
 
-The records of the points of the Y-slice form a copy of it, hence a one-manifold. Their limits
-break once (`IsMorseSmaleTriple.closure_morseYSlice_subset`), along one of the three edges, and the
-limit of the corresponding component of the records is then a point of the trajectory along which
-the edge breaks. The records of the broken Y-flow lines are in bijection with the broken Y-flow
-lines themselves.
+The records of the points of the Y-slice form a copy of it, hence a one-manifold. Their limits break
+once
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.closure_morseYSlice_subset)}`IsMorseSmaleTriple.closure_morseYSlice_subset`),
+along one of the three edges, and the limit of the corresponding component of the records is then a
+point of the trajectory along which the edge breaks. The records of the broken Y-flow lines are in
+bijection with the broken Y-flow lines themselves.
 
 Near each broken record, the half-open gluing chart into a transverse set
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart`) shows that
-it is an endpoint:
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart`) shows
+that it is an endpoint:
 
-* at the root, glue the trajectory of `X₀` from `p` to `a` into the intersection
-  `W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, of dimension `n - ind a`, which the Morse–Smale condition of the
-  triple makes transverse to `W^u_{X₀}(a)`;
-* at the first leaf, glue the trajectory of `-X₁` from `q` to `b` into `W^u_{X₀}(p) ∩ W^s_{X₂}(r)`,
-  of dimension `ind b`, transverse to `W^s_{X₁}(b)`;
-* at the second leaf, exchange the two leaves (`IsMorseSmaleTriple.swap`).
+* at the root, glue the trajectory of $`X_0` from $`p` to $`a` into the intersection
+  $`W^s_{X_1}(q) \cap W^s_{X_2}(r)`, of dimension $`n - \operatorname{ind}(a)`, which the
+  Morse–Smale condition of the triple makes transverse to $`W^u_{X_0}(a)`;
+* at the first leaf, glue the trajectory of $`-X_1` from $`q` to $`b` into
+  $`W^u_{X_0}(p) \cap W^s_{X_2}(r)`, of dimension $`\operatorname{ind}(b)`, transverse to
+  $`W^s_{X_1}(b)`;
+* at the second leaf, exchange the two leaves
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.swap)}`IsMorseSmaleTriple.swap`).
 
 In each case the remaining components of the records are continuous functions of the vertex.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
 
-* `even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`: between any three critical points,
-  the Y-flow lines broken at the root, at the first leaf and at the second leaf are evenly many in
-  total.
-* `morseDiagonalMap_comp_morseBoundary`: the mod-two Morse diagonal of the Y-slices is a chain map,
-  `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + 1 ⊗ ∂₂) ∘ Δ`.
-* `morseCupProduct_comp_morseBoundary`: the Leibniz rule `δ(a ∪ b) = δa ∪ b + a ∪ δb` of the
-  mod-two Morse cup product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf)}`even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`:
+  between any three critical points, the Y-flow lines broken at the root, at the first leaf and at
+  the second leaf are evenly many in total.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary)}`morseDiagonalMap_comp_morseBoundary`:
+  the mod-two Morse diagonal of the Y-slices is a chain map,
+  $`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + 1 \otimes \partial_2) \circ \Delta`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary)}`morseCupProduct_comp_morseBoundary`:
+  the Leibniz rule $`\delta(a \cup b) = \delta a \cup b + a \cup \delta b` of the mod-two Morse cup
+  product.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Lecture Notes Ser. 18, Seoul Nat. Univ., 1993, 1–102 (the Morse cup
   product by counting Y-shaped flow lines).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (transversality, compactness and the
   boundary of the moduli spaces of Y-shaped flow trees).
 -/
@@ -104,12 +118,13 @@ namespace IsMorseSmaleTriple
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂}
 
-/-- **Gluing at the root.** The trajectory of `X₀` from `p` to `a` glues into
-`W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. Record a point `x` of the Y-slice from `p` to `q` and `r` by the pair
-`(w, x)`, where `w` is the point of its `X₀`-orbit on the level of a point `a₁` of the trajectory,
-and a Y-flow line broken at the root, with vertex `y` in the Y-slice from `a` to `q` and `r`, by
-`(a₁, y)`. Then `(a₁, y)` has a neighbourhood among these pairs homeomorphic to `[0, δ)`, with
-`(a₁, y)` corresponding to `0`. -/
+/-- *Gluing at the root.* The trajectory of {lean}`X₀` from {lean}`p` to {lean}`a` glues into
+$`W^s_{X_1}(q) \cap W^s_{X_2}(r)`. Record a point $`x` of the Y-slice from {lean}`p` to {lean}`q`
+and {lean}`r` by the pair $`(w, x)`, where $`w` is the point of its {lean}`X₀`-orbit on the level of
+a point {lean}`a₁` of the trajectory, and a Y-flow line broken at the root, with vertex {lean}`y` in
+the Y-slice from {lean}`a` to {lean}`q` and {lean}`r`, by $`(a_1, y)`. Then $`(a_1, y)` has a
+neighbourhood among these pairs homeomorphic to $`[0, \delta)`, with $`(a_1, y)` corresponding to
+$`0`. -/
 private theorem exists_homeomorph_Ico_of_root (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {p a q r a₁ y : M}
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -128,12 +143,13 @@ private theorem exists_homeomorph_Ico_of_root (h : IsMorseSmaleTriple hX₀ hX�
   rw [morseYSlice_def, inter_assoc]
   exact h₀.exists_homeomorph_Ico_of_isSliceChart hf₀ hpa ha₁ hya hφ hZ hyφ ⟨hyq, hyr⟩ hdim htr
 
-/-- **Gluing at the first leaf.** Reversing `X₁`, the trajectory of `X₁` from `b` to `q` glues into
-`W^u_{X₀}(p) ∩ W^s_{X₂}(r)`. Record a point `x` of the Y-slice from `p` to `q` and `r` by the pair
-`(w, x)`, where `w` is the point of its `X₁`-orbit on the level of a point `a₂` of the trajectory,
-and a Y-flow line broken at the first leaf, with vertex `y` in the Y-slice from `p` to `b` and `r`,
-by `(a₂, y)`. Then `(a₂, y)` has a neighbourhood among these pairs homeomorphic to `[0, δ)`, with
-`(a₂, y)` corresponding to `0`. -/
+/-- *Gluing at the first leaf.* Reversing {lean}`X₁`, the trajectory of {lean}`X₁` from {lean}`b` to
+{lean}`q` glues into $`W^u_{X_0}(p) \cap W^s_{X_2}(r)`. Record a point $`x` of the Y-slice from
+{lean}`p` to {lean}`q` and {lean}`r` by the pair $`(w, x)`, where $`w` is the point of its
+{lean}`X₁`-orbit on the level of a point {lean}`a₂` of the trajectory, and a Y-flow line broken at
+the first leaf, with vertex {lean}`y` in the Y-slice from {lean}`p` to {lean}`b` and {lean}`r`, by
+$`(a_2, y)`. Then $`(a_2, y)` has a neighbourhood among these pairs homeomorphic to $`[0, \delta)`,
+with $`(a_2, y)` corresponding to $`0`. -/
 private theorem exists_homeomorph_Ico_of_firstLeaf (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     {p b q r a₂ y : M}
@@ -182,23 +198,24 @@ section Records
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂)
 
-/-- The record of a point `x` of a Y-slice: the point of its `X₀`-orbit on the level
-`max (f₀ x) c₀`, the point itself, and the points of its `X₁`- and `X₂`-orbits on the levels
-`min (f₁ x) c₁` and `min (f₂ x) c₂`. -/
+/-- The record of a point {lean}`x` of a Y-slice: the point of its {lean}`X₀`-orbit on the level
+{lean}`max (f₀ x) c₀`, the point itself, and the points of its {lean}`X₁`- and {lean}`X₂`-orbits on
+the levels {lean}`min (f₁ x) c₁` and {lean}`min (f₂ x) c₂`. -/
 noncomputable def yRecord (c₀ c₁ c₂ : ℝ) (x : M) : M × M × M × M :=
   (hX₀.upperLevelPoint c₀ x, x, hX₁.lowerLevelPoint c₁ x, hX₂.lowerLevelPoint c₂ x)
 
-/-- The record of a point is the quadruple of its upper level point for `X₀`, itself and its lower
-level points for `X₁` and `X₂`. -/
+/-- The record of a point is the quadruple of its upper level point for {lean}`X₀`, itself and its
+lower level points for {lean}`X₁` and {lean}`X₂`. -/
 @[simp]
 theorem yRecord_apply (c₀ c₁ c₂ : ℝ) (x : M) :
     hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ x =
       (hX₀.upperLevelPoint c₀ x, x, hX₁.lowerLevelPoint c₁ x, hX₂.lowerLevelPoint c₂ x) :=
   (rfl)
 
-/-- The records of the Y-flow lines broken at the root: a point of a trajectory of `X₀` from `p` to
-a critical point `a` on the level `c₀`, a point `y` of the Y-slice from `a` to `q` and `r`, and the
-points of the `X₁`- and `X₂`-orbits of `y` on the levels `min (f₁ y) c₁` and `min (f₂ y) c₂`. -/
+/-- The records of the Y-flow lines broken at the root: a point of a trajectory of {lean}`X₀` from
+{lean}`p` to a critical point $`a` on the level {lean}`c₀`, a point $`y` of the Y-slice from $`a` to
+{lean}`q` and {lean}`r`, and the points of the {lean}`X₁`- and {lean}`X₂`-orbits of $`y` on the
+levels $`\min(f_1(y), c_1)` and $`\min(f_2(y), c_2)`. -/
 def rootBrokenRecords (p q r : M) (c₀ c₁ c₂ : ℝ) : Set (M × M × M × M) :=
   {w | ∃ a, manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₀ a =
@@ -207,10 +224,10 @@ def rootBrokenRecords (p q r : M) (c₀ c₁ c₂ : ℝ) : Set (M × M × M × M
     w.2.1 ∈ hX₀.morseYSlice hX₁ hX₂ a q r ∧
     w.2.2.1 = hX₁.lowerLevelPoint c₁ w.2.1 ∧ w.2.2.2 = hX₂.lowerLevelPoint c₂ w.2.1}
 
-/-- The records of the Y-flow lines broken at the first leaf: the point of the `X₀`-orbit of a point
-`y` of the Y-slice from `p` to `b` and `r` on the level `max (f₀ y) c₀`, the point `y`, a point of a
-trajectory of `X₁` from `b` to `q` on the level `c₁`, and the point of the `X₂`-orbit of `y` on the
-level `min (f₂ y) c₂`. -/
+/-- The records of the Y-flow lines broken at the first leaf: the point of the {lean}`X₀`-orbit of a
+point $`y` of the Y-slice from {lean}`p` to $`b` and {lean}`r` on the level $`\max(f_0(y), c_0)`,
+the point $`y`, a point of a trajectory of {lean}`X₁` from $`b` to {lean}`q` on the level
+{lean}`c₁`, and the point of the {lean}`X₂`-orbit of $`y` on the level $`\min(f_2(y), c_2)`. -/
 def firstLeafBrokenRecords (p q r : M) (c₀ c₁ c₂ : ℝ) : Set (M × M × M × M) :=
   {w | ∃ b, manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
       manifoldMorseIndex 𝓘(ℝ, E) f₁ b + manifoldMorseIndex 𝓘(ℝ, E) f₂ r ∧
@@ -290,7 +307,7 @@ theorem mem_secondLeafBrokenRecords_iff {w : M × M × M × M} :
   Iff.rfl
 
 /-- The records of the Y-flow lines broken at the root are the images of these Y-flow lines,
-moving the point of the trajectory from `p` to the level `c₀`. -/
+moving the point of the trajectory from {lean}`p` to the level {lean}`c₀`. -/
 theorem rootBrokenRecords_eq_image (hc₀ : c₀ < f₀ p)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀) :
     hX₀.rootBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂ =
@@ -337,7 +354,7 @@ theorem injOn_rootBrokenRecords (hc₀ : c₀ < f₀ p)
       (congrArg (fun w : M × M × M × M ↦ (w.1, w.2.1)) heq)
 
 /-- The records of the Y-flow lines broken at the first leaf are the images of these Y-flow lines,
-moving the point of the trajectory to `q` to the level `c₁`. -/
+moving the point of the trajectory to {lean}`q` to the level {lean}`c₁`. -/
 theorem firstLeafBrokenRecords_eq_image (hc₁ : f₁ q < c₁)
     (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ q < f₁ x → c₁ < f₁ x) :
     hX₀.firstLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂ =
@@ -387,7 +404,7 @@ theorem injOn_firstLeafBrokenRecords (hc₁ : f₁ q < c₁)
       (congrArg (fun w : M × M × M × M ↦ (w.2.1, w.2.2.1)) heq)
 
 /-- The records of the Y-flow lines broken at the second leaf are the images of these Y-flow lines,
-moving the point of the trajectory to `r` to the level `c₂`. -/
+moving the point of the trajectory to {lean}`r` to the level {lean}`c₂`. -/
 theorem secondLeafBrokenRecords_eq_image (hc₂ : f₂ r < c₂)
     (hgap₂ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₂, f₂ r < f₂ x → c₂ < f₂ x) :
     hX₀.secondLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂ =
@@ -442,7 +459,8 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂
 
-/-- **The limits of records of the Y-slice**, for `ind p = ind q + ind r + 1`, are records of its
+/-- *The limits of records of the Y-slice*, for
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, are records of its
 points or of Y-flow lines broken at the root, at the first leaf or at the second leaf. -/
 theorem closure_yRecords_subset :
     closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r) ⊆
@@ -551,9 +569,9 @@ private theorem finite_closure_diff_yRecords :
     (h.closure_yRecords_subset h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂
       hw.1).resolve_left hw.2
 
-/-- **The compactified Y-slice is one-dimensional at unbroken records.** Every record of a point of
+/-- *The compactified Y-slice is one-dimensional at unbroken records.* Every record of a point of
 the Y-slice has a neighbourhood in the closure of the records homeomorphic to an open subset of
-`ℝ`. -/
+$`\mathbb{R}`. -/
 theorem exists_nhds_homeomorph_of_mem_yRecords {w : M × M × M × M}
     (hw : w ∈ closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r))
     (hwP : w ∈ hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r) :
@@ -575,9 +593,9 @@ theorem exists_nhds_homeomorph_of_mem_yRecords {w : M × M × M × M}
       hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂).isClosed.isOpen_compl).isOpen_preimage_val_closure
     hw (mem_image_of_mem _ hx₀)
 
-/-- **A Y-flow line broken at the root is an endpoint.** Its record lies in the closure of the
+/-- *A Y-flow line broken at the root is an endpoint.* Its record lies in the closure of the
 records of the Y-slice, and has a neighbourhood there homeomorphic to a half-open interval
-`[0, δ)`, by a homeomorphism sending `0` to it. -/
+$`[0, \delta)`, by a homeomorphism sending $`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_rootBrokenRecords {w : M × M × M × M}
     (hw : w ∈ hX₀.rootBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂) :
     ∃ hb : w ∈ closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r),
@@ -634,9 +652,9 @@ theorem exists_homeomorph_Ico_of_mem_rootBrokenRecords {w : M × M × M × M}
         ((hX₀.mem_morseYSlice hX₁ hX₂).1 hxY).1 hc₀ huc).trans ha₁c.symm,
         hX₀.exists_flow_upperLevelPoint_eq c₀ x⟩, rfl⟩
 
-/-- **A Y-flow line broken at the first leaf is an endpoint.** Its record lies in the closure of
+/-- *A Y-flow line broken at the first leaf is an endpoint.* Its record lies in the closure of
 the records of the Y-slice, and has a neighbourhood there homeomorphic to a half-open interval
-`[0, δ)`, by a homeomorphism sending `0` to it. -/
+$`[0, \delta)`, by a homeomorphism sending $`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_firstLeafBrokenRecords {w : M × M × M × M}
     (hw : w ∈ hX₀.firstLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂) :
     ∃ hb : w ∈ closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r),
@@ -694,9 +712,9 @@ theorem exists_homeomorph_Ico_of_mem_firstLeafBrokenRecords {w : M × M × M × 
         ((hX₀.mem_morseYSlice hX₁ hX₂).1 hxY).2.1 hc₁ huc).trans ha₂c.symm,
         hX₁.exists_flow_lowerLevelPoint_eq c₁ x⟩, rfl⟩
 
-/-- **A Y-flow line broken at the second leaf is an endpoint.** Its record lies in the closure of
+/-- *A Y-flow line broken at the second leaf is an endpoint.* Its record lies in the closure of
 the records of the Y-slice, and has a neighbourhood there homeomorphic to a half-open interval
-`[0, δ)`, by a homeomorphism sending `0` to it. -/
+$`[0, \delta)`, by a homeomorphism sending $`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_secondLeafBrokenRecords {w : M × M × M × M}
     (hw : w ∈ hX₀.secondLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂) :
     ∃ hb : w ∈ closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r),
@@ -729,10 +747,10 @@ theorem exists_homeomorph_Ico_of_mem_secondLeafBrokenRecords {w : M × M × M ×
     ?_⟩
   rw [Homeomorph.trans_apply, Homeomorph.image_apply_coe, he, hΦ]
 
-/-- **Broken Y-flow lines are endpoints.** The record of a Y-flow line broken at the root, at the
+/-- *Broken Y-flow lines are endpoints.* The record of a Y-flow line broken at the root, at the
 first leaf or at the second leaf lies in the closure of the records of the Y-slice, and has a
-neighbourhood there homeomorphic to a half-open interval `[0, δ)`, by a homeomorphism sending `0`
-to it. -/
+neighbourhood there homeomorphic to a half-open interval $`[0, \delta)`, by a homeomorphism sending
+$`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_brokenRecords {w : M × M × M × M}
     (hw : w ∈ hX₀.rootBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂ ∪
       hX₀.firstLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂ ∪
@@ -762,12 +780,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂
 
-/-- **Broken Y-flow lines come in pairs.** Let `(X₀, X₁, X₂)` be a Morse–Smale triple of
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀`, `f₁` and `f₂` on a compact
-boundaryless manifold. Between any critical points `p` of `f₀`, `q` of `f₁` and `r` of `f₂`, the
-Y-flow lines broken at the root, at the first leaf and at the second leaf are evenly many in total:
-when `ind p = ind q + ind r + 1` they are the endpoints of the compactified one-dimensional Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, and otherwise there are none. -/
+/-- *Broken Y-flow lines come in pairs.* Let $`(X_0, X_1, X_2)` be a Morse–Smale triple of
+Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀`, {lean}`f₁` and {lean}`f₂` on a
+compact boundaryless manifold. Between any critical points {lean}`p` of {lean}`f₀`, {lean}`q` of
+{lean}`f₁` and {lean}`r` of {lean}`f₂`, the Y-flow lines broken at the root, at the first leaf and
+at the second leaf are evenly many in total: when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1` they are the endpoints
+of the compactified one-dimensional Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, and
+otherwise there are none. -/
 theorem even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     Even ((morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r).ncard +
@@ -820,9 +840,10 @@ theorem even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf (p : criticalPo
     h.ncard_brokenRecords h₀ h₁ h₂ hf₀ hf₁ hf₂ hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂] at hE
   exact hE
 
-/-- **The mod-two Morse diagonal is a chain map.** For a Morse–Smale triple `(X₀, X₁, X₂)` of
+/-- *The mod-two Morse diagonal is a chain map.* For a Morse–Smale triple $`(X_0, X_1, X_2)` of
 Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, the
-Morse diagonal `Δ` of the Y-slices satisfies `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + 1 ⊗ ∂₂) ∘ Δ`. -/
+Morse diagonal $`\Delta` of the Y-slices satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + 1 \otimes \partial_2) \circ \Delta`. -/
 theorem morseDiagonalMap_comp_morseBoundary :
     morseDiagonalMap f₀ hf₁ hf₂ (hX₀.morseYSlice hX₁ hX₂) ∘ₗ h₀.morseBoundary hf₀ =
       ((h₁.morseBoundary hf₁).rTensor _ + (h₂.morseBoundary hf₂).lTensor _) ∘ₗ
@@ -830,11 +851,11 @@ theorem morseDiagonalMap_comp_morseBoundary :
   (h.morseDiagonalMap_comp_morseBoundary_eq_iff h₀ hf₀ h₁ hf₁ h₂ hf₂).2 fun p q r _ ↦
     h.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf h₀ h₁ h₂ hf₀ hf₁ hf₂ p q r
 
-/-- **The Leibniz rule of the mod-two Morse cup product.** For a Morse–Smale triple
-`(X₀, X₁, X₂)` of Morse–Smale pseudo-gradients adapted to Morse functions on a compact
-boundaryless manifold, the cup product of the Y-slices satisfies `δ(a ∪ b) = δa ∪ b + a ∪ δb` for
-all linear forms `a` and `b` on the mod-two Morse chains, where `δa = a ∘ ∂` is the Morse
-coboundary. -/
+/-- *The Leibniz rule of the mod-two Morse cup product.* For a Morse–Smale triple $`(X_0, X_1, X_2)`
+of Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, the
+cup product of the Y-slices satisfies $`\delta(a \cup b) = \delta a \cup b + a \cup \delta b` for
+all linear forms {lean}`a` and {lean}`b` on the mod-two Morse chains, where
+$`\delta a = a \circ \partial` is the Morse coboundary. -/
 theorem morseCupProduct_comp_morseBoundary
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
     (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) :

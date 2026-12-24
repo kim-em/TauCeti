@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
+set_option doc.verso true
+
 /-!
 # Speed of a circle
 
@@ -22,7 +24,7 @@ open scoped Manifold
 
 namespace TauCeti.Manifold
 
-/-- The angular parametrization `circleMap c R` has constant speed `|R|`. -/
+/-- The angular parametrization {lean}`circleMap c R` has constant speed $`|R|`. -/
 -- Simplify before `curveVelocity_eq_deriv` rewrites the velocity inside the norm.
 @[simp↓]
 theorem norm_curveVelocity_circleMap (c : ℂ) (R θ : ℝ) :

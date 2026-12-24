@@ -7,97 +7,116 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Comparison
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Crossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gluing direction at a broken trajectory points outward
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold, linear in Morse
-charts `φp`, `φr`, `φq` at critical points `p`, `r`, `q`. Consider a broken trajectory `(u, v)`,
-with `u` from `p` to `r` through `y₀` and `v` from `r` to `q` through `z₀`, and trajectories from
-`p` to `q` through points `yₙ → y₀` whose orbits reach points `zₙ → z₀` at times `Tₙ → ∞`, as in
-`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`; such orbits cross the
-Morse chart of `r` along its linear flow
-(`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`). Their
-comparison maps tend to `G = (id × B₂) ∘ A`, where `A = C_{pr}(y₀)` and `B = (B₁, B₂) = C_{rq}(z₀)`.
-A **gluing direction** is a vector `g` with `A g = (0, w)` and `B w = (1, 0)`. When `X` is
-Morse–Smale, `A` and `B` are onto, and `ker G` is spanned by a gluing direction together with the
-tangent spaces `ker A` of `𝓜(p, r)` and, lifted along `A`, `ker B` of `𝓜(r, q)`; this is how
-`TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Orientation` compares the orientation of `ker G`
-with the outward-first orientation of the face `𝓜(p, r) × 𝓜(r, q)`. When moreover
-`ind p = ind r + 1 = ind q + 2`, the maps `A` and `B` are isomorphisms
-(`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), the line `ker G` is spanned by
-the gluing direction, and `TauCeti.LinearAlgebra.Orientation.Breaking` orients it by `-ε(u) ε(v)`
-times `g`. This file shows on which side of `y₀` the trajectories `yₙ` lie, in every dimension:
-the function `y ↦ ℓ (n(y))` below, for a linear form `ℓ` positive on the leaving direction and
-vanishing on `ker B`, vanishes at `y₀`, is eventually positive at the `yₙ` and decreases along
-`g`. In this sense `g` points from the nearby trajectories towards `y₀`, out of the space of
-unbroken trajectories at the broken end.
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold, linear in
+Morse charts $`\varphi_p`, $`\varphi_r`, $`\varphi_q` at critical points $`p`, $`r`, $`q`. Consider
+a broken trajectory $`(u, v)`, with $`u` from $`p` to $`r` through $`y_0` and $`v` from $`r` to $`q`
+through $`z_0`, and trajectories from $`p` to $`q` through points $`y_n \to y_0` whose orbits reach
+points $`z_n \to z_0` at times $`T_n \to \infty`, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`; such orbits cross
+the Morse chart of $`r` along its linear flow
+({name}`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`). Their
+comparison maps tend to $`G = (id \times B_2) \circ A`, where $`A = C_{pr}(y_0)` and
+$`B = (B_1, B_2) = C_{rq}(z_0)`. A *gluing direction* is a vector $`g` with $`A g = (0, w)` and
+$`B w = (1, 0)`. When $`X` is Morse–Smale, $`A` and $`B` are onto, and $`\ker G` is spanned by a
+gluing direction together with the tangent spaces $`\ker A` of $`\mathcal{M}(p, r)` and, lifted
+along $`A`, $`\ker B` of $`\mathcal{M}(r, q)`; this is how
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Orientation` compares the
+orientation of $`\ker G` with the outward-first orientation of the face
+$`\mathcal{M}(p, r) \times \mathcal{M}(r, q)`. When moreover
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1 = \operatorname{ind}(q) + 2`, the maps $`A` and
+$`B` are isomorphisms ({name}`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), the
+line $`\ker G` is spanned by the gluing direction, and
+{module -checked}`TauCeti.LinearAlgebra.Orientation.Breaking` orients it by
+$`-\varepsilon(u) \varepsilon(v)` times $`g`. This file shows on which side of $`y_0` the
+trajectories $`y_n` lie, in every dimension: the function $`y \mapsto \mathcal{l} (n(y))` below, for
+a linear form $`\mathcal{l}` positive on the leaving direction and vanishing on $`\ker B`, vanishes
+at $`y_0`, is eventually positive at the $`y_n` and decreases along $`g`. In this sense $`g` points
+from the nearby trajectories towards $`y_0`, out of the space of unbroken trajectories at the broken
+end.
 
-Fix a time `a` of linear forward flow of `y₀` and a time `b` of linear backward flow of `z₀` in the
-chart `φr`, and read the coordinates of negative weight `n(y) = N(φr (Φ_a y))` of points near `y₀`.
+Fix a time $`a` of linear forward flow of $`y_0` and a time $`b` of linear backward flow of $`z_0`
+in the chart $`\varphi_r`, and read the coordinates of negative weight
+$`n(y) = N(\varphi_r(\Phi_a(y)))` of points near $`y_0`.
 
-* **The point `y₀` lies on the stable set of `r`**, so `n(y₀) = 0`
-  (`negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`).
-* **The nearby trajectories leave `r` along `v`.** Across the chart the flow is the linear flow
-  (`coord_toChart_flow_add`), which multiplies the coordinates of negative weight, all of weight
-  `-1`, by `e^{t}`. So `e^{Tₙ - a - b} n(yₙ)` is the vector of coordinates of negative weight of
-  `Φ_{-b} zₙ`, and it tends to the **leaving direction** `ζ = N(φr (Φ_{-b} z₀))` of `v`
-  (`tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`), which is nonzero
-  (`negativeCoord_toChart_flow_neg_ne_zero`). In particular, for every linear form `ℓ` with
-  `ℓ ζ > 0`, eventually `ℓ (n(yₙ)) > 0`
-  (`eventually_pos_negativeCoord_toChart_flow_of_broken`).
-* **The gluing direction leaves the trajectories.** The unstable frame of `r` at `z₀` sends
-  `e^{b} ζ` to the velocity `X z₀`, which is tangent to `W^s(q)` and decreases `f`, so
-  `B (e^{b} ζ) = (df (X z₀), 0)` with `df (X z₀) < 0`
-  (`trajectoryComparison_exp_smul_negativeCoord`). Hence `w` is a negative multiple of `ζ` modulo
-  `ker B` (`trajectoryComparison_sub_smul_negativeCoord_eq_zero`), and a linear form vanishing on
-  `ker B` and positive on `ζ` exists: `w ↦ -(B w).1` is one
-  (`exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`); when `B` is injective, as for
-  `ind r = ind q + 1`, every linear form vanishes on `ker B`. For every such form `ℓ`, the
-  derivative at `y₀` of `y ↦ ℓ (n(y))` along the unstable frame of the gluing direction `g` is
-  negative (`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`). By
-  continuity of the unstable frame along `W^u(p)`, so is its derivative at points of `W^u(p)` near
-  `y₀` along the frame of vectors near `g`
-  (`eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`).
+* *The point $`y_0` lies on the stable set of $`r`*, so $`n(y_0) = 0`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet)}`negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`).
+* *The nearby trajectories leave $`r` along $`v`.* Across the chart the flow is the linear flow
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.coord_toChart_flow_add)}`coord_toChart_flow_add`),
+  which multiplies the coordinates of negative weight, all of weight $`-1`, by $`e^t`. So
+  $`e^{T_n - a - b} n(y_n)` is the vector of coordinates of negative weight of $`\Phi_{-b} z_n`, and
+  it tends to the *leaving direction* $`\zeta = N(\varphi_r(\Phi_{-b}(z_0)))` of $`v`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_negativeCoord_toChart_flow_of_broken)}`tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`),
+  which is nonzero
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_neg_ne_zero)}`negativeCoord_toChart_flow_neg_ne_zero`).
+  In particular, for every linear form $`\mathcal{l}` with $`\mathcal{l} \zeta > 0`, eventually
+  $`\mathcal{l} (n(y_n)) > 0`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_pos_negativeCoord_toChart_flow_of_broken)}`eventually_pos_negativeCoord_toChart_flow_of_broken`).
+* *The gluing direction leaves the trajectories.* The unstable frame of $`r` at $`z_0` sends
+  $`e^b \zeta` to the velocity $`X z_0`, which is tangent to $`W^s(q)` and decreases $`f`, so
+  $`B(e^{b} \zeta) = (\operatorname{df}(X(z_0)), 0)` with $`\operatorname{df}(X(z_0)) < 0`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_exp_smul_negativeCoord)}`trajectoryComparison_exp_smul_negativeCoord`).
+  Hence $`w` is a negative multiple of $`\zeta` modulo $`\ker B`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_sub_smul_negativeCoord_eq_zero)}`trajectoryComparison_sub_smul_negativeCoord_eq_zero`),
+  and a linear form vanishing on $`\ker B` and positive on $`\zeta` exists: $`w \mapsto -(B w)_1` is
+  one
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker)}`exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`);
+  when $`B` is injective, as for $`\operatorname{ind}(r) = \operatorname{ind}(q) + 1`, every linear
+  form vanishes on $`\ker B`. For every such form $`\mathcal{l}`, the derivative at $`y_0` of
+  $`y \mapsto \mathcal{l} (n(y))` along the unstable frame of the gluing direction $`g` is negative
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`).
+  By continuity of the unstable frame along $`W^u(p)`, so is its derivative at points of $`W^u(p)`
+  near $`y_0` along the frame of vectors near $`g`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`).
 
-So the smooth function `h = ℓ ∘ n` vanishes at the broken end `y₀`, is positive on the nearby
-unbroken trajectories and decreases along the gluing direction: the trajectories approach `y₀` from
-the side of `-g`, and `g` points out of the space of unbroken trajectories. For index-two
-trajectories, with the orientation `-ε(u) ε(v) g` of the limiting tangent line, this is the
-comparison of the gluing direction with the outward direction that turns the signed count of broken
-trajectories, whose vanishing is `∂ ∘ ∂ = 0`
-(`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`), into a signed count of
-the ends of compact oriented one-manifolds. In higher dimensions it says that the bases of the
-tangent spaces of `𝓜(p, q)` near `y₀` whose orientation is computed by
-`eventually_basis_orientation_eq_trajectorySpaceOrientation_of_broken`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`, start with an outward vector, so that this orientation is the
-outward-first orientation of the codimension-one face `𝓜(p, r) × 𝓜(r, q)`.
+So the smooth function $`h = \mathcal{l} \circ n` vanishes at the broken end $`y_0`, is positive on
+the nearby unbroken trajectories and decreases along the gluing direction: the trajectories approach
+$`y_0` from the side of $`-g`, and $`g` points out of the space of unbroken trajectories. For
+index-two trajectories, with the orientation $`-\varepsilon(u) \varepsilon(v) g` of the limiting
+tangent line, this is the comparison of the gluing direction with the outward direction that turns
+the signed count of broken trajectories, whose vanishing is $`\partial \circ \partial = 0`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Sign")}`TauCeti.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`),
+into a signed count of the ends of compact oriented one-manifolds. In higher dimensions it says that
+the bases of the tangent spaces of $`\mathcal{M}(p, q)` near $`y_0` whose orientation is computed by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Orientation")}`TauCeti.IsAdaptedPseudoGradient.eventually_basis_orientation_eq_trajectorySpaceOrientation_of_broken`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, start with an outward vector, so that this
+orientation is the outward-first orientation of the codimension-one face
+$`\mathcal{M}(p, r) \times \mathcal{M}(r, q)`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`: near a broken trajectory, the rescaled
-  coordinates of negative weight tend to the leaving direction of its second component.
-* `eventually_pos_negativeCoord_toChart_flow_of_broken`: the nearby trajectories lie on the side of
-  the leaving direction.
-* `trajectoryComparison_exp_smul_negativeCoord`: the comparison map sends the leaving direction to
-  `(df (X z₀), 0)`.
-* `trajectoryComparison_sub_smul_negativeCoord_eq_zero`: the vector `w` with `B w = (1, 0)` is a
-  negative multiple of the leaving direction modulo the kernel of `B`.
-* `exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`: some linear form positive on the
-  leaving direction vanishes on the kernel of `B`.
-* `apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`: the gluing
-  direction decreases the coordinates of negative weight on the side of the leaving direction.
-* `eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`: so
-  do vectors near the gluing direction, at points of `W^u(p)` near the broken end.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_negativeCoord_toChart_flow_of_broken)}`tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`:
+  near a broken trajectory, the rescaled coordinates of negative weight tend to the leaving
+  direction of its second component.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_pos_negativeCoord_toChart_flow_of_broken)}`eventually_pos_negativeCoord_toChart_flow_of_broken`:
+  the nearby trajectories lie on the side of the leaving direction.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_exp_smul_negativeCoord)}`trajectoryComparison_exp_smul_negativeCoord`:
+  the comparison map sends the leaving direction to $`(\operatorname{df}(X(z_0)), 0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_sub_smul_negativeCoord_eq_zero)}`trajectoryComparison_sub_smul_negativeCoord_eq_zero`:
+  the vector $`w` with $`B w = (1, 0)` is a negative multiple of the leaving direction modulo the
+  kernel of $`B`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker)}`exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`:
+  some linear form positive on the leaving direction vanishes on the kernel of $`B`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`:
+  the gluing direction decreases the coordinates of negative weight on the side of the leaving
+  direction.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`:
+  so do vectors near the gluing direction, at points of $`W^u(p)` near the broken end.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (the boundary orientation of the compactified spaces of
   trajectories at a broken trajectory).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations and the Morse complex with integer coefficients).
 -/
 
@@ -124,12 +143,12 @@ include hφr
 
 /-! ### Trajectories near a broken trajectory -/
 
-/-- **Trajectories near a broken trajectory leave `r` along its second component.** Let `y₀` be a
-point of `W^s(r)` with a time `a` of linear forward flow in the Morse chart `φr`, and `z₀` a point
-of `W^u(r)` with a time `b` of linear backward flow. Let `yₙ → y₀` and `Tₙ → ∞` with
-`Φ_{Tₙ} yₙ → z₀`. Then `e^{Tₙ - a - b}` times the coordinates of negative
-weight of `Φ_a yₙ` tend to the leaving direction, the coordinates of negative weight of
-`Φ_{-b} z₀`. -/
+/-- *Trajectories near a broken trajectory leave {lean}`r` along its second component.* Let
+{lean}`y₀` be a point of $`W^s(r)` with a time {lean}`a` of linear forward flow in the Morse chart
+{lean}`φr`, and {lean}`z₀` a point of $`W^u(r)` with a time {lean}`b` of linear backward flow. Let
+$`y_n \to y_0` and $`T_n \to \infty` with $`\Phi_{T_n} y_n \to z_0`. Then $`e^{T_n - a - b}` times
+the coordinates of negative weight of $`\Phi_a y_n` tend to the leaving direction, the coordinates
+of negative weight of $`\Phi_{-b} z_0`. -/
 theorem tendsto_exp_smul_negativeCoord_toChart_flow_of_broken (hf : IsMorse 𝓘(ℝ, E) f)
     {y₀ z₀ : M} {a b : ℝ} (hy₀r : y₀ ∈ hX.flow.stableSet r) (ha : a ∈ hX.linearForwardTimes φr y₀)
     (hz₀r : z₀ ∈ hX.flow.unstableSet r) (hb : b ∈ hX.linearBackwardTimes φr z₀)
@@ -156,10 +175,10 @@ theorem tendsto_exp_smul_negativeCoord_toChart_flow_of_broken (hf : IsMorse 𝓘
     (coord_toChart_flow_add hφr hn fun t ht ↦ hcn t ?_)
   rwa [uIcc_of_le (by linarith)] at ht
 
-/-- **Trajectories near a broken trajectory lie on the side of the leaving direction.** Under the
-hypotheses of `tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`, for every linear form `ℓ`
-positive on the leaving direction, `ℓ` is eventually positive on the coordinates of negative weight
-of `Φ_a yₙ`. -/
+/-- *Trajectories near a broken trajectory lie on the side of the leaving direction.* Under the
+hypotheses of {name}`tendsto_exp_smul_negativeCoord_toChart_flow_of_broken`, for every linear form
+{lean}`ℓ` positive on the leaving direction, {lean}`ℓ` is eventually positive on the coordinates of
+negative weight of $`\Phi_a y_n`. -/
 theorem eventually_pos_negativeCoord_toChart_flow_of_broken (hf : IsMorse 𝓘(ℝ, E) f)
     {y₀ z₀ : M} {a b : ℝ} (hy₀r : y₀ ∈ hX.flow.stableSet r) (ha : a ∈ hX.linearForwardTimes φr y₀)
     (hz₀r : z₀ ∈ hX.flow.unstableSet r) (hb : b ∈ hX.linearBackwardTimes φr z₀)
@@ -182,10 +201,11 @@ variable (hφq : ∀ y ∈ φq.toChart.source,
       fun i ↦ -(φq.weight i * φq.coord (φq.toChart y) i))
 include hφq
 
-/-- **The comparison map on the leaving direction.** Let `z` lie in `W^u(r) ∩ W^s(q)` and `b` be a
-time of linear backward flow of `z` in the Morse chart `φr`. The comparison map `C_{rq}(z)` sends
-`e^{b}` times the leaving direction, the coordinates of negative weight of `Φ_{-b} z`, to
-`(df (X z), 0)`: the unstable frame sends it to the velocity `X z`, which is tangent to `W^s(q)`. -/
+/-- *The comparison map on the leaving direction.* Let {lean}`z` lie in $`W^u(r) \cap W^s(q)` and
+{lean}`b` be a time of linear backward flow of {lean}`z` in the Morse chart {lean}`φr`. The
+comparison map $`C_{rq}(z)` sends $`e^b` times the leaving direction, the coordinates of negative
+weight of $`\Phi_{-b} z`, to $`(\operatorname{df}(X(z)), 0)`: the unstable frame sends it to the
+velocity {lean}`X z`, which is tangent to $`W^s(q)`. -/
 theorem trajectoryComparison_exp_smul_negativeCoord (hf : IsMorse 𝓘(ℝ, E) f) {z : M}
     (hzu : z ∈ hX.flow.unstableSet r) (hzs : z ∈ hX.flow.stableSet q) {b : ℝ}
     (hb : b ∈ hX.linearBackwardTimes φr z) :
@@ -196,14 +216,16 @@ theorem trajectoryComparison_exp_smul_negativeCoord (hf : IsMorse 𝓘(ℝ, E) f
     (stableNormal_eq_zero_iff hφq hzs (X z)).2 (Submodule.subset_span
       (hX.mem_mtangentConeAt_of_isInvariant (hX.flow.isInvariant_stableSet q) hzs))]
 
-/-- **The vector `w` with `B w = (1, 0)` is a negative multiple of the leaving direction, up to the
-kernel of `B`.** Let `z` lie in `W^u(r) ∩ W^s(q)` with `r ≠ q`, and let `b` be a time of linear
-backward flow of `z` in the Morse chart `φr`. If the comparison map `B = C_{rq}(z)` sends `w` to
-`(1, 0)`, then `B` vanishes on `w` minus `e^{b} / df (X z)` times the leaving direction; here
-`df (X z) < 0`, since `z` is not a critical point
-(`mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet`). When `B` is injective, as it is when
-`ind r = ind q + 1` and `X` is Morse–Smale (`bijective_trajectoryComparison`), `w` is this negative
-multiple of the leaving direction. -/
+/-- *The vector {lean}`w` with $`B w = (1, 0)` is a negative multiple of the leaving direction, up
+to the kernel of $`B`.* Let {lean}`z` lie in $`W^u(r) \cap W^s(q)` with $`r \ne q`, and let
+{lean}`b` be a time of linear backward flow of {lean}`z` in the Morse chart {lean}`φr`. If the
+comparison map $`B = C_{rq}(z)` sends {lean}`w` to $`(1, 0)`, then $`B` vanishes on {lean}`w` minus
+$`e^{b} / \operatorname{df}(X(z))` times the leaving direction; here $`\operatorname{df}(X(z)) < 0`,
+since {lean}`z` is not a critical point
+({name}`mfderiv_ne_zero_of_mem_unstableSet_inter_stableSet`). When $`B` is injective, as it is when
+$`\operatorname{ind}(r) = \operatorname{ind}(q) + 1` and {lean}`X` is Morse–Smale
+({name}`bijective_trajectoryComparison`), {lean}`w` is this negative multiple of the leaving
+direction. -/
 theorem trajectoryComparison_sub_smul_negativeCoord_eq_zero (hf : IsMorse 𝓘(ℝ, E) f) (hrq : r ≠ q)
     {z : M} (hz : z ∈ hX.flow.unstableSet r ∩ hX.flow.stableSet q) {b : ℝ}
     (hb : b ∈ hX.linearBackwardTimes φr z) {w : {i // φr.weight i < 0} → ℝ}
@@ -215,14 +237,16 @@ theorem trajectoryComparison_sub_smul_negativeCoord_eq_zero (hf : IsMorse 𝓘(�
   rw [map_sub, hw, mul_smul, map_smul, trajectoryComparison_exp_smul_negativeCoord hφr hφq hf hz.1
     hz.2 hb, Prod.smul_mk, smul_eq_mul, inv_mul_cancel₀ hd.ne, smul_zero, sub_self]
 
-/-- **Some linear form positive on the leaving direction vanishes on the kernel of `B`.** Let `z`
-lie in `W^u(r) ∩ W^s(q)` with `r ≠ q`, and let `b` be a time of linear backward flow of `z` in the
-Morse chart `φr`. The linear form `w ↦ -(B w).1`, for the comparison map `B = C_{rq}(z)`, vanishes
-on the kernel of `B` and is positive on the leaving direction, the coordinates of negative weight of
-`Φ_{-b} z`, since `B` sends `e^{b}` times the leaving direction to `(df (X z), 0)` with
-`df (X z) < 0` (`trajectoryComparison_exp_smul_negativeCoord`). Such a form is what
-`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq` needs when `B` is
-not injective, that is when the space of trajectories from `r` to `q` has positive dimension. -/
+/-- *Some linear form positive on the leaving direction vanishes on the kernel of $`B`.* Let
+{lean}`z` lie in $`W^u(r) \cap W^s(q)` with $`r \ne q`, and let {lean}`b` be a time of linear
+backward flow of {lean}`z` in the Morse chart {lean}`φr`. The linear form $`w \mapsto -(B w)_1`, for
+the comparison map $`B = C_{rq}(z)`, vanishes on the kernel of $`B` and is positive on the leaving
+direction, the coordinates of negative weight of $`\Phi_{-b} z`, since $`B` sends $`e^b` times the
+leaving direction to $`(\operatorname{df}(X(z)), 0)` with $`\operatorname{df}(X(z)) < 0`
+({name}`trajectoryComparison_exp_smul_negativeCoord`). Such a form is what
+{forward}`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq` needs when
+$`B` is not injective, that is when the space of trajectories from {lean}`r` to {lean}`q` has
+positive dimension. -/
 theorem exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker (hf : IsMorse 𝓘(ℝ, E) f)
     (hrq : r ≠ q) {z : M} (hz : z ∈ hX.flow.unstableSet r ∩ hX.flow.stableSet q) {b : ℝ}
     (hb : b ∈ hX.linearBackwardTimes φr z) :
@@ -240,21 +264,23 @@ theorem exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker (hf : IsMor
   · rw [LinearMap.ker_neg]
     exact LinearMap.ker_le_ker_comp _ _
 
-/-- **The gluing direction points from the nearby trajectories towards the broken end.** Let `a` be
-a time of linear forward flow of `y₀` in the Morse chart `φr`, and let `z` lie in
-`W^u(r) ∩ W^s(q)` with `r ≠ q` and with a time `b` of linear backward flow in `φr`. Let `g` be a
-gluing direction: `C_{pr}(y₀) g = (0, w)` with `B w = (1, 0)` for the comparison map
-`B = C_{rq}(z)`. Then for every linear form `ℓ` positive on the leaving direction and vanishing on
-the kernel of `B`, the derivative at `y₀` of `y ↦ ℓ (N(φr (Φ_a y)))`, read through `φr ∘ Φ_a` on
-the coordinates `N` of negative weight, is negative along the unstable frame of `g`. When `B` is
-injective every linear form vanishes on its kernel; in general the form `w ↦ -(B w).1` is one
-(`exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`).
+/-- *The gluing direction points from the nearby trajectories towards the broken end.* Let {lean}`a`
+be a time of linear forward flow of {lean}`y₀` in the Morse chart {lean}`φr`, and let {lean}`z` lie
+in $`W^u(r) \cap W^s(q)` with $`r \ne q` and with a time {lean}`b` of linear backward flow in
+{lean}`φr`. Let {lean}`g` be a gluing direction: $`C_{pr}(y_0) g = (0, w)` with $`B w = (1, 0)` for
+the comparison map $`B = C_{rq}(z)`. Then for every linear form {lean}`ℓ` positive on the leaving
+direction and vanishing on the kernel of $`B`, the derivative at {lean}`y₀` of
+$`y \mapsto \mathcal{l}(N(\varphi_r(\Phi_a(y))))`, read through $`\varphi_r \circ \Phi_a` on the
+coordinates $`N` of negative weight, is negative along the unstable frame of {lean}`g`. When $`B` is
+injective every linear form vanishes on its kernel; in general the form $`w \mapsto -(B w)_1` is one
+({name}`exists_pos_negativeCoord_and_ker_trajectoryComparison_le_ker`).
 
-By `eventually_pos_negativeCoord_toChart_flow_of_broken` this function is positive at the
-trajectories near the broken trajectory through `y₀` and `z`, and it vanishes at `y₀` when `y₀`
-lies in `W^s(r)` (`negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`): the gluing direction is
-the outward direction of the space of trajectories at the broken end, whatever the dimensions of
-the spaces of trajectories from `p` to `r` and from `r` to `q`. -/
+By {name}`eventually_pos_negativeCoord_toChart_flow_of_broken` this function is positive at the
+trajectories near the broken trajectory through {lean}`y₀` and {lean}`z`, and it vanishes at
+{lean}`y₀` when {lean}`y₀` lies in $`W^s(r)`
+({name}`negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`): the gluing direction is the outward
+direction of the space of trajectories at the broken end, whatever the dimensions of the spaces of
+trajectories from {lean}`p` to {lean}`r` and from {lean}`r` to {lean}`q`. -/
 theorem apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq
     (hf : IsMorse 𝓘(ℝ, E) f) (hrq : r ≠ q) {y₀ z : M} {a b : ℝ}
     (ha : a ∈ hX.linearForwardTimes φr y₀) (hz : z ∈ hX.flow.unstableSet r ∩ hX.flow.stableSet q)
@@ -289,17 +315,18 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φp.weight i * φp.coord (φp.toChart y) i))
 include hφp
 
-/-- **Near the broken end the gluing direction keeps pointing outward.** Under the hypotheses of
-`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`, let `y₀` lie in
-`W^u(p)`, let `yₙ ∈ W^u(p)` tend to `y₀`, and let `vₙ` tend to the gluing direction `g`. Then
-eventually the derivative at `yₙ` of `y ↦ ℓ (N(φr (Φ_a y)))` along the unstable frame of `vₙ` is
-negative: the unstable frame of `p` varies continuously along `W^u(p)`
-(`continuousWithinAt_mvfderiv_comp_unstableFrame`).
+/-- *Near the broken end the gluing direction keeps pointing outward.* Under the hypotheses of
+{name}`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`, let {lean}`y₀`
+lie in $`W^u(p)`, let $`y_n \in W^u(p)` tend to {lean}`y₀`, and let $`v_n` tend to the gluing
+direction {lean}`g`. Then eventually the derivative at $`y_n` of
+$`y \mapsto \mathcal{l}(N(\varphi_r(\Phi_a(y))))` along the unstable frame of $`v_n` is negative:
+the unstable frame of {lean}`p` varies continuously along $`W^u(p)`
+({name}`continuousWithinAt_mvfderiv_comp_unstableFrame`).
 
 Tangent vectors to the trajectories near the broken one whose frame coordinates tend to a positive
-multiple of `g`, such as positively oriented ones when `ker G` is oriented by `g`, therefore
-decrease this function, which is positive on these trajectories
-(`eventually_pos_negativeCoord_toChart_flow_of_broken`). -/
+multiple of {lean}`g`, such as positively oriented ones when $`\ker G` is oriented by {lean}`g`,
+therefore decrease this function, which is positive on these trajectories
+({name}`eventually_pos_negativeCoord_toChart_flow_of_broken`). -/
 theorem eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq
     (hf : IsMorse 𝓘(ℝ, E) f) (hrq : r ≠ q) {y₀ z : M} {a b : ℝ}
     (hy₀ : y₀ ∈ hX.flow.unstableSet p) (ha : a ∈ hX.linearForwardTimes φr y₀)

@@ -10,54 +10,60 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Family
 public import TauCeti.Geometry.Manifold.Morse.Submersion
 public import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling a Morse function back along a submersion
 
-Let `π : Z → B` be a map whose derivative is onto at `z` and let `f : B → ℝ`. By the chain rule,
-`z` is a critical point of `f ∘ π` exactly when `π z` is a critical point of `f`, and there the
-critical Hessian of `f ∘ π` is the critical Hessian of `f` read through `dπ`:
+Let $`\pi : Z \to B` be a map whose derivative is onto at $`z` and let $`f : B \to \mathbb{R}`. By
+the chain rule, $`z` is a critical point of $`f \circ \pi` exactly when $`\pi z` is a critical point
+of $`f`, and there the critical Hessian of $`f \circ \pi` is the critical Hessian of $`f` read
+through $`d\pi`:
 
-`Hess (f ∘ π) z (u, w) = Hess f (π z) (dπ u, dπ w)`.
+$`\operatorname{Hess}(f \circ \pi)(z)(u, w) = \operatorname{Hess}(f)(\pi(z))(d\pi(u), d\pi(w))`.
 
-Since `dπ` is onto, the kernel of the Hessian of `f ∘ π` at `z` is the preimage under `dπ` of the
-kernel of the Hessian of `f` at `π z`, and the two Morse indices agree. At a nondegenerate critical
-point `p` of `f` the kernel of the Hessian of `f ∘ π` is therefore exactly the kernel of `dπ`,
-which is the tangent space of the fibre `π⁻¹(p)`. So the fibres of a submersion over the
-nondegenerate critical points of `f` are Morse–Bott critical submanifolds of `f ∘ π`, of the index
-of `f` at the base point; the pointwise statements are in
-`TauCeti.Geometry.Manifold.Morse.Submersion`. The derivative `dπ` identifies the normal space of
-such a fibre with `T_p B` and carries the normal Hessian to the Hessian of `f` at `p`, so the
-negative normal spaces of `f ∘ π` along the fibre are the preimages of the negative spaces of the
-Hessian of `f` at `p`.
+Since $`d\pi` is onto, the kernel of the Hessian of $`f \circ \pi` at $`z` is the preimage under
+$`d\pi` of the kernel of the Hessian of $`f` at $`\pi z`, and the two Morse indices agree. At a
+nondegenerate critical point $`p` of $`f` the kernel of the Hessian of $`f \circ \pi` is therefore
+exactly the kernel of $`d\pi`, which is the tangent space of the fibre $`\pi^{-1}(p)`. So the fibres
+of a submersion over the nondegenerate critical points of $`f` are Morse–Bott critical submanifolds
+of $`f \circ \pi`, of the index of $`f` at the base point; the pointwise statements are in
+{module}`TauCeti.Geometry.Manifold.Morse.Submersion`. The derivative $`d\pi` identifies the normal
+space of such a fibre with $`T_p B` and carries the normal Hessian to the Hessian of $`f` at $`p`,
+so the negative normal spaces of $`f \circ \pi` along the fibre are the preimages of the negative
+spaces of the Hessian of $`f` at $`p`.
 
 For a smooth submersion between finite-dimensional boundaryless manifolds whose fibres over the
-critical points of a Morse function `f` are nonempty and connected, these fibres exhibit `f ∘ π` as
-a Morse–Bott function. Connectedness of the fibres is needed: the pieces of a Morse–Bott family are
-the connected components of the critical set.
+critical points of a Morse function $`f` are nonempty and connected, these fibres exhibit
+$`f \circ \pi` as a Morse–Bott function. Connectedness of the fibres is needed: the pieces of a
+Morse–Bott family are the connected components of the critical set.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isCriticalSubmanifold_comp`: a submanifold mapped by `π` to a critical
-  point of `f` is a critical submanifold of `f ∘ π`.
-* `TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp`: if moreover the point is
-  nondegenerate, `dπ` is onto along the submanifold and the kernel of `dπ` is tangent to it, the
-  submanifold is Morse–Bott for `f ∘ π`.
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_comp_apply`: along a submanifold
-  whose tangent spaces are the kernels of `dπ`, the identification
-  `TauCeti.SmoothEmbedding.normalSpaceEquivOfSurjective` of the normal space with the tangent space
-  of the base carries the normal Hessian of `f ∘ π` to the Hessian of `f`.
-* `TauCeti.isNondegenerateCriticalSubmanifold_comp_regularFiber`: the regular fibre of `π` over a
-  nondegenerate critical point of `f` is a Morse–Bott critical submanifold of `f ∘ π`.
-* `TauCeti.IsMorse.isMorseBottFamily_comp`: the fibres of a submersion over the critical points of
-  a Morse function, when nonempty and connected, exhibit `f ∘ π` as a Morse–Bott function.
-* `TauCeti.IsMorse.index_isMorseBottFamily_comp`: the fibre over a critical point `p` has the
-  Morse index of `f` at `p`.
+* {forward}`TauCeti.SmoothEmbedding.isCriticalSubmanifold_comp`: a submanifold mapped by $`\pi` to a
+  critical point of $`f` is a critical submanifold of $`f \circ \pi`.
+* {forward}`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp`: if moreover the point
+  is nondegenerate, $`d\pi` is onto along the submanifold and the kernel of $`d\pi` is tangent to
+  it, the submanifold is Morse–Bott for $`f \circ \pi`.
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_comp_apply`: along a
+  submanifold whose tangent spaces are the kernels of $`d\pi`, the identification
+  {name}`TauCeti.SmoothEmbedding.normalSpaceEquivOfSurjective` of the normal space with the tangent
+  space of the base carries the normal Hessian of $`f \circ \pi` to the Hessian of $`f`.
+* {forward}`TauCeti.isNondegenerateCriticalSubmanifold_comp_regularFiber`: the regular fibre of
+  $`\pi` over a nondegenerate critical point of $`f` is a Morse–Bott critical submanifold of
+  $`f \circ \pi`.
+* {forward}`TauCeti.IsMorse.isMorseBottFamily_comp`: the fibres of a submersion over the critical
+  points of a Morse function, when nonempty and connected, exhibit $`f \circ \pi` as a Morse–Bott
+  function.
+* {forward}`TauCeti.IsMorse.index_isMorseBottFamily_comp`: the fibre over a critical point $`p` has
+  the Morse index of $`f` at $`p`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5.
 -/
 
 public section
@@ -83,9 +89,10 @@ variable {F G S : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   {J : ModelWithCorners ℝ F G} [TopologicalSpace S] [ChartedSpace G S] {n : ℕ∞ω}
   {i : SmoothEmbedding J I' n S Z} {p : B}
 
-/-- **A submanifold of a critical fibre is a critical submanifold of the pullback.** If `π` maps
-a submanifold `i` to a critical point `p` of a function `f` which is `C²` there, and `π` is `C²`
-along `i`, then `i` is a critical submanifold of `f ∘ π`. No condition on `dπ` is needed. -/
+/-- *A submanifold of a critical fibre is a critical submanifold of the pullback.* If {lean}`π` maps
+a submanifold {lean}`i` to a critical point {lean}`p` of a function {lean}`f` which is $`C^2` there,
+and {lean}`π` is $`C^2` along {lean}`i`, then {lean}`i` is a critical submanifold of $`f \circ \pi`.
+No condition on $`d\pi` is needed. -/
 theorem isCriticalSubmanifold_comp (hf : ContMDiffAt I 𝓘(ℝ) 2 f p)
     (hp : p ∈ criticalPoints I f) (hπ : ∀ s, ContMDiffAt I' I 2 π (i s))
     (hπi : ∀ s, π (i s) = p) : i.IsCriticalSubmanifold (f ∘ π) where
@@ -101,11 +108,12 @@ theorem isCriticalSubmanifold_comp (hf : ContMDiffAt I 𝓘(ℝ) 2 f p)
 
 variable [I.Boundaryless] [I'.Boundaryless]
 
-/-- **The pullback of a Morse function is Morse–Bott along the fibres.** Let `p` be a
-nondegenerate critical point of `f`, and let `i` be a submanifold mapped by `π` to `p`, along which
-`π` is `C²` with onto derivative. If the kernel of `dπ` is tangent to `i`, as it is for the fibre
-`π⁻¹(p)` itself, then `i` is a Morse–Bott critical submanifold of `f ∘ π`: the kernel of the
-critical Hessian of `f ∘ π` is the kernel of `dπ`. -/
+/-- *The pullback of a Morse function is Morse–Bott along the fibres.* Let {lean}`p` be a
+nondegenerate critical point of {lean}`f`, and let {lean}`i` be a submanifold mapped by {lean}`π` to
+{lean}`p`, along which {lean}`π` is $`C^2` with onto derivative. If the kernel of $`d\pi` is tangent
+to {lean}`i`, as it is for the fibre $`\pi^{-1}(p)` itself, then {lean}`i` is a Morse–Bott critical
+submanifold of $`f \circ \pi`: the kernel of the critical Hessian of $`f \circ \pi` is the kernel of
+$`d\pi`. -/
 theorem isNondegenerateCriticalSubmanifold_comp
     (hp : IsManifoldNondegenerateCriticalPoint I f p) (hπ : ∀ s, ContMDiffAt I' I 2 π (i s))
     (hπi : ∀ s, π (i s) = p) (hreg : ∀ s, IsRegularPoint I' I π (i s))
@@ -120,13 +128,14 @@ theorem isNondegenerateCriticalSubmanifold_comp
     -- The Hessian of `f` at `p` is injective, so `dπ v = 0` and `v` is tangent to `i`.
     exact hker s (hp'.isInvertible_criticalHessian.injective (hv.trans (map_zero _).symm))
 
-/-- **The normal Hessian of the pullback is the Hessian of the base.** Along a critical
-submanifold `i` of `f ∘ π` whose tangent spaces are the kernels of `dπ`, at a point where `π` is
-`C²` with onto derivative and maps `i s` to a critical point of `f` at which `f` is `C²`, the
-normal Hessian of `f ∘ π` is the critical Hessian of `f` at `π (i s)`, read through the
-identification `TauCeti.SmoothEmbedding.normalSpaceEquivOfSurjective` of the normal space with
-the tangent space of the base. In particular the negative normal spaces of `f ∘ π` along `i` are
-the preimages of the negative spaces of the Hessian of `f`. -/
+/-- *The normal Hessian of the pullback is the Hessian of the base.* Along a critical submanifold
+{lean}`i` of $`f \circ \pi` whose tangent spaces are the kernels of $`d\pi`, at a point where
+{lean}`π` is $`C^2` with onto derivative and maps {lean}`i s` to a critical point of {lean}`f` at
+which {lean}`f` is $`C^2`, the normal Hessian of $`f \circ \pi` is the critical Hessian of {lean}`f`
+at {lean}`π (i s)`, read through the identification
+{name}`TauCeti.SmoothEmbedding.normalSpaceEquivOfSurjective` of the normal space with the tangent
+space of the base. In particular the negative normal spaces of $`f \circ \pi` along {lean}`i` are
+the preimages of the negative spaces of the Hessian of {lean}`f`. -/
 theorem IsCriticalSubmanifold.normalHessian_comp_apply [IsManifold I' 2 Z] (hn : n ≠ 0)
     (h : i.IsCriticalSubmanifold (f ∘ π)) (s : S) (hreg : IsRegularPoint I' I π (i s))
     (htan : i.isImmersion.tangentRange s hn = (mfderiv I' I π (i s)).ker)
@@ -149,10 +158,11 @@ section RegularFiber
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [I.Boundaryless] [I'.Boundaryless]
   {m : ℕ∞ω} [IsManifold I m B] [IsManifold I' m Z] {p : B}
 
-/-- **The fibre over a nondegenerate critical point is Morse–Bott.** Let `π : Z → B` be a `C^m`
-map, `m ≥ 2`, between finite-dimensional boundaryless manifolds, and let `p` be a regular value of
-`π` which is a nondegenerate critical point of `f`. Then the fibre `π⁻¹(p)`, with its regular-fibre
-atlas `TauCeti.regularFiberChartedSpace`, is a Morse–Bott critical submanifold of `f ∘ π`. -/
+/-- *The fibre over a nondegenerate critical point is Morse–Bott.* Let $`\pi : Z \to B` be a $`C^m`
+map, $`m \ge 2`, between finite-dimensional boundaryless manifolds, and let {lean}`p` be a regular
+value of {lean}`π` which is a nondegenerate critical point of {lean}`f`. Then the fibre
+$`\pi^{-1}(p)`, with its regular-fibre atlas {name}`TauCeti.regularFiberChartedSpace`, is a
+Morse–Bott critical submanifold of $`f \circ \pi`. -/
 theorem isNondegenerateCriticalSubmanifold_comp_regularFiber (hm : 2 ≤ m)
     (hπ : ContMDiff I' I m π) (hreg : IsRegularValue I' I π p)
     (hp : IsManifoldNondegenerateCriticalPoint I f p) :
@@ -177,13 +187,13 @@ end RegularFiber
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [I.Boundaryless] [I'.Boundaryless]
   [IsManifold I ∞ B] [IsManifold I' ∞ Z]
 
-/-- **The pullback of a Morse function along a submersion is Morse–Bott.** Let `π : Z → B` be a
-smooth submersion between finite-dimensional boundaryless manifolds and `f` a Morse function on `B`
-such that the fibre of `π` over every critical point of `f` is nonempty and connected. Then the
-fibres over the critical points of `f`, with their regular-fibre atlases, exhibit `f ∘ π` as a
-Morse–Bott function: the critical set of `f ∘ π` is the preimage of that of `f`, and the Morse
-index along the fibre over `p` is the Morse index of `f` at `p`
-(`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`). -/
+/-- *The pullback of a Morse function along a submersion is Morse–Bott.* Let $`\pi : Z \to B` be a
+smooth submersion between finite-dimensional boundaryless manifolds and {lean}`f` a Morse function
+on {lean}`B` such that the fibre of {lean}`π` over every critical point of {lean}`f` is nonempty and
+connected. Then the fibres over the critical points of {lean}`f`, with their regular-fibre atlases,
+exhibit $`f \circ \pi` as a Morse–Bott function: the critical set of $`f \circ \pi` is the preimage
+of that of {lean}`f`, and the Morse index along the fibre over $`p` is the Morse index of {lean}`f`
+at $`p` ({name}`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`). -/
 theorem IsMorse.isMorseBottFamily_comp (hf : IsMorse I f) (hπ : ContMDiff I' I ∞ π)
     (hreg : ∀ z, IsRegularPoint I' I π z)
     (hconn : ∀ p ∈ criticalPoints I f, IsConnected {z | π z = p}) :
@@ -217,9 +227,9 @@ theorem IsMorse.isMorseBottFamily_comp (hf : IsMorse I f) (hπ : ContMDiff I' I 
         ((hf.contMDiff (π z)).mdifferentiableAt (by simp))).1 hz
     exact mem_iUnion.2 ⟨⟨π z, hπz⟩, ⟨z, rfl⟩, by rw [SmoothEmbedding.coe_ofIsSmoothEmbedding]⟩
 
-/-- **The index of a fibre is the Morse index of its base point.** In the Morse–Bott family
-`TauCeti.IsMorse.isMorseBottFamily_comp` of the pullback `f ∘ π`, the fibre over a critical point
-`p` of `f` has index the Morse index of `f` at `p`. -/
+/-- *The index of a fibre is the Morse index of its base point.* In the Morse–Bott family
+{name}`TauCeti.IsMorse.isMorseBottFamily_comp` of the pullback $`f \circ \pi`, the fibre over a
+critical point {lean}`p` of {lean}`f` has index the Morse index of {lean}`f` at {lean}`p`. -/
 theorem IsMorse.index_isMorseBottFamily_comp (hf : IsMorse I f) (hπ : ContMDiff I' I ∞ π)
     (hreg : ∀ z, IsRegularPoint I' I π z)
     (hconn : ∀ p ∈ criticalPoints I f, IsConnected {z | π z = p}) (p : criticalPoints I f) :

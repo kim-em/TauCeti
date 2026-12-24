@@ -11,35 +11,40 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.Morse.OneDimensional
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Geometry.Manifold.Morse.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Morse–Bott and a non-Morse–Bott function on the plane
 
-The functions `(x, y) ↦ y²` and `(x, y) ↦ y⁴` on the plane, read as the product manifold `ℝ × ℝ`,
-have the same critical set, the line `ℝ × {0}`. They show that the Morse–Bott condition is a
-condition on the Hessian along the critical set, not on the critical set alone.
+The functions $`(x, y) \mapsto y^2` and $`(x, y) \mapsto y^4` on the plane, read as the product
+manifold $`\mathbb{R} \times \mathbb{R}`, have the same critical set, the line
+$`\mathbb{R} \times \{0\}`. They show that the Morse–Bott condition is a condition on the Hessian
+along the critical set, not on the critical set alone.
 
-* For `y²` the line, embedded by `x ↦ (x, 0)`, is a Morse–Bott critical submanifold and exhibits
-  the function as Morse–Bott (`TauCeti.isMorseBottFamily_snd_sq`). Along the line the kernel of
-  the critical Hessian is the tangent line, the vectors with vanishing second component
-  (`TauCeti.criticalHessian_snd_sq_apply_eq_zero_iff`),
-  and for every fibre metric the negative normal space is zero and the positive normal space is a
-  line (`TauCeti.finrank_negativeNormalSpace_snd_sq` and
-  `TauCeti.finrank_positiveNormalSpace_snd_sq`): the line consists of minima.
-* For `y⁴` the critical Hessian vanishes along the line, so its kernel is the whole plane
-  (`TauCeti.criticalHessian_snd_pow_four`), and no family of smooth embeddings exhibits the
-  function as Morse–Bott (`TauCeti.not_isMorseBottFamily_snd_pow_four`).
+* For $`y^2` the line, embedded by $`x \mapsto (x, 0)`, is a Morse–Bott critical submanifold and
+  exhibits the function as Morse–Bott ({forward}`TauCeti.isMorseBottFamily_snd_sq`). Along the line
+  the kernel of the critical Hessian is the tangent line, the vectors with vanishing second
+  component ({forward}`TauCeti.criticalHessian_snd_sq_apply_eq_zero_iff`), and for every fibre
+  metric the negative normal space is zero and the positive normal space is a line
+  ({forward}`TauCeti.finrank_negativeNormalSpace_snd_sq` and
+  {forward}`TauCeti.finrank_positiveNormalSpace_snd_sq`): the line consists of minima.
+* For $`y^4` the critical Hessian vanishes along the line, so its kernel is the whole plane
+  ({forward}`TauCeti.criticalHessian_snd_pow_four`), and no family of smooth embeddings exhibits the
+  function as Morse–Bott ({forward}`TauCeti.not_isMorseBottFamily_snd_pow_four`).
 
-Both are instances of the statements about functions `(x, v) ↦ q v` on a product `M × V`: the
-slice `M × {0}` is Morse–Bott exactly when `q` has a nondegenerate critical point at `0`
-(`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_snd_iff`), it then exhibits the
-function as Morse–Bott when `0` is the only critical point of `q`
-(`TauCeti.isMorseBottFamily_comp_snd`), and an isolated degenerate critical point of `q` rules out
-every Morse–Bott family (`TauCeti.not_isMorseBottFamily_comp_snd`).
+Both are instances of the statements about functions $`(x, v) \mapsto q v` on a product
+$`M \times V`: the slice $`M \times \{0\}` is Morse–Bott exactly when $`q` has a nondegenerate
+critical point at $`0`
+({name}`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_snd_iff`), it then exhibits
+the function as Morse–Bott when $`0` is the only critical point of $`q`
+({name}`TauCeti.isMorseBottFamily_comp_snd`), and an isolated degenerate critical point of $`q`
+rules out every Morse–Bott family ({name}`TauCeti.not_isMorseBottFamily_comp_snd`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -54,11 +59,11 @@ private theorem snd_pow_eq_comp (m : ℕ) :
     (fun p : ℝ × ℝ ↦ p.2 ^ m) = (fun y : ℝ ↦ y ^ m) ∘ Prod.snd :=
   rfl
 
-/-! ### The Morse–Bott function `y²` -/
+/-! ### The Morse–Bott function $`y^2` -/
 
-/-- **`y²` is Morse–Bott on the plane.** The critical set of `(x, y) ↦ y²` is the line `ℝ × {0}`,
-and the embedding `x ↦ (x, 0)` of this line alone exhibits the function as a Morse–Bott
-function. -/
+/-- *$`y^2` is Morse–Bott on the plane.* The critical set of $`(x, y) \mapsto y^2` is the line
+$`\mathbb{R} \times \{0\}`, and the embedding $`x \mapsto (x, 0)` of this line alone exhibits the
+function as a Morse–Bott function. -/
 theorem isMorseBottFamily_snd_sq :
     IsMorseBottFamily (fun _ : Unit ↦ SmoothEmbedding.ofIsSmoothEmbedding _
       (isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero (I := 𝓘(ℝ)) (I' := 𝓘(ℝ)) (n := ∞)
@@ -66,9 +71,10 @@ theorem isMorseBottFamily_snd_sq :
   isMorseBottFamily_comp_snd (by simp) (by fun_prop) (criticalPoints_pow le_rfl)
     isNondegenerateCriticalPoint_sq
 
-/-- **The Hessian kernel of `y²` along its critical line is the tangent line.** At every point
-`(x, 0)`, a tangent vector `v` lies in the kernel of the critical Hessian of `(x, y) ↦ y²` exactly
-when its second component vanishes, that is, when `v` is a multiple of `(1, 0)`. -/
+/-- *The Hessian kernel of $`y^2` along its critical line is the tangent line.* At every point
+$`(x, 0)`, a tangent vector {lean}`v` lies in the kernel of the critical Hessian of
+$`(x, y) \mapsto y^2` exactly when its second component vanishes, that is, when {lean}`v` is a
+multiple of $`(1, 0)`. -/
 theorem criticalHessian_snd_sq_apply_eq_zero_iff (x : ℝ)
     (v : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) ((x, 0) : ℝ × ℝ)) :
     criticalHessian (𝓘(ℝ).prod 𝓘(ℝ)) (fun p : ℝ × ℝ ↦ p.2 ^ 2) (x, 0) v = 0 ↔ v.2 = 0 := by
@@ -81,8 +87,8 @@ variable (g : Bundle.RiemannianMetric fun x : ℝ ↦ (SmoothEmbedding.ofIsSmoot
   (isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero (I := 𝓘(ℝ)) (I' := 𝓘(ℝ)) (n := ∞)
     (M := ℝ) (c := (0 : ℝ)) (by simp))).isImmersion.NormalSpace x (by simp))
 
-/-- **`y²` has negative normal rank `0`.** Along the critical line of `(x, y) ↦ y²`, the negative
-normal space is zero for every fibre metric: the line consists of minima. -/
+/-- *$`y^2` has negative normal rank $`0`.* Along the critical line of $`(x, y) \mapsto y^2`, the
+negative normal space is zero for every fibre metric: the line consists of minima. -/
 theorem finrank_negativeNormalSpace_snd_sq (x : ℝ) :
     Module.finrank ℝ ((isMorseBottFamily_snd_sq.isNondegenerateCriticalSubmanifold ()
       ).toIsCriticalSubmanifold.negativeNormalSpace (by simp) g x) = 0 := by
@@ -91,8 +97,8 @@ theorem finrank_negativeNormalSpace_snd_sq (x : ℝ) :
     manifoldMorseIndex_modelSpace]
   exact morseIndex_real_of_pos (by simp)
 
-/-- **`y²` has positive normal rank `1`.** Along the critical line of `(x, y) ↦ y²`, the positive
-normal space is a line for every fibre metric. -/
+/-- *$`y^2` has positive normal rank $`1`.* Along the critical line of $`(x, y) \mapsto y^2`, the
+positive normal space is a line for every fibre metric. -/
 theorem finrank_positiveNormalSpace_snd_sq (x : ℝ) :
     Module.finrank ℝ ((isMorseBottFamily_snd_sq.isNondegenerateCriticalSubmanifold ()
       ).toIsCriticalSubmanifold.positiveNormalSpace (by simp) g x) = 1 := by
@@ -103,10 +109,10 @@ theorem finrank_positiveNormalSpace_snd_sq (x : ℝ) :
 
 end NormalSpaces
 
-/-! ### The non-Morse–Bott function `y⁴` -/
+/-! ### The non-Morse–Bott function $`y^4` -/
 
-/-- **The Hessian of `y⁴` vanishes along its critical line.** At every point `(x, 0)` the critical
-Hessian of `(x, y) ↦ y⁴` is zero, so its kernel is the whole plane. -/
+/-- *The Hessian of $`y^4` vanishes along its critical line.* At every point $`(x, 0)` the critical
+Hessian of $`(x, y) \mapsto y^4` is zero, so its kernel is the whole plane. -/
 theorem criticalHessian_snd_pow_four (x : ℝ) :
     criticalHessian (𝓘(ℝ).prod 𝓘(ℝ)) (fun p : ℝ × ℝ ↦ p.2 ^ 4) (x, 0) = 0 := by
   refine ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun u ↦ ?_
@@ -114,10 +120,10 @@ theorem criticalHessian_snd_pow_four (x : ℝ) :
     fderiv_fderiv_apply_eq_smul_iteratedDeriv, iteratedDeriv_pow]
   simp
 
-/-- **`y⁴` is not Morse–Bott on the plane.** No family of smooth embeddings exhibits
-`(x, y) ↦ y⁴` as a Morse–Bott function: along its critical line `ℝ × {0}` the kernel of the
-critical Hessian is the whole plane, larger than the tangent space of any piece through the
-line. -/
+/-- *$`y^4` is not Morse–Bott on the plane.* No family of smooth embeddings exhibits
+$`(x, y) \mapsto y^4` as a Morse–Bott function: along its critical line $`\mathbb{R} \times \{0\}`
+the kernel of the critical Hessian is the whole plane, larger than the tangent space of any piece
+through the line. -/
 theorem not_isMorseBottFamily_snd_pow_four {ι : Type*} {E' : ι → Type*}
     [∀ a, NormedAddCommGroup (E' a)] [∀ a, NormedSpace ℝ (E' a)] {H' : ι → Type*}
     [∀ a, TopologicalSpace (H' a)] {J : ∀ a, ModelWithCorners ℝ (E' a) (H' a)} {S : ι → Type*}

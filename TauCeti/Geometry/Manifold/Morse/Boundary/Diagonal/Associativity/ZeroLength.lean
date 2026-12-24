@@ -11,67 +11,72 @@ import TauCeti.Geometry.Manifold.IsManifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.TangentCone.Curve
 import TauCeti.Topology.Maps.GraphGerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trees of length zero are interior points of the tree slice
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold `M`
-of dimension `n`, with pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them. Let
-`p`, `q`, `r` and `s` be critical points with `ind p = ind q + ind r + ind s`, and suppose the trees
-are Morse–Smale (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`). The tree slice
-`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` from `p` to `q`, `r` and `s` is then
-one-dimensional, and its ends count the defects of the associativity homotopy of the Morse cup
-product. Away from length zero it is a `C¹` curve
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.exists_morseTreeSlice_fst_ne_zero_isManifold`).
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M` of dimension $`n`, with pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and
+$`Y'` adapted to them. Let $`p`, $`q`, $`r` and $`s` be critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+and suppose the trees are Morse–Smale ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`).
+The tree slice {name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` from $`p` to $`q`, $`r` and
+$`s` is then one-dimensional, and its ends count the defects of the associativity homotopy of the
+Morse cup product. Away from length zero it is a $`C^1` curve
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.exists_morseTreeSlice_fst_ne_zero_isManifold`).
 At length zero the trees of the two shapes meet at a four-valent vertex
-`v ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`, and this file shows that for
-Morse–Smale trees such a vertex is not an end: near it, the tree slice is an arc crossing length
-zero once, on which the length is a coordinate
-(`IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-So the trees of negative length near `(0, v)`, of the first shape, continue through `(0, v)` into
-the trees of positive length, of the second shape, and no tree of length zero is an end of the
-one-dimensional tree slice.
+$`v \in W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r) \cap W^s_{X_3}(s)`, and this file shows
+that for Morse–Smale trees such a vertex is not an end: near it, the tree slice is an arc crossing
+length zero once, on which the length is a coordinate
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero)}`IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). So the trees of negative length near
+$`(0, v)`, of the first shape, continue through $`(0, v)` into the trees of positive length, of the
+second shape, and no tree of length zero is an end of the one-dimensional tree slice.
 
-**Transversality at a four-valent vertex.** The Morse–Smale condition at a tree `x = (0, v)` of
-length zero is the transversality of the tree map of `Prod.snd` with a fixed length, which says
-that the four tangent spaces at `v` are in general position. It is preserved by rotating the last
-three sets (`TauCeti.IsTreeTransverseAt.snd_bot_rotate`), which carries the second shape's order,
-the one the Morse–Smale condition gives, to the first's. For a map `Φ : ℝ × M → M` with
-`Φ (0, w) = w`, such as `(t, w) ↦ Φ_{Y'}^t(w)` and `(t, w) ↦ Φ_Y^{-t}(w)`, the derivative of `Φ`
-at `x` is the identity on `0 × T_v M`, so the tree map of `Φ` is transverse at `x` with a moving
-length (`TauCeti.IsTreeTransverseAt.of_snd_bot`).
-When the codimensions of the four tangent spaces add up to `n`, the tangent spaces meet in `0`, so
-no nonzero vector of the tree tangent space of `Φ` at `x` has length component `0`
-(`TauCeti.IsTreeTransverseAt.eq_zero_of_zero_mk_mem_treeTangent`).
+*Transversality at a four-valent vertex.* The Morse–Smale condition at a tree $`x = (0, v)` of
+length zero is the transversality of the tree map of {name}`Prod.snd` with a fixed length, which
+says that the four tangent spaces at $`v` are in general position. It is preserved by rotating the
+last three sets ({name}`TauCeti.IsTreeTransverseAt.snd_bot_rotate`), which carries the second
+shape's order, the one the Morse–Smale condition gives, to the first's. For a map
+$`\Phi : \mathbb{R} \times M \to M` with $`\Phi (0, w) = w`, such as
+$`(t, w) \mapsto \Phi_{Y'}^t(w)` and $`(t, w) \mapsto \Phi_Y^{-t}(w)`, the derivative of $`\Phi` at
+$`x` is the identity on $`0 \times T_v M`, so the tree map of $`\Phi` is transverse at $`x` with a
+moving length ({name}`TauCeti.IsTreeTransverseAt.of_snd_bot`). When the codimensions of the four
+tangent spaces add up to $`n`, the tangent spaces meet in $`0`, so no nonzero vector of the tree
+tangent space of $`\Phi` at $`x` has length component $`0`
+({name}`TauCeti.IsTreeTransverseAt.eq_zero_of_zero_mk_mem_treeTangent`).
 
-**The arc through a four-valent vertex.** Extend the trees of each shape to all lengths: the
-points `(t, w)` with `w ∈ W^u_{X₀}(p) ∩ W^s_{X₃}(s)` and `Φ_Y^{-t}(w) ∈ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`,
-and those with `w ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and `Φ_{Y'}^t(w) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`. Each
-set is flattened near `(0, v)` by a slice chart onto its tree tangent space
-(`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_morseTree`), a line not contained in
-`0 × T_v M`. So the length has nonzero derivative along each of these curves, and parametrizes it
-near `(0, v)` (`TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`). The tree slice
-near `(0, v)` is the part of the first curve of length at most `0` together with the part of the
-second curve of length at least `0`, and these glue to one arc
-(`TauCeti.exists_inter_eq_image_of_arcs`).
+*The arc through a four-valent vertex.* Extend the trees of each shape to all lengths: the points
+$`(t, w)` with $`w \in W^u_{X_0}(p) \cap W^s_{X_3}(s)` and
+$`\Phi_Y^{-t}(w) \in W^s_{X_1}(q) \cap W^s_{X_2}(r)`, and those with
+$`w \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and $`\Phi_{Y'}^t(w) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)`.
+Each set is flattened near $`(0, v)` by a slice chart onto its tree tangent space
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_morseTree`), a line not contained in
+$`0 \times T_v M`. So the length has nonzero derivative along each of these curves, and parametrizes
+it near $`(0, v)` ({name}`TauCeti.IsSliceChart.exists_inter_eq_image_of_mvfderiv_ne_zero`). The tree
+slice near $`(0, v)` is the part of the first curve of length at most $`0` together with the part of
+the second curve of length at least $`0`, and these glue to one arc
+({name}`TauCeti.exists_inter_eq_image_of_arcs`).
 
 The orientations of the two halves of the arc, and the broken trees at the ends of the tree slice,
 are not treated here.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero`: near a tree of length
-  zero, a one-dimensional tree slice is an arc parametrized by the length.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero)}`IsMorseSmaleTree.exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero`:
+  near a tree of length zero, a one-dimensional tree slice is an arc parametrized by the length.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (flow trees for several Morse
   functions and their moduli spaces).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (moduli spaces of flow trees
   modelled on metric trees with three leaves).
 -/
@@ -95,12 +100,15 @@ namespace IsAdaptedPseudoGradient
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
   {x : ℝ × M}
 
-/-- **Trees of one shape through a four-valent vertex form an arc parametrized by length.** Let
-`x = (0, v)` be a tree of length zero for a `C¹` map `Φ : ℝ × M → M` with `Φ (0, w) = w`, with
-`v ∈ W^u_{Z₀}(a) ∩ W^s_{Z₁}(b) ∩ W^s_{Z₂}(c) ∩ W^s_{Z₃}(d)`, `φ₀` Morse and
-`ind a = ind b + ind c + ind d`. If the four tangent spaces at `v` are in general position, then
-near `x` the trees `y` with `y.2 ∈ W^u(a) ∩ W^s(b)` and `Φ y ∈ W^s(c) ∩ W^s(d)` are the image of an
-open set of lengths containing `0` under a continuous map `γ` with `(γ t).1 = t`. -/
+/-- *Trees of one shape through a four-valent vertex form an arc parametrized by length.* Let
+$`x = (0, v)` be a tree of length zero for a $`C^1` map $`\Phi : \mathbb{R} \times M \to M` with
+$`\Phi (0, w) = w`, with
+$`v \in W^u_{Z_0}(a) \cap W^s_{Z_1}(b) \cap W^s_{Z_2}(c) \cap W^s_{Z_3}(d)`, {lean}`φ₀` Morse and
+$`\operatorname{ind}(a) = \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`. If
+the four tangent spaces at $`v` are in general position, then near {lean}`x` the trees $`y` with
+$`\operatorname{pr}_2(y) \in W^u(a) \cap W^s(b)` and $`\Phi y \in W^s(c) \cap W^s(d)` are the image
+of an open set of lengths containing $`0` under a continuous map $`\gamma` with
+$`\operatorname{pr}_1(\gamma(t)) = t`. -/
 private theorem exists_inter_eq_image_of_fst_eq_zero {φ₀ φ₁ φ₂ φ₃ : M → ℝ}
     {Z₀ Z₁ Z₂ Z₃ : (x : M) → TangentSpace 𝓘(ℝ, E) x} (hZ₀ : IsAdaptedPseudoGradient φ₀ Z₀)
     (hZ₁ : IsAdaptedPseudoGradient φ₁ Z₁) (hZ₂ : IsAdaptedPseudoGradient φ₂ Z₂)
@@ -165,12 +173,14 @@ variable {f₀ f₁ f₂ f₃ g g' : M → ℝ} {X₀ X₁ X₂ X₃ Y Y' : (x :
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **Trees of length zero are interior points of a one-dimensional tree slice.** For Morse–Smale
-trees, with `f₀` Morse and `ind p = ind q + ind r + ind s`, let `x` be a tree of length zero from
-`p` to `q`, `r` and `s`. Then near `x` the tree slice is an arc parametrized by the length: for some
-open neighbourhood `U` of `x` and some `ε > 0`, the trees in `U` are the points `(t, γ t)` with
-`-ε < t < ε`, for a map `γ` continuous on `(-ε, ε)` with `γ 0 = x.2`. In particular `x` is not an
-end of the tree slice. -/
+/-- *Trees of length zero are interior points of a one-dimensional tree slice.* For Morse–Smale
+trees, with {lean}`f₀` Morse and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+let {lean}`x` be a tree of length zero from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s`. Then
+near {lean}`x` the tree slice is an arc parametrized by the length: for some open neighbourhood $`U`
+of {lean}`x` and some $`\varepsilon > 0`, the trees in $`U` are the points $`(t, \gamma t)` with
+$`-\varepsilon < t < \varepsilon`, for a map $`\gamma` continuous on $`(-\varepsilon, \varepsilon)`
+with $`\gamma(0)` equal to {lean}`x.2`. In particular {lean}`x` is not an end of the tree slice. -/
 theorem exists_morseTreeSlice_inter_eq_image_of_fst_eq_zero
     (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY') (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +

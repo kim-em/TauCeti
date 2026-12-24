@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
 
+set_option doc.verso true
+
 /-!
 # Surjective differentials in local coordinates
 
@@ -34,8 +36,8 @@ variable {𝕜 E H M F G : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- A surjective continuous linear map composed with a map whose manifold derivative at `x` is
-surjective has a surjective vector-valued manifold derivative at `x`. No differentiability or
+/-- A surjective continuous linear map composed with a map whose manifold derivative at {lean}`x` is
+surjective has a surjective vector-valued manifold derivative at {lean}`x`. No differentiability or
 finite-dimensionality assumption is needed. -/
 theorem mvfderiv_comp_surjective {f : M → F} {x : M}
     (hf : Function.Surjective (mfderiv I 𝓘(𝕜, F) f x))
@@ -54,9 +56,9 @@ theorem mvfderiv_comp_surjective {f : M → F} {x : M}
     rfl⟩
   exact fun _ ↦ ⟨0, Subsingleton.elim _ _⟩
 
-/-- Finitely many scalar functions with linearly independent differentials at `φ v`, read through a
-map `φ` from a normed space which is differentiable at `v` with surjective differential, have a
-surjective joint derivative at `v`. -/
+/-- Finitely many scalar functions with linearly independent differentials at {lean}`φ v`, read
+through a map {lean}`φ` from a normed space which is differentiable at {lean}`v` with surjective
+differential, have a surjective joint derivative at {lean}`v`. -/
 theorem _root_.MDifferentiableAt.surjective_fderiv_pi_comp {ι : Type*} [Finite ι] {φ : F → M}
     {v : F} (hφ : MDifferentiableAt 𝓘(𝕜, F) I φ v)
     (hφs : Function.Surjective (mfderiv 𝓘(𝕜, F) I φ v)) {ρ : ι → M → 𝕜}
@@ -76,9 +78,9 @@ theorem _root_.MDifferentiableAt.surjective_fderiv_pi_comp {ι : Type*} [Finite 
   rw [hd.fderiv]
   exact (LinearIndependent.continuousLinearMap_pi_surjective (ℓ := ℓ) hlin).comp hφs
 
-/-- Finitely many scalar functions with linearly independent differentials at `e.symm v`, read
-in a chart `e` which is differentiable at `e.symm v` and whose inverse is differentiable at `v`,
-have a surjective joint derivative at `v`. -/
+/-- Finitely many scalar functions with linearly independent differentials at {lean}`e.symm v`, read
+in a chart {lean}`e` which is differentiable at {lean}`e.symm v` and whose inverse is differentiable
+at {lean}`v`, have a surjective joint derivative at {lean}`v`. -/
 theorem _root_.OpenPartialHomeomorph.surjective_fderiv_pi_comp_symm {ι : Type*} [Finite ι]
     (e : OpenPartialHomeomorph M E) {v : E} (hv : v ∈ e.target)
     (he : MDifferentiableAt I 𝓘(𝕜, E) e (e.symm v))

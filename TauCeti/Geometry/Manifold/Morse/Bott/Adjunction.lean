@@ -16,131 +16,162 @@ import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.Homotopy.Extension.Ball
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative disc bundle is attached along its sphere bundle
 
-Let `i : S → M` be a critical submanifold of a function `f` on the level `f = c`, let `g` be a
-fibre metric on its normal bundle `ν`, and let `Θ` be a Morse–Bott normal form on the negative
-disc bundle `D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}`: `f (Θ v) = c + ½ Hessₛ (v, v)`. For a compact
-Morse–Bott submanifold, crossing the critical level, there are such a `Θ` and an `ε₀ > 0` such
-that for `0 < ε < ε₀` with the band `f⁻¹[c - ε, c + ε]` compact and its critical points on `i`,
-the sublevel `{f ≤ c + ε}` strong deformation retracts onto `{f ≤ c - ε} ∪ Θ(D_ε)`
-(`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`, in
-the namespace `TauCeti.SmoothEmbedding`). This file shows that this union is the space obtained
-from the lower sublevel by attaching `D_ε` along the negative sphere bundle
-`S_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) = ε}`, through `Θ`.
+Let $`i : S \to M` be a critical submanifold of a function $`f` on the level $`f = c`, let $`g` be a
+fibre metric on its normal bundle $`\nu`, and let $`\Theta` be a Morse–Bott normal form on the
+negative disc bundle
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`:
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. For a compact Morse–Bott
+submanifold, crossing the critical level, there are such a $`\Theta` and an $`\varepsilon_0 > 0`
+such that for $`0 < \varepsilon < \varepsilon_0` with the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and its critical points on $`i`, the sublevel
+$`\{f \le c + \varepsilon\}` strong deformation retracts onto
+$`\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). This file shows that this union is the space
+obtained from the lower sublevel by attaching $`D_{\varepsilon}` along the negative sphere bundle
+$`S_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}`,
+through $`\Theta`.
 
-The normal Hessian is negative semidefinite on `ν⁻`, so on `D_ε` the value `f (Θ v)` lies between
-`c - ε` and `c`, and it equals `c - ε` exactly on `S_ε`. Hence `Θ(D_ε)` lies in the critical
-sublevel `{f ≤ c}` (`IsCriticalSubmanifold.apply_le_of_mem_negativeDiscBundle`) and meets the lower
-sublevel exactly in `Θ(S_ε)` (`IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le`,
-`IsCriticalSubmanifold.image_negativeDiscBundle_inter_sublevel`). With a closed embedding of
-`D_ε`, these conditions are analogous to the hypotheses of
-`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`, which computes the relative homology
-of a closed embedding of the disc bundle `TauCeti.gaugeDiscBundle` of a fibre gauge on a vector
-bundle attached along its sphere bundle. `D_ε` is cut out of the whole normal bundle by the normal
-Hessian, as the disc bundle of the gauge `v ↦ √(-Hess(v, v) / (2ε))` on the negative normal
-spaces (`IsCriticalSubmanifold.negativeNormalGauge`); with the negative normal bundle as a vector
-bundle, `exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`, in the namespace
-`IsNondegenerateCriticalSubmanifold`, applies that theorem to `D_ε` for any normal form.
+The normal Hessian is negative semidefinite on $`\nu^-`, so on $`D_{\varepsilon}` the value
+$`f(\Theta(v))` lies between $`c - \varepsilon` and $`c`, and it equals $`c - \varepsilon` exactly
+on $`S_{\varepsilon}`. Hence $`\Theta(D_{\varepsilon})` lies in the critical sublevel $`\{f \le c\}`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.apply_le_of_mem_negativeDiscBundle)}`IsCriticalSubmanifold.apply_le_of_mem_negativeDiscBundle`)
+and meets the lower sublevel exactly in $`\Theta(S_{\varepsilon})`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le)}`IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le`,
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.image_negativeDiscBundle_inter_sublevel)}`IsCriticalSubmanifold.image_negativeDiscBundle_inter_sublevel`).
+With a closed embedding of $`D_{\varepsilon}`, these conditions are analogous to the hypotheses of
+{name (scope := "TauCeti.Topology.VectorBundle.Attachment")}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`,
+which computes the relative homology of a closed embedding of the disc bundle
+{name (scope := "TauCeti.Topology.VectorBundle.SphereBundle.Basic")}`TauCeti.gaugeDiscBundle` of a
+fibre gauge on a vector bundle attached along its sphere bundle. $`D_{\varepsilon}` is cut out of
+the whole normal bundle by the normal Hessian, as the disc bundle of the gauge
+$`v \mapsto \sqrt{-\operatorname{Hess}(v, v) / (2\varepsilon)}` on the negative normal spaces
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.CharacteristicMap")}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGauge`);
+with the negative normal bundle as a vector bundle,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`, applies that
+theorem to $`D_{\varepsilon}` for any normal form.
 
-When `D_ε` is compact, as it is for a compact Morse–Bott submanifold and a smooth fibre metric
-(`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`), a normal form which is
-continuous and injective on `D_ε` embeds it as a closed subset of the Hausdorff manifold `M`.
-Covered by the closed sets `{f ≤ c - ε}` and `Θ(D_ε)`, which meet in `Θ(S_ε)`, the union is
-therefore a pushout in `TopCat` of the attaching map `Θ : S_ε → {f ≤ c - ε}` along the inclusion
-`S_ε → D_ε` (`IsCriticalSubmanifold.isPushout_negativeDiscBundle`). Together with the deformation
-theorem, for `0 < ε < ε₀` with `f⁻¹[c - ε, c + ε]` compact and its critical points on `i`,
-`{f ≤ c + ε}` is homotopy equivalent, relative to `{f ≤ c - ε}`, to
-`{f ≤ c - ε} ∪_{Θ|S_ε} D_ε`: crossing the level of a compact Morse–Bott submanifold attaches its
-negative disc bundle along its sphere bundle. For an isolated nondegenerate critical point the
-base is a point, `D_ε` is a closed ellipsoid of dimension the index and `S_ε` its boundary sphere.
+When $`D_{\varepsilon}` is compact, as it is for a compact Morse–Bott submanifold and a smooth fibre
+metric
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`),
+a normal form which is continuous and injective on $`D_{\varepsilon}` embeds it as a closed subset
+of the Hausdorff manifold $`M`. Covered by the closed sets $`\{f \le c - \varepsilon\}` and
+$`\Theta(D_{\varepsilon})`, which meet in $`\Theta(S_{\varepsilon})`, the union is therefore a
+pushout in {name}`TopCat` of the attaching map
+$`\Theta : S_{\varepsilon} \to \{f \le c - \varepsilon\}` along the inclusion
+$`S_{\varepsilon} \to D_{\varepsilon}`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isPushout_negativeDiscBundle)}`IsCriticalSubmanifold.isPushout_negativeDiscBundle`).
+Together with the deformation theorem, for $`0 < \varepsilon < \varepsilon_0` with
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and its critical points on $`i`,
+$`\{f \le c + \varepsilon\}` is homotopy equivalent, relative to $`\{f \le c - \varepsilon\}`, to
+$`\{f \le c - \varepsilon\} \cup_{\Theta|_{S_{\varepsilon}}} D_{\varepsilon}`: crossing the level of
+a compact Morse–Bott submanifold attaches its negative disc bundle along its sphere bundle. For an
+isolated nondegenerate critical point the base is a point, $`D_{\varepsilon}` is a closed ellipsoid
+of dimension the index and $`S_{\varepsilon}` its boundary sphere.
 
-The file then moves this attachment between arbitrary regular levels around `c`. Write
-`M_t = {f ≤ t}`, and let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and its critical
-points all lie on `i`. Then `M_b` is homotopy equivalent to `M_a` with `D_ε` attached along its
-sphere bundle, by a homotopy equivalence which is the inclusion `M_a → M_b` on `M_a`
-(`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`). The
-attaching map is `Θ` on `S_ε` followed by a retraction `r` of `M_{c-ε}` onto `M_a` along the band
-`f⁻¹[a, c - ε]`, which contains no critical point. For an isolated nondegenerate critical point
-this is Milnor's attachment of a cell
-(`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`).
+The file then moves this attachment between arbitrary regular levels around $`c`. Write
+$`M_t = \{f \le t\}`, and let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and its
+critical points all lie on $`i`. Then $`M_b` is homotopy equivalent to $`M_a` with
+$`D_{\varepsilon}` attached along its sphere bundle, by a homotopy equivalence which is the
+inclusion $`M_a \to M_b` on $`M_a`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`).
+The attaching map is $`\Theta` on $`S_{\varepsilon}` followed by a retraction $`r` of
+$`M_{c-\varepsilon}` onto $`M_a` along the band $`f^{-1}[a, c - \varepsilon]`, which contains no
+critical point. For an isolated nondegenerate critical point this is Milnor's attachment of a cell
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Adjunction")}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`).
 
 The homotopy equivalence is the composite of three. First, the adjunction space
-`M_{c-ε} ∪_{Θ|S_ε} D_ε` above is a strong deformation retract of `M_{c+ε}`. Second, the inclusion
-`M_{c+ε} → M_b` is a homotopy equivalence across the band `f⁻¹[c + ε, b]`
-(`TauCeti.exists_sublevelHomotopyEquiv`). Third, `r` is a homotopy equivalence with homotopy inverse
-the inclusion, and attaching along a cofibration is homotopy invariant under a change of base
-(`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`). The inclusion `S_ε → D_ε` is a
-cofibration because the cylinder over `D_ε` retracts radially onto its bottom and its part over
-`S_ε`, fibre by fibre (`TauCeti.hasHomotopyExtensionProperty_setOf_eq_one`). The last two steps
-move the attachment across the regular collars `f⁻¹[a, c - ε]` and `f⁻¹[c + ε, b]`, as in the
-Morse case (`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`). This is the step by
-which the sublevels of a Morse–Bott function are built, one critical submanifold at a time, along a
-sequence of regular levels separating its critical values.
+$`M_{c-\varepsilon} \cup_{\Theta|_{S_{\varepsilon}}} D_{\varepsilon}` above is a strong deformation
+retract of $`M_{c+\varepsilon}`. Second, the inclusion $`M_{c+\varepsilon} \to M_b` is a homotopy
+equivalence across the band $`f^{-1}[c + \varepsilon, b]`
+({name}`TauCeti.exists_sublevelHomotopyEquiv`). Third, $`r` is a homotopy equivalence with homotopy
+inverse the inclusion, and attaching along a cofibration is homotopy invariant under a change of
+base ({name}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`). The inclusion
+$`S_{\varepsilon} \to D_{\varepsilon}` is a cofibration because the cylinder over $`D_{\varepsilon}`
+retracts radially onto its bottom and its part over $`S_{\varepsilon}`, fibre by fibre
+({name}`TauCeti.hasHomotopyExtensionProperty_setOf_eq_one`). The last two steps move the attachment
+across the regular collars $`f^{-1}[a, c - \varepsilon]` and $`f^{-1}[c + \varepsilon, b]`, as in
+the Morse case ({name}`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`). This is the
+step by which the sublevels of a Morse–Bott function are built, one critical submanifold at a time,
+along a sequence of regular levels separating its critical values.
 
-A level may carry several critical submanifolds `i a`, of different dimensions and indices, whose
-negative disc bundles `D a` are then attached at once. If their images `Θ a (D a)` meet only inside
-the lower sublevel, for instance if they are disjoint, the space `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a)` is
-the pushout of the coproduct of the disc bundles along the coproduct of their sphere bundles
-(`isPushout_iUnion_negativeDiscBundle`). For a Morse–Bott function on a compact manifold the
-images are disjoint for small `ε`, and the deformation theorem
-(`IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`) makes the
-inclusion of this adjunction space into `{f ≤ c + ε}` a homotopy equivalence relative to
-`{f ≤ c - ε}`, whose homotopy inverse is a retraction
-(`TauCeti.IsMorseBottFamily.exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv`).
+A level may carry several critical submanifolds $`i a`, of different dimensions and indices, whose
+negative disc bundles $`D a` are then attached at once. If their images $`\Theta a (D a)` meet only
+inside the lower sublevel, for instance if they are disjoint, the space
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a)` is the pushout of the coproduct of the
+disc bundles along the coproduct of their sphere bundles
+({forward (full := TauCeti.SmoothEmbedding.isPushout_iUnion_negativeDiscBundle)}`isPushout_iUnion_negativeDiscBundle`).
+For a Morse–Bott function on a compact manifold the images are disjoint for small $`\varepsilon`,
+and the deformation theorem
+({name (full := TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation)}`IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`)
+makes the inclusion of this adjunction space into $`\{f \le c + \varepsilon\}` a homotopy
+equivalence relative to $`\{f \le c - \varepsilon\}`, whose homotopy inverse is a retraction
+({forward}`TauCeti.IsMorseBottFamily.exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv`).
 
-Several critical submanifolds on one level are also moved between arbitrary regular levels at
-once: if `a < c < b`, the band `f⁻¹[a, b]` is compact and its critical points lie on finitely many
-disjoint compact Morse–Bott submanifolds `i j` on the level `c`, then `M_b` is homotopy equivalent
-to `M_a` with the coproduct of their negative disc bundles attached, by a homotopy equivalence
-which is the inclusion on `M_a`
-(`SmoothEmbedding.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`). The argument is the one
-for a single submanifold, with the coproduct of the sphere bundles in place of one sphere bundle;
-it is a cofibration in the coproduct of the disc bundles, since a coproduct of cofibrations is a
-cofibration (`TauCeti.TopCat.hasHomotopyExtensionProperty_range_sigmaMap`). For a Morse–Bott
-function, the pieces on the level of the only critical value `c` of a compact band `f⁻¹[a, b]`
-form such a family (`IsMorseBottFamily.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`),
-with no compactness assumption on the manifold. This is the Morse–Bott counterpart of the
-attachment of one cell for each critical point of a Morse function between two regular levels
-(`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`).
+Several critical submanifolds on one level are also moved between arbitrary regular levels at once:
+if $`a < c < b`, the band $`f^{-1}[a, b]` is compact and its critical points lie on finitely many
+disjoint compact Morse–Bott submanifolds $`i j` on the level $`c`, then $`M_b` is homotopy
+equivalent to $`M_a` with the coproduct of their negative disc bundles attached, by a homotopy
+equivalence which is the inclusion on $`M_a`
+({forward (full := TauCeti.SmoothEmbedding.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle)}`SmoothEmbedding.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`).
+The argument is the one for a single submanifold, with the coproduct of the sphere bundles in place
+of one sphere bundle; it is a cofibration in the coproduct of the disc bundles, since a coproduct of
+cofibrations is a cofibration ({name}`TauCeti.TopCat.hasHomotopyExtensionProperty_range_sigmaMap`).
+For a Morse–Bott function, the pieces on the level of the only critical value $`c` of a compact band
+$`f^{-1}[a, b]` form such a family
+({forward (full := TauCeti.IsMorseBottFamily.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle)}`IsMorseBottFamily.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`),
+with no compactness assumption on the manifold. This is the Morse–Bott counterpart of the attachment
+of one cell for each critical point of a Morse function between two regular levels
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Adjunction")}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le`: a point of the negative disc
-  bundle is carried into the lower sublevel exactly when it lies in the negative sphere bundle.
-* `IsCriticalSubmanifold.isPushout_negativeDiscBundle`: the lower sublevel together with the image
-  of the negative disc bundle is the adjunction space `{f ≤ c - ε} ∪_{Θ|S_ε} D_ε`.
-* `isPushout_iUnion_negativeDiscBundle`: the same for finitely many critical submanifolds, with the
-  coproduct of their negative disc bundles attached along the coproduct of their sphere bundles.
-* `IsCriticalSubmanifold.hasHomotopyExtensionProperty_negativeSphereBundle`: the
-  negative sphere bundle has the homotopy extension property in the negative disc bundle.
-* `IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`: if
-  `a < c < b`, the band `f⁻¹[a, b]` is compact and its critical points lie on the critical
-  submanifold, then `M_b` is homotopy equivalent to `M_a` with the negative disc bundle attached,
-  by a homotopy equivalence which is the inclusion on `M_a`.
-* `exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`: the same for finitely many disjoint
-  compact Morse–Bott submanifolds on the level `c`, with the coproduct of their negative disc
-  bundles attached.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le)}`IsCriticalSubmanifold.mem_negativeSphereBundle_iff_apply_le`:
+  a point of the negative disc bundle is carried into the lower sublevel exactly when it lies in the
+  negative sphere bundle.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isPushout_negativeDiscBundle)}`IsCriticalSubmanifold.isPushout_negativeDiscBundle`:
+  the lower sublevel together with the image of the negative disc bundle is the adjunction space
+  $`\{f \le c - \varepsilon\} \cup_{\Theta|_{S_{\varepsilon}}} D_{\varepsilon}`.
+* {forward (full := TauCeti.SmoothEmbedding.isPushout_iUnion_negativeDiscBundle)}`isPushout_iUnion_negativeDiscBundle`:
+  the same for finitely many critical submanifolds, with the coproduct of their negative disc
+  bundles attached along the coproduct of their sphere bundles.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.hasHomotopyExtensionProperty_negativeSphereBundle)}`IsCriticalSubmanifold.hasHomotopyExtensionProperty_negativeSphereBundle`:
+  the negative sphere bundle has the homotopy extension property in the negative disc bundle.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`:
+  if $`a < c < b`, the band $`f^{-1}[a, b]` is compact and its critical points lie on the critical
+  submanifold, then $`M_b` is homotopy equivalent to $`M_a` with the negative disc bundle attached,
+  by a homotopy equivalence which is the inclusion on $`M_a`.
+* {forward (full := TauCeti.SmoothEmbedding.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle)}`exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`:
+  the same for finitely many disjoint compact Morse–Bott submanifolds on the level $`c`, with the
+  coproduct of their negative disc bundles attached.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv`: crossing a critical level of a
-  Morse–Bott function on a compact manifold attaches the negative disc bundles of its critical
-  submanifolds on that level, up to a homotopy equivalence relative to the lower sublevel.
-* `exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`: if the band `f⁻¹[a, b]` is compact and
-  `c` is its only critical value, then `M_b` is homotopy equivalent to `M_a` with the negative disc
-  bundles of the critical submanifolds on the level `c` attached.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv)}`exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv`:
+  crossing a critical level of a Morse–Bott function on a compact manifold attaches the negative
+  disc bundles of its critical submanifolds on that level, up to a homotopy equivalence relative to
+  the lower sublevel.
+* {forward (full := TauCeti.SmoothEmbedding.exists_homotopyEquiv_pushout_sigma_negativeDiscBundle)}`exists_homotopyEquiv_pushout_sigma_negativeDiscBundle`:
+  if the band $`f^{-1}[a, b]` is compact and $`c` is its only critical value, then $`M_b` is
+  homotopy equivalent to $`M_a` with the negative disc bundles of the critical submanifolds on the
+  level $`c` attached.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorems 3.1 and 3.2 and Remark 3.3.
 -/
 
@@ -171,10 +202,11 @@ namespace IsCriticalSubmanifold
 variable {hn h g}
 
 variable [FiniteDimensional ℝ E] in
-/-- **The negative disc bundle lies below the critical level.** If `Θ` puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on the negative disc bundle `D_ε`, then `f`
-is at most `c` on `Θ(D_ε)`, since the normal Hessian is negative semidefinite on the negative
-normal spaces. -/
+/-- *The negative disc bundle lies below the critical level.* If {lean}`Θ` puts {lean}`f` in the
+Morse–Bott normal form $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on the
+negative disc bundle $`D_{\varepsilon}`, then {lean}`f` is at most {lean}`c` on
+$`\Theta(D_{\varepsilon})`, since the normal Hessian is negative semidefinite on the negative normal
+spaces. -/
 theorem apply_le_of_mem_negativeDiscBundle
     (hΘ : ∀ x ∈ h.negativeDiscBundle hn P g ε,
       f (Θ x) = c + 2⁻¹ * h.normalHessian hn x.proj x.snd x.snd)
@@ -185,10 +217,12 @@ theorem apply_le_of_mem_negativeDiscBundle
   linarith [h.normalHessian_apply_self_nonpos_of_mem_negativeNormalSpace hn g
     (mem_negativeNormalSpace_of_mem_negativeDiscBundle hn hx)]
 
-/-- **The negative disc bundle meets the lower sublevel along its sphere bundle.** If `Θ` puts
-`f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on the negative disc bundle
-`D_ε`, then a point `v` of `D_ε` is carried into the lower sublevel `{f ≤ c - ε}` exactly when it
-lies in the negative sphere bundle `S_ε`. -/
+/-- *The negative disc bundle meets the lower sublevel along its sphere bundle.* If {lean}`Θ` puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on the negative disc bundle
+$`D_{\varepsilon}`, then a point $`v` of $`D_{\varepsilon}` is carried into the lower sublevel
+$`\{f \le c - \varepsilon\}` exactly when it lies in the negative sphere bundle $`S_{\varepsilon}`.
+-/
 theorem mem_negativeSphereBundle_iff_apply_le
     (hΘ : ∀ x ∈ h.negativeDiscBundle hn P g ε,
       f (Θ x) = c + 2⁻¹ * h.normalHessian hn x.proj x.snd x.snd)
@@ -199,8 +233,8 @@ theorem mem_negativeSphereBundle_iff_apply_le
   obtain ⟨hxν, hxε⟩ := (mem_negativeDiscBundle hn).1 hx
   exact ⟨fun hS ↦ by linarith [hS.2], fun hle ↦ ⟨hxν, le_antisymm hxε (by linarith)⟩⟩
 
-/-- The image of the negative disc bundle under a Morse–Bott normal form `Θ` meets the lower
-sublevel `{f ≤ c - ε}` exactly in the image of the negative sphere bundle. -/
+/-- The image of the negative disc bundle under a Morse–Bott normal form {lean}`Θ` meets the lower
+sublevel $`\{f \le c - \varepsilon\}` exactly in the image of the negative sphere bundle. -/
 theorem image_negativeDiscBundle_inter_sublevel
     (hΘ : ∀ x ∈ h.negativeDiscBundle hn P g ε,
       f (Θ x) = c + 2⁻¹ * h.normalHessian hn x.proj x.snd x.snd) :
@@ -231,19 +265,24 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsCriticalSubmanifold
 
-/-- **The lower sublevel with the image of the negative disc bundle is an adjunction space.** Let
-`i : S → M` be a critical submanifold of a continuous function `f` on a Hausdorff manifold, with a
-fibre metric `g` on its normal bundle, and suppose that the negative disc bundle `D_ε` is compact,
-as it is for a compact Morse–Bott submanifold and a smooth fibre metric
-(`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`). Let `Θ` be continuous and
-injective on `D_ε` and put `f` there in the Morse–Bott normal form
-`f (Θ v) = c + ½ Hessₛ (v, v)`, as the normal form of
-`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation` does.
+/-- *The lower sublevel with the image of the negative disc bundle is an adjunction space.* Let
+$`i : S \to M` be a critical submanifold of a continuous function {lean}`f` on a Hausdorff manifold,
+with a fibre metric {lean}`g` on its normal bundle, and suppose that the negative disc bundle
+$`D_{\varepsilon}` is compact, as it is for a compact Morse–Bott submanifold and a smooth fibre
+metric ({name}`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`). Let {lean}`Θ` be
+continuous and injective on $`D_{\varepsilon}` and put {lean}`f` there in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, as the normal form of
+{name}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`
+does.
 
-Then `Θ` restricts to an attaching map `α : S_ε → {f ≤ c - ε}` on the negative sphere bundle and
-to a map `χ : D_ε → {f ≤ c - ε} ∪ Θ(D_ε)`, and the square formed by `α`, the inclusion
-`S_ε → D_ε`, the inclusion of the lower sublevel and `χ` is a pushout in `TopCat`: the space
-`{f ≤ c - ε} ∪ Θ(D_ε)` is the adjunction space `{f ≤ c - ε} ∪_α D_ε`. -/
+Then {lean}`Θ` restricts to an attaching map
+$`\alpha : S_{\varepsilon} \to \{f \le c - \varepsilon\}` on the negative sphere bundle and to a map
+$`\chi : D_{\varepsilon} \to \{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})`, and the square
+formed by $`\alpha`, the inclusion $`S_{\varepsilon} \to D_{\varepsilon}`, the inclusion of the
+lower sublevel and $`\chi` is a pushout in {name}`TopCat`: the space
+$`\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})` is the adjunction space
+$`\{f \le c - \varepsilon\} \cup_{\alpha} D_{\varepsilon}`.
+-/
 theorem isPushout_negativeDiscBundle (hf : Continuous f)
     (hD : IsCompact (h.negativeDiscBundle hn P g ε))
     (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -299,19 +338,22 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : ∀ a, RiemannianMetric fun s ↦ (i a).isImmersion.NormalSpace s hn}
   {Θ : ∀ a, TotalSpace (P a) (fun s ↦ (i a).isImmersion.NormalSpace s hn) → M} {c ε : ℝ}
 
-/-- **The lower sublevel with the images of several negative disc bundles is an adjunction
-space.** Let `i a : S a → M`, for `a` in a finite index type, be critical submanifolds of a
-continuous function `f` on a Hausdorff manifold, each with its own model and a fibre metric `g a`
-on its normal bundle, and suppose that each negative disc bundle `D a = D_ε(i a)` is compact. Let
-`Θ a` be continuous and injective on `D a` and put `f` there in the Morse–Bott normal form
-`f (Θ a v) = c + ½ Hessₛ (v, v)`, and suppose that two different images `Θ a (D a)` and
-`Θ b (D b)` meet only inside the lower sublevel `{f ≤ c - ε}`, as they do when they are disjoint.
+/-- *The lower sublevel with the images of several negative disc bundles is an adjunction space.*
+Let $`i a : S a \to M`, for $`a` in a finite index type, be critical submanifolds of a continuous
+function {lean}`f` on a Hausdorff manifold, each with its own model and a fibre metric $`g a` on its
+normal bundle, and suppose that each negative disc bundle $`D a = D_{\varepsilon}(i a)` is compact.
+Let $`\Theta a` be continuous and injective on $`D a` and put {lean}`f` there in the Morse–Bott
+normal form $`f(\Theta a (v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and suppose that two
+different images $`\Theta a (D a)` and $`\Theta b (D b)` meet only inside the lower sublevel
+$`\{f \le c - \varepsilon\}`, as they do when they are disjoint.
 
-Then the maps `Θ a` restrict to attaching maps `α a : S_ε(i a) → {f ≤ c - ε}` on the negative
-sphere bundles and to maps `χ a : D a → {f ≤ c - ε} ∪ ⋃ a, Θ a (D a)`, and these form a pushout
-square in `TopCat`: the space `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a)` is the adjunction space
-`{f ≤ c - ε} ∪_α ⨆ a, D a` of the coproduct of the disc bundles along the coproduct of their sphere
-bundles. -/
+Then the maps $`\Theta a` restrict to attaching maps
+$`\alpha a : S_{\varepsilon}(i a) \to \{f \le c - \varepsilon\}` on the negative sphere bundles and
+to maps $`\chi a : D a \to \{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a)`, and these form
+a pushout square in {name}`TopCat`: the space
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a)` is the adjunction space
+$`\{f \le c - \varepsilon\} \cup_{\alpha} \bigsqcup_a D a` of the coproduct of the disc bundles
+along the coproduct of their sphere bundles. -/
 theorem isPushout_iUnion_negativeDiscBundle (hf : Continuous f)
     (hD : ∀ a, IsCompact ((h a).negativeDiscBundle hn (P a) (g a) ε))
     (hΘc : ∀ a, ContinuousOn (Θ a) ((h a).negativeDiscBundle hn (P a) (g a) ε))
@@ -375,13 +417,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace IsCriticalSubmanifold
 
-/-- **The negative sphere bundle is a cofibration in the negative disc bundle.** Let `i : S → M` be
-a critical submanifold of a smooth function `f`, and let `g` be a smooth fibre metric
-on its normal bundle. Then the negative sphere bundle `S_ε`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`) has the homotopy extension
-property inside the negative disc bundle `D_ε`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`). For `ε ≤ 0` the two are
-equal, the zero section or empty. -/
+/-- *The negative sphere bundle is a cofibration in the negative disc bundle.* Let $`i : S \to M` be
+a critical submanifold of a smooth function {lean}`f`, and let {lean}`g` be a smooth fibre metric on
+its normal bundle. Then the negative sphere bundle $`S_{\varepsilon}`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`) has the homotopy
+extension property inside the negative disc bundle $`D_{\varepsilon}`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`). For $`\varepsilon \le 0`
+the two are equal, the zero section or empty. -/
 theorem hasHomotopyExtensionProperty_negativeSphereBundle
     (h : i.IsCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -457,10 +499,12 @@ variable {E : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
 
 namespace IsNondegenerateCriticalSubmanifold
 
-/-- Across a narrow band `f⁻¹[c - ε, c + ε]`, the output of the attachment theorem
-`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation` in
-pushout form: `M_{c+ε}` is homotopy equivalent to `M_{c-ε}` with `D_ε` attached along `Θ`, by a
-homotopy equivalence which is the inclusion on `M_{c-ε}`. -/
+/-- Across a narrow band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, the output of the attachment
+theorem
+{name}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation` in
+pushout form: $`M_{c+\varepsilon}` is homotopy equivalent to $`M_{c-\varepsilon}` with
+$`D_{\varepsilon}` attached along {lean}`Θ`, by a homotopy equivalence which is the inclusion on
+$`M_{c-\varepsilon}`. -/
 private theorem exists_homotopyEquiv_pushout_of_deformation [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c ε : ℝ}
     (hε : 0 < ε) (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -504,24 +548,28 @@ private theorem exists_homotopyEquiv_pushout_of_deformation [T2Space S] [Compact
   obtain ⟨e, he⟩ := exists_homotopyEquiv_pushout_of_isPushout subset_union_left hU sq.flip ρ hρ R
   exact ⟨α, hα, e, he⟩
 
-/-- **Crossing a Morse–Bott level between regular levels attaches the negative disc bundle.** Let
-`i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, with `S` compact and nonempty and
-`f = c` along `i`, and let `g` be a smooth fibre metric on the normal bundle of `i`. Let `a < c < b`
-be such that the band `f⁻¹[a, b]` is compact and all its critical points lie on `i`. Write
-`M_t = {f ≤ t}`.
+/-- *Crossing a Morse–Bott level between regular levels attaches the negative disc bundle.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` compact and
+nonempty and $`f = c` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on the normal
+bundle of {lean}`i`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and all its
+critical points lie on {lean}`i`. Write $`M_t = \{f \le t\}`.
 
-Then there are a smooth partial diffeomorphism `Θ` from the total space of the normal bundle to
-`M`, defined on a neighbourhood of the zero section and sending it to `i`, which puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, and a width `ε > 0` with `a ≤ c - ε` and
-`c + ε ≤ b`, such that the negative disc bundle `D_ε` relative to `g`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of `Θ`,
-and the following holds. Let `α : S_ε → M_{c-ε}` be `Θ` on the negative sphere bundle `S_ε`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`), which `Θ` carries into
-the level `f⁻¹(c - ε)`. There is a retraction `r` of `M_{c-ε}` onto `M_a` such that `M_b` is
-homotopy equivalent to `M_a` with `D_ε` attached along `r ∘ α`, the pushout in `TopCat` of the
-inclusion `S_ε → D_ε` and of `r ∘ α`, by a homotopy equivalence which is the inclusion
-`M_a → M_b` on `M_a`. -/
+Then there are a smooth partial diffeomorphism $`\Theta` from the total space of the normal bundle
+to {lean}`M`, defined on a neighbourhood of the zero section and sending it to {lean}`i`, which puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and a width $`\varepsilon > 0` with
+$`a \le c - \varepsilon` and $`c + \varepsilon \le b`, such that the negative disc bundle
+$`D_{\varepsilon}` relative to {lean}`g`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of
+$`\Theta`, and the following holds. Let $`\alpha : S_{\varepsilon} \to M_{c-\varepsilon}` be
+$`\Theta` on the negative sphere bundle $`S_{\varepsilon}`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`), which $`\Theta`
+carries into the level $`f^{-1}(c - \varepsilon)`. There is a retraction $`r` of
+$`M_{c-\varepsilon}` onto $`M_a` such that $`M_b` is homotopy equivalent to $`M_a` with
+$`D_{\varepsilon}` attached along $`r \circ \alpha`, the pushout in {name}`TopCat` of the inclusion
+$`S_{\varepsilon} \to D_{\varepsilon}` and of $`r \circ \alpha`, by a homotopy equivalence which is
+the inclusion $`M_a \to M_b` on $`M_a`. -/
 theorem exists_homotopyEquiv_pushout_negativeDiscBundle [SecondCountableTopology M]
     [J.Boundaryless] [CompactSpace S] [Nonempty S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -603,10 +651,12 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, ChartedSpace (H' j) (S j)] {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M}
   (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- Across a narrow band `f⁻¹[c - ε, c + ε]`, the output of the family attachment theorem
-`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation` in pushout
-form: `M_{c+ε}` is homotopy equivalent to `M_{c-ε}` with the coproduct of the disc bundles `D j`
-attached along the maps `Θ j`, by a homotopy equivalence which is the inclusion on `M_{c-ε}`. -/
+/-- Across a narrow band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, the output of the family
+attachment theorem
+{name}`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation` in
+pushout form: $`M_{c+\varepsilon}` is homotopy equivalent to $`M_{c-\varepsilon}` with the coproduct
+of the disc bundles $`D j` attached along the maps $`\Theta j`, by a homotopy equivalence which is
+the inclusion on $`M_{c-\varepsilon}`. -/
 private theorem exists_homotopyEquiv_pushout_sigma_of_deformation
     (h : ∀ j, (i j).IsCriticalSubmanifold f) (hf : Continuous f) {c ε : ℝ} (hε : 0 < ε)
     {g : ∀ j, RiemannianMetric fun s ↦ (i j).isImmersion.NormalSpace s hn}
@@ -647,29 +697,34 @@ private theorem exists_homotopyEquiv_pushout_sigma_of_deformation
 variable [∀ j, FiniteDimensional ℝ (E' j)] [∀ j, IsManifold (J j) ∞ (S j)]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
 
-/-- **Crossing a level of finitely many Morse–Bott submanifolds between regular levels attaches
-their negative disc bundles.** Let `i j : S j → M`, for `j` in a finite index type, be
-nondegenerate critical submanifolds of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, each modelled on its own space, with `S j` compact and
-nonempty, pairwise disjoint images and `f = c` along each of them. Let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact
-and all its critical points lie on the submanifolds. Write `M_t = {f ≤ t}`.
+/-- *Crossing a level of finitely many Morse–Bott submanifolds between regular levels attaches their
+negative disc bundles.* Let $`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate
+critical submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, each modelled on its own space, with $`S j` compact and
+nonempty, pairwise disjoint images and $`f = c` along each of them. Let $`g j` be a smooth fibre
+metric on the normal bundle of $`i j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is
+compact and all its critical points lie on the submanifolds. Write $`M_t = \{f \le t\}`.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and a width `ε > 0` with
-`a ≤ c - ε` and `c + ε ≤ b`, such that each negative disc bundle `D j` of size `ε` relative to
-`g j` lies in the source of `Θ j`, the images `Θ j (D j)` are pairwise disjoint, and the following
-holds. Let `α j : S_ε(i j) → M_{c-ε}` be `Θ j` on the negative sphere bundle. There is a
-retraction `r` of `M_{c-ε}` onto `M_a` such that `M_b` is homotopy equivalent to `M_a` with the
-coproduct of the disc bundles `D j` attached along `r ∘ α j`, the pushout in `TopCat` of the
-coproduct of the inclusions `S_ε(i j) → D j` and of `r ∘ α`, by a homotopy equivalence which is
-the inclusion `M_a → M_b` on `M_a`.
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and a width $`\varepsilon > 0`
+with $`a \le c - \varepsilon` and $`c + \varepsilon \le b`, such that each negative disc bundle
+$`D j` of size $`\varepsilon` relative to $`g j` lies in the source of $`\Theta j`, the images
+$`\Theta j (D j)` are pairwise disjoint, and the following holds. Let
+$`\alpha j : S_{\varepsilon}(i j) \to M_{c-\varepsilon}` be $`\Theta j` on the negative sphere
+bundle. There is a retraction $`r` of $`M_{c-\varepsilon}` onto $`M_a` such that $`M_b` is homotopy
+equivalent to $`M_a` with the coproduct of the disc bundles $`D j` attached along
+$`r \circ \alpha j`, the pushout in {name}`TopCat` of the coproduct of the inclusions
+$`S_{\varepsilon}(i j) \to D j` and of $`r \circ \alpha`, by a homotopy equivalence which is the
+inclusion $`M_a \to M_b` on $`M_a`.
 
 For a single submanifold this is
-`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`, and for
+{name}`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`, and for
 isolated nondegenerate critical points, whose disc bundles are cells of dimension the Morse index,
-it is `TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`. -/
+it is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Adjunction")}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`.
+-/
 theorem exists_homotopyEquiv_pushout_sigma_negativeDiscBundle [SecondCountableTopology M]
     [∀ j, (J j).Boundaryless] [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
     (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -769,25 +824,31 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ a, NormedAddCommGroup (P a)] [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)]
   {f : M → ℝ} {i : ∀ a, SmoothEmbedding (J a) I ∞ (S a) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **Crossing a critical level of a Morse–Bott function attaches the negative disc bundles of its
-critical submanifolds on that level, up to a homotopy equivalence relative to the lower
-sublevel.** Let the family `i a : S a → M` exhibit `f` as a Morse–Bott function
-(`TauCeti.IsMorseBottFamily`) on a compact Hausdorff second-countable boundaryless manifold, with
-pieces modelled on boundaryless models, and let `g a` be a smooth fibre metric on the normal bundle
-of `i a`. Fix `c : ℝ`, and index the pieces on the level `f = c` by `{a // ∀ s, f (i a s) = c}`.
+/-- *Crossing a critical level of a Morse–Bott function attaches the negative disc bundles of its
+critical submanifolds on that level, up to a homotopy equivalence relative to the lower sublevel.*
+Let the family $`i a : S a \to M` exhibit {lean}`f` as a Morse–Bott function
+({name}`TauCeti.IsMorseBottFamily`) on a compact Hausdorff second-countable boundaryless manifold,
+with pieces modelled on boundaryless models, and let $`g a` be a smooth fibre metric on the normal
+bundle of $`i a`. Fix $`c : \mathbb{R}`, and index the pieces on the level $`f = c` by
+{lean}`{a // ∀ s, f (i a s) = c}`.
 
-Then there are smooth partial diffeomorphisms `Θ a` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i a`,
-which put `f` in the Morse–Bott normal form `f (Θ a v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with
-the following property for `0 < ε < ε₀`. Write `D a` and `S_ε(a)` for the negative disc and sphere
-bundles of size `ε` relative to `g a`, and `X = {f ≤ c - ε} ∪ ⋃ a, Θ a (D a)`.
+Then there are smooth partial diffeomorphisms $`\Theta a` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i a`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta a (v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property for $`0 < \varepsilon < \varepsilon_0`. Write $`D a` and
+$`S_{\varepsilon}(a)` for the negative disc and sphere bundles of size $`\varepsilon` relative to
+$`g a`, and $`X = \{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a)`.
 
-* `X` is the adjunction space `{f ≤ c - ε} ∪_α ⨆ a, D a`: the restrictions `α a` of `Θ a` to the
-  sphere bundles, with values in `{f ≤ c - ε}`, and `χ a` to the disc bundles, with values in `X`,
-  form a pushout square in `TopCat` with the inclusions `S_ε(a) ⊆ D a` and `{f ≤ c - ε} ⊆ X`.
-* The inclusion `e : X → {f ≤ c + ε}` is a homotopy equivalence relative to `{f ≤ c - ε}`: it has
-  a homotopy inverse which is a retraction, `e⁻¹ ∘ e = id`, and `e ∘ e⁻¹` is homotopic to the
-  identity relative to `{f ≤ c - ε}`.
+* $`X` is the adjunction space $`\{f \le c - \varepsilon\} \cup_{\alpha} \bigsqcup_a D a`: the
+  restrictions $`\alpha a` of $`\Theta a` to the sphere bundles, with values in
+  $`\{f \le c - \varepsilon\}`, and $`\chi a` to the disc bundles, with values in $`X`, form a
+  pushout square in {name}`TopCat` with the inclusions $`S_{\varepsilon}(a) \subseteq D a` and
+  $`\{f \le c - \varepsilon\} \subseteq X`.
+* The inclusion $`e : X \to \{f \le c + \varepsilon\}` is a homotopy equivalence relative to
+  $`\{f \le c - \varepsilon\}`: it has a homotopy inverse which is a retraction,
+  $`e^{-1} \circ e = id`, and $`e \circ e^{-1}` is homotopic to the identity relative to
+  $`\{f \le c - \varepsilon\}`.
 
 For an isolated nondegenerate critical point the disc bundle is a cell of dimension the index, and
 this is Milnor's cell attachment. -/
@@ -888,25 +949,28 @@ theorem exists_isPushout_iUnion_negativeDiscBundle_homotopyEquiv [T2Space M]
   · simpa only [← he, ← he'] using hρ x
   · rw [he, he', hρ']; exact ContinuousMap.HomotopicRel.mono ⟨G⟩ fun y hy ↦ Or.inl hy
 
-/-- **Crossing a critical level of a Morse–Bott function between regular levels attaches the
-negative disc bundles of its critical submanifolds on that level.** Let the family
-`i k : S k → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff
+/-- *Crossing a critical level of a Morse–Bott function between regular levels attaches the negative
+disc bundles of its critical submanifolds on that level.* Let the family $`i k : S k \to M` exhibit
+{lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff
 second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
-boundaryless models, and let `g k` be a smooth fibre metric on the normal bundle of `i k`. Let
-`a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is its only critical value, and
-index the pieces on the level `f = c` by `{k // ∀ s, f (i k s) = c}`; they lie in the band, so
-they are finitely many and compact. Write `M_t = {f ≤ t}`.
+boundaryless models, and let $`g k` be a smooth fibre metric on the normal bundle of $`i k`. Let
+$`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and {lean}`c` is its only critical
+value, and index the pieces on the level $`f = c` by {lean}`{k // ∀ s, f (i k s) = c}`; they lie in
+the band, so they are finitely many and compact. Write $`M_t = \{f \le t\}`.
 
-Then there are smooth partial diffeomorphisms `Θ k` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i k`,
-which put `f` in the Morse–Bott normal form `f (Θ k v) = c + ½ Hessₛ (v, v)`, and a width `ε > 0`
-with `a ≤ c - ε` and `c + ε ≤ b`, such that each negative disc bundle `D k` of size `ε` relative to
-`g k` lies in the source of `Θ k`, the images `Θ k (D k)` are pairwise disjoint, and the following
-holds. Let `α k : S_ε(i k) → M_{c-ε}` be `Θ k` on the negative sphere bundle. There is a
-retraction `r` of `M_{c-ε}` onto `M_a` such that `M_b` is homotopy equivalent to `M_a` with the
-coproduct of the disc bundles `D k` attached along `r ∘ α k`, by a homotopy equivalence which is
-the inclusion `M_a → M_b` on `M_a`. This is the step by which the sublevels of a Morse–Bott
-function are built from one regular level to the next. -/
+Then there are smooth partial diffeomorphisms $`\Theta k` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i k`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta k (v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and a width $`\varepsilon > 0`
+with $`a \le c - \varepsilon` and $`c + \varepsilon \le b`, such that each negative disc bundle
+$`D k` of size $`\varepsilon` relative to $`g k` lies in the source of $`\Theta k`, the images
+$`\Theta k (D k)` are pairwise disjoint, and the following holds. Let
+$`\alpha k : S_{\varepsilon}(i k) \to M_{c-\varepsilon}` be $`\Theta k` on the negative sphere
+bundle. There is a retraction $`r` of $`M_{c-\varepsilon}` onto $`M_a` such that $`M_b` is homotopy
+equivalent to $`M_a` with the coproduct of the disc bundles $`D k` attached along
+$`r \circ \alpha k`, by a homotopy equivalence which is the inclusion $`M_a \to M_b` on $`M_a`. This
+is the step by which the sublevels of a Morse–Bott function are built from one regular level to the
+next. -/
 theorem exists_homotopyEquiv_pushout_sigma_negativeDiscBundle [T2Space M]
     [SecondCountableTopology M] [∀ k, (J k).Boundaryless] (h : IsMorseBottFamily i f)
     {a b c : ℝ} (hac : a < c) (hcb : c < b) (hcompact : IsCompact (f ⁻¹' Icc a b))

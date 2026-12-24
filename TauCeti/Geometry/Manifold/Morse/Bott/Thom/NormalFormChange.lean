@@ -7,74 +7,85 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Transition
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.DiscSpherePair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted description of a Morse–Bott level under a change of normal form
 
-Let `i : S → M` be a compact nondegenerate critical submanifold of a smooth function `f` with
-critical value `c`, let `g` be a smooth fibre metric on its normal bundle, whose negative normal
-spaces form a vector bundle `ν⁻` of rank `r`, and let `Θ` be a Morse–Bott normal form,
-`f (Θ v) = c + ½ Hessₛ (v, v)` near the zero section of the normal bundle. Its characteristic maps
-`χ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`), together with the
-Thom isomorphism with coefficients in the orientation local system `o(ν⁻)`, over any commutative
-ring `K`, `ℤ` included,
+Let $`i : S \to M` be a compact nondegenerate critical submanifold of a smooth function $`f` with
+critical value $`c`, let $`g` be a smooth fibre metric on its normal bundle, whose negative normal
+spaces form a vector bundle $`\nu^-` of rank $`r`, and let $`\Theta` be a Morse–Bott normal form,
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` near the zero section of the normal
+bundle. Its characteristic maps
+$`\chi : (D_\varepsilon, S_\varepsilon) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`), together with
+the Thom isomorphism with coefficients in the orientation local system $`o(\nu^-)`, over any
+commutative ring $`K`, $`\mathbb{Z}` included,
 
-`Hₚ(S; o(ν⁻) ⊗ K) ≅ Hₚ₊ᵣ(D_ε, S_ε; K)`
+$`H_p(S; o(\nu^-) \otimes K) \cong H_{p+r}(D_\varepsilon, S_\varepsilon; K)`
 
-(`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`),
+({name}`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`),
 give Bott's description of the homology across the level. The metric and the disc bundles do not
 involve the normal form, but the characteristic maps do.
 
-Let `Θ₀` and `Θ₁` be two normal forms along `i`, let `L` be the vertical linearization of their
-transition `Θ₀⁻¹ ∘ Θ₁`, and let `A` be its negative block, the fibrewise automorphism
-`v ↦ P⁻ (L v)` of `ν⁻`, where `P⁻` projects onto `ν⁻` along the positive normal bundle
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`).
-On homology the characteristic maps of `Θ₀` and `Θ₁` differ by the action of `A` on the Thom pair
-of `ν⁻` (`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`, in the
-namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and the twisted Thom
-isomorphism turns that action into the change of coefficients along the automorphism of `o(ν⁻)`
-induced by `A` (`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). So for all
-small `ε` the twisted reading through `Θ₁` is that change of coefficients followed by the twisted
-reading through `Θ₀` (`exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock`, in the same
-namespace).
+Let $`\Theta_0` and $`\Theta_1` be two normal forms along $`i`, let $`L` be the vertical
+linearization of their transition $`\Theta_0^{-1} \circ \Theta_1`, and let $`A` be its negative
+block, the fibrewise automorphism $`v \mapsto P^- (L v)` of $`\nu^-`, where $`P^-` projects onto
+$`\nu^-` along the positive normal bundle
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`).
+On homology the characteristic maps of $`\Theta_0` and $`\Theta_1` differ by the action of $`A` on
+the Thom pair of $`\nu^-`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and the
+twisted Thom isomorphism turns that action into the change of coefficients along the automorphism of
+$`o(\nu^-)` induced by $`A`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). So for all small
+$`\varepsilon` the twisted reading through $`\Theta_1` is that change of coefficients followed by
+the twisted reading through $`\Theta_0`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock`,
+in the same namespace).
 
-The same holds at a whole critical level. Let finitely many such submanifolds `i j : S j → M` lie on
-the level `c`, with negative normal bundles `ν⁻ j` of ranks `r j`, and suppose that in degree `n`
-the characteristic maps of normal forms `Θ₀ j` decompose the homology across the level, giving
+The same holds at a whole critical level. Let finitely many such submanifolds $`i j : S j \to M` lie
+on the level $`c`, with negative normal bundles $`\nu^- j` of ranks $`r j`, and suppose that in
+degree $`n` the characteristic maps of normal forms $`\Theta_0 j` decompose the homology across the
+level, giving
 
-`Hₙ({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{r j ≤ n} H_{n - r j}(S j; o(ν⁻ j) ⊗ K)`
+$`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{r j \le n} H_{n - r j}(S j; o(\nu^- j) \otimes K)`
 
-(in the namespace `TauCeti.VectorBundleOrientationCover`,
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`). Then the characteristic maps
-of any other normal forms `Θ₁ j` decompose it as well, and the identification through the `Θ₁ j`,
-followed by the direct sum of the changes of coefficients along the automorphisms of the
-`o(ν⁻ j)` induced by the negative blocks, is the identification through the `Θ₀ j` (the theorem
-`…_hom_comp_map_negativeBlock` in the namespace `TauCeti.SmoothEmbedding`, named after its
-metric-change counterpart
-`exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map`).
+(in the namespace {name}`TauCeti.VectorBundleOrientationCover`,
+{name (full := TauCeti.VectorBundleOrientationCover.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`).
+Then the characteristic maps of any other normal forms $`\Theta_1 j` decompose it as well, and the
+identification through the $`\Theta_1 j`, followed by the direct sum of the changes of coefficients
+along the automorphisms of the $`o(\nu^- j)` induced by the negative blocks, is the identification
+through the $`\Theta_0 j` (the theorem
+{forward (full := TauCeti.SmoothEmbedding.exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map_negativeBlock)}`exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map_negativeBlock`
+in the namespace {name}`TauCeti.SmoothEmbedding`, named after its metric-change counterpart
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.MetricChange")}`TauCeti.SmoothEmbedding.exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map`).
 So Bott's twisted description of the homology across a critical level depends on the normal forms
 only through these automorphisms of the coefficient systems. No orientation of the negative normal
 bundles is assumed. The disc-bundle size and the fibre metric are compared in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Shrink` and
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.MetricChange`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Shrink` and
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.MetricChange`.
 
 ## Main results
 
-* `exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock`, in the namespace
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`: the twisted readings of the
-  characteristic maps of two normal forms differ by the change of coefficients along the
-  automorphism of `o(ν⁻)` induced by the negative block of their transition.
-* `…_hom_comp_map_negativeBlock`, in the namespace `TauCeti.SmoothEmbedding`: the twisted
-  descriptions of the homology across a level with several critical submanifolds, through two
-  families of normal forms, differ by the direct sum of these changes of coefficients.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock`,
+  in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`: the twisted
+  readings of the characteristic maps of two normal forms differ by the change of coefficients along
+  the automorphism of $`o(\nu^-)` induced by the negative block of their transition.
+* {forward (full := TauCeti.SmoothEmbedding.exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map_negativeBlock)}`exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map_negativeBlock`,
+  in the namespace {name}`TauCeti.SmoothEmbedding`: the twisted descriptions of the homology
+  across a level with several critical submanifolds, through two families of normal forms,
+  differ by the direct sum of these changes of coefficients.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Lemma 3.6.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
 -/
 
@@ -98,27 +109,31 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold J ∞ S] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {f : M → ℝ} {i : SmoothEmbedding J I ∞ S M} (hn : (∞ : ℕ∞ω) ≠ 0) {k : ℕ∞ω}
 
-/-- **The twisted readings of the characteristic maps of two Morse–Bott normal forms differ by the
-change of coefficients along the negative block of their transition.** Let `i` be a compact
-nondegenerate critical submanifold of a smooth function `f` on a boundaryless manifold, and let `g`
-be a smooth fibre metric on its normal bundle, whose negative normal spaces have continuous local
-frames indexed by a finite type `κ`, so that they form a vector bundle `ν⁻` of rank `r = |κ|`. Let
-`Θ₀` and `Θ₁` be `C^k` partial diffeomorphisms (`k ≥ 1`) from the total space of the normal bundle
-to `M`, each defined on a neighbourhood of the zero section and sending `0_s` to `i s`, which put
-`f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, and let `A` be the negative block
-of the vertical linearization of `Θ₀⁻¹ ∘ Θ₁` (`negativeBlockContinuousLinearEquiv`).
+/-- *The twisted readings of the characteristic maps of two Morse–Bott normal forms differ by the
+change of coefficients along the negative block of their transition.* Let {lean}`i` be a compact
+nondegenerate critical submanifold of a smooth function {lean}`f` on a boundaryless manifold, and
+let {lean}`g` be a smooth fibre metric on its normal bundle, whose negative normal spaces have
+continuous local frames indexed by a finite type {lean}`κ`, so that they form a vector bundle
+$`\nu^-` of rank $`r = |\kappa|`. Let {lean}`Θ₀` and {lean}`Θ₁` be $`C^k` partial diffeomorphisms
+($`k \ge 1`) from the total space of the normal bundle to {lean}`M`, each defined on a neighbourhood
+of the zero section and sending $`0_s` to $`i(s)`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and let $`A` be the negative block
+of the vertical linearization of $`\Theta_0^{-1} \circ \Theta_1`
+({name}`negativeBlockContinuousLinearEquiv`).
 
-Then there is a `δ > 0` such that both `Θ₀` and `Θ₁` are defined on the negative disc bundle
-`D_δ`, and for every `0 < ε ≤ δ`, every commutative ring `K` and every degree `p` the following
-holds. Read `Hₚ₊ᵣ(D_ε, S_ε; K)` as `Hₚ(S; o(ν⁻) ⊗ K)`
-(`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`, for
-an orientation `o` of the model fibre). Then this reading followed by the characteristic map `χ₁` of
-`Θ₁` is the change of coefficients along the automorphism of `o(ν⁻)` induced by `A`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`), followed by the reading and
-the characteristic map `χ₀` of `Θ₀`, as maps into `Hₚ₊ᵣ({f ≤ c + ε}, {f ≤ c - ε}; K)`. No
-orientation of `ν⁻` is assumed. The conditions under which the maps are defined are taken as
-arguments, and any proofs of them may be supplied, as in
-`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`. -/
+Then there is a $`\delta > 0` such that both {lean}`Θ₀` and {lean}`Θ₁` are defined on the negative
+disc bundle $`D_{\delta}`, and for every $`0 < \varepsilon \le \delta`, every commutative ring $`K`
+and every degree $`p` the following holds. Read $`H_{p+r}(D_\varepsilon, S_\varepsilon; K)` as
+$`H_p(S; o(\nu^-) \otimes K)`
+({name}`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`,
+for an orientation $`o` of the model fibre). Then this reading followed by the characteristic map
+$`\chi_1` of {lean}`Θ₁` is the change of coefficients along the automorphism of $`o(\nu^-)` induced
+by $`A` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`), followed by
+the reading and the characteristic map $`\chi_0` of {lean}`Θ₀`, as maps into
+$`H_{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)`. No orientation of $`\nu^-` is
+assumed. The conditions under which the maps are defined are taken as arguments, and any proofs of
+them may be supplied, as in
+{name}`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`. -/
 theorem exists_inv_comp_negativeDiscCharacteristicMap_eq_negativeBlock
     [T2Space S] [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -203,30 +218,34 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0) {k : ℕ∞ω}
 
-/-- **The twisted description of the homology across a Morse–Bott level under a change of normal
-forms.** Let `i j : S j → M`, for `j` in a finite type, be compact nondegenerate critical
-submanifolds of a smooth function `f` on a boundaryless manifold, and for each `j` let `g j` be a
-smooth fibre metric on the normal bundle of `i j`, whose negative normal spaces have continuous
-local frames indexed by a finite type `κ j`, so that they form a vector bundle `ν⁻ j` of rank
-`|κ j|`. For each `j` let `Θ₀ j` and `Θ₁ j` be `C^k` partial diffeomorphisms (`k ≥ 1`) from the
-total space of the normal bundle of `i j` to `M`, each defined on a neighbourhood of the zero
-section and sending `0_s` to `i j s`, which put `f` in the Morse–Bott normal form
-`f (Θ v) = c + ½ Hessₛ (v, v)`, and let `A j` be the negative block of the vertical linearization
-of `(Θ₀ j)⁻¹ ∘ Θ₁ j` (`IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`).
+/-- *The twisted description of the homology across a Morse–Bott level under a change of normal
+forms.* Let $`i j : S j \to M`, for $`j` in a finite type, be compact nondegenerate critical
+submanifolds of a smooth function {lean}`f` on a boundaryless manifold, and for each $`j` let $`g j`
+be a smooth fibre metric on the normal bundle of $`i j`, whose negative normal spaces have
+continuous local frames indexed by a finite type $`\kappa j`, so that they form a vector bundle
+$`\nu^- j` of rank $`|\kappa j|`. For each $`j` let $`\Theta_0 j` and $`\Theta_1 j` be $`C^k`
+partial diffeomorphisms ($`k \ge 1`) from the total space of the normal bundle of $`i j` to
+{lean}`M`, each defined on a neighbourhood of the zero section and sending $`0_s` to $`i j (s)`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and let $`A j` be the negative block
+of the vertical linearization of $`(\Theta_0 j)^{-1} \circ \Theta_1 j`
+({name}`IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`).
 
-Then there is a `δ > 0` such that `Θ₀ j` and `Θ₁ j` are defined on the negative disc bundle `D_δ`
-of every `i j`, and for every `0 < ε ≤ δ`, every commutative ring `K`, for instance `ℤ`, and every
-degree `d` the following holds. Suppose that the characteristic maps of the `Θ₀ j` decompose
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K)` as the direct sum of the homologies of the disc-sphere pairs,
-which identifies it with `⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)` (in the namespace
-`TauCeti.VectorBundleOrientationCover`,
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`). Then the characteristic maps
-of the `Θ₁ j` decompose it as well, and the identification through the `Θ₁ j`, followed by the
-direct sum of the changes of coefficients along the automorphisms of the `o(ν⁻ j)` induced by the
-`A j` (`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`), is the
-identification through the `Θ₀ j`. No orientation of the negative normal bundles is assumed. The
-conditions under which the maps are defined are taken as arguments, and any proofs of them may be
-supplied. -/
+Then there is a $`\delta > 0` such that $`\Theta_0 j` and $`\Theta_1 j` are defined on the negative
+disc bundle $`D_{\delta}` of every $`i j`, and for every $`0 < \varepsilon \le \delta`, every
+commutative ring $`K`, for instance $`\mathbb{Z}`, and every degree $`d` the following holds.
+Suppose that the characteristic maps of the $`\Theta_0 j` decompose
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)` as the direct sum of the homologies
+of the disc-sphere pairs, which identifies it with
+$`\bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)` (in the namespace
+{name}`TauCeti.VectorBundleOrientationCover`,
+{name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`). Then the characteristic
+maps of the $`\Theta_1 j` decompose it as well, and the identification through the $`\Theta_1 j`,
+followed by the direct sum of the changes of coefficients along the automorphisms of the
+$`o(\nu^- j)` induced by the $`A j`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`), is the identification
+through the $`\Theta_0 j`. No orientation of the negative normal bundles is assumed. The conditions
+under which the maps are defined are taken as arguments, and any proofs of them may be supplied. -/
 theorem
 exists_singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_comp_map_negativeBlock
     [Finite ι] [∀ j, T2Space (S j)] [∀ j, CompactSpace (S j)]

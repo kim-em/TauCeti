@@ -9,23 +9,27 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Algebra.Order.ToIntervalMod
 import Mathlib.Order.Interval.Set.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of piecewise differentiable periodic curves
 
-Let `γ : ℝ → M` be a `T`-periodic curve in a manifold, `T > 0`, and let
-`t 0, …, t n = t 0 + T` be parameters subdividing a period. If `γ` is differentiable on each
-open interval `(t i, t (i + 1))`, then it is differentiable at every parameter which is not one
-of the `t i` up to an integer multiple of `T`. These parameters form a countable set, so `γ` is
-differentiable at almost every parameter. A closed curve on the circle `AddCircle T` given on a
-period by finitely many `C¹` pieces, seen as a periodic curve on `ℝ`, is the basic example.
+Let $`\gamma : \mathbb{R} \to M` be a $`T`-periodic curve in a manifold, $`T > 0`, and let
+$`t 0, \ldots, t n = t 0 + T` be parameters subdividing a period. If $`\gamma` is differentiable on
+each open interval $`(t(i), t(i + 1))`, then it is differentiable at every parameter which is not
+one of the $`t(i)` up to an integer multiple of $`T`. These parameters form a countable set, so
+$`\gamma` is differentiable at almost every parameter. A closed curve on the circle
+{name}`AddCircle` $`T` given on a period by finitely many $`C^1` pieces, seen as a periodic curve on
+$`\mathbb{R}`, is the basic example.
 
 ## Main results
 
-* `Function.Periodic.mdifferentiableAt_of_mdifferentiableOn`: differentiability off the
+* {forward}`Function.Periodic.mdifferentiableAt_of_mdifferentiableOn`: differentiability off the
   translates of the subdivision points.
-* `Function.Periodic.ae_mdifferentiableAt_of_mdifferentiableOn`: differentiability at almost
-  every parameter.
+* {forward}`Function.Periodic.ae_mdifferentiableAt_of_mdifferentiableOn`: differentiability at
+  almost every parameter.
 -/
 
 public section
@@ -39,9 +43,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {γ : ℝ → M} {T : ℝ}
   {t : ℕ → ℝ} {n : ℕ}
 
-/-- A `T`-periodic curve which is differentiable on the open intervals `(t i, t (i + 1))` of a
-subdivision `t 0, …, t n = t 0 + T` of a period is differentiable at every parameter which is not
-one of the `t i` up to an integer multiple of `T`. -/
+/-- A {lean}`T`-periodic curve which is differentiable on the open intervals $`(t(i), t(i + 1))` of
+a subdivision $`t 0, \ldots, t n = t 0 + T` of a period is differentiable at every parameter which
+is not one of the $`t(i)` up to an integer multiple of {lean}`T`. -/
 theorem mdifferentiableAt_of_mdifferentiableOn (hγ : Periodic γ T) (hT : 0 < T)
     (htn : t n = t 0 + T) (hd : ∀ i < n, MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Ioo (t i) (t (i + 1))))
     {s : ℝ} (hs : ∀ i < n, ∀ k : ℤ, s ≠ t i + k * T) :
@@ -57,8 +61,9 @@ theorem mdifferentiableAt_of_mdifferentiableOn (hγ : Periodic γ T) (hT : 0 < T
   have hd' := (hd i hi).mdifferentiableAt (isOpen_Ioo.mem_nhds hsi')
   simpa only [sub_add_cancel] using ((hγ.int_mul k).mdifferentiableAt_add).mpr hd'
 
-/-- A `T`-periodic curve which is differentiable on the open intervals `(t i, t (i + 1))` of a
-subdivision `t 0, …, t n = t 0 + T` of a period is differentiable at almost every parameter. -/
+/-- A {lean}`T`-periodic curve which is differentiable on the open intervals $`(t(i), t(i + 1))` of
+a subdivision $`t 0, \ldots, t n = t 0 + T` of a period is differentiable at almost every parameter.
+-/
 theorem ae_mdifferentiableAt_of_mdifferentiableOn (hγ : Periodic γ T) (hT : 0 < T)
     (htn : t n = t 0 + T) (hd : ∀ i < n, MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Ioo (t i) (t (i + 1)))) :
     ∀ᵐ s, MDifferentiableAt 𝓘(ℝ, ℝ) I γ s := by

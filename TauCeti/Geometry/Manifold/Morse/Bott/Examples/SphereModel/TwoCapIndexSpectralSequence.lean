@@ -8,58 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereModel.SpectralSequence
 public import TauCeti.Geometry.Manifold.Morse.Bott.HigherDifferential
 public import TauCeti.Geometry.Manifold.Morse.Bott.IndexFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of the two-cap sphere model
 
-The finite Bott model `TauCeti.BottChainData.twoCapSphere` of `z²` on the round sphere has the
-equator `C`, of negative-normal rank `0`, and the two poles `N` and `S`, of rank `2`, and both
-correspondences from the poles send their generator to the fundamental class `[C]`. Its pushforwards
-strictly lower the rank, so its Bott complex is filtered by the rank
-(`TauCeti.BottChainData.twoCapSphereIndexSpectralSequence`, an instance of
-`TauCeti.BottChainData.indexSpectralSequence`). This file computes that spectral sequence page by
-page. No component has rank `1`, so the trajectories from the poles to the equator, which lower the
-rank by two, are seen by the second differential rather than the first.
+The finite Bott model {name}`TauCeti.BottChainData.twoCapSphere` of $`z^2` on the round sphere has
+the equator $`C`, of negative-normal rank $`0`, and the two poles $`N` and $`S`, of rank $`2`, and
+both correspondences from the poles send their generator to the fundamental class $`[C]`. Its
+pushforwards strictly lower the rank, so its Bott complex is filtered by the rank
+({forward}`TauCeti.BottChainData.twoCapSphereIndexSpectralSequence`, an instance of
+{name}`TauCeti.BottChainData.indexSpectralSequence`). This file computes that spectral sequence page
+by page. No component has rank $`1`, so the trajectories from the poles to the equator, which lower
+the rank by two, are seen by the second differential rather than the first.
 
-The indexing is that of `CochainComplex.spectralSequence`: the first page is numbered `2`, and the
-object at `(p, q)` lies in the band `Ioc q (q + 1)` of the rank and in total degree `-(p + q)`.
-Below, `Eʳ_(s,t)` denotes the classical homological indexing, with `s` the rank, `s + t` the total
-degree and `Eʳ` the page numbered `r + 1`, so that `(p, q)` is `(s, t) = (q + 1, -p - 2q - 1)`.
+The indexing is that of {name}`CochainComplex.spectralSequence`: the first page is numbered $`2`,
+and the object at $`(p, q)` lies in the band $`(q, q + 1]` of the rank and in total degree
+$`-(p + q)`. Below, $`E^r_{s,t}` denotes the classical homological indexing, with $`s` the rank,
+$`s + t` the total degree and $`E^r` the page numbered $`r + 1`, so that $`(p, q)` is
+$`(s, t) = (q + 1, -p - 2q - 1)`.
 
-* **The first page** is `R²` at `(-3, 1)`, spanned by the poles, and `R` at `(0, -1)` and
-  `(1, -1)`, spanned by `[C]` and the point class of the equator; it vanishes elsewhere
-  (`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_two_X`). These are
-  `E¹_(2,0) = R²`, `E¹_(0,1) = R` and `E¹_(0,0) = R`. They lie in the bands `1` and `-1`, two
-  apart, so the first differential vanishes, and so does every other differential except the second
-  differential out of the poles
-  (`TauCeti.BottChainData.twoCapSphereIndexSpectralSequence_page_d_eq_zero`).
-* **The second page** (numbered `3`) at the poles and at `(0, -1)` is identified with the chains
+* *The first page* is $`R^2` at $`(-3, 1)`, spanned by the poles, and $`R` at $`(0, -1)` and
+  $`(1, -1)`, spanned by $`[C]` and the point class of the equator; it vanishes elsewhere
+  ({forward}`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_two_X`). These are
+  $`E^1_{2,0} = R^2`, $`E^1_{0,1} = R` and $`E^1_{0,0} = R`. They lie in the bands $`1` and $`-1`,
+  two apart, so the first differential vanishes, and so does every other differential except the
+  second differential out of the poles
+  ({forward}`TauCeti.BottChainData.twoCapSphereIndexSpectralSequence_page_d_eq_zero`).
+* *The second page* (numbered $`3`) at the poles and at $`(0, -1)` is identified with the chains
   on the poles and on the equator, through the representatives of
-  `TauCeti.BottChainData.toSpectralSequencePageX`, which are faithful here: no component has
-  rank `1` or `3` (`TauCeti.BottChainData.twoCapSphereIndexPolesPageThreeEquiv`,
-  `TauCeti.BottChainData.twoCapSphereIndexEquatorOnePageThreeEquiv`).
-* **The second differential** `d₂ : E²_(2,0) = R² → E²_(0,1) = R` is `(a, b) ↦ a + b`
-  (`TauCeti.BottChainData.twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d`): by
-  `TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero` it is read off the
-  Bott differential `(a + b) [C]` of the chain `a N + b S`. It is onto, with kernel spanned by
-  `N - S`. In the critical-value filtration the same map is the first differential
-  (`TauCeti.BottChainData.twoCapSphereEquatorOneEquiv_page_two_d`).
-* **`E³ = E^∞`.** From the page numbered `4` on, only `R` at `(-3, 1)`, the multiples of `N - S`,
-  and `R` at `(1, -1)`, the point class of the equator, survive
-  (`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_X`,
-  `TauCeti.BottChainData.twoCapSphereIndexPolesPageEquiv`,
-  `TauCeti.BottChainData.twoCapSphereIndexEquatorZeroPageEquiv`). By the convergence of the
-  spectral sequence (`TauCeti.BottChainData.spectralSequencePageXIsoGraded`) these are the graded
-  pieces of the homology of the Bott complex: `R` in total degrees `2` and `0` and zero in total
-  degree `1`, as computed directly in
-  `TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereModel.Basic`.
+  {name}`TauCeti.BottChainData.toSpectralSequencePageX`, which are faithful here: no component has
+  rank $`1` or $`3` ({forward}`TauCeti.BottChainData.twoCapSphereIndexPolesPageThreeEquiv`,
+  {forward}`TauCeti.BottChainData.twoCapSphereIndexEquatorOnePageThreeEquiv`).
+* *The second differential* $`d_2 : E^2_{2,0} = R^2 \to E^2_{0,1} = R` is $`(a, b) \mapsto a + b`
+  ({forward}`TauCeti.BottChainData.twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d`): by
+  {name}`TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero` it is read off
+  the Bott differential $`(a + b) [C]` of the chain $`a N + b S`. It is onto, with kernel spanned by
+  $`N - S`. In the critical-value filtration the same map is the first differential
+  ({name}`TauCeti.BottChainData.twoCapSphereEquatorOneEquiv_page_two_d`).
+* *$`E^3 = E^{\infty}`.* From the page numbered $`4` on, only $`R` at $`(-3, 1)`, the multiples of
+  $`N - S`, and $`R` at $`(1, -1)`, the point class of the equator, survive
+  ({forward}`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_X`,
+  {forward}`TauCeti.BottChainData.twoCapSphereIndexPolesPageEquiv`,
+  {forward}`TauCeti.BottChainData.twoCapSphereIndexEquatorZeroPageEquiv`). By the convergence of the
+  spectral sequence ({name}`TauCeti.BottChainData.spectralSequencePageXIsoGraded`) these are the
+  graded pieces of the homology of the Bott complex: $`R` in total degrees $`2` and $`0` and zero in
+  total degree $`1`, as computed directly in
+  {module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereModel.Basic`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 (the spectral sequence of a filtered complex).
 -/
 
@@ -82,31 +86,33 @@ theorem twoCapSphere_pushforward_eq_zero_of_rank_le (C D : TwoCapSphereComponent
   cases C <;> cases D <;> simp [twoCapSphere_pushforward_of_ne_equator] <;> simp_all
 
 variable (R) in
-/-- **The index spectral sequence of the two-cap model**: the spectral sequence of the filtration
-of its Bott complex by the negative-normal rank (`TauCeti.BottChainData.indexSpectralSequence`). -/
+/-- *The index spectral sequence of the two-cap model*: the spectral sequence of the filtration of
+its Bott complex by the negative-normal rank ({name}`TauCeti.BottChainData.indexSpectralSequence`).
+-/
 noncomputable abbrev twoCapSphereIndexSpectralSequence :=
   (twoCapSphere R).indexSpectralSequence
     (S := fun C ↦ coordinateGrading R (TwoCapSphereComponent.dim C)) twoCapSphere_boundary_mem
     twoCapSphere_pushforward_mem twoCapSphere_pushforward_eq_zero_of_rank_le
 
-/-- The poles are the components of rank in `Ioc 0 2`. -/
+/-- The poles are the components of rank in {lean}`Ioc 0 2`. -/
 theorem twoCapSphere_rank_mem_Ioc_zero_two_iff (D : TwoCapSphereComponent) :
     ((twoCapSphere R).rank D : ℝ) ∈ Ioc ((0 : ℤ) : ℝ) ((2 : ℤ) : ℝ) ↔ D ≠ equator := by
   cases D <;> norm_num
 
-/-- The equator is the component of rank in `Ioc (-2) 0`. -/
+/-- The equator is the component of rank in {lean}`Ioc (-2) 0`. -/
 theorem twoCapSphere_rank_mem_Ioc_neg_two_zero_iff (D : TwoCapSphereComponent) :
     ((twoCapSphere R).rank D : ℝ) ∈ Ioc ((-2 : ℤ) : ℝ) ((0 : ℤ) : ℝ) ↔ D = equator := by
   cases D <;> norm_num
 
-/-- The equator is the component of rank in `Ioc (-1) 0`. -/
+/-- The equator is the component of rank in {lean}`Ioc (-1) 0`. -/
 theorem twoCapSphere_rank_mem_Ioc_neg_one_zero_iff (D : TwoCapSphereComponent) :
     ((twoCapSphere R).rank D : ℝ) ∈ Ioc ((-1 : ℤ) : ℝ) ((0 : ℤ) : ℝ) ↔ D = equator := by
   cases D <;> norm_num
 
 variable (R) in
-/-- **The first page of the index spectral sequence of the two-cap model** at `(p, q)`, with
-`p + q = -n`, is the module of chains of total degree `n` on the components of rank `q + 1`. -/
+/-- *The first page of the index spectral sequence of the two-cap model* at $`(p, q)`, with
+$`p + q = -n`, is the module of chains of total degree {lean}`n` on the components of rank $`q + 1`.
+-/
 noncomputable def twoCapSphereIndexFirstPageXIsoX (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1 + pq.2 = -n) :
     ((twoCapSphereIndexSpectralSequence R).page 2).X pq ≅
       ((twoCapSphere R).complexOn (fun C ↦ ((twoCapSphere R).rank C : ℝ))
@@ -117,8 +123,8 @@ noncomputable def twoCapSphereIndexFirstPageXIsoX (pq : ℤ × ℤ) (n : ℤ) (h
     twoCapSphere_pushforward_mem (a := fun q : ℤ ↦ (q : ℝ)) Int.cast_mono twoCapSphere_boundary pq n
     hn ((twoCapSphere R).natCast_rank_eq_of_mem_indexBand pq.2)
 
-/-- **The first page of the index spectral sequence of the two-cap model vanishes off `(-3, 1)`,
-`(0, -1)` and `(1, -1)`**, the positions of the poles, of `[C]` and of the point class of the
+/-- *The first page of the index spectral sequence of the two-cap model vanishes off $`(-3, 1)`,
+$`(0, -1)` and $`(1, -1)`*, the positions of the poles, of $`[C]` and of the point class of the
 equator. -/
 theorem isZero_twoCapSphereIndexSpectralSequence_page_two_X (pq : ℤ × ℤ) (h₁ : pq ≠ (-3, 1))
     (h₂ : pq ≠ (0, -1)) (h₃ : pq ≠ (1, -1)) :
@@ -149,7 +155,7 @@ private theorem rank_eq_of_mem_Ioc_neg_two_zero (C D : TwoCapSphereComponent)
   rw [hC, hD]
 
 variable (R) in
-/-- The Bott complex of the band `Ioc 0 2` of the poles. -/
+/-- The Bott complex of the band {lean}`Ioc 0 2` of the poles. -/
 private noncomputable abbrev polesBand :=
   (twoCapSphere R).complexOn (fun C ↦ ((twoCapSphere R).rank C : ℝ))
     ((twoCapSphere R).pushforward_eq_zero_of_natCast_rank_le
@@ -157,7 +163,7 @@ private noncomputable abbrev polesBand :=
     twoCapSphere_pushforward_mem (Ioc ((0 : ℤ) : ℝ) ((2 : ℤ) : ℝ))
 
 variable (R) in
-/-- The representatives of the third page at the poles, by the band `Ioc 0 2` of the poles. -/
+/-- The representatives of the third page at the poles, by the band {lean}`Ioc 0 2` of the poles. -/
 private noncomputable abbrev polesRep :=
   (twoCapSphere R).toSpectralSequencePageX _
     ((twoCapSphere R).pushforward_eq_zero_of_natCast_rank_le
@@ -166,7 +172,8 @@ private noncomputable abbrev polesRep :=
     2 (by norm_num) (by norm_num) (-2) (by norm_num) 2 (by norm_num)
 
 variable (R) in
-/-- The representatives of the third page at `(0, -1)`, by the band `Ioc (-2) 0` of the equator. -/
+/-- The representatives of the third page at $`(0, -1)`, by the band {lean}`Ioc (-2) 0` of the
+equator. -/
 private noncomputable abbrev equatorRep :=
   (twoCapSphere R).toSpectralSequencePageX _
     ((twoCapSphere R).pushforward_eq_zero_of_natCast_rank_le
@@ -174,23 +181,23 @@ private noncomputable abbrev equatorRep :=
     twoCapSphere_pushforward_mem (a := fun q : ℤ ↦ (q : ℝ)) Int.cast_mono 3 (by norm_num) (0, -1)
     (-2) 0 (by norm_num) (by norm_num) (-1) (by norm_num) 1 (by norm_num)
 
-/-- No component has rank in `Ioc 0 1` or `Ioc 2 3`, so the representatives at the poles are
-faithful. -/
+/-- No component has rank in {lean}`Ioc 0 1` or {lean}`Ioc 2 3`, so the representatives at the poles
+are faithful. -/
 private theorem isIso_polesRep : IsIso (polesRep R) :=
   (twoCapSphere R).isIso_toSpectralSequencePageX _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun C ↦ by cases C <;> norm_num) (fun C ↦ by cases C <;> norm_num)
 
-/-- No component has rank in `Ioc (-2) (-1)` or `Ioc 0 1`, so the representatives at `(0, -1)` are
-faithful. -/
+/-- No component has rank in {lean}`Ioc (-2) (-1)` or {lean}`Ioc 0 1`, so the representatives at
+$`(0, -1)` are faithful. -/
 private theorem isIso_equatorRep : IsIso (equatorRep R) :=
   (twoCapSphere R).isIso_toSpectralSequencePageX _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun C ↦ by cases C <;> norm_num) (fun C ↦ by cases C <;> norm_num)
 
 variable (R) in
-/-- **The third page of the index spectral sequence of the two-cap model at the poles**, numbered
-`3` as in `CochainComplex.spectralSequence`, is the module of chains of total degree `2` on the
-poles: its elements are represented by the classes of the band `Ioc 0 2` of the poles
-(`TauCeti.BottChainData.toSpectralSequencePageX`), and these representatives are faithful. -/
+/-- *The third page of the index spectral sequence of the two-cap model at the poles*, numbered $`3`
+as in {name}`CochainComplex.spectralSequence`, is the module of chains of total degree $`2` on the
+poles: its elements are represented by the classes of the band {lean}`Ioc 0 2` of the poles
+({name}`TauCeti.BottChainData.toSpectralSequencePageX`), and these representatives are faithful. -/
 noncomputable def twoCapSphereIndexPolesPageThreeXIso :
     ((twoCapSphereIndexSpectralSequence R).page 3).X (-3, 1) ≅
       ((twoCapSphere R).complexOn (fun C ↦ ((twoCapSphere R).rank C : ℝ))
@@ -205,9 +212,9 @@ noncomputable def twoCapSphereIndexPolesPageThreeXIso :
       rank_eq_of_mem_Ioc_zero_two _ _)).symm
 
 variable (R) in
-/-- **The third page of the index spectral sequence of the two-cap model at `(0, -1)`** is the
-module of chains of total degree `1` on the equator: its elements are represented by the classes
-of the band `Ioc (-2) 0` of the equator, and these representatives are faithful. -/
+/-- *The third page of the index spectral sequence of the two-cap model at $`(0, -1)`* is the
+module of chains of total degree $`1` on the equator: its elements are represented by the classes
+of the band {lean}`Ioc (-2) 0` of the equator, and these representatives are faithful. -/
 noncomputable def twoCapSphereIndexEquatorOnePageThreeXIso :
     ((twoCapSphereIndexSpectralSequence R).page 3).X (0, -1) ≅
       ((twoCapSphere R).complexOn (fun C ↦ ((twoCapSphere R).rank C : ℝ))
@@ -222,24 +229,24 @@ noncomputable def twoCapSphereIndexEquatorOnePageThreeXIso :
       rank_eq_of_mem_Ioc_neg_two_zero _ _)).symm
 
 variable (R) in
-/-- **`E²_(2,0) = R²` for the index spectral sequence of the two-cap model**: the third page
-(numbered `3`) at the poles, by the coefficients of `N` and `S`. -/
+/-- *$`E^2_{2,0} = R^2` for the index spectral sequence of the two-cap model*: the third page
+(numbered $`3`) at the poles, by the coefficients of $`N` and $`S`. -/
 noncomputable def twoCapSphereIndexPolesPageThreeEquiv :
     ((twoCapSphereIndexSpectralSequence R).page 3).X (-3, 1) ≃ₗ[R] R × R :=
   (twoCapSphereIndexPolesPageThreeXIso R).toLinearEquiv ≪≫ₗ
     twoCapSpherePolesCoeffEquiv R _ _ twoCapSphere_rank_mem_Ioc_zero_two_iff
 
 variable (R) in
-/-- **`E²_(0,1) = R` for the index spectral sequence of the two-cap model**: the third page
-(numbered `3`) at `(0, -1)`, by the coefficient of the fundamental class `[C]` of the equator. -/
+/-- *$`E^2_{0,1} = R` for the index spectral sequence of the two-cap model*: the third page
+(numbered $`3`) at $`(0, -1)`, by the coefficient of the fundamental class $`[C]` of the equator. -/
 noncomputable def twoCapSphereIndexEquatorOnePageThreeEquiv :
     ((twoCapSphereIndexSpectralSequence R).page 3).X (0, -1) ≃ₗ[R] R :=
   (twoCapSphereIndexEquatorOnePageThreeXIso R).toLinearEquiv ≪≫ₗ
     (twoCapSphere R).restrictTotalDegreeCoordinateEquiv _ _
       twoCapSphere_rank_mem_Ioc_neg_two_zero_iff 1 (by simp)
 
-/-- The identification of the third page of the two-cap model at the poles with `R²` takes the
-coefficients of `N` and `S` of the corresponding chain of the poles. -/
+/-- The identification of the third page of the two-cap model at the poles with $`R^2` takes the
+coefficients of $`N` and $`S` of the corresponding chain of the poles. -/
 theorem twoCapSphereIndexPolesPageThreeEquiv_apply
     (x : ((twoCapSphereIndexSpectralSequence R).page 3).X (-3, 1)) :
     twoCapSphereIndexPolesPageThreeEquiv R x =
@@ -250,15 +257,15 @@ theorem twoCapSphereIndexPolesPageThreeEquiv_apply
     ((twoCapSphereIndexPolesPageThreeXIso R).hom.hom x)
 
 /-- The inverse of the identification of the third page of the two-cap model at the poles with
-`R²` sends `(a, b)` to the element represented by the chain `a N + b S`. -/
+$`R^2` sends $`(a, b)` to the element represented by the chain $`a N + b S`. -/
 theorem twoCapSphereIndexPolesPageThreeEquiv_symm_apply (r : R × R) :
     (twoCapSphereIndexPolesPageThreeEquiv R).symm r =
       (twoCapSphereIndexPolesPageThreeXIso R).inv.hom
         ((twoCapSpherePolesCoeffEquiv R _ _ twoCapSphere_rank_mem_Ioc_zero_two_iff).symm r) :=
   (rfl)
 
-/-- The identification of the third page of the two-cap model at `(0, -1)` with `R` takes the
-coefficient of `[C]` of the corresponding chain of the equator. -/
+/-- The identification of the third page of the two-cap model at $`(0, -1)` with {lean}`R` takes the
+coefficient of $`[C]` of the corresponding chain of the equator. -/
 @[simp]
 theorem twoCapSphereIndexEquatorOnePageThreeEquiv_apply
     (x : ((twoCapSphereIndexSpectralSequence R).page 3).X (0, -1)) :
@@ -270,8 +277,8 @@ theorem twoCapSphereIndexEquatorOnePageThreeEquiv_apply
     twoCapSphere_rank_mem_Ioc_neg_two_zero_iff 1 (by simp)
     ((twoCapSphereIndexEquatorOnePageThreeXIso R).hom.hom x)
 
-/-- The inverse of the identification of the third page of the two-cap model at `(0, -1)` with `R`
-sends `a` to the element represented by the chain `a [C]`. -/
+/-- The inverse of the identification of the third page of the two-cap model at $`(0, -1)` with
+{lean}`R` sends {lean}`a` to the element represented by the chain $`a [C]`. -/
 theorem twoCapSphereIndexEquatorOnePageThreeEquiv_symm_apply (a : R) :
     (twoCapSphereIndexEquatorOnePageThreeEquiv R).symm a =
       (twoCapSphereIndexEquatorOnePageThreeXIso R).inv.hom
@@ -279,9 +286,9 @@ theorem twoCapSphereIndexEquatorOnePageThreeEquiv_symm_apply (a : R) :
           twoCapSphere_rank_mem_Ioc_neg_two_zero_iff 1 (by simp)).symm a) :=
   (rfl)
 
-/-- The second differential of the two-cap model on the chain `c` of the poles representing an
+/-- The second differential of the two-cap model on the chain {lean}`c` of the poles representing an
 element of the third page: it is represented by the part on the equator of the Bott differential of
-`c`. -/
+{lean}`c`. -/
 private theorem twoCapSphereIndexEquatorOnePageThreeXIso_hom_page_three_d
     (c : (polesBand R).X 2) :
     (((twoCapSphereIndexEquatorOnePageThreeXIso R).hom.hom
@@ -306,11 +313,11 @@ private theorem twoCapSphereIndexEquatorOnePageThreeXIso_hom_page_three_d
     (-2) (-1) (by norm_num) (by norm_num) 2 1 (by norm_num) (by norm_num)
     rank_eq_of_mem_Ioc_neg_two_zero rank_eq_of_mem_Ioc_zero_two c
 
-/-- **The second differential of the index spectral sequence of the two-cap model**,
-`d₂ : E²_(2,0) → E²_(0,1)`, is `(a, b) ↦ a + b` in the bases `(N, S)` and `[C]`: the element with
-coefficients `(a, b)` is represented by the chain `a N + b S` of the band of the poles, whose Bott
-differential is `(a + b) [C]`, both correspondences from the poles sending the generator to the
-fundamental class `[C]` of the equator. -/
+/-- *The second differential of the index spectral sequence of the two-cap model*,
+$`d_2 : E^2_{2,0} \to E^2_{0,1}`, is $`(a, b) \mapsto a + b` in the bases $`(N, S)` and $`[C]`: the
+element with coefficients $`(a, b)` is represented by the chain $`a N + b S` of the band of the
+poles, whose Bott differential is $`(a + b) [C]`, both correspondences from the poles sending the
+generator to the fundamental class $`[C]` of the equator. -/
 theorem twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d
     (x : ((twoCapSphereIndexSpectralSequence R).page 3).X (-3, 1)) :
     twoCapSphereIndexEquatorOnePageThreeEquiv R
@@ -327,7 +334,7 @@ theorem twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d
   simp only [restrictProj_apply, twoCapSphere_rank_mem_Ioc_neg_two_zero_iff, ite_true,
     differential_twoCapSphere_equator, Pi.single_eq_same]
 
-/-- The second differential of the two-cap model vanishes exactly on the multiples of `N - S`. -/
+/-- The second differential of the two-cap model vanishes exactly on the multiples of $`N - S`. -/
 theorem twoCapSphereIndexSpectralSequence_page_three_d_eq_zero_iff
     (x : ((twoCapSphereIndexSpectralSequence R).page 3).X (-3, 1)) :
     ((twoCapSphereIndexSpectralSequence R).page 3).d (-3, 1) (0, -1) x = 0 ↔
@@ -336,7 +343,7 @@ theorem twoCapSphereIndexSpectralSequence_page_three_d_eq_zero_iff
   rw [← twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d]
   exact (LinearEquiv.map_eq_zero_iff _).symm
 
-/-- The second differential of the two-cap model is onto: `[C]` bounds the north pole. -/
+/-- The second differential of the two-cap model is onto: $`[C]` bounds the north pole. -/
 theorem twoCapSphereIndexSpectralSequence_page_three_d_surjective :
     Function.Surjective (((twoCapSphereIndexSpectralSequence R).page 3).d (-3, 1) (0, -1)) := by
   intro y
@@ -346,9 +353,9 @@ theorem twoCapSphereIndexSpectralSequence_page_three_d_surjective :
   rw [twoCapSphereIndexEquatorOnePageThreeEquiv_page_three_d]
   simp
 
-/-- **Every other differential of the index spectral sequence of the two-cap model vanishes.**
-On every page `r ≥ 2` the differentials vanish, except the second differential from the poles
-(page `3`, out of `(-3, 1)`): the first page lives in the bands `-1` and `1`, two apart. -/
+/-- *Every other differential of the index spectral sequence of the two-cap model vanishes.*
+On every page $`r \ge 2` the differentials vanish, except the second differential from the poles
+(page $`3`, out of $`(-3, 1)`): the first page lives in the bands $`-1` and $`1`, two apart. -/
 theorem twoCapSphereIndexSpectralSequence_page_d_eq_zero (r : ℤ) (hr : 2 ≤ r) (pq pq' : ℤ × ℤ)
     (h : r ≠ 3 ∨ pq ≠ (-3, 1)) :
     ((twoCapSphereIndexSpectralSequence R).page r).d pq pq' = 0 := by
@@ -369,9 +376,9 @@ theorem twoCapSphereIndexSpectralSequence_page_d_eq_zero (r : ℤ) (hr : 2 ≤ r
         omega
   · exact HomologicalComplex.shape _ _ _ hrel
 
-/-- **`E^∞` of the index spectral sequence of the two-cap model vanishes off `(-3, 1)` and
-`(1, -1)`.** From the third differential on (page `4`), only the kernel of the second differential
-at the poles and the point class of the equator survive: the class `[C]` at `(0, -1)` bounds. -/
+/-- *$`E^{\infty}` of the index spectral sequence of the two-cap model vanishes off $`(-3, 1)` and
+$`(1, -1)`.* From the third differential on (page $`4`), only the kernel of the second differential
+at the poles and the point class of the equator survive: the class $`[C]` at $`(0, -1)` bounds. -/
 theorem isZero_twoCapSphereIndexSpectralSequence_page_X (r : ℤ) (hr : 4 ≤ r) (pq : ℤ × ℤ)
     (h₁ : pq ≠ (-3, 1)) (h₂ : pq ≠ (1, -1)) :
     IsZero (((twoCapSphereIndexSpectralSequence R).page r).X pq) := by
@@ -391,9 +398,9 @@ theorem isZero_twoCapSphereIndexSpectralSequence_page_X (r : ℤ) (hr : 4 ≤ r)
 /-! ### The limit page -/
 
 variable (R) in
-/-- **`E³_(2,0) = R` for the index spectral sequence of the two-cap model**: the page numbered `4`
-at the poles is the kernel of the second differential, the multiples of `N - S`, identified with
-`R` by the coefficient of `N`. -/
+/-- *$`E^3_{2,0} = R` for the index spectral sequence of the two-cap model*: the page numbered $`4`
+at the poles is the kernel of the second differential, the multiples of $`N - S`, identified with
+{lean}`R` by the coefficient of $`N`. -/
 noncomputable def twoCapSphereIndexPolesPageFourEquiv :
     ((twoCapSphereIndexSpectralSequence R).page 4).X (-3, 1) ≃ₗ[R] R :=
   ((twoCapSphereIndexSpectralSequence R).iso 3 4 (-3, 1)).symm.toLinearEquiv ≪≫ₗ
@@ -404,8 +411,9 @@ noncomputable def twoCapSphereIndexPolesPageFourEquiv :
       (twoCapSphereIndexSpectralSequence_page_d_eq_zero 3 (by norm_num) (-6, 3) (-3, 1)
         (Or.inr (by simp)))
 
-/-- The identification of the page numbered `4` of the two-cap model at the poles with `R` sends
-the class of an element of the kernel of the second differential to its coefficient of `N`. -/
+/-- The identification of the page numbered $`4` of the two-cap model at the poles with {lean}`R`
+sends the class of an element of the kernel of the second differential to its coefficient of $`N`.
+-/
 @[simp]
 theorem twoCapSphereIndexPolesPageFourEquiv_iso_hom
     (z : LinearMap.ker (((twoCapSphereIndexSpectralSequence R).page 3).d (-3, 1) (0, -1)).hom) :
@@ -417,8 +425,8 @@ theorem twoCapSphereIndexPolesPageFourEquiv_iso_hom
   simp [twoCapSphereIndexPolesPageFourEquiv]
 
 variable (R) in
-/-- **The poles from the page numbered `4` on.** On every page `r ≥ 4` the object of the index
-spectral sequence of the two-cap model at the poles is that of the page numbered `4`: the objects
+/-- *The poles from the page numbered $`4` on.* On every page $`r \ge 4` the object of the index
+spectral sequence of the two-cap model at the poles is that of the page numbered $`4`: the objects
 next to it vanish. -/
 noncomputable def twoCapSphereIndexPolesPageXIso (r : ℤ) (hr : 4 ≤ r) :
     ((twoCapSphereIndexSpectralSequence R).page r).X (-3, 1) ≅
@@ -431,16 +439,17 @@ noncomputable def twoCapSphereIndexPolesPageXIso (r : ℤ) (hr : 4 ≤ r) :
     r hr).symm
 
 variable (R) in
-/-- **`E^∞_(2,0) = R` for the index spectral sequence of the two-cap model**: on every page
-`r ≥ 4` the object at the poles is the kernel of the second differential, `R`. With
-`E^∞_(0,1) = 0` (`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_X`), these are
-the graded pieces `H₂ = R` and `H₁ = 0` of the homology of the two-cap model. -/
+/-- *$`E^{\infty}_{2,0} = R` for the index spectral sequence of the two-cap model*: on every page
+$`r \ge 4` the object at the poles is the kernel of the second differential, {lean}`R`. With
+$`E^{\infty}_{0,1} = 0`
+({name}`TauCeti.BottChainData.isZero_twoCapSphereIndexSpectralSequence_page_X`), these are the
+graded pieces $`H_2 = R` and $`H_1 = 0` of the homology of the two-cap model. -/
 noncomputable def twoCapSphereIndexPolesPageEquiv (r : ℤ) (hr : 4 ≤ r) :
     ((twoCapSphereIndexSpectralSequence R).page r).X (-3, 1) ≃ₗ[R] R :=
   (twoCapSphereIndexPolesPageXIso R r hr).toLinearEquiv ≪≫ₗ twoCapSphereIndexPolesPageFourEquiv R
 
-/-- The identification of the two-cap model at the poles with `R` on the page `r ≥ 4` is that of
-the page numbered `4`. -/
+/-- The identification of the two-cap model at the poles with {lean}`R` on the page $`r \ge 4` is
+that of the page numbered $`4`. -/
 @[simp]
 theorem twoCapSphereIndexPolesPageEquiv_apply (r : ℤ) (hr : 4 ≤ r)
     (x : ((twoCapSphereIndexSpectralSequence R).page r).X (-3, 1)) :
@@ -448,8 +457,8 @@ theorem twoCapSphereIndexPolesPageEquiv_apply (r : ℤ) (hr : 4 ≤ r)
       twoCapSphereIndexPolesPageFourEquiv R ((twoCapSphereIndexPolesPageXIso R r hr).hom.hom x) :=
   (rfl)
 
-/-- The inverse of the identification of the two-cap model at the poles with `R` on the page
-`r ≥ 4` is that of the page numbered `4`. -/
+/-- The inverse of the identification of the two-cap model at the poles with {lean}`R` on the page
+$`r \ge 4` is that of the page numbered $`4`. -/
 theorem twoCapSphereIndexPolesPageEquiv_symm_apply (r : ℤ) (hr : 4 ≤ r) (a : R) :
     (twoCapSphereIndexPolesPageEquiv R r hr).symm a =
       (twoCapSphereIndexPolesPageXIso R r hr).inv.hom
@@ -457,9 +466,9 @@ theorem twoCapSphereIndexPolesPageEquiv_symm_apply (r : ℤ) (hr : 4 ≤ r) (a :
   (rfl)
 
 variable (R) in
-/-- **The point class of the equator from the first page on.** On every page `r ≥ 2` the object of
-the index spectral sequence of the two-cap model at `(1, -1)` is that of the first page: the objects
-next to it vanish. -/
+/-- *The point class of the equator from the first page on.* On every page $`r \ge 2` the object of
+the index spectral sequence of the two-cap model at $`(1, -1)` is that of the first page: the
+objects next to it vanish. -/
 noncomputable def twoCapSphereIndexEquatorZeroPageXIso (r : ℤ) (hr : 2 ≤ r) :
     ((twoCapSphereIndexSpectralSequence R).page r).X (1, -1) ≅
       ((twoCapSphereIndexSpectralSequence R).page 2).X (1, -1) :=
@@ -471,9 +480,9 @@ noncomputable def twoCapSphereIndexEquatorZeroPageXIso (r : ℤ) (hr : 2 ≤ r) 
     r hr).symm
 
 variable (R) in
-/-- **`E^∞_(0,0) = R` for the index spectral sequence of the two-cap model**: on every page
-`r ≥ 2` the object at `(1, -1)` is the first page, spanned by the point class of the equator. This
-is the graded piece `H₀ = R` of the homology of the two-cap model. -/
+/-- *$`E^{\infty}_{0,0} = R` for the index spectral sequence of the two-cap model*: on every page
+$`r \ge 2` the object at $`(1, -1)` is the first page, spanned by the point class of the equator.
+This is the graded piece $`H_0 = R` of the homology of the two-cap model. -/
 noncomputable def twoCapSphereIndexEquatorZeroPageEquiv (r : ℤ) (hr : 2 ≤ r) :
     ((twoCapSphereIndexSpectralSequence R).page r).X (1, -1) ≃ₗ[R] R :=
   (twoCapSphereIndexEquatorZeroPageXIso R r hr).toLinearEquiv ≪≫ₗ
@@ -481,8 +490,9 @@ noncomputable def twoCapSphereIndexEquatorZeroPageEquiv (r : ℤ) (hr : 2 ≤ r)
     (twoCapSphere R).restrictTotalDegreeCoordinateEquiv _ _ (C := equator)
       twoCapSphere_rank_mem_Ioc_neg_one_zero_iff 0 (by simp)
 
-/-- The identification of the two-cap model at `(1, -1)` with `R` on the page `r ≥ 2` takes the
-coefficient of the point class of the equator of the corresponding chain of the first page. -/
+/-- The identification of the two-cap model at $`(1, -1)` with {lean}`R` on the page $`r \ge 2`
+takes the coefficient of the point class of the equator of the corresponding chain of the first
+page. -/
 @[simp]
 theorem twoCapSphereIndexEquatorZeroPageEquiv_apply (r : ℤ) (hr : 2 ≤ r)
     (x : ((twoCapSphereIndexSpectralSequence R).page r).X (1, -1)) :

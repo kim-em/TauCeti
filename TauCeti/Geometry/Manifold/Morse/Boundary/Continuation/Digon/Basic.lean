@@ -9,93 +9,104 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transition
 public import TauCeti.Geometry.Manifold.Morse.Boundary.DigonHomotopy
 public import TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Basic
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Digon trajectories through the transition maps of the slab
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them. The mod-two digon homotopy of a family `V λ` of fields on `M × ℝ`
-(`TauCeti.morseDigonHomotopy`) counts the *digon trajectories*: the pairs of a parameter
-`λ ∈ [0, 1]` and a trajectory of `V λ` from `(p, 0)` to `(q, 1)`, recorded by `λ` and the point of
-the trajectory on the middle level `t = 1 / 2` (`TauCeti.morseDigonSlice`). This file describes
-these trajectories through the transition maps of the slab, as was done for a single continuation
-field in `TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transition`.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them. The mod-two digon homotopy of a family
+$`V(\lambda)` of fields on $`M \times \mathbb{R}` ({name}`TauCeti.morseDigonHomotopy`) counts the
+_digon trajectories_: the pairs of a parameter $`\lambda \in [0, 1]` and a trajectory of
+$`V(\lambda)` from $`(p, 0)` to $`(q, 1)`, recorded by $`\lambda` and the point of the trajectory on
+the middle level $`t = 1 / 2` ({name}`TauCeti.morseDigonSlice`). This file describes these
+trajectories through the transition maps of the slab, as was done for a single continuation field in
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transition`.
 
-**Families of continuation fields.** A family `V` is a *family of continuation fields* from `X₀`
-to `X₁` at rate `C` (`TauCeti.IsContinuationFamily`) when, for every parameter `λ ∈ [0, 1]`, the
-time component of `V λ` in the open slab is `C t (1 - t²)`, and its space component is `X₀` near
-`t = 0` and `X₁` near `t = 1`, on neighbourhoods of the two ends that do not depend on `λ`. Each
-`V λ` is then a continuation field (`TauCeti.IsContinuationFamily.isContinuationField`). The
-constant family at a continuation field is a family of continuation fields
-(`TauCeti.isContinuationFamily_const_iff`), and two continuation fields `V₀` and `V₁` with the same
-ends and the same rate are joined by the family `(1 - λ) • V₀ + λ • V₁`
-(`TauCeti.IsContinuationField.isContinuationFamily_one_sub_smul_add_smul`), the digon with edges
-`V₀` and `V₁`.
+*Families of continuation fields.* A family $`V` is a _family of continuation fields_ from $`X_0` to
+$`X_1` at rate $`C` ({forward}`TauCeti.IsContinuationFamily`) when, for every parameter
+$`\lambda \in [0, 1]`, the time component of $`V(\lambda)` in the open slab is $`C t (1 - t^2)`, and
+its space component is $`X_0` near $`t = 0` and $`X_1` near $`t = 1`, on neighbourhoods of the two
+ends that do not depend on $`\lambda`. Each $`V(\lambda)` is then a continuation field
+({forward}`TauCeti.IsContinuationFamily.isContinuationField`). The constant family at a continuation
+field is a family of continuation fields ({forward}`TauCeti.isContinuationFamily_const_iff`), and
+two continuation fields $`V_0` and $`V_1` with the same ends and the same rate are joined by the
+family $`(1 - \lambda) \cdot V_0 + \lambda \cdot V_1`
+({forward}`TauCeti.IsContinuationField.isContinuationFamily_one_sub_smul_add_smul`), the digon with
+edges $`V_0` and $`V_1`.
 
-**Digon trajectories through the transition maps.** Write `φ^λ_{s, t}` for the time-dependent flow
-of the space component of `V λ` along the base trajectory `β = TauCeti.intervalBaseOrbit C`
-(`TauCeti.continuationSpaceField`), and `σ` for the time with `β σ = 1 / 2`. Since the windows near
-the ends of the slab are uniform in `λ`, the description of continuation trajectories by the
-transition maps (`TauCeti.IsContinuationField.morseContinuationSlice_eq_preimage`) applies with
-the same times `a` and `b` to all parameters at once: for every sufficiently negative `a` and every
-sufficiently positive `b`, the digon slice from `p` to `q` consists of the pairs `(λ, x)` with
-`λ ∈ [0, 1]`, `φ^λ_{σ, a} x ∈ W^u_{X₀}(p)` and `φ^λ_{σ, b} x ∈ W^s_{X₁}(q)`
-(`TauCeti.IsContinuationFamily.eventually_morseDigonSlice_eq`). So the map
-`(λ, x) ↦ (λ, φ^λ_{σ, a} x)` is a bijection from the digon slice onto the set
-`TauCeti.morseDigonTransitionSlice` of pairs `(λ, y)` with `λ ∈ [0, 1]` and
-`y ∈ W^u_{X₀}(p) ∩ (φ^λ_{a, b})⁻¹ (W^s_{X₁}(q))`
-(`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`): the digon trajectories are the
-points of the intersections of the unstable manifolds of `X₀` with the preimages of the stable
-manifolds of `X₁` under the one-parameter family of transition diffeomorphisms `φ^λ_{a, b}` of `M`.
+*Digon trajectories through the transition maps.* Write $`\varphi^\lambda_{s, t}` for the
+time-dependent flow of the space component of $`V(\lambda)` along the base trajectory
+{forward_lean}`β = TauCeti.intervalBaseOrbit C` ({name}`TauCeti.continuationSpaceField`), and
+$`\sigma` for the time with $`\beta \sigma = 1 / 2`. Since the windows near the ends of the slab are
+uniform in $`\lambda`, the description of continuation trajectories by the transition maps
+({name}`TauCeti.IsContinuationField.morseContinuationSlice_eq_preimage`) applies with the same times
+$`a` and $`b` to all parameters at once: for every sufficiently negative $`a` and every sufficiently
+positive $`b`, the digon slice from $`p` to $`q` consists of the pairs $`(\lambda, x)` with
+$`\lambda \in [0, 1]`, $`\varphi^\lambda_{\sigma, a}(x) \in W^u_{X_0}(p)` and
+$`\varphi^\lambda_{\sigma, b}(x) \in W^s_{X_1}(q)`
+({forward}`TauCeti.IsContinuationFamily.eventually_morseDigonSlice_eq`). So the map
+$`(\lambda, x) \mapsto (\lambda, \varphi^\lambda_{\sigma, a}(x))` is a bijection from the digon
+slice onto the set {forward}`TauCeti.morseDigonTransitionSlice` of pairs $`(\lambda, y)` with
+$`\lambda \in [0, 1]` and $`y \in W^u_{X_0}(p) \cap (\varphi^\lambda_{a, b})^{-1} (W^s_{X_1}(q))`
+({forward}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`): the digon trajectories
+are the points of the intersections of the unstable manifolds of $`X_0` with the preimages of the
+stable manifolds of $`X_1` under the one-parameter family of transition diffeomorphisms
+$`\varphi^\lambda_{a, b}` of $`M`.
 
-**The digon identity.** Consequently the mod-two digon homotopy of `V` is the degree-one map of
-these intersections
-(`TauCeti.IsContinuationFamily.eventually_morseDegreeOneMap_morseDigonSlice_eq`), and the digon
-identity `∂₁ ∘ K + K ∘ ∂₀ = F⁰ + F¹` of
-`TauCeti.morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff` holds exactly when,
-between critical points `p` of `f₀` and `q` of `f₁` of the same index, the configurations of these
-intersections broken at the source and at the target, together with the points of
-`W^u_{X₀}(p) ∩ (φ^0_{a, b})⁻¹ (W^s_{X₁}(q))` and of `W^u_{X₀}(p) ∩ (φ^1_{a, b})⁻¹ (W^s_{X₁}(q))` on
-the two edges, are evenly many in total
-(`IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`).
-This criterion is a statement about a one-parameter family of diffeomorphisms of `M` and the stable
-and unstable manifolds of two pseudo-gradients, in which the trajectory spaces of the slab no
-longer appear.
+*The digon identity.* Consequently the mod-two digon homotopy of $`V` is the degree-one map of these
+intersections
+({forward}`TauCeti.IsContinuationFamily.eventually_morseDegreeOneMap_morseDigonSlice_eq`), and the
+digon identity $`\partial_1 \circ K + K \circ \partial_0 = F^0 + F^1` of
+{name}`TauCeti.morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff` holds exactly when,
+between critical points $`p` of $`f_0` and $`q` of $`f_1` of the same index, the configurations of
+these intersections broken at the source and at the target, together with the points of
+$`W^u_{X_0}(p) \cap (\varphi^0_{a, b})^{-1} (W^s_{X_1}(q))` and of
+$`W^u_{X_0}(p) \cap (\varphi^1_{a, b})^{-1} (W^s_{X_1}(q))` on the two edges, are evenly many in
+total
+({forward (full := TauCeti.IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff)}`IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`).
+This criterion is a statement about a one-parameter family of diffeomorphisms of $`M` and the stable
+and unstable manifolds of two pseudo-gradients, in which the trajectory spaces of the slab no longer
+appear.
 
-**Transversality and finiteness.** The intersections through the transition maps are the
-parametrized intersections of the family `λ ↦ φ^λ_{a, b}`
-(`TauCeti.morseDigonTransitionSlice_eq_parametrizedPairSlice`). The family of continuation fields
-is **transverse** (`TauCeti.IsTransverseContinuationFamily`) when, for all sufficiently negative `a`
-and sufficiently positive `b`, this family of transition maps is a Morse–Smale family of pairs
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`). This is a condition on the
-whole family, not on each continuation `V λ` separately. For a transverse family whose transition
-maps are continuous jointly in the parameter and the point, and differentiable at the digon
-trajectories, the digon trajectories between critical points whose indices rise by at least one
-are finitely many (`TauCeti.IsContinuationFamily.finite_morseDigonSlice`), which is the finiteness
-hypothesis of the digon identity above. When the family `V` is jointly `C¹` in the parameter and
-the point, its transition maps are jointly `C¹`
-(`TauCeti.contMDiff_uncurry_timeDependentFlowOf_continuationSpaceField`), so this finiteness holds
-for every transverse family of this kind
-(`TauCeti.IsContinuationFamily.finite_morseDigonSlice_of_contMDiff`).
+*Transversality and finiteness.* The intersections through the transition maps are the parametrized
+intersections of the family $`\lambda \mapsto \varphi^\lambda_{a, b}`
+({forward}`TauCeti.morseDigonTransitionSlice_eq_parametrizedPairSlice`). The family of continuation
+fields is *transverse* ({forward}`TauCeti.IsTransverseContinuationFamily`) when, for all
+sufficiently negative $`a` and sufficiently positive $`b`, this family of transition maps is a
+Morse–Smale family of pairs ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`).
+This is a condition on the whole family, not on each continuation $`V(\lambda)` separately. For a
+transverse family whose transition maps are continuous jointly in the parameter and the point, and
+differentiable at the digon trajectories, the digon trajectories between critical points whose
+indices rise by at least one are finitely many
+({forward}`TauCeti.IsContinuationFamily.finite_morseDigonSlice`), which is the finiteness hypothesis
+of the digon identity above. When the family $`V` is jointly $`C^1` in the parameter and the point,
+its transition maps are jointly $`C^1`
+({name}`TauCeti.contMDiff_uncurry_timeDependentFlowOf_continuationSpaceField`), so this finiteness
+holds for every transverse family of this kind
+({forward}`TauCeti.IsContinuationFamily.finite_morseDigonSlice_of_contMDiff`).
 
 ## Main declarations
 
-* `TauCeti.IsContinuationFamily`: families of continuation fields with uniform end windows.
-* `TauCeti.IsContinuationField.isContinuationFamily_one_sub_smul_add_smul`: the family joining two
-  continuation fields.
-* `TauCeti.morseDigonTransitionSlice`: the parametrized intersections
-  `W^u_{X₀}(p) ∩ (φ^λ_{a, b})⁻¹ (W^s_{X₁}(q))`, `λ ∈ [0, 1]`.
-* `TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`: the digon trajectories
+* {forward}`TauCeti.IsContinuationFamily`: families of continuation fields with uniform end windows.
+* {forward}`TauCeti.IsContinuationField.isContinuationFamily_one_sub_smul_add_smul`: the family
+  joining two continuation fields.
+* {forward}`TauCeti.morseDigonTransitionSlice`: the parametrized intersections
+  $`W^u_{X_0}(p) \cap (\varphi^\lambda_{a, b})^{-1} (W^s_{X_1}(q))`, $`\lambda \in [0, 1]`.
+* {forward}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`: the digon trajectories
   correspond to the points of these intersections.
-* `eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`, in the namespace
-  `TauCeti.IsContinuationFamily`: the digon identity in terms of these intersections.
-* `TauCeti.IsTransverseContinuationFamily`: the transversality condition for a family of
+* {forward (full := TauCeti.IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff)}`eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`,
+  in the namespace {forward}`TauCeti.IsContinuationFamily`: the digon identity in terms of these
+  intersections.
+* {forward}`TauCeti.IsTransverseContinuationFamily`: the transversality condition for a family of
   continuation fields.
-* `TauCeti.IsContinuationFamily.finite_morseDigonSlice`: for a transverse family, the rigid digon
-  trajectories are finitely many.
-* `TauCeti.IsContinuationFamily.finite_morseDigonSlice_of_contMDiff`: the same for a transverse
-  family which is jointly `C¹` in the parameter and the point, with no hypothesis on its
-  transition maps.
+* {forward}`TauCeti.IsContinuationFamily.finite_morseDigonSlice`: for a transverse family, the rigid
+  digon trajectories are finitely many.
+* {forward}`TauCeti.IsContinuationFamily.finite_morseDigonSlice_of_contMDiff`: the same for a
+  transverse family which is jointly $`C^1` in the parameter and the point, with no hypothesis on
+  its transition maps.
 
 ## References
 
@@ -103,7 +114,7 @@ for every transverse family of this kind
   pseudoholomorphic curves)*, 2002, §4.2 (homotopic continuations give chain homotopic
   continuation maps, through the trajectories of a one-parameter family of time-dependent
   pseudo-gradients).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -120,26 +131,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Families of continuation fields -/
 
-/-- A **family of continuation fields** from `X₀` to `X₁` at rate `C`: a family `V λ` of vector
-fields on `M × ℝ` such that, for every parameter `λ ∈ [0, 1]`, the time component of `V λ` in the
-open slab `0 < t < 1` is `C t (1 - t²)`, and its space component is `X₀` near `t = 0` and `X₁`
-near `t = 1`, on neighbourhoods of the two ends of the slab that do not depend on `λ`. Each field
-`V λ` with `λ ∈ [0, 1]` is a continuation field
-(`TauCeti.IsContinuationFamily.isContinuationField`); only these parameters are read. -/
+/-- A *family of continuation fields* from {lean}`X₀` to {lean}`X₁` at rate {lean}`C`: a family
+$`V(\lambda)` of vector fields on $`M \times \mathbb{R}` such that, for every parameter
+$`\lambda \in [0, 1]`, the time component of $`V(\lambda)` in the open slab $`0 < t < 1` is
+$`C t (1 - t^2)`, and its space component is {lean}`X₀` near $`t = 0` and {lean}`X₁` near $`t = 1`,
+on neighbourhoods of the two ends of the slab that do not depend on $`\lambda`. Each field
+$`V(\lambda)` with $`\lambda \in [0, 1]` is a continuation field
+({forward}`TauCeti.IsContinuationFamily.isContinuationField`); only these parameters are read. -/
 structure IsContinuationFamily (X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x) (C : ℝ)
     (V : ℝ → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z) : Prop where
-  /-- In the open slab, the time component of every field of the family is `C t (1 - t²)`. -/
+  /-- In the open slab, the time component of every field of the family is $`C t (1 - t^2)`. -/
   snd_eq : ∀ l ∈ Icc (0 : ℝ) 1, ∀ z : M × ℝ, z.2 ∈ Ioo 0 1 →
     (V l z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2)
-  /-- Near `t = 0`, uniformly in the parameter, the space component is `X₀`. -/
+  /-- Near $`t = 0`, uniformly in the parameter, the space component is {lean}`X₀`. -/
   eventually_fst_eq_left : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ l ∈ Icc (0 : ℝ) 1, ∀ x,
     (V l (x, t) : E × ℝ).1 = X₀ x
-  /-- Near `t = 1`, uniformly in the parameter, the space component is `X₁`. -/
+  /-- Near $`t = 1`, uniformly in the parameter, the space component is {lean}`X₁`. -/
   eventually_fst_eq_right : ∀ᶠ t in 𝓝[<] (1 : ℝ), ∀ l ∈ Icc (0 : ℝ) 1, ∀ x,
     (V l (x, t) : E × ℝ).1 = X₁ x
 
-/-- **The fields of a family of continuation fields are continuation fields**, for the parameters
-in `[0, 1]`. -/
+/-- *The fields of a family of continuation fields are continuation fields*, for the parameters
+in $`[0, 1]`. -/
 theorem IsContinuationFamily.isContinuationField
     {V : ℝ → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
     (hV : IsContinuationFamily X₀ X₁ C V) {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) :
@@ -148,8 +160,9 @@ theorem IsContinuationFamily.isContinuationField
   eventually_fst_eq_left := hV.eventually_fst_eq_left.mono fun _ h ↦ h l hl
   eventually_fst_eq_right := hV.eventually_fst_eq_right.mono fun _ h ↦ h l hl
 
-/-- **The constant family.** The constant family at a field `V` is a family of continuation
-fields from `X₀` to `X₁` exactly when `V` is a continuation field from `X₀` to `X₁`. -/
+/-- *The constant family.* The constant family at a field {lean}`V` is a family of continuation
+fields from {lean}`X₀` to {lean}`X₁` exactly when {lean}`V` is a continuation field from {lean}`X₀`
+to {lean}`X₁`. -/
 @[simp]
 theorem isContinuationFamily_const_iff {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z} :
     IsContinuationFamily X₀ X₁ C (fun _ ↦ V) ↔ IsContinuationField X₀ X₁ C V :=
@@ -158,16 +171,18 @@ theorem isContinuationFamily_const_iff {V : (z : M × ℝ) → TangentSpace (�
       eventually_fst_eq_left := h.eventually_fst_eq_left.mono fun _ h _ _ ↦ h
       eventually_fst_eq_right := h.eventually_fst_eq_right.mono fun _ h _ _ ↦ h }⟩
 
-/-- The space component of `(1 - λ) • v + λ • w`, for tangent vectors `v` and `w` of `M × ℝ`. -/
+/-- The space component of $`(1 - \lambda) \cdot v + \lambda \cdot w`, for tangent vectors {lean}`v`
+and {lean}`w` of $`M \times \mathbb{R}`. -/
 private theorem fst_one_sub_smul_add_smul {z : M × ℝ}
     (v w : TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z) (l : ℝ) :
     ((1 - l) • v + l • w : E × ℝ).1 = (1 - l) • (v : E × ℝ).1 + l • (w : E × ℝ).1 :=
   -- The operations of the tangent space are those of `E × ℝ`.
   rfl
 
-/-- **The family joining two continuations.** Two continuation fields `V₀` and `V₁` from `X₀` to
-`X₁` at the same rate `C` are joined by the family `(1 - λ) • V₀ + λ • V₁` of continuation
-fields, with `V₀` at `λ = 0` and `V₁` at `λ = 1`. -/
+/-- *The family joining two continuations.* Two continuation fields {lean}`V₀` and {lean}`V₁` from
+{lean}`X₀` to {lean}`X₁` at the same rate {lean}`C` are joined by the family
+$`(1 - \lambda) \cdot V_0 + \lambda \cdot V_1` of continuation fields, with {lean}`V₀` at
+$`\lambda = 0` and {lean}`V₁` at $`\lambda = 1`. -/
 theorem IsContinuationField.isContinuationFamily_one_sub_smul_add_smul
     {V₀ V₁ : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
     (h₀ : IsContinuationField X₀ X₁ C V₀) (h₁ : IsContinuationField X₀ X₁ C V₁) :
@@ -195,8 +210,8 @@ variable {V : ℝ → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(�
 
 include hV hC
 
-/-- For `C > 0`, the space components of a family of continuation fields along the base trajectory
-are all `X₀` before a common time. -/
+/-- For $`C > 0`, the space components of a family of continuation fields along the base trajectory
+are all {lean}`X₀` before a common time. -/
 theorem exists_forall_lt_continuationSpaceField_eq :
     ∃ a₀, ∀ s < a₀, ∀ l ∈ Icc (0 : ℝ) 1, continuationSpaceField C (V l) s = X₀ := by
   obtain ⟨a₀, ha₀⟩ := eventually_atBot.1
@@ -205,8 +220,8 @@ theorem exists_forall_lt_continuationSpaceField_eq :
     rw [continuationSpaceField_apply]
     exact ha₀ s hs.le l hl x⟩
 
-/-- For `C > 0`, the space components of a family of continuation fields along the base trajectory
-are all `X₁` after a common time. -/
+/-- For $`C > 0`, the space components of a family of continuation fields along the base trajectory
+are all {lean}`X₁` after a common time. -/
 theorem exists_forall_gt_continuationSpaceField_eq :
     ∃ b₀, ∀ s > b₀, ∀ l ∈ Icc (0 : ℝ) 1, continuationSpaceField C (V l) s = X₁ := by
   obtain ⟨b₀, hb₀⟩ := eventually_atTop.1
@@ -223,13 +238,14 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
   {f₀ f₁ : M → ℝ} {V : ℝ → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
 
 variable (C V) in
-/-- **The digon trajectories through the transition maps** from time `a` to time `b`, between `p`
-and `q`: the pairs `(λ, y)` with `λ ∈ [0, 1]`, `y` in the unstable manifold of `p` for `X₀`, and
-`φ^λ_{a, b} y` in the stable manifold of `q` for `X₁`, where `φ^λ` is the time-dependent flow of
-the space component of `V λ` along the base trajectory (`TauCeti.continuationSpaceField`). For a
-family of continuation fields, a very negative `a` and a very positive `b`, they correspond to the
-digon trajectories from `p` to `q`
-(`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`). -/
+/-- *The digon trajectories through the transition maps* from time {lean}`a` to time {lean}`b`,
+between {lean}`p` and {lean}`q`: the pairs $`(\lambda, y)` with $`\lambda \in [0, 1]`, $`y` in the
+unstable manifold of {lean}`p` for {lean}`X₀`, and $`\varphi^\lambda_{a, b}(y)` in the stable
+manifold of {lean}`q` for {lean}`X₁`, where $`\varphi^\lambda` is the time-dependent flow of the
+space component of $`V(\lambda)` along the base trajectory ({name}`TauCeti.continuationSpaceField`).
+For a family of continuation fields, a very negative {lean}`a` and a very positive {lean}`b`, they
+correspond to the digon trajectories from {lean}`p` to {lean}`q`
+({forward}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`). -/
 def morseDigonTransitionSlice (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (a b : ℝ) (p q : M) : Set (ℝ × M) :=
   {y | y.1 ∈ Icc 0 1 ∧ y.2 ∈ hX₀.flow.unstableSet p ∧
@@ -244,8 +260,9 @@ theorem mem_morseDigonTransitionSlice {hX₀ : IsAdaptedPseudoGradient f₀ X₀
         timeDependentFlowOf (continuationSpaceField C (V y.1)) a b y.2 ∈ hX₁.flow.stableSet q :=
   Iff.rfl
 
-/-- The digon trajectories through the transition maps from time `a` to time `b` are the
-parametrized intersections of the family of transition maps `λ ↦ φ^λ_{a, b}`. -/
+/-- The digon trajectories through the transition maps from time {lean}`a` to time {lean}`b` are the
+parametrized intersections of the family of transition maps
+$`\lambda \mapsto \varphi^\lambda_{a, b}`. -/
 theorem morseDigonTransitionSlice_eq_parametrizedPairSlice {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {a b : ℝ} {p q : M} :
     morseDigonTransitionSlice C V hX₀ hX₁ a b p q =
@@ -255,22 +272,23 @@ theorem morseDigonTransitionSlice_eq_parametrizedPairSlice {hX₀ : IsAdaptedPse
   rw [mem_morseDigonTransitionSlice, IsAdaptedPseudoGradient.mem_parametrizedPairSlice]
 
 variable (C V) in
-/-- **The transversality condition for a family of continuation fields** `V λ`, `λ ∈ [0, 1]`, from
-the pseudo-gradient `X₀` to the pseudo-gradient `X₁`. Let `φ^λ_{s, t}` be the time-dependent flow
-of the space component of `V λ` along the base trajectory `TauCeti.intervalBaseOrbit C`
-(`TauCeti.continuationSpaceField`). The family is transverse when, for all sufficiently negative
-times `a` and sufficiently positive times `b`, the family of transition maps `λ ↦ φ^λ_{a, b}` is a
-Morse–Smale family of pairs (`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`): at
-every digon trajectory `(λ, y)` through the transition maps from `p` to `q`, the derivative of
-`(λ, y) ↦ φ^λ_{a, b} y` carries `ℝ × T_y W^u_{X₀}(p)` onto a subspace which, together with the
-tangent space of `W^s_{X₁}(q)`, spans the tangent space of `M`. Each single continuation `V λ` need
-not be transverse. -/
+/-- *The transversality condition for a family of continuation fields* $`V(\lambda)`,
+$`\lambda \in [0, 1]`, from the pseudo-gradient {lean}`X₀` to the pseudo-gradient {lean}`X₁`. Let
+$`\varphi^\lambda_{s, t}` be the time-dependent flow of the space component of $`V(\lambda)` along
+the base trajectory {lean}`TauCeti.intervalBaseOrbit C` ({name}`TauCeti.continuationSpaceField`).
+The family is transverse when, for all sufficiently negative times $`a` and sufficiently positive
+times $`b`, the family of transition maps $`\lambda \mapsto \varphi^\lambda_{a, b}` is a Morse–Smale
+family of pairs ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`): at every
+digon trajectory $`(\lambda, y)` through the transition maps from $`p` to $`q`, the derivative of
+$`(\lambda, y) \mapsto \varphi^\lambda_{a, b}(y)` carries $`\mathbb{R} \times T_y W^u_{X_0}(p)` onto
+a subspace which, together with the tangent space of $`W^s_{X_1}(q)`, spans the tangent space of
+{lean}`M`. Each single continuation $`V(\lambda)` need not be transverse. -/
 def IsTransverseContinuationFamily (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) : Prop :=
   ∀ᶠ a in atBot, ∀ᶠ b in atTop, hX₀.IsParametrizedMorseSmalePair hX₁
     fun l ↦ timeDependentFlowOf (continuationSpaceField C (V l)) a b
 
-/-- The unfolding of `TauCeti.IsTransverseContinuationFamily`. -/
+/-- The unfolding of {name}`TauCeti.IsTransverseContinuationFamily`. -/
 theorem isTransverseContinuationFamily_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} :
     IsTransverseContinuationFamily C V hX₀ hX₁ ↔ ∀ᶠ a in atBot, ∀ᶠ b in atTop,
@@ -286,7 +304,7 @@ variable (hV : IsContinuationFamily X₀ X₁ C V) (hX₀ : IsAdaptedPseudoGradi
     fun z ↦ (⟨z, V l z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 
 include hVs in
-/-- For the parameters in `[0, 1]`, the time-dependent flows of the space components compose. -/
+/-- For the parameters in $`[0, 1]`, the time-dependent flows of the space components compose. -/
 private theorem flow_trans {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) (r s t : ℝ) (x : M) :
     timeDependentFlowOf (continuationSpaceField C (V l)) s t
         (timeDependentFlowOf (continuationSpaceField C (V l)) r s x) =
@@ -297,13 +315,14 @@ private theorem flow_trans {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) (r s t : ℝ) 
     (contMDiff_continuationSpaceField (C := C) (hVs l hl)) r s t x
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The digon slices through the transition maps of the slab.** Let `V` be a family of `C¹`
-continuation fields from `X₀` to `X₁` at rate `C > 0`, let `φ^λ` be the time-dependent flow of the
-space component of `V λ` along the base trajectory `β`, and let `σ` be the time at which
-`β σ = 1 / 2`. Then for every sufficiently negative time `a` and every sufficiently positive time
-`b`, the digon slice from `p` to `q` consists of the pairs `(λ, x)` with `λ ∈ [0, 1]`,
-`φ^λ_{σ, a} x` in the unstable manifold of `p` for `X₀` and `φ^λ_{σ, b} x` in the stable manifold
-of `q` for `X₁`, for all `p` and `q` at once. -/
+/-- *The digon slices through the transition maps of the slab.* Let {lean}`V` be a family of $`C^1`
+continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, let $`\varphi^\lambda` be the
+time-dependent flow of the space component of $`V(\lambda)` along the base trajectory $`\beta`, and
+let {lean}`σ` be the time at which $`\beta \sigma = 1 / 2`. Then for every sufficiently negative
+time $`a` and every sufficiently positive time $`b`, the digon slice from $`p` to $`q` consists of
+the pairs $`(\lambda, x)` with $`\lambda \in [0, 1]`, $`\varphi^\lambda_{\sigma, a}(x)` in the
+unstable manifold of $`p` for {lean}`X₀` and $`\varphi^\lambda_{\sigma, b}(x)` in the stable
+manifold of $`q` for {lean}`X₁`, for all $`p` and $`q` at once. -/
 theorem eventually_morseDigonSlice_eq {σ : ℝ} (hσ : intervalBaseOrbit C σ = 1 / 2) :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, ∀ p q : M, morseDigonSlice V p q =
       {y | y.1 ∈ Icc 0 1 ∧
@@ -324,13 +343,15 @@ theorem eventually_morseDigonSlice_eq {σ : ℝ} (hσ : intervalBaseOrbit C σ =
   rfl
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The digon trajectories are the points of the intersections through the transition maps.**
-Let `V` be a family of `C¹` continuation fields from `X₀` to `X₁` at rate `C > 0`, let `φ^λ` be
-the time-dependent flow of the space component of `V λ` along the base trajectory `β`, and let `σ`
-be the time at which `β σ = 1 / 2`. Then for every sufficiently negative time `a` and every
-sufficiently positive time `b`, the map `(λ, x) ↦ (λ, φ^λ_{σ, a} x)` is a bijection from the digon
-slice from `p` to `q` onto the pairs `(λ, y)` with `λ ∈ [0, 1]` and
-`y ∈ W^u_{X₀}(p) ∩ (φ^λ_{a, b})⁻¹ (W^s_{X₁}(q))`, for all `p` and `q` at once. -/
+/-- *The digon trajectories are the points of the intersections through the transition maps.* Let
+{lean}`V` be a family of $`C^1` continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`,
+let $`\varphi^\lambda` be the time-dependent flow of the space component of $`V(\lambda)` along the
+base trajectory $`\beta`, and let {lean}`σ` be the time at which $`\beta \sigma = 1 / 2`. Then for
+every sufficiently negative time $`a` and every sufficiently positive time $`b`, the map
+$`(\lambda, x) \mapsto (\lambda, \varphi^\lambda_{\sigma, a}(x))` is a bijection from the digon
+slice from $`p` to $`q` onto the pairs $`(\lambda, y)` with $`\lambda \in [0, 1]` and
+$`y \in W^u_{X_0}(p) \cap (\varphi^\lambda_{a, b})^{-1} (W^s_{X_1}(q))`, for all $`p` and $`q` at
+once. -/
 theorem eventually_bijOn_morseDigonSlice {σ : ℝ} (hσ : intervalBaseOrbit C σ = 1 / 2) :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, ∀ p q : M,
       BijOn (fun y : ℝ × M ↦
@@ -355,11 +376,12 @@ theorem eventually_bijOn_morseDigonSlice {σ : ℝ} (hσ : intervalBaseOrbit C �
     · simp [flow_trans hVs hl, timeDependentFlowOf_self]
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The digon homotopy through the transition maps.** Let `V` be a family of `C¹` continuation
-fields from `X₀` to `X₁` at rate `C > 0`, between pseudo-gradients adapted to Morse functions `f₀`
-and `f₁`. For every sufficiently negative time `a` and every sufficiently positive time `b`, the
-mod-two digon homotopy of `V` is the degree-one map of the intersections
-`W^u_{X₀}(p) ∩ (φ^λ_{a, b})⁻¹ (W^s_{X₁}(q))`, `λ ∈ [0, 1]`. -/
+/-- *The digon homotopy through the transition maps.* Let {lean}`V` be a family of $`C^1`
+continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between pseudo-gradients adapted
+to Morse functions {lean}`f₀` and {lean}`f₁`. For every sufficiently negative time $`a` and every
+sufficiently positive time $`b`, the mod-two digon homotopy of {lean}`V` is the degree-one map of
+the intersections $`W^u_{X_0}(p) \cap (\varphi^\lambda_{a, b})^{-1} (W^s_{X_1}(q))`,
+$`\lambda \in [0, 1]`. -/
 theorem eventually_morseDegreeOneMap_morseDigonSlice_eq (hf₁ : IsMorse 𝓘(ℝ, E) f₁) :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, morseDegreeOneMap f₀ hf₁ (morseDigonSlice V) =
       morseDegreeOneMap f₀ hf₁ (morseDigonTransitionSlice C V hX₀ hX₁ a b) := by
@@ -372,16 +394,18 @@ variable {hX₀ hX₁} (h₀ : hX₀.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E)
   (h₁ : hX₁.IsMorseSmale) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 
 include hV hC hVs h₀ hf₀ h₁ in
-/-- **The digon identity through the transition maps.** Let `V` be a family of `C¹` continuation
-fields from `X₀` to `X₁` at rate `C > 0`, between Morse–Smale pseudo-gradients adapted to Morse
-functions `f₀` and `f₁`, whose digon slices between critical points with indices differing by one
-are finite. For every sufficiently negative time `a` and every sufficiently positive time `b`, the
-mod-two digon homotopy `K` of `V` satisfies `∂₁ ∘ K + K ∘ ∂₀ = F⁰ + F¹`, for the continuation maps
-`F⁰` and `F¹` along `V 0` and `V 1`, exactly when, between any critical point `p` of `f₀` and any
-critical point `q` of `f₁` of the same index, the configurations of the intersections
-`W^u_{X₀}(·) ∩ (φ^λ_{a, b})⁻¹ (W^s_{X₁}(·))` broken at the source and at the target, together with
-the points of `W^u_{X₀}(p) ∩ (φ^0_{a, b})⁻¹ (W^s_{X₁}(q))` and of
-`W^u_{X₀}(p) ∩ (φ^1_{a, b})⁻¹ (W^s_{X₁}(q))`, are evenly many in total. -/
+/-- *The digon identity through the transition maps.* Let {lean}`V` be a family of $`C^1`
+continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between Morse–Smale
+pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`, whose digon slices between
+critical points with indices differing by one are finite. For every sufficiently negative time $`a`
+and every sufficiently positive time $`b`, the mod-two digon homotopy $`K` of {lean}`V` satisfies
+$`\partial_1 \circ K + K \circ \partial_0 = F^0 + F^1`, for the continuation maps $`F^0` and $`F^1`
+along {lean}`V 0` and {lean}`V 1`, exactly when, between any critical point $`p` of {lean}`f₀` and
+any critical point $`q` of {lean}`f₁` of the same index, the configurations of the intersections
+$`W^u_{X_0}(\cdot) \cap (\varphi^\lambda_{a, b})^{-1} (W^s_{X_1}(\cdot))` broken at the source and
+at the target, together with the points of
+$`W^u_{X_0}(p) \cap (\varphi^0_{a, b})^{-1} (W^s_{X_1}(q))` and of
+$`W^u_{X_0}(p) \cap (\varphi^1_{a, b})^{-1} (W^s_{X_1}(q))`, are evenly many in total. -/
 theorem eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff
     (hfin : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁),
       manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 →
@@ -413,14 +437,16 @@ theorem eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_i
     ← ncard_morseTargetBrokenDegreeOneSet_congr hX₁ hg, h₀', h₁']
 
 include hV hC hVs h₀ hf₀ h₁ hf₁ in
-/-- **Rigid digon trajectories are finitely many.** Let `V` be a family of `C¹` continuation fields
-from `X₀` to `X₁` at rate `C > 0`, between Morse–Smale pseudo-gradients adapted to Morse functions
-`f₀` and `f₁`. Suppose that the family is transverse, and that for all sufficiently negative `a`
-and sufficiently positive `b` the transition maps `(λ, y) ↦ φ^λ_{a, b} y` are continuous jointly
-in `λ` and the point, and differentiable at the digon trajectories through them from `p` to `q`.
-Then between critical points `p` of `f₀` and `q` of `f₁` with
-`ind q ≥ ind p + 1` there are finitely many digon trajectories. These are the finiteness
-hypotheses of `eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`, so the
+/-- *Rigid digon trajectories are finitely many.* Let {lean}`V` be a family of $`C^1` continuation
+fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between Morse–Smale pseudo-gradients adapted
+to Morse functions {lean}`f₀` and {lean}`f₁`. Suppose that the family is transverse, and that for
+all sufficiently negative $`a` and sufficiently positive $`b` the transition maps
+$`(\lambda, y) \mapsto \varphi^\lambda_{a, b}(y)` are continuous jointly in $`\lambda` and the
+point, and differentiable at the digon trajectories through them from {lean}`p` to {lean}`q`. Then
+between critical points {lean}`p` of {lean}`f₀` and {lean}`q` of {lean}`f₁` with
+$`\operatorname{ind}(q) \ge \operatorname{ind}(p) + 1` there are finitely many digon trajectories.
+These are the finiteness hypotheses of
+{name}`eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`, so the
 coefficients of the mod-two digon homotopy count finite sets. -/
 theorem finite_morseDigonSlice (htr : IsTransverseContinuationFamily C V hX₀ hX₁) {p q : M}
     (hΦ : ∀ᶠ a in atBot, ∀ᶠ b in atTop, Continuous
@@ -442,11 +468,13 @@ theorem finite_morseDigonSlice (htr : IsTransverseContinuationFamily C V hX₀ h
     (fun z hz ↦ hΦb.2 z (by rwa [morseDigonTransitionSlice_eq_parametrizedPairSlice])) hind
 
 include hV hC h₀ hf₀ h₁ hf₁ in
-/-- **Rigid digon trajectories of a smooth transverse family are finitely many.** Let `V` be a
-family of continuation fields from `X₀` to `X₁` at rate `C > 0`, between Morse–Smale
-pseudo-gradients adapted to Morse functions `f₀` and `f₁`, and suppose that the family is jointly
-`C¹` in the parameter and the point, and transverse. Then between critical points `p` of `f₀` and
-`q` of `f₁` with `ind q ≥ ind p + 1` there are finitely many digon trajectories. -/
+/-- *Rigid digon trajectories of a smooth transverse family are finitely many.* Let {lean}`V` be a
+family of continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between Morse–Smale
+pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`, and suppose that the family
+is jointly $`C^1` in the parameter and the point, and transverse. Then between critical points
+{lean}`p` of {lean}`f₀` and {lean}`q` of {lean}`f₁` with
+$`\operatorname{ind}(q) \ge \operatorname{ind}(p) + 1` there are finitely many digon trajectories.
+-/
 theorem finite_morseDigonSlice_of_contMDiff
     (hVj : ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ))) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent 1
       fun w : ℝ × (M × ℝ) ↦ (⟨w.2, V w.1 w.2⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))

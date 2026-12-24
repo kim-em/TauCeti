@@ -19,16 +19,19 @@ set_option doc.verso true
 /-!
 # Coordinate expressions of tangent-space homomorphisms along a map
 
-For manifolds $`X` and $`M` modelled on `J : ModelWithCorners 𝕜 E H'` and
-`I : ModelWithCorners 𝕜 F H`, `TauCeti.chartTangentHom J I φ ψ u du` reads a section
-`du : ∀ x, TangentSpace J x →L[𝕜] TangentSpace I (u x)` along $`u : X \to M` in charts $`\varphi`
-and $`\psi` as `E → E →L[𝕜] F`.
+For manifolds $`X` and $`M` modelled on $`J : \operatorname{ModelWithCorners}(\Bbbk, E, H')` and
+$`I : \operatorname{ModelWithCorners}(\Bbbk, F, H)`,
+$`\operatorname{chartTangentHom}(J, I, \varphi, \psi, u, du)` ({forward}`TauCeti.chartTangentHom`)
+reads a section $`du`, assigning to each $`x` a continuous $`\Bbbk`-linear map from
+$`\operatorname{TangentSpace}(J, x)` to $`\operatorname{TangentSpace}(I, u(x))`, along
+$`u : X \to M` in charts $`\varphi` and $`\psi` as a map sending each point of $`E` to a continuous
+$`\Bbbk`-linear map from $`E` to $`F`.
 
 ## Main declarations
 
 * {forward}`OpenPartialHomeomorph.sourceChartTangentHom`: coordinate expression in the source chart
   alone, leaving the target tangent space at the actual image point.
-* {forward}`TauCeti.chartTangentHom`: coordinate expression of `du` in charts $`\varphi` and
+* {forward}`TauCeti.chartTangentHom`: coordinate expression of $`du` in charts $`\varphi` and
   $`\psi`, agreeing in preferred charts with {name}`ContinuousLinearMap.inCoordinates`
   ({forward}`TauCeti.chartTangentHom_chartAt_eq_inCoordinates`).
 * {forward}`TauCeti.chartTangentHom_comp_fderiv_transition`,
@@ -125,7 +128,7 @@ theorem chartTangentHom_apply : chartTangentHom J I φ ψ u du z =
 @[simp] theorem chartTangentHom_zero : chartTangentHom J I φ ψ u (fun _ ↦ 0) z = 0 := by
   rw [chartTangentHom, ContinuousLinearMap.zero_comp, ContinuousLinearMap.comp_zero]
 
-/-- {name}`chartTangentHom` preserves addition in `du`. -/
+/-- {name}`chartTangentHom` preserves addition in $`du`. -/
 @[simp] theorem chartTangentHom_add : chartTangentHom J I φ ψ u (fun x ↦ du₁ x + du₂ x) z =
     chartTangentHom J I φ ψ u du₁ z + chartTangentHom J I φ ψ u du₂ z := by
   simp only [chartTangentHom, ContinuousLinearMap.add_comp, ContinuousLinearMap.comp_add]
@@ -135,7 +138,7 @@ theorem chartTangentHom_apply : chartTangentHom J I φ ψ u du z =
     chartTangentHom J I φ ψ u (fun x ↦ -du x) z = -chartTangentHom J I φ ψ u du z := by
   simp only [chartTangentHom, ContinuousLinearMap.neg_comp, ContinuousLinearMap.comp_neg]
 
-/-- {name}`chartTangentHom` preserves subtraction in `du`. -/
+/-- {name}`chartTangentHom` preserves subtraction in $`du`. -/
 @[simp] theorem chartTangentHom_sub : chartTangentHom J I φ ψ u (fun x ↦ du₁ x - du₂ x) z =
     chartTangentHom J I φ ψ u du₁ z - chartTangentHom J I φ ψ u du₂ z := by
   simp only [chartTangentHom, ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub]
@@ -221,9 +224,10 @@ theorem chartTangentHom_eq_iff (hφ : φ ∈ IsManifold.maximalAtlas J 1 X)
       DFunLike.congr_fun h ((NormedSpace.fromTangentSpace (𝕜 := 𝕜) z) (L₁.symm ξ))
 
 /-- *Reading a coordinate family back along {lean}`u`.* For charts {lean}`φ` and {lean}`ψ` of the
-$`C^1` maximal atlases and {lean}`G : E → E →L[𝕜] F`, the family `x ↦ dψ⁻¹ ∘ G (φ x) ∘ dφ_x` along
-{lean}`u` has coordinate expression {lean}`G` in {lean}`φ` and {lean}`ψ`, at every point of the
-target of {lean}`φ.extend J` that {lean}`u` maps into the source of {lean}`ψ`. -/
+$`C^1` maximal atlases and {lean}`G : E → E →L[𝕜] F`, the family
+$`x \mapsto d\psi^{-1} \circ G(\varphi(x)) \circ d\varphi_x` along {lean}`u` has coordinate
+expression {lean}`G` in {lean}`φ` and {lean}`ψ`, at every point of the target of {lean}`φ.extend J`
+that {lean}`u` maps into the source of {lean}`ψ`. -/
 theorem chartTangentHom_mfderivWithin_extend_symm_comp (hφ : φ ∈ IsManifold.maximalAtlas J 1 X)
     (hψ : ψ ∈ IsManifold.maximalAtlas I 1 M) (G : E → E →L[𝕜] F) {z : E}
     (hz : z ∈ (φ.extend J).target) (hy : u ((φ.extend J).symm z) ∈ ψ.source) :
@@ -288,7 +292,7 @@ theorem chartTangentHom_chartAt_eq_iff [IsManifold J 1 X] [IsManifold I 1 M]
     (by rwa [hleft]), hleft]
 
 /-- On {lean}`E` and {lean}`F` with identity charts, {name}`chartTangentHom` conjugates {lean}`du`
-by `fromTangentSpace`. -/
+by {name (full := NormedSpace.fromTangentSpace)}`fromTangentSpace`. -/
 @[simp] theorem chartTangentHom_refl {u : E → F}
     (du : ∀ z : E, TangentSpace 𝓘(𝕜, E) z →L[𝕜] TangentSpace 𝓘(𝕜, F) (u z)) (z : E) :
     chartTangentHom 𝓘(𝕜, E) 𝓘(𝕜, F) (OpenPartialHomeomorph.refl E) (OpenPartialHomeomorph.refl F)

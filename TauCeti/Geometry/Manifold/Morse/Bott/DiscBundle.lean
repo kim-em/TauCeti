@@ -11,121 +11,148 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 public import TauCeti.Geometry.Manifold.Morse.Bott.Tubular
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching the negative disc bundle of a compact Morse–Bott submanifold
 
-Let `i : S → M` be a compact nondegenerate critical submanifold of a smooth function `f` on a
-boundaryless manifold, on the level `f = c`, and let `g` be a smooth fibre metric on its normal
-bundle `ν`. The metric splits each normal space into the negative normal space `ν⁻`, on which the
-normal Hessian `Hessₛ` is negative definite, and the positive normal space `ν⁺`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). The **negative disc
-bundle** of size `ε` is `D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`); its fibres are closed
+Let $`i : S \to M` be a compact nondegenerate critical submanifold of a smooth function $`f` on a
+boundaryless manifold, on the level $`f = c`, and let $`g` be a smooth fibre metric on its normal
+bundle $`\nu`. The metric splits each normal space into the negative normal space $`\nu^-`, on which
+the normal Hessian $`\operatorname{Hess}_s` is negative definite, and the positive normal space
+$`\nu^+` ({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). The *negative
+disc bundle* of size $`\varepsilon` is
+$`D_\varepsilon = \{v \in \nu^- \mid -\frac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+({forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`); its fibres are closed
 ellipsoids of dimension the index of the submanifold.
 
 This file proves that crossing the critical level attaches the negative disc bundle
-(`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`, in the
-namespace `TauCeti.SmoothEmbedding`): there are a Morse–Bott normal form `Θ : ν → M` near the
-zero section, with `f (Θ v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such that for `0 < ε < ε₀`, if
-the band `f⁻¹[c - ε, c + ε]` is compact and its critical points lie on the submanifold, then the
-sublevel `{f ≤ c + ε}` strong deformation retracts onto `{f ≤ c - ε} ∪ Θ(D_ε)`. For an isolated
-nondegenerate critical point the base is a point and this is Milnor's attachment of a cell of
-dimension the index. The deformation exists for every Morse–Bott normal form `Θ`, smooth, defined
-on the zero section and sending it to the submanifold
-(`exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm`, in the namespace
-`IsNondegenerateCriticalSubmanifold`), so the attachment can be read through any such normal
-form, for instance one transported along a diffeomorphism, and not only through the one the
-Morse–Bott lemma produces.
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`,
+in the namespace {name}`TauCeti.SmoothEmbedding`): there are a Morse–Bott normal form
+$`\Theta : \nu \to M` near the zero section, with
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such that
+for $`0 < \varepsilon < \varepsilon_0`, if the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` is
+compact and its critical points lie on the submanifold, then the sublevel
+$`\{f \le c + \varepsilon\}` strong deformation retracts onto
+$`\{f \le c - \varepsilon\} \cup \Theta(D_\varepsilon)`. For an isolated nondegenerate critical
+point the base is a point and this is Milnor's attachment of a cell of dimension the index. The
+deformation exists for every Morse–Bott normal form $`\Theta`, smooth, defined on the zero section
+and sending it to the submanifold
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm)}`exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm`,
+in the namespace
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold)}`IsNondegenerateCriticalSubmanifold`),
+so the attachment can be read through any such normal form, for instance one transported along a
+diffeomorphism, and not only through the one the Morse–Bott lemma produces.
 
 A level may carry several critical submanifolds, of different dimensions. For finitely many compact
-ones `i a : S a → M` with pairwise disjoint images on the level `f = c`, crossing the level attaches
-all their negative disc bundles at once
-(`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`): the
-sublevel `{f ≤ c + ε}` strong deformation retracts onto `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)`.
+ones $`i a : S a \to M` with pairwise disjoint images on the level $`f = c`, crossing the level
+attaches all their negative disc bundles at once
+({forward}`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`):
+the sublevel $`\{f \le c + \varepsilon\}` strong deformation retracts onto
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)`.
 
-For a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a manifold which need not be compact,
-it is enough that some band `f⁻¹[c - δ, c + δ]` around the level is compact. The critical
-submanifolds on the level then lie in this band, so they are finitely many, compact and disjoint,
-and the function takes finitely many critical values in the band; so for small `ε` the band
-`f⁻¹[c - ε, c + ε]` is compact and its critical points lie on the level, and crossing the level
-attaches the negative disc bundles of the critical submanifolds on it
-(`IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact`).
-This is the case of a proper function, for instance. On a compact manifold every band is compact,
-so crossing any level attaches these disc bundles
-(`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`).
+For a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a manifold which need not be
+compact, it is enough that some band $`f^{-1}[c - \delta, c + \delta]` around the level is compact.
+The critical submanifolds on the level then lie in this band, so they are finitely many, compact and
+disjoint, and the function takes finitely many critical values in the band; so for small
+$`\varepsilon` the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical
+points lie on the level, and crossing the level attaches the negative disc bundles of the critical
+submanifolds on it
+({forward (full := TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact)}`IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact`).
+This is the case of a proper function, for instance. On a compact manifold every band is compact, so
+crossing any level attaches these disc bundles
+({forward}`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`).
 
-The normal form `Θ` is the Morse–Bott lemma on the normal bundle
-(`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`).
-Writing a normal vector as `v = u + w` with `u ∈ ν⁻` and `w ∈ ν⁺`, the two parts are orthogonal
-for the normal Hessian, so `f ∘ Θ = c - s + t` with `s = -½ Hessₛ (u, u) ≥ 0` and
-`t = ½ Hessₛ (w, w) ≥ 0`. These are smooth on the total space, since the projections onto `ν⁻`
-and `ν⁺` are (`IsNondegenerateCriticalSubmanifold.contMDiff_negativeNormalProjection`) and so
-is the quadratic form of the normal Hessian
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`); rescaling
-`(u, w) ↦ (a u, b w)` multiplies `s` by `a²` and `t` by `b²`. The attachment theorem for normal
-forms given by partial diffeomorphisms (`TauCeti.exists_sublevel_union_iUnion_image_deformation`)
-then applies, with tube the image under `Θ` of a sublevel `{s + 2t < m}`. Since `s + 2t` is positive
-off the zero section and decreases along the rays `r ↦ r v`, `r ∈ [0, 1]`, which start on the zero
-section, such a sublevel lies in any given compact neighbourhood of the compact zero section once
-`m` is small, so its closed sublevels `{s + 2t ≤ 2ε}` are compact and lie in the source of `Θ`.
+The normal form $`\Theta` is the Morse–Bott lemma on the normal bundle
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle)}`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`).
+Writing a normal vector as $`v = u + w` with $`u \in \nu^-` and $`w \in \nu^+`, the two parts are
+orthogonal for the normal Hessian, so $`f \circ \Theta = c - s + t` with
+$`s = -\frac{1}{2} \operatorname{Hess}_s(u, u) \ge 0` and
+$`t = \frac{1}{2} \operatorname{Hess}_s(w, w) \ge 0`. These are smooth on the total space, since the
+projections onto $`\nu^-` and $`\nu^+` are
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiff_negativeNormalProjection)}`IsNondegenerateCriticalSubmanifold.contMDiff_negativeNormalProjection`)
+and so is the quadratic form of the normal Hessian
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`);
+rescaling $`(u, w) \mapsto (a u, b w)` multiplies $`s` by $`a^2` and $`t` by $`b^2`. The attachment
+theorem for normal forms given by partial diffeomorphisms
+({name}`TauCeti.exists_sublevel_union_iUnion_image_deformation`) then applies, with tube the image
+under $`\Theta` of a sublevel $`\{s + 2t < m\}`. Since $`s + 2t` is positive off the zero section
+and decreases along the rays $`r \mapsto r v`, $`r \in [0, 1]`, which start on the zero section,
+such a sublevel lies in any given compact neighbourhood of the compact zero section once $`m` is
+small, so its closed sublevels $`\{s + 2t \le 2\varepsilon\}` are compact and lie in the source of
+$`\Theta`.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`: the negative disc bundle of
-  a critical submanifold relative to a fibre metric. It increases with its size
-  (`IsCriticalSubmanifold.negativeDiscBundle_mono`), is carried from size `ε'` into size `ε` by
-  scalars `a` with `|a| ≤ √(ε / ε')` (`IsCriticalSubmanifold.mk_smul_mem_negativeDiscBundle`),
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`: the negative disc
+  bundle of a critical submanifold relative to a fibre metric. It increases with its size
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle_mono)}`IsCriticalSubmanifold.negativeDiscBundle_mono`),
+  is carried from size $`\varepsilon'` into size $`\varepsilon` by scalars $`a` with
+  $`|a| \le \sqrt{\varepsilon / \varepsilon'}`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mk_smul_mem_negativeDiscBundle)}`IsCriticalSubmanifold.mk_smul_mem_negativeDiscBundle`),
   contains the zero section for nonnegative sizes
-  (`IsCriticalSubmanifold.zeroSection_mem_negativeDiscBundle`), and consists of negative normal
-  vectors (`IsCriticalSubmanifold.mem_negativeNormalSpace_of_mem_negativeDiscBundle`).
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`: the negative sphere bundle
-  `S_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) = ε}`, contained in the negative disc bundle of the same size
-  (`IsCriticalSubmanifold.negativeSphereBundle_subset_negativeDiscBundle`).
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.rescale`: the rescaling
-  `(u, w) ↦ (a u, b w)` of the components of a normal vector in `ν⁻` and `ν⁺`. It rescales their
-  normal Hessians by `a²` and `b²` (`IsNondegenerateCriticalSubmanifold.normalHessian_rescale`) and
-  is jointly smooth in the scales and the vector
-  (`IsNondegenerateCriticalSubmanifold.contMDiff_rescale`). Rescaling by `1` is the identity
-  (`IsNondegenerateCriticalSubmanifold.rescale_one_one`), by `0` gives the zero section
-  (`IsNondegenerateCriticalSubmanifold.rescale_zero_zero`), and rescalings compose by multiplying
-  the scales (`IsNondegenerateCriticalSubmanifold.rescale_rescale`).
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.zeroSection_mem_negativeDiscBundle)}`IsCriticalSubmanifold.zeroSection_mem_negativeDiscBundle`),
+  and consists of negative normal vectors
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_negativeNormalSpace_of_mem_negativeDiscBundle)}`IsCriticalSubmanifold.mem_negativeNormalSpace_of_mem_negativeDiscBundle`).
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle`: the negative sphere
+  bundle
+  $`S_\varepsilon = \{v \in \nu^- \mid -\frac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}`,
+  contained in the negative disc bundle of the same size
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeSphereBundle_subset_negativeDiscBundle)}`IsCriticalSubmanifold.negativeSphereBundle_subset_negativeDiscBundle`).
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.rescale`: the rescaling
+  $`(u, w) \mapsto (a u, b w)` of the components of a normal vector in $`\nu^-` and $`\nu^+`. It
+  rescales their normal Hessians by $`a^2` and $`b^2`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_rescale)}`IsNondegenerateCriticalSubmanifold.normalHessian_rescale`)
+  and is jointly smooth in the scales and the vector
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiff_rescale)}`IsNondegenerateCriticalSubmanifold.contMDiff_rescale`).
+  Rescaling by $`1` is the identity
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.rescale_one_one)}`IsNondegenerateCriticalSubmanifold.rescale_one_one`),
+  by $`0` gives the zero section
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.rescale_zero_zero)}`IsNondegenerateCriticalSubmanifold.rescale_zero_zero`),
+  and rescalings compose by multiplying the scales
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.rescale_rescale)}`IsNondegenerateCriticalSubmanifold.rescale_rescale`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm`: crossing the level of a
-  compact Morse–Bott submanifold, every Morse–Bott normal form attaches its negative disc bundle,
-  up to a strong deformation retraction.
-* `exists_sublevel_union_negativeDiscBundle_deformation`: the same for a normal form given by the
-  Morse–Bott lemma.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm)}`exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm`:
+  crossing the level of a compact Morse–Bott submanifold, every Morse–Bott normal form attaches its
+  negative disc bundle, up to a strong deformation retraction.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`exists_sublevel_union_negativeDiscBundle_deformation`:
+  the same for a normal form given by the Morse–Bott lemma.
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm` and
-  `exists_sublevel_union_iUnion_negativeDiscBundle_deformation`: the same for finitely many
-  disjoint compact Morse–Bott submanifolds on one level, each with its own model.
-* `IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle` and
-  `IsNondegenerateCriticalSubmanifold.isCompact_negativeSphereBundle`: over a compact Morse–Bott
-  submanifold the negative disc and sphere bundles of every size are compact.
-* `IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`: small negative disc
-  bundles lie in any open neighbourhood of the zero section.
+* {forward (full := TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm)}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation)}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation`:
+  the same for finitely many disjoint compact Morse–Bott submanifolds on one level, each with its
+  own model.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isCompact_negativeSphereBundle)}`IsNondegenerateCriticalSubmanifold.isCompact_negativeSphereBundle`:
+  over a compact Morse–Bott submanifold the negative disc and sphere bundles of every size are
+  compact.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset)}`IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`:
+  small negative disc bundles lie in any open neighbourhood of the zero section.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact`: crossing a level
-  of a Morse–Bott function with a compact band around it attaches the negative disc bundles of all
-  its critical submanifolds on that level.
-* `exists_sublevel_union_iUnion_negativeDiscBundle_deformation`: the same for every level of a
-  Morse–Bott function on a compact manifold.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact)}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact`:
+  crossing a level of a Morse–Bott function with a compact band around it attaches the negative disc
+  bundles of all its critical submanifolds on that level.
+* {forward (full := TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation)}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation`:
+  the same for every level of a Morse–Bott function on a compact manifold.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorems 15.1 and 15.4.
 -/
 
@@ -153,11 +180,12 @@ namespace IsCriticalSubmanifold
 variable (h : i.IsCriticalSubmanifold f) (P)
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
 
-/-- The **negative disc bundle** of a critical submanifold, of size `ε`, relative to a fibre metric
-`g` on the normal spaces: the normal vectors `v` in the negative normal space with
-`-½ Hessₛ (v, v) ≤ ε`, where `Hessₛ` is the normal Hessian. For a Morse–Bott submanifold the normal
-Hessian is negative definite on the negative normal spaces, so for `ε > 0` each fibre is a closed
-ellipsoid of dimension the Morse index. -/
+/-- The *negative disc bundle* of a critical submanifold, of size {lean}`ε`, relative to a fibre
+metric {lean}`g` on the normal spaces: the normal vectors $`v` in the negative normal space with
+$`-\frac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon`, where $`\operatorname{Hess}_s` is the
+normal Hessian. For a Morse–Bott submanifold the normal Hessian is negative definite on the negative
+normal spaces, so for $`\varepsilon > 0` each fibre is a closed ellipsoid of dimension the Morse
+index. -/
 def negativeDiscBundle (ε : ℝ) : Set (TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :=
   {x | x.snd ∈ h.negativeNormalSpace hn g x.proj ∧ -(2⁻¹ * h.normalHessian hn x.proj x.snd x.snd) ≤
       ε}
@@ -184,8 +212,8 @@ theorem negativeDiscBundle_mono : Monotone (h.negativeDiscBundle hn P g) := fun 
     ⟨((mem_negativeDiscBundle hn).1 hx).1, ((mem_negativeDiscBundle hn).1 hx).2.trans hεε'⟩
 
 variable {h P g} [FiniteDimensional ℝ E] in
-/-- A vector of the negative disc bundle of size `ε'`, scaled by `a` with `|a| ≤ √(ε / ε')`, lies
-in the negative disc bundle of size `ε`. -/
+/-- A vector of the negative disc bundle of size {lean}`ε'`, scaled by {lean}`a` with
+$`|a| \le \sqrt{\varepsilon / \varepsilon'}`, lies in the negative disc bundle of size {lean}`ε`. -/
 theorem mk_smul_mem_negativeDiscBundle {ε ε' a : ℝ} (hε : 0 ≤ ε)
     (ha : |a| ≤ √(ε / ε')) {x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn}
     (hx : x ∈ h.negativeDiscBundle hn P g ε') :
@@ -215,12 +243,12 @@ theorem zeroSection_mem_negativeDiscBundle {ε : ℝ} (hε : 0 ≤ ε) (s : S) :
     rw [zeroSection_snd, LinearMap.map_zero₂, mul_zero, neg_zero]
     exact hε⟩
 
-/-- The **negative sphere bundle** of a critical submanifold, of size `ε`, relative to a fibre
-metric `g` on the normal spaces: the normal vectors `v` in the negative normal space with
-`-½ Hessₛ (v, v) = ε`, where `Hessₛ` is the normal Hessian. For a Morse–Bott submanifold and
-`ε > 0` its fibres are the boundary spheres of the ellipsoids forming the negative disc bundle of
-size `ε`; it is the part of that disc bundle along which it is attached to the sublevel below the
-critical level. -/
+/-- The *negative sphere bundle* of a critical submanifold, of size {lean}`ε`, relative to a fibre
+metric {lean}`g` on the normal spaces: the normal vectors $`v` in the negative normal space with
+$`-\frac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon`, where $`\operatorname{Hess}_s` is the
+normal Hessian. For a Morse–Bott submanifold and $`\varepsilon > 0` its fibres are the boundary
+spheres of the ellipsoids forming the negative disc bundle of size {lean}`ε`; it is the part of that
+disc bundle along which it is attached to the sublevel below the critical level. -/
 def negativeSphereBundle (ε : ℝ) : Set (TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :=
   {x | x.snd ∈ h.negativeNormalSpace hn g x.proj ∧ -(2⁻¹ * h.normalHessian hn x.proj x.snd x.snd) =
       ε}
@@ -255,8 +283,9 @@ private def posSq (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) : 
   2⁻¹ * h.normalHessian hn x.proj (x.snd - h.negativeNormalProjection hn g x.proj x.snd)
     (x.snd - h.negativeNormalProjection hn g x.proj x.snd)
 
-/-- Rescale the negative part of a normal vector by `a` and its positive part by `b`, the parts
-being its components in the negative and positive normal spaces relative to the fibre metric `g`. -/
+/-- Rescale the negative part of a normal vector by {lean}`a` and its positive part by {lean}`b`,
+the parts being its components in the negative and positive normal spaces relative to the fibre
+metric {lean}`g`. -/
 def rescale (a b : ℝ) (x : TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn) :
     TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn :=
   ⟨x.proj, a • h.negativeNormalProjection hn g x.proj x.snd +
@@ -287,8 +316,8 @@ theorem rescale_def (a b : ℝ) : h.rescale hn g a b x =
 theorem rescale_proj (a b : ℝ) : (h.rescale hn g a b x).proj = x.proj :=
   (rfl)
 
-/-- Rescaling the components of a normal vector by `a` and `b` rescales their normal Hessians by
-`a ^ 2` and `b ^ 2`, and these add up to the normal Hessian of the rescaled vector. -/
+/-- Rescaling the components of a normal vector by {lean}`a` and {lean}`b` rescales their normal
+Hessians by $`a^2` and $`b^2`, and these add up to the normal Hessian of the rescaled vector. -/
 theorem normalHessian_rescale (a b : ℝ) :
     h.normalHessian hn (h.rescale hn g a b x).proj (h.rescale hn g a b x).snd
         (h.rescale hn g a b x).snd =
@@ -326,7 +355,7 @@ private theorem sub_negativeNormalProjection_eq_zero_of_posSq_eq_zero
   simp only [posSq] at hx
   linarith
 
-/-- Half the normal Hessian is `-negSq + posSq`. -/
+/-- Half the normal Hessian is {lean}`-h.negSq hn g x + h.posSq hn g x`. -/
 private theorem two_inv_mul_normalHessian :
     2⁻¹ * h.normalHessian hn x.proj x.snd x.snd = -h.negSq hn g x + h.posSq hn g x := by
   rw [negSq, posSq,
@@ -349,7 +378,7 @@ private theorem posSq_rescale (a b : ℝ) :
     sub_self, smul_zero, add_zero, add_sub_cancel_left, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- Rescaling both components of a normal vector by `1` leaves it unchanged. -/
+/-- Rescaling both components of a normal vector by $`1` leaves it unchanged. -/
 @[simp]
 theorem rescale_one_one : h.rescale hn g 1 1 x = x := by
   simp only [rescale, one_smul, add_sub_cancel]
@@ -360,7 +389,7 @@ private theorem rescale_one_of_posSq_eq_zero (b : ℝ) (hx : h.posSq hn g x = 0)
   simp only [rescale, h.sub_negativeNormalProjection_eq_zero_of_posSq_eq_zero hn g x hx,
     smul_zero]
 
-/-- Rescaling both components of a normal vector by `0` gives the zero vector at its base point. -/
+/-- Rescaling both components of a normal vector by $`0` gives the zero vector at its base point. -/
 theorem rescale_zero_zero :
     h.rescale hn g 0 0 x = zeroSection P (fun s ↦ i.isImmersion.NormalSpace s hn) x.proj := by
   simp [rescale, zeroSection]
@@ -381,7 +410,8 @@ private theorem posSq_zeroSection (s : S) :
     h.posSq hn g (zeroSection P (fun s ↦ i.isImmersion.NormalSpace s hn) s) = 0 := by
   rw [zeroSection, posSq_mk, map_zero, sub_self, map_zero, mul_zero]
 
-/-- The disc bundle `{t = 0, s ≤ ε}` of the normal form is the negative disc bundle. -/
+/-- The disc bundle $`\{t = 0, s \le \varepsilon\}` of the normal form is the negative disc bundle.
+-/
 private theorem setOf_posSq_eq_zero_and_negSq_le (ε : ℝ) :
     {x | h.posSq hn g x = 0 ∧ h.negSq hn g x ≤ ε} = h.negativeDiscBundle hn P g ε := by
   ext x
@@ -395,7 +425,8 @@ private theorem setOf_posSq_eq_zero_and_negSq_le (ε : ℝ) :
   refine ⟨fun ⟨ht, hs⟩ ↦ ⟨hp ht, by rwa [hH (hp ht)]⟩,
     fun ⟨hp, hs⟩ ↦ ⟨by simp [posSq, hp], by rwa [hH hp] at hs⟩⟩
 
-/-- The sphere bundle `{t = 0, s = ε}` of the normal form is the negative sphere bundle. -/
+/-- The sphere bundle $`\{t = 0, s = \varepsilon\}` of the normal form is the negative sphere
+bundle. -/
 private theorem setOf_posSq_eq_zero_and_negSq_eq (ε : ℝ) :
     {x | h.posSq hn g x = 0 ∧ h.negSq hn g x = ε} = h.negativeSphereBundle hn P g ε := by
   ext x
@@ -429,8 +460,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsNondegenerateCriticalSubmanifold
 
-/-- The functions `negSq` and `posSq` are smooth on the total space of the normal bundle, and the
-rescalings are jointly smooth in the scales and the normal vector. -/
+/-- The functions {name}`negSq` and {name}`posSq` are smooth on the total space of the normal
+bundle, and the rescalings are jointly smooth in the scales and the normal vector. -/
 private theorem contMDiff_negSq_posSq_rescale (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -481,7 +512,7 @@ private theorem contMDiff_negSq_posSq_rescale (h : i.IsNondegenerateCriticalSubm
   simp only [rescale, TotalSpace.mk', Pi.add_apply, Pi.smul_apply', comp_apply,
     hlin, map_add, map_smul]
 
-/-- **Rescaling the components of normal vectors is jointly smooth** in the two scales and the
+/-- *Rescaling the components of normal vectors is jointly smooth* in the two scales and the
 normal vector. -/
 theorem contMDiff_rescale (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -511,27 +542,31 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [∀ a, NormedAddCommGroup (P a)] [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)]
   {f : M → ℝ} {i : ∀ a, SmoothEmbedding (J a) I ∞ (S a) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **Every Morse–Bott normal form attaches the negative disc bundles across a critical level.**
-Let `i a : S a → M`, for `a` in a finite index type, be nondegenerate critical submanifolds of a
-smooth function `f` on a Hausdorff, finite-dimensional, boundaryless manifold, each modelled on
-its own space, with `S a` compact and pairwise disjoint images. Let `g a` be a smooth fibre metric
-on the normal bundle of `i a`, and let `Θ a` be any smooth partial diffeomorphism from the total
-space of the normal bundle of `i a` to `M`, defined on the zero section and sending it to `i a`,
-which puts `f` in the Morse–Bott normal form `f (Θ a v) = c + ½ Hessₛ (v, v)` on its source.
+/-- *Every Morse–Bott normal form attaches the negative disc bundles across a critical level.* Let
+$`i a : S a \to M`, for $`a` in a finite index type, be nondegenerate critical submanifolds of a
+smooth function {lean}`f` on a Hausdorff, finite-dimensional, boundaryless manifold, each modelled
+on its own space, with $`S a` compact and pairwise disjoint images. Let $`g a` be a smooth fibre
+metric on the normal bundle of $`i a`, and let $`\Theta a` be any smooth partial diffeomorphism from
+the total space of the normal bundle of $`i a` to {lean}`M`, defined on the zero section and sending
+it to $`i a`, which puts {lean}`f` in the Morse–Bott normal form
+$`f(\Theta a (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on the submanifolds. Then each
-negative disc bundle `D a ε` relative to `g a`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of `Θ a`,
-the images `Θ a (D a ε)` are pairwise disjoint, and `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)` is a strong
-deformation retract of `{f ≤ c + ε}`: there is a retraction of `{f ≤ c + ε}` onto it, and a
-homotopy in `{f ≤ c + ε}` from this retraction to the identity which fixes it pointwise.
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on the submanifolds. Then each negative disc bundle
+$`D a \varepsilon` relative to $`g a`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of
+$`\Theta a`, the images $`\Theta a (D a \varepsilon)` are pairwise disjoint, and
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)` is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise.
 
 Such normal forms exist by the Morse–Bott lemma on the normal bundle
-(`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`), which gives
-`exists_sublevel_union_iUnion_negativeDiscBundle_deformation`. Here the normal forms are arbitrary,
-so the attachment can be read through any of them, for instance through normal forms transported
-along a diffeomorphism. -/
+({name}`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`), which
+gives {forward}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation`. Here the normal forms
+are arbitrary, so the attachment can be read through any of them, for instance through normal forms
+transported along a diffeomorphism. -/
 theorem exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm [T2Space M]
     [Finite ι] [∀ a, CompactSpace (S a)]
     (h : ∀ a, (i a).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -608,22 +643,26 @@ theorem exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalFor
     fun a b hab ↦ by simpa only [Function.onFun, hD] using hdisj hab, ?_⟩
   rwa [iUnion_congr fun a ↦ congrArg (Θ a '' ·) (hD a).symm]
 
-/-- **Crossing a critical level of finitely many compact Morse–Bott submanifolds attaches their
-negative disc bundles.** Let `i a : S a → M`, for `a` in a finite index type, be nondegenerate
-critical submanifolds of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, each modelled on its own space, with `S a` compact and
-nonempty, pairwise disjoint images and `f = c` along each of them. Let `g a` be a smooth fibre
-metric on the normal bundle of `i a`.
+/-- *Crossing a critical level of finitely many compact Morse–Bott submanifolds attaches their
+negative disc bundles.* Let $`i a : S a \to M`, for $`a` in a finite index type, be nondegenerate
+critical submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, each modelled on its own space, with $`S a` compact and
+nonempty, pairwise disjoint images and $`f = c` along each of them. Let $`g a` be a smooth fibre
+metric on the normal bundle of $`i a`.
 
-Then there are smooth partial diffeomorphisms `Θ a` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i a`, which put `f` in
-the Morse–Bott normal form `f (Θ a v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. Let `0 < ε < ε₀` be such that the band `f⁻¹[c - ε, c + ε]` is compact and all its
-critical points lie on the submanifolds. Then each negative disc bundle `D a ε` relative to `g a`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of `Θ a`,
-the images `Θ a (D a ε)` are pairwise disjoint, and `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)` is a strong
-deformation retract of `{f ≤ c + ε}`: there is a retraction of `{f ≤ c + ε}` onto it, and a
-homotopy in `{f ≤ c + ε}` from this retraction to the identity which fixes it pointwise.
+Then there are smooth partial diffeomorphisms $`\Theta a` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i a`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta a (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. Let $`0 < \varepsilon < \varepsilon_0` be such that the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and all its critical points lie on the
+submanifolds. Then each negative disc bundle $`D a \varepsilon` relative to $`g a`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of
+$`\Theta a`, the images $`\Theta a (D a \varepsilon)` are pairwise disjoint, and
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)` is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise.
 
 The critical components of a Morse–Bott function on one level may have different dimensions, which
 is why each submanifold has its own model. -/
@@ -680,19 +719,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace IsNondegenerateCriticalSubmanifold
 
-/-- **Every Morse–Bott normal form attaches the negative disc bundle across a critical level.**
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-finite-dimensional, boundaryless manifold, with `S` compact, and let `g` be a smooth fibre metric
-on the normal bundle of `i`. Let `Θ` be any smooth partial diffeomorphism from the total space of
-the normal bundle to `M`, defined on the zero section and sending it to `i`, which puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on its source.
+/-- *Every Morse–Bott normal form attaches the negative disc bundle across a critical level.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, finite-dimensional, boundaryless manifold, with {lean}`S` compact, and let {lean}`g` be a
+smooth fibre metric on the normal bundle of {lean}`i`. Let {lean}`Θ` be any smooth partial
+diffeomorphism from the total space of the normal bundle to {lean}`M`, defined on the zero section
+and sending it to {lean}`i`, which puts {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on `i`. Then the negative disc
-bundle `D_ε` relative to `g` (`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`)
-lies in the source of `Θ`, and `{f ≤ c - ε} ∪ Θ(D_ε)` is a strong deformation retract of
-`{f ≤ c + ε}`: there is a retraction of `{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}` from
-this retraction to the identity which fixes it pointwise. -/
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on {lean}`i`. Then the negative disc bundle
+$`D_{\varepsilon}` relative to {lean}`g`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of
+{lean}`Θ`, and $`\{f \le c - \varepsilon\} \cup \Theta(D_\varepsilon)` is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise. -/
 theorem exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm [T2Space M]
     [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -730,20 +773,24 @@ theorem exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm [T2Sp
     Θ '' h.negativeDiscBundle hn P g.toRiemannianMetric ε from iUnion_const _] at hr
   exact ⟨hsrc (), hr⟩
 
-/-- **Crossing the level of a compact Morse–Bott submanifold attaches its negative disc bundle.**
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, with `S` compact and nonempty and
-`f = c` along `i`, and let `g` be a smooth fibre metric on the normal bundle of `i`.
+/-- *Crossing the level of a compact Morse–Bott submanifold attaches its negative disc bundle.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` compact and
+nonempty and $`f = c` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on the normal
+bundle of {lean}`i`.
 
-Then there is a smooth partial diffeomorphism `Θ` from the total space of the normal bundle to
-`M`, defined on a neighbourhood of the zero section and sending it to `i`, which puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. Let `0 < ε < ε₀` be such that the band `f⁻¹[c - ε, c + ε]` is compact and all its
-critical points lie on `i`. Then the negative disc bundle `D_ε` relative to `g`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of `Θ`, and
-`{f ≤ c - ε} ∪ Θ(D_ε)` is a strong deformation retract of `{f ≤ c + ε}`: there is a retraction of
-`{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}` from this retraction to the identity which
-fixes it pointwise. -/
+Then there is a smooth partial diffeomorphism $`\Theta` from the total space of the normal bundle to
+{lean}`M`, defined on a neighbourhood of the zero section and sending it to {lean}`i`, which puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with the
+following property. Let $`0 < \varepsilon < \varepsilon_0` be such that the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and all its critical points lie on {lean}`i`.
+Then the negative disc bundle $`D_{\varepsilon}` relative to {lean}`g`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) lies in the source of
+$`\Theta`, and $`\{f \le c - \varepsilon\} \cup \Theta(D_\varepsilon)` is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise. -/
 theorem exists_sublevel_union_negativeDiscBundle_deformation [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [CompactSpace S] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -774,11 +821,12 @@ theorem exists_sublevel_union_negativeDiscBundle_deformation [T2Space M]
     h.exists_sublevel_union_negativeDiscBundle_deformation_of_normalForm hn hfs hdim g Θ hΘz hΘi
       hΘf⟩
 
-/-- **The negative disc bundle of a compact Morse–Bott submanifold is compact.** Let `i : S → M`
-be a nondegenerate critical submanifold of a smooth function, with `S` compact and Hausdorff, and
-let `g` be a smooth fibre metric on its normal bundle. Then for every `ε` the negative disc bundle
-`D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}` relative to `g` is a compact subset of the total space of the
-normal bundle. -/
+/-- *The negative disc bundle of a compact Morse–Bott submanifold is compact.* Let $`i : S \to M` be
+a nondegenerate critical submanifold of a smooth function, with {lean}`S` compact and Hausdorff, and
+let {lean}`g` be a smooth fibre metric on its normal bundle. Then for every {lean}`ε` the negative
+disc bundle
+$`D_\varepsilon = \{v \in \nu^- \mid -\frac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+relative to {lean}`g` is a compact subset of the total space of the normal bundle. -/
 theorem isCompact_negativeDiscBundle [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -837,10 +885,11 @@ theorem isCompact_negativeDiscBundle [T2Space S] [CompactSpace S]
   rw [h.negSq_rescale, ← hr2]
   exact mul_le_mul_of_nonneg_left hx.2 (sq_nonneg _)
 
-/-- **The negative sphere bundle of a compact Morse–Bott submanifold is compact.** Under the
-hypotheses of `IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`, the negative
-sphere bundle `S_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) = ε}` is a compact subset of the total space of the
-normal bundle, for every `ε`. -/
+/-- *The negative sphere bundle of a compact Morse–Bott submanifold is compact.* Under the
+hypotheses of {name}`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`, the negative
+sphere bundle
+$`S_\varepsilon = \{v \in \nu^- \mid -\frac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}` is a
+compact subset of the total space of the normal bundle, for every {lean}`ε`. -/
 theorem isCompact_negativeSphereBundle [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -859,10 +908,11 @@ theorem isCompact_negativeSphereBundle [T2Space S] [CompactSpace S]
   exact (isClosed_eq ht.continuous continuous_const).inter
     (isClosed_eq hs.continuous continuous_const)
 
-/-- **Small negative disc bundles lie in any neighbourhood of the zero section.** Under the
-hypotheses of `IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`, every open subset
-of the total space of the normal bundle containing the zero section contains the negative disc
-bundle `D_δ` for some `δ > 0`, hence every `D_ε` with `ε ≤ δ`. -/
+/-- *Small negative disc bundles lie in any neighbourhood of the zero section.* Under the hypotheses
+of {name}`IsNondegenerateCriticalSubmanifold.isCompact_negativeDiscBundle`, every open subset of the
+total space of the normal bundle containing the zero section contains the negative disc bundle
+$`D_{\delta}` for some $`\delta > 0`, hence every $`D_{\varepsilon}` with $`\varepsilon \le \delta`.
+-/
 theorem exists_pos_negativeDiscBundle_subset [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -920,22 +970,25 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [∀ a, NormedAddCommGroup (P a)] [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)]
   {f : M → ℝ} {i : ∀ a, SmoothEmbedding (J a) I ∞ (S a) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **Crossing an isolated critical level of a Morse–Bott function attaches the negative disc
-bundles of its critical submanifolds on that level.** Let the family `i a : S a → M` exhibit `f` as
-a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless
-manifold, not necessarily compact, with pieces modelled on boundaryless models, and let `g a` be a
-smooth fibre metric on the normal bundle of `i a`. Let `c : ℝ` and `δ > 0` be such that the band
-`f⁻¹[c - δ, c + δ]` is compact, and index the pieces on the level `f = c` by
-`{a // ∀ s, f (i a s) = c}`; they lie in the band, so they are finitely many and compact.
+/-- *Crossing an isolated critical level of a Morse–Bott function attaches the negative disc bundles
+of its critical submanifolds on that level.* Let the family $`i a : S a \to M` exhibit {lean}`f` as
+a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable
+boundaryless manifold, not necessarily compact, with pieces modelled on boundaryless models, and let
+$`g a` be a smooth fibre metric on the normal bundle of $`i a`. Let $`c : \mathbb{R}` and
+$`\delta > 0` be such that the band $`f^{-1}[c - \delta, c + \delta]` is compact, and index the
+pieces on the level $`f = c` by {lean}`{a // ∀ s, f (i a s) = c}`; they lie in the band, so they are
+finitely many and compact.
 
-Then there are smooth partial diffeomorphisms `Θ a` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i a`,
-which put `f` in the Morse–Bott normal form `f (Θ a v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such
-that for `0 < ε < ε₀` each negative disc bundle `D a ε` relative to `g a` lies in the source of
-`Θ a`, the images `Θ a (D a ε)` are pairwise disjoint, and `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)` is a
-strong deformation retract of `{f ≤ c + ε}`. If
-`c` is not a critical value there are no such pieces, and `{f ≤ c - ε}` is a strong deformation
-retract of `{f ≤ c + ε}`. -/
+Then there are smooth partial diffeomorphisms $`\Theta a` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i a`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta a (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D a \varepsilon` relative to
+$`g a` lies in the source of $`\Theta a`, the images $`\Theta a (D a \varepsilon)` are pairwise
+disjoint, and $`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)` is a strong
+deformation retract of $`\{f \le c + \varepsilon\}`. If {lean}`c` is not a critical value there are
+no such pieces, and $`\{f \le c - \varepsilon\}` is a strong deformation retract of
+$`\{f \le c + \varepsilon\}`. -/
 theorem exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact [T2Space M]
     [SecondCountableTopology M] [∀ a, (J a).Boundaryless] (h : IsMorseBottFamily i f) {c δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ)))
@@ -1006,21 +1059,23 @@ theorem exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_isCompact
     constructor <;> linarith [hxb.1, hxb.2]
   exact h.mem_iUnion_range_of_apply_eq hn hx hfx
 
-/-- **Crossing a critical level of a Morse–Bott function on a compact manifold attaches the
-negative disc bundles of its critical submanifolds on that level.** Let the family `i a : S a → M`
-exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a compact Hausdorff
-second-countable boundaryless manifold, with pieces modelled on boundaryless models, and let `g a`
-be a smooth fibre metric on the normal bundle of `i a`. Fix `c : ℝ`, and index the pieces on the
-level `f = c` by `{a // ∀ s, f (i a s) = c}`.
+/-- *Crossing a critical level of a Morse–Bott function on a compact manifold attaches the negative
+disc bundles of its critical submanifolds on that level.* Let the family $`i a : S a \to M` exhibit
+{lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a compact Hausdorff
+second-countable boundaryless manifold, with pieces modelled on boundaryless models, and let $`g a`
+be a smooth fibre metric on the normal bundle of $`i a`. Fix $`c : \mathbb{R}`, and index the pieces
+on the level $`f = c` by {lean}`{a // ∀ s, f (i a s) = c}`.
 
-Then there are smooth partial diffeomorphisms `Θ a` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i a`,
-which put `f` in the Morse–Bott normal form `f (Θ a v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such
-that for `0 < ε < ε₀` each negative disc bundle `D a ε` relative to `g a` lies in the source of
-`Θ a`, the images `Θ a (D a ε)` are pairwise disjoint, and `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)` is a
-strong deformation retract of `{f ≤ c + ε}`. If
-`c` is not a critical value there are no such pieces, and `{f ≤ c - ε}` is a strong deformation
-retract of `{f ≤ c + ε}`. -/
+Then there are smooth partial diffeomorphisms $`\Theta a` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i a`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta a (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D a \varepsilon` relative to
+$`g a` lies in the source of $`\Theta a`, the images $`\Theta a (D a \varepsilon)` are pairwise
+disjoint, and $`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)` is a strong
+deformation retract of $`\{f \le c + \varepsilon\}`. If {lean}`c` is not a critical value there are
+no such pieces, and $`\{f \le c - \varepsilon\}` is a strong deformation retract of
+$`\{f \le c + \varepsilon\}`. -/
 theorem exists_sublevel_union_iUnion_negativeDiscBundle_deformation [T2Space M]
     [SecondCountableTopology M] [CompactSpace M] [∀ a, (J a).Boundaryless]
     (h : IsMorseBottFamily i f) (c : ℝ)

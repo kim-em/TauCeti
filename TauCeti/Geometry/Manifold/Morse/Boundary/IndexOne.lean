@@ -9,69 +9,76 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum
 import TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse boundary of a critical point of index one
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f`, and `p` a critical point of index `1`. Its unstable manifold `W^u(p)` is a line through
-`p`, so `W^u(p) - {p}` consists of two trajectories, one leaving `p` in each direction. Suppose
-that `X` is linear in a Morse chart at `p`, and let `q` be a critical point of index `0`. The two
-trajectories carry opposite signs for the integral Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_eq_neg_of_notMem_orbit`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation`), so this file shows that, if both
-end at `q`, their contributions to the integral boundary cancel, and with a single minimum every
-critical point of index `1` is an integral cycle. This is the cancellation behind the integral
-Morse complexes of the sphere with two maxima, of the torus and of the real projective plane in
-degree `1`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f`, and $`p` a critical point of index $`1`. Its unstable manifold $`W^u(p)` is a line through
+$`p`, so $`W^u(p) \setminus \{p\}` consists of two trajectories, one leaving $`p` in each direction.
+Suppose that $`X` is linear in a Morse chart at $`p`, and let $`q` be a critical point of index
+$`0`. The two trajectories carry opposite signs for the integral Morse complex
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_eq_neg_of_notMem_orbit`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation`), so this file shows that, if
+both end at $`q`, their contributions to the integral boundary cancel, and with a single minimum
+every critical point of index $`1` is an integral cycle. This is the cancellation behind the
+integral Morse complexes of the sphere with two maxima, of the torus and of the real projective
+plane in degree $`1`.
 
-The two trajectories are seen in a Morse chart `φ` at `p` in which `X` is linear. Its space `V` of
-coordinates of negative weight is a line, oriented by the orientation of `W^u(p)` at `p`. For
-small `c ∈ V`, the point `y_c` of the chart with coordinates `c` in the directions of negative
-weight and `0` elsewhere lies on `W^u(p)`, and the unstable frame at `y_c` sends `c` to the
-velocity `X y_c`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_mem_unstableSet_and_unstableFrame_eq`, in
-`TauCeti.Geometry.Manifold.Morse.Stable.Frame`): in the chart
-both vectors have coordinates `c` in the directions of negative weight, along which the linear
-field is the identity. So at `y_c` the vector `c` points along the flow, while at `y_{-c}` it points
-against it. For `c ≠ 0` the points `y_c` and `y_{-c}` therefore lie on different orbits, which are
-the two trajectories leaving `p`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_unstableSet_eq_insert_union_orbit`, in
-`TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional`).
+The two trajectories are seen in a Morse chart $`\varphi` at $`p` in which $`X` is linear. Its space
+$`V` of coordinates of negative weight is a line, oriented by the orientation of $`W^u(p)` at $`p`.
+For small $`c \in V`, the point $`y_c` of the chart with coordinates $`c` in the directions of
+negative weight and $`0` elsewhere lies on $`W^u(p)`, and the unstable frame at $`y_c` sends $`c` to
+the velocity $`X y_c`
+({name}`TauCeti.IsAdaptedPseudoGradient.eventually_mem_unstableSet_and_unstableFrame_eq`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.Frame`): in the chart both vectors have coordinates
+$`c` in the directions of negative weight, along which the linear field is the identity. So at
+$`y_c` the vector $`c` points along the flow, while at $`y_{-c}` it points against it. For
+$`c \ne 0` the points $`y_c` and $`y_{-c}` therefore lie on different orbits, which are the two
+trajectories leaving $`p`
+({name}`TauCeti.IsAdaptedPseudoGradient.eventually_unstableSet_eq_insert_union_orbit`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional`).
 
-If both trajectories end at a critical point `q` of index `0`, the middle-level slice of the
-trajectories from `p` to `q` consists of one point on each of them, with opposite signs. Hence the
-signed count of the trajectories from `p` to `q` vanishes as soon as both trajectories leaving `p`
-end at `q` (`TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount_eq_zero_of_mem_stableSet`).
-Under the Morse–Smale condition every trajectory leaving `p` ends at a critical point of index `0`,
-so when `f` has a single such point `m`, no integral boundary has a component along `m`, and the
-integral boundary of every critical point of index `1` is zero (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero` in
-`TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation`, and
-`IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`). The mod-two counterpart
-is `IsMorseSmale.morseBoundaryCoeff_eq_zero_of_unique_index_zero`, where the two trajectories
-cancel because they are two.
+If both trajectories end at a critical point $`q` of index $`0`, the middle-level slice of the
+trajectories from $`p` to $`q` consists of one point on each of them, with opposite signs. Hence the
+signed count of the trajectories from $`p` to $`q` vanishes as soon as both trajectories leaving
+$`p` end at $`q`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount_eq_zero_of_mem_stableSet`). Under
+the Morse–Smale condition every trajectory leaving $`p` ends at a critical point of index $`0`, so
+when $`f` has a single such point $`m`, no integral boundary has a component along $`m`, and the
+integral boundary of every critical point of index $`1` is zero (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero`
+in {module}`TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation`, and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`).
+The mod-two counterpart is
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff_eq_zero_of_unique_index_zero)}`IsMorseSmale.morseBoundaryCoeff_eq_zero_of_unique_index_zero`,
+where the two trajectories cancel because they are two.
 
-The dual statement for a unique maximum does not hold over `ℤ`: on the real projective plane the
-two trajectories from the maximum to the saddle carry the same sign. Whether they do depends on
-the orientability of `M` along them, which the local argument here does not see.
+The dual statement for a unique maximum does not hold over $`\mathbb{Z}`: on the real projective
+plane the two trajectories from the maximum to the saddle carry the same sign. Whether they do
+depends on the orientability of $`M` along them, which the local argument here does not see.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedTrajectoryCount_eq_zero_of_mem_stableSet`: if both trajectories leaving a critical point
-  of index `1` end at `q`, the signed count of the trajectories to `q` is zero.
-* `IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`: with a unique critical
-  point of index `0`, the integral boundary of every critical point of index `1` vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount_eq_zero_of_mem_stableSet)}`signedTrajectoryCount_eq_zero_of_mem_stableSet`:
+  if both trajectories leaving a critical point of index $`1` end at $`q`, the signed count of the
+  trajectories to $`q` is zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`:
+  with a unique critical point of index $`0`, the integral boundary of every critical point of index
+  $`1` vanishes.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations, and the computation for the sphere with
   two maxima, where the two flow lines from the saddle to the minimum carry opposite signs).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients, and its computation for the real
   projective plane).
 -/
@@ -92,10 +99,10 @@ namespace IsAdaptedPseudoGradient
 
 variable {hX : IsAdaptedPseudoGradient f X} {p : M} {φ : MorseChart E f p}
 
-/-- At a critical point `p` of index `1` at which `X` is linear in `φ`, some `c ≠ 0` gives points
-`y_c` and `y_{-c}` of the unstable axis, different from `p` and on different orbits, at which the
-unstable frames of `c` and `-c` are the velocity, and the unstable manifold of `p` is `p` together
-with the orbits of these two points. -/
+/-- At a critical point {lean}`p` of index $`1` at which {lean}`X` is linear in {lean}`φ`, some
+$`c \ne 0` gives points $`y_c` and $`y_{-c}` of the unstable axis, different from {lean}`p` and on
+different orbits, at which the unstable frames of $`c` and $`-c` are the velocity, and the unstable
+manifold of {lean}`p` is {lean}`p` together with the orbits of these two points. -/
 private theorem exists_axis_point
     (hφ : ∀ y ∈ φ.toChart.source,
       φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -122,11 +129,11 @@ private theorem exists_axis_point
   exact ⟨c, hc, h₁, h₂, φ.toChart_symm_negativeExtend_ne hc hT₁,
     φ.toChart_symm_negativeExtend_ne (neg_ne_zero.2 hc) hT₂, hW⟩
 
-/-- If the unstable manifold of `p` is `p` together with the orbits of two points `a` and `b` of
-trajectories from `p` to `q`, then the middle-level slice of the trajectories from `p` to `q`
-consists of one point on each of these orbits: for `-X` these are the trajectories from `q` to `p`,
-read off the decomposition of the stable set of `p` by
-`morseTrajectorySlice_eq_image_of_stableSet_subset`. -/
+/-- If the unstable manifold of {lean}`p` is {lean}`p` together with the orbits of two points
+{lean}`a` and {lean}`b` of trajectories from {lean}`p` to {lean}`q`, then the middle-level slice of
+the trajectories from {lean}`p` to {lean}`q` consists of one point on each of these orbits: for
+$`-X` these are the trajectories from {lean}`q` to {lean}`p`, read off the decomposition of the
+stable set of {lean}`p` by {name}`morseTrajectorySlice_eq_image_of_stableSet_subset`. -/
 private theorem exists_morseTrajectorySlice_eq_pair (hf : IsMorse 𝓘(ℝ, E) f) {q a b : M}
     (hpq : p ≠ q) (ha : a ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
     (hb : b ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
@@ -170,10 +177,12 @@ variable (hφ : ∀ y ∈ φ.toChart.source,
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 include hφ
 
-/-- Two different trajectories from a critical point `p` of index `1` to the same critical point
-`q` of index `0` carry opposite signs, for every choice of the orientations at `p` and `q`: this is
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign_eq_neg_of_notMem_orbit` when `oq` is the positive
-orientation of the zero space at `q`, and both signs change when `oq` is reversed. -/
+/-- Two different trajectories from a critical point {lean}`p` of index $`1` to the same critical
+point {lean}`q` of index $`0` carry opposite signs, for every choice of the orientations at
+{lean}`p` and {lean}`q`: this is
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_eq_neg_of_notMem_orbit` when {lean}`oq` is the
+positive orientation of the zero space at {lean}`q`, and both signs change when {lean}`oq` is
+reversed. -/
 private theorem trajectorySign_eq_neg_of_mem_stableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) {y₁ y₂ : M}
     (hy₁ : y₁ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
@@ -192,11 +201,11 @@ private theorem trajectorySign_eq_neg_of_mem_stableSet (hf : IsMorse 𝓘(ℝ, E
   · exact key
   · rw [trajectorySign_neg_right, trajectorySign_neg_right, key]
 
-/-- **The trajectories leaving a critical point of index one cancel.** Let `X` be a
-pseudo-gradient adapted to a Morse function `f`, linear in a Morse chart at a critical point `p` of
-index `1`, and let `q` be a critical point of index `0`. If both trajectories leaving `p` end at
-`q`, then the signed count of the trajectories from `p` to `q` is zero, for every choice of the
-orientations at `p` and `q`. -/
+/-- *The trajectories leaving a critical point of index one cancel.* Let {lean}`X` be a
+pseudo-gradient adapted to a Morse function {lean}`f`, linear in a Morse chart at a critical point
+{lean}`p` of index $`1`, and let {lean}`q` be a critical point of index $`0`. If both trajectories
+leaving {lean}`p` end at {lean}`q`, then the signed count of the trajectories from {lean}`p` to
+{lean}`q` is zero, for every choice of the orientations at {lean}`p` and {lean}`q`. -/
 theorem signedTrajectoryCount_eq_zero_of_mem_stableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = 1)
     (hW : ∀ y ∈ hX.flow.unstableSet p, y ≠ p → y ∈ hX.flow.stableSet q) :
@@ -229,9 +238,9 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
   (𝔬 : MorseOrientation f X)
 include h hf
 
-/-- **With a unique minimum, critical points of index one are integral cycles.** Under the
-Morse–Smale condition, if `f` has at most one critical point of index `0`, then the integral Morse
-boundary of every critical point of index `1` vanishes, with coefficients in any ring and whatever
+/-- *With a unique minimum, critical points of index one are integral cycles.* Under the Morse–Smale
+condition, if {lean}`f` has at most one critical point of index $`0`, then the integral Morse
+boundary of every critical point of index $`1` vanishes, with coefficients in any ring and whatever
 the orientations. -/
 theorem signedMorseBoundary_single_eq_zero_of_unique_index_zero {R : Type*} [Ring R]
     {p : criticalPoints 𝓘(ℝ, E) f} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = 1)

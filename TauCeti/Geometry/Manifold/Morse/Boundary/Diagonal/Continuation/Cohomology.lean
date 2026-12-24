@@ -8,68 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Cochain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Continuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation naturality of the mod-two Morse cup product on cohomology
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and forming a Morse–Smale triple, and let
-`g₀`, `g₁` and `g₂` be a second such triple of Morse functions, with pseudo-gradients `Y₀`, `Y₁`
-and `Y₂`. Each triple has a mod-two Morse cup product on cohomology
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`): `∪` for the first
-and `∪'` for the second. Fields `Vᵢ` on `M × ℝ` whose continuation maps
-`Φᵢ = TauCeti.morseContinuationMap` commute with the Morse boundaries give continuation morphisms of
-mod-two Morse chain complexes (`TauCeti.morseContinuationHom`) from those of `fᵢ` to those of `gᵢ`.
-This file shows that the induced maps on Morse cohomology, in the opposite direction, carry `∪'` to
-`∪`.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+Morse–Smale pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and forming a Morse–Smale
+triple, and let $`g_0`, $`g_1` and $`g_2` be a second such triple of Morse functions, with
+pseudo-gradients $`Y_0`, $`Y_1` and $`Y_2`. Each triple has a mod-two Morse cup product on
+cohomology ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`):
+$`\cup` for the first and $`\cup'` for the second. Fields $`V_i` on $`M \times \mathbb{R}` whose
+continuation maps $`\Phi_i` ({name}`TauCeti.morseContinuationMap`) commute with the Morse boundaries
+give continuation morphisms of mod-two Morse chain complexes ({name}`TauCeti.morseContinuationHom`)
+from those of $`f_i` to those of $`g_i`. This file shows that the induced maps on Morse cohomology,
+in the opposite direction, carry $`\cup'` to $`\cup`.
 
-The induced map `Φᵢ^*` on cohomology comes from precomposition with `Φᵢ`, the continuation cochain
-map `TauCeti.morseContinuationCochainHom`; since `Φᵢ` preserves the Morse index, the extension by
-zero of `Φᵢ^* a` is the extension of `a` composed with `Φᵢ`
-(`TauCeti.morseCochainExtension_morseContinuationCochainHom`).
+The induced map $`\Phi_i^*` on cohomology comes from precomposition with $`\Phi_i`, the continuation
+cochain map {name}`TauCeti.morseContinuationCochainHom`; since $`\Phi_i` preserves the Morse index,
+the extension by zero of $`\Phi_i^* a` is the extension of $`a` composed with $`\Phi_i`
+({name}`TauCeti.morseCochainExtension_morseContinuationCochainHom`).
 
-**Naturality on cohomology.**
+*Naturality on cohomology.*
 
-* *From cocycles to cohomology.* Suppose that for all linear forms `a` and `b` on the mod-two Morse
-  chains of `g₁` and `g₂` vanishing on boundaries, the sum `(a ∪' b) ∘ Φ₀ + (a ∘ Φ₁) ∪ (b ∘ Φ₂)` is
-  a linear form composed with the Morse boundary of `f₀`. Then
-  `Φ₀^* (α ∪' β) = Φ₁^* α ∪ Φ₂^* β` for all classes `α` and `β` of `g₁` and `g₂`
-  (`IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists`
-  in the namespace `TauCeti.IsAdaptedPseudoGradient`).
-  The graded cochains `Φ₀^* (a ∪' b)` and `Φ₁^* a ∪ Φ₂^* b` are the restrictions to degree `n` of
+* _From cocycles to cohomology._ Suppose that for all linear forms $`a` and $`b` on the mod-two
+  Morse chains of $`g_1` and $`g_2` vanishing on boundaries, the sum
+  $`(a \cup' b) \circ \Phi_0 + (a \circ \Phi_1) \cup (b \circ \Phi_2)` is a linear form composed
+  with the Morse boundary of $`f_0`. Then
+  $`\Phi_0^*(\alpha \cup' \beta) = \Phi_1^* \alpha \cup \Phi_2^* \beta` for all classes $`\alpha`
+  and $`\beta` of $`g_1` and $`g_2`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists)}`IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists`
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The graded cochains
+  $`\Phi_0^*(a \cup' b)` and $`\Phi_1^* a \cup \Phi_2^* b` are the restrictions to degree $`n` of
   the corresponding forms on all Morse chains, so they differ by the restriction of a form composed
-  with the boundary, a coboundary; over `ZMod 2` a sum is a difference, and the naturality of
+  with the boundary, a coboundary; over {lean}`ZMod 2` a sum is a difference, and the naturality of
   products on cohomology up to coboundaries
-  (`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`) applies.
-* *From the ends of continuation Y-flow lines to cohomology.* The continuation homotopy
-  `TauCeti.morseCupContinuationHomotopy` of a family `T` of slices satisfies the continuation
-  homotopy formula exactly when the five kinds of ends of the one-parameter families of
-  continuation Y-flow lines are evenly many
-  (`TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`). On forms vanishing on
-  boundaries the formula reads `(a ∪' b) ∘ Φ₀ + (a ∘ Φ₁) ∪ (b ∘ Φ₂) = K(a, b) ∘ ∂₀`. So when the
-  rigid slices of `T` and the rigid continuation slices are finite and the ends are evenly many,
-  the cup product is natural under continuation on cohomology
-  (`IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even`
-  in the namespace `TauCeti.IsAdaptedPseudoGradient`).
+  ({name}`TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂_of_sub_mem_range`) applies.
+* _From the ends of continuation Y-flow lines to cohomology._ The continuation homotopy
+  {name}`TauCeti.morseCupContinuationHomotopy` of a family $`T` of slices satisfies the continuation
+  homotopy formula exactly when the five kinds of ends of the one-parameter families of continuation
+  Y-flow lines are evenly many
+  ({name}`TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`). On forms vanishing on
+  boundaries the formula reads
+  $`(a \cup' b) \circ \Phi_0 + (a \circ \Phi_1) \cup (b \circ \Phi_2) = K(a, b) \circ \partial_0`.
+  So when the rigid slices of $`T` and the rigid continuation slices are finite and the ends are
+  evenly many, the cup product is natural under continuation on cohomology
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even)}`IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even`
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 For the geometric slices of continuation Y-flow lines, that their rigid slices are finite and that
 the ends are evenly many, as the ends of compact one-dimensional spaces, needs the compactness and
-gluing of these spaces; both are hypotheses here, as is the commutation of each `Φᵢ` with the Morse
-boundaries, which holds for transverse continuations
-(`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`).
+gluing of these spaces; both are hypotheses here, as is the commutation of each $`\Phi_i` with the
+Morse boundaries, which holds for transverse continuations
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ChainMap")}`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`).
 
 ## Main declarations
 
-* In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`,
-  `homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists` and
-  `homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even`: the continuation
-  maps on cohomology intertwine the two cup products.
+* In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists)}`homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even)}`homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even`:
+  the continuation maps on cohomology intertwine the two cup products.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (continuation maps and their chain homotopies).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (the independence of the Morse cup product from its data on cohomology).
 -/
 
@@ -110,13 +117,16 @@ variable {f₀ f₁ f₂ g₀ g₁ g₂ : M → ℝ} {X₀ X₁ X₂ Y₀ Y₁ Y
     morseContinuationMap f₂ hg₂ V₂ ∘ₗ h₂.morseBoundary hf₂)
 
 include hY hX in
-/-- **Continuation naturality of the mod-two Morse cup product, from cocycles.** Let `(Y₀; Y₁, Y₂)`
-and `(X₀; X₁, X₂)` be Morse–Smale triples of Morse–Smale pseudo-gradients, with cup products `∪'`
-and `∪`, and let `Φᵢ` be continuation maps from the mod-two Morse chains of `fᵢ` to those of `gᵢ`
-commuting with the Morse boundaries. Suppose that for all linear forms `a` and `b` on the mod-two
-Morse chains of `g₁` and `g₂` vanishing on boundaries, the sum `(a ∪' b) ∘ Φ₀ + (a ∘ Φ₁) ∪ (b ∘ Φ₂)`
-is a linear form composed with the Morse boundary of `f₀`. Then for classes `α` and `β` of degrees
-`i` and `j`, `Φ₀^* (α ∪' β) = Φ₁^* α ∪ Φ₂^* β` in the mod-two Morse cohomology of `f₀`. -/
+/-- *Continuation naturality of the mod-two Morse cup product, from cocycles.* Let
+$`(Y_0; Y_1, Y_2)` and $`(X_0; X_1, X_2)` be Morse–Smale triples of Morse–Smale pseudo-gradients,
+with cup products $`\cup'` and $`\cup`, and let $`\Phi_i` be continuation maps from the mod-two
+Morse chains of $`f_i` to those of $`g_i` commuting with the Morse boundaries. Suppose that for all
+linear forms $`a` and $`b` on the mod-two Morse chains of {lean}`g₁` and {lean}`g₂` vanishing on
+boundaries, the sum $`(a \cup' b) \circ \Phi_0 + (a \circ \Phi_1) \cup (b \circ \Phi_2)` is a linear
+form composed with the Morse boundary of {lean}`f₀`. Then for classes {lean}`α` and {lean}`β` of
+degrees {lean}`i` and {lean}`j`,
+$`\Phi_0^*(\alpha \cup' \beta) = \Phi_1^* \alpha \cup \Phi_2^* \beta` in the mod-two Morse
+cohomology of {lean}`f₀`. -/
 theorem homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exists
     (hnat : ∀ (a : (criticalPoints 𝓘(ℝ, E) g₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
       (b : (criticalPoints 𝓘(ℝ, E) g₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2),
@@ -157,18 +167,21 @@ theorem homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_exi
   exact hsum ▸ h₀.morseCochainRestriction_comp_morseBoundary_mem_range hf₀ n φ
 
 include hY hX in
-/-- **Continuation naturality of the mod-two Morse cup product, from the ends of continuation
-Y-flow lines.** Let `(Y₀; Y₁, Y₂)` and `(X₀; X₁, X₂)` be Morse–Smale triples of Morse–Smale
-pseudo-gradients, with cup products `∪'` and `∪`, and let `Φᵢ` be the continuation maps of fields
-`Vᵢ`, from the mod-two Morse chains of `fᵢ` to those of `gᵢ`, commuting with the Morse boundaries
-and with finite middle-level slices between critical points of equal index. Let `T` be a slice
-family whose slices `T p q r` with `ind p + 1 = ind q + ind r` are finite. Suppose that for all
-critical points `p`, `q` and `r` of `f₀`, `g₁` and `g₂` with `ind p = ind q + ind r`, the
-continuation Y-flow lines from `p` to `q` and `r` at the two ends of the family, broken at the root
-and broken at each leaf (`TauCeti.morseRootContinuationDiagonalSet` and its four companions) are
-evenly many in total. Then for classes `α` and `β` of degrees `i` and `j`,
-`Φ₀^* (α ∪' β) = Φ₁^* α ∪ Φ₂^* β` in the mod-two Morse cohomology of `f₀`: the continuation
-homotopy `TauCeti.morseCupContinuationHomotopy` of `T` relates the two sides. -/
+/-- *Continuation naturality of the mod-two Morse cup product, from the ends of continuation Y-flow
+lines.* Let $`(Y_0; Y_1, Y_2)` and $`(X_0; X_1, X_2)` be Morse–Smale triples of Morse–Smale
+pseudo-gradients, with cup products $`\cup'` and $`\cup`, and let $`\Phi_i` be the continuation maps
+of fields $`V_i`, from the mod-two Morse chains of $`f_i` to those of $`g_i`, commuting with the
+Morse boundaries and with finite middle-level slices between critical points of equal index. Let
+{lean}`T` be a slice family whose slices $`T(p, q, r)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite. Suppose
+that for all critical points $`p`, $`q` and $`r` of {lean}`f₀`, {lean}`g₁` and {lean}`g₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`, the continuation Y-flow
+lines from $`p` to $`q` and $`r` at the two ends of the family, broken at the root and broken at
+each leaf ({name}`TauCeti.morseRootContinuationDiagonalSet` and its four companions) are evenly many
+in total. Then for classes {lean}`α` and {lean}`β` of degrees {lean}`i` and {lean}`j`,
+$`\Phi_0^*(\alpha \cup' \beta) = \Phi_1^* \alpha \cup \Phi_2^* \beta` in the mod-two Morse
+cohomology of {lean}`f₀`: the continuation homotopy {name}`TauCeti.morseCupContinuationHomotopy` of
+{lean}`T` relates the two sides. -/
 theorem homologyMap_morseContinuationCochainHom_morseCohomologyCupProduct_of_even {β' : Type*}
     {T : M → M → M → Set β'}
     (hT : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) g₁)

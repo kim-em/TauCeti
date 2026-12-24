@@ -9,69 +9,85 @@ public import TauCeti.Dynamics.Flow.LevelCrossing
 public import TauCeti.Geometry.Manifold.Morse.Bott.Transversality
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
 import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of unparametrized trajectories between critical submanifolds
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M` of dimension `n`, and
-let `C` and `D` be disjoint pieces of the critical set on the levels `c` and `d`: sets of critical
-points on single levels, each containing every critical point near each of its points, such as two
-critical submanifolds. Time translation acts on the trajectories from `C` to `D`, the points of
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M` of dimension
+$`n`, and let $`C` and $`D` be disjoint pieces of the critical set on the levels $`c` and $`d`: sets
+of critical points on single levels, each containing every critical point near each of its points,
+such as two critical submanifolds. Time translation acts on the trajectories from $`C` to $`D`, the
+points of
 
-`W^u(C) ∩ W^s(D) = (⋃ p ∈ C, W^u(p)) ∩ ⋃ q ∈ D, W^s(q)`,
+$`W^u(C) \cap W^s(D) = (\bigcup p \in C, W^u(p)) \cap \bigcup q \in D, W^s(q)`,
 
-and the space `𝓜(C, D)` of *unparametrized* trajectories is the quotient by this action
-(`Flow.orbitRelOn`), with the quotient topology. This file constructs its source and target maps
-and its manifold structure; the declarations named below are in the namespace
-`TauCeti.IsBottAdaptedPseudoGradient`.
+and the space $`\mathcal{M}(C, D)` of _unparametrized_ trajectories is the quotient by this action
+({name}`Flow.orbitRelOn`), with the quotient topology. This file constructs its source and target
+maps and its manifold structure; the declarations named below are in the namespace
+{name}`TauCeti.IsBottAdaptedPseudoGradient`.
 
-* **Source and target.** A trajectory starts at the backward endpoint of any of its points, a point
-  of `C`, and ends at the forward endpoint, a point of `D`. These endpoints are constant along
-  orbits, so they descend to continuous maps `trajectorySource : 𝓜(C, D) → M` and
-  `trajectoryTarget : 𝓜(C, D) → M`, with values in `C` and `D`.
-* **Level slices.** `f` strictly decreases along each trajectory, from `c` to `d`, so the general
-  results of `TauCeti.Dynamics.Flow.LevelCrossing` apply: time translation is a proper action
-  (`isProperMap_restrict_pair`), and `𝓜(C, D)` is homeomorphic to every level slice
-  `W^u(C) ∩ W^s(D) ∩ {f = e}` with `d < e < c` (`exists_orbitQuotient_homeomorph_levelSlice`).
-* **Manifold structure.** If `W^u(C)` and `W^s(D)` meet transversally and the Morse indices of `-f`
-  on `C` and of `f` on `D` are constant, equal to `k` and `l`, then the level slices are embedded
-  submanifolds of dimension `n - k - l - 1`
-  (`TauCeti.Geometry.Manifold.Morse.Bott.Transversality`). Transporting their charts makes
-  `𝓜(C, D)` a smooth manifold of this dimension on which the source and target maps are smooth
-  (`exists_isManifold_orbitQuotient`). When `C` lies in a Morse–Bott critical submanifold of
-  dimension `dim C` on which `f` has index `λ_C`, and `f` has index `λ_D` on `D`, the dimension is
-  `λ_C - λ_D + dim C - 1`
-  (`exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold`).
+* *Source and target.* A trajectory starts at the backward endpoint of any of its points, a point of
+  $`C`, and ends at the forward endpoint, a point of $`D`. These endpoints are constant along
+  orbits, so they descend to continuous maps
+  $`\operatorname{trajectorySource} : \mathcal{M}(C, D) \to M` and
+  $`\operatorname{trajectoryTarget} : \mathcal{M}(C, D) \to M`, with values in $`C` and $`D`.
+* *Level slices.* $`f` strictly decreases along each trajectory, from $`c` to $`d`, so the general
+  results of {module}`TauCeti.Dynamics.Flow.LevelCrossing` apply: time translation is a proper
+  action
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.isProperMap_restrict_pair)}`isProperMap_restrict_pair`),
+  and $`\mathcal{M}(C, D)` is homeomorphic to every level slice $`W^u(C) \cap W^s(D) \cap \{f = e\}`
+  with $`d < e < c`
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice)}`exists_orbitQuotient_homeomorph_levelSlice`).
+* *Manifold structure.* If $`W^u(C)` and $`W^s(D)` meet transversally and the Morse indices of $`-f`
+  on $`C` and of $`f` on $`D` are constant, equal to $`k` and $`l`, then the level slices are
+  embedded submanifolds of dimension $`n - k - l - 1`
+  ({module}`TauCeti.Geometry.Manifold.Morse.Bott.Transversality`). Transporting their charts makes
+  $`\mathcal{M}(C, D)` a smooth manifold of this dimension on which the source and target maps are
+  smooth
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_orbitQuotient)}`exists_isManifold_orbitQuotient`).
+  When $`C` lies in a Morse–Bott critical submanifold of dimension $`\dim C` on which $`f` has index
+  $`\lambda_C`, and $`f` has index $`\lambda_D` on $`D`, the dimension is
+  $`\lambda_C - \lambda_D + \dim C - 1`
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold)}`exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold`).
 
-For `C = {a}` and `D = {b}` these are the spaces of unparametrized Morse trajectories of
-`TauCeti.Geometry.Manifold.Morse.Stable.TrajectorySpace`.
+For $`C = \{a\}` and $`D = \{b\}` these are the spaces of unparametrized Morse trajectories of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.TrajectorySpace`.
 
 ## Main definitions
 
-* `trajectorySource`, `trajectoryTarget`: the source and target maps `𝓜(C, D) → M`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectorySource)}`trajectorySource`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryTarget)}`trajectoryTarget`: the
+  source and target maps $`\mathcal{M}(C, D) \to M`.
 
 ## Main results
 
-* `trajectorySource_mem`, `trajectoryTarget_mem`, `continuous_trajectorySource`,
-  `continuous_trajectoryTarget`: the source and target maps are continuous, with values in `C`
-  and `D`.
-* `isProperMap_restrict_pair`: time translation on `W^u(C) ∩ W^s(D)` is a proper action.
-* `exists_orbitQuotient_homeomorph_levelSlice`: `𝓜(C, D)` is homeomorphic to each intermediate
-  level slice.
-* `exists_isManifold_orbitQuotient`,
-  `exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold`: under transversality
-  and constant indices, `𝓜(C, D)` is a smooth manifold of dimension `n - k - l - 1`, that is
-  `λ_C - λ_D + dim C - 1`, with smooth source and target maps.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectorySource_mem)}`trajectorySource_mem`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.trajectoryTarget_mem)}`trajectoryTarget_mem`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.continuous_trajectorySource)}`continuous_trajectorySource`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.continuous_trajectoryTarget)}`continuous_trajectoryTarget`:
+  the source and target maps are continuous, with values in $`C` and $`D`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.isProperMap_restrict_pair)}`isProperMap_restrict_pair`:
+  time translation on $`W^u(C) \cap W^s(D)` is a proper action.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice)}`exists_orbitQuotient_homeomorph_levelSlice`:
+  $`\mathcal{M}(C, D)` is homeomorphic to each intermediate level slice.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_orbitQuotient)}`exists_isManifold_orbitQuotient`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold)}`exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold`:
+  under transversality and constant indices, $`\mathcal{M}(C, D)` is a smooth manifold of dimension
+  $`n - k - l - 1`, that is $`\lambda_C - \lambda_D + \dim C - 1`, with smooth source and target
+  maps.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (trajectory spaces between critical submanifolds,
   their endpoint maps and their dimension).
-* D. M. Austin and P. J. Braam, *Morse–Bott theory and equivariant cohomology*, in *The Floer
+* D. M. Austin and P. J. Braam, _Morse–Bott theory and equivariant cohomology_, in *The Floer
   memorial volume*, Progr. Math. 133, Birkhäuser, 1995, Section 3.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
 -/
 
@@ -95,9 +111,9 @@ variable (hX : IsBottAdaptedPseudoGradient f X)
 
 section Endpoints
 
-/-- The **source map** of the space of unparametrized trajectories from `C` to `D`: a trajectory
-starts at the backward endpoint of any of its points, a point of `C`
-(`TauCeti.IsBottAdaptedPseudoGradient.trajectorySource_mem`). -/
+/-- The *source map* of the space of unparametrized trajectories from {lean}`C` to {lean}`D`: a
+trajectory starts at the backward endpoint of any of its points, a point of {lean}`C`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.trajectorySource_mem`). -/
 noncomputable def trajectorySource (C D : Set M) :
     Quotient (hX.flow.orbitRelOn
       ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) → M :=
@@ -105,9 +121,9 @@ noncomputable def trajectorySource (C D : Set M) :
     obtain ⟨t, ht⟩ := (Flow.orbitRelOn_apply x y).1 h
     rw [← ht, unstableEndpoint_flow]
 
-/-- The **target map** of the space of unparametrized trajectories from `C` to `D`: a trajectory
-ends at the forward endpoint of any of its points, a point of `D`
-(`TauCeti.IsBottAdaptedPseudoGradient.trajectoryTarget_mem`). -/
+/-- The *target map* of the space of unparametrized trajectories from {lean}`C` to {lean}`D`: a
+trajectory ends at the forward endpoint of any of its points, a point of {lean}`D`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.trajectoryTarget_mem`). -/
 noncomputable def trajectoryTarget (C D : Set M) :
     Quotient (hX.flow.orbitRelOn
       ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) → M :=
@@ -115,21 +131,21 @@ noncomputable def trajectoryTarget (C D : Set M) :
     obtain ⟨t, ht⟩ := (Flow.orbitRelOn_apply x y).1 h
     rw [← ht, stableEndpoint_flow]
 
-/-- The source of the trajectory through `y` is the backward endpoint of `y`. -/
+/-- The source of the trajectory through {lean}`y` is the backward endpoint of {lean}`y`. -/
 @[simp]
 theorem trajectorySource_mk
     (y : ↥((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) :
     hX.trajectorySource C D (Quotient.mk _ y) = hX.unstableEndpoint y :=
   (rfl)
 
-/-- The target of the trajectory through `y` is the forward endpoint of `y`. -/
+/-- The target of the trajectory through {lean}`y` is the forward endpoint of {lean}`y`. -/
 @[simp]
 theorem trajectoryTarget_mk
     (y : ↥((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) :
     hX.trajectoryTarget C D (Quotient.mk _ y) = hX.stableEndpoint y :=
   (rfl)
 
-/-- A trajectory from `C` to `D` starts in `C`. -/
+/-- A trajectory from {lean}`C` to {lean}`D` starts in {lean}`C`. -/
 theorem trajectorySource_mem (γ : Quotient (hX.flow.orbitRelOn
     ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q))) :
     hX.trajectorySource C D γ ∈ C := by
@@ -138,7 +154,7 @@ theorem trajectorySource_mem (γ : Quotient (hX.flow.orbitRelOn
     obtain ⟨p, hp, hyp⟩ := mem_iUnion₂.1 y.property.1
     rwa [trajectorySource_mk, hX.unstableEndpoint_eq_iff_mem_unstableSet.2 hyp]
 
-/-- A trajectory from `C` to `D` ends in `D`. -/
+/-- A trajectory from {lean}`C` to {lean}`D` ends in {lean}`D`. -/
 theorem trajectoryTarget_mem (γ : Quotient (hX.flow.orbitRelOn
     ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q))) :
     hX.trajectoryTarget C D γ ∈ D := by
@@ -147,9 +163,9 @@ theorem trajectoryTarget_mem (γ : Quotient (hX.flow.orbitRelOn
     obtain ⟨q, hq, hyq⟩ := mem_iUnion₂.1 y.property.2
     rwa [trajectoryTarget_mk, hX.stableEndpoint_eq_iff_mem_stableSet.2 hyq]
 
-/-- **The source map is continuous.** If `C` is a set of points on the level `c` of `f` containing
-every critical point near each of its points, the source map of the trajectories from `C` to `D`
-is continuous for the quotient topology. -/
+/-- *The source map is continuous.* If {lean}`C` is a set of points on the level {lean}`c` of
+{lean}`f` containing every critical point near each of its points, the source map of the
+trajectories from {lean}`C` to {lean}`D` is continuous for the quotient topology. -/
 theorem continuous_trajectorySource (hC : ∀ p ∈ C, f p = c)
     (hCo : ∀ p ∈ C, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ C) :
     Continuous (hX.trajectorySource C D) :=
@@ -157,9 +173,9 @@ theorem continuous_trajectorySource (hC : ∀ p ∈ C, f p = c)
     ((hX.continuousOn_unstableEndpoint hC hCo).comp_continuous continuous_subtypeVal
       fun y ↦ y.property.1).congr fun y ↦ (hX.trajectorySource_mk y).symm
 
-/-- **The target map is continuous.** If `D` is a set of points on the level `d` of `f` containing
-every critical point near each of its points, the target map of the trajectories from `C` to `D`
-is continuous for the quotient topology. -/
+/-- *The target map is continuous.* If {lean}`D` is a set of points on the level {lean}`d` of
+{lean}`f` containing every critical point near each of its points, the target map of the
+trajectories from {lean}`C` to {lean}`D` is continuous for the quotient topology. -/
 theorem continuous_trajectoryTarget (hD : ∀ q ∈ D, f q = d)
     (hDo : ∀ q ∈ D, ∀ᶠ r in 𝓝 q, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0 → r ∈ D) :
     Continuous (hX.trajectoryTarget C D) :=
@@ -176,9 +192,10 @@ section LevelSlice
 variable (hC : ∀ p ∈ C, f p = c) (hD : ∀ q ∈ D, f q = d)
 include hX hC hD
 
-/-- **Time translation on trajectories between pieces is a proper action.** For disjoint pieces `C`
-and `D` on the levels `c` and `d`, the action map `(t, y) ↦ (φ_t y, y)` of the flow on
-`W^u(C) ∩ W^s(D)`, with its subspace topology, is proper. -/
+/-- *Time translation on trajectories between pieces is a proper action.* For disjoint pieces
+{lean}`C` and {lean}`D` on the levels {lean}`c` and {lean}`d`, the action map
+$`(t, y) \mapsto (\varphi_t y, y)` of the flow on $`W^u(C) \cap W^s(D)`, with its subspace topology,
+is proper. -/
 theorem isProperMap_restrict_pair (hCD : Disjoint C D) :
     IsProperMap fun ty : ℝ × ↥((⋃ p ∈ C, hX.flow.unstableSet p) ∩
         ⋃ q ∈ D, hX.flow.stableSet q) ↦
@@ -190,10 +207,11 @@ theorem isProperMap_restrict_pair (hCD : Disjoint C D) :
     hX.mdifferentiable.continuous.continuousOn
     (fun _ hy ↦ hX.strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet hCD hy) hex
 
-/-- **Unparametrized trajectories between pieces are a level slice.** For pieces `C` and `D` on the
-levels `c` and `d` and a value `e` with `d < e < c`, the space of unparametrized trajectories from
-`C` to `D` is homeomorphic to the level slice `W^u(C) ∩ W^s(D) ∩ {f = e}`, by a homeomorphism
-sending a point of the slice to its orbit class. -/
+/-- *Unparametrized trajectories between pieces are a level slice.* For pieces {lean}`C` and
+{lean}`D` on the levels {lean}`c` and {lean}`d` and a value {lean}`e` with $`d < e < c`, the space
+of unparametrized trajectories from {lean}`C` to {lean}`D` is homeomorphic to the level slice
+$`W^u(C) \cap W^s(D) \cap \{f = e\}`, by a homeomorphism sending a point of the slice to its orbit
+class. -/
 theorem exists_orbitQuotient_homeomorph_levelSlice (hde : d < e) (hec : e < c) :
     ∃ Φ : Quotient (hX.flow.orbitRelOn
           ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)) ≃ₜ
@@ -207,13 +225,14 @@ theorem exists_orbitQuotient_homeomorph_levelSlice (hde : d < e) (hec : e < c) :
     fun _ hy ↦ (hX.existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet hC hD hy
       hde hec).exists⟩
 
-/-- **The space of trajectories between pieces is a manifold.** Let `C` and `D` be disjoint pieces
-of the critical set on the levels `c` and `d`, each containing every critical point near each of
-its points, with the Morse index of `-f` equal to `k` on `C` and that of `f` equal to `l` on `D`.
-If `W^u(C)` and `W^s(D)` meet transversally along `W^u(C) ∩ W^s(D)`, then the space of
-unparametrized trajectories from `C` to `D` is a smooth manifold modelled on any subspace `L` of
-dimension `n - k - l - 1`, on which the source and target maps are smooth. Its charts are those of
-a level slice, transported along `exists_orbitQuotient_homeomorph_levelSlice`. -/
+/-- *The space of trajectories between pieces is a manifold.* Let {lean}`C` and {lean}`D` be
+disjoint pieces of the critical set on the levels {lean}`c` and {lean}`d`, each containing every
+critical point near each of its points, with the Morse index of $`-f` equal to {lean}`k` on
+{lean}`C` and that of {lean}`f` equal to {lean}`l` on {lean}`D`. If $`W^u(C)` and $`W^s(D)` meet
+transversally along $`W^u(C) \cap W^s(D)`, then the space of unparametrized trajectories from
+{lean}`C` to {lean}`D` is a smooth manifold modelled on any subspace {lean}`L` of dimension
+$`n - k - l - 1`, on which the source and target maps are smooth. Its charts are those of a level
+slice, transported along {name}`exists_orbitQuotient_homeomorph_levelSlice`. -/
 theorem exists_isManifold_orbitQuotient (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hCo : ∀ p ∈ C, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ C)
     (hDo : ∀ q ∈ D, ∀ᶠ r in 𝓝 q, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0 → r ∈ D) (hCD : Disjoint C D)
@@ -262,12 +281,13 @@ theorem exists_isManifold_orbitQuotient (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 
     exact (hX.contMDiff_stableEndpoint_comp hD hDo hemb.contMDiff
       fun z ↦ z.property.1.2).comp hΦ
 
-/-- **The dimension of the space of Morse–Bott trajectories.** Let `C` be a nonempty piece of the
-critical set on the level `c`, contained in a Morse–Bott critical submanifold `i : N → M` modelled
-on `E'`, on which `f` has Morse index `m`, and let `D` be a piece on the level `d`, disjoint from
-`C`, on which `f` has Morse index `l`. If `W^u(C)` and `W^s(D)` meet transversally along
-`W^u(C) ∩ W^s(D)`, then the space of unparametrized trajectories from `C` to `D` is a smooth
-manifold of dimension `m - l + dim N - 1`, on which the source and target maps are smooth. -/
+/-- *The dimension of the space of Morse–Bott trajectories.* Let {lean}`C` be a nonempty piece of
+the critical set on the level {lean}`c`, contained in a Morse–Bott critical submanifold
+$`i : N \to M` modelled on {lean}`E'`, on which {lean}`f` has Morse index {lean}`m`, and let
+{lean}`D` be a piece on the level {lean}`d`, disjoint from {lean}`C`, on which {lean}`f` has Morse
+index {lean}`l`. If $`W^u(C)` and $`W^s(D)` meet transversally along $`W^u(C) \cap W^s(D)`, then the
+space of unparametrized trajectories from {lean}`C` to {lean}`D` is a smooth manifold of dimension
+$`m - l + \dim N - 1`, on which the source and target maps are smooth. -/
 theorem exists_isManifold_orbitQuotient_of_isNondegenerateCriticalSubmanifold
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}

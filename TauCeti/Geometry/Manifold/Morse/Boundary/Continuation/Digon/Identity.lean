@@ -8,60 +8,67 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ChainMap
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Digon.Basic
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopic continuations induce the same map on mod-two Morse homology
 
-Let `V λ` be a family of continuation fields on `M × ℝ` at rate `C > 0` from a Morse–Smale
-pseudo-gradient `X₀` adapted to a Morse function `f₀` to a Morse–Smale pseudo-gradient `X₁`
-adapted to a Morse function `f₁`, on a compact boundaryless manifold `M`
-(`TauCeti.IsContinuationFamily`), jointly smooth in the parameter and the point. Suppose that the
-family is transverse (`TauCeti.IsTransverseContinuationFamily`), and that so are its two edges, the
-continuations along `V 0` and `V 1` (`TauCeti.IsTransverseContinuation`). This file proves the
-digon identity `∂₁ ∘ K + K ∘ ∂₀ = F⁰ + F¹` for the mod-two digon homotopy
-`K = TauCeti.morseDegreeOneMap f₀ hf₁ (morseDigonSlice V)` and the continuation maps `F⁰` and `F¹`
-along `V 0` and `V 1`
-(`TauCeti.IsTransverseContinuationFamily.morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add`).
-So `TauCeti.morseDigonHomotopy` is a chain homotopy between the two continuation morphisms, and
-they induce the same map on mod-two Morse homology
-(`TauCeti.IsTransverseContinuationFamily.homologyMap_morseContinuationHom_eq`).
+Let $`V(\lambda)` be a family of continuation fields on $`M \times \mathbb{R}` at rate $`C > 0` from
+a Morse–Smale pseudo-gradient $`X_0` adapted to a Morse function $`f_0` to a Morse–Smale
+pseudo-gradient $`X_1` adapted to a Morse function $`f_1`, on a compact boundaryless manifold $`M`
+({name}`TauCeti.IsContinuationFamily`), jointly smooth in the parameter and the point. Suppose that
+the family is transverse ({name}`TauCeti.IsTransverseContinuationFamily`), and that so are its two
+edges, the continuations along $`V(0)` and $`V(1)` ({name}`TauCeti.IsTransverseContinuation`). This
+file proves the digon identity $`\partial_1 \circ K + K \circ \partial_0 = F^0 + F^1` for the
+mod-two digon homotopy
+$`K = \operatorname{morseDegreeOneMap}(f_0, hf_1, \operatorname{morseDigonSlice}(V))` and the
+continuation maps $`F^0` and $`F^1` along $`V(0)` and $`V(1)`
+({forward}`TauCeti.IsTransverseContinuationFamily.morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add`).
+So {name}`TauCeti.morseDigonHomotopy` is a chain homotopy between the two continuation morphisms,
+and they induce the same map on mod-two Morse homology
+({forward}`TauCeti.IsTransverseContinuationFamily.homologyMap_morseContinuationHom_eq`).
 
-The proof puts together two results. For all sufficiently negative `a` and sufficiently positive
-`b`, with `Φ λ = φ^λ_{a, b}` the transition maps of the slab, of inverses `Ψ λ = φ^λ_{b, a}`:
+The proof puts together two results. For all sufficiently negative $`a` and sufficiently positive
+$`b`, with $`\Phi(\lambda) = \varphi^\lambda_{a, b}` the transition maps of the slab, of inverses
+$`\Psi(\lambda) = \varphi^\lambda_{b, a}`:
 
-* the digon identity holds exactly when, between critical points of equal index, the
-  configurations of the parametrized intersections `W^u_{X₀}(p) ∩ (Φ λ)⁻¹ (W^s_{X₁}(q))`,
-  `λ ∈ [0, 1]`, broken at the source and at the target, together with the points of these
-  intersections on the edges `λ = 0` and `λ = 1`, are evenly many in total
-  (`eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`, in the namespace
-  `TauCeti.IsContinuationFamily`);
-* for a Morse–Smale family `Φ` of smooth maps with smooth inverses and transverse edges, these four
-  kinds of ends are the endpoints of the compactified one-dimensional parametrized intersection,
-  hence evenly many (`even_ncard_ends_parametrizedPairSlice`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`).
+* the digon identity holds exactly when, between critical points of equal index, the configurations
+  of the parametrized intersections $`W^u_{X_0}(p) \cap \Phi(\lambda)^{-1}(W^s_{X_1}(q))`,
+  $`\lambda \in [0, 1]`, broken at the source and at the target, together with the points of these
+  intersections on the edges $`\lambda = 0` and $`\lambda = 1`, are evenly many in total
+  ({name (full := TauCeti.IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff)}`eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`,
+  in the namespace {name}`TauCeti.IsContinuationFamily`);
+* for a Morse–Smale family $`\Phi` of smooth maps with smooth inverses and transverse edges, these
+  four kinds of ends are the endpoints of the compactified one-dimensional parametrized
+  intersection, hence evenly many
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.even_ncard_ends_parametrizedPairSlice)}`even_ncard_ends_parametrizedPairSlice`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`).
 
-The family `Φ` is Morse–Smale by the transversality of the family of continuations, and its
-edges are transverse by that of the two edge continuations: each `Φ λ` is a diffeomorphism, whose
-derivative carries the tangent spaces of `(Φ λ)⁻¹ (W^s_{X₁}(q))` into those of `W^s_{X₁}(q)`
-(`TauCeti.IsAdaptedPseudoGradient.hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top`).
-Transversality of the edges is also what makes `F⁰` and `F¹` chain maps
-(`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`).
+The family $`\Phi` is Morse–Smale by the transversality of the family of continuations, and its
+edges are transverse by that of the two edge continuations: each $`\Phi(\lambda)` is a
+diffeomorphism, whose derivative carries the tangent spaces of $`\Phi(\lambda)^{-1}(W^s_{X_1}(q))`
+into those of $`W^s_{X_1}(q)`
+({name}`TauCeti.IsAdaptedPseudoGradient.hasTransverseEdges_of_span_mtangentConeAt_sup_eq_top`).
+Transversality of the edges is also what makes $`F^0` and $`F^1` chain maps
+({name}`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`).
 
 ## Main results
 
-In the namespace `TauCeti.IsTransverseContinuationFamily`:
+In the namespace {name}`TauCeti.IsTransverseContinuationFamily`:
 
-* `morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add`: the digon identity for a transverse
-  smooth family of continuation fields with transverse edges.
-* `homologyMap_morseContinuationHom_eq`: the continuations along its two edges induce the same map
-  on mod-two Morse homology.
+* {forward (full := TauCeti.IsTransverseContinuationFamily.morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add)}`morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add`:
+  the digon identity for a transverse smooth family of continuation fields with transverse edges.
+* {forward (full := TauCeti.IsTransverseContinuationFamily.homologyMap_morseContinuationHom_eq)}`homologyMap_morseContinuationHom_eq`:
+  the continuations along its two edges induce the same map on mod-two Morse homology.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2, Lemma 4.2 (homotopic continuations give chain homotopic
   continuation maps, by counting the ends of the one-dimensional moduli spaces of the family).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -89,11 +96,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 include htr hV hC hVs hT₀ hT₁ h₀ h₁ hf₀ hf₁
 
-/-- **The digon identity.** For a transverse family of continuation fields at rate `C > 0`, jointly
+/-- *The digon identity.* For a transverse family of continuation fields at rate $`C > 0`, jointly
 smooth in the parameter and the point, between Morse–Smale pseudo-gradients adapted to Morse
-functions on a compact boundaryless manifold, whose edge continuations along `V 0` and `V 1` are
-transverse, the mod-two digon homotopy `K` satisfies `∂₁ ∘ K + K ∘ ∂₀ = F⁰ + F¹`, for the
-continuation maps `F⁰` and `F¹` along `V 0` and `V 1`. So `TauCeti.morseDigonHomotopy` applies. -/
+functions on a compact boundaryless manifold, whose edge continuations along {lean}`V 0` and
+{lean}`V 1` are transverse, the mod-two digon homotopy $`K` satisfies
+$`\partial_1 \circ K + K \circ \partial_0 = F^0 + F^1`, for the continuation maps $`F^0` and $`F^1`
+along {lean}`V 0` and {lean}`V 1`. So {name}`TauCeti.morseDigonHomotopy` applies. -/
 theorem morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add :
     h₁.morseBoundary hf₁ ∘ₗ morseDegreeOneMap f₀ hf₁ (morseDigonSlice V) +
         morseDegreeOneMap f₀ hf₁ (morseDigonSlice V) ∘ₗ h₀.morseBoundary hf₀ =
@@ -138,12 +146,12 @@ theorem morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add :
   rw [hslice]
   exact htrb.even_ncard_ends_parametrizedPairSlice h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge p q hind
 
-/-- **Homotopic continuations induce the same map on mod-two Morse homology.** For a transverse
-family of continuation fields at rate `C > 0`, jointly smooth in the parameter and the point,
-between Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
-manifold, whose edge continuations along `V 0` and `V 1` are transverse, the continuation morphisms
-along `V 0` and `V 1` induce the same map on mod-two Morse homology in every degree: the digon
-homotopy is a chain homotopy between them. -/
+/-- *Homotopic continuations induce the same map on mod-two Morse homology.* For a transverse family
+of continuation fields at rate $`C > 0`, jointly smooth in the parameter and the point, between
+Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, whose
+edge continuations along {lean}`V 0` and {lean}`V 1` are transverse, the continuation morphisms
+along {lean}`V 0` and {lean}`V 1` induce the same map on mod-two Morse homology in every degree: the
+digon homotopy is a chain homotopy between them. -/
 theorem homologyMap_morseContinuationHom_eq (n : ℕ) :
     HomologicalComplex.homologyMap (morseContinuationHom h₀ hf₀ h₁ hf₁
         (hT₀.morseBoundary_comp_morseContinuationMap

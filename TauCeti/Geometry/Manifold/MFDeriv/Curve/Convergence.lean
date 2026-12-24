@@ -8,25 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of the loops of converging cylinders in the tangent bundle
 
-Let maps `u_k` of the plane `ℝ × ℝ` into a compact manifold `M` converge to a map `g` in `C¹` on
-compact sets, in the form in which compactness theorems for Floer cylinders deliver it: locally
-uniformly after an injective continuous map `e : M → F` into a Hausdorff uniform space, such as a
-Whitney embedding, with the derivatives of the coordinate expressions `extChartAt I α ∘ u_k`
-converging locally uniformly, in every extended chart, on the set where `g` takes values in its
-source. A manifold carries no uniform structure in which to state uniform convergence of velocities;
-the manifold form of uniform `C¹` convergence of curves is joint convergence of the points with the
-velocities in the tangent bundle, the form in which line integrals and the actions of loops converge
-(`TauCeti.IsSmoothForm.tendsto_pathIntegral`). This file proves that the loops
-`τ ↦ u_k(s₀, τ)` converge to `τ ↦ g(s₀, τ)` in that sense
-(`TauCeti.tendsto_tangentBundle_curveVelocity_of_tendstoLocallyUniformlyOn`): read in the tangent
-coordinates of the chart at `g(s₀, t₀)`, the velocity of a loop is the coordinate derivative of
-the cylinder along `(0, 1)`. The argument only sees a neighbourhood of the loop, so it is stated
-for maps that are differentiable, and converge, only on an open set containing it, such as the ends
-of punctured Floer domains read in end coordinates; the whole plane is the case `U = univ`.
+Let maps $`u_k` of the plane $`\mathbb{R} \times \mathbb{R}` into a compact manifold $`M` converge
+to a map $`g` in $`C^1` on compact sets, in the form in which compactness theorems for Floer
+cylinders deliver it: locally uniformly after an injective continuous map $`e : M \to F` into a
+Hausdorff uniform space, such as a Whitney embedding, with the derivatives of the coordinate
+expressions $`\operatorname{extChartAt}(I, \alpha) \circ u_k` converging locally uniformly, in every
+extended chart, on the set where $`g` takes values in its source. A manifold carries no uniform
+structure in which to state uniform convergence of velocities; the manifold form of uniform $`C^1`
+convergence of curves is joint convergence of the points with the velocities in the tangent bundle,
+the form in which line integrals and the actions of loops converge
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Path.Convergence")}`TauCeti.IsSmoothForm.tendsto_pathIntegral`).
+This file proves that the loops $`\tau \mapsto u_k(s_0, \tau)` converge to
+$`\tau \mapsto g(s_0, \tau)` in that sense
+({forward}`TauCeti.tendsto_tangentBundle_curveVelocity_of_tendstoLocallyUniformlyOn`): read in the
+tangent coordinates of the chart at $`g(s_0, t_0)`, the velocity of a loop is the coordinate
+derivative of the cylinder along $`(0, 1)`. The argument only sees a neighbourhood of the loop, so
+it is stated for maps that are differentiable, and converge, only on an open set containing it, such
+as the ends of punctured Floer domains read in end coordinates; the whole plane is the case
+$`U = \mathbb{R} \times \mathbb{R}`.
 -/
 
 public section
@@ -40,15 +46,16 @@ variable {E G M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E G} [TopologicalSpace M] [ChartedSpace G M] [IsManifold I 1 M]
   [CompactSpace M] [UniformSpace F] [T2Space F] {g : ℝ × ℝ → M}
 
-/-- **Loops of converging cylinders converge in `C¹`, locally.** Let maps `u_k` of the plane
-`ℝ × ℝ`, eventually differentiable on an open set `U`, converge on `U` to a map `g` that is `C¹` on
-`U`, locally uniformly after an injective continuous map `e` of the compact manifold `M` into a
-Hausdorff uniform space, and let their derivatives converge locally uniformly in every extended
-chart, on the part of `U` where `g` takes values in its source. Then for every `(s₀, t₀) ∈ U` the
-points `u_k(s₀, t)` with the velocities of the loops `τ ↦ u_k(s₀, τ)` converge in the tangent bundle
-to `g(s₀, t₀)` with the velocity of `τ ↦ g(s₀, τ)`, jointly as `k → ∞` and `t → t₀`. This is the
-form in which the ends of punctured Floer domains, smooth only on a half-cylinder, and their
-limits converge. -/
+/-- *Loops of converging cylinders converge in $`C^1`, locally.* Let maps $`u_k` of the plane
+$`\mathbb{R} \times \mathbb{R}`, eventually differentiable on an open set {lean}`U`, converge on
+{lean}`U` to a map {lean}`g` that is $`C^1` on {lean}`U`, locally uniformly after an injective
+continuous map {lean}`e` of the compact manifold {lean}`M` into a Hausdorff uniform space, and let
+their derivatives converge locally uniformly in every extended chart, on the part of {lean}`U` where
+{lean}`g` takes values in its source. Then for every $`(s_0, t_0) \in U` the points $`u_k(s_0, t)`
+with the velocities of the loops $`\tau \mapsto u_k(s_0, \tau)` converge in the tangent bundle to
+$`g(s_0, t_0)` with the velocity of $`\tau \mapsto g(s_0, \tau)`, jointly as $`k \to \infty` and
+$`t \to t_0`. This is the form in which the ends of punctured Floer domains, smooth only on a
+half-cylinder, and their limits converge. -/
 theorem tendsto_tangentBundle_curveVelocity_of_tendstoLocallyUniformlyOn {e : M → F}
     (he : Continuous e) (he_inj : Injective e) {u : ℕ → ℝ × ℝ → M} {U : Set (ℝ × ℝ)}
     (hU : IsOpen U) (hu : ∀ᶠ k in atTop, MDifferentiableOn 𝓘(ℝ, ℝ × ℝ) I (u k) U)

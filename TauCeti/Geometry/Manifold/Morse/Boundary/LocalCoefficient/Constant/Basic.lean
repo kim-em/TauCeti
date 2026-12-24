@@ -9,58 +9,71 @@ public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.Algebra.Homology.Embedding.HomEquiv
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Complex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse complex with constant coefficients
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` an adapted pseudo-gradient
-satisfying the Morse–Smale condition, and `𝔬` orientations of the unstable manifolds. Two Morse
-complexes with coefficients in a ring `R` are defined from these data:
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` an adapted
+pseudo-gradient satisfying the Morse–Smale condition, and $`\mathfrak{o}` orientations of the
+unstable manifolds. Two Morse complexes with coefficients in a ring $`R` are defined from these
+data:
 
-* the Morse complex with coefficients in a local system `L`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), a cochain complex indexed by
-  `ℤ` whose term in degree `n` is the families supported on the critical points of Morse index
-  `-n`, with the twisted boundary as differential; this is the complex that the DG Morse complex
-  with coefficients in a classical local system is compared with
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`);
-* the integral Morse complex (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`), a
-  chain complex indexed by `ℕ` whose term in degree `n` is the free module on the critical points of
-  index `n`, with the signed count of trajectories as differential.
+* the Morse complex with coefficients in a local system $`L`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), a cochain complex
+  indexed by $`\mathbb{Z}` whose term in degree $`n` is the families supported on the critical
+  points of Morse index $`-n`, with the twisted boundary as differential; this is the complex that
+  the DG Morse complex with coefficients in a classical local system is compared with
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Classical")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`);
+* the integral Morse complex
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`), a chain complex indexed
+  by $`\mathbb{N}` whose term in degree $`n` is the free module on the critical points of index
+  $`n`, with the signed count of trajectories as differential.
 
-This file identifies the first, for the constant local system with fibre `R`, with the second
-extended along `n ↦ -n` (`ComplexShape.embeddingDownNat`), the regrading `C^{-n} = C_n`
-between cohomological and homological degrees. The twisted boundary with constant coefficients is
-the signed boundary (`twistedMorseBoundary_constant_eq_signedMorseBoundary`), so:
+This file identifies the first, for the constant local system with fibre $`R`, with the second
+extended along $`n \mapsto -n` ({name}`ComplexShape.embeddingDownNat`), the regrading
+$`C^{-n} = C_n` between cohomological and homological degrees. The twisted boundary with constant
+coefficients is the signed boundary
+({name (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary_constant_eq_signedMorseBoundary)}`twistedMorseBoundary_constant_eq_signedMorseBoundary`),
+so:
 
-* **The chains.** In degree `-n`, a chain with coefficients in the constant system `R` is a
-  finitely supported `R`-valued function on the critical points of index `n`
-  (`IsMorseSmale.twistedMorseComplexConstantXEquiv`), and the differential corresponds to the
-  graded signed boundary.
-* **The complexes.** The Morse complex with coefficients in the constant system `R` is the
-  integral Morse complex extended along `n ↦ -n` (`IsMorseSmale.twistedMorseComplexConstantIso`).
-* **Homology.** Its homology in degree `-n` is the integral Morse homology in degree `n`
-  (`IsMorseSmale.twistedMorseComplexConstantHomologyIso`). In positive degrees the Morse complex
-  with coefficients in any local system vanishes
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isZero_homology_twistedMorseComplex_of_pos`).
+* *The chains.* In degree $`-n`, a chain with coefficients in the constant system $`R` is a finitely
+  supported $`R`-valued function on the critical points of index $`n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantXEquiv)}`IsMorseSmale.twistedMorseComplexConstantXEquiv`),
+  and the differential corresponds to the graded signed boundary.
+* *The complexes.* The Morse complex with coefficients in the constant system $`R` is the integral
+  Morse complex extended along $`n \mapsto -n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantIso)}`IsMorseSmale.twistedMorseComplexConstantIso`).
+* *Homology.* Its homology in degree $`-n` is the integral Morse homology in degree $`n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantHomologyIso)}`IsMorseSmale.twistedMorseComplexConstantHomologyIso`).
+  In positive degrees the Morse complex with coefficients in any local system vanishes
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isZero_homology_twistedMorseComplex_of_pos`).
 
 With the comparison of the DG Morse complex with the Morse complex with local coefficients, this
-reduces DG Morse homology with coefficients in the trivial local system `R` to integral Morse
+reduces DG Morse homology with coefficients in the trivial local system $`R` to integral Morse
 homology.
 
-The same identification for the Morse cochains with values in the constant system `R` and the
-integral Morse cochains `Hom_ℤ(CM_*(f; ℤ), R)` is
-`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Constant.Cochain`.
+The same identification for the Morse cochains with values in the constant system $`R` and the
+integral Morse cochains $`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)` is
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Constant.Cochain`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `twistedMorseComplexConstantXEquiv`: the chains of degree `-n` with constant coefficients are the
-  `R`-valued functions on the critical points of index `n`.
-* `twistedMorseComplexConstantIso`: the Morse complex with constant coefficients is the extension of
-  the integral Morse complex along `n ↦ -n`, with components described by
-  `twistedMorseComplexConstantIso_hom_f` and `twistedMorseComplexConstantIso_inv_f`.
-* `twistedMorseComplexConstantHomologyIso`: its homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantXEquiv)}`twistedMorseComplexConstantXEquiv`:
+  the chains of degree $`-n` with constant coefficients are the $`R`-valued functions on the
+  critical points of index $`n`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantIso)}`twistedMorseComplexConstantIso`:
+  the Morse complex with constant coefficients is the extension of the integral Morse complex along
+  $`n \mapsto -n`, with components described by
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantIso_hom_f)}`twistedMorseComplexConstantIso_hom_f`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantIso_inv_f)}`twistedMorseComplexConstantIso_inv_f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexConstantHomologyIso)}`twistedMorseComplexConstantHomologyIso`:
+  its homology.
 
 ## References
 
@@ -68,7 +81,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
   pseudoholomorphic curves)*, 2002, §2 (the Morse complex with local coefficients).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 (the grading
-  `C^{-n} = C_n`).
+  $`C^{-n} = C_n`).
 -/
 
 public section
@@ -95,7 +108,7 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
 variable {hf}
 
 /-- The chain with constant coefficients of a finitely supported function on the critical points
-of index `n`: its value at each critical point. -/
+of index {lean}`n`: its value at each critical point. -/
 private noncomputable def toConstantChains (n : ℕ) :
     ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) →ₗ[R]
       ((p : criticalPoints 𝓘(ℝ, E) f) →
@@ -112,7 +125,7 @@ private theorem toConstantChains_apply (n : ℕ)
   (rfl)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- A chain of index `n` vanishes off the critical points of index `n`. -/
+/-- A chain of index {lean}`n` vanishes off the critical points of index {lean}`n`. -/
 private theorem toConstantChains_apply_of_ne {n : ℕ}
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R)
     {p : criticalPoints 𝓘(ℝ, E) f} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p ≠ n) :
@@ -120,7 +133,7 @@ private theorem toConstantChains_apply_of_ne {n : ℕ}
   Finsupp.mapDomain_of_notMem_range _ _ fun ⟨q, hq⟩ ↦ hp (hq ▸ q.property)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- At a critical point of index `n`, a chain of index `n` takes its value. -/
+/-- At a critical point of index {lean}`n`, a chain of index {lean}`n` takes its value. -/
 private theorem toConstantChains_apply_val {n : ℕ}
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n}) :
@@ -128,7 +141,7 @@ private theorem toConstantChains_apply_val {n : ℕ}
   Finsupp.mapDomain_apply_of_injective Subtype.val_injective g p
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The chain of a function of index `n` lies in degree `-n` of the Morse-index grading. -/
+/-- The chain of a function of index {lean}`n` lies in degree $`-n` of the Morse-index grading. -/
 private theorem toConstantChains_mem {n : ℕ}
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :
     toConstantChains n g ∈ twistedMorseGrading f
@@ -137,7 +150,7 @@ private theorem toConstantChains_mem {n : ℕ}
     toConstantChains_apply_of_ne g fun h ↦ hp (by rw [h, neg_neg])
 
 /-- The twisted boundary with constant coefficients of the chain of a finitely supported function
-of index `n + 1` is the chain of its graded signed boundary. -/
+of index $`n + 1` is the chain of its graded signed boundary. -/
 private theorem twistedMorseBoundary_toConstantChains (n : ℕ)
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R) :
     hX.twistedMorseBoundary 𝔬
@@ -149,10 +162,10 @@ private theorem twistedMorseBoundary_toConstantChains (n : ℕ)
   exact twistedMorseBoundary_constant_eq_signedMorseBoundary hf _ q
 
 variable (hf 𝔬) in
-/-- **The chains of degree `-n` with constant coefficients.** The term of degree `-n` of the Morse
-complex with coefficients in the constant local system with fibre `R` is the module of finitely
-supported `R`-valued functions on the critical points of index `n`, the term of degree `n` of the
-integral Morse complex: a function is sent to the family of its values. -/
+/-- *The chains of degree $`-n` with constant coefficients.* The term of degree $`-n` of the Morse
+complex with coefficients in the constant local system with fibre {lean}`R` is the module of
+finitely supported {lean}`R`-valued functions on the critical points of index {lean}`n`, the term of
+degree {lean}`n` of the integral Morse complex: a function is sent to the family of its values. -/
 noncomputable def twistedMorseComplexConstantXEquiv (n : ℕ) :
     ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) ≃ₗ[R]
       (h.twistedMorseComplex hf 𝔬
@@ -180,9 +193,9 @@ noncomputable def twistedMorseComplexConstantXEquiv (n : ℕ) :
       · refine (mem_twistedMorseGrading_iff.1 (h.twistedMorseComplexToChains_mem _ x) p ?_).symm
         rwa [neg_neg, Ne, Nat.cast_inj] }
 
-/-- Read among all chains, the chain of degree `-n` of a finitely supported function on the
-critical points of index `n` is the family of its values, extended by zero to the other critical
-points. -/
+/-- Read among all chains, the chain of degree $`-n` of a finitely supported function on the
+critical points of index {lean}`n` is the family of its values, extended by zero to the other
+critical points. -/
 theorem twistedMorseComplexToChains_twistedMorseComplexConstantXEquiv (n : ℕ)
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :
     h.twistedMorseComplexToChains hf 𝔬 _ (-(n : ℤ)) (h.twistedMorseComplexConstantXEquiv hf 𝔬 n g) =
@@ -192,8 +205,8 @@ theorem twistedMorseComplexToChains_twistedMorseComplexConstantXEquiv (n : ℕ)
     homogeneousComponent_apply_of_mem _ (toConstantChains_mem g)]
   exact funext (toConstantChains_apply n g)
 
-/-- At a critical point of index `n`, the function corresponding to a chain of degree `-n` with
-constant coefficients is the value of the chain. -/
+/-- At a critical point of index {lean}`n`, the function corresponding to a chain of degree $`-n`
+with constant coefficients is the value of the chain. -/
 @[simp]
 theorem twistedMorseComplexConstantXEquiv_symm_apply (n : ℕ)
     (x : (h.twistedMorseComplex hf 𝔬
@@ -208,8 +221,8 @@ theorem twistedMorseComplexConstantXEquiv_symm_apply (n : ℕ)
 /-! ### The complex and its homology -/
 
 variable (hf 𝔬 R) in
-/-- The integral Morse complex is the restriction along `n ↦ -n` of the Morse complex with
-coefficients in the constant local system `R`. -/
+/-- The integral Morse complex is the restriction along $`n \mapsto -n` of the Morse complex with
+coefficients in the constant local system {lean}`R`. -/
 private noncomputable def restrictionIso :
     h.signedMorseComplex 𝔬 hf R ≅
       (h.twistedMorseComplex hf 𝔬
@@ -242,23 +255,23 @@ private noncomputable def restrictionIso :
     exact key g
 
 variable (hf 𝔬 R) in
-/-- The degrees `-n` contain the degrees below them, so the inverse of `restrictionIso` lifts to the
-extension along `n ↦ -n`. -/
+/-- The degrees $`-n` contain the degrees below them, so the inverse of {name}`restrictionIso` lifts
+to the extension along $`n \mapsto -n`. -/
 private theorem hasLift_restrictionIso_inv :
     ComplexShape.embeddingDownNat.HasLift (restrictionIso h hf 𝔬 R).inv :=
   fun _ hj ↦ hj.false_of_isTruncLE.elim
 
 variable (hf 𝔬 R) in
 /-- The comparison of the Morse complex with constant coefficients with the extension of the
-integral Morse complex along `n ↦ -n`. -/
+integral Morse complex along $`n \mapsto -n`. -/
 private noncomputable def toExtend :
     h.twistedMorseComplex hf 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R)) ⟶
       (h.signedMorseComplex 𝔬 hf R).extend ComplexShape.embeddingDownNat :=
   ComplexShape.embeddingDownNat.liftExtend _ (hasLift_restrictionIso_inv h hf 𝔬 R)
 
-/-- The comparison `toExtend` is an isomorphism: in the degrees `-n` it is the inverse of
-`twistedMorseComplexConstantXEquiv`, and in positive degrees both terms vanish. -/
+/-- The comparison {name}`toExtend` is an isomorphism: in the degrees $`-n` it is the inverse of
+{name}`twistedMorseComplexConstantXEquiv`, and in positive degrees both terms vanish. -/
 private instance : IsIso (toExtend h hf 𝔬 R) := by
   suffices ∀ i, IsIso ((toExtend h hf 𝔬 R).f i) from HomologicalComplex.Hom.isIso_of_components _
   intro i
@@ -273,20 +286,21 @@ private instance : IsIso (toExtend h hf 𝔬 R) := by
       (HomologicalComplex.isZero_extend_X _ _ i (by simpa using hi)) _
 
 variable (hf 𝔬 R) in
-/-- **The Morse complex with constant coefficients is the integral Morse complex.** Under the
+/-- *The Morse complex with constant coefficients is the integral Morse complex.* Under the
 Morse–Smale condition, the Morse complex with coefficients in the constant local system with fibre
-`R`, a cochain complex indexed by `ℤ`, is isomorphic to the integral Morse complex, a chain complex
-indexed by `ℕ`, extended along `n ↦ -n`. In degree `-n` it sends the chain of a function on the
-critical points of index `n` to that function (`twistedMorseComplexConstantIso_hom_f`). -/
+{lean}`R`, a cochain complex indexed by $`\mathbb{Z}`, is isomorphic to the integral Morse complex,
+a chain complex indexed by $`\mathbb{N}`, extended along $`n \mapsto -n`. In degree $`-n` it sends
+the chain of a function on the critical points of index $`n` to that function
+({forward}`twistedMorseComplexConstantIso_hom_f`). -/
 noncomputable def twistedMorseComplexConstantIso :
     h.twistedMorseComplex hf 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R)) ≅
       (h.signedMorseComplex 𝔬 hf R).extend ComplexShape.embeddingDownNat :=
   asIso (toExtend h hf 𝔬 R)
 
-/-- In degree `-n`, the isomorphism `twistedMorseComplexConstantIso` sends the chain of a function
-on the critical points of index `n` (`twistedMorseComplexConstantXEquiv`) to that function, in the
-term of degree `-n` of the extended integral Morse complex. -/
+/-- In degree $`-n`, the isomorphism {name}`twistedMorseComplexConstantIso` sends the chain of a
+function on the critical points of index {lean}`n` ({name}`twistedMorseComplexConstantXEquiv`) to
+that function, in the term of degree $`-n` of the extended integral Morse complex. -/
 @[simp]
 theorem twistedMorseComplexConstantIso_hom_f (n : ℕ)
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :
@@ -301,9 +315,9 @@ theorem twistedMorseComplexConstantIso_hom_f (n : ℕ)
   -- The component of the inverse of `restrictionIso` is the inverse of the equivalence of chains.
   exact congrArg _ ((h.twistedMorseComplexConstantXEquiv hf 𝔬 n).symm_apply_apply g)
 
-/-- In degree `-n`, the inverse of `twistedMorseComplexConstantIso` sends a function on the
-critical points of index `n`, in the term of degree `-n` of the extended integral Morse complex, to
-its chain (`twistedMorseComplexConstantXEquiv`). -/
+/-- In degree $`-n`, the inverse of {name}`twistedMorseComplexConstantIso` sends a function on the
+critical points of index {lean}`n`, in the term of degree $`-n` of the extended integral Morse
+complex, to its chain ({name}`twistedMorseComplexConstantXEquiv`). -/
 @[simp]
 theorem twistedMorseComplexConstantIso_inv_f (n : ℕ)
     (g : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :
@@ -315,9 +329,9 @@ theorem twistedMorseComplexConstantIso_inv_f (n : ℕ)
     ← HomologicalComplex.comp_f, Iso.hom_inv_id, HomologicalComplex.id_f, ModuleCat.id_apply]
 
 variable (hf 𝔬 R) in
-/-- **Morse homology with constant coefficients.** Under the Morse–Smale condition, the homology in
-degree `-n` of the Morse complex with coefficients in the constant local system with fibre `R` is
-the integral Morse homology of degree `n` with coefficients in `R`. -/
+/-- *Morse homology with constant coefficients.* Under the Morse–Smale condition, the homology in
+degree $`-n` of the Morse complex with coefficients in the constant local system with fibre
+{lean}`R` is the integral Morse homology of degree {lean}`n` with coefficients in {lean}`R`. -/
 noncomputable def twistedMorseComplexConstantHomologyIso (n : ℕ) :
     (h.twistedMorseComplex hf 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R))).homology

@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Count
 public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal metrics and negative normal bundles of a Morse–Bott family
@@ -15,7 +18,7 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 A smooth fibre metric on each normal bundle lets us form its negative normal spaces.
 The Morse index is constant on each piece, so the spaces have local frames of the
 corresponding size. On σ-compact pieces we can choose the metrics and frames together
-(`TauCeti.IsMorseBottFamily.exists_normalMetric_hasLocalSubbundleFrames`).
+({forward}`TauCeti.IsMorseBottFamily.exists_normalMetric_hasLocalSubbundleFrames`).
 -/
 
 public section

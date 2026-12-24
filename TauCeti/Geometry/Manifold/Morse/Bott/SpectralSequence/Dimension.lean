@@ -13,115 +13,127 @@ import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Finrank
 import TauCeti.Geometry.Manifold.Morse.Bott.Family.TwistedHomology
 import TauCeti.Geometry.Manifold.Morse.CWModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of the Morse–Bott critical-band spectral sequence
 
-Let a boundaryless manifold carry a Morse–Bott function. A monotone sequence
-of sublevel sets gives a filtered space. Over a division ring `K`, the dimension of its first page
-at a critical band is the dimension of the relative homology across that band.
-We use the cohomological indexing of `filteredSpaceSpectralSequence`, where this page is
-numbered `2` and bidegree `(p, q)` has homological degree `-(p + q)`.
+Let a boundaryless manifold carry a Morse–Bott function. A monotone sequence of sublevel sets gives
+a filtered space. Over a division ring $`K`, the dimension of its first page at a critical band is
+the dimension of the relative homology across that band. We use the cohomological indexing of
+{name}`TauCeti.filteredSpaceSpectralSequence`, where this page is numbered $`2` and bidegree
+$`(p, q)` has homological degree $`-(p + q)`.
 
-On a compact manifold, with coefficients in a field `K` of characteristic two such as `𝔽₂`,
-the first page is computed by the critical submanifolds themselves. If the piece `S j` has index
-`r j`, the object at `(p, q)`
-with `p + q = -n` has dimension `∑ b_{n - r j}(S j; K)` over the pieces in the `q`th band of index
-at most `n` (`TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X`): each
-negative disc bundle contributes the homology of its Thom pair, which over `K` is that of its base
-shifted by its rank. So the first page records the Morse–Bott counts `cₙ = ∑ⱼ b_{n - r j}(S j; K)`
-band by band. If of any two consecutive counts `cₙ` and `cₙ₊₁` one vanishes, every differential on
-every page of the spectral sequence of a critical-band cut vanishes
-(`IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero`),
+On a compact manifold, with coefficients in a field $`K` of characteristic two such as
+$`\mathbb{F}_2`, the first page is computed by the critical submanifolds themselves. If the piece
+$`S j` has index $`r j`, the object at $`(p, q)` with $`p + q = -n` has dimension
+$`\sum b_{n - r j}(S j; K)` over the pieces in the $`q`th band of index at most $`n`
+({forward}`TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X`): each
+negative disc bundle contributes the homology of its Thom pair, which over $`K` is that of its base
+shifted by its rank. So the first page records the Morse–Bott counts
+$`c_n = \sum_j b_{n - r j}(S j; K)` band by band. If of any two consecutive counts $`c_n` and
+$`c_{n+1}` one vanishes, every differential on every page of the spectral sequence of a
+critical-band cut vanishes
+({forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero)}`IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero`),
 since a differential raises the total degree by one. The first page then survives unchanged to the
-homology of `M`: the graded piece `F_{q+1} Hₙ(M) / F_q Hₙ(M)` of the filtration of `Hₙ(M; K)` by
-the images of the homology of the sublevels has the dimension of the contribution of the pieces in
-the `q`th band
-(`TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero`).
+homology of $`M`: the graded piece $`F_{q+1} H_n(M) / F_q H_n(M)` of the filtration of $`H_n(M; K)`
+by the images of the homology of the sublevels has the dimension of the contribution of the pieces
+in the $`q`th band
+({forward}`TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero`).
 This refines the lacunary principle
-`TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero`, which records only the
-total dimensions `bₙ(M; K) = cₙ`. For a Morse function every piece is a point and these are the
-corresponding statements `TauCeti.IsMorse.finrank_filteredSpaceSpectralSequence_page_two_X`,
-`TauCeti.IsMorse.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_ne_add_one` and
-`TauCeti.IsMorse.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_of_forall_ne_add_one` over
-`𝔽₂`.
+{name}`TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero`, which records
+only the total dimensions $`b_n(M; K) = c_n`. For a Morse function every piece is a point and these
+are the corresponding statements
+{name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.IsMorse.finrank_filteredSpaceSpectralSequence_page_two_X`,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.IsMorse.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_ne_add_one`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.IsMorse.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_of_forall_ne_add_one`
+over $`\mathbb{F}_2`.
 
-Over any field `K`, such as `ℚ`, the same holds with the twisted counts
-`cₙ = ∑ dim H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` (`TauCeti.IsMorseBottFamily.twistedBettiNumber`) in place
-of the shifted Betti numbers, with no orientation of the negative normal bundles `ν⁻ j`. In the
-namespace `TauCeti.IsMorseBottFamily`, the object at `(p, q)` has dimension the sum of the twisted
-counts of the pieces in the `q`th band
-(`finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber`), and if of any two
-consecutive counts one vanishes, the spectral sequence degenerates
-(`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`)
+Over any field $`K`, such as $`\mathbb{Q}`, the same holds with the twisted counts
+$`c_n = \sum \dim H_{n - r j}(S j; o(\nu^- j) \otimes K)`
+({name}`TauCeti.IsMorseBottFamily.twistedBettiNumber`) in place of the shifted Betti numbers, with
+no orientation of the negative normal bundles $`\nu^- j`. In the namespace
+{name}`TauCeti.IsMorseBottFamily`, the object at $`(p, q)` has dimension the sum of the twisted
+counts of the pieces in the $`q`th band
+({forward (full := TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber)}`finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber`),
+and if of any two consecutive counts one vanishes, the spectral sequence degenerates
+({forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`)
 and its graded pieces have these dimensions
-(`finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`).
+({forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero)}`finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`).
 These twisted statements, like those of characteristic two, take the manifolds and the field in any
-one universe.
-Over `ℚ` a piece whose negative normal bundle is not orientable may contribute nothing even though
-its ordinary homology does not vanish, as for the critical circle of index one with Möbius negative
-normal bundle of the function `[x : y : z] ↦ (x² + y²) / (x² + y² + z²)` on the real projective
-plane. The degeneration and the graded pieces are deduced, in all these cases, from the statements
-for any cohomological spectral sequence
-(`CategoryTheory.SpectralSequence.page_d_eq_zero_of_isZero_or_isZero`) and for any finite
+one universe. Over $`\mathbb{Q}` a piece whose negative normal bundle is not orientable may
+contribute nothing even though its ordinary homology does not vanish, as for the critical circle of
+index one with Möbius negative normal bundle of the function
+$`[x : y : z] \mapsto (x^2 + y^2) / (x^2 + y^2 + z^2)` on the real projective plane. The
+degeneration and the graded pieces are deduced, in all these cases, from the statements for any
+cohomological spectral sequence
+({name}`CategoryTheory.SpectralSequence.page_d_eq_zero_of_isZero_or_isZero`) and for any finite
 filtration of a space
-(`TauCeti.nonempty_cokernel_abutmentFiltrationMap_iso_page_two_X_of_isZero_or_isZero`).
+({name}`TauCeti.nonempty_cokernel_abutmentFiltrationMap_iso_page_two_X_of_isZero_or_isZero`).
 
 In both the characteristic-two and the twisted case the statements are instances of the
-corresponding ones for any division ring `K` and any contributions `d j` of the pieces to the
+corresponding ones for any division ring $`K` and any contributions $`d j` of the pieces to the
 dimensions of the homology of the critical bands
-(`IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair` and
-its companions). Properness of `f` suffices for degeneration. For the graded dimensions the cut
-starts below and ends above all values, so its finitely many intervening compact bands cover `M`.
+({forward (full := TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair)}`IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair`
+and its companions). Properness of $`f` suffices for degeneration. For the graded dimensions the cut
+starts below and ends above all values, so its finitely many intervening compact bands cover $`M`.
 
-Over a commutative noetherian ring `K` with the rank-nullity property (`HasRankNullity`), such as
-`ℤ` or a field, the ranks of the homology of `M` can be read off the pieces when, for every `n`,
-either `H_{n - r j}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n`, or
-`H_{n + 1 - r j}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n + 1`. Under this
-hypothesis the graded pieces of `Hₙ(M; K)` are coproducts of twisted homology groups of the pieces,
-in the namespace `TauCeti.IsMorseBottFamily`
-(`nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`),
-so the graded piece `F_{q+1} Hₙ(M; K) / F_q Hₙ(M; K)` has rank the sum
-of the ranks of the groups `H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces in its band of index at
-most `n` (`finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero`), and
-on a compact manifold, summing over the bands,
-`rank Hₙ(M; K) = ∑ rank H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces of index at most `n`
-(`finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero`).
+Over a commutative noetherian ring $`K` with the rank-nullity property ({name}`HasRankNullity`),
+such as $`\mathbb{Z}` or a field, the ranks of the homology of $`M` can be read off the pieces when,
+for every $`n`, either $`H_{n - r j}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at
+most $`n`, or $`H_{n + 1 - r j}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most
+$`n + 1`. Under this hypothesis the graded pieces of $`H_n(M; K)` are coproducts of twisted homology
+groups of the pieces, in the namespace {name}`TauCeti.IsMorseBottFamily`
+({name (full := TauCeti.IsMorseBottFamily.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero)}`nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`),
+so the graded piece $`F_{q+1} H_n(M; K) / F_q H_n(M; K)` has rank the sum of the ranks of the groups
+$`H_{n - r j}(S j; o(\nu^- j) \otimes K)` over the pieces in its band of index at most $`n`
+({forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero)}`finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero`),
+and on a compact manifold, summing over the bands,
+$`\operatorname{rank} H_n(M; K) = \sum \operatorname{rank} H_{n - r j}(S j; o(\nu^- j) \otimes K)`
+over the pieces of index at most $`n`
+({forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero)}`finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero`).
 
 ## Main results
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair`,
-  `filteredSpaceSpectralSequence_page_d_eq_zero_of_finrank_sublevelPair` and
-  `finrank_cokernel_abutmentFiltrationMap_of_finrank_sublevelPair`: the first-page dimensions,
-  lacunary degeneration and graded pieces over a division ring, given the
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair)}`finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair`,
+  {forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_finrank_sublevelPair)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_finrank_sublevelPair`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_finrank_sublevelPair)}`finrank_cokernel_abutmentFiltrationMap_of_finrank_sublevelPair`:
+  the first-page dimensions, lacunary degeneration and graded pieces over a division ring, given the
   contributions of the pieces to the dimensions of the homology of the critical bands.
-* `finrank_filteredSpaceSpectralSequence_page_two_X`: in characteristic two, the dimension of the
-  first page at a critical band is the sum of the shifted Betti numbers of the pieces in the band.
-* `filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero`: degeneration when
-  no two consecutive Morse–Bott counts in characteristic two are both nonzero.
-* `finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero`: in that case, the
-  dimensions of the graded pieces of the homology of `M`.
-* `finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber`: over any field,
-  the dimension of the first page at a critical band is the sum of the shifted twisted Betti
-  numbers of the pieces in the band.
-* `filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`
-  and `finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`:
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X)}`finrank_filteredSpaceSpectralSequence_page_two_X`:
+  in characteristic two, the dimension of the first page at a critical band is the sum of the
+  shifted Betti numbers of the pieces in the band.
+* {forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero`:
+  degeneration when no two consecutive Morse–Bott counts in characteristic two are both nonzero.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero)}`finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero`:
+  in that case, the dimensions of the graded pieces of the homology of $`M`.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber)}`finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber`:
+  over any field, the dimension of the first page at a critical band is the sum of the shifted
+  twisted Betti numbers of the pieces in the band.
+* {forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero)}`finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero`:
   degeneration and the graded pieces when no two consecutive twisted counts are both nonzero.
-* `finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero` and
-  `finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero`: over a
-  commutative noetherian ring with the rank-nullity property such as `ℤ`, when in each pair of
-  consecutive total degrees the twisted homology of the pieces vanishes in one of them, the ranks of
-  the graded pieces and of the homology of a compact `M` are the sums of the ranks of the twisted
-  homology groups of the pieces.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero)}`finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero)}`finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero`:
+  over a commutative noetherian ring with the rank-nullity property such as $`\mathbb{Z}`, when in
+  each pair of consecutive total degrees the twisted homology of the pieces vanishes in one of them,
+  the ranks of the graded pieces and of the homology of a compact $`M` are the sums of the ranks of
+  the twisted homology groups of the pieces.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorems 15.4 and 15.6.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331–358, Section 1.
 -/
 
@@ -153,7 +165,7 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsMorseBottFamily
 
-/-! #### Pieces with given contributions -/
+/-! ### Pieces with given contributions -/
 
 section Contribution
 
@@ -179,16 +191,17 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [∀ j, FiniteDimensional ℝ (E' j)]
   [∀ j, IsManifold (J j) ∞ (S j)] [∀ j, (J j).Boundaryless] in
 open scoped Classical in
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function from the
-dimensions of the bands.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on
-a manifold, and let `K` be a division ring. Suppose that the piece `S j` contributes
-`d j (n - r j)` to the dimension of the relative homology in degree `n` of a band with a single
-critical value, for the pieces on that level with `r j ≤ n`, as it does with `d j` the Betti
-numbers of `S j` and `r j` its index when the negative normal bundle of `S j` has a Thom class
-over `K`. Let `a : ℤ → ℝ` be monotone and let `f⁻¹[a q, a (q + 1)]` be a critical band of `f`.
-On the first page of the spectral sequence of the filtration `q ↦ {f ≤ a q}` with coefficients in
-`K`, the object at `(p, q)` with `p + q = -n` has dimension `∑ d j (n - r j)`, the sum running over
-the pieces with values in `(a q, a (q + 1)]` with `r j ≤ n`. -/
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function from the
+dimensions of the bands.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott
+function on a manifold, and let {lean}`K` be a division ring. Suppose that the piece $`S j`
+contributes $`d j (n - r j)` to the dimension of the relative homology in degree {lean}`n` of a band
+with a single critical value, for the pieces on that level with $`r j \le n`, as it does with $`d j`
+the Betti numbers of $`S j` and $`r j` its index when the negative normal bundle of $`S j` has a
+Thom class over {lean}`K`. Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone and let
+$`f^{-1}[a q, a (q + 1)]` be a critical band of {lean}`f`. On the first page of the spectral
+sequence of the filtration $`q \mapsto \{f \le a q\}` with coefficients in {lean}`K`, the object at
+$`(p, q)` with $`p + q = -n` has dimension $`\sum d j (n - r j)`, the sum running over the pieces
+with values in $`(a q, a (q + 1)]` with $`r j \le n`. -/
 theorem finrank_filteredSpaceSpectralSequence_page_two_X_of_finrank_sublevelPair
     (ha : Monotone a) {q : ℤ}
     (hcb : IsCriticalBand I f (a q) (a (q + 1))) (pq : ℤ × ℤ) (hq : pq.2 = q) (n : ℕ)
@@ -210,8 +223,8 @@ include hp
 omit [∀ j, FiniteDimensional ℝ (E' j)]
   [∀ j, IsManifold (J j) ∞ (S j)] [∀ j, (J j).Boundaryless] in
 open scoped Classical in
-/-- A nonzero object on the first page at `(p, q)` lies in a total degree `p + q = -n` whose
-count `cₙ = ∑ d j (n - r j)` is nonzero. -/
+/-- A nonzero object on the first page at $`(p, q)` lies in a total degree $`p + q = -n` whose
+count $`c_n = \sum d j (n - r j)` is nonzero. -/
 private theorem exists_sum_ne_zero_of_not_isZero_page_two_X
     (ha : Monotone a) {pq : ℤ × ℤ}
     (hcb : IsCriticalBand I f (a pq.2) (a (pq.2 + 1)))
@@ -249,8 +262,8 @@ include hlac
 omit [∀ j, FiniteDimensional ℝ (E' j)]
   [∀ j, IsManifold (J j) ∞ (S j)] [∀ j, (J j).Boundaryless] in
 open scoped Classical in
-/-- If of any two consecutive counts `cₙ = ∑ d j (n - r j)` one vanishes, of two positions of the
-first page whose total degrees differ by one, at least one carries the zero object. -/
+/-- If of any two consecutive counts $`c_n = \sum d j (n - r j)` one vanishes, of two positions of
+the first page whose total degrees differ by one, at least one carries the zero object. -/
 private theorem isZero_or_isZero_page_two_X
     (ha : IsCriticalBandCut I f a) {pq pq' : ℤ × ℤ}
     (hdeg : pq.1 + pq.2 + 1 = pq'.1 + pq'.2) :
@@ -270,14 +283,14 @@ private theorem isZero_or_isZero_page_two_X
 omit [∀ j, FiniteDimensional ℝ (E' j)]
   [∀ j, IsManifold (J j) ∞ (S j)] [∀ j, (J j).Boundaryless] in
 open scoped Classical in
-/-- **Lacunary degeneration from the dimensions of the bands.** Let the family `i j : S j → M`
-exhibit `f` as a proper Morse–Bott function on a boundaryless manifold, let `K` be a division ring,
-and suppose the piece `S j` contributes `d j (n - r j)` to the dimension of the relative homology
-in degree `n` of a band with a single critical value, for the pieces on that level with `r j ≤ n`.
-Let `a : ℤ → ℝ` be a critical-band cut of `f`, and write `cₙ = ∑ d j (n - r j)` over the pieces
-with `r j ≤ n`. If of any two consecutive counts `cₙ` and `cₙ₊₁` one vanishes, every differential
-on every page of the spectral sequence of the filtration `q ↦ {f ≤ a q}` with coefficients in `K`
-vanishes. -/
+/-- *Lacunary degeneration from the dimensions of the bands.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a proper Morse–Bott function on a boundaryless manifold, let {lean}`K` be a
+division ring, and suppose the piece $`S j` contributes $`d j (n - r j)` to the dimension of the
+relative homology in degree $`n` of a band with a single critical value, for the pieces on that
+level with $`r j \le n`. Let $`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f`,
+and write $`c_n = \sum d j (n - r j)` over the pieces with $`r j \le n`. If of any two consecutive
+counts $`c_n` and $`c_{n+1}` one vanishes, every differential on every page of the spectral sequence
+of the filtration $`q \mapsto \{f \le a q\}` with coefficients in {lean}`K` vanishes. -/
 theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_finrank_sublevelPair
     (ha : IsCriticalBandCut I f a) (r' : ℤ) (hr' : 2 ≤ r')
     (pq pq' : ℤ × ℤ) :
@@ -289,17 +302,18 @@ theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_finrank_sublevelPair
 omit hp [∀ j, FiniteDimensional ℝ (E' j)]
   [∀ j, IsManifold (J j) ∞ (S j)] [∀ j, (J j).Boundaryless] in
 open scoped Classical in
-/-- **The graded homology of a lacunary Morse–Bott function from the dimensions of the bands.** Let
-the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a boundaryless manifold,
-let `K` be a division ring, and suppose the piece `S j` contributes `d j (n - r j)` to the dimension
-of the relative homology in degree `n` of a band with a single critical value, for the pieces on
-that level with `r j ≤ n`. Let `a : ℤ → ℝ` be a critical-band cut of `f` starting below and ending
-above all values of `f`, and filter `Hₙ(M; K)` by the images `F_q Hₙ` of the homology of the
-sublevels `{f ≤ a q}`. If of any two consecutive counts `cₙ = ∑ d j (n - r j)` one vanishes, the
-graded piece `F_{q+1} Hₙ / F_q Hₙ` has dimension `∑ d j (n - r j)` over the pieces with values in
-`(a q, a (q + 1)]` with `r j ≤ n`. The graded piece is written as the cokernel of the inclusion
-`F_q Hₙ ⟶ F_{q+1} Hₙ` of the filtration of the abutment of the spectral sequence, which is `Hₙ(M)`
-in total degree `p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). -/
+/-- *The graded homology of a lacunary Morse–Bott function from the dimensions of the bands.* Let
+the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a boundaryless manifold,
+let {lean}`K` be a division ring, and suppose the piece $`S j` contributes $`d j (n - r j)` to the
+dimension of the relative homology in degree {lean}`n` of a band with a single critical value, for
+the pieces on that level with $`r j \le n`. Let $`a : \mathbb{Z} \to \mathbb{R}` be a critical-band
+cut of {lean}`f` starting below and ending above all values of {lean}`f`, and filter $`H_n(M; K)` by
+the images $`F_q H_n` of the homology of the sublevels $`\{f \le a q\}`. If of any two consecutive
+counts $`c_n = \sum d j (n - r j)` one vanishes, the graded piece $`F_{q+1} H_n / F_q H_n` has
+dimension $`\sum d j (n - r j)` over the pieces with values in $`(a q, a (q + 1)]` with
+$`r j \le n`. The graded piece is written as the cokernel of the inclusion
+$`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of the abutment of the spectral sequence,
+which is $`H_n(M)` in total degree $`p + q = -n` ({name}`TauCeti.chainFiltrationAbutmentIso`). -/
 theorem finrank_cokernel_abutmentFiltrationMap_of_finrank_sublevelPair
     (ha : IsCriticalBandCut I f a)
     {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁) (pq : ℤ × ℤ) (n : ℕ)
@@ -345,17 +359,17 @@ variable {P : ι → Type*} [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpac
 include hV
 
 open scoped Classical in
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function, in
-dimensions, with twisted coefficients.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott
-function on a compact boundaryless manifold, let `g j` be smooth fibre metrics on the normal bundles
-of the pieces, and let the negative normal spaces relative to `g j` have local frames of size
-`r j`, so that they form the negative normal bundle `ν⁻ j` of rank `r j`. Let `K` be any field,
-such as `ℚ`, let `a : ℤ → ℝ` be monotone and let `f⁻¹[a q, a (q + 1)]`
-be a critical band of `f`. On the first page of the spectral sequence of the filtration
-`q ↦ {f ≤ a q}` with coefficients in `K`, the object at `(p, q)` with `p + q = -n` has dimension
-`∑ dim H_{n - r j}(S j; o(ν⁻ j) ⊗ K)`, the sum running over the pieces with values in
-`(a q, a (q + 1)]` of index at most `n`, where `o(ν⁻ j)` is the orientation local system of
-`ν⁻ j`. -/
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function, in dimensions,
+with twisted coefficients.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott
+function on a compact boundaryless manifold, let $`g j` be smooth fibre metrics on the normal
+bundles of the pieces, and let the negative normal spaces relative to $`g j` have local frames of
+size $`r j`, so that they form the negative normal bundle $`\nu^- j` of rank $`r j`. Let {lean}`K`
+be any field, such as $`\mathbb{Q}`, let $`a : \mathbb{Z} \to \mathbb{R}` be monotone and let
+$`f^{-1}[a q, a (q + 1)]` be a critical band of {lean}`f`. On the first page of the spectral
+sequence of the filtration $`q \mapsto \{f \le a q\}` with coefficients in {lean}`K`, the object at
+$`(p, q)` with $`p + q = -n` has dimension $`\sum \dim H_{n - r j}(S j; o(\nu^- j) \otimes K)`, the
+sum running over the pieces with values in $`(a q, a (q + 1)]` of index at most {lean}`n`, where
+$`o(\nu^- j)` is the orientation local system of $`\nu^- j`. -/
 theorem finrank_filteredSpaceSpectralSequence_page_two_X_eq_sum_twistedBettiNumber
     (ha : Monotone a) {q : ℤ} (hband : IsCriticalBand I f (a q) (a (q + 1))) (pq : ℤ × ℤ)
     (hq : pq.2 = q) (n : ℕ) (hpq : pq.1 + pq.2 = -n) :
@@ -374,14 +388,15 @@ variable (hlac : ∀ n,
   ∑ j with r j ≤ n + 1, h.twistedBettiNumber (by simp) hdim g hV K j (n + 1 - r j) = 0)
 include hlac
 
-/-- **Lacunary degeneration with twisted coefficients.** Let the family `i j : S j → M` exhibit `f`
-as a Morse–Bott function on a compact boundaryless manifold, let `g j` be smooth fibre metrics on
-the normal bundles of the pieces, and let the negative normal spaces relative to `g j` have local
-frames of size `r j`, so that they form the negative normal bundle `ν⁻ j` of rank `r j`. Let `K` be
-any field, such as `ℚ`, and let `a : ℤ → ℝ` be a critical-band cut of
-`f`. Write `cₙ = ∑ dim H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces of index at most `n`. If of
-any two consecutive counts `cₙ` and `cₙ₊₁` one vanishes, every differential on every page of the
-spectral sequence of the filtration `q ↦ {f ≤ a q}` with coefficients in `K` vanishes. -/
+/-- *Lacunary degeneration with twisted coefficients.* Let the family $`i j : S j \to M` exhibit
+{lean}`f` as a Morse–Bott function on a compact boundaryless manifold, let $`g j` be smooth fibre
+metrics on the normal bundles of the pieces, and let the negative normal spaces relative to $`g j`
+have local frames of size $`r j`, so that they form the negative normal bundle $`\nu^- j` of rank
+$`r j`. Let {lean}`K` be any field, such as $`\mathbb{Q}`, and let $`a : \mathbb{Z} \to \mathbb{R}`
+be a critical-band cut of {lean}`f`. Write $`c_n = \sum \dim H_{n - r j}(S j; o(\nu^- j) \otimes K)`
+over the pieces of index at most $`n`. If of any two consecutive counts $`c_n` and $`c_{n+1}` one
+vanishes, every differential on every page of the spectral sequence of the filtration
+$`q \mapsto \{f \le a q\}` with coefficients in {lean}`K` vanishes. -/
 theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumber_eq_zero_or_eq_zero
     (ha : IsCriticalBandCut I f a) (r' : ℤ) (hr' : 2 ≤ r') (pq pq' : ℤ × ℤ) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of M) (ModuleCat.of K K)
@@ -394,18 +409,20 @@ theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_twistedBettiNumbe
 
 omit [CompactSpace M] in
 open scoped Classical in
-/-- **The graded homology of a lacunary Morse–Bott function with twisted coefficients.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a boundaryless manifold, let
-`g j` be smooth fibre metrics on the normal bundles of the pieces, and let the negative normal
-spaces relative to `g j` have local frames of size `r j`, so that they form the negative normal
-bundle `ν⁻ j` of rank `r j`. Let `K` be any field, such as `ℚ`, and let
-`a : ℤ → ℝ` be a critical-band cut of `f` starting below and ending above all values of `f`.
-Filter `Hₙ(M; K)` by the images `F_q Hₙ` of the homology of the sublevels `{f ≤ a q}`. If of any
-two consecutive counts `cₙ = ∑ dim H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` one vanishes, the graded piece
-`F_{q+1} Hₙ / F_q Hₙ` has dimension `∑ dim H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces with
-values in `(a q, a (q + 1)]` of index at most `n`. The graded piece is written as the cokernel of
-the inclusion `F_q Hₙ ⟶ F_{q+1} Hₙ` of the filtration of the abutment of the spectral sequence,
-which is `Hₙ(M)` in total degree `p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). -/
+/-- *The graded homology of a lacunary Morse–Bott function with twisted coefficients.* Let the
+family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a boundaryless manifold, let
+$`g j` be smooth fibre metrics on the normal bundles of the pieces, and let the negative normal
+spaces relative to $`g j` have local frames of size $`r j`, so that they form the negative normal
+bundle $`\nu^- j` of rank $`r j`. Let {lean}`K` be any field, such as $`\mathbb{Q}`, and let
+$`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f` starting below and ending above
+all values of {lean}`f`. Filter $`H_n(M; K)` by the images $`F_q H_n` of the homology of the
+sublevels $`\{f \le a q\}`. If of any two consecutive counts
+$`c_n = \sum \dim H_{n - r j}(S j; o(\nu^- j) \otimes K)` one vanishes, the graded piece
+$`F_{q+1} H_n / F_q H_n` has dimension $`\sum \dim H_{n - r j}(S j; o(\nu^- j) \otimes K)` over the
+pieces with values in $`(a q, a (q + 1)]` of index at most {lean}`n`. The graded piece is written as
+the cokernel of the inclusion $`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of the
+abutment of the spectral sequence, which is $`H_n(M)` in total degree $`p + q = -n`
+({name}`TauCeti.chainFiltrationAbutmentIso`). -/
 theorem finrank_cokernel_abutmentFiltrationMap_of_forall_twistedBettiNumber_eq_zero_or_eq_zero
     (ha : IsCriticalBandCut I f a) {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁)
     (pq : ℤ × ℤ) (n : ℕ) (hn' : pq.1 + pq.2 = -n) :
@@ -452,14 +469,14 @@ variable (h : IsMorseBottFamily i f) {r : ι → ℕ} (hr : ∀ j s, manifoldMor
 include h hr h2
 
 open scoped Classical in
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function in
-characteristic two.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a
-compact boundaryless manifold, the piece `S j` having index `r j`, and let `K` be a field of
-characteristic two, such as `ZMod 2`. Let `a : ℤ → ℝ` be monotone and let
-`f⁻¹[a q, a (q + 1)]` be a critical band of `f`. On the first page of the spectral sequence of the
-filtration `q ↦ {f ≤ a q}` with coefficients in `K`, the object at `(p, q)` with `p + q = -n` has
-dimension `∑ b_{n - r j}(S j; K)`, the sum running over the pieces with values in
-`(a q, a (q + 1)]` of index at most `n`. -/
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function in
+characteristic two.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on
+a compact boundaryless manifold, the piece $`S j` having index $`r j`, and let {lean}`K` be a field
+of characteristic two, such as {lean}`ZMod 2`. Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone and
+let $`f^{-1}[a q, a (q + 1)]` be a critical band of {lean}`f`. On the first page of the spectral
+sequence of the filtration $`q \mapsto \{f \le a q\}` with coefficients in {lean}`K`, the object at
+$`(p, q)` with $`p + q = -n` has dimension $`\sum b_{n - r j}(S j; K)`, the sum running over the
+pieces with values in $`(a q, a (q + 1)]` of index at most {lean}`n`. -/
 theorem finrank_filteredSpaceSpectralSequence_page_two_X (ha : Monotone a) {q : ℤ}
     (hband : IsCriticalBand I f (a q) (a (q + 1))) (pq : ℤ × ℤ) (hq : pq.2 = q) (n : ℕ)
     (hpq : pq.1 + pq.2 = -n) :
@@ -476,12 +493,13 @@ variable (hlac : ∀ n, ∑ j with r j ≤ n, bettiNumber K (S j) (n - r j) = 0 
   ∑ j with r j ≤ n + 1, bettiNumber K (S j) (n + 1 - r j) = 0)
 include hlac
 
-/-- **Lacunary degeneration in characteristic two.** Let the family `i j : S j → M` exhibit `f` as a
-Morse–Bott function on a compact boundaryless manifold, the piece `S j` having index `r j`, let
-`K` be a field of characteristic two, such as `ZMod 2`, and let `a : ℤ → ℝ` be a critical-band
-cut of `f`. Write `cₙ = ∑ b_{n - r j}(S j; K)` over the pieces of index at most `n`. If of any two
-consecutive counts `cₙ` and `cₙ₊₁` one vanishes, every differential on every page of the spectral
-sequence of the filtration `q ↦ {f ≤ a q}` with coefficients in `K` vanishes. -/
+/-- *Lacunary degeneration in characteristic two.* Let the family $`i j : S j \to M` exhibit
+{lean}`f` as a Morse–Bott function on a compact boundaryless manifold, the piece $`S j` having index
+$`r j`, let {lean}`K` be a field of characteristic two, such as {lean}`ZMod 2`, and let
+$`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f`. Write
+$`c_n = \sum b_{n - r j}(S j; K)` over the pieces of index at most $`n`. If of any two consecutive
+counts $`c_n` and $`c_{n+1}` one vanishes, every differential on every page of the spectral sequence
+of the filtration $`q \mapsto \{f \le a q\}` with coefficients in {lean}`K` vanishes. -/
 theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zero
     (ha : IsCriticalBandCut I f a) (r' : ℤ) (hr' : 2 ≤ r') (pq pq' : ℤ × ℤ) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of M) (ModuleCat.of K K)
@@ -494,16 +512,17 @@ theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_eq_zero_or_eq_zer
 
 omit [CompactSpace M] in
 open scoped Classical in
-/-- **The graded homology of a lacunary Morse–Bott function in characteristic two.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a boundaryless manifold, the piece
-`S j` having index `r j`, let `K` be a field of characteristic two, such as `ZMod 2`, and let
-`a : ℤ → ℝ` be a critical-band cut of `f` starting below and ending above all values of `f`.
-Filter `Hₙ(M; K)` by the images `F_q Hₙ` of the homology of the sublevels `{f ≤ a q}`. If of any
-two consecutive counts `cₙ = ∑ b_{n - r j}(S j; K)` one vanishes, the graded piece
-`F_{q+1} Hₙ / F_q Hₙ` has dimension `∑ b_{n - r j}(S j; K)` over the pieces with values in
-`(a q, a (q + 1)]` of index at most `n`. The graded piece is written as the cokernel of the
-inclusion `F_q Hₙ ⟶ F_{q+1} Hₙ` of the filtration of the abutment of the spectral sequence, which
-is `Hₙ(M)` in total degree `p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). -/
+/-- *The graded homology of a lacunary Morse–Bott function in characteristic two.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a boundaryless manifold, the piece
+$`S j` having index $`r j`, let {lean}`K` be a field of characteristic two, such as {lean}`ZMod 2`,
+and let $`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f` starting below and
+ending above all values of {lean}`f`. Filter $`H_n(M; K)` by the images $`F_q H_n` of the homology
+of the sublevels $`\{f \le a q\}`. If of any two consecutive counts
+$`c_n = \sum b_{n - r j}(S j; K)` one vanishes, the graded piece $`F_{q+1} H_n / F_q H_n` has
+dimension $`\sum b_{n - r j}(S j; K)` over the pieces with values in $`(a q, a (q + 1)]` of index at
+most {lean}`n`. The graded piece is written as the cokernel of the inclusion
+$`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of the abutment of the spectral sequence,
+which is $`H_n(M)` in total degree $`p + q = -n` ({name}`TauCeti.chainFiltrationAbutmentIso`). -/
 theorem finrank_cokernel_abutmentFiltrationMap_of_forall_eq_zero_or_eq_zero
     (ha : IsCriticalBandCut I f a) {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁)
     (pq : ℤ × ℤ) (n : ℕ) (hn : pq.1 + pq.2 = -n) :
@@ -561,8 +580,9 @@ include hn h in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [∀ j, FiniteDimensional ℝ (E' j)]
   [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless] in
 /-- A sum over the pieces of a Morse–Bott function on a compact manifold splits over the bands of a
-monotone `a : ℤ → ℝ` running from below to above all values of `f`: each piece takes a single
-value, which lies in exactly one of the bands `(a q, a (q + 1)]`, `q₀ ≤ q < q₁`. -/
+monotone $`a : \mathbb{Z} \to \mathbb{R}` running from below to above all values of {lean}`f`: each
+piece takes a single value, which lies in exactly one of the bands $`(a q, a (q + 1)]`,
+$`q_0 \le q < q_1`. -/
 private theorem sum_Ico_finsum_mem_Ioc_eq_finsum [CompactSpace M] (ha : Monotone a) {q₀ q₁ : ℤ}
     (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁) (p : ι → Prop) (t : ι → ℕ) :
     ∑ q ∈ Finset.Ico q₀ q₁, ∑ᶠ j ∈ {j | (∀ s, f (i j s) ∈ Ioc (a q) (a (q + 1))) ∧ p j}, t j =
@@ -603,22 +623,24 @@ include hV hlac
 
 variable [IsNoetherianRing K] [HasRankNullity.{u} K]
 
-/-- **The ranks of the graded homology of a lacunary Morse–Bott function.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a Hausdorff second-countable boundaryless
-manifold, with pieces modelled on boundaryless models, let `g j` be smooth fibre metrics on the
-normal bundles of the pieces, and let the negative normal spaces relative to `g j` have continuous
-local frames indexed by a finite type `κ j`, so that they form the negative normal bundle `ν⁻ j` of
-rank `|κ j|`, the index of the piece. Let `K` be a commutative noetherian ring with the rank-nullity
-property (`HasRankNullity`), for instance `ℤ` or a field, and let `a : ℤ → ℝ` be a critical-band
-cut of `f` starting below and ending above all values of `f`. Filter `Hₙ(M; K)` by the images
-`F_q Hₙ` of the homology of the sublevels `{f ≤ a q}`. Suppose that for every `n`, either
-`H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n`, or
-`H_{n + 1 - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n + 1`. Then the graded
-piece `F_{q+1} Hₙ / F_q Hₙ` has rank the sum of the ranks of the twisted homologies
-`H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)` over the pieces with values in `(a q, a (q + 1)]` of index at most
-`n`. The graded piece is written as the cokernel of the inclusion `F_q Hₙ ⟶ F_{q+1} Hₙ` of the
-filtration of the abutment of the spectral sequence, which is `Hₙ(M)` in total degree
-`p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). -/
+/-- *The ranks of the graded homology of a lacunary Morse–Bott function.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a Hausdorff second-countable
+boundaryless manifold, with pieces modelled on boundaryless models, let $`g j` be smooth fibre
+metrics on the normal bundles of the pieces, and let the negative normal spaces relative to $`g j`
+have continuous local frames indexed by a finite type $`\kappa j`, so that they form the negative
+normal bundle $`\nu^- j` of rank $`|\kappa j|`, the index of the piece. Let {lean}`K` be a
+commutative noetherian ring with the rank-nullity property ({name}`HasRankNullity`), for instance
+$`\mathbb{Z}` or a field, and let $`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of
+{lean}`f` starting below and ending above all values of {lean}`f`. Filter $`H_n(M; K)` by the images
+$`F_q H_n` of the homology of the sublevels $`\{f \le a q\}`. Suppose that for every {lean}`n`,
+either $`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most
+{lean}`n`, or $`H_{n + 1 - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at
+most $`n + 1`. Then the graded piece $`F_{q+1} H_n / F_q H_n` has rank the sum of the ranks of the
+twisted homologies $`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)` over the pieces with values in
+$`(a q, a (q + 1)]` of index at most {lean}`n`. The graded piece is written as the cokernel of the
+inclusion $`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of the abutment of the spectral
+sequence, which is $`H_n(M)` in total degree $`p + q = -n`
+({name}`TauCeti.chainFiltrationAbutmentIso`). -/
 theorem finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_or_isZero
     (ha : IsCriticalBandCut I f a) {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁)
     (pq : ℤ × ℤ) (n : ℕ) (hpq : pq.1 + pq.2 = -n) :
@@ -648,19 +670,21 @@ theorem finrank_cokernel_abutmentFiltrationMap_of_forall_isZero_twistedHomology_
   rw [ModuleCat.finrank_eq_sum_of_iso_sigma e, ← finsum_eq_sum_of_fintype]
   exact finsum_set_coe_eq_finsum_mem (s := {j | p j}) (f := fun j ↦ finrank K (W j))
 
-/-- **The ranks of the homology of a lacunary Morse–Bott function.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact Hausdorff second-countable
-boundaryless manifold, with pieces modelled on boundaryless models, let `g j` be smooth fibre
-metrics on the normal bundles of the pieces, and let the negative normal spaces relative to `g j`
-have continuous local frames indexed by a finite type `κ j`, so that they form the negative normal
-bundle `ν⁻ j` of rank `|κ j|`, the index of the piece. Let `K` be a commutative noetherian ring with
-the rank-nullity property (`HasRankNullity`), for instance `ℤ` or a field. Suppose that for every
-`n`, either `H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n`, or
-`H_{n + 1 - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n + 1`. Then
-`rank Hₙ(M; K) = ∑ rank H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)`, the sum running over the pieces of index
-at most `n`. No orientation of the bundles `ν⁻ j` is assumed. Over `ℤ` the hypothesis asks for the
-vanishing of groups, so it sees their torsion: a piece whose twisted homology is a nonzero torsion
-group in some degree counts as present there, although it contributes nothing to the rank. -/
+/-- *The ranks of the homology of a lacunary Morse–Bott function.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a compact Hausdorff second-countable boundaryless
+manifold, with pieces modelled on boundaryless models, let $`g j` be smooth fibre metrics on the
+normal bundles of the pieces, and let the negative normal spaces relative to $`g j` have continuous
+local frames indexed by a finite type $`\kappa j`, so that they form the negative normal bundle
+$`\nu^- j` of rank $`|\kappa j|`, the index of the piece. Let {lean}`K` be a commutative noetherian
+ring with the rank-nullity property ({name}`HasRankNullity`), for instance $`\mathbb{Z}` or a field.
+Suppose that for every {lean}`n`, either $`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for
+every piece of index at most {lean}`n`, or $`H_{n + 1 - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0`
+for every piece of index at most $`n + 1`. Then
+$`\operatorname{rank} H_n(M; K) = \sum \operatorname{rank} H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)`,
+the sum running over the pieces of index at most {lean}`n`. No orientation of the bundles $`\nu^- j`
+is assumed. Over $`\mathbb{Z}` the hypothesis asks for the vanishing of groups, so it sees their
+torsion: a piece whose twisted homology is a nonzero torsion group in some degree counts as present
+there, although it contributes nothing to the rank. -/
 theorem finrank_singularHomology_eq_finsum_finrank_twistedHomology_of_forall_isZero_or_isZero
     [CompactSpace M] (n : ℕ) :
     finrank K (((singularHomologyFunctor (ModuleCat.{u} K) n).obj (ModuleCat.of K K)).obj

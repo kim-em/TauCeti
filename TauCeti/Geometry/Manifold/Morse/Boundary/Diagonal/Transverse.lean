@@ -6,101 +6,131 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse Y-flow lines: the Morse–Smale condition for three pseudo-gradients
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M` of dimension
-`n`, with pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them. The Morse cup product counts the
-Y-shaped flow lines from a critical point `p` of `f₀` to critical points `q` of `f₁` and `r` of
-`f₂`, recorded by their vertices: the points of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` (`TauCeti.IsAdaptedPseudoGradient.morseYSlice`).
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M` of
+dimension $`n`, with pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them. The Morse cup
+product counts the Y-shaped flow lines from a critical point $`p` of $`f_0` to critical points $`q`
+of $`f_1` and $`r` of $`f_2`, recorded by their vertices: the points of the Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSlice`).
 
-The triple `(X₀, X₁, X₂)` is **Morse–Smale**
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`) when, at each point `y` of each Y-slice
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)`, the tangent spaces `U`, `S₁` and `S₂` of the three
-manifolds at `y` satisfy `U + S₁ = T_y M` and `(U ∩ S₁) + S₂ = T_y M`. In a modular lattice the
-two conditions together are symmetric in `S₁` and `S₂`
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_comm`); in finite dimension they say that the
-codimension of `U ∩ S₁ ∩ S₂` is the sum of the codimensions of `U`, `S₁` and `S₂`, that is, that
-`W^u_{X₀}(a) × W^s_{X₁}(b) × W^s_{X₂}(c)` is transverse in `M × M × M` to the small diagonal. This
-is the transversality condition under which the Y-flow lines are counted.
+The triple $`(X_0, X_1, X_2)` is *Morse–Smale*
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`) when, at each point $`y` of each
+Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)`, the tangent spaces $`U`, $`S_1` and
+$`S_2` of the three manifolds at $`y` satisfy $`U + S_1 = T_y M` and $`(U \cap S_1) + S_2 = T_y M`.
+In a modular lattice the two conditions together are symmetric in $`S_1` and $`S_2`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_comm`); in finite dimension they say
+that the codimension of $`U \cap S_1 \cap S_2` is the sum of the codimensions of $`U`, $`S_1` and
+$`S_2`, that is, that $`W^u_{X_0}(a) \times W^s_{X_1}(b) \times W^s_{X_2}(c)` is transverse in
+$`M \times M \times M` to the small diagonal. This is the transversality condition under which the
+Y-flow lines are counted.
 
-For a Morse–Smale triple the following hold, for critical points `a`, `b` and `c` of `f₀`, `f₁`
-and `f₂`, the Morse indices being taken for these functions:
+For a Morse–Smale triple the following hold, for critical points $`a`, $`b` and $`c` of $`f_0`,
+$`f_1` and $`f_2`, the Morse indices being taken for these functions:
 
-* **Dimension.** The Y-slice is flattened near each of its points by a chart of the maximal atlas
-  onto `U ∩ S₁ ∩ S₂`, and is a smooth manifold of dimension `ind a - ind b - ind c`
-  (`IsMorseSmaleTriple.exists_morseYSlice_isManifold`). In particular it is empty unless
-  `ind b + ind c ≤ ind a` (`IsMorseSmaleTriple.manifoldMorseIndex_add_le`), and discrete when
-  `ind a = ind b + ind c`.
-* **Breaking.** If `X₀`, `X₁` and `X₂` are moreover Morse–Smale, a limit of points of the Y-slice
-  from `p` to `q` and `r` lies in the Y-slice from `a` to `b` and `c`, where the root can only
-  break downwards (`a = p` or `ind a < ind p`) and each leaf only upwards (`b = q` or
-  `ind q < ind b`, and `c = r` or `ind r < ind c`)
-  (`IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure`).
-* **Finiteness.** Hence when `ind p ≤ ind q + ind r` the Y-slice is finite
-  (`IsMorseSmaleTriple.finite_morseYSlice`): the rigid Y-flow lines are finitely many, so the
-  coefficients of the Morse diagonal `TauCeti.morseDiagonalMap` of the Y-slices are their numbers
-  modulo two.
-* **One-dimensional ends.** When `ind p = ind q + ind r + 1`, the Y-slice is one-dimensional, and
-  its closure adds only Y-flow lines broken once, along the root, along the first leaf or along the
-  second leaf (`IsMorseSmaleTriple.closure_morseYSlice_subset`). These are the three kinds of
-  broken Y-flow lines whose total number decides the Leibniz rule of the cup product.
+* *Dimension.* The Y-slice is flattened near each of its points by a chart of the maximal atlas onto
+  $`U \cap S_1 \cap S_2`, and is a smooth manifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_morseYSlice_isManifold)}`IsMorseSmaleTriple.exists_morseYSlice_isManifold`).
+  In particular it is empty unless
+  $`\operatorname{ind}(b) + \operatorname{ind}(c) \le \operatorname{ind}(a)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.manifoldMorseIndex_add_le)}`IsMorseSmaleTriple.manifoldMorseIndex_add_le`),
+  and discrete when $`\operatorname{ind}(a) = \operatorname{ind}(b) + \operatorname{ind}(c)`.
+* *Breaking.* If $`X_0`, $`X_1` and $`X_2` are moreover Morse–Smale, a limit of points of the
+  Y-slice from $`p` to $`q` and $`r` lies in the Y-slice from $`a` to $`b` and $`c`, where the root
+  can only break downwards ($`a = p` or $`\operatorname{ind}(a) < \operatorname{ind}(p)`) and each
+  leaf only upwards ($`b = q` or $`\operatorname{ind}(q) < \operatorname{ind}(b)`, and $`c = r` or
+  $`\operatorname{ind}(r) < \operatorname{ind}(c)`)
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure)}`IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure`).
+* *Finiteness.* Hence when
+  $`\operatorname{ind}(p) \le \operatorname{ind}(q) + \operatorname{ind}(r)` the Y-slice is finite
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.finite_morseYSlice)}`IsMorseSmaleTriple.finite_morseYSlice`):
+  the rigid Y-flow lines are finitely many, so the coefficients of the Morse diagonal
+  {name}`TauCeti.morseDiagonalMap` of the Y-slices are their numbers modulo two.
+* *One-dimensional ends.* When
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the Y-slice is
+  one-dimensional, and its closure adds only Y-flow lines broken once, along the root, along the
+  first leaf or along the second leaf
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.closure_morseYSlice_subset)}`IsMorseSmaleTriple.closure_morseYSlice_subset`).
+  These are the three kinds of broken Y-flow lines whose total number decides the Leibniz rule of
+  the cup product.
 
 With the finiteness of the rigid Y-slices, the algebraic criterion of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic` holds without a finiteness hypothesis:
-for a Morse–Smale triple of Morse–Smale pseudo-gradients, the Morse diagonal of the Y-slices is a
-chain map, and its cup product satisfies the Leibniz rule `δ(a ∪ b) = δa ∪ b + a ∪ δb`, exactly
-when the broken Y-flow lines between any three critical points are evenly many in total
-(`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff`,
-`IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff`). That they are, because they are
-the ends of the compactified one-dimensional Y-slices, needs the gluing of Y-flow lines and is
-proved in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ChainMap`
-(`IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`).
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic` holds without a finiteness
+hypothesis: for a Morse–Smale triple of Morse–Smale pseudo-gradients, the Morse diagonal of the
+Y-slices is a chain map, and its cup product satisfies the Leibniz rule
+$`\delta(a \cup b) = \delta a \cup b + a \cup \delta b`, exactly when the broken Y-flow lines
+between any three critical points are evenly many in total
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff)}`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff)}`IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff`).
+That they are, because they are the ends of the compactified one-dimensional Y-slices, needs the
+gluing of Y-flow lines and is proved in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ChainMap`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ChainMap")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.even_ncard_root_add_ncard_firstLeaf_add_ncard_secondLeaf`).
 
 The arguments follow those for a pair of pseudo-gradients in
-`TauCeti.Geometry.Manifold.Morse.Stable.Pair`: the Y-slice is the intersection of the transverse
-pair intersection `W^u_{X₀}(a) ∩ W^s_{X₁}(b)` with `W^s_{X₂}(c)`, and each of the three edges
-breaks as the corresponding unstable or stable manifold does.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Pair`: the Y-slice is the intersection of
+the transverse pair intersection $`W^u_{X_0}(a) \cap W^s_{X_1}(b)` with $`W^s_{X_2}(c)`, and each of
+the three edges breaks as the corresponding unstable or stable manifold does.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmaleTriple`: the Morse–Smale condition for a triple of pseudo-gradients, with its
-  unfolding `isMorseSmaleTriple_iff`, its pointwise form
-  `IsMorseSmaleTriple.span_mtangentConeAt_sup_eq_top_and_inf_sup_eq_top`, and the exchange of the
-  two leaves `IsMorseSmaleTriple.swap` and `isMorseSmaleTriple_comm`.
-* `IsMorseSmaleTriple.exists_isSliceChart_morseYSlice`,
-  `IsMorseSmaleTriple.span_mtangentConeAt_morseYSlice` and
-  `IsMorseSmaleTriple.finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex`: the Y-slice
-  is flattened onto the intersection of the three tangent spaces, of dimension
-  `ind a - ind b - ind c`. Each specializes the lemma of the same name in
-  `TauCeti.IsAdaptedPseudoGradient`, which assumes the transversality only at the point considered.
-* `IsMorseSmaleTriple.exists_morseYSlice_isManifold`: the Y-slice is a smooth manifold of dimension
-  `ind a - ind b - ind c`.
-* `IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet` and
-  `IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet`: at a rigid Y-flow line, the
-  intersection of the two leaf stable manifolds, or of the root unstable manifold with one leaf
-  stable manifold, is flattened by a chart and transverse to the remaining manifold. These are the
-  transverse sets into which broken flow lines and trees are glued.
-* `IsMorseSmaleTriple.manifoldMorseIndex_add_le`, `IsMorseSmaleTriple.morseYSlice_eq_empty` and
-  `IsMorseSmaleTriple.isDiscrete_morseYSlice`: the index count.
-* `IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure`,
-  `IsMorseSmaleTriple.isClosed_morseYSlice`, `IsMorseSmaleTriple.finite_morseYSlice` and
-  `IsMorseSmaleTriple.closure_morseYSlice_subset`: breaking, finiteness of the rigid Y-slices and
-  the ends of the one-dimensional ones.
-* `IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff` and
-  `IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff`: the chain-map and Leibniz
-  criteria for the Y-slices of a Morse–Smale triple.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple)}`IsMorseSmaleTriple`: the
+  Morse–Smale condition for a triple of pseudo-gradients, with its unfolding
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_iff)}`isMorseSmaleTriple_iff`,
+  its pointwise form
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.span_mtangentConeAt_sup_eq_top_and_inf_sup_eq_top)}`IsMorseSmaleTriple.span_mtangentConeAt_sup_eq_top_and_inf_sup_eq_top`,
+  and the exchange of the two leaves
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.swap)}`IsMorseSmaleTriple.swap`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_comm)}`isMorseSmaleTriple_comm`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isSliceChart_morseYSlice)}`IsMorseSmaleTriple.exists_isSliceChart_morseYSlice`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.span_mtangentConeAt_morseYSlice)}`IsMorseSmaleTriple.span_mtangentConeAt_morseYSlice`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex)}`IsMorseSmaleTriple.finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex`:
+  the Y-slice is flattened onto the intersection of the three tangent spaces, of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`. Each specializes the
+  lemma of the same name in {name}`TauCeti.IsAdaptedPseudoGradient`, which assumes the
+  transversality only at the point considered.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_morseYSlice_isManifold)}`IsMorseSmaleTriple.exists_morseYSlice_isManifold`:
+  the Y-slice is a smooth manifold of dimension
+  $`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet)}`IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet)}`IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet`:
+  at a rigid Y-flow line, the intersection of the two leaf stable manifolds, or of the root unstable
+  manifold with one leaf stable manifold, is flattened by a chart and transverse to the remaining
+  manifold. These are the transverse sets into which broken flow lines and trees are glued.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.manifoldMorseIndex_add_le)}`IsMorseSmaleTriple.manifoldMorseIndex_add_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseYSlice_eq_empty)}`IsMorseSmaleTriple.morseYSlice_eq_empty`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.isDiscrete_morseYSlice)}`IsMorseSmaleTriple.isDiscrete_morseYSlice`:
+  the index count.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure)}`IsMorseSmaleTriple.exists_mem_morseYSlice_of_mem_closure`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.isClosed_morseYSlice)}`IsMorseSmaleTriple.isClosed_morseYSlice`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.finite_morseYSlice)}`IsMorseSmaleTriple.finite_morseYSlice`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.closure_morseYSlice_subset)}`IsMorseSmaleTriple.closure_morseYSlice_subset`:
+  breaking, finiteness of the rigid Y-slices and the ends of the one-dimensional ones.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff)}`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary_eq_iff`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff)}`IsMorseSmaleTriple.morseCupProduct_comp_morseBoundary_eq_iff`:
+  the chain-map and Leibniz criteria for the Y-slices of a Morse–Smale triple.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (transversality, compactness and the
   boundary of the moduli spaces of Y-shaped flow trees).
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Lecture Notes Ser. 18, Seoul Nat. Univ., 1993, 1–102 (the Morse cup
   product by counting Y-shaped flow lines).
 -/
@@ -119,13 +149,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-- **The Morse–Smale condition for a triple of pseudo-gradients** `X₀`, `X₁` and `X₂`, adapted to
-`f₀`, `f₁` and `f₂`: at each point `y` of each Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)`,
-the tangent spaces `U`, `S₁` and `S₂` of `W^u_{X₀}(a)`, `W^s_{X₁}(b)` and `W^s_{X₂}(c)` at `y`
-satisfy `U + S₁ = T_y M` and `(U ∩ S₁) + S₂ = T_y M`. Together these say that the codimension of
-`U ∩ S₁ ∩ S₂` is the sum of those of `U`, `S₁` and `S₂`; the condition is symmetric in the two
-leaves (`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_comm`). Only critical points `a`, `b`
-and `c` matter, since the other unstable and stable manifolds are empty. -/
+/-- *The Morse–Smale condition for a triple of pseudo-gradients* {lean}`X₀`, {lean}`X₁` and
+{lean}`X₂`, adapted to {lean}`f₀`, {lean}`f₁` and {lean}`f₂`: at each point $`y` of each Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)`, the tangent spaces $`U`, $`S_1` and $`S_2` of
+$`W^u_{X_0}(a)`, $`W^s_{X_1}(b)` and $`W^s_{X_2}(c)` at $`y` satisfy $`U + S_1 = T_y M` and
+$`(U \cap S_1) + S_2 = T_y M`. Together these say that the codimension of $`U \cap S_1 \cap S_2` is
+the sum of those of $`U`, $`S_1` and $`S_2`; the condition is symmetric in the two leaves
+({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_comm`). Only critical points $`a`,
+$`b` and $`c` matter, since the other unstable and stable manifolds are empty. -/
 def IsMorseSmaleTriple (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hX₂ : IsAdaptedPseudoGradient f₂ X₂) : Prop :=
   ∀ ⦃a b c y : M⦄, y ∈ hX₀.morseYSlice hX₁ hX₂ a b c →
@@ -135,7 +166,7 @@ def IsMorseSmaleTriple (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
           Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₁.flow.stableSet b) y) ⊔
         Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₂.flow.stableSet c) y) = ⊤
 
-/-- The unfolding of `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`. -/
+/-- The unfolding of {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`. -/
 theorem isMorseSmaleTriple_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hX₂ : IsAdaptedPseudoGradient f₂ X₂} :
     IsMorseSmaleTriple hX₀ hX₁ hX₂ ↔ ∀ ⦃a b c y : M⦄, y ∈ hX₀.morseYSlice hX₁ hX₂ a b c →
@@ -151,8 +182,8 @@ namespace IsMorseSmaleTriple
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂}
 
-/-- **Exchanging the leaves of a Morse–Smale triple.** If `(X₀, X₁, X₂)` is Morse–Smale, so is
-`(X₀, X₂, X₁)`. -/
+/-- *Exchanging the leaves of a Morse–Smale triple.* If $`(X_0, X_1, X_2)` is Morse–Smale, so is
+$`(X_0, X_2, X_1)`. -/
 theorem swap (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) : IsMorseSmaleTriple hX₀ hX₂ hX₁ := by
   intro a c b y hy
   rw [hX₀.morseYSlice_comm hX₁ hX₂] at hy
@@ -166,8 +197,8 @@ theorem swap (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) : IsMorseSmaleTriple hX�
 
 end IsMorseSmaleTriple
 
-/-- **Exchanging the leaves of a Morse–Smale triple.** The triple `(X₀, X₁, X₂)` is Morse–Smale
-exactly when `(X₀, X₂, X₁)` is. -/
+/-- *Exchanging the leaves of a Morse–Smale triple.* The triple $`(X_0, X_1, X_2)` is Morse–Smale
+exactly when $`(X_0, X_2, X_1)` is. -/
 theorem isMorseSmaleTriple_comm {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hX₂ : IsAdaptedPseudoGradient f₂ X₂} :
     IsMorseSmaleTriple hX₀ hX₂ hX₁ ↔ IsMorseSmaleTriple hX₀ hX₁ hX₂ :=
@@ -208,11 +239,12 @@ private theorem exists_isSliceChart_morseYSlice_and_span_mtangentConeAt
     (by simp) hq₁ hq₂ hs₁ hs₂ hy₁ hy₂ (hT ▸ h₂)
   exact ⟨⟨q, hyq, hq, hs⟩, hT'⟩
 
-/-- **Transverse Y-slices are embedded submanifolds.** Let `X₀`, `X₁` and `X₂` be pseudo-gradients
-adapted to `f₀`, `f₁` and `f₂`, with `f₀` Morse. If at a point `y` of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` the tangent spaces `U`, `S₁` and `S₂` of the three
-manifolds satisfy `U + S₁ = T_y M` and `(U ∩ S₁) + S₂ = T_y M`, then near `y` a chart of the
-maximal atlas flattens this Y-slice onto `U ∩ S₁ ∩ S₂`. -/
+/-- *Transverse Y-slices are embedded submanifolds.* Let {lean}`X₀`, {lean}`X₁` and {lean}`X₂` be
+pseudo-gradients adapted to {lean}`f₀`, {lean}`f₁` and {lean}`f₂`, with {lean}`f₀` Morse. If at a
+point {lean}`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` the tangent spaces $`U`,
+$`S_1` and $`S_2` of the three manifolds satisfy $`U + S_1 = T_y M` and
+$`(U \cap S_1) + S_2 = T_y M`, then near {lean}`y` a chart of the maximal atlas flattens this
+Y-slice onto $`U \cap S_1 \cap S_2`. -/
 theorem exists_isSliceChart_morseYSlice (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c)
     (h₁ : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₀.flow.unstableSet a) y) ⊔
@@ -228,11 +260,12 @@ theorem exists_isSliceChart_morseYSlice (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
           Submodule ℝ E) : Set E) (hX₀.morseYSlice hX₁ hX₂ a b c) :=
   (hX₀.exists_isSliceChart_morseYSlice_and_span_mtangentConeAt hX₁ hX₂ hf₀ hy h₁ h₂).1
 
-/-- **The tangent space of a transverse Y-slice.** Let `X₀`, `X₁` and `X₂` be pseudo-gradients
-adapted to `f₀`, `f₁` and `f₂`, with `f₀` Morse. If at a point `y` of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` the tangent spaces `U`, `S₁` and `S₂` of the three
-manifolds satisfy `U + S₁ = T_y M` and `(U ∩ S₁) + S₂ = T_y M`, then the tangent space of this
-Y-slice at `y` is `U ∩ S₁ ∩ S₂`. -/
+/-- *The tangent space of a transverse Y-slice.* Let {lean}`X₀`, {lean}`X₁` and {lean}`X₂` be
+pseudo-gradients adapted to {lean}`f₀`, {lean}`f₁` and {lean}`f₂`, with {lean}`f₀` Morse. If at a
+point {lean}`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` the tangent spaces $`U`,
+$`S_1` and $`S_2` of the three manifolds satisfy $`U + S_1 = T_y M` and
+$`(U \cap S_1) + S_2 = T_y M`, then the tangent space of this Y-slice at {lean}`y` is
+$`U \cap S_1 \cap S_2`. -/
 theorem span_mtangentConeAt_morseYSlice (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c)
     (h₁ : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₀.flow.unstableSet a) y) ⊔
@@ -246,12 +279,14 @@ theorem span_mtangentConeAt_morseYSlice (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
         Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₂.flow.stableSet c) y) :=
   (hX₀.exists_isSliceChart_morseYSlice_and_span_mtangentConeAt hX₁ hX₂ hf₀ hy h₁ h₂).2
 
-/-- **A transverse Y-slice has dimension `ind a - ind b - ind c`.** Let `X₀`, `X₁` and `X₂` be
-pseudo-gradients adapted to `f₀`, `f₁` and `f₂`, with `f₀` Morse. If at a point `y` of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` the tangent spaces `U`, `S₁` and `S₂` of the three
-manifolds satisfy `U + S₁ = T_y M` and `(U ∩ S₁) + S₂ = T_y M`, then the tangent space of this
-Y-slice at `y` has dimension `ind a - ind b - ind c`, the indices being taken for `f₀`, `f₁` and
-`f₂`. -/
+/-- *A transverse Y-slice has dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`.* Let {lean}`X₀`,
+{lean}`X₁` and {lean}`X₂` be pseudo-gradients adapted to {lean}`f₀`, {lean}`f₁` and {lean}`f₂`, with
+{lean}`f₀` Morse. If at a point {lean}`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` the
+tangent spaces $`U`, $`S_1` and $`S_2` of the three manifolds satisfy $`U + S_1 = T_y M` and
+$`(U \cap S_1) + S_2 = T_y M`, then the tangent space of this Y-slice at {lean}`y` has dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`, the indices being taken
+for {lean}`f₀`, {lean}`f₁` and {lean}`f₂`. -/
 theorem finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c)
     (h₁ : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₀.flow.unstableSet a) y) ⊔
@@ -284,7 +319,7 @@ namespace IsMorseSmaleTriple
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂}
 
-/-- **The pointwise elimination rule for `IsMorseSmaleTriple`.** For a Morse–Smale triple, at a
+/-- *The pointwise elimination rule for {name}`IsMorseSmaleTriple`.* For a Morse–Smale triple, at a
 point of a Y-slice the unstable manifold of the root and the stable manifold of the first leaf are
 transverse, and their intersection is transverse to the stable manifold of the second leaf. -/
 theorem span_mtangentConeAt_sup_eq_top_and_inf_sup_eq_top (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
@@ -296,9 +331,10 @@ theorem span_mtangentConeAt_sup_eq_top_and_inf_sup_eq_top (h : IsMorseSmaleTripl
         Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₂.flow.stableSet c) y) = ⊤ :=
   h hy
 
-/-- **Transverse Y-slices are embedded submanifolds.** For a Morse–Smale triple, near each point
-`y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` a chart of the maximal atlas flattens this Y-slice
-onto the intersection of the tangent spaces of the three manifolds at `y`. -/
+/-- *Transverse Y-slices are embedded submanifolds.* For a Morse–Smale triple, near each point
+{lean}`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` a chart of the maximal atlas
+flattens this Y-slice onto the intersection of the tangent spaces of the three manifolds at
+{lean}`y`. -/
 theorem exists_isSliceChart_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c) :
     ∃ q : OpenPartialHomeomorph M E, y ∈ q.source ∧
@@ -309,9 +345,9 @@ theorem exists_isSliceChart_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX�
           Submodule ℝ E) : Set E) (hX₀.morseYSlice hX₁ hX₂ a b c) :=
   hX₀.exists_isSliceChart_morseYSlice hX₁ hX₂ hf₀ hy (h hy).1 (h hy).2
 
-/-- **The tangent space of a transverse Y-slice.** For a Morse–Smale triple, the tangent space of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` at each of its points is the intersection of the tangent
-spaces of the three manifolds. -/
+/-- *The tangent space of a transverse Y-slice.* For a Morse–Smale triple, the tangent space of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` at each of its points is the intersection of the
+tangent spaces of the three manifolds. -/
 theorem span_mtangentConeAt_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₀.morseYSlice hX₁ hX₂ a b c) y) =
@@ -320,9 +356,11 @@ theorem span_mtangentConeAt_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX�
         Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (hX₂.flow.stableSet c) y) :=
   hX₀.span_mtangentConeAt_morseYSlice hX₁ hX₂ hf₀ hy (h hy).1 (h hy).2
 
-/-- **A transverse Y-slice has dimension `ind a - ind b - ind c`.** For a Morse–Smale triple, the
-tangent space of `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` at each of its points has dimension
-`ind a - ind b - ind c`, the indices being taken for `f₀`, `f₁` and `f₂`. -/
+/-- *A transverse Y-slice has dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`.* For a Morse–Smale triple,
+the tangent space of $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` at each of its points has
+dimension $`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`, the indices
+being taken for {lean}`f₀`, {lean}`f₁` and {lean}`f₂`. -/
 theorem finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a b c) :
@@ -333,10 +371,12 @@ theorem finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex
   hX₀.finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex hX₁ hX₂ hf₀ hy (h hy).1
     (h hy).2
 
-/-- **The leaves of a Y-flow line broken at the root.** At a point `y` of the Y-slice from `a` to
-`q` and `r` of a Morse–Smale triple, with `ind a = ind q + ind r`, the intersection
-`W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is flattened near `y` by a chart of the maximal atlas onto a subspace of
-dimension `n - ind a`, and is transverse to `W^u_{X₀}(a)` at `y`. -/
+/-- *The leaves of a Y-flow line broken at the root.* At a point {lean}`y` of the Y-slice from
+{lean}`a` to {lean}`q` and {lean}`r` of a Morse–Smale triple, with
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)`, the intersection
+$`W^s_{X_1}(q) \cap W^s_{X_2}(r)` is flattened near {lean}`y` by a chart of the maximal atlas onto a
+subspace of dimension $`n - \operatorname{ind}(a)`, and is transverse to $`W^u_{X_0}(a)` at
+{lean}`y`. -/
 theorem exists_isSliceChart_stableSet_inter_stableSet (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     {a q r y : M} (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ a q r)
     (haqr : manifoldMorseIndex 𝓘(ℝ, E) f₀ a =
@@ -371,10 +411,12 @@ theorem exists_isSliceChart_stableSet_inter_stableSet (h : IsMorseSmaleTriple hX
   have := hX₂.finrank_span_mtangentConeAt_stableSet_add_manifoldMorseIndex hyr
   omega
 
-/-- **The root and second leaf of a Y-flow line broken at the first leaf.** At a point `y` of the
-Y-slice from `p` to `b` and `r` of a Morse–Smale triple, with `ind p = ind b + ind r`, the
-intersection `W^u_{X₀}(p) ∩ W^s_{X₂}(r)` is flattened near `y` by a chart of the maximal atlas onto
-a subspace of dimension `ind b`, and is transverse to `W^s_{X₁}(b)` at `y`. -/
+/-- *The root and second leaf of a Y-flow line broken at the first leaf.* At a point {lean}`y` of
+the Y-slice from {lean}`p` to {lean}`b` and {lean}`r` of a Morse–Smale triple, with
+$`\operatorname{ind}(p) = \operatorname{ind}(b) + \operatorname{ind}(r)`, the intersection
+$`W^u_{X_0}(p) \cap W^s_{X_2}(r)` is flattened near {lean}`y` by a chart of the maximal atlas onto a
+subspace of dimension $`\operatorname{ind}(b)`, and is transverse to $`W^s_{X_1}(b)` at {lean}`y`.
+-/
 theorem exists_isSliceChart_unstableSet_inter_stableSet
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {p b r y : M}
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p b r)
@@ -397,10 +439,11 @@ theorem exists_isSliceChart_unstableSet_inter_stableSet
   rw [hT] at hdim
   exact ⟨_, φ, hyφ, hφ, hZ, by omega, by rw [hT, hU₂₁]⟩
 
-/-- **Transverse Y-slices are manifolds.** For a Morse–Smale triple, if the Y-slice
-`W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` is nonempty, then it carries a smooth manifold structure,
-modelled on a subspace of dimension `ind a - ind b - ind c`, with its subspace topology and a
-smooth inclusion into `M`. -/
+/-- *Transverse Y-slices are manifolds.* For a Morse–Smale triple, if the Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` is nonempty, then it carries a smooth manifold
+structure, modelled on a subspace of dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c)`, with its subspace topology
+and a smooth inclusion into {lean}`M`. -/
 theorem exists_morseYSlice_isManifold (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hne : (hX₀.morseYSlice hX₁ hX₂ a b c).Nonempty) :
     ∃ L : Submodule ℝ E,
@@ -421,9 +464,10 @@ theorem exists_morseYSlice_isManifold (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   exact ⟨q, _, hyq, fun z hz ↦ contMDiffAt_of_mem_maximalAtlas hq hz,
     fun z hz ↦ contMDiffAt_symm_of_mem_maximalAtlas hq hz, isSliceChart_iff.1 hs, by omega⟩
 
-/-- **The index does not increase along a transverse Y-flow line.** For a Morse–Smale triple, if
-the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` is nonempty, then
-`ind b + ind c ≤ ind a`, the indices being taken for `f₁`, `f₂` and `f₀`. -/
+/-- *The index does not increase along a transverse Y-flow line.* For a Morse–Smale triple, if the
+Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` is nonempty, then
+$`\operatorname{ind}(b) + \operatorname{ind}(c) \le \operatorname{ind}(a)`, the indices being taken
+for {lean}`f₁`, {lean}`f₂` and {lean}`f₀`. -/
 theorem manifoldMorseIndex_add_le (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hne : (hX₀.morseYSlice hX₁ hX₂ a b c).Nonempty) :
     manifoldMorseIndex 𝓘(ℝ, E) f₁ b + manifoldMorseIndex 𝓘(ℝ, E) f₂ c ≤
@@ -432,16 +476,17 @@ theorem manifoldMorseIndex_add_le (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   have := h.finrank_span_mtangentConeAt_morseYSlice_add_manifoldMorseIndex hf₀ hy
   omega
 
-/-- For a Morse–Smale triple, the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` is empty when
-`ind a < ind b + ind c`. -/
+/-- For a Morse–Smale triple, the Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` is
+empty when $`\operatorname{ind}(a) < \operatorname{ind}(b) + \operatorname{ind}(c)`. -/
 theorem morseYSlice_eq_empty (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (habc : manifoldMorseIndex 𝓘(ℝ, E) f₀ a <
       manifoldMorseIndex 𝓘(ℝ, E) f₁ b + manifoldMorseIndex 𝓘(ℝ, E) f₂ c) :
     hX₀.morseYSlice hX₁ hX₂ a b c = ∅ :=
   not_nonempty_iff_eq_empty.1 fun hne ↦ (h.manifoldMorseIndex_add_le hf₀ hne).not_gt habc
 
-/-- **Rigid Y-slices are discrete.** For a Morse–Smale triple, if `ind a ≤ ind b + ind c`, then
-the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c)` is discrete. -/
+/-- *Rigid Y-slices are discrete.* For a Morse–Smale triple, if
+$`\operatorname{ind}(a) \le \operatorname{ind}(b) + \operatorname{ind}(c)`, then the Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c)` is discrete. -/
 theorem isDiscrete_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ a ≤
       manifoldMorseIndex 𝓘(ℝ, E) f₁ b + manifoldMorseIndex 𝓘(ℝ, E) f₂ c) :
@@ -457,11 +502,14 @@ theorem isDiscrete_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀
     Submodule.bot_coe] at hq
   exact ⟨q, hyq, hq⟩
 
-/-- **Limits of Y-flow lines break.** Let `(X₀, X₁, X₂)` be a Morse–Smale triple of Morse–Smale
-pseudo-gradients. A limit `y` of points of the Y-slice from `p` to `q` and `r` lies in the Y-slice
-from `a` to `b` and `c` for points with `ind b + ind c ≤ ind a`, where `a = p` or `ind a < ind p`,
-`b = q` or `ind q < ind b`, and `c = r` or `ind r < ind c`, the indices being taken for `f₀` at `a`
-and `p`, for `f₁` at `b` and `q`, and for `f₂` at `c` and `r`. -/
+/-- *Limits of Y-flow lines break.* Let $`(X_0, X_1, X_2)` be a Morse–Smale triple of Morse–Smale
+pseudo-gradients. A limit {lean}`y` of points of the Y-slice from {lean}`p` to {lean}`q` and
+{lean}`r` lies in the Y-slice from $`a` to $`b` and $`c` for points with
+$`\operatorname{ind}(b) + \operatorname{ind}(c) \le \operatorname{ind}(a)`, where $`a = p` or
+$`\operatorname{ind}(a) < \operatorname{ind}(p)`, $`b = q` or
+$`\operatorname{ind}(q) < \operatorname{ind}(b)`, and $`c = r` or
+$`\operatorname{ind}(r) < \operatorname{ind}(c)`, the indices being taken for {lean}`f₀` at $`a` and
+{lean}`p`, for {lean}`f₁` at $`b` and {lean}`q`, and for {lean}`f₂` at $`c` and {lean}`r`. -/
 theorem exists_mem_morseYSlice_of_mem_closure (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
@@ -492,9 +540,10 @@ theorem exists_mem_morseYSlice_of_mem_closure (h : IsMorseSmaleTriple hX₀ hX�
   · exact h₂.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet hf₂ hcr
       ⟨y, closure_mono inter_subset_right hy, hyc⟩
 
-/-- **Rigid Y-slices are closed.** Let `(X₀, X₁, X₂)` be a Morse–Smale triple of Morse–Smale
-pseudo-gradients. If `ind p ≤ ind q + ind r`, for `f₀` at `p`, `f₁` at `q` and `f₂` at `r`, then
-the Y-slice from `p` to `q` and `r` is closed. -/
+/-- *Rigid Y-slices are closed.* Let $`(X_0, X_1, X_2)` be a Morse–Smale triple of Morse–Smale
+pseudo-gradients. If $`\operatorname{ind}(p) \le \operatorname{ind}(q) + \operatorname{ind}(r)`, for
+{lean}`f₀` at {lean}`p`, {lean}`f₁` at {lean}`q` and {lean}`f₂` at {lean}`r`, then the Y-slice from
+{lean}`p` to {lean}`q` and {lean}`r` is closed. -/
 theorem isClosed_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
@@ -512,11 +561,12 @@ theorem isClosed_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   obtain rfl : c = r := hcr.resolve_right fun hlt ↦ by omega
   exact hy'
 
-/-- **Rigid Y-slices are finite.** Let `(X₀, X₁, X₂)` be a Morse–Smale triple of Morse–Smale
-pseudo-gradients. If `ind p ≤ ind q + ind r`, for `f₀` at `p`, `f₁` at `q` and `f₂` at `r`, then
-the Y-slice from `p` to `q` and `r` is finite. By `morseYSlice_eq_empty` it is empty unless
-`ind p = ind q + ind r`, and then its points are the rigid Y-flow lines counted by the Morse
-diagonal. -/
+/-- *Rigid Y-slices are finite.* Let $`(X_0, X_1, X_2)` be a Morse–Smale triple of Morse–Smale
+pseudo-gradients. If $`\operatorname{ind}(p) \le \operatorname{ind}(q) + \operatorname{ind}(r)`, for
+{lean}`f₀` at {lean}`p`, {lean}`f₁` at {lean}`q` and {lean}`f₂` at {lean}`r`, then the Y-slice from
+{lean}`p` to {lean}`q` and {lean}`r` is finite. By {name}`morseYSlice_eq_empty` it is empty unless
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`, and then its points are
+the rigid Y-flow lines counted by the Morse diagonal. -/
 theorem finite_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
@@ -526,16 +576,21 @@ theorem finite_morseYSlice (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   (h.isClosed_morseYSlice h₀ h₁ h₂ hf₀ hf₁ hf₂ hind).isCompact.finite
     (h.isDiscrete_morseYSlice hf₀ hind)
 
-/-- **The ends of one-dimensional Y-slices are once broken.** Let `(X₀, X₁, X₂)` be a Morse–Smale
-triple of Morse–Smale pseudo-gradients, and `ind p = ind q + ind r + 1`, for `f₀` at `p`, `f₁` at
-`q` and `f₂` at `r`. Besides the Y-slice from `p` to `q` and `r` itself, its closure meets only
+/-- *The ends of one-dimensional Y-slices are once broken.* Let $`(X_0, X_1, X_2)` be a Morse–Smale
+triple of Morse–Smale pseudo-gradients, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, for {lean}`f₀` at
+{lean}`p`, {lean}`f₁` at {lean}`q` and {lean}`f₂` at {lean}`r`. Besides the Y-slice from {lean}`p`
+to {lean}`q` and {lean}`r` itself, its closure meets only
 
-* the Y-slices from `a` to `q` and `r` for the points `a` with `ind a = ind q + ind r` reached by a
-  trajectory of `X₀` from `p`, broken at the root;
-* the Y-slices from `p` to `b` and `r` for the points `b` with `ind p = ind b + ind r` from which a
-  trajectory of `X₁` runs to `q`, broken at the first leaf;
-* the Y-slices from `p` to `q` and `c` for the points `c` with `ind p = ind q + ind c` from which a
-  trajectory of `X₂` runs to `r`, broken at the second leaf. -/
+* the Y-slices from {lean}`a` to {lean}`q` and {lean}`r` for the points {lean}`a` with
+  $`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)` reached by a trajectory
+  of {lean}`X₀` from {lean}`p`, broken at the root;
+* the Y-slices from {lean}`p` to $`b` and {lean}`r` for the points $`b` with
+  $`\operatorname{ind}(p) = \operatorname{ind}(b) + \operatorname{ind}(r)` from which a trajectory
+  of {lean}`X₁` runs to {lean}`q`, broken at the first leaf;
+* the Y-slices from {lean}`p` to {lean}`q` and $`c` for the points $`c` with
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(c)` from which a trajectory
+  of {lean}`X₂` runs to {lean}`r`, broken at the second leaf. -/
 theorem closure_morseYSlice_subset (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
@@ -606,12 +661,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (h₂ : hX₂.IsMorseSmale) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 include h h₀ hf₀ h₁ hf₁ h₂ hf₂
 
-/-- **The Morse diagonal of a Morse–Smale triple is a chain map exactly when the broken Y-flow lines
-come in pairs.** For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse
-functions, the Morse diagonal `Δ` of the Y-slices satisfies
-`Δ ∘ ∂₀ = (∂₁ ⊗ 1 + 1 ⊗ ∂₂) ∘ Δ` exactly when, for all critical points `p`, `q` and `r` of `f₀`,
-`f₁` and `f₂` with `ind p = ind q + ind r + 1`, the Y-flow lines from `p` to `q` and `r` broken at
-the root, at the first leaf and at the second leaf are evenly many in total. -/
+/-- *The Morse diagonal of a Morse–Smale triple is a chain map exactly when the broken Y-flow lines
+come in pairs.* For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse functions,
+the Morse diagonal $`\Delta` of the Y-slices satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + 1 \otimes \partial_2) \circ \Delta` exactly
+when, for all critical points $`p`, $`q` and $`r` of {lean}`f₀`, {lean}`f₁` and {lean}`f₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the Y-flow lines from
+$`p` to $`q` and $`r` broken at the root, at the first leaf and at the second leaf are evenly many
+in total. -/
 theorem morseDiagonalMap_comp_morseBoundary_eq_iff :
     morseDiagonalMap f₀ hf₁ hf₂ (hX₀.morseYSlice hX₁ hX₂) ∘ₗ h₀.morseBoundary hf₀ =
         ((h₁.morseBoundary hf₁).rTensor _ + (h₂.morseBoundary hf₂).lTensor _) ∘ₗ
@@ -625,12 +682,15 @@ theorem morseDiagonalMap_comp_morseBoundary_eq_iff :
   TauCeti.morseDiagonalMap_comp_morseBoundary_eq_iff h₀ hf₀ h₁ hf₁ h₂ hf₂ fun _ _ _ hind ↦
     h.finite_morseYSlice h₀ h₁ h₂ hf₀ hf₁ hf₂ hind.le
 
-/-- **The Leibniz rule of the cup product of a Morse–Smale triple holds exactly when the broken
-Y-flow lines come in pairs.** For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to
-Morse functions, the cup product of the Y-slices satisfies `δ(a ∪ b) = δa ∪ b + a ∪ δb` for all
-linear forms `a` and `b` on the mod-two Morse chains exactly when, for all critical points `p`, `q`
-and `r` of `f₀`, `f₁` and `f₂` with `ind p = ind q + ind r + 1`, the Y-flow lines from `p` to `q`
-and `r` broken at the root, at the first leaf and at the second leaf are evenly many in total. -/
+/-- *The Leibniz rule of the cup product of a Morse–Smale triple holds exactly when the broken
+Y-flow lines come in pairs.* For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to
+Morse functions, the cup product of the Y-slices satisfies
+$`\delta(a \cup b) = \delta a \cup b + a \cup \delta b` for all linear forms $`a` and $`b` on the
+mod-two Morse chains exactly when, for all critical points $`p`, $`q` and $`r` of {lean}`f₀`,
+{lean}`f₁` and {lean}`f₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the Y-flow lines from
+$`p` to $`q` and $`r` broken at the root, at the first leaf and at the second leaf are evenly many
+in total. -/
 theorem morseCupProduct_comp_morseBoundary_eq_iff :
     (∀ (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
         (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2),

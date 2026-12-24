@@ -12,6 +12,9 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.Bott.Lemma
 import TauCeti.Geometry.Manifold.Submersion.ConvexChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected levels of Morse–Bott functions
@@ -20,54 +23,56 @@ A Morse–Bott function whose critical points have neither Morse index nor coind
 level sets on a compact connected manifold. This is the lemma behind Atiyah's connectedness theorem
 for the components of a moment map, whose indices and coindices are even.
 
-The proof is local-to-global. Near a point `i s` of a nondegenerate critical submanifold, the
+The proof is local-to-global. Near a point $`i(s)` of a nondegenerate critical submanifold, the
 normalized Morse–Bott lemma
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`)
-gives coordinates `(x, a, b)`, with `a` of dimension the index `λ` and `b` of dimension the coindex,
-in which `f = f (i s) - ‖a‖² + ‖b‖²`. When neither `λ` nor the coindex is one, the product of a ball
-in `x` with a ball in `(a, b)` is a convexity chart of this model
-(`TauCeti.exists_isConvexChart_of_eqOn_norm_sq_sub_norm_sq`): its fibres are connected and the model
-is open onto its image. So every point of a Morse–Bott critical submanifold lies in a convexity
-chart of `f` (`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`).
-At regular points the submersion normal form supplies convexity charts, and the local-to-global
-principle for convexity (`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`) shows
-that the levels of `f` are preconnected
-(`TauCeti.isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_isConvexChart`,
-`TauCeti.IsMorseBottFamily.isPreconnected_preimage_singleton`).
-The same charts show that local minima of such functions are global
-(`TauCeti.isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart`). A point of a
-Morse–Bott critical submanifold at which the Morse index is zero is a local minimum, since there
-`f = f (i s) + ‖b‖²` in Morse–Bott coordinates (`isLocalMin_of_manifoldMorseIndex_eq_zero` in the
-namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`)
+gives coordinates $`(x, a, b)`, with $`a` of dimension the index $`\lambda` and $`b` of dimension
+the coindex, in which $`f = f(i(s)) - \|a\|^2 + \|b\|^2`. When neither $`\lambda` nor the coindex is
+one, the product of a ball in $`x` with a ball in $`(a, b)` is a convexity chart of this model
+({name}`TauCeti.exists_isConvexChart_of_eqOn_norm_sq_sub_norm_sq`): its fibres are connected and the
+model is open onto its image. So every point of a Morse–Bott critical submanifold lies in a
+convexity chart of $`f`
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`). At
+regular points the submersion normal form supplies convexity charts, and the local-to-global
+principle for convexity ({name}`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`)
+shows that the levels of $`f` are preconnected
+({forward}`TauCeti.isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_isConvexChart`,
+{forward}`TauCeti.IsMorseBottFamily.isPreconnected_preimage_singleton`). The same charts show that
+local minima of such functions are global
+({forward}`TauCeti.isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart`). A
+point of a Morse–Bott critical submanifold at which the Morse index is zero is a local minimum,
+since there $`f = f(i(s)) + \|b\|^2` in Morse–Bott coordinates
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isLocalMin_of_manifoldMorseIndex_eq_zero)}`isLocalMin_of_manifoldMorseIndex_eq_zero`
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 The hypothesis on the indices is needed: the height function of a circle has index zero and
 coindex one at its minimum, and its levels between the two critical values are pairs of points.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`: a point of a
-  Morse–Bott critical submanifold at which neither the index nor the coindex is one lies in a
-  convexity chart.
-* `TauCeti.forall_exists_isConvexChart_of_forall_mem_criticalPoints`: a `C¹` function with
-  convexity charts at its critical points has convexity charts at all points.
-* `TauCeti.isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_isConvexChart`: on
-  a compact connected manifold, a `C¹` function with convexity charts at its critical points has
-  preconnected levels.
-* `TauCeti.IsMorseBottFamily.isPreconnected_preimage_singleton`: the levels of a Morse–Bott function
-  without critical points of index or coindex one are preconnected.
-* `TauCeti.isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart`: such a
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isConvexChart`: a
+  point of a Morse–Bott critical submanifold at which neither the index nor the coindex is one lies
+  in a convexity chart.
+* {forward}`TauCeti.forall_exists_isConvexChart_of_forall_mem_criticalPoints`: a $`C^1` function
+  with convexity charts at its critical points has convexity charts at all points.
+* {forward}`TauCeti.isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_isConvexChart`:
+  on a compact connected manifold, a $`C^1` function with convexity charts at its critical points
+  has preconnected levels.
+* {forward}`TauCeti.IsMorseBottFamily.isPreconnected_preimage_singleton`: the levels of a Morse–Bott
+  function without critical points of index or coindex one are preconnected.
+* {forward}`TauCeti.isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart`: such a
   function attains its minimum at each of its local minima.
-* `isLocalMin_of_manifoldMorseIndex_eq_zero`, in the namespace
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`: a Morse–Bott critical point of index
-  zero is a local minimum.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isLocalMin_of_manifoldMorseIndex_eq_zero)}`isLocalMin_of_manifoldMorseIndex_eq_zero`,
+  in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`: a Morse–Bott
+  critical point of index zero is a local minimum.
 
 ## References
 
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15,
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15,
   § 2 (the levels of a Morse–Bott function without index or coindex one are connected).
-* J. Hilgert, K.-H. Neeb and W. Plank, *Symplectic convexity theorems and coadjoint orbits*,
+* J. Hilgert, K.-H. Neeb and W. Plank, _Symplectic convexity theorems and coadjoint orbits_,
   Compositio Math. 94 (1994), 129–180, Section 3 (the local-to-global principle).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -90,8 +95,8 @@ namespace SmoothEmbedding.IsNondegenerateCriticalSubmanifold
 variable [IsManifold I 2 M]
 
 omit [J.Boundaryless] in
-/-- The Morse index and the coindex of `f` at a point of a Morse–Bott critical submanifold add up
-to the dimension of a complement `F` of its tangent space in slice coordinates. -/
+/-- The Morse index and the coindex of {lean}`f` at a point of a Morse–Bott critical submanifold add
+up to the dimension of a complement {lean}`F` of its tangent space in slice coordinates. -/
 private theorem manifoldMorseIndex_add_manifoldMorseIndex_neg_eq_finrank
     (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : n ≠ 0) {s : S} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (h : IsImmersionAtOfComplement F J I n i s) :
@@ -106,10 +111,11 @@ private theorem manifoldMorseIndex_add_manifoldMorseIndex_neg_eq_finrank
     rw [← Module.finrank_prod, h.equiv.toLinearEquiv.finrank_eq]
   omega
 
-/-- **The Morse–Bott lemma in a chart of `M`.** Near a point `i s` of a Morse–Bott critical
-submanifold, with complement `F` in slice coordinates, there is a chart `e` of `M` onto an open
-subset of `E' × ℝᵐ`, `m = dim F`, sending `i s` to the zero section, in which
-`f = f (i s) - Σ_{j < λ} y_j² + Σ_{j ≥ λ} y_j²` for the Morse index `λ` of `f` at `i s`. -/
+/-- *The Morse–Bott lemma in a chart of {lean}`M`.* Near a point {lean}`i s` of a Morse–Bott
+critical submanifold, with complement {lean}`F` in slice coordinates, there is a chart $`e` of
+{lean}`M` onto an open subset of $`E' \times \mathbb{R}^m`, $`m = \dim F`, sending {lean}`i s` to
+the zero section, in which $`f = f(i(s)) - \sum_{j < \lambda} y_j^2 + \sum_{j \ge \lambda} y_j^2`
+for the Morse index $`\lambda` of {lean}`f` at {lean}`i s`. -/
 private theorem exists_openPartialHomeomorph_eqOn (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : 3 ≤ n) {s : S} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (h : IsImmersionAtOfComplement F J I n i s) (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt I 𝓘(ℝ) 3 f y) :
@@ -145,9 +151,10 @@ private theorem exists_openPartialHomeomorph_eqOn (hi : i.IsNondegenerateCritica
     rw [comp_apply, comp_apply, hxφ] at this
     exact this
 
-/-- **Convexity charts at a Morse–Bott critical point.** Let `i : S → M` be a nondegenerate critical
-submanifold of a function `f`, `C³` near `i s`, with `i` of class `C³`. If neither the Morse index
-nor the coindex of `f` at `i s` is one, then `i s` lies in a convexity chart of `f`. -/
+/-- *Convexity charts at a Morse–Bott critical point.* Let $`i : S \to M` be a nondegenerate
+critical submanifold of a function {lean}`f`, $`C^3` near {lean}`i s`, with {lean}`i` of class
+$`C^3`. If neither the Morse index nor the coindex of {lean}`f` at {lean}`i s` is one, then
+{lean}`i s` lies in a convexity chart of {lean}`f`. -/
 theorem exists_isConvexChart (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : 3 ≤ n) (s : S)
     (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt I 𝓘(ℝ) 3 f y)
     (hidx : manifoldMorseIndex I f (i s) ≠ 1) (hco : manifoldMorseIndex I (-f) (i s) ≠ 1) :
@@ -178,10 +185,10 @@ theorem exists_isConvexChart (hi : i.IsNondegenerateCriticalSubmanifold f) (hn :
     omega
   · simp [he]
 
-/-- **A Morse–Bott critical point of index zero is a local minimum.** Let `i : S → M` be a
-nondegenerate critical submanifold of a function `f`, `C³` near `i s`, with `i` of class `C³`. If
-the Morse index of `f` at `i s` is zero, then `f` has a local minimum at `i s`: in Morse–Bott
-coordinates `f = f (i s) + ‖b‖²`. -/
+/-- *A Morse–Bott critical point of index zero is a local minimum.* Let $`i : S \to M` be a
+nondegenerate critical submanifold of a function {lean}`f`, $`C^3` near {lean}`i s`, with {lean}`i`
+of class $`C^3`. If the Morse index of {lean}`f` at {lean}`i s` is zero, then {lean}`f` has a local
+minimum at {lean}`i s`: in Morse–Bott coordinates $`f = f(i(s)) + \|b\|^2`. -/
 theorem isLocalMin_of_manifoldMorseIndex_eq_zero (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : 3 ≤ n) (s : S) (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt I 𝓘(ℝ) 3 f y)
     (h0 : manifoldMorseIndex I f (i s) = 0) : IsLocalMin f (i s) := by
@@ -197,7 +204,7 @@ end SmoothEmbedding.IsNondegenerateCriticalSubmanifold
 
 section Level
 
-/-- **Convexity charts at the critical points give them everywhere.** A `C¹` function on a
+/-- *Convexity charts at the critical points give them everywhere.* A $`C^1` function on a
 boundaryless finite-dimensional manifold with convexity charts at its critical points has convexity
 charts at all points: at a regular point the submersion normal form supplies one. -/
 theorem forall_exists_isConvexChart_of_forall_mem_criticalPoints [IsManifold I 1 M]
@@ -214,11 +221,12 @@ theorem forall_exists_isConvexChart_of_forall_mem_criticalPoints [IsManifold I 1
 
 variable [T2Space M] [CompactSpace M] [PreconnectedSpace M]
 
-/-- **Connected levels from local convexity at the critical points.** Let `f` be a `C¹` function on
-a compact connected boundaryless finite-dimensional manifold. If every critical point of `f` lies in
-a convexity chart of `f`, then every level set of `f` is preconnected. At the regular points
-convexity charts come from the submersion normal form, and the local-to-global principle for
-convexity (`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`) applies. -/
+/-- *Connected levels from local convexity at the critical points.* Let {lean}`f` be a $`C^1`
+function on a compact connected boundaryless finite-dimensional manifold. If every critical point of
+{lean}`f` lies in a convexity chart of {lean}`f`, then every level set of {lean}`f` is preconnected.
+At the regular points convexity charts come from the submersion normal form, and the local-to-global
+principle for convexity ({name}`IsProperMap.isPreconnected_preimage_singleton_of_isConvexChart`)
+applies. -/
 theorem isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_isConvexChart
     [IsManifold I 1 M]
     (hf : ContMDiff I 𝓘(ℝ) 1 f)
@@ -227,9 +235,10 @@ theorem isPreconnected_preimage_singleton_of_forall_mem_criticalPoints_exists_is
   hf.continuous.isProperMap.isPreconnected_preimage_singleton_of_isConvexChart
     (forall_exists_isConvexChart_of_forall_mem_criticalPoints hf hloc) c
 
-/-- **Local minima from local convexity at the critical points.** Let `f` be a `C¹` function on a
-compact connected boundaryless finite-dimensional manifold. If every critical point of `f` lies in
-a convexity chart of `f`, then `f` attains its minimum at each of its local minima. -/
+/-- *Local minima from local convexity at the critical points.* Let {lean}`f` be a $`C^1` function
+on a compact connected boundaryless finite-dimensional manifold. If every critical point of
+{lean}`f` lies in a convexity chart of {lean}`f`, then {lean}`f` attains its minimum at each of its
+local minima. -/
 theorem isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart
     [IsManifold I 1 M] (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hloc : ∀ x ∈ criticalPoints I f, ∃ U, x ∈ U ∧ IsConvexChart f U) {x : M}
@@ -237,10 +246,10 @@ theorem isMinOn_of_isLocalMin_of_forall_mem_criticalPoints_exists_isConvexChart
   hf.continuous.isProperMap.isMinOn_of_isLocalMin_of_isConvexChart
     (forall_exists_isConvexChart_of_forall_mem_criticalPoints hf hloc) hx
 
-/-- **The levels of a Morse–Bott function without index or coindex one are connected.** Let a
-family of `C³` embeddings exhibit `f` as a Morse–Bott function on a compact connected boundaryless
-finite-dimensional manifold. If at no critical point is the Morse index or the coindex of `f` equal
-to one, then every level set of `f` is preconnected. -/
+/-- *The levels of a Morse–Bott function without index or coindex one are connected.* Let a family
+of $`C^3` embeddings exhibit {lean}`f` as a Morse–Bott function on a compact connected boundaryless
+finite-dimensional manifold. If at no critical point is the Morse index or the coindex of {lean}`f`
+equal to one, then every level set of {lean}`f` is preconnected. -/
 theorem IsMorseBottFamily.isPreconnected_preimage_singleton {ι : Type*} {E' : ι → Type*}
     [∀ a, NormedAddCommGroup (E' a)] [∀ a, NormedSpace ℝ (E' a)] {H' : ι → Type*}
     [∀ a, TopologicalSpace (H' a)] {J : ∀ a, ModelWithCorners ℝ (E' a) (H' a)}

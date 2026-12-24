@@ -10,68 +10,74 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.PullbackSign
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral continuation coefficients at critical points of extreme index
 
-Let `X₀` and `X₁` be pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold `M` of dimension `n`, with orientation data `𝔬₀` and `𝔬₁`. The integral
-continuation map along a diffeomorphism `Φ` of `M`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the signed pair map of the pair
-`(X₀, Φ^* X₁)`, for the orientation data `𝔬₁` pulled back along `Φ`. This file evaluates its
-coefficients between critical points of index `0` and between critical points of top index, through
-the formulas of `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex`.
+Let $`X_0` and $`X_1` be pseudo-gradients adapted to Morse functions $`f_0` and $`f_1` on a compact
+boundaryless manifold $`M` of dimension $`n`, with orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1`. The integral continuation map along a diffeomorphism $`\Phi` of $`M`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the signed pair map of the pair
+$`(X_0, \Phi^* X_1)`, for the orientation data $`\mathfrak{o}_1` pulled back along $`\Phi`. This
+file evaluates its coefficients between critical points of index $`0` and between critical points of
+top index, through the formulas of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex`.
 
-The signs of `𝔬₁` pulled back along `Φ` are those of `𝔬₁`
-(`TauCeti.Geometry.Manifold.Morse.Boundary.PullbackSign`), the fundamental signs as long as `Φ`
-preserves the orientation of `M`.
+The signs of $`\mathfrak{o}_1` pulled back along $`\Phi` are those of $`\mathfrak{o}_1`
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.PullbackSign`), the fundamental signs as long as
+$`\Phi` preserves the orientation of $`M`.
 
-* **Index `0`.** The coefficient of `q` in the image of `p` is
-  `𝔬₀.augmentationSign p * 𝔬₁.augmentationSign q` when `Φ p` lies in `W^s_{X₁}(q)`, and `0`
-  otherwise (`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero`).
-* **Index `n`.** If `Φ` preserves an orientation `oM` of `M` at `Φ⁻¹ q`, the coefficient is the
-  product of the fundamental signs of `p` and `q` for `oM` when `Φ⁻¹ q` lies in `W^u_{X₀}(p)`, and
-  `0` otherwise
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`). The
-  transition diffeomorphisms of a field on `M × ℝ` preserve every orientation of `M`
-  (`TauCeti.isOrientationPreservingAt_continuationTransition`), being time maps of a
-  time-dependent flow (`TauCeti.isOrientationPreservingAt_timeDependentFlowOf`).
+* *Index $`0`.* The coefficient of $`q` in the image of $`p` is
+  $`\mathfrak{o}_0.\operatorname{augmentationSign}(p) \cdot \mathfrak{o}_1.\operatorname{augmentationSign}(q)`
+  when $`\Phi p` lies in $`W^s_{X_1}(q)`, and $`0` otherwise
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero`).
+* *Index $`n`.* If $`\Phi` preserves an orientation $`oM` of $`M` at $`\Phi^{-1} q`, the coefficient
+  is the product of the fundamental signs of $`p` and $`q` for $`oM` when $`\Phi^{-1} q` lies in
+  $`W^u_{X_0}(p)`, and $`0` otherwise
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`). The
+  transition diffeomorphisms of a field on $`M \times \mathbb{R}` preserve every orientation of $`M`
+  ({forward}`TauCeti.isOrientationPreservingAt_continuationTransition`), being time maps of a
+  time-dependent flow ({name}`TauCeti.isOrientationPreservingAt_timeDependentFlowOf`).
 
-**Dimension one.** On an oriented manifold of dimension `1` every critical point has index `0` or
-`1`. For a smooth continuation field `V` at rate `C > 0` and the transition diffeomorphisms from
-very negative `a` to very positive `b`, the points counted by the continuation coefficients are
+*Dimension one.* On an oriented manifold of dimension $`1` every critical point has index $`0` or
+$`1`. For a smooth continuation field $`V` at rate $`C > 0` and the transition diffeomorphisms from
+very negative $`a` to very positive $`b`, the points counted by the continuation coefficients are
 those counted by the mod-two continuation map
-(`TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`), and
-there is at most one of them. So the integral continuation coefficient of `q` in the image of `p`
-is the mod-two coefficient, read as `0` or `1`, weighted by the signs of `p` and `q`
-(`TauCeti.IsContinuationField.eventually_signedContinuationCoeff_eq_of_finrank_eq_one`). In
+({name}`TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`), and
+there is at most one of them. So the integral continuation coefficient of $`q` in the image of $`p`
+is the mod-two coefficient, read as $`0` or $`1`, weighted by the signs of $`p` and $`q`
+({forward}`TauCeti.IsContinuationField.eventually_signedContinuationCoeff_eq_of_finrank_eq_one`). In
 particular, if both ends carry the same pseudo-gradient and orientation data and the mod-two
 continuation map is the identity, so is the integral continuation map, over every ring
-(`TauCeti.IsContinuationField.eventually_signedContinuationMap_eq_id_of_finrank_eq_one`). This is
-the integral form of the half-turn of the circle continuation examples, whose mod-two continuation
-map is the identity in fixed bases
-(`TauCeti.morseContinuationMap_circleCylinderField_add_pi_eq_id`); that the field
-`TauCeti.circleCylinderField` of that example is a smooth continuation field between adapted
-pseudo-gradients is not proved here.
+({forward}`TauCeti.IsContinuationField.eventually_signedContinuationMap_eq_id_of_finrank_eq_one`).
+This is the integral form of the half-turn of the circle continuation examples, whose mod-two
+continuation map is the identity in fixed bases
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic")}`TauCeti.morseContinuationMap_circleCylinderField_add_pi_eq_id`);
+that the field
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic")}`TauCeti.circleCylinderField`
+of that example is a smooth continuation field between adapted pseudo-gradients is not proved here.
 
 ## Main results
 
-* `TauCeti.isOrientationPreservingAt_continuationTransition`: transition diffeomorphisms preserve
-  orientations.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`: the integral
-  continuation coefficients at the extreme indices.
-* `TauCeti.IsContinuationField.eventually_signedContinuationCoeff_eq_of_finrank_eq_one`: the
-  integral continuation coefficients in dimension one.
-* `TauCeti.IsContinuationField.eventually_signedContinuationMap_eq_id_of_finrank_eq_one`: in
-  dimension one, an integral continuation map whose mod-two reduction is the identity is the
+* {forward}`TauCeti.isOrientationPreservingAt_continuationTransition`: transition diffeomorphisms
+  preserve orientations.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`: the
+  integral continuation coefficients at the extreme indices.
+* {forward}`TauCeti.IsContinuationField.eventually_signedContinuationCoeff_eq_of_finrank_eq_one`:
+  the integral continuation coefficients in dimension one.
+* {forward}`TauCeti.IsContinuationField.eventually_signedContinuationMap_eq_id_of_finrank_eq_one`:
+  in dimension one, an integral continuation map whose mod-two reduction is the identity is the
   identity.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -91,8 +97,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {C : ℝ} {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The transition diffeomorphisms of a field on `M × ℝ` preserve orientations.** They are time
-maps of the time-dependent flow of the space component of the field. -/
+/-- *The transition diffeomorphisms of a field on $`M \times \mathbb{R}` preserve orientations.*
+They are time maps of the time-dependent flow of the space component of the field. -/
 theorem isOrientationPreservingAt_continuationTransition [FiniteDimensional ℝ E]
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞
       fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
@@ -115,11 +121,11 @@ variable {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ,
   (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
 
 open scoped Classical in
-/-- **Integral continuation coefficients at a critical point of index `0`.** The unstable
-manifold of a critical point `p` of index `0` is the point `p`, so the coefficient of a critical
-point `q` in the image of `p` under the integral continuation map along `Φ` is the product of the
-augmentation signs of `p` and `q` when `Φ` carries `p` into `W^s_{X₁}(q)`, and `0` otherwise. Both
-sides vanish unless `q` has index `0`. -/
+/-- *Integral continuation coefficients at a critical point of index $`0`.* The unstable manifold of
+a critical point {lean}`p` of index $`0` is the point {lean}`p`, so the coefficient of a critical
+point {lean}`q` in the image of {lean}`p` under the integral continuation map along {lean}`Φ` is the
+product of the augmentation signs of {lean}`p` and {lean}`q` when {lean}`Φ` carries {lean}`p` into
+$`W^s_{X_1}(q)`, and $`0` otherwise. Both sides vanish unless {lean}`q` has index $`0`. -/
 theorem signedContinuationCoeff_of_morseIndex_eq_zero (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 0) :
@@ -132,12 +138,12 @@ theorem signedContinuationCoeff_of_morseIndex_eq_zero (hf₀ : IsMorse 𝓘(ℝ,
     MorseOrientation.augmentationSign_pullback, Equiv.apply_symm_apply]
 
 open scoped Classical in
-/-- **Integral continuation coefficients at a critical point of top index.** The stable
-manifold of a critical point `q` of index `n = dim M` is the point `q`. So if `Φ` preserves an
-orientation `oM` of `M` at `Φ⁻¹ q`, the coefficient of `q` in the image of a critical point `p`
-under the integral continuation map along `Φ` is the product of the fundamental signs of `p` and
-`q` for `oM` when `Φ⁻¹ q` lies in `W^u_{X₀}(p)`, and `0` otherwise. Both sides vanish unless `p`
-has index `n`. -/
+/-- *Integral continuation coefficients at a critical point of top index.* The stable manifold of a
+critical point {lean}`q` of index $`n = \dim M` is the point {lean}`q`. So if {lean}`Φ` preserves an
+orientation {lean}`oM` of {lean}`M` at {lean}`Φ⁻¹ q`, the coefficient of {lean}`q` in the image of a
+critical point {lean}`p` under the integral continuation map along {lean}`Φ` is the product of the
+fundamental signs of {lean}`p` and {lean}`q` for {lean}`oM` when {lean}`Φ⁻¹ q` lies in
+$`W^u_{X_0}(p)`, and $`0` otherwise. Both sides vanish unless {lean}`p` has index $`n`. -/
 theorem signedContinuationCoeff_of_morseIndex_eq_finrank (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
@@ -163,13 +169,14 @@ variable {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ,
   (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞
     fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 
-/-- **The integral continuation coefficients in dimension one.** Let `V` be a smooth continuation
-field at rate `C > 0` from `X₀` to `X₁` on an oriented manifold `M` of dimension `1`, where every
-critical point has index `0` or `1`. For all sufficiently negative `a` and sufficiently positive
-`b`, the coefficient of `q` in the image of `p` under the integral continuation map along the
-transition diffeomorphism from `a` to `b` is the mod-two continuation coefficient, read as `0` or
-`1`, weighted by the signs of `p` and `q`: the augmentation sign at a critical point of index `0`
-and the fundamental sign at one of index `1`, one of the two summands being `0`. -/
+/-- *The integral continuation coefficients in dimension one.* Let {lean}`V` be a smooth
+continuation field at rate $`C > 0` from {lean}`X₀` to {lean}`X₁` on an oriented manifold {lean}`M`
+of dimension $`1`, where every critical point has index $`0` or $`1`. For all sufficiently negative
+$`a` and sufficiently positive $`b`, the coefficient of $`q` in the image of $`p` under the integral
+continuation map along the transition diffeomorphism from $`a` to $`b` is the mod-two continuation
+coefficient, read as $`0` or $`1`, weighted by the signs of $`p` and $`q`: the augmentation sign at
+a critical point of index $`0` and the fundamental sign at one of index $`1`, one of the two
+summands being $`0`. -/
 theorem eventually_signedContinuationCoeff_eq_of_finrank_eq_one
     (hV : IsContinuationField X₀ X₁ C V) (hC : 0 < C) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hE : finrank ℝ E = 1) (𝔬₀ : MorseOrientation f₀ X₀)
@@ -221,12 +228,13 @@ theorem eventually_signedContinuationCoeff_eq_of_finrank_eq_one
     · simp [-ZMod.natCast_val, ZMod.val_one_eq_one_mod, inter_singleton_of_mem h]
     · simp [inter_singleton_eq_empty.2 h]
 
-/-- **An integral continuation map in dimension one is the identity when its mod-two reduction
-is.** Let `V` be a smooth continuation field at rate `C > 0` from a pseudo-gradient `X` adapted to
-a Morse function `f` to itself, on an oriented manifold of dimension `1`. If the mod-two
-continuation map of `V` is the identity, then for every orientation data `𝔬` and every ring `R`,
-the integral continuation map along the transition diffeomorphism from `a` to `b`, with `𝔬` at
-both ends, is the identity for all sufficiently negative `a` and sufficiently positive `b`. -/
+/-- *An integral continuation map in dimension one is the identity when its mod-two reduction is.*
+Let {lean}`V` be a smooth continuation field at rate $`C > 0` from a pseudo-gradient {lean}`X`
+adapted to a Morse function {lean}`f` to itself, on an oriented manifold of dimension $`1`. If the
+mod-two continuation map of {lean}`V` is the identity, then for every orientation data {lean}`𝔬` and
+every ring {lean}`R`, the integral continuation map along the transition diffeomorphism from $`a` to
+$`b`, with {lean}`𝔬` at both ends, is the identity for all sufficiently negative $`a` and
+sufficiently positive $`b`. -/
 theorem eventually_signedContinuationMap_eq_id_of_finrank_eq_one {f : M → ℝ}
     {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} (hX : IsAdaptedPseudoGradient f X)
     (hV : IsContinuationField X X C V) (hC : 0 < C) (hf : IsMorse 𝓘(ℝ, E) f)

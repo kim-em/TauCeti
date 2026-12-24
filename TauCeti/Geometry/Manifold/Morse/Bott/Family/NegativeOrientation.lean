@@ -9,15 +9,19 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Family
 public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 public import TauCeti.Topology.VectorBundle.Orientation.TwistedHomology.Basic
 import TauCeti.Topology.VectorBundle.Orientation.BettiNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation coefficients for Morse–Bott families
 
-For a critical piece with negative normal frames indexed by a finite type `κ`,
-`TauCeti.IsMorseBottFamily.negativeNormalOrientationSystem` uses the orientation labels
-`Fin (Fintype.card κ)`. The universe of the coefficient system thus does not depend on
-the universe of the frame labels. For `κ = Fin r` we identify the orientation labels with
-`Fin r` and show that lifting the frame labels preserves the rank of twisted homology.
+For a critical piece with negative normal frames indexed by a finite type $`\kappa`,
+{forward}`TauCeti.IsMorseBottFamily.negativeNormalOrientationSystem` uses as orientation labels
+{name}`Fin` applied to the cardinality {name}`Fintype.card` of $`\kappa`. The universe of the
+coefficient system thus does not depend on the universe of the frame labels. For
+{forward_lean}`κ = Fin r` we identify the orientation labels with {forward_lean}`Fin r` and show
+that lifting the frame labels preserves the rank of twisted homology.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable (h : IsMorseBottFamily i f)
       fun j ↦ (i j).normalSpaceVectorBundle hn (hdim j)
     ∀ j, ContMDiffRiemannianMetric (J j) ∞ (P j) fun s ↦ (i j).isImmersion.NormalSpace s hn)
 
-/-- The orientation local system of the negative normal bundle of a critical piece.
-The frames indexed by `κ j` give the bundle its model fibre `κ j → ℝ`. Its orientations are
-indexed by `Fin (Fintype.card (κ j))`, independently of the universe of the frame labels. -/
+/-- The orientation local system of the negative normal bundle of a critical piece. The frames
+indexed by {lean}`κ j` give the bundle its model fibre {lean}`κ j → ℝ`. Its orientations are indexed
+by {lean}`Fin (Fintype.card (κ j))`, independently of the universe of the frame labels. -/
 abbrev negativeNormalOrientationSystem
     {κ : ι → Type*} [∀ j, Fintype (κ j)]
     (hV : letI : ∀ j, FiberBundle (P j) fun s ↦ (i j).isImmersion.NormalSpace s hn :=
@@ -82,8 +86,8 @@ variable {r : ι → ℕ}
     ∀ j, HasLocalSubbundleFrames (P j) (Fin (r j))
       ((h.isNondegenerateCriticalSubmanifold j).negativeNormalSpace hn (g j).toRiemannianMetric))
 
-/-- For frames labelled by `Fin (r j)`, the orientation system uses the same labels for
-orientations, since `Fin (Fintype.card (Fin (r j)))` has length `r j`. -/
+/-- For frames labelled by {lean}`Fin (r j)`, the orientation system uses the same labels for
+orientations, since {lean}`Fin (Fintype.card (Fin (r j)))` has length {lean}`r j`. -/
 theorem negativeNormalOrientationSystem_fin (R : Type v) [Ring R] (j : ι) :
     let _ := (i j).normalSpaceFiberBundle hn (hdim j)
     let _ := (i j).normalSpaceVectorBundle hn (hdim j)

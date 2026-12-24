@@ -9,85 +9,101 @@ public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming a map of the negative disc bundle to a self-map of it
 
-Let `i : S → M` be a compact Morse–Bott submanifold of a smooth function `f`, with a smooth fibre
-metric `g` on its normal bundle `ν`, negative and positive normal bundles `ν⁻` and `ν⁺` relative to
-`g`, and normal Hessian `Hessₛ`. Let `Θ` be a map from an open neighbourhood `O` of the zero section
-of `ν` to `M` which puts `f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on `O`.
-Crossing the level `c` attaches through `Θ` the negative disc bundle `D_ε`, along the negative
-sphere bundle `S_ε`. Comparing two normal forms of the same submanifold leads to `Θ` composed with
-a map `T` of the normal bundle which does not change the normal Hessian, such as the linearization
-along the fibres of the transition between them. Such a `T` need not preserve `ν⁻`, so `Θ ∘ T` is
-not yet `Θ` composed with a self-map of the disc-sphere pair `(D_ε, S_ε)`.
+Let $`i : S \to M` be a compact Morse–Bott submanifold of a smooth function $`f`, with a smooth
+fibre metric $`g` on its normal bundle $`\nu`, negative and positive normal bundles $`\nu^-` and
+$`\nu^+` relative to $`g`, and normal Hessian $`\operatorname{Hess}_s`. Let $`\Theta` be a map from
+an open neighbourhood $`O` of the zero section of $`\nu` to $`M` which puts $`f` in the Morse–Bott
+normal form $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on $`O`. Crossing the
+level $`c` attaches through $`\Theta` the negative disc bundle $`D_{\varepsilon}`, along the
+negative sphere bundle $`S_{\varepsilon}`. Comparing two normal forms of the same submanifold leads
+to $`\Theta` composed with a map $`T` of the normal bundle which does not change the normal Hessian,
+such as the linearization along the fibres of the transition between them. Such a $`T` need not
+preserve $`\nu^-`, so $`\Theta \circ T` is not yet $`\Theta` composed with a self-map of the
+disc-sphere pair $`(D_{\varepsilon}, S_{\varepsilon})`.
 
 This file deforms it into one, the linear stages of Milnor's comparison of the cells of two Morse
-charts, carried out over the whole critical submanifold. Let `T` be a map of the total space of `ν`
-which is continuous on an open neighbourhood `W` of the zero section, keeps the zero section in the
-zero section and does not raise the normal Hessian of the negative normal vectors of `W`:
-`Hessₛ (T v, T v) ≤ Hessₛ (v, v)` for `v ∈ W ∩ ν⁻`. Write `w = T v` and `P⁻ w` for the component
-of `w` in `ν⁻` along `ν⁺`.
+charts, carried out over the whole critical submanifold. Let $`T` be a map of the total space of
+$`\nu` which is continuous on an open neighbourhood $`W` of the zero section, keeps the zero section
+in the zero section and does not raise the normal Hessian of the negative normal vectors of $`W`:
+$`\operatorname{Hess}_s(T(v), T(v)) \le \operatorname{Hess}_s(v, v)` for $`v \in W \cap \nu^-`.
+Write $`w = T(v)` and $`P^- w` for the component of $`w` in $`\nu^-` along $`\nu^+`.
 
-1. Contracting the positive component, `t ↦ P⁻ w + (1 - t) (w - P⁻ w)` deforms `w` to `P⁻ w`. The
-   two components are orthogonal for the normal Hessian, which is nonnegative on `ν⁺`, so the
-   normal Hessian only decreases along the way.
-2. Rescaling the negative component, `t ↦ ((1 - t) + t ρ) P⁻ w` with
-   `ρ = √(Hessₛ (v, v) / Hessₛ (P⁻ w, P⁻ w))`, deforms `P⁻ w` to the rescaled negative component
-   `R v` (`IsNondegenerateCriticalSubmanifold.negativeComponentRescale`). Since
-   `Hessₛ (P⁻ w, P⁻ w) ≤ Hessₛ (v, v) ≤ 0`, the factor `ρ` lies in `[0, 1]` and the normal Hessian
-   stays at most `Hessₛ (v, v)`.
+1. Contracting the positive component, $`t \mapsto P^- w + (1 - t) (w - P^- w)` deforms $`w` to
+   $`P^- w`. The two components are orthogonal for the normal Hessian, which is nonnegative on
+   $`\nu^+`, so the normal Hessian only decreases along the way.
+2. Rescaling the negative component, $`t \mapsto ((1 - t) + t \rho) P^- w` with
+   $`\rho = \sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(P^- w, P^- w)}`, deforms
+   $`P^- w` to the rescaled negative component $`R(v)`
+   ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.negativeComponentRescale`).
+   Since $`\operatorname{Hess}_s(P^- w, P^- w) \le \operatorname{Hess}_s(v, v) \le 0`, the factor
+   $`\rho` lies in $`[0, 1]` and the normal Hessian stays at most $`\operatorname{Hess}_s(v, v)`.
 
-For small `ε` the disc bundle `D_ε` lies in `W`, and the two stages give a homotopy from `Θ ∘ T`
-to `Θ ∘ R` on `D_ε` along which `f` stays at most `c + ½ Hessₛ (v, v)`
-(`IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale`). So it keeps
-`S_ε` in the sublevel `{f ≤ c - ε}` and `D_ε` in `{f ≤ c}`. The rescaled negative component `R v`
-lies in `ν⁻` and has the normal Hessian of `v`
-(`IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`), so `R` carries `D_ε`
-into `D_ε` and `S_ε` into `S_ε`. It is continuous on any set of negative normal vectors on which
-`T` is continuous and does not raise the normal Hessian
-(`IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`), so on `D_ε`. Hence,
-as maps of pairs `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`, `Θ ∘ T` is homotopic to `Θ` composed
-with the self-map `R` of `(D_ε, S_ε)`. At each nonzero `v ∈ ν⁻`, `R v` is a positive multiple of
-`P⁻ (T v)` (`IsNondegenerateCriticalSubmanifold.negativeComponentRescale_def`).
+For small $`\varepsilon` the disc bundle $`D_{\varepsilon}` lies in $`W`, and the two stages give a
+homotopy from $`\Theta \circ T` to $`\Theta \circ R` on $`D_{\varepsilon}` along which $`f` stays at
+most $`c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale`).
+So it keeps $`S_{\varepsilon}` in the sublevel $`\{f \le c - \varepsilon\}` and $`D_{\varepsilon}`
+in $`\{f \le c\}`. The rescaled negative component $`R(v)` lies in $`\nu^-` and has the normal
+Hessian of $`v`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`),
+so $`R` carries $`D_{\varepsilon}` into $`D_{\varepsilon}` and $`S_{\varepsilon}` into
+$`S_{\varepsilon}`. It is continuous on any set of negative normal vectors on which $`T` is
+continuous and does not raise the normal Hessian
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`),
+so on $`D_{\varepsilon}`. Hence, as maps of pairs
+$`(D_{\varepsilon}, S_{\varepsilon}) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`,
+$`\Theta \circ T` is homotopic to $`\Theta` composed with the self-map $`R` of
+$`(D_{\varepsilon}, S_{\varepsilon})`. At each nonzero $`v \in \nu^-`, $`R(v)` is a positive
+multiple of $`P^- (T v)`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeComponentRescale_def)}`IsNondegenerateCriticalSubmanifold.negativeComponentRescale_def`).
 
-For an isolated critical point the stages are those of `HasFDerivAt.exists_negativeDisc_homotopy`,
+For an isolated critical point the stages are those of
+{name (scope := "TauCeti.Analysis.Calculus.Morse.NegativeDisc")}`HasFDerivAt.exists_negativeDisc_homotopy`,
 which deforms the negative block further to its polar factor. Here the radial rescaling replaces the
-polar deformation: it uses only the normal Hessian, needs no inner product on `ν⁻` varying
-continuously with the base point, and ends at a self-map of `(D_ε, S_ε)`.
+polar deformation: it uses only the normal Hessian, needs no inner product on $`\nu^-` varying
+continuously with the base point, and ends at a self-map of $`(D_{\varepsilon}, S_{\varepsilon})`.
 
-The homotopy may start on the negative disc bundle `D_ε` of a second smooth fibre metric `g₀`: the
-stages use only `Hessₛ (v, v) ≤ 0` at the starting vector, and `R` then maps `D_ε` and `S_ε` for
-`g₀` to `D_ε` and `S_ε` for `g`. With `T` the identity this compares the disc bundles of two fibre
+The homotopy may start on the negative disc bundle $`D_{\varepsilon}` of a second smooth fibre
+metric $`g_0`: the stages use only $`\operatorname{Hess}_s(v, v) \le 0` at the starting vector, and
+$`R` then maps $`D_{\varepsilon}` and $`S_{\varepsilon}` for $`g_0` to $`D_{\varepsilon}` and
+$`S_{\varepsilon}` for $`g`. With $`T` the identity this compares the disc bundles of two fibre
 metrics.
 
 ## Main definitions
 
-* `IsNondegenerateCriticalSubmanifold.negativeComponentRescale`: the negative component of `T v`,
-  rescaled to the normal Hessian of `v`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.negativeComponentRescale`:
+  the negative component of $`T(v)`, rescaled to the normal Hessian of $`v`.
 
 ## Main results
 
-* `IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`: it has the normal
-  Hessian of `v`.
-* `IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeDiscBundle` and
-  `IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeSphereBundle`: it maps
-  `D_ε` and `S_ε` into themselves.
-* `IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`: it is continuous on
-  any set of negative normal vectors on which `T` is continuous and does not raise the normal
-  Hessian.
-* `IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale`: on small
-  negative disc bundles, which lie in `W`, `Θ ∘ T` is homotopic to `Θ ∘ R` through maps along which
-  `f` stays at most `c + ½ Hessₛ (v, v)`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`:
+  it has the normal Hessian of $`v`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeDiscBundle`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeSphereBundle)}`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeSphereBundle`:
+  it maps $`D_{\varepsilon}` and $`S_{\varepsilon}` into themselves.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`:
+  it is continuous on any set of negative normal vectors on which $`T` is continuous and does not
+  raise the normal Hessian.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale)}`IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale`:
+  on small negative disc bundles, which lie in $`W`, $`\Theta \circ T` is homotopic to
+  $`\Theta \circ R` through maps along which $`f` stays at most
+  $`c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`.
 
-All of these are in the namespace `TauCeti.SmoothEmbedding`.
+All of these are in the namespace {name}`TauCeti.SmoothEmbedding`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -113,12 +129,13 @@ namespace IsNondegenerateCriticalSubmanifold
 variable (h : i.IsNondegenerateCriticalSubmanifold f)
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
 
-/-- The **rescaled negative component** of a map `T` of the normal bundle of a Morse–Bott
-submanifold at a normal vector `v`: the component `P⁻ (T v)` of `T v` in the negative normal space
-along the positive one, relative to the fibre metric `g`, multiplied by
-`√(Hessₛ (v, v) / Hessₛ (P⁻ (T v), P⁻ (T v)))`. When `v` is a negative normal vector and `T` does
-not raise its normal Hessian, this is a vector of the negative normal space with the normal Hessian
-of `v` (`IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`), so it maps
+/-- The *rescaled negative component* of a map {lean}`T` of the normal bundle of a Morse–Bott
+submanifold at a normal vector {lean}`v`: the component $`P^- (T v)` of {lean}`T v` in the negative
+normal space along the positive one, relative to the fibre metric {lean}`g`, multiplied by
+$`\sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(P^-(T(v)), P^-(T(v)))}`. When {lean}`v`
+is a negative normal vector and {lean}`T` does not raise its normal Hessian, this is a vector of the
+negative normal space with the normal Hessian of {lean}`v`
+({forward}`IsNondegenerateCriticalSubmanifold.normalHessian_negativeComponentRescale`), so it maps
 the negative disc and sphere bundles into themselves. -/
 def negativeComponentRescale
     (T : TotalSpace P (fun s ↦ i.isImmersion.NormalSpace s hn) →
@@ -154,10 +171,11 @@ theorem negativeComponentRescale_snd_mem :
   rw [negativeComponentRescale_def]
   exact Submodule.smul_mem _ _ (h.negativeNormalProjection_apply_mem hn g _)
 
-/-- **The rescaled negative component has the normal Hessian of `v`.** If `Hessₛ (v, v) ≤ 0`, for
-instance for a negative normal vector `v` for any fibre metric, and
-`Hessₛ (T v, T v) ≤ Hessₛ (v, v)`, then the rescaled negative component of `T` at `v` has normal
-Hessian `Hessₛ (v, v)`. -/
+/-- *The rescaled negative component has the normal Hessian of {lean}`v`.* If
+$`\operatorname{Hess}_s(v, v) \le 0`, for instance for a negative normal vector {lean}`v` for any
+fibre metric, and $`\operatorname{Hess}_s(T(v), T(v)) \le \operatorname{Hess}_s(v, v)`, then the
+rescaled negative component of {lean}`T` at {lean}`v` has normal Hessian
+$`\operatorname{Hess}_s(v, v)`. -/
 theorem normalHessian_negativeComponentRescale (hq : h.normalHessian hn v.proj v.snd v.snd ≤ 0)
     (hTv : h.normalHessian hn (T v).proj (T v).snd (T v).snd ≤
       h.normalHessian hn v.proj v.snd v.snd) :
@@ -173,8 +191,10 @@ theorem normalHessian_negativeComponentRescale (hq : h.normalHessian hn v.proj v
   · rw [hp]
     linarith
 
-/-- The scale `(1 - t) + t √(Hessₛ (v, v) / Hessₛ (P⁻ (T v), P⁻ (T v)))` of the second stage lies
-in `[0, 1]`, for a vector `v` with `Hessₛ (v, v) ≤ 0` whose normal Hessian `T` does not raise. -/
+/-- The scale
+$`(1 - t) + t \sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(P^-(T(v)), P^-(T(v)))}` of
+the second stage lies in $`[0, 1]`, for a vector {lean}`v` with $`\operatorname{Hess}_s(v, v) \le 0`
+whose normal Hessian {lean}`T` does not raise. -/
 private theorem scale_mem_Icc (hq : h.normalHessian hn v.proj v.snd v.snd ≤ 0)
     (hTv : h.normalHessian hn (T v).proj (T v).snd (T v).snd ≤
       h.normalHessian hn v.proj v.snd v.snd)
@@ -190,9 +210,10 @@ private theorem scale_mem_Icc (hq : h.normalHessian hn v.proj v.snd v.snd ≤ 0)
   have hρ₁ := Real.sqrt_div_le_one_of_nonpos_of_le (hpq.trans hq) hpq
   exact ⟨by nlinarith [ht.1, ht.2], by nlinarith [ht.1, ht.2]⟩
 
-/-- The rescaled negative component for the fibre metric `g` carries the negative disc bundle `D_ε`
-for a fibre metric `g₀` into the negative disc bundle `D_ε` for `g`, for a map `T` which does not
-raise the normal Hessian on the first. For `g₀ = g` it maps `D_ε` into itself. -/
+/-- The rescaled negative component for the fibre metric {lean}`g` carries the negative disc bundle
+$`D_{\varepsilon}` for a fibre metric {lean}`g₀` into the negative disc bundle $`D_{\varepsilon}`
+for {lean}`g`, for a map {lean}`T` which does not raise the normal Hessian on the first. For
+$`g_0 = g` it maps $`D_{\varepsilon}` into itself. -/
 theorem mapsTo_negativeComponentRescale_negativeDiscBundle
     {g₀ : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn} {ε : ℝ}
     (hT : ∀ v ∈ h.negativeDiscBundle hn P g₀ ε,
@@ -206,9 +227,10 @@ theorem mapsTo_negativeComponentRescale_negativeDiscBundle
   rwa [h.normalHessian_negativeComponentRescale hn g T v
     (h.normalHessian_apply_self_nonpos_of_mem_negativeNormalSpace hn g₀ hv₁) (hT v hv)]
 
-/-- The rescaled negative component for the fibre metric `g` carries the negative sphere bundle
-`S_ε` for a fibre metric `g₀` into the negative sphere bundle `S_ε` for `g`, for a map `T` which
-does not raise the normal Hessian on the first. For `g₀ = g` it maps `S_ε` into itself. -/
+/-- The rescaled negative component for the fibre metric {lean}`g` carries the negative sphere
+bundle $`S_{\varepsilon}` for a fibre metric {lean}`g₀` into the negative sphere bundle
+$`S_{\varepsilon}` for {lean}`g`, for a map {lean}`T` which does not raise the normal Hessian on the
+first. For $`g_0 = g` it maps $`S_{\varepsilon}` into itself. -/
 theorem mapsTo_negativeComponentRescale_negativeSphereBundle
     {g₀ : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn} {ε : ℝ}
     (hT : ∀ v ∈ h.negativeSphereBundle hn P g₀ ε,
@@ -222,8 +244,8 @@ theorem mapsTo_negativeComponentRescale_negativeSphereBundle
   rwa [h.normalHessian_negativeComponentRescale hn g T v
     (h.normalHessian_apply_self_nonpos_of_mem_negativeNormalSpace hn g₀ hv₁) (hT v hv)]
 
-/-- Along the first stage, contracting the positive component of `T v`, the normal Hessian stays at
-most that of `v`. -/
+/-- Along the first stage, contracting the positive component of {lean}`T v`, the normal Hessian
+stays at most that of {lean}`v`. -/
 private theorem normalHessian_rescale_one_le
     (hTv : h.normalHessian hn (T v).proj (T v).snd (T v).snd ≤
       h.normalHessian hn v.proj v.snd v.snd)
@@ -238,8 +260,8 @@ private theorem normalHessian_rescale_one_le
     (h.sub_negativeNormalProjection_apply_mem hn g (T v).snd)
   nlinarith
 
-/-- Along the second stage, rescaling the negative component of `T v`, the normal Hessian stays at
-most that of `v`. -/
+/-- Along the second stage, rescaling the negative component of {lean}`T v`, the normal Hessian
+stays at most that of {lean}`v`. -/
 private theorem normalHessian_rescale_scale_le
     (hq : h.normalHessian hn v.proj v.snd v.snd ≤ 0)
     (hTv : h.normalHessian hn (T v).proj (T v).snd (T v).snd ≤
@@ -296,11 +318,12 @@ private theorem continuous_negativeNormalProjection_normalHessian
   exact ⟨(h.contMDiff_negativeNormalProjection hn hk hf2 hdim g).continuous,
     (h.toIsCriticalSubmanifold.contMDiff_normalHessian_apply_self hn hk hf2 hdim).continuous⟩
 
-/-- The second stage, rescaling the negative component of `T v` by
-`(1 - t) + t √(Hessₛ (v, v) / Hessₛ (P⁻ (T v), P⁻ (T v)))`, is jointly continuous in `t ∈ [0, 1]`
-and `v` on a set `A` of vectors with `Hessₛ (v, v) ≤ 0` on which `T` is continuous and does not
-raise the normal Hessian. At a vector whose negative component vanishes the scale need not be
-continuous, but it is bounded. -/
+/-- The second stage, rescaling the negative component of $`T(v)` by
+$`(1 - t) + t \sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(P^-(T(v)), P^-(T(v)))}`, is
+jointly continuous in $`t \in [0, 1]` and $`v` on a set {lean}`A` of vectors with
+$`\operatorname{Hess}_s(v, v) \le 0` on which {lean}`T` is continuous and does not raise the normal
+Hessian. At a vector whose negative component vanishes the scale need not be continuous, but it is
+bounded. -/
 private theorem continuous_scaleNegativeComponent (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -349,10 +372,11 @@ private theorem continuous_scaleNegativeComponent (h : i.IsNondegenerateCritical
     exact (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).continuousAt.add
       ((continuous_subtypeVal.comp continuous_fst).continuousAt.mul hρ)
 
-/-- **The rescaled negative component is continuous where the map is and does not raise the
-normal Hessian.** Let `T` be continuous on a set `A` of vectors with `Hessₛ (v, v) ≤ 0`, such as
-negative normal vectors for any fibre metric, on which it does not raise the normal Hessian. Then
-the rescaled negative component of `T` is continuous on `A`. -/
+/-- *The rescaled negative component is continuous where the map is and does not raise the normal
+Hessian.* Let {lean}`T` be continuous on a set {lean}`A` of vectors with
+$`\operatorname{Hess}_s(v, v) \le 0`, such as negative normal vectors for any fibre metric, on which
+it does not raise the normal Hessian. Then the rescaled negative component of {lean}`T` is
+continuous on {lean}`A`. -/
 theorem continuousOn_negativeComponentRescale (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -380,12 +404,13 @@ theorem continuousOn_negativeComponentRescale (h : i.IsNondegenerateCriticalSubm
     fun v ↦ ?_
   simp [negativeComponentRescale_def]
 
-/-- **Small negative disc bundles are rescaled into `O`.** For a map `T` continuous on an open
-neighbourhood `W` of the zero section and keeping the zero section in the zero section, there is a
-`δ > 0` such that the negative disc bundle `D_δ` for a fibre metric `g₀` lies in `W` and the
-rescalings of the components of `T v` for a fibre metric `g`, by scales in `[0, 1]`, lie in a
-prescribed open neighbourhood `O` of the zero section for all `v ∈ D_δ`. This is the tube lemma over
-the compact zero section and the compact square of scales. -/
+/-- *Small negative disc bundles are rescaled into {lean}`O`.* For a map {lean}`T` continuous on an
+open neighbourhood {lean}`W` of the zero section and keeping the zero section in the zero section,
+there is a $`\delta > 0` such that the negative disc bundle $`D_{\delta}` for a fibre metric
+{lean}`g₀` lies in {lean}`W` and the rescalings of the components of $`T(v)` for a fibre metric
+{lean}`g`, by scales in $`[0, 1]`, lie in a prescribed open neighbourhood {lean}`O` of the zero
+section for all $`v \in D_{\delta}`. This is the tube lemma over the compact zero section and the
+compact square of scales. -/
 private theorem exists_pos_rescale_mem [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -430,9 +455,10 @@ private theorem exists_pos_rescale_mem [T2Space S] [CompactSpace S]
   exact ⟨δ, hδ, fun v hv ↦ (hδV hv).1, fun v hv a ha b hb ↦
     hUV (mk_mem_prod (hU (mk_mem_prod ha hb)) (hδV hv).2)⟩
 
-/-- Two stages `A` and `B` of maps into `O`, joined at `A (1, v) = B (0, v)` and along which the
-normal Hessian stays at most that of `v`, give through `Θ` a homotopy from `Θ (A (0, v))` to
-`Θ (B (1, v))` along which `f` stays at most `c + ½ Hessₛ (v, v)`. -/
+/-- Two stages {lean}`A` and {lean}`B` of maps into {lean}`O`, joined at $`A(1, v) = B(0, v)` and
+along which the normal Hessian stays at most that of $`v`, give through {lean}`Θ` a homotopy from
+$`\Theta (A (0, v))` to $`\Theta (B (1, v))` along which {lean}`f` stays at most
+$`c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. -/
 private theorem exists_homotopy_of_stages (h : i.IsNondegenerateCriticalSubmanifold f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     {D O : Set (TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn)} {c : ℝ}
@@ -479,27 +505,34 @@ private theorem exists_homotopy_of_stages (h : i.IsNondegenerateCriticalSubmanif
   exact ⟨(HA.trans HB).toContinuousMap, (HA.trans HB).apply_zero, (HA.trans HB).apply_one,
     fun t v ↦ (HA.trans HB).prop t v⟩
 
-/-- **Deforming `Θ ∘ T` to `Θ` composed with a self-map of the negative disc bundle.** Let `i` be a
-compact Morse–Bott submanifold of a smooth function `f`, with a smooth fibre metric `g` on its
-normal bundle. Let `Θ` be continuous on an open neighbourhood `O` of the zero section of the normal
-bundle, with `f (Θ v) = c + ½ Hessₛ (v, v)` on `O`. Let `T` be a map of the normal bundle,
-continuous on an open neighbourhood `W` of the zero section, which keeps the zero section in the
-zero section and satisfies `Hessₛ (T v, T v) ≤ Hessₛ (v, v)` for the vectors `v` of `W` which are
-negative normal vectors for a second smooth fibre metric `g₀`, possibly `g` itself.
+/-- *Deforming $`\Theta \circ T` to {lean}`Θ` composed with a self-map of the negative disc bundle.*
+Let {lean}`i` be a compact Morse–Bott submanifold of a smooth function {lean}`f`, with a smooth
+fibre metric {lean}`g` on its normal bundle. Let {lean}`Θ` be continuous on an open neighbourhood
+{lean}`O` of the zero section of the normal bundle, with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on {lean}`O`. Let {lean}`T` be a map
+of the normal bundle, continuous on an open neighbourhood {lean}`W` of the zero section, which keeps
+the zero section in the zero section and satisfies
+$`\operatorname{Hess}_s(T(v), T(v)) \le \operatorname{Hess}_s(v, v)` for the vectors $`v` of
+{lean}`W` which are negative normal vectors for a second smooth fibre metric {lean}`g₀`, possibly
+{lean}`g` itself.
 
-Then for some `δ > 0` the negative disc bundle `D_δ` for `g₀` lies in `W`, and for every `ε ≤ δ`
-there is a homotopy `H` on the negative disc bundle `D_ε` for `g₀` from `Θ ∘ T` to `Θ ∘ R`, where
-`R` is the rescaled negative component of `T` for `g`
-(`IsNondegenerateCriticalSubmanifold.negativeComponentRescale`), along which
-`f (H (t, v)) ≤ c + ½ Hessₛ (v, v)`. In particular `H` keeps the negative sphere bundle `S_ε` for
-`g₀` in `{f ≤ c - ε}` and `D_ε` in `{f ≤ c}`. Since `D_ε ⊆ D_δ ⊆ W`, the map `T` is continuous on
-`D_ε` and does not raise the normal Hessian there, so `R` carries `D_ε` and `S_ε` for `g₀` into
-`D_ε` and `S_ε` for `g`
-(`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeDiscBundle` and
-`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeSphereBundle`) and is
-continuous on `D_ε` (`IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`).
-For `g₀ = g` these are self-maps of `(D_ε, S_ε)`; for `T` the identity and `g₀ ≠ g` they compare
-the negative disc bundles of the two fibre metrics. -/
+Then for some $`\delta > 0` the negative disc bundle $`D_{\delta}` for {lean}`g₀` lies in {lean}`W`,
+and for every $`\varepsilon \le \delta` there is a homotopy {lean}`H` on the negative disc bundle
+$`D_{\varepsilon}` for {lean}`g₀` from $`\Theta \circ T` to $`\Theta \circ R`, where $`R` is the
+rescaled negative component of {lean}`T` for {lean}`g`
+({name}`IsNondegenerateCriticalSubmanifold.negativeComponentRescale`), along which
+$`f(H(t, v)) \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. In particular {lean}`H` keeps the
+negative sphere bundle $`S_{\varepsilon}` for {lean}`g₀` in $`\{f \le c - \varepsilon\}` and
+$`D_{\varepsilon}` in $`\{f \le c\}`. Since $`D_{\varepsilon} \subseteq D_{\delta} \subseteq W`, the
+map {lean}`T` is continuous on $`D_{\varepsilon}` and does not raise the normal Hessian there, so
+$`R` carries $`D_{\varepsilon}` and $`S_{\varepsilon}` for {lean}`g₀` into $`D_{\varepsilon}` and
+$`S_{\varepsilon}` for {lean}`g`
+({name}`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeDiscBundle` and
+{name}`IsNondegenerateCriticalSubmanifold.mapsTo_negativeComponentRescale_negativeSphereBundle`) and
+is continuous on $`D_{\varepsilon}`
+({name}`IsNondegenerateCriticalSubmanifold.continuousOn_negativeComponentRescale`). For $`g_0 = g`
+these are self-maps of $`(D_{\varepsilon}, S_{\varepsilon})`; for {lean}`T` the identity and
+$`g_0 \ne g` they compare the negative disc bundles of the two fibre metrics. -/
 theorem exists_homotopy_comp_negativeComponentRescale [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')

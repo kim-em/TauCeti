@@ -9,121 +9,151 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Ba
 public import TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse metric flow trees
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold
-`M` of dimension `n`, with pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them.
-The associativity homotopy of the Morse cup product counts metric flow trees with one root and three
-leaves, recorded by their signed internal length `t` and their root vertex `v`: the points `(t, v)`
-of the *tree slice* `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` from a critical point `a` of
-`f₀` to critical points `b`, `c` and `d` of `f₁`, `f₂` and `f₃`. For `t ≤ 0` they are the points
-with `v ∈ W^u_{X₀}(a) ∩ W^s_{X₃}(d)` and `Φ_Y^{-t}(v) ∈ W^s_{X₁}(b) ∩ W^s_{X₂}(c)`; for `t ≥ 0`
-those with `v ∈ W^u_{X₀}(a) ∩ W^s_{X₁}(b)` and `Φ_{Y'}^t(v) ∈ W^s_{X₂}(c) ∩ W^s_{X₃}(d)`. This
-file states the transversality condition under which the trees are counted and derives the index
-count, the rigidity of the trees of the expected dimension zero, and their breaking.
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M` of dimension $`n`, with pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and
+$`Y'` adapted to them. The associativity homotopy of the Morse cup product counts metric flow trees
+with one root and three leaves, recorded by their signed internal length $`t` and their root vertex
+$`v`: the points $`(t, v)` of the _tree slice_
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` from a critical point $`a` of $`f_0` to
+critical points $`b`, $`c` and $`d` of $`f_1`, $`f_2` and $`f_3`. For $`t \le 0` they are the points
+with $`v \in W^u_{X_0}(a) \cap W^s_{X_3}(d)` and
+$`\Phi_Y^{-t}(v) \in W^s_{X_1}(b) \cap W^s_{X_2}(c)`; for $`t \ge 0` those with
+$`v \in W^u_{X_0}(a) \cap W^s_{X_1}(b)` and $`\Phi_{Y'}^t(v) \in W^s_{X_2}(c) \cap W^s_{X_3}(d)`.
+This file states the transversality condition under which the trees are counted and derives the
+index count, the rigidity of the trees of the expected dimension zero, and their breaking.
 
-**Transverse tree maps.** A tree of either shape is a point `x = (t, v)` of `ℝ × M` with
-`v ∈ A ∩ B` and `Φ x ∈ C ∩ C'`, for four sets `A`, `B`, `C` and `C'` of `M` and a map
-`Φ : ℝ × M → M` carrying the root vertex to the inner vertex. These are the points that the tree
-map `(t, v) ↦ (v, v, Φ (t, v), Φ (t, v))` sends into `A × B × C × C'`. The tree map is transverse
-at `x` (`TauCeti.IsTreeTransverseAt`) when the image of `P × T_v M` under its derivative
-`(τ, w) ↦ (w, w, dΦ (τ, w), dΦ (τ, w))` and the product of the tangent spaces of the four sets
-span `E × E × E × E`; here `P` is `ℝ` for a family of trees with moving length and `0` for the
-trees of a fixed length. Then
+*Transverse tree maps.* A tree of either shape is a point $`x = (t, v)` of $`\mathbb{R} \times M`
+with $`v \in A \cap B` and $`\Phi x \in C \cap C'`, for four sets $`A`, $`B`, $`C` and $`C'` of $`M`
+and a map $`\Phi : \mathbb{R} \times M \to M` carrying the root vertex to the inner vertex. These
+are the points that the tree map $`(t, v) \mapsto (v, v, \Phi (t, v), \Phi (t, v))` sends into
+$`A \times B \times C \times C'`. The tree map is transverse at $`x`
+({forward}`TauCeti.IsTreeTransverseAt`) when the image of $`P \times T_v M` under its derivative
+$`(\tau, w) \mapsto (w, w, d\Phi(\tau, w), d\Phi(\tau, w))` and the product of the tangent spaces of
+the four sets span $`E \times E \times E \times E`; here $`P` is $`\mathbb{R}` for a family of trees
+with moving length and $`0` for the trees of a fixed length. Then
 
-* the codimensions of the four tangent spaces add up to at most `dim P + n`
-  (`TauCeti.IsTreeTransverseAt.finrank_quotient_add_le`), and
-* when they add up to exactly `1 + n`, every tangent vector at `x` of a set of trees is `0`
-  (`TauCeti.IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt`), since the derivative of the tree
-  map followed by the quotient by the product of the tangent spaces is then onto between spaces of
-  the same dimension, hence injective; so `x` is not an accumulation point of the trees near it
-  (`TauCeti.IsTreeTransverseAt.not_accPt`).
+* the codimensions of the four tangent spaces add up to at most $`\dim P + n`
+  ({forward}`TauCeti.IsTreeTransverseAt.finrank_quotient_add_le`), and
+* when they add up to exactly $`1 + n`, every tangent vector at $`x` of a set of trees is $`0`
+  ({forward}`TauCeti.IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt`), since the derivative of the
+  tree map followed by the quotient by the product of the tangent spaces is then onto between spaces
+  of the same dimension, hence injective; so $`x` is not an accumulation point of the trees near it
+  ({forward}`TauCeti.IsTreeTransverseAt.not_accPt`).
 
-With a fixed length, the tree map of `Prod.snd` is transverse at `x` exactly when the tangent spaces
-of the four sets at `v` are in general position. This is preserved by rotating the last three sets
-(`TauCeti.IsTreeTransverseAt.snd_bot_rotate`), and it makes the tree map of any `Φ` with
-`Φ x = v`, whose derivative at `x` is the identity on `0 × T_v M`, transverse with a moving length
-(`TauCeti.IsTreeTransverseAt.of_snd_bot`).
+With a fixed length, the tree map of {name}`Prod.snd` is transverse at $`x` exactly when the tangent
+spaces of the four sets at $`v` are in general position. This is preserved by rotating the last
+three sets ({forward}`TauCeti.IsTreeTransverseAt.snd_bot_rotate`), and it makes the tree map of any
+$`\Phi` with $`\Phi x = v`, whose derivative at $`x` is the identity on $`0 \times T_v M`,
+transverse with a moving length ({forward}`TauCeti.IsTreeTransverseAt.of_snd_bot`).
 
-**The Morse–Smale condition for trees.** The data are **Morse–Smale for trees**
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`) when at every point `(t, v)` of every tree
-slice the tree map is transverse: for `t < 0` the map `(t, v) ↦ Φ_Y^{-t}(v)` with the sets
-`W^u_{X₀}(a)`, `W^s_{X₃}(d)`, `W^s_{X₁}(b)` and `W^s_{X₂}(c)`, for `t > 0` the map
-`(t, v) ↦ Φ_{Y'}^t(v)` with `W^u_{X₀}(a)`, `W^s_{X₁}(b)`, `W^s_{X₂}(c)` and `W^s_{X₃}(d)`, each with
-the moving length, and for `t = 0` the four-valent vertex
-`v ∈ W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(c) ∩ W^s_{X₃}(d)` in general position, the tree map of
-`(t, v) ↦ v` with a fixed length. The codimension of `T W^u_{X₀}(a)` is `n - ind a`, that of
-`T W^s_{Xᵢ}(b)` is `ind b`, and the tree slice has expected dimension
-`ind a - ind b - ind c - ind d + 1`. For Morse–Smale trees, with `f₀` Morse:
+*The Morse–Smale condition for trees.* The data are *Morse–Smale for trees*
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`) when at every point $`(t, v)` of every
+tree slice the tree map is transverse: for $`t < 0` the map $`(t, v) \mapsto \Phi_Y^{-t}(v)` with
+the sets $`W^u_{X_0}(a)`, $`W^s_{X_3}(d)`, $`W^s_{X_1}(b)` and $`W^s_{X_2}(c)`, for $`t > 0` the map
+$`(t, v) \mapsto \Phi_{Y'}^t(v)` with $`W^u_{X_0}(a)`, $`W^s_{X_1}(b)`, $`W^s_{X_2}(c)` and
+$`W^s_{X_3}(d)`, each with the moving length, and for $`t = 0` the four-valent vertex
+$`v \in W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_{X_2}(c) \cap W^s_{X_3}(d)` in general position, the
+tree map of $`(t, v) \mapsto v` with a fixed length. The codimension of $`T W^u_{X_0}(a)` is
+$`n - \operatorname{ind}(a)`, that of $`T W^s_{X_i}(b)` is $`\operatorname{ind}(b)`, and the tree
+slice has expected dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c) - \operatorname{ind}(d) + 1`.
+For Morse–Smale trees, with $`f_0` Morse:
 
-* **Index count.** A tree slice is empty unless `ind b + ind c + ind d ≤ ind a + 1`
-  (`IsMorseSmaleTree.manifoldMorseIndex_add_le`, `IsMorseSmaleTree.morseTreeSlice_eq_empty`), and
-  it has a tree of length zero only if `ind b + ind c + ind d ≤ ind a`
-  (`IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero`).
-* **Rigidity.** When `ind a + 1 = ind b + ind c + ind d` no tree has length zero
-  (`IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`), and the tree slice is discrete
-  (`IsMorseSmaleTree.isDiscrete_morseTreeSlice`).
-* **Breaking.** If moreover `X₀`, `X₁`, `X₂` and `X₃` are Morse–Smale, a limit in `ℝ × M` of trees
-  from `p` to `q`, `r` and `s` is a tree from `a` to `b`, `c` and `d`, where the root can only break
-  downwards (`a = p` or `ind a < ind p`) and each leaf only upwards (`b = q` or `ind q < ind b`, and
-  likewise for the other two leaves) (`exists_mem_morseTreeSlice_of_mem_closure`).
-* **Closedness.** Hence when `ind p + 1 = ind q + ind r + ind s` the tree slice is closed in
-  `ℝ × M` (`IsMorseSmaleTree.isClosed_morseTreeSlice`), and its trees of bounded length are
-  finitely many (`IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`).
-* **One-dimensional ends at bounded length.** When `ind p = ind q + ind r + ind s` the tree slice
-  has expected dimension one, and its closure in `ℝ × M` adds only trees broken once, at the root
-  or at one of the three leaves (`IsMorseSmaleTree.closure_morseTreeSlice_subset`).
+* *Index count.* A tree slice is empty unless
+  $`\operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d) \le \operatorname{ind}(a) + 1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.manifoldMorseIndex_add_le)}`IsMorseSmaleTree.manifoldMorseIndex_add_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.morseTreeSlice_eq_empty)}`IsMorseSmaleTree.morseTreeSlice_eq_empty`),
+  and it has a tree of length zero only if
+  $`\operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d) \le \operatorname{ind}(a)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero)}`IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero`).
+* *Rigidity.* When
+  $`\operatorname{ind}(a) + 1 = \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`
+  no tree has length zero
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice)}`IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`),
+  and the tree slice is discrete
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isDiscrete_morseTreeSlice)}`IsMorseSmaleTree.isDiscrete_morseTreeSlice`).
+* *Breaking.* If moreover $`X_0`, $`X_1`, $`X_2` and $`X_3` are Morse–Smale, a limit in
+  $`\mathbb{R} \times M` of trees from $`p` to $`q`, $`r` and $`s` is a tree from $`a` to $`b`, $`c`
+  and $`d`, where the root can only break downwards ($`a = p` or
+  $`\operatorname{ind}(a) < \operatorname{ind}(p)`) and each leaf only upwards ($`b = q` or
+  $`\operatorname{ind}(q) < \operatorname{ind}(b)`, and likewise for the other two leaves)
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseTreeSlice_of_mem_closure)}`exists_mem_morseTreeSlice_of_mem_closure`).
+* *Closedness.* Hence when
+  $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+  the tree slice is closed in $`\mathbb{R} \times M`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isClosed_morseTreeSlice)}`IsMorseSmaleTree.isClosed_morseTreeSlice`),
+  and its trees of bounded length are finitely many
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact)}`IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`).
+* *One-dimensional ends at bounded length.* When
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+  the tree slice has expected dimension one, and its closure in $`\mathbb{R} \times M` adds only
+  trees broken once, at the root or at one of the three leaves
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.closure_morseTreeSlice_subset)}`IsMorseSmaleTree.closure_morseTreeSlice_subset`).
 
-A limit in `ℝ × M` has bounded length, so these statements see the trees broken at the root and at
-the leaves, but not those broken along their internal edge, which arise as the length tends to
-`±∞`. Those are treated in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.LongEdge`: for Morse–Smale
-pseudo-gradients adapted to Morse functions, with the triples of both bracketings Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), they do not occur among the rigid trees,
-which makes the rigid tree slices finite, and the limits at infinite length of the one-dimensional
-tree slices are trees broken along their internal edge. That every broken tree of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic` is the limit of exactly one
-end of a one-dimensional tree slice needs the gluing of trees with long internal edges, which is
-not treated here; its local existence and uniqueness are
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Gluing`.
+A limit in $`\mathbb{R} \times M` has bounded length, so these statements see the trees broken at
+the root and at the leaves, but not those broken along their internal edge, which arise as the
+length tends to $`\pm\infty`. Those are treated in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.LongEdge`: for
+Morse–Smale pseudo-gradients adapted to Morse functions, with the triples of both bracketings
+Morse–Smale
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Transverse")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`),
+they do not occur among the rigid trees, which makes the rigid tree slices finite, and the limits at
+infinite length of the one-dimensional tree slices are trees broken along their internal edge. That
+every broken tree of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic`
+is the limit of exactly one end of a one-dimensional tree slice needs the gluing of trees with long
+internal edges, which is not treated here; its local existence and uniqueness are
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Gluing`.
 
 The arguments follow those for a one-parameter family of pairs in
-`TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Basic`, with the tree map in place of the
-family of maps.
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Basic`, with the tree map in place
+of the family of maps.
 
 ## Main declarations
 
-* `TauCeti.IsTreeTransverseAt`: transversality of a tree map, with
-  `TauCeti.IsTreeTransverseAt.finrank_quotient_add_le`,
-  `TauCeti.IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt` and
-  `TauCeti.IsTreeTransverseAt.not_accPt`.
-* `TauCeti.IsTreeTransverseAt.of_snd_bot` and `TauCeti.IsTreeTransverseAt.snd_bot_rotate`:
-  transversality at a four-valent vertex.
+* {forward}`TauCeti.IsTreeTransverseAt`: transversality of a tree map, with
+  {forward}`TauCeti.IsTreeTransverseAt.finrank_quotient_add_le`,
+  {forward}`TauCeti.IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt` and
+  {forward}`TauCeti.IsTreeTransverseAt.not_accPt`.
+* {forward}`TauCeti.IsTreeTransverseAt.of_snd_bot` and
+  {forward}`TauCeti.IsTreeTransverseAt.snd_bot_rotate`: transversality at a four-valent vertex.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmaleTree`: the Morse–Smale condition for metric flow trees, with its unfolding
-  `isMorseSmaleTree_iff` and its pointwise forms
-  `IsMorseSmaleTree.isTreeTransverseAt_of_fst_neg`, `IsMorseSmaleTree.isTreeTransverseAt_of_fst_pos`
-  and `IsMorseSmaleTree.isTreeTransverseAt_of_fst_eq_zero`.
-* `IsMorseSmaleTree.manifoldMorseIndex_add_le`,
-  `IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero`,
-  `IsMorseSmaleTree.morseTreeSlice_eq_empty`: the index count.
-* `IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`,
-  `IsMorseSmaleTree.not_accPt_morseTreeSlice`, `IsMorseSmaleTree.isDiscrete_morseTreeSlice`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree)}`IsMorseSmaleTree`: the
+  Morse–Smale condition for metric flow trees, with its unfolding
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTree_iff)}`isMorseSmaleTree_iff` and
+  its pointwise forms
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isTreeTransverseAt_of_fst_neg)}`IsMorseSmaleTree.isTreeTransverseAt_of_fst_neg`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isTreeTransverseAt_of_fst_pos)}`IsMorseSmaleTree.isTreeTransverseAt_of_fst_pos`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isTreeTransverseAt_of_fst_eq_zero)}`IsMorseSmaleTree.isTreeTransverseAt_of_fst_eq_zero`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.manifoldMorseIndex_add_le)}`IsMorseSmaleTree.manifoldMorseIndex_add_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero)}`IsMorseSmaleTree.manifoldMorseIndex_add_le_of_fst_eq_zero`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.morseTreeSlice_eq_empty)}`IsMorseSmaleTree.morseTreeSlice_eq_empty`:
+  the index count.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice)}`IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.not_accPt_morseTreeSlice)}`IsMorseSmaleTree.not_accPt_morseTreeSlice`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isDiscrete_morseTreeSlice)}`IsMorseSmaleTree.isDiscrete_morseTreeSlice`:
   rigidity.
-* `exists_mem_morseTreeSlice_of_mem_closure`, `IsMorseSmaleTree.isClosed_morseTreeSlice`,
-  `IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`,
-  `IsMorseSmaleTree.closure_morseTreeSlice_subset`: breaking at bounded length.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseTreeSlice_of_mem_closure)}`exists_mem_morseTreeSlice_of_mem_closure`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.isClosed_morseTreeSlice)}`IsMorseSmaleTree.isClosed_morseTreeSlice`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact)}`IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.closure_morseTreeSlice_subset)}`IsMorseSmaleTree.closure_morseTreeSlice_subset`:
+  breaking at bounded length.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (flow trees for several Morse
   functions and their transversality).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (moduli spaces of metric trees with three leaves, their transversality
   and dimension).
 -/
@@ -145,13 +175,14 @@ section TreeTransverse
 variable {Φ : ℝ × M → M} {P : Submodule ℝ ℝ} {A B C C' : Set M} {x : ℝ × M}
 
 variable (E) in
-/-- **Transversality of a tree map.** For four sets `A`, `B`, `C` and `C'` of `M`, a map
-`Φ : ℝ × M → M` and a space `P` of parameter directions, the tree map
-`(t, v) ↦ (v, v, Φ (t, v), Φ (t, v))` is transverse at `x = (t, v)` to `A × B × C × C'`: the image
-of `P × T_v M` under its derivative `(τ, w) ↦ (w, w, dΦ (τ, w), dΦ (τ, w))`, together with the
-product of the tangent spaces of `A` and `B` at `v` and of `C` and `C'` at `Φ x`, spans
-`E × E × E × E`. The points `(t, v)` with `v ∈ A ∩ B` and `Φ (t, v) ∈ C ∩ C'` are trees with root
-vertex `v` and inner vertex `Φ (t, v)`. -/
+/-- *Transversality of a tree map.* For four sets {lean}`A`, {lean}`B`, {lean}`C` and {lean}`C'` of
+{lean}`M`, a map $`\Phi : \mathbb{R} \times M \to M` and a space {lean}`P` of parameter directions,
+the tree map $`(t, v) \mapsto (v, v, \Phi (t, v), \Phi (t, v))` is transverse at $`x = (t, v)` to
+$`A \times B \times C \times C'`: the image of $`P \times T_v M` under its derivative
+$`(\tau, w) \mapsto (w, w, d\Phi(\tau, w), d\Phi(\tau, w))`, together with the product of the
+tangent spaces of {lean}`A` and {lean}`B` at $`v` and of {lean}`C` and {lean}`C'` at {lean}`Φ x`,
+spans $`E \times E \times E \times E`. The points $`(t, v)` with $`v \in A \cap B` and
+$`\Phi (t, v) \in C \cap C'` are trees with root vertex $`v` and inner vertex $`\Phi (t, v)`. -/
 def IsTreeTransverseAt (Φ : ℝ × M → M) (P : Submodule ℝ ℝ) (A B C C' : Set M) (x : ℝ × M) :
     Prop :=
   ((P.prod ⊤).map ((LinearMap.snd ℝ ℝ E).prod ((LinearMap.snd ℝ ℝ E).prod
@@ -163,7 +194,7 @@ def IsTreeTransverseAt (Φ : ℝ × M → M) (P : Submodule ℝ ℝ) (A B C C' :
         ((Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) C (Φ x))).prod
           (Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) C' (Φ x))))) = ⊤
 
-/-- The unfolding of `TauCeti.IsTreeTransverseAt`. -/
+/-- The unfolding of {name}`TauCeti.IsTreeTransverseAt`. -/
 theorem isTreeTransverseAt_iff :
     IsTreeTransverseAt E Φ P A B C C' x ↔
       ((P.prod ⊤).map ((LinearMap.snd ℝ ℝ E).prod ((LinearMap.snd ℝ ℝ E).prod
@@ -176,9 +207,10 @@ theorem isTreeTransverseAt_iff :
               (Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) C' (Φ x))))) = ⊤ :=
   Iff.rfl
 
-/-- **The derivative of a tree map on `(0, w)`.** If the derivative of `Ψ` at `x` is the identity
-on `0 × E`, then the derivative `(τ, w) ↦ (w, w, dΨ (τ, w), dΨ (τ, w))` of the tree map of `Ψ` at
-`x` sends `(0, w)` to `(w, w, w, w)`. -/
+/-- *The derivative of a tree map on $`(0, w)`.* If the derivative of {lean}`Ψ` at {lean}`x` is the
+identity on $`0 \times E`, then the derivative
+$`(\tau, w) \mapsto (w, w, d\Psi(\tau, w), d\Psi(\tau, w))` of the tree map of {lean}`Ψ` at
+{lean}`x` sends $`(0, w)` to $`(w, w, w, w)`. -/
 theorem snd_prod_snd_prod_mfderiv_prod_mfderiv_apply_zero_mk {Ψ : ℝ × M → M}
     (hΨ : ∀ w : E, mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) Ψ x ((0 : ℝ), w) = w) (w : E) :
     ((LinearMap.snd ℝ ℝ E).prod ((LinearMap.snd ℝ ℝ E).prod
@@ -191,11 +223,11 @@ theorem snd_prod_snd_prod_mfderiv_prod_mfderiv_apply_zero_mk {Ψ : ℝ × M → 
     mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) Ψ x ((0 : ℝ), w)) : E × E × E × E) = (w, w, w, w)
   rw [hΨ]
 
-/-- **Transversality at a four-valent vertex for a tree map extending it.** If the tree map of
-`Prod.snd` is transverse at `x` to `A × B × C × C'` with a fixed length, so that the tangent spaces
-of the four sets at `x.2` are in general position, then the tree map of any `Φ : ℝ × M → M` with
-`Φ x = x.2` whose derivative at `x` is the identity on `0 × E` is transverse at `x` with a moving
-length. -/
+/-- *Transversality at a four-valent vertex for a tree map extending it.* If the tree map of
+{name}`Prod.snd` is transverse at {lean}`x` to $`A \times B \times C \times C'` with a fixed length,
+so that the tangent spaces of the four sets at {lean}`x.2` are in general position, then the tree
+map of any $`\Phi : \mathbb{R} \times M \to M` with {lean}`Φ x = x.2` whose derivative at {lean}`x`
+is the identity on $`0 \times E` is transverse at {lean}`x` with a moving length. -/
 theorem IsTreeTransverseAt.of_snd_bot (h : IsTreeTransverseAt E Prod.snd ⊥ A B C C' x)
     (hΦx : Φ x = x.2)
     (hdΦ : ∀ w : E, mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) Φ x ((0 : ℝ), w) = w) :
@@ -214,8 +246,9 @@ theorem IsTreeTransverseAt.of_snd_bot (h : IsTreeTransverseAt E Prod.snd ⊥ A B
     (snd_prod_snd_prod_mfderiv_prod_mfderiv_apply_zero_mk (Ψ := Prod.snd)
       (fun w ↦ mfderiv_snd_apply x ((0 : ℝ), w)) w).symm
 
-/-- **Rotating the last three sets preserves general position.** Transversality of the tree map of
-`Prod.snd` with a fixed length to `A × B × C × C'` gives it to `A × C' × B × C`. -/
+/-- *Rotating the last three sets preserves general position.* Transversality of the tree map of
+{name}`Prod.snd` with a fixed length to $`A \times B \times C \times C'` gives it to
+$`A \times C' \times B \times C`. -/
 theorem IsTreeTransverseAt.snd_bot_rotate (h : IsTreeTransverseAt E Prod.snd ⊥ A B C C' x) :
     IsTreeTransverseAt E Prod.snd ⊥ A C' B C x := by
   have hsnd := snd_prod_snd_prod_mfderiv_prod_mfderiv_apply_zero_mk (E := E) (Ψ := Prod.snd)
@@ -236,9 +269,10 @@ theorem IsTreeTransverseAt.snd_bot_rotate (h : IsTreeTransverseAt E Prod.snd ⊥
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The dimension count of a transverse tree map.** If the tree map is transverse at `x` to
-`A × B × C × C'` with parameter directions `P`, then the codimensions of the tangent spaces of `A`
-and `B` at `x.2` and of `C` and `C'` at `Φ x` add up to at most `dim P + dim E`. -/
+/-- *The dimension count of a transverse tree map.* If the tree map is transverse at {lean}`x` to
+$`A \times B \times C \times C'` with parameter directions {lean}`P`, then the codimensions of the
+tangent spaces of {lean}`A` and {lean}`B` at {lean}`x.2` and of {lean}`C` and {lean}`C'` at
+{lean}`Φ x` add up to at most $`\dim P + \dim E`. -/
 theorem IsTreeTransverseAt.finrank_quotient_add_le (h : IsTreeTransverseAt E Φ P A B C C' x) :
     Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) A x.2)) +
         Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) B x.2)) +
@@ -253,11 +287,12 @@ theorem IsTreeTransverseAt.finrank_quotient_add_le (h : IsTreeTransverseAt E Φ 
   rw [(Submodule.prodEquiv _ _).finrank_eq, Module.finrank_prod, finrank_top] at hle
   omega
 
-/-- **Trees transverse in the expected dimension zero have no tangent vectors.** Suppose the tree
-map is transverse at `x` to `A × B × C × C'` with a moving length, and the codimensions of the four
-tangent spaces add up to `1 + dim E`, so that the trees near `x` have expected dimension zero. If
-`Φ` is differentiable at `x`, then every tangent vector at `x` of a set `D` of trees, points `y`
-with `y.2 ∈ A ∩ B` and `Φ y ∈ C ∩ C'`, is `0`. -/
+/-- *Trees transverse in the expected dimension zero have no tangent vectors.* Suppose the tree map
+is transverse at {lean}`x` to $`A \times B \times C \times C'` with a moving length, and the
+codimensions of the four tangent spaces add up to $`1 + \dim E`, so that the trees near {lean}`x`
+have expected dimension zero. If {lean}`Φ` is differentiable at {lean}`x`, then every tangent vector
+at {lean}`x` of a set {lean}`D` of trees, points $`y` with the second component of $`y` in
+$`A \cap B` and $`\Phi y \in C \cap C'`, is $`0`. -/
 theorem IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt (h : IsTreeTransverseAt E Φ ⊤ A B C C' x)
     (hdim : Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) A x.2)) +
         Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) B x.2)) +
@@ -293,11 +328,12 @@ theorem IsTreeTransverseAt.eq_zero_of_mem_mtangentConeAt (h : IsTreeTransverseAt
     · rintro _ ⟨y, hy, rfl⟩
       exact (hD hy).2.2.2
 
-/-- **Trees transverse in the expected dimension zero are isolated.** Suppose the tree map is
-transverse at `x` to `A × B × C × C'` with a moving length, the codimensions of the four tangent
-spaces add up to `1 + dim E`, and `Φ` is differentiable at `x`. If near `x` the points of a set `S`
-are trees, points `y` with `y.2 ∈ A ∩ B` and `Φ y ∈ C ∩ C'`, then `x` is not an accumulation point
-of `S`. -/
+/-- *Trees transverse in the expected dimension zero are isolated.* Suppose the tree map is
+transverse at {lean}`x` to $`A \times B \times C \times C'` with a moving length, the codimensions
+of the four tangent spaces add up to $`1 + \dim E`, and {lean}`Φ` is differentiable at {lean}`x`. If
+near {lean}`x` the points of a set {lean}`S` are trees, points $`y` with the second component of
+$`y` in $`A \cap B` and $`\Phi y \in C \cap C'`, then {lean}`x` is not an accumulation point of
+{lean}`S`. -/
 theorem IsTreeTransverseAt.not_accPt (htr : IsTreeTransverseAt E Φ ⊤ A B C C' x)
     (hdim : Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) A x.2)) +
         Module.finrank ℝ (E ⧸ Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) B x.2)) +
@@ -323,19 +359,19 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
   {f₀ f₁ f₂ f₃ g g' : M → ℝ} {X₀ X₁ X₂ X₃ Y Y' : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {a b c d p q r s : M} {x : ℝ × M}
 
-/-- **The Morse–Smale condition for metric flow trees.** At every point `x = (t, v)` of every tree
-slice from `a` to `b`, `c` and `d`, the tree map is transverse
-(`TauCeti.IsTreeTransverseAt`):
+/-- *The Morse–Smale condition for metric flow trees.* At every point $`x = (t, v)` of every tree
+slice from $`a` to $`b`, $`c` and $`d`, the tree map is transverse
+({name}`TauCeti.IsTreeTransverseAt`):
 
-* for `t < 0`, the tree map of `(t, v) ↦ Φ_Y^{-t}(v)`, with a moving length, to
-  `W^u_{X₀}(a) × W^s_{X₃}(d) × W^s_{X₁}(b) × W^s_{X₂}(c)`;
-* for `t > 0`, the tree map of `(t, v) ↦ Φ_{Y'}^t(v)`, with a moving length, to
-  `W^u_{X₀}(a) × W^s_{X₁}(b) × W^s_{X₂}(c) × W^s_{X₃}(d)`;
-* for `t = 0`, the tree map of `(t, v) ↦ v`, with a fixed length, to
-  `W^u_{X₀}(a) × W^s_{X₁}(b) × W^s_{X₂}(c) × W^s_{X₃}(d)`: the tangent spaces of the four manifolds
-  at the four-valent vertex `v` are in general position.
+* for $`t < 0`, the tree map of $`(t, v) \mapsto \Phi_Y^{-t}(v)`, with a moving length, to
+  $`W^u_{X_0}(a) \times W^s_{X_3}(d) \times W^s_{X_1}(b) \times W^s_{X_2}(c)`;
+* for $`t > 0`, the tree map of $`(t, v) \mapsto \Phi_{Y'}^t(v)`, with a moving length, to
+  $`W^u_{X_0}(a) \times W^s_{X_1}(b) \times W^s_{X_2}(c) \times W^s_{X_3}(d)`;
+* for $`t = 0`, the tree map of $`(t, v) \mapsto v`, with a fixed length, to
+  $`W^u_{X_0}(a) \times W^s_{X_1}(b) \times W^s_{X_2}(c) \times W^s_{X_3}(d)`: the tangent spaces of
+  the four manifolds at the four-valent vertex $`v` are in general position.
 
-Only critical points `a`, `b`, `c` and `d` matter, since the other unstable and stable manifolds
+Only critical points $`a`, $`b`, $`c` and $`d` matter, since the other unstable and stable manifolds
 are empty. -/
 def IsMorseSmaleTree (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (hX₃ : IsAdaptedPseudoGradient f₃ X₃)
@@ -351,7 +387,7 @@ def IsMorseSmaleTree (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdap
       (hX₀.flow.unstableSet a) (hX₁.flow.stableSet b) (hX₂.flow.stableSet c)
       (hX₃.flow.stableSet d) x)
 
-/-- The unfolding of `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`. -/
+/-- The unfolding of {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`. -/
 theorem isMorseSmaleTree_iff {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hX₂ : IsAdaptedPseudoGradient f₂ X₂}
     {hX₃ : IsAdaptedPseudoGradient f₃ X₃} {hY : IsAdaptedPseudoGradient g Y}
@@ -375,27 +411,27 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **The pointwise form of `IsMorseSmaleTree` for trees of the first shape.** At a tree of
-negative length the tree map of `(t, v) ↦ Φ_Y^{-t}(v)` is transverse to
-`W^u_{X₀}(a) × W^s_{X₃}(d) × W^s_{X₁}(b) × W^s_{X₂}(c)`. -/
+/-- *The pointwise form of {name}`IsMorseSmaleTree` for trees of the first shape.* At a tree of
+negative length the tree map of $`(t, v) \mapsto \Phi_Y^{-t}(v)` is transverse to
+$`W^u_{X_0}(a) \times W^s_{X_3}(d) \times W^s_{X_1}(b) \times W^s_{X_2}(c)`. -/
 theorem isTreeTransverseAt_of_fst_neg (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d) (ht : x.1 < 0) :
     IsTreeTransverseAt E (fun y : ℝ × M ↦ hY.flow (-y.1) y.2) ⊤ (hX₀.flow.unstableSet a)
       (hX₃.flow.stableSet d) (hX₁.flow.stableSet b) (hX₂.flow.stableSet c) x :=
   (h hx).1 ht
 
-/-- **The pointwise form of `IsMorseSmaleTree` for trees of the second shape.** At a tree of
-positive length the tree map of `(t, v) ↦ Φ_{Y'}^t(v)` is transverse to
-`W^u_{X₀}(a) × W^s_{X₁}(b) × W^s_{X₂}(c) × W^s_{X₃}(d)`. -/
+/-- *The pointwise form of {name}`IsMorseSmaleTree` for trees of the second shape.* At a tree of
+positive length the tree map of $`(t, v) \mapsto \Phi_{Y'}^t(v)` is transverse to
+$`W^u_{X_0}(a) \times W^s_{X_1}(b) \times W^s_{X_2}(c) \times W^s_{X_3}(d)`. -/
 theorem isTreeTransverseAt_of_fst_pos (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d) (ht : 0 < x.1) :
     IsTreeTransverseAt E (fun y : ℝ × M ↦ hY'.flow y.1 y.2) ⊤ (hX₀.flow.unstableSet a)
       (hX₁.flow.stableSet b) (hX₂.flow.stableSet c) (hX₃.flow.stableSet d) x :=
   (h hx).2.1 ht
 
-/-- **The pointwise form of `IsMorseSmaleTree` at a four-valent vertex.** At a tree of length zero
-the tangent spaces of `W^u_{X₀}(a)`, `W^s_{X₁}(b)`, `W^s_{X₂}(c)` and `W^s_{X₃}(d)` are in general
-position. -/
+/-- *The pointwise form of {name}`IsMorseSmaleTree` at a four-valent vertex.* At a tree of length
+zero the tangent spaces of $`W^u_{X_0}(a)`, $`W^s_{X_1}(b)`, $`W^s_{X_2}(c)` and $`W^s_{X_3}(d)` are
+in general position. -/
 theorem isTreeTransverseAt_of_fst_eq_zero (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d) (ht : x.1 = 0) :
     IsTreeTransverseAt E Prod.snd ⊥ (hX₀.flow.unstableSet a) (hX₁.flow.stableSet b)
@@ -404,9 +440,10 @@ theorem isTreeTransverseAt_of_fst_eq_zero (h : IsMorseSmaleTree hX₀ hX₁ hX�
 
 end IsMorseSmaleTree
 
-/-- The codimensions of the tangent spaces of an unstable manifold `W^u(a)` and of three stable
-manifolds `W^s(b₁)`, `W^s(b₂)` and `W^s(b₃)`, at points of them, are `n - ind a`, `ind b₁`,
-`ind b₂` and `ind b₃`. -/
+/-- The codimensions of the tangent spaces of an unstable manifold $`W^u(a)` and of three stable
+manifolds $`W^s(b_1)`, $`W^s(b_2)` and $`W^s(b_3)`, at points of them, are
+$`n - \operatorname{ind}(a)`, $`\operatorname{ind}(b_1)`, $`\operatorname{ind}(b_2)` and
+$`\operatorname{ind}(b_3)`. -/
 theorem finrank_quotient_add_finrank_quotient_add_finrank_quotient_add
     {φ₀ φ₁ φ₂ φ₃ : M → ℝ} {Z₀ Z₁ Z₂ Z₃ : (x : M) → TangentSpace 𝓘(ℝ, E) x}
     (hZ₀ : IsAdaptedPseudoGradient φ₀ Z₀) (hZ₁ : IsAdaptedPseudoGradient φ₁ Z₁)
@@ -438,8 +475,10 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **The index count of a tree of length zero.** For Morse–Smale trees, if the tree slice from `a`
-to `b`, `c` and `d` has a point `x` with `x.1 = 0`, then `ind b + ind c + ind d ≤ ind a`. -/
+/-- *The index count of a tree of length zero.* For Morse–Smale trees, if the tree slice from
+{lean}`a` to {lean}`b`, {lean}`c` and {lean}`d` has a point {lean}`x` with {lean}`x.1 = 0`, then
+$`\operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d) \le \operatorname{ind}(a)`.
+-/
 theorem manifoldMorseIndex_add_le_of_fst_eq_zero (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d)
     (ht : x.1 = 0) :
@@ -455,8 +494,10 @@ theorem manifoldMorseIndex_add_le_of_fst_eq_zero (h : IsMorseSmaleTree hX₀ hX�
     hc hd
   omega
 
-/-- **The index count of trees.** For Morse–Smale trees, if the tree slice from `a` to `b`, `c` and
-`d` is nonempty, then `ind b + ind c + ind d ≤ ind a + 1`. -/
+/-- *The index count of trees.* For Morse–Smale trees, if the tree slice from {lean}`a` to
+{lean}`b`, {lean}`c` and {lean}`d` is nonempty, then
+$`\operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d) \le \operatorname{ind}(a) + 1`.
+-/
 theorem manifoldMorseIndex_add_le (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d) :
     manifoldMorseIndex 𝓘(ℝ, E) f₁ b + manifoldMorseIndex 𝓘(ℝ, E) f₂ c +
@@ -482,8 +523,10 @@ theorem manifoldMorseIndex_add_le (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ 
       hc hd
     omega
 
-/-- **The tree slice is empty when the leaves are too high.** For Morse–Smale trees, the tree slice
-from `a` to `b`, `c` and `d` is empty when `ind a + 1 < ind b + ind c + ind d`. -/
+/-- *The tree slice is empty when the leaves are too high.* For Morse–Smale trees, the tree slice
+from {lean}`a` to {lean}`b`, {lean}`c` and {lean}`d` is empty when
+$`\operatorname{ind}(a) + 1 < \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`.
+-/
 theorem morseTreeSlice_eq_empty (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 < manifoldMorseIndex 𝓘(ℝ, E) f₁ b +
@@ -491,9 +534,12 @@ theorem morseTreeSlice_eq_empty (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY
     hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' a b c d = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ hx ↦ (h.manifoldMorseIndex_add_le hf₀ hx).not_gt hind
 
-/-- **Rigid trees have nonzero length.** For Morse–Smale trees, if
-`ind a + 1 ≤ ind b + ind c + ind d`, then no tree from `a` to `b`, `c` and `d` has length zero: the
-four-valent vertices form a space of expected dimension `ind a - ind b - ind c - ind d < 0`. -/
+/-- *Rigid trees have nonzero length.* For Morse–Smale trees, if
+$`\operatorname{ind}(a) + 1 \le \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`,
+then no tree from {lean}`a` to {lean}`b`, {lean}`c` and {lean}`d` has length zero: the four-valent
+vertices form a space of expected dimension
+$`\operatorname{ind}(a) - \operatorname{ind}(b) - \operatorname{ind}(c) - \operatorname{ind}(d) < 0`.
+-/
 theorem fst_ne_zero_of_mem_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ b +
@@ -502,9 +548,10 @@ theorem fst_ne_zero_of_mem_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX�
   have := h.manifoldMorseIndex_add_le_of_fst_eq_zero hf₀ hx ht
   omega
 
-/-- **Rigid trees are isolated.** For Morse–Smale trees, with `f₀` Morse, if
-`ind a + 1 ≤ ind b + ind c + ind d`, then no point of the tree slice from `a` to `b`, `c` and `d`
-is an accumulation point of it. -/
+/-- *Rigid trees are isolated.* For Morse–Smale trees, with {lean}`f₀` Morse, if
+$`\operatorname{ind}(a) + 1 \le \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`,
+then no point of the tree slice from {lean}`a` to {lean}`b`, {lean}`c` and {lean}`d` is an
+accumulation point of it. -/
 theorem not_accPt_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ b +
@@ -539,9 +586,12 @@ theorem not_accPt_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ h
     · rintro ⟨t', v'⟩ ⟨hy, ht' : 0 < t'⟩
       exact (hX₀.mk_mem_morseTreeSlice_iff_of_nonneg hX₁ hX₂ hX₃ hY hY' ht'.le).1 hy
 
-/-- **Rigid tree slices are discrete.** For Morse–Smale trees, with `f₀` Morse, if
-`ind a + 1 ≤ ind b + ind c + ind d`, then the tree slice from `a` to `b`, `c` and `d` is discrete.
-By `morseTreeSlice_eq_empty` it is empty unless `ind a + 1 = ind b + ind c + ind d`. -/
+/-- *Rigid tree slices are discrete.* For Morse–Smale trees, with {lean}`f₀` Morse, if
+$`\operatorname{ind}(a) + 1 \le \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`,
+then the tree slice from {lean}`a` to {lean}`b`, {lean}`c` and {lean}`d` is discrete. By
+{name}`morseTreeSlice_eq_empty` it is empty unless
+$`\operatorname{ind}(a) + 1 = \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d)`.
+-/
 theorem isDiscrete_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ≤ manifoldMorseIndex 𝓘(ℝ, E) f₁ b +
@@ -567,9 +617,9 @@ private theorem morseTreeSlice_eq_union (hX₀ : IsAdaptedPseudoGradient f₀ X�
         hY'.flow x.1 x.2 ∈ hX₂.flow.stableSet r ∧ hY'.flow x.1 x.2 ∈ hX₃.flow.stableSet s} :=
   Set.ext fun _ ↦ hX₀.mem_morseTreeSlice hX₁ hX₂ hX₃ hY hY'
 
-/-- A limit `x` of trees of the first shape from `p` to `q`, `r` and `s` has nonpositive length, its
-root vertex in the closures of `W^u_{X₀}(p)` and `W^s_{X₃}(s)`, and its inner vertex in the closures
-of `W^s_{X₁}(q)` and `W^s_{X₂}(r)`. -/
+/-- A limit {lean}`x` of trees of the first shape from {lean}`p` to {lean}`q`, {lean}`r` and
+{lean}`s` has nonpositive length, its root vertex in the closures of $`W^u_{X_0}(p)` and
+$`W^s_{X_3}(s)`, and its inner vertex in the closures of $`W^s_{X_1}(q)` and $`W^s_{X_2}(r)`. -/
 private theorem mem_closure_of_mem_closure_left
     (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (hX₃ : IsAdaptedPseudoGradient f₃ X₃)
@@ -590,9 +640,9 @@ private theorem mem_closure_of_mem_closure_left
   have hr := map_mem_closure hΦ hx fun y hy ↦ (hS y hy).2.2.2.2
   exact ⟨ht, hp, hs, hq, hr⟩
 
-/-- A limit `x` of trees of the second shape from `p` to `q`, `r` and `s` has nonnegative length,
-its root vertex in the closures of `W^u_{X₀}(p)` and `W^s_{X₁}(q)`, and its inner vertex in the
-closures of `W^s_{X₂}(r)` and `W^s_{X₃}(s)`. -/
+/-- A limit {lean}`x` of trees of the second shape from {lean}`p` to {lean}`q`, {lean}`r` and
+{lean}`s` has nonnegative length, its root vertex in the closures of $`W^u_{X_0}(p)` and
+$`W^s_{X_1}(q)`, and its inner vertex in the closures of $`W^s_{X_2}(r)` and $`W^s_{X_3}(s)`. -/
 private theorem mem_closure_of_mem_closure_right
     (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (hX₃ : IsAdaptedPseudoGradient f₃ X₃)
@@ -612,9 +662,10 @@ private theorem mem_closure_of_mem_closure_right
   have hs := map_mem_closure hΦ hx fun y hy ↦ (hS y hy).2.2.2.2
   exact ⟨ht, hp, hq, hr, hs⟩
 
-/-- If a limit `x` of trees from `p` to `q`, `r` and `s` is a tree from `a` to `b`, `c` and `d`,
-then the closure of each unstable or stable manifold of `p`, `q`, `r` and `s` meets the
-corresponding manifold of `a`, `b`, `c` and `d`, at the vertex where the tree meets it. -/
+/-- If a limit {lean}`x` of trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` is a tree
+from {lean}`a` to {lean}`b`, {lean}`c` and {lean}`d`, then the closure of each unstable or stable
+manifold of {lean}`p`, {lean}`q`, {lean}`r` and {lean}`s` meets the corresponding manifold of
+{lean}`a`, {lean}`b`, {lean}`c` and {lean}`d`, at the vertex where the tree meets it. -/
 private theorem nonempty_closure_inter_of_mem_closure_morseTreeSlice
     {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
     {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
@@ -639,11 +690,15 @@ private theorem nonempty_closure_inter_of_mem_closure_morseTreeSlice
       (hX₀.mk_mem_morseTreeSlice_iff_of_nonneg hX₁ hX₂ hX₃ hY hY' ht).1 hx'
     exact ⟨⟨v, hp, ha⟩, ⟨v, hq, hb⟩, ⟨_, hr, hc⟩, ⟨_, hs, hd⟩⟩
 
-/-- **Limits of trees at bounded length break at the root and at the leaves.** Let `X₀`, `X₁`, `X₂`
-and `X₃` be Morse–Smale pseudo-gradients adapted to Morse functions. A limit `x` in `ℝ × M` of trees
-from `p` to `q`, `r` and `s` is a tree from `a` to `b`, `c` and `d` for points with `a = p` or
-`ind a < ind p`, and `b = q` or `ind q < ind b`, `c = r` or `ind r < ind c`, `d = s` or
-`ind s < ind d`, the indices being taken for `f₀`, `f₁`, `f₂` and `f₃`. -/
+/-- *Limits of trees at bounded length break at the root and at the leaves.* Let {lean}`X₀`,
+{lean}`X₁`, {lean}`X₂` and {lean}`X₃` be Morse–Smale pseudo-gradients adapted to Morse functions. A
+limit {lean}`x` in $`\mathbb{R} \times M` of trees from {lean}`p` to {lean}`q`, {lean}`r` and
+{lean}`s` is a tree from $`a` to $`b`, $`c` and $`d` for points with $`a = p` or
+$`\operatorname{ind}(a) < \operatorname{ind}(p)`, and $`b = q` or
+$`\operatorname{ind}(q) < \operatorname{ind}(b)`, $`c = r` or
+$`\operatorname{ind}(r) < \operatorname{ind}(c)`, $`d = s` or
+$`\operatorname{ind}(s) < \operatorname{ind}(d)`, the indices being taken for {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂` and {lean}`f₃`. -/
 theorem exists_mem_morseTreeSlice_of_mem_closure {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
     {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hX₂ : IsAdaptedPseudoGradient f₂ X₂}
     {hX₃ : IsAdaptedPseudoGradient f₃ X₃} {hY : IsAdaptedPseudoGradient g Y}
@@ -699,9 +754,11 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **Rigid tree slices are closed.** For Morse–Smale trees of Morse–Smale pseudo-gradients adapted
-to Morse functions, if `ind p + 1 ≤ ind q + ind r + ind s`, then the tree slice from `p` to `q`, `r`
-and `s` is closed in `ℝ × M`. -/
+/-- *Rigid tree slices are closed.* For Morse–Smale trees of Morse–Smale pseudo-gradients adapted to
+Morse functions, if
+$`\operatorname{ind}(p) + 1 \le \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+then the tree slice from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` is closed in
+$`\mathbb{R} \times M`. -/
 theorem isClosed_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (h₃ : hX₃.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -723,10 +780,11 @@ theorem isClosed_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY
   obtain rfl : d = s := hds.resolve_right fun hlt ↦ by omega
   exact hx'
 
-/-- **Rigid trees of bounded length are finitely many.** For Morse–Smale trees of Morse–Smale
-pseudo-gradients adapted to Morse functions, if `ind p + 1 ≤ ind q + ind r + ind s`, then the trees
-from `p` to `q`, `r` and `s` in any compact subset of `ℝ × M`, such as those of length in a bounded
-interval, are finitely many. -/
+/-- *Rigid trees of bounded length are finitely many.* For Morse–Smale trees of Morse–Smale
+pseudo-gradients adapted to Morse functions, if
+$`\operatorname{ind}(p) + 1 \le \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+then the trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` in any compact subset of
+$`\mathbb{R} \times M`, such as those of length in a bounded interval, are finitely many. -/
 theorem finite_morseTreeSlice_inter_of_isCompact (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (h₃ : hX₃.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -738,16 +796,19 @@ theorem finite_morseTreeSlice_inter_of_isCompact (h : IsMorseSmaleTree hX₀ hX�
   (hK.inter_left (h.isClosed_morseTreeSlice h₀ h₁ h₂ h₃ hf₀ hf₁ hf₂ hf₃ hind)).finite
     ((h.isDiscrete_morseTreeSlice hf₀ hind).mono inter_subset_left)
 
-/-- **The ends of one-dimensional tree slices at bounded length are once broken.** For Morse–Smale
+/-- *The ends of one-dimensional tree slices at bounded length are once broken.* For Morse–Smale
 trees of Morse–Smale pseudo-gradients adapted to Morse functions, if
-`ind p = ind q + ind r + ind s`, then besides the tree slice from `p` to `q`, `r` and `s` itself,
-its closure in `ℝ × M` meets only
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+then besides the tree slice from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` itself, its closure
+in $`\mathbb{R} \times M` meets only
 
-* the tree slices from `a` to `q`, `r` and `s`, for the points `a` with `ind a + 1 = ind p` reached
-  by a trajectory of `X₀` from `p`: the trees broken at the root;
-* the tree slices from `p` to `b`, `r` and `s`, for the points `b` with `ind b = ind q + 1` from
-  which a trajectory of `X₁` runs to `q`, and likewise at the second leaf with `X₂` and at the third
-  leaf with `X₃`: the trees broken at a leaf. -/
+* the tree slices from {lean}`a` to {lean}`q`, {lean}`r` and {lean}`s`, for the points {lean}`a`
+  with $`\operatorname{ind}(a) + 1 = \operatorname{ind}(p)` reached by a trajectory of {lean}`X₀`
+  from {lean}`p`: the trees broken at the root;
+* the tree slices from {lean}`p` to $`b`, {lean}`r` and {lean}`s`, for the points $`b` with
+  $`\operatorname{ind}(b) = \operatorname{ind}(q) + 1` from which a trajectory of {lean}`X₁` runs to
+  {lean}`q`, and likewise at the second leaf with {lean}`X₂` and at the third leaf with {lean}`X₃`:
+  the trees broken at a leaf. -/
 theorem closure_morseTreeSlice_subset (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
     (h₃ : hX₃.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)

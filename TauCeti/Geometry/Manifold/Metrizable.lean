@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.Metrizable
 public import Mathlib.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subsets of σ-compact manifolds
 
 An open subset of a σ-compact charted space modelled on a finite-dimensional space is again
 σ-compact: the ambient space is locally compact and second countable, and both properties pass to
-open subsets. When the ambient space is also Hausdorff, Mathlib's `Manifold.metrizableSpace` then
-makes the open subset metrizable, hence normal. These are the hypotheses of Mathlib's smooth
-Urysohn lemma `exists_contMDiffMap_zero_one_nhds_of_isClosed` for the open subset, which is how
-smooth cut-off functions on open subsets are produced.
+open subsets. When the ambient space is also Hausdorff, Mathlib's {name}`Manifold.metrizableSpace`
+then makes the open subset metrizable, hence normal. These are the hypotheses of Mathlib's smooth
+Urysohn lemma
+{name (scope := "Mathlib.Geometry.Manifold.PartitionOfUnity")}`exists_contMDiffMap_zero_one_nhds_of_isClosed`
+for the open subset, which is how smooth cut-off functions on open subsets are produced.
 
 ## Main results
 
-* `TauCeti.Manifold.sigmaCompactSpace_opens`: an open subset is σ-compact.
-* `TauCeti.Manifold.normalSpace_opens`: an open subset of a Hausdorff such space is normal.
+* {forward}`TauCeti.Manifold.sigmaCompactSpace_opens`: an open subset is σ-compact.
+* {forward}`TauCeti.Manifold.normalSpace_opens`: an open subset of a Hausdorff such space is normal.
 -/
 
 public section

@@ -11,86 +11,99 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.PullbackSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation map
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and orientation data `𝔬₀ : TauCeti.MorseOrientation f₀ X₀` and
-`𝔬₁ : TauCeti.MorseOrientation f₁ X₁` orienting their unstable manifolds. A continuation from `X₀`
-to `X₁` along a smooth field `V` on `M × ℝ` has a transition diffeomorphism
-`Φ = TauCeti.continuationTransition C hVs a b` of `M`, for very negative `a` and very positive `b`,
-and its trajectories from `(p, 0)` to `(q, 1)` correspond to the points of
-`W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`
-(`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`). This file
-counts these points with signs, which defines the continuation map over `ℤ`, and over any ring.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and orientation data
+$`\mathfrak{o}_0 : \operatorname{MorseOrientation}(f_0, X_0)` and
+$`\mathfrak{o}_1 : \operatorname{MorseOrientation}(f_1, X_1)` orienting their unstable manifolds. A
+continuation from $`X_0` to $`X_1` along a smooth field $`V` on $`M \times \mathbb{R}` has a
+transition diffeomorphism $`\Phi`, given by {name}`TauCeti.continuationTransition` applied to $`C`,
+the hypothesis hVs, $`a` and $`b` of $`M`, for very negative $`a` and very positive $`b`, and its
+trajectories from $`(p, 0)` to $`(q, 1)` correspond to the points of
+$`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`
+({name}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`). This
+file counts these points with signs, which defines the continuation map over $`\mathbb{Z}`, and over
+any ring.
 
-For any diffeomorphism `Φ` of `M`, `Φ⁻¹ (W^s_{X₁}(q))` is the stable manifold of `Φ⁻¹ q` for the
-pullback `Φ^* X₁`, a pseudo-gradient adapted to `f₁ ∘ Φ`
-(`TauCeti.IsAdaptedPseudoGradient.mpullback`), and `𝔬₁` pulls back along `Φ` to orientation data
-for `(f₁ ∘ Φ, Φ^* X₁)` (`TauCeti.MorseOrientation.pullback`). The coefficient of `q` in the image of
-`p` (`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff`) is the signed count
-`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff` of the pair `(X₀, Φ^* X₁)` at `p` and `Φ⁻¹ q`, and
-the **integral continuation map** (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the
-linear map with these coefficients. Equivalently, it is the signed pair map of `(X₀, Φ^* X₁)`
-followed by the bijection of critical points `Φ⁻¹ q ↦ q`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`).
+For any diffeomorphism $`\Phi` of $`M`, $`\Phi^{-1} (W^s_{X_1}(q))` is the stable manifold of
+$`\Phi^{-1} q` for the pullback $`\Phi^* X_1`, a pseudo-gradient adapted to $`f_1 \circ \Phi`
+({name}`TauCeti.IsAdaptedPseudoGradient.mpullback`), and $`\mathfrak{o}_1` pulls back along $`\Phi`
+to orientation data for $`(f_1 \circ \Phi, \Phi^* X_1)` ({name}`TauCeti.MorseOrientation.pullback`).
+The coefficient of $`q` in the image of $`p`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff`) is the signed count
+{name}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff` of the pair $`(X_0, \Phi^* X_1)` at $`p` and
+$`\Phi^{-1} q`, and the *integral continuation map*
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the linear map with these
+coefficients. Equivalently, it is the signed pair map of $`(X_0, \Phi^* X_1)` followed by the
+bijection of critical points $`\Phi^{-1} q \mapsto q`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`).
 
-* **Mod-two reduction.** When `(X₀, Φ^* X₁)` is a Morse–Smale pair of Morse–Smale
+* *Mod-two reduction.* When $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of Morse–Smale
   pseudo-gradients, the coefficients reduce modulo two to the numbers of points of
-  `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_signedContinuationCoeff`). For a
-  transverse continuation, the integral continuation map along the transition diffeomorphism from
-  `a` to `b`, with coefficients in `ZMod 2`, is the mod-two continuation map
-  `TauCeti.morseContinuationMap` once `a` is very negative and `b` very positive
-  (`TauCeti.IsTransverseContinuation.eventually_signedContinuationMap_eq_morseContinuationMap`).
-* **The chain-map criterion.** The diffeomorphism `Φ` intertwines the integral Morse boundaries of
-  `(f₁ ∘ Φ, Φ^* X₁)` and of `(f₁, X₁)`
-  (`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`), so the integral
-  continuation map commutes with the integral Morse boundaries exactly when the signed pair map of
-  `(X₀, Φ^* X₁)` does, that is, exactly when its configurations broken at the source and at the
-  target have the same signed counts
-  (`IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap_eq_iff`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`). These counts agree, by the oriented ends of the
-  one-dimensional intersections, so the integral continuation map is a chain map
-  (`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap`).
-* **Augmentations.** When `(X₀, Φ^* X₁)` is a Morse–Smale pair of pseudo-gradients adapted to Morse
-  functions, the integral continuation map commutes with the augmentations of `f₀` and of `f₁`
-  (`IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap` and its applied form
-  `IsMorseSmalePair.signedMorseAugmentation_signedContinuationMap`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`), since the signed pair map does and the bijection of critical
-  points `Φ⁻¹ q ↦ q` preserves the augmentation signs. For a transverse continuation this holds
-  along the transition diffeomorphism from `a` to `b` once `a` is very negative and `b` very
-  positive (`eventually_signedMorseAugmentation_comp_signedContinuationMap`, in the namespace
-  `TauCeti.IsTransverseContinuation`).
-* **Coefficients and orientations.** The map is compatible with every change of coefficients along
-  an additive map (`TauCeti.IsAdaptedPseudoGradient.mapRange_signedContinuationMap`), and reversing
-  the orientations at the critical points of sets `S₀` and `S₁` conjugates it by the involutions
-  `Finsupp.signReversal`
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_reverse`). Since it preserves the index,
-  it commutes with every change of signs depending only on the index, such as the Koszul signs
-  `(-1) ^ ind p` (`TauCeti.IsAdaptedPseudoGradient.signEquiv_comp_signedContinuationMap`).
+  $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_signedContinuationCoeff`). For
+  a transverse continuation, the integral continuation map along the transition diffeomorphism from
+  $`a` to $`b`, with coefficients in {lean}`ZMod 2`, is the mod-two continuation map
+  {name}`TauCeti.morseContinuationMap` once $`a` is very negative and $`b` very positive
+  ({forward}`TauCeti.IsTransverseContinuation.eventually_signedContinuationMap_eq_morseContinuationMap`).
+* *The chain-map criterion.* The diffeomorphism $`\Phi` intertwines the integral Morse boundaries of
+  $`(f_1 \circ \Phi, \Phi^* X_1)` and of $`(f_1, X_1)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`), so the
+  integral continuation map commutes with the integral Morse boundaries exactly when the signed pair
+  map of $`(X_0, \Phi^* X_1)` does, that is, exactly when its configurations broken at the source
+  and at the target have the same signed counts
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap_eq_iff)}`IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap_eq_iff`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). These counts agree, by the oriented
+  ends of the one-dimensional intersections, so the integral continuation map is a chain map
+  ({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap`).
+* *Augmentations.* When $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of pseudo-gradients adapted to
+  Morse functions, the integral continuation map commutes with the augmentations of $`f_0` and of
+  $`f_1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap)}`IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap`
+  and its applied form
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseAugmentation_signedContinuationMap)}`IsMorseSmalePair.signedMorseAugmentation_signedContinuationMap`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), since the signed pair map does and the
+  bijection of critical points $`\Phi^{-1} q \mapsto q` preserves the augmentation signs. For a
+  transverse continuation this holds along the transition diffeomorphism from $`a` to $`b` once $`a`
+  is very negative and $`b` very positive
+  ({forward (full := TauCeti.IsTransverseContinuation.eventually_signedMorseAugmentation_comp_signedContinuationMap)}`eventually_signedMorseAugmentation_comp_signedContinuationMap`,
+  in the namespace {name}`TauCeti.IsTransverseContinuation`).
+* *Coefficients and orientations.* The map is compatible with every change of coefficients along an
+  additive map ({forward}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedContinuationMap`), and
+  reversing the orientations at the critical points of sets $`S_0` and $`S_1` conjugates it by the
+  involutions {name}`Finsupp.signReversal`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_reverse`). Since it preserves the
+  index, it commutes with every change of signs depending only on the index, such as the Koszul
+  signs $`(-1)^{\operatorname{ind}(p)}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signEquiv_comp_signedContinuationMap`).
 
-The map is defined for every diffeomorphism `Φ`. For all sufficiently negative `a` and sufficiently
-positive `b`, the transition diffeomorphisms of a continuation give the same mod-two map, namely
-`TauCeti.morseContinuationMap`; that they give the same integral map too is
-`TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Endpoints`.
+The map is defined for every diffeomorphism $`\Phi`. For all sufficiently negative $`a` and
+sufficiently positive $`b`, the transition diffeomorphisms of a continuation give the same mod-two
+map, namely {name}`TauCeti.morseContinuationMap`; that they give the same integral map too is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Endpoints")}`TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Endpoints`.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedContinuationCoeff`: the signed count of the points of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`.
-* `signedContinuationMap`: the induced linear map between the free modules on the critical
-  points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff)}`signedContinuationCoeff`:
+  the signed count of the points of $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationMap)}`signedContinuationMap`:
+  the induced linear map between the free modules on the critical points.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1 (continuation maps, defined by a time-dependent
-  pseudo-gradient, with coefficients over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudo-gradient, with coefficients over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -116,19 +129,23 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
   (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
 
-/-- The coefficient of the critical point `q` of `f₁` in the image of the critical point `p` of
-`f₀` under the integral continuation map along the diffeomorphism `Φ`: the signed count
-`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff` of the pair `(X₀, Φ^* X₁)` at `p` and `Φ⁻¹ q`,
-for the orientation data `𝔬₁` pulled back along `Φ`. When `ind p = ind q` and `(X₀, Φ^* X₁)` is a
+/-- The coefficient of the critical point {lean}`q` of {lean}`f₁` in the image of the critical point
+{lean}`p` of {lean}`f₀` under the integral continuation map along the diffeomorphism {lean}`Φ`: the
+signed count {name}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff` of the pair
+$`(X_0, \Phi^* X_1)` at {lean}`p` and {lean}`Φ⁻¹ q`, for the orientation data {lean}`𝔬₁` pulled back
+along {lean}`Φ`. When $`\operatorname{ind}(p) = \operatorname{ind}(q)` and $`(X_0, \Phi^* X_1)` is a
 Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, it counts the finitely
-many points of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` with signs; it is `0` when `ind p ≠ ind q`. -/
+many points of $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` with signs; it is $`0` when
+$`\operatorname{ind}(p) \ne \operatorname{ind}(q)`. -/
 noncomputable def signedContinuationCoeff (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) : ℤ :=
   hX₀.signedPairCoeff (hX₁.mpullback Φ) 𝔬₀
     (𝔬₁.pullback (σ := Φ) rfl (Φ.mfderiv_apply_mpullback (by simp) X₁)) p
     ((criticalPointsEquivOfComp (σ := Φ) (f' := f₁) rfl).symm q)
 
-/-- The coefficient is the signed pair coefficient of `(X₀, Φ^* X₁)` at `p` and `Φ⁻¹ q`. -/
+/-- The coefficient is the signed pair coefficient of $`(X_0, \Phi^* X_1)` at {lean}`p` and
+{lean}`Φ⁻¹ q`.
+-/
 theorem signedContinuationCoeff_def (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) :
     hX₀.signedContinuationCoeff hX₁ 𝔬₀ 𝔬₁ Φ p q =
@@ -149,7 +166,7 @@ theorem signedContinuationCoeff_eq_zero_of_morseIndex_ne {p : criticalPoints �
   exact signedPairCoeff_eq_zero_of_morseIndex_ne
     (by rwa [(𝔬₁.chart q).manifoldMorseIndex_criticalPointsEquivOfComp_symm (σ := Φ) rfl])
 
-/-- **The integral continuation map preserves the index**: a nonzero coefficient joins critical
+/-- *The integral continuation map preserves the index*: a nonzero coefficient joins critical
 points of the same index. -/
 theorem morseIndex_eq_of_signedContinuationCoeff_ne_zero {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} (hpq : hX₀.signedContinuationCoeff hX₁ 𝔬₀ 𝔬₁ Φ p q ≠ 0) :
@@ -157,9 +174,10 @@ theorem morseIndex_eq_of_signedContinuationCoeff_ne_zero {p : criticalPoints �
   by_contra h
   exact hpq (signedContinuationCoeff_eq_zero_of_morseIndex_ne 𝔬₀ 𝔬₁ h)
 
-/-- **Reversing orientations changes the signs of the coefficients.** Reversing the orientations of
-`𝔬₀` at the critical points of `S₀` and those of `𝔬₁` at the critical points of `S₁` multiplies the
-coefficient of `q` in the image of `p` by `-1` for `p ∈ S₀` and by `-1` for `q ∈ S₁`. -/
+/-- *Reversing orientations changes the signs of the coefficients.* Reversing the orientations of
+{lean}`𝔬₀` at the critical points of {lean}`S₀` and those of {lean}`𝔬₁` at the critical points of
+{lean}`S₁` multiplies the coefficient of {lean}`q` in the image of {lean}`p` by $`-1` for
+$`p \in S_0` and by $`-1` for $`q \in S_1`. -/
 theorem signedContinuationCoeff_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁) :
@@ -170,10 +188,10 @@ theorem signedContinuationCoeff_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E)
     signedContinuationCoeff_def]
   simp
 
-/-- **The mod-two reduction of the coefficients.** If `(X₀, Φ^* X₁)` is a Morse–Smale pair of
-Morse–Smale pseudo-gradients adapted to Morse functions, the coefficient of `q` in the image of `p`,
-for `ind p = ind q`, is the number of points of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` modulo two,
-whatever the orientations. -/
+/-- *The mod-two reduction of the coefficients.* If $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of
+Morse–Smale pseudo-gradients adapted to Morse functions, the coefficient of {lean}`q` in the image
+of {lean}`p`, for $`\operatorname{ind}(p) = \operatorname{ind}(q)`, is the number of points of
+$`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` modulo two, whatever the orientations. -/
 theorem IsMorseSmalePair.intCast_signedContinuationCoeff
     (h : IsMorseSmalePair hX₀ (hX₁.mpullback Φ)) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {p : criticalPoints 𝓘(ℝ, E) f₀}
@@ -197,15 +215,17 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
   (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
 
-/-- **The integral continuation map** along a diffeomorphism `Φ` of `M`, with coefficients in a
-ring `R`: the `R`-linear map from the free module on the critical points of `f₀` to that on the
-critical points of `f₁` sending a critical point `p` to the sum of the critical points `q` with
-`ind q = ind p`, each weighted by `signedContinuationCoeff`. When `(X₀, Φ^* X₁)` is a Morse–Smale
-pair of Morse–Smale pseudo-gradients adapted to Morse functions, that weight is the number of points
-of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` counted with signs. For the transition diffeomorphism
-`TauCeti.continuationTransition C hVs a b` of a continuation field, with `a` very negative and `b`
-very positive, these points correspond to the continuation trajectories from `(p, 0)` to
-`(q, 1)`. -/
+/-- *The integral continuation map* along a diffeomorphism {lean}`Φ` of {lean}`M`, with coefficients
+in a ring {lean}`R`: the {lean}`R`-linear map from the free module on the critical points of
+{lean}`f₀` to that on the critical points of {lean}`f₁` sending a critical point $`p` to the sum of
+the critical points $`q` with $`\operatorname{ind}(q) = \operatorname{ind}(p)`, each weighted by
+{name}`signedContinuationCoeff`. When $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of Morse–Smale
+pseudo-gradients adapted to Morse functions, that weight is the number of points of
+$`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` counted with signs. For the transition diffeomorphism
+{name}`TauCeti.continuationTransition` (applied to $`C`, hVs, $`a` and $`b`) of a continuation
+field, with $`a` very negative and $`b` very positive, these points correspond to the continuation
+trajectories from $`(p, 0)` to $`(q, 1)`.
+-/
 noncomputable def signedContinuationMap (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R : Type*) [Ring R] :
     (criticalPoints 𝓘(ℝ, E) f₀ →₀ R) →ₗ[R] (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) :=
   haveI := hf₁.finite_criticalPoints.to_subtype
@@ -213,8 +233,9 @@ noncomputable def signedContinuationMap (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R :
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {R : Type*} [Ring R]
 
-/-- The coefficient of `q` in the image of a chain `c` is the sum over the critical points `p` of
-`c p` times the coefficient `signedContinuationCoeff` of `q` in the image of `p`. -/
+/-- The coefficient of {lean}`q` in the image of a chain {lean}`c` is the sum over the critical
+points $`p` of $`c(p)` times the coefficient {name}`signedContinuationCoeff` of {lean}`q` in the
+image of $`p`. -/
 theorem signedContinuationMap_apply (c : criticalPoints 𝓘(ℝ, E) f₀ →₀ R)
     (q : criticalPoints 𝓘(ℝ, E) f₁) :
     hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R c q =
@@ -222,8 +243,8 @@ theorem signedContinuationMap_apply (c : criticalPoints 𝓘(ℝ, E) f₀ →₀
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_apply _ c q
 
-/-- The coefficient of `q` in the image of `a • p` is `a` times the coefficient
-`signedContinuationCoeff` of `q` in the image of `p`. -/
+/-- The coefficient of {lean}`q` in the image of $`a \cdot p` is {lean}`a` times the coefficient
+{name}`signedContinuationCoeff` of {lean}`q` in the image of {lean}`p`. -/
 @[simp]
 theorem signedContinuationMap_single_apply (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (a : R) :
@@ -232,9 +253,10 @@ theorem signedContinuationMap_single_apply (p : criticalPoints 𝓘(ℝ, E) f₀
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_single_apply _ p a q
 
-/-- **The integral continuation map is a transported signed pair map**: the signed pair map of
-`(X₀, Φ^* X₁)`, for the orientation data `𝔬₁` pulled back along `Φ`, followed by the bijection
-`Φ⁻¹ q ↦ q` from the critical points of `f₁ ∘ Φ` to those of `f₁`. -/
+/-- *The integral continuation map is a transported signed pair map*: the signed pair map of
+$`(X_0, \Phi^* X_1)`, for the orientation data {lean}`𝔬₁` pulled back along {lean}`Φ`, followed by
+the bijection $`\Phi^{-1} q \mapsto q` from the critical points of $`f_1 \circ \Phi` to those of
+{lean}`f₁`. -/
 theorem signedContinuationMap_eq_comp_signedPairMap :
     hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       (Finsupp.domLCongr (criticalPointsEquivOfComp (σ := Φ) (f' := f₁) rfl)).toLinearMap ∘ₗ
@@ -244,9 +266,9 @@ theorem signedContinuationMap_eq_comp_signedPairMap :
   refine Finsupp.lhom_ext fun p a ↦ Finsupp.ext fun q ↦ ?_
   simp [Finsupp.domLCongr_apply, signedContinuationCoeff_def]
 
-/-- **Change of coefficients.** An additive map `g : R → R'`, for instance a ring homomorphism,
+/-- *Change of coefficients.* An additive map $`g : R \to R'`, for instance a ring homomorphism,
 applied to the coefficients of the chains, intertwines the integral continuation maps with
-coefficients in `R` and in `R'`. -/
+coefficients in {lean}`R` and in {lean}`R'`. -/
 theorem mapRange_signedContinuationMap {R' F : Type*} [Ring R'] [FunLike F R R']
     [AddMonoidHomClass F R R'] (g : F) (c : criticalPoints 𝓘(ℝ, E) f₀ →₀ R) :
     Finsupp.mapRange g (map_zero g) (hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R c) =
@@ -254,9 +276,10 @@ theorem mapRange_signedContinuationMap {R' F : Type*} [Ring R'] [FunLike F R R']
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.mapRange_intMatrixMap _ g c
 
-/-- **Reversing orientations conjugates the integral continuation map.** The map for the
-orientations reversed at the critical points of `S₀` and `S₁` is the original map composed on both
-sides with the involutions `Finsupp.signReversal` negating the coefficients on `S₀` and on `S₁`. -/
+/-- *Reversing orientations conjugates the integral continuation map.* The map for the orientations
+reversed at the critical points of {lean}`S₀` and {lean}`S₁` is the original map composed on both
+sides with the involutions {name}`Finsupp.signReversal` negating the coefficients on {lean}`S₀` and
+on {lean}`S₁`. -/
 theorem signedContinuationMap_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)] :
     hX₀.signedContinuationMap hX₁ (𝔬₀.reverse S₀) (𝔬₁.reverse S₁) Φ hf₁ R =
@@ -265,10 +288,11 @@ theorem signedContinuationMap_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_eq_signReversal_comp _ S₀ S₁ (signedContinuationCoeff_reverse 𝔬₀ 𝔬₁ S₀ S₁)
 
-/-- **The integral continuation map commutes with signs depending on the index.** For signs
-`ε n ∈ ℤˣ` indexed by the Morse index, multiplying each critical point `p` by `ε (ind p)` commutes
-with the integral continuation map, which preserves the index. With `ε n = (-1) ^ n`, these are the
-Koszul signs of the integral Morse boundary of a product. -/
+/-- *The integral continuation map commutes with signs depending on the index.* For signs
+$`\varepsilon n \in \mathbb{Z}^x` indexed by the Morse index, multiplying each critical point $`p`
+by $`\varepsilon(\operatorname{ind}(p))` commutes with the integral continuation map, which
+preserves the index. With $`\varepsilon n = (-1)^n`, these are the Koszul signs of the integral
+Morse boundary of a product. -/
 theorem signEquiv_comp_signedContinuationMap (ε : ℕ → ℤˣ) :
     (Finsupp.signEquiv (A := R) R
         fun q : criticalPoints 𝓘(ℝ, E) f₁ ↦ ε (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)).toLinearMap ∘ₗ
@@ -285,12 +309,14 @@ theorem signEquiv_comp_signedContinuationMap (ε : ℕ → ℤˣ) :
 
 variable {hX₀ hX₁ 𝔬₀ 𝔬₁ Φ}
 
-/-- **The integral continuation map is a chain map exactly when broken configurations cancel.**
-Let `(X₀, Φ^* X₁)` be a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions.
-The integral continuation map along `Φ` with coefficients in a ring `R` commutes with the integral
-Morse boundaries of `(f₀, X₀)` and `(f₁, X₁)` exactly when, between any critical point `p` of `f₀`
-and any critical point `r` of `f₁ ∘ Φ`, the configurations of the pair `(X₀, Φ^* X₁)` broken at the
-source and at the target have the same signed counts in `R`. -/
+/-- *The integral continuation map is a chain map exactly when broken configurations cancel.* Let
+$`(X_0, \Phi^* X_1)` be a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse
+functions. The integral continuation map along {lean}`Φ` with coefficients in a ring {lean}`R`
+commutes with the integral Morse boundaries of $`(f_0, X_0)` and $`(f_1, X_1)` exactly when, between
+any critical point $`p` of {lean}`f₀` and any critical point $`r` of $`f_1 \circ \Phi`, the
+configurations of the pair $`(X_0, \Phi^* X_1)` broken at the source and at the target have the same
+signed counts in {lean}`R`.
+-/
 theorem IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap_eq_iff
     (h : IsMorseSmalePair hX₀ (hX₁.mpullback Φ)) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) :
@@ -319,10 +345,10 @@ theorem IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap_eq_iff
   rw [LinearMap.cancel_left (Finsupp.domLCongr _).injective]
   exact h.signedMorseBoundary_comp_signedPairMap_eq_iff h₀ (h₁.pullback hΦ) hf₀ hf₁'
 
-/-- **The integral continuation map commutes with the augmentations.** If `(X₀, Φ^* X₁)` is a
-Morse–Smale pair of pseudo-gradients adapted to Morse functions, the integral continuation map
-along `Φ` with coefficients in a ring `R`, followed by the augmentation of `f₁` for `𝔬₁`, is the
-augmentation of `f₀` for `𝔬₀`. -/
+/-- *The integral continuation map commutes with the augmentations.* If $`(X_0, \Phi^* X_1)` is a
+Morse–Smale pair of pseudo-gradients adapted to Morse functions, the integral continuation map along
+{lean}`Φ` with coefficients in a ring {lean}`R`, followed by the augmentation of {lean}`f₁` for
+{lean}`𝔬₁`, is the augmentation of {lean}`f₀` for {lean}`𝔬₀`. -/
 theorem IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap
     (h : IsMorseSmalePair hX₀ (hX₁.mpullback Φ)) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) :
     𝔬₁.signedMorseAugmentation R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -332,9 +358,9 @@ theorem IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap
   exact h.signedMorseAugmentation_comp_signedPairMap _ _ hf₀
     (hf₁.comp_isLocalDiffeomorph Φ.isLocalDiffeomorph) R
 
-/-- **The augmentation of the image of a chain under the integral continuation map** is the
+/-- *The augmentation of the image of a chain under the integral continuation map* is the
 augmentation of the chain. The applied form of
-`IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap`. -/
+{name}`IsMorseSmalePair.signedMorseAugmentation_comp_signedContinuationMap`. -/
 @[simp]
 theorem IsMorseSmalePair.signedMorseAugmentation_signedContinuationMap
     (h : IsMorseSmalePair hX₀ (hX₁.mpullback Φ)) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
@@ -358,11 +384,12 @@ variable {C : ℝ} {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(
     fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 include hT hV hC
 
-/-- **The integral continuation map reduces modulo two to the mod-two continuation map.** For a
-transverse smooth continuation field at rate `C > 0` between Morse–Smale pseudo-gradients adapted to
-Morse functions, and any orientation data, the integral continuation map along the transition
-diffeomorphism from `a` to `b`, with coefficients in `ZMod 2`, is the mod-two continuation map
-`TauCeti.morseContinuationMap` for all sufficiently negative `a` and sufficiently positive `b`. -/
+/-- *The integral continuation map reduces modulo two to the mod-two continuation map.* For a
+transverse smooth continuation field at rate $`C > 0` between Morse–Smale pseudo-gradients adapted
+to Morse functions, and any orientation data, the integral continuation map along the transition
+diffeomorphism from $`a` to $`b`, with coefficients in {lean}`ZMod 2`, is the mod-two continuation
+map {name}`TauCeti.morseContinuationMap` for all sufficiently negative $`a` and sufficiently
+positive $`b`. -/
 theorem eventually_signedContinuationMap_eq_morseContinuationMap (h₀ : hX₀.IsMorseSmale)
     (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) :
@@ -384,11 +411,11 @@ theorem eventually_signedContinuationMap_eq_morseContinuationMap (h₀ : hX₀.I
       morseContinuationCoeff_eq_zero_of_manifoldMorseIndex_ne hpq, Int.cast_zero]
 
 omit hV hC in
-/-- **The integral continuation map of a transverse continuation commutes with the
-augmentations.** For a transverse smooth continuation between pseudo-gradients adapted to Morse
-functions, and any orientation data, the integral continuation map along the transition
-diffeomorphism from `a` to `b`, followed by the augmentation of `f₁`, is the augmentation of `f₀`,
-for all sufficiently negative `a` and sufficiently positive `b`. -/
+/-- *The integral continuation map of a transverse continuation commutes with the augmentations.*
+For a transverse smooth continuation between pseudo-gradients adapted to Morse functions, and any
+orientation data, the integral continuation map along the transition diffeomorphism from $`a` to
+$`b`, followed by the augmentation of {lean}`f₁`, is the augmentation of {lean}`f₀`, for all
+sufficiently negative $`a` and sufficiently positive $`b`. -/
 theorem eventually_signedMorseAugmentation_comp_signedContinuationMap (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
     (R : Type*) [Ring R] :

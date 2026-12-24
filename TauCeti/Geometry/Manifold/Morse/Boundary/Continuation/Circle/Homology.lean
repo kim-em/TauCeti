@@ -8,66 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Homology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Rotating
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle continuation maps on integral Morse homology
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, the function `f_r(θ) = δ cos (2 (θ - r))` with `δ > 0` has the
-maxima `p_j(r) = r + j π` and the minima `q_j(r) = r + π / 2 + j π`, `j ∈ ℤ/2`. Orient the unstable
-lines of both maxima by `+∂_θ` and both minima negatively, so that the integral Morse differential
-is `D = I - S`, where `S` exchanges the two labels
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`). This file
-studies continuation maps between such complexes that *shift the labels*: integral continuation
-maps from `f_{r₀}` to `f_{r₁}` sending `p_j(r₀)` to `p_{j + k}(r₁)` and `q_j(r₀)` to `q_{j + k}(r₁)`
-for a fixed `k ∈ ℤ/2`. These are the integral continuation maps of the rotating continuation fields
-of `TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Rotating`, for all large rates.
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, the function
+$`f_r(\theta) = \delta \cos (2 (\theta - r))` with $`\delta > 0` has the maxima
+$`p_j(r) = r + j \pi` and the minima $`q_j(r) = r + \pi / 2 + j \pi`, $`j \in \mathbb{Z}/2`. Orient
+the unstable lines of both maxima by $`+\partial_\theta` and both minima negatively, so that the
+integral Morse differential is $`D = I - S`, where $`S` exchanges the two labels
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`). This file
+studies continuation maps between such complexes that _shift the labels_: integral continuation maps
+from $`f_{r_0}` to $`f_{r_1}` sending $`p_j(r_0)` to $`p_{j + k}(r_1)` and $`q_j(r_0)` to
+$`q_{j + k}(r_1)` for a fixed $`k \in \mathbb{Z}/2`. These are the integral continuation maps of the
+rotating continuation fields of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Rotating`, for all large
+rates.
 
-* Such a map commutes with the differentials, since both are `I - S` and the shift commutes with
-  the exchange (`signedMorseBoundary_comp_signedContinuationMap_circleCosTwo`), so it is a morphism
-  of integral Morse complexes, `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom`.
-* If `Φ` shifts the labels from `f_{r₀}` to `f_{r₁}` by `k`, `Ψ` from `f_{r₁}` to `f_{r₂}` by `k'`
-  and `Θ` from `f_{r₀}` to `f_{r₂}` by `m`, then the morphism of `Θ` is the composite of those of
-  `Φ` and `Ψ` when `m = k + k'` (`signedContinuationHom_circleCosTwo_eq_comp`), and that composite
-  followed by the exchange `S` of `f_{r₂}` when `m = k + k' + 1`
-  (`signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`). In the second case the
-  morphism of `Θ` is not the composite, over any nontrivial ring
-  (`signedContinuationHom_circleCosTwo_ne_comp`).
-* Whatever the shifts, the morphism of `Θ` and the composite agree on homology
-  (`homologyMap_signedContinuationHom_circleCosTwo_eq_comp`): `S` is chain homotopic to the
-  identity through `K = -I` (`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`).
+* Such a map commutes with the differentials, since both are $`I - S` and the shift commutes with
+  the exchange
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_circleCosTwo)}`signedMorseBoundary_comp_signedContinuationMap_circleCosTwo`),
+  so it is a morphism of integral Morse complexes,
+  {name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom`.
+* If $`\Phi` shifts the labels from $`f_{r_0}` to $`f_{r_1}` by $`k`, $`\Psi` from $`f_{r_1}` to
+  $`f_{r_2}` by $`k'` and $`\Theta` from $`f_{r_0}` to $`f_{r_2}` by $`m`, then the morphism of
+  $`\Theta` is the composite of those of $`\Phi` and $`\Psi` when $`m = k + k'`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp)}`signedContinuationHom_circleCosTwo_eq_comp`),
+  and that composite followed by the exchange $`S` of $`f_{r_2}` when $`m = k + k' + 1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange)}`signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`).
+  In the second case the morphism of $`\Theta` is not the composite, over any nontrivial ring
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_ne_comp)}`signedContinuationHom_circleCosTwo_ne_comp`).
+* Whatever the shifts, the morphism of $`\Theta` and the composite agree on homology
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_signedContinuationHom_circleCosTwo_eq_comp)}`homologyMap_signedContinuationHom_circleCosTwo_eq_comp`):
+  $`S` is chain homotopic to the identity through $`K = -I`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`).
 
-**The third-turns.** Let `ρ` be smooth, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`, let
-`Γ₁ = r₀ + (π / 3) ρ` run from `r₀` to `r₁ = r₀ + π / 3`, let `Γ₂ = r₁ + (π / 3) ρ` run from `r₁`
-to `r₂ = r₁ + π / 3`, and let their concatenation at double speed be
-`Γ₂ * Γ₁ = r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)`. For all large rates `C`, each third-turn
-keeps the tracked labels, `Φ_{Γ₁} = Φ_{Γ₂} = I`, while their concatenation exchanges them,
-`Φ_{Γ₂ * Γ₁} = S`
-(`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three` and its
-companions). So `Φ_{Γ₂ * Γ₁} = S ∘ Φ_{Γ₂} ∘ Φ_{Γ₁} ≠ Φ_{Γ₂} ∘ Φ_{Γ₁}` on chains, but the two
-agree on integral Morse homology, where `H₀ = H₁ = ℤ`
-(`eventually_signedContinuationHom_concat_circleCosTwo`): integral continuation maps compose only
-up to chain homotopy.
+*The third-turns.* Let $`\rho` be smooth, $`0` for $`t \le 1/3` and $`1` for $`t \ge 2/3`, let
+$`\Gamma_1 = r_0 + (\pi / 3) \rho` run from $`r_0` to $`r_1 = r_0 + \pi / 3`, let
+$`\Gamma_2 = r_1 + (\pi / 3) \rho` run from $`r_1` to $`r_2 = r_1 + \pi / 3`, and let their
+concatenation at double speed be
+$`\Gamma_2 \cdot \Gamma_1 = r_0 + (\pi / 3) \rho(2 t) + (\pi / 3) \rho(2 t - 1)`. For all large
+rates $`C`, each third-turn keeps the tracked labels, $`\Phi_{\Gamma_1} = \Phi_{\Gamma_2} = I`,
+while their concatenation exchanges them, $`\Phi_{\Gamma_2 \cdot \Gamma_1} = S`
+({name (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three)}`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three`
+and its companions). So
+$`\Phi_{\Gamma_2 \cdot \Gamma_1} = S \circ \Phi_{\Gamma_2} \circ \Phi_{\Gamma_1} \ne \Phi_{\Gamma_2} \circ \Phi_{\Gamma_1}`
+on chains, but the two agree on integral Morse homology, where $`H_0 = H_1 = \mathbb{Z}`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationHom_concat_circleCosTwo)}`eventually_signedContinuationHom_concat_circleCosTwo`):
+integral continuation maps compose only up to chain homotopy.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseBoundary_comp_signedContinuationMap_circleCosTwo`: a continuation map shifting the
-  labels commutes with the differentials `I - S`.
-* `signedContinuationHom_circleCosTwo_eq_comp`,
-  `signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`: the morphism of a
-  continuation map shifting the labels by `m` is the composite of those shifting them by `k` and
-  `k'`, followed by the exchange when `m = k + k' + 1`.
-* `signedContinuationHom_circleCosTwo_ne_comp`: in the second case it is not the composite.
-* `homologyMap_signedContinuationHom_circleCosTwo_eq_comp`: on homology it is the composite.
-* `eventually_signedContinuationHom_concat_circleCosTwo`: the third-turns `Γ₁`, `Γ₂` and their
-  concatenation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_circleCosTwo)}`signedMorseBoundary_comp_signedContinuationMap_circleCosTwo`:
+  a continuation map shifting the labels commutes with the differentials $`I - S`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp)}`signedContinuationHom_circleCosTwo_eq_comp`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange)}`signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`:
+  the morphism of a continuation map shifting the labels by $`m` is the composite of those shifting
+  them by $`k` and $`k'`, followed by the exchange when $`m = k + k' + 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_ne_comp)}`signedContinuationHom_circleCosTwo_ne_comp`:
+  in the second case it is not the composite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_signedContinuationHom_circleCosTwo_eq_comp)}`homologyMap_signedContinuationHom_circleCosTwo_eq_comp`:
+  on homology it is the composite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationHom_concat_circleCosTwo)}`eventually_signedContinuationHom_concat_circleCosTwo`:
+  the third-turns $`\Gamma_1`, $`\Gamma_2` and their concatenation.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over `ℤ` and their composition up
-  to chain homotopy).
+  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over $`\mathbb{Z}` and their
+  composition up to chain homotopy).
 -/
 
 public section
@@ -95,11 +109,11 @@ variable {δ r₀ r₁ r₂ : ℝ} {X₀ X₁ X₂ : (θ : AddCircle (2 * π)) �
   {hf₂ : IsMorse 𝓘(ℝ) (circleCosTwo δ r₂)}
   {Φ Ψ Θ : AddCircle (2 * π) ≃ₘ^∞⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle (2 * π)} {R : Type*} [Ring R]
 
-/-- **A continuation map shifting the labels is a chain map.** For `δ > 0`, let the integral Morse
-differentials of `f_{r₀}` and `f_{r₁}` be `I - S`: the coefficient of `q_i` in the boundary of
-`p_j` is `1` for `i = j` and `-1` otherwise. If the integral continuation map along `Φ` sends
-`p_j(r₀)` to `p_{j + k}(r₁)` and `q_i(r₀)` to `q_{i + k}(r₁)`, then it commutes with the integral
-Morse boundaries. -/
+/-- *A continuation map shifting the labels is a chain map.* For $`\delta > 0`, let the integral
+Morse differentials of $`f_{r_0}` and $`f_{r_1}` be $`I - S`: the coefficient of $`q_i` in the
+boundary of $`p_j` is $`1` for $`i = j` and $`-1` otherwise. If the integral continuation map along
+{lean}`Φ` sends $`p_j(r_0)` to $`p_{j + k}(r_1)` and $`q_i(r_0)` to $`q_{i + k}(r_1)`, then it
+commutes with the integral Morse boundaries. -/
 theorem signedMorseBoundary_comp_signedContinuationMap_circleCosTwo (hδ : 0 < δ)
     (hD₀ : ∀ i j : Fin 2, hX₀.signedMorseBoundaryCoeff 𝔬₀ (circleCosTwoMaxCrit δ r₀ j)
       (circleCosTwoMinCrit δ r₀ i) = if i = j then 1 else -1)
@@ -127,7 +141,8 @@ theorem signedMorseBoundary_comp_signedContinuationMap_circleCosTwo (hδ : 0 < �
       signedMorseBoundary_single_eq_zero_of_morseIndex_eq_zero hf₀
         (manifoldMorseIndex_circleCosTwoMinCrit hδ r₀ _), map_zero]
 
-/-- A continuation map shifting the labels of the maxima by `k`, on the chains of index `1`. -/
+/-- A continuation map shifting the labels of the maxima by {lean}`k`, on the chains of index $`1`.
+-/
 private theorem signedContinuationMapAt_one_single_circleCosTwoMaxCrit (hδ : 0 < δ) {k : Fin 2}
     (hmax : ∀ j, hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R
       (Finsupp.single (circleCosTwoMaxCrit δ r₀ j) 1) =
@@ -139,7 +154,8 @@ private theorem signedContinuationMapAt_one_single_circleCosTwoMaxCrit (hδ : 0 
         a :=
   signedContinuationMapAt_single_of_signedContinuationMap_single (hmax j) a
 
-/-- A continuation map shifting the labels of the minima by `k`, on the chains of index `0`. -/
+/-- A continuation map shifting the labels of the minima by {lean}`k`, on the chains of index $`0`.
+-/
 private theorem signedContinuationMapAt_zero_single_circleCosTwoMinCrit (hδ : 0 < δ) {k : Fin 2}
     (hmin : ∀ i, hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R
       (Finsupp.single (circleCosTwoMinCrit δ r₀ i) 1) =
@@ -181,11 +197,11 @@ variable (h₀ : hX₀.IsMorseSmale)
 
 include hΦmax hΦmin hΨmax hΨmin hΘmax hΘmin
 
-/-- **Continuation maps shifting the labels compose.** For `δ > 0`, let `Φ`, `Ψ` and `Θ` be
-diffeomorphisms of the circle whose integral continuation maps shift the labels of the critical
-points by `k` from `f_{r₀}` to `f_{r₁}`, by `k'` from `f_{r₁}` to `f_{r₂}` and by `m = k + k'` from
-`f_{r₀}` to `f_{r₂}`. Then the continuation morphism of `Θ` is the composite of those of `Φ` and
-`Ψ`. -/
+/-- *Continuation maps shifting the labels compose.* For $`\delta > 0`, let {lean}`Φ`, {lean}`Ψ` and
+{lean}`Θ` be diffeomorphisms of the circle whose integral continuation maps shift the labels of the
+critical points by {lean}`k` from $`f_{r_0}` to $`f_{r_1}`, by {lean}`k'` from $`f_{r_1}` to
+$`f_{r_2}` and by $`m = k + k'` from $`f_{r_0}` to $`f_{r_2}`. Then the continuation morphism of
+{lean}`Θ` is the composite of those of {lean}`Φ` and {lean}`Ψ`. -/
 theorem signedContinuationHom_circleCosTwo_eq_comp (hδ : 0 < δ) (hm : m = k + k') :
     signedContinuationHom h₀ h₂ hcommΘ =
       signedContinuationHom h₀ h₁ hcommΦ ≫ signedContinuationHom h₁ h₂ hcommΨ := by
@@ -204,12 +220,13 @@ theorem signedContinuationHom_circleCosTwo_eq_comp (hδ : 0 < δ) (hm : m = k + 
     congr 3
     exact (add_assoc j k k').symm
 
-/-- **Continuation maps shifting the labels compose up to the exchange.** For `δ > 0`, let `Φ`,
-`Ψ` and `Θ` be diffeomorphisms of the circle whose integral continuation maps shift the labels of
-the critical points by `k` from `f_{r₀}` to `f_{r₁}`, by `k'` from `f_{r₁}` to `f_{r₂}` and by
-`m = k + k' + 1` from `f_{r₀}` to `f_{r₂}`, where the integral Morse differential of `f_{r₂}` is
-`I - S`. Then the continuation morphism of `Θ` is the composite of those of `Φ` and `Ψ`, followed by
-the exchange `S` of the critical points of `f_{r₂}`. -/
+/-- *Continuation maps shifting the labels compose up to the exchange.* For $`\delta > 0`, let
+{lean}`Φ`, {lean}`Ψ` and {lean}`Θ` be diffeomorphisms of the circle whose integral continuation maps
+shift the labels of the critical points by {lean}`k` from $`f_{r_0}` to $`f_{r_1}`, by {lean}`k'`
+from $`f_{r_1}` to $`f_{r_2}` and by $`m = k + k' + 1` from $`f_{r_0}` to $`f_{r_2}`, where the
+integral Morse differential of $`f_{r_2}` is $`I - S`. Then the continuation morphism of {lean}`Θ`
+is the composite of those of {lean}`Φ` and {lean}`Ψ`, followed by the exchange $`S` of the critical
+points of $`f_{r_2}`. -/
 theorem signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange (hδ : 0 < δ)
     (hD₂ : ∀ i j : Fin 2, hX₂.signedMorseBoundaryCoeff 𝔬₂ (circleCosTwoMaxCrit δ r₂ j)
       (circleCosTwoMinCrit δ r₂ i) = if i = j then 1 else -1)
@@ -235,11 +252,11 @@ theorem signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange (h�
     abel
 
 omit hΦmin hΨmin hΘmin in
-/-- **Continuation maps shifting the labels do not compose strictly.** In the setting of
-`IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`,
-over a nontrivial ring, the continuation morphism of `Θ`, shifting the labels by `k + k' + 1`, is
-not the composite of those of `Φ` and `Ψ`, which shifts them by `k + k'`: the two send the maximum
-`p_0(r₀)` to different maxima of `f_{r₂}`. -/
+/-- *Continuation maps shifting the labels do not compose strictly.* In the setting of
+{name}`IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_eq_comp_comp_circleCosTwoExchange`,
+over a nontrivial ring, the continuation morphism of {lean}`Θ`, shifting the labels by
+$`k + k' + 1`, is not the composite of those of {lean}`Φ` and {lean}`Ψ`, which shifts them by
+$`k + k'`: the two send the maximum $`p_0(r_0)` to different maxima of $`f_{r_2}`. -/
 theorem signedContinuationHom_circleCosTwo_ne_comp [Nontrivial R] (hδ : 0 < δ)
     (hm : m = k + k' + 1) :
     signedContinuationHom h₀ h₂ hcommΘ ≠
@@ -257,12 +274,12 @@ theorem signedContinuationHom_circleCosTwo_ne_comp [Nontrivial R] (hδ : 0 < δ)
   have key : ∀ a b : Fin 2, (0 : Fin 2) + (a + b + 1) ≠ 0 + a + b := by decide
   exact key k k' h₂
 
-/-- **Continuation maps shifting the labels compose on homology.** For `δ > 0`, let `Φ`, `Ψ` and
-`Θ` be diffeomorphisms of the circle whose integral continuation maps shift the labels of the
-critical points by any `k` from `f_{r₀}` to `f_{r₁}`, `k'` from `f_{r₁}` to `f_{r₂}` and `m` from
-`f_{r₀}` to `f_{r₂}`, where the integral Morse differential of `f_{r₂}` is `I - S`. Then on integral
-Morse homology, in every degree, the continuation map of `Θ` is the composite of those of `Φ` and
-`Ψ`. -/
+/-- *Continuation maps shifting the labels compose on homology.* For $`\delta > 0`, let {lean}`Φ`,
+{lean}`Ψ` and {lean}`Θ` be diffeomorphisms of the circle whose integral continuation maps shift the
+labels of the critical points by any {lean}`k` from $`f_{r_0}` to $`f_{r_1}`, {lean}`k'` from
+$`f_{r_1}` to $`f_{r_2}` and {lean}`m` from $`f_{r_0}` to $`f_{r_2}`, where the integral Morse
+differential of $`f_{r_2}` is $`I - S`. Then on integral Morse homology, in every degree, the
+continuation map of {lean}`Θ` is the composite of those of {lean}`Φ` and {lean}`Ψ`. -/
 theorem homologyMap_signedContinuationHom_circleCosTwo_eq_comp (hδ : 0 < δ)
     (hD₂ : ∀ i j : Fin 2, hX₂.signedMorseBoundaryCoeff 𝔬₂ (circleCosTwoMaxCrit δ r₂ j)
       (circleCosTwoMinCrit δ r₂ i) = if i = j then 1 else -1)
@@ -291,8 +308,8 @@ variable {δ : ℝ} {X : (θ : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) θ
   (h0 : ∀ t ≤ 1 / 3, ρ t = 0) (h1 : ∀ t ≥ 2 / 3, ρ t = 1) (hδ : 0 < δ) {R : Type*} [Ring R]
 include hρ h0 h1 hδ
 
-/-- For all large rates, the third-turn `s + (π / 3) ρ` from `f_s` to `f_{s'}`, `s' = s + π / 3`,
-keeps the labels of the critical points. -/
+/-- For all large rates, the third-turn $`s + (\pi / 3) \rho` from $`f_s` to $`f_{s'}`,
+$`s' = s + \pi / 3`, keeps the labels of the critical points. -/
 private theorem eventually_signedContinuationMap_single_third_turn {s s' : ℝ} (hs : s + π / 3 = s')
     {𝔬 : MorseOrientation (circleCosTwo δ s) (circleRotatedField X s)}
     {𝔬' : MorseOrientation (circleCosTwo δ s') (circleRotatedField X s')}
@@ -328,9 +345,9 @@ private theorem eventually_signedContinuationMap_single_third_turn {s s' : ℝ} 
   simp only [add_zero]
   exact ⟨fun j ↦ hCmax j a ha b hb, fun i ↦ hCmin i a ha b hb⟩
 
-/-- For all large rates, the concatenation `s + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)` of two
-third-turns, from `f_s` to `f_{s''}`, `s'' = s + 2 π / 3`, exchanges the labels of the critical
-points. -/
+/-- For all large rates, the concatenation $`s + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)` of
+two third-turns, from $`f_s` to $`f_{s''}`, $`s'' = s + 2 \pi / 3`, exchanges the labels of the
+critical points. -/
 private theorem eventually_signedContinuationMap_single_concat {s s'' : ℝ}
     (hs : s + 2 * π / 3 = s'')
     {𝔬 : MorseOrientation (circleCosTwo δ s) (circleRotatedField X s)}
@@ -368,19 +385,23 @@ private theorem eventually_signedContinuationMap_single_concat {s s'' : ℝ}
         h1 hδ 𝔬 𝔬'' i (hmin i) (hmin'' (i + 1)) R] with C hCmax hCmin a ha b hb
   exact ⟨fun j ↦ hCmax j a ha b hb, fun i ↦ hCmin i a ha b hb⟩
 
-/-- **The circle continuation counterexample on homology.** Let `X` be a pseudo-gradient adapted
-to `δ cos (2 θ)` with `δ > 0`, let `ρ` be smooth, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`, and let
-`r₁ = r₀ + π / 3` and `r₂ = r₁ + π / 3`. Orient the maxima of `f_{r₀}`, `f_{r₁}` and `f_{r₂}` by
-`+∂_θ` and their minima negatively, so that their integral Morse differentials are `I - S`. Let
-`Γ₁ = r₀ + (π / 3) ρ` and `Γ₂ = r₁ + (π / 3) ρ` be the third-turns and
-`Γ₂ * Γ₁ = r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)` their concatenation. For all large rates
-`C`, and all times beyond the windows of the three rotating continuation fields, their integral
-continuation maps commute with the differentials, and their continuation morphisms satisfy:
+/-- *The circle continuation counterexample on homology.* Let {lean}`X` be a pseudo-gradient adapted
+to $`\delta \cos (2 \theta)` with $`\delta > 0`, let {lean}`ρ` be smooth, $`0` for $`t \le 1/3` and
+$`1` for $`t \ge 2/3`, and let $`r_1 = r_0 + \pi / 3` and $`r_2 = r_1 + \pi / 3`. Orient the maxima
+of $`f_{r_0}`, $`f_{r_1}` and $`f_{r_2}` by $`+\partial_\theta` and their minima negatively, so that
+their integral Morse differentials are $`I - S`. Let $`\Gamma_1 = r_0 + (\pi / 3) \rho` and
+$`\Gamma_2 = r_1 + (\pi / 3) \rho` be the third-turns and
+$`\Gamma_2 \cdot \Gamma_1 = r_0 + (\pi / 3) \rho(2 t) + (\pi / 3) \rho(2 t - 1)` their
+concatenation. For all large rates $`C`, and all times beyond the windows of the three rotating
+continuation fields, their integral continuation maps commute with the differentials, and their
+continuation morphisms satisfy:
 
-* on chains, `Φ_{Γ₂ * Γ₁} = S ∘ Φ_{Γ₂} ∘ Φ_{Γ₁}`, for the exchange `S` of the critical points of
-  `f_{r₂}`;
-* over a nontrivial ring, `Φ_{Γ₂ * Γ₁} ≠ Φ_{Γ₂} ∘ Φ_{Γ₁}` on chains;
-* in every degree, `Φ_{Γ₂ * Γ₁} = Φ_{Γ₂} ∘ Φ_{Γ₁}` on integral Morse homology. -/
+* on chains, $`\Phi_{\Gamma_2 \cdot \Gamma_1} = S \circ \Phi_{\Gamma_2} \circ \Phi_{\Gamma_1}`, for
+  the exchange $`S` of the critical points of $`f_{r_2}`;
+* over a nontrivial ring,
+  $`\Phi_{\Gamma_2 \cdot \Gamma_1} \ne \Phi_{\Gamma_2} \circ \Phi_{\Gamma_1}` on chains;
+* in every degree, $`\Phi_{\Gamma_2 \cdot \Gamma_1} = \Phi_{\Gamma_2} \circ \Phi_{\Gamma_1}` on
+  integral Morse homology. -/
 theorem eventually_signedContinuationHom_concat_circleCosTwo {r₀ r₁ r₂ : ℝ}
     (hr₁ : r₀ + π / 3 = r₁) (hr₂ : r₁ + π / 3 = r₂)
     {𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀)}

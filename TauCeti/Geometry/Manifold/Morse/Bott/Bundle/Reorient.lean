@@ -7,61 +7,65 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Bundle.SecondPage
 public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Reorient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of a pulled-back Morse function under a change of orientations
 
-Let `π : Z → B` be a fibre bundle over a manifold carrying a Morse function with critical points
-`ι`, and let `TauCeti.BottChainData.morseBundle` be the Bott data of the pullback: chains `N C` on
-the fibre over `C` and transports `T C D : N C → N D` along the base trajectories. The orientation
-line of the negative normal bundle of the critical fibre over `C` is that of the negative space of
-the base Hessian at `C`, so the data depend on a choice of orientations of these base negative
-spaces. Reversing the orientations at the critical points with `ε C = -1`, for signs
-`ε : ι → ℤˣ`, multiplies the transports by `ε C ε D`
-(`TauCeti.BottChainData.reorient_morseBundle`). This file shows that the identification of the
-second page of the index spectral sequence with the base Morse homology with local coefficients,
-`E²_(l, m) = H_l(B; L_m)` (`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), is natural
-under this change.
+Let $`\pi : Z \to B` be a fibre bundle over a manifold carrying a Morse function with critical
+points $`\iota`, and let {name}`TauCeti.BottChainData.morseBundle` be the Bott data of the pullback:
+chains $`N C` on the fibre over $`C` and transports $`T C D : N C \to N D` along the base
+trajectories. The orientation line of the negative normal bundle of the critical fibre over $`C` is
+that of the negative space of the base Hessian at $`C`, so the data depend on a choice of
+orientations of these base negative spaces. Reversing the orientations at the critical points with
+$`\varepsilon C = -1`, for signs $`\varepsilon : \iota \to \mathbb{Z}^x`, multiplies the transports
+by $`\varepsilon C \varepsilon D` ({forward}`TauCeti.BottChainData.reorient_morseBundle`). This file
+shows that the identification of the second page of the index spectral sequence with the base Morse
+homology with local coefficients, $`E^2_{l, m} = H_l(B; L_m)`
+({name}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), is natural under this change.
 
-* **The coefficient complexes.** Multiplying the chain on each critical point `C` by `ε C` is an
-  isomorphism from the base Morse complex with coefficients in the fibre chains for the transports
-  `T` to that for the transports `ε C ε D T C D`
-  (`TauCeti.morseBundleCoefficientComplexReorientIso`): it is the change of gauge of the
+* *The coefficient complexes.* Multiplying the chain on each critical point $`C` by $`\varepsilon C`
+  is an isomorphism from the base Morse complex with coefficients in the fibre chains for the
+  transports $`T` to that for the transports $`\varepsilon C \varepsilon D T C D`
+  ({forward}`TauCeti.morseBundleCoefficientComplexReorientIso`): it is the change of gauge of the
   coefficient system along the critical points.
-* **The spectral sequences.** The same sign change is an isomorphism of the Bott complexes
-  (`TauCeti.BottChainData.morseBundleReorientIso`), which respects the index filtrations and so
-  induces an isomorphism of index spectral sequences
-  (`TauCeti.BottChainData.morseBundleIndexSpectralSequenceReorientIso`).
-* **Naturality.** Under the identifications of the first page with the base Morse chains with
+* *The spectral sequences.* The same sign change is an isomorphism of the Bott complexes
+  ({forward}`TauCeti.BottChainData.morseBundleReorientIso`), which respects the index filtrations
+  and so induces an isomorphism of index spectral sequences
+  ({forward}`TauCeti.BottChainData.morseBundleIndexSpectralSequenceReorientIso`).
+* *Naturality.* Under the identifications of the first page with the base Morse chains with
   coefficients, the isomorphism of spectral sequences is the change of gauge
-  (`TauCeti.BottChainData.morseBundleIndexFirstPageXIso_hom_naturality_reorient`), and under the
-  identifications of the second page with the base Morse homology with coefficients it is the map
-  in homology of the change of gauge
-  (`TauCeti.BottChainData.morseBundleIndexPageThreeXIso_hom_naturality_reorient`).
+  ({forward}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso_hom_naturality_reorient`), and
+  under the identifications of the second page with the base Morse homology with coefficients it is
+  the map in homology of the change of gauge
+  ({forward}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso_hom_naturality_reorient`).
 
 ## Main definitions
 
-* `TauCeti.morseBundleCoefficientComplexReorientIso`: the change of gauge of the base Morse
+* {forward}`TauCeti.morseBundleCoefficientComplexReorientIso`: the change of gauge of the base Morse
   complex with coefficients.
-* `TauCeti.BottChainData.morseBundleReorientIso`: the induced isomorphism of Bott complexes.
-* `TauCeti.BottChainData.morseBundleIndexSpectralSequenceReorientIso`: the induced isomorphism of
-  index spectral sequences.
+* {forward}`TauCeti.BottChainData.morseBundleReorientIso`: the induced isomorphism of Bott
+  complexes.
+* {forward}`TauCeti.BottChainData.morseBundleIndexSpectralSequenceReorientIso`: the induced
+  isomorphism of index spectral sequences.
 
 ## Main results
 
-* `TauCeti.BottChainData.reorient_morseBundle`: reversing orientations multiplies the transports
-  by `ε C ε D`.
-* `TauCeti.BottChainData.morseBundleIndexFirstPageXIso_hom_naturality_reorient`: naturality of
-  the first page.
-* `TauCeti.BottChainData.morseBundleIndexPageThreeXIso_hom_naturality_reorient`: naturality of
-  `E²_(l, m) = H_l(B; L_m)`.
+* {forward}`TauCeti.BottChainData.reorient_morseBundle`: reversing orientations multiplies the
+  transports by $`\varepsilon C \varepsilon D`.
+* {forward}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso_hom_naturality_reorient`: naturality
+  of the first page.
+* {forward}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso_hom_naturality_reorient`: naturality
+  of $`E^2_{l, m} = H_l(B; L_m)`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (the orientation lines of the Morse–Bott complex) and
   §6.4 (the filtrations of the Morse–Bott complex and their spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 5 (the second page of the Leray–Serre spectral sequence as the homology of the base with
   local coefficients in the homology of the fibre).
 -/
@@ -85,22 +89,24 @@ section Transport
 
 variable (ε : ι → ℤˣ) {transport : ∀ C D, N C →ₗ[R] N D}
 
-/-- The gauged transports `ε C ε D T C D` lower the index by one where they are nonzero, when the
-transports `T` do. -/
+/-- The gauged transports $`\varepsilon C \varepsilon D T C D` lower the index by one where they are
+nonzero, when the transports $`T` do. -/
 theorem rank_eq_add_one_of_units_smul_ne_zero {rank : ι → ℕ}
     (htransport : ∀ C D, transport C D ≠ 0 → rank C = rank D + 1) (C D : ι)
     (h : (ε C * ε D) • transport C D ≠ 0) : rank C = rank D + 1 :=
   htransport C D fun h' ↦ h (by rw [h', smul_zero])
 
-/-- The gauged transports `ε C ε D T C D` are chain maps when the transports `T` are. -/
+/-- The gauged transports $`\varepsilon C \varepsilon D T C D` are chain maps when the transports
+$`T` are. -/
 theorem comp_units_smul_eq_units_smul_comp {boundary : ∀ C, N C →ₗ[R] N C}
     (hchain : ∀ C D, boundary D ∘ₗ transport C D = transport C D ∘ₗ boundary C) (C D : ι) :
     boundary D ∘ₗ ((ε C * ε D) • transport C D) =
       ((ε C * ε D) • transport C D) ∘ₗ boundary C := by
   rw [LinearMap.comp_smul, LinearMap.smul_comp, hchain]
 
-/-- The gauged transports `ε C ε D T C D` satisfy the relation `∑_E T E D ∘ T C E = 0` when the
-transports `T` do: the sign of the intermediate critical point `E` appears twice. -/
+/-- The gauged transports $`\varepsilon C \varepsilon D T C D` satisfy the relation
+$`\sum_E T E D \circ T C E = 0` when the transports $`T` do: the sign of the intermediate critical
+point $`E` appears twice. -/
 theorem sum_units_smul_comp_units_smul_eq_zero [Fintype ι]
     (hcomp : ∀ C D, ∑ E, transport E D ∘ₗ transport C E = 0) (C D : ι) :
     ∑ E, ((ε E * ε D) • transport E D) ∘ₗ ((ε C * ε E) • transport C E) = 0 := by
@@ -111,7 +117,8 @@ theorem sum_units_smul_comp_units_smul_eq_zero [Fintype ι]
     exact congrArg (· • _) (by simp [mul_comm, mul_left_comm])
   rw [Finset.sum_congr rfl fun E _ ↦ h E, ← Finset.smul_sum, hcomp, smul_zero]
 
-/-- The gauged transports `ε C ε D T C D` keep the degree of a chain when the transports `T` do. -/
+/-- The gauged transports $`\varepsilon C \varepsilon D T C D` keep the degree of a chain when the
+transports $`T` do. -/
 theorem units_smul_mem {S : ∀ C, ℤ → Submodule R (N C)}
     (htS : ∀ C D j, ∀ x ∈ S C j, transport C D x ∈ S D j) (C D : ι) (j : ℤ) (x : N C)
     (hx : x ∈ S C j) : ((ε C * ε D) • transport C D) x ∈ S D j := by
@@ -133,8 +140,8 @@ variable (ε : ι → ℤˣ) [Fintype ι] {rank : ι → ℕ} (S : ∀ C, ℤ �
   (hcomp : ∀ C D, ∑ E, transport E D ∘ₗ transport C E = 0)
 
 omit [Fintype ι] in
-/-- Multiplying the chain on each critical point by a sign keeps the chains of index `l` with
-coefficients of degree `m`. -/
+/-- Multiplying the chain on each critical point by a sign keeps the chains of index {lean}`l` with
+coefficients of degree {lean}`m`. -/
 private theorem map_morseBundleChains_piCongrRight (l m : ℤ) :
     (morseBundleChains rank S l m).map
         (LinearEquiv.piCongrRight fun C ↦ DistribMulAction.toLinearEquiv R (N C) (ε C) :
@@ -146,10 +153,11 @@ private theorem map_morseBundleChains_piCongrRight (l m : ℤ) :
   refine forall_congr' fun C ↦ ?_
   simp [Submodule.smul_mem_iff']
 
-/-- **The change of gauge of the base Morse complex with coefficients.** Multiplying the chain on
-each critical point `C` by the sign `ε C` is an isomorphism from the base Morse complex with
-coefficients in the fibre chains of degree `m` for the transports `T`
-(`TauCeti.morseBundleCoefficientComplex`) to that for the gauged transports `ε C ε D T C D`. -/
+/-- *The change of gauge of the base Morse complex with coefficients.* Multiplying the chain on each
+critical point $`C` by the sign $`\varepsilon C` is an isomorphism from the base Morse complex with
+coefficients in the fibre chains of degree {lean}`m` for the transports $`T`
+({name}`TauCeti.morseBundleCoefficientComplex`) to that for the gauged transports
+$`\varepsilon C \varepsilon D T C D`. -/
 noncomputable def morseBundleCoefficientComplexReorientIso (m : ℤ) :
     morseBundleCoefficientComplex rank S transport htransport htS hcomp m ≅
       morseBundleCoefficientComplex rank S (fun C D ↦ (ε C * ε D) • transport C D)
@@ -176,7 +184,8 @@ noncomputable def morseBundleCoefficientComplexReorientIso (m : ℤ) :
       -- the sign of the source critical point appears twice
       simp [smul_smul, mul_comm, mul_left_comm])
 
-/-- The change of gauge multiplies the chain on each critical point `C` by the sign `ε C`. -/
+/-- The change of gauge multiplies the chain on each critical point $`C` by the sign
+$`\varepsilon C`. -/
 @[simp]
 theorem morseBundleCoefficientComplexReorientIso_hom_f_apply (m l : ℤ)
     (x : (morseBundleCoefficientComplex rank S transport htransport htS hcomp m).X l) :
@@ -184,8 +193,8 @@ theorem morseBundleCoefficientComplexReorientIso_hom_f_apply (m l : ℤ)
       fun C ↦ ε C • x.val C :=
   (rfl)
 
-/-- The inverse of the change of gauge also multiplies the chain on each critical point `C` by the
-sign `ε C`. -/
+/-- The inverse of the change of gauge also multiplies the chain on each critical point $`C` by the
+sign $`\varepsilon C`. -/
 @[simp]
 theorem morseBundleCoefficientComplexReorientIso_inv_f_apply (m l : ℤ)
     (x : (morseBundleCoefficientComplex rank S (fun C D ↦ (ε C * ε D) • transport C D)
@@ -211,10 +220,10 @@ variable [Fintype ι] (rank : ι → ℕ) (n : ℕ) (boundary : ∀ C, N C →�
   (hchain : ∀ C D, boundary D ∘ₗ transport C D = transport C D ∘ₗ boundary C)
   (hcomp : ∀ C D, ∑ E, transport E D ∘ₗ transport C E = 0) (ε : ι → ℤˣ)
 
-/-- **Reversing orientations gauges the transports.** Reversing the orientations of the negative
-normal lines of the critical fibres over the critical points with `ε C = -1` turns the Bott data of
-the pulled-back Morse function with transports `T` into that with the transports
-`ε C ε D T C D`. -/
+/-- *Reversing orientations gauges the transports.* Reversing the orientations of the negative
+normal lines of the critical fibres over the critical points with $`\varepsilon C = -1` turns the
+Bott data of the pulled-back Morse function with transports $`T` into that with the transports
+$`\varepsilon C \varepsilon D T C D`. -/
 theorem reorient_morseBundle :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).reorient ε =
       morseBundle rank n boundary hboundary (fun C D ↦ (ε C * ε D) • transport C D)
@@ -227,11 +236,12 @@ variable {S : ∀ C, ℤ → Submodule R (N C)}
   (hbS : ∀ C j, ∀ x ∈ S C j, boundary C x ∈ S C (j - 1))
   (htS : ∀ C D j, ∀ x ∈ S C j, transport C D x ∈ S D j)
 
-/-- **The change of orientations of the Bott complex of a pulled-back Morse function.**
-Multiplying the chain on the fibre over each critical point `C` by `ε C` is an isomorphism from the
-Bott complex of the pulled-back data with transports `T` to that with the gauged transports
-`ε C ε D T C D`, which is the Bott complex after reversing the orientations at the critical points
-with `ε C = -1` (`TauCeti.BottChainData.reorient_morseBundle`). -/
+/-- *The change of orientations of the Bott complex of a pulled-back Morse function.* Multiplying
+the chain on the fibre over each critical point $`C` by $`\varepsilon C` is an isomorphism from the
+Bott complex of the pulled-back data with transports $`T` to that with the gauged transports
+$`\varepsilon C \varepsilon D T C D`, which is the Bott complex after reversing the orientations at
+the critical points with $`\varepsilon C = -1` ({name}`TauCeti.BottChainData.reorient_morseBundle`).
+-/
 noncomputable def morseBundleReorientIso :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).chainComplex
         (boundary_morseBundle_mem hbS) (pushforward_morseBundle_mem htS) ≅
@@ -249,8 +259,8 @@ noncomputable def morseBundleReorientIso :
       rw [← reorient_morseBundle rank n boundary hboundary transport htransport hchain hcomp ε]
       exact differential_reorient_apply _ ε x D)
 
-/-- The change of orientations multiplies the chain on the fibre over each critical point `C` by
-`ε C`. -/
+/-- The change of orientations multiplies the chain on the fibre over each critical point $`C` by
+$`\varepsilon C`. -/
 @[simp]
 theorem morseBundleReorientIso_hom_f_apply (k : ℤ)
     (x : (morseBundle rank n boundary hboundary transport htransport hchain hcomp).totalDegree S
@@ -265,7 +275,7 @@ theorem morseBundleReorientIso_hom_f_apply (k : ℤ)
   funext fun C ↦ by simp [morseBundleReorientIso]
 
 /-- The inverse of the change of orientations also multiplies the chain on the fibre over each
-critical point `C` by `ε C`. -/
+critical point $`C` by $`\varepsilon C`. -/
 @[simp]
 theorem morseBundleReorientIso_inv_f_apply (k : ℤ)
     (x : (morseBundle rank n boundary hboundary (fun C D ↦ (ε C * ε D) • transport C D)
@@ -280,10 +290,10 @@ theorem morseBundleReorientIso_inv_f_apply (k : ℤ)
   funext fun C ↦ by
     simp [morseBundleReorientIso, LinearEquiv.piCongrRight_symm, Int.units_inv_eq_self]
 
-/-- **The index spectral sequence of a pulled-back Morse function under a change of
-orientations.** The change of orientations (`TauCeti.BottChainData.morseBundleReorientIso`)
-respects the index filtrations, so it induces an isomorphism from the index spectral sequence of
-the pulled-back data with transports `T` to that with the gauged transports `ε C ε D T C D`. -/
+/-- *The index spectral sequence of a pulled-back Morse function under a change of orientations.*
+The change of orientations ({name}`TauCeti.BottChainData.morseBundleReorientIso`) respects the index
+filtrations, so it induces an isomorphism from the index spectral sequence of the pulled-back data
+with transports $`T` to that with the gauged transports $`\varepsilon C \varepsilon D T C D`. -/
 noncomputable def morseBundleIndexSpectralSequenceReorientIso :
     morseBundleIndexSpectralSequence rank n boundary hboundary transport htransport hchain hcomp
         hbS htS ≅
@@ -332,11 +342,11 @@ theorem morseBundleIndexSpectralSequenceReorientIso_inv :
 
 variable (hB : ∀ C, boundary C = 0)
 
-/-- **The change of orientations on the first page.** For fibre chains with zero boundary, under
-the identifications of the first pages with the base Morse chains with coefficients in the fibre
-chains (`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), the isomorphism of index spectral
+/-- *The change of orientations on the first page.* For fibre chains with zero boundary, under the
+identifications of the first pages with the base Morse chains with coefficients in the fibre chains
+({name}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), the isomorphism of index spectral
 sequences induced by the change of orientations is the change of gauge
-(`TauCeti.morseBundleCoefficientComplexReorientIso`). -/
+({name}`TauCeti.morseBundleCoefficientComplexReorientIso`). -/
 @[reassoc]
 theorem morseBundleIndexFirstPageXIso_hom_naturality_reorient (pq : ℤ × ℤ) (k l m : ℤ)
     (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
@@ -363,12 +373,12 @@ theorem morseBundleIndexFirstPageXIso_hom_naturality_reorient (pq : ℤ × ℤ) 
         hchain hcomp ε hbS htS)]
   exact smul_comm _ _ _
 
-/-- **`E²_(l, m) = H_l(B; L_m)` is natural under changes of orientations.** For fibre chains with
-zero boundary, under the identifications of the second pages (numbered `3`) of the index spectral
+/-- *$`E^2_{l, m} = H_l(B; L_m)` is natural under changes of orientations.* For fibre chains with
+zero boundary, under the identifications of the second pages (numbered $`3`) of the index spectral
 sequences with the base Morse homology with coefficients in the fibre chains
-(`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), the isomorphism of index spectral
+({name}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), the isomorphism of index spectral
 sequences induced by the change of orientations is the map in homology of the change of gauge
-(`TauCeti.morseBundleCoefficientComplexReorientIso`). -/
+({name}`TauCeti.morseBundleCoefficientComplexReorientIso`). -/
 @[reassoc]
 theorem morseBundleIndexPageThreeXIso_hom_naturality_reorient (pq : ℤ × ℤ) (k l m : ℤ)
     (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :

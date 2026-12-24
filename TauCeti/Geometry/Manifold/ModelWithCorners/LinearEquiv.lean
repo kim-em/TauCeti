@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear changes of model coordinates
@@ -14,30 +17,31 @@ Composing a model with a continuous linear equivalence changes its vector-space 
 not the smooth structure groupoid on its chart space. Thus the same maximal atlas can be used
 before and after changing model coordinates, even for models with boundary or corners.
 
-`ModelWithCorners.contDiffGroupoid_transContinuousLinearEquiv` gives this equality at every
-regularity. The identity and composition laws for `ModelWithCorners.transContinuousLinearEquiv`
-make repeated coordinate changes simplify to a single change; in particular a change followed
-by its inverse returns the original model.
+{forward}`ModelWithCorners.contDiffGroupoid_transContinuousLinearEquiv` gives this equality at every
+regularity. The identity and composition laws for
+{name}`ModelWithCorners.transContinuousLinearEquiv` make repeated coordinate changes simplify to a
+single change; in particular a change followed by its inverse returns the original model.
 
 The groupoid comparison uses the same conjugation argument as Mathlib's
-`ContinuousLinearEquiv.instIsManifoldtransContinuousLinearEquiv`, before choosing an atlas.
+{name}`ContinuousLinearEquiv.instIsManifoldtransContinuousLinearEquiv`, before choosing an atlas.
 Similarly, within-range derivatives of coordinate expressions and chart transitions conjugate by the
-linear equivalence (`ModelWithCorners.fderivWithin_transContinuousLinearEquiv`,
-`ModelWithCorners.fderivWithin_extChartAt_transContinuousLinearEquiv`), the identity map from
-`(M, I)` to `(M, I.transContinuousLinearEquiv e)` has manifold derivative `e` read through
-`tangentSpaceCastModel` (`ModelWithCorners.hasMFDerivAt_id_transContinuousLinearEquiv`,
-`ModelWithCorners.mfderiv_id_transContinuousLinearEquiv`), and manifold derivatives between
+linear equivalence ({forward}`ModelWithCorners.fderivWithin_transContinuousLinearEquiv`,
+{forward}`ModelWithCorners.fderivWithin_extChartAt_transContinuousLinearEquiv`), the identity map
+from $`(M, I)` to $`M` with the model {name}`ModelWithCorners.transContinuousLinearEquiv` built from
+$`I` and $`e` has manifold derivative $`e` read through {name}`tangentSpaceCastModel`
+({forward}`ModelWithCorners.hasMFDerivAt_id_transContinuousLinearEquiv`,
+{forward}`ModelWithCorners.mfderiv_id_transContinuousLinearEquiv`), and manifold derivatives between
 arbitrary charted spaces conjugate accordingly
-(`ModelWithCorners.mdifferentiableAt_transContinuousLinearEquiv_iff`,
-`ModelWithCorners.mfderiv_transContinuousLinearEquiv`); when only the target model changes, the
-derivative is simply followed by the linear equivalence
-(`ModelWithCorners.mfderiv_transContinuousLinearEquiv_right`).
-Mathlib's `ContinuousLinearEquiv.toTransContinuousLinearEquiv` supplies the identity comparison
-diffeomorphism on any charted manifold, with underlying map `id` in both directions.
+({forward}`ModelWithCorners.mdifferentiableAt_transContinuousLinearEquiv_iff`,
+{forward}`ModelWithCorners.mfderiv_transContinuousLinearEquiv`); when only the target model changes,
+the derivative is simply followed by the linear equivalence
+({forward}`ModelWithCorners.mfderiv_transContinuousLinearEquiv_right`). Mathlib's
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` supplies the identity comparison
+diffeomorphism on any charted manifold, with underlying map {name}`id` in both directions.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
 -/
 
 public section
@@ -66,7 +70,7 @@ theorem transContinuousLinearEquiv_trans (e : E ≃L[𝕜] F) (f : F ≃L[𝕜] 
       I.transContinuousLinearEquiv (e.trans f) := by
   ext1 <;> simp [ModelWithCorners.target_eq, Function.comp_def]
 
-/-- Differentiability within the model range of a coordinate expression `I ∘ f ∘ I.symm` is
+/-- Differentiability within the model range of a coordinate expression {lean}`I ∘ f ∘ I.symm` is
 unchanged by a continuous linear change of model coordinates. -/
 theorem differentiableWithinAt_transContinuousLinearEquiv_iff (e : E ≃L[𝕜] F) (f : H → H)
     (x : H) :
@@ -83,7 +87,7 @@ theorem differentiableWithinAt_transContinuousLinearEquiv_iff (e : E ≃L[𝕜] 
     e.symm.comp_right_differentiableWithinAt_iff, e.symm_apply_apply]
 
 /-- A continuous linear change of model coordinates conjugates the within-range derivative of a
-coordinate expression `I ∘ f ∘ I.symm` by `e`. -/
+coordinate expression {lean}`I ∘ f ∘ I.symm` by {lean}`e`. -/
 theorem fderivWithin_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (f : H → H) (x : H) :
     fderivWithin 𝕜 ((I.transContinuousLinearEquiv e) ∘ f ∘ (I.transContinuousLinearEquiv e).symm)
         (range (I.transContinuousLinearEquiv e)) ((I.transContinuousLinearEquiv e) x) =
@@ -102,7 +106,7 @@ theorem fderivWithin_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (f : H → 
     e.symm.comp_right_fderivWithin hu, e.symm_apply_apply]
 
 /-- A continuous linear change of model coordinates conjugates the within-range derivative of an
-extended-chart transition by `e`. -/
+extended-chart transition by {lean}`e`. -/
 theorem fderivWithin_extChartAt_transContinuousLinearEquiv {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (e : E ≃L[𝕜] F) (α β x : M) :
     fderivWithin 𝕜
@@ -116,9 +120,9 @@ theorem fderivWithin_extChartAt_transContinuousLinearEquiv {M : Type*} [Topologi
   simpa only [Function.comp_def, extChartAt_coe, extChartAt_coe_symm] using
     I.fderivWithin_transContinuousLinearEquiv e (chartAt H β ∘ (chartAt H α).symm) (chartAt H α x)
 
-/-- For any charted space `M`, the identity map `id : M → M` from `(M, I)` to
-`(M, I.transContinuousLinearEquiv e)` has manifold derivative `e` at every point `x`, read through
-the tangent-to-model identifications `tangentSpaceCastModel`. -/
+/-- For any charted space {lean}`M`, the identity map $`id : M \to M` from $`(M, I)` to
+{lean}`(M, I.transContinuousLinearEquiv e)` has manifold derivative {lean}`e` at every point
+{lean}`x`, read through the tangent-to-model identifications {name}`tangentSpaceCastModel`. -/
 theorem hasMFDerivAt_id_transContinuousLinearEquiv {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (e : E ≃L[𝕜] F) (x : M) :
     HasMFDerivAt I (I.transContinuousLinearEquiv e) (id : M → M) x
@@ -148,8 +152,9 @@ theorem hasMFDerivAt_id_transContinuousLinearEquiv {M : Type*} [TopologicalSpace
   rw [id_eq, hcast]
   exact e.hasFDerivAt.hasFDerivWithinAt.congr_of_eventuallyEq heq hx
 
-/-- The manifold derivative of `id : M → M` from `(M, I)` to `(M, I.transContinuousLinearEquiv e)`
-at `x` is `e`, read through the tangent-to-model identifications `tangentSpaceCastModel`. -/
+/-- The manifold derivative of $`id : M \to M` from $`(M, I)` to
+{lean}`(M, I.transContinuousLinearEquiv e)` at {lean}`x` is {lean}`e`, read through the
+tangent-to-model identifications {name}`tangentSpaceCastModel`. -/
 @[simp]
 theorem mfderiv_id_transContinuousLinearEquiv {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (e : E ≃L[𝕜] F) (x : M) :
@@ -160,7 +165,7 @@ theorem mfderiv_id_transContinuousLinearEquiv {M : Type*} [TopologicalSpace M]
   (I.hasMFDerivAt_id_transContinuousLinearEquiv e x).mfderiv
 
 /-- Continuous linear changes of the source and target model coordinates conjugate
-`writtenInExtChartAt` by `e` and `e'`. -/
+{name}`writtenInExtChartAt` by {lean}`e` and {lean}`e'`. -/
 theorem writtenInExtChartAt_transContinuousLinearEquiv
     {E' F' H' M N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [TopologicalSpace H']
@@ -191,7 +196,8 @@ theorem mdifferentiableAt_transContinuousLinearEquiv_iff
     e.symm_apply_apply]
 
 /-- Continuous linear changes of the source and target model coordinates conjugate the manifold
-derivative `mfderiv` at `x` by `e` and `e'`, read through `tangentSpaceCastModel`. -/
+derivative {name}`mfderiv` at {lean}`x` by {lean}`e` and {lean}`e'`, read through
+{name}`tangentSpaceCastModel`. -/
 theorem mfderiv_transContinuousLinearEquiv
     {E' F' H' M N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [TopologicalSpace H']
@@ -227,9 +233,10 @@ theorem mfderiv_transContinuousLinearEquiv
       mt (I.mdifferentiableAt_transContinuousLinearEquiv_iff J e e').1 hf
     simp [mfderiv_zero_of_not_mdifferentiableAt hf, mfderiv_zero_of_not_mdifferentiableAt hf']
 
-/-- A continuous linear change `e` of the target model coordinates follows the coordinate
-expression of a map by `e`. Unlike
-`ModelWithCorners.writtenInExtChartAt_transContinuousLinearEquiv`, the source model is unchanged. -/
+/-- A continuous linear change {lean}`e` of the target model coordinates follows the coordinate
+expression of a map by {lean}`e`. Unlike
+{name}`ModelWithCorners.writtenInExtChartAt_transContinuousLinearEquiv`, the source model is
+unchanged. -/
 theorem writtenInExtChartAt_transContinuousLinearEquiv_right
     {E' H' M N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
     (J : ModelWithCorners 𝕜 E' H') [TopologicalSpace M] [ChartedSpace H' M]
@@ -249,9 +256,9 @@ theorem mdifferentiableAt_transContinuousLinearEquiv_right_iff
   simp only [mdifferentiableAt_iff]
   exact and_congr_right fun _ ↦ e.comp_differentiableWithinAt_iff
 
-/-- A continuous linear change `e` of the target model coordinates composes the manifold
-derivative `mfderiv` at `x` with `e`. Unlike `ModelWithCorners.mfderiv_transContinuousLinearEquiv`,
-the source model is unchanged. -/
+/-- A continuous linear change {lean}`e` of the target model coordinates composes the manifold
+derivative {name}`mfderiv` at {lean}`x` with {lean}`e`. Unlike
+{name}`ModelWithCorners.mfderiv_transContinuousLinearEquiv`, the source model is unchanged. -/
 theorem mfderiv_transContinuousLinearEquiv_right
     {E' H' M N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
     (J : ModelWithCorners 𝕜 E' H') [TopologicalSpace M] [ChartedSpace H' M]
@@ -281,7 +288,7 @@ private theorem contDiffGroupoid_le_transContinuousLinearEquiv (e : E ≃L[𝕜]
         ContinuousLinearEquiv.image_eq_preimage_symm]))
 
 /-- A continuous linear change of model coordinates leaves the smooth structure groupoid on
-`H` unchanged. No boundarylessness or finite-dimensionality assumption is needed. -/
+{lean}`H` unchanged. No boundarylessness or finite-dimensionality assumption is needed. -/
 @[simp]
 theorem contDiffGroupoid_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (n : ℕ∞ω) :
     contDiffGroupoid n (I.transContinuousLinearEquiv e) = contDiffGroupoid n I := by
@@ -309,17 +316,19 @@ variable {𝕜 E F H M : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
   (M) [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- The underlying equivalence of `toTransContinuousLinearEquiv` is the identity equivalence. -/
+/-- The underlying equivalence of {name}`toTransContinuousLinearEquiv` is the identity equivalence.
+-/
 @[simp]
 theorem toTransContinuousLinearEquiv_toEquiv (e : E ≃L[𝕜] F) :
     (toTransContinuousLinearEquiv (n := n) I M e).toEquiv = Equiv.refl M := (rfl)
 
-/-- The comparison diffeomorphism `toTransContinuousLinearEquiv` has underlying map `id`. -/
+/-- The comparison diffeomorphism {name}`toTransContinuousLinearEquiv` has underlying map
+{name}`id`. -/
 @[simp]
 theorem coe_toTransContinuousLinearEquiv (e : E ≃L[𝕜] F) :
     ⇑(toTransContinuousLinearEquiv (n := n) I M e) = id := (rfl)
 
-/-- The inverse of `toTransContinuousLinearEquiv` has underlying map `id`. -/
+/-- The inverse of {name}`toTransContinuousLinearEquiv` has underlying map {name}`id`. -/
 @[simp]
 theorem coe_toTransContinuousLinearEquiv_symm (e : E ≃L[𝕜] F) :
     ⇑(toTransContinuousLinearEquiv (n := n) I M e).symm = id := (rfl)

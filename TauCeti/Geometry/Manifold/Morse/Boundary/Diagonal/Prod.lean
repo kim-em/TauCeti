@@ -10,141 +10,162 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse diagonal of a product manifold
 
-Let `M` and `N` be compact boundaryless manifolds. On `M`, let `f₀`, `f₁` and `f₂` be Morse
-functions with pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and orientation data `𝔬₀`,
-`𝔬₁` and `𝔬₂`; on `N`, likewise `g₀`, `g₁`, `g₂`, `Y₀`, `Y₁`, `Y₂` and `𝔬₀'`, `𝔬₁'`, `𝔬₂'`. On
-`M × N` the separated sums `fᵢ ∘ Prod.fst + gᵢ ∘ Prod.snd` carry the product fields `(Xᵢ, Yᵢ)`
-(`TauCeti.IsAdaptedPseudoGradient.prod`) and the product orientation data
-(`TauCeti.MorseOrientation.prod`), which orient the unstable manifold of `(p₁, p₂)` by that of
-`p₁` followed by that of `p₂`. This file computes the integral Morse diagonal of these data, which
-counts with signs the Y-shaped flow lines of `M × N`, from those of `M` and of `N`.
+Let $`M` and $`N` be compact boundaryless manifolds. On $`M`, let $`f_0`, $`f_1` and $`f_2` be Morse
+functions with pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and orientation data
+$`\mathfrak{o}_0`, $`\mathfrak{o}_1` and $`\mathfrak{o}_2`; on $`N`, likewise $`g_0`, $`g_1`,
+$`g_2`, $`Y_0`, $`Y_1`, $`Y_2` and $`\mathfrak{o}_0'`, $`\mathfrak{o}_1'`, $`\mathfrak{o}_2'`. On
+$`M \times N` the separated sums $`f_i \circ \operatorname{fst} + g_i \circ \operatorname{snd}`
+carry the product fields $`(X_i, Y_i)` ({name}`TauCeti.IsAdaptedPseudoGradient.prod`) and the
+product orientation data ({name}`TauCeti.MorseOrientation.prod`), which orient the unstable manifold
+of $`(p_1, p_2)` by that of $`p_1` followed by that of $`p_2`. This file computes the integral Morse
+diagonal of these data, which counts with signs the Y-shaped flow lines of $`M \times N`, from those
+of $`M` and of $`N`.
 
-**Y-slices.** The stable and unstable manifolds of a product field are the products of those of
-the factors (`TauCeti.IsAdaptedPseudoGradient.stableSet_prod`), so the Y-slices of the product
+*Y-slices.* The stable and unstable manifolds of a product field are the products of those of
+the factors ({name}`TauCeti.IsAdaptedPseudoGradient.stableSet_prod`), so the Y-slices of the product
 are the products of the Y-slices
-(`TauCeti.IsAdaptedPseudoGradient.morseYSlice_prod`):
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_prod`):
 
-`W^u(p₁, p₂) ∩ W^s(q₁, q₂) ∩ W^s(r₁, r₂)`
-`  = (W^u(p₁) ∩ W^s(q₁) ∩ W^s(r₁)) × (W^u(p₂) ∩ W^s(q₂) ∩ W^s(r₂))`.
+$`W^u(p_1, p_2) \cap W^s(q_1, q_2) \cap W^s(r_1, r_2)`
+$`= (W^u(p_1) \cap W^s(q_1) \cap W^s(r_1)) \times (W^u(p_2) \cap W^s(q_2) \cap W^s(r_2))`.
 
-**Signs.** The unstable frames and the normal coordinates of the product are the products of
-those of the factors (`TauCeti.Geometry.Manifold.Morse.Stable.Prod`), so at a point `(y₁, y₂)` of
+*Signs.* The unstable frames and the normal coordinates of the product are the products of those of
+the factors ({module}`TauCeti.Geometry.Manifold.Morse.Stable.Prod`), so at a point $`(y_1, y_2)` of
 a product Y-slice the comparison map of the product is the product of the comparison maps
-`C₁ : V(p₁) → V(q₁) × V(r₁)` and `C₂ : V(p₂) → V(q₂) × V(r₂)` of the factors, followed by the
-exchange of the middle factors `V(r₁) × V(q₂) → V(q₂) × V(r₁)` that brings the leaf coordinates of
-the two factors together (`TauCeti.IsAdaptedPseudoGradient.morseYComparison_prod`). It is an
-isomorphism exactly when `C₁` and `C₂` are
-(`TauCeti.IsAdaptedPseudoGradient.bijective_morseYComparison_prod_iff`), and the exchange
-multiplies the product orientation by `(-1) ^ (ind r₁ * ind q₂)`. So the sign of `(y₁, y₂)` is
+$`C_1 : V(p_1) \to V(q_1) \times V(r_1)` and $`C_2 : V(p_2) \to V(q_2) \times V(r_2)` of the
+factors, followed by the exchange of the middle factors
+$`V(r_1) \times V(q_2) \to V(q_2) \times V(r_1)` that brings the leaf coordinates of the two factors
+together ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYComparison_prod`). It is an isomorphism
+exactly when $`C_1` and $`C_2` are
+({forward}`TauCeti.IsAdaptedPseudoGradient.bijective_morseYComparison_prod_iff`), and the exchange
+multiplies the product orientation by
+$`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)}`. So the sign of $`(y_1, y_2)` is
 
-`ε(y₁, y₂) = (-1) ^ (ind r₁ * ind q₂) ε(y₁) ε(y₂)`
+$`\varepsilon(y_1, y_2) = (-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)} \varepsilon(y_1) \varepsilon(y_2)`
 
-(`TauCeti.IsAdaptedPseudoGradient.morseYSign_prod`), and the signed counts of the Y-slices and the
-coefficients of the integral Morse diagonals satisfy the same formula
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseYCount_prod`,
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_prod`). When the indices of the factors
-do not add up, `ind p₁ ≠ ind q₁ + ind r₁` while `ind (p₁, p₂) = ind (q₁, q₂) + ind (r₁, r₂)`, the
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSign_prod`), and the signed counts of the Y-slices
+and the coefficients of the integral Morse diagonals satisfy the same formula
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseYCount_prod`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_prod`). When the indices of the
+factors do not add up,
+$`\operatorname{ind}(p_1) \ne \operatorname{ind}(q_1) + \operatorname{ind}(r_1)` while
+$`\operatorname{ind}(p_1, p_2) = \operatorname{ind}(q_1, q_2) + \operatorname{ind}(r_1, r_2)`, the
 comparison map of one factor cannot be an isomorphism for reasons of dimension
-(`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_eq_add_of_bijective_morseYComparison`), so the
-coefficient of the product vanishes, as the formula says. No transversality is assumed: the
-formulas hold for the counts of `TauCeti.IsAdaptedPseudoGradient.signedMorseYCount` as defined.
+({name}`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_eq_add_of_bijective_morseYComparison`),
+so the coefficient of the product vanishes, as the formula says. No transversality is assumed: the
+formulas hold for the counts of {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseYCount` as
+defined.
 
-**The cup product of cross products.** The cross product `a × b` of linear forms on the Morse
-chains of `f` and of `g` (`TauCeti.morseCrossProduct`) is the linear form `(p, q) ↦ a p * b q` on
-the Morse chains of the separated sum, the cup product along the identification of these chains
-with the tensor product of the chains of the factors (`TauCeti.morseChainProdEquiv`). The diagonal
-formula says that the integral Morse cup product is multiplicative for cross products, with the
-Koszul sign: if `b` has degree `l` and `c` has degree `k`, then
+*The cup product of cross products.* The cross product $`a \times b` of linear forms on the Morse
+chains of $`f` and of $`g` ({forward}`TauCeti.morseCrossProduct`) is the linear form
+$`(p, q) \mapsto a(p) \cdot b(q)` on the Morse chains of the separated sum, the cup product along
+the identification of these chains with the tensor product of the chains of the factors
+({name}`TauCeti.morseChainProdEquiv`). The diagonal formula says that the integral Morse cup product
+is multiplicative for cross products, with the Koszul sign: if $`b` has degree $`l` and $`c` has
+degree $`k`, then
 
-`(a × b) ∪ (c × d) = (-1) ^ (k * l) (a ∪ c) × (b ∪ d)`
+$`(a \times b) \cup (c \times d) = (-1)^{k \cdot l} (a \cup c) \times (b \cup d)`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct`). This reduces the
-integral Morse cup products of cross products on a product manifold, such as the torus `S¹ × S¹`,
-to the cup products of the factors. In particular, cup products of classes of one factor vanish
-above its dimension
-(`signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add`).
-The value of `a × b` on the cross product of chains `c ⊗ d` is `a c * b d`
-(`TauCeti.morseCrossProduct_apply_symm_tmul`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct`). This reduces
+the integral Morse cup products of cross products on a product manifold, such as the torus
+$`S^1 \times S^1`, to the cup products of the factors. In particular, cup products of classes of one
+factor vanish above its dimension
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add)}`signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add`).
+The value of $`a \times b` on the cross product of chains $`c \otimes d` is $`a(c) \cdot b(d)`
+({forward}`TauCeti.morseCrossProduct_apply_symm_tmul`).
 
-**The Leibniz rule.** The integral Morse cup product satisfies the graded Leibniz rule exactly
-when the integral Morse diagonal is a chain map for the Koszul differential
-`Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`
-(`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`). For
-Morse–Smale pseudo-gradients, the boundaries of the product are the Koszul differentials of the
-factors (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_prod`), and with
-the formula for the coefficients of the diagonal the defects of the chain-map identity of the
-product (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect`) are
+*The Leibniz rule.* The integral Morse cup product satisfies the graded Leibniz rule exactly when
+the integral Morse diagonal is a chain map for the Koszul differential
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`).
+For Morse–Smale pseudo-gradients, the boundaries of the product are the Koszul differentials of the
+factors ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_prod`), and
+with the formula for the coefficients of the diagonal the defects of the chain-map identity of the
+product ({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect`) are
 
-`D((p₁, p₂), (q₁, q₂), (r₁, r₂)) = (-1) ^ (ind r₁ * ind q₂) (D₁ Δ₂ + (-1) ^ ind p₁ Δ₁ D₂)`
+$`D((p_1, p_2), (q_1, q_2), (r_1, r_2)) = (-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)} (D_1 \Delta_2 + (-1)^{\operatorname{ind}(p_1)} \Delta_1 D_2)`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_prod`), for the coefficients `Δᵢ` and
-the defects `Dᵢ` of the factors at the same critical points. Moving the boundary of one factor past
-a leaf of the other produces the signs `(-1) ^ ind r₁` and `(-1) ^ ind q₂`, which recombine through
-`ind p₁ = ind q₁ + ind r₁` on the support of `Δ₁`. So if the diagonals of the factors are chain maps
-over a commutative ring, so is the diagonal of the product
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_prod`), and the
-integral Morse cup product of the product data satisfies the Leibniz rule; for Morse–Smale product
-pseudo-gradients, it descends to Morse cohomology. On the two-torus this reduces the Leibniz rule to
-that of the circle.
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_prod`), for the coefficients
+$`\Delta_i` and the defects $`D_i` of the factors at the same critical points. Moving the boundary
+of one factor past a leaf of the other produces the signs $`(-1)^{\operatorname{ind}(r_1)}` and
+$`(-1)^{\operatorname{ind}(q_2)}`, which recombine through
+$`\operatorname{ind}(p_1) = \operatorname{ind}(q_1) + \operatorname{ind}(r_1)` on the support of
+$`\Delta_1`. So if the diagonals of the factors are chain maps over a commutative ring, so is the
+diagonal of the product
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_prod`),
+and the integral Morse cup product of the product data satisfies the Leibniz rule; for Morse–Smale
+product pseudo-gradients, it descends to Morse cohomology. On the two-torus this reduces the Leibniz
+rule to that of the circle.
 
-**Classes pulled back from the factors.** A linear form `a` on the Morse chains of a function on
-`M` pulls back to `M × N` as `a × ε`, with the augmentation `ε` of the other factor, and a linear
-form `b` on `N` as `ε × b`. By the formula above and the unit laws of the augmentation up to the
-signed pair maps `P` of each factor
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit`),
+*Classes pulled back from the factors.* A linear form $`a` on the Morse chains of a function on $`M`
+pulls back to $`M \times N` as $`a \times \varepsilon`, with the augmentation $`\varepsilon` of the
+other factor, and a linear form $`b` on $`N` as $`\varepsilon \times b`. By the formula above and
+the unit laws of the augmentation up to the signed pair maps $`P` of each factor
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit`),
 
-`(a × ε) ∪ (ε × b) = (a ∘ P) × (b ∘ P')` and `(ε × b) ∪ (a × ε) = (-1) ^ (k * l) (a ∘ P) × (b ∘ P')`
+$`(a \times \varepsilon) \cup (\varepsilon \times b) = (a \circ P) \times (b \circ P')` and
+$`(\varepsilon \times b) \cup (a \times \varepsilon) = (-1)^{k \cdot l} (a \circ P) \times (b \circ P')`
 
-for `a` of degree `k` and `b` of degree `l`, each time with the signed pair maps from the root to
-the leaf carrying the class
-(`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`,
-`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`). For Morse–Smale pairs
-the signed pair maps preserve the fundamental chains of oriented `M` and `N`, so on the cross
-product `[M] × [N]` of the fundamental chains of the factors, taken for the root, the first cup
-product takes the value `a [M] * b [N]` and the second `(-1) ^ (k * l) a [M] * b [N]`: the two
-orders differ by the Koszul sign `(-1) ^ (k * l)`. These are identities of cochains evaluated on
-the chain `[M] × [N]`; on the two-torus they are evaluated in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`.
+for $`a` of degree $`k` and $`b` of degree $`l`, each time with the signed pair maps from the root
+to the leaf carrying the class
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd)}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst)}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`).
+For Morse–Smale pairs the signed pair maps preserve the fundamental chains of oriented $`M` and
+$`N`, so on the cross product $`[M] \times [N]` of the fundamental chains of the factors, taken for
+the root, the first cup product takes the value $`a([M]) \cdot b([N])` and the second
+$`(-1)^{k \cdot l} a([M]) \cdot b([N])`: the two orders differ by the Koszul sign
+$`(-1)^{k \cdot l}`. These are identities of cochains evaluated on the chain $`[M] \times [N]`; on
+the two-torus they are evaluated in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`.
 
 ## Main definitions
 
-* `TauCeti.morseCrossProduct`: the cross product of linear forms on Morse chains, with its value
-  `TauCeti.morseCrossProduct_apply_symm_tmul` on cross products of chains, and its degree
-  `TauCeti.morseCrossProduct_apply_single_eq_zero`.
+* {forward}`TauCeti.morseCrossProduct`: the cross product of linear forms on Morse chains, with its
+  value {forward}`TauCeti.morseCrossProduct_apply_symm_tmul` on cross products of chains, and its
+  degree {forward}`TauCeti.morseCrossProduct_apply_single_eq_zero`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseYSlice_prod`: the Y-slices of a product.
-* `morseYComparison_prod`, `bijective_morseYComparison_prod_iff`: the comparison maps of a
-  product.
-* `morseYSign_prod`, `signedMorseYCount_prod`: the signs and signed counts of a product.
-* `signedMorseDiagonalCoeff_prod`: the coefficients of the integral Morse diagonal of a product.
-* `signedMorseDiagonalDefect_prod`: the defects of the chain-map identity of the diagonal of a
-  product.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_prod`: the diagonal of a product is a chain map
-  when those of the factors are.
-* `signedMorseCupProduct_morseCrossProduct`: the cup product of cross products.
-* `signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add`,
-  `signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_right_lt_add`: cup products of
-  classes of one factor vanish above its dimension.
-* `signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`,
-  `signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`: the cup products of
-  classes pulled back from the two factors, in either order.
-* `signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain`,
-  `signedMorseCupProduct_signedMorseAugmentation_snd_fst_signedMorseFundamentalChain`: their
-  values on the cross product of the fundamental chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSlice_prod)}`morseYSlice_prod`: the
+  Y-slices of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYComparison_prod)}`morseYComparison_prod`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.bijective_morseYComparison_prod_iff)}`bijective_morseYComparison_prod_iff`:
+  the comparison maps of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSign_prod)}`morseYSign_prod`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseYCount_prod)}`signedMorseYCount_prod`:
+  the signs and signed counts of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_prod)}`signedMorseDiagonalCoeff_prod`:
+  the coefficients of the integral Morse diagonal of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_prod)}`signedMorseDiagonalDefect_prod`:
+  the defects of the chain-map identity of the diagonal of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_prod)}`signedMorseDiagonalMap_comp_signedMorseBoundary_prod`:
+  the diagonal of a product is a chain map when those of the factors are.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct)}`signedMorseCupProduct_morseCrossProduct`:
+  the cup product of cross products.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add)}`signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_right_lt_add)}`signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_right_lt_add`:
+  cup products of classes of one factor vanish above its dimension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd)}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst)}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`:
+  the cup products of classes pulled back from the two factors, in either order.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain)}`signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseAugmentation_snd_fst_signedMorseFundamentalChain)}`signedMorseCupProduct_signedMorseAugmentation_snd_fst_signedMorseFundamentalChain`:
+  their values on the cross product of the fundamental chains.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 and Appendix A (Y-flow lines and their orientations).
 -/
 
@@ -170,12 +191,13 @@ section CrossProduct
 variable (f : M → ℝ) (g : N → ℝ) (R : Type*) [CommSemiring R]
   (hf : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ) f) (hg : MDifferentiable 𝓘(ℝ, E') 𝓘(ℝ) g)
 
-/-- **The cross product of Morse cochains.** The cross product `a × b` of a linear form `a` on the
-Morse chains of `f` and a linear form `b` on those of `g` is the linear form on the Morse chains of
-the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` whose value at the critical point `(p, q)` is
-`a p * b q` (`TauCeti.morseCrossProduct_apply_single`). It is the cup product
-`LinearMap.cupProduct` along the identification `TauCeti.morseChainProdEquiv` of these chains with
-the tensor product of the chains of `f` and of `g`. -/
+/-- *The cross product of Morse cochains.* The cross product $`a \times b` of a linear form $`a` on
+the Morse chains of {lean}`f` and a linear form $`b` on those of {lean}`g` is the linear form on the
+Morse chains of the separated sum {lean}`f ∘ Prod.fst + g ∘ Prod.snd` whose value at the critical
+point $`(p, q)` is $`a(p) \cdot b(q)` ({forward}`TauCeti.morseCrossProduct_apply_single`). It is the
+cup product {name}`LinearMap.cupProduct` along the identification
+{name}`TauCeti.morseChainProdEquiv` of these chains with the tensor product of the chains of
+{lean}`f` and of {lean}`g`. -/
 noncomputable def morseCrossProduct :
     ((criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] R) →ₗ[R]
       ((criticalPoints 𝓘(ℝ, E') g →₀ R) →ₗ[R] R) →ₗ[R]
@@ -190,8 +212,8 @@ theorem morseCrossProduct_def :
     morseCrossProduct f g R hf hg = (morseChainProdEquiv f g R hf hg).toLinearMap.cupProduct :=
   (rfl)
 
-/-- **The cross product on a critical point.** The value of `a × b` at the critical point `(p, q)`
-of the separated sum is `a p * b q`. -/
+/-- *The cross product on a critical point.* The value of $`a \times b` at the critical point
+$`(p, q)` of the separated sum is $`a(p) \cdot b(q)`. -/
 @[simp]
 theorem morseCrossProduct_apply_single (a : (criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] R)
     (b : (criticalPoints 𝓘(ℝ, E') g →₀ R) →ₗ[R] R) (p : criticalPoints 𝓘(ℝ, E) f)
@@ -203,8 +225,9 @@ theorem morseCrossProduct_apply_single (a : (criticalPoints 𝓘(ℝ, E) f →�
     LinearEquiv.coe_toLinearMap, morseChainProdEquiv_single, TensorProduct.map_tmul,
     LinearMap.mul'_apply]
 
-/-- **The cross product on a cross product of chains.** The value of `a × b` on the chain of the
-separated sum corresponding to `c ⊗ d` under `TauCeti.morseChainProdEquiv` is `a c * b d`. -/
+/-- *The cross product on a cross product of chains.* The value of $`a \times b` on the chain of the
+separated sum corresponding to $`c \otimes d` under {name}`TauCeti.morseChainProdEquiv` is
+{lean}`a c * b d`. -/
 @[simp]
 theorem morseCrossProduct_apply_symm_tmul (a : (criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] R)
     (b : (criticalPoints 𝓘(ℝ, E') g →₀ R) →ₗ[R] R) (c : criticalPoints 𝓘(ℝ, E) f →₀ R)
@@ -213,10 +236,10 @@ theorem morseCrossProduct_apply_symm_tmul (a : (criticalPoints 𝓘(ℝ, E) f �
       a c * b d := by
   simp [morseCrossProduct, LinearMap.cupProduct_apply]
 
-/-- **The cross product has degree zero.** If `a` is a linear form of degree `k` on the Morse
-chains of `f`, vanishing at the critical points of index other than `k`, and `b` one of degree `l`
-on those of `g`, then `a × b` vanishes at the critical points of the separated sum of index other
-than `k + l`. -/
+/-- *The cross product has degree zero.* If {lean}`a` is a linear form of degree {lean}`k` on the
+Morse chains of {lean}`f`, vanishing at the critical points of index other than {lean}`k`, and
+{lean}`b` one of degree {lean}`l` on those of {lean}`g`, then $`a \times b` vanishes at the critical
+points of the separated sum of index other than $`k + l`. -/
 theorem morseCrossProduct_apply_single_eq_zero [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (hf' : IsMorse 𝓘(ℝ, E) f) (hg' : IsMorse 𝓘(ℝ, E') g) {k l : ℕ}
     {a : (criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] R}
@@ -250,7 +273,7 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [Finit
 
 /-! ### Y-slices -/
 
-/-- **The Y-slices of a product are the products of the Y-slices.** -/
+/-- *The Y-slices of a product are the products of the Y-slices.* -/
 @[simp]
 theorem morseYSlice_prod (a b c : M × N) :
     (hX₀.prod hY₀).morseYSlice (hX₁.prod hY₁) (hX₂.prod hY₂) a b c =
@@ -278,12 +301,13 @@ variable {p₁ q₁ r₁ : M} {p₂ q₂ r₂ : N} {φp : MorseChart E f₀ p₁
   {or₂ : Orientation ℝ ({i // ψr.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E') g₂ r₂))}
 
 omit [CompactSpace M] [T2Space M] [CompactSpace N] [T2Space N] in
-/-- If `L₁ : V(p₁) ≃ V(q₁) × V(r₁)` carries `op₁` to `u₁` times the product orientation
-`oq₁ × or₁`, and `L₂ : V(p₂) ≃ V(q₂) × V(r₂)` carries `op₂` to `u₂` times `oq₂ × or₂`, then the
-product of `L₁` and `L₂`, followed by the exchange of the middle factors `V(r₁)` and `V(q₂)` and
-read in the coordinates of negative weight of the product charts, carries the product orientation
-of `op₁` and `op₂` to `(-1) ^ (ind r₁ * ind q₂) u₁ u₂` times the product of the product
-orientations at the leaves. -/
+/-- If $`L_1 : V(p_1) \simeq V(q_1) \times V(r_1)` carries {lean}`op₁` to {lean}`u₁` times the
+product orientation $`oq_1 \times or_1`, and $`L_2 : V(p_2) \simeq V(q_2) \times V(r_2)` carries
+{lean}`op₂` to {lean}`u₂` times $`oq_2 \times or_2`, then the product of {lean}`L₁` and {lean}`L₂`,
+followed by the exchange of the middle factors $`V(r_1)` and $`V(q_2)` and read in the coordinates
+of negative weight of the product charts, carries the product orientation of {lean}`op₁` and
+{lean}`op₂` to $`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)} u_1 u_2` times the
+product of the product orientations at the leaves. -/
 private theorem map_prodOrientation_of_map_eq
     (L₁ : ({i // φp.weight i < 0} → ℝ) ≃ₗ[ℝ]
       ({i // φq.weight i < 0} → ℝ) × ({i // φr.weight i < 0} → ℝ))
@@ -369,11 +393,11 @@ variable {p₁ q₁ r₁ : M} {p₂ q₂ r₂ : N} {φp : MorseChart E f₀ p₁
     fun i ↦ -(ψr.weight i * ψr.coord (ψr.toChart z) i))
 include hφp hφq hφr hψp hψq hψr
 
-/-- **The comparison map of a product.** At a point `(y₁, y₂)` of a product of Y-slices, the
-comparison map of the product charts sends the pair `(a, b)` of coordinates of negative weight to
+/-- *The comparison map of a product.* At a point $`(y_1, y_2)` of a product of Y-slices, the
+comparison map of the product charts sends the pair $`(a, b)` of coordinates of negative weight to
 the pair of leaf coordinates whose first component gathers the first leaf components of the
-comparisons of `a` along `M` and of `b` along `N`, and whose second component gathers their
-second leaf components. -/
+comparisons of {lean}`a` along {lean}`M` and of {lean}`b` along {lean}`N`, and whose second
+component gathers their second leaf components. -/
 theorem morseYComparison_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀) {y₁ : M}
     {y₂ : N} (hy₁ : y₁ ∈ hX₀.morseYSlice hX₁ hX₂ p₁ q₁ r₁)
     (hy₂ : y₂ ∈ hY₀.morseYSlice hY₁ hY₂ p₂ q₂ r₂) (a : {i // φp.weight i < 0} → ℝ)
@@ -404,7 +428,7 @@ theorem morseYComparison_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMor
     rw [prodNegativeEquiv_stableNormal_prod hφr hψr hr₁ hr₂, LinearEquiv.apply_symm_apply,
       morseYComparison_apply, morseYComparison_apply]
 
-/-- **The comparison map of a product is an isomorphism exactly when those of the factors are.** -/
+/-- *The comparison map of a product is an isomorphism exactly when those of the factors are.* -/
 theorem bijective_morseYComparison_prod_iff (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hg₀ : IsMorse 𝓘(ℝ, E') g₀) {y₁ : M} {y₂ : N} (hy₁ : y₁ ∈ hX₀.morseYSlice hX₁ hX₂ p₁ q₁ r₁)
     (hy₂ : y₂ ∈ hY₀.morseYSlice hY₁ hY₂ p₂ q₂ r₂) :
@@ -425,11 +449,12 @@ theorem bijective_morseYComparison_prod_iff (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
   rw [h, e.bijective.of_comp_iff', Bijective.of_comp_iff _ (φp.prodNegativeEquiv ψp).bijective,
     Prod.map_bijective]
 
-/-- **The signs of a product.** At a point `(y₁, y₂)` of a product of Y-slices, for the product
-orientations at the root and at the two leaves, the sign is the product of the signs of `y₁` and of
-`y₂` with the Koszul sign `(-1) ^ (ind r₁ * ind q₂)`: the comparison map of the product is the
-product of the comparison maps of the factors, followed by the exchange of the coordinates of
-negative weight at `r₁` with those at `q₂`. -/
+/-- *The signs of a product.* At a point $`(y_1, y_2)` of a product of Y-slices, for the product
+orientations at the root and at the two leaves, the sign is the product of the signs of {lean}`y₁`
+and of {lean}`y₂` with the Koszul sign
+$`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)}`: the comparison map of the product
+is the product of the comparison maps of the factors, followed by the exchange of the coordinates of
+negative weight at {lean}`r₁` with those at {lean}`q₂`. -/
 theorem morseYSign_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀) {y₁ : M}
     {y₂ : N} (hy₁ : y₁ ∈ hX₀.morseYSlice hX₁ hX₂ p₁ q₁ r₁)
     (hy₂ : y₂ ∈ hY₀.morseYSlice hY₁ hY₂ p₂ q₂ r₂)
@@ -488,10 +513,10 @@ theorem morseYSign_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse �
   rw [hunit]
   exact morseYSign_eq_of_map_eq LP hLP (map_prodOrientation_of_map_eq L₁ L₂ h₁ h₂ hPQR hmap₁ hmap₂)
 
-/-- **The signed counts of a product.** For the product orientations at the root and at the two
+/-- *The signed counts of a product.* For the product orientations at the root and at the two
 leaves, the signed count of a product of Y-slices is the product of the signed counts of the factors
-with the Koszul sign `(-1) ^ (ind r₁ * ind q₂)`. No finiteness is assumed: when a factor has
-infinitely many points of nonzero sign, both sides are `0`. -/
+with the Koszul sign $`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)}`. No finiteness
+is assumed: when a factor has infinitely many points of nonzero sign, both sides are $`0`. -/
 theorem signedMorseYCount_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀)
     (op₁ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p₁)))
     (oq₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q₁)))
@@ -589,10 +614,12 @@ private theorem signedMorseDiagonalCoeff_prod_eq_zero (p₁ : criticalPoints �
   exact ⟨manifoldMorseIndex_eq_add_of_bijective_morseYComparison hb₁,
     manifoldMorseIndex_eq_add_of_bijective_morseYComparison hb₂⟩
 
-/-- **The coefficients of the integral Morse diagonal of a product.** For the product orientation
-data, the coefficient of `(q₁, q₂) ⊗ (r₁, r₂)` in the integral Morse diagonal of `(p₁, p₂)` is the
-product of the coefficients of `q₁ ⊗ r₁` in the diagonal of `p₁` and of `q₂ ⊗ r₂` in the diagonal of
-`p₂`, with the Koszul sign `(-1) ^ (ind r₁ * ind q₂)` of the exchange of the middle factors. -/
+/-- *The coefficients of the integral Morse diagonal of a product.* For the product orientation
+data, the coefficient of $`(q_1, q_2) \otimes (r_1, r_2)` in the integral Morse diagonal of
+$`(p_1, p_2)` is the product of the coefficients of $`q_1 \otimes r_1` in the diagonal of {lean}`p₁`
+and of $`q_2 \otimes r_2` in the diagonal of {lean}`p₂`, with the Koszul sign
+$`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)}` of the exchange of the middle
+factors. -/
 theorem signedMorseDiagonalCoeff_prod (p₁ : criticalPoints 𝓘(ℝ, E) f₀)
     (q₁ : criticalPoints 𝓘(ℝ, E) f₁) (r₁ : criticalPoints 𝓘(ℝ, E) f₂)
     (p₂ : criticalPoints 𝓘(ℝ, E') g₀) (q₂ : criticalPoints 𝓘(ℝ, E') g₁)
@@ -655,14 +682,16 @@ variable (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 
 include hf₀ hg₀
 
-/-- **The integral Morse cup product of cross products.** For the product pseudo-gradients and the
-product orientation data on `M × N`, linear forms `a` and `c` on the Morse chains of `f₁` and of
-`f₂`, and `b` and `d` on those of `g₁` and of `g₂`, with `b` of degree `l` and `c` of degree `k`,
+/-- *The integral Morse cup product of cross products.* For the product pseudo-gradients and the
+product orientation data on $`M \times N`, linear forms {lean}`a` and {lean}`c` on the Morse chains
+of {lean}`f₁` and of {lean}`f₂`, and {lean}`b` and {lean}`d` on those of {lean}`g₁` and of
+{lean}`g₂`, with {lean}`b` of degree {lean}`l` and {lean}`c` of degree {lean}`k`,
 
-`(a × b) ∪ (c × d) = (-1) ^ (k * l) (a ∪ c) × (b ∪ d)`.
+$`(a \times b) \cup (c \times d) = (-1)^{k \cdot l} (a \cup c) \times (b \cup d)`.
 
-The Koszul sign comes from moving `c` past `b`: it is the sign `(-1) ^ (ind r₁ * ind q₂)` of
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_prod`. -/
+The Koszul sign comes from moving {lean}`c` past {lean}`b`: it is the sign
+$`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)}` of
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_prod`. -/
 theorem signedMorseCupProduct_morseCrossProduct {k l : ℕ}
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) (b : (criticalPoints 𝓘(ℝ, E') g₁ →₀ R) →ₗ[R] R)
     (c : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R) (d : (criticalPoints 𝓘(ℝ, E') g₂ →₀ R) →ₗ[R] R)
@@ -719,10 +748,11 @@ theorem signedMorseCupProduct_morseCrossProduct {k l : ℕ}
     · simp [hc r₁ hr]
   · simp [hb q₂ hq]
 
-/-- **Cup products of classes of one factor vanish above its dimension.** If `a` and `c`, linear
-forms on the Morse chains of `f₁` and of `f₂`, have degrees `k` and `k'` with `k + k'` greater
-than the dimension of `M`, then `(a × b) ∪ (c × d) = 0` for every `b` of degree `l` and every
-`d`. -/
+/-- *Cup products of classes of one factor vanish above its dimension.* If {lean}`a` and {lean}`c`,
+linear forms on the Morse chains of {lean}`f₁` and of {lean}`f₂`, have degrees {lean}`k` and
+{lean}`k'` with $`k + k'` greater than the dimension of {lean}`M`, then
+$`(a \times b) \cup (c \times d) = 0` for every {lean}`b` of degree {lean}`l` and every {lean}`d`.
+-/
 theorem signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add {k k' l : ℕ}
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) (b : (criticalPoints 𝓘(ℝ, E') g₁ →₀ R) →ₗ[R] R)
     (c : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R) (d : (criticalPoints 𝓘(ℝ, E') g₂ →₀ R) →ₗ[R] R)
@@ -746,10 +776,11 @@ theorem signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_left_lt_add {
     signedMorseCupProduct_eq_zero_of_finrank_lt_add (hX₀ := hX₀) (hX₁ := hX₁) (hX₂ := hX₂) hf₁ hf₂
       ha hc hkk', map_zero, LinearMap.zero_apply, smul_zero]
 
-/-- **Cup products of classes of the other factor vanish above its dimension.** If `b` and `d`,
-linear forms on the Morse chains of `g₁` and of `g₂`, have degrees `l` and `l'` with `l + l'`
-greater than the dimension of `N`, then `(a × b) ∪ (c × d) = 0` for every `a` and every `c` of
-degree `k`. -/
+/-- *Cup products of classes of the other factor vanish above its dimension.* If {lean}`b` and
+{lean}`d`, linear forms on the Morse chains of {lean}`g₁` and of {lean}`g₂`, have degrees {lean}`l`
+and {lean}`l'` with $`l + l'` greater than the dimension of {lean}`N`, then
+$`(a \times b) \cup (c \times d) = 0` for every {lean}`a` and every {lean}`c` of degree {lean}`k`.
+-/
 theorem signedMorseCupProduct_morseCrossProduct_eq_zero_of_finrank_right_lt_add {k l l' : ℕ}
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) (b : (criticalPoints 𝓘(ℝ, E') g₁ →₀ R) →ₗ[R] R)
     (c : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R) (d : (criticalPoints 𝓘(ℝ, E') g₂ →₀ R) →ₗ[R] R)
@@ -787,13 +818,15 @@ variable (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 
 include hf₀ hg₀
 
-/-- **The cup product of a class of `M` and a class of `N`.** For a linear form `a` on the Morse
-chains of `f₁` and a linear form `b` on those of `g₂`, the cup product on `M × N` of `a × ε` and
-`ε × b`, the classes pulled back from the two factors by the augmentations `ε`, is
-`(a ∘ P) × (b ∘ P')`, where `P` is the signed pair map of `(X₀, X₁)` and `P'` that of `(Y₀, Y₂)`.
-The hypotheses are those of the right unit law on `M` and of the left unit law on `N`
-(`signedMorseCupProduct_signedMorseAugmentation_right_eq_comp_signedPairMap`,
-`signedMorseCupProduct_signedMorseAugmentation_left_eq_comp_signedPairMap`). -/
+/-- *The cup product of a class of {lean}`M` and a class of {lean}`N`.* For a linear form {lean}`a`
+on the Morse chains of {lean}`f₁` and a linear form {lean}`b` on those of {lean}`g₂`, the cup
+product on $`M \times N` of $`a \times \varepsilon` and $`\varepsilon \times b`, the classes pulled
+back from the two factors by the augmentations $`\varepsilon`, is
+$`(a \circ P) \times (b \circ P')`, where $`P` is the signed pair map of $`(X_0, X_1)` and $`P'`
+that of $`(Y_0, Y_2)`. The hypotheses are those of the right unit law on {lean}`M` and of the left
+unit law on {lean}`N`
+({name}`signedMorseCupProduct_signedMorseAugmentation_right_eq_comp_signedPairMap`,
+{name}`signedMorseCupProduct_signedMorseAugmentation_left_eq_comp_signedPairMap`). -/
 theorem signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd
     (hfinM : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁),
       manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q →
@@ -833,14 +866,15 @@ theorem signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd
       (hX₁ := hY₁) (hX₂ := hY₂) hg₁ hg₂ hfinN hemptyN,
     mul_zero, pow_zero, one_smul]
 
-/-- **The cup product of a class of `N` and a class of `M`.** For a linear form `b` of degree `l`
-on the Morse chains of `g₁` and a linear form `a` of degree `k` on those of `f₂`, the cup product on
-`M × N` of `ε × b` and `a × ε`, the classes pulled back from the two factors by the augmentations
-`ε`, is `(-1) ^ (k * l) (a ∘ P) × (b ∘ P')`, where `P` is the signed pair map of `(X₀, X₂)` and
-`P'` that of `(Y₀, Y₁)`. The hypotheses are those of the left unit law on `M` and of the right unit
-law on `N`. Compared with
-`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`, exchanging the two
-factors costs the Koszul sign `(-1) ^ (k * l)`. -/
+/-- *The cup product of a class of {lean}`N` and a class of {lean}`M`.* For a linear form {lean}`b`
+of degree {lean}`l` on the Morse chains of {lean}`g₁` and a linear form {lean}`a` of degree
+{lean}`k` on those of {lean}`f₂`, the cup product on $`M \times N` of $`\varepsilon \times b` and
+$`a \times \varepsilon`, the classes pulled back from the two factors by the augmentations
+$`\varepsilon`, is $`(-1)^{k \cdot l} (a \circ P) \times (b \circ P')`, where $`P` is the signed
+pair map of $`(X_0, X_2)` and $`P'` that of $`(Y_0, Y_1)`. The hypotheses are those of the left unit
+law on {lean}`M` and of the right unit law on {lean}`N`. Compared with
+{name}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`, exchanging the two
+factors costs the Koszul sign $`(-1)^{k \cdot l}`. -/
 theorem signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst {k l : ℕ}
     (hfinM : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₂),
       manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₂ r →
@@ -884,13 +918,14 @@ theorem signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst 
 variable (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
   (oN : Manifold.Orientation 𝓘(ℝ, E') N (Fin (Module.finrank ℝ E')))
 
-/-- **The cup product of a class of `M` and a class of `N` on the fundamental chains.** For
-orientations `oM` of `M` and `oN` of `N`, the cup product of `a × ε` and `ε × b` takes on the cross
-product `[M] × [N]` of the fundamental chains of `f₀` and of `g₀` the value `a [M] * b [N]`, for
-the fundamental chains of `f₁` and of `g₂`. Here `(X₀, X₁)` and `(Y₀, Y₂)` are Morse–Smale pairs of
-Morse–Smale pseudo-gradients, and the Y-slices are empty at the critical points of positive index
-of the leaves carrying `ε`, as in
-`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`. -/
+/-- *The cup product of a class of {lean}`M` and a class of {lean}`N` on the fundamental chains.*
+For orientations {lean}`oM` of {lean}`M` and {lean}`oN` of {lean}`N`, the cup product of
+$`a \times \varepsilon` and $`\varepsilon \times b` takes on the cross product $`[M] \times [N]` of
+the fundamental chains of {lean}`f₀` and of {lean}`g₀` the value $`a([M]) \cdot b([N])`, for the
+fundamental chains of {lean}`f₁` and of {lean}`g₂`. Here $`(X_0, X_1)` and $`(Y_0, Y_2)` are
+Morse–Smale pairs of Morse–Smale pseudo-gradients, and the Y-slices are empty at the critical points
+of positive index of the leaves carrying $`\varepsilon`, as in
+{name}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_fst_snd`. -/
 theorem signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain
     (hM : IsMorseSmalePair hX₀ hX₁) (hX₀s : hX₀.IsMorseSmale) (hX₁s : hX₁.IsMorseSmale)
     (hemptyM : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁),
@@ -926,17 +961,19 @@ theorem signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundame
     hM.signedPairMap_signedMorseFundamentalChain 𝔬₀ 𝔬₁ hf₀ hf₁ oM R,
     hN.signedPairMap_signedMorseFundamentalChain 𝔬₀' 𝔬₂' hg₀ hg₂ oN R]
 
-/-- **The cup product of a class of `N` and a class of `M` on the fundamental chains.** For
-orientations `oM` of `M` and `oN` of `N`, a linear form `b` of degree `l` on the Morse chains of
-`g₁` and a linear form `a` of degree `k` on those of `f₂`, the cup product of `ε × b` and `a × ε`
-takes on the cross product `[M] × [N]` of the fundamental chains of `f₀` and of `g₀` the value
-`(-1) ^ (k * l) a [M] * b [N]`, for the fundamental chains of `f₂` and of `g₁`. Here `(X₀, X₂)` and
-`(Y₀, Y₁)` are Morse–Smale pairs of Morse–Smale pseudo-gradients, and the Y-slices are empty at the
-critical points of positive index of the leaves carrying `ε`, as in
-`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`. The value carries the
-factor `(-1) ^ (k * l)`; relative to
-`signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain`, this is the
-Koszul sign. -/
+/-- *The cup product of a class of {lean}`N` and a class of {lean}`M` on the fundamental chains.*
+For orientations {lean}`oM` of {lean}`M` and {lean}`oN` of {lean}`N`, a linear form {lean}`b` of
+degree {lean}`l` on the Morse chains of {lean}`g₁` and a linear form {lean}`a` of degree {lean}`k`
+on those of {lean}`f₂`, the cup product of $`\varepsilon \times b` and $`a \times \varepsilon` takes
+on the cross product $`[M] \times [N]` of the fundamental chains of {lean}`f₀` and of {lean}`g₀` the
+value $`(-1)^{k \cdot l} a([M]) \cdot b([N])`, for the fundamental chains of {lean}`f₂` and of
+{lean}`g₁`. Here $`(X_0, X_2)` and $`(Y_0, Y_1)` are Morse–Smale pairs of Morse–Smale
+pseudo-gradients, and the Y-slices are empty at the critical points of positive index of the leaves
+carrying $`\varepsilon`, as in
+{name}`signedMorseCupProduct_morseCrossProduct_signedMorseAugmentation_snd_fst`. The value carries
+the factor $`(-1)^{k \cdot l}`; relative to
+{name}`signedMorseCupProduct_signedMorseAugmentation_fst_snd_signedMorseFundamentalChain`, this is
+the Koszul sign. -/
 theorem signedMorseCupProduct_signedMorseAugmentation_snd_fst_signedMorseFundamentalChain
     {k l : ℕ}
     (hM : IsMorseSmalePair hX₀ hX₂) (hX₀s : hX₀.IsMorseSmale) (hX₂s : hX₂.IsMorseSmale)
@@ -1037,7 +1074,7 @@ private theorem finsum_signedMorseBoundaryCoeff_mul_signedMorseDiagonalCoeff_pro
 
 include hf₀ hg₀ hf₁ hg₁ hX₁s hY₁s in
 /-- The term of the first leaf in the defect of a product: moving the boundary of the second factor
-past the leaf `r₁` costs the sign `(-1) ^ ind r₁`. -/
+past the leaf {lean}`r₁` costs the sign $`(-1)^{\operatorname{ind}(r_1)}`. -/
 private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_prod_firstLeaf :
     ∑ᶠ Q, (hX₀.prod hY₀).signedMorseDiagonalCoeff (hX₁.prod hY₁) (hX₂.prod hY₂)
           (𝔬₀.prod 𝔬₀' hX₀.mdifferentiable hY₀.mdifferentiable)
@@ -1090,7 +1127,7 @@ private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_pro
 
 include hf₀ hg₀ hf₂ hg₂ hX₂s hY₂s in
 /-- The term of the second leaf in the defect of a product: moving the boundary of the first
-factor past the leaf `q₂` costs the sign `(-1) ^ ind q₂`. -/
+factor past the leaf {lean}`q₂` costs the sign $`(-1)^{\operatorname{ind}(q_2)}`. -/
 private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_prod_secondLeaf :
     ∑ᶠ R', (hX₀.prod hY₀).signedMorseDiagonalCoeff (hX₁.prod hY₁) (hX₂.prod hY₂)
           (𝔬₀.prod 𝔬₀' hX₀.mdifferentiable hY₀.mdifferentiable)
@@ -1137,13 +1174,14 @@ private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_pro
   · exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
 include hf₀ hf₁ hf₂ hg₀ hg₁ hg₂ hX₀s hX₁s hX₂s hY₀s hY₁s hY₂s in
-/-- **The defects of the integral Morse diagonal of a product.** For Morse–Smale pseudo-gradients
-and the product orientation data, the defect of the chain-map identity of the integral Morse
-diagonal of the product at `(p₁, p₂)`, `(q₁, q₂)` and `(r₁, r₂)` is
-`(-1) ^ (ind r₁ * ind q₂) (D₁ Δ₂ + (-1) ^ ind p₁ Δ₁ D₂)`, where `Δ₁ = Δ(p₁, q₁, r₁)` and
-`Δ₂ = Δ(p₂, q₂, r₂)` are the coefficients and `D₁` and `D₂` the defects
-(`signedMorseDiagonalDefect`) of the diagonals of the factors at the same critical points. This is
-the Leibniz rule for the Koszul differentials of the tensor products. -/
+/-- *The defects of the integral Morse diagonal of a product.* For Morse–Smale pseudo-gradients and
+the product orientation data, the defect of the chain-map identity of the integral Morse diagonal of
+the product at $`(p_1, p_2)`, $`(q_1, q_2)` and $`(r_1, r_2)` is
+$`(-1)^{\operatorname{ind}(r_1) \cdot \operatorname{ind}(q_2)} (D_1 \Delta_2 + (-1)^{\operatorname{ind}(p_1)} \Delta_1 D_2)`,
+where $`\Delta_1 = \Delta(p_1, q_1, r_1)` and $`\Delta_2 = \Delta(p_2, q_2, r_2)` are the
+coefficients and $`D_1` and $`D_2` the defects ({name}`signedMorseDiagonalDefect`) of the diagonals
+of the factors at the same critical points. This is the Leibniz rule for the Koszul differentials of
+the tensor products. -/
 theorem signedMorseDiagonalDefect_prod :
     (hX₀.prod hY₀).signedMorseDiagonalDefect (hX₁.prod hY₁) (hX₂.prod hY₂)
         (𝔬₀.prod 𝔬₀' hX₀.mdifferentiable hY₀.mdifferentiable)
@@ -1201,15 +1239,17 @@ theorem signedMorseDiagonalDefect_prod :
 
 include hf₀ hf₁ hf₂ hg₀ hg₁ hg₂ hX₀s hX₁s hX₂s hY₀s hY₁s hY₂s
 
-/-- **The Leibniz rule for the integral Morse diagonal of a product.** For Morse–Smale
-pseudo-gradients, the product orientation data and a commutative ring `R`, if the integral Morse
-diagonals of `(X₀; X₁, X₂)` on `M` and of `(Y₀; Y₁, Y₂)` on `N` are chain maps for the Koszul
-differentials, `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, then so is the integral Morse diagonal of the
-product fields `((X₀, Y₀); (X₁, Y₁), (X₂, Y₂))` on `M × N`. By
-`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`, the
+/-- *The Leibniz rule for the integral Morse diagonal of a product.* For Morse–Smale
+pseudo-gradients, the product orientation data and a commutative ring {lean}`R`, if the integral
+Morse diagonals of $`(X_0; X_1, X_2)` on {lean}`M` and of $`(Y_0; Y_1, Y_2)` on {lean}`N` are chain
+maps for the Koszul differentials,
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+then so is the integral Morse diagonal of the product fields $`((X_0, Y_0); (X_1, Y_1), (X_2, Y_2))`
+on $`M \times N`. By
+{name}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`, the
 integral Morse cup product of the product data then satisfies the graded Leibniz rule. When the
-three product pseudo-gradients are Morse–Smale (the arguments `h₀`, `h₁` and `h₂` of
-`signedMorseCohomologyCupProduct`), it descends to Morse cohomology. -/
+three product pseudo-gradients are Morse–Smale (the arguments $`h_0`, $`h_1` and $`h_2` of the Morse
+cohomology cup product), it descends to Morse cohomology. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_prod (R : Type*) [CommRing R]
     (hΔX : hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R ∘ₗ
         hX₀.signedMorseBoundary 𝔬₀ hf₀ R =

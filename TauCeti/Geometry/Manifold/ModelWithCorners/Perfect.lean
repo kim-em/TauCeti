@@ -10,14 +10,18 @@ public import Mathlib.Topology.Perfect
 import Mathlib.Topology.Algebra.Module.PerfectSpace
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Manifolds modelled on nontrivial normed spaces are perfect spaces
 
-Every charted space over a `ModelWithCorners` on a nontrivial normed space has no isolated points
-(`ModelWithCorners.perfectSpace`), even when the model has boundary or corners and without any
-Hausdorff assumption on the manifold: the range of the model is the closure of its open interior in
-the perfect space `E`, hence perfect, and `I` is a topological embedding onto that range.
+Every charted space over a {name}`ModelWithCorners` on a nontrivial normed space has no isolated
+points ({forward}`ModelWithCorners.perfectSpace`), even when the model has boundary or corners and
+without any Hausdorff assumption on the manifold: the range of the model is the closure of its open
+interior in the perfect space $`E`, hence perfect, and $`I` is a topological embedding onto that
+range.
 -/
 
 public section

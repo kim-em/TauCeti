@@ -9,74 +9,88 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CrossingTime
 import TauCeti.Data.Set.Card
 import TauCeti.Geometry.Manifold.Boundary.EndpointCoordinate
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse diagonal is a chain map
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them forming a Morse–Smale triple
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), and orientation data `𝔬₀`, `𝔬₁` and `𝔬₂`
-orienting their unstable manifolds. The integral Morse diagonal
-`Δ = TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap` counts with signs the Y-flow lines
-from a critical point `p` of `f₀` to critical points `q` of `f₁` and `r` of `f₂`. By
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`, it
-commutes with the Koszul tensor differential, `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ` with
-`ε₁ q = (-1) ^ ind q q`, exactly when for all `p`, `q` and `r` the signed counts of the Y-flow lines
-broken at the root, at the first leaf and at the second leaf satisfy
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+Morse–Smale pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them forming a Morse–Smale triple
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), and orientation data
+$`\mathfrak{o}_0`, $`\mathfrak{o}_1` and $`\mathfrak{o}_2` orienting their unstable manifolds. The
+integral Morse diagonal $`\Delta`, that is
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap` counts with signs the Y-flow lines
+from a critical point $`p` of $`f_0` to critical points $`q` of $`f_1` and $`r` of $`f_2`. By
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`, it
+commutes with the Koszul tensor differential,
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`
+with $`\varepsilon_1(q) = (-1)^{\operatorname{ind}(q)} q`, exactly when for all $`p`, $`q` and $`r`
+the signed counts of the Y-flow lines broken at the root, at the first leaf and at the second leaf
+satisfy
 
-`Σ root = Σ first leaf + (-1) ^ ind q Σ second leaf`.
+$`\Sigma_{\text{root}} = \Sigma_{\text{first leaf}} + (-1)^{\operatorname{ind}(q)} \Sigma_{\text{second leaf}}`.
 
 This file proves that they do
-(`IsMorseSmaleTriple.finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul`), so the
-integral Morse diagonal is a chain map over every commutative ring
-(`IsMorseSmaleTriple.signedMorseDiagonalMap_comp_signedMorseBoundary`) and the integral Morse cup
-product satisfies the Leibniz rule `δ(a ∪ b) = δa ∪ b + (a ∘ ε₁) ∪ δb`
-(`IsMorseSmaleTriple.signedMorseCupProduct_comp_signedMorseBoundary`). This is the integral
-refinement of `IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary`.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul)}`IsMorseSmaleTriple.finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul`),
+so the integral Morse diagonal is a chain map over every commutative ring
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseDiagonalMap_comp_signedMorseBoundary)}`IsMorseSmaleTriple.signedMorseDiagonalMap_comp_signedMorseBoundary`)
+and the integral Morse cup product satisfies the Leibniz rule
+$`\delta(a \cup b) = \delta a \cup b + (a \circ \varepsilon_1) \cup \delta b`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseCupProduct_comp_signedMorseBoundary)}`IsMorseSmaleTriple.signedMorseCupProduct_comp_signedMorseBoundary`).
+This is the integral refinement of
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary)}`IsMorseSmaleTriple.morseDiagonalMap_comp_morseBoundary`.
 
-For `ind p = ind q + ind r + 1`, the broken Y-flow lines are the endpoints of the compactified
-one-dimensional Y-slice `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, built from records in
-`M × M × M × M` in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ChainMap`. The orientation of
-`S` by `𝔬₀`, `𝔬₁` and `𝔬₂` (`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`) is given by
-local coordinates (`IsMorseSmaleTriple.exists_isOrientingCoordinates`), and the oriented count of
-the endpoints of a compact space oriented by coordinates
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`) gives
-the identity, once a coordinate is found at each endpoint, compatible with those of `S`, with a
-local maximum or minimum there according to the sign of the broken Y-flow line.
+For $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the broken Y-flow
+lines are the endpoints of the compactified one-dimensional Y-slice
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, built from records in
+$`M \times M \times M \times M` in
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ChainMap`. The orientation of $`S` by
+$`\mathfrak{o}_0`, $`\mathfrak{o}_1` and $`\mathfrak{o}_2`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`) is given by local coordinates
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isOrientingCoordinates)}`IsMorseSmaleTriple.exists_isOrientingCoordinates`),
+and the oriented count of the endpoints of a compact space oriented by coordinates
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
+gives the identity, once a coordinate is found at each endpoint, compatible with those of $`S`, with
+a local maximum or minimum there according to the sign of the broken Y-flow line.
 
-**The coordinate at an endpoint.** By
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CrossingTime`, near a Y-flow line broken at the
-root, of sign `ε`, the times `σ` at which the `X₀`-orbits of the points of `S` cross the level `c₀`
-of the record tend to `-∞`, and `ε σ` orders `S` as its orientation does. The coordinate is then
-`ε exp σ`, set to `0` at the endpoint, with a local minimum there when `ε = 1` and a local maximum
-when `ε = -1`. Near a Y-flow line broken at the first leaf, of sign `ε`, the crossing times `τ` of
-the level `c₁` along the orbits of `X₁` tend to `+∞` and `ε τ` orders `S`; the coordinate
-`-ε exp (-τ)` has a local maximum when `ε = 1`. At the second leaf the same holds for the orbits of
-`X₂`, with the sign `(-1) ^ ind q ε` in place of `ε`. So the outgoing endpoints are the Y-flow lines
-broken at the root of sign `-1` and at the leaves of (Koszul-twisted) sign `1`, the incoming ones
-the others, and their equal numbers give the identity.
+*The coordinate at an endpoint.* By
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CrossingTime`, near a Y-flow line broken
+at the root, of sign $`\varepsilon`, the times $`\sigma` at which the $`X_0`-orbits of the points of
+$`S` cross the level $`c_0` of the record tend to $`-\infty`, and $`\varepsilon \sigma` orders $`S`
+as its orientation does. The coordinate is then $`\varepsilon \exp \sigma`, set to $`0` at the
+endpoint, with a local minimum there when $`\varepsilon = 1` and a local maximum when
+$`\varepsilon = -1`. Near a Y-flow line broken at the first leaf, of sign $`\varepsilon`, the
+crossing times $`\tau` of the level $`c_1` along the orbits of $`X_1` tend to $`+\infty` and
+$`\varepsilon \tau` orders $`S`; the coordinate $`-\varepsilon \exp (-\tau)` has a local maximum
+when $`\varepsilon = 1`. At the second leaf the same holds for the orbits of $`X_2`, with the sign
+$`(-1)^{\operatorname{ind}(q)} \varepsilon` in place of $`\varepsilon`. So the outgoing endpoints
+are the Y-flow lines broken at the root of sign $`-1` and at the leaves of (Koszul-twisted) sign
+$`1`, the incoming ones the others, and their equal numbers give the identity.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
 
-* `finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul`: the Y-flow lines broken at the
-  root have the signed count of those broken at the first leaf plus `(-1) ^ ind q` times that of
-  those broken at the second leaf.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary`: the integral Morse diagonal is a chain map
-  for the Koszul tensor differential, over every commutative ring.
-* `signedMorseCupProduct_comp_signedMorseBoundary`: the Leibniz rule of the integral Morse cup
-  product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul)}`finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul`:
+  the Y-flow lines broken at the root have the signed count of those broken at the first leaf plus
+  $`(-1)^{\operatorname{ind}(q)}` times that of those broken at the second leaf.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseDiagonalMap_comp_signedMorseBoundary)}`signedMorseDiagonalMap_comp_signedMorseBoundary`:
+  the integral Morse diagonal is a chain map for the Koszul tensor differential, over every
+  commutative ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseCupProduct_comp_signedMorseBoundary)}`signedMorseCupProduct_comp_signedMorseBoundary`:
+  the Leibniz rule of the integral Morse cup product.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 and Appendix A (the boundary of the
   one-dimensional moduli spaces of Y-flow lines, its orientation, and the Leibniz rule).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and the signed count of the ends of the
   one-dimensional moduli spaces).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold have signs adding up to zero).
 -/
 
@@ -116,8 +130,8 @@ variable (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (h₀ : hX₀.IsMorseSmale) 
 
 variable (hX₀ hX₁ hX₂) in
 /-- The compactified one-dimensional Y-slice: the closure of the records
-(`TauCeti.IsAdaptedPseudoGradient.yRecord`) of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. -/
+({name}`TauCeti.IsAdaptedPseudoGradient.yRecord`) of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`. -/
 private noncomputable abbrev yRecordClosure (p q r : M) (c₀ c₁ c₂ : ℝ) : Set (M × M × M × M) :=
   closure (hX₀.yRecord hX₁ hX₂ c₀ c₁ c₂ '' hX₀.morseYSlice hX₁ hX₂ p q r)
 
@@ -128,8 +142,8 @@ private abbrev brokenRecords (p q r : M) (c₀ c₁ c₂ : ℝ) : Set (M × M ×
     hX₀.secondLeafBrokenRecords hX₁ hX₂ p q r c₀ c₁ c₂
 
 /-- The record of a broken Y-flow line does not have its second component in
-`S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`: it lies on `W^u_{X₀}(a)` with `a ≠ p`, or on
-`W^s_{X₁}(b)` with `b ≠ q`, or on `W^s_{X₂}(c)` with `c ≠ r`. -/
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`: it lies on $`W^u_{X_0}(a)` with $`a \ne p`,
+or on $`W^s_{X_1}(b)` with $`b \ne q`, or on $`W^s_{X_2}(c)` with $`c \ne r`. -/
 private theorem notMem_morseYSlice_of_mem_brokenRecords {w : M × M × M × M}
     (hw : w ∈ brokenRecords hX₀ hX₁ hX₂ p q r c₀ c₁ c₂) :
     w.2.1 ∉ hX₀.morseYSlice hX₁ hX₂ p q r := by
@@ -148,11 +162,11 @@ private theorem notMem_morseYSlice_of_mem_brokenRecords {w : M × M × M × M}
       (by rintro rfl; omega)).notMem_of_mem_left ((hX₀.mem_morseYSlice hX₂ hX₁).1 hy).2.1 hwr
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The records in the compactified Y-slice.** In the closure of the records of the points of
-`S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the records whose second component lies in `S` form
-an open set, on which a record is the record of its second component. The other records are those
-of broken Y-flow lines, and near every record the other records have their second component in
-`S`. -/
+/-- *The records in the compactified Y-slice.* In the closure of the records of the points of
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the records whose second component lies in
+$`S` form an open set, on which a record is the record of its second component. The other records
+are those of broken Y-flow lines, and near every record the other records have their second
+component in $`S`. -/
 private theorem yRecords_facts :
     IsOpen {w : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ |
       (w : M × M × M × M).2.1 ∈ hX₀.morseYSlice hX₁ hX₂ p q r} ∧
@@ -172,9 +186,10 @@ private theorem yRecords_facts :
     (h.finite_brokenRecords h₀ h₁ h₂ hf₀ hf₁ hf₂ hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂)
 
 /-- Coordinates of the records near the records of points of
-`S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, read through functions `g z` on `M`: for each such
-record `z`, the function `w ↦ g z.2.1 w.2.1` is continuous and injective on an open neighbourhood
-`Uref z` of `z` made of records of points of `S`. -/
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, read through functions $`g(z)` on
+{lean}`M`: for each such record $`z`, the function $`w \mapsto g(z_2, w_2)`, with $`z_2` and $`w_2`
+the second components of $`z` and $`w` is continuous and injective on an open neighbourhood
+{lean}`Uref` $`z` of $`z` made of records of points of $`S`. -/
 private abbrev IsRecordCoordinates (g : M → M → ℝ)
     (Uref : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ →
       Set (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂)) : Prop :=
@@ -182,10 +197,10 @@ private abbrev IsRecordCoordinates (g : M → M → ℝ)
     (fun w : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ ↦ (w : M × M × M × M).2.1)
     (hX₀.morseYSlice hX₁ hX₂ p q r) g Uref
 
-/-- What the coordinate `ψ` at the record `x` of a broken Y-flow line says about its sign: at the
-root, a local minimum for the sign `1` and a local maximum for `-1`; at the first leaf, a local
-maximum for the sign `1` and a local minimum for `-1`; at the second leaf, the same for the sign
-twisted by the Koszul sign `(-1) ^ ind q`. -/
+/-- What the coordinate {lean}`ψ` at the record {lean}`x` of a broken Y-flow line says about its
+sign: at the root, a local minimum for the sign $`1` and a local maximum for $`-1`; at the first
+leaf, a local maximum for the sign $`1` and a local minimum for $`-1`; at the second leaf, the same
+for the sign twisted by the Koszul sign $`(-1)^{\operatorname{ind}(q)}`. -/
 private abbrev IsEndpointCoordinate (x : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂)
     (ψ : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ → ℝ) : Prop :=
   (∀ c ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r,
@@ -207,8 +222,8 @@ private abbrev IsEndpointCoordinate (x : yRecordClosure hX₀ hX₁ hX₂ p q r 
         hX₀.morseSecondLeafBrokenDiagonalSign hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ p q r c = -1 → IsLocalMin ψ x)
 
 include h h₂ hf₀ hf₂ in
-/-- The sign of a Y-flow line broken at the second leaf, twisted by the Koszul sign `(-1) ^ ind q`,
-is `±1`. -/
+/-- The sign of a Y-flow line broken at the second leaf, twisted by the Koszul sign
+$`(-1)^{\operatorname{ind}(q)}`, is $`\pm1`. -/
 private theorem neg_one_pow_mul_morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_neg_one
     {x : criticalPoints 𝓘(ℝ, E) f₂ × M × M}
     (hx : x ∈ morseSecondLeafBrokenDiagonalSet f₀ f₁ (hX₀.morseYSlice hX₁ hX₂) hX₂ p q r) :
@@ -221,10 +236,10 @@ private theorem neg_one_pow_mul_morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_n
     rcases neg_one_pow_eq_or ℤ (manifoldMorseIndex 𝓘(ℝ, E) f₁ q) with hk | hk <;>
     simp [hs, hk]
 
-/-- A coordinate `ψ` of the compactified Y-slice near the record `x` of a broken Y-flow line:
-continuous and injective on an open neighbourhood `V` of `x`, whose other points are records of
-points of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, near which `ψ` orders the records as the
-functions `g` do. -/
+/-- A coordinate {lean}`ψ` of the compactified Y-slice near the record {lean}`x` of a broken Y-flow
+line: continuous and injective on an open neighbourhood {lean}`V` of {lean}`x`, whose other points
+are records of points of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, near which
+{lean}`ψ` orders the records as the functions {lean}`g` do. -/
 private abbrev IsCoordinateNear (g : M → M → ℝ) (x : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂)
     (V : Set (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂))
     (ψ : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ → ℝ) : Prop :=
@@ -234,12 +249,13 @@ private abbrev IsCoordinateNear (g : M → M → ℝ) (x : yRecordClosure hX₀ 
         g (z : M × M × M × M).2.1 (w : M × M × M × M).2.1)
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The coordinate at a broken Y-flow line from a crossing time.** Let `g z` be functions whose
+/-- *The coordinate at a broken Y-flow line from a crossing time.* Let $`g(z)` be functions whose
 pullbacks are coordinates of the records near the records of points of
-`S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, and `x` the record of a broken Y-flow line. If
-`s κ → -∞` at `x` along the records of points of `S`, for a sign `s`, and near `x` the function `κ`
-is continuous on `S` and `ε κ` orders `S` like `g`, for a sign `ε`, then `x` has a coordinate with
-a local minimum there if `ε s = 1` and a local maximum if `ε s = -1`. -/
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, and {lean}`x` the record of a broken Y-flow
+line. If $`s \kappa \to -\infty` at {lean}`x` along the records of points of $`S`, for a sign
+{lean}`s`, and near {lean}`x` the function {lean}`κ` is continuous on $`S` and $`\varepsilon \kappa`
+orders $`S` like {lean}`g`, for a sign {lean}`ε`, then {lean}`x` has a coordinate with a local
+minimum there if $`\varepsilon s = 1` and a local maximum if $`\varepsilon s = -1`. -/
 private theorem exists_coordinate_of_tendsto_atBot {g : M → M → ℝ}
     {Uref : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ →
       Set (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂)}
@@ -278,12 +294,13 @@ private theorem exists_coordinate_of_tendsto_atBot {g : M → M → ℝ}
     fun h' ↦ hmax (by exact_mod_cast h')⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The coordinate at a Y-flow line broken at the root.** Let `g z` be functions increasing along
-the orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, whose pullbacks are coordinates of
-the records near the records of points of `S`. At the record `x` of a Y-flow line broken at the
-root, of sign `ε`, the crossing times `σ` of the level `c₀` along the orbits of `X₀` tend to `-∞`
-and `ε σ` orders the records like `g`; the resulting coordinate has a local minimum at `x` if
-`ε = 1` and a local maximum if `ε = -1`. -/
+/-- *The coordinate at a Y-flow line broken at the root.* Let $`g(z)` be functions increasing along
+the orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, whose pullbacks are
+coordinates of the records near the records of points of $`S`. At the record {lean}`x` of a Y-flow
+line broken at the root, of sign $`\varepsilon`, the crossing times $`\sigma` of the level
+{lean}`c₀` along the orbits of {lean}`X₀` tend to $`-\infty` and $`\varepsilon \sigma` orders the
+records like {lean}`g`; the resulting coordinate has a local minimum at {lean}`x` if
+$`\varepsilon = 1` and a local maximum if $`\varepsilon = -1`. -/
 private theorem exists_coordinate_of_mem_morseRootBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -318,12 +335,13 @@ private theorem exists_coordinate_of_mem_morseRootBrokenDiagonalSet {g : M → M
   exact ⟨V, ψ, hψ, fun h' ↦ hmin (by simp [h']), fun h' ↦ hmax (by simp [h'])⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The coordinate at a Y-flow line broken at the first leaf.** Let `g z` be functions increasing
-along the orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, whose pullbacks are
-coordinates of the records near the records of points of `S`. At the record `x` of a Y-flow line
-broken at the first leaf, of sign `ε`, the crossing times `τ` of the level `c₁` along the orbits of
-`X₁` tend to `∞` and `ε τ` orders the records like `g`; the resulting coordinate has a local
-maximum at `x` if `ε = 1` and a local minimum if `ε = -1`. -/
+/-- *The coordinate at a Y-flow line broken at the first leaf.* Let $`g(z)` be functions increasing
+along the orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, whose pullbacks
+are coordinates of the records near the records of points of $`S`. At the record {lean}`x` of a
+Y-flow line broken at the first leaf, of sign $`\varepsilon`, the crossing times $`\tau` of the
+level {lean}`c₁` along the orbits of {lean}`X₁` tend to $`\infty` and $`\varepsilon \tau` orders the
+records like {lean}`g`; the resulting coordinate has a local maximum at {lean}`x` if
+$`\varepsilon = 1` and a local minimum if $`\varepsilon = -1`. -/
 private theorem exists_coordinate_of_mem_morseFirstLeafBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -360,12 +378,14 @@ private theorem exists_coordinate_of_mem_morseFirstLeafBrokenDiagonalSet {g : M 
   exact ⟨V, ψ, hψ, fun h' ↦ hmax (by simp [h']), fun h' ↦ hmin (by simp [h'])⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The coordinate at a Y-flow line broken at the second leaf.** Let `g z` be functions
-increasing along the orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, whose pullbacks
-are coordinates of the records near the records of points of `S`. At the record `x` of a Y-flow
-line broken at the second leaf, of sign `ε`, the crossing times `τ` of the level `c₂` along the
-orbits of `X₂` tend to `∞` and `(-1) ^ ind q ε τ` orders the records like `g`; the resulting
-coordinate has a local maximum at `x` if `(-1) ^ ind q ε = 1` and a local minimum if it is `-1`. -/
+/-- *The coordinate at a Y-flow line broken at the second leaf.* Let $`g(z)` be functions increasing
+along the orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, whose pullbacks
+are coordinates of the records near the records of points of $`S`. At the record {lean}`x` of a
+Y-flow line broken at the second leaf, of sign $`\varepsilon`, the crossing times $`\tau` of the
+level {lean}`c₂` along the orbits of {lean}`X₂` tend to $`\infty` and
+$`(-1)^{\operatorname{ind}(q)} \varepsilon \tau` orders the records like {lean}`g`; the resulting
+coordinate has a local maximum at {lean}`x` if $`(-1)^{\operatorname{ind}(q)} \varepsilon = 1` and a
+local minimum if it is $`-1`. -/
 private theorem exists_coordinate_of_mem_morseSecondLeafBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -404,12 +424,14 @@ private theorem exists_coordinate_of_mem_morseSecondLeafBrokenDiagonalSet {g : M
   exact ⟨V, ψ, hψ, fun h' ↦ hmax (by simp [h']), fun h' ↦ hmin (by simp [h'])⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **Coordinates at the endpoints of the compactified Y-slice.** Let `g z` be functions increasing
-along the orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at each point `z` of `S`,
-whose pullbacks are coordinates of the records near the records of points of `S`. Every record `x`
-whose second component is not in `S` has a coordinate `ψ`, continuous and injective near it,
-ordering the records near every other nearby record `z` as `g z.2.1` does, with a local minimum or
-maximum at `x` according to the sign of the broken Y-flow line it records. -/
+/-- *Coordinates at the endpoints of the compactified Y-slice.* Let $`g(z)` be functions increasing
+along the orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at each point $`z`
+of $`S`, whose pullbacks are coordinates of the records near the records of points of $`S`. Every
+record {lean}`x` whose second component is not in $`S` has a coordinate $`\psi`, continuous and
+injective near it, ordering the records near every other nearby record $`z` as {lean}`g` at the
+second component of $`z` does, with a local minimum or maximum at {lean}`x` according to the sign of
+the broken Y-flow line it records.
+-/
 private theorem exists_coordinate_of_notMem {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -465,11 +487,11 @@ private theorem exists_coordinate_of_notMem {g : M → M → ℝ}
       exact ⟨hmax, hmin⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The compactified Y-slice is oriented.** The closure of the records of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is oriented by coordinates
-(`TauCeti.IsOrientingCoordinates`) extending the orientation of the Y-slice given by `𝔬₀`, `𝔬₁`
-and `𝔬₂`. At the record of a broken Y-flow line, the coordinate has a local minimum or maximum
-according to its sign. -/
+/-- *The compactified Y-slice is oriented.* The closure of the records of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` is oriented by coordinates
+({name}`TauCeti.IsOrientingCoordinates`) extending the orientation of the Y-slice given by
+{lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂`. At the record of a broken Y-flow line, the coordinate has a
+local minimum or maximum according to its sign. -/
 private theorem exists_isOrientingCoordinates_yRecordClosure :
     ∃ (U : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ →
         Set (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂))
@@ -500,10 +522,10 @@ private theorem exists_isOrientingCoordinates_yRecordClosure :
   exact ⟨V, ψ, hVo, hxV, hψc, hψi, hψ, hQ⟩
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **Local models of the compactified Y-slice.** The closure of the records of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is compact; its points recording broken Y-flow lines have
-half-open charts sending `0` to them, and the others have neighbourhoods homeomorphic to open sets
-of `ℝ`. -/
+/-- *Local models of the compactified Y-slice.* The closure of the records of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` is compact; its points recording broken Y-flow
+lines have half-open charts sending $`0` to them, and the others have neighbourhoods homeomorphic to
+open sets of $`\mathbb{R}`. -/
 private theorem yRecordClosure_localModels :
     CompactSpace (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂) ∧
     (∀ x ∈ ((↑) ⁻¹' brokenRecords hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ :
@@ -523,11 +545,11 @@ private theorem yRecordClosure_localModels :
         hgap₁ hc₂ hgap₂ x.property).resolve_right hx)
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **Counting the records of broken Y-flow lines through the broken Y-flow lines.** If a predicate
-`P` on the compactified Y-slice agrees, at the records of the Y-flow lines broken at the root, at
-the first leaf and at the second leaf, with predicates `P₀`, `P₁` and `P₂` on these Y-flow lines,
-then the records of broken Y-flow lines satisfying `P` are counted by the broken Y-flow lines
-satisfying `P₀`, `P₁` or `P₂`. -/
+/-- *Counting the records of broken Y-flow lines through the broken Y-flow lines.* If a predicate
+{lean}`P` on the compactified Y-slice agrees, at the records of the Y-flow lines broken at the root,
+at the first leaf and at the second leaf, with predicates {lean}`P₀`, {lean}`P₁` and {lean}`P₂` on
+these Y-flow lines, then the records of broken Y-flow lines satisfying {lean}`P` are counted by the
+broken Y-flow lines satisfying {lean}`P₀`, {lean}`P₁` or {lean}`P₂`. -/
 private theorem ncard_sep_brokenRecords (P : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ → Prop)
     {P₀ : criticalPoints 𝓘(ℝ, E) f₀ × M × M → Prop} {P₁ : criticalPoints 𝓘(ℝ, E) f₁ × M × M → Prop}
     {P₂ : criticalPoints 𝓘(ℝ, E) f₂ × M × M → Prop}
@@ -597,11 +619,12 @@ private theorem ncard_sep_brokenRecords (P : yRecordClosure hX₀ hX₁ hX₂ p 
         hR₂]) fun y _ c hc hyc ↦ hP₂ y c hc hyc]
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The direction of the orientation at the broken Y-flow lines.** For coordinates `φ` orienting
-the compactified Y-slice with the behaviour `IsEndpointCoordinate` at the records of broken Y-flow
-lines, the coordinate `φ y` at such a record `y` has a local maximum exactly when the orientation
-points out there: at the root for the sign `-1`, at the first leaf for the sign `1`, and at the
-second leaf for the Koszul-twisted sign `1`; and a local minimum exactly in the other cases. -/
+/-- *The direction of the orientation at the broken Y-flow lines.* For coordinates {lean}`φ`
+orienting the compactified Y-slice with the behaviour {name}`IsEndpointCoordinate` at the records of
+broken Y-flow lines, the coordinate $`\varphi y` at such a record $`y` has a local maximum exactly
+when the orientation points out there: at the root for the sign $`-1`, at the first leaf for the
+sign $`1`, and at the second leaf for the Koszul-twisted sign $`1`; and a local minimum exactly in
+the other cases. -/
 private theorem isLocalMax_iff_and_isLocalMin_iff_of_isEndpointCoordinate
     {U : yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂ →
       Set (yRecordClosure hX₀ hX₁ hX₂ p q r c₀ c₁ c₂)}
@@ -662,10 +685,10 @@ private theorem isLocalMax_iff_and_isLocalMin_iff_of_isEndpointCoordinate
       hf₀ hf₂ 𝔬₀ 𝔬₁ 𝔬₂ hc) hmax hmin
 
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂ hind hc₀ hgap₀ hc₁ hgap₁ hc₂ hgap₂ in
-/-- **The oriented count of the broken Y-flow lines.** The Y-flow lines broken at the root of sign
-`-1`, at the first leaf of sign `1` and at the second leaf of Koszul-twisted sign
-`(-1) ^ ind q ε = 1`, where the orientation of the compactified Y-slice points out, are as many as
-the others, where it points in. -/
+/-- *The oriented count of the broken Y-flow lines.* The Y-flow lines broken at the root of sign
+$`-1`, at the first leaf of sign $`1` and at the second leaf of Koszul-twisted sign
+$`(-1)^{\operatorname{ind}(q)} \varepsilon = 1`, where the orientation of the compactified Y-slice
+points out, are as many as the others, where it points in. -/
 private theorem ncard_add_ncard_add_ncard_eq :
     {c ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r |
           hX₀.morseRootBrokenDiagonalSign hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ p q r c = -1}.ncard +
@@ -707,14 +730,16 @@ variable (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (h₀ : hX₀.IsMorseSmale) 
   (𝔬₂ : MorseOrientation f₂ X₂)
 include h h₀ h₁ h₂ hf₀ hf₁ hf₂
 
-/-- **Broken Y-flow lines cancel with signs.** Let `(X₀, X₁, X₂)` be a Morse–Smale triple of
+/-- *Broken Y-flow lines cancel with signs.* Let $`(X_0, X_1, X_2)` be a Morse–Smale triple of
 Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, with
-orientation data `𝔬₀`, `𝔬₁` and `𝔬₂`. Between any critical points `p` of `f₀`, `q` of `f₁` and `r`
-of `f₂`, the signs of the Y-flow lines broken at the root sum to the sum of the signs of those
-broken at the first leaf plus `(-1) ^ ind q` times the sum of the signs of those broken at the
-second leaf. When `ind p = ind q + ind r + 1` these Y-flow lines are the endpoints of the
-compactified one-dimensional Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, oriented by `𝔬₀`,
-`𝔬₁` and `𝔬₂`, and the (Koszul-twisted) sign of each says whether the orientation points into the
+orientation data {lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂`. Between any critical points {lean}`p` of
+{lean}`f₀`, {lean}`q` of {lean}`f₁` and {lean}`r` of {lean}`f₂`, the signs of the Y-flow lines
+broken at the root sum to the sum of the signs of those broken at the first leaf plus
+$`(-1)^{\operatorname{ind}(q)}` times the sum of the signs of those broken at the second leaf. When
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1` these Y-flow lines are
+the endpoints of the compactified one-dimensional Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, oriented by {lean}`𝔬₀`, {lean}`𝔬₁` and
+{lean}`𝔬₂`, and the (Koszul-twisted) sign of each says whether the orientation points into the
 Y-slice or out of it there. -/
 theorem finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
@@ -764,11 +789,12 @@ theorem finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul
         hx]
   omega
 
-/-- **The integral Morse diagonal is a chain map.** For a Morse–Smale triple `(X₀, X₁, X₂)` of
+/-- *The integral Morse diagonal is a chain map.* For a Morse–Smale triple $`(X_0, X_1, X_2)` of
 Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, and any
-orientation data, the integral Morse diagonal `Δ` with coefficients in any commutative ring `R`
-commutes with the Koszul tensor differential: `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, where
-`ε₁ : q ↦ (-1) ^ ind q • q`. -/
+orientation data, the integral Morse diagonal $`\Delta` with coefficients in any commutative ring
+{lean}`R` commutes with the Koszul tensor differential:
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+where $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q`. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary {R : Type*} [CommRing R] :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R =
       ((hX₁.signedMorseBoundary 𝔬₁ hf₁ R).rTensor _ + TensorProduct.map
@@ -781,12 +807,13 @@ theorem signedMorseDiagonalMap_comp_signedMorseBoundary {R : Type*} [CommRing R]
       rw [h.finsum_mem_morseRootBrokenDiagonalSign_eq_add_neg_one_pow_mul h₀ h₁ h₂ hf₀ hf₁ hf₂ 𝔬₀
         𝔬₁ 𝔬₂ p q r, add_sub_cancel_left, sub_self, Int.cast_zero]
 
-/-- **The Leibniz rule of the integral Morse cup product.** For a Morse–Smale triple
-`(X₀, X₁, X₂)` of Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
-manifold, and any orientation data, the integral cup product with coefficients in any commutative
-ring `R` satisfies `δ(a ∪ b) = δa ∪ b + (a ∘ ε₁) ∪ δb` for all linear forms `a` and `b` on the Morse
-chains, where `δa = a ∘ ∂` is the Morse coboundary and `ε₁ : q ↦ (-1) ^ ind q • q` the Koszul
-sign. -/
+/-- *The Leibniz rule of the integral Morse cup product.* For a Morse–Smale triple
+$`(X_0, X_1, X_2)` of Morse–Smale pseudo-gradients adapted to Morse functions on a compact
+boundaryless manifold, and any orientation data, the integral cup product with coefficients in any
+commutative ring {lean}`R` satisfies
+$`\delta(a \cup b) = \delta a \cup b + (a \circ \varepsilon_1) \cup \delta b` for all linear forms
+{lean}`a` and {lean}`b` on the Morse chains, where $`\delta a = a \circ \partial` is the Morse
+coboundary and $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q` the Koszul sign. -/
 theorem signedMorseCupProduct_comp_signedMorseBoundary {R : Type*} [CommRing R]
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R)
     (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R) :

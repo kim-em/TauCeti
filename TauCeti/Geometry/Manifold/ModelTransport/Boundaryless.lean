@@ -8,37 +8,51 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacing a boundaryless model by its vector space
 
-`BoundarylessModel I M` carries the topology of `M`, but its charts take values in the
-model vector space `E` rather than in `H`. A chart `c` is replaced by `I ∘ c`.
-The extended charts do not change, and the identity is a diffeomorphism.
+{forward}`TauCeti.BoundarylessModel` applied to $`I` and $`M` carries the topology of $`M`, but its
+charts take values in the model vector space $`E` rather than in $`H`. A chart $`c` is replaced by
+$`I \circ c`. The extended charts do not change, and the identity is a diffeomorphism.
 
-This lets constructions stated for self-modelled manifolds apply to arbitrary boundaryless
-models without installing a second atlas on the original manifold. In particular, local
-normal forms and implicit-function constructions can retain their actual coordinates.
-`BoundarylessModel.contMDiffAt_source_iff` and `BoundarylessModel.eventually_contMDiffAt_source_iff`
-transfer `C^n` smoothness of a function on `M`, at and near a point, to its composite with the
+This lets constructions stated for self-modelled manifolds apply to arbitrary boundaryless models
+without installing a second atlas on the original manifold. In particular, local normal forms and
+implicit-function constructions can retain their actual coordinates.
+{forward (full := TauCeti.BoundarylessModel.contMDiffAt_source_iff)}`BoundarylessModel.contMDiffAt_source_iff`
+and
+{forward (full := TauCeti.BoundarylessModel.eventually_contMDiffAt_source_iff)}`BoundarylessModel.eventually_contMDiffAt_source_iff`
+transfer $`C^n` smoothness of a function on $`M`, at and near a point, to its composite with the
 inverse identity homeomorphism on the copy, and back.
 
-`OpenPartialHomeomorph.symm_trans_mem_contDiffGroupoid_iff_of_extend` compares coordinate changes
-for any pair of extended charts, independently of model-boundarylessness.
-The carrier also inherits nonemptiness, separation, compactness, connectedness, path-connectedness,
-and monoid, additive monoid, group and additive group operations.
-`homeomorph_one`, `homeomorph_mul`, `homeomorph_inv` and their `symm` forms give the algebraic
-transport laws; `homeomorph_zero`, `homeomorph_add`, `homeomorph_neg` and their `symm` forms
-are their additive counterparts.
-`BoundarylessModel.isManifold_of_atlas_extend` gives manifold regularity of any chosen atlas of
-extended charts from a pairwise compatible family. `BoundarylessModel.diffeomorphOfExtChartAtEq`
+{forward}`OpenPartialHomeomorph.symm_trans_mem_contDiffGroupoid_iff_of_extend` compares coordinate
+changes for any pair of extended charts, independently of model-boundarylessness. The carrier also
+inherits nonemptiness, separation, compactness, connectedness, path-connectedness, and monoid,
+additive monoid, group and additive group operations.
+{forward (full := TauCeti.BoundarylessModel.homeomorph_one)}`homeomorph_one`,
+{forward (full := TauCeti.BoundarylessModel.homeomorph_mul)}`homeomorph_mul`,
+{forward (full := TauCeti.BoundarylessModel.homeomorph_inv)}`homeomorph_inv` and their {name}`symm`
+forms give the algebraic transport laws;
+{forward (full := TauCeti.BoundarylessModel.homeomorph_zero)}`homeomorph_zero`,
+{forward (full := TauCeti.BoundarylessModel.homeomorph_add)}`homeomorph_add`,
+{forward (full := TauCeti.BoundarylessModel.homeomorph_neg)}`homeomorph_neg` and their {name}`symm`
+forms are their additive counterparts.
+{forward (full := TauCeti.BoundarylessModel.isManifold_of_atlas_extend)}`BoundarylessModel.isManifold_of_atlas_extend`
+gives manifold regularity of any chosen atlas of extended charts from a pairwise compatible family.
+{forward (full := TauCeti.BoundarylessModel.diffeomorphOfExtChartAtEq)}`BoundarylessModel.diffeomorphOfExtChartAtEq`
 constructs the common identity transport from the extended-chart comparison and manifold
-boundarylessness; `coe_diffeomorphOfExtChartAtEq` and `coe_diffeomorphOfExtChartAtEq_symm` give
-its functions.
+boundarylessness;
+{forward (full := TauCeti.BoundarylessModel.coe_diffeomorphOfExtChartAtEq)}`coe_diffeomorphOfExtChartAtEq`
+and
+{forward (full := TauCeti.BoundarylessModel.coe_diffeomorphOfExtChartAtEq_symm)}`coe_diffeomorphOfExtChartAtEq_symm`
+give its functions.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 1 (Smooth Manifolds), section Smooth Structures, Proposition 1.17, pp.13–14.
 -/
 
@@ -90,8 +104,9 @@ theorem _root_.OpenPartialHomeomorph.symm_trans_mem_contDiffGroupoid_iff_of_exte
 
 end ExtendedCharts
 
-/-- A copy of a manifold with inherited topology and vector-space-valued atlas constructors.
-The default atlas uses a globally boundaryless model. `BoundarylessModel.interiorChartedSpace`
+/-- A copy of a manifold with inherited topology and vector-space-valued atlas constructors. The
+default atlas uses a globally boundaryless model.
+{name (scope := "TauCeti.Geometry.Manifold.ModelTransport.Interior")}`TauCeti.BoundarylessModel.interiorChartedSpace`
 also applies to a boundaryless C¹ manifold whose model may have boundary. -/
 -- The exported carrier and chart equalities require this body under Lean's module system.
 @[expose] def BoundarylessModel (_I : ModelWithCorners 𝕜 E H) (M : Type*) := M
@@ -209,9 +224,9 @@ section ComparedAtlases
 variable {M} [ChartedSpace H M] [ChartedSpace E (BoundarylessModel I M)]
 
 omit [ChartedSpace H M] in
-/-- A chosen vector-space atlas on the copy is `C^n` when each of its charts extends a member of
-a family `s` of `H`-valued charts of `M` whose coordinate changes are pairwise `C^n`. No charted
-space structure on `M` is assumed. -/
+/-- A chosen vector-space atlas on the copy is $`C^n` when each of its charts extends a member of a
+family {lean}`s` of {lean}`H`-valued charts of {lean}`M` whose coordinate changes are pairwise
+$`C^n`. No charted space structure on {lean}`M` is assumed. -/
 theorem isManifold_of_atlas_extend {n : ℕ∞ω} (s : Set (OpenPartialHomeomorph M H))
     (hs : ∀ c ∈ s, ∀ d ∈ s, c.symm.trans d ∈ contDiffGroupoid n I)
     (h : ∀ C ∈ atlas E (BoundarylessModel I M), ∃ c ∈ s, C.toPartialEquiv = c.extend I) :
@@ -290,7 +305,7 @@ end ComparedAtlases
 
 variable {M} [I.Boundaryless]
 
-/-- Replace an `H`-valued chart by its `E`-valued extended coordinates. -/
+/-- Replace an {lean}`H`-valued chart by its {lean}`E`-valued extended coordinates. -/
 def chart (c : OpenPartialHomeomorph M H) : OpenPartialHomeomorph (BoundarylessModel I M) E :=
   c.trans I.toHomeomorph.toOpenPartialHomeomorph
 
@@ -318,8 +333,8 @@ theorem chart_target (c : OpenPartialHomeomorph M H) :
     Homeomorph.toOpenPartialHomeomorph_target, univ_inter]
   rfl
 
-/-- The new chart has exactly the old extended partial equivalence. The carrier and topology
-of the copy are definitionally those of `M`, so the two partial equivalences have the same type. -/
+/-- The new chart has exactly the old extended partial equivalence. The carrier and topology of the
+copy are definitionally those of {lean}`M`, so the two partial equivalences have the same type. -/
 theorem chart_toPartialEquiv (c : OpenPartialHomeomorph M H) :
     (chart I c).toPartialEquiv = c.extend I := by
   apply PartialEquiv.ext
@@ -395,7 +410,7 @@ private theorem chart_trans_mem_contDiffGroupoid_iff (c d : OpenPartialHomeomorp
 
 variable [ChartedSpace H M]
 
-/-- The model copy receives the atlas obtained by extending the original charts to `E`. -/
+/-- The model copy receives the atlas obtained by extending the original charts to {lean}`E`. -/
 instance : ChartedSpace E (BoundarylessModel I M) where
   atlas := chart I '' atlas H M
   chartAt x := chart I (chartAt H ((homeomorph I M).symm x))
@@ -476,10 +491,11 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [TopologicalSpace H'] (J : ModelWithCorners 𝕜 E' H')
   [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Changing the source model preserves `C^n` smoothness at a point: `f ∘ (homeomorph I M).symm`
-is `C^n` at a point `x` of the self-modelled copy `BoundarylessModel I M` exactly when `f` is
-`C^n` at the same point `(homeomorph I M).symm x` of `M`. No manifold regularity assumption is
-imposed on either atlas. -/
+/-- Changing the source model preserves $`C^n` smoothness at a point:
+{lean}`f ∘ (homeomorph I M).symm` is $`C^n` at a point {lean}`x` of the self-modelled copy
+{lean}`BoundarylessModel I M` exactly when {lean}`f` is $`C^n` at the same point
+{lean}`(homeomorph I M).symm x` of {lean}`M`. No manifold regularity assumption is imposed on either
+atlas. -/
 @[simp]
 theorem contMDiffAt_source_iff {n : ℕ∞ω} (f : M → N) (x : BoundarylessModel I M) :
     ContMDiffAt 𝓘(𝕜, E) J n (f ∘ (homeomorph I M).symm) x ↔
@@ -487,9 +503,10 @@ theorem contMDiffAt_source_iff {n : ℕ∞ω} (f : M → N) (x : BoundarylessMod
   rw [← coe_diffeomorph_symm I n]
   exact (diffeomorph I n).symm.contMDiffAt_comp_diffeomorph_iff le_rfl
 
-/-- Changing the source model preserves `C^n` smoothness near a point: `f ∘ (homeomorph I M).symm`
-is `C^n` at every point near `x` in the self-modelled copy `BoundarylessModel I M` exactly when
-`f` is `C^n` at every point near `(homeomorph I M).symm x` in `M`. -/
+/-- Changing the source model preserves $`C^n` smoothness near a point:
+{lean}`f ∘ (homeomorph I M).symm` is $`C^n` at every point near {lean}`x` in the self-modelled copy
+{lean}`BoundarylessModel I M` exactly when {lean}`f` is $`C^n` at every point near
+{lean}`(homeomorph I M).symm x` in {lean}`M`. -/
 theorem eventually_contMDiffAt_source_iff {n : ℕ∞ω} (f : M → N) (x : BoundarylessModel I M) :
     (∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(𝕜, E) J n (f ∘ (homeomorph I M).symm) y) ↔
       ∀ᶠ y in 𝓝 ((homeomorph I M).symm x), ContMDiffAt I J n f y := by

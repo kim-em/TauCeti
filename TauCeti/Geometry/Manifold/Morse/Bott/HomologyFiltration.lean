@@ -11,56 +11,61 @@ import TauCeti.Algebra.Homology.Embedding.Restriction.Homology
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Algebra.Homology.Subobject
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.TopColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value filtration of the homology of the Bott complex
 
-Let `B` be Bott chain data whose nonzero pushforwards strictly lower a value `v : ι → ℝ` of the
-critical components. For each cut value `b`, the components with value at most `b` span a
-subcomplex of the Bott complex (`TauCeti.BottChainData.complexOn` of `Iic b`), and these
-sublevel complexes form a functor of `b` with a cocone to the Bott complex
-(`TauCeti.BottChainData.sublevelFunctor`, `TauCeti.BottChainData.sublevelCocone`). The induced
-filtration of the homology is
+Let $`B` be Bott chain data whose nonzero pushforwards strictly lower a value
+$`v : \iota \to \mathbb{R}` of the critical components. For each cut value $`b`, the components with
+value at most $`b` span a subcomplex of the Bott complex ({name}`TauCeti.BottChainData.complexOn` of
+$`\operatorname{Iic}(b)`), and these sublevel complexes form a functor of $`b` with a cocone to the
+Bott complex ({forward}`TauCeti.BottChainData.sublevelFunctor`,
+{forward}`TauCeti.BottChainData.sublevelCocone`). The induced filtration of the homology is
 
-`F_b H_n = im (H_n(C(Iic b)) → H_n(C))`
+$`F_b H_n = \operatorname{im}(H_n(C(\operatorname{Iic}(b))) \to H_n(C))`
 
-(`CategoryTheory.Limits.Cocone.homologyFiltration` of the sublevel cocone): the classes
-represented by cycles on the components with value at most `b`. For `v` the critical values of a
-Morse–Bott function this is the critical-value filtration of the homology, and for `v` the
+({name}`CategoryTheory.Limits.Cocone.homologyFiltration` of the sublevel cocone): the classes
+represented by cycles on the components with value at most $`b`. For $`v` the critical values of a
+Morse–Bott function this is the critical-value filtration of the homology, and for $`v` the
 negative-normal ranks, under the index-monotonicity hypothesis, it is the index filtration. Its
-spectral invariants (`TauCeti.spectralInvariant`) are the levels at which classes appear.
+spectral invariants ({name}`TauCeti.spectralInvariant`) are the levels at which classes appear.
 
-* **The filtration of the abutment.** For monotone cut values `a : ℤ → ℝ`, the `q`th piece of the
-  filtration of the abutment of the critical-value spectral sequence
-  (`TauCeti.BottChainData.spectralSequence`) is carried by its identification with the homology
-  of the Bott complex (`TauCeti.BottChainData.filtrationAbutmentIso`) onto `F_(a q) H_n`
-  (`TauCeti.BottChainData.range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom`). So the
-  convergence of the spectral sequence (`TauCeti.BottChainData.spectralSequencePageXIsoGraded`)
-  identifies its late pages with the graded pieces of this filtration, which therefore vanish
-  wherever the first page does (`TauCeti.BottChainData.isZero_graded_of_isZero_page_two`).
-* **Representatives.** The class of a cycle vanishing on the components of value above `b` lies
-  in `F_b H_n` (`TauCeti.BottChainData.moduleCatKerHomologyClass_mem_homologyFiltration`).
-* **Extremes.** `F_b H_n` is everything when `b` lies above all values
-  (`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_top`) and vanishes when the
-  sublevel complex has no nonzero cycle of total degree `n`
-  (`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_bot_of_injective`), in particular
-  when `b` lies below all values
-  (`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_bot`).
+* *The filtration of the abutment.* For monotone cut values $`a : \mathbb{Z} \to \mathbb{R}`, the
+  $`q`th piece of the filtration of the abutment of the critical-value spectral sequence
+  ({name}`TauCeti.BottChainData.spectralSequence`) is carried by its identification with the
+  homology of the Bott complex ({name}`TauCeti.BottChainData.filtrationAbutmentIso`) onto
+  $`F_{a q} H_n`
+  ({forward}`TauCeti.BottChainData.range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom`). So
+  the convergence of the spectral sequence
+  ({name}`TauCeti.BottChainData.spectralSequencePageXIsoGraded`) identifies its late pages with the
+  graded pieces of this filtration, which therefore vanish wherever the first page does
+  ({forward}`TauCeti.BottChainData.isZero_graded_of_isZero_page_two`).
+* *Representatives.* The class of a cycle vanishing on the components of value above $`b` lies
+  in $`F_b H_n` ({forward}`TauCeti.BottChainData.moduleCatKerHomologyClass_mem_homologyFiltration`).
+* *Extremes.* $`F_b H_n` is everything when $`b` lies above all values
+  ({forward}`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_top`) and vanishes when the
+  sublevel complex has no nonzero cycle of total degree $`n`
+  ({forward}`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_bot_of_injective`), in
+  particular when $`b` lies below all values
+  ({forward}`TauCeti.BottChainData.homologyFiltration_sublevelCocone_eq_bot`).
 
 ## Main definitions
 
-* `TauCeti.BottChainData.sublevelFunctor`, `TauCeti.BottChainData.sublevelCocone`: the sublevel
-  complexes of the Bott complex and their inclusions into it.
+* {forward}`TauCeti.BottChainData.sublevelFunctor`, {forward}`TauCeti.BottChainData.sublevelCocone`:
+  the sublevel complexes of the Bott complex and their inclusions into it.
 
 ## Main results
 
-* `TauCeti.BottChainData.range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom`: the
+* {forward}`TauCeti.BottChainData.range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom`: the
   filtration of the abutment of the critical-value spectral sequence is the sublevel filtration of
   the homology.
-* `TauCeti.BottChainData.isZero_graded_of_isZero_page_two`: the graded pieces of the filtration
-  vanish where the first page of the spectral sequence does.
-* `TauCeti.BottChainData.moduleCatKerHomologyClass_mem_homologyFiltration`: cycles on a sublevel
-  represent classes of its filtration piece.
+* {forward}`TauCeti.BottChainData.isZero_graded_of_isZero_page_two`: the graded pieces of the
+  filtration vanish where the first page of the spectral sequence does.
+* {forward}`TauCeti.BottChainData.moduleCatKerHomologyClass_mem_homologyFiltration`: cycles on a
+  sublevel represent classes of its filtration piece.
 
 ## References
 
@@ -85,9 +90,9 @@ variable {R : Type*} [Ring R] {ι : Type*} {M : ι → Type*} [∀ C, AddCommGro
   (hpushforward : ∀ C D j, ∀ x ∈ S C j,
     B.pushforward C D x ∈ S D (j + bottDegreeShift B.rank C D))
 
-/-- **The sublevel complexes of the Bott complex**, as a functor of the cut value: `b` goes to the
-Bott complex of the components with value at most `b`, and `b ≤ c` to the inclusion of the
-components with value at most `b` among those with value at most `c`. -/
+/-- *The sublevel complexes of the Bott complex*, as a functor of the cut value: $`b` goes to the
+Bott complex of the components with value at most $`b`, and $`b \le c` to the inclusion of the
+components with value at most $`b` among those with value at most $`c`. -/
 -- The body is exposed so that the stages compute to the sublevel complexes, on which the cocone
 -- below is built.
 @[expose]
@@ -116,7 +121,7 @@ theorem sublevelFunctor_map {b c : ℝ} (f : b ⟶ c) :
       B.sublevelInclusion v hv hboundary hpushforward (leOfHom f) :=
   (rfl)
 
-/-- **The sublevel cocone**: the inclusions of the sublevel complexes into the Bott complex. -/
+/-- *The sublevel cocone*: the inclusions of the sublevel complexes into the Bott complex. -/
 -- The body is exposed so that its point computes to the Bott complex, whose homology carries the
 -- filtration.
 @[expose]
@@ -140,11 +145,12 @@ theorem sublevelCocone_ι_app (b : ℝ) :
         fun _ _ hC hD ↦ B.pushforward_eq_zero_of_mem_Iic_of_notMem_Iic v hv hC hD :=
   (rfl)
 
-/-- **The filtration of the abutment is the sublevel filtration.** For monotone cut values `a`,
-the identification of the abutment of the critical-value spectral sequence in degree `-n` with the
-homology of the Bott complex in total degree `n` (`TauCeti.BottChainData.filtrationAbutmentIso`)
-carries the `q`th piece of the filtration of the abutment onto the classes represented on the
-components with value at most `a q`. -/
+/-- *The filtration of the abutment is the sublevel filtration.* For monotone cut values {lean}`a`,
+the identification of the abutment of the critical-value spectral sequence in degree $`-n` with the
+homology of the Bott complex in total degree {lean}`n`
+({name}`TauCeti.BottChainData.filtrationAbutmentIso`) carries the {lean}`q`th piece of the
+filtration of the abutment onto the classes represented on the components with value at most
+{lean}`a q`. -/
 theorem range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom {a : ℤ → ℝ} (ha : Monotone a)
     (q n : ℤ) :
     LinearMap.range ((CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
@@ -172,10 +178,10 @@ theorem range_abutmentFiltrationι_comp_filtrationAbutmentIso_hom {a : ℤ → �
   -- and the Bott complex
   rfl
 
-/-- **A graded piece of the homology vanishes where the first page does.** If `a q₀` lies below
-and `a q₁` above all values, a zero object at `(p, q)` on the first page of the critical-value
-spectral sequence stays zero on the late pages, which are the graded pieces of the filtration of
-the abutment by `TauCeti.BottChainData.spectralSequencePageXIsoGraded`. -/
+/-- *A graded piece of the homology vanishes where the first page does.* If {lean}`a q₀` lies below
+and {lean}`a q₁` above all values, a zero object at $`(p, q)` on the first page of the
+critical-value spectral sequence stays zero on the late pages, which are the graded pieces of the
+filtration of the abutment by {name}`TauCeti.BottChainData.spectralSequencePageXIsoGraded`. -/
 theorem isZero_graded_of_isZero_page_two {a : ℤ → ℝ} (ha : Monotone a) {q₀ q₁ : ℤ}
     (h₀ : ∀ C, a q₀ < v C) (h₁ : ∀ C, v C ≤ a q₁) (pq : ℤ × ℤ)
     (h : IsZero (((B.spectralSequence v hv hboundary hpushforward ha).page 2).X pq)) :
@@ -188,8 +194,8 @@ theorem isZero_graded_of_isZero_page_two {a : ℤ → ℝ} (ha : Monotone a) {q�
     hr).of_iso (B.spectralSequencePageXIsoGraded v hv hboundary hpushforward ha h₀ h₁ r hr pq hr₀
       hr₁).symm
 
-/-- **Cycles on a sublevel represent classes of its filtration piece.** The class of a cycle of
-total degree `n` vanishing on every component of value above `b` lies in `F_b H_n`. -/
+/-- *Cycles on a sublevel represent classes of its filtration piece.* The class of a cycle of
+total degree {lean}`n` vanishing on every component of value above {lean}`b` lies in $`F_b H_n`. -/
 theorem moduleCatKerHomologyClass_mem_homologyFiltration {n m : ℤ}
     (hm : (ComplexShape.down ℤ).next n = m)
     (z : LinearMap.ker ((B.chainComplex hboundary hpushforward).d n m).hom) {b : ℝ}
@@ -226,9 +232,9 @@ theorem moduleCatKerHomologyClass_mem_homologyFiltration {n m : ℤ}
       ⟨y, LinearMap.mem_ker.2 hdy⟩, ?_⟩
   exact (homologyMap_moduleCatKerHomologyClass hm _ _).trans (congrArg _ (Subtype.ext hιy))
 
-/-- **The filtration pieces consist of the classes of cycles on the sublevels.** A class lies in
-`F_b H_n` exactly when it is the class of a cycle of total degree `n` vanishing on every component
-of value above `b`. -/
+/-- *The filtration pieces consist of the classes of cycles on the sublevels.* A class lies in
+$`F_b H_n` exactly when it is the class of a cycle of total degree {lean}`n` vanishing on every
+component of value above {lean}`b`. -/
 theorem mem_homologyFiltration_sublevelCocone_iff {n m : ℤ}
     (hm : (ComplexShape.down ℤ).next n = m) {b : ℝ}
     {σ : (B.chainComplex hboundary hpushforward).homology n} :
@@ -246,8 +252,8 @@ theorem mem_homologyFiltration_sublevelCocone_iff {n m : ℤ}
   exact (congrFun (congrArg Subtype.val (B.chainComplexOnι_f_apply _ _ hboundary hpushforward _ n
     w.val)) C).trans (B.apply_eq_zero_of_mem_restrict_totalDegree _ _ w.val.property (not_le.2 hC))
 
-/-- **Above all values the filtration is everything**: every class is represented on the
-components with value at most `b` when all values are at most `b`. -/
+/-- *Above all values the filtration is everything*: every class is represented on the
+components with value at most {lean}`b` when all values are at most {lean}`b`. -/
 theorem homologyFiltration_sublevelCocone_eq_top (n : ℤ) {b : ℝ} (hb : ∀ C, v C ≤ b) :
     (B.sublevelCocone v hv hboundary hpushforward).homologyFiltration n b = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun σ ↦ ?_
@@ -256,8 +262,9 @@ theorem homologyFiltration_sublevelCocone_eq_top (n : ℤ) {b : ℝ} (hb : ∀ C
   exact B.moduleCatKerHomologyClass_mem_homologyFiltration v hv hboundary hpushforward _ z
     fun C hC ↦ absurd (hb C) (not_le.2 hC)
 
-/-- **A sublevel without cycles contributes nothing.** If the differential of the sublevel complex
-of the components with value at most `b` is injective in total degree `n`, then `F_b H_n = 0`. -/
+/-- *A sublevel without cycles contributes nothing.* If the differential of the sublevel complex of
+the components with value at most {lean}`b` is injective in total degree {lean}`n`, then
+$`F_b H_n = 0`. -/
 theorem homologyFiltration_sublevelCocone_eq_bot_of_injective {n m : ℤ}
     (hm : (ComplexShape.down ℤ).next n = m) {b : ℝ}
     (h : Function.Injective ((B.complexOn v hv hboundary hpushforward (Iic b)).d n m).hom) :
@@ -265,8 +272,8 @@ theorem homologyFiltration_sublevelCocone_eq_bot_of_injective {n m : ℤ}
   Cocone.homologyFiltration_eq_bot_of_isZero
     ((B.complexOn v hv hboundary hpushforward (Iic b)).isZero_homology_of_injective_d hm h)
 
-/-- **Below all values the filtration vanishes**: there are no components with value at most `b`
-when all values exceed `b`. -/
+/-- *Below all values the filtration vanishes*: there are no components with value at most {lean}`b`
+when all values exceed {lean}`b`. -/
 theorem homologyFiltration_sublevelCocone_eq_bot (n : ℤ) {b : ℝ} (hb : ∀ C, b < v C) :
     (B.sublevelCocone v hv hboundary hpushforward).homologyFiltration n b = ⊥ :=
   B.homologyFiltration_sublevelCocone_eq_bot_of_injective v hv hboundary hpushforward

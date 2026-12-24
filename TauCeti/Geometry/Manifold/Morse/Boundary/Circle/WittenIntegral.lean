@@ -13,88 +13,102 @@ import TauCeti.Geometry.Manifold.Morse.Boundary.WittenIntegral.OneDimensional
 import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 import TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Cohomology
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Witten integration map of `δ cos (2 (θ - r))` on the circle
+# The Witten integration map of $`\delta \cos (2 (\theta - r))` on the circle
 
-Helffer and Sjöstrand compare Witten's deformation `d_t = e^{-t f} d e^{t f}` of the de Rham complex
-with the Morse cochain complex through the integration map `I_t(ω)(p) = ∫_{W^u(p)} e^{t f} ω`,
-which integrates a form of degree `ind p` against the weight `e^{t f}` over the unstable manifold of
-the critical point `p`. This file constructs that map on the circle `S¹ = ℝ ⧸ 2πℤ` for the Morse
-function `f = δ cos (2 (θ - r))` with `δ > 0` (`TauCeti.circleCosTwo`), every adapted
-pseudo-gradient and all orientation data, proves its cochain identity, and shows that it induces an
-isomorphism from the cohomology of `d_t` onto real Morse cohomology for every `t`. Unlike the local
-model on a coordinate plane (`TauCeti.euclideanWittenIntegral`), the unstable manifolds of the
-maxima are arcs with two ends, so the Morse coboundary enters the identity.
+Helffer and Sjöstrand compare Witten's deformation $`d_t = e^{-t f} d e^{t f}` of the de Rham
+complex with the Morse cochain complex through the integration map
+$`I_t(\omega)(p) = \int_{W^u(p)} e^{t f} \omega`, which integrates a form of degree
+$`\operatorname{ind}(p)` against the weight $`e^{t f}` over the unstable manifold of the critical
+point $`p`. This file constructs that map on the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}` for the
+Morse function $`f = \delta \cos (2 (\theta - r))` with $`\delta > 0`
+({name}`TauCeti.circleCosTwo`), every adapted pseudo-gradient and all orientation data, proves its
+cochain identity, and shows that it induces an isomorphism from the cohomology of $`d_t` onto real
+Morse cohomology for every $`t`. Unlike the local model on a coordinate plane
+({name (scope := "TauCeti.Analysis.Calculus.WittenLaplacian.Integration")}`TauCeti.euclideanWittenIntegral`),
+the unstable manifolds of the maxima are arcs with two ends, so the Morse coboundary enters the
+identity.
 
-The function `f` has the two minima `q_i` of index `0` and the two maxima `p_j` of index `1`. The
-unstable manifold of `q_i` is the point `q_i`, oriented by its augmentation sign `η_i = ±1`, and
-that of `p_j` is the open arc `(r + j π - π / 2, r + j π + π / 2)` from `q_{j + 1}` to `q_j`
-(`TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_circleCosTwoMax_iff`), whose orientation is
-`ε_j = ±1` times `+∂_θ`, `ε_j` being the fundamental sign of `p_j`. So the integration map is
-(`TauCeti.MorseOrientation.wittenIntegralZero`, defined for every function on every manifold,
-and `TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne`)
+The function $`f` has the two minima $`q_i` of index $`0` and the two maxima $`p_j` of index $`1`.
+The unstable manifold of $`q_i` is the point $`q_i`, oriented by its augmentation sign
+$`\eta_i = \pm1`, and that of $`p_j` is the open arc $`(r + j \pi - \pi / 2, r + j \pi + \pi / 2)`
+from $`q_{j + 1}` to $`q_j`
+({name}`TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_circleCosTwoMax_iff`), whose orientation is
+$`\varepsilon_j = \pm1` times $`+\partial_\theta`, $`\varepsilon_j` being the fundamental sign of
+$`p_j`. So the integration map is ({name}`TauCeti.MorseOrientation.wittenIntegralZero`, defined for
+every function on every manifold, and
+{forward}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne`)
 
-* `I_t g (q) = η_q e^{t f(q)} g(q)` on functions `g`, and
-* `I_t α (p) = ε_p ∫_{y - π / 2}^{y + π / 2} e^{t f} α` on `1`-forms `α`, the integral running
-  along the quotient map `ℝ → S¹` from `y - π / 2` to `y + π / 2` for a real lift `y` of `p`,
+* $`I_t g (q) = \eta_q e^{t f(q)} g(q)` on functions $`g`, and
+* $`I_t \alpha (p) = \varepsilon_p \int_{y - \pi / 2}^{y + \pi / 2} e^{t f} \alpha` on $`1`-forms
+  $`\alpha`, the integral running along the quotient map $`\mathbb{R} \to S^1` from $`y - \pi / 2`
+  to $`y + \pi / 2` for a real lift $`y` of $`p`,
 
-with values in the integral Morse cochains `Hom_ℤ(CM_k(f; ℤ), ℝ)` of index `k`, the terms of
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`, whose coboundary is
-`δa = a ∘ ∂`.
+with values in the integral Morse cochains
+$`\operatorname{Hom}_{\mathbb{Z}}(CM_k(f; \mathbb{Z}), \mathbb{R})` of index $`k`, the terms of
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`, whose coboundary is
+$`\delta a = a \circ \partial`.
 
-* **The cochain identity.** `I_t (d_t g) = -(I_t g) ∘ ∂`
-  (`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_wittenExtDerivₗ`). Since
-  `e^{t f} d_t g = d (e^{t f} g)`, the fundamental theorem of calculus computes the integral over
-  the arc of `p_j` as `e^{t f} g` at `q_j` minus its value at `q_{j + 1}`, while the coefficient of
-  `q_i` in the integral Morse boundary of `p_j` is `-ε_j η_i` for `i = j` and `ε_j η_i` otherwise
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo`). The sign records that
-  these coefficients orient the ends of the unstable arc opposite to the outward-normal-first
-  convention of Stokes' theorem; equivalently, `I_t` in degree zero and `-I_t` in degree one
+* *The cochain identity.* $`I_t(d_t g) = -(I_t g) \circ \partial`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_wittenExtDerivₗ`). Since
+  $`e^{t f} d_t g = d(e^{t f} g)`, the fundamental theorem of calculus computes the integral over
+  the arc of $`p_j` as $`e^{t f} g` at $`q_j` minus its value at $`q_{j + 1}`, while the coefficient
+  of $`q_i` in the integral Morse boundary of $`p_j` is $`-\varepsilon_j \eta_i` for $`i = j` and
+  $`\varepsilon_j \eta_i` otherwise
+  ({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo`). The sign records
+  that these coefficients orient the ends of the unstable arc opposite to the outward-normal-first
+  convention of Stokes' theorem; equivalently, $`I_t` in degree zero and $`-I_t` in degree one
   commute with the differentials.
-* **Degree one.** A `1`-form `α` is `d_t g` for some `g` exactly when `I_t α` is a coboundary
-  (`exists_wittenExtDerivₗ_eq_iff_exists_circleCosTwoWittenIntegralOne_eq_comp`), and every cochain
-  of degree one is `I_t α` plus a coboundary
-  (`exists_eq_circleCosTwoWittenIntegralOne_add_comp`). A cochain `b` is a coboundary exactly
-  when its value `ε₀ b(p₀) + ε₁ b(p₁)` on the fundamental cycle vanishes, and for `b = I_t α` this
-  value is the integral of `e^{t f} α` over the circle, as the two unstable arcs tile it
-  (`AddCircle.pathIntegral_coe_add_period_eq_integralTopForm`). The form `α` is `d_t`-exact
-  exactly when `e^{t f} α` is exact
-  (`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`), and a top form on the
+* *Degree one.* A $`1`-form $`\alpha` is $`d_t g` for some $`g` exactly when $`I_t \alpha` is a
+  coboundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_wittenExtDerivₗ_eq_iff_exists_circleCosTwoWittenIntegralOne_eq_comp)}`exists_wittenExtDerivₗ_eq_iff_exists_circleCosTwoWittenIntegralOne_eq_comp`),
+  and every cochain of degree one is $`I_t \alpha` plus a coboundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_circleCosTwoWittenIntegralOne_add_comp)}`exists_eq_circleCosTwoWittenIntegralOne_add_comp`).
+  A cochain $`b` is a coboundary exactly when its value
+  $`\varepsilon_0 b(p_0) + \varepsilon_1 b(p_1)` on the fundamental cycle vanishes, and for
+  $`b = I_t \alpha` this value is the integral of $`e^{t f} \alpha` over the circle, as the two
+  unstable arcs tile it ({name}`AddCircle.pathIntegral_coe_add_period_eq_integralTopForm`). The form
+  $`\alpha` is $`d_t`-exact exactly when $`e^{t f} \alpha` is exact
+  ({name}`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`), and a top form on the
   circle is exact exactly when its integral vanishes
-  (`TauCeti.mem_exactForms_iff_integralTopForm_eq_zero`).
-* **Degree zero.** The integral of a function `g` with `d_t g = 0` is a cocycle, by the general
-  `TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`, since
-  every adapted pseudo-gradient on the circle is Morse–Smale
-  (`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one`); it vanishes only for
-  `g = 0` (`eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero_circleCosTwo`); and
-  every cocycle is the integral of such a `g`
-  (`exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_circleCosTwo`, the case of the circle
-  of the general one-dimensional statement
-  `exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one`). The kernel of
-  `d_t` on functions is spanned by `e^{-t f}`
-  (`TauCeti.wittenExtDerivₗ_apply_eq_zero_iff_exists_eq_smul`), which `I_t` sends to the cochain
-  `q ↦ η_q`
-  (`TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`), so the
-  injectivity is the general
-  `TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`.
+  ({name}`TauCeti.mem_exactForms_iff_integralTopForm_eq_zero`).
+* *Degree zero.* The integral of a function $`g` with $`d_t g = 0` is a cocycle, by the general
+  {name}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`,
+  since every adapted pseudo-gradient on the circle is Morse–Smale
+  ({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one`); it vanishes only for
+  $`g = 0`
+  ({forward (full := TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero_circleCosTwo)}`eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero_circleCosTwo`);
+  and every cocycle is the integral of such a $`g`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_circleCosTwo)}`exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_circleCosTwo`,
+  the case of the circle of the general one-dimensional statement
+  {name (full := TauCeti.IsAdaptedPseudoGradient.exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one)}`exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one`).
+  The kernel of $`d_t` on functions is spanned by $`e^{-t f}`
+  ({name}`TauCeti.wittenExtDerivₗ_apply_eq_zero_iff_exists_eq_smul`), which $`I_t` sends to the
+  cochain $`q \mapsto \eta_q`
+  ({name}`TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`), so
+  the injectivity is the general
+  {name}`TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`.
 
-So in both degrees, and for every `t`, `I_t` induces a bijection from the cohomology of the Witten
-complex, which is de Rham cohomology (`TauCeti.wittenCohomologyIso`), onto real Morse cohomology.
-The comparison theorems are in the namespace `TauCeti.IsAdaptedPseudoGradient`, except the
-degree-zero injectivity theorem, which only involves the orientation data and is in the namespace
-`TauCeti.MorseOrientation`.
+So in both degrees, and for every $`t`, $`I_t` induces a bijection from the cohomology of the Witten
+complex, which is de Rham cohomology ({name}`TauCeti.wittenCohomologyIso`), onto real Morse
+cohomology. The comparison theorems are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+except the degree-zero injectivity theorem, which only involves the orientation data and is in the
+namespace {name}`TauCeti.MorseOrientation`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne`: the integration map on
-  `1`-forms.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne`: the integration map on
+  $`1`-forms.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the
   comparison of the Witten complex with the Morse complex by integration over the unstable
   manifolds).
 -/
@@ -112,7 +126,7 @@ local instance circleWittenIntegralTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_p
 
 variable {δ r : ℝ} {X : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x}
 
-/-- The positive orientation of the circle, indexed by `Fin (finrank ℝ ℝ)`. -/
+/-- The positive orientation of the circle, indexed by {lean}`Fin (finrank ℝ ℝ)`. -/
 private abbrev circleOrientation :
     Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)) :=
   (AddCircle.orientation (2 * π)).reindex (finCongr (finrank_self ℝ).symm)
@@ -122,14 +136,16 @@ namespace IsAdaptedPseudoGradient
 variable (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
   (𝔬 : MorseOrientation (circleCosTwo δ r) X)
 
-/-- **The Witten integration map in degree one.** For an adapted pseudo-gradient of
-`f = δ cos (2 (θ - r))`, orientation data of its unstable manifolds and `t : ℝ`, the linear map
-sending a `1`-form `α` on the circle to the integral Morse cochain of index `1` whose value at a
-critical point `p` of index `1` is `ε_p ∫_{y - π / 2}^{y + π / 2} e^{t f} α`, the integral along the
-quotient map over the arc of length `π` around a real lift `y` of `p`, weighted by the fundamental
-sign `ε_p` of `p` for the positive orientation of the circle
-(`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_single`). For `δ > 0` that arc is
-the unstable manifold of the maximum `p`, and `ε_p` compares its orientation with `+∂_θ`. -/
+/-- *The Witten integration map in degree one.* For an adapted pseudo-gradient of
+$`f = \delta \cos (2 (\theta - r))`, orientation data of its unstable manifolds and
+$`t : \mathbb{R}`, the linear map sending a $`1`-form $`\alpha` on the circle to the integral Morse
+cochain of index $`1` whose value at a critical point $`p` of index $`1` is
+$`\varepsilon_p \int_{y - \pi / 2}^{y + \pi / 2} e^{t f} \alpha`, the integral along the quotient
+map over the arc of length $`\pi` around a real lift $`y` of $`p`, weighted by the fundamental sign
+$`\varepsilon_p` of $`p` for the positive orientation of the circle
+({forward}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_single`). For $`\delta > 0`
+that arc is the unstable manifold of the maximum $`p`, and $`\varepsilon_p` compares its orientation
+with $`+\partial_\theta`. -/
 def circleCosTwoWittenIntegralOne (t : ℝ) :
     SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 1 →ₗ[ℝ]
       (({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
@@ -142,8 +158,8 @@ def circleCosTwoWittenIntegralOne (t : ℝ) :
         ((AddCircle.equivIco (2 * π) 0 p.val.val : ℝ) + π / 2) ∘ₗ
         (expSMulEquiv 1 (circleCosTwoSmooth δ r) t).toLinearMap
 
-/-- The Witten integration map in degree one at a maximum `p`, computed on the arc
-`[y - π / 2, y + π / 2]` around any real lift `y` of `p`. -/
+/-- The Witten integration map in degree one at a maximum {lean}`p`, computed on the arc
+$`[y - \pi / 2, y + \pi / 2]` around any real lift {lean}`y` of {lean}`p`. -/
 theorem circleCosTwoWittenIntegralOne_single (t : ℝ)
     (α : SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 1)
     (p : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
@@ -170,8 +186,8 @@ namespace IsAdaptedPseudoGradient
 variable {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X}
   {𝔬 : MorseOrientation (circleCosTwo δ r) X}
 
-/-- The Witten integration map in degree one at the maximum `p_j`, computed on its unstable arc
-`[r + j π - π / 2, r + j π + π / 2]`. -/
+/-- The Witten integration map in degree one at the maximum $`p_j`, computed on its unstable arc
+$`[r + j \pi - \pi / 2, r + j \pi + \pi / 2]`. -/
 private theorem circleCosTwoWittenIntegralOne_single_circleCosTwoMaxEquiv (hδ : 0 < δ) (t : ℝ)
     (α : SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 1) (j : Fin 2) :
     hX.circleCosTwoWittenIntegralOne 𝔬 t α (Finsupp.single (circleCosTwoMaxEquiv hδ r j) 1) =
@@ -182,10 +198,11 @@ private theorem circleCosTwoWittenIntegralOne_single_circleCosTwoMaxEquiv (hδ :
     (coe_add_mul_pi_eq_circleCosTwoMaxEquiv hδ j), Int.cast_one, one_mul,
     circleCosTwoMaxEquiv_apply]
 
-/-- **The cochain identity of the Witten integration map on the circle.** For `δ > 0`, every
-adapted pseudo-gradient of `f = δ cos (2 (θ - r))` and all orientation data, the Witten integration
-maps intertwine the Witten differential `d_t` with the Morse coboundary `δa = a ∘ ∂` up to sign:
-`I_t (d_t g) = -(I_t g) ∘ ∂` for every function `g`. -/
+/-- *The cochain identity of the Witten integration map on the circle.* For $`\delta > 0`, every
+adapted pseudo-gradient of $`f = \delta \cos (2 (\theta - r))` and all orientation data, the Witten
+integration maps intertwine the Witten differential $`d_t` with the Morse coboundary
+$`\delta a = a \circ \partial` up to sign: $`I_t(d_t g) = -(I_t g) \circ \partial` for every
+function {lean}`g`. -/
 theorem circleCosTwoWittenIntegralOne_wittenExtDerivₗ (hδ : 0 < δ)
     (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)) (t : ℝ)
     (g : SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 0) :
@@ -216,8 +233,9 @@ theorem circleCosTwoWittenIntegralOne_wittenExtDerivₗ (hδ : 0 < δ)
 
 /-! ### Comparison in degree one -/
 
-/-- The signed sum `ε₀ I_t α (p₀) + ε₁ I_t α (p₁)` of the Witten integration map over the two
-maxima is the integral of `e^{t f} α` over the circle: the two unstable arcs tile the circle. -/
+/-- The signed sum $`\varepsilon_0 I_t \alpha (p_0) + \varepsilon_1 I_t \alpha (p_1)` of the Witten
+integration map over the two maxima is the integral of $`e^{t f} \alpha` over the circle: the two
+unstable arcs tile the circle. -/
 private theorem sum_fundamentalSign_mul_circleCosTwoWittenIntegralOne (hδ : 0 < δ) (t : ℝ)
     (α : SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 1) :
     ∑ j : Fin 2, (hX.fundamentalSign 𝔬 circleOrientation (circleCosTwoMaxCrit δ r j) : ℝ) *
@@ -241,10 +259,10 @@ private theorem sum_fundamentalSign_mul_circleCosTwoWittenIntegralOne (hδ : 0 <
     pathIntegral φ.val ((↑) : ℝ → AddCircle (2 * π)) (r - π / 2) (r + π / 2) * hε 0 +
     pathIntegral φ.val ((↑) : ℝ → AddCircle (2 * π)) (r + π / 2) (r - π / 2 + 2 * π) * hε 1
 
-/-- **Comparison in degree one: exactness.** For `δ > 0`, every adapted pseudo-gradient of
-`f = δ cos (2 (θ - r))` and all orientation data, a `1`-form `α` on the circle is exact for the
-Witten differential, `α = d_t g`, exactly when its Witten integral `I_t α` is a Morse coboundary
-`a ∘ ∂`. -/
+/-- *Comparison in degree one: exactness.* For $`\delta > 0`, every adapted pseudo-gradient of
+$`f = \delta \cos (2 (\theta - r))` and all orientation data, a $`1`-form {lean}`α` on the circle is
+exact for the Witten differential, $`\alpha = d_t g`, exactly when its Witten integral $`I_t \alpha`
+is a Morse coboundary $`a \circ \partial`. -/
 theorem exists_wittenExtDerivₗ_eq_iff_exists_circleCosTwoWittenIntegralOne_eq_comp (hδ : 0 < δ)
     (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)) (t : ℝ)
     (α : SmoothForm 𝓘(ℝ) (AddCircle (2 * π)) ℝ 1) :
@@ -255,9 +273,10 @@ theorem exists_wittenExtDerivₗ_eq_iff_exists_circleCosTwoWittenIntegralOne_eq_
     exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo hδ hX 𝔬 _ hf,
     sum_fundamentalSign_mul_circleCosTwoWittenIntegralOne hδ]
 
-/-- **Comparison in degree one: surjectivity.** For `δ > 0`, every adapted pseudo-gradient of
-`f = δ cos (2 (θ - r))` and all orientation data, every Morse cochain `b` of degree one differs from
-the Witten integral `I_t α` of some `1`-form `α` by a coboundary `a ∘ ∂`. -/
+/-- *Comparison in degree one: surjectivity.* For $`\delta > 0`, every adapted pseudo-gradient of
+$`f = \delta \cos (2 (\theta - r))` and all orientation data, every Morse cochain {lean}`b` of
+degree one differs from the Witten integral $`I_t \alpha` of some $`1`-form $`\alpha` by a
+coboundary $`a \circ \partial`. -/
 theorem exists_eq_circleCosTwoWittenIntegralOne_add_comp (hδ : 0 < δ)
     (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)) (t : ℝ)
     (b : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
@@ -285,7 +304,7 @@ end IsAdaptedPseudoGradient
 
 namespace MorseOrientation
 
-/-- **Comparison in degree zero: injectivity.** A function `g` with `d_t g = 0` whose Witten
+/-- *Comparison in degree zero: injectivity.* A function {lean}`g` with $`d_t g = 0` whose Witten
 integral vanishes is zero. -/
 theorem eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero_circleCosTwo
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (hδ : 0 < δ) (t : ℝ)
@@ -304,8 +323,8 @@ namespace IsAdaptedPseudoGradient
 variable {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X}
   {𝔬 : MorseOrientation (circleCosTwo δ r) X}
 
-/-- **Comparison in degree zero: surjectivity.** Every Morse cocycle `a` of degree zero is the
-Witten integral of a function `g` with `d_t g = 0`, a constant multiple of `e^{-t f}`. -/
+/-- *Comparison in degree zero: surjectivity.* Every Morse cocycle {lean}`a` of degree zero is the
+Witten integral of a function $`g` with $`d_t g = 0`, a constant multiple of $`e^{-t f}`. -/
 theorem exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_circleCosTwo
     (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)) (t : ℝ)
     {a : ({q : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //

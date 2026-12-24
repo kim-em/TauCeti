@@ -8,94 +8,109 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CupProduct
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associativity homotopy of the integral Morse cup product
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold
-`M`, with pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them and orientation
-data of their unstable manifolds. A triple product of linear forms `a`, `b` and `c` on the Morse
-chains of `f₁`, `f₂` and `f₃` with coefficients in a commutative ring `R` can be bracketed in two
-ways with the integral Morse cup product
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct`): as `(a ∪ b) ∪ c`, through the cup
-products of `(Y; X₁, X₂)` and `(X₀; Y, X₃)`, or as `a ∪ (b ∪ c)`, through those of `(Y'; X₂, X₃)`
-and `(X₀; X₁, Y')`. The cup product need not be associative on cochains; the two bracketings are
-related by a chain homotopy which counts metric flow trees with one root and three leaves
-(`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`) with signs. This file is the integral
-counterpart of the algebraic half of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic`: it reduces the
-associativity homotopy formula to signed counts of broken trees.
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M`, with pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and $`Y'` adapted to them
+and orientation data of their unstable manifolds. A triple product of linear forms $`a`, $`b` and
+$`c` on the Morse chains of $`f_1`, $`f_2` and $`f_3` with coefficients in a commutative ring $`R`
+can be bracketed in two ways with the integral Morse cup product
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct`): as $`(a \cup b) \cup c`, through
+the cup products of $`(Y; X_1, X_2)` and $`(X_0; Y, X_3)`, or as $`a \cup (b \cup c)`, through those
+of $`(Y'; X_2, X_3)` and $`(X_0; X_1, Y')`. The cup product need not be associative on cochains; the
+two bracketings are related by a chain homotopy which counts metric flow trees with one root and
+three leaves
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic")}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`)
+with signs. This file is the integral counterpart of the algebraic half of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic`: it reduces
+the associativity homotopy formula to signed counts of broken trees.
 
-**The homotopy.** The signed counts of the rigid trees from a critical point `p` of `f₀` to
-critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃` are recorded by an arbitrary integer
-function `τ p q r s`, kept only when `ind p + 1 = ind q + ind r + ind s`
-(`TauCeti.signedMorseTreeCoeff`). The **associativity homotopy**
-`H = TauCeti.signedMorseTreeHomotopy` is the trilinear map sending `a`, `b` and `c` to the linear
-form on the Morse chains of `f₀` whose value at `p` is the sum over `(q, r, s)` of
-`τ p q r s * a q * b r * c s` (`TauCeti.signedMorseTreeHomotopy_apply_single`). It lowers the total
-degree by one (`TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`). The homotopy and its values
-on composites with linear maps are shared with the mod-two associativity homotopy and live in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy`.
+*The homotopy.* The signed counts of the rigid trees from a critical point $`p` of $`f_0` to
+critical points $`q`, $`r` and $`s` of $`f_1`, $`f_2` and $`f_3` are recorded by an arbitrary
+integer function $`\tau p q r s`, kept only when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+({name}`TauCeti.signedMorseTreeCoeff`). The *associativity homotopy* $`H` =
+{name}`TauCeti.signedMorseTreeHomotopy` is the trilinear map sending $`a`, $`b` and $`c` to the
+linear form on the Morse chains of $`f_0` whose value at $`p` is the sum over $`(q, r, s)` of
+$`\tau(p, q, r, s) \cdot a(q) \cdot b(r) \cdot c(s)`
+({name}`TauCeti.signedMorseTreeHomotopy_apply_single`). It lowers the total degree by one
+({name}`TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`). The homotopy and its values on
+composites with linear maps are shared with the mod-two associativity homotopy and live in
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy`.
 
-**The homotopy formula.** With the Morse coboundary `δa = a ∘ ∂` and the Koszul signs `σ`, which
-multiply a critical point `q` by `(-1) ^ ind q`, the cup product satisfies the Leibniz rule
-`δ(a ∪ b) = δa ∪ b + (a ∘ σ) ∪ δb` when the integral Morse diagonals are chain maps
-(`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq` in the
-namespace `TauCeti.IsAdaptedPseudoGradient`).
-The compatible form of the associativity homotopy formula is
+*The homotopy formula.* With the Morse coboundary $`\delta a = a \circ \partial` and the Koszul
+signs $`\sigma`, which multiply a critical point $`q` by $`(-1)^{\operatorname{ind}(q)}`, the cup
+product satisfies the Leibniz rule
+$`\delta(a \cup b) = \delta a \cup b + (a \circ \sigma) \cup \delta b` when the integral Morse
+diagonals are chain maps
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The compatible form of the associativity
+homotopy formula is
 
-`(a ∪ b) ∪ c - a ∪ (b ∪ c) = δH(a, b, c) + H(δa, b, c) + H(a ∘ σ, δb, c) + H(a ∘ σ, b ∘ σ, δc)`.
+$`(a \cup b) \cup c - a \cup (b \cup c) = \delta H(a, b, c) + H(\delta a, b, c) + H(a \circ \sigma, \delta b, c) + H(a \circ \sigma, b \circ \sigma, \delta c)`.
 
-Both sides change in the same way under `δ`: since `∂` lowers the index by one, `δ(a ∘ σ)` is
-`-(δa) ∘ σ`, and the terms this produces cancel in pairs. Whether the formula holds can be read off
-the coefficients alone. The **defect** `TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect` at
-`(p, q, r, s)` is the integer coefficient of `a q * b r * c s` in the difference of the two sides,
-written through the coefficients of the integral Morse boundaries and diagonals and the tree
-coefficients:
+Both sides change in the same way under $`\delta`: since $`\partial` lowers the index by one,
+$`\delta(a \circ \sigma)` is $`-(\delta a) \circ \sigma`, and the terms this produces cancel in
+pairs. Whether the formula holds can be read off the coefficients alone. The *defect*
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect` at $`(p, q, r, s)` is the integer
+coefficient of $`a(q) \cdot b(r) \cdot c(s)` in the difference of the two sides, written through the
+coefficients of the integral Morse boundaries and diagonals and the tree coefficients:
 
-* `Σₑ Δₗ(p; e, s) Δₗ'(e; q, r) - Σₑ Δᵣ(p; q, e) Δᵣ'(e; r, s)`, the signed counts of the trees
-  broken along either internal edge, for the critical points `e` of `g` and of `g'`;
-* minus `Σ_{p'} ∂₀(p, p') τ(p', q, r, s)`, the trees broken at the root;
-* minus `Σ_{q'} τ(p, q', r, s) ∂₁(q', q)`, `(-1) ^ ind q Σ_{r'} τ(p, q, r', s) ∂₂(r', r)` and
-  `(-1) ^ (ind q + ind r) Σ_{s'} τ(p, q, r, s') ∂₃(s', s)`, the trees broken at the leaves.
+* $`\sum_e \Delta_l(p; e, s) \, \Delta'_l(e; q, r) - \sum_e \Delta_r(p; q, e) \, \Delta'_r(e; r, s)`,
+  the signed counts of the trees broken along either internal edge, for the critical points $`e` of
+  $`g` and of $`g'`;
+* minus $`\sum_{p'} \partial_0(p, p') \, \tau(p', q, r, s)`, the trees broken at the root;
+* minus $`\sum_{q'} \tau(p, q', r, s) \, \partial_1(q', q)`,
+  $`(-1)^{\operatorname{ind}(q)} \sum_{r'} \tau(p, q, r', s) \, \partial_2(r', r)` and
+  $`(-1)^{\operatorname{ind}(q) + \operatorname{ind}(r)} \sum_{s'} \tau(p, q, r, s') \, \partial_3(s', s)`,
+  the trees broken at the leaves.
 
-The formula holds for all linear forms with coefficients in `R` exactly when all the defects
-vanish in `R`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`), and
-the defect vanishes for index reasons unless `ind p = ind q + ind r + ind s`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect_eq_zero_of_manifoldMorseIndex_ne`). Like
-the defect of the integral diagonal (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect`),
-this needs neither transversality nor finiteness of any slice. On forms vanishing on boundaries
-the formula leaves `(a ∪ b) ∪ c - a ∪ (b ∪ c) = H(a, b, c) ∘ ∂₀`, which gives the associativity
-of the cup product on cohomology
-(`signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Cohomology`).
+The formula holds for all linear forms with coefficients in $`R` exactly when all the defects vanish
+in $`R`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`),
+and the defect vanishes for index reasons unless
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect_eq_zero_of_manifoldMorseIndex_ne`).
+Like the defect of the integral diagonal
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken")}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect`),
+this needs neither transversality nor finiteness of any slice. On forms vanishing on boundaries the
+formula leaves $`(a \cup b) \cup c - a \cup (b \cup c) = H(a, b, c) \circ \partial_0`, which gives
+the associativity of the cup product on cohomology
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Cohomology")}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Cohomology`).
 
-For the geometric data, `τ p q r s` is the number of points of the tree slice counted with the
+For the geometric data, $`\tau p q r s` is the number of points of the tree slice counted with the
 signs of an orientation of the one-dimensional spaces of trees, and the defects vanish because the
 broken trees are the oriented ends of the compactified spaces of trees with
-`ind p = ind q + ind r + ind s`. Both the orientation of the spaces of trees and this description
-of their ends are not constructed here.
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Both the orientation of the spaces of trees and this description of their ends are not constructed
+here.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect`: the defect of the associativity homotopy
-  formula.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect`: the defect of the associativity
+  homotopy formula.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect_eq_zero_of_manifoldMorseIndex_ne`: the
-  defect vanishes unless `ind p = ind q + ind r + ind s`.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`: the
-  associativity homotopy formula holds exactly when the defects vanish.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect_eq_zero_of_manifoldMorseIndex_ne`:
+  the defect vanishes unless
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`:
+  the associativity homotopy formula holds exactly when the defects vanish.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (products and their associativity by
   counting flow trees for several Morse functions).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 and Appendix A (metric trees with three leaves, the associativity
   homotopy of the cup product and its signs).
 -/
@@ -127,15 +142,16 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (τ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₁ →
     criticalPoints 𝓘(ℝ, E) f₂ → criticalPoints 𝓘(ℝ, E) f₃ → ℤ)
 
-/-- The **defect of the associativity homotopy formula** of the signed tree counts `τ` at critical
-points `p`, `q`, `r` and `s` of `f₀`, `f₁`, `f₂` and `f₃`: the integer coefficient of
-`a q * b r * c s` in the value at `p` of
-`(a ∪ b) ∪ c - a ∪ (b ∪ c) - (δH(a, b, c) + H(δa, b, c) + H(a ∘ σ, δb, c) + H(a ∘ σ, b ∘ σ, δc))`,
-for the cup products through `g` and through `g'`, the associativity homotopy `H` of `τ` and the
-Koszul signs `σ : q ↦ (-1) ^ ind q • q`. It is expressed through the coefficients of the integral
-Morse diagonals and boundaries and the tree coefficients alone, and the formula holds over a
-commutative ring `R` exactly when all the defects vanish in `R`
-(`signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`). -/
+/-- The *defect of the associativity homotopy formula* of the signed tree counts {lean}`τ` at
+critical points {lean}`p`, {lean}`q`, {lean}`r` and {lean}`s` of {lean}`f₀`, {lean}`f₁`, {lean}`f₂`
+and {lean}`f₃`: the integer coefficient of $`a(q) \cdot b(r) \cdot c(s)` in the value at {lean}`p`
+of
+$`(a \cup b) \cup c - a \cup (b \cup c) - (\delta H(a, b, c) + H(\delta a, b, c) + H(a \circ \sigma, \delta b, c) + H(a \circ \sigma, b \circ \sigma, \delta c))`,
+for the cup products through {lean}`g` and through {lean}`g'`, the associativity homotopy $`H` of
+{lean}`τ` and the Koszul signs $`\sigma : q \mapsto (-1)^{\operatorname{ind}(q)} \cdot q`. It is
+expressed through the coefficients of the integral Morse diagonals and boundaries and the tree
+coefficients alone, and the formula holds over a commutative ring $`R` exactly when all the defects
+vanish in $`R` ({forward}`signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`). -/
 noncomputable def signedMorseTreeDefect (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃) : ℤ :=
@@ -169,8 +185,9 @@ theorem signedMorseTreeDefect_def (p : criticalPoints 𝓘(ℝ, E) f₀)
 
 variable {hX₀ hX₁ hX₂ hX₃ hY hY' 𝔬₀ 𝔬₁ 𝔬₂ 𝔬₃ 𝔬ₑ 𝔬ₑ' τ}
 
-/-- **The defect vanishes for index reasons** unless `ind p = ind q + ind r + ind s`: each of its
-terms composes two diagonal coefficients, which preserve the total index, or a boundary
+/-- *The defect vanishes for index reasons* unless
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`:
+each of its terms composes two diagonal coefficients, which preserve the total index, or a boundary
 coefficient, which lowers the index by one, with a tree coefficient, which raises it by one. -/
 theorem signedMorseTreeDefect_eq_zero_of_manifoldMorseIndex_ne {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
@@ -239,8 +256,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R)
   (c : (criticalPoints 𝓘(ℝ, E) f₃ →₀ R) →ₗ[R] R) (p : criticalPoints 𝓘(ℝ, E) f₀)
 
-/-- **`(a ∪ b) ∪ c` counts trees broken along the internal edge of the first shape**: its value at
-`p` is the sum over `(q, r, s)` of `Σₑ Δₗ(p; e, s) Δₗ'(e; q, r)` times `a q * b r * c s`. -/
+/-- *$`(a \cup b) \cup c` counts trees broken along the internal edge of the first shape*: its value
+at {lean}`p` is the sum over $`(q, r, s)` of $`\sum_e \Delta_l(p; e, s) \, \Delta'_l(e; q, r)` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseCupProduct_signedMorseCupProduct_left_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] [Fintype (criticalPoints 𝓘(ℝ, E) g)] :
@@ -260,8 +278,9 @@ private theorem signedMorseCupProduct_signedMorseCupProduct_left_apply_single
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **`a ∪ (b ∪ c)` counts trees broken along the internal edge of the second shape**: its value
-at `p` is the sum over `(q, r, s)` of `Σₑ Δᵣ(p; q, e) Δᵣ'(e; r, s)` times `a q * b r * c s`. -/
+/-- *$`a \cup (b \cup c)` counts trees broken along the internal edge of the second shape*: its
+value at {lean}`p` is the sum over $`(q, r, s)` of $`\sum_e \Delta_r(p; q, e) \, \Delta'_r(e; r, s)`
+times $`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseCupProduct_signedMorseCupProduct_right_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] [Fintype (criticalPoints 𝓘(ℝ, E) g')] :
@@ -280,8 +299,9 @@ private theorem signedMorseCupProduct_signedMorseCupProduct_right_apply_single
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **`H(a, b, c) ∘ ∂₀` counts trees broken at the root**: its value at `p` is the sum over
-`(q, r, s)` of `Σ_{p'} ∂₀(p, p') τ(p', q, r, s)` times `a q * b r * c s`. -/
+/-- *$`H(a, b, c) \circ \partial_0` counts trees broken at the root*: its value at {lean}`p` is the
+sum over $`(q, r, s)` of $`\sum_{p'} \partial_0(p, p') \, \tau(p', q, r, s)` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseTreeHomotopy_apply_signedMorseBoundary_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₂)] [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] :
@@ -294,8 +314,9 @@ private theorem signedMorseTreeHomotopy_apply_signedMorseBoundary_single
   rw [signedMorseTreeHomotopy_apply]
   simp_rw [signedMorseBoundary_single_apply, one_mul]
 
-/-- **`H(δa, b, c)` counts trees broken at the first leaf**: its value at `p` is the sum over
-`(q, r, s)` of `Σ_{q'} τ(p, q', r, s) ∂₁(q', q)` times `a q * b r * c s`. -/
+/-- *$`H(\delta a, b, c)` counts trees broken at the first leaf*: its value at {lean}`p` is the sum
+over $`(q, r, s)` of $`\sum_{q'} \tau(p, q', r, s) \, \partial_1(q', q)` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_left_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] :
@@ -308,8 +329,10 @@ private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_left_apply_sing
   rw [signedMorseTreeHomotopy_comp_left_apply_single]
   simp_rw [signedMorseBoundary_single_apply, one_mul]
 
-/-- **`H(a ∘ σ, δb, c)` counts trees broken at the second leaf**: its value at `p` is the sum over
-`(q, r, s)` of `(-1) ^ ind q Σ_{r'} τ(p, q, r', s) ∂₂(r', r)` times `a q * b r * c s`. -/
+/-- *$`H(a \circ \sigma, \delta b, c)` counts trees broken at the second leaf*: its value at
+{lean}`p` is the sum over $`(q, r, s)` of
+$`(-1)^{\operatorname{ind}(q)} \sum_{r'} \tau(p, q, r', s) \, \partial_2(r', r)` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_middle_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] :
@@ -330,9 +353,10 @@ private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_middle_apply_si
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     by ring
 
-/-- **`H(a ∘ σ, b ∘ σ, δc)` counts trees broken at the third leaf**: its value at `p` is the sum
-over `(q, r, s)` of `(-1) ^ (ind q + ind r) Σ_{s'} τ(p, q, r, s') ∂₃(s', s)` times
-`a q * b r * c s`. -/
+/-- *$`H(a \circ \sigma, b \circ \sigma, \delta c)` counts trees broken at the third leaf*: its
+value at {lean}`p` is the sum over $`(q, r, s)` of
+$`(-1)^{\operatorname{ind}(q) + \operatorname{ind}(r)} \sum_{s'} \tau(p, q, r, s') \, \partial_3(s', s)`
+times $`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_right_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] :
@@ -357,8 +381,8 @@ private theorem signedMorseTreeHomotopy_comp_signedMorseBoundary_right_apply_sin
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     by ring
 
-/-- The difference of the two sides of the associativity homotopy formula, evaluated at `p`, is
-the sum over `(q, r, s)` of the defect times `a q * b r * c s`. -/
+/-- The difference of the two sides of the associativity homotopy formula, evaluated at {lean}`p`,
+is the sum over $`(q, r, s)` of the defect times $`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem signedMorseTreeHomotopy_formula_apply_single
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)] :
@@ -415,17 +439,17 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (hg : IsMorse 𝓘(ℝ, E) g) (hg' : IsMorse 𝓘(ℝ, E) g')
   {R : Type*} [CommRing R]
 
-/-- **The associativity homotopy formula holds exactly when its defects vanish.** Over a
-commutative ring `R`, the associativity homotopy `H` of the signed tree counts `τ` satisfies
+/-- *The associativity homotopy formula holds exactly when its defects vanish.* Over a commutative
+ring {lean}`R`, the associativity homotopy $`H` of the signed tree counts {lean}`τ` satisfies
 
-`(a ∪ b) ∪ c - a ∪ (b ∪ c) = H(a, b, c) ∘ ∂₀ + H(a ∘ ∂₁, b, c) + H(a ∘ σ₁, b ∘ ∂₂, c) +`
-`  H(a ∘ σ₁, b ∘ σ₂, c ∘ ∂₃)`
+$`(a \cup b) \cup c - a \cup (b \cup c) = H(a, b, c) \circ \partial_0 + H(a \circ \partial_1, b, c) + H(a \circ \sigma_1, b \circ \partial_2, c) +`
+$`H(a \circ \sigma_1, b \circ \sigma_2, c \circ \partial_3)`
 
-for all linear forms `a`, `b` and `c` on the Morse chains of `f₁`, `f₂` and `f₃`, where the cup
-products are taken through `g` and through `g'` and `σ` multiplies a critical point `q` by
-`(-1) ^ ind q`, exactly when the integer defect `signedMorseTreeDefect` vanishes in `R` at all
-critical points `p`, `q`, `r` and `s`. This needs neither transversality nor finiteness of any
-slice. -/
+for all linear forms $`a`, $`b` and $`c` on the Morse chains of {lean}`f₁`, {lean}`f₂` and
+{lean}`f₃`, where the cup products are taken through {lean}`g` and through {lean}`g'` and $`\sigma`
+multiplies a critical point $`q` by $`(-1)^{\operatorname{ind}(q)}`, exactly when the integer defect
+{name}`signedMorseTreeDefect` vanishes in {lean}`R` at all critical points $`p`, $`q`, $`r` and
+$`s`. This needs neither transversality nor finiteness of any slice. -/
 theorem signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff :
     (∀ (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R)
         (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R)

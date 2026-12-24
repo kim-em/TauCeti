@@ -10,85 +10,95 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Lemma
 public import TauCeti.Geometry.Manifold.Morse.ExponentialConvergence
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence of gradient trajectories to a Morse–Bott critical submanifold
 
-Let `i : S → M` be a nondegenerate, or Morse–Bott, critical submanifold of a function `f` on a
-boundaryless manifold carrying a Riemannian metric. Its points are critical points of `f`, but
+Let $`i : S \to M` be a nondegenerate, or Morse–Bott, critical submanifold of a function $`f` on a
+boundaryless manifold carrying a Riemannian metric. Its points are critical points of $`f`, but
 they need not be isolated, so they need not be nondegenerate critical points, and the exponential
 convergence of negative gradient trajectories to nondegenerate critical points does not apply to
 them as stated. What that convergence uses is only Łojasiewicz's gradient inequality with exponent
-`1 / 2` at the limit.
+$`1 / 2` at the limit.
 
-This file proves that inequality at every point `i s` of a Morse–Bott critical submanifold, for
-the Riemannian gradient and any continuous metric: near `i s`,
+This file proves that inequality at every point $`i(s)` of a Morse–Bott critical submanifold, for
+the Riemannian gradient and any continuous metric: near $`i(s)`,
 
-`lam * |f y - f (i s)| ≤ ‖grad f y‖ ^ 2`
+$`\mathit{lam} \cdot |f(y) - f(i(s))| \le \|\operatorname{grad} f(y)\|^2`
 
-(`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq`, in the namespace
-`TauCeti.SmoothEmbedding`). It is the inequality in the preferred chart at `i s`
-(`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`),
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq)}`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). It is the inequality in the preferred chart at
+$`i(s)`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq)}`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`),
 carried to the gradient by
-`TauCeti.exists_mul_abs_sub_le_norm_mgradient_sq_of_fderiv_comp_extChartAt_symm`, since in that
-chart the differential of `f` is bounded by a multiple of the length of its gradient.
+{name}`TauCeti.exists_mul_abs_sub_le_norm_mgradient_sq_of_fderiv_comp_extChartAt_symm`, since in
+that chart the differential of $`f` is bounded by a multiple of the length of its gradient.
 
-When `S` is compact and connected, `f` takes a single value on the image of `i`, and a single
-constant `lam` works on a whole neighbourhood of the image
-(`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet`).
+When $`S` is compact and connected, $`f` takes a single value on the image of $`i`, and a single
+constant $`\mathit{lam}` works on a whole neighbourhood of the image
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet)}`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet`).
 
 Consequently a negative gradient trajectory converging to a point of a Morse–Bott critical
 submanifold converges to it exponentially fast in the Riemannian distance
-(`exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient` in the same namespace), by
-the decay theorem `TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`
-for limits at which the Łojasiewicz inequality holds. This exponential decay at both ends of a
-trajectory between two critical components is what makes its two limits well-behaved endpoints,
-as needed for the source and target maps of spaces of trajectories between critical components of
-a Morse–Bott function.
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient)}`exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`
+in the same namespace), by the decay theorem
+{name}`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient` for limits at
+which the Łojasiewicz inequality holds. This exponential decay at both ends of a trajectory between
+two critical components is what makes its two limits well-behaved endpoints, as needed for the
+source and target maps of spaces of trajectories between critical components of a Morse–Bott
+function.
 
-For a Morse–Bott function, presented by a family `i a : S a → M` of critical submanifolds
-(`TauCeti.IsMorseBottFamily`), the inequality therefore holds near every critical point. The
+For a Morse–Bott function, presented by a family $`i a : S a \to M` of critical submanifolds
+({name}`TauCeti.IsMorseBottFamily`), the inequality therefore holds near every critical point. The
 critical points are not isolated, so for a merely smooth function a trapped trajectory need not
 converge; here it does, by Łojasiewicz's theorem
-(`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_of_mapClusterPt`), which needs the inequality
-only at a cluster point. So if `f` is proper and bounded below, every forward negative gradient
-trajectory converges exponentially fast to a point `i a s` of one of the critical submanifolds, and
-this limit lies on exactly one critical submanifold, since distinct critical submanifolds are
-disjoint (`TauCeti.IsMorseBottFamily.eq_of_apply_eq`): every point lies in the stable set of exactly
-one critical submanifold. If `f` is proper and bounded above, the same holds in backward time, for
-the unstable sets. On a compact manifold both hold. These limits are the source and
-target of a trajectory between critical submanifolds.
+({name}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_of_mapClusterPt`), which needs the
+inequality only at a cluster point. So if $`f` is proper and bounded below, every forward negative
+gradient trajectory converges exponentially fast to a point $`i(a)(s)` of one of the critical
+submanifolds, and this limit lies on exactly one critical submanifold, since distinct critical
+submanifolds are disjoint ({name}`TauCeti.IsMorseBottFamily.eq_of_apply_eq`): every point lies in
+the stable set of exactly one critical submanifold. If $`f` is proper and bounded above, the same
+holds in backward time, for the unstable sets. On a compact manifold both hold. These limits are the
+source and target of a trajectory between critical submanifolds.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_mul_abs_sub_le_norm_mgradient_sq`: the Łojasiewicz inequality with exponent `1 / 2`
-  near a point of a Morse–Bott critical submanifold, for the Riemannian gradient.
-* `exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet`: the same with one constant on a
-  neighbourhood of a compact connected Morse–Bott critical submanifold.
-* `exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`: a trajectory of
-  `-grad f` converging to a point of the submanifold converges to it exponentially fast.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq)}`exists_mul_abs_sub_le_norm_mgradient_sq`:
+  the Łojasiewicz inequality with exponent $`1 / 2` near a point of a Morse–Bott critical
+  submanifold, for the Riemannian gradient.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet)}`exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet`:
+  the same with one constant on a neighbourhood of a compact connected Morse–Bott critical
+  submanifold.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient)}`exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`:
+  a trajectory of $`-\operatorname{grad}(f)` converging to a point of the submanifold converges to
+  it exponentially fast.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_mul_abs_sub_le_norm_mgradient_sq`: the Łojasiewicz inequality with exponent `1 / 2`
-  near every critical point of a Morse–Bott function.
-* `exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`: every
-  forward negative gradient trajectory of a proper Morse–Bott function bounded below converges
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_mgradient_sq)}`exists_mul_abs_sub_le_norm_mgradient_sq`:
+  the Łojasiewicz inequality with exponent $`1 / 2` near every critical point of a Morse–Bott
+  function.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient)}`exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`:
+  every forward negative gradient trajectory of a proper Morse–Bott function bounded below converges
   exponentially fast to a point of a critical submanifold.
-* `exists_tendsto_atBot_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`: for a
-  proper Morse–Bott function bounded above, the same in backward time.
-* `existsUnique_exists_tendsto_maximalIntegralCurve_neg_mgradient` and
-  `existsUnique_exists_tendsto_atBot_maximalIntegralCurve_neg_mgradient`: for a proper function
-  bounded below, respectively above, the forward, respectively backward, limit of each trajectory
-  lies on exactly one critical submanifold.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_tendsto_atBot_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient)}`exists_tendsto_atBot_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`:
+  for a proper Morse–Bott function bounded above, the same in backward time.
+* {forward (full := TauCeti.IsMorseBottFamily.existsUnique_exists_tendsto_maximalIntegralCurve_neg_mgradient)}`existsUnique_exists_tendsto_maximalIntegralCurve_neg_mgradient`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.existsUnique_exists_tendsto_atBot_maximalIntegralCurve_neg_mgradient)}`existsUnique_exists_tendsto_atBot_maximalIntegralCurve_neg_mgradient`:
+  for a proper function bounded below, respectively above, the forward, respectively backward, limit
+  of each trajectory lies on exactly one critical submanifold.
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, Éditions du CNRS, Paris, 1963, 87--89.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse homology*, Kluwer Texts in the Mathematical
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse homology_, Kluwer Texts in the Mathematical
   Sciences 29, Kluwer, 2004, Chapter 6 (the Morse–Bott case of the gradient flow).
 -/
 
@@ -109,10 +119,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ} {n : ℕ∞ω} {i : SmoothEmbedding J I n S M}
 
-/-- **The Morse–Bott form of Łojasiewicz's gradient inequality on a Riemannian manifold.** If
-`i : S → M` is a nondegenerate critical submanifold of `f`, with `i` of class `C²`, then near each
-point `i s` the absolute energy difference `|f y - f (i s)|` is bounded by a multiple of the
-squared Riemannian length of the gradient of `f` at `y`, for any continuous Riemannian metric. -/
+/-- *The Morse–Bott form of Łojasiewicz's gradient inequality on a Riemannian manifold.* If
+$`i : S \to M` is a nondegenerate critical submanifold of {lean}`f`, with {lean}`i` of class $`C^2`,
+then near each point {lean}`i s` the absolute energy difference $`|f(y) - f(i(s))|` is bounded by a
+multiple of the squared Riemannian length of the gradient of {lean}`f` at $`y`, for any continuous
+Riemannian metric. -/
 theorem exists_mul_abs_sub_le_norm_mgradient_sq
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : 2 ≤ n) (s : S) :
@@ -120,12 +131,12 @@ theorem exists_mul_abs_sub_le_norm_mgradient_sq
   exists_mul_abs_sub_le_norm_mgradient_sq_of_fderiv_comp_extChartAt_symm
     (hi.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq hn s)
 
-/-- **Łojasiewicz's gradient inequality near a compact connected Morse–Bott critical
-submanifold.** If `i : S → M` is a nondegenerate critical submanifold of `f`, with `S` compact and
-connected and `i` of class `C²`, then `f` takes a single value `f (i s₀)` on the image of `i`, and
-a single constant `lam > 0` bounds `lam * |f y - f (i s₀)|` by the squared Riemannian length of
-the gradient of `f` on a whole neighbourhood of the image, for any continuous Riemannian
-metric. -/
+/-- *Łojasiewicz's gradient inequality near a compact connected Morse–Bott critical submanifold.* If
+$`i : S \to M` is a nondegenerate critical submanifold of {lean}`f`, with {lean}`S` compact and
+connected and {lean}`i` of class $`C^2`, then {lean}`f` takes a single value {lean}`f (i s₀)` on the
+image of {lean}`i`, and a single constant $`\mathit{lam} > 0` bounds
+$`\mathit{lam} \cdot |f(y) - f(i(s_0))|` by the squared Riemannian length of the gradient of
+{lean}`f` on a whole neighbourhood of the image, for any continuous Riemannian metric. -/
 theorem exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     [IsManifold J 1 S] [CompactSpace S] [PreconnectedSpace S]
@@ -140,11 +151,12 @@ theorem exists_mul_abs_sub_le_norm_mgradient_sq_nhdsSet
   rintro _ ⟨s, rfl⟩
   exact hconst s ▸ hi.exists_mul_abs_sub_le_norm_mgradient_sq hn s
 
-/-- **A trajectory converging to a point of a Morse–Bott critical submanifold converges to it
-exponentially fast.** Let `i : S → M` be a nondegenerate critical submanifold of a `C²` function
-`f`, with `i` of class `C²`, and let the metric be `C¹`. If the maximal integral curve `γ` of
-`-grad f` through `x` converges to a point `i s` of the submanifold, then the Riemannian distance
-from `γ t` to `i s` is at most `C * exp (-μ * t)` for some `μ, C > 0` and all large `t`. -/
+/-- *A trajectory converging to a point of a Morse–Bott critical submanifold converges to it
+exponentially fast.* Let $`i : S \to M` be a nondegenerate critical submanifold of a $`C^2` function
+{lean}`f`, with {lean}`i` of class $`C^2`, and let the metric be $`C^1`. If the maximal integral
+curve $`\gamma` of $`-\operatorname{grad}(f)` through {lean}`x` converges to a point {lean}`i s` of
+the submanifold, then the Riemannian distance from $`\gamma t` to {lean}`i s` is at most
+$`C \cdot \exp (-\mu \cdot t)` for some $`\mu, C > 0` and all large $`t`. -/
 theorem exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient [T2Space M]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
     (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : 2 ≤ n) (hf : ContMDiff I 𝓘(ℝ) 2 f)
@@ -171,10 +183,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ} {n : ℕ∞ω} {i : ∀ a, SmoothEmbedding (J a) I n (S a) M}
 
-/-- **The Łojasiewicz inequality for a Morse–Bott function.** If the family `i` of `C²` embeddings
-exhibits `f` as a Morse–Bott function, then near every critical point `y` of `f` the absolute
-energy difference `|f z - f y|` is bounded by a multiple of the squared Riemannian length of the
-gradient of `f` at `z`, for any continuous Riemannian metric. -/
+/-- *The Łojasiewicz inequality for a Morse–Bott function.* If the family {lean}`i` of $`C^2`
+embeddings exhibits {lean}`f` as a Morse–Bott function, then near every critical point {lean}`y` of
+{lean}`f` the absolute energy difference $`|f(z) - f(y)|` is bounded by a multiple of the squared
+Riemannian length of the gradient of {lean}`f` at $`z`, for any continuous Riemannian metric. -/
 theorem exists_mul_abs_sub_le_norm_mgradient_sq
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (h : IsMorseBottFamily i f) (hn : 2 ≤ n) {y : M} (hy : y ∈ criticalPoints I f) :
@@ -184,12 +196,12 @@ theorem exists_mul_abs_sub_le_norm_mgradient_sq
 
 variable [T2Space M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Negative gradient trajectories of a proper Morse–Bott function converge exponentially
-fast.** If the family `i` of `C²` embeddings exhibits a proper function `f`, bounded below, as a
-Morse–Bott function, the maximal integral curve of `-grad f` through any point `x` converges to a
-point `i a s` of one of its critical submanifolds, and the Riemannian distance from its value at
-time `t` to `i a s` is at most `C * exp (-μ * t)` for some `μ, C > 0` and all large `t`, for any
-`C¹` Riemannian metric. -/
+/-- *Negative gradient trajectories of a proper Morse–Bott function converge exponentially fast.* If
+the family {lean}`i` of $`C^2` embeddings exhibits a proper function {lean}`f`, bounded below, as a
+Morse–Bott function, the maximal integral curve of $`-\operatorname{grad}(f)` through any point
+{lean}`x` converges to a point $`i(a)(s)` of one of its critical submanifolds, and the Riemannian
+distance from its value at time $`t` to $`i(a)(s)` is at most $`C \cdot \exp (-\mu \cdot t)` for
+some $`\mu, C > 0` and all large $`t`, for any $`C^1` Riemannian metric. -/
 theorem exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient
     (h : IsMorseBottFamily i f) (hn : 2 ≤ n) (hp : IsProperMap f) (hbdd : BddBelow (range f))
     (x : M) :
@@ -211,12 +223,12 @@ theorem exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_m
   obtain ⟨a, s, rfl⟩ := h.mem_criticalPoints_iff.1 hpc.1
   exact ⟨a, s, hconv⟩
 
-/-- **Negative gradient trajectories of a proper Morse–Bott function converge in backward time.**
-If the family `i` of `C²` embeddings exhibits a proper function `f`, bounded above, as a Morse–Bott
-function, the maximal integral curve of `-grad f` through any point `x` converges as
-`t → -∞` to a point `i a s` of one of its critical submanifolds, and the Riemannian distance from
-its value at time `t` to `i a s` is at most `C * exp (μ * t)` for some `μ, C > 0` and all `t` near
-`-∞`. -/
+/-- *Negative gradient trajectories of a proper Morse–Bott function converge in backward time.* If
+the family {lean}`i` of $`C^2` embeddings exhibits a proper function {lean}`f`, bounded above, as a
+Morse–Bott function, the maximal integral curve of $`-\operatorname{grad}(f)` through any point
+{lean}`x` converges as $`t \to -\infty` to a point $`i(a)(s)` of one of its critical submanifolds,
+and the Riemannian distance from its value at time $`t` to $`i(a)(s)` is at most
+$`C \cdot \exp (\mu \cdot t)` for some $`\mu, C > 0` and all $`t` near $`-\infty`. -/
 theorem exists_tendsto_atBot_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient
     (h : IsMorseBottFamily i f) (hn : 2 ≤ n) (hp : IsProperMap f) (hbdd : BddAbove (range f))
     (x : M) :
@@ -245,10 +257,10 @@ theorem exists_tendsto_atBot_and_riemannianEDist_le_mul_exp_maximalIntegralCurve
     rw [hrev t ht0]
     simpa [mul_comm μ t] using ht
 
-/-- **Every point lies in the stable set of exactly one critical submanifold.** If the family `i`
-of `C²` embeddings exhibits a proper function `f`, bounded below, as a Morse–Bott function, the
-maximal integral curve of `-grad f` through any point `x` converges as `t → ∞` to a point of
-exactly one critical submanifold `i a`. -/
+/-- *Every point lies in the stable set of exactly one critical submanifold.* If the family
+{lean}`i` of $`C^2` embeddings exhibits a proper function {lean}`f`, bounded below, as a Morse–Bott
+function, the maximal integral curve of $`-\operatorname{grad}(f)` through any point {lean}`x`
+converges as $`t \to \infty` to a point of exactly one critical submanifold $`i(a)`. -/
 theorem existsUnique_exists_tendsto_maximalIntegralCurve_neg_mgradient
     (h : IsMorseBottFamily i f) (hn : 2 ≤ n) (hp : IsProperMap f) (hbdd : BddBelow (range f))
     (x : M) :
@@ -257,10 +269,10 @@ theorem existsUnique_exists_tendsto_maximalIntegralCurve_neg_mgradient
     h.exists_tendsto_and_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient hn hp hbdd x
   exact ⟨a, ⟨s, hlim⟩, fun b ⟨s', hb⟩ ↦ (h.eq_of_apply_eq (tendsto_nhds_unique hlim hb)).symm⟩
 
-/-- **Every point lies in the unstable set of exactly one critical submanifold.** If the family
-`i` of `C²` embeddings exhibits a proper function `f`, bounded above, as a Morse–Bott function, the
-maximal integral curve of `-grad f` through any point `x` converges as `t → -∞` to a point of
-exactly one critical submanifold `i a`. -/
+/-- *Every point lies in the unstable set of exactly one critical submanifold.* If the family
+{lean}`i` of $`C^2` embeddings exhibits a proper function {lean}`f`, bounded above, as a Morse–Bott
+function, the maximal integral curve of $`-\operatorname{grad}(f)` through any point {lean}`x`
+converges as $`t \to -\infty` to a point of exactly one critical submanifold $`i(a)`. -/
 theorem existsUnique_exists_tendsto_atBot_maximalIntegralCurve_neg_mgradient
     (h : IsMorseBottFamily i f) (hn : 2 ≤ n) (hp : IsProperMap f) (hbdd : BddAbove (range f))
     (x : M) :

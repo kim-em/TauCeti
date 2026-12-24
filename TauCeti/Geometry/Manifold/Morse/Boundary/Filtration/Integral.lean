@@ -7,47 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value filtration of the integral Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `𝔬` orientations of the unstable manifolds. The integral Morse
-boundary `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` with coefficients in a ring `R` is
-the differential of the integral Morse complex
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`. The integral boundary
-coefficients `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff` (the signed counts of
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`\mathfrak{o}` orientations of the unstable manifolds. The
+integral Morse boundary {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` with
+coefficients in a ring $`R` is the differential of the integral Morse complex
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`. The integral boundary
+coefficients {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff` (the signed counts of
 trajectories between critical points) lower the Morse index by one and strictly lower the critical
 value, so they form boundary coefficients
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs` in the sense of
-`TauCeti.MorseBoundaryCoeffs`.
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs` in the sense of
+{name}`TauCeti.MorseBoundaryCoeffs`.
 
-The general construction of `TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic` then
+The general construction of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic` then
 filters the integral Morse complex by critical values. Its complex with all critical values is the
 integral Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffsComplexOnUnivIso`). So the
-critical-value spectral sequence, whose first page is free over `R` on the critical points in each
-band when each band contains a single critical value
-(`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIsoOfSubsingleton`), converges to the
-homology of the integral Morse complex `signedMorseComplex` with coefficients in `R`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseFiltrationAbutmentIso`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffsComplexOnUnivIso`).
+So the critical-value spectral sequence, whose first page is free over $`R` on the critical points
+in each band when each band contains a single critical value
+({name}`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIsoOfSubsingleton`), converges to the
+homology of the integral Morse complex
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex)}`signedMorseComplex`
+with coefficients in $`R`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseFiltrationAbutmentIso`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `signedMorseBoundaryCoeffs`: the integral boundary coefficients as boundary coefficients
-  over `R`.
-* `signedMorseBoundaryCoeffsComplexOnUnivIso`: their complex with all critical values is the
-  integral Morse complex.
-* `signedMorseFiltrationAbutmentIso`: the abutment of their critical-value spectral sequence is
-  the homology of the integral Morse complex with coefficients in `R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs)}`signedMorseBoundaryCoeffs`:
+  the integral boundary coefficients as boundary coefficients over $`R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffsComplexOnUnivIso)}`signedMorseBoundaryCoeffsComplexOnUnivIso`:
+  their complex with all critical values is the integral Morse complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseFiltrationAbutmentIso)}`signedMorseFiltrationAbutmentIso`:
+  the abutment of their critical-value spectral sequence is the homology of the integral Morse
+  complex with coefficients in $`R`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over `ℤ`) and §6.4 (the filtration of
-  the Morse complex by critical values and its spectral sequence).
+  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over $`\mathbb{Z}`) and §6.4 (the
+  filtration of the Morse complex by critical values and its spectral sequence).
 -/
 
 public section
@@ -73,10 +79,10 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 
 variable (𝔬 hf R) in
-/-- **The integral boundary coefficients as boundary coefficients.** For a Morse–Smale
-pseudo-gradient, the coefficient of `q` in the boundary of `p` is the signed count
-`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff` of trajectories from `p` to `q`, read in
-`R`. -/
+/-- *The integral boundary coefficients as boundary coefficients.* For a Morse–Smale
+pseudo-gradient, the coefficient of $`q` in the boundary of $`p` is the signed count
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff` of trajectories from $`p` to $`q`,
+read in {lean}`R`. -/
 def signedMorseBoundaryCoeffs : MorseBoundaryCoeffs E f R where
   coeff p q := hX.signedMorseBoundaryCoeff 𝔬 p q
   finite_criticalPoints := hf.finite_criticalPoints
@@ -102,7 +108,7 @@ theorem signedMorseBoundaryCoeffs_coeff (p q : criticalPoints 𝓘(ℝ, E) f) :
   rfl
 
 variable (𝔬 hf R) in
-/-- **The integral Morse complex with all critical values is the integral Morse complex.** -/
+/-- *The integral Morse complex with all critical values is the integral Morse complex.* -/
 def signedMorseBoundaryCoeffsComplexOnUnivIso :
     (h.signedMorseBoundaryCoeffs 𝔬 hf R).complexOn univ ≅ h.signedMorseComplex 𝔬 hf R :=
   (h.signedMorseBoundaryCoeffs 𝔬 hf R).complexOnUnivIso (hX.signedMorseBoundaryAt 𝔬 hf R)
@@ -133,9 +139,9 @@ theorem signedMorseBoundaryCoeffsComplexOnUnivIso_inv_f_apply (n : ℕ)
 variable {a : ℤ → ℝ} (ha : Monotone a)
 
 variable (𝔬 hf R) in
-/-- **The abutment of the critical-value spectral sequence of the integral Morse complex** in
-degree `-n` is the homology of the integral Morse complex `signedMorseComplex` with coefficients
-in `R` in degree `n`. -/
+/-- *The abutment of the critical-value spectral sequence of the integral Morse complex* in degree
+$`-n` is the homology of the integral Morse complex {name}`signedMorseComplex` with coefficients in
+{lean}`R` in degree {lean}`n`. -/
 def signedMorseFiltrationAbutmentIso (n : ℕ) :
     (CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
         ((h.signedMorseBoundaryCoeffs 𝔬 hf R).monotone_filtration ha))).abutment (-n) ≅

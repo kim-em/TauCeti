@@ -17,123 +17,158 @@ import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Family
 import TauCeti.Geometry.Manifold.Morse.Deformation.Cohomology
 import TauCeti.Topology.VectorBundle.Riemannian.FiniteDimensional
 import TauCeti.Topology.VectorBundle.Thom.Attachment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative disc bundle and the Thom pair of the negative normal bundle
 
-Let `i : S → M` be a critical submanifold of a function `f` on a boundaryless manifold, and let `g`
-be a fibre metric on its normal bundle `ν`. The metric selects the negative normal spaces `ν⁻`, on
-which the normal Hessian `Hessₛ` is negative definite
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). For `ε > 0` the negative
-disc bundle `D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) and its boundary, the negative
-sphere bundle `S_ε = {v ∈ D_ε | -½ Hessₛ (v, v) = ε}`, form the negative disc-sphere pair
-`(D_ε, S_ε)` (`IsCriticalSubmanifold.negativeDiscSpherePair`). Crossing the level of a compact
-Morse–Bott submanifold attaches `D_ε` along `S_ε` to the lower sublevel
-(`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`).
+Let $`i : S \to M` be a critical submanifold of a function $`f` on a boundaryless manifold, and let
+$`g` be a fibre metric on its normal bundle $`\nu`. The metric selects the negative normal spaces
+$`\nu^-`, on which the normal Hessian $`\operatorname{Hess}_s` is negative definite
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). For $`\varepsilon > 0`
+the negative disc bundle
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`) and its boundary, the
+negative sphere bundle
+$`S_{\varepsilon} = \{v \in D_{\varepsilon} \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}`,
+form the negative disc-sphere pair $`(D_{\varepsilon}, S_{\varepsilon})`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePair)}`IsCriticalSubmanifold.negativeDiscSpherePair`).
+Crossing the level of a compact Morse–Bott submanifold attaches $`D_{\varepsilon}` along
+$`S_{\varepsilon}` to the lower sublevel
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`).
 
 This file identifies the relative homology of such an attachment with that of the Thom pair
-`(ν⁻, ν⁻₀)` of `ν⁻`, where `ν⁻₀` is the complement of the zero section. Here `ν⁻` is the vector
-bundle of rank `r` whose total space carries the topology of a subspace of the normal bundle
-(`TauCeti.subbundleTopology`) and whose local trivializations come from continuous local frames
-(`TauCeti.HasLocalSubbundleFrames`). For a Morse–Bott submanifold of constant index `r` and a smooth
-fibre metric such frames exist
-(`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
+$`(\nu^-, \nu^-_0)` of $`\nu^-`, where $`\nu^-_0` is the complement of the zero section. Here
+$`\nu^-` is the vector bundle of rank $`r` whose total space carries the topology of a subspace of
+the normal bundle ({name}`TauCeti.subbundleTopology`) and whose local trivializations come from
+continuous local frames ({name}`TauCeti.HasLocalSubbundleFrames`). For a Morse–Bott submanifold of
+constant index $`r` and a smooth fibre metric such frames exist
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace)}`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
 
-* The inclusion `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` (`IsCriticalSubmanifold.negativeDiscThomPairMap`)
-  induces isomorphisms on relative singular homology and cohomology, with arbitrary coefficients,
-  in every degree (`IsCriticalSubmanifold.isIso_singularHomologyMap_negativeDiscThomPairMap` and
-  `IsCriticalSubmanifold.isIso_singularCohomologyMap_negativeDiscThomPairMap`).
-* If `Z` is obtained from a closed subset `X` by attaching `D_ε` along `S_ε`, then the attaching
-  map induces isomorphisms `Hₖ(D_ε, S_ε) ≅ Hₖ(Z, X)` and `Hᵏ(Z, X) ≅ Hᵏ(D_ε, S_ε)`
-  (`IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle` and
-  `IsCriticalSubmanifold.isIso_singularCohomologyMap_of_attach_negativeDiscBundle`).
-* Through this attachment theorem, `(D_ε, S_ε)` has the homology of the lower sublevel with the
-  image of `D_ε` under a Morse–Bott normal form attached, and so of the region across the level
-  (`TauCeti.Geometry.Manifold.Morse.Bott.Thom.DiscSpherePair`).
-* If `Z` is obtained from `X` by attaching the negative disc bundles `D a ε` of finitely many
-  critical submanifolds, with pairwise disjoint images outside `X`, then the attaching maps induce
-  isomorphisms `⨁ a, Hₖ(D a ε, S a ε) ≅ Hₖ(Z, X)` and `Hᵏ(Z, X) ≅ ⨁ a, Hᵏ(D a ε, S a ε)`
-  (`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles` and
-  `TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_negativeDiscBundles`). This is the
-  situation across a critical level carrying several Morse–Bott submanifolds.
+* The inclusion $`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscThomPairMap)}`IsCriticalSubmanifold.negativeDiscThomPairMap`)
+  induces isomorphisms on relative singular homology and cohomology, with arbitrary coefficients, in
+  every degree
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularHomologyMap_negativeDiscThomPairMap)}`IsCriticalSubmanifold.isIso_singularHomologyMap_negativeDiscThomPairMap`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularCohomologyMap_negativeDiscThomPairMap)}`IsCriticalSubmanifold.isIso_singularCohomologyMap_negativeDiscThomPairMap`).
+* If $`Z` is obtained from a closed subset $`X` by attaching $`D_{\varepsilon}` along
+  $`S_{\varepsilon}`, then the attaching map induces isomorphisms
+  $`H_k(D_{\varepsilon}, S_{\varepsilon}) \cong H_k(Z, X)` and
+  $`H^k(Z, X) \cong H^k(D_{\varepsilon}, S_{\varepsilon})`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle)}`IsCriticalSubmanifold.isIso_singularHomologyMap_of_attach_negativeDiscBundle`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularCohomologyMap_of_attach_negativeDiscBundle)}`IsCriticalSubmanifold.isIso_singularCohomologyMap_of_attach_negativeDiscBundle`).
+* Through this attachment theorem, $`(D_{\varepsilon}, S_{\varepsilon})` has the homology of the
+  lower sublevel with the image of $`D_{\varepsilon}` under a Morse–Bott normal form attached, and
+  so of the region across the level
+  ({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.DiscSpherePair`).
+* If $`Z` is obtained from $`X` by attaching the negative disc bundles $`D a \varepsilon` of
+  finitely many critical submanifolds, with pairwise disjoint images outside $`X`, then the
+  attaching maps induce isomorphisms
+  $`\bigoplus a, H_k(D a \varepsilon, S a \varepsilon) \cong H_k(Z, X)` and
+  $`H^k(Z, X) \cong \bigoplus a, H^k(D a \varepsilon, S a \varepsilon)`
+  ({forward}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles` and
+  {forward}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_negativeDiscBundles`). This
+  is the situation across a critical level carrying several Morse–Bott submanifolds.
 
 So whenever the region across a level is such an attachment of the negative disc bundle of a
 critical submanifold, its relative homology is that of the Thom pair of the negative normal bundle,
 which the Thom isomorphism computes from the homology of the submanifold with coefficients twisted
-by the orientation local system of `ν⁻`, shifted by the index.
+by the orientation local system of $`\nu^-`, shifted by the index.
 
-For a compact Morse–Bott submanifold the attachment is realized by a Morse–Bott normal form `Θ`.
-The function `ρ_ε (v) = √(-½ Hessₛ (v, v) / ε)` on `ν⁻`
-(`IsCriticalSubmanifold.negativeNormalGauge`) is a fibre gauge
-(`IsCriticalSubmanifold.isFiberGauge_negativeNormalGauge`) whose disc and sphere bundles are carried
-onto `D_ε` and `S_ε` by the inclusion of `ν⁻` into `ν`
-(`IsCriticalSubmanifold.mem_gaugeDiscBundle_negativeNormalGauge`,
-`IsCriticalSubmanifold.mem_gaugeSphereBundle_negativeNormalGauge`). With it, `Θ` restricted to `ν⁻`
-is a map of pairs `(D_{ρ_ε}(ν⁻), S_{ρ_ε}(ν⁻)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`, the
-characteristic map of `Θ` (`IsCriticalSubmanifold.negativeDiscCharacteristicMap`). For every such
-normal form `Θ` there is an `ε₀ > 0` such that for `0 < ε < ε₀` with the band `f⁻¹[c - ε, c + ε]`
-compact and all its critical points on `i`, it is an isomorphism on relative singular homology and
-on relative singular cohomology
-(`exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap` and
-`exists_isIso_singularCohomologyMap_negativeDiscCharacteristicMap`, in the namespace
-`IsNondegenerateCriticalSubmanifold`). Hence
-for regular levels `a < c < b` around the critical level `c` with compact band `f⁻¹[a, b]` whose
-critical points lie on the submanifold, `Hₙ({f ≤ b}, {f ≤ a}) ≅ Hₙ(ν⁻, ν⁻₀)` for coefficients in
-any abelian category with coproducts
-(`IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_thomPair`), and
-likewise `Hⁿ({f ≤ b}, {f ≤ a}) ≅ Hⁿ(ν⁻, ν⁻₀)` in cohomology
-(`IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_thomPair`): the
-band is narrowed to `f⁻¹[c - ε, c + ε]` by cutting off its regular collars
-(`TauCeti.singularHomologySublevelPairIsoSymmetricBand`,
-`TauCeti.singularCohomologySublevelPairIsoSymmetricBand`). For an isolated nondegenerate critical
-point of index `r` the Thom pair is `(ℝʳ, ℝʳ ∖ {0})`.
+For a compact Morse–Bott submanifold the attachment is realized by a Morse–Bott normal form
+$`\Theta`. The function
+$`\rho_{\varepsilon}(v) = \sqrt{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon}` on
+$`\nu^-`
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGauge)}`IsCriticalSubmanifold.negativeNormalGauge`)
+is a fibre gauge
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isFiberGauge_negativeNormalGauge)}`IsCriticalSubmanifold.isFiberGauge_negativeNormalGauge`)
+whose disc and sphere bundles are carried onto $`D_{\varepsilon}` and $`S_{\varepsilon}` by the
+inclusion of $`\nu^-` into $`\nu`
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_gaugeDiscBundle_negativeNormalGauge)}`IsCriticalSubmanifold.mem_gaugeDiscBundle_negativeNormalGauge`,
+{name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_gaugeSphereBundle_negativeNormalGauge)}`IsCriticalSubmanifold.mem_gaugeSphereBundle_negativeNormalGauge`).
+With it, $`\Theta` restricted to $`\nu^-` is a map of pairs
+$`(D_{\rho_{\varepsilon}}(\nu^-), S_{\rho_{\varepsilon}}(\nu^-)) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`,
+the characteristic map of $`\Theta`
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap)}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`).
+For every such normal form $`\Theta` there is an $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon < \varepsilon_0` with the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` compact
+and all its critical points on $`i`, it is an isomorphism on relative singular homology and on
+relative singular cohomology
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap)}`exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularCohomologyMap_negativeDiscCharacteristicMap)}`exists_isIso_singularCohomologyMap_negativeDiscCharacteristicMap`,
+in the namespace
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold)}`IsNondegenerateCriticalSubmanifold`).
+Hence for regular levels $`a < c < b` around the critical level $`c` with compact band
+$`f^{-1}[a, b]` whose critical points lie on the submanifold,
+$`H_n(\{f \le b\}, \{f \le a\}) \cong H_n(\nu^-, \nu^-_0)` for coefficients in any abelian category
+with coproducts
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_thomPair)}`IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_thomPair`),
+and likewise $`H^n(\{f \le b\}, \{f \le a\}) \cong H^n(\nu^-, \nu^-_0)` in cohomology
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_thomPair)}`IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_thomPair`):
+the band is narrowed to $`f^{-1}[c - \varepsilon, c + \varepsilon]` by cutting off its regular
+collars ({name}`TauCeti.singularHomologySublevelPairIsoSymmetricBand`,
+{name}`TauCeti.singularCohomologySublevelPairIsoSymmetricBand`). For an isolated nondegenerate
+critical point of index $`r` the Thom pair is $`(\mathbb{R}^r, \mathbb{R}^r \setminus \{0\})`.
 
-The same holds for the disc bundle attached through any map `Θ` which is continuous and injective
-on `D_ε` and puts `f` in the Morse–Bott normal form there: `Hₙ({f ≤ c - ε} ∪ Θ (D_ε), {f ≤ c - ε})`
-is `Hₙ(ν⁻, ν⁻₀)` (`nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair`, in the
-namespace `IsNondegenerateCriticalSubmanifold`).
+The same holds for the disc bundle attached through any map $`\Theta` which is continuous and
+injective on $`D_{\varepsilon}` and puts $`f` in the Morse–Bott normal form there:
+$`H_n(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\})` is
+$`H_n(\nu^-, \nu^-_0)`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair)}`nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair`,
+in the namespace
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold)}`IsNondegenerateCriticalSubmanifold`).
 A level of a Morse–Bott function generally carries several critical submanifolds, of different
-indices `r j`, and the relative homology across it splits over them
-(`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`),
-each summand being one such attachment. So `Hₙ({f ≤ b}, {f ≤ a})` is the coproduct over the
-critical submanifolds on the level of the homologies `Hₙ(ν⁻ j, (ν⁻ j)₀)` of the Thom pairs of their
-negative normal bundles, for finitely many disjoint compact Morse–Bott submanifolds
-(`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`) and for every
-compact band with a single critical value of a Morse–Bott function
-(`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`). The Thom
-isomorphism then computes each summand from the homology of the critical submanifold, shifted by its
-index.
+indices $`r(j)`, and the relative homology across it splits over them
+({name}`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`),
+each summand being one such attachment. So $`H_n(\{f \le b\}, \{f \le a\})` is the coproduct over
+the critical submanifolds on the level of the homologies $`H_n(\nu^- j, (\nu^- j)_0)` of the Thom
+pairs of their negative normal bundles, for finitely many disjoint compact Morse–Bott submanifolds
+({forward}`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`) and
+for every compact band with a single critical value of a Morse–Bott function
+({forward}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`).
+The Thom isomorphism then computes each summand from the homology of the critical submanifold,
+shifted by its index.
 
-The proof equips `ν⁻` with the inner product `-(2ε)⁻¹ Hessₛ`, which is positive definite and so
-defines the topology of the finite-dimensional fibres
-(`Bundle.RiemannianMetric.ofFiniteDimensional`). Its unit disc and sphere bundles are `D_ε` and
-`S_ε`, read through the inclusion of the total space of `ν⁻` into the normal bundle, and its fibre
-norm is continuous because the quadratic form of the normal Hessian is
-(`IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`). The comparison of the disc-sphere
-pair of a normed vector bundle with its Thom pair
-(`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`, for the fibre gauge
-`TauCeti.isFiberGauge_norm`) and the attachment theorem for disc bundles
-(`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`) then apply. The metric and its
-norm and inner product structures (`IsCriticalSubmanifold.negativeNormalMetric`,
-`IsCriticalSubmanifold.negativeNormalNorm`, `IsCriticalSubmanifold.negativeNormalInnerProductSpace`)
+The proof equips $`\nu^-` with the inner product $`-(2\varepsilon)^{-1} \operatorname{Hess}_s`,
+which is positive definite and so defines the topology of the finite-dimensional fibres
+({name}`Bundle.RiemannianMetric.ofFiniteDimensional`). Its unit disc and sphere bundles are
+$`D_{\varepsilon}` and $`S_{\varepsilon}`, read through the inclusion of the total space of $`\nu^-`
+into the normal bundle, and its fibre norm is continuous because the quadratic form of the normal
+Hessian is
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.contMDiff_normalHessian_apply_self)}`IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`).
+The comparison of the disc-sphere pair of a normed vector bundle with its Thom pair
+({name}`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`, for the fibre gauge
+{name}`TauCeti.isFiberGauge_norm`) and the attachment theorem for disc bundles
+({name}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle`) then apply. The metric and its
+norm and inner product structures
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalMetric)}`IsCriticalSubmanifold.negativeNormalMetric`,
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalNorm)}`IsCriticalSubmanifold.negativeNormalNorm`,
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalInnerProductSpace)}`IsCriticalSubmanifold.negativeNormalInnerProductSpace`)
 are not instances, and no homology statement below involves them. Their inner product is
-`-(2ε)⁻¹ Hessₛ` (`IsCriticalSubmanifold.inner_negativeNormalInnerProductSpace`), and they make `D_ε`
-and `S_ε` the unit disc and sphere bundles of `ν⁻`
-(`IsCriticalSubmanifold.mem_discBundle_iff_mem_negativeDiscBundle` and
-`IsCriticalSubmanifold.mem_sphereBundle_iff_mem_negativeSphereBundle`), with continuous fibre
-norm (`IsCriticalSubmanifold.continuous_norm_negativeNormalNorm`), so that constructions on the unit
-disc bundle of a normed vector bundle, such as its cells over a CW complex, apply to `D_ε`. A set
-of vectors of `ν⁻` is homeomorphic to the set of normal vectors it consists of
-(`TauCeti.subbundleTotalSpaceHomeomorph`).
+$`-(2\varepsilon)^{-1} \operatorname{Hess}_s`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.inner_negativeNormalInnerProductSpace)}`IsCriticalSubmanifold.inner_negativeNormalInnerProductSpace`),
+and they make $`D_{\varepsilon}` and $`S_{\varepsilon}` the unit disc and sphere bundles of $`\nu^-`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_discBundle_iff_mem_negativeDiscBundle)}`IsCriticalSubmanifold.mem_discBundle_iff_mem_negativeDiscBundle`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.mem_sphereBundle_iff_mem_negativeSphereBundle)}`IsCriticalSubmanifold.mem_sphereBundle_iff_mem_negativeSphereBundle`),
+with continuous fibre norm
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.continuous_norm_negativeNormalNorm)}`IsCriticalSubmanifold.continuous_norm_negativeNormalNorm`),
+so that constructions on the unit disc bundle of a normed vector bundle, such as its cells over a CW
+complex, apply to $`D_{\varepsilon}`. A set of vectors of $`\nu^-` is homeomorphic to the set of
+normal vectors it consists of ({name}`TauCeti.subbundleTotalSpaceHomeomorph`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §9 and §10 (the Thom pair `(E, E₀)` and the Thom isomorphism).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §9 and §10 (the Thom pair $`(E, E_0)` and the Thom isomorphism).
 -/
 
 public section
@@ -155,10 +190,12 @@ variable {E : Type u} {H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [I.Boundaryless] [IsManifold I 2 M] (h : i.IsCriticalSubmanifold f)
   (P : Type*) (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {ε : ℝ}
 
-/-- The **negative disc-sphere pair** of a critical submanifold, of size `ε`, relative to a fibre
-metric `g` on the normal spaces: the negative disc bundle
-`D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}` (`IsCriticalSubmanifold.negativeDiscBundle`) relative to its
-boundary `{v ∈ D_ε | -½ Hessₛ (v, v) = ε}`, the negative sphere bundle. -/
+/-- The *negative disc-sphere pair* of a critical submanifold, of size {lean}`ε`, relative to a
+fibre metric {lean}`g` on the normal spaces: the negative disc bundle
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+({name}`IsCriticalSubmanifold.negativeDiscBundle`) relative to its boundary
+$`\{v \in D_{\varepsilon} \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}`, the
+negative sphere bundle. -/
 abbrev negativeDiscSpherePair (ε : ℝ) : TopPair.{u} :=
   TopPair.ofInclusion (X := TopCat.of (TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn))
     (inter_subset_left : h.negativeDiscBundle hn P g ε ∩
@@ -166,8 +203,8 @@ abbrev negativeDiscSpherePair (ε : ℝ) : TopPair.{u} :=
 
 variable (r : ℕ)
 
-/-- The inclusion of the negative disc bundle `D_ε` into the total space of the negative normal
-bundle `ν⁻`, with the topology of a subspace of the normal bundle. -/
+/-- The inclusion of the negative disc bundle $`D_{\varepsilon}` into the total space of the
+negative normal bundle $`\nu^-`, with the topology of a subspace of the normal bundle. -/
 private def negativeDiscBundleInclusion :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     C(h.negativeDiscBundle hn P g ε, TotalSpace (Fin r → ℝ) fun s ↦ h.negativeNormalSpace hn g s) :=
@@ -177,10 +214,11 @@ private def negativeDiscBundleInclusion :
     (isEmbedding_totalSpace_subbundle P (Fin r → ℝ) (h.negativeNormalSpace hn g)).continuous_iff.2
       continuous_subtypeVal⟩
 
-/-- The inclusion `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` of the negative disc-sphere pair into the Thom pair of
-the negative normal bundle `ν⁻`, whose total space carries the topology of a subspace of the normal
-bundle (`TauCeti.subbundleTopology`). A vector of `D_ε` is a vector of the negative normal space,
-and for `ε > 0` the vectors of `S_ε` are nonzero. -/
+/-- The inclusion $`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` of the
+negative disc-sphere pair into the Thom pair of the negative normal bundle $`\nu^-`, whose total
+space carries the topology of a subspace of the normal bundle ({name}`TauCeti.subbundleTopology`). A
+vector of $`D_{\varepsilon}` is a vector of the negative normal space, and for $`\varepsilon > 0`
+the vectors of $`S_{\varepsilon}` are nonzero. -/
 def negativeDiscThomPairMap (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     h.negativeDiscSpherePair hn P g ε ⟶
@@ -203,8 +241,9 @@ theorem negativeDiscThomPairMap_fst_apply (hε : 0 < ε) (x : h.negativeDiscBund
       ⟨x.val.proj, ⟨x.val.snd, mem_negativeNormalSpace_of_mem_negativeDiscBundle hn x.property⟩⟩ :=
   (rfl)
 
-/-- The inclusion `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` sends a vector of `D_ε` written as a negative normal
-vector `w` over `p` to `w` in the total space of `ν⁻`. -/
+/-- The inclusion $`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` sends a
+vector of $`D_{\varepsilon}` written as a negative normal vector {lean}`w` over {lean}`p` to
+{lean}`w` in the total space of $`\nu^-`. -/
 theorem negativeDiscThomPairMap_fst_apply_of_eq (hε : 0 < ε)
     (x : h.negativeDiscBundle hn P g ε) {p : S} {w : h.negativeNormalSpace hn g p}
     (hx : x.val = TotalSpace.mk' P p (w : i.isImmersion.NormalSpace p hn)) :
@@ -229,9 +268,9 @@ section Comparison
 
 variable [FiniteDimensional ℝ E]
 
-/-- The inner product `-(2ε)⁻¹ Hessₛ` on the negative normal spaces, for `ε > 0`. Its unit disc
-bundle is the negative disc bundle `D_ε`
-(`IsCriticalSubmanifold.mem_discBundle_iff_mem_negativeDiscBundle`). -/
+/-- The inner product $`-(2\varepsilon)^{-1} \operatorname{Hess}_s` on the negative normal spaces,
+for $`\varepsilon > 0`. Its unit disc bundle is the negative disc bundle $`D_{\varepsilon}`
+({forward}`IsCriticalSubmanifold.mem_discBundle_iff_mem_negativeDiscBundle`). -/
 def negativeNormalMetric (hε : 0 < ε) :
     RiemannianMetric fun s ↦ h.negativeNormalSpace hn g s :=
   .ofFiniteDimensional
@@ -247,15 +286,16 @@ def negativeNormalMetric (hε : 0 < ε) :
         smul_eq_mul]
       exact mul_pos_of_neg_of_neg (neg_neg_iff_pos.2 (inv_pos.2 (by positivity))) hneg)
 
-/-- The norm on the negative normal spaces given by `negativeNormalMetric`; it induces the
-existing topology. It is not an instance; install it with `letI`. -/
+/-- The norm on the negative normal spaces given by {name}`negativeNormalMetric`; it induces the
+existing topology. It is not an instance; install it with {tactic}`letI`. -/
 abbrev negativeNormalNorm (hε : 0 < ε) (s : S) :
     NormedAddCommGroup (h.negativeNormalSpace hn g s) :=
   ((h.negativeNormalMetric hn g hε).toCore s).toNormedAddCommGroupOfTopology
     ((h.negativeNormalMetric hn g hε).continuousAt s)
     ((h.negativeNormalMetric hn g hε).isVonNBounded s)
 
-/-- The normed space structure on the negative normal spaces given by `negativeNormalMetric`. -/
+/-- The normed space structure on the negative normal spaces given by {name}`negativeNormalMetric`.
+-/
 private abbrev negativeNormalNormedSpace (hε : 0 < ε) (s : S) :
     letI := h.negativeNormalNorm hn g hε s
     NormedSpace ℝ (h.negativeNormalSpace hn g s) :=
@@ -264,8 +304,8 @@ private abbrev negativeNormalNormedSpace (hε : 0 < ε) (s : S) :
     ((h.negativeNormalMetric hn g hε).isVonNBounded s)
 
 /-- The inner product space structure on the negative normal spaces given by
-`negativeNormalMetric`, whose norm is `negativeNormalNorm`. It is not an instance; install it with
-`letI`. -/
+{name}`negativeNormalMetric`, whose norm is {name}`negativeNormalNorm`. It is not an instance;
+install it with {tactic}`letI`. -/
 abbrev negativeNormalInnerProductSpace (hε : 0 < ε) (s : S) :
     letI := h.negativeNormalNorm hn g hε s
     InnerProductSpace ℝ (h.negativeNormalSpace hn g s) :=
@@ -273,7 +313,8 @@ abbrev negativeNormalInnerProductSpace (hε : 0 < ε) (s : S) :
     ((h.negativeNormalMetric hn g hε).continuousAt s)
     ((h.negativeNormalMetric hn g hε).isVonNBounded s)
 
-/-- The inner product of `negativeNormalInnerProductSpace` is `-(2ε)⁻¹ Hessₛ`. -/
+/-- The inner product of {name}`negativeNormalInnerProductSpace` is
+$`-(2\varepsilon)^{-1} \operatorname{Hess}_s`. -/
 theorem inner_negativeNormalInnerProductSpace (hε : 0 < ε) {s : S}
     (v w : h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε s
@@ -284,7 +325,8 @@ theorem inner_negativeNormalInnerProductSpace (hε : 0 < ε) {s : S}
   simp only [negativeNormalMetric, RiemannianMetric.ofFiniteDimensional_inner, LinearMap.smul_apply,
     LinearMap.compl₁₂_apply, Submodule.subtype_apply, smul_eq_mul]
 
-/-- The square of the norm `negativeNormalNorm` is `-½ Hessₛ (v, v) / ε`. -/
+/-- The square of the norm {name}`negativeNormalNorm` is
+$`-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon`. -/
 theorem norm_sq_negativeNormalNorm (hε : 0 < ε) {s : S}
     (v : h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε s
@@ -294,16 +336,18 @@ theorem norm_sq_negativeNormalNorm (hε : 0 < ε) {s : S}
   rw [← real_inner_self_eq_norm_sq, h.inner_negativeNormalInnerProductSpace hn g hε]
   ring
 
-/-- For the norm `negativeNormalNorm`, a negative normal vector has norm at most one exactly when
-it lies in the negative disc bundle `D_ε`: `-½ Hessₛ (v, v) ≤ ε`. -/
+/-- For the norm {name}`negativeNormalNorm`, a negative normal vector has norm at most one exactly
+when it lies in the negative disc bundle $`D_{\varepsilon}`:
+$`-\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon`. -/
 theorem norm_negativeNormalNorm_le_one_iff (hε : 0 < ε) {s : S} (v : h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε s
     ‖v‖ ≤ 1 ↔ -(2⁻¹ * h.normalHessian hn s v v) ≤ ε := by
   let := h.negativeNormalNorm hn g hε s
   rw [← sq_le_one_iff₀ (norm_nonneg v), h.norm_sq_negativeNormalNorm hn g hε, div_le_one hε]
 
-/-- For the norm `negativeNormalNorm`, a negative normal vector has norm one exactly when it lies
-in the negative sphere bundle `S_ε`: `-½ Hessₛ (v, v) = ε`. -/
+/-- For the norm {name}`negativeNormalNorm`, a negative normal vector has norm one exactly when it
+lies in the negative sphere bundle $`S_{\varepsilon}`:
+$`-\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon`. -/
 theorem norm_negativeNormalNorm_eq_one_iff (hε : 0 < ε) {s : S} (v : h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε s
     ‖v‖ = 1 ↔ -(2⁻¹ * h.normalHessian hn s v v) = ε := by
@@ -311,8 +355,9 @@ theorem norm_negativeNormalNorm_eq_one_iff (hε : 0 < ε) {s : S} (v : h.negativ
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg v) two_ne_zero, h.norm_sq_negativeNormalNorm hn g hε,
     div_eq_one_iff_eq hε.ne']
 
-/-- For the norm `negativeNormalNorm`, the unit disc bundle of the negative normal bundle `ν⁻` is
-the negative disc bundle `D_ε`, read through the inclusion of `ν⁻` in the normal bundle. -/
+/-- For the norm {name}`negativeNormalNorm`, the unit disc bundle of the negative normal bundle
+$`\nu^-` is the negative disc bundle $`D_{\varepsilon}`, read through the inclusion of $`\nu^-` in
+the normal bundle. -/
 theorem mem_discBundle_iff_mem_negativeDiscBundle (hε : 0 < ε)
     (v : TotalSpace (Fin r → ℝ) fun s ↦ h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε
@@ -326,8 +371,9 @@ theorem mem_discBundle_iff_mem_negativeDiscBundle (hε : 0 < ε)
     fun hv ↦ mem_discBundle.2 <|
       (h.norm_negativeNormalNorm_le_one_iff hn g hε v.snd).2 ((mem_negativeDiscBundle hn).1 hv).2⟩
 
-/-- For the norm `negativeNormalNorm`, the unit sphere bundle of the negative normal bundle `ν⁻` is
-the negative sphere bundle `S_ε`, read through the inclusion of `ν⁻` in the normal bundle. -/
+/-- For the norm {name}`negativeNormalNorm`, the unit sphere bundle of the negative normal bundle
+$`\nu^-` is the negative sphere bundle $`S_{\varepsilon}`, read through the inclusion of $`\nu^-` in
+the normal bundle. -/
 theorem mem_sphereBundle_iff_mem_negativeSphereBundle (hε : 0 < ε)
     (v : TotalSpace (Fin r → ℝ) fun s ↦ h.negativeNormalSpace hn g s) :
     letI := h.negativeNormalNorm hn g hε
@@ -341,9 +387,9 @@ theorem mem_sphereBundle_iff_mem_negativeSphereBundle (hε : 0 < ε)
     fun hv ↦ mem_sphereBundle.2 <|
       (h.norm_negativeNormalNorm_eq_one_iff hn g hε v.snd).2 ((mem_negativeSphereBundle hn).1 hv).2⟩
 
-/-- With the norms `negativeNormalNorm`, the inclusion of the total space of the negative normal
-bundle `ν⁻` into the normal bundle carries its unit disc-sphere pair onto the negative disc-sphere
-pair `(D_ε, S_ε)`. -/
+/-- With the norms {name}`negativeNormalNorm`, the inclusion of the total space of the negative
+normal bundle $`\nu^-` into the normal bundle carries its unit disc-sphere pair onto the negative
+disc-sphere pair $`(D_{\varepsilon}, S_{\varepsilon})`. -/
 private def discSpherePairIso (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     letI := h.negativeNormalNorm hn g hε
@@ -399,7 +445,7 @@ private def discSpherePairIso (hε : 0 < ε) :
       ext : 2
       exacts [eS.apply_symm_apply _, eD.apply_symm_apply _] }
 
-/-- The first component of `discSpherePairIso` keeps the underlying normal vector. -/
+/-- The first component of {name}`discSpherePairIso` keeps the underlying normal vector. -/
 private theorem coe_discSpherePairIso_hom_fst_apply (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     letI := h.negativeNormalNorm hn g hε
@@ -408,7 +454,7 @@ private theorem coe_discSpherePairIso_hom_fst_apply (hε : 0 < ε) :
       (TopPair.Hom.fst (h.discSpherePairIso hn P g r hε).hom v).val = ⟨v.val.proj, v.val.snd⟩ :=
   fun _ ↦ coe_subbundleTotalSpaceHomeomorph_apply ..
 
-/-- The second component of `discSpherePairIso` keeps the underlying normal vector. -/
+/-- The second component of {name}`discSpherePairIso` keeps the underlying normal vector. -/
 private theorem coe_discSpherePairIso_hom_snd_apply (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     letI := h.negativeNormalNorm hn g hε
@@ -417,8 +463,8 @@ private theorem coe_discSpherePairIso_hom_snd_apply (hε : 0 < ε) :
       (TopPair.Hom.snd (h.discSpherePairIso hn P g r hε).hom v).val = ⟨v.val.proj, v.val.snd⟩ :=
   fun _ ↦ coe_subbundleTotalSpaceHomeomorph_apply ..
 
-/-- The inclusion of the negative disc-sphere pair into the Thom pair of `ν⁻` is the disc-sphere
-pair of the norms `negativeNormalNorm`, read through `discSpherePairIso`. -/
+/-- The inclusion of the negative disc-sphere pair into the Thom pair of $`\nu^-` is the disc-sphere
+pair of the norms {name}`negativeNormalNorm`, read through {name}`discSpherePairIso`. -/
 private theorem discSpherePairIso_hom_comp_negativeDiscThomPairMap (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
     letI := h.negativeNormalNorm hn g hε
@@ -440,11 +486,11 @@ private theorem discSpherePairIso_hom_comp_negativeDiscThomPairMap (hε : 0 < ε
       (congrArg ι (gaugeDiscSpherePairMap_fst_apply hρ x)).symm)
 
 /-- The hypotheses of the attachment theorems
-`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle` and
-`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles` for the disc-sphere
-pair of the norms `negativeNormalNorm`, given those of an attachment of the negative disc bundle:
-the composite with `discSpherePairIso` is a closed embedding meeting `X` only along the sphere
-bundle, with the same range as `φ`. -/
+{name}`TauCeti.isIso_singularHomologyMap_of_attach_gaugeDiscBundle` and
+{name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles` for the
+disc-sphere pair of the norms {name}`negativeNormalNorm`, given those of an attachment of the
+negative disc bundle: the composite with {name}`discSpherePairIso` is a closed embedding meeting
+{lean}`X` only along the sphere bundle, with the same range as {lean}`φ`. -/
 private theorem attach_discSpherePairIso_hom_comp (hε : 0 < ε) {Z : Type u} [TopologicalSpace Z]
     {X : Set Z} (φ : h.negativeDiscSpherePair hn P g ε ⟶ TopPair.ofSubset (X := TopCat.of Z) X)
     (hφ : IsClosedEmbedding (TopPair.Hom.fst φ))
@@ -475,8 +521,8 @@ private theorem attach_discSpherePairIso_hom_comp (hε : 0 < ε) {Z : Type u} [T
   rw [h.coe_discSpherePairIso_hom_fst_apply hn P g r hε v] at hv'
   exact mem_gaugeSphereBundle.2 ((h.norm_negativeNormalNorm_eq_one_iff hn g hε _).2 hv')
 
-/-- The isomorphism `discSpherePairIso` induces isomorphisms on relative singular cohomology, by
-functoriality of `TopPair.singularCohomologyFunctor`. -/
+/-- The isomorphism {name}`discSpherePairIso` induces isomorphisms on relative singular cohomology,
+by functoriality of {name}`TopPair.singularCohomologyFunctor`. -/
 private theorem isIso_singularCohomologyMap_discSpherePairIso_hom (hε : 0 < ε) {C : Type*}
     [Category C] [HasCoproducts.{u} C] [Abelian C] (R : C) (K : Type*) [Ring K] [Linear K C]
     (N : C) (k : ℕ) :
@@ -492,8 +538,8 @@ section Thom
 variable {P} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J 1 S]
 
-/-- With the norms `negativeNormalNorm`, the fibre norm is continuous on the total space of the
-negative normal bundle. -/
+/-- With the norms {name}`negativeNormalNorm`, the fibre norm is continuous on the total space of
+the negative normal bundle. -/
 theorem continuous_norm_negativeNormalNorm
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε : 0 < ε) :
     letI := subbundleTopology P (F' := Fin r → ℝ) (h.negativeNormalSpace hn g)
@@ -509,12 +555,14 @@ theorem continuous_norm_negativeNormalNorm
   exact ((((h.continuous_normalHessian_apply_self hn hdim).comp hι.continuous).const_mul
     _).neg.div_const _).sqrt
 
-/-- **The negative disc-sphere pair computes the homology of the Thom pair of `ν⁻`.** Let `i` be
-a critical submanifold of `f`, let `g` be a fibre metric on its normal bundle, and suppose that the
-negative normal spaces have continuous local frames of size `r`, so that they form a vector
-bundle `ν⁻` of rank `r`. Then for `ε > 0` the inclusion `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` of the negative
-disc-sphere pair into the Thom pair induces isomorphisms `Hₖ(D_ε, S_ε) ≅ Hₖ(ν⁻, ν⁻₀)` on relative
-singular homology, with coefficients in any abelian category with coproducts, in every degree. -/
+/-- *The negative disc-sphere pair computes the homology of the Thom pair of $`\nu^-`.* Let
+{lean}`i` be a critical submanifold of {lean}`f`, let {lean}`g` be a fibre metric on its normal
+bundle, and suppose that the negative normal spaces have continuous local frames of size {lean}`r`,
+so that they form a vector bundle $`\nu^-` of rank {lean}`r`. Then for $`\varepsilon > 0` the
+inclusion $`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` of the negative
+disc-sphere pair into the Thom pair induces isomorphisms
+$`H_k(D_{\varepsilon}, S_{\varepsilon}) \cong H_k(\nu^-, \nu^-_0)` on relative singular homology,
+with coefficients in any abelian category with coproducts, in every degree. -/
 theorem isIso_singularHomologyMap_negativeDiscThomPairMap
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -535,10 +583,11 @@ theorem isIso_singularHomologyMap_negativeDiscThomPairMap
   exact IsIso.of_isIso_comp_left
     (TopPair.singularHomologyMap (h.discSpherePairIso hn P g r hε).hom R k) _
 
-/-- **The negative disc-sphere pair computes the cohomology of the Thom pair of `ν⁻`.** Under the
-hypotheses of `isIso_singularHomologyMap_negativeDiscThomPairMap`, the inclusion
-`(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` induces isomorphisms `Hᵏ(ν⁻, ν⁻₀) ≅ Hᵏ(D_ε, S_ε)` on relative singular
-cohomology, with arbitrary coefficients, in every degree. -/
+/-- *The negative disc-sphere pair computes the cohomology of the Thom pair of $`\nu^-`.* Under the
+hypotheses of {name}`isIso_singularHomologyMap_negativeDiscThomPairMap`, the inclusion
+$`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` induces isomorphisms
+$`H^k(\nu^-, \nu^-_0) \cong H^k(D_{\varepsilon}, S_{\varepsilon})` on relative singular cohomology,
+with arbitrary coefficients, in every degree. -/
 theorem isIso_singularCohomologyMap_negativeDiscThomPairMap
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -560,12 +609,14 @@ theorem isIso_singularCohomologyMap_negativeDiscThomPairMap
   rwa [← h.discSpherePairIso_hom_comp_negativeDiscThomPairMap hn P g r hε hρ,
     TopPair.singularCohomologyMap_comp, isIso_comp_right_iff] at this
 
-/-- **Attaching the negative disc bundle induces isomorphisms on relative homology.** Let `Z` be
-obtained from a closed subset `X` by attaching the negative disc bundle `D_ε`, `ε > 0`, along
-`S_ε`: a map of pairs `φ : (D_ε, S_ε) ⟶ (Z, X)` which is a closed embedding of `D_ε`, sends a
-point of `D_ε` into `X` only if it lies in `S_ε`, and whose image covers `Z` together with `X`.
-Then `φ` induces isomorphisms `Hₖ(D_ε, S_ε) ≅ Hₖ(Z, X)` on relative singular homology, with
-coefficients in any abelian category with coproducts, in every degree. -/
+/-- *Attaching the negative disc bundle induces isomorphisms on relative homology.* Let {lean}`Z` be
+obtained from a closed subset {lean}`X` by attaching the negative disc bundle $`D_{\varepsilon}`,
+$`\varepsilon > 0`, along $`S_{\varepsilon}`: a map of pairs
+$`\varphi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (Z, X)` which is a closed embedding
+of $`D_{\varepsilon}`, sends a point of $`D_{\varepsilon}` into {lean}`X` only if it lies in
+$`S_{\varepsilon}`, and whose image covers {lean}`Z` together with {lean}`X`. Then {lean}`φ` induces
+isomorphisms $`H_k(D_{\varepsilon}, S_{\varepsilon}) \cong H_k(Z, X)` on relative singular homology,
+with coefficients in any abelian category with coproducts, in every degree. -/
 theorem isIso_singularHomologyMap_of_attach_negativeDiscBundle
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -593,10 +644,11 @@ theorem isIso_singularHomologyMap_of_attach_negativeDiscBundle
   exact IsIso.of_isIso_comp_left
     (TopPair.singularHomologyMap (h.discSpherePairIso hn P g r hε).hom R k) _
 
-/-- **Attaching the negative disc bundle induces isomorphisms on relative cohomology.** Under the
-hypotheses of `isIso_singularHomologyMap_of_attach_negativeDiscBundle`, the map of pairs
-`φ : (D_ε, S_ε) ⟶ (Z, X)` induces isomorphisms `Hᵏ(Z, X) ≅ Hᵏ(D_ε, S_ε)` on relative singular
-cohomology, with arbitrary coefficients, in every degree. -/
+/-- *Attaching the negative disc bundle induces isomorphisms on relative cohomology.* Under the
+hypotheses of {name}`isIso_singularHomologyMap_of_attach_negativeDiscBundle`, the map of pairs
+$`\varphi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (Z, X)` induces isomorphisms
+$`H^k(Z, X) \cong H^k(D_{\varepsilon}, S_{\varepsilon})` on relative singular cohomology, with
+arbitrary coefficients, in every degree. -/
 theorem isIso_singularCohomologyMap_of_attach_negativeDiscBundle
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -702,27 +754,29 @@ private theorem exists_isIso_negativeNormalGauge [T2Space M] [CompactSpace S]
   · have h₁ := hcohom R k N n
     rwa [isIso_biproductLift_iff_of_unique] at h₁
 
-/-- **Every Morse–Bott normal form attaches the disc bundle of the negative normal bundle across the
-level of a compact Morse–Bott submanifold.** Let `i : S → M` be a nondegenerate critical
-submanifold of a smooth function `f` on a Hausdorff, finite-dimensional, boundaryless manifold,
-with `S` compact and Morse index `r` at every point of `i`, and let `g` be a smooth fibre metric on
-its normal bundle. Give the total space of the negative normal spaces relative to `g`, labelled by
-any model fibre `F'`, the topology of a subspace of the normal bundle; with the label `Fin r → ℝ`
-they form a vector bundle `ν⁻` of rank `r` over `S`
-(`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`). Let `Θ` be any smooth partial
-diffeomorphism from the total space of the normal bundle to `M`, defined on the zero section and
-sending it to `i`, which puts `f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on
-its source.
+/-- *Every Morse–Bott normal form attaches the disc bundle of the negative normal bundle across the
+level of a compact Morse–Bott submanifold.* Let $`i : S \to M` be a nondegenerate critical
+submanifold of a smooth function {lean}`f` on a Hausdorff, finite-dimensional, boundaryless
+manifold, with {lean}`S` compact and Morse index {lean}`r` at every point of {lean}`i`, and let
+{lean}`g` be a smooth fibre metric on its normal bundle. Give the total space of the negative normal
+spaces relative to {lean}`g`, labelled by any model fibre {lean}`F'`, the topology of a subspace of
+the normal bundle; with the label {lean}`Fin r → ℝ` they form a vector bundle $`\nu^-` of rank
+{lean}`r` over {lean}`S` ({name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`). Let
+{lean}`Θ` be any smooth partial diffeomorphism from the total space of the normal bundle to
+{lean}`M`, defined on the zero section and sending it to {lean}`i`, which puts {lean}`f` in the
+Morse–Bott normal form $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on `i`. Then the negative disc
-bundle `D_ε` lies in the source of `Θ`, and the characteristic map
-`(D_ρ(ν⁻), S_ρ(ν⁻)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of `Θ`, from the disc-sphere pair of the gauge
-`ρ = IsCriticalSubmanifold.negativeNormalGauge` of size `ε` on `ν⁻`
-(`IsCriticalSubmanifold.negativeDiscCharacteristicMap`), is an isomorphism on relative singular
-homology, with coefficients in any abelian category with coproducts, in every degree. The label
-`F'` only names the total space, for instance `Fin r → ℝ`, or a model fibre in the universe of `M`
-as the orientation-twisted homology of disc-sphere pairs requires. -/
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on {lean}`i`. Then the negative disc bundle
+$`D_{\varepsilon}` lies in the source of {lean}`Θ`, and the characteristic map
+$`(D_{\rho}(\nu^-), S_{\rho}(\nu^-)) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of {lean}`Θ`, from the disc-sphere pair of the gauge $`\rho` =
+{name}`IsCriticalSubmanifold.negativeNormalGauge` of size $`\varepsilon` on $`\nu^-`
+({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`), is an isomorphism on relative
+singular homology, with coefficients in any abelian category with coproducts, in every degree. The
+label {lean}`F'` only names the total space, for instance {lean}`Fin r → ℝ`, or a model fibre in the
+universe of {lean}`M` as the orientation-twisted homology of disc-sphere pairs requires. -/
 theorem exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap [T2Space M]
     [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -764,14 +818,15 @@ theorem exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap [T2Space 
     hn h.toIsCriticalSubmanifold g.toRiemannianMetric F' (Fin r → ℝ)]
   infer_instance
 
-/-- **Every Morse–Bott normal form attaches the disc bundle of the negative normal bundle across the
-level of a compact Morse–Bott submanifold, in cohomology.** Under the hypotheses of
-`exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`, there is an `ε₀ > 0` such that for
-`0 < ε < ε₀` with the band `f⁻¹[c - ε, c + ε]` compact and all its critical points on `i`, the
-negative disc bundle `D_ε` lies in the source of `Θ`, and the characteristic map
-`(D_ρ(ν⁻), S_ρ(ν⁻)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of `Θ`
-(`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) is an isomorphism on relative singular
-cohomology, with arbitrary coefficients, in every degree. -/
+/-- *Every Morse–Bott normal form attaches the disc bundle of the negative normal bundle across the
+level of a compact Morse–Bott submanifold, in cohomology.* Under the hypotheses of
+{name}`exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`, there is an
+$`\varepsilon_0 > 0` such that for $`0 < \varepsilon < \varepsilon_0` with the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and all its critical points on {lean}`i`, the
+negative disc bundle $`D_{\varepsilon}` lies in the source of {lean}`Θ`, and the characteristic map
+$`(D_{\rho}(\nu^-), S_{\rho}(\nu^-)) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of {lean}`Θ` ({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) is an isomorphism on
+relative singular cohomology, with arbitrary coefficients, in every degree. -/
 theorem exists_isIso_singularCohomologyMap_negativeDiscCharacteristicMap [T2Space M]
     [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -812,10 +867,10 @@ theorem exists_isIso_singularCohomologyMap_negativeDiscCharacteristicMap [T2Spac
     hn h.toIsCriticalSubmanifold g.toRiemannianMetric F' (Fin r → ℝ)]
   infer_instance
 
-/-- A compact band `f⁻¹[a, b]` around the level `c` of a compact Morse–Bott submanifold, holding no
-other critical points, contains a narrow band `f⁻¹[c - ε, c + ε]` across which a Morse–Bott normal
-form attaches the disc bundle of the negative normal bundle, through a map of pairs which is an
-isomorphism on relative singular homology and cohomology. -/
+/-- A compact band $`f^{-1}[a, b]` around the level {lean}`c` of a compact Morse–Bott submanifold,
+holding no other critical points, contains a narrow band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+across which a Morse–Bott normal form attaches the disc bundle of the negative normal bundle,
+through a map of pairs which is an isomorphism on relative singular homology and cohomology. -/
 private theorem exists_isIso_negativeNormalGauge_of_band [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -858,19 +913,19 @@ private theorem exists_isIso_negativeNormalGauge_of_band [T2Space M]
     fun x hx ↦ hcrit ⟨hx.1, hε' hx.2⟩
   exact ⟨ε, hε, (hεm.trans_le (min_le_right _ _)).le, _, hψ⟩
 
-/-- **The relative homology across the level of a compact Morse–Bott submanifold is that of the
-Thom pair of its negative normal bundle.** Let `i : S → M` be a nondegenerate critical submanifold
-of a smooth function `f` on a Hausdorff, second-countable, finite-dimensional, boundaryless
-manifold, with `S` nonempty, `f = c` along `i` and Morse index `r` at every point of `i`, and let
-`g` be a smooth fibre metric on its normal bundle. Let `a < c < b` be such that the band
-`f⁻¹[a, b]` is compact and all its critical points lie on `i`. Give the total space of the
-negative normal spaces relative to `g` the topology of a subspace of the normal bundle; with it
-they form a vector bundle `ν⁻` of rank `r` over `S`
-(`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
+/-- *The relative homology across the level of a compact Morse–Bott submanifold is that of the Thom
+pair of its negative normal bundle.* Let $`i : S \to M` be a nondegenerate critical submanifold of a
+smooth function {lean}`f` on a Hausdorff, second-countable, finite-dimensional, boundaryless
+manifold, with {lean}`S` nonempty, $`f = c` along {lean}`i` and Morse index {lean}`r` at every point
+of {lean}`i`, and let {lean}`g` be a smooth fibre metric on its normal bundle. Let $`a < c < b` be
+such that the band $`f^{-1}[a, b]` is compact and all its critical points lie on {lean}`i`. Give the
+total space of the negative normal spaces relative to {lean}`g` the topology of a subspace of the
+normal bundle; with it they form a vector bundle $`\nu^-` of rank {lean}`r` over {lean}`S`
+({name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
 
-Then the relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to the relative homology
-`Hₙ(ν⁻, ν⁻₀)` of the Thom pair of `ν⁻`, with `ν⁻₀` the complement of the zero section, for
-coefficients in any abelian category with coproducts and in every degree. -/
+Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to the relative
+homology $`H_n(\nu^-, \nu^-_0)` of the Thom pair of $`\nu^-`, with $`\nu^-_0` the complement of the
+zero section, for coefficients in any abelian category with coproducts and in every degree. -/
 theorem nonempty_singularHomology_sublevelPair_iso_thomPair [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -914,20 +969,22 @@ theorem nonempty_singularHomology_sublevelPair_iso_thomPair [T2Space M]
     (@asIso _ _ _ _ _ (hφ R n)).symm ≪≫
     asIso (TopPair.singularHomologyMap (gaugeDiscSpherePairMap hρ) R n)⟩
 
-/-- **Attaching the negative disc bundle through a normal form gives the homology of the Thom pair
-of the negative normal bundle.** Let `i : S → M` be a compact nondegenerate critical submanifold of
-a smooth function `f` on a Hausdorff manifold, with Morse index `r` at every point of `i`, let `g`
-be a smooth fibre metric on its normal bundle and `ε > 0`, and let `Θ` be a map from the total
-space of the normal bundle to `M` which is continuous and injective on the negative disc bundle
-`D_ε` and puts `f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)` there. Give the
-total space of the negative normal spaces relative to `g` the topology of a subspace of the normal
-bundle; with it they form a vector bundle `ν⁻` of rank `r` over `S`
-(`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
+/-- *Attaching the negative disc bundle through a normal form gives the homology of the Thom pair of
+the negative normal bundle.* Let $`i : S \to M` be a compact nondegenerate critical submanifold of a
+smooth function {lean}`f` on a Hausdorff manifold, with Morse index {lean}`r` at every point of
+{lean}`i`, let {lean}`g` be a smooth fibre metric on its normal bundle and $`\varepsilon > 0`, and
+let {lean}`Θ` be a map from the total space of the normal bundle to {lean}`M` which is continuous
+and injective on the negative disc bundle $`D_{\varepsilon}` and puts {lean}`f` in the Morse–Bott
+normal form $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there. Give the total
+space of the negative normal spaces relative to {lean}`g` the topology of a subspace of the normal
+bundle; with it they form a vector bundle $`\nu^-` of rank {lean}`r` over {lean}`S`
+({name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
 
-Then the relative homology `Hₙ({f ≤ c - ε} ∪ Θ (D_ε), {f ≤ c - ε})` of the lower sublevel with
-`D_ε` attached through `Θ` is isomorphic to the relative homology `Hₙ(ν⁻, ν⁻₀)` of the Thom pair of
-`ν⁻`, with `ν⁻₀` the complement of the zero section, for coefficients in any abelian category with
-coproducts and in every degree. -/
+Then the relative homology
+$`H_n(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\})` of the
+lower sublevel with $`D_{\varepsilon}` attached through {lean}`Θ` is isomorphic to the relative
+homology $`H_n(\nu^-, \nu^-_0)` of the Thom pair of $`\nu^-`, with $`\nu^-_0` the complement of the
+zero section, for coefficients in any abelian category with coproducts and in every degree. -/
 theorem nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair [T2Space M]
     [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -1006,11 +1063,12 @@ theorem nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair [T
       asIso (TopPair.singularHomologyMap (IsCriticalSubmanifold.negativeDiscThomPairMap
         (h := h.toIsCriticalSubmanifold) (P := P) (g := g.toRiemannianMetric) hn r hε) R n)⟩
 
-/-- **The relative cohomology across the level of a compact Morse–Bott submanifold is that of the
-Thom pair of its negative normal bundle.** Under the hypotheses of
-`nonempty_singularHomology_sublevelPair_iso_thomPair`, the relative singular cohomology
-`Hⁿ({f ≤ b}, {f ≤ a})` is isomorphic to the relative cohomology `Hⁿ(ν⁻, ν⁻₀)` of the Thom pair of
-the negative normal bundle `ν⁻`, with arbitrary coefficients and in every degree. -/
+/-- *The relative cohomology across the level of a compact Morse–Bott submanifold is that of the
+Thom pair of its negative normal bundle.* Under the hypotheses of
+{name}`nonempty_singularHomology_sublevelPair_iso_thomPair`, the relative singular cohomology
+$`H^n(\{f \le b\}, \{f \le a\})` is isomorphic to the relative cohomology $`H^n(\nu^-, \nu^-_0)` of
+the Thom pair of the negative normal bundle $`\nu^-`, with arbitrary coefficients and in every
+degree. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_thomPair [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -1089,11 +1147,14 @@ omit [Finite ι] [∀ a, FiniteDimensional ℝ (E' a)] [∀ a, IsManifold (J a) 
   [∀ a, NormedAddCommGroup (P a)] [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)] in
 include hφ hφX hdisj hφcover in
 /-- The hypotheses of the attachment theorems for finite families of gauge disc bundles
-(`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles` and
-`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles`) for the disc-sphere
-pairs of the norms `negativeNormalNorm`, given those of an attachment of the negative disc bundles:
-the composites with `discSpherePairIso` are closed embeddings meeting `X` only along the sphere
-bundles, with pairwise disjoint images outside `X`, covering `Z` together with `X`. -/
+({name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_gaugeDiscBundles` and
+{name}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_gaugeDiscBundles`) for the
+disc-sphere pairs of the norms
+{name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalNorm)}`negativeNormalNorm`,
+given those of an attachment of the negative disc bundles: the composites with
+{name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.discSpherePairIso)}`discSpherePairIso`
+are closed embeddings meeting {lean}`X` only along the sphere bundles, with pairwise disjoint images
+outside {lean}`X`, covering {lean}`Z` together with {lean}`X`. -/
 private theorem attach_discSpherePairIso_hom_comp_family :
     letI : ∀ a, TopologicalSpace
         (TotalSpace (Fin (r a) → ℝ) fun s ↦ (h a).negativeNormalSpace hn (g a) s) :=
@@ -1124,16 +1185,18 @@ private theorem attach_discSpherePairIso_hom_comp_family :
     (congrArg (X ∪ ·) (iUnion_congr h₃)).trans hφcover⟩
 
 include hdim hV hε hX hφ hφX hdisj hφcover in
-/-- **Attaching the negative disc bundles of finitely many critical submanifolds induces direct-sum
-isomorphisms on relative homology.** Let `i a : S a → M`, for `a` in a finite index type, be
-critical submanifolds of `f`, each modelled on its own space, with fibre metrics `g a` on their
-normal bundles for which the negative normal spaces form vector bundles `ν⁻ a` of rank `r a`. Let
-`Z` be obtained from a closed subset `X` by attaching the negative disc bundles `D a ε`, `ε > 0`,
-along their boundaries `S a ε`: maps of pairs `φ a : (D a ε, S a ε) ⟶ (Z, X)` which are closed
-embeddings of `D a ε`, send a point of `D a ε` into `X` only if it lies in `S a ε`, have pairwise
-disjoint images outside `X`, and cover `Z` together with `X`. Then the maps `φ a` induce an
-isomorphism `⨁ a, Hₖ(D a ε, S a ε) ≅ Hₖ(Z, X)` on relative singular homology, with coefficients in
-any abelian category with coproducts, in every degree. -/
+/-- *Attaching the negative disc bundles of finitely many critical submanifolds induces direct-sum
+isomorphisms on relative homology.* Let $`i a : S a \to M`, for $`a` in a finite index type, be
+critical submanifolds of {lean}`f`, each modelled on its own space, with fibre metrics $`g(a)` on
+their normal bundles for which the negative normal spaces form vector bundles $`\nu^- a` of rank
+$`r(a)`. Let {lean}`Z` be obtained from a closed subset {lean}`X` by attaching the negative disc
+bundles $`D a \varepsilon`, $`\varepsilon > 0`, along their boundaries $`S a \varepsilon`: maps of
+pairs $`\varphi a : (D a \varepsilon, S a \varepsilon) \longrightarrow (Z, X)` which are closed
+embeddings of $`D a \varepsilon`, send a point of $`D a \varepsilon` into {lean}`X` only if it lies
+in $`S a \varepsilon`, have pairwise disjoint images outside {lean}`X`, and cover {lean}`Z` together
+with {lean}`X`. Then the maps $`\varphi a` induce an isomorphism
+$`\bigoplus a, H_k(D a \varepsilon, S a \varepsilon) \cong H_k(Z, X)` on relative singular homology,
+with coefficients in any abelian category with coproducts, in every degree. -/
 theorem isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles
     {C : Type*} [Category C] [HasCoproducts.{u} C] [Abelian C] [HasFiniteBiproducts C] (R : C)
     (k : ℕ) :
@@ -1165,11 +1228,12 @@ theorem isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles
     ((h a).discSpherePairIso hn (P a) (g a) (r a) hε).hom R k) _
 
 include hdim hV hε hX hφ hφX hdisj hφcover in
-/-- **Attaching the negative disc bundles of finitely many critical submanifolds induces direct-sum
-isomorphisms on relative cohomology.** Under the hypotheses of
-`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles`, the maps
-`φ a : (D a ε, S a ε) ⟶ (Z, X)` induce an isomorphism `Hᵏ(Z, X) ≅ ⨁ a, Hᵏ(D a ε, S a ε)` on
-relative singular cohomology, with arbitrary coefficients, in every degree. -/
+/-- *Attaching the negative disc bundles of finitely many critical submanifolds induces direct-sum
+isomorphisms on relative cohomology.* Under the hypotheses of
+{name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_attach_negativeDiscBundles`, the maps
+$`\varphi a : (D a \varepsilon, S a \varepsilon) \longrightarrow (Z, X)` induce an isomorphism
+$`H^k(Z, X) \cong \bigoplus a, H^k(D a \varepsilon, S a \varepsilon)` on relative singular
+cohomology, with arbitrary coefficients, in every degree. -/
 theorem isIso_biproductLift_singularCohomologyMap_of_attach_negativeDiscBundles
     {C : Type*} [Category C] [HasCoproducts.{u} C] [Abelian C] (R : C) (K : Type*) [Ring K]
     [Linear K C] (N : C) (k : ℕ) :
@@ -1214,20 +1278,20 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The relative homology across a level of finitely many Morse–Bott submanifolds is the sum of
-the homologies of the Thom pairs of their negative normal bundles.** Let `i j : S j → M`, for `j`
-in a finite index type, be nondegenerate critical submanifolds of a smooth function `f` on a
+/-- *The relative homology across a level of finitely many Morse–Bott submanifolds is the sum of the
+homologies of the Thom pairs of their negative normal bundles.* Let $`i j : S j \to M`, for $`j` in
+a finite index type, be nondegenerate critical submanifolds of a smooth function {lean}`f` on a
 Hausdorff, second-countable, finite-dimensional, boundaryless manifold, each modelled on its own
-boundaryless model, with `S j` compact and nonempty, pairwise disjoint images, `f = c` along each
-of them and Morse index `r j` at every point of `i j`. Let `g j` be a smooth fibre metric on the
-normal bundle of `i j`, and give the total space of the negative normal spaces relative to `g j`
-the topology of a subspace of the normal bundle, so that they form a vector bundle `ν⁻ j` of rank
-`r j` over `S j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all its critical
-points lie on the submanifolds.
+boundaryless model, with $`S(j)` compact and nonempty, pairwise disjoint images, $`f = c` along each
+of them and Morse index $`r(j)` at every point of $`i(j)`. Let $`g(j)` be a smooth fibre metric on
+the normal bundle of $`i(j)`, and give the total space of the negative normal spaces relative to
+$`g(j)` the topology of a subspace of the normal bundle, so that they form a vector bundle
+$`\nu^- j` of rank $`r(j)` over $`S(j)`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]`
+is compact and all its critical points lie on the submanifolds.
 
-Then the relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to the coproduct over `j`
-of the relative homologies `Hₙ(ν⁻ j, (ν⁻ j)₀)` of the Thom pairs, for coefficients in any abelian
-category with coproducts and in every degree. -/
+Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to the coproduct
+over $`j` of the relative homologies $`H_n(\nu^- j, (\nu^- j)_0)` of the Thom pairs, for
+coefficients in any abelian category with coproducts and in every degree. -/
 theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -1269,21 +1333,22 @@ theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPai
       (g j) (hr j) hε.1 ((Θ j).contMDiffOn_toFun.continuousOn.mono (hD j))
       ((Θ j).injOn.mono (hD j)) (fun x hx ↦ hΘf j x (hD j hx)) R n).some⟩
 
-/-- **The relative homology across a critical level of a Morse–Bott function is the sum of the
-homologies of the Thom pairs of the negative normal bundles on that level.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff
-second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
-boundaryless models and Morse index `r j` at every point of `i j`, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Give the total space of the negative normal spaces relative to
-`g j` the topology of a subspace of the normal bundle, so that they form a vector bundle `ν⁻ j` of
-rank `r j` over `S j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is its
-only critical value, and index the pieces on the level `f = c` by `{j // ∀ s, f (i j s) = c}`; they
-lie in the band, so they are finitely many and compact.
+/-- *The relative homology across a critical level of a Morse–Bott function is the sum of the
+homologies of the Thom pairs of the negative normal bundles on that level.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on
+a Hausdorff second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
+boundaryless models and Morse index $`r(j)` at every point of $`i(j)`, and let $`g(j)` be a smooth
+fibre metric on the normal bundle of $`i(j)`. Give the total space of the negative normal spaces
+relative to $`g(j)` the topology of a subspace of the normal bundle, so that they form a vector
+bundle $`\nu^- j` of rank $`r(j)` over $`S(j)`. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and {lean}`c` is its only critical value, and index the pieces on the
+level $`f = c` by {lean}`{j // ∀ s, f (i j s) = c}`; they lie in the band, so they are finitely many
+and compact.
 
-Then the relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to the coproduct over the
-pieces on the level `c` of the relative homologies `Hₙ(ν⁻ j, (ν⁻ j)₀)` of their Thom pairs, for
-coefficients in any abelian category with coproducts and in every degree. If `c` is not a critical
-value there are no such pieces, and the coproduct is zero. -/
+Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to the coproduct
+over the pieces on the level {lean}`c` of the relative homologies $`H_n(\nu^- j, (\nu^- j)_0)` of
+their Thom pairs, for coefficients in any abelian category with coproducts and in every degree. If
+{lean}`c` is not a critical value there are no such pieces, and the coproduct is zero. -/
 theorem IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a b c : ℝ} (hac : a < c) (hcb : c < b)

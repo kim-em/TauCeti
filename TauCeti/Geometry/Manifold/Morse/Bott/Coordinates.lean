@@ -7,54 +7,61 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Hessian in normal-bundle coordinates
 
-Let `i : S → M` be a critical submanifold of a function `f` on a boundaryless manifold. Its normal
-Hessian `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian` is a symmetric bilinear form
-on each normal space `TangentSpace I (i s) ⧸ range (mfderiv J I i s)`, the fibre of the normal
-bundle of `i` (`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`). This file shows that these forms
-make up a `C^k` family of bilinear forms on the normal bundle when `f` is `C^{k+2}` along the
-submanifold: read in the local trivializations of the normal bundle, the normal Hessian is a
-`C^k` map into the symmetric bilinear forms on the fibre model `P`. For a Morse–Bott submanifold
+Let $`i : S \to M` be a critical submanifold of a function $`f` on a boundaryless manifold. Its
+normal Hessian {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian` is a symmetric
+bilinear form on each normal space
+$`T_{i(s)}M / \operatorname{range}(\operatorname{mfderiv}(J, I, i, s))`, the fibre of the normal
+bundle of $`i` ({name}`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`). This file shows that these
+forms make up a $`C^k` family of bilinear forms on the normal bundle when $`f` is $`C^{k+2}` along
+the submanifold: read in the local trivializations of the normal bundle, the normal Hessian is a
+$`C^k` map into the symmetric bilinear forms on the fibre model $`P`. For a Morse–Bott submanifold
 these forms are moreover nondegenerate.
 
-The computation is explicit. The inverse normal coordinates at `s₀` send `w : P` to the normal
-class of the ambient tangent vector whose coordinates in the tangent chart at `i s₀` are `B w`,
-for a fixed linear map `B : P →L[ℝ] E`
-(`TauCeti.SmoothEmbedding.exists_normalSpaceTrivialization_symm_apply`). At a critical point the
-critical Hessian, evaluated on vectors given by their coordinates in the tangent chart at `i s₀`,
-is the second derivative of the coordinate expression of `f` in the extended chart at `i s₀`
-(`TauCeti.criticalHessian_trivializationAt_symm_apply`). So, with `φ = extChartAt I (i s₀)`, the
-normal Hessian at `s` in these coordinates is
+The computation is explicit. The inverse normal coordinates at $`s_0` send $`w : P` to the normal
+class of the ambient tangent vector whose coordinates in the tangent chart at $`i s_0` are $`B w`,
+for a fixed continuous $`\mathbb{R}`-linear map $`B : P \to E`
+({name}`TauCeti.SmoothEmbedding.exists_normalSpaceTrivialization_symm_apply`). At a critical point
+the critical Hessian, evaluated on vectors given by their coordinates in the tangent chart at
+$`i s_0`, is the second derivative of the coordinate expression of $`f` in the extended chart at
+$`i s_0` ({name}`TauCeti.criticalHessian_trivializationAt_symm_apply`). So, with
+$`\varphi = \operatorname{extChartAt}(I, i(s_0))`, the normal Hessian at $`s` in these coordinates
+is
 
-`(u, v) ↦ D²(f ∘ φ⁻¹)(φ (i s)) (B u, B v)`,
+$`(u, v) \mapsto D^2(f \circ \varphi^{-1})(\varphi(i(s)))(B u, B v)`,
 
-which is `C^k` in `s` because `f ∘ φ⁻¹` is `C^{k+2}` and `i` is `C^k`.
+which is $`C^k` in $`s` because $`f \circ \varphi^{-1}` is $`C^{k+2}` and $`i` is $`C^k`.
 
 This is the regularity needed to split the normal bundle of a Morse–Bott submanifold into its
 positive and negative normal subbundles, by smooth spectral projections of the normal Hessian.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `IsCriticalSubmanifold.normalHessian_normalClass_trivializationAt_symm`: the normal Hessian on
-  normal classes of vectors given in a tangent chart.
-* `IsCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`: in each
-  normal-bundle trivialization, the normal Hessian is a `C^k` family of symmetric bilinear forms
-  on the fibre model.
-* `IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`: the quadratic form of the normal
-  Hessian is a `C^k` function on the total space of the normal bundle.
-* `IsCriticalSubmanifold.continuous_normalHessian_apply_self`: in particular it is continuous.
-* `IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`:
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_normalClass_trivializationAt_symm)}`IsCriticalSubmanifold.normalHessian_normalClass_trivializationAt_symm`:
+  the normal Hessian on normal classes of vectors given in a tangent chart.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization)}`IsCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`:
+  in each normal-bundle trivialization, the normal Hessian is a $`C^k` family of symmetric bilinear
+  forms on the fibre model.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.contMDiff_normalHessian_apply_self)}`IsCriticalSubmanifold.contMDiff_normalHessian_apply_self`:
+  the quadratic form of the normal Hessian is a $`C^k` function on the total space of the normal
+  bundle.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.continuous_normalHessian_apply_self)}`IsCriticalSubmanifold.continuous_normalHessian_apply_self`:
+  in particular it is continuous.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization)}`IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`:
   for a Morse–Bott submanifold these bilinear forms are nondegenerate.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
 -/
 
@@ -75,11 +82,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsCriticalSubmanifold
 
-/-- **The normal Hessian in a tangent chart.** At a point `i s` of a critical submanifold in the
-source of the preferred chart at `i s₀`, the normal Hessian, evaluated on the normal classes of the
-tangent vectors with coordinates `a` and `b` in the tangent-bundle trivialization at `i s₀`, is the
-second derivative at `i s` of the coordinate expression of `f` in the extended chart at `i s₀`,
-applied to `a` and `b`. -/
+/-- *The normal Hessian in a tangent chart.* At a point {lean}`i s` of a critical submanifold in the
+source of the preferred chart at {lean}`i s₀`, the normal Hessian, evaluated on the normal classes
+of the tangent vectors with coordinates {lean}`a` and {lean}`b` in the tangent-bundle trivialization
+at {lean}`i s₀`, is the second derivative at {lean}`i s` of the coordinate expression of {lean}`f`
+in the extended chart at {lean}`i s₀`, applied to {lean}`a` and {lean}`b`. -/
 theorem normalHessian_normalClass_trivializationAt_symm [I.Boundaryless] [IsManifold I 2 M]
     (h : i.IsCriticalSubmanifold f) {s₀ s : S} (hs : i s ∈ (chartAt H (i s₀)).source) (a b : E) :
     h.normalHessian hn s
@@ -93,11 +100,11 @@ theorem normalHessian_normalClass_trivializationAt_symm [I.Boundaryless] [IsMani
 variable [I.Boundaryless] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J 1 S]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The normal Hessian is a `C^k` family of bilinear forms on the normal bundle.** Let `i` be a
-critical submanifold of `f`, with `f` of class `C^{k+2}` at every point of the submanifold and
-`k ≤ n`. In the preferred normal-bundle trivialization at any point `s₀`, with fibre model `P`,
-the normal Hessian is given over the base set of the trivialization by a family of symmetric
-continuous bilinear forms on `P` which is `C^k` on the base set. -/
+/-- *The normal Hessian is a $`C^k` family of bilinear forms on the normal bundle.* Let {lean}`i` be
+a critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` at every point of the
+submanifold and $`k \le n`. In the preferred normal-bundle trivialization at any point {lean}`s₀`,
+with fibre model {lean}`P`, the normal Hessian is given over the base set of the trivialization by a
+family of symmetric continuous bilinear forms on {lean}`P` which is $`C^k` on the base set. -/
 theorem exists_contMDiffOn_normalHessian_normalSpaceTrivialization {k : ℕ∞ω}
     [IsManifold I (k + 2) M] (h : i.IsCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -139,10 +146,10 @@ theorem exists_contMDiffOn_normalHessian_normalSpaceTrivialization {k : ℕ∞ω
   · rw [← heq hs, ← heq hs, (h.isSymm_normalHessian hn s).eq]
 
 omit [IsManifold J 1 S] in
-/-- **The quadratic form of the normal Hessian is `C^k` on the normal bundle.** Let `i` be a
-critical submanifold of `f`, with `f` of class `C^{k+2}` at every point of the submanifold and
-`k + 1 ≤ n`. Then `v ↦ Hessₛ (v, v)`, for `v` in the normal space over `s`, is a `C^k` function on
-the total space of the normal bundle. -/
+/-- *The quadratic form of the normal Hessian is $`C^k` on the normal bundle.* Let {lean}`i` be a
+critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` at every point of the
+submanifold and $`k + 1 \le n`. Then $`v \mapsto \operatorname{Hess}_s(v, v)`, for $`v` in the
+normal space over $`s`, is a $`C^k` function on the total space of the normal bundle. -/
 theorem contMDiff_normalHessian_apply_self {k : ℕ∞ω} [IsManifold I (k + 2) M]
     [IsManifold J (k + 1) S] (h : i.IsCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -178,9 +185,9 @@ theorem contMDiff_normalHessian_apply_self {k : ℕ∞ω} [IsManifold I (k + 2) 
     (e.open_baseSet.mem_nhds hx₀)] with x hx
   rw [← (hQe x.proj hx (e x).2 (e x).2).1, e.symm_proj_apply x hx]
 
-/-- **The quadratic form of the normal Hessian is continuous on the normal bundle.** For a
-critical submanifold `i` of `f`, the function `v ↦ Hessₛ (v, v)`, for `v` in the normal space over
-`s`, is continuous on the total space of the normal bundle. -/
+/-- *The quadratic form of the normal Hessian is continuous on the normal bundle.* For a critical
+submanifold {lean}`i` of {lean}`f`, the function $`v \mapsto \operatorname{Hess}_s(v, v)`, for $`v`
+in the normal space over $`s`, is continuous on the total space of the normal bundle. -/
 theorem continuous_normalHessian_apply_self [IsManifold I 2 M] (h : i.IsCriticalSubmanifold f)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') :
     letI := i.normalSpaceFiberBundle hn hdim
@@ -201,12 +208,12 @@ namespace IsNondegenerateCriticalSubmanifold
 variable [I.Boundaryless] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J 1 S]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The normal Hessian of a Morse–Bott submanifold is a `C^k` family of nondegenerate bilinear
-forms on the normal bundle.** Let `i` be a nondegenerate critical submanifold of `f`, with `f` of
-class `C^{k+2}` at every point of the submanifold and `k ≤ n`. In the preferred normal-bundle
-trivialization at any point `s₀`, with fibre model `P`, the normal Hessian is given over the base
-set of the trivialization by a family of symmetric nondegenerate continuous bilinear forms on `P`
-which is `C^k` on the base set. -/
+/-- *The normal Hessian of a Morse–Bott submanifold is a $`C^k` family of nondegenerate bilinear
+forms on the normal bundle.* Let {lean}`i` be a nondegenerate critical submanifold of {lean}`f`,
+with {lean}`f` of class $`C^{k+2}` at every point of the submanifold and $`k \le n`. In the
+preferred normal-bundle trivialization at any point {lean}`s₀`, with fibre model {lean}`P`, the
+normal Hessian is given over the base set of the trivialization by a family of symmetric
+nondegenerate continuous bilinear forms on {lean}`P` which is $`C^k` on the base set. -/
 theorem exists_contMDiffOn_normalHessian_normalSpaceTrivialization {k : ℕ∞ω}
     [IsManifold I (k + 2) M] (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))

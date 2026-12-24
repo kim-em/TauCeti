@@ -8,84 +8,98 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.YSliceOrientation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the Y-slices near a Y-flow line broken at the root
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and linear in Morse charts `φp`, `φa` of `f₀`
-at critical points `p`, `a`, `φq` of `f₁` at `q` and `φr` of `f₂` at `r`. At a point `w` of the
-Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` the comparison map
-`C_{p,qr}(w) : Vp → Vq × Vr` (`TauCeti.IsAdaptedPseudoGradient.morseYComparison`) reads the
-unstable frame of `W^u_{X₀}(p)` through the normal coordinates of `W^s_{X₁}(q)` and of
-`W^s_{X₂}(r)`. Its kernel is the tangent space of the Y-slice, which
-`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation` orients.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and linear in Morse charts $`\varphi_p`,
+$`\varphi_a` of $`f_0` at critical points $`p`, $`a`, $`\varphi_q` of $`f_1` at $`q` and
+$`\varphi_r` of $`f_2` at $`r`. At a point $`w` of the Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` the comparison map
+$`C_{p,qr}(w) : V_p \to V_q \times V_r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseYComparison`)
+reads the unstable frame of $`W^u_{X_0}(p)` through the normal coordinates of $`W^s_{X_1}(q)` and of
+$`W^s_{X_2}(r)`. Its kernel is the tangent space of the Y-slice, which
+{name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation` orients.
 
-When `ind p = ind q + ind r + 1` the Y-slice is one-dimensional, and some of its arcs break at
-the root: they accumulate on configurations `(y₀, z₀)` of a trajectory of `X₀` from `p` to a
-critical point `a` with `ind a = ind q + ind r` through `y₀`, and a point `z₀` of the rigid
-Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the Y-flow lines broken at the root of
-`TauCeti.morseRootBrokenDiagonalSet`. Such a configuration carries the product `ε(y₀) ε(z₀)` of the
-sign of the trajectory (`TauCeti.IsAdaptedPseudoGradient.trajectorySign`) and of the sign of the
-Y-flow line (`TauCeti.IsAdaptedPseudoGradient.morseYSign`), which is the sign
-`TauCeti.IsAdaptedPseudoGradient.morseRootBrokenDiagonalSign` counted by `Δ ∘ ∂` in the chain-map
-identity of the integral Morse diagonal. This file compares the orientation of the arcs near such a
-configuration with that sign, as `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken` does
-for the intersections of a pair.
+When $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1` the Y-slice is
+one-dimensional, and some of its arcs break at the root: they accumulate on configurations
+$`(y_0, z_0)` of a trajectory of $`X_0` from $`p` to a critical point $`a` with
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)` through $`y_0`, and a point
+$`z_0` of the rigid Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the Y-flow lines
+broken at the root of {name}`TauCeti.morseRootBrokenDiagonalSet`. Such a configuration carries the
+product $`\varepsilon(y_0) \varepsilon(z_0)` of the sign of the trajectory
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign`) and of the sign of the Y-flow line
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSign`), which is the sign
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken")}`TauCeti.IsAdaptedPseudoGradient.morseRootBrokenDiagonalSign`
+counted by $`\Delta \circ \partial` in the chain-map identity of the integral Morse diagonal. This
+file compares the orientation of the arcs near such a configuration with that sign, as
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken` does for the intersections of a
+pair.
 
-* **The comparison maps converge.** Let `wₙ` be points of the Y-slice tending to `z₀`, with times
-  `Tₙ → ∞` such that `Φ_{-Tₙ} wₙ → y₀` for the flow `Φ` of `X₀`. Then
+* *The comparison maps converge.* Let $`w_n` be points of the Y-slice tending to $`z_0`, with times
+  $`T_n \to \infty` such that $`\Phi_{-T_n} w_n \to y_0` for the flow $`\Phi` of $`X_0`. Then
 
-  `C_{p,qr}(wₙ) → C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)`
+  $`C_{p,qr}(w_n) \to C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)`
 
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_rootBroken`), where `C_{pa}(y₀)`
-  is the comparison map of the trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`). The two components of `C_{p,qr}` are
-  the comparison maps of the pairs `(X₀, X₁)` and `(X₀, X₂)`, and each converges by the λ-lemma on
-  frames, `TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_sourceBroken`.
-* **The orientation of the limiting kernel.** Under the Morse–Smale conditions, both
-  `A = C_{pa}(y₀) : Vp → ℝ × Va` and `B = C_{a,qr}(z₀) : Va → Vq × Vr` are isomorphisms
-  (`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`,
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.bijective_morseYComparison`), so the limit
-  `B ∘ snd ∘ A` is onto with kernel the line `A⁻¹ (ℝ × 0)`, spanned by the vector `g` with
-  `A g = (1, 0)`, which the unstable frame `F_p` of `W^u_{X₀}(p)` at `y₀` sends to a positive
-  multiple of `-X₀ y₀`. Orient it as the Y-slices are oriented, from the orientation `o₀` of `Vp`
-  and the ordered product orientation `o₁ × o₂` of `Vq × Vr`, subspace first. Then a vector `v` of
-  the kernel is positive exactly when `ε(y₀) ε(z₀) df₀ (F_p v) > 0`
-  (`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken`).
-  The linear algebra is `Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`, with
-  the oriented space `Vq × Vr` in place of the unstable space of a single critical point.
-* **The orientation of the arcs.** The orientations of the kernels of convergent surjections, read
-  on vectors converging to a basis of the limiting kernel, are eventually that of the limit
-  (`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points `wₙ`,
-  a vector of `Vp` close to `v` spanning the tangent line of the Y-slice, read through the unstable
-  frame, is positive for its orientation exactly when `ε(y₀) ε(z₀) df₀ (F_p v) > 0`
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_of_rootBroken`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_rootBroken`), where
+  $`C_{pa}(y_0)` is the comparison map of the trajectory
+  ({name}`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`). The two components of $`C_{p,qr}`
+  are the comparison maps of the pairs $`(X_0, X_1)` and $`(X_0, X_2)`, and each converges by the
+  λ-lemma on frames, {name}`TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_sourceBroken`.
+* *The orientation of the limiting kernel.* Under the Morse–Smale conditions, both
+  $`A = C_{pa}(y_0) : V_p \to \mathbb{R} \times V_a` and
+  $`B = C_{a,qr}(z_0) : V_a \to V_q \times V_r` are isomorphisms
+  ({name}`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`,
+  {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.bijective_morseYComparison`), so the
+  limit $`B \circ \operatorname{snd} \circ A` is onto with kernel the line
+  $`A^{-1} (\mathbb{R} \times 0)`, spanned by the vector $`g` with $`A(g) = (1, 0)`, which the
+  unstable frame $`F_p` of $`W^u_{X_0}(p)` at $`y_0` sends to a positive multiple of $`-X_0 y_0`.
+  Orient it as the Y-slices are oriented, from the orientation $`o_0` of $`V_p` and the ordered
+  product orientation $`o_1 \times o_2` of $`V_q \times V_r`, subspace first. Then a vector $`v` of
+  the kernel is positive exactly when $`\varepsilon(y_0) \varepsilon(z_0) \, df_0(F_p v) > 0`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken`).
+  The linear algebra is {name}`Orientation.basis_orientation_eq_shortExactLeft_ker_comp_snd_iff`,
+  with the oriented space $`V_q \times V_r` in place of the unstable space of a single critical
+  point.
+* *The orientation of the arcs.* The orientations of the kernels of convergent surjections, read on
+  vectors converging to a basis of the limiting kernel, are eventually that of the limit
+  ({name}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points
+  $`w_n`, a vector of $`V_p` close to $`v` spanning the tangent line of the Y-slice, read through
+  the unstable frame, is positive for its orientation exactly when
+  $`\varepsilon(y_0) \varepsilon(z_0) \, df_0(F_p v) > 0`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_of_rootBroken`).
 
-These are the ends broken at the root of the compactified one-dimensional Y-slices, oriented
-against their signs. The vanishing of the signed count of all the oriented ends is the geometric
-half of the chain-map identity of the integral Morse diagonal
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`), and so
-of the Leibniz rule of the integral Morse cup product. The ends broken at the two leaves are treated
-in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`.
+These are the ends broken at the root of the compactified one-dimensional Y-slices, oriented against
+their signs. The vanishing of the signed count of all the oriented ends is the geometric half of the
+chain-map identity of the integral Morse diagonal
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken")}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`),
+and so of the Leibniz rule of the integral Morse cup product. The ends broken at the two leaves are
+treated in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_morseYComparison_of_rootBroken`: the comparison maps near a Y-flow line broken at the
-  root tend to `C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)`.
-* `IsMorseSmaleTriple.surjective_morseYComparison_comp_snd_trajectoryComparison`: for `p ≠ a`
-  this limit is onto; when `ind a = ind q + ind r` its kernel is a line
-  (`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective_prod`).
-* `basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken`: the orientation of that kernel is
-  given by the product of the signs of the trajectory and of the Y-flow line.
-* `eventually_morseYSliceOrientation_eq_iff_of_rootBroken`: so is the orientation of the
-  one-dimensional Y-slice near the broken Y-flow line.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_rootBroken)}`tendsto_morseYComparison_of_rootBroken`:
+  the comparison maps near a Y-flow line broken at the root tend to
+  $`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison_comp_snd_trajectoryComparison)}`IsMorseSmaleTriple.surjective_morseYComparison_comp_snd_trajectoryComparison`:
+  for $`p \ne a` this limit is onto; when
+  $`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)` its kernel is a line
+  ({name}`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective_prod`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken)}`basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken`:
+  the orientation of that kernel is given by the product of the signs of the trajectory and of the
+  Y-flow line.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_of_rootBroken)}`eventually_morseYSliceOrientation_eq_iff_of_rootBroken`:
+  so is the orientation of the one-dimensional Y-slice near the broken Y-flow line.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 and Appendix A (Y-flow lines, the
   boundary of their one-dimensional moduli spaces and its orientation).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -128,16 +142,17 @@ include hφp hφa hφq hφr
 
 /-! ### The limit of the comparison maps -/
 
-/-- **Comparison maps of a Y-slice near a Y-flow line broken at the root.** Let `y₀` be a point of
-`W^u_{X₀}(p) ∩ W^s_{X₀}(a)`, on a trajectory of `X₀` from `p` to `a`, and `z₀` a point of the
-Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. Let `wₙ` be points of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending to `z₀`, and `Tₙ → ∞` with `Φ_{-Tₙ} wₙ → y₀` for
-the flow `Φ` of `X₀`. Then the comparison maps `C_{p,qr}(wₙ)` tend to
+/-- *Comparison maps of a Y-slice near a Y-flow line broken at the root.* Let {lean}`y₀` be a point
+of $`W^u_{X_0}(p) \cap W^s_{X_0}(a)`, on a trajectory of {lean}`X₀` from {lean}`p` to {lean}`a`, and
+{lean}`z₀` a point of the Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`. Let $`w_n` be
+points of the Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to {lean}`z₀`, and
+$`T_n \to \infty` with $`\Phi_{-T_n} w_n \to y_0` for the flow $`\Phi` of {lean}`X₀`. Then the
+comparison maps $`C_{p,qr}(w_n)` tend to
 
-`C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)`,
+$`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)`,
 
-the comparison map of `z₀` after the normal coordinates of `W^s_{X₀}(a)` along the unstable frame
-of `W^u_{X₀}(p)` at `y₀`. -/
+the comparison map of {lean}`z₀` after the normal coordinates of $`W^s_{X_0}(a)` along the unstable
+frame of $`W^u_{X_0}(p)` at {lean}`y₀`. -/
 theorem tendsto_morseYComparison_of_rootBroken (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {y₀ z₀ : M}
     (hy₀ : y₀ ∈ hX₀.flow.unstableSet p ∩ hX₀.flow.stableSet a)
     (hz₀ : z₀ ∈ hX₀.morseYSlice hX₁ hX₂ a q r)
@@ -167,10 +182,11 @@ section Orientation
 
 variable {y₀ z₀ : M}
 
-/-- **The limit at a Y-flow line broken at the root is onto.** For a Morse–Smale `X₀` forming a
-Morse–Smale triple with `X₁` and `X₂`, and `p ≠ a`, at points `y₀` of a trajectory of
-`X₀` from `p` to `a` and `z₀` of the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the map
-`C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)` is onto. -/
+/-- *The limit at a Y-flow line broken at the root is onto.* For a Morse–Smale {lean}`X₀` forming a
+Morse–Smale triple with {lean}`X₁` and {lean}`X₂`, and $`p \ne a`, at points {lean}`y₀` of a
+trajectory of {lean}`X₀` from {lean}`p` to {lean}`a` and {lean}`z₀` of the Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the map
+$`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)` is onto. -/
 theorem IsMorseSmaleTriple.surjective_morseYComparison_comp_snd_trajectoryComparison
     (h₀ : hX₀.IsMorseSmale) (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : p ≠ a) (hy₀ : y₀ ∈ hX₀.flow.unstableSet p ∩ hX₀.flow.stableSet a)
@@ -180,17 +196,21 @@ theorem IsMorseSmaleTriple.surjective_morseYComparison_comp_snd_trajectoryCompar
   (h.surjective_morseYComparison hφa hφq hφr hf₀ hz₀).comp
     (Prod.snd_surjective.comp (surjective_trajectoryComparison hφp hφa h₀ hf₀ hpa hy₀))
 
-/-- **The orientation at a Y-flow line broken at the root.** Let `X₀` be Morse–Smale, forming a
-Morse–Smale triple with `X₁` and `X₂`, and `p`, `a` critical points of `f₀`, `q` of `f₁` and `r` of
-`f₂` with `ind p = ind a + 1` and `ind a = ind q + ind r`, with orientations `o₀`, `oa`, `o₁`, `o₂`
-of their unstable manifolds. Let `y₀` be a point of a trajectory of `X₀` from `p` to `a` and `z₀` a
-point of the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. Orient the kernel of the limit
-`G = C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)` of the comparison maps
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_rootBroken`) from `o₀` and
-`o₁ × o₂`, subspace first, as `TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation` orients the
-Y-slices. Then a vector `v` spanning this kernel is positive exactly when
-`ε(y₀) ε(z₀) df₀ (F_p v) > 0`, where `ε(y₀)` is the sign of the trajectory, `ε(z₀)` the sign of the
-Y-flow line, and `F_p` the unstable frame of `W^u_{X₀}(p)` at `y₀`. -/
+/-- *The orientation at a Y-flow line broken at the root.* Let {lean}`X₀` be Morse–Smale, forming a
+Morse–Smale triple with {lean}`X₁` and {lean}`X₂`, and {lean}`p`, {lean}`a` critical points of
+{lean}`f₀`, {lean}`q` of {lean}`f₁` and {lean}`r` of {lean}`f₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)`, with orientations
+{lean}`o₀`, {lean}`oa`, {lean}`o₁`, {lean}`o₂` of their unstable manifolds. Let {lean}`y₀` be a
+point of a trajectory of {lean}`X₀` from {lean}`p` to {lean}`a` and {lean}`z₀` a point of the
+Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`. Orient the kernel of the limit
+$`G = C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)` of the comparison maps
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_rootBroken`) from {lean}`o₀` and
+$`o_1 \times o_2`, subspace first, as {name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`
+orients the Y-slices. Then a vector $`v` spanning this kernel is positive exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) \, df_0(F_p v) > 0`, where $`\varepsilon(y_0)` is the sign of
+the trajectory, $`\varepsilon(z_0)` the sign of the Y-flow line, and $`F_p` the unstable frame of
+$`W^u_{X_0}(p)` at {lean}`y₀`. -/
 theorem basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken (h₀ : hX₀.IsMorseSmale)
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -241,18 +261,22 @@ theorem basis_orientation_eq_shortExactLeft_ker_iff_of_rootBroken (h₀ : hX₀.
     (fun _ ↦ by simp [LinearEquiv.ofBijective_apply]) _ _ _ _ _ _ h₁' h₂', hu₁, hu₂]
   simp
 
-/-- **The orientation of the Y-slice near a Y-flow line broken at the root.** Let `X₀` be
-Morse–Smale, forming a Morse–Smale triple with `X₁` and `X₂`, and `p`, `a` critical points of `f₀`,
-`q` of `f₁` and `r` of `f₂` with `ind p = ind a + 1` and `ind a = ind q + ind r`, so that the
-Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is one-dimensional, oriented by
-`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`. Let `y₀` be a point of a trajectory of
-`X₀` from `p` to `a`, `z₀` a point of the Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, and
-`wₙ` points of the one-dimensional Y-slice tending to `z₀` with `Φ_{-Tₙ} wₙ → y₀` for times
-`Tₙ → ∞`. Let `vₙ ∈ Vp` tend to a vector `v₀` spanning the kernel of the limit
-`C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)`. Then eventually, whenever `vₙ` spans the tangent line of the
-Y-slice at `wₙ`, read through the unstable frame, it is positive for the orientation of the Y-slice
-exactly when `ε(y₀) ε(z₀) df₀ (F_p v₀) > 0`, where `ε(y₀)` is the sign of the trajectory, `ε(z₀)`
-that of the Y-flow line and `F_p` the unstable frame of `W^u_{X₀}(p)` at `y₀`. -/
+/-- *The orientation of the Y-slice near a Y-flow line broken at the root.* Let {lean}`X₀` be
+Morse–Smale, forming a Morse–Smale triple with {lean}`X₁` and {lean}`X₂`, and {lean}`p`, {lean}`a`
+critical points of {lean}`f₀`, {lean}`q` of {lean}`f₁` and {lean}`r` of {lean}`f₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)`, so that the Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` is one-dimensional, oriented by
+{name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`. Let {lean}`y₀` be a point of a
+trajectory of {lean}`X₀` from {lean}`p` to {lean}`a`, {lean}`z₀` a point of the Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, and $`w_n` points of the one-dimensional
+Y-slice tending to {lean}`z₀` with $`\Phi_{-T_n} w_n \to y_0` for times $`T_n \to \infty`. Let
+$`v_n \in V_p` tend to a vector $`v_0` spanning the kernel of the limit
+$`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)`. Then eventually, whenever $`v_n` spans
+the tangent line of the Y-slice at $`w_n`, read through the unstable frame, it is positive for the
+orientation of the Y-slice exactly when $`\varepsilon(y_0) \varepsilon(z_0) \, df_0(F_p v_0) > 0`,
+where $`\varepsilon(y_0)` is the sign of the trajectory, $`\varepsilon(z_0)` that of the Y-flow line
+and $`F_p` the unstable frame of $`W^u_{X_0}(p)` at {lean}`y₀`. -/
 theorem eventually_morseYSliceOrientation_eq_iff_of_rootBroken (h₀ : hX₀.IsMorseSmale)
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)

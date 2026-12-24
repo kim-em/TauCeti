@@ -8,75 +8,92 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse cohomology of the two-torus in degree one
 
-On the two-torus `T = S¹ × S¹`, with `S¹ = ℝ ⧸ 2πℤ`, take the separated sum of
-`f = δ cos (2 (θ - r))` and `g = δ' cos (2 (θ' - r'))` with `δ, δ' > 0`
-(`TauCeti.circleCosTwo`), arbitrary adapted pseudo-gradients and orientation data, and the product
-orientation data. This file computes the integral Morse cohomology `H¹(T; R)` with coefficients in
-any commutative ring `R`: it is `R × R`, detected by evaluation on the two cycles `[S¹] ⊗ q'₀` and
-`q₀ ⊗ [S¹]`, where `q₀`, `q'₀` are minima of `f` and `g` and `[S¹]` are the fundamental chains of
-the circle for an orientation `oS`. The main declarations are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`. With the computation of `H²(T; R) ≃ R` in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.Cohomology`, this gives the additive
-structure of the integral Morse cohomology of the torus in positive degrees.
+On the two-torus $`T = S^1 \times S^1`, with $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, take the
+separated sum of $`f = \delta \cos (2 (\theta - r))` and $`g = \delta' \cos (2 (\theta' - r'))` with
+$`\delta, \delta' > 0` ({name}`TauCeti.circleCosTwo`), arbitrary adapted pseudo-gradients and
+orientation data, and the product orientation data. This file computes the integral Morse cohomology
+$`H^1(T; R)` with coefficients in any commutative ring $`R`: it is $`R \times R`, detected by
+evaluation on the two cycles $`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]`, where $`q_0`, $`q'_0`
+are minima of $`f` and $`g` and $`[S^1]` are the fundamental chains of the circle for an orientation
+$`\mathit{oS}`. The main declarations are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`.
+With the computation of $`H^2(T; R) \simeq R` in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.Cohomology`, this gives
+the additive structure of the integral Morse cohomology of the torus in positive degrees.
 
-**Cocycles vanishing on the two circles are coboundaries.** Let `Φ` be a linear form of degree one
-on the Morse chains with `Φ ∘ ∂ = 0`, vanishing on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]`
-(`exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero`).
-The boundary of the torus on `c ⊗ d` is `∂ c ⊗ d + ε c ⊗ ∂ d`, for the parity sign `ε`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_morseChainProdEquiv_symm_tmul`).
+*Cocycles vanishing on the two circles are coboundaries.* Let $`\Phi` be a linear form of degree one
+on the Morse chains with $`\Phi \circ \partial = 0`, vanishing on $`[S^1] \otimes q'_0` and
+$`q_0 \otimes [S^1]`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero)}`exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero`).
+The boundary of the torus on $`c \otimes d` is
+$`\partial c \otimes d + \varepsilon c \otimes \partial d`, for the parity sign $`\varepsilon`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_morseChainProdEquiv_symm_tmul`).
 
-* Since `∂ [S¹] = 0` and `ε [S¹] = -[S¹]`, the form `d ↦ Φ ([S¹] ⊗ d)` of degree zero on the second
-  circle kills boundaries; on the circle such a form is a multiple of the augmentation
-  (`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_circleCosTwo`), here the zero
-  multiple, as it vanishes at `q'₀`.
-* So for each minimum `q'_j`, the form `c ↦ Φ (c ⊗ q'_j)` of degree one on the first circle vanishes
-  on `[S¹]`, hence is `η_j ∘ ∂` with `η_j` of degree zero
-  (`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`). By the
-  Leibniz rule for the cross product, `ψ = Φ - (∑ⱼ η_j × q'_j^*) ∘ ∂` vanishes on every `c ⊗ q'_j`.
-* For each maximum `p'_k`, the form `c ↦ ψ (c ⊗ p'_k)` of degree zero kills boundaries, hence is a
-  multiple of the augmentation `ε` of the first circle. So `ψ = ε × γ` for a form `γ` of degree one
-  on the second circle, which vanishes on `[S¹]` because `Φ` vanishes on `q₀ ⊗ [S¹]`. Then
-  `γ = ζ ∘ ∂` and `ψ = (ε × ζ) ∘ ∂`, as `ε ∘ ∂ = 0`.
+* Since $`\partial [S^1] = 0` and $`\varepsilon [S^1] = -[S^1]`, the form
+  $`d \mapsto \Phi ([S^1] \otimes d)` of degree zero on the second circle kills boundaries; on the
+  circle such a form is a multiple of the augmentation
+  ({name}`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_circleCosTwo`), here the
+  zero multiple, as it vanishes at $`q'_0`.
+* So for each minimum $`q'_j`, the form $`c \mapsto \Phi (c \otimes q'_j)` of degree one on the
+  first circle vanishes on $`[S^1]`, hence is $`\eta_j \circ \partial` with $`\eta_j` of degree zero
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`). By the
+  Leibniz rule for the cross product, $`\psi = \Phi - (\sum_j \eta_j \times q'^*_j) \circ \partial`
+  vanishes on every $`c \otimes q'_j`.
+* For each maximum $`p'_k`, the form $`c \mapsto \psi (c \otimes p'_k)` of degree zero kills
+  boundaries, hence is a multiple of the augmentation $`\varepsilon` of the first circle. So
+  $`\psi = \varepsilon \times \gamma` for a form $`\gamma` of degree one on the second circle, which
+  vanishes on $`[S^1]` because $`\Phi` vanishes on $`q_0 \otimes [S^1]`. Then
+  $`\gamma = \zeta \circ \partial` and $`\psi = (\varepsilon \times \zeta) \circ \partial`, as
+  $`\varepsilon \circ \partial = 0`.
 
-**The cohomology.** Hence a cocycle of degree one of the integral Morse cochain complex is a
+*The cohomology.* Hence a cocycle of degree one of the integral Morse cochain complex is a
 coboundary exactly when its extension vanishes on the two cycles
-(`mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff`),
+({forward (full := TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff)}`mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff`),
 and evaluation on them is an isomorphism
 
-`H¹(f ⊞ g; R) ≃ R × R`
+$`H^1(f \boxplus g; R) \simeq R \times R`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo`). For cochains `α` and
-`β` of degree one of the two circles taking the value `1` on `[S¹]`, the classes of the cocycles
-`α × ε'` and `ε × β`, for the unit cocycles `ε`, `ε'`, go to `(ε'(q'₀), 0)` and `(0, ε(q₀))`, where
-`ε(q₀), ε'(q'₀) = ±1` are augmentation signs (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right` and
-`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left`); so they span `H¹`
-(`TauCeti.IsAdaptedPseudoGradient.span_homologyπ_circleCosTwo_eq_top`). For the Morse data of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`, these are the classes `[a]` and `[b']`
-whose linear independence is
-`TauCeti.IsAdaptedPseudoGradient.linearIndependent_homologyπ_circleCosTwo`, so they form a basis of
-`H¹`. The identification of these Morse cohomologies with each other and with the singular
-cohomology of `T` is not treated here.
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo`). For cochains
+$`\alpha` and $`\beta` of degree one of the two circles taking the value $`1` on $`[S^1]`, the
+classes of the cocycles $`\alpha \times \varepsilon'` and $`\varepsilon \times \beta`, for the unit
+cocycles $`\varepsilon`, $`\varepsilon'`, go to $`(\varepsilon'(q'_0), 0)` and
+$`(0, \varepsilon(q_0))`, where $`\varepsilon(q_0), \varepsilon'(q'_0) = \pm1` are augmentation
+signs (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right)}`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left)}`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left`);
+so they span $`H^1` ({forward}`TauCeti.IsAdaptedPseudoGradient.span_homologyπ_circleCosTwo_eq_top`).
+For the Morse data of {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`,
+these are the classes $`[a]` and $`[b']` whose linear independence is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.Cohomology")}`TauCeti.IsAdaptedPseudoGradient.linearIndependent_homologyπ_circleCosTwo`,
+so they form a basis of $`H^1`. The identification of these Morse cohomologies with each other and
+with the singular cohomology of $`T` is not treated here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero`: a cocycle of degree one
-  on the torus vanishing on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]` is a coboundary.
-* `mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff`: the coboundaries of degree
-  one among the cocycles.
-* `signedMorseCohomologyOneEquivCircleCosTwo` and
-  `signedMorseCohomologyOneEquivCircleCosTwo_homologyπ`: `H¹(T; R) ≃ R × R` by evaluation on the two
-  cycles.
-* `signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right`,
-  `signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left`: the values of this
-  isomorphism on the classes of `α × ε'` and `ε × β`.
-* `span_homologyπ_circleCosTwo_eq_top`: the classes of `α × ε'` and `ε × β` span `H¹(T; R)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero)}`exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero`:
+  a cocycle of degree one on the torus vanishing on $`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]`
+  is a coboundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff)}`mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff`:
+  the coboundaries of degree one among the cocycles.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo)}`signedMorseCohomologyOneEquivCircleCosTwo`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ)}`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ`:
+  $`H^1(T; R) \simeq R \times R` by evaluation on the two cycles.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right)}`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left)}`signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left`:
+  the values of this isomorphism on the classes of $`\alpha \times \varepsilon'` and
+  $`\varepsilon \times \beta`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.span_homologyπ_circleCosTwo_eq_top)}`span_homologyπ_circleCosTwo_eq_top`:
+  the classes of $`\alpha \times \varepsilon'` and $`\varepsilon \times \beta` span $`H^1(T; R)`.
 
 ## References
 
@@ -109,7 +126,7 @@ variable {δ δ' r r' : ℝ} {X Y : (x : AddCircle (2 * π)) → TangentSpace �
 /-! ### Forms of degree one on the two-torus -/
 
 variable (hX hY) in
-/-- The Morse index of the critical point `(p, q)` of the torus is the sum of the indices. -/
+/-- The Morse index of the critical point $`(p, q)` of the torus is the sum of the indices. -/
 private theorem manifoldMorseIndex_symm_circleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r)) (q : criticalPoints 𝓘(ℝ) (circleCosTwo δ' r')) :
     manifoldMorseIndex 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
@@ -122,8 +139,8 @@ private theorem manifoldMorseIndex_symm_circleCosTwo (hδ : 0 < δ) (hδ' : 0 < 
     ((isMorse_circleCosTwo hδ'.ne' r').contMDiff.of_le (by norm_num)) p q
 
 variable (hX hY 𝔬 hf) in
-/-- The fundamental chain of the circle in the first factor, tensored with `d`, is the combination
-of the two maxima `p_i` tensored with `d` weighted by their fundamental signs. -/
+/-- The fundamental chain of the circle in the first factor, tensored with {lean}`d`, is the
+combination of the two maxima $`p_i` tensored with {lean}`d` weighted by their fundamental signs. -/
 private theorem morseChainProdEquiv_symm_signedMorseFundamentalChain_tmul (hδ : 0 < δ)
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (d : criticalPoints 𝓘(ℝ) (circleCosTwo δ' r') →₀ R) :
@@ -138,9 +155,10 @@ private theorem morseChainProdEquiv_symm_signedMorseFundamentalChain_tmul (hδ :
     map_smul, map_smul]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- A cocycle `Φ` of degree one on the torus vanishing on `[S¹] ⊗ q'₀` vanishes on `[S¹] ⊗ d` for
-every chain `d` of the second factor: `d ↦ Φ ([S¹] ⊗ d)` is a form of degree zero killing
-boundaries, hence a multiple of the augmentation, determined by its value at `q'₀`. -/
+/-- A cocycle {lean}`Φ` of degree one on the torus vanishing on $`[S^1] \otimes q'_0` vanishes on
+$`[S^1] \otimes d` for every chain {lean}`d` of the second factor:
+$`d \mapsto \Phi ([S^1] \otimes d)` is a form of degree zero killing boundaries, hence a multiple of
+the augmentation, determined by its value at $`q'_0`. -/
 private theorem apply_symm_signedMorseFundamentalChain_tmul_eq_zero (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     {Φ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
@@ -194,7 +212,7 @@ private theorem apply_symm_signedMorseFundamentalChain_tmul_eq_zero (hδ : 0 < �
   exact LinearMap.congr_fun h d
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- The chain `[S¹] ⊗ q'₀` of the torus is a cycle. -/
+/-- The chain $`[S^1] \otimes q'_0` of the torus is a cycle. -/
 private theorem signedMorseBoundary_prod_symm_signedMorseFundamentalChain_tmul (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hX.prod hY).signedMorseBoundary (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -211,7 +229,7 @@ private theorem signedMorseBoundary_prod_symm_signedMorseFundamentalChain_tmul (
     TensorProduct.zero_tmul, TensorProduct.tmul_zero, add_zero, map_zero]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- The chain `q₀ ⊗ [S¹]` of the torus is a cycle. -/
+/-- The chain $`q_0 \otimes [S^1]` of the torus is a cycle. -/
 private theorem signedMorseBoundary_prod_symm_tmul_signedMorseFundamentalChain (hδ : 0 < δ)
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hX.prod hY).signedMorseBoundary (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -228,10 +246,10 @@ private theorem signedMorseBoundary_prod_symm_tmul_signedMorseFundamentalChain (
     TensorProduct.zero_tmul, TensorProduct.tmul_zero, add_zero, map_zero]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- For a cocycle `ψ` of degree one on the torus vanishing on `c ⊗ q'_m` for every minimum `q'_m`
-of the second factor and on the pairs of maxima, and a maximum `p'_k` of the second factor,
-`c ↦ ψ (c ⊗ p'_k)` is a form of degree zero killing boundaries, hence the multiple
-`ε(q₀) ψ (q₀ ⊗ p'_k)` of the augmentation `ε`. -/
+/-- For a cocycle {lean}`ψ` of degree one on the torus vanishing on $`c \otimes q'_m` for every
+minimum $`q'_m` of the second factor and on the pairs of maxima, and a maximum $`p'_k` of the second
+factor, $`c \mapsto \psi (c \otimes p'_k)` is a form of degree zero killing boundaries, hence the
+multiple $`\varepsilon(q_0) \psi (q_0 \otimes p'_k)` of the augmentation $`\varepsilon`. -/
 private theorem apply_symm_single_tmul_single_circleCosTwoMaxCrit (hδ : 0 < δ) (hδ' : 0 < δ')
     {ψ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
       →₀ R) →ₗ[R] R}
@@ -282,12 +300,13 @@ private theorem apply_symm_single_tmul_single_circleCosTwoMaxCrit (hδ : 0 < δ)
   rwa [hη, hη, LinearMap.smul_apply, smul_eq_mul] at h
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- A cocycle `ψ` of degree one on the torus is a coboundary if it vanishes on `c ⊗ q'_m` for every
-chain `c` of the first factor and every minimum `q'_m` of the second, on the pairs of maxima
-`p_i ⊗ p'_k`, and on `q₀ ⊗ [S¹]`. For each maximum `p'_k`, `c ↦ ψ (c ⊗ p'_k)` is a form of degree
-zero killing boundaries, hence a multiple of the augmentation `ε`; so `ψ = ε × γ` for a form `γ` of
-degree one of the second factor vanishing on `[S¹]`. Then `γ = ζ ∘ ∂` and `ψ = (ε × ζ) ∘ ∂` by the
-Leibniz rule. -/
+/-- A cocycle {lean}`ψ` of degree one on the torus is a coboundary if it vanishes on
+$`c \otimes q'_m` for every chain $`c` of the first factor and every minimum $`q'_m` of the second,
+on the pairs of maxima $`p_i \otimes p'_k`, and on $`q_0 \otimes [S^1]`. For each maximum $`p'_k`,
+$`c \mapsto \psi (c \otimes p'_k)` is a form of degree zero killing boundaries, hence a multiple of
+the augmentation $`\varepsilon`; so $`\psi = \varepsilon \times \gamma` for a form $`\gamma` of
+degree one of the second factor vanishing on $`[S^1]`. Then $`\gamma = \zeta \circ \partial` and
+$`\psi = (\varepsilon \times \zeta) \circ \partial` by the Leibniz rule. -/
 private theorem exists_eq_comp_signedMorseBoundary_of_apply_symm_tmul_single_eq_zero
     (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
@@ -347,9 +366,9 @@ private theorem exists_eq_comp_signedMorseBoundary_of_apply_symm_tmul_single_eq_
   exact ⟨_, hL.symm⟩
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- For a cocycle `Φ` of degree one on the torus vanishing on `[S¹] ⊗ q'₀` and a minimum `q'_j` of
-the second factor, `c ↦ Φ (c ⊗ q'_j)` has degree one and vanishes on `[S¹]`, so it is `η_j ∘ ∂`
-with `η_j` of degree zero. -/
+/-- For a cocycle {lean}`Φ` of degree one on the torus vanishing on $`[S^1] \otimes q'_0` and a
+minimum $`q'_j` of the second factor, $`c \mapsto \Phi (c \otimes q'_j)` has degree one and vanishes
+on $`[S^1]`, so it is $`\eta_j \circ \partial` with $`\eta_j` of degree zero. -/
 private theorem exists_comp_flip_mk_single_eq_comp_signedMorseBoundary (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     {Φ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
@@ -385,13 +404,15 @@ private theorem exists_comp_flip_mk_single_eq_comp_signedMorseBoundary (hδ : 0 
       hΦ₁ _
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **Cocycles of degree one vanishing on the two circles are coboundaries on the two-torus.** On
-`T = S¹ × S¹`, with the separated sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` for
-`δ, δ' > 0`, arbitrary adapted pseudo-gradients `X` and `Y`, arbitrary orientation data and the
-product data, let `Φ` be a linear form of degree one on the Morse chains with coefficients in a
-commutative ring `R`, with `Φ ∘ ∂ = 0`. If `Φ` vanishes on the two cycles `[S¹] ⊗ q'₀` and
-`q₀ ⊗ [S¹]`, for the minima `q₀` and `q'₀` and the fundamental chains `[S¹]` for an orientation
-`oS` of the circle, then `Φ` is the coboundary `Ψ ∘ ∂` of a linear form `Ψ`. -/
+/-- *Cocycles of degree one vanishing on the two circles are coboundaries on the two-torus.* On
+$`T = S^1 \times S^1`, with the separated sum of $`\delta \cos (2 (\theta - r))` and
+$`\delta' \cos (2 (\theta' - r'))` for $`\delta, \delta' > 0`, arbitrary adapted pseudo-gradients
+{lean}`X` and {lean}`Y`, arbitrary orientation data and the product data, let {lean}`Φ` be a linear
+form of degree one on the Morse chains with coefficients in a commutative ring {lean}`R`, with
+$`\Phi \circ \partial = 0`. If {lean}`Φ` vanishes on the two cycles $`[S^1] \otimes q'_0` and
+$`q_0 \otimes [S^1]`, for the minima $`q_0` and $`q'_0` and the fundamental chains $`[S^1]` for an
+orientation {lean}`oS` of the circle, then {lean}`Φ` is the coboundary $`\Psi \circ \partial` of a
+linear form $`\Psi`. -/
 theorem exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero (hδ : 0 < δ)
     (hδ' : 0 < δ') (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     {Φ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
@@ -460,7 +481,7 @@ theorem exists_eq_comp_signedMorseBoundary_prod_circleCosTwo_of_comp_eq_zero (h�
 variable (hMS : (hX.prod hY).IsMorseSmale)
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- The extension of a coboundary `δy` of degree one of the torus vanishes on every cycle. -/
+/-- The extension of a coboundary $`\delta y` of degree one of the torus vanishes on every cycle. -/
 private theorem signedMorseCochainExtension_d_apply_eq_zero
     {z : criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
       →₀ R}
@@ -478,11 +499,11 @@ private theorem signedMorseCochainExtension_d_apply_eq_zero
     map_zero]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The coboundaries of degree one of the two-torus.** For the integral Morse cochain complex of
-the separated sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` on `T = S¹ × S¹`, with
-`δ, δ' > 0` and coefficients in a commutative ring `R`, a cocycle `c` of degree one is a coboundary
-exactly when its extension to all Morse chains vanishes on the two cycles `[S¹] ⊗ q'₀` and
-`q₀ ⊗ [S¹]`. -/
+/-- *The coboundaries of degree one of the two-torus.* For the integral Morse cochain complex of the
+separated sum of $`\delta \cos (2 (\theta - r))` and $`\delta' \cos (2 (\theta' - r'))` on
+$`T = S^1 \times S^1`, with $`\delta, \delta' > 0` and coefficients in a commutative ring {lean}`R`,
+a cocycle {lean}`c` of degree one is a coboundary exactly when its extension to all Morse chains
+vanishes on the two cycles $`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]`. -/
 theorem mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff (hδ : 0 < δ)
     (hδ' : 0 < δ') (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     {c : (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -521,8 +542,9 @@ theorem mem_range_signedMorseCochainComplex_d_zero_one_prod_circleCosTwo_iff (h�
     exact hMS.signedMorseCochainRestriction_comp_signedMorseBoundary_mem_range 1 Ψ
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- Evaluation of an integral cochain `c` of degree one of the two-torus on the cycles `[S¹] ⊗ q'₀`
-and `q₀ ⊗ [S¹]`: the values there of its extension to all Morse chains. -/
+/-- Evaluation of an integral cochain $`c` of degree one of the two-torus on the cycles
+$`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]`: the values there of its extension to all Morse
+chains. -/
 private noncomputable def signedMorseCochainEvalCircleCosTwo
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -554,9 +576,10 @@ private theorem signedMorseCochainEvalCircleCosTwo_apply
   rfl
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- The extension of the cocycle `α × ε'`, for a cochain `α` of degree one of the first factor
-taking the value `1` on `[S¹]` and the unit cocycle `ε'` of the second, takes the values
-`(ε'(q'₀), 0)` on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]`. -/
+/-- The extension of the cocycle $`\alpha \times \varepsilon'`, for a cochain {lean}`α` of degree
+one of the first factor taking the value $`1` on $`[S^1]` and the unit cocycle $`\varepsilon'` of
+the second, takes the values $`(\varepsilon'(q'_0), 0)` on $`[S^1] \otimes q'_0` and
+$`q_0 \otimes [S^1]`. -/
 private theorem apply_signedMorseCochainCrossProduct_unit_right_circleCosTwo (hδ : 0 < δ)
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (α : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
@@ -582,9 +605,10 @@ private theorem apply_signedMorseCochainCrossProduct_unit_right_circleCosTwo (h�
     MorseOrientation.signedMorseAugmentation_single, one_mul, one_mul, zero_mul]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- The extension of the cocycle `ε × β`, for the unit cocycle `ε` of the first factor and a
-cochain `β` of degree one of the second taking the value `1` on `[S¹]`, takes the values
-`(0, ε(q₀))` on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]`. -/
+/-- The extension of the cocycle $`\varepsilon \times \beta`, for the unit cocycle $`\varepsilon` of
+the first factor and a cochain {lean}`β` of degree one of the second taking the value $`1` on
+$`[S^1]`, takes the values $`(0, \varepsilon(q_0))` on $`[S^1] \otimes q'_0` and
+$`q_0 \otimes [S^1]`. -/
 private theorem apply_signedMorseCochainCrossProduct_unit_left_circleCosTwo (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (β : ({q : criticalPoints 𝓘(ℝ) (circleCosTwo δ' r') //
@@ -609,8 +633,9 @@ private theorem apply_signedMorseCochainCrossProduct_unit_left_circleCosTwo (hδ
       (by rw [manifoldMorseIndex_circleCosTwoMinCrit hδ']; exact zero_ne_one),
     MorseOrientation.signedMorseAugmentation_single, one_mul, mul_one, mul_zero]
 
-/-- For signs `a` and `a'` (`a * a = 1`, `a' * a' = 1`), every pair `(s, t)` is
-`(s a') • (a', 0) + (t a) • (0, a)`: the images of `[α × ε']` and `[ε × β]` span `R × R`. -/
+/-- For signs {lean}`a` and {lean}`a'` ($`a \cdot a = 1`, $`a' \cdot a' = 1`), every pair $`(s, t)`
+is $`(s a') \cdot (a', 0) + (t a) \cdot (0, a)`: the images of $`[\alpha \times \varepsilon']` and
+$`[\varepsilon \times \beta]` span $`R \times R`. -/
 private theorem smul_mk_zero_add_smul_zero_mk {a a' : R} (ha : a * a = 1) (ha' : a' * a' = 1)
     (st : R × R) : (st.1 * a') • (a', (0 : R)) + (st.2 * a) • ((0 : R), a) = st := by
   ext
@@ -618,8 +643,9 @@ private theorem smul_mk_zero_add_smul_zero_mk {a a' : R} (ha : a * a = 1) (ha' :
   · simp [mul_assoc, ha]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- Evaluation on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]` is surjective on the cocycles of degree one of the
-two-torus: the cocycles `α × ε'` and `ε × β` go to `(±1, 0)` and `(0, ±1)`. -/
+/-- Evaluation on $`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]` is surjective on the cocycles of
+degree one of the two-torus: the cocycles $`\alpha \times \varepsilon'` and
+$`\varepsilon \times \beta` go to $`(\pm1, 0)` and $`(0, \pm1)`. -/
 private theorem surjective_signedMorseCochainEvalCircleCosTwo_comp_subtype (hδ : 0 < δ)
     (hδ' : 0 < δ') (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     Function.Surjective (signedMorseCochainEvalCircleCosTwo (R := R) hX hY 𝔬 𝔬' hf hg hMS oS ∘ₗ
@@ -648,12 +674,13 @@ private theorem surjective_signedMorseCochainEvalCircleCosTwo_comp_subtype (hδ 
     (𝔬'.augmentationSign_mul_self (manifoldMorseIndex_circleCosTwoMinCrit hδ' r' 0)) st
 
 variable (hX hY 𝔬 𝔬' hf hg R) in
-/-- **The integral Morse cohomology of the two-torus in degree one is `R × R`.** For the separated
-sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` on `T = S¹ × S¹`, with `δ, δ' > 0`,
-arbitrary adapted pseudo-gradients and orientation data, and coefficients in a commutative ring
-`R`, evaluation on the cycles `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]`, for the minima `q₀`, `q'₀` and the
-fundamental chains for an orientation `oS` of the circle, is an isomorphism `H¹(T; R) ≃ R × R`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ`). -/
+/-- *The integral Morse cohomology of the two-torus in degree one is $`R \times R`.* For the
+separated sum of $`\delta \cos (2 (\theta - r))` and $`\delta' \cos (2 (\theta' - r'))` on
+$`T = S^1 \times S^1`, with $`\delta, \delta' > 0`, arbitrary adapted pseudo-gradients and
+orientation data, and coefficients in a commutative ring {lean}`R`, evaluation on the cycles
+$`[S^1] \otimes q'_0` and $`q_0 \otimes [S^1]`, for the minima $`q_0`, $`q'_0` and the fundamental
+chains for an orientation {lean}`oS` of the circle, is an isomorphism $`H^1(T; R) \simeq R \times R`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo_homologyπ`). -/
 noncomputable def signedMorseCohomologyOneEquivCircleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -667,9 +694,9 @@ noncomputable def signedMorseCohomologyOneEquivCircleCosTwo (hδ : 0 < δ) (hδ'
           𝔬 𝔬' hf hg hMS hδ hδ' oS (LinearMap.mem_ker.1 z.property)]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The isomorphism `H¹(T; R) ≃ R × R` is evaluation on `[S¹] ⊗ q'₀` and `q₀ ⊗ [S¹]`**: it sends
-the class of a cocycle `z` of degree one to the values on these two cycles of its extension to all
-Morse chains. -/
+/-- *The isomorphism $`H^1(T; R) \simeq R \times R` is evaluation on $`[S^1] \otimes q'_0` and
+$`q_0 \otimes [S^1]`*: it sends the class of a cocycle {lean}`z` of degree one to the values on
+these two cycles of its extension to all Morse chains. -/
 @[simp]
 theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
@@ -697,11 +724,12 @@ theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ (hδ : 0 < δ) (hδ
     HomologicalComplex.coe_moduleCatCyclesToKer, signedMorseCochainEvalCircleCosTwo_apply]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The class `[α × ε']` under `H¹(T; R) ≃ R × R`.** For a cochain `α` of degree one of the
-first factor whose extension takes the value `1` on the fundamental chain `[S¹]` for an orientation
-`oS` of the circle, and the unit cocycle `ε'` of the second factor, the class of a cocycle `z`
-equal to `α × ε'` goes to `(ε'(q'₀), 0)`, where `ε'(q'₀) = ±1` is the augmentation sign of the
-minimum `q'₀`. -/
+/-- *The class $`[\alpha \times \varepsilon']` under $`H^1(T; R) \simeq R \times R`.* For a cochain
+{lean}`α` of degree one of the first factor whose extension takes the value $`1` on the fundamental
+chain $`[S^1]` for an orientation {lean}`oS` of the circle, and the unit cocycle $`\varepsilon'` of
+the second factor, the class of a cocycle {lean}`z` equal to $`\alpha \times \varepsilon'` goes to
+$`(\varepsilon'(q'_0), 0)`, where $`\varepsilon'(q'_0) = \pm1` is the augmentation sign of the
+minimum $`q'_0`. -/
 theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_right (hδ : 0 < δ)
     (hδ' : 0 < δ') (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (α : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
@@ -722,10 +750,12 @@ theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_r
     apply_signedMorseCochainCrossProduct_unit_right_circleCosTwo hX hY 𝔬 𝔬' hf hg hδ oS α hα]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The class `[ε × β]` under `H¹(T; R) ≃ R × R`.** For the unit cocycle `ε` of the first factor
-and a cochain `β` of degree one of the second whose extension takes the value `1` on the
-fundamental chain `[S¹]` for an orientation `oS` of the circle, the class of a cocycle `z` equal to
-`ε × β` goes to `(0, ε(q₀))`, where `ε(q₀) = ±1` is the augmentation sign of the minimum `q₀`. -/
+/-- *The class $`[\varepsilon \times \beta]` under $`H^1(T; R) \simeq R \times R`.* For the unit
+cocycle $`\varepsilon` of the first factor and a cochain {lean}`β` of degree one of the second whose
+extension takes the value $`1` on the fundamental chain $`[S^1]` for an orientation {lean}`oS` of
+the circle, the class of a cocycle {lean}`z` equal to $`\varepsilon \times \beta` goes to
+$`(0, \varepsilon(q_0))`, where $`\varepsilon(q_0) = \pm1` is the augmentation sign of the minimum
+$`q_0`. -/
 theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_left (hδ : 0 < δ)
     (hδ' : 0 < δ') (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (β : ({q : criticalPoints 𝓘(ℝ) (circleCosTwo δ' r') //
@@ -746,14 +776,16 @@ theorem signedMorseCohomologyOneEquivCircleCosTwo_homologyπ_crossProduct_unit_l
     apply_signedMorseCochainCrossProduct_unit_left_circleCosTwo hX hY 𝔬 𝔬' hf hg hδ' oS β hβ]
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The classes `[α × ε']` and `[ε × β]` span the integral Morse cohomology of the two-torus in
-degree one.** For the separated sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` on
-`T = S¹ × S¹`, with `δ, δ' > 0`, arbitrary adapted pseudo-gradients and orientation data, let `α`
-and `β` be cochains of degree one of the two factors whose extensions take the value `1` on the
-fundamental chains for an orientation `oS` of the circle. Then the classes of the cocycles
-`α × ε'` and `ε × β`, for the unit cocycles `ε` and `ε'` of the factors, span `H¹(T; R)`: under
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo` they go to `(±1, 0)` and
-`(0, ±1)`. -/
+/-- *The classes $`[\alpha \times \varepsilon']` and $`[\varepsilon \times \beta]` span the integral
+Morse cohomology of the two-torus in degree one.* For the separated sum of
+$`\delta \cos (2 (\theta - r))` and $`\delta' \cos (2 (\theta' - r'))` on $`T = S^1 \times S^1`,
+with $`\delta, \delta' > 0`, arbitrary adapted pseudo-gradients and orientation data, let {lean}`α`
+and {lean}`β` be cochains of degree one of the two factors whose extensions take the value $`1` on
+the fundamental chains for an orientation {lean}`oS` of the circle. Then the classes of the cocycles
+$`\alpha \times \varepsilon'` and $`\varepsilon \times \beta`, for the unit cocycles $`\varepsilon`
+and $`\varepsilon'` of the factors, span $`H^1(T; R)`: under
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyOneEquivCircleCosTwo` they go to
+$`(\pm1, 0)` and $`(0, \pm1)`. -/
 theorem span_homologyπ_circleCosTwo_eq_top (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (α : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //

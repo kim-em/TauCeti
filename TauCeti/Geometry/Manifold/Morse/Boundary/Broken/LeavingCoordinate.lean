@@ -10,61 +10,69 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Orientation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.OrientingCoordinates
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation near a broken end, read through the leaving coordinate
 
-Let `f` be a Morse function on a compact boundaryless manifold, `X` a Morse–Smale pseudo-gradient
-adapted to `f`, and `p`, `q`, `r` critical points with `ind p = ind q + 1 = ind r + 2`, at which
-`X` is linear in Morse charts `φp`, `φq`, `φr`, with orientations `op`, `oq`, `or` of their unstable
-manifolds. The trajectories from `p` to `r` are recorded by their pairs of points `(y, z)` on two
-levels `c₁ > c₂` (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`), and the level slice
-`S = W^u(p) ∩ W^s(r) ∩ {f = c₁}` of their first points is oriented by `op` and `or`
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`). This file shows how the orientation
-of `S` behaves near a broken pair `x = (x₁, x₂)`, with `x₁` on a trajectory `u` from `p` to `q` and
-`x₂` on a trajectory `v` from `q` to `r`.
+Let $`f` be a Morse function on a compact boundaryless manifold, $`X` a Morse–Smale pseudo-gradient
+adapted to $`f`, and $`p`, $`q`, $`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1 = \operatorname{ind}(r) + 2`, at which $`X` is
+linear in Morse charts $`\varphi_p`, $`\varphi_q`, $`\varphi_r`, with orientations
+$`\operatorname{op}`, $`\operatorname{oq}`, {name}`or` of their unstable manifolds. The trajectories
+from $`p` to $`r` are recorded by their pairs of points $`(y, z)` on two levels $`c_1 > c_2`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`), and the level slice
+$`S = W^u(p) \cap W^s(r) \cap \{f = c_1\}` of their first points is oriented by $`\operatorname{op}`
+and {name}`or` ({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`). This file shows
+how the orientation of $`S` behaves near a broken pair $`x = (x_1, x_2)`, with $`x_1` on a
+trajectory $`u` from $`p` to $`q` and $`x_2` on a trajectory $`v` from $`q` to $`r`.
 
-The comparison is made through the **leaving coordinate** `h y = ℓ (N(φq (Φ_a y)))`, which reads the
-coordinates `N` of negative weight in the chart `φq` after a time `a` of linear forward flow of
-`x₁`, for a linear form `ℓ` positive on the direction in which `v` leaves `q`. It vanishes at `x₁`
-and is positive on the unbroken pairs near `x`
-(`IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+The comparison is made through the *leaving coordinate*
+$`h(y) = \mathcal{l}(N(\varphi_q(\Phi_a(y))))`, which reads the coordinates $`N` of negative weight
+in the chart $`\varphi_q` after a time $`a` of linear forward flow of $`x_1`, for a linear form
+$`\mathcal{l}` positive on the direction in which $`v` leaves $`q`. It vanishes at $`x_1` and is
+positive on the unbroken pairs near $`x`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure)}`IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
-* **The derivative of the leaving coordinate along the orientation.** At the unbroken pairs `w` near
-  `x`, some positive vector of the tangent line of `S` at `w.1` is one along which `ε h` increases,
-  where `ε = ε(u) ε(v)` is the sign of the broken trajectory
-  (`IsMorseSmale.eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos`). The tangent lines
-  of `S` tend to the line spanned by the gluing direction `g`, which is oriented by `-ε g`
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_trajectorySpaceOrientation_eq_iff_of_broken`), and
-  `h` decreases along `g`
-  (`eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`, in
-  the namespace `TauCeti.IsAdaptedPseudoGradient`); the two are combined by
-  `TauCeti.eventually_exists_basis_orientation_eq_and_pos`.
-* **The leaving coordinate orders the arcs.** Consequently, near `w.1`, the function `ε h` orders
-  `S` as any function increasing along the orientation does
-  (`IsMorseSmale.eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos`).
+* *The derivative of the leaving coordinate along the orientation.* At the unbroken pairs $`w` near
+  $`x`, some positive vector of the tangent line of $`S` at the first point $`w_1` of $`w` is one
+  along which $`\varepsilon h` increases, where $`\varepsilon = \varepsilon(u) \varepsilon(v)` is
+  the sign of the broken trajectory
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos)}`IsMorseSmale.eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos`).
+  The tangent lines of $`S` tend to the line spanned by the gluing direction $`g`, which is oriented
+  by $`-\varepsilon g`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.eventually_trajectorySpaceOrientation_eq_iff_of_broken`),
+  and $`h` decreases along $`g`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`eventually_apply_negativeCoord_mvfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`); the two are combined by
+  {name}`TauCeti.eventually_exists_basis_orientation_eq_and_pos`.
+* *The leaving coordinate orders the arcs.* Consequently, near $`w_1`, the function $`\varepsilon h`
+  orders $`S` as any function increasing along the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos)}`IsMorseSmale.eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos`).
 
-Since `h` is positive on the arcs and vanishes at the broken end, the orientation points into the
-compactified space at a broken end of sign `1`, and out of it at a broken end of sign `-1`. This is
-the comparison through which the integral Morse boundary squares to zero
-(`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`).
+Since $`h` is positive on the arcs and vanishes at the broken end, the orientation points into the
+compactified space at a broken end of sign $`1`, and out of it at a broken end of sign $`-1`. This
+is the comparison through which the integral Morse boundary squares to zero
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos`: near a broken pair, positive
-  tangent vectors of the arcs increase `ε h`.
-* `eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos`: near a broken pair, `ε h` orders the
-  arcs as their orientation does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos)}`eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos`:
+  near a broken pair, positive tangent vectors of the arcs increase $`\varepsilon h`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos)}`eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos`:
+  near a broken pair, $`\varepsilon h` orders the arcs as their orientation does.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (the orientation of the compactified space of index-two
   trajectories at its broken ends).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations and the integral Morse complex).
 -/
 
@@ -85,8 +93,9 @@ namespace IsAdaptedPseudoGradient
 variable {hX : IsAdaptedPseudoGradient f X} {p q r : M} {c₁ c₂ : ℝ}
   {φp : MorseChart E f p} {φq : MorseChart E f q} {φr : MorseChart E f r}
 
-/-- The derivative of the leaving coordinate `y ↦ ℓ (N(φq (Φ_a y)))` at a point whose orbit lies in
-the chart `φq` at time `a` is `ℓ ∘ N` applied to the derivative of `φq ∘ Φ_a`. -/
+/-- The derivative of the leaving coordinate $`y \mapsto \mathcal{l}(N(\varphi_q(\Phi_a(y))))` at a
+point whose orbit lies in the chart {lean}`φq` at time {lean}`a` is $`\mathcal{l} \circ N` applied
+to the derivative of $`\varphi_q \circ \Phi_a`. -/
 theorem mvfderiv_apply_negativeCoord_toChart_flow {a : ℝ} {y : M}
     (hy : hX.flow a y ∈ φq.toChart.source) (ℓ : ({i // φq.weight i < 0} → ℝ) →ₗ[ℝ] ℝ)
     (v : TangentSpace 𝓘(ℝ, E) y) :
@@ -109,11 +118,12 @@ include hφp hφq hφr
 
 namespace IsMorseSmale
 
-/-- **Vectors of the limiting kernel are multiples of the gluing direction.** Let `y₀` lie on a
-trajectory from `p` to `q` and `z₀` on one from `q` to `r`, with `ind p = ind q + 1 = ind r + 2`.
-A nonzero vector `w` of the kernel of `(id × B₂) ∘ A`, where `A = C_{pq}(y₀)` and
-`B = (B₁, B₂) = C_{qr}(z₀)`, is `μ` times a gluing direction `g`, with `A g = (0, w')` and
-`B w' = (1, 0)`, for `μ = (B (A w).2).1 ≠ 0`. -/
+/-- *Vectors of the limiting kernel are multiples of the gluing direction.* Let {lean}`y₀` lie on a
+trajectory from {lean}`p` to {lean}`q` and {lean}`z₀` on one from {lean}`q` to {lean}`r`, with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1 = \operatorname{ind}(r) + 2`. A nonzero vector
+{lean}`w` of the kernel of $`(id \times B_2) \circ A`, where $`A = C_{pq}(y_0)` and
+$`B = (B_1, B_2) = C_{qr}(z_0)`, is $`\mu` times a gluing direction $`g`, with $`A(g) = (0, w')` and
+$`B(w') = (1, 0)`, for $`\mu = (B((A(w))_2))_1 \ne 0`. -/
 private theorem exists_ne_zero_trajectoryComparison_eq_of_mem_ker (hMS : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
@@ -156,11 +166,13 @@ variable (hMS : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
   (or : Orientation ℝ ({i // φr.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f r)))
 include hMS hf hpq hqr h₂₁ hx₁ hx₂ ha hb hℓ
 
-/-- **Positive tangent vectors of the arcs increase the signed leaving coordinate.** Near a broken
-pair `x = (x₁, x₂)`, through a trajectory `u` from `p` to `q` and a trajectory `v` from `q` to `r`,
-at the unbroken pairs `w` on the levels `c₁ > c₂`, some positive vector of the tangent line of the
-space of trajectories at `w.1` is one along which `ε h` increases, where `h` is the leaving
-coordinate `y ↦ ℓ (N(φq (Φ_a y)))` and `ε = ε(u) ε(v)` the sign of the broken trajectory. -/
+/-- *Positive tangent vectors of the arcs increase the signed leaving coordinate.* Near a broken
+pair $`x = (x_1, x_2)`, through a trajectory $`u` from {lean}`p` to {lean}`q` and a trajectory $`v`
+from {lean}`q` to {lean}`r`, at the unbroken pairs $`w` on the levels $`c_1 > c_2`, some positive
+vector of the tangent line of the space of trajectories at the first point $`w_1` of $`w` is one
+along which $`\varepsilon h` increases, where $`h` is the leaving coordinate
+$`y \mapsto \mathcal{l}(N(\varphi_q(\Phi_a(y))))` and $`\varepsilon = \varepsilon(u) \varepsilon(v)`
+the sign of the broken trajectory. -/
 theorem eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos :
     ∀ᶠ w in 𝓝[hX.morseTrajectoryPairs p r c₁ c₂] x,
       ∀ hC : Surjective (hX.trajectoryComparison φp φr w.1),
@@ -218,11 +230,13 @@ theorem eventually_exists_basis_orientation_eq_and_mul_mvfderiv_pos :
   rw [hD, hμdef, hε_def, Int.cast_mul, ← mul_assoc, neg_mul, neg_pos]
   exact ⟨fun h ↦ mul_pos_of_neg_of_neg h hdir, fun h ↦ neg_of_mul_pos_left h hdir.le⟩
 
-/-- **Near a broken pair, the signed leaving coordinate orders the arcs.** Let `g z` be functions
-increasing along the orientation of the level slice `S = W^u(p) ∩ W^s(r) ∩ {f = c₁}` at each of its
-points `z`. Near a broken pair `x = (x₁, x₂)` of sign `ε = ε(u) ε(v)`, at the unbroken pairs `w` on
-the levels `c₁ > c₂`, the function `ε h`, `h` the leaving coordinate `y ↦ ℓ (N(φq (Φ_a y)))`, orders
-`S` near `w.1` as `g w.1` does. -/
+/-- *Near a broken pair, the signed leaving coordinate orders the arcs.* Let $`g(z)` be functions
+increasing along the orientation of the level slice $`S = W^u(p) \cap W^s(r) \cap \{f = c_1\}` at
+each of its points $`z`. Near a broken pair $`x = (x_1, x_2)` of sign
+$`\varepsilon = \varepsilon(u) \varepsilon(v)`, at the unbroken pairs $`w` on the levels
+$`c_1 > c_2`, the function $`\varepsilon h`, $`h` the leaving coordinate
+$`y \mapsto \mathcal{l}(N(\varphi_q(\Phi_a(y))))`, orders $`S` near the first point $`w_1` of $`w`
+as $`g(w_1)` does. -/
 theorem eventually_eventually_mul_lt_iff_and_of_mvfderiv_pos {g : M → M → ℝ}
     (hg : ∀ z ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r ∩ {y | f y = c₁},
       MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (g z) z ∧

@@ -9,51 +9,57 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.NormalExp
 public import TauCeti.Geometry.Manifold.Morse.Bott.VectorBundle
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Coordinates
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Bott lemma on the normal bundle
 
-Let `i : S → M` be a smooth embedding into a boundaryless finite-dimensional manifold which is a
-nondegenerate critical submanifold of `f : M → ℝ`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and let `ν` be its intrinsic
-normal bundle, with fibres `TₛM ⧸ TₛS` (`Manifold.IsImmersion.NormalSpace`). On each fibre the
-normal Hessian `Hessₛ` (`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian`) is a
-nondegenerate symmetric bilinear form. This file proves the **Morse–Bott lemma on the normal
-bundle**: there is a partial diffeomorphism `Θ` from the total space of `ν` to `M`, whose source
-contains the whole zero section, which sends the zero section to `i` and puts `f` in fibrewise
-quadratic form,
+Let $`i : S \to M` be a smooth embedding into a boundaryless finite-dimensional manifold which is a
+nondegenerate critical submanifold of $`f : M \to \mathbb{R}`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and let $`\nu` be its
+intrinsic normal bundle, with fibres $`T_sM / T_sS` ({name}`Manifold.IsImmersion.NormalSpace`). On
+each fibre the normal Hessian $`\operatorname{Hess}_s`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian`) is a nondegenerate symmetric
+bilinear form. This file proves the *Morse–Bott lemma on the normal bundle*: there is a partial
+diffeomorphism $`\Theta` from the total space of $`\nu` to $`M`, whose source contains the whole
+zero section, which sends the zero section to $`i` and puts $`f` in fibrewise quadratic form,
 
-`f (Θ x) = f (i s) + ½ Hessₛ (x, x)` for `x` in the fibre over `s`.
+$`f(\Theta(x)) = f(i(s)) + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` for $`x` in the fibre over
+$`s`.
 
-Its image can be chosen inside any open neighbourhood of the image of `i`, and neither `S` nor
-its image needs to be compact or closed. So near a Morse–Bott critical submanifold, `f` is its
+Its image can be chosen inside any open neighbourhood of the image of $`i`, and neither $`S` nor
+its image needs to be compact or closed. So near a Morse–Bott critical submanifold, $`f` is its
 critical value plus the normal Hessian on the fibres of a tubular neighbourhood. This is the local
 model in which the negative disc bundle of the submanifold is attached when its critical level is
 crossed.
 
-The map `Θ` is the normal exponential of an auxiliary Riemannian metric
-(`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`) composed with the inverse
-of the fibre-preserving coordinate change given by the parametric Morse lemma on a vector bundle
-(`TauCeti.exists_parametric_morse_partialDiffeomorph`). Its hypotheses hold because the restriction
-of `f ∘ exp` to a fibre has a critical point at `0` whose Hessian is the normal Hessian
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.fderiv_fderiv_comp_normalExp_mk_zero_apply`).
+The map $`\Theta` is the normal exponential of an auxiliary Riemannian metric
+({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_subset`) composed with the
+inverse of the fibre-preserving coordinate change given by the parametric Morse lemma on a vector
+bundle ({name}`TauCeti.exists_parametric_morse_partialDiffeomorph`). Its hypotheses hold because the
+restriction of $`f \circ \exp` to a fibre has a critical point at $`0` whose Hessian is the normal
+Hessian
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.fderiv_fderiv_comp_normalExp_mk_zero_apply`).
 Fibrewise derivatives are taken for the quotient norm of the normal spaces
-(`TauCeti.SmoothEmbedding.normalSpaceNormedAddCommGroup`), whose topology is their quotient
+({name}`TauCeti.SmoothEmbedding.normalSpaceNormedAddCommGroup`), whose topology is their quotient
 topology; neither this norm nor the metric appears in the statement.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_morseBott_partialDiffeomorph_normalBundle`: the Morse–Bott lemma on the normal bundle.
-* `exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq`: the smooth normal form
-  `f (Θ x) = c + ½ Hessₛ (x, x)` of a smooth function with value `c` along the submanifold, the
-  form in which the attachment theorems take it.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle)}`exists_morseBott_partialDiffeomorph_normalBundle`:
+  the Morse–Bott lemma on the normal bundle.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq)}`exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq`:
+  the smooth normal form $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` of a smooth
+  function with value $`c` along the submanifold, the form in which the attachment theorems take it.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, Theorem 15.1,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, Theorem 15.1,
   p. 143.
 -/
 
@@ -76,14 +82,15 @@ namespace IsNondegenerateCriticalSubmanifold
 variable (h : i.IsNondegenerateCriticalSubmanifold f)
 include h
 
-/-- **The Morse–Bott lemma on the normal bundle.** Let `i : S → M` be a nondegenerate critical
-submanifold of `f`, for a smooth embedding of a nonempty manifold into a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, and let `f` be `C^{k+2}`,
-`1 ≤ k ≤ ∞`, on an open neighbourhood `O` of the image of `i`. Then there is a `C^k` partial
-diffeomorphism `Θ` from the total space of the intrinsic normal bundle of `i` to `M`, whose source
-contains the whole zero section, which sends the zero section to `i` and has image in `O`, such
-that `f (Θ x) = f (i s) + ½ Hessₛ (x, x)` for every `x` in its source over `s`, where `Hessₛ` is
-the normal Hessian. -/
+/-- *The Morse–Bott lemma on the normal bundle.* Let $`i : S \to M` be a nondegenerate critical
+submanifold of {lean}`f`, for a smooth embedding of a nonempty manifold into a Hausdorff,
+second-countable, finite-dimensional, boundaryless manifold, and let {lean}`f` be $`C^{k+2}`,
+$`1 \le k \le \infty`, on an open neighbourhood {lean}`O` of the image of {lean}`i`. Then there is a
+$`C^k` partial diffeomorphism $`\Theta` from the total space of the intrinsic normal bundle of
+{lean}`i` to {lean}`M`, whose source contains the whole zero section, which sends the zero section
+to {lean}`i` and has image in {lean}`O`, such that
+$`f(\Theta(x)) = f(i(s)) + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` for every $`x` in its source
+over $`s`, where $`\operatorname{Hess}_s` is the normal Hessian. -/
 theorem exists_morseBott_partialDiffeomorph_normalBundle [SecondCountableTopology M] [Nonempty S]
     [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ S]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -165,11 +172,12 @@ theorem exists_morseBott_partialDiffeomorph_normalBundle [SecondCountableTopolog
       normalExp_zeroSection] at key
     simpa [hΦ₀] using key
 
-/-- **The Morse–Bott lemma on the normal bundle, on a level.** If moreover `f` is smooth on `M` and
-takes the value `c` along `i`, there is a smooth partial diffeomorphism `Θ` from the total space of
-the intrinsic normal bundle of `i` to `M`, whose source contains the whole zero section, which sends
-the zero section to `i` and puts `f` in the Morse–Bott normal form `f (Θ x) = c + ½ Hessₛ (x, x)`
-on its source. -/
+/-- *The Morse–Bott lemma on the normal bundle, on a level.* If moreover {lean}`f` is smooth on
+{lean}`M` and takes the value {lean}`c` along {lean}`i`, there is a smooth partial diffeomorphism
+$`\Theta` from the total space of the intrinsic normal bundle of {lean}`i` to {lean}`M`, whose
+source contains the whole zero section, which sends the zero section to {lean}`i` and puts {lean}`f`
+in the Morse–Bott normal form $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on its
+source. -/
 theorem exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq
     [SecondCountableTopology M] [Nonempty S] [FiniteDimensional ℝ E'] [J.Boundaryless]
     [IsManifold J ∞ S] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -186,8 +194,9 @@ theorem exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq
   exact ⟨Θ, hΘz, hΘi, fun x hx ↦ by rw [hΘf x hx, hc]⟩
 
 omit [T2Space M] in
-/-- A Morse–Bott normal form `f (Θ x) = c + ½ Hessₛ (x, x)` whose source contains the zero section
-over `s` and which sends it to `i s` gives `f (i s) = c`. -/
+/-- A Morse–Bott normal form $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` whose
+source contains the zero section over {lean}`s` and which sends it to {lean}`i s` gives
+{lean}`f (i s) = c`. -/
 theorem apply_eq_of_normalForm [FiniteDimensional ℝ E'] [IsManifold J ∞ S] [NormedAddCommGroup P]
     [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {c : ℝ}

@@ -21,95 +21,119 @@ import TauCeti.Geometry.Manifold.Morse.Sphere.StandardMetric
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Scaling
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adapted pseudo-gradients of `z + ε cos θ` on a mapping torus of `S² × S¹`
+# Adapted pseudo-gradients of $`z + \varepsilon \cos \theta` on a mapping torus of $`S^2 \times S^1`
 
-Let `E` be a three-dimensional real inner product space with unit sphere `S²`, `u` a unit vector,
-`v` a vector orthogonal to `u`, `S¹` the unit circle of `ℂ` and `ε > 0`. The function
-`h (p, w) = ⟪p, u⟫ + ε Re w` on `S² × S¹` (`TauCeti.sphereCircleHeight u ε`) is invariant under
-`τ (p, w) = (ρ p, conj w)`, with `ρ` the reflection across `v^⊥`, and induces the Morse–Bott
-function `f [t, p, w] = ⟪p, u⟫ + ε Re w` (`TauCeti.sphereCircleTorusHeight`) on the oriented
-mapping torus `X` of `τ`, with the four critical circles `(N, 0)`, `(N, π)`, `(S, 0)` and `(S, π)`
-(`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`). This file treats the metric
-`dt² + g₂ + g₁` built from metrics on the two factors which are invariant under `τ` and standard in
-Morse coordinates near the critical points: the negative gradient of `f` is a pseudo-gradient
-adapted to `f` in the Morse–Bott sense (`TauCeti.IsBottAdaptedPseudoGradient`), that is, linear in
-Morse–Bott charts near the critical circles, the unstable manifold of the circle `(N, π)` stays at
-`θ = π`, and the unstable and stable manifolds of distinct critical circles meet transversally, the
-hypothesis under which `TauCeti.Geometry.Manifold.Morse.Bott.Transversality` makes the trajectory
-spaces between critical circles embedded submanifolds.
+Let $`E` be a three-dimensional real inner product space with unit sphere $`S^2`, $`u` a unit
+vector, $`v` a vector orthogonal to $`u`, $`S^1` the unit circle of $`\mathbb{C}` and
+$`\varepsilon > 0`. The function $`h(p, w) = \langle p, u\rangle + \varepsilon \operatorname{Re} w`
+on $`S^2 \times S^1` ({name}`TauCeti.sphereCircleHeight` at u and ε) is invariant under
+$`\tau(p, w) = (\rho(p), \operatorname{conj}(w))`, with $`\rho` the reflection across $`v^\perp`,
+and induces the Morse–Bott function
+$`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w`
+({name}`TauCeti.sphereCircleTorusHeight`) on the oriented mapping torus $`X` of $`\tau`, with the
+four critical circles $`(N, 0)`, $`(N, \pi)`, $`(S, 0)` and $`(S, \pi)`
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`). This file treats the
+metric $`dt^2 + g_2 + g_1` built from metrics on the two factors which are invariant under $`\tau`
+and standard in Morse coordinates near the critical points: the negative gradient of $`f` is a
+pseudo-gradient adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`), that is, linear in Morse–Bott charts near the
+critical circles, the unstable manifold of the circle $`(N, \pi)` stays at $`\theta = \pi`, and the
+unstable and stable manifolds of distinct critical circles meet transversally, the hypothesis under
+which {module}`TauCeti.Geometry.Manifold.Morse.Bott.Transversality` makes the trajectory spaces
+between critical circles embedded submanifolds.
 
-* **Descended pseudo-gradients.** Let `X₂` be a pseudo-gradient on `S²` adapted to `⟪·, u⟫` and
-  `X₁` one on `S¹` adapted to `Re w`, in the Morse–Bott sense. The field `(0, X₂, X₁)` on the cover
-  `ℝ × S² × S¹` is adapted to the pullback `h ∘ snd` of `f`: `X₁` is adapted to `ε Re w`
-  (`TauCeti.IsBottAdaptedPseudoGradient.smul`), the product field `(X₂, X₁)` to the separated sum
-  `h` (`TauCeti.IsBottAdaptedPseudoGradient.prod`), and `(0, X₂, X₁)` to `h ∘ snd`
-  (`TauCeti.IsBottAdaptedPseudoGradient.comp_snd`). The quotient map `ℝ × S² × S¹ → X` is a
-  surjective local diffeomorphism, so a field on `X` related to `(0, X₂, X₁)` is adapted to `f`
-  (`TauCeti.isBottAdaptedPseudoGradient_sphereCircleTorusHeight`, by
-  `TauCeti.IsBottAdaptedPseudoGradient.descend`). Its Morse–Bott charts are those of the product
-  of the Morse charts of `⟪·, u⟫` and `ε Re w`, times the coordinate `t` along the critical circles.
-* **`θ = π`.** The function `[t, p, w] ↦ Re w` does not increase along such a field, since it does
-  not increase along `X₁`, and it is minimal at `w = -1`. So a trajectory coming from a point
-  `[t, p, -1]` keeps `w = -1`: the unstable set of `[t, p, -1]` lies in `θ = π`
-  (`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight`). In particular the
-  unstable manifold of the critical circle `C = (N, π)` of the points `[t, u, -1]` lies in `θ = π`.
-* **Transversality.** Similarly `[t, p, w] ↦ ⟪p, u⟫` does not increase along such a field, so a
-  trajectory from `[t, (p, w)]` to `[t', (p', w')]` has `⟪p', u⟫ ≤ ⟪p, u⟫` and `Re w' ≤ Re w`
-  (`TauCeti.sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet`). Of two
-  distinct critical circles `C` and `D`, either `C` is the maximum circle `(N, 0)`, whose unstable
-  manifold has the full dimension `4` since the Morse index of `-f` vanishes there, or `D` is the
-  minimum circle `(S, π)`, whose stable manifold has the full dimension `4`, or there is no
-  trajectory from `C` to `D` at all. In each case the unstable manifold of `C` and the stable
-  manifold of `D` meet transversally
-  (`TauCeti.span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight`). In particular there is no
-  trajectory from `(N, π)` to `(S, 0)`, although their Morse indices `2` and `1` leave room for a
-  trajectory space of dimension `2 - 1 + 1 - 1 = 1`: the field is a product field, which a generic
-  pseudo-gradient is not.
-* **The metric.** If `g₂` is a metric on `S²` whose negative gradient of `⟪·, u⟫` is adapted, and
-  `g₁` one on `S¹` whose negative gradient of `ε Re w` is adapted to `Re w`, then for a metric on
-  `X` for which the quotient map is a local isometry from `dt² + g₂ + g₁`, the negative gradient of
-  `f` is the image of `(0, -grad ⟪·, u⟫, -grad (ε Re w))`
-  (`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`), so it is adapted to `f`
-  (`TauCeti.isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight`) and its unstable
-  sets of points at `θ = π` stay at `θ = π`
-  (`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusHeight`).
-* **Existence.** Such metrics exist
-  (`TauCeti.exists_contMDiffRiemannianMetric_isBottAdaptedPseudoGradient_sphereCircleTorusHeight`).
-  Take for `g₂` a metric invariant under the linear isometries fixing `u`, among them the rotations
-  about the axis `ℝ u` and the reflection `ρ`, and Euclidean in Morse charts of `⟪·, u⟫` near the
-  poles
-  (`TauCeti.exists_invariant_contMDiffRiemannianMetric_isAdaptedPseudoGradient_sphereHeight`),
-  and for `g₁` the multiple `ε g₀` of such a metric `g₀` on `S¹` for `Re w`, invariant under
-  conjugation. The negative gradient of `ε Re w` for `ε g₀` is that of `Re w` for `g₀`, which is
-  adapted. Then `τ` is an isometry of `g₂ + ε g₀`, so `dt² + g₂ + ε g₀` descends to `X`
-  (`TauCeti.SmoothMappingTorus.productMetric`).
+* *Descended pseudo-gradients.* Let $`X_2` be a pseudo-gradient on $`S^2` adapted to
+  $`\langle \cdot, u\rangle` and $`X_1` one on $`S^1` adapted to $`\operatorname{Re} w`, in the
+  Morse–Bott sense. The field $`(0, X_2, X_1)` on the cover $`\mathbb{R} \times S^2 \times S^1` is
+  adapted to the pullback $`h \circ \operatorname{snd}` of $`f`: $`X_1` is adapted to
+  $`\varepsilon \operatorname{Re} w` ({name}`TauCeti.IsBottAdaptedPseudoGradient.smul`), the product
+  field $`(X_2, X_1)` to the separated sum $`h` ({name}`TauCeti.IsBottAdaptedPseudoGradient.prod`),
+  and $`(0, X_2, X_1)` to $`h \circ \operatorname{snd}`
+  ({name}`TauCeti.IsBottAdaptedPseudoGradient.comp_snd`). The quotient map
+  $`\mathbb{R} \times S^2 \times S^1 \to X` is a surjective local diffeomorphism, so a field on $`X`
+  related to $`(0, X_2, X_1)` is adapted to $`f`
+  ({forward}`TauCeti.isBottAdaptedPseudoGradient_sphereCircleTorusHeight`, by
+  {name}`TauCeti.IsBottAdaptedPseudoGradient.descend`). Its Morse–Bott charts are those of the
+  product of the Morse charts of $`\langle \cdot, u\rangle` and $`\varepsilon \operatorname{Re} w`,
+  times the coordinate $`t` along the critical circles.
+* *$`\theta = \pi`.* The function $`[t, p, w] \mapsto \operatorname{Re} w` does not increase along
+  such a field, since it does not increase along $`X_1`, and it is minimal at $`w = -1`. So a
+  trajectory coming from a point $`[t, p, -1]` keeps $`w = -1`: the unstable set of $`[t, p, -1]`
+  lies in $`\theta = \pi`
+  ({forward}`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight`). In
+  particular the unstable manifold of the critical circle $`C = (N, \pi)` of the points
+  $`[t, u, -1]` lies in $`\theta = \pi`.
+* *Transversality.* Similarly $`[t, p, w] \mapsto \langle p, u\rangle` does not increase along such
+  a field, so a trajectory from $`[t, (p, w)]` to $`[t', (p', w')]` has
+  $`\langle p', u\rangle \le \langle p, u\rangle` and
+  $`\operatorname{Re} w' \le \operatorname{Re} w`
+  ({forward}`TauCeti.sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet`). Of
+  two distinct critical circles $`C` and $`D`, either $`C` is the maximum circle $`(N, 0)`, whose
+  unstable manifold has the full dimension $`4` since the Morse index of $`-f` vanishes there, or
+  $`D` is the minimum circle $`(S, \pi)`, whose stable manifold has the full dimension $`4`, or
+  there is no trajectory from $`C` to $`D` at all. In each case the unstable manifold of $`C` and
+  the stable manifold of $`D` meet transversally
+  ({forward}`TauCeti.span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight`). In particular there
+  is no trajectory from $`(N, \pi)` to $`(S, 0)`, although their Morse indices $`2` and $`1` leave
+  room for a trajectory space of dimension $`2 - 1 + 1 - 1 = 1`: the field is a product field, which
+  a generic pseudo-gradient is not.
+* *The metric.* If $`g_2` is a metric on $`S^2` whose negative gradient of
+  $`\langle \cdot, u\rangle` is adapted, and $`g_1` one on $`S^1` whose negative gradient of
+  $`\varepsilon \operatorname{Re} w` is adapted to $`\operatorname{Re} w`, then for a metric on $`X`
+  for which the quotient map is a local isometry from $`dt^2 + g_2 + g_1`, the negative gradient of
+  $`f` is the image of
+  $`(0, -\operatorname{grad} \langle \cdot, u\rangle, -\operatorname{grad}(\varepsilon \operatorname{Re} w))`
+  ({name}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`), so it is adapted to $`f`
+  ({forward}`TauCeti.isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight`) and its
+  unstable sets of points at $`\theta = \pi` stay at $`\theta = \pi`
+  ({forward}`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusHeight`).
+* *Existence.* Such metrics exist
+  ({forward}`TauCeti.exists_contMDiffRiemannianMetric_isBottAdaptedPseudoGradient_sphereCircleTorusHeight`).
+  Take for $`g_2` a metric invariant under the linear isometries fixing $`u`, among them the
+  rotations about the axis $`\mathbb{R} u` and the reflection $`\rho`, and Euclidean in Morse charts
+  of $`\langle \cdot, u\rangle` near the poles
+  ({name}`TauCeti.exists_invariant_contMDiffRiemannianMetric_isAdaptedPseudoGradient_sphereHeight`),
+  and for $`g_1` the multiple $`\varepsilon g_0` of such a metric $`g_0` on $`S^1` for
+  $`\operatorname{Re} w`, invariant under conjugation. The negative gradient of
+  $`\varepsilon \operatorname{Re} w` for $`\varepsilon g_0` is that of $`\operatorname{Re} w` for
+  $`g_0`, which is adapted. Then $`\tau` is an isometry of $`g_2 + \varepsilon g_0`, so
+  $`dt^2 + g_2 + \varepsilon g_0` descends to $`X`
+  ({name}`TauCeti.SmoothMappingTorus.productMetric`).
 
-The Morse–Bott API is stated for manifolds modelled on a normed space `F` with the model `𝓘(ℝ, F)`.
-The mapping torus is charted on Mathlib's product model `𝓘(ℝ).prod ((𝓡 2).prod (𝓡 1))`, with
-values in `ModelProd ℝ (ModelProd ℝ² ℝ¹)`; the same charts, with values in `ℝ × (ℝ² × ℝ¹)`, make
-it a manifold for the model `𝓘(ℝ, ℝ × (ℝ² × ℝ¹))` (`TauCeti.sphereCircleTorusChartedSpace` and
-`TauCeti.isManifold_sphereCircleTorusChartedSpace`, local instances here), and likewise for the
-cover `ℝ × S² × S¹` (`TauCeti.chartedSpaceProd`).
+The Morse–Bott API is stated for manifolds modelled on a normed space $`F` with the model
+$`\mathcal{I}(\mathbb{R}, F)`. The mapping torus is charted on Mathlib's product model
+$`\mathcal{I}(\mathbb{R}) \times (\mathcal{R}^2 \times \mathcal{R}^1)`, with values in
+$`\operatorname{ModelProd}(\mathbb{R}, \operatorname{ModelProd}(\mathbb{R}^2, \mathbb{R}^1))`; the
+same charts, with values in $`\mathbb{R} \times (\mathbb{R}^2 \times \mathbb{R}^1)`, make it a
+manifold for the model
+$`\mathcal{I}(\mathbb{R}, \mathbb{R} \times (\mathbb{R}^2 \times \mathbb{R}^1))`
+({name}`TauCeti.sphereCircleTorusChartedSpace` and
+{name}`TauCeti.isManifold_sphereCircleTorusChartedSpace`, local instances here), and likewise for
+the cover $`\mathbb{R} \times S^2 \times S^1` ({name}`TauCeti.chartedSpaceProd`).
 
 ## Main results
 
-* `TauCeti.isBottAdaptedPseudoGradient_sphereCircleTorusHeight`: a field on `X` related to
-  `(0, X₂, X₁)` is adapted to `f` in the Morse–Bott sense.
-* `TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight`: for such a field,
-  the unstable set of a point `[t, p, -1]` lies in `θ = π`.
-* `TauCeti.sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet`: its
+* {forward}`TauCeti.isBottAdaptedPseudoGradient_sphereCircleTorusHeight`: a field on $`X` related to
+  $`(0, X_2, X_1)` is adapted to $`f` in the Morse–Bott sense.
+* {forward}`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight`: for such a
+  field, the unstable set of a point $`[t, p, -1]` lies in $`\theta = \pi`.
+* {forward}`TauCeti.sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet`: its
   trajectories descend in both factors.
-* `TauCeti.span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight`: the unstable and stable
+* {forward}`TauCeti.span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight`: the unstable and stable
   manifolds of distinct critical circles meet transversally.
-* `TauCeti.isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight`,
-  `TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusHeight`,
-  `TauCeti.span_mtangentConeAt_sup_eq_top_neg_mgradient_sphereCircleTorusHeight`: the negative
-  gradient of `f` for `dt² + g₂ + g₁` has these properties.
-* `TauCeti.exists_contMDiffRiemannianMetric_isBottAdaptedPseudoGradient_sphereCircleTorusHeight`:
-  such a metric exists, descended from `dt² + g₂ + ε g₀` with `g₂` and `g₀` invariant under the
-  linear isometries fixing `u` and `1` and with adapted negative gradients of the heights.
+* {forward}`TauCeti.isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight`,
+  {forward}`TauCeti.exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusHeight`,
+  {forward}`TauCeti.span_mtangentConeAt_sup_eq_top_neg_mgradient_sphereCircleTorusHeight`: the
+  negative gradient of $`f` for $`dt^2 + g_2 + g_1` has these properties.
+* {forward}`TauCeti.exists_contMDiffRiemannianMetric_isBottAdaptedPseudoGradient_sphereCircleTorusHeight`:
+  such a metric exists, descended from $`dt^2 + g_2 + \varepsilon g_0` with $`g_2` and $`g_0`
+  invariant under the linear isometries fixing $`u` and $`1` and with adapted negative gradients of
+  the heights.
 
 ## References
 
@@ -137,7 +161,7 @@ local notation "𝓜" => ModelWithCorners.prod 𝓘(ℝ) (ModelWithCorners.prod 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2 + 1)]
   {v : E} {u : sphere (0 : E) 1} {ε : ℝ}
 
-/-- A space of dimension `2 + 1` is finite-dimensional, so its unit sphere is compact. -/
+/-- A space of dimension $`2 + 1` is finite-dimensional, so its unit sphere is compact. -/
 local instance instFiniteDimensionalSphereCirclePseudoGradient : FiniteDimensional ℝ E :=
   .of_fact_finrank_eq_succ 2
 
@@ -151,11 +175,13 @@ variable {X₂ : (p : sphere (0 : E) 1) → TangentSpace (𝓡 2) p}
   {X₁ : (w : sphere (0 : ℂ) 1) → TangentSpace (𝓡 1) w}
   {X : (z : SmoothMappingTorus (sphereCircleReflection v)) → TangentSpace 𝓜 z}
 
-/-- **Descended pseudo-gradients are adapted in the Morse–Bott sense.** Let `X₂` be a
-pseudo-gradient on `S²` adapted to the height `⟪·, u⟫` and `X₁` one on `S¹` adapted to the height
-`Re w`, both in the Morse–Bott sense, and let `X` be a vector field on the mapping torus of `τ`
-which the quotient map `ℝ × S² × S¹ → X` relates to the field `(0, X₂, X₁)`. Then `X` is adapted to
-`f [t, p, w] = ⟪p, u⟫ + ε Re w` in the Morse–Bott sense, for every `ε > 0`. -/
+/-- *Descended pseudo-gradients are adapted in the Morse–Bott sense.* Let {lean}`X₂` be a
+pseudo-gradient on $`S^2` adapted to the height $`\langle \cdot, u\rangle` and {lean}`X₁` one on
+$`S^1` adapted to the height $`\operatorname{Re} w`, both in the Morse–Bott sense, and let {lean}`X`
+be a vector field on the mapping torus of $`\tau` which the quotient map
+$`\mathbb{R} \times S^2 \times S^1 \to X` relates to the field $`(0, X_2, X_1)`. Then {lean}`X` is
+adapted to $`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` in the Morse–Bott
+sense, for every $`\varepsilon > 0`. -/
 theorem isBottAdaptedPseudoGradient_sphereCircleTorusHeight (huv : ⟪v, (u : E)⟫ = 0) (hε : 0 < ε)
     (h₂ : IsBottAdaptedPseudoGradient (sphereHeight u) X₂)
     (h₁ : IsBottAdaptedPseudoGradient (sphereHeight (1 : sphere (0 : ℂ) 1)) X₁)
@@ -187,10 +213,10 @@ theorem isBottAdaptedPseudoGradient_sphereCircleTorusHeight (huv : ⟪v, (u : E)
 
 /-! ### Functions which do not increase along the trajectories -/
 
-/-- **A function which does not increase along `(X₂, X₁)` does not increase along a descended
-field.** Let `g` be a function on `S² × S¹` invariant under `τ` with `dg (X₂, X₁) ≤ 0`. If `X` is
-related to `(0, X₂, X₁)`, the function `[t, x] ↦ g x` it induces on the mapping torus does not
-increase along `X`. -/
+/-- *A function which does not increase along $`(X_2, X_1)` does not increase along a descended
+field.* Let {lean}`g` be a function on $`S^2 \times S^1` invariant under $`\tau` with
+$`dg (X_2, X_1) \le 0`. If {lean}`X` is related to $`(0, X_2, X_1)`, the function
+$`[t, x] \mapsto g x` it induces on the mapping torus does not increase along {lean}`X`. -/
 private theorem mvfderiv_liftOfInvariant_apply_nonpos
     {g : sphere (0 : E) 1 × sphere (0 : ℂ) 1 → ℝ} (hg : ∀ x, g (sphereCircleReflection v x) = g x)
     (hgX : ∀ x, mvfderiv ((𝓡 2).prod (𝓡 1)) g x (prodVectorField X₂ X₁ x) ≤ 0)
@@ -208,8 +234,8 @@ private theorem mvfderiv_liftOfInvariant_apply_nonpos
     prodVectorField_snd]
   exact hgX y.2
 
-/-- Under the hypotheses of `mvfderiv_liftOfInvariant_apply_nonpos`, for `g` of class `C¹`, the
-function induced by `g` is antitone along the trajectories of `X`. -/
+/-- Under the hypotheses of {name}`mvfderiv_liftOfInvariant_apply_nonpos`, for {lean}`g` of class
+$`C^1`, the function induced by {lean}`g` is antitone along the trajectories of {lean}`X`. -/
 private theorem antitone_liftOfInvariant_flow
     {g : sphere (0 : E) 1 × sphere (0 : ℂ) 1 → ℝ} (hg : ∀ x, g (sphereCircleReflection v x) = g x)
     (hgc : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ) 1 g)
@@ -229,8 +255,8 @@ private theorem antitone_liftOfInvariant_flow
     rw [modelWithCornersSelf_real_prod_euclideanSpace_prod]
     exact h
 
-/-- Under the hypotheses of `antitone_liftOfInvariant_flow`, if a trajectory of `X` comes from
-`[t, a]` and goes to `[t', b]`, then `g b ≤ g a`. -/
+/-- Under the hypotheses of {name}`antitone_liftOfInvariant_flow`, if a trajectory of {lean}`X`
+comes from $`[t, a]` and goes to $`[t', b]`, then {lean}`g b ≤ g a`. -/
 private theorem le_of_mem_unstableSet_of_mem_stableSet
     {g : sphere (0 : E) 1 × sphere (0 : ℂ) 1 → ℝ} (hg : ∀ x, g (sphereCircleReflection v x) = g x)
     (hgc : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ) 1 g)
@@ -250,7 +276,8 @@ private theorem le_of_mem_unstableSet_of_mem_stableSet
   have ha := Flow.le_of_mem_unstableSet_of_antitone hza hG.continuousAt hanti
   simpa only [SmoothMappingTorus.liftOfInvariant_mk] using hb.trans ha
 
-/-- The circle height `Re w` does not increase along `(X₂, X₁)` when `X₁` is adapted to it. -/
+/-- The circle height $`\operatorname{Re} w` does not increase along $`(X_2, X_1)` when {lean}`X₁`
+is adapted to it. -/
 private theorem mvfderiv_sphereHeight_one_snd_apply_nonpos
     (h₁ : IsBottAdaptedPseudoGradient (sphereHeight (1 : sphere (0 : ℂ) 1)) X₁)
     (x : sphere (0 : E) 1 × sphere (0 : ℂ) 1) :
@@ -261,7 +288,8 @@ private theorem mvfderiv_sphereHeight_one_snd_apply_nonpos
   rw [e]
   exact h₁.mvfderiv_apply_nonpos _
 
-/-- The sphere height `⟪p, u⟫` does not increase along `(X₂, X₁)` when `X₂` is adapted to it. -/
+/-- The sphere height $`\langle p, u\rangle` does not increase along $`(X_2, X_1)` when {lean}`X₂`
+is adapted to it. -/
 private theorem mvfderiv_sphereHeight_fst_apply_nonpos
     (h₂ : IsBottAdaptedPseudoGradient (sphereHeight u) X₂)
     (x : sphere (0 : E) 1 × sphere (0 : ℂ) 1) :
@@ -271,11 +299,13 @@ private theorem mvfderiv_sphereHeight_fst_apply_nonpos
   rw [e]
   exact h₂.mvfderiv_apply_nonpos _
 
-/-- **A trajectory descends in both factors.** Let `X` be a pseudo-gradient on the mapping torus of
-`τ`, adapted to `f [t, p, w] = ⟪p, u⟫ + ε Re w` in the Morse–Bott sense, which is related to
-`(0, X₂, X₁)` for pseudo-gradients `X₂` on `S²` adapted to `⟪·, u⟫` and `X₁` on `S¹` adapted to
-`Re w`. If a trajectory of `X` comes from `[t, (p, w)]` and goes to `[t', (p', w')]`, then
-`⟪p', u⟫ ≤ ⟪p, u⟫` and `Re w' ≤ Re w`. -/
+/-- *A trajectory descends in both factors.* Let {lean}`X` be a pseudo-gradient on the mapping torus
+of $`\tau`, adapted to $`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` in the
+Morse–Bott sense, which is related to $`(0, X_2, X_1)` for pseudo-gradients {lean}`X₂` on $`S^2`
+adapted to $`\langle \cdot, u\rangle` and {lean}`X₁` on $`S^1` adapted to $`\operatorname{Re} w`. If
+a trajectory of {lean}`X` comes from $`[t, (p, w)]` and goes to $`[t', (p', w')]`, then
+$`\langle p', u\rangle \le \langle p, u\rangle` and $`\operatorname{Re} w' \le \operatorname{Re} w`.
+-/
 theorem sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet
     (huv : ⟪v, (u : E)⟫ = 0)
     (h₂ : IsBottAdaptedPseudoGradient (sphereHeight u) X₂)
@@ -298,12 +328,14 @@ theorem sphereHeight_le_and_sphereHeight_le_of_mem_unstableSet_of_mem_stableSet
 
 /-! ### The circle coordinate along the trajectories -/
 
-/-- **The unstable manifold of a point with `θ = π` stays at `θ = π`.** Let `X` be a pseudo-gradient
-on the mapping torus of `τ`, adapted to `f [t, p, w] = ⟪p, u⟫ + ε Re w` in the Morse–Bott sense,
-which is related to `(0, X₂, X₁)` for a pseudo-gradient `X₁` on `S¹` adapted to `Re w`. Every point
-of the unstable set of a point `[t, p, -1]` is of the form `[t', p', -1]`: along the trajectories
-`Re w` does not increase, and it is minimal at `w = -1`. In particular the unstable manifold of the
-critical circle `C = (N, π)` of the points `[t, u, -1]` lies in `θ = π`. -/
+/-- *The unstable manifold of a point with $`\theta = \pi` stays at $`\theta = \pi`.* Let {lean}`X`
+be a pseudo-gradient on the mapping torus of $`\tau`, adapted to
+$`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` in the Morse–Bott sense, which
+is related to $`(0, X_2, X_1)` for a pseudo-gradient {lean}`X₁` on $`S^1` adapted to
+$`\operatorname{Re} w`. Every point of the unstable set of a point $`[t, p, -1]` is of the form
+$`[t', p', -1]`: along the trajectories $`\operatorname{Re} w` does not increase, and it is minimal
+at $`w = -1`. In particular the unstable manifold of the critical circle $`C = (N, \pi)` of the
+points $`[t, u, -1]` lies in $`\theta = \pi`. -/
 theorem exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight
     (huv : ⟪v, (u : E)⟫ = 0)
     (h₁ : IsBottAdaptedPseudoGradient (sphereHeight (1 : sphere (0 : ℂ) 1)) X₁)
@@ -334,12 +366,13 @@ theorem exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight
 
 /-! ### Transversality of the unstable and stable manifolds -/
 
-/-- **The critical circles meet transversally.** Let `X` be a pseudo-gradient on the mapping torus
-of `τ`, adapted to `f [t, p, w] = ⟪p, u⟫ + ε Re w` in the Morse–Bott sense, which is related to
-`(0, X₂, X₁)` for pseudo-gradients `X₂` on `S²` adapted to `⟪·, u⟫` and `X₁` on `S¹` adapted to
-`Re w`, in the Morse–Bott sense. Then for any two distinct critical circles `C` and `D` of `f`, the
-unstable manifold of `C` and the stable manifold of `D` meet transversally: at each of their common
-points their tangent spaces span the tangent space of the mapping torus. -/
+/-- *The critical circles meet transversally.* Let {lean}`X` be a pseudo-gradient on the mapping
+torus of $`\tau`, adapted to $`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w`
+in the Morse–Bott sense, which is related to $`(0, X_2, X_1)` for pseudo-gradients {lean}`X₂` on
+$`S^2` adapted to $`\langle \cdot, u\rangle` and {lean}`X₁` on $`S^1` adapted to
+$`\operatorname{Re} w`, in the Morse–Bott sense. Then for any two distinct critical circles $`C` and
+$`D` of $`f`, the unstable manifold of $`C` and the stable manifold of $`D` meet transversally: at
+each of their common points their tangent spaces span the tangent space of the mapping torus. -/
 theorem span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight (huv : ⟪v, (u : E)⟫ = 0)
     (hε : 0 < ε)
     (h₂ : IsBottAdaptedPseudoGradient (sphereHeight u) X₂)
@@ -389,12 +422,14 @@ theorem span_mtangentConeAt_sup_eq_top_sphereCircleTorusHeight (huv : ⟪v, (u :
       x.property y.property hle₁ hle₂ with h | h | h
   exacts [hxy (Subtype.ext h), ha h, hb h]
 
-/-! ### The negative gradient of a metric `dt² + g₂ + g₁` -/
+/-! ### The negative gradient of a metric $`dt^2 + g_2 + g_1` -/
 
-/-- **The gradient of `f` is the image of that of `h`.** For a metric on the mapping torus of `τ`
-for which the quotient map `ℝ × S² × S¹ → X` is a local isometry from `dt² + g₂ + g₁`, the quotient
-map relates the field `(0, -grad ⟪·, u⟫, -grad (ε Re w))` to the negative gradient of
-`f [t, p, w] = ⟪p, u⟫ + ε Re w`. -/
+/-- *The gradient of $`f` is the image of that of $`h`.* For a metric on the mapping torus of
+$`\tau` for which the quotient map $`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry
+from $`dt^2 + g_2 + g_1`, the quotient map relates the field
+$`(0, -\operatorname{grad} \langle \cdot, u\rangle, -\operatorname{grad}(\varepsilon \operatorname{Re} w))`
+to the negative gradient of $`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w`.
+-/
 private theorem mfderiv_uncurry_mk_prodVectorField_neg_mgradient (huv : ⟪v, (u : E)⟫ = 0)
     (g₂ : RiemannianMetric (fun p : sphere (0 : E) 1 ↦ TangentSpace (𝓡 2) p))
     (g₁ : RiemannianMetric (fun w : sphere (0 : ℂ) 1 ↦ TangentSpace (𝓡 1) w))
@@ -432,13 +467,16 @@ private theorem mfderiv_uncurry_mk_prodVectorField_neg_mgradient (huv : ⟪v, (u
     prodVectorField_neg]
   simp
 
-/-- **The negative gradient of `dt² + g₂ + g₁` is adapted in the Morse–Bott sense.** Let `g₂` be a
-metric on `S²` whose negative gradient of the height `⟪·, u⟫` is adapted to it, and `g₁` a metric
-on `S¹` whose negative gradient of `ε Re w` is adapted to `Re w`, both in the Morse–Bott sense, as
-for metrics which are Euclidean in Morse coordinates of `⟪·, u⟫` and of `ε Re w` near their critical
-points. For a metric on the mapping torus of `τ` for which the quotient map `ℝ × S² × S¹ → X` is a
-local isometry from `dt² + g₂ + g₁`, the negative gradient of `f [t, p, w] = ⟪p, u⟫ + ε Re w` is
-adapted to `f` in the Morse–Bott sense. -/
+/-- *The negative gradient of $`dt^2 + g_2 + g_1` is adapted in the Morse–Bott sense.* Let
+{lean}`g₂` be a metric on $`S^2` whose negative gradient of the height $`\langle \cdot, u\rangle` is
+adapted to it, and {lean}`g₁` a metric on $`S^1` whose negative gradient of
+$`\varepsilon \operatorname{Re} w` is adapted to $`\operatorname{Re} w`, both in the Morse–Bott
+sense, as for metrics which are Euclidean in Morse coordinates of $`\langle \cdot, u\rangle` and of
+$`\varepsilon \operatorname{Re} w` near their critical points. For a metric on the mapping torus of
+$`\tau` for which the quotient map $`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry
+from $`dt^2 + g_2 + g_1`, the negative gradient of
+$`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` is adapted to $`f` in the
+Morse–Bott sense. -/
 theorem isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight
     (huv : ⟪v, (u : E)⟫ = 0) (hε : 0 < ε)
     (g₂ : RiemannianMetric (fun p : sphere (0 : E) 1 ↦ TangentSpace (𝓡 2) p))
@@ -457,12 +495,14 @@ theorem isBottAdaptedPseudoGradient_neg_mgradient_sphereCircleTorusHeight
   isBottAdaptedPseudoGradient_sphereCircleTorusHeight huv hε h₂ h₁
     (mfderiv_uncurry_mk_prodVectorField_neg_mgradient huv g₂ g₁ hY)
 
-/-- **The unstable manifold of a point with `θ = π` for `dt² + g₂ + g₁` stays at `θ = π`.** Let `g₁`
-be a metric on `S¹` whose negative gradient of `ε Re w` is adapted to `Re w` in the Morse–Bott
-sense. For a metric on the mapping torus of `τ` for which the quotient map `ℝ × S² × S¹ → X` is a
-local isometry from `dt² + g₂ + g₁`, and whose negative gradient of
-`f [t, p, w] = ⟪p, u⟫ + ε Re w` is adapted to `f`, every point of the unstable set of a point
-`[t, p, -1]` for its flow is of the form `[t', p', -1]`. -/
+/-- *The unstable manifold of a point with $`\theta = \pi` for $`dt^2 + g_2 + g_1` stays at
+$`\theta = \pi`.* Let {lean}`g₁` be a metric on $`S^1` whose negative gradient of
+$`\varepsilon \operatorname{Re} w` is adapted to $`\operatorname{Re} w` in the Morse–Bott sense. For
+a metric on the mapping torus of $`\tau` for which the quotient map
+$`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry from $`dt^2 + g_2 + g_1`, and whose
+negative gradient of $`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` is
+adapted to $`f`, every point of the unstable set of a point $`[t, p, -1]` for its flow is of the
+form $`[t', p', -1]`. -/
 theorem exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusHeight
     (huv : ⟪v, (u : E)⟫ = 0)
     (g₂ : RiemannianMetric (fun p : sphere (0 : E) 1 ↦ TangentSpace (𝓡 2) p))
@@ -482,12 +522,14 @@ theorem exists_mk_neg_one_eq_of_mem_unstableSet_neg_mgradient_sphereCircleTorusH
   exists_mk_neg_one_eq_of_mem_unstableSet_sphereCircleTorusHeight huv h₁
     (mfderiv_uncurry_mk_prodVectorField_neg_mgradient huv g₂ g₁ hY) hX hz
 
-/-- **The critical circles meet transversally for `dt² + g₂ + g₁`.** Let `g₂` be a metric on `S²`
-whose negative gradient of the height `⟪·, u⟫` is adapted to it, and `g₁` a metric on `S¹` whose
-negative gradient of `ε Re w` is adapted to `Re w`, both in the Morse–Bott sense. For a metric on
-the mapping torus of `τ` for which the quotient map `ℝ × S² × S¹ → X` is a local isometry from
-`dt² + g₂ + g₁`, and whose negative gradient of `f [t, p, w] = ⟪p, u⟫ + ε Re w` is adapted to `f`,
-the unstable manifold of each critical circle of `f` meets the stable manifold of each other one
+/-- *The critical circles meet transversally for $`dt^2 + g_2 + g_1`.* Let {lean}`g₂` be a metric on
+$`S^2` whose negative gradient of the height $`\langle \cdot, u\rangle` is adapted to it, and
+{lean}`g₁` a metric on $`S^1` whose negative gradient of $`\varepsilon \operatorname{Re} w` is
+adapted to $`\operatorname{Re} w`, both in the Morse–Bott sense. For a metric on the mapping torus
+of $`\tau` for which the quotient map $`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry
+from $`dt^2 + g_2 + g_1`, and whose negative gradient of
+$`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` is adapted to $`f`, the
+unstable manifold of each critical circle of $`f` meets the stable manifold of each other one
 transversally. -/
 theorem span_mtangentConeAt_sup_eq_top_neg_mgradient_sphereCircleTorusHeight
     (huv : ⟪v, (u : E)⟫ = 0) (hε : 0 < ε)
@@ -517,11 +559,11 @@ theorem span_mtangentConeAt_sup_eq_top_neg_mgradient_sphereCircleTorusHeight
 
 /-! ### Existence of the metric -/
 
-/-- **The metric `dt² + g₂ + g₁` descends.** If `g₂` is a metric on `S²` invariant under the
-reflection `ρ` across `v^⊥` and `g₁` a metric on `S¹` invariant under conjugation, then `τ` is an
-isometry of `g₂ + g₁`, so there is a metric on the mapping torus of `τ` for which the quotient map
-`ℝ × S² × S¹ → X` is a local isometry from `dt² + g₂ + g₁`
-(`TauCeti.SmoothMappingTorus.productMetric`). -/
+/-- *The metric $`dt^2 + g_2 + g_1` descends.* If {lean}`g₂` is a metric on $`S^2` invariant under
+the reflection $`\rho` across $`v^\perp` and {lean}`g₁` a metric on $`S^1` invariant under
+conjugation, then $`\tau` is an isometry of $`g_2 + g_1`, so there is a metric on the mapping torus
+of $`\tau` for which the quotient map $`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry
+from $`dt^2 + g_2 + g_1` ({name}`TauCeti.SmoothMappingTorus.productMetric`). -/
 private theorem exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_uncurry_mk
     (g₂ : ContMDiffRiemannianMetric (𝓡 2) ∞ E₂ (fun p : sphere (0 : E) 1 ↦ TangentSpace (𝓡 2) p))
     (hg₂ : ∀ x (a b : TangentSpace (𝓡 2) x),
@@ -568,20 +610,26 @@ private theorem exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_uncur
   rw [← hΦ]
   exact ⟨_, SmoothMappingTorus.isLocalRiemannianIsometry_uncurry_mk (Φ₂.prodCongr Φ₁)⟩
 
-/-- **A metric `dt² + g₂ + ε g₀` with adapted negative gradient.** For `ε > 0` there are
-* a smooth metric `g₂` on `S²` invariant under the linear isometries fixing `u`, among them the
-  rotations about the axis `ℝ u` and the reflection `ρ`, whose negative gradient of `⟪·, u⟫` is an
-  adapted pseudo-gradient, as for a metric Euclidean in Morse charts near the poles;
-* a smooth metric `g₀` on `S¹` invariant under the linear isometries fixing `1`, among them
-  conjugation, whose negative gradient of `Re w` is an adapted pseudo-gradient (both as in
-  `TauCeti.exists_invariant_contMDiffRiemannianMetric_isAdaptedPseudoGradient_sphereHeight`);
-* a smooth metric `g` on the mapping torus of `τ` for which the quotient map `ℝ × S² × S¹ → X` is
-  a local isometry from `dt² + g₂ + ε g₀`, that is, the descended product metric,
+/-- *A metric $`dt^2 + g_2 + \varepsilon g_0` with adapted negative gradient.* For
+$`\varepsilon > 0` there are
+* a smooth metric $`g_2` on $`S^2` invariant under the linear isometries fixing {lean}`u`, among
+  them the rotations about the axis $`\mathbb{R} u` and the reflection $`\rho`, whose negative
+  gradient of $`\langle \cdot, u\rangle` is an adapted pseudo-gradient, as for a metric Euclidean in
+  Morse charts near the poles;
+* a smooth metric $`g_0` on $`S^1` invariant under the linear isometries fixing $`1`, among them
+  conjugation, whose negative gradient of $`\operatorname{Re} w` is an adapted pseudo-gradient (both
+  as in
+  {name}`TauCeti.exists_invariant_contMDiffRiemannianMetric_isAdaptedPseudoGradient_sphereHeight`);
+* a smooth metric $`g` on the mapping torus of $`\tau` for which the quotient map
+  $`\mathbb{R} \times S^2 \times S^1 \to X` is a local isometry from
+  $`dt^2 + g_2 + \varepsilon g_0`, that is, the descended product metric,
 
-such that the negative gradient of `f [t, p, w] = ⟪p, u⟫ + ε Re w` for `g` is adapted to `f` in
-the Morse–Bott sense, the unstable set of every point `[t, p, -1]` for its flow lies in `θ = π`, and
-the unstable manifold of each critical circle of `f` meets the stable manifold of each other one
-transversally. The negative gradient of `ε Re w` for `ε g₀` is that of `Re w` for `g₀`. -/
+such that the negative gradient of
+$`f[t, p, w] = \langle p, u\rangle + \varepsilon \operatorname{Re} w` for $`g` is adapted to $`f` in
+the Morse–Bott sense, the unstable set of every point $`[t, p, -1]` for its flow lies in
+$`\theta = \pi`, and the unstable manifold of each critical circle of $`f` meets the stable manifold
+of each other one transversally. The negative gradient of $`\varepsilon \operatorname{Re} w` for
+$`\varepsilon g_0` is that of $`\operatorname{Re} w` for $`g_0`. -/
 theorem exists_contMDiffRiemannianMetric_isBottAdaptedPseudoGradient_sphereCircleTorusHeight
     (huv : ⟪v, (u : E)⟫ = 0) (hε : 0 < ε) :
     ∃ (g₂ : ContMDiffRiemannianMetric (𝓡 2) ∞ E₂

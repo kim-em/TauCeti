@@ -9,64 +9,69 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Breaking
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Geometry.Manifold.Metrizable
 import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential compactness of Morse–Bott trajectories
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M`, and let `C` and
-`D` be closed sets, such as two critical submanifolds. The trajectories from `C` to `D` are the
-points of
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M`, and let $`C`
+and $`D` be closed sets, such as two critical submanifolds. The trajectories from $`C` to $`D` are
+the points of
 
-`W^u(C) ∩ W^s(D) = (⋃ p ∈ C, W^u(p)) ∩ ⋃ q ∈ D, W^s(q)`.
+$`W^u(C) \cap W^s(D) = (\bigcup p \in C, W^u(p)) \cap \bigcup q \in D, W^s(q)`.
 
 This file proves that they are sequentially compact up to breaking. Every sequence of such points
-has a subsequence converging, after time shifts, to a *broken trajectory*: a chain of critical
-points `x 0, x 1, …, x k` with `x 0 ∈ C` and `x k ∈ D`, along which `f` strictly decreases,
-where `x 0` and `x k` are the limits of the backward and forward endpoints of the subsequence,
-together with points `z i` on trajectories from `x i` to `x (i + 1)`, which are the limits of the
-points of the orbits of the subsequence at times `s i`. The time shifts are ordered, `s i' - s i`
-tending to `+∞` whenever `i < i'`, so the components appear in order and move apart.
+has a subsequence converging, after time shifts, to a _broken trajectory_: a chain of critical
+points $`x 0, x 1, \ldots, x k` with $`x 0 \in C` and $`x k \in D`, along which $`f` strictly
+decreases, where $`x(0)` and $`x(k)` are the limits of the backward and forward endpoints of the
+subsequence, together with points $`z(i)` on trajectories from $`x(i)` to $`x(i + 1)`, which are the
+limits of the points of the orbits of the subsequence at times $`s(i)`. The time shifts are ordered,
+$`s(i') - s(i)` tending to $`+\infty` whenever $`i < i'`, so the components appear in order and move
+apart.
 
-The components are glued at single critical points: the component through `z i` converges forward
-to the same point `x (i + 1)` from which the component through `z (i + 1)` starts. So the limit
+The components are glued at single critical points: the component through $`z(i)` converges forward
+to the same point $`x(i + 1)` from which the component through $`z(i + 1)` starts. So the limit
 lies on an iterated fibre product of the spaces of trajectories between the critical sets, along
 their target and source maps, as in the broken strata of the compactified Morse–Bott trajectory
 spaces. This rests on the breaking lemma
-`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`,
+{name}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`,
 which keeps track of the critical point at which a sequence breaks, although the critical points are
 not isolated.
 
-No transversality is assumed, so the chain is bounded only through the values of `f`: a Morse–Bott
+No transversality is assumed, so the chain is bounded only through the values of $`f`: a Morse–Bott
 function on a compact manifold has finitely many critical values
-(`TauCeti.IsBottAdaptedPseudoGradient.finite_image_criticalPoints`), and the values
-`f (x i)` are distinct critical values. In particular, when `f` has no critical value strictly
-between the levels of `C` and `D`, nothing can break, and the trajectories from `C` to `D` are
+({name}`TauCeti.IsBottAdaptedPseudoGradient.finite_image_criticalPoints`), and the values
+$`f(x(i))` are distinct critical values. In particular, when $`f` has no critical value strictly
+between the levels of $`C` and $`D`, nothing can break, and the trajectories from $`C` to $`D` are
 sequentially compact up to time translation
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_subseq_tendsto_of_forall_notMem_Ioo`).
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_subseq_tendsto_of_forall_notMem_Ioo`).
 
 For a Morse function, these are
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken` and its companions,
-where the chain is bounded by the Morse index under the Morse–Smale condition.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.SequentialCompactness")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_subseq_tendsto_broken`
+and its companions, where the chain is bounded by the Morse index under the Morse–Smale condition.
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`: a sequence of `W^s(D)` converging to a
-  point of `W^s(b)` converges, after time shifts tending to `+∞`, to a broken trajectory from `b`
-  to the limit of its forward endpoints in `D`.
-* `exists_subseq_tendsto_broken`: sequential compactness of the trajectories from `C` to `D`, with
-  broken limits and ordered time shifts.
-* `exists_subseq_tendsto_of_forall_notMem_Ioo`: without critical values between the levels of `C`
-  and `D`, the limit is unbroken.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_subseq_tendsto_broken_of_tendsto_mem_stableSet)}`exists_subseq_tendsto_broken_of_tendsto_mem_stableSet`:
+  a sequence of $`W^s(D)` converging to a point of $`W^s(b)` converges, after time shifts tending to
+  $`+\infty`, to a broken trajectory from $`b` to the limit of its forward endpoints in $`D`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_subseq_tendsto_broken)}`exists_subseq_tendsto_broken`:
+  sequential compactness of the trajectories from $`C` to $`D`, with broken limits and ordered time
+  shifts.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_subseq_tendsto_of_forall_notMem_Ioo)}`exists_subseq_tendsto_of_forall_notMem_Ioo`:
+  without critical values between the levels of $`C` and $`D`, the limit is unbroken.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (trajectories between critical submanifolds and
   their broken limits).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories, in the Morse case).
 -/
 
@@ -87,15 +92,15 @@ namespace IsBottAdaptedPseudoGradient
 variable (hX : IsBottAdaptedPseudoGradient f X)
 include hX
 
-/-- **Forward broken limits.** Let `D` be a closed set and `v` a sequence of points of the stable
-set `W^s(D)` converging to a point `y` of the stable set `W^s(b)` of a critical point `b`. Then a
-subsequence of `v` converges, after time shifts tending to `+∞`, to a trajectory broken along a
-chain of critical points `b = x 0, x 1, …, x k ∈ D` along which `f` strictly decreases. The
-component from `x i` to `x (i + 1)` passes through the point `z i`, which is the limit of the
-points of the orbits of the subsequence at the times `s i`. The time shifts are ordered:
-`s i' - s i` tends to `+∞` whenever `i < i'`. The last point `x k` is the limit of the forward
-endpoints of the subsequence; when the forward endpoints of `v` converge to `b`, the chain is the
-single point `b`. -/
+/-- *Forward broken limits.* Let {lean}`D` be a closed set and {lean}`v` a sequence of points of the
+stable set $`W^s(D)` converging to a point {lean}`y` of the stable set $`W^s(b)` of a critical point
+{lean}`b`. Then a subsequence of {lean}`v` converges, after time shifts tending to $`+\infty`, to a
+trajectory broken along a chain of critical points $`b = x 0, x 1, \ldots, x k \in D` along which
+{lean}`f` strictly decreases. The component from $`x(i)` to $`x(i + 1)` passes through the point
+$`z(i)`, which is the limit of the points of the orbits of the subsequence at the times $`s(i)`. The
+time shifts are ordered: $`s(i') - s(i)` tends to $`+\infty` whenever $`i < i'`. The last point
+$`x(k)` is the limit of the forward endpoints of the subsequence; when the forward endpoints of
+{lean}`v` converge to {lean}`b`, the chain is the single point {lean}`b`. -/
 theorem exists_subseq_tendsto_broken_of_tendsto_mem_stableSet {D : Set M} (hD : IsClosed D)
     {b y : M} (hy : y ∈ hX.flow.stableSet b) {v : ℕ → M} (hv : Tendsto v atTop (𝓝 y))
     (hvD : ∀ j, v j ∈ ⋃ q ∈ D, hX.flow.stableSet q) :
@@ -158,16 +163,17 @@ theorem exists_subseq_tendsto_broken_of_tendsto_mem_stableSet {D : Set M} (hD : 
         | succ i => simpa using hss i i' (Fin.succ_lt_succ_iff.1 hii')
     · simpa [Flow.map_add] using hzlim i
 
-/-- **Sequential compactness of Morse–Bott trajectories, with broken limits.** Let `C` and `D` be
-closed sets, and `u` a sequence of points of trajectories from `C` to `D`. Then a subsequence of `u`
-converges, after time shifts, to a trajectory broken along a chain of critical points
-`x 0, x 1, …, x k` with `x 0 ∈ C` and `x k ∈ D`, along which `f` strictly decreases. The component
-from `x i` to `x (i + 1)` passes through the point `z i`, which is the limit of the points of the
-orbits of the subsequence at the times `s i`, and the time shifts are ordered: `s i' - s i` tends
-to `+∞` whenever `i < i'`. The starting point `x 0` is the limit of the backward endpoints of the
-subsequence, and the last point `x k` is the limit of its forward endpoints.
+/-- *Sequential compactness of Morse–Bott trajectories, with broken limits.* Let {lean}`C` and
+{lean}`D` be closed sets, and {lean}`u` a sequence of points of trajectories from {lean}`C` to
+{lean}`D`. Then a subsequence of {lean}`u` converges, after time shifts, to a trajectory broken
+along a chain of critical points $`x 0, x 1, \ldots, x k` with $`x 0 \in C` and $`x k \in D`, along
+which {lean}`f` strictly decreases. The component from $`x(i)` to $`x(i + 1)` passes through the
+point $`z(i)`, which is the limit of the points of the orbits of the subsequence at the times
+$`s(i)`, and the time shifts are ordered: $`s(i') - s(i)` tends to $`+\infty` whenever $`i < i'`.
+The starting point $`x(0)` is the limit of the backward endpoints of the subsequence, and the last
+point $`x(k)` is the limit of its forward endpoints.
 
-Consecutive components are glued at a single critical point `x (i + 1)`: the limit is a point of an
+Consecutive components are glued at a single critical point $`x(i + 1)`: the limit is a point of an
 iterated fibre product of trajectory spaces over the intermediate critical sets. -/
 theorem exists_subseq_tendsto_broken {C D : Set M} (hC : IsClosed C) (hD : IsClosed D)
     (u : ℕ → M)
@@ -209,12 +215,12 @@ theorem exists_subseq_tendsto_broken {C D : Set M} (hC : IsClosed C) (hD : IsClo
   · simpa only [add_sub_add_right_eq_sub] using hss i i' hii'
   · simpa only [comp_apply, Flow.map_add] using hzlim i
 
-/-- **Trajectories between adjacent critical levels are sequentially compact.** Let `C` and `D` be
-closed sets on the levels `c` and `d < c`, such as two critical submanifolds, and suppose that `f`
-has no critical value strictly between `d` and `c`. Then every sequence of points of trajectories
-from `C` to `D` has a subsequence converging, after time shifts, to a point of a trajectory from `C`
-to `D`: no trajectory can break, since a broken limit would pass through a critical point on an
-intermediate level. -/
+/-- *Trajectories between adjacent critical levels are sequentially compact.* Let {lean}`C` and
+{lean}`D` be closed sets on the levels {lean}`c` and $`d < c`, such as two critical submanifolds,
+and suppose that {lean}`f` has no critical value strictly between {lean}`d` and {lean}`c`. Then
+every sequence of points of trajectories from {lean}`C` to {lean}`D` has a subsequence converging,
+after time shifts, to a point of a trajectory from {lean}`C` to {lean}`D`: no trajectory can break,
+since a broken limit would pass through a critical point on an intermediate level. -/
 theorem exists_subseq_tendsto_of_forall_notMem_Ioo {C D : Set M} {c d : ℝ} (hC : IsClosed C)
     (hD : IsClosed D) (hCc : ∀ p ∈ C, f p = c) (hDd : ∀ q ∈ D, f q = d) (hdc : d < c)
     (hcrit : ∀ p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0 → f p ∉ Ioo d c) (u : ℕ → M)

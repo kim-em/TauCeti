@@ -9,51 +9,56 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.MappingTorus.Basic
 public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 public import TauCeti.Topology.VectorBundle.Orientation.Cover
 import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.NormalOrientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of the negative normal bundle of a critical circle in a mapping torus
 
-Let `φ` be a diffeomorphism of a manifold `M`, `h : M → ℝ` a `φ`-invariant function and `x` a
-nondegenerate critical point of `h` fixed by `φ`. On the mapping torus
-`Y_φ = (ℝ × M) / ((t + 1, y) ∼ (t, φ y))` the circle `c : t ↦ [t, x]` is a Morse–Bott critical
-submanifold of the induced function `f [t, y] = h y`
-(`TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`), whose
-negative normal bundle `ν⁻` has the rank `r` of the Morse index of `h` at `x`. Going once around the
-circle, the fibre of `ν⁻` over `[0, x]` comes back to itself through the differential `dφₓ`. This
-file shows that this monodromy can be read off from `dφₓ`: if `dφₓ` reverses the orientation of an
-`r`-dimensional space of directions at `x` on which the Hessian of `h` is negative definite, then
-`ν⁻` is not orientable
-(`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`).
+Let $`\varphi` be a diffeomorphism of a manifold $`M`, $`h : M \to \mathbb{R}` a
+$`\varphi`-invariant function and $`x` a nondegenerate critical point of $`h` fixed by $`\varphi`.
+On the mapping torus $`Y_{\varphi} = (\mathbb{R} \times M) / ((t + 1, y) \sim (t, \varphi y))` the
+circle $`c : t \mapsto [t, x]` is a Morse–Bott critical submanifold of the induced function
+$`f([t, y]) = h(y)`
+({name}`TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`), whose
+negative normal bundle $`\nu^-` has the rank $`r` of the Morse index of $`h` at $`x`. Going once
+around the circle, the fibre of $`\nu^-` over $`[0, x]` comes back to itself through the
+differential $`d\varphi_x`. This file shows that this monodromy can be read off from $`d\varphi_x`:
+if $`d\varphi_x` reverses the orientation of an $`r`-dimensional space of directions at $`x` on
+which the Hessian of $`h` is negative definite, then $`\nu^-` is not orientable
+({forward}`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`).
 
-The space of directions is given as the image of a linear map `j : V → TₓM` intertwining a linear
-map `A` of `V` with `dφₓ`, so that `dφₓ` acts on it by `A`, with `det A < 0`. The vertical vectors
-`d[t, ·]ₓ (j v)` along the circle have normal classes on which the normal Hessian is negative
-definite, so projecting them onto the negative normal space of a fibre metric `g`, along its
-positive normal space, is injective. A basis of `V` therefore gives a frame of `ν⁻` along the
-circle, depending continuously on `t`. The identification `[1, y] = [0, φ y]` carries the frame at
-`t = 1` to the frame at `t = 0` composed with `A`, so the orientations of the two frames are
-opposite. The continuous path of orientations then ends at the opposite of its start, which no
-orientation of `ν⁻` allows (`TauCeti.VectorBundleOrientation.isEmpty_of_continuous_basis`).
+The space of directions is given as the image of a linear map $`j : V \to T_xM` intertwining a
+linear map $`A` of $`V` with $`d\varphi_x`, so that $`d\varphi_x` acts on it by $`A`, with
+$`\det A < 0`. The vertical vectors $`d[t, \cdot]_x (j v)` along the circle have normal classes on
+which the normal Hessian is negative definite, so projecting them onto the negative normal space of
+a fibre metric $`g`, along its positive normal space, is injective. A basis of $`V` therefore gives
+a frame of $`\nu^-` along the circle, depending continuously on $`t`. The identification
+$`[1, y] = [0, \varphi y]` carries the frame at $`t = 1` to the frame at $`t = 0` composed with
+$`A`, so the orientations of the two frames are opposite. The continuous path of orientations then
+ends at the opposite of its start, which no orientation of $`\nu^-` allows
+({name}`TauCeti.VectorBundleOrientation.isEmpty_of_continuous_basis`).
 
-Only the negative space at the single point `x` enters, not the whole normal bundle, which is
-orientable exactly when `det dφₓ > 0`
-(`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`): in the mapping
-torus of `S² × S¹` by a pair of reflections, `dφₓ` reverses the negative plane of the circle
-`(N, π)` while preserving the orientation of its whole normal space
-(`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`).
+Only the negative space at the single point $`x` enters, not the whole normal bundle, which is
+orientable exactly when $`\det d\varphi_x > 0`
+({name}`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`): in the
+mapping torus of $`S^2 \times S^1` by a pair of reflections, $`d\varphi_x` reverses the negative
+plane of the circle $`(N, \pi)` while preserving the orientation of its whole normal space
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`: if
-  `dφₓ` acts with negative determinant on a space of directions of dimension the Morse index on
-  which the Hessian of `h` is negative definite, the negative normal bundle of the critical circle
-  through `x` is not orientable, for every `C^k` fibre metric.
+* {forward}`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`:
+  if $`d\varphi_x` acts with negative determinant on a space of directions of dimension the Morse
+  index on which the Hessian of $`h` is negative definite, the negative normal bundle of the
+  critical circle through $`x` is not orientable, for every $`C^k` fibre metric.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (orientations of Morse–Bott trajectory spaces).
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -76,8 +81,9 @@ variable [FiniteDimensional ℝ E] (hn : (∞ : ℕ∞ω) ≠ 0)
 variable [I.Boundaryless]
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a critical circle `c : t ↦ [t, x]` of the function induced by `h`, the normal Hessian on
-the normal class of a vertical vector `d[t, ·]ₓ w` is the Hessian of `h` at `x` on `w`. -/
+/-- Along a critical circle $`c : t \mapsto [t, x]` of the function induced by {lean}`h`, the normal
+Hessian on the normal class of a vertical vector $`d[t, \cdot]_x w` is the Hessian of {lean}`h` at
+{lean}`x` on {lean}`w`. -/
 private theorem normalHessian_normalClass_mfderiv_mk {h : M → ℝ} {hh : ∀ y, h (φ y) = h y}
     (hc : ∀ t : ℝ, c t = mk φ t x)
     (hs : c.IsNondegenerateCriticalSubmanifold (liftOfInvariant φ h hh)) (t : ℝ)
@@ -92,9 +98,9 @@ private theorem normalHessian_normalClass_mfderiv_mk {h : M → ℝ} {hh : ∀ y
   rw [hH]
   exact hs.normalHessian_normalClass hn t _ _
 
-/-- **The seam of a critical circle.** At `[1, x] = [0, φ x] = [0, x]`, the projection to the
-negative normal space of the normal class of the vertical vector `d[1, ·]ₓ w` is that of
-`d[0, ·]ₓ (dφₓ w)`, as vectors of the total space of the negative normal bundle. -/
+/-- *The seam of a critical circle.* At $`[1, x] = [0, \varphi x] = [0, x]`, the projection to the
+negative normal space of the normal class of the vertical vector $`d[1, \cdot]_x w` is that of
+$`d[0, \cdot]_x (d\varphi_x w)`, as vectors of the total space of the negative normal bundle. -/
 private theorem totalSpaceMk_negativeNormalProjection_one {f : SmoothMappingTorus φ → ℝ}
     (hc : ∀ t : ℝ, c t = mk φ t x) (hs : c.IsNondegenerateCriticalSubmanifold f)
     (g : RiemannianMetric fun s ↦ c.isImmersion.NormalSpace s hn) (F' : Type*)
@@ -116,21 +122,24 @@ private theorem totalSpaceMk_negativeNormalProjection_one {f : SmoothMappingToru
       (congrArg (fun u ↦ hs.negativeNormalProjection hn g _ (c.isImmersion.normalClass _ hn u))
         hvec)))
 
-/-- **A negative space reversed by `dφₓ` makes the negative normal bundle of the critical circle
-nonorientable.** Let `h` be a `φ`-invariant function and `c` an embedded circle `t ↦ [t, x]` in the
-mapping torus of `φ` which is a Morse–Bott critical submanifold of the induced function
-`f [t, y] = h y`, of Morse index `r`, with `f` of class `C^{k+2}` along it. Let `g` be a `C^k` fibre
-metric on the normal bundle of `c`, with negative normal bundle `ν⁻`
-(`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
-Suppose that `j : V → TₓM`, from an `r`-dimensional space `V`, takes values on which the Hessian of
-`h` at `x` is negative definite, and that `dφₓ ∘ j = j ∘ A` for a linear map `A` of `V` with
-`det A < 0`. Then `ν⁻` is not orientable.
+/-- *A negative space reversed by $`d\varphi_x` makes the negative normal bundle of the critical
+circle nonorientable.* Let {lean}`h` be a {lean}`φ`-invariant function and {lean}`c` an embedded
+circle $`t \mapsto [t, x]` in the mapping torus of {lean}`φ` which is a Morse–Bott critical
+submanifold of the induced function $`f([t, y]) = h(y)`, of Morse index {lean}`r`, with $`f` of
+class $`C^{k+2}` along it. Let {lean}`g` be a $`C^k` fibre metric on the normal bundle of {lean}`c`,
+with negative normal bundle $`\nu^-`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace)}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Suppose that
+$`j : V \to T_xM`, from an {lean}`r`-dimensional space {lean}`V`, takes values on which the Hessian
+of {lean}`h` at {lean}`x` is negative definite, and that $`d\varphi_x \circ j = j \circ A` for a
+linear map {lean}`A` of {lean}`V` with $`\det A < 0`. Then $`\nu^-` is not orientable.
 
-The point `x` is fixed by `φ`, since `[1, x] = [0, x]`, so `dφₓ` acts on the tangent space at `x`.
-The vertical vectors `d[t, ·]ₓ (j v)` project to a frame of `ν⁻` along the circle, and at the seam
-`[1, y] = [0, φ y]` the frame at `t = 1` is the frame at `t = 0` composed with `A`: the orientation
-of `ν⁻` has monodromy the sign of `det A`. -/
+The point {lean}`x` is fixed by {lean}`φ`, since $`[1, x] = [0, x]`, so $`d\varphi_x` acts on the
+tangent space at {lean}`x`. The vertical vectors $`d[t, \cdot]_x (j v)` project to a frame of
+$`\nu^-` along the circle, and at the seam $`[1, y] = [0, \varphi y]` the frame at $`t = 1` is the
+frame at $`t = 0` composed with {lean}`A`: the orientation of $`\nu^-` has monodromy the sign of
+$`\det A`.
+-/
 theorem isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg {h : M → ℝ}
     {hh : ∀ y, h (φ y) = h y} (hc : ∀ t : ℝ, c t = mk φ t x)
     (hs : c.IsNondegenerateCriticalSubmanifold (liftOfInvariant φ h hh)) {k : ℕ∞}

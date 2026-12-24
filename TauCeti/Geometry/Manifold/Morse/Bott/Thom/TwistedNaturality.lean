@@ -9,104 +9,116 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Naturality
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.DiscSpherePair
 public import TauCeti.Geometry.Manifold.Morse.SpectralSequence
 import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted homology across a Morse–Bott level under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism and `f : M' → ℝ`. Let `i' j : S j → M'`, for `j` in a finite
-type, be Morse–Bott submanifolds of `f` and `i j : S j → M` the corresponding Morse–Bott
-submanifolds of `f ∘ σ`, with `σ ∘ i j = i' j`, and give their normal bundles fibre metrics `g j`
-and `g' j` which correspond under the normal maps induced by `dσ`. Let `Θ j` be normal forms of `f`
-on the negative disc bundles `D_ε(f)`, `f (Θ j v) = c + ½ Hessₛ (v, v)`, and
-`Θ_σ j = σ⁻¹ ∘ Θ j ∘ dσ` their pullbacks, which are normal forms of `f ∘ σ` on `D_ε(f ∘ σ)`
-(`TauCeti.SmoothEmbedding.comapNormalBundlePartialDiffeomorph`). Their characteristic maps `ψ j`
-and `ψ' j` attach the negative disc bundles across the level `c`, and `σ` intertwines them:
-`ψ' j ≫ σ_* = φ_* ≫ ψ j`, where `φ j` identifies the negative normal bundles of `i j` and `i' j`
-(`IsNondegenerateCriticalSubmanifold.negativeDiscCharacteristicMap_comp_sublevelPairMap`,
-`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp`).
+Let $`\sigma : M \to M'` be a diffeomorphism and $`f : M' \to \mathbb{R}`. Let $`i' j : S j \to M'`,
+for $`j` in a finite type, be Morse–Bott submanifolds of $`f` and $`i j : S j \to M` the
+corresponding Morse–Bott submanifolds of $`f \circ \sigma`, with $`\sigma \circ i j = i' j`, and
+give their normal bundles fibre metrics $`g j` and $`g' j` which correspond under the normal maps
+induced by $`d\sigma`. Let $`\Theta j` be normal forms of $`f` on the negative disc bundles
+$`D_{\varepsilon}(f)`, $`f(\Theta j v) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and
+$`\Theta_\sigma j = \sigma^{-1} \circ \Theta j \circ d\sigma` their pullbacks, which are normal
+forms of $`f \circ \sigma` on $`D_{\varepsilon}(f \circ \sigma)`
+({name}`TauCeti.SmoothEmbedding.comapNormalBundlePartialDiffeomorph`). Their characteristic maps
+$`\psi j` and $`\psi' j` attach the negative disc bundles across the level $`c`, and $`\sigma`
+intertwines them: $`\psi' j \gg \sigma_* = \varphi_* \gg \psi j`, where $`\varphi j` identifies the
+negative normal bundles of $`i j` and $`i' j`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeDiscCharacteristicMap_comp_sublevelPairMap)}`IsNondegenerateCriticalSubmanifold.negativeDiscCharacteristicMap_comp_sublevelPairMap`,
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp`).
 
-Suppose that the negative normal spaces have local frames indexed by finite types `κ j`, so that
-they form vector bundles `ν⁻ j` over `S j` for `f ∘ σ` and `ν'⁻ j` for `f`, of rank `|κ j|`, and
-that the `ψ j` decompose the homology across the level of `f` with coefficients in a commutative
-ring `K`, as the characteristic maps of small negative disc bundles do
-(`exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`, in the namespace
-`TauCeti.SmoothEmbedding`).
-Then this file proves, over every commutative ring `K`, `ℤ` included, and with no orientation of
-the negative normal bundles:
+Suppose that the negative normal spaces have local frames indexed by finite types $`\kappa j`, so
+that they form vector bundles $`\nu^- j` over $`S j` for $`f \circ \sigma` and $`\nu'^- j` for $`f`,
+of rank $`|\kappa j|`, and that the $`\psi j` decompose the homology across the level of $`f` with
+coefficients in a commutative ring $`K`, as the characteristic maps of small negative disc bundles
+do
+({name (full := TauCeti.SmoothEmbedding.exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap)}`exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). Then this file proves, over every commutative
+ring $`K`, $`\mathbb{Z}` included, and with no orientation of the negative normal bundles:
 
-* The `ψ' j` decompose the homology across the level of `f ∘ σ` as well
-  (`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`): `σ` induces
-  an isomorphism of the sublevel pairs (`TauCeti.sublevelPairIsoOfHomeomorph`), and `φ j` an
-  isomorphism on the homology of the disc-sphere pairs
-  (`isIso_singularHomologyMap_gaugeDiscSpherePairMapOfFiberwise`, in the namespace
-  `TauCeti.VectorBundleOrientationCover`).
+* The $`\psi' j` decompose the homology across the level of $`f \circ \sigma` as well
+  ({forward (full := TauCeti.SmoothEmbedding.isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp)}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`):
+  $`\sigma` induces an isomorphism of the sublevel pairs
+  ({name}`TauCeti.sublevelPairIsoOfHomeomorph`), and $`\varphi j` an isomorphism on the homology of
+  the disc-sphere pairs
+  ({name (full := TauCeti.VectorBundleOrientationCover.isIso_singularHomologyMap_gaugeDiscSpherePairMapOfFiberwise)}`isIso_singularHomologyMap_gaugeDiscSpherePairMapOfFiberwise`,
+  in the namespace {name}`TauCeti.VectorBundleOrientationCover`).
 * Bott's description of the homology across the level,
-  `Hₙ({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ n} H_{n - |κ j|}(S j; o(ν'⁻ j) ⊗ K)`, read through
-  the `ψ j` (`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the
-  namespace `TauCeti.VectorBundleOrientationCover`), is natural in `σ`: the map `σ_*` of sublevel
-  pairs corresponds to the direct sum of the changes of coefficients along the isomorphisms
-  `o(ν⁻ j) ≅ o(ν'⁻ j)` of orientation local systems induced by `dσ`
-  (`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`).
-* The same holds on the first page of the critical-band spectral sequence. Let `a : ℤ → ℝ` be
-  monotone, with the band `f⁻¹[a q, a (q + 1)]` compact and its critical values in
-  `(c - ε, c + ε) ⊆ [a q, a (q + 1)]`. Read the objects at `(p, q)` on the first pages of `f ∘ σ`
-  and of `f` through the critical parts of the bands
-  (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then through these
-  descriptions. Then the isomorphism of spectral sequences induced by `σ`
-  (`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is, at `(p, q)`, the direct sum of the
-  changes of coefficients along `o(ν⁻ j) ≅ o(ν'⁻ j)`
-  (`filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp`). In the homological
-  indexing (`TauCeti.filteredSpaceHomologicalSpectralSequence`), where the band is
-  `f⁻¹[a (p - 1), a p]` and the objects `E¹_{p,q}` with `p + q = d` are read through
-  `TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`, the isomorphism
-  `TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso` is the same direct sum
-  (`filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp`).
+  $`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le n} H_{n - |\kappa j|}(S j; o(\nu'^- j) \otimes K)`,
+  read through the $`\psi j`
+  ({name (full := TauCeti.VectorBundleOrientationCover.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`,
+  in the namespace {name}`TauCeti.VectorBundleOrientationCover`), is natural in $`\sigma`: the map
+  $`\sigma_*` of sublevel pairs corresponds to the direct sum of the changes of coefficients along
+  the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)` of orientation local systems induced by
+  $`d\sigma`
+  ({forward (full := TauCeti.SmoothEmbedding.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`).
+* The same holds on the first page of the critical-band spectral sequence. Let
+  $`a : \mathbb{Z} \to \mathbb{R}` be monotone, with the band $`f^{-1}[a q, a (q + 1)]` compact and
+  its critical values in $`(c - \varepsilon, c + \varepsilon) \subseteq [a q, a (q + 1)]`. Read the
+  objects at $`(p, q)` on the first pages of $`f \circ \sigma` and of $`f` through the critical
+  parts of the bands ({name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then
+  through these descriptions. Then the isomorphism of spectral sequences induced by $`\sigma`
+  ({name}`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is, at $`(p, q)`, the direct sum of
+  the changes of coefficients along $`o(\nu^- j) \cong o(\nu'^- j)`
+  ({forward (full := TauCeti.SmoothEmbedding.filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp)}`filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp`).
+  In the homological indexing ({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), where the
+  band is $`f^{-1}[a (p - 1), a p]` and the objects $`E^1_{p,q}` with $`p + q = d` are read through
+  {name}`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`, the isomorphism
+  {name}`TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso` is the same direct sum
+  ({forward (full := TauCeti.SmoothEmbedding.filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp)}`filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp`).
 
-The identifications `φ j`, as continuous linear equivalences of the fibres, are
-`negativeNormalSpaceEquivOfDiffeomorph`.
+The identifications $`\varphi j`, as continuous linear equivalences of the fibres, are
+{forward (full := TauCeti.SmoothEmbedding.negativeNormalSpaceEquivOfDiffeomorph)}`negativeNormalSpaceEquivOfDiffeomorph`.
 
-For a Morse–Bott function, given by a family `i'` exhibiting `f` as one
-(`TauCeti.IsMorseBottFamily`), the decomposition hypothesis is discharged: for any smooth normal
-forms `Θ j` of `f` along the pieces on a critical level `c` that is the only critical value of a
-compact band `f⁻¹[a q, a (q + 1)]`, every small `ε` puts `[c - ε, c + ε]` inside the band and the
-negative disc bundles `D_ε(f)` inside the sources of the `Θ j`, the characteristic maps then
-decompose the homology across the level, and the square of first pages holds
-(`TauCeti.IsMorseBottFamily.exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`),
-in the homological indexing as well, with the band `f⁻¹[a (p - 1), a p]`
-(`exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality`, in the namespace
-`TauCeti.IsMorseBottFamily`).
+For a Morse–Bott function, given by a family $`i'` exhibiting $`f` as one
+({name}`TauCeti.IsMorseBottFamily`), the decomposition hypothesis is discharged: for any smooth
+normal forms $`\Theta j` of $`f` along the pieces on a critical level $`c` that is the only critical
+value of a compact band $`f^{-1}[a q, a (q + 1)]`, every small $`\varepsilon` puts
+$`[c - \varepsilon, c + \varepsilon]` inside the band and the negative disc bundles
+$`D_{\varepsilon}(f)` inside the sources of the $`\Theta j`, the characteristic maps then decompose
+the homology across the level, and the square of first pages holds
+({forward}`TauCeti.IsMorseBottFamily.exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`),
+in the homological indexing as well, with the band $`f^{-1}[a (p - 1), a p]`
+({forward (full := TauCeti.IsMorseBottFamily.exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality)}`exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`).
 
-Over `ℤ` the twisted groups can have torsion, such as `H₀(S¹; o(ν⁻)) ≅ ℤ/2` for a Möbius negative
-normal line, so these squares say more than any comparison of ranks.
+Over $`\mathbb{Z}` the twisted groups can have torsion, such as
+$`H_0(S^1; o(\nu^-)) \cong \mathbb{Z}/2` for a Möbius negative normal line, so these squares say
+more than any comparison of ranks.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`: the
-  characteristic maps of pulled-back normal forms decompose the homology across the level of
-  `f ∘ σ` when those of the normal forms decompose the homology across the level of `f`.
-* `singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`: the
-  twisted description of the homology across a Morse–Bott level is natural under diffeomorphisms.
-* `filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp`: so is its reading on the
-  first page of the critical-band spectral sequence.
-* `filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp`: the same on
-  `E¹` of the homological spectral sequence.
+* {forward (full := TauCeti.SmoothEmbedding.isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp)}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`:
+  the characteristic maps of pulled-back normal forms decompose the homology across the level of
+  $`f \circ \sigma` when those of the normal forms decompose the homology across the level of $`f`.
+* {forward (full := TauCeti.SmoothEmbedding.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`:
+  the twisted description of the homology across a Morse–Bott level is natural under
+  diffeomorphisms.
+* {forward (full := TauCeti.SmoothEmbedding.filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp)}`filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp`:
+  so is its reading on the first page of the critical-band spectral sequence.
+* {forward (full := TauCeti.SmoothEmbedding.filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp)}`filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp`:
+  the same on $`E^1` of the homological spectral sequence.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`: for a Morse–Bott function
-  and any smooth normal forms along the pieces on a critical level, the first-page square holds at
-  every small size of the negative disc bundles.
-* `exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality`: the same on
-  `E¹` of the homological spectral sequence.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality)}`exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`:
+  for a Morse–Bott function and any smooth normal forms along the pieces on a critical level, the
+  first-page square holds at every small size of the negative disc bundles.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality)}`exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality`:
+  the same on $`E^1` of the homological spectral sequence.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorems 15.4 and 15.6.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
 -/
 
@@ -169,9 +181,11 @@ variable {E M E' M' : Type u} {H H' : Type*} [NormedAddCommGroup E] [NormedSpace
   (K : Type u) [CommRing K] (o : ∀ j, Orientation ℝ (κ j → ℝ) (Fin (Fintype.card (κ j))))
 
 variable (g g') in
-/-- The identification `negativeNormalSpaceEquivOfComp` of the negative normal spaces at `s` of
-the Morse–Bott submanifolds `i j` of `f ∘ σ` and `i' j` of `f`, along the diffeomorphism `σ`, as a
-continuous linear equivalence. -/
+/-- The identification
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`
+of the negative normal spaces at {lean}`s` of the Morse–Bott submanifolds {lean}`i j` of
+$`f \circ \sigma` and {lean}`i' j` of {lean}`f`, along the diffeomorphism {lean}`σ`, as a continuous
+linear equivalence. -/
 abbrev negativeNormalSpaceEquivOfDiffeomorph (j : ι) (s : S j) :
     (h j).negativeNormalSpace hn (g j) s ≃L[ℝ] (h' j).negativeNormalSpace hn' (g' j) s :=
   ((h j).negativeNormalSpaceEquivOfComp hn hn' (hσi j) (h' j) (g j) (g' j)
@@ -181,11 +195,11 @@ abbrev negativeNormalSpaceEquivOfDiffeomorph (j : ι) (s : S j) :
 
 omit [∀ j, FiniteDimensional ℝ (F j)] [IsManifold I (r + 1) M] [IsManifold I' (r + 1) M'] in
 include hg in
-/-- For fibre metrics corresponding under `dσ`, the identifications
-`negativeNormalSpaceEquivOfDiffeomorph` form a continuous map between the total spaces of the
-negative normal bundles of `i j` and `i' j`, each with the topology of a subspace of its normal
-bundle (`TauCeti.subbundleTopology`), whatever model fibre `F''` labels them
-(`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp`). -/
+/-- For fibre metrics corresponding under $`d\sigma`, the identifications
+{name}`negativeNormalSpaceEquivOfDiffeomorph` form a continuous map between the total spaces of the
+negative normal bundles of {lean}`i j` and {lean}`i' j`, each with the topology of a subspace of its
+normal bundle ({name}`TauCeti.subbundleTopology`), whatever model fibre {lean}`F''` labels them
+({name}`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp`). -/
 theorem continuous_negativeNormalSpaceEquivOfDiffeomorph (Q Q' : Type*) (j : ι) (F'' : Type*) :
     letI := subbundleTopology Q (F' := F'') ((h j).negativeNormalSpace hn (g j))
     letI := subbundleTopology Q' (F' := F'') ((h' j).negativeNormalSpace hn' (g' j))
@@ -198,10 +212,10 @@ theorem continuous_negativeNormalSpaceEquivOfDiffeomorph (Q Q' : Type*) (j : ι)
 
 omit [∀ j, FiniteDimensional ℝ (F j)] [IsManifold I (r + 1) M] [IsManifold I' (r + 1) M'] in
 include hg in
-/-- For fibre metrics corresponding under `dσ`, the identifications
-`negativeNormalSpaceEquivOfDiffeomorph` carry the gauge of the negative disc bundles of `f ∘ σ`
-to that of `f`
-(`IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp`). -/
+/-- For fibre metrics corresponding under $`d\sigma`, the identifications
+{name}`negativeNormalSpaceEquivOfDiffeomorph` carry the gauge of the negative disc bundles of
+$`f \circ \sigma` to that of {lean}`f`
+({name}`IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp`). -/
 theorem negativeNormalGauge_negativeNormalSpaceEquivOfDiffeomorph (j : ι) (F'' : Type*)
     (δ : ℝ) (v : TotalSpace F'' fun s ↦ (h j).negativeNormalSpace hn (g j) s) :
     (h' j).negativeNormalGauge hn' (g' j) F'' δ (TotalSpace.mk' F'' v.proj
@@ -213,14 +227,17 @@ theorem negativeNormalGauge_negativeNormalSpaceEquivOfDiffeomorph (j : ι) (F'' 
 
 omit [IsManifold I (r + 1) M] [IsManifold I' (r + 1) M'] [∀ j, Fintype (κ j)] in
 include hnr hnr' hdim hdim' hV hV' hε in
-/-- **The identifications of the negative normal bundles along a diffeomorphism act by isomorphisms
-on the homology of the negative disc-sphere pairs.** Let `σ : M → M'` be a diffeomorphism with
-`σ ∘ i j = i' j`, where `i j` is a Morse–Bott submanifold of `f ∘ σ` and `i' j` one of `f`, with
-fibre metrics `g j` and `g' j` corresponding under `dσ` and negative normal spaces with local frames
-indexed by `κ j`. The identification `negativeNormalSpaceEquivOfComp` of the negative normal
-bundles carries the gauge of the negative disc bundle of size `ε` of `f ∘ σ` to that of `f`, and
-the map `(D_ε(f ∘ σ), S_ε(f ∘ σ)) ⟶ (D_ε(f), S_ε(f))` of disc-sphere pairs it induces is an
-isomorphism on `H_d(-; K)` in every degree `d`, over every commutative ring `K`. -/
+/-- *The identifications of the negative normal bundles along a diffeomorphism act by isomorphisms
+on the homology of the negative disc-sphere pairs.* Let $`\sigma : M \to M'` be a diffeomorphism
+with {lean}`σ ∘ i j = i' j`, where {lean}`i j` is a Morse–Bott submanifold of $`f \circ \sigma` and
+{lean}`i' j` one of {lean}`f`, with fibre metrics {lean}`g j` and {lean}`g' j` corresponding under
+$`d\sigma` and negative normal spaces with local frames indexed by {lean}`κ j`. The identification
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`
+of the negative normal bundles carries the gauge of the negative disc bundle of size {lean}`ε` of
+$`f \circ \sigma` to that of {lean}`f`, and the map
+$`(D_{\varepsilon}(f \circ \sigma), S_{\varepsilon}(f \circ \sigma)) \longrightarrow (D_{\varepsilon}(f), S_{\varepsilon}(f))`
+of disc-sphere pairs it induces is an isomorphism on $`H_d(-; K)` in every degree {lean}`d`, over
+every commutative ring {lean}`K`. -/
 theorem
   isIso_singularHomologyMap_gaugeDiscSpherePairMapOfFiberwise_negativeNormalSpaceEquivOfDiffeomorph
     [∀ j, Finite (κ j)] (j : ι) (d : ℕ) :
@@ -254,14 +271,17 @@ theorem
 
 omit [∀ j, Fintype (κ j)] in
 include hg hV hV' in
-/-- **Pulled-back characteristic maps decompose the homology across the level.** Let `σ : M → M'`
-be a diffeomorphism with `σ ∘ i j = i' j`, where the `i j` are Morse–Bott submanifolds of `f ∘ σ`
-and the `i' j` Morse–Bott submanifolds of `f`, with fibre metrics `g j` and `g' j` corresponding
-under `dσ` and negative normal spaces with local frames indexed by `κ j`. Let `Θ j` be normal forms
-of `f`, continuous on the negative disc bundles `D_ε(f)` with `f (Θ j v) = c + ½ Hessₛ (v, v)`
-there, and let `K` be a commutative ring. If the characteristic maps of the `Θ j` induce an
-isomorphism `⨁ j, H_d(D_ε j(f), S_ε j(f); K) ≅ H_d({f ≤ c + ε}, {f ≤ c - ε}; K)`, then so do the
-characteristic maps of the pulled-back normal forms `σ⁻¹ ∘ Θ j ∘ dσ` for `f ∘ σ`. -/
+/-- *Pulled-back characteristic maps decompose the homology across the level.* Let
+$`\sigma : M \to M'` be a diffeomorphism with $`\sigma \circ i j = i' j`, where the $`i j` are
+Morse–Bott submanifolds of $`f \circ \sigma` and the $`i' j` Morse–Bott submanifolds of {lean}`f`,
+with fibre metrics $`g j` and $`g' j` corresponding under $`d\sigma` and negative normal spaces with
+local frames indexed by $`\kappa j`. Let $`\Theta j` be normal forms of {lean}`f`, continuous on the
+negative disc bundles $`D_{\varepsilon}(f)` with
+$`f(\Theta j v) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` there, and let {lean}`K` be a
+commutative ring. If the characteristic maps of the $`\Theta j` induce an isomorphism
+$`\bigoplus_j H_d(D_{\varepsilon} j(f), S_{\varepsilon} j(f); K) \cong H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)`,
+then so do the characteristic maps of the pulled-back normal forms
+$`\sigma^{-1} \circ \Theta j \circ d\sigma` for $`f \circ \sigma`. -/
 theorem isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp
     [Finite ι] [∀ j, Finite (κ j)] (d : ℕ)
     (hψ : letI : ∀ j, TopologicalSpace (TotalSpace (κ j → ℝ)
@@ -303,21 +323,23 @@ theorem isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of
   exact (isIso_biproductDesc_iff_of_comp_eq _ _ hsq).2 hψ
 
 include hg hV hV' in
-/-- **The twisted description of the homology across a Morse–Bott level is natural under
-diffeomorphisms.** In the setting of
-`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`, the negative
-normal spaces of the `i j` and of the `i' j` form vector bundles `ν⁻ j` and `ν'⁻ j` of rank `|κ j|`.
-Through the characteristic maps of the normal forms `Θ j` of `f`, and of their pullbacks for
-`f ∘ σ`, the homologies across the level are
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν'⁻ j) ⊗ K)` and
-`H_d({f ∘ σ ≤ c + ε}, {f ∘ σ ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)`
-(`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
-`TauCeti.VectorBundleOrientationCover`, for the orientations `o j` of the model fibres). Under
-these identifications the map of sublevel pairs induced by `σ` is the direct sum of the changes of
-coefficients along the isomorphisms `o(ν⁻ j) ≅ o(ν'⁻ j)` of orientation local systems induced by
-the identifications `negativeNormalSpaceEquivOfComp` of the negative normal bundles. This holds
-over every commutative ring `K`, `ℤ` included, with no orientation of the negative normal
-bundles. -/
+/-- *The twisted description of the homology across a Morse–Bott level is natural under
+diffeomorphisms.* In the setting of
+{name}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_comp`, the negative
+normal spaces of the $`i j` and of the $`i' j` form vector bundles $`\nu^- j` and $`\nu'^- j` of
+rank $`|\kappa j|`. Through the characteristic maps of the normal forms $`\Theta j` of {lean}`f`,
+and of their pullbacks for $`f \circ \sigma`, the homologies across the level are
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu'^- j) \otimes K)`
+and
+$`H_d(\{f \circ \sigma \le c + \varepsilon\}, \{f \circ \sigma \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`
+({name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
+{name}`TauCeti.VectorBundleOrientationCover`, for the orientations $`o j` of the model fibres).
+Under these identifications the map of sublevel pairs induced by {lean}`σ` is the direct sum of the
+changes of coefficients along the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)` of orientation local
+systems induced by the identifications
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`
+of the negative normal bundles. This holds over every commutative ring {lean}`K`, $`\mathbb{Z}`
+included, with no orientation of the negative normal bundles. -/
 @[reassoc]
 theorem singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp
     [Finite ι] (d : ℕ)
@@ -427,19 +449,23 @@ theorem singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_na
       (hΘc j) (hΘf j)) d
 
 include hg hV hV' in
-/-- **The twisted description of the first page of the critical-band spectral sequence is natural
-under diffeomorphisms.** In the setting of
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`, let
-`σ` and `f` be smooth, and let `a : ℤ → ℝ` be monotone, with the band `f⁻¹[a q, a (q + 1)]`
-compact and the critical values of `f` in `[a q, a (q + 1)]` lying in
-`(c - ε, c + ε) ⊆ [a q, a (q + 1)]`; the same then holds for `f ∘ σ`. Read the objects at `(p, q)`,
-`p + q = -d`, on the first pages of the spectral sequences of the sublevel filtrations of `f ∘ σ`
-and of `f` with coefficients in `K` through the critical parts `H_d({· ≤ c + ε}, {· ≤ c - ε})` of
-the bands (`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then through the
-twisted descriptions of the homology across the level. Under these identifications the isomorphism
-of spectral sequences induced by `σ` (`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is,
-at `(p, q)`, the direct sum of the changes of coefficients along the isomorphisms
-`o(ν⁻ j) ≅ o(ν'⁻ j)` induced by `dσ`. -/
+/-- *The twisted description of the first page of the critical-band spectral sequence is natural
+under diffeomorphisms.* In the setting of
+{name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`,
+let {lean}`σ` and {lean}`f` be smooth, and let $`a : \mathbb{Z} \to \mathbb{R}` be monotone, with
+the band $`f^{-1}[a q, a (q + 1)]` compact and the critical values of {lean}`f` in
+$`[a q, a (q + 1)]` lying in $`(c - \varepsilon, c + \varepsilon) \subseteq [a q, a (q + 1)]`; the
+same then holds for $`f \circ \sigma`. Read the objects at $`(p, q)`, $`p + q = -d`, on the first
+pages of the spectral sequences of the sublevel filtrations of $`f \circ \sigma` and of {lean}`f`
+with coefficients in {lean}`K` through the critical parts
+$`H_d(\{\cdot \le c + \varepsilon\}, \{\cdot \le c - \varepsilon\})` of the bands
+({name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then through the twisted
+descriptions of the homology across the level. Under these identifications the isomorphism of
+spectral sequences induced by {lean}`σ`
+({name}`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is, at $`(p, q)`, the direct sum of
+the changes of coefficients along the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)` induced by
+$`d\sigma`.
+-/
 theorem filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp
     [IsManifold I ∞ M] [IsManifold I' ∞ M'] [T2Space M'] [Finite ι] (hm' : ∞ ≤ m)
     (hfs : ContMDiff I' 𝓘(ℝ) ∞ f) {a : ℤ → ℝ} (ha : Monotone a) (pq : ℤ × ℤ) (d : ℕ)
@@ -536,21 +562,23 @@ theorem filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp
       hn hn' hnr hnr' hdim hdim' σ hm hm2 hσi h h' hg Θ hV hV' hε hΘc hΘf K o d hψ]
 
 include hg hV hV' in
-/-- **The twisted description of the homological first page of the critical-band spectral sequence
-is natural under diffeomorphisms.** In the setting of
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`, let
-`σ` and `f` be smooth, and let `a : ℤ → ℝ` be monotone, with the band `f⁻¹[a (p - 1), a p]`
-compact and the critical values of `f` in `[a (p - 1), a p]` lying in
-`(c - ε, c + ε) ⊆ [a (p - 1), a p]`; the same then holds for `f ∘ σ`. Read the objects `E¹_{p,q}`,
-`p + q = d`, of the homological spectral sequences of the sublevel filtrations of `f ∘ σ` and of
-`f` with coefficients in `K` (`TauCeti.filteredSpaceHomologicalSpectralSequence`) through the
-critical parts `H_d({· ≤ c + ε}, {· ≤ c - ε})` of the bands
-(`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`) and then through the
-twisted descriptions of the homology across the level. Under these identifications the isomorphism
-of homological spectral sequences induced by `σ`
-(`TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso`) is, at `(p, q)`, the direct sum
-of the changes of coefficients along the isomorphisms `o(ν⁻ j) ≅ o(ν'⁻ j)` induced by `dσ`. This is
-`filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp` in the homological
+/-- *The twisted description of the homological first page of the critical-band spectral sequence is
+natural under diffeomorphisms.* In the setting of
+{name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_naturality_of_comp`,
+let {lean}`σ` and {lean}`f` be smooth, and let $`a : \mathbb{Z} \to \mathbb{R}` be monotone, with
+the band $`f^{-1}[a (p - 1), a p]` compact and the critical values of {lean}`f` in
+{lean}`[a (p - 1), a p]` lying in $`(c - \varepsilon, c + \varepsilon) \subseteq [a (p - 1), a p]`;
+the same then holds for $`f \circ \sigma`. Read the objects $`E^1_{p,q}`, $`p + q = d`, of the
+homological spectral sequences of the sublevel filtrations of $`f \circ \sigma` and of {lean}`f`
+with coefficients in {lean}`K` ({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`) through
+the critical parts $`H_d(\{\cdot \le c + \varepsilon\}, \{\cdot \le c - \varepsilon\})` of the bands
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`) and then through
+the twisted descriptions of the homology across the level. Under these identifications the
+isomorphism of homological spectral sequences induced by {lean}`σ`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso`) is, at $`(p, q)`, the
+direct sum of the changes of coefficients along the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)`
+induced by $`d\sigma`. This is
+{name}`filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality_of_comp` in the homological
 indexing. -/
 theorem filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality_of_comp
     [IsManifold I ∞ M] [IsManifold I' ∞ M'] [T2Space M'] [Finite ι] (hm' : ∞ ≤ m)
@@ -710,10 +738,11 @@ variable [T2Space M']
         (g j).inner s v w)
 omit [∀ j, Fintype (κ j)] in
 include hV' in
-/-- For a Morse–Bott function, let `c` be the only critical value of a compact band `f⁻¹[b₀, b₁]`,
-with `b₀ < c < b₁`, and let `Θ j` be smooth normal forms of `f` along the pieces on the level `c`.
-Then for every small `ε > 0` the interval `[c - ε, c + ε]` lies in `[b₀, b₁]`, the negative disc
-bundles of size `ε` lie in the sources of the `Θ j`, and their characteristic maps decompose the
+/-- For a Morse–Bott function, let {lean}`c` be the only critical value of a compact band
+$`f^{-1}[b_0, b_1]`, with $`b_0 < c < b_1`, and let $`\Theta j` be smooth normal forms of {lean}`f`
+along the pieces on the level {lean}`c`. Then for every small $`\varepsilon > 0` the interval
+$`[c - \varepsilon, c + \varepsilon]` lies in $`[b_0, b_1]`, the negative disc bundles of size
+$`\varepsilon` lie in the sources of the $`\Theta j`, and their characteristic maps decompose the
 homology across the level with coefficients in every commutative ring, in every degree. This is the
 choice of sizes shared by the first-page naturality squares in both indexings. -/
 private theorem exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_Ioo
@@ -788,39 +817,45 @@ private theorem exists_isIso_biproductDesc_singularHomologyMap_negativeDiscChara
 
 include hn h σ hm hi hdim g hV hdim' g' hV' hg
 
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function is natural
-under diffeomorphisms.** Let `σ : M → M'` be a smooth diffeomorphism and let the family `i'`
-exhibit `f : M' → ℝ` as a Morse–Bott function, so that the family `i` with `i' j = σ ∘ i j`
-exhibits `f ∘ σ` as one (`TauCeti.IsMorseBottFamily.comp_diffeomorph`). Let `g' j` be smooth fibre
-metrics on the normal bundles of the pieces of `i'`, and `g j` fibre metrics on those of `i`
-corresponding to them under the normal maps induced by `dσ`, such as their pullbacks
-(`TauCeti.SmoothEmbedding.comapNormalContMDiffRiemannianMetric`). Let the negative normal spaces
-have local frames indexed by finite types `κ j`, so that they form the negative normal bundles
-`ν⁻ j` of `f ∘ σ` and `ν'⁻ j` of `f`; when the `g j` are smooth, the frames for `f ∘ σ` follow from
-those for `f`
-(`TauCeti.IsMorseBottFamily.hasLocalSubbundleFrames_negativeNormalSpace_comp_diffeomorph`).
-Let `a : ℤ → ℝ` be monotone and `a q < c < a (q + 1)` such that the band `f⁻¹[a q, a (q + 1)]`
-is compact with `c` its only critical value, and let `Θ j` be smooth Morse–Bott normal forms of `f`
-along the pieces on the level `c`, defined on the zero sections with
-`f (Θ j v) = c + ½ Hessₛ (v, v)` on their sources, as
-`exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq` provides (in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function is natural under
+diffeomorphisms.* Let $`\sigma : M \to M'` be a smooth diffeomorphism and let the family {lean}`i'`
+exhibit $`f : M' \to \mathbb{R}` as a Morse–Bott function, so that the family {lean}`i` with
+$`i' j = \sigma \circ i j` exhibits $`f \circ \sigma` as one
+({name}`TauCeti.IsMorseBottFamily.comp_diffeomorph`). Let $`g' j` be smooth fibre metrics on the
+normal bundles of the pieces of {lean}`i'`, and $`g j` fibre metrics on those of {lean}`i`
+corresponding to them under the normal maps induced by $`d\sigma`, such as their pullbacks
+({name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric")}`TauCeti.SmoothEmbedding.comapNormalContMDiffRiemannianMetric`).
+Let the negative normal spaces have local frames indexed by finite types $`\kappa j`, so that they
+form the negative normal bundles $`\nu^- j` of $`f \circ \sigma` and $`\nu'^- j` of {lean}`f`; when
+the $`g j` are smooth, the frames for $`f \circ \sigma` follow from those for {lean}`f`
+({name}`TauCeti.IsMorseBottFamily.hasLocalSubbundleFrames_negativeNormalSpace_comp_diffeomorph`).
+Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone and $`a q < c < a (q + 1)` such that the band
+$`f^{-1}[a q, a (q + 1)]` is compact with {lean}`c` its only critical value, and let $`\Theta j` be
+smooth Morse–Bott normal forms of {lean}`f` along the pieces on the level {lean}`c`, defined on the
+zero sections with $`f(\Theta j v) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on their sources,
+as
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq)}`exists_morseBott_partialDiffeomorph_normalBundle_of_forall_apply_eq`
+provides (in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
-Then there is `ε₀ > 0`, independent of the coefficients and the degree, such that for every
-`0 < ε < ε₀`, every commutative ring `K`, `ℤ` included, and every `d`, the following hold. The
-interval `[c - ε, c + ε]` lies in `[a q, a (q + 1)]`, the negative disc bundles `D_ε j` of `f`
-lie in the sources of the `Θ j`, and the characteristic maps of the `Θ j` decompose
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K)`. Read the objects at `(p, q)`, `p + q = -d`, on the first
-pages of `f` and of `f ∘ σ` through the collar identifications
-(`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then through Bott's
-descriptions `⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν'⁻ j) ⊗ K)` and
-`⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)`
-(`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), given by the characteristic maps of the `Θ j` and of
-their pullbacks `σ⁻¹ ∘ Θ j ∘ dσ`. Under these identifications the isomorphism of spectral
-sequences induced by `σ` (`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is the direct
-sum of the changes of coefficients along the isomorphisms `o(ν⁻ j) ≅ o(ν'⁻ j)` of orientation
-local systems induced by `dσ`. No orientation of the negative normal bundles is assumed. -/
+Then there is $`\varepsilon_0 > 0`, independent of the coefficients and the degree, such that for
+every $`0 < \varepsilon < \varepsilon_0`, every commutative ring $`K`, $`\mathbb{Z}` included, and
+every $`d`, the following hold. The interval $`[c - \varepsilon, c + \varepsilon]` lies in
+$`[a q, a (q + 1)]`, the negative disc bundles $`D_{\varepsilon} j` of {lean}`f` lie in the sources
+of the $`\Theta j`, and the characteristic maps of the $`\Theta j` decompose
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)`. Read the objects at $`(p, q)`,
+$`p + q = -d`, on the first pages of {lean}`f` and of $`f \circ \sigma` through the collar
+identifications ({name}`TauCeti.filteredSpaceSpectralSequenceFirstPageXIsoOfCollars`) and then
+through Bott's descriptions
+$`\bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu'^- j) \otimes K)` and
+$`\bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`
+({name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
+{name}`TauCeti.VectorBundleOrientationCover`), given by the characteristic maps of the $`\Theta j`
+and of their pullbacks $`\sigma^{-1} \circ \Theta j \circ d\sigma`. Under these identifications the
+isomorphism of spectral sequences induced by {lean}`σ`
+({name}`TauCeti.filteredSpaceSpectralSequenceSublevelCompIso`) is the direct sum of the changes of
+coefficients along the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)` of orientation local systems
+induced by $`d\sigma`. No orientation of the negative normal bundles is assumed.
+-/
 theorem exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality
     {a : ℤ → ℝ} (ha : Monotone a) (pq : ℤ × ℤ) {c : ℝ} (hc : c ∈ Ioo (a pq.2) (a (pq.2 + 1)))
     (hcompact : IsCompact (f ⁻¹' Icc (a pq.2) (a (pq.2 + 1))))
@@ -996,30 +1031,31 @@ theorem exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality
     (fun x hx hfx ↦ by rw [hcrit x hx hfx]; exact ⟨by linarith, by linarith⟩)
     (hψ K d)
 
-/-- **The homological first page of the critical-band spectral sequence of a Morse–Bott function
-is natural under diffeomorphisms.** In the setting of
-`exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`, let `a : ℤ → ℝ` be monotone
-and `a (p - 1) < c < a p` such that the band `f⁻¹[a (p - 1), a p]` is compact with `c` its only
-critical value, and let `Θ j` be smooth Morse–Bott normal forms of `f` along the pieces on the level
-`c`.
+/-- *The homological first page of the critical-band spectral sequence of a Morse–Bott function is
+natural under diffeomorphisms.* In the setting of
+{name}`exists_filteredSpaceSpectralSequenceSublevelCompIso_hom_naturality`, let
+$`a : \mathbb{Z} \to \mathbb{R}` be monotone and $`a (p - 1) < c < a p` such that the band
+$`f^{-1}[a (p - 1), a p]` is compact with {lean}`c` its only critical value, and let $`\Theta j` be
+smooth Morse–Bott normal forms of {lean}`f` along the pieces on the level {lean}`c`.
 
-Then there is `ε₀ > 0`, independent of the coefficients, such that for every `0 < ε < ε₀`, every
-commutative ring `K`, `ℤ` included, and `d = p + q`, the following hold. The
-interval `[c - ε, c + ε]` lies in `[a (p - 1), a p]`, the negative disc bundles `D_ε j` of `f` lie
-in the sources of the `Θ j`, and the characteristic maps of the `Θ j` decompose
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K)`. Read the objects `E¹_{p,q}` of the homological
-spectral sequences of `f` and of `f ∘ σ` (`TauCeti.filteredSpaceHomologicalSpectralSequence`)
-through the collar identifications
-(`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`) and then through Bott's
-descriptions `⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν'⁻ j) ⊗ K)` and
-`⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)`
-(`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), given by the characteristic maps of the `Θ j` and of
-their pullbacks `σ⁻¹ ∘ Θ j ∘ dσ`. Under these identifications the isomorphism of homological
-spectral sequences induced by `σ`
-(`TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso`) is the direct sum of the
-changes of coefficients along the isomorphisms `o(ν⁻ j) ≅ o(ν'⁻ j)` of orientation local systems
-induced by `dσ`. No orientation of the negative normal bundles is assumed. -/
+Then there is $`\varepsilon_0 > 0`, independent of the coefficients, such that for every
+$`0 < \varepsilon < \varepsilon_0`, every commutative ring $`K`, $`\mathbb{Z}` included, and
+$`d = p + q`, the following hold. The interval $`[c - \varepsilon, c + \varepsilon]` lies in
+{lean}`[a (p - 1), a p]`, the negative disc bundles $`D_{\varepsilon} j` of {lean}`f` lie in the
+sources of the $`\Theta j`, and the characteristic maps of the $`\Theta j` decompose
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)`. Read the objects $`E^1_{p,q}` of
+the homological spectral sequences of {lean}`f` and of $`f \circ \sigma`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`) through the collar identifications
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequenceFirstPageXIsoOfCollars`) and then through
+Bott's descriptions $`\bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu'^- j) \otimes K)`
+and $`\bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`
+({name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
+{name}`TauCeti.VectorBundleOrientationCover`), given by the characteristic maps of the $`\Theta j`
+and of their pullbacks $`\sigma^{-1} \circ \Theta j \circ d\sigma`. Under these identifications the
+isomorphism of homological spectral sequences induced by {lean}`σ`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequenceSublevelCompIso`) is the direct sum of the
+changes of coefficients along the isomorphisms $`o(\nu^- j) \cong o(\nu'^- j)` of orientation local
+systems induced by $`d\sigma`. No orientation of the negative normal bundles is assumed. -/
 theorem exists_filteredSpaceHomologicalSpectralSequenceSublevelCompIso_hom_naturality
     {a : ℤ → ℝ} (ha : Monotone a) (p q : ℤ) {c : ℝ} (hc : c ∈ Ioo (a (p - 1)) (a p))
     (hcompact : IsCompact (f ⁻¹' Icc (a (p - 1)) (a p)))

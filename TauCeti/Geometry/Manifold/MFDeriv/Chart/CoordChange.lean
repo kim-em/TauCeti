@@ -20,11 +20,14 @@ chart image of a point $`z` equals the tangent coordinate change at $`z`, for ev
 ({forward}`TauCeti.fderiv_extChartAt_comp_extChartAt_symm`). When $`z` lies in both chart sources,
 this is the derivative of the geometric chart transition at the chart image of $`z`.
 
-The transition {name}`OpenPartialHomeomorph.extend` of $`e` with model $`I`, composed with the inverse ({name}`PartialEquiv.symm`) of {name}`extChartAt` with model $`I` at $`x` from the preferred extended chart at $`x` to the
-extended chart $`e` of the $`C^n` maximal atlas, with $`x` in the source of $`e`, is $`C^n` at the chart image
-of $`x` ({forward}`TauCeti.contDiffAt_extend_comp_extChartAt_symm`), with invertible derivative
-there ({forward}`TauCeti.isInvertible_fderiv_extend_comp_extChartAt_symm`), and near that point the
-inverse of `e.extend I` undoes it back to the inverse of the preferred chart
+The transition {name}`OpenPartialHomeomorph.extend` of $`e` with model $`I`, composed with the
+inverse ({name}`PartialEquiv.symm`) of {name}`extChartAt` with model $`I` at $`x` from the preferred
+extended chart at $`x` to the extended chart $`e` of the $`C^n` maximal atlas, with $`x` in the
+source of $`e`, is $`C^n` at the chart image of $`x`
+({forward}`TauCeti.contDiffAt_extend_comp_extChartAt_symm`), with invertible derivative there
+({forward}`TauCeti.isInvertible_fderiv_extend_comp_extChartAt_symm`), and near that point the
+inverse of the extension of $`e` with model $`I` undoes it back to the inverse of the preferred
+chart
 ({forward}`TauCeti.extend_symm_comp_extend_comp_extChartAt_symm_eventuallyEq`). Together these let a
 coordinate expression in the preferred chart be rewritten in any chart of the maximal atlas.
 -/

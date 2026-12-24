@@ -13,83 +13,97 @@ public import TauCeti.Topology.CWComplex.Classical.CoproductPushout
 public import TauCeti.Topology.CWComplex.Classical.DiscBundle
 public import TauCeti.Topology.CWComplex.Classical.Image
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cells of a Morse–Bott critical level form a relative CW complex
 
-Let `i : S → M` be a compact nondegenerate critical submanifold of a smooth function `f` on the
-level `f = c`, with Morse index `r` along it, and let `g` be a smooth fibre metric on its normal
-bundle. For small `ε > 0` the sublevel `M_{c+ε} = {f ≤ c + ε}` strong deformation retracts onto
-the lower sublevel `M_{c-ε} = {f ≤ c - ε}` with the negative disc bundle
-`D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}` attached along its sphere bundle through a Morse–Bott normal
-form `Θ` (`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`
-and `IsCriticalSubmanifold.isPushout_negativeDiscBundle`, in the namespace
-`TauCeti.SmoothEmbedding`). This file reads that attachment cell by cell: if `S` is a CW complex,
-then `M_{c-ε} ∪ Θ(D_ε)` is a CW complex relative to `M_{c-ε}` with one `(m + r)`-cell for each
-`m`-cell of `S`. This is Bott's form of Milnor's cell attachment theorem: when `S` is a point it has
-a single `0`-cell, and the level contributes one `r`-cell, as for a nondegenerate critical point of
-index `r` (`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`).
+Let $`i : S \to M` be a compact nondegenerate critical submanifold of a smooth function $`f` on the
+level $`f = c`, with Morse index $`r` along it, and let $`g` be a smooth fibre metric on its normal
+bundle. For small $`\varepsilon > 0` the sublevel $`M_{c+\varepsilon} = \{f \le c + \varepsilon\}`
+strong deformation retracts onto the lower sublevel $`M_{c-\varepsilon} = \{f \le c - \varepsilon\}`
+with the negative disc bundle
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+attached along its sphere bundle through a Morse–Bott normal form $`\Theta`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`
+and
+{name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isPushout_negativeDiscBundle)}`IsCriticalSubmanifold.isPushout_negativeDiscBundle`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). This file reads that attachment cell by cell: if
+$`S` is a CW complex, then $`M_{c-\varepsilon} \cup \Theta(D_{\varepsilon})` is a CW complex
+relative to $`M_{c-\varepsilon}` with one $`(m + r)`-cell for each $`m`-cell of $`S`. This is Bott's
+form of Milnor's cell attachment theorem: when $`S` is a point it has a single $`0`-cell, and the
+level contributes one $`r`-cell, as for a nondegenerate critical point of index $`r`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.RelCWComplex")}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`).
 
 A critical level of a Morse–Bott function usually carries several critical submanifolds
-`i a : S a → M`, of different dimensions and indices `r a`, and crossing it attaches all their
+$`i a : S a \to M`, of different dimensions and indices $`r(a)`, and crossing it attaches all their
 negative disc bundles at once
-(`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`). If every
-`S a` is a CW complex, then `M_{c-ε} ∪ ⋃ a, Θ a (D_ε(i a))` is a CW complex relative to `M_{c-ε}`
-with one `(m + r a)`-cell for each `m`-cell of each `S a`
-(`IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`). So the sublevel
-`M_{c+ε}` strong deformation retracts onto a CW complex relative to `M_{c-ε}` with these cells
-(`TauCeti.IsMorseBottFamily.exists_relCWComplex_sublevel_deformation`). This is the form of Bott's
-theorem that reads the homotopy type of a Morse–Bott function's sublevels cell by cell, as Milnor's
-theorem does for a Morse function.
+({name}`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`). If
+every $`S(a)` is a CW complex, then
+$`M_{c-\varepsilon} \cup \bigcup a, \Theta a (D_{\varepsilon}(i a))` is a CW complex relative to
+$`M_{c-\varepsilon}` with one $`(m + r(a))`-cell for each $`m`-cell of each $`S(a)`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle)}`IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`).
+So the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto a CW complex relative to
+$`M_{c-\varepsilon}` with these cells
+({forward}`TauCeti.IsMorseBottFamily.exists_relCWComplex_sublevel_deformation`). This is the form of
+Bott's theorem that reads the homotopy type of a Morse–Bott function's sublevels cell by cell, as
+Milnor's theorem does for a Morse function.
 
 The cells come from those of the disc bundle of a vector bundle over a CW complex relative to its
-sphere bundle (`TauCeti.relCWComplexDiscBundleSphereBundle`), glued along the attaching maps
-(`CategoryTheory.IsPushout.sigmaRelCWComplex`). The negative normal spaces of each `i a` form a
-vector bundle `ν⁻ a` of rank `r a`, and with the inner product `-(2ε)⁻¹ Hessₛ`
-(`IsCriticalSubmanifold.negativeNormalInnerProductSpace`) its unit disc and sphere bundles are
-`D_ε(i a)` and `S_ε(i a)` read through the inclusion of `ν⁻ a` in the normal bundle. So the `Θ a`
-attach the unit disc bundles of the `ν⁻ a` to `M_{c-ε}`, and the resulting relative CW structure on
-the adjunction space is carried into `M` by the inclusion of the closed set
-`M_{c-ε} ∪ ⋃ a, Θ a (D_ε(i a))`. A single critical submanifold is the case of a one-point index
-type.
+sphere bundle ({name}`TauCeti.relCWComplexDiscBundleSphereBundle`), glued along the attaching maps
+({name}`CategoryTheory.IsPushout.sigmaRelCWComplex`). The negative normal spaces of each $`i(a)`
+form a vector bundle $`\nu^- a` of rank $`r(a)`, and with the inner product
+$`-(2\varepsilon)^{-1} \operatorname{Hess}_s`
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalInnerProductSpace)}`IsCriticalSubmanifold.negativeNormalInnerProductSpace`)
+its unit disc and sphere bundles are $`D_{\varepsilon}(i a)` and $`S_{\varepsilon}(i a)` read
+through the inclusion of $`\nu^- a` in the normal bundle. So the $`\Theta a` attach the unit disc
+bundles of the $`\nu^- a` to $`M_{c-\varepsilon}`, and the resulting relative CW structure on the
+adjunction space is carried into $`M` by the inclusion of the closed set
+$`M_{c-\varepsilon} \cup \bigcup a, \Theta a (D_{\varepsilon}(i a))`. A single critical submanifold
+is the case of a one-point index type.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`: if the negative
-  normal spaces of finitely many critical submanifolds `i a` form vector bundles of ranks `r a`, the
-  `D_ε(i a)` are compact, the `Θ a` are continuous, injective and in Morse–Bott normal form on them
-  and their images meet only in `M_{c-ε}`, then `M_{c-ε} ∪ ⋃ a, Θ a (D_ε(i a))` is a CW complex
-  relative to `M_{c-ε}` whose `k`-cells are the pairs of an index `a` and an `m`-cell of `S a` with
-  `m + r a = k`.
-* `IsCriticalSubmanifold.exists_relCWComplex_union_negativeDiscBundle`: if the negative normal
-  spaces form a vector bundle of rank `r`, `D_ε` is compact and `Θ` is continuous, injective and in
-  Morse–Bott normal form on it, then `M_{c-ε} ∪ Θ(D_ε)` is a CW complex relative to `M_{c-ε}` whose
-  `k`-cells are the `m`-cells of `S` with `m + r = k`.
-* `IsNondegenerateCriticalSubmanifold.exists_relCWComplex_sublevel_deformation`: **the cell
-  attachment theorem of a compact Morse–Bott submanifold.** If the band `f⁻¹[c - δ, c + δ]` is
-  compact and its critical points lie on `i`, then for some `0 < ε ≤ δ` the sublevel `M_{c+ε}`
-  strong deformation retracts onto a CW complex relative to `M_{c-ε}` with one `(m + r)`-cell for
-  each `m`-cell of `S`.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle)}`IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`:
+  if the negative normal spaces of finitely many critical submanifolds $`i(a)` form vector bundles
+  of ranks $`r(a)`, the $`D_{\varepsilon}(i a)` are compact, the $`\Theta a` are continuous,
+  injective and in Morse–Bott normal form on them and their images meet only in
+  $`M_{c-\varepsilon}`, then $`M_{c-\varepsilon} \cup \bigcup a, \Theta a (D_{\varepsilon}(i a))` is
+  a CW complex relative to $`M_{c-\varepsilon}` whose $`k`-cells are the pairs of an index $`a` and
+  an $`m`-cell of $`S(a)` with $`m + r(a) = k`.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_relCWComplex_union_negativeDiscBundle)}`IsCriticalSubmanifold.exists_relCWComplex_union_negativeDiscBundle`:
+  if the negative normal spaces form a vector bundle of rank $`r`, $`D_{\varepsilon}` is compact and
+  $`\Theta` is continuous, injective and in Morse–Bott normal form on it, then
+  $`M_{c-\varepsilon} \cup \Theta(D_{\varepsilon})` is a CW complex relative to $`M_{c-\varepsilon}`
+  whose $`k`-cells are the $`m`-cells of $`S` with $`m + r = k`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_relCWComplex_sublevel_deformation)}`IsNondegenerateCriticalSubmanifold.exists_relCWComplex_sublevel_deformation`:
+  *the cell attachment theorem of a compact Morse–Bott submanifold.* If the band
+  $`f^{-1}[c - \delta, c + \delta]` is compact and its critical points lie on $`i`, then for some
+  $`0 < \varepsilon \le \delta` the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto a
+  CW complex relative to $`M_{c-\varepsilon}` with one $`(m + r)`-cell for each $`m`-cell of $`S`.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_relCWComplex_sublevel_deformation`: **the cell attachment theorem of a Morse–Bott
-  function at a critical level.** If the band `f⁻¹[c - δ, c + δ]` is compact and the pieces are CW
-  complexes, then for some `0 < ε ≤ δ` the sublevel `M_{c+ε}` strong deformation retracts onto a CW
-  complex relative to `M_{c-ε}` with one `(m + λ a)`-cell for each `m`-cell of each piece `S a` on
-  the level `c`, of index `λ a`.
+* {forward}`TauCeti.IsMorseBottFamily.exists_relCWComplex_sublevel_deformation`: *the cell
+  attachment theorem of a Morse–Bott function at a critical level.* If the band
+  $`f^{-1}[c - \delta, c + \delta]` is compact and the pieces are CW complexes, then for some
+  $`0 < \varepsilon \le \delta` the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto a
+  CW complex relative to $`M_{c-\varepsilon}` with one $`(m + \lambda(a))`-cell for each $`m`-cell
+  of each piece $`S(a)` on the level $`c`, of index $`\lambda(a)`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §18 (the cells of the disc bundle of a vector bundle over a CW
   complex).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -123,9 +137,10 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsCriticalSubmanifold
 
-/-- The adjunction space form of `exists_relCWComplex_union_iUnion_negativeDiscBundle`: the
-subspace `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a)` of `M` is a CW complex relative to the image of
-`{f ≤ c - ε}`, with the cells of the disc bundles of the `ν⁻ a` relative to their sphere bundles. -/
+/-- The adjunction space form of {forward}`exists_relCWComplex_union_iUnion_negativeDiscBundle`: the
+subspace $`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta(a)(D(a))` of {lean}`M` is a CW complex
+relative to the image of $`\{f \le c - \varepsilon\}`, with the cells of the disc bundles of the
+$`\nu^- a` relative to their sphere bundles. -/
 private theorem exists_relCWComplex_univ_union_iUnion_negativeDiscBundle
     (hdim : ∀ a, Module.finrank ℝ (P a) = Module.finrank ℝ E - Module.finrank ℝ (E' a))
     (hV : ∀ a, letI := (i a).normalSpaceFiberBundle hn (hdim a)
@@ -195,18 +210,21 @@ private theorem exists_relCWComplex_univ_union_iUnion_negativeDiscBundle
     (Equiv.sigmaCongrRight fun a ↦ (relCWComplexDiscBundleSphereBundleCellEquiv _ _ k).trans
       (Equiv.cast (by rw [Module.finrank_fin_fun])))⟩⟩
 
-/-- **The lower sublevel with several negative disc bundles attached is a relative CW complex.**
-Let `i a : S a → M`, for `a` in a finite index type, be critical submanifolds of a continuous
-function `f` on a Hausdorff manifold, each with its own model and a fibre metric `g a` on its
-normal bundle, such that the negative normal spaces of `i a` have continuous local frames of size
-`r a`, so that they form a vector bundle `ν⁻ a` of rank `r a`. Suppose that each `S a` is a CW
-complex, that for some `ε > 0` each negative disc bundle `D a = D_ε(i a)` is compact, that `Θ a` is
-continuous and injective on `D a` and puts `f` there in the Morse–Bott normal form
-`f (Θ a v) = c + ½ Hessₛ (v, v)`, and that two different images `Θ a (D a)` and `Θ b (D b)` meet
-only inside the lower sublevel `{f ≤ c - ε}`, as they do when they are disjoint.
+/-- *The lower sublevel with several negative disc bundles attached is a relative CW complex.* Let
+$`i a : S a \to M`, for $`a` in a finite index type, be critical submanifolds of a continuous
+function {lean}`f` on a Hausdorff manifold, each with its own model and a fibre metric $`g(a)` on
+its normal bundle, such that the negative normal spaces of $`i(a)` have continuous local frames of
+size $`r(a)`, so that they form a vector bundle $`\nu^- a` of rank $`r(a)`. Suppose that each
+$`S(a)` is a CW complex, that for some $`\varepsilon > 0` each negative disc bundle
+$`D a = D_{\varepsilon}(i a)` is compact, that $`\Theta a` is continuous and injective on $`D(a)`
+and puts {lean}`f` there in the Morse–Bott normal form
+$`f(\Theta(a)(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and that two different images
+$`\Theta(a)(D(a))` and $`\Theta(b)(D(b))` meet only inside the lower sublevel
+$`\{f \le c - \varepsilon\}`, as they do when they are disjoint.
 
-Then `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a)` is a CW complex relative to `{f ≤ c - ε}` whose `k`-cells
-correspond to the pairs of an index `a` and an `m`-cell of `S a` with `m + r a = k`. -/
+Then $`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta(a)(D(a))` is a CW complex relative to
+$`\{f \le c - \varepsilon\}` whose $`k`-cells correspond to the pairs of an index $`a` and an
+$`m`-cell of $`S(a)` with $`m + r(a) = k`. -/
 theorem exists_relCWComplex_union_iUnion_negativeDiscBundle
     (hdim : ∀ a, Module.finrank ℝ (P a) = Module.finrank ℝ E - Module.finrank ℝ (E' a))
     (hV : ∀ a, letI := (i a).normalSpaceFiberBundle hn (hdim a)
@@ -258,16 +276,18 @@ namespace IsCriticalSubmanifold
 variable [T2Space M] [FiniteDimensional ℝ E'] [IsManifold J 1 S] [T2Space S]
   [CWComplex (univ : Set S)] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The lower sublevel with the negative disc bundle attached is a relative CW complex.** Let
-`i : S → M` be a critical submanifold of a continuous function `f` on a Hausdorff manifold, with a
-fibre metric `g` on its normal bundle, such that the negative normal spaces have continuous local
-frames of size `r`, so that they form a vector bundle `ν⁻` of rank `r`. Suppose that `S` is a CW
-complex, that for some `ε > 0` the negative disc bundle `D_ε` is compact, and that `Θ` is continuous
-and injective on `D_ε` and puts `f` there in the Morse–Bott normal form
-`f (Θ v) = c + ½ Hessₛ (v, v)`.
+/-- *The lower sublevel with the negative disc bundle attached is a relative CW complex.* Let
+$`i : S \to M` be a critical submanifold of a continuous function {lean}`f` on a Hausdorff manifold,
+with a fibre metric {lean}`g` on its normal bundle, such that the negative normal spaces have
+continuous local frames of size {lean}`r`, so that they form a vector bundle $`\nu^-` of rank
+{lean}`r`. Suppose that {lean}`S` is a CW complex, that for some $`\varepsilon > 0` the negative
+disc bundle $`D_{\varepsilon}` is compact, and that {lean}`Θ` is continuous and injective on
+$`D_{\varepsilon}` and puts {lean}`f` there in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`.
 
-Then `{f ≤ c - ε} ∪ Θ(D_ε)` is a CW complex relative to `{f ≤ c - ε}` whose `k`-cells correspond
-to the `m`-cells of `S` with `m + r = k`. -/
+Then $`\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})` is a CW complex relative to
+$`\{f \le c - \varepsilon\}` whose $`k`-cells correspond to the $`m`-cells of {lean}`S` with
+$`m + r = k`. -/
 theorem exists_relCWComplex_union_negativeDiscBundle
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -305,18 +325,19 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsNondegenerateCriticalSubmanifold
 
-/-- **The cell attachment theorem of a compact Morse–Bott submanifold.** Let `i : S → M` be a
-nondegenerate critical submanifold of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, with `S` compact, nonempty and a CW complex, `f = c` and
-Morse index `r` along `i`, and let `g` be a smooth fibre metric on the normal bundle of `i`. Let
-`δ > 0` be such that the band `f⁻¹[c - δ, c + δ]` is compact and all its critical points lie on
-`i`.
+/-- *The cell attachment theorem of a compact Morse–Bott submanifold.* Let $`i : S \to M` be a
+nondegenerate critical submanifold of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, with {lean}`S` compact, nonempty and a CW complex,
+$`f = c` and Morse index {lean}`r` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on
+the normal bundle of {lean}`i`. Let $`\delta > 0` be such that the band
+$`f^{-1}[c - \delta, c + \delta]` is compact and all its critical points lie on {lean}`i`.
 
-Then for some `0 < ε ≤ δ` the sublevel `{f ≤ c + ε}` strong deformation retracts onto a CW complex
-`C ⊆ {f ≤ c + ε}` relative to the lower sublevel `{f ≤ c - ε}`, whose `k`-cells correspond to the
-`m`-cells of `S` with `m + r = k`. The complex is `{f ≤ c - ε}` with the negative disc bundle of
-`i` attached through a Morse–Bott normal form
-(`IsCriticalSubmanifold.exists_relCWComplex_union_negativeDiscBundle`). -/
+Then for some $`0 < \varepsilon \le \delta` the sublevel $`\{f \le c + \varepsilon\}` strong
+deformation retracts onto a CW complex $`C \subseteq \{f \le c + \varepsilon\}` relative to the
+lower sublevel $`\{f \le c - \varepsilon\}`, whose $`k`-cells correspond to the $`m`-cells of
+{lean}`S` with $`m + r = k`. The complex is $`\{f \le c - \varepsilon\}` with the negative disc
+bundle of {lean}`i` attached through a Morse–Bott normal form
+({name}`IsCriticalSubmanifold.exists_relCWComplex_union_negativeDiscBundle`). -/
 theorem exists_relCWComplex_sublevel_deformation [T2Space M] [SecondCountableTopology M]
     [J.Boundaryless] [CompactSpace S] [Nonempty S] [CWComplex (univ : Set S)]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -386,23 +407,25 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ a, ChartedSpace (H' a) (S a)] [∀ a, IsManifold (J a) ∞ (S a)] {f : M → ℝ}
   {i : ∀ a, SmoothEmbedding (J a) I ∞ (S a) M}
 
-/-- **The cell attachment theorem of a Morse–Bott function at a critical level.** Let the family
-`i a : S a → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, not necessarily compact, with pieces
-modelled on boundaryless models, each of them a CW complex. Let `c : ℝ` and `δ > 0` be such that
-the band `f⁻¹[c - δ, c + δ]` is compact, and index the pieces on the level `f = c` by
-`{a // ∀ s, f (i a s) = c}`.
+/-- *The cell attachment theorem of a Morse–Bott function at a critical level.* Let the family
+$`i a : S a \to M` exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on
+a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, not necessarily compact,
+with pieces modelled on boundaryless models, each of them a CW complex. Let $`c : \mathbb{R}` and
+$`\delta > 0` be such that the band $`f^{-1}[c - \delta, c + \delta]` is compact, and index the
+pieces on the level $`f = c` by {lean}`{a // ∀ s, f (i a s) = c}`.
 
-Then for some `0 < ε ≤ δ` the sublevel `{f ≤ c + ε}` strong deformation retracts onto a CW complex
-`C ⊆ {f ≤ c + ε}` relative to the lower sublevel `{f ≤ c - ε}`, whose `k`-cells correspond to the
-pairs of a piece `a` on the level `c` and an `m`-cell of `S a` with `m + λ a = k`, where `λ a` is
-the index of the piece (`TauCeti.IsMorseBottFamily.index`). The proof builds `C` as
-`{f ≤ c - ε}` with the negative disc bundles of these pieces attached through Morse–Bott normal
-forms, using `IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`; the
-statement records only the cells of `C`. When every piece is a point this is Milnor's cell
-attachment theorem, with one `λ`-cell for each critical point of index `λ` on the level
-(`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`); if `c` is not a critical value there
-are no pieces on the level and no cells. -/
+Then for some $`0 < \varepsilon \le \delta` the sublevel $`\{f \le c + \varepsilon\}` strong
+deformation retracts onto a CW complex $`C \subseteq \{f \le c + \varepsilon\}` relative to the
+lower sublevel $`\{f \le c - \varepsilon\}`, whose $`k`-cells correspond to the pairs of a piece
+$`a` on the level {lean}`c` and an $`m`-cell of $`S(a)` with $`m + \lambda(a) = k`, where
+$`\lambda(a)` is the index of the piece ({name}`TauCeti.IsMorseBottFamily.index`). The proof builds
+$`C` as $`\{f \le c - \varepsilon\}` with the negative disc bundles of these pieces attached through
+Morse–Bott normal forms, using
+{name}`IsCriticalSubmanifold.exists_relCWComplex_union_iUnion_negativeDiscBundle`; the statement
+records only the cells of $`C`. When every piece is a point this is Milnor's cell attachment
+theorem, with one $`\lambda`-cell for each critical point of index $`\lambda` on the level
+({name (scope := "TauCeti.Geometry.Manifold.Morse.RelCWComplex")}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`);
+if {lean}`c` is not a critical value there are no pieces on the level and no cells. -/
 theorem exists_relCWComplex_sublevel_deformation [T2Space M] [SecondCountableTopology M]
     [∀ a, (J a).Boundaryless] [∀ a, CWComplex (univ : Set (S a))] (h : IsMorseBottFamily i f)
     {c δ : ℝ} (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :

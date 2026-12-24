@@ -10,47 +10,54 @@ import TauCeti.Algebra.Category.ModuleCat.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.HomologyIsoOfScMap
 public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 public import TauCeti.Geometry.Manifold.Morse.Bott.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the index spectral sequence of a pulled-back Morse function
 
-Let `π : Z → B` be a fibre bundle with `n`-dimensional fibres over a manifold carrying a Morse
-function with critical points `ι` of indices `λ_C`, and let `TauCeti.BottChainData.morseBundle`
-be the Bott data of the pullback: chains `N C` on the fibre over `C`, graded by `S C`, and
-transports `T C D : N C → N D` along the base trajectories. Every transport lowers the index, so
-the Bott complex is filtered by the index (`TauCeti.BottChainData.indexSpectralSequence`), and
-its first page is `⊕_(λ_C = l) H_m(N C)` with first differential induced by the signed transports
-(`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.IndexFiltration`). This file computes the second
-page when the fibre chains have zero boundary, as for chains given by the fibre homology itself.
+Let $`\pi : Z \to B` be a fibre bundle with $`n`-dimensional fibres over a manifold carrying a Morse
+function with critical points $`\iota` of indices $`\lambda_C`, and let
+{name}`TauCeti.BottChainData.morseBundle` be the Bott data of the pullback: chains $`N(C)` on the
+fibre over $`C`, graded by $`S(C)`, and transports $`T C D : N C \to N D` along the base
+trajectories. Every transport lowers the index, so the Bott complex is filtered by the index
+({name}`TauCeti.BottChainData.indexSpectralSequence`), and its first page is
+$`\bigoplus_{\lambda_C = l} H_m(N(C))` with first differential induced by the signed transports
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.IndexFiltration`). This file computes the
+second page when the fibre chains have zero boundary, as for chains given by the fibre homology
+itself.
 
-* **The base Morse complex with coefficients in the fibre chains.** For each fibre degree `m`,
-  the chains on the critical points of index `l` with coefficients in the fibre chains of degree
-  `m` (`TauCeti.morseBundleChains`) form a chain complex under the twisted Morse differential
-  `x ↦ (D ↦ ∑_C T C D (x C))` (`TauCeti.morseBundleCoefficientComplex`). When `N C = H_*(Z_C)`
-  and `T C D` is the signed sum of the maps induced by parallel transport along the base
-  trajectories, this is the Morse complex of the base with coefficients in the system
-  `L_m(C) = H_m(Z_C)`.
-* **The first page is this complex.** The first page at `(p, q)`, in total degree `k` with
-  `p + q = -k`, is its term of degree `l = q + 1` with `m = k - l`
-  (`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), and the first differential is its
-  differential (`TauCeti.BottChainData.page_two_d_comp_morseBundleIndexFirstPageXIso_hom`). The
-  identification multiplies the chains on `C` by the twist sign `TauCeti.morseProdTwistSign`,
-  which removes the signs `(-1)^((λ_D + 1) n)` of the correspondences of the pulled-back data.
-* **The second page is its homology**: `E²_(l, m) = H_l(B; L_m)`
-  (`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), the second page being numbered `3`
-  as in `CochainComplex.spectralSequence`.
+* *The base Morse complex with coefficients in the fibre chains.* For each fibre degree $`m`, the
+  chains on the critical points of index $`l` with coefficients in the fibre chains of degree $`m`
+  ({forward}`TauCeti.morseBundleChains`) form a chain complex under the twisted Morse differential
+  $`x \mapsto \left(D \mapsto \sum_C T(C, D)(x(C))\right)`
+  ({forward}`TauCeti.morseBundleCoefficientComplex`). When $`N(C) = H_*(Z_C)` and $`T(C, D)` is the
+  signed sum of the maps induced by parallel transport along the base trajectories, this is the
+  Morse complex of the base with coefficients in the system $`L_m(C) = H_m(Z_C)`.
+* *The first page is this complex.* The first page at $`(p, q)`, in total degree $`k` with
+  $`p + q = -k`, is its term of degree $`l = q + 1` with $`m = k - l`
+  ({forward}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), and the first differential is
+  its differential
+  ({forward}`TauCeti.BottChainData.page_two_d_comp_morseBundleIndexFirstPageXIso_hom`). The
+  identification multiplies the chains on $`C` by the twist sign {name}`TauCeti.morseProdTwistSign`,
+  which removes the signs $`(-1)^{(\lambda_D + 1) n}` of the correspondences of the pulled-back
+  data.
+* *The second page is its homology*: $`E^2_{l, m} = H_l(B; L_m)`
+  ({forward}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`), the second page being numbered
+  $`3` as in {name}`CochainComplex.spectralSequence`.
 
-For the point fibre, whose chains on every critical point are `R` in degree `0` and whose
-transports are the multiplications by the trajectory counts `c C D`, the coefficient system is
-`R` in fibre degree `0` and zero in every other degree. Then every row of fibre degree `m ≠ 0`
+For the point fibre, whose chains on every critical point are $`R` in degree $`0` and whose
+transports are the multiplications by the trajectory counts $`c(C, D)`, the coefficient system is
+$`R` in fibre degree $`0` and zero in every other degree. Then every row of fibre degree $`m \ne 0`
 vanishes already on the first page
-(`TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X`), so every later
+({forward}`TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X`), so every later
 differential, which changes the fibre degree, vanishes
-(`TauCeti.BottChainData.morsePointIndexSpectralSequence_page_d_eq_zero`), and in fibre degree `0`
-the base Morse complex with coefficients is the Morse complex of the base
-(`TauCeti.BottChainData.morseBundleCoefficientComplexPointIso`). Hence
-`E^r_(l, 0) = E²_(l, 0) = H_l(B; R)` for every `r ≥ 2` in the homological numbering
-(`TauCeti.BottChainData.morsePointIndexPageXIso`).
+({forward}`TauCeti.BottChainData.morsePointIndexSpectralSequence_page_d_eq_zero`), and in fibre
+degree $`0` the base Morse complex with coefficients is the Morse complex of the base
+({forward}`TauCeti.BottChainData.morseBundleCoefficientComplexPointIso`). Hence
+$`E^r_{l, 0} = E^2_{l, 0} = H_l(B; R)` for every $`r \ge 2` in the homological numbering
+({forward}`TauCeti.BottChainData.morsePointIndexPageXIso`).
 
 Identifying the transports of the Bott complex of geometric chains of a pulled-back Bott function
 with the maps that parallel transport induces on the homology of the fibres, through the
@@ -58,36 +65,38 @@ horizontal-lift identification of its trajectory spaces, is not part of this fil
 
 ## Main definitions
 
-* `TauCeti.morseBundleCoefficientComplex`: the base Morse complex with coefficients in the fibre
-  chains of a given degree.
-* `TauCeti.BottChainData.morseBundleIndexFirstPageXIso`: the first page as its terms.
-* `TauCeti.BottChainData.morseBundleIndexPageThreeXIso`: the second page as its homology.
-* `TauCeti.BottChainData.morsePointIndexPageXIso`: for the point fibre, every page from the
+* {forward}`TauCeti.morseBundleCoefficientComplex`: the base Morse complex with coefficients in the
+  fibre chains of a given degree.
+* {forward}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`: the first page as its terms.
+* {forward}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`: the second page as its homology.
+* {forward}`TauCeti.BottChainData.morsePointIndexPageXIso`: for the point fibre, every page from the
   second on as the Morse homology of the base.
 
 ## Main results
 
-* `TauCeti.BottChainData.page_two_d_comp_morseBundleIndexFirstPageXIso_hom`: the first
+* {forward}`TauCeti.BottChainData.page_two_d_comp_morseBundleIndexFirstPageXIso_hom`: the first
   differential is the twisted Morse differential.
-* `TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X` and
-  `TauCeti.BottChainData.morsePointIndexSpectralSequence_page_d_eq_zero`: for the point fibre the
-  rows of nonzero fibre degree vanish and the spectral sequence collapses at the second page.
+* {forward}`TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X` and
+  {forward}`TauCeti.BottChainData.morsePointIndexSpectralSequence_page_d_eq_zero`: for the point
+  fibre the rows of nonzero fibre degree vanish and the spectral sequence collapses at the second
+  page.
 
 ## Implementation notes
 
-`CategoryTheory.SpectralSequence.pageThreeXIsoHomology` computes a second page along a line
-`(-k - 2p, p)` with `p : ℕ` from a chain complex indexed by `ℕ`, provided the object at `p = -1`
-vanishes. In the index filtration the critical points of index `l` sit at `q = l - 1`, so those of
-index `0` occupy the point `q = -1`, which need not vanish; the identification here is therefore
-built from an isomorphism of the short complexes around `(p, q)` with those of the base Morse
-complex with coefficients, which is indexed by `ℤ` (`HomologicalComplex.homologyIsoOfScMap`).
+{name (scope := "TauCeti.Algebra.Homology.SpectralSequence.SecondPage")}`CategoryTheory.SpectralSequence.pageThreeXIsoHomology`
+computes a second page along a line $`(-k - 2p, p)` with $`p : \mathbb{N}` from a chain complex
+indexed by $`\mathbb{N}`, provided the object at $`p = -1` vanishes. In the index filtration the
+critical points of index $`l` sit at $`q = l - 1`, so those of index $`0` occupy the point
+$`q = -1`, which need not vanish; the identification here is therefore built from an isomorphism of
+the short complexes around $`(p, q)` with those of the base Morse complex with coefficients, which
+is indexed by $`\mathbb{Z}` ({name}`HomologicalComplex.homologyIsoOfScMap`).
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 5 (the second page of the Leray–Serre spectral sequence as the homology of the base with
   local coefficients in the homology of the fibre).
 -/
@@ -107,9 +116,9 @@ section CoefficientComplex
 variable {R : Type*} [Ring R] {N : ι → Type*} [∀ C, AddCommGroup (N C)]
   [∀ C, Module R (N C)] (rank : ι → ℕ) (S : ∀ C, ℤ → Submodule R (N C))
 
-/-- **The chains of index `l` with coefficients of degree `m`**: the elements of `∏_C N C`
-supported on the critical points `C` of index `λ_C = l`, with their `C`-component of degree `m` in
-the fibre chains `N C`. -/
+/-- *The chains of index {lean}`l` with coefficients of degree {lean}`m`*: the elements of
+$`\prod_C N C` supported on the critical points $`C` of index $`\lambda_C = l`, with their
+$`C`-component of degree {lean}`m` in the fibre chains $`N(C)`. -/
 def morseBundleChains (l m : ℤ) : Submodule R (∀ C, N C) :=
   Submodule.pi Set.univ fun C ↦ BottChainData.restrictGrading (fun C ↦ (rank C : ℤ) = l) S C m
 
@@ -121,7 +130,7 @@ theorem mem_morseBundleChains_iff {l m : ℤ} {x : ∀ C, N C} :
 
 variable {rank S}
 
-/-- A chain of index `l` vanishes on the critical points of index other than `l`. -/
+/-- A chain of index {lean}`l` vanishes on the critical points of index other than {lean}`l`. -/
 theorem apply_eq_zero_of_mem_morseBundleChains {l m : ℤ} {x : ∀ C, N C}
     (hx : x ∈ morseBundleChains rank S l m) {C : ι} (hC : (rank C : ℤ) ≠ l) : x C = 0 :=
   BottChainData.eq_zero_of_mem_restrictGrading S ((mem_morseBundleChains_iff rank S).1 hx C) hC
@@ -156,13 +165,14 @@ theorem morseBundleDifferential_zero_mem_morseBundleChains {l m : ℤ} {x : ∀ 
         map_zero]
 
 variable (rank S transport) in
-/-- **The base Morse complex with coefficients in the fibre chains of degree `m`.** Its term of
-degree `l` is the module `morseBundleChains rank S l m` of chains on the critical points of index
-`l` with coefficients in the fibre chains of degree `m`, and its differential is the twisted Morse
-differential `x ↦ (D ↦ ∑_C T C D (x C))`, each base trajectory acting by transport. When the fibre
-chains are the homology of the fibres `Z_C` and `T C D` is the signed sum of the maps induced by
-parallel transport along the base trajectories, this is the Morse complex of the base with
-coefficients in the system `L_m(C) = H_m(Z_C)`. -/
+/-- *The base Morse complex with coefficients in the fibre chains of degree {lean}`m`.* Its term of
+degree $`l` is the module {name}`TauCeti.morseBundleChains` applied to {lean}`rank`, {lean}`S`, $`l`
+and {lean}`m` of chains on the critical points of index $`l` with coefficients in the fibre chains
+of degree {lean}`m`, and its differential is the twisted Morse differential
+$`x \mapsto \left(D \mapsto \sum_C T(C, D)(x(C))\right)`, each base trajectory acting by transport.
+When the fibre chains are the homology of the fibres $`Z_C` and $`T(C, D)` is the signed sum of the
+maps induced by parallel transport along the base trajectories, this is the Morse complex of the
+base with coefficients in the system $`L_m(C) = H_m(Z_C)`. -/
 -- The body is exposed so that the terms of the complex compute to the modules of chains, on
 -- which the identification of the second page below is built, as for
 -- `TauCeti.BottChainData.chainComplex`.
@@ -177,8 +187,9 @@ coefficients in the system `L_m(C) = H_m(Z_C)`. -/
           (fun _ ↦ LinearMap.zero_comp 0) htransport (fun _ _ ↦ by simp) hcomp) x.val))
 
 variable (rank S transport) in
-/-- The term of degree `l` of the base Morse complex with coefficients in the fibre chains of
-degree `m` is the module of chains of index `l` with coefficients of degree `m`. -/
+/-- The term of degree {lean}`l` of the base Morse complex with coefficients in the fibre chains of
+degree {lean}`m` is the module of chains of index {lean}`l` with coefficients of degree {lean}`m`.
+-/
 @[simp]
 theorem morseBundleCoefficientComplex_X (m l : ℤ) :
     (morseBundleCoefficientComplex rank S transport htransport htS hcomp m).X l =
@@ -187,7 +198,7 @@ theorem morseBundleCoefficientComplex_X (m l : ℤ) :
 
 variable (rank S transport) in
 /-- The differential of the base Morse complex with coefficients in the fibre chains is the twisted
-Morse differential `x ↦ (D ↦ ∑_C T C D (x C))`. -/
+Morse differential $`x \mapsto \left(D \mapsto \sum_C T(C, D)(x(C))\right)`. -/
 @[simp]
 theorem morseBundleCoefficientComplex_d_apply (m l : ℤ)
     (x : (morseBundleCoefficientComplex rank S transport htransport htS hcomp m).X (l + 1))
@@ -198,8 +209,9 @@ theorem morseBundleCoefficientComplex_d_apply (m l : ℤ)
   simp only [morseBundleCoefficientComplex, ChainComplex.of_d, ModuleCat.hom_ofHom]
   exact (congrFun (LinearMap.coe_restrict_apply _ x) D).trans (by simp)
 
-/-- The base Morse complex with coefficients in the fibre chains of degree `m` vanishes in degree
-`l` when no critical point of index `l` has nonzero fibre chains of degree `m`. -/
+/-- The base Morse complex with coefficients in the fibre chains of degree {lean}`m` vanishes in
+degree {lean}`l` when no critical point of index {lean}`l` has nonzero fibre chains of degree
+{lean}`m`. -/
 theorem isZero_morseBundleCoefficientComplex_X {l m : ℤ}
     (h : ∀ C, (rank C : ℤ) = l → S C m = ⊥) :
     IsZero ((morseBundleCoefficientComplex rank S transport htransport htS hcomp m).X l) :=
@@ -226,19 +238,19 @@ variable [Fintype ι] {R : Type*} [Ring R] {N : ι → Type*} [∀ C, AddCommGro
   (hbS : ∀ C j, ∀ x ∈ S C j, boundary C x ∈ S C (j - 1))
   (htS : ∀ C D j, ∀ x ∈ S C j, transport C D x ∈ S D j)
 
-/-- **The index spectral sequence of the Bott data of a pulled-back Morse function**
-(`TauCeti.BottChainData.morseBundle`), in the indexing of `CochainComplex.spectralSequence`: the
-first page is numbered `2`, and the object at `(p, q)` lies over the critical points of index
-`q + 1` in total degree `-(p + q)`. -/
+/-- *The index spectral sequence of the Bott data of a pulled-back Morse function*
+({name}`TauCeti.BottChainData.morseBundle`), in the indexing of
+{name}`CochainComplex.spectralSequence`: the first page is numbered $`2`, and the object at
+$`(p, q)` lies over the critical points of index $`q + 1` in total degree $`-(p + q)`. -/
 noncomputable abbrev morseBundleIndexSpectralSequence :=
   (morseBundle rank n boundary hboundary transport htransport hchain hcomp).indexSpectralSequence
     (boundary_morseBundle_mem hbS) (pushforward_morseBundle_mem htS)
     pushforward_morseBundle_eq_zero_of_rank_le
 
 include htransport in
-/-- On a chain supported on the critical points of index `l + 1`, the signed transports into the
-critical points of index `l`, followed by the twist signs `TauCeti.morseProdTwistSign`, are the
-transports of the twisted chain. -/
+/-- On a chain supported on the critical points of index $`l + 1`, the signed transports into the
+critical points of index {lean}`l`, followed by the twist signs {name}`TauCeti.morseProdTwistSign`,
+are the transports of the twisted chain. -/
 private theorem morseProdTwistSign_smul_ite_eq_sum (l : ℤ) (y : ∀ C, N C)
     (hy : ∀ C, (rank C : ℤ) ≠ l + 1 → y C = 0) (D : ι) :
     morseProdTwistSign rank n D • (if (rank D : ℤ) = l then
@@ -261,13 +273,13 @@ private theorem morseProdTwistSign_smul_ite_eq_sum (l : ℤ) (y : ∀ C, N C)
 
 variable (hB : ∀ C, boundary C = 0)
 
-/-- **The first page as chains with coefficients in the fibre chains.** For fibre chains with
-zero boundary, the object of the first page (numbered `2`) at `(p, q)`, in total degree `k` with
-`p + q = -k`, is the module of chains on the critical points of index `l = q + 1` with
-coefficients in the fibre chains of degree `m = k - l`, the term of degree `l` of the base Morse
-complex with coefficients `TauCeti.morseBundleCoefficientComplex`. The identification is that of
-`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`, followed by the twist signs
-`TauCeti.morseProdTwistSign` which remove the signs of the correspondences. -/
+/-- *The first page as chains with coefficients in the fibre chains.* For fibre chains with zero
+boundary, the object of the first page (numbered $`2`) at $`(p, q)`, in total degree {lean}`k` with
+$`p + q = -k`, is the module of chains on the critical points of index $`l = q + 1` with
+coefficients in the fibre chains of degree $`m = k - l`, the term of degree {lean}`l` of the base
+Morse complex with coefficients {name}`TauCeti.morseBundleCoefficientComplex`. The identification is
+that of {name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`, followed by the twist
+signs {name}`TauCeti.morseProdTwistSign` which remove the signs of the correspondences. -/
 noncomputable def morseBundleIndexFirstPageXIso (pq : ℤ × ℤ) (k l m : ℤ) (hk : pq.1 + pq.2 = -k)
     (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((morseBundleIndexSpectralSequence rank n boundary hboundary transport htransport hchain hcomp
@@ -298,9 +310,9 @@ noncomputable def morseBundleIndexFirstPageXIso (pq : ℤ × ℤ) (k l m : ℤ) 
             restrictGrading_of_neg (p := fun C ↦ (rank C : ℤ) = l) S hC, Submodule.mem_bot,
             Submodule.mem_bot, smul_eq_zero_iff_eq])).toModuleIso
 
-/-- The identification of the first page with chains with coefficients multiplies the chain of
-the band (`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`) on each critical point `C`
-by its twist sign `TauCeti.morseProdTwistSign`. -/
+/-- The identification of the first page with chains with coefficients multiplies the chain of the
+band ({name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`) on each critical point
+{lean}`C` by its twist sign {name}`TauCeti.morseProdTwistSign`. -/
 theorem morseBundleIndexFirstPageXIso_hom_apply (pq : ℤ × ℤ) (k l m : ℤ) (hk : pq.1 + pq.2 = -k)
     (hl : pq.2 + 1 = l) (hm : l + m = k)
     (x : ((morseBundleIndexSpectralSequence rank n boundary hboundary transport htransport hchain
@@ -314,13 +326,14 @@ theorem morseBundleIndexFirstPageXIso_hom_apply (pq : ℤ × ℤ) (k l m : ℤ) 
           (morseBundle_boundary_eq_zero hB) pq k hk).hom.hom x).val C :=
   (rfl)
 
-/-- **The first differential is the twisted Morse differential.** Under the identifications of
-the first page with chains with coefficients in the fibre chains
-(`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), the differential of the first page from
-`pq` to `pq' = pq + (2, -1)`, from index `l` to index `l' = l - 1`, is the differential of the base
-Morse complex with coefficients `TauCeti.morseBundleCoefficientComplex`: the twist signs remove
-the signs `(-1)^((λ_D + 1) n)` of
-`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`. -/
+/-- *The first differential is the twisted Morse differential.* Under the identifications of the
+first page with chains with coefficients in the fibre chains
+({name}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`), the differential of the first page
+from {lean}`pq` to {lean}`pq' = pq + (2, -1)`, from index {lean}`l` to index $`l' = l - 1`, is the
+differential of the base Morse complex with coefficients
+{name}`TauCeti.morseBundleCoefficientComplex`: the twist signs remove the signs
+$`(-1)^{(\lambda_D + 1) n}` of
+{name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`. -/
 theorem page_two_d_comp_morseBundleIndexFirstPageXIso_hom {pq pq' : ℤ × ℤ} {k k' l l' m : ℤ}
     (hp : pq'.1 = pq.1 + 2) (hq : pq.2 = pq'.2 + 1) (hk : pq.1 + pq.2 = -k)
     (hk' : pq'.1 + pq'.2 = -k') (hl : pq.2 + 1 = l) (hl' : pq'.2 + 1 = l') (hm : l + m = k)
@@ -344,13 +357,13 @@ theorem page_two_d_comp_morseBundleIndexFirstPageXIso_hom {pq pq' : ℤ × ℤ} 
   exact apply_eq_zero_of_mem_restrict_totalDegree _ _ _ (Subtype.property _)
     (mt (natCast_mem_Ioc_intCast_iff (K := ℝ) _ _).1 (by rw [morseBundle_rank, hl]; exact hC))
 
-/-- **The second page of the index spectral sequence of a pulled-back Morse function.** For fibre
-chains with zero boundary, the object of the second page (numbered `3`) at `(p, q)`, in total
-degree `k` with `p + q = -k`, is the homology in degree `l = q + 1` of the base Morse complex with
-coefficients in the fibre chains of degree `m = k - l`
-(`TauCeti.morseBundleCoefficientComplex`). In the homological indexing this is
-`E²_(l, m) = H_l(B; L_m)`, the Morse homology of the base with coefficients in the fibre chains
-of degree `m`, each base trajectory acting by transport. -/
+/-- *The second page of the index spectral sequence of a pulled-back Morse function.* For fibre
+chains with zero boundary, the object of the second page (numbered $`3`) at $`(p, q)`, in total
+degree {lean}`k` with $`p + q = -k`, is the homology in degree $`l = q + 1` of the base Morse
+complex with coefficients in the fibre chains of degree $`m = k - l`
+({name}`TauCeti.morseBundleCoefficientComplex`). In the homological indexing this is
+$`E^2_{l, m} = H_l(B; L_m)`, the Morse homology of the base with coefficients in the fibre chains of
+degree {lean}`m`, each base trajectory acting by transport. -/
 noncomputable def morseBundleIndexPageThreeXIso (pq : ℤ × ℤ) (k l m : ℤ) (hk : pq.1 + pq.2 = -k)
     (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((morseBundleIndexSpectralSequence rank n boundary hboundary transport htransport hchain hcomp
@@ -376,12 +389,12 @@ noncomputable def morseBundleIndexPageThreeXIso (pq : ℤ × ℤ) (k l m : ℤ) 
         (page_two_d_comp_morseBundleIndexFirstPageXIso_hom rank n boundary hboundary transport
           htransport hchain hcomp hbS htS hB (by simp) (by simp) _ _ _ _ _ _).symm).hom
 
-/-- **The second page on classes.** The identification of the second page
-(`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`) sends the class of a cycle `x` of the
-first page at `pq`, carried to the second page by `CategoryTheory.SpectralSequence.iso`, to the
-homology class of the cycle of the base Morse complex with coefficients that corresponds to `x`
-under the identification of the first page
-(`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`). -/
+/-- *The second page on classes.* The identification of the second page
+({name}`TauCeti.BottChainData.morseBundleIndexPageThreeXIso`) sends the class of a cycle $`x` of the
+first page at {lean}`pq`, carried to the second page by {name}`CategoryTheory.SpectralSequence.iso`,
+to the homology class of the cycle of the base Morse complex with coefficients that corresponds to
+$`x` under the identification of the first page
+({name}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`). -/
 theorem homologyπ_comp_iso_hom_comp_morseBundleIndexPageThreeXIso_hom (pq : ℤ × ℤ)
     (k l m : ℤ) (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((morseBundleIndexSpectralSequence rank n boundary hboundary transport htransport hchain hcomp
@@ -414,10 +427,10 @@ section PointFibre
 variable [Fintype ι] {R : Type*} [CommRing R] (rank : ι → ℕ) {c : ι → ι → R}
   (hc : ∀ C D, c C D ≠ 0 → rank C = rank D + 1) (hcc : ∀ C D, ∑ E, c C E * c E D = 0)
 
-/-- **The index spectral sequence of a Morse function with point fibre**: the Bott data
-`TauCeti.BottChainData.morseBundle` of the pullback of a Morse function to the bundle with point
-fibres, whose chains on each critical point are `R` in degree `0` and whose transports are the
-multiplications by the trajectory counts `c C D`. -/
+/-- *The index spectral sequence of a Morse function with point fibre*: the Bott data
+{name}`TauCeti.BottChainData.morseBundle` of the pullback of a Morse function to the bundle with
+point fibres, whose chains on each critical point are {lean}`R` in degree $`0` and whose transports
+are the multiplications by the trajectory counts $`c(C, D)`. -/
 noncomputable abbrev morsePointIndexSpectralSequence :=
   morseBundleIndexSpectralSequence rank 0 (fun _ ↦ (0 : R →ₗ[R] R))
     (fun _ ↦ LinearMap.zero_comp 0) (fun C D ↦ c C D • LinearMap.id)
@@ -427,9 +440,9 @@ noncomputable abbrev morsePointIndexSpectralSequence :=
     (fun _ _ _ _ ↦ by rw [LinearMap.zero_apply]; exact zero_mem _)
     (smul_id_mem c (trivialGrading R R))
 
-/-- **The fibre rows of the point fibre vanish.** The first page of the index spectral sequence
-with point fibre vanishes at `(p, q)` off the row of fibre degree `m = -(p + q) - (q + 1) = 0`: the
-chains on each critical point sit in degree `0`. -/
+/-- *The fibre rows of the point fibre vanish.* The first page of the index spectral sequence with
+point fibre vanishes at $`(p, q)` off the row of fibre degree $`m = -(p + q) - (q + 1) = 0`: the
+chains on each critical point sit in degree $`0`. -/
 theorem isZero_morsePointIndexSpectralSequence_page_two_X (pq : ℤ × ℤ)
     (h : pq.1 + 2 * pq.2 + 1 ≠ 0) :
     IsZero (((morsePointIndexSpectralSequence rank hc hcc).page 2).X pq) :=
@@ -438,9 +451,9 @@ theorem isZero_morsePointIndexSpectralSequence_page_two_X (pq : ℤ × ℤ)
     (morseBundleIndexFirstPageXIso rank 0 _ _ _ _ _ _ _ _ (fun _ ↦ rfl) pq (-(pq.1 + pq.2))
       (pq.2 + 1) (-(pq.1 + 2 * pq.2 + 1)) (by ring) rfl (by ring))
 
-/-- **The spectral sequence of the point fibre collapses at the second page.** Every differential
-of the page `r ≥ 3` of the index spectral sequence with point fibre vanishes: it changes the fibre
-degree by `r - 2`, and only the row of fibre degree `0` is nonzero. -/
+/-- *The spectral sequence of the point fibre collapses at the second page.* Every differential of
+the page $`r \ge 3` of the index spectral sequence with point fibre vanishes: it changes the fibre
+degree by $`r - 2`, and only the row of fibre degree $`0` is nonzero. -/
 theorem morsePointIndexSpectralSequence_page_d_eq_zero (r : ℤ) (hr : 3 ≤ r) (pq pq' : ℤ × ℤ) :
     ((morsePointIndexSpectralSequence rank hc hcc).page r).d pq pq' = 0 := by
   by_cases hrel : (ComplexShape.up' ((r, 1 - r) : ℤ × ℤ)).Rel pq pq'
@@ -454,9 +467,9 @@ theorem morsePointIndexSpectralSequence_page_d_eq_zero (r : ℤ) (hr : 3 ≤ r) 
     · exact Or.inl (isZero_morsePointIndexSpectralSequence_page_two_X rank hc hcc pq h)
   · exact HomologicalComplex.shape _ _ _ hrel
 
-/-- In fibre degree `0`, the chains of index `l` with coefficients in the point fibre are the
-chains of total degree `l` of the Bott complex of the Morse function: both are the chains supported
-on the critical points of index `l`. -/
+/-- In fibre degree $`0`, the chains of index {lean}`l` with coefficients in the point fibre are the
+chains of total degree {lean}`l` of the Bott complex of the Morse function: both are the chains
+supported on the critical points of index {lean}`l`. -/
 theorem morseBundleChains_trivialGrading_eq_totalDegree_ofMorse (l : ℤ) :
     morseBundleChains rank (fun _ ↦ trivialGrading R R) l 0 =
       (ofMorse rank c hc hcc).totalDegree (fun _ ↦ trivialGrading R R) l := by
@@ -465,12 +478,12 @@ theorem morseBundleChains_trivialGrading_eq_totalDegree_ofMorse (l : ℤ) :
   refine forall_congr' fun C ↦ ?_
   by_cases hC : (rank C : ℤ) = l <;> simp [hC]
 
-/-- **The base Morse complex with coefficients in the point fibre is the Morse complex.** In fibre
-degree `0`, the base Morse complex with coefficients in the point fibre
-(`TauCeti.morseBundleCoefficientComplex`) is the Bott complex
-`TauCeti.BottChainData.chainComplex` of the Morse function
-(`TauCeti.BottChainData.ofMorse`), whose term of degree `l` consists of the chains on the
-critical points of index `l` and whose differential is the Morse differential `x ↦ x ᵥ* c`. -/
+/-- *The base Morse complex with coefficients in the point fibre is the Morse complex.* In fibre
+degree $`0`, the base Morse complex with coefficients in the point fibre
+({name}`TauCeti.morseBundleCoefficientComplex`) is the Bott complex
+{name}`TauCeti.BottChainData.chainComplex` of the Morse function
+({name}`TauCeti.BottChainData.ofMorse`), whose term of degree $`l` consists of the chains on the
+critical points of index $`l` and whose differential is the Morse differential $`x \mapsto x c`. -/
 noncomputable def morseBundleCoefficientComplexPointIso :
     morseBundleCoefficientComplex rank (fun _ ↦ trivialGrading R R)
         (fun C D ↦ c C D • (LinearMap.id : R →ₗ[R] R))
@@ -500,12 +513,12 @@ noncomputable def morseBundleCoefficientComplexPointIso :
       -- the chain `x` and its image under the identification `LinearEquiv.ofEq` are the same
       rfl)
 
-/-- **The second page of the point fibre is the Morse homology of the base.** For the index
-spectral sequence with point fibre, from the second page (numbered `3`) on, the object at `(p, q)`
-in the row of fibre degree `p + 2 q + 1 = 0` is the homology in degree `l = q + 1` of the Morse
-complex of the base (`TauCeti.BottChainData.ofMorse`): `E^r_(l, 0) = E²_(l, 0) = H_l(B)` for every
-`r ≥ 2` in the homological numbering, while every other row vanishes
-(`TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X`). -/
+/-- *The second page of the point fibre is the Morse homology of the base.* For the index spectral
+sequence with point fibre, from the second page (numbered $`3`) on, the object at $`(p, q)` in the
+row of fibre degree $`p + 2 q + 1 = 0` is the homology in degree $`l = q + 1` of the Morse complex
+of the base ({name}`TauCeti.BottChainData.ofMorse`): $`E^r_{l, 0} = E^2_{l, 0} = H_l(B)` for every
+$`r \ge 2` in the homological numbering, while every other row vanishes
+({name}`TauCeti.BottChainData.isZero_morsePointIndexSpectralSequence_page_two_X`). -/
 noncomputable def morsePointIndexPageXIso (r : ℤ) (hr : 3 ≤ r) (pq : ℤ × ℤ) (l : ℤ)
     (hl : pq.2 + 1 = l) (h : pq.1 + 2 * pq.2 + 1 = 0) :
     ((morsePointIndexSpectralSequence rank hc hcc).page r).X pq ≅

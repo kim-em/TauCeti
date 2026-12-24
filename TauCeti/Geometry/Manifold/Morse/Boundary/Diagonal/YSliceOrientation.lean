@@ -9,120 +9,138 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CupProduct
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Transverse
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Orientation
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the Y-slices of a Morse–Smale triple
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them forming a Morse–Smale triple
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), and let `p`, `q` and `r` be critical points
-of `f₀`, `f₁` and `f₂`. The Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`
-(`TauCeti.IsAdaptedPseudoGradient.morseYSlice`) is a manifold of dimension
-`k = ind p - ind q - ind r`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_morseYSlice_isManifold`). Its points
-are the vertices of the Y-shaped flow lines counted by the Morse diagonal and the Morse cup
-product: rigid ones when `k = 0`, counted with the signs
-`TauCeti.IsAdaptedPseudoGradient.morseYSign` by the integral Morse diagonal, and arcs when
-`k = 1`, whose ends are the Y-flow lines broken at the root or at one of the two leaves
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.closure_morseYSlice_subset`). Comparing the
-signed counts of these ends needs the arcs oriented. This file constructs the orientation of the
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them forming a Morse–Smale triple
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), and let $`p`, $`q` and $`r` be
+critical points of $`f_0`, $`f_1` and $`f_2`. The Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSlice`) is a manifold of dimension
+$`k = \operatorname{ind}(p) - \operatorname{ind}(q) - \operatorname{ind}(r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_morseYSlice_isManifold`). Its
+points are the vertices of the Y-shaped flow lines counted by the Morse diagonal and the Morse cup
+product: rigid ones when $`k = 0`, counted with the signs
+{name}`TauCeti.IsAdaptedPseudoGradient.morseYSign` by the integral Morse diagonal, and arcs when
+$`k = 1`, whose ends are the Y-flow lines broken at the root or at one of the two leaves
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.closure_morseYSlice_subset`). Comparing
+the signed counts of these ends needs the arcs oriented. This file constructs the orientation of the
 tangent space of the Y-slice at each of its points, following the convention
 
-`T W^u_{X₀}(p) = T (W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)) ⊕ T W^u_{X₁}(q) ⊕ T W^u_{X₂}(r)`,
+$`T W^u_{X_0}(p) = T (W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)) \oplus T W^u_{X_1}(q) \oplus T W^u_{X_2}(r)`,
 
 with the Y-slice first and the unstable manifolds of the two leaves, in their order, standing for
 the normal spaces of their stable manifolds. The orientation of the Y-slice comes from the unstable
 orientation of the root and the ordered coorientations of the two stable manifolds; no orientation
-of `M` is used.
+of $`M` is used.
 
-Fix Morse charts `φp`, `φq` and `φr` at `p`, `q` and `r` in which the pseudo-gradients are linear,
-and orientations `o₀`, `o₁` and `o₂` of their spaces `Vp`, `Vq` and `Vr` of coordinates of negative
-weight. At a point `y` of the Y-slice, the comparison map `C : Vp → Vq × Vr`
-(`TauCeti.IsAdaptedPseudoGradient.morseYComparison`) reads the vector `Fp v` of the unstable frame
-of `W^u_{X₀}(p)` through the normal coordinates of `W^s_{X₁}(q)` and of `W^s_{X₂}(r)`. For a
-Morse–Smale triple:
+Fix Morse charts $`\varphi_p`, $`\varphi_q` and $`\varphi_r` at $`p`, $`q` and $`r` in which the
+pseudo-gradients are linear, and orientations $`o_0`, $`o_1` and $`o_2` of their spaces $`V_p`,
+$`V_q` and $`V_r` of coordinates of negative weight. At a point $`y` of the Y-slice, the comparison
+map $`C : V_p \to V_q \times V_r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseYComparison`) reads
+the vector $`F_p(v)` of the unstable frame of $`W^u_{X_0}(p)` through the normal coordinates of
+$`W^s_{X_1}(q)` and of $`W^s_{X_2}(r)`. For a Morse–Smale triple:
 
-* `C` is onto (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison`).
-  Given normal coordinates `(w₁, w₂)`, transversality of `W^u_{X₀}(p)` and `W^s_{X₁}(q)` gives a
-  tangent vector `a₁` of `W^u_{X₀}(p)` with normal coordinates `w₁` for `W^s_{X₁}(q)`, and
-  transversality of their intersection to `W^s_{X₂}(r)` corrects it, within that intersection, to
-  one with normal coordinates `w₂` for `W^s_{X₂}(r)`;
+* $`C` is onto
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison`). Given
+  normal coordinates $`(w_1, w_2)`, transversality of $`W^u_{X_0}(p)` and $`W^s_{X_1}(q)` gives a
+  tangent vector $`a_1` of $`W^u_{X_0}(p)` with normal coordinates $`w_1` for $`W^s_{X_1}(q)`, and
+  transversality of their intersection to $`W^s_{X_2}(r)` corrects it, within that intersection, to
+  one with normal coordinates $`w_2` for $`W^s_{X_2}(r)`;
 * its kernel is the tangent space of the Y-slice, read through the unstable frame
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.mem_ker_morseYComparison_iff`), of dimension
-  `k` (`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective_prod`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.mem_ker_morseYComparison_iff`), of
+  dimension $`k` ({forward}`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective_prod`).
 
-So `0 → ker C → Vp → Vq × Vr → 0` is a short exact sequence, and `o₀` and the ordered product
-orientation `o₁ × o₂` (`Orientation.prod`) induce an orientation of `ker C`, subspace first
-(`Orientation.shortExactLeft`). This is the orientation of the Y-slice at `y`
-(`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`). Concretely, a basis of `ker C` is
-positive exactly when it is followed to an `o₀`-positive basis of `Vp` by lifts along `C` of an
-`o₁`-positive basis of `Vq` and then of an `o₂`-positive basis of `Vr`
-(`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_eq_orientation_iff`).
+So $`0 \to \ker C \to V_p \to V_q \times V_r \to 0` is a short exact sequence, and $`o_0` and the
+ordered product orientation $`o_1 \times o_2` ({name}`Orientation.prod`) induce an orientation of
+$`\ker C`, subspace first ({name}`Orientation.shortExactLeft`). This is the orientation of the
+Y-slice at $`y` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`). Concretely, a
+basis of $`\ker C` is positive exactly when it is followed to an $`o_0`-positive basis of $`V_p` by
+lifts along $`C` of an $`o_1`-positive basis of $`V_q` and then of an $`o_2`-positive basis of
+$`V_r` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_eq_orientation_iff`).
 
-When `k = 0` the comparison map is an isomorphism
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.bijective_morseYComparison`), and whether it
-carries `o₀` to `o₁ × o₂` is the sign `TauCeti.IsAdaptedPseudoGradient.morseYSign` of the point,
-which is therefore `±1` at every point of a rigid Y-slice. Hence for a Morse–Smale triple of
-Morse–Smale pseudo-gradients the integral Morse diagonal and the integral cup product reduce modulo
-two to the mod-two ones of the Y-slices, without further hypotheses
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseDiagonalMap_zmod_two`,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseCupProduct_zmod_two`).
+When $`k = 0` the comparison map is an isomorphism
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.bijective_morseYComparison`), and
+whether it carries $`o_0` to $`o_1 \times o_2` is the sign
+{name}`TauCeti.IsAdaptedPseudoGradient.morseYSign` of the point, which is therefore $`\pm1` at every
+point of a rigid Y-slice. Hence for a Morse–Smale triple of Morse–Smale pseudo-gradients the
+integral Morse diagonal and the integral cup product reduce modulo two to the mod-two ones of the
+Y-slices, without further hypotheses
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseDiagonalMap_zmod_two`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseCupProduct_zmod_two`).
 
-The orientation reverses when any of `o₀`, `o₁` and `o₂` does
-(`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_root`,
-`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_firstLeaf`,
-`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_secondLeaf`), and it does not depend on
-the Morse charts: changing them and transporting `o₀`, `o₁` and `o₂` along the changes of negative
-coordinates transports the orientation along the induced isomorphism of the kernels
-(`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_map_negativeChange`).
+The orientation reverses when any of $`o_0`, $`o_1` and $`o_2` does
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_root`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_firstLeaf`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_secondLeaf`), and it does not
+depend on the Morse charts: changing them and transporting $`o_0`, $`o_1` and $`o_2` along the
+changes of negative coordinates transports the orientation along the induced isomorphism of the
+kernels ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_map_negativeChange`).
 
 The comparison map depends continuously on the point of the Y-slice
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_morseYComparison`), so the orientation is
-locally constant along the Y-slice
-(`TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff`). This is what makes the
-pointwise orientations an orientation of the arcs of the one-dimensional Y-slices, whose oriented
-ends the integral Leibniz rule of the cup product needs. Near those ends the orientation is
-computed in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`.
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_morseYComparison`), so the orientation
+is locally constant along the Y-slice
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff`). This is what
+makes the pointwise orientations an orientation of the arcs of the one-dimensional Y-slices, whose
+oriented ends the integral Leibniz rule of the cup product needs. Near those ends the orientation is
+computed in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`: the orientation of the tangent space of
-  `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at one of its points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`: the orientation of the tangent
+  space of $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at one of its points.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
 
-* `surjective_morseYComparison`, `bijective_morseYComparison`: the comparison map is onto, and an
-  isomorphism on rigid Y-slices.
-* `mem_ker_morseYComparison_iff`: its kernel is the tangent space of the Y-slice.
-* `morseYSign_eq_one_or_eq_neg_one`, `intCast_signedMorseYCount`: the signs of the points of a rigid
-  Y-slice are `±1`, and the signed count reduces modulo two to the number of points.
-* `signedMorseDiagonalMap_zmod_two`, `signedMorseCupProduct_zmod_two`: the mod-two reductions of the
-  integral Morse diagonal and cup product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison)}`surjective_morseYComparison`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.bijective_morseYComparison)}`bijective_morseYComparison`:
+  the comparison map is onto, and an isomorphism on rigid Y-slices.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.mem_ker_morseYComparison_iff)}`mem_ker_morseYComparison_iff`:
+  its kernel is the tangent space of the Y-slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseYSign_eq_one_or_eq_neg_one)}`morseYSign_eq_one_or_eq_neg_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.intCast_signedMorseYCount)}`intCast_signedMorseYCount`:
+  the signs of the points of a rigid Y-slice are $`\pm1`, and the signed count reduces modulo two to
+  the number of points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseDiagonalMap_zmod_two)}`signedMorseDiagonalMap_zmod_two`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.signedMorseCupProduct_zmod_two)}`signedMorseCupProduct_zmod_two`:
+  the mod-two reductions of the integral Morse diagonal and cup product.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_morseYComparison_of_tendsto_pairComparison`: the comparison maps converge when their
-  two pair components do.
-* `finrank_ker_of_surjective_prod`: a surjection `Vp → Vq × Vr` has a kernel of dimension
-  `ind p - ind q - ind r`.
-* `shortExact_morseYSliceOrientation`, `morseYSliceOrientation_eq_iff`: the orientation is the
-  unique one inducing `o₀` with the subspace first.
-* `morseYSliceOrientation_eq_orientation_iff`: its positive bases.
-* `morseYSliceOrientation_neg_root`, `morseYSliceOrientation_neg_firstLeaf`,
-  `morseYSliceOrientation_neg_secondLeaf`: reversing an orientation of an unstable manifold reverses
-  it.
-* `map_ker_morseYComparison_negativeChange`, `morseYSliceOrientation_map_negativeChange`: it does
-  not depend on the Morse charts.
-* `continuousWithinAt_morseYComparison`, `continuousOn_morseYComparison`: the comparison maps vary
-  continuously along the Y-slice.
-* `eventually_morseYSliceOrientation_eq_iff`: the orientation is locally constant along the Y-slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_morseYComparison_of_tendsto_pairComparison)}`tendsto_morseYComparison_of_tendsto_pairComparison`:
+  the comparison maps converge when their two pair components do.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective_prod)}`finrank_ker_of_surjective_prod`:
+  a surjection $`V_p \to V_q \times V_r` has a kernel of dimension
+  $`\operatorname{ind}(p) - \operatorname{ind}(q) - \operatorname{ind}(r)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.shortExact_morseYSliceOrientation)}`shortExact_morseYSliceOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_eq_iff)}`morseYSliceOrientation_eq_iff`:
+  the orientation is the unique one inducing $`o_0` with the subspace first.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_eq_orientation_iff)}`morseYSliceOrientation_eq_orientation_iff`:
+  its positive bases.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_root)}`morseYSliceOrientation_neg_root`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_firstLeaf)}`morseYSliceOrientation_neg_firstLeaf`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_neg_secondLeaf)}`morseYSliceOrientation_neg_secondLeaf`:
+  reversing an orientation of an unstable manifold reverses it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_ker_morseYComparison_negativeChange)}`map_ker_morseYComparison_negativeChange`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation_map_negativeChange)}`morseYSliceOrientation_map_negativeChange`:
+  it does not depend on the Morse charts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_morseYComparison)}`continuousWithinAt_morseYComparison`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousOn_morseYComparison)}`continuousOn_morseYComparison`:
+  the comparison maps vary continuously along the Y-slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff)}`eventually_morseYSliceOrientation_eq_iff`:
+  the orientation is locally constant along the Y-slice.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 and Appendix A (Y-flow lines,
   their transversality, and their orientations by the unstable orientation of the root and the
   coorientations of the leaves).
@@ -164,9 +182,9 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφq hφr
 
-/-- **The comparison maps vary continuously on the Y-slice.** The comparison map at `y` is
-continuous at every point of `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` within it, as a function of
-`y` with values in the fixed space of linear maps from `Vp` to `Vq × Vr`. No index or
+/-- *The comparison maps vary continuously on the Y-slice.* The comparison map at $`y` is continuous
+at every point of $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` within it, as a function of
+$`y` with values in the fixed space of linear maps from $`V_p` to $`V_q \times V_r`. No index or
 transversality condition is needed. -/
 theorem continuousWithinAt_morseYComparison (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {y₀ : M}
     (hy₀ : y₀ ∈ hX₀.morseYSlice hX₁ hX₂ p q r) :
@@ -186,15 +204,16 @@ theorem continuousWithinAt_morseYComparison (hf₀ : IsMorse 𝓘(ℝ, E) f₀) 
   funext y
   rw [morseYComparison_apply, pairComparison_apply, pairComparison_apply]
 
-/-- **The comparison maps vary continuously on all of the Y-slice.** -/
+/-- *The comparison maps vary continuously on all of the Y-slice.* -/
 theorem continuousOn_morseYComparison (hf₀ : IsMorse 𝓘(ℝ, E) f₀) :
     ContinuousOn (hX₀.morseYComparison hX₁ hX₂ φp φq φr) (hX₀.morseYSlice hX₁ hX₂ p q r) :=
   fun _ hy ↦ continuousWithinAt_morseYComparison hφp hφq hφr hf₀ hy
 
 namespace IsMorseSmaleTriple
 
-/-- **The comparison map of a Morse–Smale triple is onto.** At every point `y` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the comparison map `Vp → Vq × Vr` is surjective. -/
+/-- *The comparison map of a Morse–Smale triple is onto.* At every point {lean}`y` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the comparison map $`V_p \to V_q \times V_r` is
+surjective. -/
 theorem surjective_morseYComparison (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {y : M} (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r) :
     Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y) := by
@@ -234,10 +253,10 @@ theorem surjective_morseYComparison (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   · rw [← hsum]
     exact (stableNormal_add_of_mem_span hφr hr _ hs).symm
 
-/-- **The kernel of the comparison map is the tangent space of the Y-slice.** For a Morse–Smale
-triple, at a point `y` of `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the unstable frame of `X₀`
-carries a vector `v` to a vector tangent to the Y-slice exactly when the comparison map vanishes on
-`v`. -/
+/-- *The kernel of the comparison map is the tangent space of the Y-slice.* For a Morse–Smale
+triple, at a point {lean}`y` of $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the unstable
+frame of {lean}`X₀` carries a vector {lean}`v` to a vector tangent to the Y-slice exactly when the
+comparison map vanishes on {lean}`v`. -/
 theorem mem_ker_morseYComparison_iff (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) {y : M} (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r)
     (v : {i // φp.weight i < 0} → ℝ) :
@@ -257,9 +276,9 @@ end IsMorseSmaleTriple
 
 end Comparison
 
-/-- **Comparison maps converge when their two components do.** If the comparison maps of the pairs
-`(X₀, X₁)` and `(X₀, X₂)` at points `wₙ` tend to `G₁` and `G₂`, then the comparison maps of the
-triple at `wₙ` tend to the pair of `G₁` and `G₂`. -/
+/-- *Comparison maps converge when their two components do.* If the comparison maps of the pairs
+$`(X_0, X_1)` and $`(X_0, X_2)` at points $`w_n` tend to {lean}`G₁` and {lean}`G₂`, then the
+comparison maps of the triple at $`w_n` tend to the pair of {lean}`G₁` and {lean}`G₂`. -/
 theorem tendsto_morseYComparison_of_tendsto_pairComparison {ι : Type*} {l : Filter ι} {w : ι → M}
     {G₁ : ({i // φp.weight i < 0} → ℝ) →L[ℝ] ({i // φq.weight i < 0} → ℝ)}
     {G₂ : ({i // φp.weight i < 0} → ℝ) →L[ℝ] ({i // φr.weight i < 0} → ℝ)}
@@ -272,9 +291,10 @@ theorem tendsto_morseYComparison_of_tendsto_pairComparison {ι : Type*} {l : Fil
   exact ((ContinuousLinearMap.prodₗᵢ ℝ).continuous.tendsto _).comp (h₁.prodMk_nhds h₂)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **The dimension of the kernel of a surjection onto the leaf directions.** A surjective linear
-map `G : Vp → Vq × Vr`, such as the comparison map at a point of the Y-slice or its limit near a
-broken Y-flow line, has a kernel of dimension `k` when `ind p = k + (ind q + ind r)`. -/
+/-- *The dimension of the kernel of a surjection onto the leaf directions.* A surjective linear map
+$`G : V_p \to V_q \times V_r`, such as the comparison map at a point of the Y-slice or its limit
+near a broken Y-flow line, has a kernel of dimension {lean}`k` when
+$`\operatorname{ind}(p) = k + (\operatorname{ind}(q) + \operatorname{ind}(r))`. -/
 theorem finrank_ker_of_surjective_prod {k : ℕ}
     {G : ({i // φp.weight i < 0} → ℝ) →L[ℝ]
       ({i // φq.weight i < 0} → ℝ) × ({i // φr.weight i < 0} → ℝ)} (hG : Surjective G)
@@ -300,9 +320,11 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφq hφr
 
-/-- **The comparison map is an isomorphism on a rigid Y-slice.** For a Morse–Smale triple with
-`ind p = ind q + ind r`, at every point of `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` the comparison
-map `Vp → Vq × Vr` is bijective. -/
+/-- *The comparison map is an isomorphism on a rigid Y-slice.* For a Morse–Smale triple with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`, at every point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` the comparison map $`V_p \to V_q \times V_r` is
+bijective.
+-/
 theorem bijective_morseYComparison (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpqr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
@@ -314,7 +336,7 @@ theorem bijective_morseYComparison (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
   refine ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).2 hs, hs⟩
   rw [φp.finrank_negativeWeight_fun, φq.finrank_negativeWeight_fun_prod φr, hpqr]
 
-/-- **The sign of a point of a rigid Y-slice is `±1`.** -/
+/-- *The sign of a point of a rigid Y-slice is $`\pm1`.* -/
 theorem morseYSign_eq_one_or_eq_neg_one (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p))}
@@ -328,9 +350,10 @@ theorem morseYSign_eq_one_or_eq_neg_one (h : IsMorseSmaleTriple hX₀ hX₁ hX�
   morseYSign_eq_one_or_eq_neg_one_of_bijective
     (h.bijective_morseYComparison hφp hφq hφr hf₀ hpqr hy)
 
-/-- **The signed count reduces to the number of points modulo two.** For a Morse–Smale triple of
+/-- *The signed count reduces to the number of points modulo two.* For a Morse–Smale triple of
 Morse–Smale pseudo-gradients adapted to Morse functions, the signed count of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, for `ind p = ind q + ind r`, is its number of points
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, for
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`, is its number of points
 modulo two. -/
 theorem intCast_signedMorseYCount (h : IsMorseSmaleTriple hX₀ hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
@@ -358,10 +381,10 @@ variable {𝔬₀ : MorseOrientation f₀ X₀} {𝔬₁ : MorseOrientation f₁
   (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 include h h₀ h₁ h₂ hf₀
 
-/-- **The integral Morse diagonal of a Morse–Smale triple modulo two is the mod-two Morse
-diagonal.** For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse functions,
-the integral Morse diagonal with coefficients in `ZMod 2` is the mod-two Morse diagonal
-`TauCeti.morseDiagonalMap` of the Y-slices, whatever the orientations. -/
+/-- *The integral Morse diagonal of a Morse–Smale triple modulo two is the mod-two Morse
+diagonal.* For a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse functions,
+the integral Morse diagonal with coefficients in {lean}`ZMod 2` is the mod-two Morse diagonal
+{name}`TauCeti.morseDiagonalMap` of the Y-slices, whatever the orientations. -/
 theorem signedMorseDiagonalMap_zmod_two :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ (ZMod 2) =
       morseDiagonalMap f₀ hf₁ hf₂ (hX₀.morseYSlice hX₁ hX₂) :=
@@ -371,10 +394,10 @@ theorem signedMorseDiagonalMap_zmod_two :
     fun p q r hpqr _ hy ↦ h.bijective_morseYComparison (𝔬₀.coord_mfderiv_chart p)
       (𝔬₁.coord_mfderiv_chart q) (𝔬₂.coord_mfderiv_chart r) hf₀ hpqr hy
 
-/-- **The integral cup product of a Morse–Smale triple modulo two is the mod-two cup product.** For
-a Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse functions, the integral cup
-product with coefficients in `ZMod 2` is the mod-two cup product `TauCeti.morseCupProduct` of the
-Y-slices, whatever the orientations. -/
+/-- *The integral cup product of a Morse–Smale triple modulo two is the mod-two cup product.* For a
+Morse–Smale triple of Morse–Smale pseudo-gradients adapted to Morse functions, the integral cup
+product with coefficients in {lean}`ZMod 2` is the mod-two cup product
+{name}`TauCeti.morseCupProduct` of the Y-slices, whatever the orientations. -/
 theorem signedMorseCupProduct_zmod_two :
     hX₀.signedMorseCupProduct hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ (ZMod 2) =
       morseCupProduct f₀ hf₁ hf₂ (hX₀.morseYSlice hX₁ hX₂) :=
@@ -393,14 +416,15 @@ variable {y : M} {k : ℕ}
 
 variable (hX₀ hX₁ hX₂ φp φq φr)
 
-/-- The **orientation of the Y-slice** `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at one of its
-points `y`: the orientation of the kernel of the comparison map `C : Vp → Vq × Vr` induced, subspace
-first, by the orientation `o₀` of `Vp` and the ordered product orientation `o₁ × o₂` of `Vq × Vr`.
-This is the convention
-`T W^u_{X₀}(p) = T (W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)) ⊕ T W^u_{X₁}(q) ⊕ T W^u_{X₂}(r)`. It
-is defined when `C` is onto, which holds at every point of the Y-slice for a Morse–Smale triple
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison`), and `k` is the
-dimension `ind p - ind q - ind r` of the Y-slice. -/
+/-- The *orientation of the Y-slice* $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at one of
+its points {lean}`y`: the orientation of the kernel of the comparison map
+$`C : V_p \to V_q \times V_r` induced, subspace first, by the orientation {lean}`o₀` of $`V_p` and
+the ordered product orientation $`o_1 \times o_2` of $`V_q \times V_r`. This is the convention
+$`T W^u_{X_0}(p) = T (W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)) \oplus T W^u_{X_1}(q) \oplus T W^u_{X_2}(r)`.
+It is defined when $`C` is onto, which holds at every point of the Y-slice for a Morse–Smale triple
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.surjective_morseYComparison`), and
+{lean}`k` is the dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) - \operatorname{ind}(r)`
+of the Y-slice. -/
 noncomputable def morseYSliceOrientation
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (o₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -415,7 +439,7 @@ noncomputable def morseYSliceOrientation
     (φq.finrank_negativeWeight_fun_prod φr) (Orientation.reindex ℝ _ (finCongr hk) o₀)
     (o₁.prod o₂ φq.finrank_negativeWeight_fun φr.finrank_negativeWeight_fun)
 
-/-- The defining formula of `TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`. -/
+/-- The defining formula of {name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`. -/
 theorem morseYSliceOrientation_def
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (o₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -440,7 +464,7 @@ variable
   {hk : manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
     k + (manifoldMorseIndex 𝓘(ℝ, E) f₁ q + manifoldMorseIndex 𝓘(ℝ, E) f₂ r)}
 
-/-- The orientation of the Y-slice, followed by `o₁ × o₂`, induces `o₀` on `Vp`. -/
+/-- The orientation of the Y-slice, followed by $`o_1 \times o_2`, induces {lean}`o₀` on $`V_p`. -/
 @[simp]
 theorem shortExact_morseYSliceOrientation
     (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y))
@@ -456,8 +480,8 @@ theorem shortExact_morseYSliceOrientation
       Orientation.reindex ℝ _ (finCongr hk) o₀ :=
   Orientation.shortExact_shortExactLeft _ _ _ _ _ _ _
 
-/-- **The characterization of the orientation of the Y-slice**: it is the unique orientation of
-the kernel of the comparison map which, followed by `o₁ × o₂`, induces `o₀`. -/
+/-- *The characterization of the orientation of the Y-slice*: it is the unique orientation of
+the kernel of the comparison map which, followed by $`o_1 \times o_2`, induces {lean}`o₀`. -/
 theorem morseYSliceOrientation_eq_iff (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y))
     (ha : Module.finrank ℝ
       (LinearMap.ker (hX₀.morseYComparison hX₁ hX₂ φp φq φr y).toLinearMap) = k)
@@ -473,11 +497,12 @@ theorem morseYSliceOrientation_eq_iff (hC : Surjective (hX₀.morseYComparison h
         Orientation.reindex ℝ _ (finCongr hk) o₀ :=
   Orientation.shortExactLeft_eq_iff _ _ _ _ _ _ _ _
 
-/-- **The positive bases of the Y-slice.** Let `b` be a basis of the kernel of the comparison map
-`C`, `e₁` and `e₂` bases of `Vq` and `Vr`, and `B` a basis of `Vp` made of `b` followed by lifts
-along `C` of the vectors of the ordered basis `(e₁, 0), (0, e₂)` of `Vq × Vr`. Then `b` is positive
-for the orientation of the Y-slice defined by `o₀` and the orientations of `e₁` and `e₂` exactly
-when `B` is positive for `o₀`. -/
+/-- *The positive bases of the Y-slice.* Let {lean}`b` be a basis of the kernel of the comparison
+map $`C`, {lean}`e₁` and {lean}`e₂` bases of $`V_q` and $`V_r`, and {lean}`B` a basis of $`V_p` made
+of {lean}`b` followed by lifts along $`C` of the vectors of the ordered basis $`(e_1, 0), (0, e_2)`
+of $`V_q \times V_r`. Then {lean}`b` is positive for the orientation of the Y-slice defined by
+{lean}`o₀` and the orientations of {lean}`e₁` and {lean}`e₂` exactly when {lean}`B` is positive for
+{lean}`o₀`. -/
 theorem morseYSliceOrientation_eq_orientation_iff
     (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y))
     (b : Module.Basis (Fin k) ℝ
@@ -496,7 +521,7 @@ theorem morseYSliceOrientation_eq_orientation_iff
       (φq.finrank_negativeWeight_fun_prod φr), Orientation.prod_basis_orientation,
     Orientation.shortExact_basis_orientation _ _ _ _ _ b _ B hB₁ hB₂]
 
-/-- **Reversing the orientation at the root reverses the orientation of the Y-slice.** -/
+/-- *Reversing the orientation at the root reverses the orientation of the Y-slice.* -/
 @[simp]
 theorem morseYSliceOrientation_neg_root
     (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y)) :
@@ -505,7 +530,7 @@ theorem morseYSliceOrientation_neg_root
   rw [morseYSliceOrientation_def, morseYSliceOrientation_def, Orientation.reindex_neg,
     Orientation.shortExactLeft_neg_left]
 
-/-- **Reversing the orientation at the first leaf reverses the orientation of the Y-slice.** -/
+/-- *Reversing the orientation at the first leaf reverses the orientation of the Y-slice.* -/
 @[simp]
 theorem morseYSliceOrientation_neg_firstLeaf
     (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y)) :
@@ -514,7 +539,7 @@ theorem morseYSliceOrientation_neg_firstLeaf
   rw [morseYSliceOrientation_def, morseYSliceOrientation_def, Orientation.prod_neg_left,
     Orientation.shortExactLeft_neg_right]
 
-/-- **Reversing the orientation at the second leaf reverses the orientation of the Y-slice.** -/
+/-- *Reversing the orientation at the second leaf reverses the orientation of the Y-slice.* -/
 @[simp]
 theorem morseYSliceOrientation_neg_secondLeaf
     (hC : Surjective (hX₀.morseYComparison hX₁ hX₂ φp φq φr y)) :
@@ -534,12 +559,12 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφq hφr
 
-/-- **The orientation of the Y-slice is locally constant.** Let `y₀` be a point of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at which the comparison map is onto, `b₀` a basis of its
-kernel, and `v y` families of vectors of `Vp` tending to `b₀` as `y` tends to `y₀` in the Y-slice.
-Then at the points `y` of the Y-slice near `y₀`, a basis of the kernel of the comparison map at `y`
-made of the vectors `v y` is positive for the orientation of the Y-slice at `y` exactly when `b₀` is
-positive for the orientation at `y₀`. -/
+/-- *The orientation of the Y-slice is locally constant.* Let {lean}`y₀` be a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at which the comparison map is onto, {lean}`b₀`
+a basis of its kernel, and $`v(y)` families of vectors of $`V_p` tending to {lean}`b₀` as $`y` tends
+to {lean}`y₀` in the Y-slice. Then at the points $`y` of the Y-slice near {lean}`y₀`, a basis of the
+kernel of the comparison map at $`y` made of the vectors $`v(y)` is positive for the orientation of
+the Y-slice at $`y` exactly when {lean}`b₀` is positive for the orientation at {lean}`y₀`. -/
 theorem eventually_morseYSliceOrientation_eq_iff
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (o₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -598,9 +623,10 @@ variable {φp' : MorseChart E f₀ p} {φq' : MorseChart E f₁ q} {φr' : Morse
       fun i ↦ -(φr'.weight i * φr'.coord (φr'.toChart y) i))
 include hφp hφp' hφq hφq' hφr hφr'
 
-/-- **The kernel of the comparison map in other Morse charts.** At a point of the Y-slice, the
-change of negative coordinates at `p` carries the kernel of the comparison map in the charts `φp`,
-`φq`, `φr` onto the kernel of the comparison map in the charts `φp'`, `φq'`, `φr'`. -/
+/-- *The kernel of the comparison map in other Morse charts.* At a point of the Y-slice, the change
+of negative coordinates at {lean}`p` carries the kernel of the comparison map in the charts
+{lean}`φp`, {lean}`φq`, {lean}`φr` onto the kernel of the comparison map in the charts {lean}`φp'`,
+{lean}`φq'`, {lean}`φr'`. -/
 theorem map_ker_morseYComparison_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r) :
     (LinearMap.ker (hX₀.morseYComparison hX₁ hX₂ φp φq φr y).toLinearMap).map
@@ -614,11 +640,11 @@ theorem map_ker_morseYComparison_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f�
     morseYComparison_negativeChange hφp hφp' hφq hφq' hφr hφr' hf₀ hy,
     LinearEquiv.map_eq_zero_iff]
 
-/-- **The orientation of the Y-slice does not depend on the Morse charts.** At a point of the
-Y-slice, replacing the Morse charts `φp`, `φq` and `φr` by `φp'`, `φq'` and `φr'` and transporting
-`o₀`, `o₁` and `o₂` along the changes of negative coordinates transports the orientation of the
-Y-slice along the isomorphism of the kernels of the comparison maps induced by the change of
-negative coordinates at `p`. -/
+/-- *The orientation of the Y-slice does not depend on the Morse charts.* At a point of the Y-slice,
+replacing the Morse charts {lean}`φp`, {lean}`φq` and {lean}`φr` by {lean}`φp'`, {lean}`φq'` and
+{lean}`φr'` and transporting {lean}`o₀`, {lean}`o₁` and {lean}`o₂` along the changes of negative
+coordinates transports the orientation of the Y-slice along the isomorphism of the kernels of the
+comparison maps induced by the change of negative coordinates at {lean}`p`. -/
 theorem morseYSliceOrientation_map_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r)
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))

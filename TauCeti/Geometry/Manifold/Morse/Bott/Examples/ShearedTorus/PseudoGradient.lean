@@ -17,56 +17,63 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arcsin
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.HalfAngle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
 import TauCeti.LinearAlgebra.Basis.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Bott regularity of the sheared torus
 
-On the torus `𝕋 = ℝ² / (2πℤ)²` with angular coordinates `(θ, φ)`, the height `f = cos θ`
-(`TauCeti.angleTorusHeight`) has two critical circles, the maximum circle `C₁ = {θ = 0}` and the
-minimum circle `C₀ = {θ = π}`. This file proves that the sheared metric
-`g = h(θ) dθ² + (dφ - a(θ) dθ)²` (`TauCeti.shearedTorusRiemannianMetric`) makes `f` a regular
-Morse–Bott example: half its negative gradient is a pseudo-gradient adapted to
-`f` in the Morse–Bott sense, and the unstable manifold of `C₁` meets the stable manifold of `C₀`
-transversally.
+On the torus $`\mathbb{T} = \mathbb{R}^2 / (2\pi\mathbb{Z})^2` with angular coordinates
+$`(\theta, \varphi)`, the height $`f = \cos \theta` ({name}`TauCeti.angleTorusHeight`) has two
+critical circles, the maximum circle $`C_1 = \{\theta = 0\}` and the minimum circle
+$`C_0 = \{\theta = \pi\}`. This file proves that the sheared metric
+$`g = h(\theta)\, d\theta^2 + (d\varphi - a(\theta)\, d\theta)^2`
+({name}`TauCeti.shearedTorusRiemannianMetric`) makes $`f` a regular Morse–Bott example: half its
+negative gradient is a pseudo-gradient adapted to $`f` in the Morse–Bott sense, and the unstable
+manifold of $`C_1` meets the stable manifold of $`C_0` transversally.
 
-* **The critical circles.** A point of `𝕋` is critical for `f` exactly when `f = ±1`
-  (`TauCeti.mfderiv_angleTorusHeight_eq_zero_iff`, in
-  `TauCeti.Geometry.Manifold.Morse.Bott.Examples.ShearedTorus.Gradient`), that is, when it lies
-  on `C₁` or `C₀`.
-* **The pseudo-gradient.** Take for `h` the coefficient `TauCeti.shearedTorusCoeff` and for `a` any
-  smooth `2π`-periodic shear vanishing where `|cos θ| ≥ 9/10`, such as `a = 0` or the shear
-  `TauCeti.shearedTorusShear A` of total twist `A`. Then `(1/2) (-grad f)` is a pseudo-gradient
-  adapted to `f` in the Morse–Bott sense
-  (`TauCeti.isBottAdaptedPseudoGradient_inv_two_smul_neg_mgradient_angleTorusHeight`). Near a
-  point `(θ₁, φ₁)` of a critical circle the Morse–Bott chart is
-  `(θ, φ) ↦ (u, φ - φ₁)` with `u = √2 x (θ - θ₁) = 2 sin ((θ - θ₁)/2)`, where
-  `x = TauCeti.shearedTorusMaxCoord` is the signed Morse coordinate of the maximum circle. In it
-  `f = cos θ₁ - (cos θ₁ / 2) u²`: the weight of the normal coordinate `u` is `-cos θ₁`, that is
-  `-1` on `C₁` and `1` on `C₀`, and the weight of the coordinate along the circle is `0`. There
-  the metric is `du²/2 + dφ²`, so the negative gradient is `2 cos θ₁ u ∂_u`, and the field is the
-  linear field `cos θ₁ u ∂_u`, whose flow fixes the point of the critical circle and is linear on
-  the normal line. The factor `1/2` converts the rates `±2` of the negative gradient into the
-  rates `±1` of an adapted pseudo-gradient.
-* **Transversality.** For every pseudo-gradient `X` adapted to `f` in the Morse–Bott sense, the
-  unstable manifold of `C₁` is the open set `{f > -1}`
-  (`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_one_angleTorusHeight`) and
-  the stable manifold of `C₀` is the open set `{f < 1}`
-  (`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_neg_one_angleTorusHeight`), as
-  for any function with values in `[-1, 1]` whose only critical values are `±1`.
-  So the trajectories from `C₁` to `C₀` sweep out the complement of the two circles, and the two
+* *The critical circles.* A point of $`\mathbb{T}` is critical for $`f` exactly when $`f = \pm1`
+  ({name}`TauCeti.mfderiv_angleTorusHeight_eq_zero_iff`, in
+  {module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.ShearedTorus.Gradient`), that is, when it
+  lies on $`C_1` or $`C_0`.
+* *The pseudo-gradient.* Take for $`h` the coefficient {name}`TauCeti.shearedTorusCoeff` and for
+  $`a` any smooth $`2\pi`-periodic shear vanishing where $`|\cos \theta| \ge 9/10`, such as $`a = 0`
+  or the shear {forward_lean}`TauCeti.shearedTorusShear A` of total twist $`A`. Then
+  $`(1/2)(-\operatorname{grad}(f))` is a pseudo-gradient adapted to $`f` in the Morse–Bott sense
+  ({forward}`TauCeti.isBottAdaptedPseudoGradient_inv_two_smul_neg_mgradient_angleTorusHeight`). Near
+  a point $`(\theta_1, \varphi_1)` of a critical circle the Morse–Bott chart is
+  $`(\theta, \varphi) \mapsto (u, \varphi - \varphi_1)` with
+  $`u = \sqrt{2} x (\theta - \theta_1) = 2 \sin ((\theta - \theta_1)/2)`, where
+  {forward_lean}`x = TauCeti.shearedTorusMaxCoord` is the signed Morse coordinate of the maximum
+  circle. In it $`f = \cos \theta_1 - (\cos \theta_1 / 2) u^2`: the weight of the normal coordinate
+  $`u` is $`-\cos \theta_1`, that is $`-1` on $`C_1` and $`1` on $`C_0`, and the weight of the
+  coordinate along the circle is $`0`. There the metric is $`du^2/2 + d\varphi^2`, so the negative
+  gradient is $`2 \cos \theta_1\, u\, \partial_u`, and the field is the linear field
+  $`\cos \theta_1\, u\, \partial_u`, whose flow fixes the point of the critical circle and is linear
+  on the normal line. The factor $`1/2` converts the rates $`\pm2` of the negative gradient into the
+  rates $`\pm1` of an adapted pseudo-gradient.
+* *Transversality.* For every pseudo-gradient $`X` adapted to $`f` in the Morse–Bott sense, the
+  unstable manifold of $`C_1` is the open set $`\{f > -1\}`
+  ({forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_one_angleTorusHeight`)
+  and the stable manifold of $`C_0` is the open set $`\{f < 1\}`
+  ({forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_neg_one_angleTorusHeight`),
+  as for any function with values in $`[-1, 1]` whose only critical values are $`\pm1`. So the
+  trajectories from $`C_1` to $`C_0` sweep out the complement of the two circles, and the two
   manifolds meet transversally
-  (`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_sup_eq_top_angleTorusHeight`): this is
-  the transversality hypothesis under which the trajectory spaces of
-  `TauCeti.Geometry.Manifold.Morse.Bott.Transversality` are embedded submanifolds.
+  ({forward}`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_sup_eq_top_angleTorusHeight`):
+  this is the transversality hypothesis under which the trajectory spaces of
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Transversality` are embedded submanifolds.
 
 ## Main results
 
-* `TauCeti.isBottAdaptedPseudoGradient_inv_two_smul_neg_mgradient_angleTorusHeight`: half the
-  negative gradient of `cos θ` for the sheared metric is adapted in the Morse–Bott sense.
-* `TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_one_angleTorusHeight`,
-  `TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_neg_one_angleTorusHeight` and
-  `TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_sup_eq_top_angleTorusHeight`: the
-  unstable manifold of `C₁` and the stable manifold of `C₀`, and their transversality.
+* {forward}`TauCeti.isBottAdaptedPseudoGradient_inv_two_smul_neg_mgradient_angleTorusHeight`: half
+  the negative gradient of $`\cos \theta` for the sheared metric is adapted in the Morse–Bott sense.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_one_angleTorusHeight`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_neg_one_angleTorusHeight`
+  and
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_sup_eq_top_angleTorusHeight`:
+  the unstable manifold of $`C_1` and the stable manifold of $`C_0`, and their transversality.
 
 ## References
 
@@ -97,23 +104,23 @@ variable {X : (y : 𝕋) → TangentSpace 𝓘(ℝ, ℝ × ℝ) y}
   (hX : IsBottAdaptedPseudoGradient angleTorusHeight X)
 include hX
 
-/-- **The unstable manifold of the maximum circle** of `cos θ`, for any pseudo-gradient adapted in
-the Morse–Bott sense, is the complement `{cos θ > -1}` of the minimum circle. -/
+/-- *The unstable manifold of the maximum circle* of $`\cos \theta`, for any pseudo-gradient adapted
+in the Morse–Bott sense, is the complement $`\{\cos \theta > -1\}` of the minimum circle. -/
 theorem biUnion_unstableSet_preimage_one_angleTorusHeight :
     ⋃ p ∈ angleTorusHeight ⁻¹' {1}, hX.flow.unstableSet p = {y | -1 < angleTorusHeight y} :=
   hX.biUnion_unstableSet_preimage_singleton_eq_setOf_lt (by norm_num) fun y ↦
     (mfderiv_angleTorusHeight_eq_zero_iff y).1
 
-/-- **The stable manifold of the minimum circle** of `cos θ`, for any pseudo-gradient adapted in
-the Morse–Bott sense, is the complement `{cos θ < 1}` of the maximum circle. -/
+/-- *The stable manifold of the minimum circle* of $`\cos \theta`, for any pseudo-gradient adapted
+in the Morse–Bott sense, is the complement $`\{\cos \theta < 1\}` of the maximum circle. -/
 theorem biUnion_stableSet_preimage_neg_one_angleTorusHeight :
     ⋃ r ∈ angleTorusHeight ⁻¹' {-1}, hX.flow.stableSet r = {y | angleTorusHeight y < 1} :=
   hX.biUnion_stableSet_preimage_singleton_eq_setOf_lt (by norm_num) fun y ↦
     (mfderiv_angleTorusHeight_eq_zero_iff y).1
 
-/-- **The trajectories from the maximum circle to the minimum circle** of `cos θ`, for any
-pseudo-gradient adapted in the Morse–Bott sense, sweep out the complement `{-1 < cos θ < 1}` of the
-two critical circles. -/
+/-- *The trajectories from the maximum circle to the minimum circle* of $`\cos \theta`, for any
+pseudo-gradient adapted in the Morse–Bott sense, sweep out the complement
+$`\{-1 < \cos \theta < 1\}` of the two critical circles. -/
 theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_angleTorusHeight_Ioo :
     (⋃ p ∈ angleTorusHeight ⁻¹' {1}, hX.flow.unstableSet p) ∩
         ⋃ r ∈ angleTorusHeight ⁻¹' {-1}, hX.flow.stableSet r =
@@ -122,7 +129,7 @@ theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_angleTorusHeight
     hX.biUnion_stableSet_preimage_neg_one_angleTorusHeight]
   rfl
 
-/-- **Transversality.** For any pseudo-gradient adapted to `cos θ` in the Morse–Bott sense, the
+/-- *Transversality.* For any pseudo-gradient adapted to $`\cos \theta` in the Morse–Bott sense, the
 unstable manifold of the maximum circle and the stable manifold of the minimum circle meet
 transversally: at each of their common points their tangent spaces span the tangent space of the
 torus, since the unstable manifold is open. -/
@@ -144,13 +151,16 @@ end IsBottAdaptedPseudoGradient
 
 /-! ### Signed Morse coordinates at a point of a critical circle -/
 
-/-- The signed Morse coordinates `(θ, φ) ↦ (√2 x (θ - θ₁), φ - φ₁)` centred at `x₁ = (θ₁, φ₁)`,
-where `x = TauCeti.shearedTorusMaxCoord` is the signed Morse coordinate of the maximum circle. The
-factor `√2` makes the weights of the normal form `±1`. -/
+/-- The signed Morse coordinates
+$`(\theta, \varphi) \mapsto (\sqrt{2} x (\theta - \theta_1), \varphi - \varphi_1)` centred at
+$`x_1 = (\theta_1, \varphi_1)`, where {forward_lean}`x = TauCeti.shearedTorusMaxCoord` is the signed
+Morse coordinate of the maximum circle. The factor $`\sqrt{2}` makes the weights of the normal form
+$`\pm1`. -/
 private def signedCoord (x₁ x : ℝ × ℝ) : ℝ × ℝ :=
   (√2 * shearedTorusMaxCoord (x.1 - x₁.1), x.2 - x₁.2)
 
-/-- The signed Morse coordinates are `(θ, φ) ↦ (2 sin ((θ - θ₁)/2), φ - φ₁)`. -/
+/-- The signed Morse coordinates are
+$`(\theta, \varphi) \mapsto (2 \sin ((\theta - \theta_1)/2), \varphi - \varphi_1)`. -/
 private theorem signedCoord_apply (x₁ x : ℝ × ℝ) :
     signedCoord x₁ x = (2 * sin ((x.1 - x₁.1) / 2), x.2 - x₁.2) := by
   rw [signedCoord, shearedTorusMaxCoord_apply, ← mul_assoc, mul_self_sqrt zero_le_two]
@@ -159,9 +169,9 @@ private theorem contDiff_signedCoord (x₁ : ℝ × ℝ) : ContDiff ℝ ∞ (sig
   rw [funext (signedCoord_apply x₁)]
   fun_prop
 
-/-- The signed Morse coordinates centred at `x₁`, as a partial homeomorphism of the plane from the
-strip `|θ - θ₁| < 2 arcsin (1/5)` onto the strip `|u| < 2/5`: the sine, restricted to
-`(-arcsin (1/5), arcsin (1/5))`, between affine changes of the angle coordinate. -/
+/-- The signed Morse coordinates centred at {lean}`x₁`, as a partial homeomorphism of the plane from
+the strip $`|\theta - \theta_1| < 2 \arcsin (1/5)` onto the strip $`|u| < 2/5`: the sine, restricted
+to {lean}`(-arcsin (1/5), arcsin (1/5))`, between affine changes of the angle coordinate. -/
 private def signedCoordChange (x₁ : ℝ × ℝ) : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   Homeomorph.transOpenPartialHomeomorph ((Homeomorph.subRight x₁).trans
       ((Homeomorph.mulLeft₀ (2⁻¹ : ℝ) (by norm_num)).prodCongr (.refl ℝ)))
@@ -181,7 +191,8 @@ private theorem mem_signedCoordChange_source {x₁ x : ℝ × ℝ} :
     simp [signedCoordChange, sinPartialHomeomorph]
   rw [h, inter_eq_right.2 (Ioo_subset_Ioo (neg_le_neg hπ) hπ), mem_Ioo, abs_lt, div_eq_inv_mul]
 
-/-- The target of the signed Morse coordinates, read through the coordinate `u₁ / 2` of the sine. -/
+/-- The target of the signed Morse coordinates, read through the coordinate $`u_1 / 2` of the sine.
+-/
 private theorem mem_signedCoordChange_target {x₁ u : ℝ × ℝ} :
     u ∈ (signedCoordChange x₁).target ↔
       2⁻¹ * u.1 ∈ Ioo (-1) 1 ∧ arcsin (2⁻¹ * u.1) ∈ Ioo (-arcsin 5⁻¹) (arcsin 5⁻¹) := by
@@ -191,7 +202,8 @@ private theorem signedCoordChange_symm_apply (x₁ u : ℝ × ℝ) :
     (signedCoordChange x₁).symm u = (x₁.1 + 2 * arcsin (u.1 / 2), u.2 + x₁.2) := by
   ext <;> simp [signedCoordChange, div_eq_inv_mul, add_comm]
 
-/-- The derivative of the signed Morse coordinates: `(v₁, v₂) ↦ (cos ((θ - θ₁)/2) v₁, v₂)`. -/
+/-- The derivative of the signed Morse coordinates:
+$`(v_1, v_2) \mapsto (\cos ((\theta - \theta_1)/2) v_1, v_2)`. -/
 private theorem hasFDerivAt_signedCoord (x₁ x : ℝ × ℝ) :
     HasFDerivAt (signedCoord x₁)
       ((cos ((x.1 - x₁.1) / 2) • ContinuousLinearMap.fst ℝ ℝ ℝ).prod
@@ -214,8 +226,8 @@ private theorem contDiffAt_signedCoordChange_symm {x₁ u : ℝ × ℝ}
     (by linarith)).comp u (contDiffAt_fst.div_const 2)))).prodMk
     (contDiffAt_snd.add contDiffAt_const)
 
-/-- The chart of the torus at `y₀` followed by the signed Morse coordinates centred at the
-coordinate of `y₀`. -/
+/-- The chart of the torus at {lean}`y₀` followed by the signed Morse coordinates centred at the
+coordinate of {lean}`y₀`. -/
 private def criticalChart (y₀ : 𝕋) : OpenPartialHomeomorph 𝕋 (ℝ × ℝ) :=
   (chartAt (ℝ × ℝ) y₀).trans (signedCoordChange (chartAt (ℝ × ℝ) y₀ y₀))
 
@@ -223,18 +235,19 @@ private theorem criticalChart_apply (y₀ y : 𝕋) :
     criticalChart y₀ y = signedCoord (chartAt (ℝ × ℝ) y₀ y₀) (chartAt (ℝ × ℝ) y₀ y) :=
   congrFun (coe_signedCoordChange _) _
 
-/-- A point of the source of the chart at `y₀` is the image of its coordinate. -/
+/-- A point of the source of the chart at {lean}`y₀` is the image of its coordinate. -/
 private theorem mk_chartAt_of_mem_source {y₀ y : 𝕋} (hy : y ∈ (chartAt (ℝ × ℝ) y₀).source) :
     q (chartAt (ℝ × ℝ) y₀ y) = y :=
   addQuotientMk_apply_of_mem_atlas_addQuotient (chart_mem_atlas _ y₀) hy
 
-/-- On the source of the chart at `y₀`, the height is the cosine of the angle coordinate. -/
+/-- On the source of the chart at {lean}`y₀`, the height is the cosine of the angle coordinate. -/
 private theorem angleTorusHeight_eq_cos_chartAt {y₀ y : 𝕋}
     (hy : y ∈ (chartAt (ℝ × ℝ) y₀).source) :
     angleTorusHeight y = cos (chartAt (ℝ × ℝ) y₀ y).1 := by
   rw [← angleTorusHeight_mk, mk_chartAt_of_mem_source hy]
 
-/-- At a critical point `y₀`, the angle coordinate `θ₁` of `y₀` in its chart has `sin θ₁ = 0`. -/
+/-- At a critical point {lean}`y₀`, the angle coordinate $`\theta_1` of {lean}`y₀` in its chart has
+$`\sin \theta_1 = 0`. -/
 private theorem sin_chartAt_self_fst_eq_zero {y₀ : 𝕋}
     (hy₀ : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) angleTorusHeight y₀ = 0) :
     sin (chartAt (ℝ × ℝ) y₀ y₀).1 = 0 :=
@@ -246,8 +259,8 @@ private theorem criticalChart_mem_maximalAtlas (y₀ : 𝕋) :
     (fun _ _ ↦ by rw [coe_signedCoordChange]; exact (contDiff_signedCoord _).contDiffAt)
     fun _ hu ↦ contDiffAt_signedCoordChange_symm hu
 
-/-- The derivative of `criticalChart y₀` at the image of a point `x` of the chart target: the
-derivative of the signed Morse coordinates at `x`. -/
+/-- The derivative of {lean}`criticalChart y₀` at the image of a point {lean}`x` of the chart
+target: the derivative of the signed Morse coordinates at {lean}`x`. -/
 private theorem mfderiv_criticalChart_mk {y₀ : 𝕋} {x : ℝ × ℝ}
     (hx : x ∈ (chartAt (ℝ × ℝ) y₀).target)
     (hxs : x ∈ (signedCoordChange (chartAt (ℝ × ℝ) y₀ y₀)).source)
@@ -276,7 +289,8 @@ private theorem mfderiv_criticalChart_mk {y₀ : 𝕋} {x : ℝ × ℝ}
   -- Both derivatives of the composite agree; read on `v`, they are the two sides.
   exact DFunLike.congr_fun (h.mfderiv.symm.trans hcomp.mfderiv) v
 
-/-- On the patch of the signed coordinates centred at `x₁`, `cos (θ - θ₁) ≥ 9/10`. -/
+/-- On the patch of the signed coordinates centred at {lean}`x₁`,
+$`\cos (\theta - \theta_1) \ge 9/10`. -/
 private theorem le_cos_sub_of_mem_source {x₁ x : ℝ × ℝ} (hx : x ∈ (signedCoordChange x₁).source) :
     9 / 10 ≤ cos (x.1 - x₁.1) := by
   have hs := abs_sin_lt_of_abs_lt_arcsin (mem_signedCoordChange_source.1 hx)
@@ -286,8 +300,9 @@ private theorem le_cos_sub_of_mem_source {x₁ x : ℝ × ℝ} (hx : x ∈ (sign
     sq_sqrt zero_le_two]
   linarith
 
-/-- On the patch of the signed coordinates centred at a point `x₁` with `sin θ₁ = 0`, the height
-satisfies `|cos θ| ≥ 9/10`, so a shear vanishing there vanishes on the whole patch. -/
+/-- On the patch of the signed coordinates centred at a point {lean}`x₁` with $`\sin \theta_1 = 0`,
+the height satisfies $`|\cos \theta| \ge 9/10`, so a shear vanishing there vanishes on the whole
+patch. -/
 private theorem le_abs_cos_of_mem_source {x₁ x : ℝ × ℝ} (hsin : sin x₁.1 = 0)
     (hx : x ∈ (signedCoordChange x₁).source) : 9 / 10 ≤ |cos x.1| := by
   have h := le_cos_sub_of_mem_source hx
@@ -296,9 +311,9 @@ private theorem le_abs_cos_of_mem_source {x₁ x : ℝ × ℝ} (hsin : sin x₁.
   · exact (h.trans_eq (mul_one _)).trans (le_abs_self _)
   · exact (h.trans_eq (mul_neg_one _)).trans (neg_le_abs _)
 
-/-- On the patch of the signed coordinates centred at a point `x₁` with `sin θ₁ = 0`, the
-coefficient `TauCeti.shearedTorusCoeff` is `cos² ((θ - θ₁)/2) / 2`: the sheared metric is
-`du²/2 + dφ²` in the signed coordinates `(u, φ)` there. -/
+/-- On the patch of the signed coordinates centred at a point {lean}`x₁` with $`\sin \theta_1 = 0`,
+the coefficient {name}`TauCeti.shearedTorusCoeff` is $`\cos^2 ((\theta - \theta_1)/2) / 2`: the
+sheared metric is $`du^2/2 + d\varphi^2` in the signed coordinates $`(u, \varphi)` there. -/
 private theorem shearedTorusCoeff_of_mem_source {x₁ x : ℝ × ℝ} (hsin : sin x₁.1 = 0)
     (hx : x ∈ (signedCoordChange x₁).source) :
     shearedTorusCoeff x.1 = cos ((x.1 - x₁.1) / 2) ^ 2 / 2 := by
@@ -311,9 +326,11 @@ private theorem shearedTorusCoeff_of_mem_source {x₁ x : ℝ × ℝ} (hsin : si
   · rw [shearedTorusCoeff_of_cos_le (by linarith), sin_half_sq]
     ring
 
-/-- **The Morse–Bott chart of `cos θ`** at a critical point `y₀` with coordinate `(θ₁, φ₁)`: the
-signed Morse coordinates `(u, φ - φ₁)` with `u = 2 sin ((θ - θ₁)/2)`, in which
-`cos θ = cos θ₁ - (cos θ₁ / 2) u²`, with weights `-cos θ₁` and `0`. -/
+/-- *The Morse–Bott chart of $`\cos \theta`* at a critical point {lean}`y₀` with coordinate
+$`(\theta_1, \varphi_1)`: the signed Morse coordinates $`(u, \varphi - \varphi_1)` with
+$`u = 2 \sin ((\theta - \theta_1)/2)`, in which
+$`\cos \theta = \cos \theta_1 - (\cos \theta_1 / 2) u^2`, with weights $`-\cos \theta_1` and $`0`.
+-/
 private def criticalMorseBottChart {y₀ : 𝕋}
     (hy₀ : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) angleTorusHeight y₀ = 0) :
     MorseBottChart (ℝ × ℝ) angleTorusHeight y₀ where
@@ -350,8 +367,8 @@ private def criticalMorseBottChart {y₀ : 𝕋}
 
 variable {a : ℝ → ℝ} (ha : ContDiff ℝ ∞ a) (hap : Periodic a (2 * π))
 
-/-- In the Morse–Bott chart at a critical point `y₀`, half the negative gradient of `cos θ` is the
-linear field `cos θ₁ u ∂_u` of the normal form. -/
+/-- In the Morse–Bott chart at a critical point {lean}`y₀`, half the negative gradient of
+$`\cos \theta` is the linear field $`\cos \theta_1\, u\, \partial_u` of the normal form. -/
 private theorem equivFun_mfderiv_criticalChart (ha0 : ∀ θ, 9 / 10 ≤ |cos θ| → a θ = 0) {y₀ : 𝕋}
     (hy₀ : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) angleTorusHeight y₀ = 0) {y : 𝕋}
     (hy : y ∈ (criticalChart y₀).source) :
@@ -402,13 +419,14 @@ private theorem equivFun_mfderiv_criticalChart (ha0 : ∀ θ, 9 / 10 ≤ |cos θ
     field_simp
   · simp [ha₀]
 
-/-- **Half the negative gradient of `cos θ` for the sheared metric is a pseudo-gradient adapted in
-the Morse–Bott sense.** Let the coefficient of `dθ²` be `TauCeti.shearedTorusCoeff` and let the
-shear `a` be smooth, `2π`-periodic and zero where `|cos θ| ≥ 9/10`, for instance
-`TauCeti.shearedTorusShear A`. Then near each critical circle the sheared metric is `du²/2 + dφ²`
-in the signed Morse coordinates `(u, φ - φ₁)` with `u = 2 sin ((θ - θ₁)/2)`, so
-`(1/2) (-grad cos θ)` is the linear field `cos θ₁ u ∂_u` of the Morse–Bott normal form of `cos θ`
-there. -/
+/-- *Half the negative gradient of $`\cos \theta` for the sheared metric is a pseudo-gradient
+adapted in the Morse–Bott sense.* Let the coefficient of $`d\theta^2` be
+{name}`TauCeti.shearedTorusCoeff` and let the shear {lean}`a` be smooth, $`2\pi`-periodic and zero
+where $`|\cos \theta| \ge 9/10`, for instance {forward_lean}`TauCeti.shearedTorusShear A`. Then near
+each critical circle the sheared metric is $`du^2/2 + d\varphi^2` in the signed Morse coordinates
+$`(u, \varphi - \varphi_1)` with $`u = 2 \sin ((\theta - \theta_1)/2)`, so
+$`(1/2)(-\operatorname{grad}(\cos \theta))` is the linear field $`\cos \theta_1\, u\, \partial_u` of
+the Morse–Bott normal form of $`\cos \theta` there. -/
 theorem isBottAdaptedPseudoGradient_inv_two_smul_neg_mgradient_angleTorusHeight
     (ha0 : ∀ θ, 9 / 10 ≤ |cos θ| → a θ = 0) :
     letI := shearedTorusRiemannianBundle contDiff_shearedTorusCoeff ha shearedTorusCoeff_pos

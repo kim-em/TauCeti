@@ -8,17 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.Measure
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.Haar.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiable images of null sets on manifolds
 
-Let `M` and `N` be real manifolds, possibly with boundary or corners, modelled on
-finite-dimensional spaces `E` and `F` with `finrank ℝ E ≤ finrank ℝ F`, and let `M` be Lindelöf.
-A map `g : M → N` that is differentiable within a null set `A` of `M` sends it to a null set of
-`N`. No measurable structure on `M` or `N` and no measurability of `A` is needed.
+Let $`M` and $`N` be real manifolds, possibly with boundary or corners, modelled on
+finite-dimensional spaces $`E` and $`F` with
+$`\operatorname{finrank}(\mathbb{R}, E) \le \operatorname{finrank}(\mathbb{R}, F)`, and let $`M` be
+Lindelöf. A map $`g : M \to N` that is differentiable within a null set $`A` of $`M` sends it to a
+null set of $`N`. No measurable structure on $`M` or $`N` and no measurability of $`A` is needed.
 
-In charts this is `DifferentiableOn.addHaar_image_eq_zero`, and nullity of an image is read in
-charts by `TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`.
+In charts this is {name}`DifferentiableOn.addHaar_image_eq_zero`, and nullity of an image is read in
+charts by {name}`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`.
 
 A finite-dimensional real normed space, seen as a manifold modelled on itself, has as null sets
 exactly the sets that are null for an additive Haar measure, since any two additive Haar measures
@@ -27,13 +31,14 @@ way.
 
 ## Main results
 
-* `TauCeti.isNullSet_modelWithCornersSelf_iff`: in a finite-dimensional real normed space, null
-  sets are the Haar-null sets.
-* `TauCeti.IsNullSet.image_of_mdifferentiableOn`: a map differentiable within a null set sends
-  it to a null set, when the dimension of the source is at most that of the target.
-* `TauCeti.IsNullSet.measure_inter_preimage_extend_symm_eq_zero`: in any `C¹` maximal-atlas chart
-  `φ`, the points of `(φ.extend I).target` sent by `(φ.extend I).symm` into a null set form a
-  Haar-null set (without any Lindelöf hypothesis on `M`).
+* {forward}`TauCeti.isNullSet_modelWithCornersSelf_iff`: in a finite-dimensional real normed space,
+  null sets are the Haar-null sets.
+* {forward}`TauCeti.IsNullSet.image_of_mdifferentiableOn`: a map differentiable within a null set
+  sends it to a null set, when the dimension of the source is at most that of the target.
+* {forward}`TauCeti.IsNullSet.measure_inter_preimage_extend_symm_eq_zero`: in any $`C^1`
+  maximal-atlas chart $`\varphi`, the points of the target of the extended chart
+  {name}`OpenPartialHomeomorph.extend` $`\varphi\ I` sent by its inverse into a null set form a
+  Haar-null set (without any Lindelöf hypothesis on $`M`).
 -/
 
 public section
@@ -61,9 +66,9 @@ theorem isNullSet_modelWithCornersSelf_iff (μ : Measure E) [μ.IsAddHaarMeasure
     fun hs ↦ (isNullSet_iff _ _).2 fun x ν _ ↦ ?_⟩
   simpa [extChartAt_model_space_eq_id] using Measure.absolutelyContinuous_isAddHaarMeasure ν μ hs
 
-/-- **Differentiable maps preserve null sets.** Let `M` be Lindelöf, with model of dimension at
-most that of the model of `N`. If `g : M → N` is differentiable within a null set `A`, then
-`g '' A` is null. -/
+/-- *Differentiable maps preserve null sets.* Let {lean}`M` be Lindelöf, with model of dimension at
+most that of the model of {lean}`N`. If $`g : M \to N` is differentiable within a null set
+{lean}`A`, then $`g '' A` is null. -/
 theorem IsNullSet.image_of_mdifferentiableOn (hA : IsNullSet I A)
     (hdim : finrank ℝ E ≤ finrank ℝ F) (hg : MDifferentiableOn I J g A) :
     IsNullSet J (g '' A) := by
@@ -105,8 +110,9 @@ private theorem measure_preimage_extend_symm_inter_chartAt_eq_zero (hA : IsNullS
       (chartAt H x₀).extend_left_inv hzx₀, (φ.extend I).right_inv hzt]⟩
 
 omit [LindelofSpace M] in
-/-- For any `C¹` chart `φ` and null set `A`, `(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' A` has
-Haar measure zero (including along `∂(range I)`, without Lindelöf hypotheses on `M`). -/
+/-- For any $`C^1` chart {lean}`φ` and null set {lean}`A`,
+{lean}`(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' A` has Haar measure zero (including along
+the boundary of {lean}`range I`, without Lindelöf hypotheses on {lean}`M`). -/
 theorem IsNullSet.measure_inter_preimage_extend_symm_eq_zero (hA : IsNullSet I A)
     {φ : OpenPartialHomeomorph M H} (hφ : φ ∈ IsManifold.maximalAtlas I 1 M)
     (μ : Measure E) [μ.IsAddHaarMeasure] :

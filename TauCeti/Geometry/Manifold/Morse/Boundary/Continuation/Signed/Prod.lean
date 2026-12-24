@@ -11,82 +11,95 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Prod
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral
 public import TauCeti.Geometry.Manifold.Morse.Diffeomorph
 import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Endpoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral continuation maps of a product manifold
 
-Let `M` and `N` be compact boundaryless manifolds. On `M`, let `f₀` and `f₁` be Morse functions
-with pseudo-gradients `X₀` and `X₁` adapted to them and orientation data `𝔬₀` and `𝔬₁`, and let
-`Φ` be a diffeomorphism of `M`; on `N`, likewise `g₀`, `g₁`, `Y₀`, `Y₁`, `𝔬₀'`, `𝔬₁'` and `Ψ`. On
-`M × N` the separated sums `fᵢ ∘ Prod.fst + gᵢ ∘ Prod.snd` carry the product fields `(Xᵢ, Yᵢ)`
-(`TauCeti.IsAdaptedPseudoGradient.prod`) and the product orientation data
-(`TauCeti.MorseOrientation.prod`), and `Φ × Ψ` is a diffeomorphism of `M × N`
-(`Diffeomorph.prodCongrChartedSpaceProd`). This file computes the integral continuation map along
-`Φ × Ψ` (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) from the continuation maps along
-`Φ` and along `Ψ`: it is their tensor product.
+Let $`M` and $`N` be compact boundaryless manifolds. On $`M`, let $`f_0` and $`f_1` be Morse
+functions with pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data
+$`\mathfrak{o}_0` and $`\mathfrak{o}_1`, and let $`\Phi` be a diffeomorphism of $`M`; on $`N`,
+likewise $`g_0`, $`g_1`, $`Y_0`, $`Y_1`, $`\mathfrak{o}_0'`, $`\mathfrak{o}_1'` and $`\Psi`. On
+$`M \times N` the separated sums $`f_i \circ \mathrm{pr}_1 + g_i \circ \mathrm{pr}_2` carry the
+product fields $`(X_i, Y_i)` ({name}`TauCeti.IsAdaptedPseudoGradient.prod`) and the product
+orientation data ({name}`TauCeti.MorseOrientation.prod`), and $`\Phi \times \Psi` is a
+diffeomorphism of $`M \times N` ({name}`Diffeomorph.prodCongrChartedSpaceProd`). This file
+computes the integral continuation map along $`\Phi \times \Psi`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) from the continuation maps along
+$`\Phi` and along $`\Psi`: it is their tensor product.
 
-**Pulling back product orientation data.** The integral continuation map along `Φ × Ψ` is the signed
-pair map of `(X₀, Y₀)` and the pulled-back field `(Φ × Ψ)^* (X₁, Y₁)`, for the product orientation
-data of `𝔬₁` and `𝔬₁'` pulled back along `Φ × Ψ` (`TauCeti.MorseOrientation.pullback`). The
-pulled-back field is the product `(Φ^* X₁, Ψ^* Y₁)`
-(`Diffeomorph.mpullback_prodCongrChartedSpaceProd_prodVectorField`), and the pulled-back product
-chart is the product of the pulled-back charts (`TauCeti.MorseChart.pullback_prod`). The
-orientations differ only in how the coordinates of negative weight of the product chart are
+*Pulling back product orientation data.* The integral continuation map along $`\Phi \times \Psi` is
+the signed pair map of $`(X_0, Y_0)` and the pulled-back field $`(\Phi \times \Psi)^* (X_1, Y_1)`,
+for the product orientation data of $`\mathfrak{o}_1` and $`\mathfrak{o}_1'` pulled back along
+$`\Phi \times \Psi` ({name}`TauCeti.MorseOrientation.pullback`). The pulled-back field is the
+product $`(\Phi^* X_1, \Psi^* Y_1)`
+({name}`Diffeomorph.mpullback_prodCongrChartedSpaceProd_prodVectorField`), and the pulled-back
+product chart is the product of the pulled-back charts ({name}`TauCeti.MorseChart.pullback_prod`).
+The orientations differ only in how the coordinates of negative weight of the product chart are
 indexed, and they agree once these are matched
-(`TauCeti.MorseChart.map_negativeChange_pullback_prodOrientation`), so the pulled-back product
-orientation data and the product of the pulled-back orientation data give the same signed counts
-(`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_pullback_prod`).
+({forward}`TauCeti.MorseChart.map_negativeChange_pullback_prodOrientation`), so the pulled-back
+product orientation data and the product of the pulled-back orientation data give the same signed
+counts ({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_pullback_prod`).
 
-**The product formula.** By the product formula for signed pair counts
-(`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_prod`), the coefficient of `(q₁, q₂)` in the image
-of `(p₁, p₂)` under the continuation map along `Φ × Ψ` is the product of the coefficients of `q₁`
-in the image of `p₁` along `Φ` and of `q₂` in the image of `p₂` along `Ψ`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_prod`). Under the identification of the
-Morse chains of a separated sum with the tensor product of the chains of the summands
-(`TauCeti.morseChainProdEquiv`), the continuation map along `Φ × Ψ` is therefore `Φ_* ⊗ Ψ_*`, over
-every commutative ring
-(`TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedContinuationMap`).
-In particular, along a flow map of a Morse–Smale pseudo-gradient that one factor keeps at both ends,
+*The product formula.* By the product formula for signed pair counts
+({name}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_prod`), the coefficient of $`(q_1, q_2)` in
+the image of $`(p_1, p_2)` under the continuation map along $`\Phi \times \Psi` is the product of
+the coefficients of $`q_1` in the image of $`p_1` along $`\Phi` and of $`q_2` in the image of $`p_2`
+along $`\Psi` ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_prod`). Under the
+identification of the Morse chains of a separated sum with the tensor product of the chains of the
+summands ({name}`TauCeti.morseChainProdEquiv`), the continuation map along $`\Phi \times \Psi` is
+therefore $`\Phi_* \otimes \Psi_*`, over every commutative ring
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedContinuationMap`). In
+particular, along a flow map of a Morse–Smale pseudo-gradient that one factor keeps at both ends,
 that factor contributes the identity
-(`IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left` and `_right`, in the
-namespace `TauCeti.IsAdaptedPseudoGradient`): this compares, for instance, the separated sums
-`f ∘ Prod.fst + g₀ ∘ Prod.snd` and `f ∘ Prod.fst + g₁ ∘ Prod.snd` through a continuation of `g₀`
-to `g₁` alone.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left)}`IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right)}`IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): this compares, for
+instance, the separated sums $`f \circ \mathrm{pr}_1 + g_0 \circ \mathrm{pr}_2` and
+$`f \circ \mathrm{pr}_1 + g_1 \circ \mathrm{pr}_2` through a continuation of $`g_0` to $`g_1` alone.
 
-**Chain maps.** For Morse–Smale pseudo-gradients, the integral Morse boundary of a product is
-`∂ ⊗ 1 + ε ⊗ ∂` with the Koszul signs `ε p = (-1) ^ ind p`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`). The
-continuation maps preserve the index, so they commute with these signs
-(`TauCeti.IsAdaptedPseudoGradient.signEquiv_comp_signedContinuationMap`), and the continuation map
-along `Φ × Ψ` commutes with the integral Morse boundaries of the products whenever those along `Φ`
-and along `Ψ` commute with the boundaries of the factors
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_prod`).
+*Chain maps.* For Morse–Smale pseudo-gradients, the integral Morse boundary of a product is
+$`\partial \otimes 1 + \varepsilon \otimes \partial` with the Koszul signs
+$`\varepsilon(p) = (-1)^{\operatorname{ind}(p)}`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`).
+The continuation maps preserve the index, so they commute with these signs
+({name}`TauCeti.IsAdaptedPseudoGradient.signEquiv_comp_signedContinuationMap`), and the continuation
+map along $`\Phi \times \Psi` commutes with the integral Morse boundaries of the products whenever
+those along $`\Phi` and along $`\Psi` commute with the boundaries of the factors
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_prod`).
 
 ## Main results
 
-* `TauCeti.MorseChart.map_negativeChange_pullback_prodOrientation`: the pulled-back product
+* {forward}`TauCeti.MorseChart.map_negativeChange_pullback_prodOrientation`: the pulled-back product
   orientation is the product of the pulled-back orientations, up to the change of indexing of the
   coordinates of negative weight.
-* `TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_pullback_prod`: the pulled-back product
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_pullback_prod`: the pulled-back product
   orientation data and the product of the pulled-back orientation data give the same signed counts.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedContinuationCoeff_prod`: the coefficients of the continuation map along `Φ × Ψ`.
-* `morseChainProdEquiv_comp_signedContinuationMap`,
-  `signedContinuationMap_morseChainProdEquiv_symm_tmul`: the continuation map along `Φ × Ψ` is the
-  tensor product of the continuation maps along `Φ` and along `Ψ`.
-* `IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left`,
-  `IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right`: a factor carried
-  along a flow map of a single Morse–Smale pseudo-gradient contributes the identity.
-* `signedMorseBoundary_comp_signedContinuationMap_prod`: the continuation map along `Φ × Ψ` is a
-  chain map when those along `Φ` and along `Ψ` are.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_prod)}`signedContinuationCoeff_prod`:
+  the coefficients of the continuation map along $`\Phi \times \Psi`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedContinuationMap)}`morseChainProdEquiv_comp_signedContinuationMap`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_morseChainProdEquiv_symm_tmul)}`signedContinuationMap_morseChainProdEquiv_symm_tmul`:
+  the continuation map along $`\Phi \times \Psi` is the tensor product of the continuation maps
+  along $`\Phi` and along $`\Psi`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left)}`IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right)}`IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right`:
+  a factor carried along a flow map of a single Morse–Smale pseudo-gradient contributes the
+  identity.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_prod)}`signedMorseBoundary_comp_signedContinuationMap_prod`:
+  the continuation map along $`\Phi \times \Psi` is a chain map when those along $`\Phi` and along
+  $`\Psi` are.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product) and §4.1
-  (continuation maps over `ℤ`).
+  (continuation maps over $`\mathbb{Z}`).
 -/
 
 public section
@@ -117,10 +130,11 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [IsMan
     f ∘ Prod.fst + g ∘ Prod.snd)
   {z : M × N} (φ : MorseChart E f' (Φ z.1)) (ψ : MorseChart E' g' (Ψ z.2))
 
-/-- **The pulled-back product orientation is the product of the pulled-back orientations.** Pulling
-the product orientation of `o` and `o'` back along `Φ × Ψ`, in the pulled-back product chart,
-and transporting it to the product of the pulled-back charts (`TauCeti.MorseChart.pullback_prod`)
-gives the product orientation of the pulled-back orientations of `o` and of `o'`. -/
+/-- *The pulled-back product orientation is the product of the pulled-back orientations.* Pulling
+the product orientation of {lean}`o` and {lean}`o'` back along $`\Phi \times \Psi`, in the
+pulled-back product chart, and transporting it to the product of the pulled-back charts
+({name}`TauCeti.MorseChart.pullback_prod`) gives the product orientation of the pulled-back
+orientations of {lean}`o` and of {lean}`o'`. -/
 theorem map_negativeChange_pullback_prodOrientation
     (o : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f' (Φ z.1))))
     (o' : Orientation ℝ ({j // ψ.weight j < 0} → ℝ)
@@ -195,11 +209,12 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [IsMan
     (Manifold.prodVectorField X Y y) =
       Manifold.prodVectorField X' Y' (Φ.prodCongrChartedSpaceProd Ψ y))
 
-/-- **Pulled-back product orientation data give the signed counts of the product of the
-pulled-back orientation data.** If `Φ × Ψ` carries `(X, Y)` to `(X', Y')`, the product orientation
-data of `𝔬'` and `𝔬''` pulled back along `Φ × Ψ` and the product of the orientation data `𝔬'`
-pulled back along `Φ` and `𝔬''` pulled back along `Ψ` give the same coefficients of the signed
-pair map from any pseudo-gradient `W` of `M × N` to `(X, Y)`. -/
+/-- *Pulled-back product orientation data give the signed counts of the product of the pulled-back
+orientation data.* If $`\Phi \times \Psi` carries $`(X, Y)` to $`(X', Y')`, the product orientation
+data of {lean}`𝔬'` and {lean}`𝔬''` pulled back along $`\Phi \times \Psi` and the product of the
+orientation data {lean}`𝔬'` pulled back along {lean}`Φ` and {lean}`𝔬''` pulled back along {lean}`Ψ`
+give the same coefficients of the signed pair map from any pseudo-gradient {lean}`W` of
+$`M \times N` to $`(X, Y)`. -/
 theorem signedPairCoeff_pullback_prod (hF : IsMorse 𝓘(ℝ, E × E') F)
     (P : criticalPoints 𝓘(ℝ, E × E') F)
     (Q : criticalPoints 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd)) :
@@ -248,11 +263,11 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [Finit
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀)
 
 include hf₀ hg₀ in
-/-- **The coefficients of the continuation map along a product of diffeomorphisms.** For the
-product orientation data, the coefficient of `(q₁, q₂)` in the image of `(p₁, p₂)` under the
-integral continuation map along `Φ × Ψ` is the product of the coefficients of `q₁` in the image of
-`p₁` under the continuation map along `Φ` and of `q₂` in the image of `p₂` under the continuation
-map along `Ψ`. -/
+/-- *The coefficients of the continuation map along a product of diffeomorphisms.* For the product
+orientation data, the coefficient of $`(q_1, q_2)` in the image of $`(p_1, p_2)` under the integral
+continuation map along $`\Phi \times \Psi` is the product of the coefficients of {lean}`q₁` in the
+image of {lean}`p₁` under the continuation map along {lean}`Φ` and of {lean}`q₂` in the image of
+{lean}`p₂` under the continuation map along {lean}`Ψ`. -/
 theorem signedContinuationCoeff_prod (p₁ : criticalPoints 𝓘(ℝ, E) f₀)
     (q₁ : criticalPoints 𝓘(ℝ, E) f₁) (p₂ : criticalPoints 𝓘(ℝ, E') g₀)
     (q₂ : criticalPoints 𝓘(ℝ, E') g₁) :
@@ -304,11 +319,11 @@ theorem signedContinuationCoeff_prod (p₁ : criticalPoints 𝓘(ℝ, E) f₀)
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hg₁ : IsMorse 𝓘(ℝ, E') g₁) (R : Type*) [CommRing R]
 
 include hf₀ hg₀ in
-/-- **The continuation map along a product of diffeomorphisms is the tensor product of the
-continuation maps.** For the product orientation data and any commutative ring `R`, under the
-identifications of the Morse chains of the separated sums with the tensor products of the chains
-of the summands, the integral continuation map along `Φ × Ψ` is `Φ_* ⊗ Ψ_*`, the tensor product of
-the integral continuation maps along `Φ` and along `Ψ`. -/
+/-- *The continuation map along a product of diffeomorphisms is the tensor product of the
+continuation maps.* For the product orientation data and any commutative ring {lean}`R`, under the
+identifications of the Morse chains of the separated sums with the tensor products of the chains of
+the summands, the integral continuation map along $`\Phi \times \Psi` is $`\Phi_* \otimes \Psi_*`,
+the tensor product of the integral continuation maps along {lean}`Φ` and along {lean}`Ψ`. -/
 theorem morseChainProdEquiv_comp_signedContinuationMap :
     (morseChainProdEquiv f₁ g₁ R hX₁.mdifferentiable hY₁.mdifferentiable).toLinearMap ∘ₗ
         (hX₀.prod hY₀).signedContinuationMap (hX₁.prod hY₁)
@@ -329,9 +344,10 @@ theorem morseChainProdEquiv_comp_signedContinuationMap :
     one_mul, signedContinuationCoeff_prod hX₀ hX₁ hY₀ hY₁ 𝔬₀ 𝔬₁ 𝔬₀' 𝔬₁' Φ Ψ hf₀ hg₀, Int.cast_mul]
 
 include hf₀ hg₀ in
-/-- **The continuation map along a product of diffeomorphisms on a cross product of chains.** For
-the product orientation data and any commutative ring `R`, the integral continuation map along
-`Φ × Ψ` sends the chain corresponding to `c ⊗ d` to the chain corresponding to `Φ_* c ⊗ Ψ_* d`. -/
+/-- *The continuation map along a product of diffeomorphisms on a cross product of chains.* For the
+product orientation data and any commutative ring {lean}`R`, the integral continuation map along
+$`\Phi \times \Psi` sends the chain corresponding to $`c \otimes d` to the chain corresponding to
+$`\Phi_* c \otimes \Psi_* d`. -/
 theorem signedContinuationMap_morseChainProdEquiv_symm_tmul (c : criticalPoints 𝓘(ℝ, E) f₀ →₀ R)
     (d : criticalPoints 𝓘(ℝ, E') g₀ →₀ R) :
     (hX₀.prod hY₀).signedContinuationMap (hX₁.prod hY₁)
@@ -349,12 +365,14 @@ theorem signedContinuationMap_morseChainProdEquiv_symm_tmul (c : criticalPoints 
     ((morseChainProdEquiv f₀ g₀ R hX₀.mdifferentiable hY₀.mdifferentiable).symm (c ⊗ₜ d))
 
 include hf₀ hg₀ in
-/-- **The continuation map along a product of diffeomorphisms is a chain map** when the
-continuation maps of the factors are. For Morse–Smale pseudo-gradients, the product orientation
-data and any commutative ring `R`, if the integral continuation maps along `Φ` and along `Ψ` commute
-with the integral Morse boundaries of the factors, then the integral continuation map along `Φ × Ψ`
-commutes with those of the products: both boundaries are `∂ ⊗ 1 + ε ⊗ ∂` with the Koszul signs
-`ε p = (-1) ^ ind p`, which the continuation map along `Φ` preserves. -/
+/-- *The continuation map along a product of diffeomorphisms is a chain map* when the continuation
+maps of the factors are. For Morse–Smale pseudo-gradients, the product orientation data and any
+commutative ring {lean}`R`, if the integral continuation maps along {lean}`Φ` and along {lean}`Ψ`
+commute with the integral Morse boundaries of the factors, then the integral continuation map along
+$`\Phi \times \Psi` commutes with those of the products: both boundaries are
+$`\partial \otimes 1 + \varepsilon \otimes \partial` with the Koszul signs
+$`\varepsilon(p) = (-1)^{\operatorname{ind}(p)}`, which the continuation map along {lean}`Φ`
+preserves. -/
 theorem signedMorseBoundary_comp_signedContinuationMap_prod (hX₀s : hX₀.IsMorseSmale)
     (hX₁s : hX₁.IsMorseSmale) (hY₀s : hY₀.IsMorseSmale) (hY₁s : hY₁.IsMorseSmale)
     (hΦ : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -420,11 +438,12 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [Finit
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {hY₀ : IsAdaptedPseudoGradient g₀ Y₀}
   {hY₁ : IsAdaptedPseudoGradient g₁ Y₁} (R : Type*) [CommRing R]
 
-/-- **A first factor carried along a flow map contributes the identity.** For a Morse–Smale
-pseudo-gradient `X` with orientation data `𝔬` and a diffeomorphism `Φ` which is a flow map of `X`,
-the integral continuation map along `Φ × Ψ` from the product field `(X, Y₀)` to `(X, Y₁)`, for the
-product orientation data, is `1 ⊗ Ψ_*` under the identifications of the Morse chains with tensor
-products, where `Ψ_*` is the integral continuation map along `Ψ`. -/
+/-- *A first factor carried along a flow map contributes the identity.* For a Morse–Smale
+pseudo-gradient {lean}`X` with orientation data {lean}`𝔬` and a diffeomorphism {lean}`Φ` which is a
+flow map of {lean}`X`, the integral continuation map along $`\Phi \times \Psi` from the product
+field $`(X, Y_0)` to $`(X, Y_1)`, for the product orientation data, is $`1 \otimes \Psi_*` under the
+identifications of the Morse chains with tensor products, where $`\Psi_*` is the integral
+continuation map along {lean}`Ψ`. -/
 theorem IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_left
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (hg₀ : IsMorse 𝓘(ℝ, E') g₀)
     (hg₁ : IsMorse 𝓘(ℝ, E') g₁) (𝔬 : MorseOrientation f X) (𝔬₀' : MorseOrientation g₀ Y₀)
@@ -440,11 +459,12 @@ theorem IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_le
   rw [morseChainProdEquiv_comp_signedContinuationMap hX hX hY₀ hY₁ 𝔬 𝔬 𝔬₀' 𝔬₁' Φ Ψ hf hg₀ hf hg₁,
     h.signedContinuationMap_eq_id_of_coe_eq_flow hf 𝔬 hΦ, LinearMap.lTensor_def]
 
-/-- **A second factor carried along a flow map contributes the identity.** For a Morse–Smale
-pseudo-gradient `Y` with orientation data `𝔬'` and a diffeomorphism `Ψ` which is a flow map of
-`Y`, the integral continuation map along `Φ × Ψ` from the product field `(X₀, Y)` to `(X₁, Y)`, for
-the product orientation data, is `Φ_* ⊗ 1` under the identifications of the Morse chains with tensor
-products, where `Φ_*` is the integral continuation map along `Φ`. -/
+/-- *A second factor carried along a flow map contributes the identity.* For a Morse–Smale
+pseudo-gradient {lean}`Y` with orientation data {lean}`𝔬'` and a diffeomorphism {lean}`Ψ` which is a
+flow map of {lean}`Y`, the integral continuation map along $`\Phi \times \Psi` from the product
+field $`(X_0, Y)` to $`(X_1, Y)`, for the product orientation data, is $`\Phi_* \otimes 1` under the
+identifications of the Morse chains with tensor products, where $`\Phi_*` is the integral
+continuation map along {lean}`Φ`. -/
 theorem IsMorseSmale.morseChainProdEquiv_comp_signedContinuationMap_prod_self_right
     (h : hY.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hg : IsMorse 𝓘(ℝ, E') g) (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)

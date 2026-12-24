@@ -11,102 +11,111 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 public import TauCeti.Data.Int.Interval
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Geometry.Manifold.Morse.Bott.HomologyFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value spectral sequence of the sheared torus
 
-The Bott model `TauCeti.BottChainData.shearedTorus` of `cos θ` on the torus has two critical
-circles, `C₀ = {θ = π}` of value `-1` and negative-normal rank `0`, and `C₁ = {θ = 0}` of value `1`
-and rank `1`, both carrying chains `N` with boundary `∂`, and a single trajectory correspondence
-`F : N → N` from `C₁` to `C₀`. Its Bott differential is `D (x, y) = (∂ x + F y, -∂ y)`. This file
-computes the spectral sequence of the filtration of its Bott complex by critical values
-(`TauCeti.BottChainData.spectralSequence`), for the levels `0` of `C₀` and `1` of `C₁` and the cut
-values `q - 1`. As in `CochainComplex.spectralSequence`, the first page is the page numbered `2`,
-and the object at `(p, q)` lies in the band `q` and in total degree `-(p + q)`.
+The Bott model {name}`TauCeti.BottChainData.shearedTorus` of $`\cos \theta` on the torus has two
+critical circles, $`C_0 = \{\theta = \pi\}` of value $`-1` and negative-normal rank $`0`, and
+$`C_1 = \{\theta = 0\}` of value $`1` and rank $`1`, both carrying chains $`N` with boundary
+$`\partial`, and a single trajectory correspondence $`F : N \to N` from $`C_1` to $`C_0`. Its Bott
+differential is $`D (x, y) = (\partial x + F y, -\partial y)`. This file computes the spectral
+sequence of the filtration of its Bott complex by critical values
+({name}`TauCeti.BottChainData.spectralSequence`), for the levels $`0` of $`C_0` and $`1` of $`C_1`
+and the cut values $`q - 1`. As in {name}`CochainComplex.spectralSequence`, the first page is the
+page numbered $`2`, and the object at $`(p, q)` lies in the band $`q` and in total degree
+$`-(p + q)`.
 
-* **Two bands.** The band `q` contains only the circle of level and rank `q`, so the first page
-  lives in the bands `0` and `1` and vanishes where the circles have no chains
-  (`TauCeti.BottChainData.isZero_shearedTorusSpectralSequence_page_two_X`). Every differential
-  after the first one changes the band by at least two, so it vanishes
-  (`CategoryTheory.SpectralSequence.degeneratesAt_two_of_isZero_of_d_eq_zero`).
-* **The first differential.** It is the connecting map of the two bands: it sends the class of a
-  cycle `y` of `C₁` to the class of `F y` in the homology of `C₀`. If `F = ∂ P + P ∂` for a map `P`
-  raising the degree by one, as for the prism of the rotation of the sheared metric, then
-  `F y = ∂ (P y)` is a boundary, so the first differential vanishes on the component homology
-  although `F ≠ 0` on chains
-  (`TauCeti.BottChainData.shearedTorusSpectralSequence_page_two_d_eq_zero`). Hence the spectral
-  sequence degenerates at the first page, `E¹ = E^∞`
-  (`TauCeti.BottChainData.shearedTorusSpectralSequence_degeneratesAt`,
-  `TauCeti.BottChainData.shearedTorusPageXIso`).
-* **The abutment.** The spectral sequence converges to the homology of the Bott complex
-  (`TauCeti.BottChainData.shearedTorusPageXIsoGraded`): on late pages the object at `(p, q)` is the
-  graded piece `F_(q+1) / F_q` of the critical-value filtration of the homology in total degree
-  `-(p + q)`, with the extension data kept rather than split.
-* **The cellular sheared torus.** For the cellular chains of the circle with `n` vertices and the
-  rotation by `k` of its `n` steps, `F = (R_A)_* - id` is the boundary of the rotation prism
-  (`TauCeti.circlePolygonBoundary_comp_circlePolygonPrism_add`), so the critical-value spectral
-  sequence of `TauCeti.BottChainData.shearedTorusPolygonComplex` degenerates at the first page
-  (`TauCeti.BottChainData.shearedTorusPolygonSpectralSequence_degeneratesAt`). Its pages and the
-  graded pieces of its abutment vanish off the positions `(0, 0)`, `(-1, 0)`, `(-2, 1)` and
-  `(-3, 1)` of the vertex and the edge of `C₀` and of `C₁`
-  (`TauCeti.BottChainData.isZero_shearedTorusPolygonSpectralSequence_page_X`,
-  `TauCeti.BottChainData.isZero_shearedTorusPolygonGraded`). In the classical homological indexing
-  these are the positions `E_(0,0)`, `E_(0,1)`, `E_(1,0)` and `E_(1,1)`, as for the symmetric
-  torus (`TauCeti.BottChainData.isZero_circleMappingTorusSpectralSequence_page_X`). For `n > 0` the
-  abutment is the homology `H₀ = R`, `H₁ = R²`, `H₂ = R` of the sheared model, computed in
-  `TauCeti.Geometry.Manifold.Morse.Bott.Examples.ShearedTorus.Homology`.
-* **The cells.** For `n > 0` each of the four positions carries `R`. The band of a circle contains
-  no other circle, so its first page is the cellular homology `Hᵢ` of that circle
-  (`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`). Although the cellular
-  boundaries of the circle with `n` vertices do not vanish, `H₀` and `H₁` of the circle are `R`, by
-  the sum of the vertex coefficients and by the common edge coefficient of a cycle
-  (`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). Hence
-  `E¹ = E^∞ = R` at the four cells
-  (`TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`,
-  `TauCeti.BottChainData.shearedTorusPolygonPageEquiv`), and the graded pieces of the homology there
-  are `R` (`TauCeti.BottChainData.shearedTorusPolygonGradedEquiv`): `H₀ = H₀(C₀)`, the homology
-  `H₁` is an extension of `H₀(C₁)` by `F₁ H₁ = H₁(C₀)`, and `H₂ = H₁(C₁)`, the same grid as for the
-  symmetric torus (`TauCeti.BottChainData.circleMappingTorusGradedEquiv`).
+* *Two bands.* The band $`q` contains only the circle of level and rank $`q`, so the first page
+  lives in the bands $`0` and $`1` and vanishes where the circles have no chains
+  ({forward}`TauCeti.BottChainData.isZero_shearedTorusSpectralSequence_page_two_X`). Every
+  differential after the first one changes the band by at least two, so it vanishes
+  ({name}`CategoryTheory.SpectralSequence.degeneratesAt_two_of_isZero_of_d_eq_zero`).
+* *The first differential.* It is the connecting map of the two bands: it sends the class of a cycle
+  $`y` of $`C_1` to the class of $`F y` in the homology of $`C_0`. If $`F = \partial P + P \partial`
+  for a map $`P` raising the degree by one, as for the prism of the rotation of the sheared metric,
+  then $`F y = \partial (P y)` is a boundary, so the first differential vanishes on the component
+  homology although $`F \ne 0` on chains
+  ({forward}`TauCeti.BottChainData.shearedTorusSpectralSequence_page_two_d_eq_zero`). Hence the
+  spectral sequence degenerates at the first page, $`E^1 = E^{\infty}`
+  ({forward}`TauCeti.BottChainData.shearedTorusSpectralSequence_degeneratesAt`,
+  {forward}`TauCeti.BottChainData.shearedTorusPageXIso`).
+* *The abutment.* The spectral sequence converges to the homology of the Bott complex
+  ({forward}`TauCeti.BottChainData.shearedTorusPageXIsoGraded`): on late pages the object at
+  $`(p, q)` is the graded piece $`F_{q+1} / F_q` of the critical-value filtration of the homology in
+  total degree $`-(p + q)`, with the extension data kept rather than split.
+* *The cellular sheared torus.* For the cellular chains of the circle with $`n` vertices and the
+  rotation by $`k` of its $`n` steps, $`F = (R_A)_* - \operatorname{id}` is the boundary of the
+  rotation prism ({name}`TauCeti.circlePolygonBoundary_comp_circlePolygonPrism_add`), so the
+  critical-value spectral sequence of {name}`TauCeti.BottChainData.shearedTorusPolygonComplex`
+  degenerates at the first page
+  ({forward}`TauCeti.BottChainData.shearedTorusPolygonSpectralSequence_degeneratesAt`). Its pages
+  and the graded pieces of its abutment vanish off the positions $`(0, 0)`, $`(-1, 0)`, $`(-2, 1)`
+  and $`(-3, 1)` of the vertex and the edge of $`C_0` and of $`C_1`
+  ({forward}`TauCeti.BottChainData.isZero_shearedTorusPolygonSpectralSequence_page_X`,
+  {forward}`TauCeti.BottChainData.isZero_shearedTorusPolygonGraded`). In the classical homological
+  indexing these are the positions $`E_{0,0}`, $`E_{0,1}`, $`E_{1,0}` and $`E_{1,1}`, as for the
+  symmetric torus
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Examples.CircleMappingTorus.SpectralSequence")}`TauCeti.BottChainData.isZero_circleMappingTorusSpectralSequence_page_X`).
+  For $`n > 0` the abutment is the homology $`H_0 = R`, $`H_1 = R^2`, $`H_2 = R` of the sheared
+  model, computed in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.ShearedTorus.Homology`.
+* *The cells.* For $`n > 0` each of the four positions carries $`R`. The band of a circle contains
+  no other circle, so its first page is the cellular homology $`H_i` of that circle
+  ({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`). Although the cellular
+  boundaries of the circle with $`n` vertices do not vanish, $`H_0` and $`H_1` of the circle are
+  $`R`, by the sum of the vertex coefficients and by the common edge coefficient of a cycle
+  ({forward}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). Hence
+  $`E^1 = E^{\infty} = R` at the four cells
+  ({forward}`TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`,
+  {forward}`TauCeti.BottChainData.shearedTorusPolygonPageEquiv`), and the graded pieces of the
+  homology there are $`R` ({forward}`TauCeti.BottChainData.shearedTorusPolygonGradedEquiv`):
+  $`H_0 = H_0(C_0)`, the homology $`H_1` is an extension of $`H_0(C_1)` by $`F_1 H_1 = H_1(C_0)`,
+  and $`H_2 = H_1(C_1)`, the same grid as for the symmetric torus
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Examples.CircleMappingTorus.SpectralSequence")}`TauCeti.BottChainData.circleMappingTorusGradedEquiv`).
 
 ## Main definitions
 
-* `TauCeti.BottChainData.shearedTorusSpectralSequence`: the critical-value spectral sequence of
-  the model.
-* `TauCeti.BottChainData.shearedTorusGraded`: the graded pieces of the critical-value filtration
-  of the homology of the model.
-* `TauCeti.BottChainData.shearedTorusPolygonSpectralSequence`: the critical-value spectral sequence
-  of the cellular sheared torus.
-* `TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`: `H₀ = H₁ = R` for the cellular
-  chains of a critical circle.
-* `TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`,
-  `TauCeti.BottChainData.shearedTorusPolygonPageEquiv`,
-  `TauCeti.BottChainData.shearedTorusPolygonGradedEquiv`: the first page, every later page and the
-  graded pieces of the homology of the cellular sheared torus are `R` at the four cells.
+* {forward}`TauCeti.BottChainData.shearedTorusSpectralSequence`: the critical-value spectral
+  sequence of the model.
+* {forward}`TauCeti.BottChainData.shearedTorusGraded`: the graded pieces of the critical-value
+  filtration of the homology of the model.
+* {forward}`TauCeti.BottChainData.shearedTorusPolygonSpectralSequence`: the critical-value spectral
+  sequence of the cellular sheared torus.
+* {forward}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`: $`H_0 = H_1 = R` for
+  the cellular chains of a critical circle.
+* {forward}`TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`,
+  {forward}`TauCeti.BottChainData.shearedTorusPolygonPageEquiv`,
+  {forward}`TauCeti.BottChainData.shearedTorusPolygonGradedEquiv`: the first page, every later page
+  and the graded pieces of the homology of the cellular sheared torus are $`R` at the four cells.
 
 ## Main results
 
-* `TauCeti.BottChainData.isZero_shearedTorusSpectralSequence_page_two_X`: the first page vanishes
-  off the bands of the circles and the degrees of their chains.
-* `TauCeti.BottChainData.shearedTorusSpectralSequence_page_two_d_eq_zero`: the first differential
-  vanishes when `F = ∂ P + P ∂`.
-* `TauCeti.BottChainData.shearedTorusSpectralSequence_degeneratesAt`: the spectral sequence then
-  degenerates at the first page.
-* `TauCeti.BottChainData.shearedTorusPageXIsoGraded`: convergence to the homology of the Bott
-  complex.
-* `TauCeti.BottChainData.shearedTorusPolygonSpectralSequence_degeneratesAt`: the spectral sequence
-  of the cellular sheared torus degenerates at the first page.
-* `TauCeti.BottChainData.isZero_shearedTorusPolygonSpectralSequence_page_X`,
-  `TauCeti.BottChainData.isZero_shearedTorusPolygonGraded`: its pages and the graded pieces of its
-  abutment vanish off the positions of the four cells.
-* `TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv_moduleCatKerHomologyClass`: the
-  class of a cycle of a critical circle is its cell coefficient.
+* {forward}`TauCeti.BottChainData.isZero_shearedTorusSpectralSequence_page_two_X`: the first page
+  vanishes off the bands of the circles and the degrees of their chains.
+* {forward}`TauCeti.BottChainData.shearedTorusSpectralSequence_page_two_d_eq_zero`: the first
+  differential vanishes when $`F = \partial P + P \partial`.
+* {forward}`TauCeti.BottChainData.shearedTorusSpectralSequence_degeneratesAt`: the spectral sequence
+  then degenerates at the first page.
+* {forward}`TauCeti.BottChainData.shearedTorusPageXIsoGraded`: convergence to the homology of the
+  Bott complex.
+* {forward}`TauCeti.BottChainData.shearedTorusPolygonSpectralSequence_degeneratesAt`: the spectral
+  sequence of the cellular sheared torus degenerates at the first page.
+* {forward}`TauCeti.BottChainData.isZero_shearedTorusPolygonSpectralSequence_page_X`,
+  {forward}`TauCeti.BottChainData.isZero_shearedTorusPolygonGraded`: its pages and the graded pieces
+  of its abutment vanish off the positions of the four cells.
+* {forward}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv_moduleCatKerHomologyClass`:
+  the class of a cycle of a critical circle is its cell coefficient.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 (the spectral sequence of a filtered complex).
 -/
 
@@ -128,26 +137,27 @@ variable (boundary : N →ₗ[R] N) (hboundary : boundary ∘ₗ boundary = 0) (
   (hF : boundary ∘ₗ F = F ∘ₗ boundary) (S : ℤ → Submodule R N)
   (hboundaryS : ∀ j, ∀ x ∈ S j, boundary x ∈ S (j - 1)) (hFS : ∀ j, ∀ x ∈ S j, F x ∈ S j)
 
-/-- **The pushforwards of the model strictly lower the real level**: the pushforward from `C` to
-`D` vanishes when the level of `C` is at most that of `D`, as the critical-value filtration takes
-the levels `0` of `C₀` and `1` of `C₁`. -/
+/-- *The pushforwards of the model strictly lower the real level*: the pushforward from {lean}`C` to
+{lean}`D` vanishes when the level of {lean}`C` is at most that of {lean}`D`, as the critical-value
+filtration takes the levels $`0` of $`C_0` and $`1` of $`C_1`. -/
 theorem shearedTorus_pushforward_eq_zero_of_intCast_le (C D : Fin 2)
     (h : (((C : ℕ) : ℤ) : ℝ) ≤ (((D : ℕ) : ℤ) : ℝ)) :
     (shearedTorus boundary hboundary F hF).pushforward C D = 0 := by
   fin_cases C <;> fin_cases D <;> simp
   norm_num at h
 
-/-- **The critical-value spectral sequence of the torus model** with correspondence `F`, for the
-levels `0` of `C₀` and `1` of `C₁` and the cut values `q - 1`. -/
+/-- *The critical-value spectral sequence of the torus model* with correspondence {lean}`F`, for the
+levels $`0` of $`C_0` and $`1` of $`C_1` and the cut values $`q - 1`. -/
 noncomputable abbrev shearedTorusSpectralSequence :=
   (shearedTorus boundary hboundary F hF).spectralSequence (fun C ↦ (((C : ℕ) : ℤ) : ℝ))
     (shearedTorus_pushforward_eq_zero_of_intCast_le boundary hboundary F hF) (S := fun _ ↦ S)
     (shearedTorus_boundary_mem hboundary F hF hboundaryS)
     (shearedTorus_pushforward_mem hboundary hF hFS) (monotone_intCast_sub 1)
 
-/-- **The first page of the model vanishes off the degrees of the chains.** The band `q` contains
-only the circle of level `q`, of rank `q`, so the object at `(p, q)`, in total degree `-(p + q)`,
-vanishes when `q` is not a level or when there are no chains of degree `-(p + q) - q`. -/
+/-- *The first page of the model vanishes off the degrees of the chains.* The band $`q` contains
+only the circle of level $`q`, of rank $`q`, so the object at $`(p, q)`, in total degree
+$`-(p + q)`, vanishes when $`q` is not a level or when there are no chains of degree
+$`-(p + q) - q`. -/
 theorem isZero_shearedTorusSpectralSequence_page_two_X (pq : ℤ × ℤ)
     (h : pq.2 = 0 ∨ pq.2 = 1 → S (-(pq.1 + pq.2) - pq.2) = ⊥) :
     IsZero (((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page 2).X
@@ -162,7 +172,7 @@ theorem isZero_shearedTorusSpectralSequence_page_two_X (pq : ℤ × ℤ)
   rw [shearedTorus_rank, hC]
   exact h (by fin_cases C <;> simp at hC <;> omega)
 
-/-- **The first page of the model vanishes outside the bands `0` and `1`** of the two circles. -/
+/-- *The first page of the model vanishes outside the bands $`0` and $`1`* of the two circles. -/
 theorem isZero_shearedTorusSpectralSequence_page_two_X_of_snd_ne (pq : ℤ × ℤ)
     (h : pq.2 ≠ 0 ∧ pq.2 ≠ 1) :
     IsZero (((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page 2).X
@@ -170,8 +180,8 @@ theorem isZero_shearedTorusSpectralSequence_page_two_X_of_snd_ne (pq : ℤ × �
   isZero_shearedTorusSpectralSequence_page_two_X boundary hboundary F hF S hboundaryS hFS pq
     fun h' ↦ (h'.elim h.1 h.2).elim
 
-/-- **The Bott differential of a set of circles of the model, on `C₀`**: it is `∂ x + F y` if the
-set contains both circles, and `∂ x` otherwise. -/
+/-- *The Bott differential of a set of circles of the model, on $`C_0`*: it is $`\partial x + F y`
+if the set contains both circles, and $`\partial x` otherwise. -/
 @[simp high]
 theorem restrict_differential_shearedTorus_apply_zero (p : Fin 2 → Prop) [DecidablePred p]
     (hp : ∀ C E D, p C → p D → ¬p E →
@@ -182,8 +192,8 @@ theorem restrict_differential_shearedTorus_apply_zero (p : Fin 2 → Prop) [Deci
   rw [restrict_differential_apply]
   simp [correspondence_shearedTorus_of_ne]
 
-/-- **The Bott differential of a set of circles of the model, on `C₁`**, is the shifted boundary
-`-∂ y`. -/
+/-- *The Bott differential of a set of circles of the model, on $`C_1`*, is the shifted boundary
+$`-\partial y`. -/
 @[simp high]
 theorem restrict_differential_shearedTorus_apply_one (p : Fin 2 → Prop) [DecidablePred p]
     (hp : ∀ C E D, p C → p D → ¬p E →
@@ -193,9 +203,9 @@ theorem restrict_differential_shearedTorus_apply_one (p : Fin 2 → Prop) [Decid
   rw [restrict_differential_apply]
   simp [correspondence_shearedTorus_of_ne]
 
-/-- On a set of circles containing `C₀` but not `C₁`, the Bott differential of the chain `P y` on
-`C₀` is the part on `C₀` of the Bott differential of a chain `(0, y)` with `∂ y = 0`, when
-`F = ∂ P + P ∂`: both are `∂ (P y) = F y`. -/
+/-- On a set of circles containing $`C_0` but not $`C_1`, the Bott differential of the chain $`P y`
+on $`C_0` is the part on $`C_0` of the Bott differential of a chain $`(0, y)` with
+$`\partial y = 0`, when $`F = \partial P + P \partial`: both are $`\partial (P y) = F y`. -/
 private theorem restrict_differential_shearedTorus_single_zero (p : Fin 2 → Prop) [DecidablePred p]
     (hp : ∀ C E D, p C → p D → ¬p E →
       (shearedTorus boundary hboundary F hF).pushforward E D ∘ₗ
@@ -211,8 +221,8 @@ private theorem restrict_differential_shearedTorus_single_zero (p : Fin 2 → Pr
   · rw [restrict_differential_shearedTorus_apply_one, restrictProj_apply]
     simp [h₁]
 
-/-- A cycle of total degree `k + 1` of a set of circles of the model containing `C₁` but not `C₀`
-is a chain `(0, y)` with `y` of degree `k` and `∂ y = 0`. -/
+/-- A cycle of total degree $`k + 1` of a set of circles of the model containing $`C_1` but not
+$`C_0` is a chain $`(0, y)` with $`y` of degree {lean}`k` and $`\partial y = 0`. -/
 private theorem shearedTorus_cycle_of_not_zero_of_one (p : Fin 2 → Prop) [DecidablePred p]
     (hp : ∀ C E D, p C → p D → ¬p E →
       (shearedTorus boundary hboundary F hF).pushforward E D ∘ₗ
@@ -234,8 +244,8 @@ variable {P : N →ₗ[R] N} (hPS : ∀ j, ∀ x ∈ S j, P x ∈ S (j + 1))
   (hP : boundary ∘ₗ P + P ∘ₗ boundary = F)
 
 include hPS in
-/-- On a set of circles containing `C₀`, the chain `P y` on `C₀` has total degree `k + 1` when `y`
-has degree `k`. -/
+/-- On a set of circles containing $`C_0`, the chain {lean}`P y` on $`C_0` has total degree $`k + 1`
+when {lean}`y` has degree {lean}`k`. -/
 private theorem single_zero_mem_totalDegree_shearedTorus (p : Fin 2 → Prop) [DecidablePred p]
     (hp : ∀ C E D, p C → p D → ¬p E →
       (shearedTorus boundary hboundary F hF).pushforward E D ∘ₗ
@@ -248,10 +258,11 @@ private theorem single_zero_mem_totalDegree_shearedTorus (p : Fin 2 → Prop) [D
   simpa using hPS _ _ hy
 
 include hPS hP in
-/-- **The first differential of the model vanishes when `F` is null-homotopic.** It is the
-connecting map from the band of `C₁` to that of `C₀`, which sends the class of a cycle `y` of `C₁`
-to the class of `F y` on `C₀`. If `F = ∂ P + P ∂` with `P` raising the degree by one, then
-`F y = ∂ (P y)` since `∂ y = 0`, so this class vanishes, although `F` need not vanish on chains. -/
+/-- *The first differential of the model vanishes when {lean}`F` is null-homotopic.* It is the
+connecting map from the band of $`C_1` to that of $`C_0`, which sends the class of a cycle $`y` of
+$`C_1` to the class of $`F y` on $`C_0`. If $`F = \partial P + P \partial` with {lean}`P` raising
+the degree by one, then $`F y = \partial (P y)` since $`\partial y = 0`, so this class vanishes,
+although {lean}`F` need not vanish on chains. -/
 theorem shearedTorusSpectralSequence_page_two_d_eq_zero (p : ℤ) :
     ((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page 2).d
       (p, 0 + 1) (p + 2, 0) = 0 := by
@@ -289,10 +300,11 @@ theorem shearedTorusSpectralSequence_page_two_d_eq_zero (p : ℤ) :
       LinearMap.zero_apply]
 
 include hPS hP in
-/-- **The spectral sequence of the model degenerates at the first page** when `F = ∂ P + P ∂` for a
-map `P` raising the degree by one: every differential of every page vanishes. The first
-differential vanishes since `F` is null-homotopic, and every later differential changes the band by
-at least two, while the first page lives in the bands `0` and `1`. -/
+/-- *The spectral sequence of the model degenerates at the first page* when
+$`F = \partial P + P \partial` for a map {lean}`P` raising the degree by one: every differential of
+every page vanishes. The first differential vanishes since {lean}`F` is null-homotopic, and every
+later differential changes the band by at least two, while the first page lives in the bands $`0`
+and $`1`. -/
 theorem shearedTorusSpectralSequence_degeneratesAt :
     (shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).DegeneratesAt 2 :=
   SpectralSequence.degeneratesAt_two_of_isZero_of_d_eq_zero _ 0
@@ -301,8 +313,9 @@ theorem shearedTorusSpectralSequence_degeneratesAt :
     (shearedTorusSpectralSequence_page_two_d_eq_zero boundary hboundary F hF S hboundaryS hFS
       hPS hP)
 
-/-- **`E¹ = E^∞` for the model** when `F = ∂ P + P ∂`. On every page `r ≥ 2` the object at
-`(p, q)` is that of the first page (numbered `2`), since every differential vanishes. -/
+/-- *$`E^1 = E^{\infty}` for the model* when $`F = \partial P + P \partial`. On every page
+$`r \ge 2` the object at $`(p, q)` is that of the first page (numbered $`2`), since every
+differential vanishes. -/
 noncomputable def shearedTorusPageXIso (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) :
     ((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page r).X pq ≅
       ((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page 2).X pq :=
@@ -312,10 +325,10 @@ noncomputable def shearedTorusPageXIso (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ
 
 /-! ### The abutment -/
 
-/-- **The graded pieces of the critical-value filtration of the homology of the model.** The
-object at `(p, q)` is the graded piece `F_(q+1) / F_q` of the filtration of the abutment in degree
-`p + q`, which is the homology of the Bott complex in total degree `-(p + q)`
-(`TauCeti.BottChainData.filtrationAbutmentIso`). -/
+/-- *The graded pieces of the critical-value filtration of the homology of the model.* The
+object at $`(p, q)` is the graded piece $`F_{q+1} / F_q` of the filtration of the abutment in degree
+$`p + q`, which is the homology of the Bott complex in total degree $`-(p + q)`
+({name}`TauCeti.BottChainData.filtrationAbutmentIso`). -/
 noncomputable abbrev shearedTorusGraded (pq : ℤ × ℤ) : ModuleCat R :=
   cokernel ((CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
     ((shearedTorus boundary hboundary F hF).monotone_filtration (fun C ↦ (((C : ℕ) : ℤ) : ℝ))
@@ -324,9 +337,10 @@ noncomputable abbrev shearedTorusGraded (pq : ℤ × ℤ) : ModuleCat R :=
       (shearedTorus_pushforward_mem hboundary hF hFS)
       (monotone_intCast_sub 1)))).abutmentFiltrationMap pq.2 (pq.1 + pq.2))
 
-/-- **Convergence for the model.** On every page `r ≥ 2` with `q ≤ r - 2` and `3 - r ≤ q`, the
-object at `(p, q)` is the graded piece of the critical-value filtration of the homology at
-`(p, q)`: the cut values `q - 1` lie below both levels for `q = 0` and above both for `q = 2`. -/
+/-- *Convergence for the model.* On every page $`r \ge 2` with $`q \le r - 2` and $`3 - r \le q`,
+the object at $`(p, q)` is the graded piece of the critical-value filtration of the homology at
+$`(p, q)`: the cut values $`q - 1` lie below both levels for $`q = 0` and above both for $`q = 2`.
+-/
 noncomputable def shearedTorusPageXIsoGraded (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (hr₀ : pq.2 ≤ r - 2) (hr₁ : 3 - r ≤ pq.2) :
     ((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page r).X pq ≅
@@ -338,8 +352,8 @@ noncomputable def shearedTorusPageXIsoGraded (r : ℤ) (hr : 2 ≤ r) (pq : ℤ 
     (fun C ↦ by fin_cases C <;> norm_num) (fun C ↦ by fin_cases C <;> norm_num) r hr pq
     (by lia) (by lia)
 
-/-- **A graded piece of the homology of the model vanishes where the first page does**
-(`TauCeti.BottChainData.isZero_graded_of_isZero_page_two`). -/
+/-- *A graded piece of the homology of the model vanishes where the first page does*
+({name}`TauCeti.BottChainData.isZero_graded_of_isZero_page_two`). -/
 theorem isZero_shearedTorusGraded_of_isZero_page_two (pq : ℤ × ℤ)
     (h : IsZero (((shearedTorusSpectralSequence boundary hboundary F hF S hboundaryS hFS).page 2).X
       pq)) :
@@ -350,7 +364,7 @@ theorem isZero_shearedTorusGraded_of_isZero_page_two (pq : ℤ × ℤ)
     (shearedTorus_pushforward_mem hboundary hF hFS) (monotone_intCast_sub 1) (q₀ := 0) (q₁ := 2)
     (fun C ↦ by fin_cases C <;> norm_num) (fun C ↦ by fin_cases C <;> norm_num) pq h
 
-/-- **The graded pieces of the homology of the model vanish outside the bands `0` and `1`.** -/
+/-- *The graded pieces of the homology of the model vanish outside the bands $`0` and $`1`.* -/
 theorem isZero_shearedTorusGraded_of_snd_ne (pq : ℤ × ℤ) (h : pq.2 ≠ 0 ∧ pq.2 ≠ 1) :
     IsZero (shearedTorusGraded boundary hboundary F hF S hboundaryS hFS pq) :=
   isZero_shearedTorusGraded_of_isZero_page_two boundary hboundary F hF S hboundaryS hFS pq
@@ -365,10 +379,10 @@ section Polygon
 
 variable (R) (n k : ℕ)
 
-/-- **The critical-value spectral sequence of the cellular sheared torus**: that of the Bott model
-with the cellular chains of the circle with `n` vertices on both critical circles and the
-correspondence `(R_A)_* - id` for the rotation by `k` of the `n` steps, whose Bott complex is
-`TauCeti.BottChainData.shearedTorusPolygonComplex`. -/
+/-- *The critical-value spectral sequence of the cellular sheared torus*: that of the Bott model
+with the cellular chains of the circle with {lean}`n` vertices on both critical circles and the
+correspondence $`(R_A)_* - \operatorname{id}` for the rotation by {lean}`k` of the {lean}`n` steps,
+whose Bott complex is {name}`TauCeti.BottChainData.shearedTorusPolygonComplex`. -/
 noncomputable abbrev shearedTorusPolygonSpectralSequence :=
   shearedTorusSpectralSequence (circlePolygonBoundary R n)
     (circlePolygonBoundary_comp_circlePolygonBoundary R n)
@@ -381,9 +395,9 @@ noncomputable abbrev shearedTorusPolygonSpectralSequence :=
 
 variable {R}
 
-/-- **The first page of the cellular sheared torus vanishes off the positions of the four cells**:
-`(0, 0)` and `(-1, 0)`, the vertices and the edges of `C₀`, and `(-2, 1)` and `(-3, 1)`, the
-vertices and the edges of `C₁`. -/
+/-- *The first page of the cellular sheared torus vanishes off the positions of the four cells*:
+$`(0, 0)` and $`(-1, 0)`, the vertices and the edges of $`C_0`, and $`(-2, 1)` and $`(-3, 1)`, the
+vertices and the edges of $`C_1`. -/
 theorem isZero_shearedTorusPolygonSpectralSequence_page_two_X (pq : ℤ × ℤ) (h₀ : pq ≠ (0, 0))
     (h₁ : pq ≠ (-1, 0)) (h₂ : pq ≠ (-2, 1)) (h₃ : pq ≠ (-3, 1)) :
     IsZero (((shearedTorusPolygonSpectralSequence R n k).page 2).X pq) := by
@@ -393,10 +407,11 @@ theorem isZero_shearedTorusPolygonSpectralSequence_page_two_X (pq : ℤ × ℤ) 
     simp only [ne_eq, Prod.mk.injEq] at h₀ h₁ h₂ h₃ hq ⊢
     omega
 
-/-- **The critical-value spectral sequence of the cellular sheared torus degenerates at the first
-page.** The correspondence `(R_A)_* - id` is nonzero on chains unless `k ≡ 0 (mod n)`
-(`TauCeti.circlePolygonRotation_eq_id_iff`), but it is the boundary `∂ P + P ∂` of the rotation
-prism (`TauCeti.circlePolygonBoundary_comp_circlePolygonPrism_add`), so the first differential
+/-- *The critical-value spectral sequence of the cellular sheared torus degenerates at the first
+page.* The correspondence $`(R_A)_* - \operatorname{id}` is nonzero on chains unless
+$`k \equiv 0 (\operatorname{mod}(n))` ({name}`TauCeti.circlePolygonRotation_eq_id_iff`), but it is
+the boundary $`\partial P + P \partial` of the rotation prism
+({name}`TauCeti.circlePolygonBoundary_comp_circlePolygonPrism_add`), so the first differential
 vanishes on the homology of the critical circles, and so does every later one. -/
 theorem shearedTorusPolygonSpectralSequence_degeneratesAt :
     (shearedTorusPolygonSpectralSequence R n k).DegeneratesAt 2 :=
@@ -404,15 +419,15 @@ theorem shearedTorusPolygonSpectralSequence_degeneratesAt :
     (fun _ _ ↦ circlePolygonPrism_mem_sphereCellGrading k)
     (circlePolygonBoundary_comp_circlePolygonPrism_add R n k)
 
-/-- **Every page of the cellular sheared torus vanishes off the positions of the four cells.** -/
+/-- *Every page of the cellular sheared torus vanishes off the positions of the four cells.* -/
 theorem isZero_shearedTorusPolygonSpectralSequence_page_X (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
     (h₀ : pq ≠ (0, 0)) (h₁ : pq ≠ (-1, 0)) (h₂ : pq ≠ (-2, 1)) (h₃ : pq ≠ (-3, 1)) :
     IsZero (((shearedTorusPolygonSpectralSequence R n k).page r).X pq) :=
   (shearedTorusPolygonSpectralSequence R n k).isZero_page_X_of_le le_rfl
     (isZero_shearedTorusPolygonSpectralSequence_page_two_X n k pq h₀ h₁ h₂ h₃) r hr
 
-/-- **The graded pieces of the critical-value filtration of the homology of the cellular sheared
-torus vanish off the positions of the four cells.** -/
+/-- *The graded pieces of the critical-value filtration of the homology of the cellular sheared
+torus vanish off the positions of the four cells.* -/
 theorem isZero_shearedTorusPolygonGraded (pq : ℤ × ℤ) (h₀ : pq ≠ (0, 0)) (h₁ : pq ≠ (-1, 0))
     (h₂ : pq ≠ (-2, 1)) (h₃ : pq ≠ (-3, 1)) :
     IsZero (shearedTorusGraded (circlePolygonBoundary R n)
@@ -435,7 +450,8 @@ section CircleHomology
 variable (R) (n : ℕ) (F : (ZMod n → R) × (ZMod n → R) →ₗ[R] (ZMod n → R) × (ZMod n → R))
   (hF : circlePolygonBoundary R n ∘ₗ F = F ∘ₗ circlePolygonBoundary R n)
 
-/-- The cellular chains of a critical circle of the cellular torus model with correspondence `F`. -/
+/-- The cellular chains of a critical circle of the cellular torus model with correspondence
+{lean}`F`. -/
 private noncomputable abbrev polygonChains (C : Fin 2) : ChainComplex (ModuleCat R) ℤ :=
   (shearedTorus (circlePolygonBoundary R n)
       (circlePolygonBoundary_comp_circlePolygonBoundary R n) F hF).componentChains
@@ -461,7 +477,7 @@ private theorem polygonChainsVal_mem (C : Fin 2) (d : ℤ) (x : (polygonChains R
     polygonChainsVal R n F hF C d x ∈ sphereCellGrading R (ZMod n → R) (ZMod n → R) 1 d :=
   x.property
 
-/-- The chain of a critical circle given by a cellular chain of degree `d`. -/
+/-- The chain of a critical circle given by a cellular chain of degree {name}`d`. -/
 private def polygonChainsMk (C : Fin 2) (d : ℤ) (y : (ZMod n → R) × (ZMod n → R))
     (hy : y ∈ sphereCellGrading R (ZMod n → R) (ZMod n → R) 1 d) :
     (polygonChains R n F hF C).X d :=
@@ -485,7 +501,7 @@ private theorem polygonChainsVal_d (C : Fin 2) {d e : ℤ} (hde : d = e + 1)
   -- `h` reads the chains as elements of `sphereCellGrading`, which `polygonChainsVal` unfolds to
   exact h
 
-/-- A critical circle has no nonzero chains outside the degrees `0` and `1`. -/
+/-- A critical circle has no nonzero chains outside the degrees $`0` and $`1`. -/
 private theorem polygonChains_X_eq_zero (C : Fin 2) {d : ℤ} (h₀ : d ≠ 0) (h₁ : d ≠ 1)
     (x : (polygonChains R n F hF C).X d) : x = 0 :=
   polygonChainsVal_injective R n F hF C d (by
@@ -495,7 +511,7 @@ private theorem polygonChains_X_eq_zero (C : Fin 2) {d : ℤ} (h₀ : d ≠ 0) (
 
 variable [NeZero n]
 
-/-- The cell coefficient of the cycles of degree `d` of a critical circle. -/
+/-- The cell coefficient of the cycles of degree {name}`d` of a critical circle. -/
 private noncomputable def polygonCellCoeff (C i : Fin 2) (d : ℤ) :
     LinearMap.ker ((polygonChains R n F hF C).d d (d - 1)).hom →ₗ[R] R :=
   circlePolygonCellCoeff R n i ∘ₗ polygonChainsVal R n F hF C d ∘ₗ
@@ -507,7 +523,8 @@ private theorem polygonCellCoeff_apply (C i : Fin 2) (d : ℤ)
       circlePolygonCellCoeff R n i (polygonChainsVal R n F hF C d z) :=
   (rfl)
 
-/-- Every element of `R` is the sum of the coefficients of a vertex chain, a cycle of degree `0`. -/
+/-- Every element of {lean}`R` is the sum of the coefficients of a vertex chain, a cycle of degree
+$`0`. -/
 private theorem surjective_polygonCellCoeff_zero (C : Fin 2) :
     Function.Surjective (polygonCellCoeff R n F hF C 0 0) := fun r ↦
   ⟨⟨polygonChainsMk R n F hF C 0 (Pi.single 0 r, 0)
@@ -516,7 +533,8 @@ private theorem surjective_polygonCellCoeff_zero (C : Fin 2) :
       rw [polygonCellCoeff_apply]
       simp [polygonChainsVal_mk]⟩
 
-/-- Every element of `R` is the coefficient of a constant edge chain, a cycle of degree `1`. -/
+/-- Every element of {lean}`R` is the coefficient of a constant edge chain, a cycle of degree $`1`.
+-/
 private theorem surjective_polygonCellCoeff_one (C : Fin 2) :
     Function.Surjective (polygonCellCoeff R n F hF C 1 1) := fun r ↦
   ⟨⟨polygonChainsMk R n F hF C 1 (0, fun _ ↦ r)
@@ -550,8 +568,8 @@ private theorem polygonCellCoeff_zero_eq_zero_iff (C : Fin 2)
     rw [polygonChainsVal_d R n F hF C rfl] at this
     exact (mem_range_circlePolygonBoundary_iff.1 ⟨_, this⟩).1
 
-/-- An edge cycle is zero exactly when its coefficient at `e₀` is: it is a constant edge chain, and
-nothing of degree `2` bounds it. -/
+/-- An edge cycle is zero exactly when its coefficient at $`e_0` is: it is a constant edge chain,
+and nothing of degree $`2` bounds it. -/
 private theorem polygonCellCoeff_one_eq_zero_iff (C : Fin 2)
     (z : LinearMap.ker ((polygonChains R n F hF C).d 1 (1 - 1)).hom) :
     polygonCellCoeff R n F hF C 1 1 z = 0 ↔
@@ -573,14 +591,15 @@ private theorem polygonCellCoeff_one_eq_zero_iff (C : Fin 2)
     rw [polygonChains_X_eq_zero R n F hF C (by simp) (by simp) w, map_zero] at hw
     simp [← hw]
 
-/-- **The cellular homology of a critical circle of the cellular torus model.** For `n > 0`, the
-homology `Hᵢ` (`i = 0, 1`) of the cellular chains of the circle with `n` vertices, the chain complex
-of either critical circle of the model (`TauCeti.BottChainData.componentChains`), is `R`: the class
-of a cycle corresponds to its cell coefficient (`TauCeti.circlePolygonCellCoeff`), the sum of the
-vertex coefficients in degree `0` and the common edge coefficient in degree `1`
-(`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv_moduleCatKerHomologyClass`). The
-correspondence `F` and the circle `C` play no role, as both circles carry the same cellular
-chains. -/
+/-- *The cellular homology of a critical circle of the cellular torus model.* For $`n > 0`, the
+homology $`H_i` ($`i = 0, 1`) of the cellular chains of the circle with {lean}`n` vertices, the
+chain complex of either critical circle of the model
+({name}`TauCeti.BottChainData.componentChains`), is {lean}`R`: the class of a cycle corresponds to
+its cell coefficient ({name}`TauCeti.circlePolygonCellCoeff`), the sum of the vertex coefficients in
+degree $`0` and the common edge coefficient in degree $`1`
+({forward}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv_moduleCatKerHomologyClass`).
+The correspondence {lean}`F` and the circle {lean}`C` play no role, as both circles carry the same
+cellular chains. -/
 noncomputable def shearedTorusPolygonComponentHomologyEquiv (C i : Fin 2) {d : ℤ}
     (hd : (i : ℤ) = d) :
     ((shearedTorus (circlePolygonBoundary R n)
@@ -601,7 +620,7 @@ noncomputable def shearedTorusPolygonComponentHomologyEquiv (C i : Fin 2) {d : �
       exacts [polygonCellCoeff_zero_eq_zero_iff R n F hF C,
         polygonCellCoeff_one_eq_zero_iff R n F hF C])
 
-/-- The class of a cycle of a critical circle in `Hᵢ = R` is its cell coefficient. -/
+/-- The class of a cycle of a critical circle in $`H_i = R` is its cell coefficient. -/
 @[simp]
 theorem shearedTorusPolygonComponentHomologyEquiv_moduleCatKerHomologyClass (C i : Fin 2)
     {d : ℤ} (hd : (i : ℤ) = d)
@@ -630,15 +649,18 @@ section PolygonCells
 
 variable (R) (n k : ℕ) [NeZero n]
 
-/-- **The first page of the cellular sheared torus at a cell.** For `n > 0`, at the position
-`pq = (-j - C, C)` of the cell `i` (the vertices for `i = 0`, the edges for `i = 1`) of the circle
-`C`, in total degree `j = i + λ_C`, the first page is `R`. The band of `C` contains no other circle,
-so the first page there is the homology `Hᵢ` of the cellular chains of `C`
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`), which is `R` by the cell
-coefficient (`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). In the homological
-indexing these are `E¹_(0,0) = E¹_(0,1) = E¹_(1,0) = E¹_(1,1) = R`. Unlike for the one-cell model
-`TauCeti.BottChainData.circleMappingTorusFirstPageEquiv`, the cellular boundaries of the circle
-with `n` vertices do not vanish, and these are classes of cycles rather than chains. -/
+/-- *The first page of the cellular sheared torus at a cell.* For $`n > 0`, at the position
+{lean}`pq = (-j - (C : ℤ), (C : ℤ))` of the cell {lean}`i` (the vertices for $`i = 0`, the edges for
+$`i = 1`) of the circle {lean}`C`, in total degree $`j = i + \lambda_C`, the first page is
+{lean}`R`. The band of {lean}`C` contains no other circle, so the first page there is the homology
+$`H_i` of the cellular chains of {lean}`C`
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`), which is {lean}`R` by the
+cell coefficient ({name}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). In the
+homological indexing these are $`E^1_{0,0} = E^1_{0,1} = E^1_{1,0} = E^1_{1,1} = R`. Unlike for the
+one-cell model
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Examples.CircleMappingTorus.SpectralSequence")}`TauCeti.BottChainData.circleMappingTorusFirstPageEquiv`,
+the cellular boundaries of the circle with {lean}`n` vertices do not vanish, and these are classes
+of cycles rather than chains. -/
 noncomputable def shearedTorusPolygonFirstPageEquiv (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ))) :
     ((shearedTorusPolygonSpectralSequence R n k).page 2).X pq ≃ₗ[R] R :=
@@ -659,10 +681,10 @@ noncomputable def shearedTorusPolygonFirstPageEquiv (C i : Fin 2) (pq : ℤ × �
     (ULift.moduleEquiv ≪≫ₗ shearedTorusPolygonComponentHomologyEquiv R n _ _ C i
       (by rw [hj, shearedTorus_rank]; exact (add_sub_cancel_right _ _).symm))
 
-/-- The identification of the first page of the cellular sheared torus at a cell with `R` is the
-identification with the homology of the cellular chains of the circle
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`), followed by the cell coefficient
-(`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). -/
+/-- The identification of the first page of the cellular sheared torus at a cell with {lean}`R` is
+the identification with the homology of the cellular chains of the circle
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoComponent`), followed by the cell
+coefficient ({name}`TauCeti.BottChainData.shearedTorusPolygonComponentHomologyEquiv`). -/
 theorem shearedTorusPolygonFirstPageEquiv_def (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ))) :
     shearedTorusPolygonFirstPageEquiv R n k C i pq j hj hpq =
@@ -684,10 +706,12 @@ theorem shearedTorusPolygonFirstPageEquiv_def (C i : Fin 2) (pq : ℤ × ℤ) (j
           (by rw [hj, shearedTorus_rank]; exact (add_sub_cancel_right _ _).symm)) :=
   (rfl)
 
-/-- **`E^∞` of the cellular sheared torus at a cell.** For `n > 0`, on every page `r ≥ 2` the
-object at the position `pq = (-j - C, C)` of the cell `i` of the circle `C` is `R`, by the cell
-coefficient on the first page (`TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`), since
-the spectral sequence degenerates there: `E^∞_(0,0) = E^∞_(0,1) = E^∞_(1,0) = E^∞_(1,1) = R`. -/
+/-- *$`E^{\infty}` of the cellular sheared torus at a cell.* For $`n > 0`, on every page $`r \ge 2`
+the object at the position {lean}`pq = (-j - (C : ℤ), (C : ℤ))` of the cell {lean}`i` of the circle
+{lean}`C` is {lean}`R`, by the cell coefficient on the first page
+({name}`TauCeti.BottChainData.shearedTorusPolygonFirstPageEquiv`), since the spectral sequence
+degenerates there: $`E^{\infty}_{0,0} = E^{\infty}_{0,1} = E^{\infty}_{1,0} = E^{\infty}_{1,1} = R`.
+-/
 noncomputable def shearedTorusPolygonPageEquiv (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ))) (r : ℤ) (hr : 2 ≤ r) :
     ((shearedTorusPolygonSpectralSequence R n k).page r).X pq ≃ₗ[R] R :=
@@ -695,8 +719,8 @@ noncomputable def shearedTorusPolygonPageEquiv (C i : Fin 2) (pq : ℤ × ℤ) (
     (circlePolygonBoundary_comp_circlePolygonPrism_add R n k) r hr pq).toLinearEquiv ≪≫ₗ
     shearedTorusPolygonFirstPageEquiv R n k C i pq j hj hpq
 
-/-- The identification of the page `r ≥ 2` of the cellular sheared torus at a cell with `R` is that
-of the first page. -/
+/-- The identification of the page $`r \ge 2` of the cellular sheared torus at a cell with {lean}`R`
+is that of the first page. -/
 @[simp]
 theorem shearedTorusPolygonPageEquiv_apply (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ))) (r : ℤ) (hr : 2 ≤ r)
@@ -717,12 +741,12 @@ theorem shearedTorusPolygonPageEquiv_symm_apply (C i : Fin 2) (pq : ℤ × ℤ) 
         ((shearedTorusPolygonFirstPageEquiv R n k C i pq j hj hpq).symm a) :=
   (rfl)
 
-/-- **The graded pieces of the homology of the cellular sheared torus at the cells.** For `n > 0`,
-at the position `pq = (-j - C, C)` of the cell `i` of the circle `C`, the graded piece
-`F_(C+1) H_j / F_C H_j` of the critical-value filtration of the homology in total degree
-`j = i + λ_C` is `R`, through the page `3` of the spectral sequence. So `H₀ = H₀(C₀) = R`, the
-homology `H₁` is an extension of `H₀(C₁) = R` by `F₁ H₁ = H₁(C₀) = R`, and `H₂ = H₁(C₁) = R`; the
-extension is kept rather than split. -/
+/-- *The graded pieces of the homology of the cellular sheared torus at the cells.* For $`n > 0`, at
+the position {lean}`pq = (-j - (C : ℤ), (C : ℤ))` of the cell {lean}`i` of the circle {lean}`C`, the
+graded piece $`F_{C+1} H_j / F_C H_j` of the critical-value filtration of the homology in total
+degree $`j = i + \lambda_C` is {lean}`R`, through the page $`3` of the spectral sequence. So
+$`H_0 = H_0(C_0) = R`, the homology $`H_1` is an extension of $`H_0(C_1) = R` by
+$`F_1 H_1 = H_1(C_0) = R`, and $`H_2 = H_1(C_1) = R`; the extension is kept rather than split. -/
 noncomputable def shearedTorusPolygonGradedEquiv (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ))) :
     shearedTorusGraded (circlePolygonBoundary R n)
@@ -739,7 +763,7 @@ noncomputable def shearedTorusPolygonGradedEquiv (C i : Fin 2) (pq : ℤ × ℤ)
     shearedTorusPolygonPageEquiv R n k C i pq j hj hpq 3 (by norm_num)
 
 /-- The identification of a graded piece of the homology of the cellular sheared torus at a cell
-with `R` is that of the page `3` of the spectral sequence. -/
+with {lean}`R` is that of the page $`3` of the spectral sequence. -/
 @[simp]
 theorem shearedTorusPolygonGradedEquiv_apply (C i : Fin 2) (pq : ℤ × ℤ) (j : ℤ)
     (hj : j = (i : ℤ) + (C : ℤ)) (hpq : pq = (-j - (C : ℤ), (C : ℤ)))

@@ -9,58 +9,62 @@ public import TauCeti.Geometry.Manifold.Measure.AE
 public import TauCeti.Geometry.Manifold.Measure.Chart.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive continuous density measures on a manifold
 
-A measure `μ` on a manifold `M` is a *positive continuous density measure* when, read in every
+A measure $`\mu` on a manifold $`M` is a _positive continuous density measure_ when, read in every
 preferred chart, it is Haar measure on the model weighted by a strictly positive continuous
-function: the pushforward of `μ` restricted to the source of `extChartAt I x` is
-`w_x(y) dν(y)` on the chart target, with `w_x` continuous and positive there. Riemannian volume
-measures of continuous metrics are examples (`TauCeti.isPositiveDensityMeasure_riemannianVolume`),
-and so is any such measure reweighted by a strictly positive continuous function on `M`. No metric
+function: the pushforward of $`\mu` restricted to the source of $`\operatorname{extChartAt}(I, x)`
+is $`w_x(y)\, d\nu(y)` on the chart target, with $`w_x` continuous and positive there. Riemannian
+volume measures of continuous metrics are examples
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume")}`TauCeti.isPositiveDensityMeasure_riemannianVolume`),
+and so is any such measure reweighted by a strictly positive continuous function on $`M`. No metric
 and no orientation enters the definition.
 
 These measures are the integration measures of first-order analysis on manifolds without a
 preferred metric. Each is locally finite and positive on nonempty open sets. On a Lindelöf
 manifold they agree on every measure-zero question: their null sets are exactly the chartwise null
-sets `TauCeti.IsNullSet`, so their almost-everywhere filters all agree with
-`TauCeti.Manifold.ae I M`.
+sets {name}`TauCeti.IsNullSet`, so their almost-everywhere filters all agree with
+{name}`TauCeti.Manifold.ae` applied to $`I` and $`M`.
 Integrals do depend on the choice, but on a second countable manifold any two of them differ by a
 strictly positive continuous weight.
 
 The general facts about chart pushforwards used here are in
-`TauCeti.Geometry.Manifold.Measure.Chart.Basic`.
+{module}`TauCeti.Geometry.Manifold.Measure.Chart.Basic`.
 
-Like `TauCeti.IsNullSet`, the definition asks for a density with respect to every additive Haar
-measure on the model. One Haar measure suffices
-(`TauCeti.isPositiveDensityMeasure_iff_of_isAddHaarMeasure`), since two of them differ by a
+Like {name}`TauCeti.IsNullSet`, the definition asks for a density with respect to every additive
+Haar measure on the model. One Haar measure suffices
+({forward}`TauCeti.isPositiveDensityMeasure_iff_of_isAddHaarMeasure`), since two of them differ by a
 positive constant factor.
 
 ## Main definitions
 
-* `TauCeti.IsPositiveDensityMeasure I μ`: in every preferred chart, `μ` has a strictly positive
-  continuous density with respect to every additive Haar measure on the model.
+* {forward_lean}`TauCeti.IsPositiveDensityMeasure I μ`: in every preferred chart, $`\mu` has a
+  strictly positive continuous density with respect to every additive Haar measure on the model.
 
 ## Main results
 
-* `TauCeti.IsPositiveDensityMeasure.exists_density`: the chart densities with respect to an
+* {forward}`TauCeti.IsPositiveDensityMeasure.exists_density`: the chart densities with respect to an
   additive Haar measure on the model.
-* `TauCeti.isPositiveDensityMeasure_iff_of_isAddHaarMeasure`: one additive Haar measure on the
-  model suffices to test the definition.
-* `TauCeti.IsPositiveDensityMeasure.measure_eq_zero_iff_image_of_subset`: a subset of a chart
-  source is `μ`-null exactly when its image in the chart is Haar-null.
-* `TauCeti.IsPositiveDensityMeasure.isNullSet_iff_measure_eq_zero`,
-  `TauCeti.IsPositiveDensityMeasure.ae_eq`: on a Lindelöf manifold, the `μ`-null sets are the
-  chartwise null sets, so `ae μ = TauCeti.Manifold.ae I M`.
-* `TauCeti.IsPositiveDensityMeasure.isLocallyFiniteMeasure`,
-  `TauCeti.IsPositiveDensityMeasure.isOpenPosMeasure`: such a measure is locally finite and
+* {forward}`TauCeti.isPositiveDensityMeasure_iff_of_isAddHaarMeasure`: one additive Haar measure on
+  the model suffices to test the definition.
+* {forward}`TauCeti.IsPositiveDensityMeasure.measure_eq_zero_iff_image_of_subset`: a subset of a
+  chart source is $`\mu`-null exactly when its image in the chart is Haar-null.
+* {forward}`TauCeti.IsPositiveDensityMeasure.isNullSet_iff_measure_eq_zero`,
+  {forward}`TauCeti.IsPositiveDensityMeasure.ae_eq`: on a Lindelöf manifold, the $`\mu`-null sets
+  are the chartwise null sets, so $`\operatorname{ae}(\mu) = \operatorname{ae}(I, M)`.
+* {forward}`TauCeti.IsPositiveDensityMeasure.isLocallyFiniteMeasure`,
+  {forward}`TauCeti.IsPositiveDensityMeasure.isOpenPosMeasure`: such a measure is locally finite and
   positive on nonempty open sets.
-* `TauCeti.IsPositiveDensityMeasure.withDensity`: reweighting by a strictly positive continuous
-  function on `M` gives another positive continuous density measure.
-* `TauCeti.IsPositiveDensityMeasure.exists_eq_withDensity`: conversely, on a second countable
-  manifold any two positive continuous density measures differ by a strictly positive continuous
-  weight, `μ' = ρ μ`.
+* {forward}`TauCeti.IsPositiveDensityMeasure.withDensity`: reweighting by a strictly positive
+  continuous function on $`M` gives another positive continuous density measure.
+* {forward}`TauCeti.IsPositiveDensityMeasure.exists_eq_withDensity`: conversely, on a second
+  countable manifold any two positive continuous density measures differ by a strictly positive
+  continuous weight, $`\mu' = \rho \mu`.
 
 ## References
 
@@ -81,20 +85,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableS
   [MeasurableSpace M] {μ : Measure M}
 
 variable (I) in
-/-- A measure on a manifold is a *positive continuous density measure* when in every preferred
-chart it reads as every additive Haar measure `ν` on the model weighted by a strictly positive
-continuous function: the pushforward by `extChartAt I x` of `μ` restricted to the chart source is
-`ν` restricted to the chart target, with a density `y ↦ w y` that is continuous and positive on
-the target. -/
+/-- A measure on a manifold is a _positive continuous density measure_ when in every preferred chart
+it reads as every additive Haar measure $`\nu` on the model weighted by a strictly positive
+continuous function: the pushforward by $`\operatorname{extChartAt}(I, x)` of {lean}`μ` restricted
+to the chart source is $`\nu` restricted to the chart target, with a density $`y \mapsto w y` that
+is continuous and positive on the target. -/
 def IsPositiveDensityMeasure (μ : Measure M) : Prop :=
   ∀ x : M, ∀ (ν : Measure E) [ν.IsAddHaarMeasure], ∃ w : E → ℝ,
     ContinuousOn w (extChartAt I x).target ∧ (∀ y ∈ (extChartAt I x).target, 0 < w y) ∧
     (μ.restrict (extChartAt I x).source).map (extChartAt I x) =
       (ν.restrict (extChartAt I x).target).withDensity fun y ↦ ENNReal.ofReal (w y)
 
-/-- **The chart densities.** In the preferred chart at `x`, a positive continuous density measure
-reads as an additive Haar measure `ν` on the model weighted by a continuous function that is
-positive on the chart target. -/
+/-- *The chart densities.* In the preferred chart at {lean}`x`, a positive continuous density
+measure reads as an additive Haar measure {lean}`ν` on the model weighted by a continuous function
+that is positive on the chart target. -/
 theorem IsPositiveDensityMeasure.exists_density (hμ : IsPositiveDensityMeasure I μ) (x : M)
     (ν : Measure E) [ν.IsAddHaarMeasure] :
     ∃ w : E → ℝ, ContinuousOn w (extChartAt I x).target ∧
@@ -103,7 +107,7 @@ theorem IsPositiveDensityMeasure.exists_density (hμ : IsPositiveDensityMeasure 
         (ν.restrict (extChartAt I x).target).withDensity fun y ↦ ENNReal.ofReal (w y) :=
   hμ x ν
 
-/-- **Haar independence.** A measure on a manifold with a finite-dimensional model is a positive
+/-- *Haar independence.* A measure on a manifold with a finite-dimensional model is a positive
 continuous density measure as soon as it has strictly positive continuous chart densities with
 respect to one additive Haar measure on the model. -/
 theorem isPositiveDensityMeasure_iff_of_isAddHaarMeasure [BorelSpace E] [FiniteDimensional ℝ E]
@@ -196,7 +200,7 @@ theorem IsPositiveDensityMeasure.isNullSet_iff_measure_eq_zero [FiniteDimensiona
     exact (hμ.measure_eq_zero_iff_image_of_subset inter_subset_right ν).mp
       (measure_mono_null inter_subset_left hs)
 
-/-- **Almost everywhere does not depend on the density.** On a Lindelöf manifold, the
+/-- *Almost everywhere does not depend on the density.* On a Lindelöf manifold, the
 almost-everywhere filter of a positive continuous density measure is the filter of complements of
 chartwise null sets. -/
 theorem IsPositiveDensityMeasure.ae_eq [FiniteDimensional ℝ E] [LindelofSpace M]
@@ -231,7 +235,7 @@ theorem IsPositiveDensityMeasure.isLocallyFiniteMeasure [FiniteDimensional ℝ E
 
 /-! ### Comparison of density measures -/
 
-/-- **Reweighting.** A positive continuous density measure multiplied by a strictly positive
+/-- *Reweighting.* A positive continuous density measure multiplied by a strictly positive
 continuous function on the manifold is again a positive continuous density measure: in a chart,
 its density is the old density times the function read in the chart. -/
 theorem IsPositiveDensityMeasure.withDensity (hμ : IsPositiveDensityMeasure I μ) {ρ : M → ℝ}
@@ -277,8 +281,8 @@ private theorem IsPositiveDensityMeasure.exists_restrict_extChartAt_source_eq_wi
   filter_upwards [ae_restrict_mem (measurableSet_extChartAt_target x)] with y hy
   rw [div_mul_cancel₀ _ (hwpos y hy).ne']
 
-/-- **Comparison of density measures.** On a second countable manifold, any two positive
-continuous density measures differ by a strictly positive continuous weight: `μ' = ρ μ`. -/
+/-- *Comparison of density measures.* On a second countable manifold, any two positive
+continuous density measures differ by a strictly positive continuous weight: $`\mu' = \rho \mu`. -/
 theorem IsPositiveDensityMeasure.exists_eq_withDensity [FiniteDimensional ℝ E]
     [SecondCountableTopology M] {μ' : Measure M} (hμ : IsPositiveDensityMeasure I μ)
     (hμ' : IsPositiveDensityMeasure I μ') :

@@ -11,115 +11,138 @@ public import TauCeti.Geometry.Manifold.Morse.Deformation.Homology
 public import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.DiscSpherePair
 public import TauCeti.Topology.VectorBundle.Thom.SegmentHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking the negative disc bundle of a Morse–Bott characteristic map
 
-Let `i : S → M` be a critical submanifold of `f` with critical value `c`, `g` a fibre metric on its
-normal bundle, and `Θ` a Morse–Bott normal form, continuous on the negative disc bundle `D_ε` with
-`f (Θ v) = c + ½ Hessₛ (v, v)` there. For every size `0 < ε' ≤ ε` the restriction of `Θ` to
-`D_ε'` is a characteristic map
-`χ_ε' : (D_ε', S_ε') ⟶ ({f ≤ c + ε'}, {f ≤ c - ε'})`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`), and crossing the
-level is read through it. This file shows that the result does not depend on the size: the
-characteristic maps of sizes `ε'` and `ε` are compatible with the inclusions of sublevel pairs
-across the regular band between the levels `c - ε` and `c - ε'`.
+Let $`i : S \to M` be a critical submanifold of $`f` with critical value $`c`, $`g` a fibre metric
+on its normal bundle, and $`\Theta` a Morse–Bott normal form, continuous on the negative disc bundle
+$`D_{\varepsilon}` with $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there. For
+every size $`0 < \varepsilon' \le \varepsilon` the restriction of $`\Theta` to $`D_{\varepsilon}'`
+is a characteristic map
+$`\chi_{\varepsilon}' : (D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\})`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`), and crossing
+the level is read through it. This file shows that the result does not depend on the size: the
+characteristic maps of sizes $`\varepsilon'` and $`\varepsilon` are compatible with the inclusions
+of sublevel pairs across the regular band between the levels $`c - \varepsilon` and
+$`c - \varepsilon'`.
 
-Write `ρ_ε v = √(-½ Hessₛ (v, v) / ε)` for the gauge on the negative normal spaces `ν⁻` whose disc
-and sphere bundles are `D_ε` and `S_ε`. Scaling by `√(ε / ε')` carries `ρ_ε` back to `ρ_ε'`
-(`IsCriticalSubmanifold.negativeNormalGauge_sqrt_div_smul`), so it is a map of disc-sphere pairs
-`φ : (D_ε', S_ε') ⟶ (D_ε, S_ε)` (`IsCriticalSubmanifold.negativeNormalGaugeRescale`), an
-isomorphism of pairs with inverse the rescaling back
-(`IsCriticalSubmanifold.isIso_negativeNormalGaugeRescale`). The straight
-line from `v` to `√(ε / ε') • v`, read through `Θ`, stays below the level `c` and keeps `S_ε'` in
-`{f ≤ c - ε'}`, so it is a homotopy of maps of pairs into `({f ≤ c + ε}, {f ≤ c - ε'})` between
-`χ_ε'` followed by the inclusion `j` and `φ`, `χ_ε` and the inclusion `k`:
+Write $`\rho_{\varepsilon}(v) = \sqrt{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon}` for
+the gauge on the negative normal spaces $`\nu^-` whose disc and sphere bundles are
+$`D_{\varepsilon}` and $`S_{\varepsilon}`. Scaling by $`\sqrt{\varepsilon / \varepsilon'}` carries
+$`\rho_{\varepsilon}` back to $`\rho_{\varepsilon}'`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGauge_sqrt_div_smul)}`IsCriticalSubmanifold.negativeNormalGauge_sqrt_div_smul`),
+so it is a map of disc-sphere pairs
+$`\varphi : (D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGaugeRescale)}`IsCriticalSubmanifold.negativeNormalGaugeRescale`),
+an isomorphism of pairs with inverse the rescaling back
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_negativeNormalGaugeRescale)}`IsCriticalSubmanifold.isIso_negativeNormalGaugeRescale`).
+The straight line from $`v` to $`\sqrt{\varepsilon / \varepsilon'} \cdot v`, read through $`\Theta`,
+stays below the level $`c` and keeps $`S_{\varepsilon}'` in $`\{f \le c - \varepsilon'\}`, so it is
+a homotopy of maps of pairs into $`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})` between
+$`\chi_{\varepsilon}'` followed by the inclusion $`j` and $`\varphi`, $`\chi_{\varepsilon}` and the
+inclusion $`k`:
 
-`(χ_ε')_* ≫ j_* = φ_* ≫ (χ_ε)_* ≫ k_*`
+$`(\chi_{\varepsilon}')_* \gg j_* = \varphi_* \gg (\chi_{\varepsilon})_* \gg k_*`
 
-(`singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion` and in cohomology
-`singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap`). When the bands
-`f⁻¹[c - ε, c - ε']` and `f⁻¹[c + ε', c + ε]` are compact and free of critical points, `j` and `k`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion)}`singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`
+and in cohomology
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap)}`singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap`).
+When the bands $`f^{-1}[c - \varepsilon, c - \varepsilon']` and
+$`f^{-1}[c + \varepsilon', c + \varepsilon]` are compact and free of critical points, $`j` and $`k`
 induce isomorphisms on relative homology, by the deformation across a regular band.
 
-The disc-sphere pairs are compared with the Thom pair `(ν⁻, ν⁻₀)` of the negative normal bundle by
-the inclusions `ι_ε : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` (`TauCeti.gaugeDiscSpherePairMap`), which induce
-isomorphisms on homology, and `ι_ε ∘ φ` differs from `ι_ε'` by a positive rescaling of each vector.
-So the identifications of the Thom pair homology with the homology across the level through the
-two sizes agree:
+The disc-sphere pairs are compared with the Thom pair $`(\nu^-, \nu^-_0)` of the negative normal
+bundle by the inclusions
+$`\iota_{\varepsilon} : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)`
+({name}`TauCeti.gaugeDiscSpherePairMap`), which induce isomorphisms on homology, and
+$`\iota_{\varepsilon} \circ \varphi` differs from $`\iota_{\varepsilon}'` by a positive rescaling of
+each vector. So the identifications of the Thom pair homology with the homology across the level
+through the two sizes agree:
 
-`(ι_ε')_*⁻¹ ≫ (χ_ε')_* ≫ j_* = (ι_ε)_*⁻¹ ≫ (χ_ε)_* ≫ k_*`
+$`(\iota_{\varepsilon}')_*^{-1} \gg (\chi_{\varepsilon}')_* \gg j_* = (\iota_{\varepsilon})_*^{-1} \gg (\chi_{\varepsilon})_* \gg k_*`
 
-(`inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`, with its
-cohomology counterpart). This is the compatibility of the Morse–Bott attachment with the
-deformation across a regular band: the identification of the homology across a critical level
-with that of the Thom pair of `ν⁻` through a characteristic map does not depend on the size of the
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion)}`inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`,
+with its cohomology counterpart). This is the compatibility of the Morse–Bott attachment with the
+deformation across a regular band: the identification of the homology across a critical level with
+that of the Thom pair of $`\nu^-` through a characteristic map does not depend on the size of the
 disc bundle.
 
-Composed with the Thom isomorphism with coefficients in the orientation local system `o(ν⁻)`, which
-does not see the size either, this says that the twisted readings
-`Hₚ(S; o(ν⁻) ⊗ K) ≅ Hₚ₊ᵣ(D_δ, S_δ; K)` of the two sizes, followed by `χ_δ` and the inclusions,
-agree, over every commutative ring `K` and with no orientation of `ν⁻`
-(`gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap`).
+Composed with the Thom isomorphism with coefficients in the orientation local system $`o(\nu^-)`,
+which does not see the size either, this says that the twisted readings
+$`H_p(S; o(\nu^-) \otimes K) \cong H_{p+r}(D_{\delta}, S_{\delta}; K)` of the two sizes, followed by
+$`\chi_{\delta}` and the inclusions, agree, over every commutative ring $`K` and with no orientation
+of $`\nu^-`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap)}`gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap`).
 
-The same holds for finitely many critical submanifolds `i j` on the level `c` at once, with
-coefficients twisted by the orientation local systems `o(ν⁻ j)` of their negative normal bundles,
-over every commutative ring `K`, `ℤ` included, and with no orientation of the `ν⁻ j`. If the
-characteristic maps of normal forms `Θ j` of size `ε` decompose the homology across the level, so do
-those of every size `ε' ≤ ε`, provided the bands `f⁻¹[c - ε, c - ε']` and `f⁻¹[c + ε', c + ε]` are
-compact and free of critical points
-(`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`, in the namespace
-`TauCeti.SmoothEmbedding`), since the rescalings `φ j` and the inclusions of
-`({f ≤ c + ε'}, {f ≤ c - ε'})` and `({f ≤ c + ε}, {f ≤ c - ε})` into
-`({f ≤ c + ε}, {f ≤ c - ε'})` are then isomorphisms on homology. The resulting identifications
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)`, for the negative
-normal bundles `ν⁻ j` of ranks `|κ j|`
-(`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), and the same for `ε'`, agree after these two inclusions,
-piece by piece through the Thom-pair readings above. Across the regular bands they therefore
-differ exactly by the identification of `H_d({f ≤ c + ε}, {f ≤ c - ε}; K)` with
-`H_d({f ≤ c + ε'}, {f ≤ c - ε'}; K)` that cuts off the regular collars
-(`TauCeti.singularHomologySublevelPairIsoOfCollars`). So Bott's twisted description of the
+The same holds for finitely many critical submanifolds $`i(j)` on the level $`c` at once, with
+coefficients twisted by the orientation local systems $`o(\nu^- j)` of their negative normal
+bundles, over every commutative ring $`K`, $`\mathbb{Z}` included, and with no orientation of the
+$`\nu^- j`. If the characteristic maps of normal forms $`\Theta j` of size $`\varepsilon` decompose
+the homology across the level, so do those of every size $`\varepsilon' \le \varepsilon`, provided
+the bands $`f^{-1}[c - \varepsilon, c - \varepsilon']` and
+$`f^{-1}[c + \varepsilon', c + \varepsilon]` are compact and free of critical points
+({forward (full := TauCeti.SmoothEmbedding.isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le)}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`,
+in the namespace {name}`TauCeti.SmoothEmbedding`), since the rescalings $`\varphi j` and the
+inclusions of $`(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\})` and
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` into
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})` are then isomorphisms on homology. The
+resulting identifications
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`,
+for the negative normal bundles $`\nu^- j` of ranks $`|\kappa j|`
+({name (full := TauCeti.VectorBundleOrientationCover.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`), and the same for $`\varepsilon'`,
+agree after these two inclusions, piece by piece through the Thom-pair readings above. Across the
+regular bands they therefore differ exactly by the identification of
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)` with
+$`H_d(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\}; K)` that cuts off the regular collars
+({name}`TauCeti.singularHomologySublevelPairIsoOfCollars`). So Bott's twisted description of the
 homology across a critical level is compatible with the deformation across regular bands.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGaugeRescale`: the rescaling
-  `(D_ε', S_ε') ⟶ (D_ε, S_ε)`, `v ↦ √(ε / ε') • v`.
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalGaugeRescale`: the rescaling
+  $`(D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})`,
+  $`v \mapsto \sqrt{\varepsilon / \varepsilon'} \cdot v`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
 
-* `singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion` and
-  `singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap`: the
-  characteristic maps of sizes `ε'` and `ε` agree up to the rescaling and the inclusions of sublevel
-  pairs.
-* `inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion` and
-  `singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap_comp_inv`: read on
-  the Thom pair of the negative normal bundle, they agree up to the inclusions.
-* `gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap`:
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion)}`singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap)}`singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap`:
+  the characteristic maps of sizes $`\varepsilon'` and $`\varepsilon` agree up to the rescaling and
+  the inclusions of sublevel pairs.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion)}`inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap_comp_inv)}`singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap_comp_inv`:
+  read on the Thom pair of the negative normal bundle, they agree up to the inclusions.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap)}`gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap`:
   read on the homology of the base with orientation-twisted coefficients, they agree up to the
   inclusions.
 
-In the namespace `TauCeti.SmoothEmbedding`, for finitely many critical submanifolds:
+In the namespace {name}`TauCeti.SmoothEmbedding`, for finitely many critical submanifolds:
 
-* `isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`: if the
-  characteristic maps of size `ε` decompose the homology across the level, so do those of any
-  smaller size across regular bands.
-* The twisted descriptions through the two sizes agree after the inclusions of sublevel pairs
-  into `({f ≤ c + ε}, {f ≤ c - ε'})`:
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le`.
-* `singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_eq_comp`: across regular
-  bands, the twisted description through size `ε` is the one through size `ε'` after cutting off
-  the regular collars.
+* {forward (full := TauCeti.SmoothEmbedding.isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le)}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`:
+  if the characteristic maps of size $`\varepsilon` decompose the homology across the level, so do
+  those of any smaller size across regular bands.
+* The twisted descriptions through the two sizes agree after the inclusions of sublevel pairs into
+  $`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`:
+  {forward (full := TauCeti.SmoothEmbedding.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le`.
+* {forward (full := TauCeti.SmoothEmbedding.singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_eq_comp)}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_eq_comp`:
+  across regular bands, the twisted description through size $`\varepsilon` is the one through size
+  $`\varepsilon'` after cutting off the regular collars.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
 -/
 
@@ -143,8 +166,9 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn} {F' : Type*}
   {Θ : TotalSpace P (fun s ↦ i.isImmersion.NormalSpace s hn) → M} {c ε ε' : ℝ}
 
-/-- Rescaling a negative normal vector by `√(ε / ε')` carries the gauge of the negative disc bundle
-of size `ε` back to the gauge of size `ε'`: `ρ_ε (√(ε / ε') • v) = ρ_ε' v`. -/
+/-- Rescaling a negative normal vector by $`\sqrt{\varepsilon / \varepsilon'}` carries the gauge of
+the negative disc bundle of size {lean}`ε` back to the gauge of size {lean}`ε'`:
+$`\rho_{\varepsilon} (\sqrt{\varepsilon / \varepsilon'} \cdot v) = \rho_{\varepsilon}' v`. -/
 theorem negativeNormalGauge_sqrt_div_smul (hε' : 0 < ε') (hε : 0 < ε)
     (v : TotalSpace F' fun s ↦ h.negativeNormalSpace hn g s) :
     h.negativeNormalGauge hn g F' ε (TotalSpace.mk' F' v.proj (√(ε / ε') • v.snd)) =
@@ -161,13 +185,14 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J 1 S]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
 variable (hn h g F') in
-/-- **Rescaling the negative disc-sphere pair from size `ε'` to size `ε`.** Give the negative
-normal spaces `ν⁻` the topology of a subspace of the normal bundle. For `ε, ε' > 0`, scaling every
-vector by `√(ε / ε')` maps the disc-sphere pair `(D_ε', S_ε')` of the gauge
-`IsCriticalSubmanifold.negativeNormalGauge` of size `ε'` onto that of size `ε`, since it carries
-the one gauge to the other (`IsCriticalSubmanifold.negativeNormalGauge_sqrt_div_smul`). It is the
-map of disc-sphere pairs `TauCeti.gaugeDiscSpherePairMapOfFiberwise` of this scalar
-multiplication. -/
+/-- *Rescaling the negative disc-sphere pair from size {lean}`ε'` to size {lean}`ε`.* Give the
+negative normal spaces $`\nu^-` the topology of a subspace of the normal bundle. For
+$`\varepsilon, \varepsilon' > 0`, scaling every vector by $`\sqrt{\varepsilon / \varepsilon'}` maps
+the disc-sphere pair $`(D_{\varepsilon}', S_{\varepsilon}')` of the gauge
+{name}`IsCriticalSubmanifold.negativeNormalGauge` of size {lean}`ε'` onto that of size {lean}`ε`,
+since it carries the one gauge to the other
+({name}`IsCriticalSubmanifold.negativeNormalGauge_sqrt_div_smul`). It is the map of disc-sphere
+pairs {name}`TauCeti.gaugeDiscSpherePairMapOfFiberwise` of this scalar multiplication. -/
 def negativeNormalGaugeRescale
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hε : 0 < ε) :
@@ -206,10 +231,11 @@ theorem coe_negativeNormalGaugeRescale_snd_apply
   letI := subbundleTopology P (F' := F') (h.negativeNormalSpace hn g)
   coe_gaugeDiscSpherePairMapOfFiberwise_snd_apply _ _
 
-/-- The rescaling of the negative disc-sphere pair from size `ε'` to size `ε` is an isomorphism of
-pairs, with inverse the rescaling by `√(ε / ε')⁻¹ = √(ε' / ε)`: it is the forward map of the
-isomorphism of disc-sphere pairs of the fibrewise scalar multiplication
-(`TauCeti.gaugeDiscSpherePairIsoOfFiberwise`). -/
+/-- The rescaling of the negative disc-sphere pair from size {lean}`ε'` to size {lean}`ε` is an
+isomorphism of pairs, with inverse the rescaling by
+$`\sqrt{\varepsilon / \varepsilon'}^{-1} = \sqrt{\varepsilon' / \varepsilon}`: it is the forward map
+of the isomorphism of disc-sphere pairs of the fibrewise scalar multiplication
+({name}`TauCeti.gaugeDiscSpherePairIsoOfFiberwise`). -/
 theorem isIso_negativeNormalGaugeRescale
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hε : 0 < ε) :
@@ -242,8 +268,9 @@ theorem isIso_negativeNormalGaugeRescale
 
 /-! ### Comparing the characteristic maps of two sizes -/
 
-/-- For `ε' ≤ ε` and `τ ∈ [0, 1]`, the factor `1 - τ + τ √(ε / ε')` lies between `1` and
-`√(ε / ε')`. -/
+/-- For $`\varepsilon' \le \varepsilon` and $`\tau \in [0, 1]`, the factor
+$`1 - \tau + \tau \sqrt{\varepsilon / \varepsilon'}` lies between $`1` and
+$`\sqrt{\varepsilon / \varepsilon'}`. -/
 private theorem one_le_shrinkFactor_and_le (hε' : 0 < ε') (hεε' : ε' ≤ ε) (τ : unitInterval) :
     1 ≤ 1 - (τ : ℝ) + τ * √(ε / ε') ∧ 1 - (τ : ℝ) + τ * √(ε / ε') ≤ √(ε / ε') := by
   have ht : 1 ≤ √(ε / ε') := Real.one_le_sqrt.2 ((one_le_div hε').2 hεε')
@@ -251,8 +278,8 @@ private theorem one_le_shrinkFactor_and_le (hε' : 0 < ε') (hεε' : ε' ≤ ε
   constructor <;> nlinarith
 
 variable (hn h g F' ε ε') in
-/-- The fibrewise straight line from `v` to `√(ε / ε') • v`, for `v` in the disc bundle of the
-gauge of size `ε'`, as a path of normal vectors. -/
+/-- The fibrewise straight line from $`v` to $`\sqrt{\varepsilon / \varepsilon'} \cdot v`, for $`v`
+in the disc bundle of the gauge of size {lean}`ε'`, as a path of normal vectors. -/
 private def shrinkPath
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') :
     letI := subbundleTopology P (F' := F') (h.negativeNormalSpace hn g)
@@ -277,7 +304,8 @@ private theorem shrinkPath_apply
       ((1 - (p.1 : ℝ) + p.1 * √(ε / ε')) • (p.2.val.snd : i.isImmersion.NormalSpace _ hn)) :=
   fun _ ↦ (rfl)
 
-/-- Along the straight line from `v ∈ D_ε'` to `√(ε / ε') • v`, the vector stays in `D_ε`. -/
+/-- Along the straight line from $`v \in D_{\varepsilon}'` to
+$`\sqrt{\varepsilon / \varepsilon'} \cdot v`, the vector stays in $`D_{\varepsilon}`. -/
 private theorem shrinkPath_mem_negativeDiscBundle
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) :
@@ -291,8 +319,9 @@ private theorem shrinkPath_mem_negativeDiscBundle
     ((mem_gaugeDiscBundle_negativeNormalGauge hn hε').1 p.2.property)
 
 variable (hn h g F') in
-/-- The straight line from `v` to `√(ε / ε') • v`, read through a Morse–Bott normal form `Θ` on
-`D_ε`. It stays below the critical level, so in `{f ≤ c + ε}`. -/
+/-- The straight line from $`v` to $`\sqrt{\varepsilon / \varepsilon'} \cdot v`, read through a
+Morse–Bott normal form {lean}`Θ` on $`D_{\varepsilon}`. It stays below the critical level, so in
+$`\{f \le c + \varepsilon\}`. -/
 private def shrinkHomotopyMap
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -317,8 +346,10 @@ private theorem coe_shrinkHomotopyMap_apply
       Θ (h.shrinkPath hn g F' ε ε' hdim p) :=
   fun _ ↦ (rfl)
 
-/-- The straight line from `v` to `√(ε / ε') • v`, read through the normal form, keeps the sphere
-bundle `S_ε'` in the lower sublevel `{f ≤ c - ε'}`. -/
+/-- The straight line from {lean}`v` to $`\sqrt{\varepsilon / \varepsilon'} \cdot v`, read through
+the normal form, keeps the sphere bundle $`S_{\varepsilon}'` in the lower sublevel
+$`\{f \le c - \varepsilon'\}`.
+-/
 private theorem shrinkHomotopyMap_mem_sublevel
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -343,12 +374,16 @@ private theorem shrinkHomotopyMap_mem_sublevel
     linarith
   nlinarith [hH]
 
-/-- **The characteristic maps of two sizes are homotopic up to the regular band.** For
-`0 < ε' ≤ ε`, the characteristic map `χ_ε'` followed by the inclusion
-`j : ({f ≤ c + ε'}, {f ≤ c - ε'}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε'})` is homotopic, as a map of pairs,
-to the rescaling `(D_ε', S_ε') ⟶ (D_ε, S_ε)` followed by `χ_ε` and the inclusion
-`k : ({f ≤ c + ε}, {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε'})`, through the straight line from `v`
-to `√(ε / ε') • v` read through `Θ`. -/
+/-- *The characteristic maps of two sizes are homotopic up to the regular band.* For
+$`0 < \varepsilon' \le \varepsilon`, the characteristic map $`\chi_{\varepsilon}'` followed by the
+inclusion
+$`j : (\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`
+is homotopic, as a map of pairs, to the rescaling
+$`(D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})` followed
+by $`\chi_{\varepsilon}` and the inclusion
+$`k : (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`,
+through the straight line from $`v` to $`\sqrt{\varepsilon / \varepsilon'} \cdot v` read through
+{lean}`Θ`. -/
 private theorem nonempty_homotopy_negativeDiscCharacteristicMap
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -390,16 +425,20 @@ private theorem nonempty_homotopy_negativeDiscCharacteristicMap
   · rw [coe_negativeNormalGaugeRescale_fst_apply hdim hε' (hε'.trans_le hεε') v]
     simp [shrinkPath_apply]
 
-/-- **The characteristic maps of two sizes agree on homology up to the regular band.** Let `i` be a
-critical submanifold of `f`, `g` a fibre metric on its normal bundle, and `Θ` continuous on the
-negative disc bundle `D_ε` with `f (Θ v) = c + ½ Hessₛ (v, v)` there. Give the negative normal
-spaces the topology of a subspace of the normal bundle. For `0 < ε' ≤ ε`, the characteristic map
-`χ_ε'` of `Θ` on `D_ε'`, followed by the inclusion
-`j : ({f ≤ c + ε'}, {f ≤ c - ε'}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε'})`, induces on relative singular
-homology the map induced by the rescaling `φ : (D_ε', S_ε') ⟶ (D_ε, S_ε)`, `v ↦ √(ε / ε') • v`,
-followed by the characteristic map `χ_ε` of `Θ` on `D_ε` and the inclusion
-`k : ({f ≤ c + ε}, {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε'})`:
-`(χ_ε')_* ≫ j_* = φ_* ≫ (χ_ε)_* ≫ k_*`. -/
+/-- *The characteristic maps of two sizes agree on homology up to the regular band.* Let {lean}`i`
+be a critical submanifold of {lean}`f`, {lean}`g` a fibre metric on its normal bundle, and {lean}`Θ`
+continuous on the negative disc bundle $`D_{\varepsilon}` with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there. Give the negative normal
+spaces the topology of a subspace of the normal bundle. For $`0 < \varepsilon' \le \varepsilon`, the
+characteristic map $`\chi_{\varepsilon}'` of {lean}`Θ` on $`D_{\varepsilon}'`, followed by the
+inclusion
+$`j : (\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`,
+induces on relative singular homology the map induced by the rescaling
+$`\varphi : (D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})`,
+$`v \mapsto \sqrt{\varepsilon / \varepsilon'} \cdot v`, followed by the characteristic map
+$`\chi_{\varepsilon}` of {lean}`Θ` on $`D_{\varepsilon}` and the inclusion
+$`k : (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`:
+$`(\chi_{\varepsilon}')_* \gg j_* = \varphi_* \gg (\chi_{\varepsilon})_* \gg k_*`. -/
 theorem singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -425,9 +464,10 @@ theorem singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclu
   simp only [← TopPair.singularHomologyMap_comp]
   exact H.congr_singularHomologyMap R k
 
-/-- **The characteristic maps of two sizes agree on cohomology up to the regular band.** Under the
-hypotheses of `singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`, on
-relative singular cohomology `j^* ≫ (χ_ε')^* = k^* ≫ (χ_ε)^* ≫ φ^*`. -/
+/-- *The characteristic maps of two sizes agree on cohomology up to the regular band.* Under the
+hypotheses of {name}`singularHomologyMap_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`,
+on relative singular cohomology
+$`j^* \gg (\chi_{\varepsilon}')^* = k^* \gg (\chi_{\varepsilon})^* \gg \varphi^*`. -/
 theorem singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hε' : 0 < ε')
     (hεε' : ε' ≤ ε) (hΘc : ContinuousOn Θ (h.negativeDiscBundle hn P g ε))
@@ -457,9 +497,10 @@ theorem singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteris
 
 /-! ### Reading the characteristic maps on the Thom pair -/
 
-/-- Followed by the inclusion into the Thom pair `(ν⁻, ν⁻₀)`, the rescaling
-`(D_ε', S_ε') ⟶ (D_ε, S_ε)` induces on homology the inclusion of `(D_ε', S_ε')`: the two maps
-into the Thom pair differ by a positive rescaling of each vector. -/
+/-- Followed by the inclusion into the Thom pair $`(\nu^-, \nu^-_0)`, the rescaling
+$`(D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})` induces
+on homology the inclusion of $`(D_{\varepsilon}', S_{\varepsilon}')`: the two maps into the Thom
+pair differ by a positive rescaling of each vector. -/
 private theorem singularHomologyMap_negativeNormalGaugeRescale_comp_gaugeDiscSpherePairMap
     (hk : 1 ≤ n) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) 2 f (i s))
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {κ : Type*} [Finite κ]
@@ -495,8 +536,9 @@ private theorem singularHomologyMap_negativeNormalGaugeRescale_comp_gaugeDiscSph
   exact (gaugeDiscSpherePairMap_fst_apply _ _).trans
     (coe_negativeNormalGaugeRescale_fst_apply hdim hε' hε x)
 
-/-- Followed by the inclusion into the Thom pair `(ν⁻, ν⁻₀)`, the rescaling
-`(D_ε', S_ε') ⟶ (D_ε, S_ε)` induces on cohomology the inclusion of `(D_ε', S_ε')`. -/
+/-- Followed by the inclusion into the Thom pair $`(\nu^-, \nu^-_0)`, the rescaling
+$`(D_{\varepsilon}', S_{\varepsilon}') \longrightarrow (D_{\varepsilon}, S_{\varepsilon})` induces
+on cohomology the inclusion of $`(D_{\varepsilon}', S_{\varepsilon}')`. -/
 private theorem singularCohomologyMap_gaugeDiscSpherePairMap_comp_negativeNormalGaugeRescale
     (hk : 1 ≤ n) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) 2 f (i s))
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {κ : Type*} [Finite κ]
@@ -532,20 +574,25 @@ private theorem singularCohomologyMap_gaugeDiscSpherePairMap_comp_negativeNormal
   exact (gaugeDiscSpherePairMap_fst_apply _ _).trans
     (coe_negativeNormalGaugeRescale_fst_apply hdim hε' hε x)
 
-/-- **The Thom-pair readings of the characteristic maps of two sizes agree.** Let `i` be a critical
-submanifold of a function `f` which is `C²` along it, with a fibre metric `g` on its normal bundle,
-and suppose that the negative normal spaces have continuous local frames indexed by `κ`, so that
-they form a vector bundle `ν⁻`. Let `Θ` be continuous on the negative disc bundle `D_ε` with
-`f (Θ v) = c + ½ Hessₛ (v, v)` there, and `0 < ε' ≤ ε`. The inclusions
-`ι_ε : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` of the negative disc-sphere pairs into the Thom pair induce
-isomorphisms on homology, and the identifications of `Hₖ(ν⁻, ν⁻₀)` with the homology across the
-level through the characteristic maps `χ_ε'` and `χ_ε` agree in
-`Hₖ({f ≤ c + ε}, {f ≤ c - ε'})`:
+/-- *The Thom-pair readings of the characteristic maps of two sizes agree.* Let {lean}`i` be a
+critical submanifold of a function {lean}`f` which is $`C^2` along it, with a fibre metric {lean}`g`
+on its normal bundle, and suppose that the negative normal spaces have continuous local frames
+indexed by {lean}`κ`, so that they form a vector bundle $`\nu^-`. Let {lean}`Θ` be continuous on the
+negative disc bundle $`D_{\varepsilon}` with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there, and
+$`0 < \varepsilon' \le \varepsilon`. The inclusions
+$`\iota_{\varepsilon} : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` of the
+negative disc-sphere pairs into the Thom pair induce isomorphisms on homology, and the
+identifications of $`H_k(\nu^-, \nu^-_0)` with the homology across the level through the
+characteristic maps $`\chi_{\varepsilon}'` and $`\chi_{\varepsilon}` agree in
+$`H_k(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`:
 
-`(ι_ε')_*⁻¹ ≫ (χ_ε')_* ≫ j_* = (ι_ε)_*⁻¹ ≫ (χ_ε)_* ≫ k_*`,
+$`(\iota_{\varepsilon}')_*^{-1} \gg (\chi_{\varepsilon}')_* \gg j_* = (\iota_{\varepsilon})_*^{-1} \gg (\chi_{\varepsilon})_* \gg k_*`,
 
-where `j` and `k` are the inclusions of `({f ≤ c + ε'}, {f ≤ c - ε'})` and
-`({f ≤ c + ε}, {f ≤ c - ε})` into `({f ≤ c + ε}, {f ≤ c - ε'})`. -/
+where $`j` and {lean}`k` are the inclusions of
+$`(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\})` and
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` into
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\})`. -/
 theorem inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion
     (hk : 1 ≤ n) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) 2 f (i s))
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {κ : Type*} [Finite κ]
@@ -590,12 +637,16 @@ theorem inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevel
     ← singularHomologyMap_negativeNormalGaugeRescale_comp_gaugeDiscSpherePairMap hk hf hdim hV hε'
       (hε'.trans_le hεε'), Category.assoc, IsIso.hom_inv_id_assoc]
 
-/-- **The Thom-pair readings of the characteristic maps of two sizes agree in cohomology.** Under
-the hypotheses of
-`inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`, the
-inclusions `ι_ε : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` induce isomorphisms on cohomology, and
-`j^* ≫ (χ_ε')^* ≫ (ι_ε')^*⁻¹ = k^* ≫ (χ_ε)^* ≫ (ι_ε)^*⁻¹` as maps
-`Hᵏ({f ≤ c + ε}, {f ≤ c - ε'}) ⟶ Hᵏ(ν⁻, ν⁻₀)`. -/
+/-- *The Thom-pair readings of the characteristic maps of two sizes agree in cohomology.* Under the
+hypotheses of
+{name}`inv_singularHomologyMap_comp_negativeDiscCharacteristicMap_comp_sublevelPairInclusion`, the
+inclusions
+$`\iota_{\varepsilon} : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` induce
+isomorphisms on cohomology, and
+$`j^* \gg (\chi_{\varepsilon}')^* \gg ((\iota_{\varepsilon}')^*)^{-1} = k^* \gg (\chi_{\varepsilon})^* \gg ((\iota_{\varepsilon})^*)^{-1}`
+as maps
+$`H^k(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\}) \longrightarrow H^k(\nu^-, \nu^-_0)`.
+-/
 theorem singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteristicMap_comp_inv
     (hk : 1 ≤ n) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) 2 f (i s))
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') {κ : Type*} [Finite κ]
@@ -660,16 +711,21 @@ theorem singularCohomologyMap_sublevelPairInclusion_comp_negativeDiscCharacteris
 
 /-! ### Reading the characteristic maps with orientation-twisted coefficients -/
 
-/-- **The twisted readings of the characteristic maps of two sizes agree.** Let `i` be a critical
-submanifold of a function `f` which is `C²` along it, with a fibre metric `g` on its normal bundle,
-and suppose that the negative normal spaces have continuous local frames indexed by `κ`, so that
-they form a vector bundle `ν⁻` of rank `r = |κ|`. Let `Θ` be continuous on the negative disc bundle
-`D_ε` with `f (Θ v) = c + ½ Hessₛ (v, v)` there, `0 < ε' ≤ ε`, and `K` a commutative ring, for
-instance `ℤ`. Read `Hₚ₊ᵣ(D_δ, S_δ; K)` as `Hₚ(S; o(ν⁻) ⊗ K)` for `δ = ε'` and `δ = ε`
-(`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`).
-Then the two resulting maps `Hₚ(S; o(ν⁻) ⊗ K) ⟶ Hₚ₊ᵣ({f ≤ c + ε}, {f ≤ c - ε'}; K)`, through the
-characteristic maps `χ_ε'` and `χ_ε` followed by the inclusions `j` and `k` of
-`({f ≤ c + ε'}, {f ≤ c - ε'})` and `({f ≤ c + ε}, {f ≤ c - ε})`, agree. No orientation of `ν⁻` is
+/-- *The twisted readings of the characteristic maps of two sizes agree.* Let {lean}`i` be a
+critical submanifold of a function {lean}`f` which is $`C^2` along it, with a fibre metric {lean}`g`
+on its normal bundle, and suppose that the negative normal spaces have continuous local frames
+indexed by {lean}`κ`, so that they form a vector bundle $`\nu^-` of rank $`r = |\kappa|`. Let
+{lean}`Θ` be continuous on the negative disc bundle $`D_{\varepsilon}` with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there,
+$`0 < \varepsilon' \le \varepsilon`, and {lean}`K` a commutative ring, for instance $`\mathbb{Z}`.
+Read $`H_{p+r}(D_{\delta}, S_{\delta}; K)` as $`H_p(S; o(\nu^-) \otimes K)` for
+$`\delta = \varepsilon'` and $`\delta = \varepsilon`
+({name}`TauCeti.VectorBundleOrientationCover.gaugeDiscSpherePairSingularHomologyIsoTwistedHomology`).
+Then the two resulting maps
+$`H_p(S; o(\nu^-) \otimes K) \longrightarrow H_{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\}; K)`,
+through the characteristic maps $`\chi_{\varepsilon}'` and $`\chi_{\varepsilon}` followed by the
+inclusions $`j` and $`k` of $`(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\})` and
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`, agree. No orientation of $`\nu^-` is
 assumed. -/
 theorem
     gaugeDiscSpherePairSingularHomologyIsoTwistedHomology_inv_comp_negativeDiscCharacteristicMap
@@ -765,20 +821,24 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (K : Type u) [CommRing K] (o : ∀ j, Orientation ℝ (κ j → ℝ) (Fin (Fintype.card (κ j))))
 
 include hV in
-/-- **The twisted homology across a level of several Morse–Bott submanifolds does not depend on
-the size of the negative disc bundles.** Let `i j` be finitely many critical submanifolds of a
-function `f` which is `C²` along them, with fibre metrics `g j` on their normal bundles, and suppose
-that the negative normal spaces have continuous local frames indexed by `κ j`, so that they form
-vector bundles `ν⁻ j` of ranks `|κ j|`. Let `Θ j` be continuous on the negative disc bundles
-`D_ε j` with `f (Θ j v) = c + ½ Hessₛ (v, v)` there, and `0 < ε' ≤ ε`. Suppose that the
-characteristic maps of the `Θ j` of both sizes decompose the homology across the level in degree
-`d`, so that, over a commutative ring `K`,
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)`
-(`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), and likewise for `ε'`. Then the inverses of these
-identifications agree in `H_d({f ≤ c + ε}, {f ≤ c - ε'}; K)`: followed by the maps induced by the
-inclusions of `({f ≤ c + ε'}, {f ≤ c - ε'})` and of `({f ≤ c + ε}, {f ≤ c - ε})`, they are the same
-map. No orientation of the bundles `ν⁻ j` is assumed. -/
+/-- *The twisted homology across a level of several Morse–Bott submanifolds does not depend on the
+size of the negative disc bundles.* Let $`i(j)` be finitely many critical submanifolds of a function
+{lean}`f` which is $`C^2` along them, with fibre metrics $`g(j)` on their normal bundles, and
+suppose that the negative normal spaces have continuous local frames indexed by $`\kappa j`, so that
+they form vector bundles $`\nu^- j` of ranks $`|\kappa j|`. Let $`\Theta j` be continuous on the
+negative disc bundles $`D_{\varepsilon} j` with
+$`f((\Theta j)(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there, and
+$`0 < \varepsilon' \le \varepsilon`. Suppose that the characteristic maps of the $`\Theta j` of both
+sizes decompose the homology across the level in degree {lean}`d`, so that, over a commutative ring
+{lean}`K`,
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`
+({name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs`, in the namespace
+{name}`TauCeti.VectorBundleOrientationCover`), and likewise for {lean}`ε'`. Then the inverses of
+these identifications agree in $`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon'\}; K)`:
+followed by the maps induced by the inclusions of
+$`(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\})` and of
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`, they are the same map. No orientation of
+the bundles $`\nu^- j` is assumed. -/
 theorem
     singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le
     [Finite ι] (hf : ∀ j s, ContMDiffAt I 𝓘(ℝ) 2 f (i j s)) (d : ℕ)
@@ -872,15 +932,17 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (K : Type u) [CommRing K] (o : ∀ j, Orientation ℝ (κ j → ℝ) (Fin (Fintype.card (κ j))))
 
 include hdim in
-/-- **The characteristic maps of smaller negative disc bundles still decompose the homology across
-the level.** Let `i j` be finitely many critical submanifolds of a smooth function `f`, with fibre
-metrics `g j` on their normal bundles, and give the total space of the negative normal spaces,
-labelled by any model fibre `F'' j`, the topology of a subspace of the normal bundle. Let `Θ j` be
-continuous on the negative disc bundles `D_ε j` with `f (Θ j v) = c + ½ Hessₛ (v, v)` there, let
-`0 < ε' ≤ ε`, and let the bands
-`f⁻¹[c - ε, c - ε']` and `f⁻¹[c + ε', c + ε]` be compact and free of critical points. If the
-characteristic maps of the `Θ j` of size `ε` together induce an isomorphism
-`⨁ j, H_d(D_ε j, S_ε j) ≅ H_d({f ≤ c + ε}, {f ≤ c - ε})`, then so do those of size `ε'`. -/
+/-- *The characteristic maps of smaller negative disc bundles still decompose the homology across
+the level.* Let $`i(j)` be finitely many critical submanifolds of a smooth function {lean}`f`, with
+fibre metrics $`g(j)` on their normal bundles, and give the total space of the negative normal
+spaces, labelled by any model fibre $`F''(j)`, the topology of a subspace of the normal bundle. Let
+$`\Theta j` be continuous on the negative disc bundles $`D_{\varepsilon} j` with
+$`f((\Theta j)(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there, let
+$`0 < \varepsilon' \le \varepsilon`, and let the bands $`f^{-1}[c - \varepsilon, c - \varepsilon']`
+and $`f^{-1}[c + \varepsilon', c + \varepsilon]` be compact and free of critical points. If the
+characteristic maps of the $`\Theta j` of size {lean}`ε` together induce an isomorphism
+$`\bigoplus_j H_d(D_{\varepsilon} j, S_{\varepsilon} j) \cong H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`,
+then so do those of size {lean}`ε'`. -/
 theorem isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le
     [Finite ι] (F'' : ι → Type*) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hcompact₁ : IsCompact (f ⁻¹' Icc (c - ε) (c - ε')))
@@ -950,19 +1012,21 @@ theorem isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of
     (TopPair.singularHomologyMap jm R d)
 
 include hV in
-/-- **The twisted homology across a level of several Morse–Bott submanifolds is compatible with
-the deformation across regular bands.** In the setting of
-`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le`,
-let `f` be smooth and let the bands `f⁻¹[c - ε, c - ε']` and `f⁻¹[c + ε', c + ε]` be compact and
-free of critical points. If the characteristic maps of size `ε` decompose the homology across the
-level in degree `d`, so do those of size `ε'`
-(`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`), and the
+/-- *The twisted homology across a level of several Morse–Bott submanifolds is compatible with the
+deformation across regular bands.* In the setting of
+{name}`singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_inv_comp_eq_inv_comp_of_le`,
+let {lean}`f` be smooth and let the bands $`f^{-1}[c - \varepsilon, c - \varepsilon']` and
+$`f^{-1}[c + \varepsilon', c + \varepsilon]` be compact and free of critical points. If the
+characteristic maps of size {lean}`ε` decompose the homology across the level in degree {lean}`d`,
+so do those of size {lean}`ε'`
+({name}`isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap_of_le`), and the
 identification
-`H_d({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ ⨁_{|κ j| ≤ d} H_{d - |κ j|}(S j; o(ν⁻ j) ⊗ K)` through the
-characteristic maps of size `ε` is the identification of `H_d({f ≤ c + ε}, {f ≤ c - ε}; K)` with
-`H_d({f ≤ c + ε'}, {f ≤ c - ε'}; K)` obtained by cutting off these regular collars
-(`TauCeti.singularHomologySublevelPairIsoOfCollars`), followed by the identification through the
-characteristic maps of size `ε'`. -/
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong \bigoplus_{|\kappa j| \le d} H_{d - |\kappa j|}(S j; o(\nu^- j) \otimes K)`
+through the characteristic maps of size {lean}`ε` is the identification of
+$`H_d(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K)` with
+$`H_d(\{f \le c + \varepsilon'\}, \{f \le c - \varepsilon'\}; K)` obtained by cutting off these
+regular collars ({name}`TauCeti.singularHomologySublevelPairIsoOfCollars`), followed by the
+identification through the characteristic maps of size {lean}`ε'`. -/
 theorem singularHomologyIsoBiproductTwistedHomologyOfGaugeDiscSpherePairs_hom_eq_comp
     [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hcompact₁ : IsCompact (f ⁻¹' Icc (c - ε) (c - ε')))

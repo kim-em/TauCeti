@@ -11,88 +11,102 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Map
 import TauCeti.Geometry.Manifold.Morse.Submersion
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Map
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative normal bundles of Morse–Bott submanifolds along maps
 
-Let `σ : M → M'` be a map between boundaryless manifolds, `f : M' → ℝ`, and let `i : S → M` and
-`i' : S → M'` be embeddings of the same manifold with `σ ∘ i = i'`, such that `i` is a
-nondegenerate critical submanifold of `f ∘ σ` and `i'` one of `f`. The main case is a
-diffeomorphism `σ`, which carries the critical submanifolds of `f ∘ σ` to those of `f`. This file
-shows that the negative normal bundles of `i` and `i'`, and their orientation local systems, agree,
-when `σ` is smooth enough and its differential is surjective at the points of `i`.
+Let $`\sigma : M \to M'` be a map between boundaryless manifolds, $`f : M' \to \mathbb{R}`, and let
+$`i : S \to M` and $`i' : S \to M'` be embeddings of the same manifold with $`\sigma \circ i = i'`,
+such that $`i` is a nondegenerate critical submanifold of $`f \circ \sigma` and $`i'` one of $`f`.
+The main case is a diffeomorphism $`\sigma`, which carries the critical submanifolds of
+$`f \circ \sigma` to those of $`f`. This file shows that the negative normal bundles of $`i` and
+$`i'`, and their orientation local systems, agree, when $`\sigma` is smooth enough and its
+differential is surjective at the points of $`i`.
 
-The differential of `σ` induces a map of normal bundles (`TauCeti.SmoothEmbedding.normalMap`),
-which carries the normal Hessian of `f` along `i'` back to the normal Hessian of `f ∘ σ` along `i`
-by the second-order chain rule at a critical point
-(`IsCriticalSubmanifold.normalHessian_normalMap`, in the namespace `TauCeti.SmoothEmbedding`).
-So the Morse indices along `i` and `i'` agree
-(`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`), and for fibre metrics `g` on the normal bundle
-of `i` and `g'` on that of `i'`, following the normal map by the projection onto the negative
-normal space of `g'` along the positive one is a linear isomorphism `ν⁻_g(i) ≃ ν⁻_{g'}(i')` on each
-fibre (`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp`): the normal Hessian of
-`i'` is negative definite on the image of `ν⁻_g(i)` and positive definite on the positive normal
-space of `g'`. The two metrics need not correspond under `σ`. When `σ` is `C^{k+2}`, `f` is
-`C^{k+2}` along `i'` and the metrics are `C^k`, these isomorphisms form a `C^k` diffeomorphism of
-the total spaces of the negative normal bundles
-(`IsNondegenerateCriticalSubmanifold.exists_bundleDiffeomorph_negativeNormalSpace_of_comp`). Hence
-the orientation local systems `o(ν⁻)` of the two negative normal bundles are isomorphic, whatever
-local frames define their bundle structures
-(`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp`); when the
-fibrewise isomorphisms are continuous, for instance for metrics corresponding under `dσ`, this is
-the inverse of the isomorphism of orientation local systems that they induce
-(`negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm`, in the
-namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). One bundle is orientable
-exactly when the other is (`nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp`, in
-the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+The differential of $`\sigma` induces a map of normal bundles
+({name}`TauCeti.SmoothEmbedding.normalMap`), which carries the normal Hessian of $`f` along $`i'`
+back to the normal Hessian of $`f \circ \sigma` along $`i` by the second-order chain rule at a
+critical point
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_normalMap)}`IsCriticalSubmanifold.normalHessian_normalMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). So the Morse indices along $`i` and $`i'` agree
+({name}`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`), and for fibre metrics $`g` on the normal
+bundle of $`i` and $`g'` on that of $`i'`, following the normal map by the projection onto the
+negative normal space of $`g'` along the positive one is a linear isomorphism
+$`\nu^-_g(i) \simeq \nu^-_{g'}(i')` on each fibre
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp`):
+the normal Hessian of $`i'` is negative definite on the image of $`\nu^-_g(i)` and positive definite
+on the positive normal space of $`g'`. The two metrics need not correspond under $`\sigma`. When
+$`\sigma` is $`C^{k+2}`, $`f` is $`C^{k+2}` along $`i'` and the metrics are $`C^k`, these
+isomorphisms form a $`C^k` diffeomorphism of the total spaces of the negative normal bundles
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_bundleDiffeomorph_negativeNormalSpace_of_comp)}`IsNondegenerateCriticalSubmanifold.exists_bundleDiffeomorph_negativeNormalSpace_of_comp`).
+Hence the orientation local systems $`o(\nu^-)` of the two negative normal bundles are isomorphic,
+whatever local frames define their bundle structures
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp)}`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp`);
+when the fibrewise isomorphisms are continuous, for instance for metrics corresponding under
+$`d\sigma`, this is the inverse of the isomorphism of orientation local systems that they induce
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm)}`negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). One bundle is
+orientable exactly when the other is
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp)}`nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 Across a critical level, the relative homology of the sublevels is the homology of the critical
 submanifolds twisted by these orientation local systems and shifted by their indices. So the
 isomorphisms of orientation local systems here identify the twisted homology of the critical
-submanifolds of `f ∘ σ` with that of the corresponding critical submanifolds of `f`, over every
-ring, as the diffeomorphism invariance of the critical-band spectral sequence requires; that
-homology comparison is `TauCeti.IsMorseBottFamily.twistedHomologyIsoCompDiffeomorph`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.Diffeomorph`.
+submanifolds of $`f \circ \sigma` with that of the corresponding critical submanifolds of $`f`, over
+every ring, as the diffeomorphism invariance of the critical-band spectral sequence requires; that
+homology comparison is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Diffeomorph")}`TauCeti.IsMorseBottFamily.twistedHomologyIsoCompDiffeomorph`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Diffeomorph`.
 
 ## Main definitions
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `negativeNormalSpaceEquivOfComp`: the fibrewise isomorphism `ν⁻_g(i) ≃ ν⁻_{g'}(i')`.
-* `negativeNormalSpaceSignLocalSystemIsoOfComp`: the isomorphism of the orientation local systems
-  of the two negative normal bundles.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`:
+  the fibrewise isomorphism $`\nu^-_g(i) \simeq \nu^-_{g'}(i')`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp)}`negativeNormalSpaceSignLocalSystemIsoOfComp`:
+  the isomorphism of the orientation local systems of the two negative normal bundles.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_normalMap`: the normal map induced
-  by `dσ` carries the normal Hessian along `i'` back to the normal Hessian along `i`.
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalMap_mem_negativeNormalSpace_iff`: when
-  the normal map induced by `dσ` carries the fibre metric of `i` to that of `i'`, it carries the
-  negative normal spaces of `i` onto those of `i'`.
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_normalMap`: the normal map
+  induced by $`d\sigma` carries the normal Hessian along $`i'` back to the normal Hessian along
+  $`i`.
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalMap_mem_negativeNormalSpace_iff`:
+  when the normal map induced by $`d\sigma` carries the fibre metric of $`i` to that of $`i'`, it
+  carries the negative normal spaces of $`i` onto those of $`i'`.
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp`: the negative normal spaces of `i`
-  form a bundle whose rank is the Morse index along `i'`.
-* `contMDiff_negativeNormalSpaceEquivOfComp` and
-  `exists_bundleDiffeomorph_negativeNormalSpace_of_comp`: the fibrewise isomorphisms form a `C^k`
-  diffeomorphism of total spaces.
-* `continuous_negativeNormalSpaceEquivOfComp_symm`: their inverses are continuous for the subbundle
-  topologies, whatever local frames and model fibres are chosen.
-* `coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq` and
-  `continuous_negativeNormalSpaceEquivOfComp`: when the normal map induced by `dσ` carries `g` to
-  `g'`, the fibrewise isomorphisms are that normal map, and they are continuous for the subbundle
-  topologies as soon as `σ` is `C¹`.
-* `nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp`: the two negative normal
-  bundles are orientable together.
-* `negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm`: when the
-  fibrewise isomorphisms are continuous, the isomorphism of orientation local systems is the
-  inverse of the one they induce.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp)}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp`:
+  the negative normal spaces of $`i` form a bundle whose rank is the Morse index along $`i'`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiff_negativeNormalSpaceEquivOfComp)}`contMDiff_negativeNormalSpaceEquivOfComp`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_bundleDiffeomorph_negativeNormalSpace_of_comp)}`exists_bundleDiffeomorph_negativeNormalSpace_of_comp`:
+  the fibrewise isomorphisms form a $`C^k` diffeomorphism of total spaces.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp_symm)}`continuous_negativeNormalSpaceEquivOfComp_symm`:
+  their inverses are continuous for the subbundle topologies, whatever local frames and model fibres
+  are chosen.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq)}`coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp)}`continuous_negativeNormalSpaceEquivOfComp`:
+  when the normal map induced by $`d\sigma` carries $`g` to $`g'`, the fibrewise isomorphisms are
+  that normal map, and they are continuous for the subbundle topologies as soon as $`\sigma` is
+  $`C^1`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp)}`nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp`:
+  the two negative normal bundles are orientable together.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm)}`negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm`:
+  when the fibrewise isomorphisms are continuous, the isomorphism of orientation local systems is
+  the inverse of the one they induce.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006, §15.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006, §15.
 -/
 
 public section
@@ -117,9 +131,10 @@ namespace IsCriticalSubmanifold
 
 variable [I.Boundaryless] [I'.Boundaryless] [IsManifold I 2 M] [IsManifold I' 2 M']
 
-/-- **The normal Hessian along a map.** If `σ ∘ i = i'`, with `i` a critical submanifold of
-`f ∘ σ` and `i'` one of `f`, and `σ` is `C²` at `i s`, then the normal map induced by `dσ` carries
-the normal Hessian of `f` along `i'` back to the normal Hessian of `f ∘ σ` along `i`. -/
+/-- *The normal Hessian along a map.* If $`\sigma \circ i = i'`, with {lean}`i` a critical
+submanifold of $`f \circ \sigma` and {lean}`i'` one of {lean}`f`, and {lean}`σ` is $`C^2` at
+{lean}`i s`, then the normal map induced by $`d\sigma` carries the normal Hessian of {lean}`f` along
+{lean}`i'` back to the normal Hessian of $`f \circ \sigma` along {lean}`i`. -/
 theorem normalHessian_normalMap (h : i.IsCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsCriticalSubmanifold f) {s : S} (hσ : ContMDiffAt I I' 2 σ (i s))
     (v w : i.isImmersion.NormalSpace s hn) :
@@ -133,11 +148,12 @@ theorem normalHessian_normalMap (h : i.IsCriticalSubmanifold (f ∘ σ))
   exact (criticalHessian_comp_apply (φ := σ) (congrFun hσi s) (h'.contMDiffAt s) hσ
     (h'.mem_criticalPoints s) v w).symm
 
-/-- **Negative normal spaces along a map, for corresponding metrics.** If `σ ∘ i = i'`, with `i` a
-critical submanifold of `f ∘ σ` and `i'` one of `f`, `σ` is `C²` with invertible differential at
-`i s`, and the normal map induced by `dσ` carries the fibre metric `g` at `s` to `g'`, then it
-carries the negative normal space of `i` at `s` relative to `g` onto that of `i'` relative to `g'`:
-a normal vector lies in the first exactly when its image lies in the second. -/
+/-- *Negative normal spaces along a map, for corresponding metrics.* If $`\sigma \circ i = i'`, with
+{lean}`i` a critical submanifold of $`f \circ \sigma` and {lean}`i'` one of {lean}`f`, {lean}`σ` is
+$`C^2` with invertible differential at {lean}`i s`, and the normal map induced by $`d\sigma` carries
+the fibre metric {lean}`g` at {lean}`s` to {lean}`g'`, then it carries the negative normal space of
+{lean}`i` at {lean}`s` relative to {lean}`g` onto that of {lean}`i'` relative to {lean}`g'`: a
+normal vector lies in the first exactly when its image lies in the second. -/
 theorem normalMap_mem_negativeNormalSpace_iff (h : i.IsCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsCriticalSubmanifold f) {g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn}
     {g' : RiemannianMetric fun s ↦ i'.isImmersion.NormalSpace s hn'} {s : S}
@@ -172,13 +188,14 @@ variable [I.Boundaryless] [I'.Boundaryless] [IsManifold I 2 M] [IsManifold I' 2 
   (g' : RiemannianMetric fun s ↦ i'.isImmersion.NormalSpace s hn') {s : S}
   (hσ : ContMDiffAt I I' 2 σ (i s)) (hσs : IsRegularPoint I I' σ (i s))
 
-/-- **The negative normal spaces along a map.** If `σ ∘ i = i'`, with `i` a Morse–Bott
-submanifold of `f ∘ σ` and `i'` one of `f`, and `σ` is `C²` at `i s` with surjective differential,
-then the negative normal space of `i` at `s` relative to a fibre metric `g` is isomorphic to the
-negative normal space of `i'` at `s` relative to a fibre metric `g'`. The isomorphism is the normal
-map induced by `dσ` followed by the projection onto the negative normal space of `g'` along the
-positive one (`coe_negativeNormalSpaceEquivOfComp_apply`); the two metrics need not correspond
-under `dσ`. -/
+/-- *The negative normal spaces along a map.* If $`\sigma \circ i = i'`, with {lean}`i` a Morse–Bott
+submanifold of $`f \circ \sigma` and {lean}`i'` one of {lean}`f`, and {lean}`σ` is $`C^2` at
+{lean}`i s` with surjective differential, then the negative normal space of {lean}`i` at {lean}`s`
+relative to a fibre metric {lean}`g` is isomorphic to the negative normal space of {lean}`i'` at
+{lean}`s` relative to a fibre metric {lean}`g'`. The isomorphism is the normal map induced by
+$`d\sigma` followed by the projection onto the negative normal space of {lean}`g'` along the
+positive one ({forward}`coe_negativeNormalSpaceEquivOfComp_apply`); the two metrics need not
+correspond under $`d\sigma`. -/
 def negativeNormalSpaceEquivOfComp :
     h.negativeNormalSpace hn g s ≃ₗ[ℝ] h'.negativeNormalSpace hn' g' s :=
   LinearMap.linearEquivOfInjective
@@ -198,8 +215,9 @@ def negativeNormalSpaceEquivOfComp :
         hσs.manifoldMorseIndex_comp (hσis ▸ h'.contMDiffAt s) hσ (hσis ▸ h'.mem_criticalPoints s),
         hσis])
 
-/-- The identification of the negative normal spaces along a map sends `v` to the component, along
-the negative normal space of `g'`, of its image under the normal map induced by `dσ`. -/
+/-- The identification of the negative normal spaces along a map sends {lean}`v` to the component,
+along the negative normal space of {lean}`g'`, of its image under the normal map induced by
+$`d\sigma`. -/
 @[simp]
 theorem coe_negativeNormalSpaceEquivOfComp_apply (v : h.negativeNormalSpace hn g s) :
     (h.negativeNormalSpaceEquivOfComp hn hn' hσi h' g g' hσ hσs v :
@@ -208,11 +226,11 @@ theorem coe_negativeNormalSpaceEquivOfComp_apply (v : h.negativeNormalSpace hn g
         (i.normalMap i' (u := fun s ↦ s) hn hn' (.of_eq hσi) v) :=
   (rfl)
 
-/-- **The identification of the negative normal spaces for corresponding metrics.** If the normal
-map induced by `dσ` at `s` carries the fibre metric `g` to `g'`, then the identification
-`negativeNormalSpaceEquivOfComp` of the negative normal spaces of `i` and `i'` at `s` is that normal
-map: it already carries negative normal vectors to negative normal vectors, so the projection onto
-the negative normal space of `g'` fixes its values. -/
+/-- *The identification of the negative normal spaces for corresponding metrics.* If the normal map
+induced by $`d\sigma` at {lean}`s` carries the fibre metric {lean}`g` to {lean}`g'`, then the
+identification {name}`negativeNormalSpaceEquivOfComp` of the negative normal spaces of {lean}`i` and
+{lean}`i'` at {lean}`s` is that normal map: it already carries negative normal vectors to negative
+normal vectors, so the projection onto the negative normal space of {lean}`g'` fixes its values. -/
 theorem coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq {s : S}
     (hσ : ContMDiffAt I I' 2 σ (i s)) (hσs : (mfderiv I I' σ (i s)).IsInvertible)
     (hg : ∀ v w, g'.inner s (i.normalMap i' (u := fun s ↦ s) hn hn' (.of_eq hσi) v)
@@ -226,14 +244,14 @@ theorem coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq {s : S}
     ((h.normalMap_mem_negativeNormalSpace_iff hn hn' hσi h'.toIsCriticalSubmanifold hσ hσs
       (hg := hg) v).2 v.property)
 
-/-- **The identification of the negative normal bundles is continuous, for corresponding
-metrics.** If `σ` is `C¹`, and `C²` with invertible differential at the points of `i`, and the
-normal maps induced by `dσ` carry the fibre metric `g` to `g'`, then the identifications
-`negativeNormalSpaceEquivOfComp` form a continuous map between the total spaces of the negative
-normal bundles of `i` and `i'`, each with the topology of a subspace of its normal bundle
-(`TauCeti.subbundleTopology`), whatever model fibre `F''` labels them. On the normal bundles it is
-the map of normal bundles induced by `dσ`
-(`coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq`). -/
+/-- *The identification of the negative normal bundles is continuous, for corresponding metrics.* If
+{lean}`σ` is $`C^1`, and $`C^2` with invertible differential at the points of {lean}`i`, and the
+normal maps induced by $`d\sigma` carry the fibre metric {lean}`g` to {lean}`g'`, then the
+identifications {name}`negativeNormalSpaceEquivOfComp` form a continuous map between the total
+spaces of the negative normal bundles of {lean}`i` and {lean}`i'`, each with the topology of a
+subspace of its normal bundle ({name}`TauCeti.subbundleTopology`), whatever model fibre {lean}`F''`
+labels them. On the normal bundles it is the map of normal bundles induced by $`d\sigma`
+({name}`coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq`). -/
 theorem continuous_negativeNormalSpaceEquivOfComp (P P' : Type*) (hσ : ContMDiff I I' 1 σ)
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
     (hσs : ∀ s, (mfderiv I I' σ (i s)).IsInvertible)
@@ -269,13 +287,14 @@ variable [I.Boundaryless] [I'.Boundaryless] [FiniteDimensional ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E'] in
 include hσi in
-/-- **The negative normal spaces along a map form a bundle of the same rank.** If `σ ∘ i = i'`,
-with `i` a Morse–Bott submanifold of `f ∘ σ` and `i'` a critical submanifold of `f`, `σ` of class
-`C^{k+2}` with surjective differential at the points of `i`, and `f` of class `C^{k+2}` along `i'`
-and of Morse index `r` at every point of `i'`, then the negative normal spaces of `i` relative to a
-`C^k` fibre metric have `C^k` local frames of size `r`: this is
-`hasLocalContMDiffSubbundleFrames_negativeNormalSpace` for `f ∘ σ`, whose regularity and index
-along `i` are those of `f` along `i'`. -/
+/-- *The negative normal spaces along a map form a bundle of the same rank.* If
+$`\sigma \circ i = i'`, with {lean}`i` a Morse–Bott submanifold of $`f \circ \sigma` and {lean}`i'`
+a critical submanifold of {lean}`f`, {lean}`σ` of class $`C^{k+2}` with surjective differential at
+the points of {lean}`i`, and {lean}`f` of class $`C^{k+2}` along {lean}`i'` and of Morse index
+{lean}`r` at every point of {lean}`i'`, then the negative normal spaces of {lean}`i` relative to a
+$`C^k` fibre metric have $`C^k` local frames of size {lean}`r`: this is
+{name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace` for $`f \circ \sigma`, whose regularity
+and index along {lean}`i` are those of {lean}`f` along {lean}`i'`. -/
 theorem hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsCriticalSubmanifold f) (hk : k + 1 ≤ n)
@@ -304,13 +323,14 @@ theorem hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp
   exact (hσs s).manifoldMorseIndex_comp (hσis ▸ h'.contMDiffAt s) ((hσ s).of_le le_add_self)
     (hσis ▸ h'.mem_criticalPoints s)
 
-/-- **The identification of the negative normal bundles along a map is smooth.** In the setting of
-`hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp`, with moreover `i'` a Morse–Bott
-submanifold of `f` and `g'` a `C^k` fibre metric on its normal bundle, the fibrewise isomorphisms
-`negativeNormalSpaceEquivOfComp` form a `C^k` map from the total space of the negative normal
-bundle of `i` relative to `g` to that of `i'` relative to `g'`. Read in the normal bundles, it is
-the `C^k` map of normal bundles induced by `σ` (`contMDiff_normalBundleMap`) followed by the
-projection onto the negative normal bundle of `g'` (`contMDiff_negativeNormalProjection`). -/
+/-- *The identification of the negative normal bundles along a map is smooth.* In the setting of
+{name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace_of_comp`, with moreover {lean}`i'` a
+Morse–Bott submanifold of {lean}`f` and {lean}`g'` a $`C^k` fibre metric on its normal bundle, the
+fibrewise isomorphisms {name}`negativeNormalSpaceEquivOfComp` form a $`C^k` map from the total space
+of the negative normal bundle of {lean}`i` relative to {lean}`g` to that of {lean}`i'` relative to
+{lean}`g'`. Read in the normal bundles, it is the $`C^k` map of normal bundles induced by {lean}`σ`
+({name}`contMDiff_normalBundleMap`) followed by the projection onto the negative normal bundle of
+{lean}`g'` ({name}`contMDiff_negativeNormalProjection`). -/
 theorem contMDiff_negativeNormalSpaceEquivOfComp
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -389,10 +409,11 @@ theorem contMDiff_negativeNormalSpaceEquivOfComp
         h'.negativeNormalProjection_apply_mem hn' _ _).congr_of_eventuallyEq
     (.of_forall fun w ↦ TotalSpace.mk_inj.mpr <| Subtype.ext <| by simp)
 
-/-- **The negative normal bundles along a map are isomorphic.** In the setting of
-`contMDiff_negativeNormalSpaceEquivOfComp`, the negative normal bundle of `i` relative to `g` and
-that of `i'` relative to `g'` are isomorphic `C^k` vector bundles over `S`: the fibrewise
-isomorphisms `negativeNormalSpaceEquivOfComp` form a `C^k` diffeomorphism of their total spaces. -/
+/-- *The negative normal bundles along a map are isomorphic.* In the setting of
+{name}`contMDiff_negativeNormalSpaceEquivOfComp`, the negative normal bundle of {lean}`i` relative
+to {lean}`g` and that of {lean}`i'` relative to {lean}`g'` are isomorphic $`C^k` vector bundles over
+{lean}`S`: the fibrewise isomorphisms {name}`negativeNormalSpaceEquivOfComp` form a $`C^k`
+diffeomorphism of their total spaces. -/
 theorem exists_bundleDiffeomorph_negativeNormalSpace_of_comp
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -456,10 +477,10 @@ theorem exists_bundleDiffeomorph_negativeNormalSpace_of_comp
     g.toRiemannianMetric g'.toRiemannianMetric ((hσ (i s)).of_le le_add_self)
       (hσs s)).toContinuousLinearEquiv) (hΦ.congr fun v ↦ by simp), fun v ↦ by simp⟩
 
-/-- The inverses of the identifications `negativeNormalSpaceEquivOfComp` of the negative normal
-spaces along a map are `C^k` on the total spaces of the negative normal bundles: the forward map is
-a `C^k` family of fibrewise isomorphisms (`contMDiff_negativeNormalSpaceEquivOfComp`), so its
-inverse is `C^k` too. -/
+/-- The inverses of the identifications {name}`negativeNormalSpaceEquivOfComp` of the negative
+normal spaces along a map are $`C^k` on the total spaces of the negative normal bundles: the forward
+map is a $`C^k` family of fibrewise isomorphisms ({name}`contMDiff_negativeNormalSpaceEquivOfComp`),
+so its inverse is $`C^k` too. -/
 theorem contMDiff_negativeNormalSpaceEquivOfComp_symm
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -525,11 +546,12 @@ theorem contMDiff_negativeNormalSpaceEquivOfComp_symm
     ((h.contMDiff_negativeNormalSpaceEquivOfComp hn hn' hσi h' hk hk' hσ hσs hf hdim hdim' g g'
       hr).congr fun v ↦ by simp)
 
-/-- The inverses of the identifications `negativeNormalSpaceEquivOfComp` of the negative normal
-spaces along a map are continuous on the total spaces of the negative normal bundles, whatever
-local frames define their bundle structures and whatever model fibre `F''` labels their total
-spaces: their topologies are the subbundle topologies, which depend only on the subbundles
-(`contMDiff_negativeNormalSpaceEquivOfComp_symm`, `TauCeti.subbundleTotalSpaceModelHomeomorph`). -/
+/-- The inverses of the identifications {name}`negativeNormalSpaceEquivOfComp` of the negative
+normal spaces along a map are continuous on the total spaces of the negative normal bundles,
+whatever local frames define their bundle structures and whatever model fibre {lean}`F''` labels
+their total spaces: their topologies are the subbundle topologies, which depend only on the
+subbundles ({name}`contMDiff_negativeNormalSpaceEquivOfComp_symm`,
+{name}`TauCeti.subbundleTotalSpaceModelHomeomorph`). -/
 theorem continuous_negativeNormalSpaceEquivOfComp_symm
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -593,9 +615,9 @@ theorem continuous_negativeNormalSpaceEquivOfComp_symm
       rw [Function.comp_apply, Function.comp_apply, subbundleTotalSpaceModelHomeomorph_apply,
         subbundleTotalSpaceModelHomeomorph_apply]
 
-/-- **The negative normal bundles along a map are orientable together.** In the setting of
-`contMDiff_negativeNormalSpaceEquivOfComp`, the negative normal bundle of `i` relative to `g` is
-orientable if and only if that of `i'` relative to `g'` is. -/
+/-- *The negative normal bundles along a map are orientable together.* In the setting of
+{name}`contMDiff_negativeNormalSpaceEquivOfComp`, the negative normal bundle of {lean}`i` relative
+to {lean}`g` is orientable if and only if that of {lean}`i'` relative to {lean}`g'` is. -/
 theorem nonempty_vectorBundleOrientation_negativeNormalSpace_iff_of_comp
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -668,8 +690,8 @@ end TauCeti.SmoothEmbedding
 
 /-! ### Orientation local systems of the negative normal bundles along a map
 
-Local coefficient systems on `S` with isomorphic values must lie in one universe, so here the models
-of `M` and `M'`, which carry the normal spaces, lie in a common universe. -/
+Local coefficient systems on $`S` with isomorphic values must lie in one universe, so here the
+models of $`M` and $`M'`, which carry the normal spaces, lie in a common universe. -/
 
 namespace TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold
 
@@ -690,16 +712,17 @@ variable {E : Type u} {H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 
 variable (R : Type*) [Ring R]
 
-/-- **The orientation local systems of the negative normal bundles along a map are isomorphic.**
-In the setting of `contMDiff_negativeNormalSpaceEquivOfComp`, let the negative normal spaces of `i`
-relative to `g` and of `i'` relative to `g'` have continuous local frames indexed by a finite type
-`κ`, so that they form the negative normal bundles `ν⁻` and `ν'⁻`. Then the orientation local
-systems `o(ν⁻)` and `o(ν'⁻)` are isomorphic: the fibrewise isomorphisms
-`negativeNormalSpaceEquivOfComp` transport orientations of fibres. For a diffeomorphism `σ`, this
-identifies the homology with coefficients in the orientation local system of the negative normal
-bundle of the critical submanifold `i'` of `f` with that of its preimage `i` under `σ`, a critical
-submanifold of `f ∘ σ`
-(`TauCeti.IsMorseBottFamily.twistedHomologyIsoCompDiffeomorph`). -/
+/-- *The orientation local systems of the negative normal bundles along a map are isomorphic.* In
+the setting of {name}`contMDiff_negativeNormalSpaceEquivOfComp`, let the negative normal spaces of
+{lean}`i` relative to {lean}`g` and of {lean}`i'` relative to {lean}`g'` have continuous local
+frames indexed by a finite type {lean}`κ`, so that they form the negative normal bundles $`\nu^-`
+and $`\nu'^-`. Then the orientation local systems $`o(\nu^-)` and $`o(\nu'^-)` are isomorphic: the
+fibrewise isomorphisms {name}`negativeNormalSpaceEquivOfComp` transport orientations of fibres. For
+a diffeomorphism {lean}`σ`, this identifies the homology with coefficients in the orientation local
+system of the negative normal bundle of the critical submanifold {lean}`i'` of {lean}`f` with that
+of its preimage {lean}`i` under {lean}`σ`, a critical submanifold of $`f \circ \sigma`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Diffeomorph")}`TauCeti.IsMorseBottFamily.twistedHomologyIsoCompDiffeomorph`).
+-/
 def negativeNormalSpaceSignLocalSystemIsoOfComp
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')
@@ -775,8 +798,8 @@ def negativeNormalSpaceSignLocalSystemIsoOfComp
         g'.toRiemannianMetric hV'))
 
 /-- The isomorphism of orientation local systems of the negative normal bundles along a map is the
-one induced by the inverses of the fibrewise isomorphisms `negativeNormalSpaceEquivOfComp`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
+one induced by the inverses of the fibrewise isomorphisms {name}`negativeNormalSpaceEquivOfComp`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
 @[simp]
 theorem negativeNormalSpaceSignLocalSystemIsoOfComp_def
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
@@ -835,17 +858,19 @@ theorem negativeNormalSpaceSignLocalSystemIsoOfComp_def
             g'.toRiemannianMetric hV')) :=
   (rfl)
 
-/-- **The isomorphism of orientation local systems along a map is the inverse of the one induced by
-the identifications of the negative normal bundles.** The isomorphism
-`negativeNormalSpaceSignLocalSystemIsoOfComp : o(ν⁻) ≅ o(ν'⁻)` is the inverse of the isomorphism
-`o(ν'⁻) ≅ o(ν⁻)` induced by the fibrewise isomorphisms `negativeNormalSpaceEquivOfComp`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). This is the form in which
-the change of coefficients appears in the naturality of the twisted homology of disc-sphere pairs
-along these identifications
-(`singularHomologyIsoTwistedHomologyOfGaugeDiscSpherePair_hom_naturality`, in the namespace
-`TauCeti.VectorBundleOrientationCover`).
-The continuity `hφ` of the identifications on the total spaces holds for instance when the metrics
-correspond under the normal maps induced by `dσ` (`continuous_negativeNormalSpaceEquivOfComp`). -/
+/-- *The isomorphism of orientation local systems along a map is the inverse of the one induced by
+the identifications of the negative normal bundles.* The isomorphism
+{name}`negativeNormalSpaceSignLocalSystemIsoOfComp`, $`o(\nu^-) \cong o(\nu'^-)`, is the inverse of
+the isomorphism
+$`o(\nu'^-) \cong o(\nu^-)` induced by the fibrewise isomorphisms
+{name}`negativeNormalSpaceEquivOfComp`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). This is the form in
+which the change of coefficients appears in the naturality of the twisted homology of disc-sphere
+pairs along these identifications
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.DiscSpherePair")}`TauCeti.VectorBundleOrientationCover.singularHomologyIsoTwistedHomologyOfGaugeDiscSpherePair_hom_naturality`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`). The continuity {lean}`hφ` of the
+identifications on the total spaces holds for instance when the metrics correspond under the normal
+maps induced by $`d\sigma` ({name}`continuous_negativeNormalSpaceEquivOfComp`). -/
 theorem negativeNormalSpaceSignLocalSystemIsoOfComp_eq_signLocalSystemIsoOfFiberwise_symm
     (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
     (h' : i'.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n) (hk' : k + 1 ≤ n')

@@ -14,66 +14,73 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.Bott.Flow.Related
 import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
 import TauCeti.Geometry.Manifold.Morse.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transversality of a pseudo-gradient lifted along a submersion
 
-Let `π : Z → B` be a `C²` submersion between compact boundaryless manifolds, `f` a function on
-`B` with a pseudo-gradient `X` adapted to it in the Morse–Bott sense, and `Y` a pseudo-gradient on
-`Z` adapted in the Morse–Bott sense to the pullback `f ∘ π` and related to `X` by `π`:
-`dπ (Y z) = X (π z)` for every `z`. A horizontal lift of `X` for an Ehresmann connection on `π` is
-related to `X` in this way. For the trivial bundle `B × N → B` the field `(X, 0)` is such a lift,
-adapted to `f ∘ Prod.fst` (`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`).
+Let $`\pi : Z \to B` be a $`C^2` submersion between compact boundaryless manifolds, $`f` a function
+on $`B` with a pseudo-gradient $`X` adapted to it in the Morse–Bott sense, and $`Y` a
+pseudo-gradient on $`Z` adapted in the Morse–Bott sense to the pullback $`f \circ \pi` and related
+to $`X` by $`\pi`: $`d\pi(Y(z)) = X(\pi(z))` for every $`z`. A horizontal lift of $`X` for an
+Ehresmann connection on $`\pi` is related to $`X` in this way. For the trivial bundle
+$`B \times N \to B` the field $`(X, 0)` is such a lift, adapted to {forward_lean}`f ∘ Prod.fst`
+({name}`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`).
 
-The trajectories of `Y` lie over those of `X` (`Bott/Flow/Related`): `π` carries the flow of `Y`
-to the flow of `X` (`TauCeti.IsBottAdaptedPseudoGradient.apply_flow`), and therefore the forward
-and backward endpoint maps of `Y` to those of `X`
-(`TauCeti.IsBottAdaptedPseudoGradient.apply_stableEndpoint`). So for a set `S` of critical points
-of `f`, the stable and unstable manifolds of `π⁻¹ S` for `Y` are the preimages of those of `S` for
-`X` (`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage`). Their tangent spaces are the
-preimages under `dπ` of the tangent spaces downstairs
-(`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_stableSet_preimage`): the
-derivative of `π` maps the first into the second, and the dimensions agree, because the Morse
-index of `f ∘ π` along a critical fibre is the Morse index of `f` at its base point
-(`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`) and the kernel of `dπ` has the dimension of the
-fibre.
+The trajectories of $`Y` lie over those of $`X`
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.Flow.Related`): $`\pi` carries the flow of $`Y` to
+the flow of $`X` ({name}`TauCeti.IsBottAdaptedPseudoGradient.apply_flow`), and therefore the forward
+and backward endpoint maps of $`Y` to those of $`X`
+({name}`TauCeti.IsBottAdaptedPseudoGradient.apply_stableEndpoint`). So for a set $`S` of critical
+points of $`f`, the stable and unstable manifolds of $`\pi^{-1} S` for $`Y` are the preimages of
+those of $`S` for $`X` ({name}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage`).
+Their tangent spaces are the preimages under $`d\pi` of the tangent spaces downstairs
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_stableSet_preimage`): the
+derivative of $`\pi` maps the first into the second, and the dimensions agree, because the Morse
+index of $`f \circ \pi` along a critical fibre is the Morse index of $`f` at its base point
+({name}`TauCeti.IsRegularPoint.manifoldMorseIndex_comp`) and the kernel of $`d\pi` has the dimension
+of the fibre.
 
-Since `dπ` is onto, the preimages of two subspaces span the tangent space of `Z` exactly when the
-subspaces span the tangent space of `B`. So `W^u(π⁻¹ C)` and `W^s(π⁻¹ D)` meet transversally at `z`
-exactly when `W^u(C)` and `W^s(D)` meet transversally at `π z`
-(`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_preimage_sup_eq_top_iff`). For a
-Morse–Smale pseudo-gradient `X` of a Morse function `f`, the lifted field `Y` therefore satisfies
+Since $`d\pi` is onto, the preimages of two subspaces span the tangent space of $`Z` exactly when
+the subspaces span the tangent space of $`B`. So $`W^u(\pi^{-1} C)` and $`W^s(\pi^{-1} D)` meet
+transversally at $`z` exactly when $`W^u(C)` and $`W^s(D)` meet transversally at $`\pi z`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_preimage_sup_eq_top_iff`). For a
+Morse–Smale pseudo-gradient $`X` of a Morse function $`f`, the lifted field $`Y` therefore satisfies
 the transversality hypothesis of Morse–Bott homology between any two critical fibres
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_preimage_sup_eq_top`), and the
-space of parametrized trajectories from the fibre over `a` to the fibre over `b`, which is the
-preimage of the space of base trajectories from `a` to `b`, is an embedded submanifold of `Z` of
-dimension `dim Z - dim B + ind a - ind b`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_isSmoothEmbedding_preimage`).
-In particular `(X, 0)` is transverse between the critical fibres `{a} × N` and `{b} × N` of
-`B × N` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_preimage_sup_eq_top`),
+and the space of parametrized trajectories from the fibre over $`a` to the fibre over $`b`, which is
+the preimage of the space of base trajectories from $`a` to $`b`, is an embedded submanifold of $`Z`
+of dimension $`\dim Z - \dim B + \operatorname{ind}(a) - \operatorname{ind}(b)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_isSmoothEmbedding_preimage`).
+In particular $`(X, 0)` is transverse between the critical fibres $`\{a\} \times N` and
+$`\{b\} \times N` of $`B \times N`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top`).
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `span_mtangentConeAt_biUnion_stableSet_preimage`,
-  `span_mtangentConeAt_biUnion_unstableSet_preimage`: the tangent spaces of the stable and
-  unstable manifolds of the preimage of a set of critical points are the preimages of the tangent
-  spaces under `dπ`.
-* `span_mtangentConeAt_preimage_sup_eq_top_iff`: transversality upstairs at `z` is equivalent to
-  transversality downstairs at `π z`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_stableSet_preimage)}`span_mtangentConeAt_biUnion_stableSet_preimage`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_unstableSet_preimage)}`span_mtangentConeAt_biUnion_unstableSet_preimage`:
+  the tangent spaces of the stable and unstable manifolds of the preimage of a set of critical
+  points are the preimages of the tangent spaces under $`d\pi`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_preimage_sup_eq_top_iff)}`span_mtangentConeAt_preimage_sup_eq_top_iff`:
+  transversality upstairs at $`z` is equivalent to transversality downstairs at $`\pi z`.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `biUnion_unstableSet_inter_biUnion_stableSet_preimage_singleton`: the trajectories of the lift
-  between the fibres over `a` and `b` are the preimage of the trajectories from `a` to `b`.
-* `IsMorseSmale.span_mtangentConeAt_preimage_sup_eq_top`: the lift of a Morse–Smale
-  pseudo-gradient is transverse between any two critical fibres.
-* `IsMorseSmale.exists_isManifold_isSmoothEmbedding_preimage`: its spaces of parametrized
-  trajectories between critical fibres are embedded submanifolds of dimension
-  `dim Z - dim B + ind a - ind b`.
-* `IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top`: the case of the trivial bundle
-  `B × N → B` and the field `(X, 0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.biUnion_unstableSet_inter_biUnion_stableSet_preimage_singleton)}`biUnion_unstableSet_inter_biUnion_stableSet_preimage_singleton`:
+  the trajectories of the lift between the fibres over $`a` and $`b` are the preimage of the
+  trajectories from $`a` to $`b`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_preimage_sup_eq_top)}`IsMorseSmale.span_mtangentConeAt_preimage_sup_eq_top`:
+  the lift of a Morse–Smale pseudo-gradient is transverse between any two critical fibres.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_isSmoothEmbedding_preimage)}`IsMorseSmale.exists_isManifold_isSmoothEmbedding_preimage`:
+  its spaces of parametrized trajectories between critical fibres are embedded submanifolds of
+  dimension $`\dim Z - \dim B + \operatorname{ind}(a) - \operatorname{ind}(b)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top)}`IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top`:
+  the case of the trivial bundle $`B \times N \to B` and the field $`(X, 0)`.
 
 ## References
 
@@ -107,8 +114,9 @@ variable (hX : IsBottAdaptedPseudoGradient f X) (hπ : ContMDiff 𝓘(ℝ, F) �
 include hX hπ hreg
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, F) ∞ Z] in
-/-- At a critical point `p` of `f ∘ π`, the point `π p` is critical for `f`, and the Morse indices
-of `f ∘ π` at `p` and of `f` at `π p` agree, as do those of their negatives. -/
+/-- At a critical point {lean}`p` of $`f \circ \pi`, the point {lean}`π p` is critical for
+{lean}`f`, and the Morse indices of $`f \circ \pi` at {lean}`p` and of {lean}`f` at {lean}`π p`
+agree, as do those of their negatives. -/
 private theorem manifoldMorseIndex_comp_of_mfderiv_eq_zero {p : Z}
     (hp : mfderiv 𝓘(ℝ, F) 𝓘(ℝ) (f ∘ π) p = 0) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (π p) = 0 ∧
@@ -138,10 +146,11 @@ variable (hX : IsBottAdaptedPseudoGradient f X) (hY : IsBottAdaptedPseudoGradien
   (hreg : ∀ z, IsRegularPoint 𝓘(ℝ, F) 𝓘(ℝ, E) π z)
 include hX hY hπ hYX hreg
 
-/-- **The tangent space of the stable manifold of a preimage.** Let `S` be a piece of the critical
-set of `f`, on one level and containing every critical point near each of its points. At a point
-`z` of the stable manifold of `π⁻¹ S` for `Y`, its tangent space is the preimage under `dπ` of the
-tangent space at `π z` of the stable manifold of `S` for `X`. -/
+/-- *The tangent space of the stable manifold of a preimage.* Let {lean}`S` be a piece of the
+critical set of {lean}`f`, on one level and containing every critical point near each of its points.
+At a point {lean}`z` of the stable manifold of $`\pi^{-1} S` for {lean}`Y`, its tangent space is the
+preimage under $`d\pi` of the tangent space at {lean}`π z` of the stable manifold of {lean}`S` for
+{lean}`X`. -/
 theorem span_mtangentConeAt_biUnion_stableSet_preimage (hS : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     (hz : z ∈ ⋃ p ∈ π ⁻¹' S, hY.flow.stableSet p) :
@@ -165,10 +174,11 @@ theorem span_mtangentConeAt_biUnion_stableSet_preimage (hS : ∀ p ∈ S, f p = 
   exact ((hπ z).mdifferentiableAt two_ne_zero).hasMFDerivAt.span_mtangentConeAt_preimage_eq_comap
     (isRegularPoint_iff.1 (hreg z)) (by omega)
 
-/-- **The tangent space of the unstable manifold of a preimage.** Let `S` be a piece of the
-critical set of `f`, on one level and containing every critical point near each of its points. At a
-point `z` of the unstable manifold of `π⁻¹ S` for `Y`, its tangent space is the preimage under `dπ`
-of the tangent space at `π z` of the unstable manifold of `S` for `X`. -/
+/-- *The tangent space of the unstable manifold of a preimage.* Let {lean}`S` be a piece of the
+critical set of {lean}`f`, on one level and containing every critical point near each of its points.
+At a point {lean}`z` of the unstable manifold of $`\pi^{-1} S` for {lean}`Y`, its tangent space is
+the preimage under $`d\pi` of the tangent space at {lean}`π z` of the unstable manifold of {lean}`S`
+for {lean}`X`. -/
 theorem span_mtangentConeAt_biUnion_unstableSet_preimage (hS : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     (hz : z ∈ ⋃ p ∈ π ⁻¹' S, hY.flow.unstableSet p) :
@@ -192,11 +202,12 @@ theorem span_mtangentConeAt_biUnion_unstableSet_preimage (hS : ∀ p ∈ S, f p 
   exact ((hπ z).mdifferentiableAt two_ne_zero).hasMFDerivAt.span_mtangentConeAt_preimage_eq_comap
     (isRegularPoint_iff.1 (hreg z)) (by omega)
 
-/-- **Transversality lifts and descends along the submersion.** Let `C` and `D` be pieces of the
-critical set of `f`, each on one level and containing every critical point near each of its points.
-At a point `z` on a trajectory of `Y` from `π⁻¹ C` to `π⁻¹ D`, the unstable manifold of `π⁻¹ C` and
-the stable manifold of `π⁻¹ D` meet transversally exactly when the unstable manifold of `C` and the
-stable manifold of `D` meet transversally at `π z`. -/
+/-- *Transversality lifts and descends along the submersion.* Let {lean}`C` and {lean}`D` be pieces
+of the critical set of {lean}`f`, each on one level and containing every critical point near each of
+its points. At a point {lean}`z` on a trajectory of {lean}`Y` from $`\pi^{-1} C` to $`\pi^{-1} D`,
+the unstable manifold of $`\pi^{-1} C` and the stable manifold of $`\pi^{-1} D` meet transversally
+exactly when the unstable manifold of {lean}`C` and the stable manifold of {lean}`D` meet
+transversally at {lean}`π z`. -/
 theorem span_mtangentConeAt_preimage_sup_eq_top_iff (hC : ∀ p ∈ C, f p = c)
     (hCo : ∀ p ∈ C, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ C)
     (hD : ∀ q ∈ D, f q = d)
@@ -217,10 +228,11 @@ namespace IsAdaptedPseudoGradient
 
 variable [CompactSpace B] [T2Space B] [CompactSpace Z] [T2Space Z]
 
-/-- **Trajectories between critical fibres lie over trajectories between critical points.** For a
-pseudo-gradient `X` adapted to `f` and a lift `Y` adapted to `f ∘ π` in the Morse–Bott sense, the
-trajectories of `Y` from the fibre over `a` to the fibre over `b` are the points of `Z` lying over
-the trajectories of `X` from `a` to `b`. -/
+/-- *Trajectories between critical fibres lie over trajectories between critical points.* For a
+pseudo-gradient {lean}`X` adapted to {lean}`f` and a lift {lean}`Y` adapted to $`f \circ \pi` in the
+Morse–Bott sense, the trajectories of {lean}`Y` from the fibre over {lean}`a` to the fibre over
+{lean}`b` are the points of {lean}`Z` lying over the trajectories of {lean}`X` from {lean}`a` to
+{lean}`b`. -/
 theorem biUnion_unstableSet_inter_biUnion_stableSet_preimage_singleton
     (hX : IsAdaptedPseudoGradient f X) (hY : IsBottAdaptedPseudoGradient (f ∘ π) Y)
     (hπ : MDifferentiable 𝓘(ℝ, F) 𝓘(ℝ, E) π)
@@ -239,11 +251,12 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
   (hYX : ∀ z, mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) π z (Y z) = X (π z))
 include h hf hY hπ hreg hYX
 
-/-- **The lift of a Morse–Smale pseudo-gradient is transverse.** If `X` is a Morse–Smale
-pseudo-gradient of a Morse function `f` on `B`, and `Y` a lift of `X` along the submersion `π`
-adapted to `f ∘ π` in the Morse–Bott sense, then for all critical points `a` and `b` of `f` the
-unstable manifold of the fibre over `a` and the stable manifold of the fibre over `b` meet
-transversally at each of their common points. -/
+/-- *The lift of a Morse–Smale pseudo-gradient is transverse.* If {lean}`X` is a Morse–Smale
+pseudo-gradient of a Morse function {lean}`f` on {lean}`B`, and {lean}`Y` a lift of {lean}`X` along
+the submersion {lean}`π` adapted to $`f \circ \pi` in the Morse–Bott sense, then for all critical
+points {lean}`a` and {lean}`b` of {lean}`f` the unstable manifold of the fibre over {lean}`a` and
+the stable manifold of the fibre over {lean}`b` meet transversally at each of their common points.
+-/
 theorem span_mtangentConeAt_preimage_sup_eq_top {a b : B}
     (hz : z ∈ (⋃ p ∈ π ⁻¹' {a}, hY.flow.unstableSet p) ∩ ⋃ q ∈ π ⁻¹' {b}, hY.flow.stableSet q) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, F) (⋃ p ∈ π ⁻¹' {a}, hY.flow.unstableSet p) z) ⊔
@@ -259,12 +272,14 @@ theorem span_mtangentConeAt_preimage_sup_eq_top {a b : B}
   simp only [biUnion_singleton, hX.isBottAdaptedPseudoGradient_flow]
   exact h.span_mtangentConeAt_sup_eq_top hπz
 
-/-- **Trajectory spaces between critical fibres are manifolds.** If `X` is a Morse–Smale
-pseudo-gradient of a Morse function `f` on `B`, and `Y` a lift of `X` along the submersion `π`
-adapted to `f ∘ π` in the Morse–Bott sense, then for critical points `a` and `b` of `f` the space of
-parametrized trajectories of `Y` from the fibre over `a` to the fibre over `b` carries a smooth
-manifold structure, modelled on any subspace `L` of dimension `dim Z - dim B + ind a - ind b`, with
-its subspace topology, for which the inclusion into `Z` is a smooth embedding. -/
+/-- *Trajectory spaces between critical fibres are manifolds.* If {lean}`X` is a Morse–Smale
+pseudo-gradient of a Morse function {lean}`f` on {lean}`B`, and {lean}`Y` a lift of {lean}`X` along
+the submersion {lean}`π` adapted to $`f \circ \pi` in the Morse–Bott sense, then for critical points
+{lean}`a` and {lean}`b` of {lean}`f` the space of parametrized trajectories of {lean}`Y` from the
+fibre over {lean}`a` to the fibre over {lean}`b` carries a smooth manifold structure, modelled on
+any subspace {lean}`L` of dimension
+$`\dim Z - \dim B + \operatorname{ind}(a) - \operatorname{ind}(b)`, with its subspace topology, for
+which the inclusion into {lean}`Z` is a smooth embedding. -/
 theorem exists_isManifold_isSmoothEmbedding_preimage {a b : B}
     (ha : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0) (hb : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f b = 0) {L : Submodule ℝ F}
     (hL : Module.finrank ℝ L + Module.finrank ℝ E + manifoldMorseIndex 𝓘(ℝ, E) f b =
@@ -318,10 +333,12 @@ attribute [local instance low] chartedSpaceProd
 
 attribute [local instance] isManifold_chartedSpaceProd
 
-/-- **Products with a compact manifold are transverse.** If `X` is a Morse–Smale pseudo-gradient
-of a Morse function `f` on `B`, then the field `(X, 0)`, adapted to `f ∘ Prod.fst` on `B × N` in
-the Morse–Bott sense (`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`), is transverse between the
-critical fibres `{a} × N` and `{b} × N`: it is the lift of `X` along the projection `B × N → B`. -/
+/-- *Products with a compact manifold are transverse.* If {lean}`X` is a Morse–Smale pseudo-gradient
+of a Morse function {lean}`f` on {lean}`B`, then the field $`(X, 0)`, adapted to
+{lean}`f ∘ Prod.fst` on $`B \times N` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`), is transverse between the critical fibres
+$`\{a\} \times N` and $`\{b\} \times N`: it is the lift of {lean}`X` along the projection
+$`B \times N \to B`. -/
 theorem IsAdaptedPseudoGradient.IsMorseSmale.span_mtangentConeAt_comp_fst_sup_eq_top
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {a b : B} {z : B × N}

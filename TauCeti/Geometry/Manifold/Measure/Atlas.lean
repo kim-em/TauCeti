@@ -9,31 +9,35 @@ public import TauCeti.Geometry.Manifold.Measure.AE
 public import TauCeti.Geometry.Manifold.Measure.Differentiable
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Measure.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sets and almost everywhere in charts of the maximal atlas
 
-Let `M` be a manifold, possibly with boundary or corners, modelled on a finite-dimensional real
-normed space `E`. Null sets of `M` (`TauCeti.IsNullSet`) and the almost-everywhere filter
-`TauCeti.Manifold.ae I M` can be read in charts of the maximal atlas rather than only in the
-preferred charts: the image of a null set in any chart of the `C¹` maximal atlas is null for every
-additive Haar measure, and a set is null as soon as its images in the charts of a countable `C¹`
-atlas are null for one additive Haar measure. No Lindelöf or second countability assumption on `M`
-is needed.
+Let $`M` be a manifold, possibly with boundary or corners, modelled on a finite-dimensional real
+normed space $`E`. Null sets of $`M` ({name}`TauCeti.IsNullSet`) and the almost-everywhere filter
+{name}`TauCeti.Manifold.ae` (for the model with corners $`I` and the manifold $`M`) can be read in
+charts of the maximal atlas rather than only in the preferred charts: the image of a null set in any
+chart of the $`C^1` maximal atlas is null for every additive Haar measure, and a set is null as soon
+as its images in the charts of a countable $`C^1` atlas are null for one additive Haar measure. No
+Lindelöf or second countability assumption on $`M` is needed.
 
 ## Main results
 
-* `TauCeti.isNullSet_iff_of_isAddHaarMeasure`, `TauCeti.Manifold.ae_iff_of_isAddHaarMeasure`: one
-  additive Haar measure on the model suffices to test nullity, and almost everywhere, in the
-  preferred charts.
-* `TauCeti.IsNullSet.measure_extend_image_eq_zero`,
-  `TauCeti.isNullSet_iff_measure_extend_image_eq_zero`, `TauCeti.Manifold.ae_extend_of_ae`: null
-  sets, and almost everywhere, are read in a chart of the `C¹` maximal atlas.
-* `TauCeti.isNullSet_iff_of_iUnion_source_eq_univ`,
-  `TauCeti.Manifold.ae_iff_of_iUnion_source_eq_univ`: nullity, and almost everywhere, are tested
-  in the charts of a countable `C¹` atlas, for one additive Haar measure.
-* `TauCeti.Manifold.ae_modelWithCornersSelf`: on the model space itself, the almost-everywhere
-  filter is that of any additive Haar measure.
+* {forward}`TauCeti.isNullSet_iff_of_isAddHaarMeasure`,
+  {forward}`TauCeti.Manifold.ae_iff_of_isAddHaarMeasure`: one additive Haar measure on the model
+  suffices to test nullity, and almost everywhere, in the preferred charts.
+* {forward}`TauCeti.IsNullSet.measure_extend_image_eq_zero`,
+  {forward}`TauCeti.isNullSet_iff_measure_extend_image_eq_zero`,
+  {forward}`TauCeti.Manifold.ae_extend_of_ae`: null sets, and almost everywhere, are read in a chart
+  of the $`C^1` maximal atlas.
+* {forward}`TauCeti.isNullSet_iff_of_iUnion_source_eq_univ`,
+  {forward}`TauCeti.Manifold.ae_iff_of_iUnion_source_eq_univ`: nullity, and almost everywhere, are
+  tested in the charts of a countable $`C^1` atlas, for one additive Haar measure.
+* {forward}`TauCeti.Manifold.ae_modelWithCornersSelf`: on the model space itself, the
+  almost-everywhere filter is that of any additive Haar measure.
 -/
 
 public section
@@ -62,9 +66,9 @@ theorem ae_modelWithCornersSelf (μ : Measure E) [μ.IsAddHaarMeasure] :
     ae 𝓘(ℝ, E) E = MeasureTheory.ae μ :=
   (ae_eq_iff_forall_measure_eq_zero_iff.2 fun _ ↦ (isNullSet_modelWithCornersSelf_iff μ).symm).symm
 
-/-- Almost everywhere on `M` is read in the preferred charts with one additive Haar measure on the
-finite-dimensional model: a property holds almost everywhere exactly when, in each preferred chart,
-it holds at the preimage of almost every point of the chart target. -/
+/-- Almost everywhere on {lean}`M` is read in the preferred charts with one additive Haar measure on
+the finite-dimensional model: a property holds almost everywhere exactly when, in each preferred
+chart, it holds at the preimage of almost every point of the chart target. -/
 theorem ae_iff_of_isAddHaarMeasure (μ : Measure E) [μ.IsAddHaarMeasure] {p : M → Prop} :
     (∀ᶠ x in ae I M, p x) ↔
       ∀ x₀ : M, ∀ᵐ y ∂μ, y ∈ (extChartAt I x₀).target → p ((extChartAt I x₀).symm y) :=
@@ -75,7 +79,7 @@ end Manifold
 
 variable [IsManifold I 1 M] {e : OpenPartialHomeomorph M H}
 
-/-- The image of a null set in a chart of the `C¹` maximal atlas is null for every additive Haar
+/-- The image of a null set in a chart of the $`C^1` maximal atlas is null for every additive Haar
 measure on the finite-dimensional model. -/
 theorem IsNullSet.measure_extend_image_eq_zero {s : Set M} (hs : IsNullSet I s)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (μ : Measure E) [μ.IsAddHaarMeasure] :
@@ -106,7 +110,7 @@ theorem IsNullSet.measure_extend_image_eq_zero {s : Set M} (hs : IsNullSet I s)
     rw [mem_preimage, (extChartAt I x).left_inv (hA hy)]
     exact hy.1.2
 
-/-- A subset of the source of a chart of the `C¹` maximal atlas is null when its image in the
+/-- A subset of the source of a chart of the $`C^1` maximal atlas is null when its image in the
 chart is null for one additive Haar measure on the finite-dimensional model. -/
 theorem isNullSet_of_measure_extend_image_eq_zero {s : Set M} (hsub : s ⊆ e.source)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -117,7 +121,7 @@ theorem isNullSet_of_measure_extend_image_eq_zero {s : Set M} (hsub : s ⊆ e.so
     ((mdifferentiableOn_extend_symm he).mono (image_subset_iff.2 fun _ hx ↦
       (e.extend I).map_source (hsub' hx)))
 
-/-- A subset of the source of a chart of the `C¹` maximal atlas is null exactly when its image in
+/-- A subset of the source of a chart of the $`C^1` maximal atlas is null exactly when its image in
 the chart is null for one additive Haar measure on the finite-dimensional model. -/
 theorem isNullSet_iff_measure_extend_image_eq_zero {s : Set M} (hsub : s ⊆ e.source)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (μ : Measure E) [μ.IsAddHaarMeasure] :
@@ -125,9 +129,9 @@ theorem isNullSet_iff_measure_extend_image_eq_zero {s : Set M} (hsub : s ⊆ e.s
   ⟨fun hs ↦ inter_eq_left.2 hsub ▸ hs.measure_extend_image_eq_zero he μ,
     isNullSet_of_measure_extend_image_eq_zero hsub he μ⟩
 
-/-- **Nullity is read in a countable atlas.** If the sources of countably many charts of the `C¹`
-maximal atlas cover `M`, a set is null exactly when its image in each of these charts is null for
-one given additive Haar measure on the finite-dimensional model. -/
+/-- *Nullity is read in a countable atlas.* If the sources of countably many charts of the $`C^1`
+maximal atlas cover {lean}`M`, a set is null exactly when its image in each of these charts is null
+for one given additive Haar measure on the finite-dimensional model. -/
 theorem isNullSet_iff_of_iUnion_source_eq_univ {ι : Sort*} [Countable ι]
     {e : ι → OpenPartialHomeomorph M H} (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M)
     (hcover : ⋃ i, (e i).source = univ) (μ : Measure E) [μ.IsAddHaarMeasure] {s : Set M} :
@@ -140,8 +144,8 @@ theorem isNullSet_iff_of_iUnion_source_eq_univ {ι : Sort*} [Countable ι]
 
 namespace Manifold
 
-/-- A property holding almost everywhere on `M` holds, in a chart of the `C¹` maximal atlas, at the
-preimage of almost every point of the chart target, for every additive Haar measure on the
+/-- A property holding almost everywhere on {lean}`M` holds, in a chart of the $`C^1` maximal atlas,
+at the preimage of almost every point of the chart target, for every additive Haar measure on the
 finite-dimensional model. -/
 theorem ae_extend_of_ae {p : M → Prop} (hp : ∀ᶠ x in ae I M, p x)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (μ : Measure E) [μ.IsAddHaarMeasure] :
@@ -150,10 +154,10 @@ theorem ae_extend_of_ae {p : M → Prop} (hp : ∀ᶠ x in ae I M, p x)
   rw [← e.extend_source (I := I)] at this
   exact (PartialEquiv.measure_image_setOf_not_inter_source_eq_zero_iff _ μ).1 this
 
-/-- **Almost everywhere is read in a countable atlas.** If the sources of countably many charts of
-the `C¹` maximal atlas cover `M`, a property holds almost everywhere exactly when, in each of these
-charts, it holds at the preimage of almost every point of the chart target, for one given additive
-Haar measure on the finite-dimensional model. -/
+/-- *Almost everywhere is read in a countable atlas.* If the sources of countably many charts of the
+$`C^1` maximal atlas cover {lean}`M`, a property holds almost everywhere exactly when, in each of
+these charts, it holds at the preimage of almost every point of the chart target, for one given
+additive Haar measure on the finite-dimensional model. -/
 theorem ae_iff_of_iUnion_source_eq_univ {ι : Sort*} [Countable ι]
     {e : ι → OpenPartialHomeomorph M H} (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M)
     (hcover : ⋃ i, (e i).source = univ) (μ : Measure E) [μ.IsAddHaarMeasure] {p : M → Prop} :

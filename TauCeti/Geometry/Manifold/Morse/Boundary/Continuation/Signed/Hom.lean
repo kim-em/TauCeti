@@ -8,96 +8,102 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.CoefficientChange
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Constant
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedDegreeOneHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation morphism of Morse chain complexes
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them and orientation data `𝔬₀` and `𝔬₁`, and let `Φ` be a diffeomorphism
-of `M`. The integral continuation map along `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) preserves the Morse index, so it restricts
-to the chains of each index (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt`). When the
-pseudo-gradients are Morse–Smale and the continuation map commutes with the integral Morse
-boundaries, these graded
-maps form a morphism of integral Morse chain complexes
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom`), which induces the continuation map on
-Morse homology with coefficients in `R` through `HomologicalComplex.homologyMap`. The commutation
-holds when `(X₀, Φ^* X₁)` is a Morse–Smale pair of Morse–Smale pseudo-gradients
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`),
-in particular along the transition diffeomorphisms from `a` to `b` of a transverse continuation,
-for `a` sufficiently negative and `b` sufficiently positive
-(`TauCeti.IsTransverseContinuation.eventually_signedMorseBoundary_comp_signedContinuationMap`).
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1`, and let $`\Phi` be a diffeomorphism of $`M`. The integral continuation map along
+$`\Phi` ({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) preserves the Morse index,
+so it restricts to the chains of each index
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt`). When the pseudo-gradients are
+Morse–Smale and the continuation map commutes with the integral Morse boundaries, these graded maps
+form a morphism of integral Morse chain complexes
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom`), which induces the continuation
+map on Morse homology with coefficients in $`R` through {name}`HomologicalComplex.homologyMap`. The
+commutation holds when $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of Morse–Smale pseudo-gradients
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`),
+in particular along the transition diffeomorphisms from $`a` to $`b` of a transverse continuation,
+for $`a` sufficiently negative and $`b` sufficiently positive
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap")}`TauCeti.IsTransverseContinuation.eventually_signedMorseBoundary_comp_signedContinuationMap`).
 
 The morphism has the following properties.
 
-* **Dependence on `Φ`.** It only depends on the integral continuation map along `Φ`
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_congr`). So for a continuation field the
-  morphisms along the transition diffeomorphisms from `a` to `b` agree for all sufficiently
-  negative `a` and sufficiently positive `b`
-  (`TauCeti.IsContinuationField.eventually_signedContinuationHom_continuationTransition_eq`).
-* **The constant path.** Along a flow map of a Morse–Smale pseudo-gradient, with the same
-  orientation data at both ends, it is the identity of the integral Morse complex
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_eq_id_of_coe_eq_flow`);
+* *Dependence on $`\Phi`.* It only depends on the integral continuation map along $`\Phi`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_congr`). So for a continuation
+  field the morphisms along the transition diffeomorphisms from $`a` to $`b` agree for all
+  sufficiently negative $`a` and sufficiently positive $`b`
+  ({forward}`TauCeti.IsContinuationField.eventually_signedContinuationHom_continuationTransition_eq`).
+* *The constant path.* Along a flow map of a Morse–Smale pseudo-gradient, with the same orientation
+  data at both ends, it is the identity of the integral Morse complex
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_eq_id_of_coe_eq_flow`);
   so is the morphism of the constant continuation field
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_constantContinuationField`),
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_constantContinuationField`),
   whose continuation map commutes with the boundary
-  (`IsMorseSmale.signedMorseBoundary_comp_signedContinuationMap_constantContinuationField`, in the
-  namespace `TauCeti.IsAdaptedPseudoGradient`).
-* **Homotopies.** A signed degree-one map `K` with `∂₁ ∘ K + K ∘ ∂₀ = Φ_* - Ψ_*`, for the integral
-  continuation maps along `Φ` and `Ψ`, is a chain homotopy between the two continuation morphisms
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationHomotopy`), so they induce the same map on
-  Morse homology (`Homotopy.homologyMap_eq`). This is how the integral digon homotopy of a family
-  of continuations, `TauCeti.signedDegreeOneMap` of the rigid parametrized intersections, acts once
-  its boundary identity holds.
-* **Change of coefficients.** The commutation with the boundaries passes along ring homomorphisms
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_of_ringHom`). For
-  a homomorphism `g : R →+* S` of commutative rings, extending the scalars of the morphism over `R`
-  along `g` gives the morphism over `S`, under the change of coefficients
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso` of the Morse
-  complexes (`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_baseChange`). For a transverse
-  continuation the morphism over `ℤ` along the transition diffeomorphisms from `a` to `b` therefore
-  reduces modulo two to the mod-two continuation morphism `TauCeti.morseContinuationHom`, for `a`
-  sufficiently negative and `b` sufficiently positive
-  (`TauCeti.IsTransverseContinuation.eventually_signedContinuationHom_zmod_two`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedContinuationMap_constantContinuationField)}`IsMorseSmale.signedMorseBoundary_comp_signedContinuationMap_constantContinuationField`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
+* *Homotopies.* A signed degree-one map $`K` with
+  $`\partial_1 \circ K + K \circ \partial_0 = \Phi_* - \Psi_*`, for the integral continuation maps
+  along $`\Phi` and $`\Psi`, is a chain homotopy between the two continuation morphisms
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHomotopy`), so they induce the same
+  map on Morse homology ({name}`Homotopy.homologyMap_eq`). This is how the integral digon homotopy
+  of a family of continuations, {name}`TauCeti.signedDegreeOneMap` of the rigid parametrized
+  intersections, acts once its boundary identity holds.
+* *Change of coefficients.* The commutation with the boundaries passes along ring homomorphisms
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_of_ringHom`).
+  For a homomorphism $`g` from $`R` to $`S` of commutative rings, extending the scalars of the
+  morphism over $`R` along $`g` gives the morphism over $`S`, under the change of coefficients
+  {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso` of the Morse
+  complexes ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_baseChange`). For a
+  transverse continuation the morphism over $`\mathbb{Z}` along the transition diffeomorphisms from
+  $`a` to $`b` therefore reduces modulo two to the mod-two continuation morphism
+  {name}`TauCeti.morseContinuationHom`, for $`a` sufficiently negative and $`b` sufficiently
+  positive ({forward}`TauCeti.IsTransverseContinuation.eventually_signedContinuationHom_zmod_two`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedContinuationMapAt`: the integral continuation map between the chains of index `n`.
-* `signedContinuationHom`: the integral continuation morphism of Morse chain complexes.
-* `signedContinuationHomotopy`: the chain homotopy between two continuation morphisms given by a
-  signed degree-one map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt)}`signedContinuationMapAt`:
+  the integral continuation map between the chains of index $`n`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHom)}`signedContinuationHom`:
+  the integral continuation morphism of Morse chain complexes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationHomotopy)}`signedContinuationHomotopy`:
+  the chain homotopy between two continuation morphisms given by a signed degree-one map.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.mapDomain_signedContinuationMapAt`: the graded and total
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mapDomain_signedContinuationMapAt`: the graded and total
   continuation maps agree.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt_single_of_signedContinuationMap_single`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt_single_of_signedContinuationMap_single`:
   the graded continuation of a critical point sent to a critical point.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_f_apply`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_comp_f_hom_apply`: in degree `n` the
-  morphism, and its composite with any morphism, is given by the graded continuation map.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_congr`: the morphism only depends on the
-  integral continuation map.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_eq_comp`: a continuation map which is the
-  composite of two others gives the composite morphism.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_eq_id_of_coe_eq_flow`,
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_constantContinuationField`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_f_apply`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_comp_f_hom_apply`: in degree $`n`
+  the morphism, and its composite with any morphism, is given by the graded continuation map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_congr`: the morphism only depends
+  on the integral continuation map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_eq_comp`: a continuation map which
+  is the composite of two others gives the composite morphism.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_eq_id_of_coe_eq_flow`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationHom_constantContinuationField`:
   the constant-path identity.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_of_ringHom`: the
-  commutation with the boundaries passes along ring homomorphisms.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_baseChange`: compatibility with changes of
-  coefficients.
-* `TauCeti.IsTransverseContinuation.eventually_signedContinuationHom_zmod_two`: the reduction
-  modulo two.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedContinuationMap_of_ringHom`:
+  the commutation with the boundaries passes along ring homomorphisms.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_baseChange`: compatibility with
+  changes of coefficients.
+* {forward}`TauCeti.IsTransverseContinuation.eventually_signedContinuationHom_zmod_two`: the
+  reduction modulo two.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over `ℤ`, and their chain
+  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over $`\mathbb{Z}`, and their chain
   homotopies).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -123,12 +129,13 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
   (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
 
-/-- **The graded integral continuation map** along a diffeomorphism `Φ` of `M`, with coefficients
-in a ring `R`: the `R`-linear map from the free module on the critical points of `f₀` of index `n`
-to the free module on the critical points of `f₁` of index `n` sending `p` to the sum of the
-critical points `q`, each weighted by the coefficient `signedContinuationCoeff`. It is the
-restriction of `signedContinuationMap` to the chains of index `n`
-(`TauCeti.IsAdaptedPseudoGradient.mapDomain_signedContinuationMapAt`). -/
+/-- *The graded integral continuation map* along a diffeomorphism {lean}`Φ` of {lean}`M`, with
+coefficients in a ring {lean}`R`: the {lean}`R`-linear map from the free module on the critical
+points of {lean}`f₀` of index {lean}`n` to the free module on the critical points of {lean}`f₁` of
+index {lean}`n` sending $`p` to the sum of the critical points $`q`, each weighted by the
+coefficient {name}`signedContinuationCoeff`. It is the restriction of {name}`signedContinuationMap`
+to the chains of index {lean}`n`
+({forward}`TauCeti.IsAdaptedPseudoGradient.mapDomain_signedContinuationMapAt`). -/
 noncomputable def signedContinuationMapAt (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R : Type*) [Ring R]
     (n : ℕ) :
     ({p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n} →₀ R) →ₗ[R]
@@ -138,8 +145,9 @@ noncomputable def signedContinuationMapAt (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {R : Type*} [Ring R] {n : ℕ}
 
-/-- The coefficient of `q` in the graded continuation of a chain `c` is the sum over the critical
-points `p` of index `n` of `c p` times the coefficient `signedContinuationCoeff`. -/
+/-- The coefficient of {lean}`q` in the graded continuation of a chain {lean}`c` is the sum over the
+critical points $`p` of index {lean}`n` of $`c(p)` times the coefficient
+{name}`signedContinuationCoeff`. -/
 theorem signedContinuationMapAt_apply
     (c : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n} →₀ R)
     (q : {q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = n}) :
@@ -148,8 +156,8 @@ theorem signedContinuationMapAt_apply
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_apply _ c q
 
-/-- The coefficient of `q` in the graded continuation of `a • p` is `a` times the coefficient
-`signedContinuationCoeff`. -/
+/-- The coefficient of {lean}`q` in the graded continuation of $`a \cdot p` is {lean}`a` times the
+coefficient {name}`signedContinuationCoeff`. -/
 @[simp]
 theorem signedContinuationMapAt_single_apply
     (p : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n}) (a : R)
@@ -159,9 +167,10 @@ theorem signedContinuationMapAt_single_apply
   haveI := hf₁.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_single_apply _ p a q
 
-/-- **The graded and total continuation maps agree.** Including the chains of index `n` into all
+/-- *The graded and total continuation maps agree.* Including the chains of index {lean}`n` into all
 Morse chains intertwines the graded integral continuation map with the total one
-`signedContinuationMap`: the continuation of a chain of index `n` is a chain of index `n`. -/
+{name}`signedContinuationMap`: the continuation of a chain of index {lean}`n` is a chain of index
+{lean}`n`. -/
 @[simp]
 theorem mapDomain_signedContinuationMapAt
     (c : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n} →₀ R) :
@@ -180,9 +189,9 @@ theorem mapDomain_signedContinuationMapAt
     rw [signedContinuationCoeff_eq_zero_of_morseIndex_ne 𝔬₀ 𝔬₁ (by grind), Int.cast_zero,
       mul_zero]
 
-/-- **Change of coefficients.** An additive map `g : R → R'`, for instance a ring homomorphism,
+/-- *Change of coefficients.* An additive map $`g : R \to R'`, for instance a ring homomorphism,
 applied to the coefficients of the chains, intertwines the graded integral continuation maps with
-coefficients in `R` and in `R'`. -/
+coefficients in {lean}`R` and in {lean}`R'`. -/
 theorem mapRange_signedContinuationMapAt {R' F : Type*} [Ring R'] [FunLike F R R']
     [AddMonoidHomClass F R R'] (g : F)
     (c : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n} →₀ R) :
@@ -194,9 +203,9 @@ theorem mapRange_signedContinuationMapAt {R' F : Type*} [Ring R'] [FunLike F R R
 variable {hX₀ hX₁ 𝔬₀ 𝔬₁ Φ}
 
 variable {hf₁} in
-/-- **The graded continuation of a critical point.** If the total integral continuation map sends
-the critical point `p` of index `n` to the critical point `q`, then the graded one sends `a • p` to
-`a • q`. -/
+/-- *The graded continuation of a critical point.* If the total integral continuation map sends the
+critical point {lean}`p` of index {lean}`n` to the critical point {lean}`q`, then the graded one
+sends $`a \cdot p` to $`a \cdot q`. -/
 theorem signedContinuationMapAt_single_of_signedContinuationMap_single
     {p : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n}}
     {q : {q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = n}}
@@ -207,8 +216,8 @@ theorem signedContinuationMapAt_single_of_signedContinuationMap_single
   rw [mapDomain_signedContinuationMapAt, Finsupp.mapDomain_single, Finsupp.mapDomain_single,
     ← Finsupp.smul_single_one p.val, map_smul, h, Finsupp.smul_single_one]
 
-/-- **The graded maps only depend on the total map**: along two diffeomorphisms `Φ` and `Ψ` with
-the same integral continuation map, the graded integral continuation maps agree. -/
+/-- *The graded maps only depend on the total map*: along two diffeomorphisms {lean}`Φ` and
+{lean}`Ψ` with the same integral continuation map, the graded integral continuation maps agree. -/
 theorem signedContinuationMapAt_congr {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
     (h : hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Ψ hf₁ R) (n : ℕ) :
@@ -218,7 +227,7 @@ theorem signedContinuationMapAt_congr {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(�
   refine Finsupp.mapDomain_injective Subtype.val_injective ?_
   simp [h]
 
-/-- **The graded continuation map commutes with the graded boundaries** when the total integral
+/-- *The graded continuation map commutes with the graded boundaries* when the total integral
 continuation map commutes with the total integral Morse boundaries. -/
 theorem signedMorseBoundaryAt_comp_signedContinuationMapAt (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -242,13 +251,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {hf₀ : IsMorse 𝓘(ℝ, E) f₀} {hf₁ : IsMorse 𝓘(ℝ, E) f₁}
   {R : Type*} [Ring R] (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
 
-/-- **The integral continuation morphism.** An integral continuation map along `Φ`, with
-coefficients in `R`, that commutes with the integral Morse boundaries, `∂₁ ∘ Φ_* = Φ_* ∘ ∂₀`, as a
-morphism from the integral Morse chain complex of `(f₀, X₀)` to that of `(f₁, X₁)`; in degree `n`
-it is the graded continuation map `signedContinuationMapAt`. It induces the continuation map on
-Morse homology with coefficients in `R`. The commutation holds when `(X₀, Φ^* X₁)` is a Morse–Smale
-pair of Morse–Smale pseudo-gradients
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`).
+/-- *The integral continuation morphism.* An integral continuation map along {lean}`Φ`, with
+coefficients in {lean}`R`, that commutes with the integral Morse boundaries,
+$`\partial_1 \circ \Phi_* = \Phi_* \circ \partial_0`, as a morphism from the integral Morse chain
+complex of $`(f_0, X_0)` to that of $`(f_1, X_1)`; in degree $`n` it is the graded continuation map
+{name}`signedContinuationMapAt`. It induces the continuation map on Morse homology with coefficients
+in {lean}`R`. The commutation holds when $`(X_0, \Phi^* X_1)` is a Morse–Smale pair of Morse–Smale
+pseudo-gradients
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`).
 -/
 noncomputable def signedContinuationHom
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -261,7 +271,7 @@ noncomputable def signedContinuationHom
     exact congrArg ModuleCat.ofHom
       (signedMorseBoundaryAt_comp_signedContinuationMapAt hf₁ hf₀ hcomm n)
 
-/-- The component of the integral continuation morphism in degree `n` is the graded integral
+/-- The component of the integral continuation morphism in degree {lean}`n` is the graded integral
 continuation map. -/
 @[simp]
 theorem signedContinuationHom_f
@@ -272,8 +282,8 @@ theorem signedContinuationHom_f
       ModuleCat.ofHom (hX₀.signedContinuationMapAt hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R n) :=
   (rfl)
 
-/-- The component of the integral continuation morphism in degree `n`, applied to a chain of
-index `n`, is the graded integral continuation map applied to it. -/
+/-- The component of the integral continuation morphism in degree {lean}`n`, applied to a chain of
+index {lean}`n`, is the graded integral continuation map applied to it. -/
 theorem signedContinuationHom_f_apply
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R)
@@ -285,9 +295,9 @@ theorem signedContinuationHom_f_apply
   -- `(signedMorseComplex _).X n`, which are the chain modules only by definition.
   exact ModuleCat.ofHom_apply _ c
 
-/-- The composite of the integral continuation morphism with a morphism `G` out of the target
-complex, in degree `n` and applied to a chain of index `n`, is `G` applied to the graded integral
-continuation of the chain. -/
+/-- The composite of the integral continuation morphism with a morphism {lean}`G` out of the target
+complex, in degree {lean}`n` and applied to a chain of index {lean}`n`, is {lean}`G` applied to the
+graded integral continuation of the chain. -/
 theorem signedContinuationHom_comp_f_hom_apply
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R)
@@ -298,8 +308,9 @@ theorem signedContinuationHom_comp_f_hom_apply
   rw [HomologicalComplex.comp_f, ModuleCat.hom_comp, LinearMap.coe_comp]
   exact congrArg (G.f n).hom (signedContinuationHom_f_apply h₀ h₁ hcomm n c)
 
-/-- **The continuation morphism only depends on the continuation map**: along two diffeomorphisms
-`Φ` and `Ψ` with the same integral continuation map, the integral continuation morphisms agree. -/
+/-- *The continuation morphism only depends on the continuation map*: along two diffeomorphisms
+{lean}`Φ` and {lean}`Ψ` with the same integral continuation map, the integral continuation morphisms
+agree. -/
 theorem signedContinuationHom_congr
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R)
@@ -311,11 +322,12 @@ theorem signedContinuationHom_congr
   ext n : 1
   rw [signedContinuationHom_f, signedContinuationHom_f, signedContinuationMapAt_congr hf₁ h]
 
-/-- **Composites of continuation morphisms.** If the integral continuation map along `Θ` from `X₀`
-to `X₂` is the continuation map along `Φ` from `X₀` to `X₁` followed by that along `Ψ` from `X₁`
-to `X₂`, then the integral continuation morphism along `Θ` is the continuation morphism along `Φ`
-followed by that along `Ψ`, and so on Morse homology the map along `Θ` is the composite of the two
-others (`HomologicalComplex.homologyMap_comp`). -/
+/-- *Composites of continuation morphisms.* If the integral continuation map along {lean}`Θ` from
+{lean}`X₀` to {lean}`X₂` is the continuation map along {lean}`Φ` from {lean}`X₀` to {lean}`X₁`
+followed by that along {lean}`Ψ` from {lean}`X₁` to {lean}`X₂`, then the integral continuation
+morphism along {lean}`Θ` is the continuation morphism along {lean}`Φ` followed by that along
+{lean}`Ψ`, and so on Morse homology the map along {lean}`Θ` is the composite of the two others
+({name}`HomologicalComplex.homologyMap_comp`). -/
 theorem signedContinuationHom_eq_comp {f₂ : M → ℝ} {X₂ : (x : M) → TangentSpace 𝓘(ℝ, E) x}
     {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {𝔬₂ : MorseOrientation f₂ X₂}
     {hf₂ : IsMorse 𝓘(ℝ, E) f₂} (h₂ : hX₂.IsMorseSmale) {Θ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
@@ -342,11 +354,12 @@ theorem signedContinuationHom_eq_comp {f₂ : M → ℝ} {X₂ : (x : M) → Tan
     mapDomain_signedContinuationMapAt hX₁ hX₂ 𝔬₁ 𝔬₂ Ψ hf₂,
     mapDomain_signedContinuationMapAt hX₀ hX₁ 𝔬₀ 𝔬₁ Φ hf₁ c, h, LinearMap.comp_apply]
 
-/-- **The chain homotopy of a signed degree-one map between continuation morphisms.** Let `K` be the
-signed degree-one map of a slice family `S` with signs `σ`. When `∂₁ ∘ K + K ∘ ∂₀ = Φ_* - Ψ_*` for
-the integral continuation maps along `Φ` and `Ψ`, the graded degree-one maps form a chain homotopy
-from the continuation morphism along `Φ` to that along `Ψ`, so the two induce the same map on Morse
-homology with coefficients in `R` (`Homotopy.homologyMap_eq`). -/
+/-- *The chain homotopy of a signed degree-one map between continuation morphisms.* Let $`K` be the
+signed degree-one map of a slice family {lean}`S` with signs {lean}`σ`. When
+$`\partial_1 \circ K + K \circ \partial_0 = \Phi_* - \Psi_*` for the integral continuation maps
+along {lean}`Φ` and {lean}`Ψ`, the graded degree-one maps form a chain homotopy from the
+continuation morphism along {lean}`Φ` to that along {lean}`Ψ`, so the two induce the same map on
+Morse homology with coefficients in {lean}`R` ({name}`Homotopy.homologyMap_eq`). -/
 noncomputable def signedContinuationHomotopy {α : Type*} {S : M → M → Set α}
     {σ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₁ → α → ℤ}
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -390,7 +403,7 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {hX : IsA
   (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrientation f X) {R : Type*} [Ring R]
 
 include h in
-/-- **Along a flow map, the graded integral continuation map is the identity**, for a Morse–Smale
+/-- *Along a flow map, the graded integral continuation map is the identity*, for a Morse–Smale
 pseudo-gradient with the same orientation data at both ends. -/
 theorem signedContinuationMapAt_eq_id_of_coe_eq_flow {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {t : ℝ}
     (hΨ : ⇑Ψ = hX.flow t) (n : ℕ) :
@@ -400,7 +413,7 @@ theorem signedContinuationMapAt_eq_id_of_coe_eq_flow {Ψ : M ≃ₘ^∞⟮𝓘(�
   simp [h.signedContinuationMap_eq_id_of_coe_eq_flow hf 𝔬 hΨ R]
 
 include h in
-/-- **Along a flow map, the integral continuation map commutes with the Morse boundary**, since it
+/-- *Along a flow map, the integral continuation map commutes with the Morse boundary*, since it
 is the identity. -/
 theorem signedMorseBoundary_comp_signedContinuationMap_of_coe_eq_flow
     {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {t : ℝ} (hΨ : ⇑Ψ = hX.flow t) :
@@ -410,7 +423,7 @@ theorem signedMorseBoundary_comp_signedContinuationMap_of_coe_eq_flow
     LinearMap.id_comp]
 
 include h in
-/-- **The constant-path identity.** Along a flow map of a Morse–Smale pseudo-gradient, with the
+/-- *The constant-path identity.* Along a flow map of a Morse–Smale pseudo-gradient, with the
 same orientation data at both ends, the integral continuation morphism is the identity of the
 integral Morse chain complex, so it induces the identity on Morse homology. -/
 theorem signedContinuationHom_eq_id_of_coe_eq_flow {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {t : ℝ}
@@ -430,9 +443,9 @@ variable {C : ℝ}
     fun z ↦ (⟨z, constantContinuationField X C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 
 include h in
-/-- **The graded integral continuation map of a constant path is the identity**, for a
+/-- *The graded integral continuation map of a constant path is the identity*, for a
 Morse–Smale pseudo-gradient with the same orientation data at both ends, along the transition
-diffeomorphism of the constant continuation field for all times `a` and `b`. -/
+diffeomorphism of the constant continuation field for all times {lean}`a` and {lean}`b`. -/
 @[simp]
 theorem signedContinuationMapAt_constantContinuationField (a b : ℝ) (n : ℕ) :
     hX.signedContinuationMapAt hX 𝔬 𝔬 (continuationTransition C hVs a b) hf R n =
@@ -441,7 +454,7 @@ theorem signedContinuationMapAt_constantContinuationField (a b : ℝ) (n : ℕ) 
     (hX.coe_continuationTransition_constantContinuationField hVs a b) n
 
 include h in
-/-- **The integral continuation map of a constant path commutes with the Morse boundary**, since
+/-- *The integral continuation map of a constant path commutes with the Morse boundary*, since
 it is the identity. -/
 theorem signedMorseBoundary_comp_signedContinuationMap_constantContinuationField (a b : ℝ) :
     hX.signedMorseBoundary 𝔬 hf R ∘ₗ
@@ -452,9 +465,9 @@ theorem signedMorseBoundary_comp_signedContinuationMap_constantContinuationField
     LinearMap.id_comp]
 
 include h in
-/-- **The continuation morphism of a constant path is the identity.** For a Morse–Smale
-pseudo-gradient with the same orientation data at both ends, and all times `a` and `b`, the
-integral continuation morphism along the transition diffeomorphism of the constant continuation
+/-- *The continuation morphism of a constant path is the identity.* For a Morse–Smale
+pseudo-gradient with the same orientation data at both ends, and all times {lean}`a` and {lean}`b`,
+the integral continuation morphism along the transition diffeomorphism of the constant continuation
 field is the identity of the integral Morse chain complex. -/
 theorem signedContinuationHom_constantContinuationField (a b : ℝ)
     (hcomm : hX.signedMorseBoundary 𝔬 hf R ∘ₗ
@@ -477,12 +490,12 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {𝔬₀ : MorseOrientation f₀ X₀} {𝔬₁ : MorseOrientation f₁ X₁}
   {Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {hf₀ : IsMorse 𝓘(ℝ, E) f₀} {hf₁ : IsMorse 𝓘(ℝ, E) f₁}
 
-/-- **The commutation with the boundaries passes along ring homomorphisms.** If the integral
-continuation map along `Φ` with coefficients in `R` commutes with the integral Morse boundaries,
-then so does the one with coefficients in `S`, for any ring homomorphism `g : R →+* S`: all of
-these maps are given by integral matrices, and `g` applied to the coefficients intertwines them.
-In particular the commutation over `ℤ` gives the commutation with coefficients in every ring,
-along `Int.castRingHom`. -/
+/-- *The commutation with the boundaries passes along ring homomorphisms.* If the integral
+continuation map along {lean}`Φ` with coefficients in {lean}`R` commutes with the integral Morse
+boundaries, then so does the one with coefficients in {lean}`S`, for any ring homomorphism
+{lean}`g : R →+* S`: all of these maps are given by integral matrices, and {lean}`g` applied to the
+coefficients intertwines them. In particular the commutation over $`\mathbb{Z}` gives the
+commutation with coefficients in every ring, along {name}`Int.castRingHom`. -/
 theorem signedMorseBoundary_comp_signedContinuationMap_of_ringHom {R S : Type*} [Ring R] [Ring S]
     (g : R →+* S)
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
@@ -502,11 +515,12 @@ theorem signedMorseBoundary_comp_signedContinuationMap_of_ringHom {R S : Type*} 
 variable {R : Type u} {S : Type (max u v)} [CommRing R] [CommRing S] (g : R →+* S)
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
 
-/-- **The continuation morphism commutes with changes of coefficients.** For a homomorphism
-`g : R →+* S` of commutative rings, extending the scalars of the integral continuation morphism
-with coefficients in `R` along `g` gives the integral continuation morphism with coefficients in
-`S`, under the changes of coefficients `signedMorseComplexBaseChangeIso` of the two Morse
-complexes. -/
+/-- *The continuation morphism commutes with changes of coefficients.* For a homomorphism
+{lean}`g : R →+* S` of commutative rings, extending the scalars of the integral continuation
+morphism with coefficients in {lean}`R` along {lean}`g` gives the integral continuation morphism
+with coefficients in {lean}`S`, under the changes of coefficients
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso)}`signedMorseComplexBaseChangeIso`
+of the two Morse complexes. -/
 theorem signedContinuationHom_baseChange
     (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R) :
@@ -548,11 +562,11 @@ variable {C : ℝ} {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
 include hV hC
 
-/-- **The continuation morphism does not depend on the endpoints of the slab.** For a smooth
-continuation field from `X₀` to `X₁` at rate `C > 0`, between pseudo-gradients adapted to Morse
-functions, and any orientation data, for all sufficiently negative `a₀` and sufficiently positive
-`b₀` the integral continuation morphism along the transition diffeomorphism from `a` to `b` is the
-one from `a₀` to `b₀`, for all `a ≤ a₀` and `b ≥ b₀`. -/
+/-- *The continuation morphism does not depend on the endpoints of the slab.* For a smooth
+continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between pseudo-gradients adapted
+to Morse functions, and any orientation data, for all sufficiently negative $`a_0` and sufficiently
+positive $`b_0` the integral continuation morphism along the transition diffeomorphism from $`a` to
+$`b` is the one from $`a_0` to $`b_0`, for all $`a \le a_0` and $`b \ge b_0`. -/
 theorem eventually_signedContinuationHom_continuationTransition_eq :
     ∀ᶠ a₀ in atBot, ∀ᶠ b₀ in atTop, ∀ a ≤ a₀, ∀ b, b₀ ≤ b →
       ∀ (hcomm : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ
@@ -586,13 +600,14 @@ variable {C : ℝ} {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(
   (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {𝔬₀ : MorseOrientation f₀ X₀} {𝔬₁ : MorseOrientation f₁ X₁}
 include hT hV hC
 
-/-- **The integral continuation morphism reduces modulo two to the mod-two continuation
-morphism.** For a transverse smooth continuation field at rate `C > 0` between Morse–Smale
-pseudo-gradients adapted to Morse functions, and any orientation data, extending the scalars of the
-integral continuation morphism over `ℤ` along the transition diffeomorphism from `a` to `b` to
-`ZMod 2` gives the mod-two continuation morphism `TauCeti.morseContinuationHom`, under the
-reductions modulo two `signedMorseComplexBaseChangeIsoMorseComplex` of the Morse complexes, for all
-sufficiently negative `a` and sufficiently positive `b`. -/
+/-- *The integral continuation morphism reduces modulo two to the mod-two continuation morphism.*
+For a transverse smooth continuation field at rate $`C > 0` between Morse–Smale pseudo-gradients
+adapted to Morse functions, and any orientation data, extending the scalars of the integral
+continuation morphism over $`\mathbb{Z}` along the transition diffeomorphism from $`a` to $`b` to
+{lean}`ZMod 2` gives the mod-two continuation morphism {name}`TauCeti.morseContinuationHom`, under
+the reductions modulo two
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex)}`signedMorseComplexBaseChangeIsoMorseComplex`
+of the Morse complexes, for all sufficiently negative $`a` and sufficiently positive $`b`. -/
 theorem eventually_signedContinuationHom_zmod_two
     (hcomm₂ : h₁.morseBoundary hf₁ ∘ₗ morseContinuationMap f₀ hf₁ V =
       morseContinuationMap f₀ hf₁ V ∘ₗ h₀.morseBoundary hf₀) :

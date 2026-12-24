@@ -13,83 +13,95 @@ public import TauCeti.LinearAlgebra.BilinearForm.NormalizingTransport
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal Hessian of a Morse–Bott submanifold in Sylvester form
 
-Let `i : S → M` be a nondegenerate critical submanifold of a function `f`, with normal bundle `ν`,
-normal Hessian `Hess`, and a fibre metric `g` on `ν`. The metric splits each normal space as
-`ν⁻ s ⊕ ν⁺ s` into the negative and the positive normal space, with `v = v⁻ + v⁺` and
-`v⁻ = P v` for the projection `P` onto `ν⁻` along `ν⁺`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection`).
+Let $`i : S \to M` be a nondegenerate critical submanifold of a function $`f`, with normal bundle
+$`\nu`, normal Hessian $`\operatorname{Hess}`, and a fibre metric $`g` on $`\nu`. The metric splits
+each normal space as $`\nu^- s \oplus \nu^+ s` into the negative and the positive normal space, with
+$`v = v^- + v^+` and $`v^- = P v` for the projection $`P` onto $`\nu^-` along $`\nu^+`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection`).
 
-This file constructs the canonical automorphism `N` of the normal bundle which carries the normal
-Hessian to the positive-minus-negative fibre quadratic form of `g`:
+This file constructs the canonical automorphism $`N` of the normal bundle which carries the normal
+Hessian to the positive-minus-negative fibre quadratic form of $`g`:
 
-`Hess (N v, N v) = g (v⁺, v⁺) - g (v⁻, v⁻)`
+$`\operatorname{Hess}(N v, N v) = g(v^+, v^+) - g(v^-, v^-)`
 
-(`IsNondegenerateCriticalSubmanifold.normalHessian_normalHessianNormalization_apply_self`). On each
-normal space `N` is the inverse square root `|K|^(-1/2)` of the operator `K` with
-`g (K v) w = Hess (v, w)`, the normalizing transport of `Hess` relative to `g`
-(`LinearMap.BilinForm.normalizingTransport`). It preserves `ν⁻` and `ν⁺`, on which it carries
-`Hess` to `-g` and to `g`, and is the only endomorphism of the normal space with these properties
-which is self-adjoint for `Hess` and has `0 ≤ g (N v, v)`. No eigenbasis of the normal Hessian is
-chosen, so no smoothly varying eigenvectors are needed: this characterization, with the naturality
-of the normalizing transport under linear equivalences
-(`LinearMap.BilinForm.normalizingTransport_compl₁₂`), glues the local normalizations in the
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_normalHessianNormalization_apply_self)}`IsNondegenerateCriticalSubmanifold.normalHessian_normalHessianNormalization_apply_self`).
+On each normal space $`N` is the inverse square root $`|K|^{-1/2}` of the operator $`K` with
+$`g(K v, w) = \operatorname{Hess}(v, w)`, the normalizing transport of $`\operatorname{Hess}`
+relative to $`g` ({name}`LinearMap.BilinForm.normalizingTransport`). It preserves $`\nu^-` and
+$`\nu^+`, on which it carries $`\operatorname{Hess}` to $`-g` and to $`g`, and is the only
+endomorphism of the normal space with these properties which is self-adjoint for
+$`\operatorname{Hess}` and has $`0 \le g(N v, v)`. No eigenbasis of the normal Hessian is chosen, so
+no smoothly varying eigenvectors are needed: this characterization, with the naturality of the
+normalizing transport under linear equivalences
+({name}`LinearMap.BilinForm.normalizingTransport_compl₁₂`), glues the local normalizations in the
 normal-bundle trivializations
-(`IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalization`), which are
-the same smooth functions of the pair of forms in every chart. So for a `C^k` fibre metric `g`,
-with `f` of class `C^{k+2}` along the submanifold and the embedding of class `C^{k+1}`, `N` is a
-`C^k` automorphism of the normal bundle (`contMDiff_normalHessianNormalization` and
-`normalHessianNormalizationDiffeomorph`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalization)}`IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalization`),
+which are the same smooth functions of the pair of forms in every chart. So for a $`C^k` fibre
+metric $`g`, with $`f` of class $`C^{k+2}` along the submanifold and the embedding of class
+$`C^{k+1}`, $`N` is a $`C^k` automorphism of the normal bundle
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiff_normalHessianNormalization)}`contMDiff_normalHessianNormalization`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessianNormalizationDiffeomorph)}`normalHessianNormalizationDiffeomorph`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 Composing the Morse–Bott lemma on the normal bundle
-(`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`), which
-writes `f` near the submanifold as `f (Θ v) = f (i s) + ½ Hess (v, v)`, with `N` gives the
-**parametric Morse lemma in Sylvester form**: there is a `C^k` partial diffeomorphism `Θ` from the
-normal bundle to `M`, defined near the whole zero section and sending it to `i`, with
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle)}`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`),
+which writes $`f` near the submanifold as
+$`f(\Theta(v)) = f(i(s)) + \tfrac{1}{2} \operatorname{Hess}(v, v)`, with $`N` gives the *parametric
+Morse lemma in Sylvester form*: there is a $`C^k` partial diffeomorphism $`\Theta` from the normal
+bundle to $`M`, defined near the whole zero section and sending it to $`i`, with
 
-`f (Θ v) = f (i s) + ½ (g (v⁺, v⁺) - g (v⁻, v⁻))`
+$`f(\Theta(v)) = f(i(s)) + \tfrac{1}{2} (g(v^+, v^+) - g(v^-, v^-))`
 
-(`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_inner_sub`).
-Up to the factor `½`, this is the fibrewise model `c - |u|² + |w|²` of Milnor's handle, written
-with the given metric.
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_inner_sub)}`IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_inner_sub`).
+Up to the factor $`\tfrac{1}{2}`, this is the fibrewise model $`c - |u|^2 + |w|^2` of Milnor's
+handle, written with the given metric.
 
-The adapted metric `g'` of `g` (`IsNondegenerateCriticalSubmanifold.adaptedMetric`), in which
-`Hess (v, v) / 2 = g' (v⁺, v⁺) - g' (v⁻, v⁻)`, is the pull-back of `g` along `N⁻¹ / √2`:
-`g' (N u, N v) = g (u, v) / 2`
-(`IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_normalHessianNormalization`). So the two
-normal forms, through the adapted metric and through `N`, agree up to this rescaling.
+The adapted metric $`g'` of $`g`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric)}`IsNondegenerateCriticalSubmanifold.adaptedMetric`),
+in which $`\operatorname{Hess}(v, v) / 2 = g'(v^+, v^+) - g'(v^-, v^-)`, is the pull-back of $`g`
+along $`N^{-1} / \sqrt{2}`: $`g'(N u, N v) = g(u, v) / 2`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_normalHessianNormalization)}`IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_normalHessianNormalization`).
+So the two normal forms, through the adapted metric and through $`N`, agree up to this rescaling.
 
 ## Main definitions
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `normalHessianNormalization g s`: the automorphism `N` of the normal space at `s`.
-* `normalHessianNormalizationDiffeomorph`: for a `C^k` fibre metric, `N` as a `C^k` automorphism
-  of the total space of the normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessianNormalization`
+  applied to $`g` and $`s`: the automorphism $`N` of the normal space at $`s`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessianNormalizationDiffeomorph)}`normalHessianNormalizationDiffeomorph`:
+  for a $`C^k` fibre metric, $`N` as a $`C^k` automorphism of the total space of the normal bundle.
 
 ## Main results
 
-* `normalHessian_normalHessianNormalization_apply_self`:
-  `Hess (N v, N v) = g (v⁺, v⁺) - g (v⁻, v⁻)`.
-* `eq_normalHessianNormalization`: the characterization of `N`.
-* `negativeNormalProjection_normalHessianNormalization`: `N` commutes with the projection onto
-  `ν⁻` along `ν⁺`.
-* `adaptedMetric_inner_normalHessianNormalization`: `g' (N u, N v) = g (u, v) / 2`.
-* `contMDiff_normalHessianNormalization`: for a `C^k` fibre metric, `N` is a `C^k` map of total
-  spaces.
-* `exists_morseBott_partialDiffeomorph_normalBundle_inner_sub`: the Morse–Bott lemma on the normal
-  bundle with the positive-minus-negative fibre quadratic form of a fibre metric.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_normalHessianNormalization_apply_self)}`normalHessian_normalHessianNormalization_apply_self`:
+  $`\operatorname{Hess}(N v, N v) = g(v^+, v^+) - g(v^-, v^-)`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.eq_normalHessianNormalization)}`eq_normalHessianNormalization`:
+  the characterization of $`N`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection_normalHessianNormalization)}`negativeNormalProjection_normalHessianNormalization`:
+  $`N` commutes with the projection onto $`\nu^-` along $`\nu^+`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_normalHessianNormalization)}`adaptedMetric_inner_normalHessianNormalization`:
+  $`g'(N u, N v) = g(u, v) / 2`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiff_normalHessianNormalization)}`contMDiff_normalHessianNormalization`:
+  for a $`C^k` fibre metric, $`N` is a $`C^k` map of total spaces.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle_inner_sub)}`exists_morseBott_partialDiffeomorph_normalBundle_inner_sub`:
+  the Morse–Bott lemma on the normal bundle with the positive-minus-negative fibre quadratic form of
+  a fibre metric.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.1.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 2.2.
 -/
 
@@ -116,15 +128,16 @@ section Pointwise
 variable [IsManifold I 2 M] (h : i.IsNondegenerateCriticalSubmanifold f)
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {s : S}
 
-/-- **The normalization of the normal Hessian** of a Morse–Bott submanifold relative to a fibre
-metric `g`: the automorphism `N` of the normal space at `s` which preserves the negative and the
-positive normal spaces and carries the normal Hessian to `-g` on the first and to `g` on the
-second, so that `Hess (N v, N v) = g (v⁺, v⁺) - g (v⁻, v⁻)`
-(`normalHessian_normalHessianNormalization_apply_self`). It is the inverse square root `|K|^(-1/2)`
-of the operator `K` with `g (K v) w = Hess (v, w)`, the normalizing transport of the normal Hessian
-relative to `g` (`LinearMap.BilinForm.normalizingTransport`). It is characterized by these
-properties together with `0 ≤ g (N v, v)` and self-adjointness for the normal Hessian
-(`eq_normalHessianNormalization`). -/
+/-- *The normalization of the normal Hessian* of a Morse–Bott submanifold relative to a fibre metric
+{lean}`g`: the automorphism $`N` of the normal space at {lean}`s` which preserves the negative and
+the positive normal spaces and carries the normal Hessian to $`-g` on the first and to {lean}`g` on
+the second, so that $`\operatorname{Hess}(N v, N v) = g(v^+, v^+) - g(v^-, v^-)`
+({forward}`normalHessian_normalHessianNormalization_apply_self`). It is the inverse square root
+$`|K|^{-1/2}` of the operator $`K` with $`g(K v, w) = \operatorname{Hess}(v, w)`, the normalizing
+transport of the normal Hessian relative to {lean}`g`
+({name}`LinearMap.BilinForm.normalizingTransport`). It is characterized by these properties together
+with $`0 \le g(N v, v)` and self-adjointness for the normal Hessian
+({forward}`eq_normalHessianNormalization`). -/
 def normalHessianNormalization (s : S) :
     i.isImmersion.NormalSpace s hn ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn :=
   .ofBijective ((h.normalHessian hn s).normalizingTransport (g.inner s).toBilinForm)
@@ -157,7 +170,7 @@ theorem normalHessianNormalization_apply_mem_positiveNormalSpace
     (g.pos s) hv
 
 open LinearMap.BilinForm in
-/-- **On the negative normal space the normalization carries the normal Hessian to `-g`.** -/
+/-- *On the negative normal space the normalization carries the normal Hessian to $`-g`.* -/
 theorem normalHessian_normalHessianNormalization_of_mem_negativeNormalSpace
     {v : i.isImmersion.NormalSpace s hn} (hv : v ∈ h.negativeNormalSpace hn g s) :
     h.normalHessian hn s (h.normalHessianNormalization hn g s v)
@@ -167,7 +180,7 @@ theorem normalHessian_normalHessianNormalization_of_mem_negativeNormalSpace
     (g.pos s) (by rwa [IsCriticalSubmanifold.negativeNormalSpace_def] at hv)
 
 open LinearMap.BilinForm in
-/-- **On the positive normal space the normalization carries the normal Hessian to `g`.** -/
+/-- *On the positive normal space the normalization carries the normal Hessian to {lean}`g`.* -/
 theorem normalHessian_normalHessianNormalization_of_mem_positiveNormalSpace
     {v : i.isImmersion.NormalSpace s hn} (hv : v ∈ h.positiveNormalSpace hn g s) :
     h.normalHessian hn s (h.normalHessianNormalization hn g s v)
@@ -198,10 +211,11 @@ theorem inner_normalHessianNormalization_apply_self_pos {v : i.isImmersion.Norma
   LinearMap.BilinForm.metric_apply_normalizingTransport_self_pos (h.isSymm_normalHessian hn s)
     (h.ker_normalHessian hn s) (g.isSymm_toBilinForm_inner s) (g.pos s) hv
 
-/-- **Characterization of the normalization of the normal Hessian.** An endomorphism `L` of the
-normal space at `s` with `0 ≤ g (L v, v)` for all `v`, which is self-adjoint for the normal
+/-- *Characterization of the normalization of the normal Hessian.* An endomorphism {lean}`L` of the
+normal space at {lean}`s` with $`0 \le g(L v, v)` for all $`v`, which is self-adjoint for the normal
 Hessian, maps the negative and the positive normal spaces into themselves and carries the normal
-Hessian to `-g` on the first and to `g` on the second, is the normalization of the normal Hessian.
+Hessian to $`-g` on the first and to {lean}`g` on the second, is the normalization of the normal
+Hessian.
 -/
 theorem eq_normalHessianNormalization {L : Module.End ℝ (i.isImmersion.NormalSpace s hn)}
     (hpos : ∀ v, 0 ≤ g.inner s (L v) v)
@@ -217,7 +231,7 @@ theorem eq_normalHessianNormalization {L : Module.End ℝ (i.isImmersion.NormalS
     (h.isSymm_normalHessian hn s) (h.ker_normalHessian hn s) (g.isSymm_toBilinForm_inner s)
     (g.pos s) hpos hHess hneg hposS
 
-/-- **The normalization commutes with the projection onto the negative normal space** along the
+/-- *The normalization commutes with the projection onto the negative normal space* along the
 positive one, since it preserves both spaces. -/
 theorem negativeNormalProjection_normalHessianNormalization
     (v : i.isImmersion.NormalSpace s hn) :
@@ -230,8 +244,8 @@ theorem negativeNormalProjection_normalHessianNormalization
   exact h.normalHessianNormalization_apply_mem_positiveNormalSpace hn g
     (h.sub_negativeNormalProjection_apply_mem hn g v)
 
-/-- On two vectors of a subspace on which `Hess (N v, N v) = ε g (v, v)`, polarization gives
-`Hess (N v, N w) = ε g (v, w)`. -/
+/-- On two vectors of a subspace on which $`\operatorname{Hess}(N v, N v) = \varepsilon g(v, v)`,
+polarization gives $`\operatorname{Hess}(N v, N w) = \varepsilon g(v, w)`. -/
 private theorem normalHessian_normalHessianNormalization_polarize
     {V : Submodule ℝ (i.isImmersion.NormalSpace s hn)} {ε : ℝ}
     (hV : ∀ v ∈ V, h.normalHessian hn s (h.normalHessianNormalization hn g s v)
@@ -245,10 +259,11 @@ private theorem normalHessian_normalHessianNormalization_polarize
   simp only [map_add, LinearMap.add_apply, add_apply, hV v hv, hV w hw, g.symm s w v] at this hsym
   linear_combination this / 2 + hsym / 2
 
-/-- **The normal Hessian in Sylvester form.** The normalization `N` of the normal Hessian relative
-to a fibre metric `g` carries the normal Hessian to the positive-minus-negative fibre quadratic
-form of `g`: `Hess (N v, N v) = g (v⁺, v⁺) - g (v⁻, v⁻)`, where `v⁻ = P v` is the component of `v`
-in the negative normal space and `v⁺ = v - P v` that in the positive normal space. -/
+/-- *The normal Hessian in Sylvester form.* The normalization $`N` of the normal Hessian relative to
+a fibre metric {lean}`g` carries the normal Hessian to the positive-minus-negative fibre quadratic
+form of {lean}`g`: $`\operatorname{Hess}(N v, N v) = g(v^+, v^+) - g(v^-, v^-)`, where $`v^- = P v`
+is the component of {lean}`v` in the negative normal space and $`v^+ = v - P v` that in the positive
+normal space. -/
 theorem normalHessian_normalHessianNormalization_apply_self (v : i.isImmersion.NormalSpace s hn) :
     h.normalHessian hn s (h.normalHessianNormalization hn g s v)
         (h.normalHessianNormalization hn g s v) =
@@ -263,9 +278,9 @@ theorem normalHessian_normalHessianNormalization_apply_self (v : i.isImmersion.N
       (h.sub_negativeNormalProjection_apply_mem hn g v)]
   ring
 
-/-- **The adapted metric is the pull-back of the fibre metric along `N⁻¹ / √2`.** For the
-normalization `N` of the normal Hessian relative to `g` and the adapted metric `g'` of `g`,
-`g' (N u, N v) = g (u, v) / 2`. -/
+/-- *The adapted metric is the pull-back of the fibre metric along $`N^{-1} / \sqrt{2}`.* For the
+normalization $`N` of the normal Hessian relative to {lean}`g` and the adapted metric $`g'` of
+{lean}`g`, $`g'(N u, N v) = g(u, v) / 2`. -/
 theorem adaptedMetric_inner_normalHessianNormalization (u v : i.isImmersion.NormalSpace s hn) :
     (h.adaptedMetric hn g).inner s (h.normalHessianNormalization hn g s u)
         (h.normalHessianNormalization hn g s v) = g.inner s u v / 2 := by
@@ -289,12 +304,12 @@ theorem adaptedMetric_inner_normalHessianNormalization (u v : i.isImmersion.Norm
     h.inner_eq_inner_negativeNormalProjection_add hn g u v]
   ring
 
-/-- **Compatibility with the normal-bundle trivializations.** Let `e` be a linear trivialization
-of the normal bundle at `s`, in which the fibre metric `g` reads as the form `G` on the fibre model
-`P`. An operator `Ψ` of `P` which is positive definite for `G`, self-adjoint for the normal Hessian
-read in `e`, preserves the relative spectral subspaces of that form with respect to `G` and carries
-it to `-G` on the negative one and to `G` on the positive one, reads the normalization of the
-normal Hessian in `e`. -/
+/-- *Compatibility with the normal-bundle trivializations.* Let {lean}`e` be a linear trivialization
+of the normal bundle at {lean}`s`, in which the fibre metric {lean}`g` reads as the form {lean}`G`
+on the fibre model {lean}`P`. An operator {lean}`Ψ` of {lean}`P` which is positive definite for
+{lean}`G`, self-adjoint for the normal Hessian read in {lean}`e`, preserves the relative spectral
+subspaces of that form with respect to {lean}`G` and carries it to $`-G` on the negative one and to
+{lean}`G` on the positive one, reads the normalization of the normal Hessian in {lean}`e`. -/
 private theorem symm_apply_eq_normalHessianNormalization_apply {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] [TopologicalSpace (TotalSpace P fun s ↦ i.isImmersion.NormalSpace s hn)]
     (e : Trivialization P (π P fun s ↦ i.isImmersion.NormalSpace s hn)) [e.IsLinear ℝ]
@@ -354,10 +369,10 @@ section Smooth
 variable [FiniteDimensional ℝ E'] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] {k : ℕ∞ω} [IsManifold I (k + 2) M] [IsManifold J (k + 1) S]
 
-/-- In the preferred normal-bundle trivialization at `s₀`, the normalization of the normal Hessian
-relative to a `C^k` fibre metric reads as a `C^k` family of operators of the fibre model. The
-local normalizations of `exists_contMDiffOn_normalHessian_normalization` are the readings of the
-global one, by the characterization and the naturality of the normalizing transport. -/
+/-- In the preferred normal-bundle trivialization at {lean}`s₀`, the normalization of the normal
+Hessian relative to a $`C^k` fibre metric reads as a $`C^k` family of operators of the fibre model.
+The local normalizations of {name}`exists_contMDiffOn_normalHessian_normalization` are the readings
+of the global one, by the characterization and the naturality of the normalizing transport. -/
 private theorem exists_contMDiffOn_normalHessianNormalization_trivializationAt
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -404,13 +419,13 @@ private theorem exists_contMDiffOn_normalHessianNormalization_trivializationAt
   exact h.symm_apply_eq_normalHessianNormalization_apply hn g.toRiemannianMetric e hs
     (hGg s hs) hGΨ hQΨ hnegΨ hposΨ u
 
-/-- **The normalization of the normal Hessian is a `C^k` automorphism of the normal bundle.** Let
-`i` be a nondegenerate critical submanifold of `f`, with `f` of class `C^{k+2}` along it and `i` of
-class `C^{k+1}`, and let `g` be a `C^k` fibre metric on its normal bundle, with fibre model `P`.
-Then the normalization `normalHessianNormalization g` of the normal Hessian, applied fibre by fibre,
-is a `C^k` map of total spaces. In the trivialization at any point it reads `(s, y) ↦ (s, Ψ s y)`
-for the `C^k` family `Ψ` of local normalizations of
-`exists_contMDiffOn_normalHessian_normalization`. -/
+/-- *The normalization of the normal Hessian is a $`C^k` automorphism of the normal bundle.* Let
+{lean}`i` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}`
+along it and {lean}`i` of class $`C^{k+1}`, and let {lean}`g` be a $`C^k` fibre metric on its normal
+bundle, with fibre model {lean}`P`. Then the normalization {name}`normalHessianNormalization`
+applied to {lean}`g` of the normal Hessian, applied fibre by fibre, is a $`C^k` map of total spaces.
+In the trivialization at any point it reads $`(s, y) \mapsto (s, \Psi s y)` for the $`C^k` family
+$`\Psi` of local normalizations of {name}`exists_contMDiffOn_normalHessian_normalization`. -/
 theorem contMDiff_normalHessianNormalization
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -441,12 +456,12 @@ theorem contMDiff_normalHessianNormalization
     exists_contMDiffOn_normalHessianNormalization_trivializationAt hn h hk hf hdim g s₀
   exact ⟨Ψ, hΨ.mono inter_subset_left, fun s hs ↦ hΨs s hs.1⟩
 
-/-- **The normalization of the normal Hessian as a `C^k` automorphism of the normal bundle.** For
-a `C^k` fibre metric `g` on the normal bundle, this is the `C^k` diffeomorphism of the total space
-which is the normalization `normalHessianNormalization g` of the normal Hessian on each fibre
-(`contMDiff_normalHessianNormalization`). It carries the normal Hessian to the
-positive-minus-negative fibre quadratic form of `g`
-(`normalHessian_normalHessianNormalization_apply_self`). -/
+/-- *The normalization of the normal Hessian as a $`C^k` automorphism of the normal bundle.* For a
+$`C^k` fibre metric {lean}`g` on the normal bundle, this is the $`C^k` diffeomorphism of the total
+space which is the normalization {name}`normalHessianNormalization` applied to {lean}`g` of the
+normal Hessian on each fibre ({name}`contMDiff_normalHessianNormalization`). It carries the normal
+Hessian to the positive-minus-negative fibre quadratic form of {lean}`g`
+({name}`normalHessian_normalHessianNormalization_apply_self`). -/
 def normalHessianNormalizationDiffeomorph
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -473,7 +488,7 @@ def normalHessianNormalizationDiffeomorph
     (h.contMDiff_normalHessianNormalization hn hk hf hdim g)
 
 /-- The normalization of the normal Hessian as an automorphism of the normal bundle keeps the base
-point and applies `normalHessianNormalization g` in the fibre. -/
+point and applies {name}`normalHessianNormalization` applied to {lean}`g` in the fibre. -/
 @[simp]
 theorem normalHessianNormalizationDiffeomorph_apply
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
@@ -500,7 +515,8 @@ theorem normalHessianNormalizationDiffeomorph_apply
   bundleDiffeomorph_apply _ _ v
 
 /-- The inverse of the normalization of the normal Hessian as an automorphism of the normal bundle
-keeps the base point and applies the inverse of `normalHessianNormalization g` in the fibre. -/
+keeps the base point and applies the inverse of {name}`normalHessianNormalization` applied to
+{lean}`g` in the fibre. -/
 @[simp]
 theorem normalHessianNormalizationDiffeomorph_symm_apply
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
@@ -539,20 +555,21 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {f : M → ℝ} {i : SmoothEmbedding J I ∞ S M} [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The Morse–Bott lemma on the normal bundle in Sylvester form.** Let `i : S → M` be a
-nondegenerate critical submanifold of `f`, for a smooth embedding of a nonempty manifold into a
-Hausdorff, second-countable, finite-dimensional, boundaryless manifold, let `f` be `C^{k+2}`,
-`1 ≤ k ≤ ∞`, on an open neighbourhood `O` of the image of `i`, and let `g` be a `C^k` fibre metric
-on the normal bundle. Then there is a `C^k` partial diffeomorphism `Θ` from the total space of the
-normal bundle to `M`, whose source contains the whole zero section, which sends the zero section to
-`i` and has image in `O`, such that
+/-- *The Morse–Bott lemma on the normal bundle in Sylvester form.* Let $`i : S \to M` be a
+nondegenerate critical submanifold of {lean}`f`, for a smooth embedding of a nonempty manifold into
+a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, let {lean}`f` be
+$`C^{k+2}`, $`1 \le k \le \infty`, on an open neighbourhood {lean}`O` of the image of {lean}`i`, and
+let {lean}`g` be a $`C^k` fibre metric on the normal bundle. Then there is a $`C^k` partial
+diffeomorphism $`\Theta` from the total space of the normal bundle to {lean}`M`, whose source
+contains the whole zero section, which sends the zero section to {lean}`i` and has image in
+{lean}`O`, such that
 
-`f (Θ v) = f (i s) + ½ (g (v⁺, v⁺) - g (v⁻, v⁻))`
+$`f(\Theta(v)) = f(i(s)) + \tfrac{1}{2} (g(v^+, v^+) - g(v^-, v^-))`
 
-for every `v` in its source over `s`, where `v⁻ = P v` is the component of `v` in the negative
-normal space relative to `g` and `v⁺ = v - P v` that in the positive normal space. It is the
-normal form `exists_morseBott_partialDiffeomorph_normalBundle` composed with the normalization of
-the normal Hessian (`normalHessianNormalizationDiffeomorph`). -/
+for every $`v` in its source over $`s`, where $`v^- = P v` is the component of $`v` in the negative
+normal space relative to {lean}`g` and $`v^+ = v - P v` that in the positive normal space. It is the
+normal form {name}`exists_morseBott_partialDiffeomorph_normalBundle` composed with the normalization
+of the normal Hessian ({name}`normalHessianNormalizationDiffeomorph`). -/
 theorem exists_morseBott_partialDiffeomorph_normalBundle_inner_sub
     (h : i.IsNondegenerateCriticalSubmanifold f) [SecondCountableTopology M] [Nonempty S]
     [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J ∞ S]

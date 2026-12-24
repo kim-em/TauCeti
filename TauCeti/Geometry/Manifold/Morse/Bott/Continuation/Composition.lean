@@ -6,66 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Continuation.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of continuation maps of Bott complexes
 
-Let `B`, `B'` and `B''` record the Bott complexes of Morse–Bott functions `f`, `f'` and `f''`, and
-let `Q` and `Q'` be continuation pushforwards from `B` to `B'` and from `B'` to `B''`
-(`TauCeti.BottChainData.Continuation`), coming from a homotopy from `f` to `f'` and one from `f'`
-to `f''`. This file composes them and proves the composition law of continuation maps.
+Let $`B`, $`B'` and $`B''` record the Bott complexes of Morse–Bott functions $`f`, $`f'` and $`f''`,
+and let $`Q` and $`Q'` be continuation pushforwards from $`B` to $`B'` and from $`B'` to $`B''`
+({name}`TauCeti.BottChainData.Continuation`), coming from a homotopy from $`f` to $`f'` and one from
+$`f'` to $`f''`. This file composes them and proves the composition law of continuation maps.
 
-**The composite continuation.** A broken continuation trajectory from a component `C` of `f` to a
-component `D''` of `f''` is a continuation trajectory of the first homotopy from `C` to a component
-`D'` of `f'`, followed by one of the second homotopy from `D'` to `D''`. These form the fibre
-products `𝓝(C, D') ×_D' 𝓝'(D', D'')`, of dimension `n_CD' + n'_D'D'' - dim D' = n_CD''`, and their
-endpoint pushforwards are the composites `Q'_D'D'' Q_CD'` up to sign. The composite continuation
-`TauCeti.BottChainData.Continuation.comp` has the pushforwards whose signed correspondences are
-the composites of correspondences,
+*The composite continuation.* A broken continuation trajectory from a component $`C` of $`f` to a
+component $`D''` of $`f''` is a continuation trajectory of the first homotopy from $`C` to a
+component $`D'` of $`f'`, followed by one of the second homotopy from $`D'` to $`D''`. These form
+the fibre products $`\mathcal{N}(C, D') \times_{D'} \mathcal{N}'(D', D'')`, of dimension
+$`n_{CD'} + n'_{D'D''} - \dim D' = n_{CD''}`, and their endpoint pushforwards are the composites
+$`Q'_{D'D''} Q_{CD'}` up to sign. The composite continuation
+{forward}`TauCeti.BottChainData.Continuation.comp` has the pushforwards whose signed correspondences
+are the composites of correspondences,
 
-`(Q.comp Q')_CD'' = (-1)^ψ_CD'' ∑_D' Ψ'_D'D'' Ψ_CD'`.
+$`(\operatorname{comp}(Q, Q'))_{CD''} = (-1)^{\psi_{CD''}} \sum_{D'} \Psi'_{D'D''} \Psi_{CD'}`.
 
-They satisfy the face relation of continuation pushforwards: in the boundary of a fibre product,
-the faces where the first trajectory breaks off at its end through a component `E'` of `f'` cancel
-the faces where the second breaks off at its start through `E'`. The proof goes through the
-component identity of the continuation chain map, which the composite of two chain maps satisfies,
-and `TauCeti.BottChainData.Continuation.ofCorrespondence`, which turns that identity back into the
+They satisfy the face relation of continuation pushforwards: in the boundary of a fibre product, the
+faces where the first trajectory breaks off at its end through a component $`E'` of $`f'` cancel the
+faces where the second breaks off at its start through $`E'`. The proof goes through the component
+identity of the continuation chain map, which the composite of two chain maps satisfies, and
+{name}`TauCeti.BottChainData.Continuation.ofCorrespondence`, which turns that identity back into the
 face relation.
 
 So the continuation map of the composite is the composite of the continuation maps
-(`TauCeti.BottChainData.Continuation.map_comp`,
-`TauCeti.BottChainData.Continuation.chainMap_comp`). Composition is associative and has the
-identity continuations `TauCeti.BottChainData.Continuation.refl` as units
-(`TauCeti.BottChainData.Continuation.comp_assoc`,
-`TauCeti.BottChainData.Continuation.refl_comp`, `TauCeti.BottChainData.Continuation.comp_refl`).
+({forward}`TauCeti.BottChainData.Continuation.map_comp`,
+{forward}`TauCeti.BottChainData.Continuation.chainMap_comp`). Composition is associative and has the
+identity continuations {name}`TauCeti.BottChainData.Continuation.refl` as units
+({forward}`TauCeti.BottChainData.Continuation.comp_assoc`,
+{forward}`TauCeti.BottChainData.Continuation.refl_comp`,
+{forward}`TauCeti.BottChainData.Continuation.comp_refl`).
 
-**The composition law.** Gluing the two homotopies along a neck of length `R` gives a homotopy
-from `f` to `f''` with continuation pushforwards `Q''`. As `R → ∞` its continuation trajectories
-break into the broken ones, so the parametrized continuation trajectories of the family of necks
-are a homotopy of continuations, in the sense of `TauCeti.BottChainData.Continuation.Homotopy`,
-from `Q.comp Q'` to `Q''`. Any such homotopy gives a chain homotopy from the composite of the
-continuation chain maps of `Q` and `Q'` to the continuation chain map of `Q''`
-(`TauCeti.BottChainData.Continuation.Homotopy.chainHomotopyComp`), so on the homology of the Bott
-complexes the continuation map of `Q''` is the composite of those of `Q` and `Q'`
-(`TauCeti.BottChainData.Continuation.Homotopy.homologyMap_chainMap_eq_comp`).
+*The composition law.* Gluing the two homotopies along a neck of length $`R` gives a homotopy from
+$`f` to $`f''` with continuation pushforwards $`Q''`. As $`R \to \infty` its continuation
+trajectories break into the broken ones, so the parametrized continuation trajectories of the family
+of necks are a homotopy of continuations, in the sense of
+{name}`TauCeti.BottChainData.Continuation.Homotopy`, from
+{name}`TauCeti.BottChainData.Continuation.comp` of $`Q` and $`Q'` to $`Q''`. Any such homotopy gives
+a chain homotopy from the composite of the continuation chain maps of $`Q` and $`Q'` to the
+continuation chain map of $`Q''`
+({forward}`TauCeti.BottChainData.Continuation.Homotopy.chainHomotopyComp`), so on the homology of
+the Bott complexes the continuation map of $`Q''` is the composite of those of $`Q` and $`Q'`
+({forward}`TauCeti.BottChainData.Continuation.Homotopy.homologyMap_chainMap_eq_comp`).
 
 ## Main definitions
 
-* `TauCeti.BottChainData.Continuation.comp`: the composite continuation.
-* `TauCeti.BottChainData.Continuation.Homotopy.chainHomotopyComp`: the chain homotopy from the
-  composite of two continuation chain maps to the continuation chain map of a continuation
+* {forward}`TauCeti.BottChainData.Continuation.comp`: the composite continuation.
+* {forward}`TauCeti.BottChainData.Continuation.Homotopy.chainHomotopyComp`: the chain homotopy from
+  the composite of two continuation chain maps to the continuation chain map of a continuation
   homotopic to the composite.
 
 ## Main results
 
-* `TauCeti.BottChainData.Continuation.correspondence_comp`: the correspondences of the composite
-  are the composites of the correspondences.
-* `TauCeti.BottChainData.Continuation.map_comp`, `TauCeti.BottChainData.Continuation.chainMap_comp`:
-  the continuation map of the composite is the composite of the continuation maps.
-* `TauCeti.BottChainData.Continuation.comp_assoc`, `TauCeti.BottChainData.Continuation.refl_comp`,
-  `TauCeti.BottChainData.Continuation.comp_refl`: associativity and units.
-* `TauCeti.BottChainData.Continuation.Homotopy.homologyMap_chainMap_eq_comp`: the composition law
-  of continuation maps on homology.
+* {forward}`TauCeti.BottChainData.Continuation.correspondence_comp`: the correspondences of the
+  composite are the composites of the correspondences.
+* {forward}`TauCeti.BottChainData.Continuation.map_comp`,
+  {forward}`TauCeti.BottChainData.Continuation.chainMap_comp`: the continuation map of the composite
+  is the composite of the continuation maps.
+* {forward}`TauCeti.BottChainData.Continuation.comp_assoc`,
+  {forward}`TauCeti.BottChainData.Continuation.refl_comp`,
+  {forward}`TauCeti.BottChainData.Continuation.comp_refl`: associativity and units.
+* {forward}`TauCeti.BottChainData.Continuation.Homotopy.homologyMap_chainMap_eq_comp`: the
+  composition law of continuation maps on homology.
 
 ## References
 
@@ -90,8 +99,8 @@ variable {ι ι' ι'' ι''' : Type*} {R : Type*} [Semiring R] [Fintype ι] [Fint
   {B' : BottChainData R ι' M'} {B'' : BottChainData R ι'' M''} {B''' : BottChainData R ι''' M'''}
   (Q : Continuation B B') (Q' : Continuation B' B'')
 
-/-- The composites `∑_D' Ψ'_D'D'' Ψ_CD'` of the correspondences of two continuations satisfy the
-component identity of a continuation chain map. -/
+/-- The composites $`\sum_{D'} \Psi'_{D'D''} \Psi_{CD'}` of the correspondences of two continuations
+satisfy the component identity of a continuation chain map. -/
 private theorem boundary_comp_sum_correspondence_add (C : ι) (D : ι'') :
     (B''.rank D : ℤ).negOnePow •
         (B''.boundary D ∘ₗ ∑ E, Q'.correspondence E D ∘ₗ Q.correspondence C E) +
@@ -117,10 +126,10 @@ private theorem boundary_comp_sum_correspondence_add (C : ι) (D : ι'') :
     (Q.correspondence E E' (B.correspondence C E x)))]
   exact h'.trans h
 
-/-- **The composite continuation** of `Q` from `B` to `B'` and `Q'` from `B'` to `B''`: the
-pushforwards along the broken continuation trajectories, oriented so that the signed
-correspondence from `C` to `D` is the composite `∑_E Ψ'_ED Ψ_CE` of the correspondences
-(`TauCeti.BottChainData.Continuation.correspondence_comp`). -/
+/-- *The composite continuation* of {lean}`Q` from {lean}`B` to {lean}`B'` and {lean}`Q'` from
+{lean}`B'` to {lean}`B''`: the pushforwards along the broken continuation trajectories, oriented so
+that the signed correspondence from $`C` to $`D` is the composite $`\sum_E \Psi'_{ED} \Psi_{CE}` of
+the correspondences ({forward}`TauCeti.BottChainData.Continuation.correspondence_comp`). -/
 def comp : Continuation B B'' :=
   ofCorrespondence (fun C D ↦ ∑ E, Q'.correspondence E D ∘ₗ Q.correspondence C E)
     (boundary_comp_sum_correspondence_add Q Q')
@@ -137,21 +146,21 @@ theorem correspondence_comp (C : ι) (D : ι'') :
     (Q.comp Q').correspondence C D = ∑ E, Q'.correspondence E D ∘ₗ Q.correspondence C E :=
   correspondence_ofCorrespondence _ _ C D
 
-/-- **The continuation map of the composite** is the composite of the continuation maps. -/
+/-- *The continuation map of the composite* is the composite of the continuation maps. -/
 @[simp]
 theorem map_comp : (Q.comp Q').map = Q'.map ∘ₗ Q.map := by
   refine LinearMap.ext fun x ↦ funext fun D ↦ ?_
   simp only [map_apply, correspondence_comp, LinearMap.comp_apply, LinearMap.sum_apply, map_sum]
   exact Finset.sum_comm
 
-/-- **Composition of continuations is associative.** -/
+/-- *Composition of continuations is associative.* -/
 theorem comp_assoc (Q'' : Continuation B'' B''') : (Q.comp Q').comp Q'' = Q.comp (Q'.comp Q'') :=
   ext_correspondence fun C D ↦ LinearMap.ext fun x ↦ by
     simp only [correspondence_comp, LinearMap.comp_apply, LinearMap.sum_apply,
       map_sum]
     exact Finset.sum_comm
 
-/-- **The identity continuation is a left unit** for composition. -/
+/-- *The identity continuation is a left unit* for composition. -/
 @[simp]
 theorem refl_comp [DecidableEq ι] : (refl B).comp Q = Q :=
   ext_correspondence fun C D ↦ LinearMap.ext fun x ↦ by
@@ -160,7 +169,7 @@ theorem refl_comp [DecidableEq ι] : (refl B).comp Q = Q :=
     rw [Finset.sum_eq_single C (fun E _ hE ↦ by rw [Pi.single_eq_of_ne hE, map_zero]) (by simp),
       Pi.single_eq_same]
 
-/-- **The identity continuation is a right unit** for composition. -/
+/-- *The identity continuation is a right unit* for composition. -/
 @[simp]
 theorem comp_refl [DecidableEq ι'] : Q.comp (refl B') = Q :=
   ext_correspondence fun C D ↦ LinearMap.ext fun x ↦ by
@@ -185,9 +194,9 @@ variable {ι ι' ι'' : Type u} {R : Type*} [Ring R] [Fintype ι] [Fintype ι'] 
   {Q' : Continuation B' B''} {S : ∀ C, ℤ → Submodule R (M C)} {S' : ∀ D, ℤ → Submodule R (M' D)}
   {S'' : ∀ D, ℤ → Submodule R (M'' D)}
 
-/-- The pushforwards of the composite continuation shift the chain degree by `λ_C - λ''_D`, as
-`TauCeti.BottChainData.Continuation.chainMap` requires, when those of its factors shift it by
-`λ_C - λ'_E` and `λ'_E - λ''_D`. -/
+/-- The pushforwards of the composite continuation shift the chain degree by
+$`\lambda_C - \lambda''_D`, as {name}`TauCeti.BottChainData.Continuation.chainMap` requires, when
+those of its factors shift it by $`\lambda_C - \lambda'_E` and $`\lambda'_E - \lambda''_D`. -/
 theorem comp_pushforward_mem
     (hQ : ∀ C D j, ∀ x ∈ S C j, Q.pushforward C D x ∈ S' D (j + (B.rank C - B'.rank D)))
     (hQ' : ∀ C D j, ∀ x ∈ S' C j, Q'.pushforward C D x ∈ S'' D (j + (B'.rank C - B''.rank D)))
@@ -215,7 +224,7 @@ variable (hboundary : ∀ C j, ∀ x ∈ S C j, B.boundary C x ∈ S C (j - 1))
   (hQ : ∀ C D j, ∀ x ∈ S C j, Q.pushforward C D x ∈ S' D (j + (B.rank C - B'.rank D)))
   (hQ' : ∀ C D j, ∀ x ∈ S' C j, Q'.pushforward C D x ∈ S'' D (j + (B'.rank C - B''.rank D)))
 
-/-- **The continuation chain map of the composite** is the composite of the continuation chain
+/-- *The continuation chain map of the composite* is the composite of the continuation chain
 maps. -/
 theorem chainMap_comp :
     (Q.comp Q').chainMap hboundary hpushforward hboundary'' hpushforward''
@@ -262,10 +271,10 @@ variable {ι ι' ι'' : Type u} {R : Type*} [Ring R] [Fintype ι] [Fintype ι'] 
   (hQ'' : ∀ C D j, ∀ x ∈ S C j, Q''.pushforward C D x ∈ S'' D (j + (B.rank C - B''.rank D)))
   (hK : ∀ C D j, ∀ x ∈ S C j, K.pushforward C D x ∈ S'' D (j + (B.rank C - B''.rank D) + 1))
 
-/-- **The chain homotopy of the composition law**: a homotopy `K` from the composite continuation
-`Q.comp Q'` to a continuation `Q''`, with pushforwards of the right degrees, gives a chain homotopy
-from the composite of the continuation chain maps of `Q` and `Q'` to the continuation chain map
-of `Q''`. -/
+/-- *The chain homotopy of the composition law*: a homotopy {lean}`K` from the composite
+continuation {lean}`Q.comp Q'` to a continuation {lean}`Q''`, with pushforwards of the right
+degrees, gives a chain homotopy from the composite of the continuation chain maps of {lean}`Q` and
+{lean}`Q'` to the continuation chain map of {lean}`Q''`. -/
 noncomputable def chainHomotopyComp :
     _root_.Homotopy
       (Q.chainMap hboundary hpushforward hboundary' hpushforward' hQ ≫
@@ -277,10 +286,10 @@ noncomputable def chainHomotopyComp :
       (comp_pushforward_mem hQ hQ') hQ'' hK)
 
 include hK in
-/-- **The composition law of continuation maps**: if a continuation `Q''` is homotopic to the
-composite `Q.comp Q'`, by a homotopy with pushforwards of the right degree, its continuation chain
-map induces on the homology of the Bott chain complexes the composite of the maps induced by `Q`
-and `Q'`. -/
+/-- *The composition law of continuation maps*: if a continuation {lean}`Q''` is homotopic to the
+composite {lean}`Q.comp Q'`, by a homotopy with pushforwards of the right degree, its continuation
+chain map induces on the homology of the Bott chain complexes the composite of the maps induced by
+{lean}`Q` and {lean}`Q'`. -/
 theorem homologyMap_chainMap_eq_comp (k : ℤ) :
     HomologicalComplex.homologyMap
         (Q''.chainMap hboundary hpushforward hboundary'' hpushforward'' hQ'') k =

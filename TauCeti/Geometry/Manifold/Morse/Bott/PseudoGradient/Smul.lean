@@ -8,26 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Chart.Smul
 public import TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott pseudo-gradients of a positive multiple of a function
 
-If `X` is a pseudo-gradient adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`), then the same field is adapted to `c • f` for every
-constant `c > 0` (`TauCeti.IsBottAdaptedPseudoGradient.smul`): the differential of `c • f` is `c`
-times that of `f`, so the two functions have the same critical points and `c • f` decreases along
-`X` wherever `f` does, and near a critical point `X` is linear in the rescaled Morse–Bott chart
-`TauCeti.MorseBottChart.smul` of `c • f`.
+If $`X` is a pseudo-gradient adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`), then the same field is adapted to $`c \cdot f` for
+every constant $`c > 0` ({forward}`TauCeti.IsBottAdaptedPseudoGradient.smul`): the differential of
+$`c \cdot f` is $`c` times that of $`f`, so the two functions have the same critical points and
+$`c \cdot f` decreases along $`X` wherever $`f` does, and near a critical point $`X` is linear in
+the rescaled Morse–Bott chart {name}`TauCeti.MorseBottChart.smul` of $`c \cdot f`.
 
-For instance, a pseudo-gradient adapted to the height `cos θ` of a circle is adapted to `ε cos θ`.
-The negative gradient of `ε cos θ` for `ε` times a metric is the negative gradient of `cos θ` for
-that metric, so the standard metric of `ε cos θ` near its critical points is `ε` times the standard
-metric of `cos θ`.
+For instance, a pseudo-gradient adapted to the height $`\cos \theta` of a circle is adapted to
+$`\varepsilon \cos \theta`. The negative gradient of $`\varepsilon \cos \theta` for $`\varepsilon`
+times a metric is the negative gradient of $`\cos \theta` for that metric, so the standard metric of
+$`\varepsilon \cos \theta` near its critical points is $`\varepsilon` times the standard metric of
+$`\cos \theta`.
 
 ## Main declarations
 
-* `TauCeti.IsBottAdaptedPseudoGradient.smul`: a pseudo-gradient adapted to `f` is adapted to
-  `c • f` for `c > 0`.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.smul`: a pseudo-gradient adapted to $`f` is adapted
+  to $`c \cdot f` for $`c > 0`.
 -/
 
 public section
@@ -43,8 +47,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsBottAdaptedPseudoGradient
 
-/-- **Rescaling the function.** If `X` is adapted to `f` in the Morse–Bott sense, then it is adapted
-to `c • f` for every constant `c > 0`. -/
+/-- *Rescaling the function.* If {lean}`X` is adapted to {lean}`f` in the Morse–Bott sense, then it
+is adapted to $`c \cdot f` for every constant $`c > 0`. -/
 theorem smul (hX : IsBottAdaptedPseudoGradient f X) (hc : 0 < c) :
     IsBottAdaptedPseudoGradient (c • f) X where
   contMDiff := hX.contMDiff

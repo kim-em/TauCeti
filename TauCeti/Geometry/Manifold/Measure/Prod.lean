@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures on a product of charted spaces
 
-A measure on a product `M × N` of second countable charted spaces is the product of two
-`σ`-finite measures on the factors as soon as it agrees with the product measure on products
-`s ×ˢ t` of measurable subsets of chart sources (`TauCeti.eq_prod_of_apply_prod_chart_source`):
-countably many product chart sources cover `M × N`, and on each of them the two measures agree by
-`MeasureTheory.Measure.prod_eq`. This is the localization step behind product formulas for
-measures defined chart by chart, such as the measure of a top form or the Riemannian volume.
+A measure on a product $`M \times N` of second countable charted spaces is the product of two
+$`\sigma`-finite measures on the factors as soon as it agrees with the product measure on products
+{forward_lean}`s ×ˢ t` of measurable subsets of chart sources
+({forward}`TauCeti.eq_prod_of_apply_prod_chart_source`): countably many product chart sources cover
+$`M \times N`, and on each of them the two measures agree by {name}`MeasureTheory.Measure.prod_eq`.
+This is the localization step behind product formulas for measures defined chart by chart, such as
+the measure of a top form or the Riemannian volume.
 
 ## Main results
 
-* `TauCeti.eq_prod_of_apply_prod_chart_source`: a measure on `M × N` that agrees with `ν₁ ⊗ ν₂` on
-  products of measurable subsets of chart sources is `ν₁ ⊗ ν₂`.
+* {forward}`TauCeti.eq_prod_of_apply_prod_chart_source`: a measure on $`M \times N` that agrees with
+  $`\nu_1 \otimes \nu_2` on products of measurable subsets of chart sources is
+  $`\nu_1 \otimes \nu_2`.
 -/
 
 public section
@@ -38,10 +43,10 @@ variable {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G] [Topologica
   [OpensMeasurableSpace M] [MeasurableSpace N] [OpensMeasurableSpace N]
   [SecondCountableTopology M] [SecondCountableTopology N]
 
-/-- **A product measure is determined on products of chart pieces.** Let `ν₁` and `ν₂` be
-`σ`-finite measures on second countable charted spaces `M` and `N`. A measure `μ` on `M × N` with
-`μ (s ×ˢ t) = ν₁ s * ν₂ t` for all measurable subsets `s` and `t` of chart sources is the product
-measure `ν₁ ⊗ ν₂`. -/
+/-- *A product measure is determined on products of chart pieces.* Let {lean}`ν₁` and {lean}`ν₂` be
+$`\sigma`-finite measures on second countable charted spaces {lean}`M` and {lean}`N`. A measure
+{lean}`μ` on $`M \times N` with {lean}`∀ (s : Set M) (t : Set N), μ (s ×ˢ t) = ν₁ s * ν₂ t` for all
+measurable subsets $`s` and $`t` of chart sources is the product measure $`\nu_1 \otimes \nu_2`. -/
 theorem eq_prod_of_apply_prod_chart_source {μ : Measure (M × N)} {ν₁ : Measure M}
     {ν₂ : Measure N} [SigmaFinite ν₁] [SigmaFinite ν₂]
     (h : ∀ (α : M) (β : N) (s : Set M) (t : Set N), MeasurableSet s → MeasurableSet t →

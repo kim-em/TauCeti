@@ -9,27 +9,33 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating pullbacks of cutoffs against a density in a chart
 
-Let `M` be a manifold modelled on a real normed space `E`, `e` a chart of its maximal smooth atlas
-and `μ` a measure on `M` that reads in `e` as `ρ(y) dy`: integration against `μ` of a continuous
-complex-valued function `f` with compact support in the chart source is
-`∫_{e.target} ρ(y) f(e⁻¹ y) dy`. This is the chart condition defining a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`).
+Let $`M` be a manifold modelled on a real normed space $`E`, $`e` a chart of its maximal smooth
+atlas and $`\mu` a measure on $`M` that reads in $`e` as $`\rho(y) dy`: integration against $`\mu`
+of a continuous complex-valued function $`f` with compact support in the chart source is
+$`\int_{e.\mathrm{target}} \rho(y) f(e^{-1}(y))\, dy`. This is the chart condition defining a smooth
+positive density
+({name (scope := "TauCeti.Geometry.Manifold.Measure.SmoothDensity")}`TauCeti.HasSmoothPositiveDensity`).
 
-For a cutoff `θ` with compact support in the chart target and a smooth function `f` on `E`, the
-pullback `(θ f) ∘ e` (`OpenPartialHomeomorph.complexCutoffPullback`) has compact support in the
-chart source, so pairing it with a continuous function `F` on `M` changes variables to the chart:
+For a cutoff $`\theta` with compact support in the chart target and a smooth function $`f` on $`E`,
+the pullback $`(\theta f) \circ e` ({name}`OpenPartialHomeomorph.complexCutoffPullback`) has compact
+support in the chart source, so pairing it with a continuous function $`F` on $`M` changes variables
+to the chart:
 
-`∫ ⟪F, (θ f) ∘ e⟫ dμ = ∫ ρ θ ⟪F ∘ e⁻¹, f⟫ dy`.
+$`\int \langle F, (\theta f) \circ e \rangle \, d\mu = \int \rho \theta \langle F \circ e^{-1}, f \rangle \, dy`.
 
 ## Main results
 
-* `TauCeti.integral_inner_complexCutoffPullback`: the change of variables, with the pullback on the
-  right of the inner product.
-* `TauCeti.integral_inner_complexCutoffPullback_left`: the same, with the pullback on the left.
+* {forward}`TauCeti.integral_inner_complexCutoffPullback`: the change of variables, with the
+  pullback on the right of the inner product.
+* {forward}`TauCeti.integral_inner_complexCutoffPullback_left`: the same, with the pullback on the
+  left.
 -/
 
 public section
@@ -51,9 +57,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSpace E]
 
 include he hint
 
-/-- **Changing variables in a chart.** Let `ρ` be the density in the chart `e` of a measure `μ`
-on `M`. Pairing a continuous function `F` on `M` with the pullback `(θ f) ∘ e` of a function `f`
-on `E` by a cutoff `θ` in the chart target is pairing `F ∘ e⁻¹` with `f` against `ρ θ dy`. -/
+/-- *Changing variables in a chart.* Let {lean}`ρ` be the density in the chart {lean}`e` of a
+measure {lean}`μ` on {lean}`M`. Pairing a continuous function {lean}`F` on {lean}`M` with the
+pullback $`(\theta f) \circ e` of a function {lean}`f` on {lean}`E` by a cutoff {lean}`θ` in the
+chart target is pairing $`F \circ e^{-1}` with {lean}`f` against $`\rho \theta dy`. -/
 theorem integral_inner_complexCutoffPullback (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (f : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, ℂ), ℂ⟯) {F : M → ℂ} (hF : Continuous F) :
     ∫ x, inner ℂ (F x) (e.complexCutoffPullback he θ f x) ∂μ =
@@ -73,9 +80,9 @@ theorem integral_inner_complexCutoffPullback (θ : 𝓓(⟨e.target, e.open_targ
   push_cast
   ring
 
-/-- **Changing variables in a chart, with the pullback on the left.** Pairing the pullback
-`(θ f) ∘ e` with a continuous function `F` on `M` is pairing `f` with `F ∘ e⁻¹` against
-`ρ θ dy`. -/
+/-- *Changing variables in a chart, with the pullback on the left.* Pairing the pullback
+$`(\theta f) \circ e` with a continuous function {lean}`F` on {lean}`M` is pairing {lean}`f` with
+$`F \circ e^{-1}` against $`\rho \theta dy`. -/
 theorem integral_inner_complexCutoffPullback_left (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (f : C^∞⟮𝓘(ℝ, E), E; 𝓘(ℝ, ℂ), ℂ⟯) {F : M → ℂ} (hF : Continuous F) :
     ∫ x, inner ℂ (e.complexCutoffPullback he θ f x) (F x) ∂μ =

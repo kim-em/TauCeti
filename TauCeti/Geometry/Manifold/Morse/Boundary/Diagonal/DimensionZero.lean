@@ -11,72 +11,78 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.DimensionZero
 import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit
 import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ExtremeIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse cup product in dimension zero
 
-Let `M` be a compact manifold modelled on a zero-dimensional space `E`, that is, a finite set of
-isolated points. Every function on `M` is a Morse function whose critical points are all the points
-of `M`, each of index `0` (`TauCeti.isMorse_of_subsingleton`,
-`TauCeti.criticalPoints_eq_univ_of_subsingleton`). This file computes the Morse diagonal and the
-Morse cup product of `M` on the actual finite point model, which is the degenerate case the general
-construction has to get right.
+Let $`M` be a compact manifold modelled on a zero-dimensional space $`E`, that is, a finite set of
+isolated points. Every function on $`M` is a Morse function whose critical points are all the points
+of $`M`, each of index $`0` ({name}`TauCeti.isMorse_of_subsingleton`,
+{name}`TauCeti.criticalPoints_eq_univ_of_subsingleton`). This file computes the Morse diagonal and
+the Morse cup product of $`M` on the actual finite point model, which is the degenerate case the
+general construction has to get right.
 
-**The point model.** Every vector field on `M` is a pseudo-gradient adapted to every function, and
+*The point model.* Every vector field on $`M` is a pseudo-gradient adapted to every function, and
 its flow is the identity, so the stable and unstable manifolds of a point are the point itself
-(`TauCeti.Geometry.Manifold.Morse.PseudoGradient.DimensionZero`). The tangent spaces are zero, so
-every pseudo-gradient is Morse–Smale and every triple of pseudo-gradients is a Morse–Smale
-triple. The Y-slice from `p` to `q` and `r` is
-`{p} ∩ {q} ∩ {r}` (`TauCeti.IsAdaptedPseudoGradient.morseYSlice_of_subsingleton`): there is one
-constant Y-flow line from `p` to `p` and `p`, and none between distinct points.
+({module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.DimensionZero`). The tangent spaces are
+zero, so every pseudo-gradient is Morse–Smale and every triple of pseudo-gradients is a Morse–Smale
+triple. The Y-slice from $`p` to $`q` and $`r` is $`\{p\} \cap \{q\} \cap \{r\}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_of_subsingleton`): there is one constant
+Y-flow line from $`p` to $`p` and $`p`, and none between distinct points.
 
-**The diagonal and the cup product.** Hence the Morse diagonal sends a point `p` to `p ⊗ p`. Modulo
-two the coefficient of `q ⊗ r` at `p` is `1` when `q = r = p` and `0` otherwise
-(`TauCeti.IsAdaptedPseudoGradient.morseDiagonalCoeff_morseYSlice_of_subsingleton`). With
-integral coefficients it is the product of the augmentation signs `±1` of the three orientations
-chosen at `p` (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_of_subsingleton`): in
-dimension zero an orientation of the unstable manifold of `p` is just a sign. Dually, the cup
-product of cochains, that is, of functions on the points with values in a commutative ring `R`, is
-their pointwise product, up to those signs
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_apply_single_of_subsingleton`). Two
+*The diagonal and the cup product.* Hence the Morse diagonal sends a point $`p` to $`p \otimes p`.
+Modulo two the coefficient of $`q \otimes r` at $`p` is $`1` when $`q = r = p` and $`0` otherwise
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseDiagonalCoeff_morseYSlice_of_subsingleton`). With
+integral coefficients it is the product of the augmentation signs $`\pm1` of the three orientations
+chosen at $`p`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_of_subsingleton`): in dimension
+zero an orientation of the unstable manifold of $`p` is just a sign. Dually, the cup product of
+cochains, that is, of functions on the points with values in a commutative ring $`R`, is their
+pointwise product, up to those signs
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_apply_single_of_subsingleton`). Two
 consequences make the componentwise structure explicit:
 
 * the dual cochains of two distinct points have product zero (in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`, `signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne`):
-  for two isolated points, `(1, 0) ∪ (0, 1) = (0, 0)` in `R × R`, which summing the components
-  before multiplying would miss;
+  {name}`TauCeti.IsAdaptedPseudoGradient`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne)}`signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne`):
+  for two isolated points, $`(1, 0) \cup (0, 1) = (0, 0)` in $`R \times R`, which summing the
+  components before multiplying would miss;
 * the augmentation, the sum of the dual cochains of all the points weighted by their augmentation
-  signs, is a unit on each side when the root and the other leaf carry the same orientation data
-  (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-  `signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton` and its right
-  counterpart, the specializations of
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCupProduct_signedMorseAugmentation_left`
-  and its right counterpart): for two isolated points with the orientations of the empty bases it
-  is `(1, 1)`.
+  signs, is a unit on each side when the root and the other leaf carry the same orientation data (in
+  the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton)}`signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton`
+  and its right counterpart, the specializations of
+  {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCupProduct_signedMorseAugmentation_left`
+  and its right counterpart): for two isolated points with the orientations of the empty bases it is
+  $`(1, 1)`.
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_subsingleton`,
-  `TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_of_subsingleton`: the transversality
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_subsingleton`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_of_subsingleton`: the transversality
   conditions hold.
-* `TauCeti.IsAdaptedPseudoGradient.morseYSlice_of_subsingleton`: the Y-slices.
-* `TauCeti.IsAdaptedPseudoGradient.morseDiagonalCoeff_morseYSlice_of_subsingleton`,
-  `TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_of_subsingleton`: the coefficients of
-  the mod-two and of the integral Morse diagonal.
-* `TauCeti.IsAdaptedPseudoGradient.morseCupProduct_morseYSlice_apply_single_of_subsingleton`: the
-  mod-two cup product is the pointwise product.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_apply_single_of_subsingleton`: the cup
-  product with coefficients in `R` is the pointwise product, up to the orientation signs.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne`: the
-  dual cochains of distinct points have product zero.
-* In the namespace `TauCeti.IsAdaptedPseudoGradient`,
-  `signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton` and
-  `signedMorseCupProduct_signedMorseAugmentation_right_of_subsingleton`: the augmentation is a
-  two-sided unit.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_of_subsingleton`: the Y-slices.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseDiagonalCoeff_morseYSlice_of_subsingleton`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_of_subsingleton`: the
+  coefficients of the mod-two and of the integral Morse diagonal.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseCupProduct_morseYSlice_apply_single_of_subsingleton`:
+  the mod-two cup product is the pointwise product.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_apply_single_of_subsingleton`: the
+  cup product with coefficients in $`R` is the pointwise product, up to the orientation signs.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne`:
+  the dual cochains of distinct points have product zero.
+* In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton)}`signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseAugmentation_right_of_subsingleton)}`signedMorseCupProduct_signedMorseAugmentation_right_of_subsingleton`:
+  the augmentation is a two-sided unit.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (Y-flow lines and the Morse cup product).
 -/
 
@@ -104,12 +110,12 @@ private theorem submodule_eq_top_of_subsingleton {y : M}
   have : Subsingleton (TangentSpace 𝓘(ℝ, E) y) := inferInstanceAs (Subsingleton E)
   Subsingleton.elim _ _
 
-/-- **In dimension zero every pseudo-gradient is Morse–Smale**: the tangent spaces are zero, so
+/-- *In dimension zero every pseudo-gradient is Morse–Smale*: the tangent spaces are zero, so
 the transversality condition holds trivially. -/
 theorem isMorseSmale_of_subsingleton (hX : IsAdaptedPseudoGradient f X) : hX.IsMorseSmale :=
   IsMorseSmale.of_forall fun _ _ y _ _ _ ↦ submodule_eq_top_of_subsingleton (y := y) _
 
-/-- **In dimension zero every triple of pseudo-gradients is a Morse–Smale triple**: the tangent
+/-- *In dimension zero every triple of pseudo-gradients is a Morse–Smale triple*: the tangent
 spaces are zero, so the transversality conditions hold trivially. -/
 theorem isMorseSmaleTriple_of_subsingleton (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hX₂ : IsAdaptedPseudoGradient f₂ X₂) :
@@ -124,20 +130,21 @@ section ModTwo
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂)
 
-/-- **The Y-slices in dimension zero.** The only Y-flow line from `p` to `q` and `r` is the
-constant one, when `p = q = r`. -/
+/-- *The Y-slices in dimension zero.* The only Y-flow line from {lean}`p` to {lean}`q` and {lean}`r`
+is the constant one, when $`p = q = r`. -/
 @[simp]
 theorem morseYSlice_of_subsingleton (p q r : M) :
     hX₀.morseYSlice hX₁ hX₂ p q r = {p} ∩ {q} ∩ {r} := by
   rw [morseYSlice_def, unstableSet_flow_of_subsingleton, stableSet_flow_of_subsingleton,
     stableSet_flow_of_subsingleton]
 
-/-- The Y-slice from `p` to `q` and `r` is `{p}` when `q = r = p`. -/
+/-- The Y-slice from {lean}`p` to {lean}`q` and {lean}`r` is {lean}`({p} : Set M)` when
+$`q = r = p`. -/
 theorem morseYSlice_eq_singleton_of_subsingleton {p q r : M} (hq : q = p) (hr : r = p) :
     hX₀.morseYSlice hX₁ hX₂ p q r = {p} := by
   rw [morseYSlice_of_subsingleton, hq, hr, inter_self, inter_self]
 
-/-- The Y-slice from `p` to `q` and `r` is empty unless `q = r = p`. -/
+/-- The Y-slice from {lean}`p` to {lean}`q` and {lean}`r` is empty unless $`q = r = p`. -/
 theorem morseYSlice_eq_empty_of_subsingleton {p q r : M} (h : ¬(q = p ∧ r = p)) :
     hX₀.morseYSlice hX₁ hX₂ p q r = ∅ := by
   rw [morseYSlice_of_subsingleton]
@@ -146,8 +153,8 @@ theorem morseYSlice_eq_empty_of_subsingleton {p q r : M} (h : ¬(q = p ∧ r = p
   exact ⟨hy.1.2.symm.trans hy.1.1, hy.2.symm.trans hy.1.1⟩
 
 open Classical in
-/-- **The mod-two Morse diagonal in dimension zero.** The coefficient of `q ⊗ r` at `p` is `1`
-when `q = r = p` and `0` otherwise. -/
+/-- *The mod-two Morse diagonal in dimension zero.* The coefficient of $`q \otimes r` at {lean}`p`
+is $`1` when $`q = r = p` and $`0` otherwise. -/
 theorem morseDiagonalCoeff_morseYSlice_of_subsingleton (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     morseDiagonalCoeff f₀ f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) p q r =
@@ -157,9 +164,10 @@ theorem morseDiagonalCoeff_morseYSlice_of_subsingleton (p : criticalPoints 𝓘(
   · rw [morseYSlice_eq_singleton_of_subsingleton hX₀ hX₁ hX₂ h.1 h.2, ncard_singleton, Nat.cast_one]
   · rw [morseYSlice_eq_empty_of_subsingleton hX₀ hX₁ hX₂ h, ncard_empty, Nat.cast_zero]
 
-/-- **The mod-two Morse cup product in dimension zero is the pointwise product.** For critical
-points `p`, `q` and `r` of `f₀`, `f₁` and `f₂` at the same point of `M`, the value of `a ∪ b` at
-`p` is the product of the values of `a` at `q` and of `b` at `r`. -/
+/-- *The mod-two Morse cup product in dimension zero is the pointwise product.* For critical points
+{lean}`p`, {lean}`q` and {lean}`r` of {lean}`f₀`, {lean}`f₁` and {lean}`f₂` at the same point of
+{lean}`M`, the value of $`a \cup b` at {lean}`p` is the product of the values of {lean}`a` at
+{lean}`q` and of {lean}`b` at {lean}`r`. -/
 theorem morseCupProduct_morseYSlice_apply_single_of_subsingleton (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
     (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
@@ -190,9 +198,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {𝔬₁ : MorseOrientation f₁ X₁} {𝔬₂ : MorseOrientation f₂ X₂}
 
 open Classical in
-/-- **The integral Morse diagonal in dimension zero.** The coefficient of `q ⊗ r` at `p` is the
-product of the augmentation signs of the orientations at `p`, `q` and `r` when `q = r = p`, and `0`
-otherwise. -/
+/-- *The integral Morse diagonal in dimension zero.* The coefficient of $`q \otimes r` at {lean}`p`
+is the product of the augmentation signs of the orientations at {lean}`p`, {lean}`q` and {lean}`r`
+when $`q = r = p`, and $`0` otherwise. -/
 theorem signedMorseDiagonalCoeff_of_subsingleton (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     hX₀.signedMorseDiagonalCoeff hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ p q r =
@@ -214,10 +222,11 @@ theorem signedMorseDiagonalCoeff_of_subsingleton (p : criticalPoints 𝓘(ℝ, E
 variable (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
   {R : Type*} [CommRing R]
 
-/-- **The Morse cup product in dimension zero is the pointwise product, up to signs.** For
-critical points `p`, `q` and `r` of `f₀`, `f₁` and `f₂` at the same point of `M`, the value of
-`a ∪ b` at `p` is the product of the values of `a` at `q` and of `b` at `r`, times the augmentation
-signs of the three orientations there. -/
+/-- *The Morse cup product in dimension zero is the pointwise product, up to signs.* For critical
+points {lean}`p`, {lean}`q` and {lean}`r` of {lean}`f₀`, {lean}`f₁` and {lean}`f₂` at the same point
+of {lean}`M`, the value of $`a \cup b` at {lean}`p` is the product of the values of {lean}`a` at
+{lean}`q` and of {lean}`b` at {lean}`r`, times the augmentation signs of the three orientations
+there. -/
 theorem signedMorseCupProduct_apply_single_of_subsingleton
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R)
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
@@ -237,9 +246,9 @@ theorem signedMorseCupProduct_apply_single_of_subsingleton
     exact hne (Prod.ext (Subtype.ext (hq'.trans hq.symm)) (Subtype.ext (hr'.trans hr.symm)))
   · exact fun h ↦ (h (Finset.mem_univ _)).elim
 
-/-- **The dual cochains of two distinct points have product zero.** In dimension zero, if `q` and
-`r` are distinct points, the cup product of the dual cochain of `q`, which is `1` at `q` and `0`
-elsewhere, with that of `r` vanishes. -/
+/-- *The dual cochains of two distinct points have product zero.* In dimension zero, if {lean}`q`
+and {lean}`r` are distinct points, the cup product of the dual cochain of {lean}`q`, which is $`1`
+at {lean}`q` and $`0` elsewhere, with that of {lean}`r` vanishes. -/
 theorem signedMorseCupProduct_lapply_lapply_of_subsingleton_of_ne {q : criticalPoints 𝓘(ℝ, E) f₁}
     {r : criticalPoints 𝓘(ℝ, E) f₂} (hqr : (q : M) ≠ r) :
     hX₀.signedMorseCupProduct hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R (FunLike.evalLinearMap R (_ →₀ R) q)
@@ -267,7 +276,7 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {𝔬₀ : MorseOrientation f₀ X₀} {𝔬₁ : MorseOrientation f₁ X₁}
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {R : Type*} [CommRing R]
 
-/-- **The augmentation is a left unit for the cup product in dimension zero**, whatever the
+/-- *The augmentation is a left unit for the cup product in dimension zero*, whatever the
 orientations, when the root and the second leaf carry the same pseudo-gradient and orientation
 data. -/
 theorem signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton
@@ -276,7 +285,7 @@ theorem signedMorseCupProduct_signedMorseAugmentation_left_of_subsingleton
   (isMorseSmale_of_subsingleton hX₀).signedMorseCupProduct_signedMorseAugmentation_left hf₀ hf₁
     (fun _ _ _ _ hc ↦ (hc manifoldMorseIndex_eq_zero_of_subsingleton).elim) b
 
-/-- **The augmentation is a right unit for the cup product in dimension zero**, whatever the
+/-- *The augmentation is a right unit for the cup product in dimension zero*, whatever the
 orientations, when the root and the first leaf carry the same pseudo-gradient and orientation
 data. -/
 theorem signedMorseCupProduct_signedMorseAugmentation_right_of_subsingleton

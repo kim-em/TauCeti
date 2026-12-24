@@ -16,65 +16,70 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart variations of a curve
 
-Let `γ : ℝ → M` be a curve, `ψ = extChartAt I x₀` the extended chart at a point `x₀`, `e` a
-vector of the model space and `φ : ℝ → ℝ` a profile supported in a set `J` of parameters along
-which `γ` stays in the chart. The **chart variation**
-`TauCeti.Manifold.chartVariation I γ x₀ J φ e` is the two-parameter family
-`(s, t) ↦ ψ⁻¹ (ψ (γ t) + (s φ(t)) • e)`, equal to `γ t` outside `J`: it pushes `γ` in the
-direction of the coordinate vector `e`, with profile `φ`.
+Let $`\gamma : \mathbb{R} \to M` be a curve, $`\psi = \operatorname{extChartAt}(I, x_0)` the
+extended chart at a point $`x_0`, $`e` a vector of the model space and
+$`\varphi : \mathbb{R} \to \mathbb{R}` a profile supported in a set $`J` of parameters along which
+$`\gamma` stays in the chart. The *chart variation* {forward}`TauCeti.Manifold.chartVariation`
+applied to I, γ, x₀, J, φ and e is the two-parameter family
+$`(s, t) \mapsto \psi^{-1}(\psi(\gamma(t)) + (s \varphi(t)) \cdot e)`, equal to $`\gamma t` outside
+$`J`: it pushes $`\gamma` in the direction of the coordinate vector $`e`, with profile $`\varphi`.
 
 These variations are the test variations of first variation arguments: a curve along which a
-functional is stationary for every chart variation satisfies the pointwise Euler–Lagrange
-equation. On a manifold without boundary the chart variation is as regular as `γ`, `φ` and the
+functional is stationary for every chart variation satisfies the pointwise Euler–Lagrange equation.
+On a manifold without boundary the chart variation is as regular as $`\gamma`, $`\varphi` and the
 manifold, wherever the displaced points stay in the chart target, and its variation field is
-`φ t` times the tangent vector at `γ t` with coordinates `e` in the tangent-bundle trivialization
-at `x₀`.
+$`\varphi t` times the tangent vector at $`\gamma t` with coordinates $`e` in the tangent-bundle
+trivialization at $`x_0`.
 
 The displaced points stay in the chart target only for small amplitudes. Variations defined on the
-whole plane, as functionals on loops or paths require, use the amplitude `sin s` instead of `s`
-(`TauCeti.Manifold.sinChartVariation`): it stays in `[-1, 1]` and has derivative `1` at `s = 0`.
-So if the points displaced by amplitudes in `[-1, 1]` stay in the chart target, as they do for a
-displacement `φ t • e` small enough along `J`, then the variation is `C^n` on the whole plane for
-`C^n` data, and it has the same variation field at `s = 0`.
+whole plane, as functionals on loops or paths require, use the amplitude $`\sin s` instead of $`s`
+({forward}`TauCeti.Manifold.sinChartVariation`): it stays in $`[-1, 1]` and has derivative $`1` at
+$`s = 0`. So if the points displaced by amplitudes in $`[-1, 1]` stay in the chart target, as they
+do for a displacement $`\varphi t \cdot e` small enough along $`J`, then the variation is $`C^n` on
+the whole plane for $`C^n` data, and it has the same variation field at $`s = 0`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.chartVariation`: the chart variation of a curve.
-* `TauCeti.Manifold.chartVariation_zero`: its central curve is `γ`.
-* `TauCeti.Manifold.exists_closedBall_subset_uIoo_inter_preimage_extChartAt_source` and
-  `TauCeti.Manifold.eventually_forall_add_smul_mem_extChartAt_target`: a curve stays in a chart
-  near an interior parameter, and small displacements of it stay in the chart target.
-* `TauCeti.Manifold.eventually_forall_mem_extChartAt_source_and_mdifferentiableAt`: the nearby
-  curves of a `C¹` family starting in a chart along a compact set stay in it and are
+* {forward}`TauCeti.Manifold.chartVariation`: the chart variation of a curve.
+* {forward}`TauCeti.Manifold.chartVariation_zero`: its central curve is $`\gamma`.
+* {forward}`TauCeti.Manifold.exists_closedBall_subset_uIoo_inter_preimage_extChartAt_source` and
+  {forward}`TauCeti.Manifold.eventually_forall_add_smul_mem_extChartAt_target`: a curve stays in a
+  chart near an interior parameter, and small displacements of it stay in the chart target.
+* {forward}`TauCeti.Manifold.eventually_forall_mem_extChartAt_source_and_mdifferentiableAt`: the
+  nearby curves of a $`C^1` family starting in a chart along a compact set stay in it and are
   differentiable.
-* `TauCeti.Manifold.curveVelocityLift_eq_extChartAt_tangent_symm`: the velocity of a curve of a
-  `C¹` family, read in a tangent-bundle chart, from the partial derivative of the chart family.
-* `TauCeti.Manifold.curveVelocityLift_chartVariation_of_notMem_tsupport` and
-  `TauCeti.Manifold.extChartAt_tangent_curveVelocityLift_chartVariation`: the velocity of a chart
-  variation, equal to that of `γ` off the support of the profile and, in a tangent-bundle chart,
-  given by the displaced chart curve.
-* `TauCeti.Manifold.contMDiffAt_chartVariation`: it is `C^n` at `(s, t)` when `γ` is `C^n` at `t`
-  and the displaced point lies in the chart target.
-* `TauCeti.Manifold.variationField_chartVariation`: its variation field.
-* `TauCeti.Manifold.isFixedEndpointVariation_chartVariation`: a profile supported in the open
-  parameter interval gives a fixed-endpoint variation.
-* `TauCeti.Manifold.eq_zero_of_intervalIntegral_chartBump_mul_eq_zero`: a tangent pairing
+* {forward}`TauCeti.Manifold.curveVelocityLift_eq_extChartAt_tangent_symm`: the velocity of a curve
+  of a $`C^1` family, read in a tangent-bundle chart, from the partial derivative of the chart
+  family.
+* {forward}`TauCeti.Manifold.curveVelocityLift_chartVariation_of_notMem_tsupport` and
+  {forward}`TauCeti.Manifold.extChartAt_tangent_curveVelocityLift_chartVariation`: the velocity of a
+  chart variation, equal to that of $`\gamma` off the support of the profile and, in a
+  tangent-bundle chart, given by the displaced chart curve.
+* {forward}`TauCeti.Manifold.contMDiffAt_chartVariation`: it is $`C^n` at $`(s, t)` when $`\gamma`
+  is $`C^n` at $`t` and the displaced point lies in the chart target.
+* {forward}`TauCeti.Manifold.variationField_chartVariation`: its variation field.
+* {forward}`TauCeti.Manifold.isFixedEndpointVariation_chartVariation`: a profile supported in the
+  open parameter interval gives a fixed-endpoint variation.
+* {forward}`TauCeti.Manifold.eq_zero_of_intervalIntegral_chartBump_mul_eq_zero`: a tangent pairing
   vanishes at an interior point if all its localized chart tests vanish.
-* `TauCeti.Manifold.sinChartVariation`: the chart variation with amplitude `sin s`, a map of the
-  plane.
-* `TauCeti.Manifold.contMDiff_sinChartVariation`: it is `C^n` on the plane for `C^n` data when the
-  points displaced by amplitudes in `[-1, 1]` stay in the chart target.
-* `TauCeti.Manifold.mfderiv_sinChartVariation_of_mem`: its variation field at `s = 0` is `φ t`
-  times the tangent vector of chart coordinates `e`.
+* {forward}`TauCeti.Manifold.sinChartVariation`: the chart variation with amplitude $`\sin s`, a map
+  of the plane.
+* {forward}`TauCeti.Manifold.contMDiff_sinChartVariation`: it is $`C^n` on the plane for $`C^n` data
+  when the points displaced by amplitudes in $`[-1, 1]` stay in the chart target.
+* {forward}`TauCeti.Manifold.mfderiv_sinChartVariation_of_mem`: its variation field at $`s = 0` is
+  $`\varphi t` times the tangent vector of chart coordinates $`e`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 9, §2, proof of Proposition 2.5
-  (variations along a field `f V` supported near a parameter).
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 9, §2, proof of Proposition 2.5
+  (variations along a field $`f V` supported near a parameter).
 -/
 
 public section
@@ -103,9 +108,9 @@ theorem exists_closedBall_subset_uIoo_inter_preimage_extChartAt_source
     (hγ.preimage_mem_nhds ((isOpen_extChartAt_source (I := I) x₀).mem_nhds hsrc)))
   exact ⟨δ / 2, half_pos hδ, (closedBall_subset_ball (half_lt_self hδ)).trans hsub⟩
 
-/-- Near `s₀`, the curves of a `C¹` family `F` whose curve `F s₀` lies in the source of the
-extended chart at `x₀` along a compact set `K` stay in that source along `K`, and are
-differentiable there. -/
+/-- Near {lean}`s₀`, the curves of a $`C^1` family {lean}`F` whose curve {lean}`F s₀` lies in the
+source of the extended chart at {lean}`x₀` along a compact set {lean}`K` stay in that source along
+{lean}`K`, and are differentiable there. -/
 theorem eventually_forall_mem_extChartAt_source_and_mdifferentiableAt [IsManifold I 1 M]
     {F : ℝ → ℝ → M} {s₀ : ℝ} {K : Set ℝ} (hK : IsCompact K)
     (hF : ∀ t ∈ K, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 1 (fun z : ℝ × ℝ ↦ F z.1 z.2) (s₀, t))
@@ -119,10 +124,11 @@ theorem eventually_forall_mem_extChartAt_source_and_mdifferentiableAt [IsManifol
   filter_upwards [hmem, eventually_mdifferentiableAt_slice hK hF] with s hs hs' t ht
   exact ⟨hs t ht, hs' t ht⟩
 
-/-- **The velocity of a curve of a family, read in a chart.** At a point `(s, t)` where a family
-`F` of curves is jointly `C¹` and lies in the source of the extended chart `ψ` at `w₀.proj`, the
-velocity `(F s)'(t)` is the tangent vector with coordinates `(ψ (F s t), ∂_t (ψ ∘ F)(s, t))` in the
-tangent-bundle chart `Φ` at `w₀`. -/
+/-- *The velocity of a curve of a family, read in a chart.* At a point $`(s, t)` where a family
+{lean}`F` of curves is jointly $`C^1` and lies in the source of the extended chart $`\psi` at
+{lean}`w₀.proj`, the velocity $`(F(s))'(t)` is the tangent vector with coordinates
+$`(\psi(F(s, t)), \partial_t (\psi \circ F)(s, t))` in the tangent-bundle chart $`\Phi` at
+{lean}`w₀`. -/
 theorem curveVelocityLift_eq_extChartAt_tangent_symm [IsManifold I 1 M] {F : ℝ → ℝ → M}
     {s t : ℝ} (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 1 (fun z : ℝ × ℝ ↦ F z.1 z.2) (s, t))
     (w₀ : TangentBundle I M) (hsrc : F s t ∈ (extChartAt I w₀.proj).source) :
@@ -171,25 +177,26 @@ theorem eq_zero_of_intervalIntegral_chartBump_mul_eq_zero [IsManifold I 1 M]
 
 open scoped Classical in
 variable (I) in
-/-- The variation of `γ` which, at the parameters of `J`, pushes `γ t` in the direction of the
-coordinate vector `e` of the extended chart at `x₀`, with profile `φ`:
-`(s, t) ↦ ψ⁻¹ (ψ (γ t) + (s φ(t)) • e)` for `ψ = extChartAt I x₀`.  Outside `J` it is `γ`. -/
+/-- The variation of {lean}`γ` which, at the parameters of {lean}`J`, pushes {lean}`γ t` in the
+direction of the coordinate vector {lean}`e` of the extended chart at {lean}`x₀`, with profile
+{lean}`φ`: $`(s, t) \mapsto \psi^{-1}(\psi(\gamma(t)) + (s \varphi(t)) \cdot e)` for
+$`\psi = \operatorname{extChartAt}(I, x_0)`. Outside {lean}`J` it is {lean}`γ`. -/
 def chartVariation (γ : ℝ → M) (x₀ : M) (J : Set ℝ) (φ : ℝ → ℝ) (e : E) (s t : ℝ) : M :=
   if t ∈ J then (extChartAt I x₀).symm (extChartAt I x₀ (γ t) + (s * φ t) • e) else γ t
 
-/-- At a parameter of `J`, the chart variation is given by the chart formula. -/
+/-- At a parameter of {lean}`J`, the chart variation is given by the chart formula. -/
 theorem chartVariation_of_mem {t : ℝ} (ht : t ∈ J) (s : ℝ) :
     chartVariation I γ x₀ J φ e s t =
       (extChartAt I x₀).symm (extChartAt I x₀ (γ t) + (s * φ t) • e) := by
   simp [chartVariation, ht]
 
-/-- Outside `J`, the chart variation is `γ`. -/
+/-- Outside {lean}`J`, the chart variation is {lean}`γ`. -/
 @[simp]
 theorem chartVariation_of_notMem {t : ℝ} (ht : t ∉ J) (s : ℝ) :
     chartVariation I γ x₀ J φ e s t = γ t := by
   simp [chartVariation, ht]
 
-/-- Where the displacement `s φ(t)` vanishes, the chart variation is `γ`. -/
+/-- Where the displacement $`s \varphi(t)` vanishes, the chart variation is {lean}`γ`. -/
 theorem chartVariation_of_mul_eq_zero (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source)
     {s t : ℝ} (h : s * φ t = 0) : chartVariation I γ x₀ J φ e s t = γ t := by
   by_cases htJ : t ∈ J
@@ -197,7 +204,7 @@ theorem chartVariation_of_mul_eq_zero (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I 
     exact (extChartAt I x₀).left_inv (hJ t htJ)
   · exact chartVariation_of_notMem htJ s
 
-/-- The central curve of the chart variation is `γ`. -/
+/-- The central curve of the chart variation is {lean}`γ`. -/
 theorem chartVariation_zero (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) :
     chartVariation I γ x₀ J φ e 0 = γ :=
   funext fun _ ↦ chartVariation_of_mul_eq_zero hJ (zero_mul _)
@@ -217,10 +224,10 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- On a manifold without boundary, if a curve `γ` stays in the source of the extended chart `ψ`
-at `x₀` along a compact set `K` of times, along which `ψ ∘ γ` is continuous, then for `s` near `0`
-the displaced points `ψ (γ t) + (s φ(t)) • e` of a continuous profile `φ` stay in the chart target
-along `K`. -/
+/-- On a manifold without boundary, if a curve {lean}`γ` stays in the source of the extended chart
+$`\psi` at {lean}`x₀` along a compact set {lean}`K` of times, along which $`\psi \circ \gamma` is
+continuous, then for $`s` near $`0` the displaced points $`\psi(\gamma(t)) + (s \varphi(t)) \cdot e`
+of a continuous profile {lean}`φ` stay in the chart target along {lean}`K`. -/
 theorem eventually_forall_add_smul_mem_extChartAt_target {K : Set ℝ} (hK : IsCompact K)
     (hq : ∀ t ∈ K, ContinuousAt (extChartAt I x₀ ∘ γ) t)
     (hsrc : ∀ t ∈ K, γ t ∈ (extChartAt I x₀).source) (hφ : Continuous φ) (e : E) :
@@ -234,9 +241,10 @@ theorem eventually_forall_add_smul_mem_extChartAt_target {K : Set ℝ} (hK : IsC
     simp only [zero_mul, zero_smul, add_zero]
     exact (extChartAt I x₀).map_source (hsrc t ht)
 
-/-- On a `C^n` manifold without boundary, the chart variation of a curve which is `C^n` at `t`,
-for a `C^n` profile supported in the open set `J`, is `C^n` at `(s, t)` provided that, if `t ∈ J`,
-the displaced point `ψ (γ t) + (s φ(t)) • e` lies in the chart target. -/
+/-- On a $`C^n` manifold without boundary, the chart variation of a curve which is $`C^n` at
+{lean}`t`, for a $`C^n` profile supported in the open set {lean}`J`, is $`C^n` at $`(s, t)` provided
+that, if $`t \in J`, the displaced point $`\psi(\gamma(t)) + (s \varphi(t)) \cdot e` lies in the
+chart target. -/
 theorem contMDiffAt_chartVariation [IsManifold I n M] (hJo : IsOpen J)
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (hφ : ContDiff ℝ n φ) (hφJ : tsupport φ ⊆ J)
     {s t : ℝ} (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I n γ t)
@@ -267,8 +275,9 @@ theorem contMDiffAt_chartVariation [IsManifold I n M] (hJo : IsOpen J)
 
 variable [IsManifold I 1 M]
 
-/-- At a parameter of `J`, the variation field of the chart variation is `φ t` times the tangent
-vector at `γ t` with coordinates `e` in the tangent-bundle trivialization at `x₀`. -/
+/-- At a parameter of {lean}`J`, the variation field of the chart variation is {lean}`φ t` times the
+tangent vector at {lean}`γ t` with coordinates {lean}`e` in the tangent-bundle trivialization at
+{lean}`x₀`. -/
 theorem variationField_chartVariation (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source)
     {t : ℝ} (htJ : t ∈ J) :
     variationField I (chartVariation I γ x₀ J φ e) t =
@@ -310,10 +319,11 @@ theorem variationField_chartVariation_of_support_subset
       rw [chartVariation_of_notMem ht, chartVariation_of_notMem ht]), hφ, zero_smul]
     rfl
 
-/-- **The velocity of a chart variation in a tangent-bundle chart.** At a time `t` where the
-displaced point `ψ (γ t) + (s φ(t)) • e` lies in the target of the extended chart `ψ` at `w₀.proj`,
-the velocity of the chart variation `F s` has, in the tangent-bundle chart at `w₀`, the
-coordinates of the displaced chart curve `r ↦ ψ (γ r) + (s φ(r)) • e` and of its velocity. -/
+/-- *The velocity of a chart variation in a tangent-bundle chart.* At a time {lean}`t` where the
+displaced point $`\psi(\gamma(t)) + (s \varphi(t)) \cdot e` lies in the target of the extended chart
+$`\psi` at {lean}`w₀.proj`, the velocity of the chart variation $`F(s)` has, in the tangent-bundle
+chart at {lean}`w₀`, the coordinates of the displaced chart curve
+$`r \mapsto \psi(\gamma(r)) + (s \varphi(r)) \cdot e` and of its velocity. -/
 theorem extChartAt_tangent_curveVelocityLift_chartVariation {w₀ : TangentBundle I M}
     (hJo : IsOpen J) (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I w₀.proj).source) (hφ : ContDiff ℝ 1 φ)
     (hφJ : tsupport φ ⊆ J) {s t : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -351,9 +361,9 @@ theorem extChartAt_tangent_curveVelocityLift_chartVariation {w₀ : TangentBundl
       rfl
 
 omit [IsManifold I 1 M] in
-/-- On a `C^n` manifold, the chart variation of a curve which is `C^n` on `[a, b]`, for a `C^n`
-profile supported in an open set `J ⊆ uIoo a b`, is a `C^n` variation with fixed endpoints between
-`a` and `b`. -/
+/-- On a $`C^n` manifold, the chart variation of a curve which is $`C^n` on $`[a, b]`, for a $`C^n`
+profile supported in an open set {lean}`J ⊆ uIoo a b`, is a $`C^n` variation with fixed endpoints
+between {lean}`a` and {lean}`b`. -/
 theorem isFixedEndpointVariation_chartVariation {a b : ℝ} [IsManifold I n M] (hJo : IsOpen J)
     (hJab : J ⊆ uIoo a b) (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (hφ : ContDiff ℝ n φ)
     (hφJ : tsupport φ ⊆ J) (hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t) :
@@ -374,11 +384,11 @@ end Boundaryless
 section Sin
 
 variable (I) in
-/-- The chart variation of `γ` with amplitude `sin s`, as a map of the plane:
-`(s, t) ↦ ψ⁻¹ (ψ (γ t) + (sin s * φ t) • e)` at the parameters of `J`, and `γ` outside `J`. As the
-amplitude stays in `[-1, 1]`, the displaced points stay in the chart target for every `s` as soon as
-those displaced by amplitudes in `[-1, 1]` do, for instance when `φ t • e` is small enough along
-`J`. -/
+/-- The chart variation of {lean}`γ` with amplitude $`\sin s`, as a map of the plane:
+$`(s, t) \mapsto \psi^{-1}(\psi(\gamma(t)) + (\sin(s) \varphi(t)) \cdot e)` at the parameters of
+{lean}`J`, and {lean}`γ` outside {lean}`J`. As the amplitude stays in $`[-1, 1]`, the displaced
+points stay in the chart target for every $`s` as soon as those displaced by amplitudes in
+$`[-1, 1]` do, for instance when $`\varphi t \cdot e` is small enough along {lean}`J`. -/
 def sinChartVariation (γ : ℝ → M) (x₀ : M) (J : Set ℝ) (φ : ℝ → ℝ) (e : E) (z : ℝ × ℝ) : M :=
   chartVariation I γ x₀ J φ e (Real.sin z.1) z.2
 
@@ -386,18 +396,19 @@ theorem sinChartVariation_apply (z : ℝ × ℝ) :
     sinChartVariation I γ x₀ J φ e z = chartVariation I γ x₀ J φ e (Real.sin z.1) z.2 :=
   (rfl)
 
-/-- Outside `J`, the chart variation with amplitude `sin s` is `γ`. -/
+/-- Outside {lean}`J`, the chart variation with amplitude $`\sin s` is {lean}`γ`. -/
 @[simp]
 theorem sinChartVariation_of_notMem {t : ℝ} (ht : t ∉ J) (s : ℝ) :
     sinChartVariation I γ x₀ J φ e (s, t) = γ t :=
   chartVariation_of_notMem ht _
 
-/-- The central curve of the chart variation with amplitude `sin s` is `γ`. -/
+/-- The central curve of the chart variation with amplitude $`\sin s` is {lean}`γ`. -/
 theorem sinChartVariation_zero (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (t : ℝ) :
     sinChartVariation I γ x₀ J φ e (0, t) = γ t :=
   chartVariation_of_mul_eq_zero hJ (by rw [Real.sin_zero, zero_mul])
 
-/-- Outside `J`, the variation field of the chart variation with amplitude `sin s` vanishes. -/
+/-- Outside {lean}`J`, the variation field of the chart variation with amplitude $`\sin s` vanishes.
+-/
 theorem mfderiv_sinChartVariation_of_notMem {t : ℝ}
     (hw : MDifferentiableAt 𝓘(ℝ, ℝ × ℝ) I (sinChartVariation I γ x₀ J φ e) (0, t))
     (htJ : t ∉ J) :
@@ -406,9 +417,9 @@ theorem mfderiv_sinChartVariation_of_notMem {t : ℝ}
 
 variable [I.Boundaryless]
 
-/-- On a `C^n` manifold without boundary, the chart variation with amplitude `sin s` of a `C^n`
-curve, for a `C^n` profile supported in the open set `J` along which the points displaced by
-amplitudes in `[-1, 1]` stay in the chart target, is `C^n` on the plane. -/
+/-- On a $`C^n` manifold without boundary, the chart variation with amplitude $`\sin s` of a $`C^n`
+curve, for a $`C^n` profile supported in the open set {lean}`J` along which the points displaced by
+amplitudes in $`[-1, 1]` stay in the chart target, is $`C^n` on the plane. -/
 theorem contMDiff_sinChartVariation [IsManifold I n M] (hJo : IsOpen J)
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source)
     (hT : ∀ t ∈ J, ∀ c : ℝ, |c| ≤ 1 →
@@ -420,9 +431,9 @@ theorem contMDiff_sinChartVariation [IsManifold I n M] (hJo : IsOpen J)
     fun htJ ↦ hT t htJ _ (Real.abs_sin_le_one s)).comp (s, t)
     ((Real.contDiff_sin.prodMap contDiff_id).contMDiff (s, t))
 
-/-- The variation field of the chart variation with amplitude `sin s`: at a parameter `t` of `J`
-it is `φ t` times the tangent vector at `γ t` with coordinates `e` in the tangent-bundle
-trivialization at `x₀`. -/
+/-- The variation field of the chart variation with amplitude $`\sin s`: at a parameter {lean}`t` of
+{lean}`J` it is {lean}`φ t` times the tangent vector at {lean}`γ t` with coordinates {lean}`e` in
+the tangent-bundle trivialization at {lean}`x₀`. -/
 theorem mfderiv_sinChartVariation_of_mem [IsManifold I 1 M] (hJo : IsOpen J)
     (hJ : ∀ t ∈ J, γ t ∈ (extChartAt I x₀).source) (hφ : ContDiff ℝ 1 φ) (hφJ : tsupport φ ⊆ J)
     {t : ℝ} (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t)

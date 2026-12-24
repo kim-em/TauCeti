@@ -13,88 +13,108 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value filtration of a Morse complex
 
-Let `f` be a function with finitely many critical points. A Morse complex of `f` is built from a
-matrix of coefficients `coeff p q` between its critical points, the coefficient of `q` in the
-boundary of `p`, which lowers the Morse index by one, strictly lowers the critical value and
-squares to zero (`TauCeti.MorseBoundaryCoeffs`). The trajectories of a Morse–Smale pseudo-gradient
-give such coefficients, counted modulo two
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs`,
-in `TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.ModTwo`) or with their signs over any ring
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs`,
-in `TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Integral`). Since the boundary of a
-critical point `p` only involves critical points of smaller critical value, the Morse complex is
-filtered by critical values. This file constructs this filtration and studies its spectral
-sequence, for any such coefficients.
+Let $`f` be a function with finitely many critical points. A Morse complex of $`f` is built from a
+matrix of coefficients $`\operatorname{coeff}(p, q)` between its critical points, the coefficient of
+$`q` in the boundary of $`p`, which lowers the Morse index by one, strictly lowers the critical
+value and squares to zero ({forward}`TauCeti.MorseBoundaryCoeffs`). The trajectories of a
+Morse–Smale pseudo-gradient give such coefficients, counted modulo two
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.ModTwo")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.ModTwo`) or with their
+signs over any ring
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Integral")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Integral`). Since the
+boundary of a critical point $`p` only involves critical points of smaller critical value, the Morse
+complex is filtered by critical values. This file constructs this filtration and studies its
+spectral sequence, for any such coefficients.
 
-* **Morse chains with values in a set.** For an order-connected set `s` of real numbers, the
-  critical points with critical value in `s` span a complex
-  (`TauCeti.MorseBoundaryCoeffs.complexOn`): its term in degree `n` is the free `R`-module on the
-  critical points of index `n` with value in `s` (`TauCeti.MorseGenerators`), and its
-  differential is given by the coefficients between them. The differential squares to zero
-  because a composite `p → q → r` of nonzero coefficients has `f r < f q < f p`, so `q` has its
-  value in `s` whenever `p` and `r` do. For `s = univ` this is the whole Morse complex.
-* **Sublevels and bands.** For `a ≤ b`, the chains of the sublevel `Iic a` form a subcomplex of
-  those of `Iic b`, and the quotient is the complex of the band `Ioc a b`: the sequence
-  `0 → C(Iic a) → C(Iic b) → C(Ioc a b) → 0` is a short exact sequence of complexes
-  (`TauCeti.MorseBoundaryCoeffs.bandSequence_shortExact`). When all critical values in the band
-  agree, the band complex has zero differential, so its homology in degree `n` is the free module
-  on the critical points of index `n` in the band.
-* **The critical-value spectral sequence.** For a monotone sequence `a : ℤ → ℝ` of cut values, the
-  sublevel complexes of the `a q` form an increasing filtration of the Morse complex
-  (`TauCeti.MorseBoundaryCoeffs.filtration`), regraded as a cochain complex in nonpositive degrees
-  along `n ↦ -n`. Its spectral sequence (`TauCeti.MorseBoundaryCoeffs.spectralSequence`) has on
-  its first page (numbered `2` in the indexing of `CochainComplex.spectralSequence`), at `(p, q)`
-  with `p + q = -n`, the homology in degree `n` of the band `Ioc (a q) (a (q + 1))`
-  (`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIso`). If each band contains at most
-  one critical value, this is the free `R`-module on the critical points of index `n` in the band
-  (`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIsoOfSubsingleton`). If some `a q` lies
-  below and some `a q'` above all critical values, the filtration is finite and the spectral
-  sequence converges strongly to the Morse homology: on every late enough page the object at
-  `(p, q)` is the graded piece of the induced filtration of the Morse homology in degree
-  `-(p + q)` (`TauCeti.MorseBoundaryCoeffs.spectralSequencePageXIsoGraded`, with abutment
-  `TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIso`).
+* *Morse chains with values in a set.* For an order-connected set $`s` of real numbers, the critical
+  points with critical value in $`s` span a complex
+  ({forward}`TauCeti.MorseBoundaryCoeffs.complexOn`): its term in degree $`n` is the free
+  $`R`-module on the critical points of index $`n` with value in $`s`
+  ({forward}`TauCeti.MorseGenerators`), and its differential is given by the coefficients between
+  them. The differential squares to zero because a composite $`p \to q \to r` of nonzero
+  coefficients has $`f(r) < f(q) < f(p)`, so $`q` has its value in $`s` whenever $`p` and $`r` do.
+  For $`s = \operatorname{univ}` this is the whole Morse complex.
+* *Sublevels and bands.* For $`a \le b`, the chains of the sublevel $`\operatorname{Iic}(a)` form a
+  subcomplex of those of $`\operatorname{Iic}(b)`, and the quotient is the complex of the band
+  $`\operatorname{Ioc}(a, b)`: the sequence
+  $`0 \to C(\operatorname{Iic}(a)) \to C(\operatorname{Iic}(b)) \to C(\operatorname{Ioc}(a, b)) \to 0`
+  is a short exact sequence of complexes
+  ({forward}`TauCeti.MorseBoundaryCoeffs.bandSequence_shortExact`). When all critical values in the
+  band agree, the band complex has zero differential, so its homology in degree $`n` is the free
+  module on the critical points of index $`n` in the band.
+* *The critical-value spectral sequence.* For a monotone sequence $`a : \mathbb{Z} \to \mathbb{R}`
+  of cut values, the sublevel complexes of the $`a(q)` form an increasing filtration of the Morse
+  complex ({forward}`TauCeti.MorseBoundaryCoeffs.filtration`), regraded as a cochain complex in
+  nonpositive degrees along $`n \mapsto -n`. Its spectral sequence
+  ({forward}`TauCeti.MorseBoundaryCoeffs.spectralSequence`) has on its first page (numbered $`2` in
+  the indexing of {name}`CochainComplex.spectralSequence`), at $`(p, q)` with $`p + q = -n`, the
+  homology in degree $`n` of the band $`\operatorname{Ioc}(a(q), a(q + 1))`
+  ({forward}`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIso`). If each band contains at
+  most one critical value, this is the free $`R`-module on the critical points of index $`n` in the
+  band ({forward}`TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIsoOfSubsingleton`). If some
+  $`a(q)` lies below and some $`a(q')` above all critical values, the filtration is finite and the
+  spectral sequence converges strongly to the Morse homology: on every late enough page the object
+  at $`(p, q)` is the graded piece of the induced filtration of the Morse homology in degree
+  $`-(p + q)` ({forward}`TauCeti.MorseBoundaryCoeffs.spectralSequencePageXIsoGraded`, with abutment
+  {forward}`TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIso`).
 
-The singular counterpart, the spectral sequence of the filtration of `M` by the sublevels
-`{f ≤ a q}`, is `TauCeti.Geometry.Manifold.Morse.SpectralSequence`. For a critical-band cut its
-first page is also free on the critical points in each band; comparing the two spectral sequences
-through a filtered chain map is not attempted here. The regrading of the filtration and the
-identification of its graded pieces and abutment follow the singular construction
-`TauCeti.chainFiltration` in `TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor`.
+The singular counterpart, the spectral sequence of the filtration of $`M` by the sublevels
+$`\{f \le a(q)\}`, is {module -checked}`TauCeti.Geometry.Manifold.Morse.SpectralSequence`. For a
+critical-band cut its first page is also free on the critical points in each band; comparing the two
+spectral sequences through a filtered chain map is not attempted here. The regrading of the
+filtration and the identification of its graded pieces and abutment follow the singular construction
+{name (scope := "TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor")}`TauCeti.chainFiltration`
+in {module -checked}`TauCeti.AlgebraicTopology.Singular.FilteredSpace.ChainFunctor`.
 
 ## Main declarations
 
-* `TauCeti.MorseBoundaryCoeffs`: coefficients of a Morse boundary lowering the index by one and
-  the critical value strictly, and squaring to zero.
-* `TauCeti.MorseGenerators.negEquiv`: for a Morse function `f`, the generators of `f` with value
-  in `s` are those of `-f` with value in the image of `s` under `x ↦ -x`, in complementary indices.
+* {forward}`TauCeti.MorseBoundaryCoeffs`: coefficients of a Morse boundary lowering the index by one
+  and the critical value strictly, and squaring to zero.
+* {forward}`TauCeti.MorseGenerators.negEquiv`: for a Morse function $`f`, the generators of $`f`
+  with value in $`s` are those of $`-f` with value in the image of $`s` under $`x \mapsto -x`, in
+  complementary indices.
 
-In the namespace `TauCeti.MorseBoundaryCoeffs`:
+In the namespace {forward}`TauCeti.MorseBoundaryCoeffs`:
 
-* `complexOn`: the Morse complex of the critical points with value in `s`.
-* `complexOnInclusion`, `complexOnRestriction`: the chain maps between these complexes for a lower
-  and for an upper part of `s`.
-* `complexOn_d_eq_zero`: with at most one critical value in `s`, the differential vanishes.
-* `complexOnUnivIso`: the Morse complex with all critical values is the chain complex on the
-  critical points of each index with any differentials given by the coefficients.
-* `bandSequence_shortExact`: the short exact sequence of a sublevel, a larger sublevel and the
-  band between them.
-* `filtration`: the critical-value filtration of the regraded Morse complex.
-* `spectralSequence`: its spectral sequence.
-* `spectralSequenceFirstPageXIso`, `spectralSequenceFirstPageXIsoOfSubsingleton`,
-  `finrank_spectralSequence_page_two_X`: its first page.
-* `filtrationAbutmentIso`, `filtrationAbutmentIsoOfIso`, `spectralSequencePageXIsoGraded`: its
-  convergence to Morse homology.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.complexOn)}`complexOn`: the Morse complex of the
+  critical points with value in $`s`.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.complexOnInclusion)}`complexOnInclusion`,
+  {forward (full := TauCeti.MorseBoundaryCoeffs.complexOnRestriction)}`complexOnRestriction`: the
+  chain maps between these complexes for a lower and for an upper part of $`s`.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.complexOn_d_eq_zero)}`complexOn_d_eq_zero`: with at
+  most one critical value in $`s`, the differential vanishes.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.complexOnUnivIso)}`complexOnUnivIso`: the Morse
+  complex with all critical values is the chain complex on the critical points of each index with
+  any differentials given by the coefficients.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.bandSequence_shortExact)}`bandSequence_shortExact`:
+  the short exact sequence of a sublevel, a larger sublevel and the band between them.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.filtration)}`filtration`: the critical-value
+  filtration of the regraded Morse complex.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.spectralSequence)}`spectralSequence`: its spectral
+  sequence.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIso)}`spectralSequenceFirstPageXIso`,
+  {forward (full := TauCeti.MorseBoundaryCoeffs.spectralSequenceFirstPageXIsoOfSubsingleton)}`spectralSequenceFirstPageXIsoOfSubsingleton`,
+  {forward (full := TauCeti.MorseBoundaryCoeffs.finrank_spectralSequence_page_two_X)}`finrank_spectralSequence_page_two_X`:
+  its first page.
+* {forward (full := TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIso)}`filtrationAbutmentIso`,
+  {forward (full := TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIsoOfIso)}`filtrationAbutmentIsoOfIso`,
+  {forward (full := TauCeti.MorseBoundaryCoeffs.spectralSequencePageXIsoGraded)}`spectralSequencePageXIsoGraded`:
+  its convergence to Morse homology.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtration of the Morse complex by critical values
   and its spectral sequence).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 (the spectral sequence of a filtered complex).
 -/
 
@@ -111,14 +131,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ}
 
 variable (E f) in
-/-- The critical points of `f` of Morse index `n` whose critical value lies in `s`: the generators
-in degree `n` of the Morse chains with critical values in `s`. -/
+/-- The critical points of {lean}`f` of Morse index {lean}`n` whose critical value lies in
+{lean}`s`: the generators in degree {lean}`n` of the Morse chains with critical values in {lean}`s`.
+-/
 abbrev MorseGenerators (n : ℕ) (s : Set ℝ) : Type _ :=
   {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n ∧ f p ∈ s}
 
 namespace MorseGenerators
 
-/-- For `s ⊆ t`, a critical point with value in `s` is one with value in `t`. -/
+/-- For $`s \subseteq t`, a critical point with value in {lean}`s` is one with value in {lean}`t`.
+-/
 def inclusion {n : ℕ} {s t : Set ℝ} (hst : s ⊆ t) (p : MorseGenerators E f n s) :
     MorseGenerators E f n t :=
   ⟨p.val, p.property.1, hst p.property.2⟩
@@ -138,13 +160,15 @@ theorem inclusion_inclusion {n : ℕ} {s t u : Set ℝ} (hst : s ⊆ t) (htu : t
     inclusion htu (inclusion hst p) = inclusion (hst.trans htu) p :=
   (rfl)
 
-/-- A critical point with value in `t` comes from `s ⊆ t` exactly when its value lies in `s`. -/
+/-- A critical point with value in {lean}`t` comes from $`s \subseteq t` exactly when its value lies
+in {lean}`s`. -/
 theorem mem_range_inclusion_iff {n : ℕ} {s t : Set ℝ} (hst : s ⊆ t) (q : MorseGenerators E f n t) :
     q ∈ Set.range (inclusion hst) ↔ f q.val ∈ s :=
   ⟨fun ⟨p, hp⟩ ↦ hp ▸ p.property.2, fun hq ↦ ⟨⟨q.val, q.property.1, hq⟩, rfl⟩⟩
 
 variable (E f) in
-/-- The critical points of index `n` with value anywhere are the critical points of index `n`. -/
+/-- The critical points of index {lean}`n` with value anywhere are the critical points of index
+{lean}`n`. -/
 def univEquiv (n : ℕ) :
     MorseGenerators E f n univ ≃
       {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} :=
@@ -167,9 +191,10 @@ theorem isEmpty_of_finrank_lt {n : ℕ} {s : Set ℝ} (hn : finrank ℝ E < n) :
     IsEmpty (MorseGenerators E f n s) :=
   ⟨fun p ↦ (manifoldMorseIndex_le_finrank.trans_lt hn).ne p.property.1⟩
 
-/-- **Generators of the opposite band.** Let `f` be a Morse function and `t` the image of `s` under
-`x ↦ -x`. For `i + k = dim M`, the critical points of `-f` of index `k` with value in `t` are the
-critical points of `f` of index `i` with value in `s`. -/
+/-- *Generators of the opposite band.* Let {lean}`f` be a Morse function and {lean}`t` the image of
+{lean}`s` under $`x \mapsto -x`. For $`i + k = \dim M`, the critical points of $`-f` of index
+{lean}`k` with value in {lean}`t` are the critical points of {lean}`f` of index {lean}`i` with value
+in {lean}`s`. -/
 def negEquiv {s t : Set ℝ} {i k : ℕ} (hf : IsMorse 𝓘(ℝ, E) f) (hst : ∀ x, -x ∈ t ↔ x ∈ s)
     (hik : i + k = finrank ℝ E) : MorseGenerators E (-f) k t ≃ MorseGenerators E f i s :=
   (Set.equivOfEq criticalPoints_neg).subtypeEquiv fun p ↦ and_congr (by
@@ -178,14 +203,14 @@ def negEquiv {s t : Set ℝ} {i k : ℕ} (hf : IsMorse 𝓘(ℝ, E) f) (hst : �
     simp only [Set.equivOfEq_apply]
     omega) (hst _)
 
-/-- `TauCeti.MorseGenerators.negEquiv` does not move the underlying point. -/
+/-- {name}`TauCeti.MorseGenerators.negEquiv` does not move the underlying point. -/
 @[simp]
 theorem coe_negEquiv_apply {s t : Set ℝ} {i k : ℕ} (hf : IsMorse 𝓘(ℝ, E) f)
     (hst : ∀ x, -x ∈ t ↔ x ∈ s) (hik : i + k = finrank ℝ E) (q : MorseGenerators E (-f) k t) :
     ((negEquiv hf hst hik q).val : M) = q.val :=
   (rfl)
 
-/-- The inverse of `TauCeti.MorseGenerators.negEquiv` does not move the underlying point. -/
+/-- The inverse of {name}`TauCeti.MorseGenerators.negEquiv` does not move the underlying point. -/
 @[simp]
 theorem coe_negEquiv_symm_apply {s t : Set ℝ} {i k : ℕ} (hf : IsMorse 𝓘(ℝ, E) f)
     (hst : ∀ x, -x ∈ t ↔ x ∈ s) (hik : i + k = finrank ℝ E) (p : MorseGenerators E f i s) :
@@ -195,17 +220,19 @@ theorem coe_negEquiv_symm_apply {s t : Set ℝ} {i k : ℕ} (hf : IsMorse 𝓘(�
 end MorseGenerators
 
 variable (E f) in
-/-- **A boundary coefficient system** for `f` with coefficients in a ring `R`: a matrix of
-coefficients `coeff p q` between the critical points of `f`, of which there are finitely many,
-that lowers the Morse index by one, strictly lowers the critical value, and squares to zero. The
-mod-two counts of trajectories of a Morse–Smale pseudo-gradient form one
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs`), and so do the integral
-boundary coefficients `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff` of a
-Morse–Smale pseudo-gradient, the signed counts of trajectories, with coefficients in any ring
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs`). -/
+/-- *A boundary coefficient system* for {lean}`f` with coefficients in a ring {lean}`R`: a matrix of
+coefficients $`\operatorname{coeff}(p, q)` between the critical points of {lean}`f`, of which there
+are finitely many, that lowers the Morse index by one, strictly lowers the critical value, and
+squares to zero. The mod-two counts of trajectories of a Morse–Smale pseudo-gradient form one
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.ModTwo")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs`),
+and so do the integral boundary coefficients
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Integral")}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff`
+of a Morse–Smale pseudo-gradient, the signed counts of trajectories, with coefficients in any ring
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Integral")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeffs`).
+-/
 @[ext]
 structure MorseBoundaryCoeffs (R : Type*) [Ring R] where
-  /-- The coefficient of the critical point `q` in the boundary of the critical point `p`. -/
+  /-- The coefficient of the critical point $`q` in the boundary of the critical point $`p`. -/
   coeff : criticalPoints 𝓘(ℝ, E) f → criticalPoints 𝓘(ℝ, E) f → R
   /-- There are finitely many critical points. -/
   finite_criticalPoints : (criticalPoints 𝓘(ℝ, E) f).Finite
@@ -221,7 +248,8 @@ namespace MorseBoundaryCoeffs
 
 variable {R : Type*} [Ring R] (C : MorseBoundaryCoeffs E f R)
 
-/-- The coefficient of `q` in the boundary of `p` vanishes unless the critical value drops. -/
+/-- The coefficient of {lean}`q` in the boundary of {lean}`p` vanishes unless the critical value
+drops. -/
 theorem coeff_eq_zero_of_value_le {p q : criticalPoints 𝓘(ℝ, E) f} (hpq : f p ≤ f q) :
     C.coeff p q = 0 := by
   by_contra hne
@@ -241,42 +269,43 @@ theorem finite_morseGenerators (n : ℕ) (s : Set ℝ) : Finite (MorseGenerators
 
 /-! ### Morse chains with critical values in a set -/
 
-/-- **The Morse boundary with critical values in `s`.** The `R`-linear map from the free
-module on the critical points of index `n + 1` with value in `s` to the free module on those of
-index `n`, sending `p` to the sum of the critical points `q`, each weighted by the coefficient
-`C.coeff p q`. -/
+/-- *The Morse boundary with critical values in {lean}`s`.* The {lean}`R`-linear map from the free
+module on the critical points of index $`n + 1` with value in {lean}`s` to the free module on those
+of index {lean}`n`, sending $`p` to the sum of the critical points $`q`, each weighted by the
+coefficient {lean}`C.coeff` of $`p` and $`q`. -/
 def boundaryOn (s : Set ℝ) (n : ℕ) :
     (MorseGenerators E f (n + 1) s →₀ R) →ₗ[R] (MorseGenerators E f n s →₀ R) :=
   haveI := C.finite_morseGenerators n s
   Finsupp.linearCombination R fun p ↦
     Finsupp.ofSupportFinite (fun q ↦ C.coeff p.val q.val) (toFinite _)
 
-/-- The coefficient of `q` in the Morse boundary with values in `s` of a chain `c` is the sum over
-the critical points `p` of `c p` times the coefficient `C.coeff p q`. -/
+/-- The coefficient of {lean}`q` in the Morse boundary with values in {lean}`s` of a chain {lean}`c`
+is the sum over the critical points $`p` of $`c(p)` times the coefficient {lean}`C.coeff` of $`p`
+and $`q`. -/
 theorem boundaryOn_apply {s : Set ℝ} {n : ℕ} (c : MorseGenerators E f (n + 1) s →₀ R)
     (q : MorseGenerators E f n s) :
     C.boundaryOn s n c q = c.sum fun p a ↦ a * C.coeff p.val q.val := by
   simp [boundaryOn, Finsupp.linearCombination_apply, Finsupp.ofSupportFinite_coe]
 
-/-- The coefficient of `q` in the Morse boundary with values in `s` of `a • p` is `a` times the
-coefficient `C.coeff p q`. -/
+/-- The coefficient of {lean}`q` in the Morse boundary with values in {lean}`s` of $`a \cdot p` is
+{lean}`a` times the coefficient {lean}`C.coeff p q`. -/
 @[simp]
 theorem boundaryOn_single_apply {s : Set ℝ} {n : ℕ} (p : MorseGenerators E f (n + 1) s)
     (a : R) (q : MorseGenerators E f n s) :
     C.boundaryOn s n (Finsupp.single p a) q = a * C.coeff p.val q.val := by
   rw [boundaryOn_apply, Finsupp.sum_single_index (zero_mul _)]
 
-/-- The Morse boundary with values in `s` as a sum over all critical points of index `n + 1` with
-value in `s`. -/
+/-- The Morse boundary with values in {lean}`s` as a sum over all critical points of index $`n + 1`
+with value in {lean}`s`. -/
 theorem boundaryOn_apply_eq_sum {s : Set ℝ} {n : ℕ}
     [Fintype (MorseGenerators E f (n + 1) s)] (c : MorseGenerators E f (n + 1) s →₀ R)
     (q : MorseGenerators E f n s) :
     C.boundaryOn s n c q = ∑ p, c p * C.coeff p.val q.val := by
   rw [boundaryOn_apply, Finsupp.sum_fintype _ _ fun _ ↦ zero_mul _]
 
-/-- **The Morse boundary with values in an order-connected set squares to zero.** A composite
-`p → q → r` of nonzero coefficients has `f r < f q < f p`, so if the values of `p` and `r` lie in
-the order-connected set `s`, so does that of `q`. -/
+/-- *The Morse boundary with values in an order-connected set squares to zero.* A composite
+$`p \to q \to r` of nonzero coefficients has $`f(r) < f(q) < f(p)`, so if the values of $`p` and
+$`r` lie in the order-connected set {lean}`s`, so does that of $`q`. -/
 @[simp]
 theorem boundaryOn_comp_boundaryOn (s : Set ℝ) [s.OrdConnected] (n : ℕ) :
     C.boundaryOn s n ∘ₗ C.boundaryOn s (n + 1) = 0 := by
@@ -303,10 +332,10 @@ theorem boundaryOn_comp_boundaryOn (s : Set ℝ) [s.OrdConnected] (n : ℕ) :
   have := p.property.1
   omega
 
-/-- **The Morse complex with critical values in `s`.** For an order-connected set `s`, the chain
-complex of `R`-modules whose term in degree `n` is the free module on the critical points of index
-`n` with critical value in `s`, with the differential given by the coefficients `C.coeff`. For
-`s = univ` it is the whole Morse complex. -/
+/-- *The Morse complex with critical values in {lean}`s`.* For an order-connected set {lean}`s`, the
+chain complex of {lean}`R`-modules whose term in degree $`n` is the free module on the critical
+points of index $`n` with critical value in {lean}`s`, with the differential given by the
+coefficients {lean}`C.coeff`. For {lean}`s = univ` it is the whole Morse complex. -/
 -- The body is exposed so that the terms of the complex compute to the free modules on the
 -- critical points, which the statements of `complexOn_X` and `complexOn_d` need.
 @[expose]
@@ -317,21 +346,21 @@ def complexOn (s : Set ℝ) [s.OrdConnected] : ChainComplex (ModuleCat R) ℕ :=
 
 variable (s t u : Set ℝ) [s.OrdConnected] [t.OrdConnected] [u.OrdConnected]
 
-/-- The term of the Morse complex with values in `s` in degree `n` is the free `R`-module on
-the critical points of index `n` with value in `s`. -/
+/-- The term of the Morse complex with values in {lean}`s` in degree {lean}`n` is the free
+{lean}`R`-module on the critical points of index {lean}`n` with value in {lean}`s`. -/
 @[simp]
 theorem complexOn_X (n : ℕ) :
     (C.complexOn s).X n = ModuleCat.of R (MorseGenerators E f n s →₀ R) :=
   (rfl)
 
-/-- The differential of the Morse complex with values in `s` from degree `n + 1` to degree `n` is
-the Morse boundary with values in `s`. -/
+/-- The differential of the Morse complex with values in {lean}`s` from degree $`n + 1` to degree
+{lean}`n` is the Morse boundary with values in {lean}`s`. -/
 theorem complexOn_d (n : ℕ) :
     (C.complexOn s).d (n + 1) n = ModuleCat.ofHom (C.boundaryOn s n) := by
   simp [complexOn]
 
-/-- The differential of the Morse complex with values in `s` applied to a chain is its Morse
-boundary with values in `s`. -/
+/-- The differential of the Morse complex with values in {lean}`s` applied to a chain is its Morse
+boundary with values in {lean}`s`. -/
 @[simp]
 theorem complexOn_d_apply (n : ℕ) (c : MorseGenerators E f (n + 1) s →₀ R) :
     (C.complexOn s).d (n + 1) n c = C.boundaryOn s n c := by
@@ -339,20 +368,20 @@ theorem complexOn_d_apply (n : ℕ) (c : MorseGenerators E f (n + 1) s →₀ R)
   -- The morphism `ModuleCat.ofHom g` applied to a chain is `g` applied to it, by definition.
   rfl
 
-/-- The terms of the Morse complex with values in `s` are finitely generated. -/
+/-- The terms of the Morse complex with values in {lean}`s` are finitely generated. -/
 instance finite_complexOn_X (n : ℕ) :
     Module.Finite R ((C.complexOn s).X n) := by
   have := C.finite_morseGenerators n s
   rw [complexOn_X]
   exact Module.Finite.finsupp
 
-/-- The terms of the Morse complex with values in `s` are free. -/
+/-- The terms of the Morse complex with values in {lean}`s` are free. -/
 instance free_complexOn_X (n : ℕ) : Module.Free R ((C.complexOn s).X n) := by
   rw [complexOn_X]
   exact Module.Free.finsupp _ _ _
 
-/-- The term of the Morse complex with values in `s` in degree `n` has rank the number of
-critical points of index `n` with value in `s`. -/
+/-- The term of the Morse complex with values in {lean}`s` in degree {lean}`n` has rank the number
+of critical points of index {lean}`n` with value in {lean}`s`. -/
 @[simp]
 theorem finrank_complexOn_X [StrongRankCondition R] (n : ℕ) :
     finrank R ((C.complexOn s).X n) = Nat.card (MorseGenerators E f n s) := by
@@ -361,16 +390,16 @@ theorem finrank_complexOn_X [StrongRankCondition R] (n : ℕ) :
   -- The carrier of `ModuleCat.of R A` is `A` itself.
   exact (finrank_finsupp_self (R := R)).trans Nat.card_eq_fintype_card.symm
 
-/-- There are no Morse chains with value in `s` above the dimension: every Morse index is at most
-the dimension of the model space. -/
+/-- There are no Morse chains with value in {lean}`s` above the dimension: every Morse index is at
+most the dimension of the model space. -/
 theorem isZero_complexOn_X_of_finrank_lt {n : ℕ} (hn : finrank ℝ E < n) :
     IsZero ((C.complexOn s).X n) := by
   rw [complexOn_X, ModuleCat.isZero_iff_subsingleton]
   have := MorseGenerators.isEmpty_of_finrank_lt (f := f) (s := s) hn
   infer_instance
 
-/-- If all critical values of critical points in `s` agree, all coefficients between these critical
-points vanish, so the Morse boundary with values in `s` vanishes. -/
+/-- If all critical values of critical points in {lean}`s` agree, all coefficients between these
+critical points vanish, so the Morse boundary with values in {lean}`s` vanishes. -/
 theorem boundaryOn_eq_zero {s : Set ℝ}
     (hs : ∀ p q : criticalPoints 𝓘(ℝ, E) f, f p ∈ s → f q ∈ s → f p = f q) (n : ℕ) :
     C.boundaryOn s n = 0 :=
@@ -379,9 +408,9 @@ theorem boundaryOn_eq_zero {s : Set ℝ}
       C.coeff_eq_zero_of_value_le (hs p.val q.val p.property.2 q.property.2).le,
       mul_zero]
 
-/-- **With a single critical value, the Morse complex has zero differential.** If all critical
-values of critical points in `s` agree, every differential of the Morse complex with values in
-`s` vanishes. -/
+/-- *With a single critical value, the Morse complex has zero differential.* If all critical
+values of critical points in {lean}`s` agree, every differential of the Morse complex with values in
+{lean}`s` vanishes. -/
 theorem complexOn_d_eq_zero
     (hs : ∀ p q : criticalPoints 𝓘(ℝ, E) f, f p ∈ s → f q ∈ s → f p = f q) (i j : ℕ) :
     (C.complexOn s).d i j = 0 := by
@@ -394,11 +423,11 @@ theorem complexOn_d_eq_zero
 
 /-! ### The Morse complex with all critical values -/
 
-/-- **The Morse complex with all critical values on the critical points of each index.** Let
-`d n` be linear maps from the free `R`-module on the critical points of index `n + 1` to that on
-those of index `n`, squaring to zero, whose coefficient of `q` in the image of `p` is
-`C.coeff p q`. Then the Morse complex with all critical values is the chain complex with these
-differentials. -/
+/-- *The Morse complex with all critical values on the critical points of each index.* Let $`d(n)`
+be linear maps from the free {lean}`R`-module on the critical points of index $`n + 1` to that on
+those of index $`n`, squaring to zero, whose coefficient of $`q` in the image of $`p` is
+{lean}`C.coeff` of $`p` and $`q`. Then the Morse complex with all critical values is the chain
+complex with these differentials. -/
 def complexOnUnivIso
     (d : ∀ n : ℕ,
       ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R) →ₗ[R]
@@ -463,9 +492,9 @@ theorem complexOnUnivIso_inv_f_apply
 
 variable {s t u}
 
-/-- **The inclusion of a lower part.** If `s ⊆ t` and every value in `t` below a value of `s` lies
-in `s`, the chains with values in `s` form a subcomplex of those with values in `t`: no nonzero
-coefficient leaves `s` within `t`. -/
+/-- *The inclusion of a lower part.* If $`s \subseteq t` and every value in {lean}`t` below a value
+of {lean}`s` lies in {lean}`s`, the chains with values in {lean}`s` form a subcomplex of those with
+values in {lean}`t`: no nonzero coefficient leaves {lean}`s` within {lean}`t`. -/
 def complexOnInclusion (hst : s ⊆ t) (hlow : ∀ x ∈ t, ∀ y ∈ s, x < y → x ∈ s) :
     C.complexOn s ⟶ C.complexOn t where
   f n := ModuleCat.ofHom (Finsupp.lmapDomain R R (MorseGenerators.inclusion hst))
@@ -526,9 +555,10 @@ instance mono_complexOnInclusion (hst : s ⊆ t) (hlow : ∀ x ∈ t, ∀ y ∈ 
   mono_of_mono_f _ fun _ ↦ (ModuleCat.mono_iff_injective _).2 <|
     Finsupp.mapDomain_injective (MorseGenerators.inclusion_injective hst)
 
-/-- **The restriction to an upper part.** If `s ⊆ t` and every value in `t` above a value of `s`
-lies in `s`, restricting chains with values in `t` to the critical points with values in `s` is a
-chain map: no nonzero coefficient enters `s` from outside within `t`. -/
+/-- *The restriction to an upper part.* If $`s \subseteq t` and every value in {lean}`t` above a
+value of {lean}`s` lies in {lean}`s`, restricting chains with values in {lean}`t` to the critical
+points with values in {lean}`s` is a chain map: no nonzero coefficient enters {lean}`s` from outside
+within {lean}`t`. -/
 def complexOnRestriction (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y ∈ s, y < x → x ∈ s) :
     C.complexOn t ⟶ C.complexOn s where
   f n := ModuleCat.ofHom (Finsupp.lcomapDomain (MorseGenerators.inclusion hst)
@@ -560,7 +590,7 @@ def complexOnRestriction (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y ∈ s, y < x 
         (hup _ p.property.2 _ r.property.2 hlt))), mul_zero]
 
 /-- The restriction to an upper part keeps the coefficients of the critical points with values
-in `s`. -/
+in {lean}`s`. -/
 @[simp]
 theorem complexOnRestriction_f_apply (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y ∈ s, y < x → x ∈ s)
     (n : ℕ) (c : MorseGenerators E f n t →₀ R) :
@@ -569,8 +599,8 @@ theorem complexOnRestriction_f_apply (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y �
         (MorseGenerators.inclusion_injective hst).injOn :=
   (rfl)
 
-/-- The restriction to an upper part is surjective in every degree: a chain with values in `s` is
-the restriction of its extension by zero. -/
+/-- The restriction to an upper part is surjective in every degree: a chain with values in {lean}`s`
+is the restriction of its extension by zero. -/
 instance epi_complexOnRestriction (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y ∈ s, y < x → x ∈ s) :
     Epi (C.complexOnRestriction hst hup) :=
   epi_of_epi_f _ fun _ ↦ (ModuleCat.epi_iff_surjective _).2 fun c ↦
@@ -579,9 +609,10 @@ instance epi_complexOnRestriction (hst : s ⊆ t) (hup : ∀ x ∈ t, ∀ y ∈ 
 
 /-! ### Sublevels and bands -/
 
-/-- **The sublevel–band sequence.** For `a ≤ b`, the short complex of chain maps
-`C(Iic a) → C(Iic b) → C(Ioc a b)` including the chains of the sublevel of `a` into those of the
-sublevel of `b`, and restricting these to the band between them. -/
+/-- *The sublevel–band sequence.* For $`a \le b`, the short complex of chain maps
+$`C(\operatorname{Iic}(a)) \to C(\operatorname{Iic}(b)) \to C(\operatorname{Ioc}(a, b))` including
+the chains of the sublevel of {lean}`a` into those of the sublevel of {lean}`b`, and restricting
+these to the band between them. -/
 -- The body is exposed so that the terms and maps of the sequence compute to the sublevel and band
 -- complexes and the inclusion and restriction between them, which the `@[simps]` lemmas state.
 @[expose, simps]
@@ -603,8 +634,8 @@ def bandSequence {a b : ℝ} (hab : a ≤ b) :
     rw [Finsupp.mapDomain_of_notMem_range _ _ fun hr ↦
       (not_le.2 r.property.2.1) ((MorseGenerators.mem_range_inclusion_iff _ _).1 hr)]
 
-/-- **The sublevel–band sequence is short exact.** For `a ≤ b`, the chains of the sublevel of `a`
-are the chains of the sublevel of `b` which vanish on the band `Ioc a b`. -/
+/-- *The sublevel–band sequence is short exact.* For $`a \le b`, the chains of the sublevel of
+{lean}`a` are the chains of the sublevel of {lean}`b` which vanish on the band {lean}`Ioc a b`. -/
 theorem bandSequence_shortExact {a b : ℝ} (hab : a ≤ b) :
     (C.bandSequence hab).ShortExact := by
   refine shortExact_of_degreewise_shortExact _ fun n ↦ ?_
@@ -644,14 +675,14 @@ theorem bandSequence_shortExact {a b : ℝ} (hab : a ≤ b) :
 
 /-! ### The critical-value filtration and its spectral sequence -/
 
-/-- The inclusion of the chains of the critical points with value at most `a` into the Morse
-complex, both regraded as cochain complexes in nonpositive degrees along `n ↦ -n`. -/
+/-- The inclusion of the chains of the critical points with value at most {lean}`a` into the Morse
+complex, both regraded as cochain complexes in nonpositive degrees along $`n \mapsto -n`. -/
 def filtrationι (a : ℝ) :
     (C.complexOn (Iic a)).extend ComplexShape.embeddingDownNat ⟶
       (C.complexOn univ).extend ComplexShape.embeddingDownNat :=
   extendMap (C.complexOnInclusion (subset_univ _) fun _ _ _ hy hxy ↦ hxy.le.trans hy) _
 
-/-- The inclusion of the regraded chains of the critical points with value at most `a` is the
+/-- The inclusion of the regraded chains of the critical points with value at most {lean}`a` is the
 regraded inclusion of the sublevel complex into the Morse complex. -/
 theorem filtrationι_def (a : ℝ) :
     C.filtrationι a = extendMap (C.complexOnInclusion (subset_univ _)
@@ -662,21 +693,22 @@ instance mono_filtrationι (a : ℝ) : Mono (C.filtrationι a) := by
   rw [filtrationι]
   exact HomologicalComplex.mono_extendMap _ _
 
-/-- **The critical-value filtration of the Morse complex.** For cut values `a : ℤ → ℝ`, the `q`th
-stage is the subcomplex of the chains of the critical points with value at most `a q`, in the
-Morse complex regraded as a cochain complex in nonpositive degrees along `n ↦ -n`. -/
+/-- *The critical-value filtration of the Morse complex.* For cut values
+$`a : \mathbb{Z} \to \mathbb{R}`, the {lean}`q`th stage is the subcomplex of the chains of the
+critical points with value at most {lean}`a q`, in the Morse complex regraded as a cochain complex
+in nonpositive degrees along $`n \mapsto -n`. -/
 def filtration (a : ℤ → ℝ) (q : ℤ) :
     Subobject ((C.complexOn univ).extend ComplexShape.embeddingDownNat) :=
   Subobject.mk (C.filtrationι (a q))
 
-/-- The `q`th stage of the critical-value filtration is the subobject given by the regraded
-sublevel chains of `a q`. -/
+/-- The {lean}`q`th stage of the critical-value filtration is the subobject given by the regraded
+sublevel chains of {lean}`a q`. -/
 theorem filtration_eq_mk (a : ℤ → ℝ) (q : ℤ) :
     C.filtration a q = Subobject.mk (C.filtrationι (a q)) :=
   (rfl)
 
-/-- For `a q ≤ a q'`, the inclusion of the sublevel chains of `a q` into the Morse complex factors
-through those of `a q'`. -/
+/-- For $`a q \le a q'`, the inclusion of the sublevel chains of $`a(q)` into the Morse complex
+factors through those of $`a(q')`. -/
 @[reassoc (attr := simp)]
 theorem extendMap_complexOnInclusion_comp_filtrationι {a b : ℝ} (hab : a ≤ b) :
     extendMap (C.complexOnInclusion (Iic_subset_Iic.2 hab)
@@ -725,12 +757,12 @@ theorem filtration_eq_top {q : ℤ} (hq : ∀ p : criticalPoints 𝓘(ℝ, E) f,
 
 variable (ha : Monotone a)
 
-/-- **The graded pieces of the critical-value filtration are the band complexes.** The quotient of
-the stage `a (q + 1)` of the filtration by the stage `a q`, as the cokernel of a transition map of
-the functor `CochainComplex.filtrationFunctor` of the filtration, is the regraded complex of the
-chains of the critical points with value in `Ioc (a q) (a (q + 1))`. The isomorphism is induced by
-restricting chains to the band
-(`TauCeti.MorseBoundaryCoeffs.π_filtrationCokernelIso_hom`). -/
+/-- *The graded pieces of the critical-value filtration are the band complexes.* The quotient of the
+stage {lean}`a (q + 1)` of the filtration by the stage {lean}`a q`, as the cokernel of a transition
+map of the functor {name}`CochainComplex.filtrationFunctor` of the filtration, is the regraded
+complex of the chains of the critical points with value in {lean}`Ioc (a q) (a (q + 1))`. The
+isomorphism is induced by restricting chains to the band
+({forward}`TauCeti.MorseBoundaryCoeffs.π_filtrationCokernelIso_hom`). -/
 def filtrationCokernelIso (q : ℤ) :
     cokernel ((CochainComplex.filtrationFunctor _ (C.monotone_filtration ha)).map
         (homOfLE (CochainComplex.coe_le_coe_of_eq_add_one (rfl : q = q) rfl))) ≅
@@ -742,8 +774,9 @@ def filtrationCokernelIso (q : ℤ) :
       ComplexShape.embeddingDownNat).gIsCokernel
 
 /-- The identification of the graded piece of the critical-value filtration with the band complex
-restricts chains to the band: under the identification of the stage `a (q + 1)` with the sublevel
-chains, the cokernel projection is the restriction to the band `Ioc (a q) (a (q + 1))`. -/
+restricts chains to the band: under the identification of the stage {lean}`a (q + 1)` with the
+sublevel chains, the cokernel projection is the restriction to the band
+{lean}`Ioc (a q) (a (q + 1))`. -/
 @[reassoc (attr := simp)]
 theorem π_filtrationCokernelIso_hom (q : ℤ) :
     cokernel.π _ ≫ (C.filtrationCokernelIso ha q).hom =
@@ -753,17 +786,18 @@ theorem π_filtrationCokernelIso_hom (q : ℤ) :
           (fun _ hx _ hy hyx ↦ ⟨hy.1.trans hyx, hx⟩)) ComplexShape.embeddingDownNat :=
   CochainComplex.π_cokernelFiltrationFunctorMapIsoOfIsColimit_hom _ _ _ _ _ _ _ _ _ _
 
-/-- **The critical-value spectral sequence of the Morse complex.** For monotone cut values
-`a : ℤ → ℝ`, the spectral sequence of the filtration of the Morse complex by the chains of
-the critical points with value at most `a q`, in the cohomological indexing of
-`CochainComplex.spectralSequence`: chains in degree `n` sit in degree `-n`. -/
+/-- *The critical-value spectral sequence of the Morse complex.* For monotone cut values
+$`a : \mathbb{Z} \to \mathbb{R}`, the spectral sequence of the filtration of the Morse complex by
+the chains of the critical points with value at most $`a(q)`, in the cohomological indexing of
+{name}`CochainComplex.spectralSequence`: chains in degree $`n` sit in degree $`-n`. -/
 abbrev spectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor _ (C.monotone_filtration ha))
 
-/-- **The first page of the critical-value spectral sequence.** The object at `(p, q)` on the
-first page (numbered `2`, as in `CochainComplex.spectralSequence`) is the homology in degree `n`
-of the Morse complex of the band `Ioc (a q) (a (q + 1))`, where `p + q = -n`. -/
+/-- *The first page of the critical-value spectral sequence.* The object at $`(p, q)` on the first
+page (numbered $`2`, as in {name}`CochainComplex.spectralSequence`) is the homology in degree
+{lean}`n` of the Morse complex of the band $`\operatorname{Ioc}(a(q), a(q + 1))`, where
+$`p + q = -n`. -/
 def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (n : ℕ) (hn : pq.1 + pq.2 = -n) :
     ((C.spectralSequence ha).page 2).X pq ≅
       (C.complexOn (Ioc (a pq.2) (a (pq.2 + 1)))).homology n :=
@@ -771,10 +805,10 @@ def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (n : ℕ) (hn : pq.1 + pq.2 
     (homologyFunctor _ _ _).mapIso (C.filtrationCokernelIso ha pq.2) ≪≫
     extendHomologyIso _ ComplexShape.embeddingDownNat hn.symm
 
-/-- **The first page of the critical-value spectral sequence for a single critical value per
-band.** If all critical values in the band `Ioc (a q) (a (q + 1))` agree, the object at `(p, q)`
-on the first page, with `p + q = -n`, is the free `R`-module on the critical points of index
-`n` in the band. -/
+/-- *The first page of the critical-value spectral sequence for a single critical value per band.*
+If all critical values in the band $`\operatorname{Ioc}(a(q), a(q + 1))` agree, the object at
+$`(p, q)` on the first page, with $`p + q = -n`, is the free {lean}`R`-module on the critical points
+of index {lean}`n` in the band. -/
 def spectralSequenceFirstPageXIsoOfSubsingleton (pq : ℤ × ℤ) (n : ℕ)
     (hn : pq.1 + pq.2 = -n)
     (hband : ∀ p q : criticalPoints 𝓘(ℝ, E) f, f p ∈ Ioc (a pq.2) (a (pq.2 + 1)) →
@@ -786,9 +820,9 @@ def spectralSequenceFirstPageXIsoOfSubsingleton (pq : ℤ × ℤ) (n : ℕ)
       (C.complexOn_d_eq_zero _ hband _ _)
       (C.complexOn_d_eq_zero _ hband _ _)).symm
 
-/-- If all critical values in the band `Ioc (a q) (a (q + 1))` agree, the object at `(p, q)` on the
-first page of the critical-value spectral sequence, with `p + q = -n`, has rank the number of
-critical points of index `n` in the band. -/
+/-- If all critical values in the band $`\operatorname{Ioc}(a(q), a(q + 1))` agree, the object at
+$`(p, q)` on the first page of the critical-value spectral sequence, with $`p + q = -n`, has rank
+the number of critical points of index {lean}`n` in the band. -/
 theorem finrank_spectralSequence_page_two_X [StrongRankCondition R] (pq : ℤ × ℤ) (n : ℕ)
     (hn : pq.1 + pq.2 = -n)
     (hband : ∀ p q : criticalPoints 𝓘(ℝ, E) f, f p ∈ Ioc (a pq.2) (a (pq.2 + 1)) →
@@ -798,8 +832,8 @@ theorem finrank_spectralSequence_page_two_X [StrongRankCondition R] (pq : ℤ ×
   (C.spectralSequenceFirstPageXIsoOfSubsingleton ha pq n hn
     hband).toLinearEquiv.finrank_eq.trans (C.finrank_complexOn_X _ n)
 
-/-- **The abutment of the critical-value spectral sequence** in degree `-n` is the Morse homology
-in degree `n`, the homology of the Morse complex with all critical values. -/
+/-- *The abutment of the critical-value spectral sequence* in degree $`-n` is the Morse homology
+in degree {lean}`n`, the homology of the Morse complex with all critical values. -/
 def filtrationAbutmentIso (n : ℕ) :
     (CochainComplex.spectralObject
         (CochainComplex.filtrationFunctor _ (C.monotone_filtration ha))).abutment (-n) ≅
@@ -807,8 +841,8 @@ def filtrationAbutmentIso (n : ℕ) :
   CochainComplex.filtrationAbutmentIso _ _ _ ≪≫
     extendHomologyIso _ ComplexShape.embeddingDownNat rfl
 
-/-- The abutment of the critical-value spectral sequence in degree `-n` is the homology in degree
-`n` of any complex isomorphic to the Morse complex with all critical values. -/
+/-- The abutment of the critical-value spectral sequence in degree $`-n` is the homology in degree
+{lean}`n` of any complex isomorphic to the Morse complex with all critical values. -/
 def filtrationAbutmentIsoOfIso {K : ChainComplex (ModuleCat R) ℕ} (e : C.complexOn univ ≅ K)
     (n : ℕ) :
     (CochainComplex.spectralObject
@@ -816,11 +850,11 @@ def filtrationAbutmentIsoOfIso {K : ChainComplex (ModuleCat R) ℕ} (e : C.compl
       K.homology n :=
   C.filtrationAbutmentIso ha n ≪≫ (homologyFunctor _ _ n).mapIso e
 
-/-- **Strong convergence of the critical-value spectral sequence.** If `a q₀` lies below and
-`a q₁` above all critical values, then on every page `r ≥ 2` with `q - r + 2 ≤ q₀` and
-`q₁ ≤ q + r - 1`, the object at `(p, q)` is the graded piece `F_{q+1} H / F_q H` of the
-filtration of the abutment in degree `p + q`, which is the Morse homology in degree `-(p + q)` by
-`TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIso`. -/
+/-- *Strong convergence of the critical-value spectral sequence.* If {lean}`a q₀` lies below and
+{lean}`a q₁` above all critical values, then on every page $`r \ge 2` with $`q - r + 2 \le q_0` and
+$`q_1 \le q + r - 1`, the object at $`(p, q)` is the graded piece $`F_{q+1} H / F_q H` of the
+filtration of the abutment in degree $`p + q`, which is the Morse homology in degree $`-(p + q)` by
+{name}`TauCeti.MorseBoundaryCoeffs.filtrationAbutmentIso`. -/
 def spectralSequencePageXIsoGraded {q₀ q₁ : ℤ}
     (h₀ : ∀ p : criticalPoints 𝓘(ℝ, E) f, a q₀ < f p)
     (h₁ : ∀ p : criticalPoints 𝓘(ℝ, E) f, f p ≤ a q₁) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)

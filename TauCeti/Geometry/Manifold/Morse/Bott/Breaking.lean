@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Flow
 import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking of Morse–Bott trajectories at a critical point
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold. Every orbit of its flow
-converges forward and backward in time to a critical point of `f`, its forward and backward
-endpoints (`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`,
-`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`). This file proves that a sequence of points
-converging to a point of the stable set `W^s(x)` of a critical point `x`, but whose forward
-endpoints do not converge to `x`, *breaks* at `x`: along a subsequence, the points of its orbits at
-times tending to `+∞` converge to a point `z ≠ x` of the unstable set `W^u(x)` of the same critical
-point `x`.
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold. Every orbit of its
+flow converges forward and backward in time to a critical point of $`f`, its forward and backward
+endpoints ({name}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`,
+{name}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`). This file proves that a sequence of
+points converging to a point of the stable set $`W^s(x)` of a critical point $`x`, but whose forward
+endpoints do not converge to $`x`, _breaks_ at $`x`: along a subsequence, the points of its orbits
+at times tending to $`+\infty` converge to a point $`z \ne x` of the unstable set $`W^u(x)` of the
+same critical point $`x`.
 
-The breaking is seen in a Morse–Bott chart at `x`, in which the flow is the linear flow
-`z ↦ (e^{-wᵢ t} zᵢ)ᵢ` with weights `wᵢ ∈ {-1, 0, 1}`. Once the orbit of a point of the sequence has
-come close to `x`, its coordinates of negative weight cannot all vanish, since the point would then
-flow to a critical point of the chart close to `x`. So the orbit leaves the cube of size `ρ` along
-the linear flow, at the time `T = log (ρ / m)` at which the largest coordinate of negative weight,
-of size `m`, has grown to size `ρ`. Since `m → 0`, these exit times tend to `+∞`. Meanwhile the
-coordinates of weight `0` do not move and those of weight `1` decay, so the exit points converge,
-along a subsequence, to a point of the cube of size `ρ` all of whose coordinates of nonnegative
-weight vanish: a point of the local unstable slice of `x`, which flows backward to `x` itself.
+The breaking is seen in a Morse–Bott chart at $`x`, in which the flow is the linear flow
+$`z \mapsto (e^{-w_i t} z_i)_i` with weights $`w_i \in \{-1, 0, 1\}`. Once the orbit of a point of
+the sequence has come close to $`x`, its coordinates of negative weight cannot all vanish, since the
+point would then flow to a critical point of the chart close to $`x`. So the orbit leaves the cube
+of size $`\rho` along the linear flow, at the time $`T = \log (\rho / m)` at which the largest
+coordinate of negative weight, of size $`m`, has grown to size $`\rho`. Since $`m \to 0`, these exit
+times tend to $`+\infty`. Meanwhile the coordinates of weight $`0` do not move and those of weight
+$`1` decay, so the exit points converge, along a subsequence, to a point of the cube of size $`\rho`
+all of whose coordinates of nonnegative weight vanish: a point of the local unstable slice of $`x`,
+which flows backward to $`x` itself.
 
 The critical points of a Morse–Bott function are not isolated, and a broken limit of trajectories
-must still be glued at a single critical point: the incoming piece converges forward to `x`, and the
-outgoing piece converges backward to the same `x`. This is what the linear model guarantees,
-because the flow does not move the coordinates of weight `0`, which run along the critical set. For
+must still be glued at a single critical point: the incoming piece converges forward to $`x`, and
+the outgoing piece converges backward to the same $`x`. This is what the linear model guarantees,
+because the flow does not move the coordinates of weight $`0`, which run along the critical set. For
 a Morse function, this is the breaking lemma
-`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Breaking")}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`.
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: a sequence converging to a point of
-  `W^s(x)`, whose forward endpoints do not converge to `x`, has orbit points, at times tending to
-  `+∞`, converging to a point of `W^u(x)` other than `x`.
-* `exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet`: the time-reversed statement.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet)}`exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`:
+  a sequence converging to a point of $`W^s(x)`, whose forward endpoints do not converge to $`x`,
+  has orbit points, at times tending to $`+\infty`, converging to a point of $`W^u(x)` other than
+  $`x`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet)}`exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet`:
+  the time-reversed statement.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (trajectories between critical submanifolds).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories, in the Morse case).
 -/
 
@@ -73,8 +79,8 @@ variable (hX : IsBottAdaptedPseudoGradient f X)
 include hX
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] hX in
-/-- If some coordinate of negative weight of `z` is nonzero, then so is one of largest size among
-the coordinates of negative weight. -/
+/-- If some coordinate of negative weight of {lean}`z` is nonzero, then so is one of largest size
+among the coordinates of negative weight. -/
 private theorem exists_weight_neg_forall_abs_le (φ : MorseBottChart E f x)
     {z : Fin (Module.finrank ℝ E) → ℝ} (h : ∃ i, φ.weight i < 0 ∧ z i ≠ 0) :
     ∃ j, φ.weight j < 0 ∧ z j ≠ 0 ∧ ∀ i, φ.weight i < 0 → |z i| ≤ |z j| := by
@@ -86,11 +92,12 @@ private theorem exists_weight_neg_forall_abs_le (φ : MorseBottChart E f x)
   simpa [h0] using hjmax i₀ hi₀
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] hX in
-/-- **Leaving the cube along the linear flow.** Let `z` lie in the cube of size `ρ`, and let `z j`
-be a nonzero coordinate of negative weight, of largest size among those of negative weight. At the
-time `T = log (ρ / |z j|) ≥ 0`, every coordinate of negative weight of the linear orbit has size at
-most `ρ`, and the linear orbit lies on the boundary of the cube of size `ρ`: the coordinate `j` has
-grown to size `ρ`, while the coordinates of nonnegative weight have not grown. -/
+/-- *Leaving the cube along the linear flow.* Let {lean}`z` lie in the cube of size {lean}`ρ`, and
+let {lean}`z j` be a nonzero coordinate of negative weight, of largest size among those of negative
+weight. At the time $`T = \log (\rho / |z j|) \ge 0`, every coordinate of negative weight of the
+linear orbit has size at most {lean}`ρ`, and the linear orbit lies on the boundary of the cube of
+size {lean}`ρ`: the coordinate {lean}`j` has grown to size {lean}`ρ`, while the coordinates of
+nonnegative weight have not grown. -/
 private theorem linearFlow_log_div_abs (φ : MorseBottChart E f x)
     {z : Fin (Module.finrank ℝ E) → ℝ} {ρ : ℝ} (hzρ : ‖z‖ ≤ ρ) {j : Fin (Module.finrank ℝ E)}
     (hj : φ.weight j < 0) (hjz : z j ≠ 0)
@@ -123,8 +130,8 @@ private theorem linearFlow_log_div_abs (φ : MorseBottChart E f x)
       hexp, div_mul_cancel₀ _ hm.ne'] at h
 
 /-- A point of a Morse–Bott chart with small coordinates, all of whose coordinates of nonnegative
-weight vanish, lies on the unstable set of the centre: it flows backward to `x` along the linear
-flow. -/
+weight vanish, lies on the unstable set of the centre: it flows backward to {lean}`x` along the
+linear flow. -/
 private theorem toChart_symm_coord_symm_mem_unstableSet (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -152,10 +159,10 @@ private theorem toChart_symm_coord_symm_mem_unstableSet (φ : MorseBottChart E f
   rw [← Flow.stableSet_reverse]
   exact Flow.mem_stableSet.2 hlim
 
-/-- If the orbits of a sequence approach the stable slice of a Morse–Bott chart at `x` through
-points of the slice itself, then their forward endpoints converge to `x`: each of them flows to the
-projection of its coordinates onto the critical set, and these projections converge to that of the
-limit, which is `x`. -/
+/-- If the orbits of a sequence approach the stable slice of a Morse–Bott chart at {lean}`x` through
+points of the slice itself, then their forward endpoints converge to {lean}`x`: each of them flows
+to the projection of its coordinates onto the critical set, and these projections converge to that
+of the limit, which is {lean}`x`. -/
 private theorem tendsto_stableEndpoint_of_forall_coord_eq_zero (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -185,12 +192,12 @@ private theorem tendsto_stableEndpoint_of_forall_coord_eq_zero (φ : MorseBottCh
   exact (hX.stableEndpoint_eq_iff_mem_stableSet.2
     (Flow.mem_stableSet.2 (hX.tendsto_flow_of_forall_coord_eq_zero φ hφ hrT hn hnr hn0))).symm
 
-/-- **Exit points of orbits leaving a Morse–Bott chart.** In a Morse–Bott chart at `x`, let the
-coordinates of the points `p k` lie in the cube of size `r / 4`, each with a nonzero coordinate of
-negative weight, and converge to coordinates whose components of weight `≤ 0` vanish, those of a
-point of the local stable slice of `x`. Then, along a subsequence, the points of the orbits of the
-`p k` at the times at which they leave the cube of size `r / 4`, which tend to `+∞`, converge to a
-point `z ≠ x` of the unstable set of `x`. -/
+/-- *Exit points of orbits leaving a Morse–Bott chart.* In a Morse–Bott chart at {lean}`x`, let the
+coordinates of the points $`p(k)` lie in the cube of size $`r / 4`, each with a nonzero coordinate
+of negative weight, and converge to coordinates whose components of weight $`\le 0` vanish, those of
+a point of the local stable slice of {lean}`x`. Then, along a subsequence, the points of the orbits
+of the $`p(k)` at the times at which they leave the cube of size $`r / 4`, which tend to $`+\infty`,
+converge to a point $`z \ne x` of the unstable set of {lean}`x`. -/
 private theorem exists_tendsto_flow_mem_unstableSet_of_coord (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -255,15 +262,16 @@ private theorem exists_tendsto_flow_mem_unstableSet_of_coord (φ : MorseBottChar
         (φ.coordL.symm.continuous.continuousAt.congr (.of_forall φ.coordL_symm_apply))
     exact (hcont.tendsto.comp hlim).congr fun k ↦ (hflowT (ψ k)).symm
 
-/-- **Sequences converging into a stable set break at its critical point.** Let `x` be a critical
-point and `v` a sequence converging to a point `y` of the stable set `W^s(x)`, whose forward
-endpoints do not converge to `x`. Then along a subsequence, the points of the orbits of `v` at
-times tending to `+∞` converge to a point `z ≠ x` of the unstable set `W^u(x)` of the same critical
-point `x`.
+/-- *Sequences converging into a stable set break at its critical point.* Let {lean}`x` be a
+critical point and {lean}`v` a sequence converging to a point {lean}`y` of the stable set $`W^s(x)`,
+whose forward endpoints do not converge to {lean}`x`. Then along a subsequence, the points of the
+orbits of {lean}`v` at times tending to $`+\infty` converge to a point $`z \ne x` of the unstable
+set $`W^u(x)` of the same critical point {lean}`x`.
 
 The hypothesis on the forward endpoints holds, for instance, when they all lie in a closed set not
-containing `x`; it cannot be weakened to `v n ∉ W^s(x)`, since the critical points of a Morse–Bott
-function are not isolated: the points `v n` may flow to critical points converging to `x`. -/
+containing {lean}`x`; it cannot be weakened to $`v n \notin W^s(x)`, since the critical points of a
+Morse–Bott function are not isolated: the points $`v(n)` may flow to critical points converging to
+{lean}`x`. -/
 theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet {y : M}
     (hy : y ∈ hX.flow.stableSet x) {v : ℕ → M} (hv : Tendsto v atTop (𝓝 y))
     (hvx : ¬ Tendsto (fun n ↦ hX.stableEndpoint (v n)) atTop (𝓝 x)) :
@@ -308,11 +316,12 @@ theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet {y : M}
     tendsto_atTop_add_const_right _ s hT, hlim.congr fun k ↦ ?_⟩
   simp only [comp_apply, Flow.map_add]
 
-/-- **Sequences converging into an unstable set break at its critical point.** The time reversal of
-`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`: if
-`v` converges to a point of the unstable set `W^u(x)` and the backward endpoints of the `v n` do not
-converge to `x`, then along a subsequence, the points of the orbits of `v` at times tending to `-∞`
-converge to a point `z ≠ x` of the stable set `W^s(x)`. -/
+/-- *Sequences converging into an unstable set break at its critical point.* The time reversal of
+{name}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`:
+if {lean}`v` converges to a point of the unstable set $`W^u(x)` and the backward endpoints of the
+$`v(n)` do not converge to {lean}`x`, then along a subsequence, the points of the orbits of
+{lean}`v` at times tending to $`-\infty` converge to a point $`z \ne x` of the stable set $`W^s(x)`.
+-/
 theorem exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet {y : M}
     (hy : y ∈ hX.flow.unstableSet x) {v : ℕ → M} (hv : Tendsto v atTop (𝓝 y))
     (hvx : ¬ Tendsto (fun n ↦ hX.unstableEndpoint (v n)) atTop (𝓝 x)) :

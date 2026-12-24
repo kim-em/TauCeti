@@ -11,27 +11,32 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott charts descend along local diffeomorphisms
 
-Let `p : N → M` be a smooth map which is a local diffeomorphism at `z`, and `f` a function on `M`.
-A Morse–Bott chart `φ` of `f ∘ p` at `z` (`TauCeti.MorseBottChart`) gives the Morse–Bott chart
-`L ∘ φ ∘ σ` of `f` at `p z` (`TauCeti.MorseBottChart.descend`), for a local inverse `σ` of `p` near
-`p z` and the isomorphism `L = dp_z` between the model spaces of `N` and `M`. It has the weights of
-`φ`, and its coordinates are those of `φ` read through `L⁻¹`. A vector field on `M` which is
-`p`-related, on the image of `σ`, to a field linear in `φ` is linear in the descended chart
-(`TauCeti.MorseBottChart.coord_mfderiv_descend`), since `σ` carries the one field to the other.
+Let $`p : N \to M` be a smooth map which is a local diffeomorphism at $`z`, and $`f` a function on
+$`M`. A Morse–Bott chart $`\varphi` of $`f \circ p` at $`z` ({name}`TauCeti.MorseBottChart`) gives
+the Morse–Bott chart $`L \circ \varphi \circ \sigma` of $`f` at $`p(z)`
+({forward}`TauCeti.MorseBottChart.descend`), for a local inverse $`\sigma` of $`p` near $`p(z)` and
+the isomorphism $`L = dp_z` between the model spaces of $`N` and $`M`. It has the weights of
+$`\varphi`, and its coordinates are those of $`\varphi` read through $`L^{-1}`. A vector field on
+$`M` which is $`p`-related, on the image of $`\sigma`, to a field linear in $`\varphi` is linear in
+the descended chart ({forward}`TauCeti.MorseBottChart.coord_mfderiv_descend`), since $`\sigma`
+carries the one field to the other.
 
-The model spaces of `N` and `M` may differ, as for the projection of a torus onto a Klein bottle
+The model spaces of $`N` and $`M` may differ, as for the projection of a torus onto a Klein bottle
 whose charts take values in different normed spaces.
 
 ## Main declarations
 
-* `TauCeti.MorseBottChart.descend`: the Morse–Bott chart of `f` at `p z` induced by a Morse–Bott
-  chart of `f ∘ p` at `z`.
-* `TauCeti.MorseBottChart.coord_mfderiv_descend`: a vector field `p`-related to a field linear in a
-  Morse–Bott chart is linear in the descended chart.
+* {forward}`TauCeti.MorseBottChart.descend`: the Morse–Bott chart of $`f` at $`p(z)` induced by a
+  Morse–Bott chart of $`f \circ p` at $`z`.
+* {forward}`TauCeti.MorseBottChart.coord_mfderiv_descend`: a vector field $`p`-related to a field
+  linear in a Morse–Bott chart is linear in the descended chart.
 -/
 
 public section
@@ -53,20 +58,21 @@ namespace MorseBottChart
 variable {z : N} (hp : IsLocalDiffeomorphAt 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ p z)
   (φ : MorseBottChart E' (f ∘ p) z)
 
-/-- The isomorphism `dp_z` between the model spaces of `N` and `M`. -/
+/-- The isomorphism $`dp_z` between the model spaces of {lean}`N` and {lean}`M`. -/
 private abbrev descendEquiv : E' ≃L[ℝ] E :=
   hp.mfderivToContinuousLinearEquiv (by simp)
 
-/-- The chart `L ∘ φ ∘ σ`, for a local inverse `σ` of `p` at `p z` and `L = dp_z`, as a partial
-diffeomorphism. -/
+/-- The chart $`L \circ \varphi \circ \sigma`, for a local inverse $`\sigma` of {lean}`p` at
+{lean}`p z` and $`L = dp_z`, as a partial diffeomorphism. -/
 private def descendPartialDiffeomorph : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M E ∞ :=
   (hp.localInverse.trans (φ.toChart.toPartialDiffeomorph φ.mem_maximalAtlas)).trans
     ((descendEquiv hp).toPartialDiffeomorph)
 
-/-- **The descended Morse–Bott chart.** For a local diffeomorphism `p` at `z` and a Morse–Bott chart
-`φ` of `f ∘ p` at `z`, the chart `L ∘ φ ∘ σ` of `M` at `p z`, for a local inverse `σ` of `p` near
-`p z` and the isomorphism `L = dp_z` of model spaces, is a Morse–Bott chart of `f` at `p z`, with
-the weights of `φ` and the coordinates of `φ` read through `L⁻¹`. -/
+/-- *The descended Morse–Bott chart.* For a local diffeomorphism {lean}`p` at {lean}`z` and a
+Morse–Bott chart {lean}`φ` of $`f \circ p` at {lean}`z`, the chart $`L \circ \varphi \circ \sigma`
+of {lean}`M` at {lean}`p z`, for a local inverse $`\sigma` of {lean}`p` near {lean}`p z` and the
+isomorphism $`L = dp_z` of model spaces, is a Morse–Bott chart of {lean}`f` at {lean}`p z`, with the
+weights of {lean}`φ` and the coordinates of {lean}`φ` read through $`L^{-1}`. -/
 def descend : MorseBottChart E f (p z) where
   toChart := (descendPartialDiffeomorph hp φ).toOpenPartialHomeomorph
   mem_maximalAtlas := OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn _
@@ -93,7 +99,7 @@ def descend : MorseBottChart E f (p z) where
     simp [descendPartialDiffeomorph]
 
 omit [IsManifold 𝓘(ℝ, E') ∞ N] in
-/-- The descended chart is `L ∘ φ ∘ σ`. -/
+/-- The descended chart is $`L \circ \varphi \circ \sigma`. -/
 @[simp]
 theorem descend_toChart_apply (y : M) :
     (φ.descend hp).toChart y =
@@ -104,7 +110,7 @@ theorem descend_toChart_apply (y : M) :
 
 omit [IsManifold 𝓘(ℝ, E') ∞ N] in
 /-- A point lies in the source of the descended chart exactly when it lies in the source of the
-local inverse `σ` and `σ` carries it into the source of `φ`. -/
+local inverse $`\sigma` and $`\sigma` carries it into the source of {lean}`φ`. -/
 @[simp]
 theorem mem_descend_source {y : M} :
     y ∈ (φ.descend hp).toChart.source ↔
@@ -112,7 +118,7 @@ theorem mem_descend_source {y : M} :
   simp [descend, descendPartialDiffeomorph]
 
 omit [IsManifold 𝓘(ℝ, E') ∞ N] in
-/-- The coordinates of the descended chart are those of `φ`, read through `L⁻¹`. -/
+/-- The coordinates of the descended chart are those of {lean}`φ`, read through $`L^{-1}`. -/
 @[simp]
 theorem descend_coord_apply (v : E) (i : Fin (Module.finrank ℝ E)) :
     (φ.descend hp).coord v i =
@@ -122,7 +128,7 @@ theorem descend_coord_apply (v : E) (i : Fin (Module.finrank ℝ E)) :
   (rfl)
 
 omit [IsManifold 𝓘(ℝ, E') ∞ N] in
-/-- The weights of the descended chart are those of `φ`. -/
+/-- The weights of the descended chart are those of {lean}`φ`. -/
 @[simp]
 theorem descend_weight_apply (i : Fin (Module.finrank ℝ E)) :
     (φ.descend hp).weight i =
@@ -136,10 +142,11 @@ section Related
 variable {X : (y : M) → TangentSpace 𝓘(ℝ, E) y} {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
 
 omit [IsManifold 𝓘(ℝ, E') ∞ N] in
-/-- **Linear fields descend.** If the vector field `Y` is linear in the Morse–Bott chart `φ` of
-`f ∘ p` at `z`, with the weights of `φ`, then a vector field `X` which is `p`-related to `Y` on the
-image of the local inverse of `p` is linear in the descended chart `φ.descend` of `f` at `p z`: the
-local inverse of `p` carries `X` to `Y`. -/
+/-- *Linear fields descend.* If the vector field {lean}`Y` is linear in the Morse–Bott chart
+{lean}`φ` of $`f \circ p` at {lean}`z`, with the weights of {lean}`φ`, then a vector field {lean}`X`
+which is {lean}`p`-related to {lean}`Y` on the image of the local inverse of {lean}`p` is linear in
+the descended chart {lean}`φ.descend hp` of {lean}`f` at {lean}`p z`: the local inverse of {lean}`p`
+carries {lean}`X` to {lean}`Y`. -/
 theorem coord_mfderiv_descend
     (hXY : ∀ w ∈ hp.localInverse.target, mfderiv 𝓘(ℝ, E') 𝓘(ℝ, E) p w (Y w) = X (p w))
     (hφ : ∀ w ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E') 𝓘(ℝ, E') φ.toChart w (Y w)) =

@@ -12,103 +12,121 @@ public import TauCeti.Geometry.Manifold.Projectivization.Map
 import TauCeti.Algebra.Homology.ModuleCat.Bilinear
 import TauCeti.Geometry.Manifold.Morse.Stable.Diffeomorph
 import TauCeti.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse cup product of the real projective plane
 
-The mod-two cohomology ring of the real projective plane is `𝔽₂[x] / (x³)`, with `x` of degree
-one: the square of the generator of `H¹(ℝℙ²; 𝔽₂)` is the generator of `H²(ℝℙ²; 𝔽₂)`. This file
-proves the Morse-theoretic counterpart of `x² ≠ 0` with the mod-two Morse cup product
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`), which counts
-Y-shaped flow lines `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` of three Morse–Smale pseudo-gradients.
+The mod-two cohomology ring of the real projective plane is $`\mathbb{F}_2[x] / (x^3)`, with $`x` of
+degree one: the square of the generator of $`H^1(\mathbb{RP}^2; \mathbb{F}_2)` is the generator of
+$`H^2(\mathbb{RP}^2; \mathbb{F}_2)`. This file proves the Morse-theoretic counterpart of
+$`x^2 \ne 0` with the mod-two Morse cup product
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`), which counts
+Y-shaped flow lines $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` of three Morse–Smale
+pseudo-gradients.
 
-**The Morse data.** Let `f` be the moment function `[v] ↦ (∑ i, w i * v i ^ 2) / ∑ i, v i ^ 2` on
-`ℝℙ² = ℙ ℝ (Fin 3 → ℝ)`, with increasing weights `w 0 < w 1 < w 2`, so that `[e₀]`, `[e₁]` and
-`[e₂]` are its minimum, saddle and maximum, and `X` an adapted pseudo-gradient commuting with the
-sign changes of the homogeneous coordinates
-(`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`). Three such
-data with the same critical points never form a Morse–Smale triple: a common critical point `y`
-is its own Y-slice, transverse only if `ind₀ y ≥ ind₁ y + ind₂ y`, and summed over the three
-critical points this reads `3 ≥ 6`. So the root is `(f, X)`, and the two leaves are its pullbacks
-along the projective shears `σₐ` (`TauCeti.shearDiffeomorph`), induced by the linear maps
-`v ↦ (v 0 + a v 1, v 1 + a v 2, v 2)` (`TauCeti.shearFinThree`), for `a = 1` and `a = -1`: the
-functions `f ∘ σₐ` with the pseudo-gradients `σₐ^* X`.
+*The Morse data.* Let $`f` be the moment function
+$`[v] \mapsto (\sum_i w(i) v(i)^2) / \sum_i v(i)^2` on
+$`\mathbb{RP}^2 = \mathbb{P}(\mathbb{R}, \operatorname{Fin} 3 \to \mathbb{R})`, with increasing
+weights $`w(0) < w(1) < w(2)`, so that $`[e_0]`, $`[e_1]` and $`[e_2]` are its minimum, saddle and
+maximum, and $`X` an adapted pseudo-gradient commuting with the sign changes of the homogeneous
+coordinates ({name}`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`).
+Three such data with the same critical points never form a Morse–Smale triple: a common critical
+point $`y` is its own Y-slice, transverse only if
+$`\operatorname{ind}_0(y) \ge \operatorname{ind}_1(y) + \operatorname{ind}_2(y)`, and summed over
+the three critical points this reads $`3 \ge 6`. So the root is $`(f, X)`, and the two leaves are
+its pullbacks along the projective shears $`\sigma_a` ({forward}`TauCeti.shearDiffeomorph`), induced
+by the linear maps $`v \mapsto (v 0 + a v 1, v 1 + a v 2, v 2)` ({forward}`TauCeti.shearFinThree`),
+for $`a = 1` and $`a = -1`: the functions $`f \circ \sigma_a` with the pseudo-gradients
+$`\sigma_a^* X`.
 
-**The stable and unstable manifolds.** By
-`TauCeti.IsAdaptedPseudoGradient.stableSet_mk_single_projectiveMomentFunction_real` and its
-unstable counterpart, the stable manifold of the minimum of `X` is the affine open `v 0 ≠ 0` and
-its unstable manifold of the maximum is the affine open `v 2 ≠ 0`. Pulling back, a point `[v]`
-flowing under `σₐ^* X` to the saddle or the maximum of `f ∘ σₐ` lies on the line `v 0 + a v 1 = 0`,
-and a point coming under `X` from the saddle or the minimum of `f` lies on the line `v 2 = 0`.
+*The stable and unstable manifolds.* By
+{name}`TauCeti.IsAdaptedPseudoGradient.stableSet_mk_single_projectiveMomentFunction_real` and its
+unstable counterpart, the stable manifold of the minimum of $`X` is the affine open $`v 0 \ne 0` and
+its unstable manifold of the maximum is the affine open $`v 2 \ne 0`. Pulling back, a point $`[v]`
+flowing under $`\sigma_a^* X` to the saddle or the maximum of $`f \circ \sigma_a` lies on the line
+$`v(0) + a\,v(1) = 0`, and a point coming under $`X` from the saddle or the minimum of $`f` lies on
+the line $`v(2) = 0`.
 
-**Transversality.** These three lines are not concurrent, and the critical points of the three
-data avoid the lines of the other two except where they are forced to meet them. The two lines of
-the leaves meet at the maximum `[e₂]` of the root, in the open unstable manifold of the root; there
-their stable manifolds are the two lines, whose tangent lines in the affine chart at `[e₂]` are
-`z 0 + a z 1 = 0`, transverse for `a = ±1`. The line of the root meets the line of the leaf
-`σₐ^* X` only at the saddle of `f ∘ σₐ`; there the unstable manifold of the root and the unstable
-manifold of that saddle lie on the same line, so the stable and unstable manifolds of the saddle,
-transverse at their critical point, give the transversality. Hence the three pseudo-gradients form
-a Morse–Smale triple
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`).
+*Transversality.* These three lines are not concurrent, and the critical points of the three data
+avoid the lines of the other two except where they are forced to meet them. The two lines of the
+leaves meet at the maximum $`[e_2]` of the root, in the open unstable manifold of the root; there
+their stable manifolds are the two lines, whose tangent lines in the affine chart at $`[e_2]` are
+$`z(0) + a\,z(1) = 0`, transverse for $`a = \pm1`. The line of the root meets the line of the leaf
+$`\sigma_a^* X` only at the saddle of $`f \circ \sigma_a`; there the unstable manifold of the root
+and the unstable manifold of that saddle lie on the same line, so the stable and unstable manifolds
+of the saddle, transverse at their critical point, give the transversality. Hence the three
+pseudo-gradients form a Morse–Smale triple
+({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`).
 
-**The square.** The only Y-flow line from the maximum `[e₂]` of `f` to the saddles of the leaves
-is the constant one at `[e₂]`, the intersection of the two lines
-(`TauCeti.IsAdaptedPseudoGradient.morseYSlice_mpullback_shearDiffeomorph_eq_singleton`). A nonzero
-cocycle
-of degree one takes the value `1` at the only saddle, and the mod-two Morse boundary of `f`
-vanishes, so no coboundary of degree two is nonzero at `[e₂]`. Hence the cup product of nonzero
-classes of degree one is nonzero
-(`IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`): this is the Morse-theoretic counterpart of `x² ≠ 0`. The two
-factors are classes of the Morse cohomologies of the two leaves `f ∘ σ₁` and `f ∘ σ₋₁`, and the
-product lies in that of the root `f`; identifying these three groups with each other and with the
-singular cohomology `H*(ℝℙ²; 𝔽₂)`, so that both factors become the generator `x`, needs a comparison
-between Morse and singular cohomology that is not yet available. In the same Morse-theoretic sense,
-the cube `x³` lies in degree `3`, above the dimension, where every cup product vanishes
-(`IsMorseSmaleTriple.morseCohomologyCupProduct_eq_zero_of_finrank_lt`, in the same namespace).
+*The square.* The only Y-flow line from the maximum $`[e_2]` of $`f` to the saddles of the leaves is
+the constant one at $`[e_2]`, the intersection of the two lines
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_mpullback_shearDiffeomorph_eq_singleton`). A
+nonzero cocycle of degree one takes the value $`1` at the only saddle, and the mod-two Morse
+boundary of $`f` vanishes, so no coboundary of degree two is nonzero at $`[e_2]`. Hence the cup
+product of nonzero classes of degree one is nonzero
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph)}`IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): this is the Morse-theoretic counterpart
+of $`x^2 \ne 0`. The two factors are classes of the Morse cohomologies of the two leaves
+$`f \circ \sigma_1` and $`f \circ \sigma_{-1}`, and the product lies in that of the root $`f`;
+identifying these three groups with each other and with the singular cohomology
+$`H^*(\mathbb{RP}^2; \mathbb{F}_2)`, so that both factors become the generator $`x`, needs a
+comparison between Morse and singular cohomology that is not yet available. In the same
+Morse-theoretic sense, the cube $`x^3` lies in degree $`3`, above the dimension, where every cup
+product vanishes
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_eq_zero_of_finrank_lt)}`IsMorseSmaleTriple.morseCohomologyCupProduct_eq_zero_of_finrank_lt`,
+in the same namespace).
 
-**The integral torsion comparison.** The statements of this paragraph are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`. For orientations `𝔬` of the unstable manifolds of `X`, the
-integral Morse cohomology `H²(f, X; ℤ)` is `ℤ/2`, its nonzero class is a torsion class, and the
-reduction modulo two `ρ : H²(f, X; ℤ) → H²(f, X; ℤ/2)` is bijective
-(`bijective_signedMorseCohomologyCoeffMap_two_projectiveMomentFunction_real`). So `H²(f, X; ℤ/2)`,
-identified with the mod-two Morse cohomology of `(f, X)`
-(`IsMorseSmale.signedMorseCochainComplexIsoMorseCochainComplex`), has a single nonzero class, and
-the nonzero cup product of two nonzero classes of degree one is the reduction of the nonzero
-integral torsion class
-(`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap`).
-The Bockstein map `β : H¹(f, X; ℤ/2) → H²(f, X; ℤ)` of `0 → ℤ --2--> ℤ → ℤ/2 → 0` is bijective
-(`bijective_signedMorseBockstein_one_projectiveMomentFunction_real`), so the cup product is also
-`ρ (β x₀)` for the nonzero class `x₀` of degree one of the root
-(`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein`). This is
-the Morse-theoretic counterpart of the relation `x² = ρ (β x) = Sq¹ x` in `H²(ℝℙ²; 𝔽₂)`, with the
+*The integral torsion comparison.* The statements of this paragraph are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`. For orientations $`\mathfrak{o}` of the unstable manifolds
+of $`X`, the integral Morse cohomology $`H^2(f, X; \mathbb{Z})` is $`\mathbb{Z}/2`, its nonzero
+class is a torsion class, and the reduction modulo two
+$`\rho : H^2(f, X; \mathbb{Z}) \to H^2(f, X; \mathbb{Z}/2)` is bijective
+({name (full := TauCeti.IsAdaptedPseudoGradient.bijective_signedMorseCohomologyCoeffMap_two_projectiveMomentFunction_real)}`bijective_signedMorseCohomologyCoeffMap_two_projectiveMomentFunction_real`).
+So $`H^2(f, X; \mathbb{Z}/2)`, identified with the mod-two Morse cohomology of $`(f, X)`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexIsoMorseCochainComplex)}`IsMorseSmale.signedMorseCochainComplexIsoMorseCochainComplex`),
+has a single nonzero class, and the nonzero cup product of two nonzero classes of degree one is the
+reduction of the nonzero integral torsion class
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap)}`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap`).
+The Bockstein map $`\beta : H^1(f, X; \mathbb{Z}/2) \to H^2(f, X; \mathbb{Z})` of
+$`0 \to \mathbb{Z} --2-\to \mathbb{Z} \to \mathbb{Z}/2 \to 0` is bijective
+({name (full := TauCeti.IsAdaptedPseudoGradient.bijective_signedMorseBockstein_one_projectiveMomentFunction_real)}`bijective_signedMorseBockstein_one_projectiveMomentFunction_real`),
+so the cup product is also $`\rho(\beta(x_0))` for the nonzero class $`x_0` of degree one of the
+root
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein)}`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein`).
+This is the Morse-theoretic counterpart of the relation
+$`x^2 = \rho(\beta(x)) = \operatorname{Sq}^1(x)` in $`H^2(\mathbb{RP}^2; \mathbb{F}_2)`, with the
 same caveat that the three classes of degree one live in the Morse cohomologies of three different
 functions.
 
 ## Main declarations
 
-* `TauCeti.shearFinThree`: the shear `v ↦ (v 0 + a v 1, v 1 + a v 2, v 2)` of `ℝ³`.
-* `TauCeti.shearDiffeomorph`: the projective shear of `ℝℙ²` it induces.
-* `TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`: the
-  root `X` and its pullbacks along the shears for `a = 1` and `a = -1` form a Morse–Smale triple.
-* `TauCeti.IsAdaptedPseudoGradient.morseYSlice_mpullback_shearDiffeomorph_eq_singleton`: the
-  Y-slice from the maximum to the two saddles is the maximum.
-* `IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the cup product of nonzero classes of degree one is nonzero.
-* `IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap`
-  and `IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein`, in
-  the same namespace: this cup product is the reduction modulo two of the nonzero integral torsion
-  class of degree two, and the reduction of the Bockstein of the nonzero class of degree one of the
-  root.
+* {forward}`TauCeti.shearFinThree`: the shear $`v \mapsto (v 0 + a v 1, v 1 + a v 2, v 2)` of
+  $`\mathbb{R}^3`.
+* {forward}`TauCeti.shearDiffeomorph`: the projective shear of $`\mathbb{RP}^2` it induces.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`: the
+  root $`X` and its pullbacks along the shears for $`a = 1` and $`a = -1` form a Morse–Smale triple.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_mpullback_shearDiffeomorph_eq_singleton`:
+  the Y-slice from the maximum to the two saddles is the maximum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph)}`IsMorseSmaleTriple.morseCohomologyCupProduct_ne_zero_shearDiffeomorph`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the cup product of nonzero classes of
+  degree one is nonzero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap)}`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein)}`IsMorseSmaleTriple.morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein`,
+  in the same namespace: this cup product is the reduction modulo two of the nonzero integral
+  torsion class of degree two, and the reduction of the Bockstein of the nonzero class of degree one
+  of the root.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Lecture Notes Ser. 18, Seoul Nat. Univ., 1993, 1–102 (the Morse cup
   product by counting Y-shaped flow lines of three Morse functions).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 3.12 (the cohomology
-  ring `H*(ℝℙⁿ; ℤ/2) = ℤ/2[x] / (x^{n+1})`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 3.12 (the cohomology
+  ring $`H^*(\mathbb{RP}^n; \mathbb{Z}/2) = \mathbb{Z}/2[x] / (x^{n+1})`).
 -/
 
 public section
@@ -118,11 +136,12 @@ open scoped ContDiff Manifold LinearAlgebra.Projectivization
 
 namespace TauCeti
 
-/-! ### Shears of `ℝ³` -/
+/-! ### Shears of $`\mathbb{R}^3` -/
 
-/-- **The shear** `v ↦ (v 0 + a v 1, v 1 + a v 2, v 2)` of `ℝ³`, a linear automorphism with inverse
-`u ↦ (u 0 - a u 1 + a² u 2, u 1 - a u 2, u 2)`. It induces a projective transformation of `ℝℙ²`
-fixing `[e₀]` and preserving the line `v 2 = 0`. -/
+/-- *The shear* $`v \mapsto (v 0 + a v 1, v 1 + a v 2, v 2)` of $`\mathbb{R}^3`, a linear
+automorphism with inverse $`u \mapsto (u 0 - a u 1 + a^2 u 2, u 1 - a u 2, u 2)`. It induces a
+projective transformation of $`\mathbb{RP}^2` fixing $`[e_0]` and preserving the line $`v(2) = 0`.
+-/
 noncomputable def shearFinThree (a : ℝ) : (Fin 3 → ℝ) ≃ₗ[ℝ] Fin 3 → ℝ where
   toFun v := ![v 0 + a * v 1, v 1 + a * v 2, v 2]
   invFun u := ![u 0 - a * u 1 + a ^ 2 * u 2, u 1 - a * u 2, u 2]
@@ -153,13 +172,13 @@ theorem shearFinThree_symm_apply (a : ℝ) (u : Fin 3 → ℝ) :
     (shearFinThree a).symm u = ![u 0 - a * u 1 + a ^ 2 * u 2, u 1 - a * u 2, u 2] :=
   (rfl)
 
-/-- **The projective shear** of `ℝℙ²`, the diffeomorphism `[v] ↦ [σₐ v]` induced by the shear
-`σₐ = TauCeti.shearFinThree a`. -/
+/-- *The projective shear* of $`\mathbb{RP}^2`, the diffeomorphism $`[v] \mapsto [\sigma_a v]`
+induced by the shear {forward_lean}`σₐ = TauCeti.shearFinThree a`. -/
 noncomputable def shearDiffeomorph (a : ℝ) :
     ℙ ℝ (Fin 3 → ℝ) ≃ₘ^∞⟮𝓘(ℝ, Fin 2 → ℝ), 𝓘(ℝ, Fin 2 → ℝ)⟯ ℙ ℝ (Fin 3 → ℝ) :=
   mapDiffeomorph (shearFinThree a) ∞
 
-/-- The projective shear sends `[v]` to `[σₐ v]`. -/
+/-- The projective shear sends $`[v]` to $`[\sigma_a v]`. -/
 @[simp]
 theorem shearDiffeomorph_mk (a : ℝ) (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     shearDiffeomorph a (mk ℝ v hv) =
@@ -168,7 +187,7 @@ theorem shearDiffeomorph_mk (a : ℝ) (v : Fin 3 → ℝ) (hv : v ≠ 0) :
   rw [coe_mapDiffeomorph, map_mk]
   simp only [LinearEquiv.coe_toLinearMap]
 
-/-- The inverse of the projective shear sends `[u]` to `[σₐ⁻¹ u]`. -/
+/-- The inverse of the projective shear sends $`[u]` to $`[\sigma_a^{-1} u]`. -/
 @[simp]
 theorem shearDiffeomorph_symm_mk (a : ℝ) (u : Fin 3 → ℝ) (hu : u ≠ 0) :
     (shearDiffeomorph a).symm (mk ℝ u hu) =
@@ -177,14 +196,14 @@ theorem shearDiffeomorph_symm_mk (a : ℝ) (u : Fin 3 → ℝ) (hu : u ≠ 0) :
   rw [mapDiffeomorph_symm, coe_mapDiffeomorph, map_mk]
   simp only [LinearEquiv.coe_toLinearMap]
 
-/-- The shears fix `[e₀]`. -/
+/-- The shears fix $`[e_0]`. -/
 private theorem shearDiffeomorph_mk_single_zero (a : ℝ) :
     shearDiffeomorph a (mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp)) =
       mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp) := by
   rw [shearDiffeomorph_mk, mk_eq_mk_iff']
   exact ⟨1, by ext i; fin_cases i <;> simp⟩
 
-/-- The shears preserve the line `v 2 = 0`. -/
+/-- The shears preserve the line $`v(2) = 0`. -/
 private theorem shearDiffeomorph_mem_affineOpen_two_iff (a : ℝ)
     (x : ℙ ℝ (Fin 3 → ℝ)) :
     shearDiffeomorph a x ∈ affineOpen 2 ↔ x ∈ affineOpen 2 := by
@@ -192,19 +211,21 @@ private theorem shearDiffeomorph_mem_affineOpen_two_iff (a : ℝ)
   rw [shearDiffeomorph_mk, mk_mem_affineOpen_iff, mk_mem_affineOpen_iff]
   simp
 
-/-- The shear `σₐ` sends `[v]` off the affine open at `0` exactly when `v 0 + a v 1 = 0`. -/
+/-- The shear $`\sigma_a` sends $`[v]` off the affine open at $`0` exactly when
+$`v(0) + a\,v(1) = 0`.
+-/
 private theorem shearDiffeomorph_mk_notMem_affineOpen_zero_iff (a : ℝ)
     (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     shearDiffeomorph a (mk ℝ v hv) ∉ affineOpen 0 ↔ v 0 + a * v 1 = 0 := by
   rw [shearDiffeomorph_mk, mk_mem_affineOpen_iff]
   simp
 
-/-- The coordinate points `[e₁]` and `[e₀]` of `ℝℙ²` are distinct. -/
+/-- The coordinate points $`[e_1]` and $`[e_0]` of $`\mathbb{RP}^2` are distinct. -/
 private theorem mk_single_one_ne_mk_single_zero :
     mk ℝ (Pi.single 1 1 : Fin 3 → ℝ) (by simp) ≠ mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp) :=
   fun h ↦ absurd (mk_single_injective h) (by decide)
 
-/-- A point of `ℝℙ²` on the lines `v 0 = 0` and `v 2 = 0` is `[e₁]`. -/
+/-- A point of $`\mathbb{RP}^2` on the lines $`v(0) = 0` and $`v(2) = 0` is $`[e_1]`. -/
 private theorem eq_mk_single_one_of_notMem_affineOpen {x : ℙ ℝ (Fin 3 → ℝ)}
     (h0 : x ∉ affineOpen 0) (h2 : x ∉ affineOpen 2) :
     x = mk ℝ (Pi.single 1 1 : Fin 3 → ℝ) (by simp) := by
@@ -215,7 +236,8 @@ private theorem eq_mk_single_one_of_notMem_affineOpen {x : ℙ ℝ (Fin 3 → �
   ext i
   fin_cases i <;> simp [h0, h2]
 
-/-- A point of `ℝℙ²` on the lines `v 0 + v 1 = 0` and `v 0 - v 1 = 0` is `[e₂]`. -/
+/-- A point of $`\mathbb{RP}^2` on the lines {lean}`v 0 + v 1 = 0` and {lean}`v 0 - v 1 = 0` is
+$`[e_2]`. -/
 private theorem eq_mk_single_two_of_add_eq_zero_of_sub_eq_zero {v : Fin 3 → ℝ} (hv : v ≠ 0)
     (h₁ : v 0 + 1 * v 1 = 0) (h₂ : v 0 + -1 * v 1 = 0) :
     mk ℝ v hv = mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp) := by
@@ -224,8 +246,8 @@ private theorem eq_mk_single_two_of_add_eq_zero_of_sub_eq_zero {v : Fin 3 → �
   ext i
   fin_cases i <;> simp <;> linarith
 
-/-- The shear `σ_b` sends the saddle `σₐ⁻¹ [e₁] = [-a : 1 : 0]` of `f ∘ σₐ` to `[b - a : 1 : 0]`,
-which lies in the affine open at `0` when `a ≠ b`. -/
+/-- The shear $`\sigma_b` sends the saddle $`\sigma_a^{-1} [e_1] = [-a : 1 : 0]` of
+$`f \circ \sigma_a` to $`[b - a : 1 : 0]`, which lies in the affine open at $`0` when $`a \ne b`. -/
 private theorem shearDiffeomorph_symm_mk_single_one_mem_affineOpen_zero {a b : ℝ} (hab : a ≠ b) :
     shearDiffeomorph b ((shearDiffeomorph a).symm (mk ℝ (Pi.single 1 1 : Fin 3 → ℝ) (by simp))) ∈
       affineOpen 0 := by
@@ -235,13 +257,13 @@ private theorem shearDiffeomorph_symm_mk_single_one_mem_affineOpen_zero {a b : �
   simp at h
   exact hab (by linarith)
 
-/-- The shear moves `[e₂]` to `[0 : a : 1]`, on the line `v 0 = 0`. -/
+/-- The shear moves $`[e_2]` to $`[0 : a : 1]`, on the line $`v(0) = 0`. -/
 private theorem shearDiffeomorph_mk_single_two_notMem_affineOpen_zero (a : ℝ) :
     shearDiffeomorph a (mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp)) ∉ affineOpen 0 := by
   rw [shearDiffeomorph_mk_notMem_affineOpen_zero_iff]
   simp
 
-/-- For `a ≠ 0`, the shear does not fix `[e₂]`. -/
+/-- For $`a \ne 0`, the shear does not fix $`[e_2]`. -/
 private theorem shearDiffeomorph_mk_single_two_ne {a : ℝ} (ha : a ≠ 0) :
     shearDiffeomorph a (mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp)) ≠
       mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp) := by
@@ -264,18 +286,18 @@ variable {X : (x : ℙ ℝ (Fin 3 → ℝ)) → TangentSpace 𝓘(ℝ, Fin 2 →
   (hXε : ∀ (ε : Fin 3 → ℤˣ) x,
     mfderiv 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, Fin 2 → ℝ) (ε • ·) x (X x) = X (ε • x))
 
-/-- For increasing weights, `[e₀]` is the minimum. -/
+/-- For increasing weights, $`[e_0]` is the minimum. -/
 private theorem lt_apply_zero_of_ne (hw : StrictMono w) {l : Fin 3} (hl : l ≠ 0) : w 0 < w l :=
   hw (Fin.pos_iff_ne_zero.2 hl)
 
-/-- For increasing weights, `[e₂]` is the maximum. -/
+/-- For increasing weights, $`[e_2]` is the maximum. -/
 private theorem apply_lt_apply_two_of_ne (hw : StrictMono w) {l : Fin 3} (hl : l ≠ 2) :
     w l < w 2 :=
   hw (by revert l; decide)
 
 include hXε in
-/-- A point flowing under `σₐ^* X` to a critical point not sent to `[e₀]` lies on the line
-`v 0 + a v 1 = 0`. -/
+/-- A point flowing under $`\sigma_a^* X` to a critical point not sent to $`[e_0]` lies on the line
+$`v(0) + a\,v(1) = 0`. -/
 private theorem notMem_affineOpen_zero_of_mem_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
     {b y : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph a b ≠ Projectivization.mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp))
@@ -284,7 +306,8 @@ private theorem notMem_affineOpen_zero_of_mem_stableSet_mpullback (hw : StrictMo
   hX.notMem_affineOpen_of_mem_stableSet_projectiveMomentFunction_real hXε hw.injective
     (fun _ hl ↦ lt_apply_zero_of_ne hw hl) hb (by rwa [stableSet_mpullback hX, mem_preimage] at hy)
 
-/-- The stable manifold of the minimum of `f ∘ σₐ` is open: its tangent spaces are everything. -/
+/-- The stable manifold of the minimum of $`f \circ \sigma_a` is open: its tangent spaces are
+everything. -/
 private theorem span_mtangentConeAt_stableSet_mpullback_eq_top (hw : StrictMono w) (a : ℝ)
     {b y : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph a b = Projectivization.mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp))
@@ -297,7 +320,7 @@ private theorem span_mtangentConeAt_stableSet_mpullback_eq_top (hw : StrictMono 
     manifoldMorseIndex_projectiveMomentFunction_of_strictMono hw] at h
   exact Submodule.eq_top_of_finrank_eq (by simpa using h)
 
-/-- The stable manifold of the saddle of `f ∘ σₐ` is one-dimensional. -/
+/-- The stable manifold of the saddle of $`f \circ \sigma_a` is one-dimensional. -/
 private theorem finrank_span_mtangentConeAt_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
     {b y : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph a b = Projectivization.mk ℝ (Pi.single 1 1 : Fin 3 → ℝ) (by simp))
@@ -310,7 +333,7 @@ private theorem finrank_span_mtangentConeAt_stableSet_mpullback (hw : StrictMono
     manifoldMorseIndex_projectiveMomentFunction_of_strictMono hw, finrank_fin_fun] at h
   simpa using h
 
-/-- The stable manifold of the maximum of `f ∘ σₐ` is the maximum. -/
+/-- The stable manifold of the maximum of $`f \circ \sigma_a` is the maximum. -/
 private theorem eq_of_mem_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
     {b y : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph a b = Projectivization.mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp))
@@ -326,10 +349,11 @@ private theorem eq_of_mem_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
   exact hy
 
 include hXε in
-/-- **Transversality at the saddle of a leaf.** The saddle `q = σₐ⁻¹ [e₁]` of `f ∘ σₐ` lies on the
-line `v 2 = 0` swept out by the unstable manifold of the saddle `[e₁]` of `X`, which contains the
-unstable manifold of `q` for `σₐ^* X`. So at `q` the tangent spaces of `W^u_X([e₁])` and of
-`W^s_{σₐ^* X}(q)` are those of the unstable and stable manifolds of `q`, which span. -/
+/-- *Transversality at the saddle of a leaf.* The saddle $`q = \sigma_a^{-1} [e_1]` of
+$`f \circ \sigma_a` lies on the line $`v(2) = 0` swept out by the unstable manifold of the saddle
+$`[e_1]` of {lean}`X`, which contains the unstable manifold of $`q` for $`\sigma_a^* X`. So at $`q`
+the tangent spaces of $`W^u_X([e_1])` and of $`W^s_{\sigma_a^* X}(q)` are those of the unstable and
+stable manifolds of $`q`, which span. -/
 private theorem span_mtangentConeAt_unstableSet_sup_stableSet_mpullback (hw : StrictMono w)
     (a : ℝ) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, Fin 2 → ℝ)
@@ -389,8 +413,8 @@ private theorem span_mtangentConeAt_unstableSet_sup_stableSet_mpullback (hw : St
     (mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero _ 1)
 
 include hXε in
-/-- At `[e₂]`, read in the affine chart at `2`, the stable manifold of a critical point of `f ∘ σₐ`
-other than its minimum is tangent to the line `z 0 + a z 1 = 0`. -/
+/-- At $`[e_2]`, read in the affine chart at $`2`, the stable manifold of a critical point of
+$`f \circ \sigma_a` other than its minimum is tangent to the line $`z(0) + a\,z(1) = 0`. -/
 private theorem span_mtangentConeAt_stableSet_mpullback_le_ker (hw : StrictMono w) (a : ℝ)
     {b : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph a b ≠ Projectivization.mk ℝ (Pi.single 0 1 : Fin 3 → ℝ) (by simp)) :
@@ -409,9 +433,9 @@ private theorem span_mtangentConeAt_stableSet_mpullback_le_ker (hw : StrictMono 
   simpa [Fin.insertNth_apply_below] using h
 
 include hXε in
-/-- **Transversality at the maximum of the root.** The stable manifolds of the saddles of the two
-leaves `σ₁^* X` and `σ₋₁^* X` are transverse at `[e₂]`: their tangent lines there are
-`z 0 + z 1 = 0` and `z 0 - z 1 = 0`. -/
+/-- *Transversality at the maximum of the root.* The stable manifolds of the saddles of the two
+leaves $`\sigma_1^* X` and $`\sigma_{-1}^* X` are transverse at $`[e_2]`: their tangent lines there
+are $`z(0) + z(1) = 0` and $`z(0) - z(1) = 0`. -/
 private theorem span_mtangentConeAt_stableSet_mpullback_sup_eq_top (hw : StrictMono w)
     {b c : ℙ ℝ (Fin 3 → ℝ)}
     (hb : shearDiffeomorph 1 b = Projectivization.mk ℝ (Pi.single 1 1 : Fin 3 → ℝ) (by simp))
@@ -459,7 +483,8 @@ private theorem span_mtangentConeAt_stableSet_mpullback_sup_eq_top (hw : StrictM
   omega
 
 include hXε in
-/-- For `a ≠ 0`, the point `σₐ [e₂] = [0 : a : 1]` flows under `X` to the saddle `[e₁]`. -/
+/-- For $`a \ne 0`, the point $`\sigma_a [e_2] = [0 : a : 1]` flows under {lean}`X` to the saddle
+$`[e_1]`. -/
 private theorem shearDiffeomorph_mk_single_two_mem_stableSet (hw : StrictMono w) {a : ℝ}
     (ha : a ≠ 0) :
     shearDiffeomorph a (Projectivization.mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp)) ∈
@@ -479,8 +504,8 @@ private theorem shearDiffeomorph_mk_single_two_mem_stableSet (hw : StrictMono w)
     exact absurd hzc (shearDiffeomorph_mk_single_two_ne ha)
 
 include hXε in
-/-- A point on the line `v 2 = 0` flowing under `σₐ^* X` to a critical point other than the minimum
-of `f ∘ σₐ` is the saddle `σₐ⁻¹ [e₁]`, which it then flows to. -/
+/-- A point on the line $`v(2) = 0` flowing under $`\sigma_a^* X` to a critical point other than the
+minimum of $`f \circ \sigma_a` is the saddle $`\sigma_a^{-1} [e_1]`, which it then flows to. -/
 private theorem eq_symm_of_mem_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
     {b y : ℙ ℝ (Fin 3 → ℝ)} {l : Fin 3} (hl : l ≠ 0)
     (hlb : shearDiffeomorph a b = Projectivization.mk ℝ (Pi.single l 1 : Fin 3 → ℝ) (by simp))
@@ -500,8 +525,10 @@ private theorem eq_symm_of_mem_stableSet_mpullback (hw : StrictMono w) (a : ℝ)
   rw [hy]
   exact mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero _ 1
 
-/-- A leaf `σₐ^* X`, `a ≠ 0`, whose stable manifold of a critical point `b` other than its minimum
-contains `[e₂]`, ends at its saddle: its maximum `σₐ⁻¹ [e₂]` is not `[e₂]`. -/
+/-- A leaf $`\sigma_a^* X`, $`a \ne 0`, whose stable manifold of a critical point {lean}`b` other
+than its minimum contains $`[e_2]`, ends at its saddle: its maximum $`\sigma_a^{-1} [e_2]` is not
+$`[e_2]`.
+-/
 private theorem eq_one_of_mk_single_two_mem_stableSet_mpullback (hw : StrictMono w) {a : ℝ}
     (ha : a ≠ 0) {b : ℙ ℝ (Fin 3 → ℝ)} {l : Fin 3} (hl : l ≠ 0)
     (hlb : shearDiffeomorph a b = Projectivization.mk ℝ (Pi.single l 1 : Fin 3 → ℝ) (by simp))
@@ -514,8 +541,8 @@ private theorem eq_one_of_mk_single_two_mem_stableSet_mpullback (hw : StrictMono
   exact absurd hlb (shearDiffeomorph_mk_single_two_ne ha)
 
 include hXε in
-/-- **Transversality on the unstable manifold of the saddle of the root.** A point of the line
-`v 2 = 0` on the stable manifolds of the two leaves lies on the line of at most one of them, and
+/-- *Transversality on the unstable manifold of the saddle of the root.* A point of the line
+$`v(2) = 0` on the stable manifolds of the two leaves lies on the line of at most one of them, and
 then it is the saddle of that leaf. -/
 private theorem transverse_of_mem_unstableSet_mk_single_one (hw : StrictMono w)
     {b c y : ℙ ℝ (Fin 3 → ℝ)} {lb lc : Fin 3}
@@ -558,9 +585,9 @@ private theorem transverse_of_mem_unstableSet_mk_single_one (hw : StrictMono w)
   exact ⟨span_mtangentConeAt_unstableSet_sup_stableSet_mpullback hX hXε hw 1, rfl⟩
 
 include hXε in
-/-- **Transversality on the unstable manifold of the maximum of the root.** The stable manifolds of
+/-- *Transversality on the unstable manifold of the maximum of the root.* The stable manifolds of
 the two leaves are transverse at each of their common points: off the minima of the leaves this is
-the point `[e₂]` where their lines cross. -/
+the point $`[e_2]` where their lines cross. -/
 private theorem transverse_of_mem_unstableSet_mk_single_two (hw : StrictMono w)
     {b c y : ℙ ℝ (Fin 3 → ℝ)} {lb lc : Fin 3}
     (hlb : shearDiffeomorph 1 b = Projectivization.mk ℝ (Pi.single lb 1 : Fin 3 → ℝ) (by simp))
@@ -591,10 +618,10 @@ private theorem transverse_of_mem_unstableSet_mk_single_two (hw : StrictMono w)
   exact span_mtangentConeAt_stableSet_mpullback_sup_eq_top hX hXε hw hlb hlc hyb hyc
 
 include hXε in
-/-- **The root `X` and its two shears form a Morse–Smale triple.** For increasing weights and an
-adapted pseudo-gradient `X` of the moment function on `ℝℙ²` commuting with the sign changes, the
-Y-slices of `X` with its pullbacks `σ₁^* X` and `σ₋₁^* X` along the projective shears are
-transverse. -/
+/-- *The root {lean}`X` and its two shears form a Morse–Smale triple.* For increasing weights and an
+adapted pseudo-gradient {lean}`X` of the moment function on $`\mathbb{RP}^2` commuting with the sign
+changes, the Y-slices of {lean}`X` with its pullbacks $`\sigma_1^* X` and $`\sigma_{-1}^* X` along
+the projective shears are transverse. -/
 theorem isMorseSmaleTriple_mpullback_shearDiffeomorph (hw : StrictMono w) :
     IsMorseSmaleTriple hX (hX.mpullback (shearDiffeomorph 1))
       (hX.mpullback (shearDiffeomorph (-1))) := by
@@ -639,10 +666,11 @@ theorem isMorseSmaleTriple_mpullback_shearDiffeomorph (hw : StrictMono w) :
     exact ⟨rfl, transverse_of_mem_unstableSet_mk_single_two hX hXε hw hlb hlc hyb hyc⟩
 
 include hXε in
-/-- **The Y-flow lines from the maximum to the two saddles.** For the root `X` and its shears
-`σ₁^* X` and `σ₋₁^* X`, the only Y-flow line from the maximum `[e₂]` of `f` to the saddles
-`σ₁⁻¹ [e₁]` and `σ₋₁⁻¹ [e₁]` is the constant one at `[e₂]`: the stable manifolds of the two saddles
-lie on the lines `v 0 + v 1 = 0` and `v 0 - v 1 = 0`, which meet at `[e₂]`. -/
+/-- *The Y-flow lines from the maximum to the two saddles.* For the root {lean}`X` and its shears
+$`\sigma_1^* X` and $`\sigma_{-1}^* X`, the only Y-flow line from the maximum $`[e_2]` of $`f` to
+the saddles $`\sigma_1^{-1} [e_1]` and $`\sigma_{-1}^{-1} [e_1]` is the constant one at $`[e_2]`:
+the stable manifolds of the two saddles lie on the lines $`v(0) + v(1) = 0` and $`v(0) - v(1) = 0`,
+which meet at $`[e_2]`. -/
 theorem morseYSlice_mpullback_shearDiffeomorph_eq_singleton (hw : StrictMono w) :
     hX.morseYSlice (hX.mpullback (shearDiffeomorph 1)) (hX.mpullback (shearDiffeomorph (-1)))
       (Projectivization.mk ℝ (Pi.single 2 1 : Fin 3 → ℝ) (by simp))
@@ -669,7 +697,8 @@ theorem morseYSlice_mpullback_shearDiffeomorph_eq_singleton (hw : StrictMono w) 
     · rw [stableSet_mpullback hX, mem_preimage, Diffeomorph.apply_symm_apply]
       exact shearDiffeomorph_mk_single_two_mem_stableSet hX hXε hw (by norm_num)
 
-/-- The saddle `σₐ⁻¹ [e₁]` is the only critical point of index `1` of `f ∘ σₐ`. -/
+/-- The saddle $`\sigma_a^{-1} [e_1]` is the only critical point of index $`1` of
+$`f \circ \sigma_a`. -/
 private theorem exists_forall_eq_manifoldMorseIndex_comp_shearDiffeomorph_eq_one
     (hw : StrictMono w) (a : ℝ) :
     ∃ q₀ : {q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w ∘
@@ -701,9 +730,9 @@ private theorem exists_forall_eq_manifoldMorseIndex_comp_shearDiffeomorph_eq_one
   simp
 
 include hXε in
-/-- The cup product `a ∪ b` of nonzero cocycles of degree one of the two leaves is not a
-coboundary of the root: it takes the value `1` at the maximum `[e₂]`, which counts the single
-Y-flow line there, while coboundaries vanish there since the Morse boundary of `f` does. -/
+/-- The cup product $`a \cup b` of nonzero cocycles of degree one of the two leaves is not a
+coboundary of the root: it takes the value $`1` at the maximum $`[e_2]`, which counts the single
+Y-flow line there, while coboundaries vanish there since the Morse boundary of $`f` does. -/
 private theorem morseCochainComplex_d_ne_morseCochainCupProduct (hw : StrictMono w)
     (h₀ : hX.IsMorseSmale) (h₁ : (hX.mpullback (shearDiffeomorph 1)).IsMorseSmale)
     (h₂ : (hX.mpullback (shearDiffeomorph (-1))).IsMorseSmale)
@@ -764,17 +793,19 @@ namespace IsMorseSmaleTriple
 
 variable {X : (x : ℙ ℝ (Fin 3 → ℝ)) → TangentSpace 𝓘(ℝ, Fin 2 → ℝ) x}
 
-/-- **The Morse-theoretic counterpart of `x² ≠ 0` on `ℝℙ²`.** Let `X` be an adapted
-pseudo-gradient of the moment function on `ℝℙ²` with increasing weights, commuting with the sign
-changes, and `σ₁^* X`, `σ₋₁^* X` its pullbacks along the projective shears, which form a Morse–Smale
-triple with `X` (`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`).
-Then the mod-two Morse cup product
-`H¹(f ∘ σ₁, σ₁^* X) × H¹(f ∘ σ₋₁, σ₋₁^* X) → H²(f, X)` of two nonzero classes is nonzero, by
-counting the single Y-flow line from the maximum `[e₂]` of `f` to the saddles of the two leaves.
-This is the Morse-theoretic counterpart of the relation `x² ≠ 0` of the cohomology ring
-`𝔽₂[x] / (x³)` of `ℝℙ²`: the two factors live in the Morse cohomologies of different functions,
-and identifying them with the singular generator `x` needs the comparison between Morse and
-singular cohomology, which is not yet available. -/
+/-- *The Morse-theoretic counterpart of $`x^2 \ne 0` on $`\mathbb{RP}^2`.* Let {lean}`X` be an
+adapted pseudo-gradient of the moment function on $`\mathbb{RP}^2` with increasing weights,
+commuting with the sign changes, and $`\sigma_1^* X`, $`\sigma_{-1}^* X` its pullbacks along the
+projective shears, which form a Morse–Smale triple with {lean}`X`
+({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmaleTriple_mpullback_shearDiffeomorph`). Then the
+mod-two Morse cup product
+$`H^1(f \circ \sigma_1, \sigma_1^* X) \times H^1(f \circ \sigma_{-1}, \sigma_{-1}^* X) \to H^2(f, X)`
+of two nonzero classes is nonzero, by counting the single Y-flow line from the maximum $`[e_2]` of
+$`f` to the saddles of the two leaves. This is the Morse-theoretic counterpart of the relation
+$`x^2 \ne 0` of the cohomology ring $`\mathbb{F}_2[x] / (x^3)` of $`\mathbb{RP}^2`: the two factors
+live in the Morse cohomologies of different functions, and identifying them with the singular
+generator {lean}`x` needs the comparison between Morse and singular cohomology, which is not yet
+available. -/
 theorem morseCohomologyCupProduct_ne_zero_shearDiffeomorph {hX : IsAdaptedPseudoGradient
       (projectiveMomentFunction ℝ w) X} (hw : StrictMono w)
     (hXε : ∀ (ε : Fin 3 → ℤˣ) x,
@@ -807,12 +838,13 @@ theorem morseCohomologyCupProduct_ne_zero_shearDiffeomorph {hX : IsAdaptedPseudo
   · rw [(h₂.morseCochainComplex hf₂).moduleCat_iCycles_injective 1 (hb.trans (map_zero _).symm),
       map_zero]
 
-/-- **The cup square on `ℝℙ²` is the reduction of the integral torsion class.** With the data of
-`morseCohomologyCupProduct_ne_zero_shearDiffeomorph`, and orientations `𝔬` of the unstable
-manifolds of the root `X`, the mod-two Morse cup product `x ∪ y` of two nonzero classes of degree
-one of the leaves is the reduction modulo two of the nonzero class `τ` of the integral Morse
-cohomology `H²(f, X; ℤ) = ℤ/2`, read in the mod-two Morse cohomology of the root through
-`IsMorseSmale.signedMorseCochainComplexIsoMorseCochainComplex`. The reduction is bijective in
+/-- *The cup square on $`\mathbb{RP}^2` is the reduction of the integral torsion class.* With the
+data of {name}`morseCohomologyCupProduct_ne_zero_shearDiffeomorph`, and orientations {lean}`𝔬` of
+the unstable manifolds of the root {lean}`X`, the mod-two Morse cup product $`x \cup y` of two
+nonzero classes of degree one of the leaves is the reduction modulo two of the nonzero class
+{lean}`τ` of the integral Morse cohomology $`H^2(f, X; \mathbb{Z}) = \mathbb{Z}/2`, read in the
+mod-two Morse cohomology of the root through
+{name}`IsMorseSmale.signedMorseCochainComplexIsoMorseCochainComplex`. The reduction is bijective in
 degree two, so the mod-two Morse cohomology of the root in degree two has a single nonzero class,
 which both sides are. -/
 theorem morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeffMap
@@ -864,13 +896,15 @@ theorem morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseCohomologyCoeff
   -- `e` is the map induced on cohomology by the identification with the mod-two cochains.
   rfl
 
-/-- **The cup square on `ℝℙ²` is the reduction of a Bockstein.** With the data of
-`morseCohomologyCupProduct_ne_zero_shearDiffeomorph` and orientations `𝔬` of the unstable manifolds
-of the root `X`, the mod-two Morse cup product `x ∪ y` of two nonzero classes of degree one of the
-leaves is `ρ (β x₀)` for every nonzero class `x₀` of `H¹(f, X; ℤ/2)`, where `β` is the Bockstein map
-of `0 → ℤ --2--> ℤ → ℤ/2 → 0` and `ρ` the reduction modulo two, read in the mod-two Morse cohomology
-of the root. This is the Morse-theoretic counterpart of `x² = ρ (β x)` in `H²(ℝℙ²; 𝔽₂)`; the three
-classes of degree one live in the Morse cohomologies of three different functions. -/
+/-- *The cup square on $`\mathbb{RP}^2` is the reduction of a Bockstein.* With the data of
+{name}`morseCohomologyCupProduct_ne_zero_shearDiffeomorph` and orientations {lean}`𝔬` of the
+unstable manifolds of the root {lean}`X`, the mod-two Morse cup product $`x \cup y` of two nonzero
+classes of degree one of the leaves is $`\rho(\beta(x_0))` for every nonzero class {lean}`x₀` of
+$`H^1(f, X; \mathbb{Z}/2)`, where $`\beta` is the Bockstein map of
+$`0 \to \mathbb{Z} --2-\to \mathbb{Z} \to \mathbb{Z}/2 \to 0` and $`\rho` the reduction modulo two,
+read in the mod-two Morse cohomology of the root. This is the Morse-theoretic counterpart of
+$`x^2 = \rho(\beta(x))` in $`H^2(\mathbb{RP}^2; \mathbb{F}_2)`; the three classes of degree one live
+in the Morse cohomologies of three different functions. -/
 theorem morseCohomologyCupProduct_shearDiffeomorph_eq_signedMorseBockstein
     {hX : IsAdaptedPseudoGradient (projectiveMomentFunction ℝ w) X} (hw : StrictMono w)
     (hXε : ∀ (ε : Fin 3 → ℤˣ) x,

@@ -12,32 +12,37 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.LocallyNull
 import TauCeti.MeasureTheory.Measure.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sets on manifolds
 
 This file defines chartwise nullity for subsets of a charted manifold, without installing a
-measurable structure on the manifold itself.  The definition is independent of the choice of Haar
-measure on the model and has the usual subset and countable-union closure properties. On a
-manifold with a finite-dimensional model a null set has empty interior, so its complement is
-dense; this is how Sard's theorem produces regular values. If the model is moreover nontrivial,
-every countable set is null. With a finite-dimensional model, nullity is local
-(`TauCeti.isNullSet_iff_forall_exists_nhds`): it can be checked on a neighbourhood of each point,
-with no countability assumption on the manifold.
+measurable structure on the manifold itself. The definition is independent of the choice of Haar
+measure on the model and has the usual subset and countable-union closure properties. On a manifold
+with a finite-dimensional model a null set has empty interior, so its complement is dense; this is
+how Sard's theorem produces regular values. If the model is moreover nontrivial, every countable set
+is null. With a finite-dimensional model, nullity is local
+({forward}`TauCeti.isNullSet_iff_forall_exists_nhds`): it can be checked on a neighbourhood of each
+point, with no countability assumption on the manifold.
 
-Nullity of an image `f '' s` under a map between manifolds can be checked on coordinate
-expressions (`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`): when the source is
+Nullity of an image $`f '' s` under a map between manifolds can be checked on coordinate expressions
+({forward}`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`): when the source is
 Lindelöf, it suffices that every coordinate expression
-`extChartAt J y₀ ∘ f ∘ (extChartAt I x₀).symm` sends the chart image of the points of `s` seen by
-both charts to a Haar-null set. This is how Sard-type statements about maps between normed spaces
-pass to manifolds. Likewise, for an open set `U ⊆ M` and an open partial homeomorphism `φ`, the
-extended-chart domain `(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` differs from its interior only
-along the Haar-null boundary of `range I`
-(`OpenPartialHomeomorph.measure_diff_interior_extend_eq_zero`,
-`OpenPartialHomeomorph.measure_restrict_interior_extend_eq`). Consequently a subset of an open set
-on which a map `u` to another manifold is continuous is null once, for every pair of preferred
-charts, almost every point of the interior of the chart overlap lies outside its chart image
-(`TauCeti.isNullSet_of_forall_ae_extChartAt_symm_notMem`).
+$`\operatorname{extChartAt}(J, y_0) \circ f \circ (\operatorname{extChartAt}(I, x_0))^{-1}` sends
+the chart image of the points of $`s` seen by both charts to a Haar-null set. This is how Sard-type
+statements about maps between normed spaces pass to manifolds. Likewise, for an open set
+$`U \subseteq M` and an open partial homeomorphism $`\varphi`, the extended-chart domain
+$`\operatorname{target}(\operatorname{extend}(\varphi, I)) \cap \operatorname{extend}(\varphi, I)^{-1}(U)`
+differs from its interior only along the Haar-null boundary of
+{forward_lean (ns := Set.Countable)}`range I`
+({forward}`OpenPartialHomeomorph.measure_diff_interior_extend_eq_zero`,
+{forward}`OpenPartialHomeomorph.measure_restrict_interior_extend_eq`). Consequently a subset of an
+open set on which a map $`u` to another manifold is continuous is null once, for every pair of
+preferred charts, almost every point of the interior of the chart overlap lies outside its chart
+image ({forward}`TauCeti.isNullSet_of_forall_ae_extChartAt_symm_notMem`).
 -/
 
 public section
@@ -59,7 +64,7 @@ def IsNullSet (I : ModelWithCorners ℝ E H) [MeasurableSpace E] [hE : BorelSpac
   ∀ x : M, ∀ (μ : Measure E) [μ.IsAddHaarMeasure],
     μ (extChartAt I x '' (s ∩ (extChartAt I x).source)) = 0
 
-/-- The chartwise characterization of `IsNullSet`. -/
+/-- The chartwise characterization of {name}`IsNullSet`. -/
 theorem isNullSet_iff (I : ModelWithCorners ℝ E H) [MeasurableSpace E] [hE : BorelSpace E]
     (s : Set M) :
     IsNullSet I s ↔ ∀ x : M, ∀ (μ : Measure E) [μ.IsAddHaarMeasure],
@@ -72,9 +77,10 @@ theorem IsNullSet.chartwise {I : ModelWithCorners ℝ E H} [MeasurableSpace E] [
     μ (extChartAt I x '' (s ∩ (extChartAt I x).source)) = 0 :=
   (isNullSet_iff I s).1 hs x μ
 
-/-- If `A \ (extChartAt I α).source` is a null set, then in every preferred chart `β` and for every
-Haar measure `μ`, almost every point `y` outside the coordinate image of the chart overlap either
-lies outside `(extChartAt I β).target` or maps under `(extChartAt I β).symm` outside `A`. -/
+/-- If {lean}`A \ (extChartAt I α).source` is a null set, then in every preferred chart {lean}`β`
+and for every Haar measure {lean}`μ`, almost every point $`y` outside the coordinate image of the
+chart overlap either lies outside {lean}`(extChartAt I β).target` or maps under
+{lean}`(extChartAt I β).symm` outside {lean}`A`. -/
 theorem IsNullSet.ae_extChartAt_symm_notMem_of_sdiff_source {I : ModelWithCorners ℝ E H}
     [MeasurableSpace E] [BorelSpace E] {A : Set M} {α : M}
     (hs : IsNullSet I (A \ (extChartAt I α).source)) (β : M)
@@ -121,7 +127,7 @@ theorem IsNullSet.biUnion {I : ModelWithCorners ℝ E H} [MeasurableSpace E] [hE
   rw [biUnion_eq_iUnion]
   exact IsNullSet.iUnion fun i ↦ hs i i.property
 
-/-- **Nullity is local.** On a manifold with a finite-dimensional model, a set is null exactly
+/-- *Nullity is local.* On a manifold with a finite-dimensional model, a set is null exactly
 when each of its points has a neighbourhood meeting it in a null set. No countability assumption
 on the manifold is needed, since each chart source is second countable. -/
 theorem isNullSet_iff_forall_exists_nhds {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E]
@@ -189,9 +195,10 @@ theorem isNullSet_boundary {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ
     (IsManifold.chart_mem_maximalAtlas x) hsource).mp hz.1
 
 omit [ChartedSpace H M] in
-/-- For an open subset `U` of `M`, the subset `(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` of a
-finite-dimensional real model space differs from its interior only within `frontier (range I)`, so
-the difference has additive Haar measure zero. -/
+/-- For an open subset {lean}`U` of {lean}`M`, the subset
+{lean}`(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` of a finite-dimensional real model space
+differs from its interior only within {lean}`frontier (range I)`, so the difference has additive
+Haar measure zero. -/
 theorem _root_.OpenPartialHomeomorph.measure_diff_interior_extend_eq_zero
     {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (φ : OpenPartialHomeomorph M H) {U : Set M} (hU : IsOpen U)
@@ -209,9 +216,9 @@ theorem _root_.OpenPartialHomeomorph.measure_diff_interior_extend_eq_zero
   exact ⟨subset_closure hzV.2, fun hzr ↦ hzint ⟨hzV.1, hzr⟩⟩
 
 omit [ChartedSpace H M] in
-/-- Restricting an additive Haar measure on a finite-dimensional real model space to the interior
-of `(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` for open `U` agrees with restricting to the full
-set up to `frontier (range I)`. -/
+/-- Restricting an additive Haar measure on a finite-dimensional real model space to the interior of
+{lean}`(φ.extend I).target ∩ (φ.extend I).symm ⁻¹' U` for open {lean}`U` agrees with restricting to
+the full set up to {lean}`frontier (range I)`. -/
 theorem _root_.OpenPartialHomeomorph.measure_restrict_interior_extend_eq
     {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (φ : OpenPartialHomeomorph M H) {U : Set M} (hU : IsOpen U)
@@ -227,9 +234,10 @@ variable {H' N : Type*} [TopologicalSpace H'] [TopologicalSpace N] [ChartedSpace
   {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {u : M → N} {s A : Set M}
 
-/-- A subset `A` of an open set `s` on which `u` is continuous is null as soon as, for one additive
-Haar measure `μ` on the model and every pair of preferred charts at `a ∈ M` and `b ∈ N`, almost
-every point of the interior of the chart overlap is sent outside `A` by the inverse chart at `a`. -/
+/-- A subset {lean}`A` of an open set {lean}`s` on which {lean}`u` is continuous is null as soon as,
+for one additive Haar measure {lean}`μ` on the model and every pair of preferred charts at
+$`a \in M` and $`b \in N`, almost every point of the interior of the chart overlap is sent outside
+{lean}`A` by the inverse chart at $`a`. -/
 theorem isNullSet_of_forall_ae_extChartAt_symm_notMem
     (hAs : A ⊆ s) (hs : IsOpen s) (hu : ContinuousOn u s) (μ : Measure E) [μ.IsAddHaarMeasure]
     (hA : ∀ (a : M) (b : N), ∀ᵐ z ∂μ.restrict (interior ((extChartAt I a).target ∩
@@ -277,12 +285,13 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Measura
   [BorelSpace E'] [TopologicalSpace H'] [TopologicalSpace N] [ChartedSpace H' N]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {f : M → N} {s : Set M}
 
-/-- **Nullity of an image is read in coordinates.** Let `M` be Lindelöf. Suppose that for every
-chart at `x₀` of `M` and every chart at `y₀` of `N`, the coordinate expression
-`extChartAt J y₀ ∘ f ∘ (extChartAt I x₀).symm` sends the chart image of the points of `s` lying in
-both charts to a set that is null for every Haar measure. Then `f '' s` is null in `N`.
+/-- *Nullity of an image is read in coordinates.* Let {lean}`M` be Lindelöf. Suppose that for every
+chart at $`x_0` of {lean}`M` and every chart at $`y_0` of {lean}`N`, the coordinate expression
+$`\operatorname{extChartAt}(J, y_0) \circ f \circ (\operatorname{extChartAt}(I, x_0))^{-1}` sends
+the chart image of the points of {lean}`s` lying in both charts to a set that is null for every Haar
+measure. Then $`f '' s` is null in {lean}`N`.
 
-No regularity of `f` is assumed, and both manifolds may have boundary or corners. -/
+No regularity of {lean}`f` is assumed, and both manifolds may have boundary or corners. -/
 theorem isNullSet_image_of_forall_addHaar_image_extChartAt [LindelofSpace M]
     (h : ∀ (x₀ : M) (y₀ : N) (μ : Measure E') [μ.IsAddHaarMeasure],
       μ ((extChartAt J y₀ ∘ f ∘ (extChartAt I x₀).symm) ''

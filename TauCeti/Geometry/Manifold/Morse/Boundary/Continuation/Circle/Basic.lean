@@ -12,76 +12,82 @@ import Mathlib.Topology.Covering.AddCircle
 import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Algebra.AddCircle
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two continuation maps of the circle continuation examples
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, a path `t ↦ r t` of rotations of `f_r(θ) = δ cos (2 (θ - r))`
-(`TauCeti.circleCosTwo δ r`) has the positive parameter field
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, a path $`t \mapsto r t` of rotations of
+$`f_r(\theta) = \delta \cos (2 (\theta - r))` ({forward_lean}`TauCeti.circleCosTwo δ r`) has the
+positive parameter field
 
-`W = 2 δ sin (2 (θ - r t)) ∂_θ + t (1 - t²) ∂_t`
+$`W = 2 \delta \sin (2 (\theta - r(t))) \partial_\theta + t (1 - t^2) \partial_t`
 
-on the cylinder `S¹ × ℝ` (`TauCeti.circleCylinderField δ r`), the field
-`TauCeti.circleContinuationField δ r` of the universal cover `ℝ × ℝ` read on the cylinder. This
-file computes the mod-two continuation map `TauCeti.morseContinuationMap` along `W`, which counts
-the trajectories of `W` from `(p, 0)` to `(q, 1)` between critical points of equal index. It is
-the step from the trajectory counts of
-`TauCeti.Analysis.Calculus.Morse.CircleContinuation.Rotation`, made on the universal cover, to the
-continuation map of Morse homology.
+on the cylinder $`S^1 \times \mathbb{R}` ({forward_lean}`TauCeti.circleCylinderField δ r`), the
+field {forward_lean}`TauCeti.circleContinuationField δ r` of the universal cover
+$`\mathbb{R} \times \mathbb{R}` read on the cylinder. This file computes the mod-two continuation
+map {name}`TauCeti.morseContinuationMap` along $`W`, which counts the trajectories of $`W` from
+$`(p, 0)` to $`(q, 1)` between critical points of equal index. It is the step from the trajectory
+counts of {module}`TauCeti.Analysis.Calculus.Morse.CircleContinuation.Rotation`, made on the
+universal cover, to the continuation map of Morse homology.
 
-**Trajectories on the cylinder.** The time component of a trajectory of `W` through the open slab
-`0 < t < 1` is a translate of the base trajectory `q = TauCeti.intervalBaseOrbit 1`, which runs
-from `t = 0` to `t = 1`. A continuous lift of its angle to `ℝ`, which exists since `ℝ → S¹` is a
-covering map, is then differentiable, with the velocity read in the circle
-(`AddCircle.hasDerivAt_of_hasMFDerivAt_coe_comp`). Reparametrized by the time coordinate
-`TauCeti.intervalBaseTimeCoordinate`, which inverts `q`, the lift is a solution `Θ` of
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `0 < t < 1`, and the trajectory is
-`s ↦ ([Θ (q (s + c))], q (s + c))` for a shift `c`
-(`TauCeti.exists_eq_of_isMIntegralCurve_circleCylinderField`); conversely every such curve is a
-trajectory (`TauCeti.isMIntegralCurve_circleCylinderField`). So a point `x` lies in the
-middle-level slice `TauCeti.morseContinuationSlice` from `p` to `q` exactly when some solution `Θ`
-has `[Θ (1/2)] = x` and its image in the circle tends to `p` at `t = 0` and to `q` at `t = 1`
-(`TauCeti.mem_morseContinuationSlice_circleCylinderField_iff`).
+*Trajectories on the cylinder.* The time component of a trajectory of $`W` through the open slab
+$`0 < t < 1` is a translate of the base trajectory {forward_lean}`q = TauCeti.intervalBaseOrbit 1`,
+which runs from $`t = 0` to $`t = 1`. A continuous lift of its angle to $`\mathbb{R}`, which exists
+since $`\mathbb{R} \to S^1` is a covering map, is then differentiable, with the velocity read in the
+circle ({name}`AddCircle.hasDerivAt_of_hasMFDerivAt_coe_comp`). Reparametrized by the time
+coordinate {name}`TauCeti.intervalBaseTimeCoordinate`, which inverts $`q`, the lift is a solution
+$`\Theta` of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on
+$`0 < t < 1`, and the trajectory is $`s \mapsto ([\Theta (q (s + c))], q (s + c))` for a shift $`c`
+({forward}`TauCeti.exists_eq_of_isMIntegralCurve_circleCylinderField`); conversely every such curve
+is a trajectory ({forward}`TauCeti.isMIntegralCurve_circleCylinderField`). So a point $`x` lies in
+the middle-level slice {name}`TauCeti.morseContinuationSlice` from $`p` to $`q` exactly when some
+solution $`\Theta` has $`[\Theta (1/2)] = x` and its image in the circle tends to $`p` at $`t = 0`
+and to $`q` at $`t = 1` ({forward}`TauCeti.mem_morseContinuationSlice_circleCylinderField_iff`).
 
-**The continuation map of a small rotation.** Let the path be `r₀` on `(0, a]` and `r₁` on
-`[b, 1)`, continuous on `[a, b] ⊆ (0, 1)`, let `D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bound the drift of
-the angle across `[a, b]`, and let `n` be an integer with `|r₁ - r₀ - n π| + D < π / 2`. With the
-residual rotation `c = r₁ - r₀ - n π`, the trajectories from a source minimum `p` all end at the
-target minimum `p + c`, those arriving at a target maximum `q` all start at the source maximum
-`q - c`, and each of them is unique and exists. So the coefficient of `q` in the continuation of
-`p` is `1` when `q = p + c` and `0` otherwise
-(`TauCeti.morseContinuationCoeff_circleCylinderField`), and the continuation map sends each
-critical point `p` of `f_{r₀}` to the critical point `p + c` of `f_{r₁}`
-(`TauCeti.morseContinuationMap_circleCylinderField_single`).
+*The continuation map of a small rotation.* Let the path be $`r_0` on $`(0, a]` and $`r_1` on
+$`[b, 1)`, continuous on $`[a, b] \subseteq (0, 1)`, let
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bound the drift of the angle across $`[a, b]`, and
+let $`n` be an integer with $`|r_1 - r_0 - n \pi| + D < \pi / 2`. With the residual rotation
+$`c = r_1 - r_0 - n \pi`, the trajectories from a source minimum $`p` all end at the target minimum
+$`p + c`, those arriving at a target maximum $`q` all start at the source maximum $`q - c`, and each
+of them is unique and exists. So the coefficient of $`q` in the continuation of $`p` is $`1` when
+$`q = p + c` and $`0` otherwise ({forward}`TauCeti.morseContinuationCoeff_circleCylinderField`), and
+the continuation map sends each critical point $`p` of $`f_{r_0}` to the critical point $`p + c` of
+$`f_{r_1}` ({forward}`TauCeti.morseContinuationMap_circleCylinderField_single`).
 
-**The examples.** Let `ρ` be continuous, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`, and let `δ > 0`
-satisfy `2 δ ∫_{1/6}^{5/6} (t (1 - t²))⁻¹ dt < π / 12`.
+*The examples.* Let $`\rho` be continuous, $`0` for $`t \le 1/3` and $`1` for $`t \ge 2/3`, and let
+$`\delta > 0` satisfy $`2 \delta \int_{1/6}^{5/6} (t (1 - t^2))^{-1} dt < \pi / 12`.
 
-* For the half-turn `r = r₀ + π ρ`, from `f_{r₀}` to the same function `f_{r₀ + π}`
-  (`TauCeti.circleCosTwo_add_pi`), the continuation map is the identity in the fixed spatial basis
-  of critical points (`TauCeti.morseContinuationMap_circleCylinderField_add_pi_eq_id`). It sends
-  `p_j(r₀)` to the critical point `p_{j + 1}(r₀ + π)` at the same angle, while tracking along the
-  path gives `p_j(r₀ + π)`: in the tracked labels it is the exchange `S` of the two generators, in
-  both degrees
-  (`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi`,
-  `TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_pi`).
-* For the third-turns `Γ₁ = r₀ + (π / 3) ρ`, and `Γ₂` the same from `r₀ + π / 3`, the continuation
-  map is the identity `I` in the tracked labels
-  (`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`,
-  `TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three`), but
-  for their concatenation `Γ₂ * Γ₁`, run at double speed on `[0, 1/2]` and `[1/2, 1]`, it is `S`
-  (`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three`,
-  `TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three`). So
-  `Φ_{Γ₁} = Φ_{Γ₂} = I` but `Φ_{Γ₂ * Γ₁} = S`: continuation maps do not compose strictly.
+* For the half-turn $`r = r_0 + \pi \rho`, from $`f_{r_0}` to the same function $`f_{r_0 + \pi}`
+  ({name}`TauCeti.circleCosTwo_add_pi`), the continuation map is the identity in the fixed spatial
+  basis of critical points
+  ({forward}`TauCeti.morseContinuationMap_circleCylinderField_add_pi_eq_id`). It sends $`p_j(r_0)`
+  to the critical point $`p_{j + 1}(r_0 + \pi)` at the same angle, while tracking along the path
+  gives $`p_j(r_0 + \pi)`: in the tracked labels it is the exchange $`S` of the two generators, in
+  both degrees ({forward}`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi`,
+  {forward}`TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_pi`).
+* For the third-turns $`\Gamma_1 = r_0 + (\pi / 3) \rho`, and $`\Gamma_2` the same from
+  $`r_0 + \pi / 3`, the continuation map is the identity $`I` in the tracked labels
+  ({forward}`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`,
+  {forward}`TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three`), but for
+  their concatenation $`\Gamma_2 \cdot \Gamma_1`, run at double speed on $`[0, 1/2]` and
+  $`[1/2, 1]`, it is $`S`
+  ({forward}`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three`,
+  {forward}`TauCeti.morseContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three`). So
+  $`\Phi_{\Gamma_1} = \Phi_{\Gamma_2} = I` but $`\Phi_{\Gamma_2 \cdot \Gamma_1} = S`: continuation
+  maps do not compose strictly.
 
-The maps here are the mod-two continuation maps of the field `W`. The integral continuation maps
-for pseudo-gradients adapted to the end functions, along a diffeomorphism close to a rotation at
-the critical points, are computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Signed`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`). On the integral Morse
-complex with differential `I - S`, the exchange `S` is chain homotopic to the identity through
-`K = -I`
-(`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`).
+The maps here are the mod-two continuation maps of the field $`W`. The integral continuation maps
+for pseudo-gradients adapted to the end functions, along a diffeomorphism close to a rotation at the
+critical points, are computed in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Signed`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Signed")}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`).
+On the integral Morse complex with differential $`I - S`, the exchange $`S` is chain homotopic to
+the identity through $`K = -I`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Homology")}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`).
 
 ## References
 
@@ -102,17 +108,18 @@ variable {δ : ℝ} {r : ℝ → ℝ}
 
 /-! ### The parameter field on the cylinder -/
 
-/-- The positive parameter field `2 δ sin (2 (θ - r t)) ∂_θ + t (1 - t²) ∂_t` of the continuation
-family `δ cos (2 (θ - r t))` on the cylinder `S¹ × ℝ`, `S¹ = ℝ ⧸ 2πℤ`: the field
-`TauCeti.circleContinuationField δ r` of the universal cover, evaluated at any lift of the angle
-(`TauCeti.circleCylinderField_coe`). The tangent spaces of the cylinder are read in its charts,
-which are local lifts of the angle. -/
+/-- The positive parameter field
+$`2 \delta \sin (2 (\theta - r(t))) \partial_\theta + t (1 - t^2) \partial_t` of the continuation
+family $`\delta \cos (2 (\theta - r t))` on the cylinder $`S^1 \times \mathbb{R}`,
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`: the field {lean}`TauCeti.circleContinuationField δ r` of the
+universal cover, evaluated at any lift of the angle ({forward}`TauCeti.circleCylinderField_coe`).
+The tangent spaces of the cylinder are read in its charts, which are local lifts of the angle. -/
 noncomputable def circleCylinderField (δ : ℝ) (r : ℝ → ℝ) (z : AddCircle (2 * π) × ℝ) :
     TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) z :=
   circleContinuationField δ r ((equivIco (2 * π) 0 z.1 : ℝ), z.2)
 
-/-- At the class of a lifted angle `θ`, the parameter field on the cylinder is the field
-`circleContinuationField δ r` of the universal cover at `(θ, t)`. -/
+/-- At the class of a lifted angle {lean}`θ`, the parameter field on the cylinder is the field
+{lean}`circleContinuationField δ r` of the universal cover at $`(\theta, t)`. -/
 @[simp]
 theorem circleCylinderField_coe (δ : ℝ) (r : ℝ → ℝ) (θ t : ℝ) :
     circleCylinderField δ r ((θ : AddCircle (2 * π)), t) = circleContinuationField δ r (θ, t) := by
@@ -125,7 +132,7 @@ theorem circleCylinderField_coe (δ : ℝ) (r : ℝ → ℝ) (θ t : ℝ) :
       2 * (θ - r t) - ((2 * ⌊θ / (2 * π)⌋ : ℤ) : ℝ) * (2 * π) by push_cast; ring,
     sin_sub_int_mul_two_pi]
 
-/-- The time component of the parameter field on the cylinder is `t (1 - t²)`. -/
+/-- The time component of the parameter field on the cylinder is $`t (1 - t^2)`. -/
 @[simp]
 theorem circleCylinderField_snd (δ : ℝ) (r : ℝ → ℝ) (z : AddCircle (2 * π) × ℝ) :
     (circleCylinderField δ r z : ℝ × ℝ).2 = z.2 * (1 - z.2 ^ 2) := by
@@ -133,10 +140,11 @@ theorem circleCylinderField_snd (δ : ℝ) (r : ℝ → ℝ) (z : AddCircle (2 *
 
 /-! ### Trajectories on the cylinder -/
 
-/-- **Graphs of slope solutions are trajectories on the cylinder.** If `Θ` solves
-`Θ' = circleContinuationSlope δ r t (Θ t)` on `0 < t < 1`, then following its graph along the base
-trajectory `q = TauCeti.intervalBaseOrbit 1`, shifted by `c`, gives the integral curve
-`s ↦ ([Θ (q (s + c))], q (s + c))` of the parameter field on the cylinder. -/
+/-- *Graphs of slope solutions are trajectories on the cylinder.* If {lean}`Θ` solves
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on $`0 < t < 1`, then
+following its graph along the base trajectory {forward_lean}`q = TauCeti.intervalBaseOrbit 1`,
+shifted by {lean}`c`, gives the integral curve $`s \mapsto ([\Theta (q (s + c))], q (s + c))` of the
+parameter field on the cylinder. -/
 theorem isMIntegralCurve_circleCylinderField {Θ : ℝ → ℝ}
     (hΘ : ∀ t ∈ Ioo 0 1, HasDerivAt Θ (circleContinuationSlope δ r t (Θ t)) t) (c : ℝ) :
     IsMIntegralCurve (fun s ↦ ((Θ (intervalBaseOrbit 1 (s + c)) : AddCircle (2 * π)),
@@ -161,10 +169,11 @@ theorem isMIntegralCurve_circleCylinderField {Θ : ℝ → ℝ}
   rw [circleCylinderField_coe, circleContinuationField_apply]
   exact h₁.prodMk_curve h₂
 
-/-- **Trajectories on the cylinder are graphs of slope solutions.** Let `γ` be an integral curve of
-the parameter field on the cylinder meeting the open slab `0 < t < 1`. Then there are a solution
-`Θ` of `Θ' = circleContinuationSlope δ r t (Θ t)` on `0 < t < 1` and a shift `c` with
-`γ s = ([Θ (q (s + c))], q (s + c))` for the base trajectory `q = TauCeti.intervalBaseOrbit 1`. -/
+/-- *Trajectories on the cylinder are graphs of slope solutions.* Let {lean}`γ` be an integral curve
+of the parameter field on the cylinder meeting the open slab $`0 < t < 1`. Then there are a solution
+$`\Theta` of $`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on
+$`0 < t < 1` and a shift $`c` with $`\gamma s = ([\Theta (q (s + c))], q (s + c))` for the base
+trajectory {forward_lean}`q = TauCeti.intervalBaseOrbit 1`. -/
 theorem exists_eq_of_isMIntegralCurve_circleCylinderField {γ : ℝ → AddCircle (2 * π) × ℝ}
     (hγ : IsMIntegralCurve γ (circleCylinderField δ r)) {s₀ : ℝ} (h₀ : (γ s₀).2 ∈ Ioo 0 1) :
     ∃ Θ : ℝ → ℝ, (∀ t ∈ Ioo 0 1, HasDerivAt Θ (circleContinuationSlope δ r t (Θ t)) t) ∧
@@ -195,11 +204,12 @@ theorem exists_eq_of_isMIntegralCurve_circleCylinderField {γ : ℝ → AddCircl
     exact h
   · simp only [hγθ s, intervalBaseTimeCoordinate_intervalBaseOrbit, one_mul, add_sub_cancel_right]
 
-/-- **The middle-level slice on the cylinder.** A point `x` of the circle lies in the slice
-`TauCeti.morseContinuationSlice` of the trajectories of the parameter field from `(p, 0)` to
-`(q, 1)` exactly when some solution `Θ` of `Θ' = circleContinuationSlope δ r t (Θ t)` on
-`0 < t < 1` passes through a lift of `x` at `t = 1/2` and its image in the circle tends to `p` at
-`t = 0` and to `q` at `t = 1`. -/
+/-- *The middle-level slice on the cylinder.* A point {lean}`x` of the circle lies in the slice
+{name}`TauCeti.morseContinuationSlice` of the trajectories of the parameter field from $`(p, 0)` to
+$`(q, 1)` exactly when some solution $`\Theta` of
+$`\Theta' = \operatorname{circleContinuationSlope}(\delta, r, t, \Theta(t))` on $`0 < t < 1` passes
+through a lift of {lean}`x` at $`t = 1/2` and its image in the circle tends to {lean}`p` at $`t = 0`
+and to {lean}`q` at $`t = 1`. -/
 theorem mem_morseContinuationSlice_circleCylinderField_iff {p q x : AddCircle (2 * π)} :
     x ∈ morseContinuationSlice (circleCylinderField δ r) p q ↔
       ∃ Θ : ℝ → ℝ, (∀ t ∈ Ioo 0 1, HasDerivAt Θ (circleContinuationSlope δ r t (Θ t)) t) ∧
@@ -249,8 +259,8 @@ variable {a b r₀ r₁ : ℝ} {n : ℤ} (hδ : 0 < δ) (ha : 0 < a) (hab : a �
   (hn : |r₁ - r₀ - n * π| + 2 * δ * ∫ t in a..b, (t * (1 - t ^ 2))⁻¹ < π / 2)
 include hδ ha hab hb hr hr₀ hr₁ hn
 
-/-- The slice from a source point `p` to a target maximum `q`: it is a single point when
-`q = p + (r₁ - r₀ - n π)`, and empty otherwise. -/
+/-- The slice from a source point {lean}`p` to a target maximum $`q`: it is a single point when
+$`q = p + (r_1 - r_0 - n \pi)`, and empty otherwise. -/
 private theorem ncard_morseContinuationSlice_circleCylinderField_circleCosTwoMax
     (p : AddCircle (2 * π)) (k : Fin 2) :
     (morseContinuationSlice (circleCylinderField δ r) p (circleCosTwoMax r₁ k)).ncard =
@@ -281,8 +291,8 @@ private theorem ncard_morseContinuationSlice_circleCylinderField_circleCosTwoMax
       hb hr₁ hΘ hΘ₀ hq hq₀ (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
   · rw [eq_empty_of_forall_notMem fun x hx ↦ hk (hstart x hx), ncard_empty]
 
-/-- The slice from a source minimum `p` to a target point `q`: it is a single point when
-`q = p + (r₁ - r₀ - n π)`, and empty otherwise. -/
+/-- The slice from a source minimum $`p` to a target point {lean}`q`: it is a single point when
+$`q = p + (r_1 - r_0 - n \pi)`, and empty otherwise. -/
 private theorem ncard_morseContinuationSlice_circleCylinderField_circleCosTwoMin
     (j : Fin 2) (q : AddCircle (2 * π)) :
     (morseContinuationSlice (circleCylinderField δ r) (circleCosTwoMin r₀ j) q).ncard =
@@ -312,12 +322,13 @@ private theorem ncard_morseContinuationSlice_circleCylinderField_circleCosTwoMin
       (hab.trans_lt hb) hr₀ hΘ hΘ₀ hp hp₀ (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
   · rw [eq_empty_of_forall_notMem fun x hx ↦ hq (hend x hx), ncard_empty]
 
-/-- **The continuation coefficients of a small rotation.** Let the path `r` be `r₀` on `(0, a]` and
-`r₁` on `[b, 1)`, continuous on `[a, b] ⊆ (0, 1)`, let `D = 2 δ ∫_a^b (t (1 - t²))⁻¹ dt` bound the
-drift of the angle across `[a, b]`, and let `n` be an integer with `|r₁ - r₀ - n π| + D < π / 2`.
-Then the coefficient of the critical point `q` of `f_{r₁}` in the continuation of the critical
-point `p` of `f_{r₀}` along the parameter field on the cylinder is `1` when
-`q = p + (r₁ - r₀ - n π)`, and `0` otherwise. -/
+/-- *The continuation coefficients of a small rotation.* Let the path {lean}`r` be {lean}`r₀` on
+$`(0, a]` and {lean}`r₁` on $`[b, 1)`, continuous on $`[a, b] \subseteq (0, 1)`, let
+$`D = 2 \delta \int_a^b (t (1 - t^2))^{-1} dt` bound the drift of the angle across $`[a, b]`, and
+let {lean}`n` be an integer with $`|r_1 - r_0 - n \pi| + D < \pi / 2`. Then the coefficient of the
+critical point {lean}`q` of $`f_{r_1}` in the continuation of the critical point {lean}`p` of
+$`f_{r_0}` along the parameter field on the cylinder is $`1` when $`q = p + (r_1 - r_0 - n \pi)`,
+and $`0` otherwise. -/
 theorem morseContinuationCoeff_circleCylinderField (p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₀))
     (q : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₁)) :
     morseContinuationCoeff (circleCosTwo δ r₀) (circleCosTwo δ r₁) (circleCylinderField δ r) p q =
@@ -356,10 +367,10 @@ theorem morseContinuationCoeff_circleCylinderField (p : criticalPoints 𝓘(ℝ)
       ncard_morseContinuationSlice_circleCylinderField_circleCosTwoMin hδ ha hab hb hr hr₀ hr₁ hn]
     split_ifs <;> simp
 
-/-- **The continuation map of a small rotation is the residual rotation.** Under the hypotheses of
-`TauCeti.morseContinuationCoeff_circleCylinderField`, the mod-two continuation map along the
-parameter field on the cylinder sends each critical point `p` of `f_{r₀}` to the critical point
-`q = p + (r₁ - r₀ - n π)` of `f_{r₁}`. -/
+/-- *The continuation map of a small rotation is the residual rotation.* Under the hypotheses of
+{name}`TauCeti.morseContinuationCoeff_circleCylinderField`, the mod-two continuation map along the
+parameter field on the cylinder sends each critical point {lean}`p` of $`f_{r_0}` to the critical
+point $`q = p + (r_1 - r_0 - n \pi)` of $`f_{r_1}`. -/
 theorem morseContinuationMap_circleCylinderField_single
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₀)} {q : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₁)}
     (hpq : (q : AddCircle (2 * π)) = p + ((r₁ - r₀ - n * π : ℝ) : AddCircle (2 * π))) :
@@ -382,9 +393,9 @@ variable {ρ : ℝ → ℝ} {r₀ : ℝ} (hρ : Continuous ρ) (h0 : ∀ t ≤ 1
   (hT : 2 * δ * ∫ t in (1 / 6 : ℝ)..(5 / 6), (t * (1 - t ^ 2))⁻¹ < π / 12)
 include hρ h0 h1 hδ hT
 
-/-- The coefficient of the rotation `r₀ + c ρ` of `δ cos (2 (θ - r₀))`, for a residual rotation
-`c - n π` of size at most `π / 3`: the rotation is `r₀` on `(0, 1/6]`, `r₀ + c` on `[5/6, 1)` and
-continuous, and the drift bound holds. -/
+/-- The coefficient of the rotation $`r_0 + c \rho` of $`\delta \cos (2 (\theta - r_0))`, for a
+residual rotation $`c - n \pi` of size at most $`\pi / 3`: the rotation is {lean}`r₀` on
+$`(0, 1/6]`, $`r_0 + c` on $`[5/6, 1)` and continuous, and the drift bound holds. -/
 private theorem morseContinuationMap_circleCylinderField_add_mul_single {c : ℝ} {n : ℤ}
     (hc : |c - n * π| ≤ π / 3) {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₀)}
     {q : criticalPoints 𝓘(ℝ) (circleCosTwo δ (r₀ + c))}
@@ -398,8 +409,8 @@ private theorem morseContinuationMap_circleCylinderField_add_mul_single {c : ℝ
     (fun t ht ↦ by rw [h1 t (by linarith [ht.1]), mul_one])
     (by rw [add_sub_cancel_left]; linarith [pi_pos]) (by rw [add_sub_cancel_left]; exact hpq)
 
-/-- The coefficient of the half-turn `r₀ + π ρ`, whose residual rotation is `0`: it carries each
-critical point to the critical point of the end function at the same angle. -/
+/-- The coefficient of the half-turn $`r_0 + \pi \rho`, whose residual rotation is $`0`: it carries
+each critical point to the critical point of the end function at the same angle. -/
 private theorem morseContinuationMap_circleCylinderField_add_pi_single
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₀)}
     {q : criticalPoints 𝓘(ℝ) (circleCosTwo δ (r₀ + π))} (hpq : (q : AddCircle (2 * π)) = p) :
@@ -408,10 +419,10 @@ private theorem morseContinuationMap_circleCylinderField_add_pi_single
   morseContinuationMap_circleCylinderField_add_mul_single hρ h0 h1 hδ hT (n := 1)
     (by simp [div_nonneg, pi_nonneg]) (by simpa using hpq)
 
-/-- **The half-turn is the identity in fixed bases.** For the path `r = r₀ + π ρ`, from
-`δ cos (2 (θ - r₀))` to the same function `δ cos (2 (θ - r₀ - π))` (`TauCeti.circleCosTwo_add_pi`),
-the mod-two continuation map along the parameter field on the cylinder is the identity, in the
-basis of critical points of the common end function. -/
+/-- *The half-turn is the identity in fixed bases.* For the path $`r = r_0 + \pi \rho`, from
+$`\delta \cos (2 (\theta - r_0))` to the same function $`\delta \cos (2 (\theta - r_0 - \pi))`
+({name}`TauCeti.circleCosTwo_add_pi`), the mod-two continuation map along the parameter field on the
+cylinder is the identity, in the basis of critical points of the common end function. -/
 theorem morseContinuationMap_circleCylinderField_add_pi_eq_id :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' r₀)
       (circleCylinderField δ fun t ↦ r₀ + π * ρ t) = LinearMap.id := by
@@ -426,10 +437,10 @@ theorem morseContinuationMap_circleCylinderField_add_pi_eq_id :
   rw [circleCosTwo_add_pi] at h
   exact Finsupp.lhom_ext' fun p ↦ LinearMap.ext_ring (h _ p p rfl)
 
-/-- **The half-turn exchanges the tracked maxima.** For the path `r = r₀ + π ρ`, the mod-two
-continuation map sends the maximum `p_j(r₀)` to the maximum `p_{j + 1}(r₀ + π)` at the same angle
-(`TauCeti.circleCosTwoMax_add_pi`), not to the maximum `p_j(r₀ + π)` tracked from it along the
-path: in the tracked labels it is the exchange of the two generators. -/
+/-- *The half-turn exchanges the tracked maxima.* For the path $`r = r_0 + \pi \rho`, the mod-two
+continuation map sends the maximum $`p_j(r_0)` to the maximum $`p_{j + 1}(r_0 + \pi)` at the same
+angle ({name}`TauCeti.circleCosTwoMax_add_pi`), not to the maximum $`p_j(r_0 + \pi)` tracked from it
+along the path: in the tracked labels it is the exchange of the two generators. -/
 theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_pi (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + π))
       (circleCylinderField δ fun t ↦ r₀ + π * ρ t) (Finsupp.single (circleCosTwoMaxCrit δ r₀ j) 1) =
@@ -437,10 +448,10 @@ theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_pi (j : Fin 2) :
   morseContinuationMap_circleCylinderField_add_pi_single hρ h0 h1 hδ hT
     (by simp [coe_circleCosTwoMaxCrit, circleCosTwoMax_add_pi, add_assoc])
 
-/-- **The half-turn exchanges the tracked minima.** For the path `r = r₀ + π ρ`, the mod-two
-continuation map sends the minimum `q_j(r₀)` to the minimum `q_{j + 1}(r₀ + π)` at the same angle
-(`TauCeti.circleCosTwoMin_add_pi`), not to the minimum `q_j(r₀ + π)` tracked from it along the
-path: in the tracked labels it is the exchange of the two generators. -/
+/-- *The half-turn exchanges the tracked minima.* For the path $`r = r_0 + \pi \rho`, the mod-two
+continuation map sends the minimum $`q_j(r_0)` to the minimum $`q_{j + 1}(r_0 + \pi)` at the same
+angle ({name}`TauCeti.circleCosTwoMin_add_pi`), not to the minimum $`q_j(r_0 + \pi)` tracked from it
+along the path: in the tracked labels it is the exchange of the two generators. -/
 theorem morseContinuationMap_single_circleCosTwoMinCrit_add_pi (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + π))
       (circleCylinderField δ fun t ↦ r₀ + π * ρ t) (Finsupp.single (circleCosTwoMinCrit δ r₀ j) 1) =
@@ -448,9 +459,9 @@ theorem morseContinuationMap_single_circleCosTwoMinCrit_add_pi (j : Fin 2) :
   morseContinuationMap_circleCylinderField_add_pi_single hρ h0 h1 hδ hT
     (by simp [coe_circleCosTwoMinCrit, circleCosTwoMin_add_pi, add_assoc])
 
-/-- **A third of a turn agrees with the tracked maxima.** For the path `r = r₀ + (π / 3) ρ`, the
-mod-two continuation map sends the maximum `p_j(r₀)` to the maximum `p_j(r₀ + π / 3)` tracked from
-it: in the tracked labels it is the identity. -/
+/-- *A third of a turn agrees with the tracked maxima.* For the path $`r = r_0 + (\pi / 3) \rho`,
+the mod-two continuation map sends the maximum $`p_j(r_0)` to the maximum $`p_j(r_0 + \pi / 3)`
+tracked from it: in the tracked labels it is the identity. -/
 theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three
     (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + π / 3))
@@ -460,9 +471,9 @@ theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three
   morseContinuationMap_circleCylinderField_add_mul_single hρ h0 h1 hδ hT (n := 0)
     (by simp [abs_of_pos, pi_pos]) (by simp [coe_circleCosTwoMaxCrit, circleCosTwoMax_add_coe])
 
-/-- **A third of a turn agrees with the tracked minima.** For the path `r = r₀ + (π / 3) ρ`, the
-mod-two continuation map sends the minimum `q_j(r₀)` to the minimum `q_j(r₀ + π / 3)` tracked from
-it: in the tracked labels it is the identity. -/
+/-- *A third of a turn agrees with the tracked minima.* For the path $`r = r_0 + (\pi / 3) \rho`,
+the mod-two continuation map sends the minimum $`q_j(r_0)` to the minimum $`q_j(r_0 + \pi / 3)`
+tracked from it: in the tracked labels it is the identity. -/
 theorem morseContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three
     (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + π / 3))
@@ -472,10 +483,10 @@ theorem morseContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three
   morseContinuationMap_circleCylinderField_add_mul_single hρ h0 h1 hδ hT (n := 0)
     (by simp [abs_of_pos, pi_pos]) (by simp [coe_circleCosTwoMinCrit, circleCosTwoMin_add_coe])
 
-/-- The concatenation of the third-turns `r₀ + (π / 3) ρ` and `r₀ + π / 3 + (π / 3) ρ`, run at
-double speed on `[0, 1/2]` and `[1/2, 1]`, is `r₀` on `(0, 1/6]`, `r₀ + 2 π / 3` on `[5/6, 1)`, and
-continuous: at `t = 1/2` both pieces equal `r₀ + π / 3`. Its residual rotation is
-`2 π / 3 - π = -π / 3`. -/
+/-- The concatenation of the third-turns $`r_0 + (\pi / 3) \rho` and
+$`r_0 + \pi / 3 + (\pi / 3) \rho`, run at double speed on $`[0, 1/2]` and $`[1/2, 1]`, is {lean}`r₀`
+on $`(0, 1/6]`, $`r_0 + 2 \pi / 3` on $`[5/6, 1)`, and continuous: at $`t = 1/2` both pieces equal
+$`r_0 + \pi / 3`. Its residual rotation is $`2 \pi / 3 - \pi = -\pi / 3`. -/
 private theorem morseContinuationMap_circleCylinderField_add_two_mul_pi_div_three_single
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r₀)}
     {q : criticalPoints 𝓘(ℝ) (circleCosTwo δ (r₀ + 2 * π / 3))}
@@ -501,13 +512,13 @@ private theorem morseContinuationMap_circleCylinderField_add_two_mul_pi_div_thre
       h1 _ (by linarith [ht.1] : 2 / 3 ≤ 2 * t - 1)]
     ring
 
-/-- **The concatenation of two third-turns exchanges the tracked maxima.** For the concatenation of
-the third-turns `Γ₁ = r₀ + (π / 3) ρ` and `Γ₂ = r₀ + π / 3 + (π / 3) ρ`, run at double speed on
-`[0, 1/2]` and `[1/2, 1]`, the mod-two continuation map sends the maximum `p_j(r₀)` to the maximum
-`p_{j + 1}(r₀ + 2 π / 3)`, not to the maximum `p_j(r₀ + 2 π / 3)` tracked from it. Each third-turn
-agrees with the tracked labels
-(`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`), but
-their concatenation exchanges them: continuation maps do not compose strictly. -/
+/-- *The concatenation of two third-turns exchanges the tracked maxima.* For the concatenation of
+the third-turns $`\Gamma_1 = r_0 + (\pi / 3) \rho` and $`\Gamma_2 = r_0 + \pi / 3 + (\pi / 3) \rho`,
+run at double speed on $`[0, 1/2]` and $`[1/2, 1]`, the mod-two continuation map sends the maximum
+$`p_j(r_0)` to the maximum $`p_{j + 1}(r_0 + 2 \pi / 3)`, not to the maximum $`p_j(r_0 + 2 \pi / 3)`
+tracked from it. Each third-turn agrees with the tracked labels
+({name}`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`), but their
+concatenation exchanges them: continuation maps do not compose strictly. -/
 theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + 2 * π / 3))
       (circleCylinderField δ fun t ↦
@@ -519,10 +530,11 @@ theorem morseContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three
       ← circleCosTwoMax_add_pi, circleCosTwoMax_def, circleCosTwoMax_def]
     exact coe_eq_coe_iff_exists_zsmul.2 ⟨1, by rw [one_zsmul]; ring⟩)
 
-/-- **The concatenation of two third-turns exchanges the tracked minima.** For the concatenation of
-the third-turns `Γ₁ = r₀ + (π / 3) ρ` and `Γ₂ = r₀ + π / 3 + (π / 3) ρ`, run at double speed on
-`[0, 1/2]` and `[1/2, 1]`, the mod-two continuation map sends the minimum `q_j(r₀)` to the minimum
-`q_{j + 1}(r₀ + 2 π / 3)`, not to the minimum `q_j(r₀ + 2 π / 3)` tracked from it. -/
+/-- *The concatenation of two third-turns exchanges the tracked minima.* For the concatenation of
+the third-turns $`\Gamma_1 = r_0 + (\pi / 3) \rho` and $`\Gamma_2 = r_0 + \pi / 3 + (\pi / 3) \rho`,
+run at double speed on $`[0, 1/2]` and $`[1/2, 1]`, the mod-two continuation map sends the minimum
+$`q_j(r_0)` to the minimum $`q_{j + 1}(r_0 + 2 \pi / 3)`, not to the minimum $`q_j(r_0 + 2 \pi / 3)`
+tracked from it. -/
 theorem morseContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three (j : Fin 2) :
     morseContinuationMap (circleCosTwo δ r₀) (isMorse_circleCosTwo hδ.ne' (r₀ + 2 * π / 3))
       (circleCylinderField δ fun t ↦

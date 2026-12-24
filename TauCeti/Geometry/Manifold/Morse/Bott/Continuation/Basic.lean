@@ -7,108 +7,120 @@ module
 
 public import TauCeti.Data.ZMod.NegOnePow
 public import TauCeti.Geometry.Manifold.Morse.Bott.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation maps of Bott complexes
 
-Let `f` and `f'` be Morse–Bott functions, with critical components `C` of negative-normal ranks
-`λ_C` and dimensions `dim C`, and `C'` of ranks `λ'_C'` and dimensions `dim C'`, and let
-`TauCeti.BottChainData` record their Bott complexes. A homotopy from `f` to `f'` gives spaces
-`𝓝(C, D')` of continuation trajectories from a component `C` of `f` to a component `D'` of `f'`:
-solutions of the negative gradient flow of the homotopy, with no translation to divide by. They
-have dimension `n_CD' = λ_C - λ'_D' + dim C` (`TauCeti.bottContinuationDim`). The continuation
-pushforward `Q_CD'` sends a chain `σ` on `C` to the endpoint pushforward of the trajectory-first
-fibre product `𝓝(C, D') ×_C σ`, of dimension `dim σ + λ_C - λ'_D'`. This file proves that these
-pushforwards assemble into a chain map between the two Bott complexes.
+Let $`f` and $`f'` be Morse–Bott functions, with critical components $`C` of negative-normal ranks
+$`\lambda_C` and dimensions $`\dim C`, and $`C'` of ranks $`\lambda'_{C'}` and dimensions
+$`\dim C'`, and let {name}`TauCeti.BottChainData` record their Bott complexes. A homotopy from $`f`
+to $`f'` gives spaces $`\mathcal{N}(C, D')` of continuation trajectories from a component $`C` of
+$`f` to a component $`D'` of $`f'`: solutions of the negative gradient flow of the homotopy, with no
+translation to divide by. They have dimension $`n_{CD'} = \lambda_C - \lambda'_{D'} + \dim C`
+({forward}`TauCeti.bottContinuationDim`). The continuation pushforward $`Q_{CD'}` sends a chain
+$`\sigma` on $`C` to the endpoint pushforward of the trajectory-first fibre product
+$`\mathcal{N}(C, D') \times_C \sigma`, of dimension $`\dim \sigma + \lambda_C - \lambda'_{D'}`. This
+file proves that these pushforwards assemble into a chain map between the two Bott complexes.
 
-**The cobordism function.** The signs are those of the Bott complex of the function
-`F(x, s) = f_s(x) + h(s)` on `M × [0, 1]`, where `f_s` is the homotopy, constant near the ends, and
-`h` has a maximum at `0`, a minimum at `1` and decreases steeply enough in between that `F` has no
-critical points there. Its critical components are the `C × {0}`, of rank `λ_C + 1`
-(`TauCeti.bottCylinderRank`), and the `D' × {1}`, of rank `λ'_D'`; its Bott trajectories from
-`C × {0}` to `D' × {1}` correspond to the continuation trajectories, and no trajectory goes from
-`M × {1}` back to `M × {0}`. Orient the negative normal bundle of
-`C × {0}` as `ν⁻_C ⊕ ℝ_s`, the direction `∂_s` last. Moving `ℝ_s` past `T C` in the unstable
-orientation `det ν⁻ ⊗ det T C` multiplies the pushforwards along the trajectories inside
-`M × {0}` by `(-1)^dim C`. The face relation of the Bott data of the cobordism function at
-`(C × {0}, D' × {1})` is then the **face relation of the continuation pushforwards**
-(`TauCeti.BottChainData.Continuation`):
+*The cobordism function.* The signs are those of the Bott complex of the function
+$`F(x, s) = f_s(x) + h(s)` on $`M \times [0, 1]`, where $`f_s` is the homotopy, constant near the
+ends, and $`h` has a maximum at $`0`, a minimum at $`1` and decreases steeply enough in between that
+$`F` has no critical points there. Its critical components are the $`C \times \{0\}`, of rank
+$`\lambda_C + 1` ({forward}`TauCeti.bottCylinderRank`), and the $`D' \times \{1\}`, of rank
+$`\lambda'_{D'}`; its Bott trajectories from $`C \times \{0\}` to $`D' \times \{1\}` correspond to
+the continuation trajectories, and no trajectory goes from $`M \times \{1\}` back to
+$`M \times \{0\}`. Orient the negative normal bundle of $`C \times \{0\}` as
+$`\nu^-_C \oplus \mathbb{R}_s`, the direction $`\partial_s` last. Moving $`\mathbb{R}_s` past $`T C`
+in the unstable orientation $`\det \nu^- \otimes \det T C` multiplies the pushforwards along the
+trajectories inside $`M \times \{0\}` by $`(-1)^{\dim C}`. The face relation of the Bott data of the
+cobordism function at $`(C \times \{0\}, D' \times \{1\})` is then the *face relation of the
+continuation pushforwards* ({forward}`TauCeti.BottChainData.Continuation`):
 
-`∂' Q_CD' = (-1)^(λ_C - λ'_D') Q_CD' ∂ + ∑_E (-1)^s_CED' Q_ED' P_CE`
-`  + ∑_E' (-1)^t_CE'D' P'_E'D' Q_CE'`.
+$`\partial' Q_{CD'} = (-1)^{\lambda_C - \lambda'_{D'}} Q_{CD'} \partial + \sum_E (-1)^{s_{CED'}} Q_{ED'} P_{CE}`
+$`\quad + \sum_{E'} (-1)^{t_{CE'D'}} P'_{E'D'} Q_{CE'}`.
 
-The first term is the input-boundary face, the second the faces where a trajectory of `f` breaks
-off at the start, through a component `E` of `f`, and the third those where a trajectory of `f'`
-breaks off at the end, through a component `E'` of `f'`. The exponents `s_CED'`
-(`TauCeti.bottContinuationSourceFaceExponent`) and `t_CE'D'`
-(`TauCeti.bottContinuationTargetFaceExponent`) are the broken-face exponents
-`TauCeti.bottBrokenFaceExponent` of the cobordism function, the first plus `dim C`
-(`TauCeti.bottBrokenFaceExponent_bottCylinderRank_inl_inl_inr`,
-`TauCeti.bottBrokenFaceExponent_bottCylinderRank_inl_inr_inr`).
+The first term is the input-boundary face, the second the faces where a trajectory of $`f` breaks
+off at the start, through a component $`E` of $`f`, and the third those where a trajectory of $`f'`
+breaks off at the end, through a component $`E'` of $`f'`. The exponents $`s_{CED'}`
+({forward}`TauCeti.bottContinuationSourceFaceExponent`) and $`t_{CE'D'}`
+({forward}`TauCeti.bottContinuationTargetFaceExponent`) are the broken-face exponents
+{name}`TauCeti.bottBrokenFaceExponent` of the cobordism function, the first plus $`\dim C`
+({forward}`TauCeti.bottBrokenFaceExponent_bottCylinderRank_inl_inl_inr`,
+{forward}`TauCeti.bottBrokenFaceExponent_bottCylinderRank_inl_inr_inr`).
 
-**The chain map.** The signed continuation correspondence is `Ψ_CD' = (-1)^ψ_CD' Q_CD'`, with
-`ψ_CD' = λ_C + (λ'_D' + 1) n_CD'` (`TauCeti.bottContinuationExponent`): the sign `(-1)^λ_C` times
-the correspondence `(-1)^g` of the cobordism function. Its total is the **continuation map**
-`TauCeti.BottChainData.Continuation.map`, whose component in `D'` is `∑_C Ψ_CD'`. It intertwines
-the Bott differentials, `D' Ψ = Ψ D` (`TauCeti.BottChainData.Continuation.differential_map`).
-Componentwise it is the identity
-`(-1)^λ'_D' ∂' Ψ_CD' + ∑_E' F'_E'D' Ψ_CE' = (-1)^λ_C Ψ_CD' ∂ + ∑_E Ψ_ED' F_CE`
-(`TauCeti.BottChainData.Continuation.boundary_comp_correspondence_add`), whose signs reduce to
-two parity identities (`TauCeti.negOnePow_bottContinuationSourceFaceExponent` and
-`TauCeti.negOnePow_bottContinuationTargetFaceExponent`).
-Conversely, a family of maps satisfying this component identity is the family of correspondences
-of unique continuation pushforwards (`TauCeti.BottChainData.Continuation.ofCorrespondence`), so a
-continuation is determined by its correspondences
-(`TauCeti.BottChainData.Continuation.ext_correspondence`).
-If the pushforwards shift the chain degree by `λ_C - λ'_D'`, the continuation map preserves the
-total degree, and it is a morphism of Bott chain complexes
-(`TauCeti.BottChainData.Continuation.chainMap`).
+*The chain map.* The signed continuation correspondence is
+$`\Psi_{CD'} = (-1)^{\psi_{CD'}} Q_{CD'}`, with
+$`\psi_{CD'} = \lambda_C + (\lambda'_{D'} + 1) n_{CD'}`
+({forward}`TauCeti.bottContinuationExponent`): the sign $`(-1)^{\lambda_C}` times the correspondence
+$`(-1)^g` of the cobordism function. Its total is the *continuation map*
+{forward}`TauCeti.BottChainData.Continuation.map`, whose component in $`D'` is $`\sum_C \Psi_{CD'}`.
+It intertwines the Bott differentials, $`D' \Psi = \Psi D`
+({forward}`TauCeti.BottChainData.Continuation.differential_map`). Componentwise it is the identity
+$`(-1)^{\lambda'_{D'}} \partial' \Psi_{CD'} + \sum_{E'} F'_{E'D'} \Psi_{CE'} = (-1)^{\lambda_C} \Psi_{CD'} \partial + \sum_E \Psi_{ED'} F_{CE}`
+({forward}`TauCeti.BottChainData.Continuation.boundary_comp_correspondence_add`), whose signs reduce
+to two parity identities ({forward}`TauCeti.negOnePow_bottContinuationSourceFaceExponent` and
+{forward}`TauCeti.negOnePow_bottContinuationTargetFaceExponent`). Conversely, a family of maps
+satisfying this component identity is the family of correspondences of unique continuation
+pushforwards ({forward}`TauCeti.BottChainData.Continuation.ofCorrespondence`), so a continuation is
+determined by its correspondences
+({forward}`TauCeti.BottChainData.Continuation.ext_correspondence`). If the pushforwards shift the
+chain degree by $`\lambda_C - \lambda'_{D'}`, the continuation map preserves the total degree, and
+it is a morphism of Bott chain complexes ({forward}`TauCeti.BottChainData.Continuation.chainMap`).
 
-Conversely the boundaries and pushforwards of `B` and `B'` together with the continuation
+Conversely the boundaries and pushforwards of $`B` and $`B'` together with the continuation
 pushforwards are Bott data of the cobordism function on the components of both
-(`TauCeti.BottChainData.Continuation.cylinder`), whose face relation at `(C × {0}, D' × {1})` is
-that of the continuation pushforwards. Its Bott differential is the mapping cone of `Ψ`: at
-`D' × {1}` it is `D'` plus `Ψ` applied to the chains `(-1)^λ_C x_C` on `M × {0}`
-(`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inr`), and at `M × {0}` it is
-the Bott differential of `B` with its degrees shifted by one
-(`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inl`). The chain map identity
-is the vanishing of the off-diagonal block of its square.
+({forward}`TauCeti.BottChainData.Continuation.cylinder`), whose face relation at
+$`(C \times \{0\}, D' \times \{1\})` is that of the continuation pushforwards. Its Bott differential
+is the mapping cone of $`\Psi`: at $`D' \times \{1\}` it is $`D'` plus $`\Psi` applied to the chains
+$`(-1)^{\lambda_C} x_C` on $`M \times \{0\}`
+({forward}`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inr`), and at
+$`M \times \{0\}` it is the Bott differential of $`B` with its degrees shifted by one
+({forward}`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inl`). The chain map
+identity is the vanishing of the off-diagonal block of its square.
 
-**The identity continuation.** For the constant homotopy from `f` to itself, the continuation
-trajectories from `C` to `C` are the constant ones, so `𝓝(C, C) = C`, oriented by
-`(-1)^(λ_C + dim C (λ_C + 1))` relative to `C` in the convention above, and those between distinct
-components come in families of translates whose pushforwards vanish. These pushforwards satisfy the
-face relation for all Bott data (`TauCeti.BottChainData.Continuation.refl`), and their continuation
-map is the identity (`TauCeti.BottChainData.Continuation.map_refl`): the signs are consistent.
+*The identity continuation.* For the constant homotopy from $`f` to itself, the continuation
+trajectories from $`C` to $`C` are the constant ones, so $`\mathcal{N}(C, C) = C`, oriented by
+$`(-1)^{\lambda_C + \dim C (\lambda_C + 1)}` relative to $`C` in the convention above, and those
+between distinct components come in families of translates whose pushforwards vanish. These
+pushforwards satisfy the face relation for all Bott data
+({forward}`TauCeti.BottChainData.Continuation.refl`), and their continuation map is the identity
+({forward}`TauCeti.BottChainData.Continuation.map_refl`): the signs are consistent.
 
 ## Main definitions
 
-* `TauCeti.bottCylinderRank`: the negative-normal ranks of the cobordism function.
-* `TauCeti.bottContinuationDim`, `TauCeti.bottContinuationExponent`: the dimension `n_CD'` of the
-  continuation trajectories and the exponent `ψ_CD'` of the sign of the continuation
-  correspondence.
-* `TauCeti.bottContinuationSourceFaceExponent`, `TauCeti.bottContinuationTargetFaceExponent`: the
-  exponents of the broken faces at the start and at the end.
-* `TauCeti.BottChainData.Continuation`: continuation pushforwards between two Bott data,
+* {forward}`TauCeti.bottCylinderRank`: the negative-normal ranks of the cobordism function.
+* {forward}`TauCeti.bottContinuationDim`, {forward}`TauCeti.bottContinuationExponent`: the dimension
+  $`n_{CD'}` of the continuation trajectories and the exponent $`\psi_{CD'}` of the sign of the
+  continuation correspondence.
+* {forward}`TauCeti.bottContinuationSourceFaceExponent`,
+  {forward}`TauCeti.bottContinuationTargetFaceExponent`: the exponents of the broken faces at the
+  start and at the end.
+* {forward}`TauCeti.BottChainData.Continuation`: continuation pushforwards between two Bott data,
   satisfying the face relation.
-* `TauCeti.BottChainData.Continuation.correspondence`, `TauCeti.BottChainData.Continuation.map`:
-  the signed continuation correspondences and the continuation map.
-* `TauCeti.BottChainData.Continuation.ofCorrespondence`: the continuation with given
+* {forward}`TauCeti.BottChainData.Continuation.correspondence`,
+  {forward}`TauCeti.BottChainData.Continuation.map`: the signed continuation correspondences and the
+  continuation map.
+* {forward}`TauCeti.BottChainData.Continuation.ofCorrespondence`: the continuation with given
   correspondences.
-* `TauCeti.BottChainData.Continuation.chainMap`: the morphism of Bott chain complexes.
-* `TauCeti.BottChainData.Continuation.refl`: the identity continuation.
-* `TauCeti.BottChainData.Continuation.cylinder`: the Bott data of the cobordism function.
+* {forward}`TauCeti.BottChainData.Continuation.chainMap`: the morphism of Bott chain complexes.
+* {forward}`TauCeti.BottChainData.Continuation.refl`: the identity continuation.
+* {forward}`TauCeti.BottChainData.Continuation.cylinder`: the Bott data of the cobordism function.
 
 ## Main results
 
-* `TauCeti.negOnePow_bottContinuationSourceFaceExponent`,
-  `TauCeti.negOnePow_bottContinuationTargetFaceExponent`: the parity identities.
-* `TauCeti.BottChainData.Continuation.differential_map`: the continuation map is a chain map.
-* `TauCeti.BottChainData.Continuation.map_refl`, `TauCeti.BottChainData.Continuation.chainMap_refl`:
-  the identity continuation induces the identity.
-* `TauCeti.BottChainData.Continuation.differential_cylinder_apply_inl`,
-  `TauCeti.BottChainData.Continuation.differential_cylinder_apply_inr`: the Bott differential of
-  the cobordism function is the mapping cone of the continuation map.
+* {forward}`TauCeti.negOnePow_bottContinuationSourceFaceExponent`,
+  {forward}`TauCeti.negOnePow_bottContinuationTargetFaceExponent`: the parity identities.
+* {forward}`TauCeti.BottChainData.Continuation.differential_map`: the continuation map is a chain
+  map.
+* {forward}`TauCeti.BottChainData.Continuation.map_refl`,
+  {forward}`TauCeti.BottChainData.Continuation.chainMap_refl`: the identity continuation induces the
+  identity.
+* {forward}`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inl`,
+  {forward}`TauCeti.BottChainData.Continuation.differential_cylinder_apply_inr`: the Bott
+  differential of the cobordism function is the mapping cone of the continuation map.
 
 ## References
 
@@ -129,9 +141,9 @@ section Signs
 
 variable {ι ι' : Type*} (rank : ι → ℕ) (rank' : ι' → ℕ) (dim : ι → ℕ) (dim' : ι' → ℕ)
 
-/-- **The negative-normal ranks of the cobordism function**: a component `C × {0}` at the start
-has rank `λ_C + 1`, since the direction of the cobordism is unstable there, and a component
-`D' × {1}` at the end has rank `λ'_D'`. -/
+/-- *The negative-normal ranks of the cobordism function*: a component $`C \times \{0\}` at the
+start has rank $`\lambda_C + 1`, since the direction of the cobordism is unstable there, and a
+component $`D' \times \{1\}` at the end has rank $`\lambda'_{D'}`. -/
 def bottCylinderRank : ι ⊕ ι' → ℕ := Sum.elim (fun C ↦ rank C + 1) rank'
 
 @[simp]
@@ -142,17 +154,17 @@ theorem bottCylinderRank_inl (C : ι) : bottCylinderRank rank rank' (.inl C) = r
 theorem bottCylinderRank_inr (D : ι') : bottCylinderRank rank rank' (.inr D) = rank' D :=
   (rfl)
 
-/-- **The dimension of the space of continuation trajectories** from the component `C` of `f` to
-the component `D` of `f'`, `n_CD = λ_C - λ'_D + dim C`. -/
+/-- *The dimension of the space of continuation trajectories* from the component {lean}`C` of $`f`
+to the component {lean}`D` of $`f'`, $`n_{CD} = \lambda_C - \lambda'_D + \dim C`. -/
 def bottContinuationDim (C : ι) (D : ι') : ℤ := rank C - rank' D + dim C
 
 theorem bottContinuationDim_def (C : ι) (D : ι') :
     bottContinuationDim rank rank' dim C D = rank C - rank' D + dim C :=
   (rfl)
 
-/-- **The exponent of the sign of the continuation correspondence** from `C` to `D`,
-`ψ_CD = λ_C + (λ'_D + 1) n_CD`: the signed continuation correspondence is `(-1)^ψ_CD` times the
-endpoint pushforward of the trajectory-first fibre product. -/
+/-- *The exponent of the sign of the continuation correspondence* from {lean}`C` to {lean}`D`,
+$`\psi_{CD} = \lambda_C + (\lambda'_D + 1) n_{CD}`: the signed continuation correspondence is
+$`(-1)^{\psi_{CD}}` times the endpoint pushforward of the trajectory-first fibre product. -/
 def bottContinuationExponent (C : ι) (D : ι') : ℤ :=
   rank C + (rank' D + 1) * bottContinuationDim rank rank' dim C D
 
@@ -161,11 +173,12 @@ theorem bottContinuationExponent_def (C : ι) (D : ι') :
       rank C + (rank' D + 1) * bottContinuationDim rank rank' dim C D :=
   (rfl)
 
-/-- **The exponent of the sign of the broken face at the start** through the component `E` of
-`f`, of the continuation trajectories from `C` to `D`:
-`dim C + a + e (λ_E + 1) + a b + e (a + b) + e`, with `a = m_CE`, `b = n_ED` and `e = dim E`. It
-is the broken-face exponent of the cobordism function, in which `E × {0}` has rank `λ_E + 1`, plus
-the sign `dim C` of the pushforward along the trajectories of `f` inside `M × {0}`. -/
+/-- *The exponent of the sign of the broken face at the start* through the component {lean}`E` of
+$`f`, of the continuation trajectories from {lean}`C` to {lean}`D`:
+$`\dim C + a + e (\lambda_E + 1) + a b + e (a + b) + e`, with $`a = m_{CE}`, $`b = n_{ED}` and
+$`e = \dim E`. It is the broken-face exponent of the cobordism function, in which $`E \times \{0\}`
+has rank $`\lambda_E + 1`, plus the sign {lean}`dim C` of the pushforward along the trajectories of
+$`f` inside $`M \times \{0\}`. -/
 def bottContinuationSourceFaceExponent (C E : ι) (D : ι') : ℤ :=
   dim C + bottTrajectoryDim rank dim C E + dim E * (rank E + 1) +
     bottTrajectoryDim rank dim C E * bottContinuationDim rank rank' dim E D +
@@ -179,10 +192,10 @@ theorem bottContinuationSourceFaceExponent_def (C E : ι) (D : ι') :
         dim E :=
   (rfl)
 
-/-- **The exponent of the sign of the broken face at the end** through the component `E` of `f'`,
-of the continuation trajectories from `C` to `D`:
-`a + e λ'_E + a b + e (a + b) + e`, with `a = n_CE`, `b = m'_ED` and `e = dim E`. It is the
-broken-face exponent of the cobordism function. -/
+/-- *The exponent of the sign of the broken face at the end* through the component {lean}`E` of
+$`f'`, of the continuation trajectories from {lean}`C` to {lean}`D`:
+$`a + e \lambda'_E + a b + e (a + b) + e`, with $`a = n_{CE}`, $`b = m'_{ED}` and $`e = \dim E`. It
+is the broken-face exponent of the cobordism function. -/
 def bottContinuationTargetFaceExponent (C : ι) (E D : ι') : ℤ :=
   bottContinuationDim rank rank' dim C E + dim' E * rank' E +
     bottContinuationDim rank rank' dim C E * bottTrajectoryDim rank' dim' E D +
@@ -196,8 +209,8 @@ theorem bottContinuationTargetFaceExponent_def (C : ι) (E D : ι') :
         dim' E :=
   (rfl)
 
-/-- The Bott trajectories of the cobordism function from `C × {0}` to `D × {1}` are the
-continuation trajectories: `m = n_CD`. -/
+/-- The Bott trajectories of the cobordism function from $`C \times \{0\}` to $`D \times \{1\}` are
+the continuation trajectories: $`m = n_{CD}`. -/
 @[simp]
 theorem bottTrajectoryDim_bottCylinderRank_inl_inr (C : ι) (D : ι') :
     bottTrajectoryDim (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C) (.inr D) =
@@ -208,8 +221,8 @@ theorem bottTrajectoryDim_bottCylinderRank_inl_inr (C : ι) (D : ι') :
   ring
 
 /-- The broken face at the start of the continuation trajectories is a broken face of the
-cobordism function, through a component `E × {0}`, up to the sign `(-1)^dim C` of the
-pushforward along the trajectories of `f`. -/
+cobordism function, through a component $`E \times \{0\}`, up to the sign {lean}`(-1)^dim C` of the
+pushforward along the trajectories of $`f`. -/
 theorem bottBrokenFaceExponent_bottCylinderRank_inl_inl_inr (C E : ι) (D : ι') :
     bottBrokenFaceExponent (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C) (.inl E)
         (.inr D) + dim C =
@@ -220,7 +233,7 @@ theorem bottBrokenFaceExponent_bottCylinderRank_inl_inl_inr (C E : ι) (D : ι')
   ring
 
 /-- The broken face at the end of the continuation trajectories is a broken face of the
-cobordism function, through a component `E × {1}`. -/
+cobordism function, through a component $`E \times \{1\}`. -/
 @[simp]
 theorem bottBrokenFaceExponent_bottCylinderRank_inl_inr_inr (C : ι) (E D : ι') :
     bottBrokenFaceExponent (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C) (.inr E)
@@ -231,8 +244,8 @@ theorem bottBrokenFaceExponent_bottCylinderRank_inl_inr_inr (C : ι) (E D : ι')
   push_cast
   ring
 
-/-- The trajectories of the cobordism function inside `M × {0}` shift the chain degree as those
-of `f`. -/
+/-- The trajectories of the cobordism function inside $`M \times \{0\}` shift the chain degree as
+those of $`f`. -/
 @[simp]
 theorem bottDegreeShift_bottCylinderRank_inl_inl (C E : ι) :
     bottDegreeShift (bottCylinderRank rank rank') (.inl C) (.inl E) = bottDegreeShift rank C E := by
@@ -240,7 +253,7 @@ theorem bottDegreeShift_bottCylinderRank_inl_inl (C E : ι) :
   push_cast
   ring
 
-/-- The continuation trajectories shift the chain degree by `λ_C - λ'_D`. -/
+/-- The continuation trajectories shift the chain degree by $`\lambda_C - \lambda'_D`. -/
 @[simp]
 theorem bottDegreeShift_bottCylinderRank_inl_inr (C : ι) (D : ι') :
     bottDegreeShift (bottCylinderRank rank rank') (.inl C) (.inr D) = rank C - rank' D := by
@@ -254,8 +267,9 @@ theorem bottDegreeShift_bottCylinderRank_inr_inr (C D : ι') :
       bottDegreeShift rank' C D := by
   simp only [bottDegreeShift_def, bottCylinderRank_inr]
 
-/-- A broken face of the cobordism function inside `M × {0}` through `E × {0}` has the
-broken-face exponent of `f` plus `dim E`, since the rank of `E × {0}` is `λ_E + 1`. -/
+/-- A broken face of the cobordism function inside $`M \times \{0\}` through $`E \times \{0\}` has
+the broken-face exponent of $`f` plus {lean}`dim E`, since the rank of $`E \times \{0\}` is
+$`\lambda_E + 1`. -/
 @[simp]
 theorem bottBrokenFaceExponent_bottCylinderRank_inl_inl_inl (C E D : ι) :
     bottBrokenFaceExponent (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C) (.inl E)
@@ -279,8 +293,8 @@ theorem bottCorrespondenceExponent_bottCylinderRank_inr_inr (E D : ι') :
   simp only [bottCorrespondenceExponent_def, bottTrajectoryDim_def, bottCylinderRank_inr,
     Sum.elim_inr]
 
-/-- The correspondence of the cobordism function from `C × {0}` to `D × {1}` is
-`(-1)^λ_C` times the continuation correspondence: `ψ_CD = λ_C + g_CD`. -/
+/-- The correspondence of the cobordism function from $`C \times \{0\}` to $`D \times \{1\}` is
+$`(-1)^{\lambda_C}` times the continuation correspondence: $`\psi_{CD} = \lambda_C + g_{CD}`. -/
 theorem bottContinuationExponent_eq_add_bottCorrespondenceExponent (C : ι) (D : ι') :
     bottContinuationExponent rank rank' dim C D =
       rank C + bottCorrespondenceExponent (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C)
@@ -288,8 +302,9 @@ theorem bottContinuationExponent_eq_add_bottCorrespondenceExponent (C : ι) (D :
   rw [bottCorrespondenceExponent_def, bottTrajectoryDim_bottCylinderRank_inl_inr,
     bottContinuationExponent_def, bottCylinderRank_inr]
 
-/-- The correspondence of the cobordism function from `C × {0}` to `E × {0}`, along the
-pushforward `(-1)^dim C P_CE`, is `-(-1)^(λ_C + λ_E)` times the correspondence of `f`. -/
+/-- The correspondence of the cobordism function from $`C \times \{0\}` to $`E \times \{0\}`, along
+the pushforward $`(-1)^{\dim C} P_{CE}`, is $`-(-1)^{\lambda_C + \lambda_E}` times the
+correspondence of $`f`. -/
 theorem negOnePow_bottCorrespondenceExponent_bottCylinderRank_inl_inl (C E : ι) :
     (bottCorrespondenceExponent (bottCylinderRank rank rank') (Sum.elim dim dim') (.inl C)
         (.inl E)).negOnePow * (dim C : ℤ).negOnePow =
@@ -301,11 +316,11 @@ theorem negOnePow_bottCorrespondenceExponent_bottCylinderRank_inl_inl (C E : ι)
   push_cast
   exact ⟨dim C - rank E - 1, by ring⟩
 
-/-- **The parity at the start**: with `ψ` the continuation exponents and `g` the correspondence
-exponents of `f`,
-`(-1)^λ'_D (-1)^ψ_CD (-1)^s_CED = (-1)^ψ_ED (-1)^g_CE`.
+/-- *The parity at the start*: with $`\psi` the continuation exponents and $`g` the correspondence
+exponents of $`f`,
+$`(-1)^{\lambda'_D} (-1)^{\psi_{CD}} (-1)^{s_{CED}} = (-1)^{\psi_{ED}} (-1)^{g_{CE}}`.
 It makes the broken faces at the start of the continuation trajectories the composites
-`Ψ_ED F_CE`. -/
+$`\Psi_{ED} F_{CE}`. -/
 theorem negOnePow_bottContinuationSourceFaceExponent (C E : ι) (D : ι') :
     (rank' D : ℤ).negOnePow * (bottContinuationExponent rank rank' dim C D).negOnePow *
         (bottContinuationSourceFaceExponent rank rank' dim C E D).negOnePow =
@@ -321,11 +336,11 @@ theorem negOnePow_bottContinuationSourceFaceExponent (C E : ι) (D : ι') :
   revert c e d x y
   decide
 
-/-- **The parity at the end**: with `ψ` the continuation exponents and `g'` the correspondence
-exponents of `f'`,
-`(-1)^λ'_D (-1)^ψ_CD (-1)^t_CED = -(-1)^g'_ED (-1)^ψ_CE`.
+/-- *The parity at the end*: with $`\psi` the continuation exponents and $`g'` the correspondence
+exponents of $`f'`,
+$`(-1)^{\lambda'_D} (-1)^{\psi_{CD}} (-1)^{t_{CED}} = -(-1)^{g'_{ED}} (-1)^{\psi_{CE}}`.
 It makes the broken faces at the end of the continuation trajectories cancel the composites
-`F'_ED Ψ_CE`. -/
+$`F'_{ED} \Psi_{CE}`. -/
 theorem negOnePow_bottContinuationTargetFaceExponent (C : ι) (E D : ι') :
     (rank' D : ℤ).negOnePow * (bottContinuationExponent rank rank' dim C D).negOnePow *
         (bottContinuationTargetFaceExponent rank rank' dim dim' C E D).negOnePow =
@@ -341,10 +356,10 @@ theorem negOnePow_bottContinuationTargetFaceExponent (C : ι) (E D : ι') :
   revert c e d x y
   decide
 
-/-- **The parity of the identity continuation**: if the constant continuation trajectories from
-`C` to `C` carry the sign `(-1)^(λ_C + dim C (λ_C + 1))`, the broken face at the start through `D`
-and the broken face at the end through `C` of the continuation trajectories from `C` to `D` carry
-opposite signs. -/
+/-- *The parity of the identity continuation*: if the constant continuation trajectories from
+{lean}`C` to {lean}`C` carry the sign $`(-1)^{\lambda_C + \dim C (\lambda_C + 1)}`, the broken face
+at the start through {lean}`D` and the broken face at the end through {lean}`C` of the continuation
+trajectories from {lean}`C` to {lean}`D` carry opposite signs. -/
 theorem negOnePow_bottContinuationSourceFaceExponent_self (C D : ι) :
     (bottContinuationSourceFaceExponent rank rank dim C D D +
         (rank D + dim D * (rank D + 1))).negOnePow =
@@ -360,8 +375,8 @@ theorem negOnePow_bottContinuationSourceFaceExponent_self (C D : ι) :
   revert c d x y
   decide
 
-/-- The constant continuation trajectories from `C` to `C` carry the sign of the continuation
-correspondence: `(-1)^ψ_CC (-1)^(λ_C + dim C (λ_C + 1)) = 1`. -/
+/-- The constant continuation trajectories from {lean}`C` to {lean}`C` carry the sign of the
+continuation correspondence: $`(-1)^{\psi_{CC}} (-1)^{\lambda_C + \dim C (\lambda_C + 1)} = 1`. -/
 theorem negOnePow_bottContinuationExponent_self (C : ι) :
     (bottContinuationExponent rank rank dim C C).negOnePow *
         ((rank C : ℤ) + dim C * (rank C + 1)).negOnePow = 1 := by
@@ -377,17 +392,18 @@ variable {ι ι' : Type*} {R : Type*} [Semiring R] [Fintype ι] [Fintype ι'] {M
   {M' : ι' → Type*} [∀ C, AddCommGroup (M C)] [∀ C, Module R (M C)] [∀ D, AddCommGroup (M' D)]
   [∀ D, Module R (M' D)]
 
-/-- **Continuation pushforwards between two Bott data** `B` and `B'`. For each component `C` of
-`B` and `D` of `B'`, the pushforward `Q_CD` along the continuation trajectories from `C` to `D`
-satisfies the face relation of the compactified continuation trajectory spaces: the boundary of
-`Q_CD σ` consists of the input-boundary face `(-1)^(λ_C - λ'_D) Q_CD (∂σ)`, the faces
-`(-1)^s_CED Q_ED P_CE σ` where a trajectory of `B` breaks off at the start through a component `E`
-of `B`, and the faces `(-1)^t_CED P'_ED Q_CE σ` where a trajectory of `B'` breaks off at the end
-through a component `E` of `B'`. This is the face relation of the Bott data of the cobordism
-function at `(C × {0}, D × {1})`. -/
+/-- *Continuation pushforwards between two Bott data* {lean}`B` and {lean}`B'`. For each component
+$`C` of {lean}`B` and $`D` of {lean}`B'`, the pushforward $`Q_{CD}` along the continuation
+trajectories from $`C` to $`D` satisfies the face relation of the compactified continuation
+trajectory spaces: the boundary of $`Q_{CD} \sigma` consists of the input-boundary face
+$`(-1)^{\lambda_C - \lambda'_D} Q_{CD} (\partial \sigma)`, the faces
+$`(-1)^{s_{CED}} Q_{ED} P_{CE} \sigma` where a trajectory of {lean}`B` breaks off at the start
+through a component $`E` of {lean}`B`, and the faces $`(-1)^{t_{CED}} P'_{ED} Q_{CE} \sigma` where a
+trajectory of {lean}`B'` breaks off at the end through a component $`E` of {lean}`B'`. This is the
+face relation of the Bott data of the cobordism function at $`(C \times \{0\}, D \times \{1\})`. -/
 @[ext]
 structure Continuation (B : BottChainData R ι M) (B' : BottChainData R ι' M') where
-  /-- The endpoint pushforward along the continuation trajectories from `C` to `D`. -/
+  /-- The endpoint pushforward along the continuation trajectories from {lean}`C` to {lean}`D`. -/
   pushforward : ∀ C D, M C →ₗ[R] M' D
   boundary_comp_pushforward : ∀ C D, B'.boundary D ∘ₗ pushforward C D =
     ((B.rank C : ℤ) - B'.rank D).negOnePow • (pushforward C D ∘ₗ B.boundary C) +
@@ -400,7 +416,8 @@ namespace Continuation
 
 variable {B : BottChainData R ι M} {B' : BottChainData R ι' M'} (Q : Continuation B B')
 
-/-- **The signed continuation correspondence** `Ψ_CD = (-1)^ψ_CD Q_CD` from `C` to `D`. -/
+/-- *The signed continuation correspondence* $`\Psi_{CD} = (-1)^{\psi_{CD}} Q_{CD}` from {lean}`C`
+to {lean}`D`. -/
 def correspondence (C : ι) (D : ι') : M C →ₗ[R] M' D :=
   (bottContinuationExponent B.rank B'.rank B.dim C D).negOnePow • Q.pushforward C D
 
@@ -409,8 +426,8 @@ theorem correspondence_apply (C : ι) (D : ι') (x : M C) :
       (bottContinuationExponent B.rank B'.rank B.dim C D).negOnePow • Q.pushforward C D x := by
   rw [correspondence, LinearMap.smul_apply]
 
-/-- **The continuation map** from the chains of `B` to those of `B'`: its component in `D` is the
-sum of the correspondences `Ψ_CD` applied to the `C`-components. -/
+/-- *The continuation map* from the chains of {lean}`B` to those of {lean}`B'`: its component in
+$`D` is the sum of the correspondences $`\Psi_{CD}` applied to the $`C`-components. -/
 def map : (∀ C, M C) →ₗ[R] (∀ D, M' D) :=
   LinearMap.pi fun D ↦ ∑ C, Q.correspondence C D ∘ₗ LinearMap.proj C
 
@@ -419,10 +436,10 @@ theorem map_apply (x : ∀ C, M C) (D : ι') : Q.map x D = ∑ C, Q.corresponden
   simp [map, LinearMap.sum_apply]
 
 variable (B B') in
-/-- **The defect of the component identity**: for any family of maps `P_CD` from `C` to `D`, with
-signed correspondences `X_CD = (-1)^ψ_CD P_CD`, the failure of the component identity of the
-continuation chain map for `X` is `(-1)^λ'_D (-1)^ψ_CD` times the failure of the face relation of
-continuation pushforwards for `P`. -/
+/-- *The defect of the component identity*: for any family of maps $`P_{CD}` from {lean}`C` to
+{lean}`D`, with signed correspondences $`X_{CD} = (-1)^{\psi_{CD}} P_{CD}`, the failure of the
+component identity of the continuation chain map for $`X` is $`(-1)^{\lambda'_D} (-1)^{\psi_{CD}}`
+times the failure of the face relation of continuation pushforwards for {lean}`P`. -/
 private theorem componentIdentity_sub_eq (P : ∀ C D, M C →ₗ[R] M' D) (C : ι) (D : ι') :
     ((B'.rank D : ℤ).negOnePow • (B'.boundary D ∘ₗ
           ((bottContinuationExponent B.rank B'.rank B.dim C D).negOnePow • P C D)) +
@@ -472,9 +489,10 @@ private theorem componentIdentity_sub_eq (P : ∀ C D, M C →ₗ[R] M' D) (C : 
   simp only [hX, hY, hZ, Units.neg_smul, Finset.sum_neg_distrib]
   abel
 
-/-- **The component identity of the continuation chain map**: for every component `C` of `B` and
-`D` of `B'`,
-`(-1)^λ'_D ∂' Ψ_CD + ∑_E F'_ED Ψ_CE = (-1)^λ_C Ψ_CD ∂ + ∑_E Ψ_ED F_CE`. -/
+/-- *The component identity of the continuation chain map*: for every component {lean}`C` of
+{lean}`B` and {lean}`D` of {lean}`B'`,
+$`(-1)^{\lambda'_D} \partial' \Psi_{CD} + \sum_E F'_{ED} \Psi_{CE} = (-1)^{\lambda_C} \Psi_{CD} \partial + \sum_E \Psi_{ED} F_{CE}`.
+-/
 theorem boundary_comp_correspondence_add (C : ι) (D : ι') :
     (B'.rank D : ℤ).negOnePow • (B'.boundary D ∘ₗ Q.correspondence C D) +
         ∑ E, B'.correspondence E D ∘ₗ Q.correspondence C E =
@@ -483,7 +501,8 @@ theorem boundary_comp_correspondence_add (C : ι) (D : ι') :
   have h := componentIdentity_sub_eq B B' Q.pushforward C D
   rwa [Q.boundary_comp_pushforward, sub_self, smul_zero, smul_zero, sub_eq_zero] at h
 
-/-- The component identity of the continuation chain map, applied to a chain `x` on `C`. -/
+/-- The component identity of the continuation chain map, applied to a chain {lean}`x` on {lean}`C`.
+-/
 theorem boundary_comp_correspondence_add_apply (C : ι) (D : ι') (x : M C) :
     (B'.rank D : ℤ).negOnePow • B'.boundary D (Q.correspondence C D x) +
         ∑ E, B'.correspondence E D (Q.correspondence C E x) =
@@ -492,8 +511,8 @@ theorem boundary_comp_correspondence_add_apply (C : ι) (D : ι') (x : M C) :
   simpa [LinearMap.sum_apply] using
     LinearMap.congr_fun (Q.boundary_comp_correspondence_add C D) x
 
-/-- **The continuation map is a chain map**: it intertwines the Bott differentials of `B` and
-`B'`. -/
+/-- *The continuation map is a chain map*: it intertwines the Bott differentials of {lean}`B` and
+{lean}`B'`. -/
 theorem differential_map (x : ∀ C, M C) : B'.differential (Q.map x) = Q.map (B.differential x) := by
   funext D
   -- sum the component identity over the components `C` carrying the chains `x C`
@@ -512,12 +531,12 @@ theorem differential_comp_map : B'.differential ∘ₗ Q.map = Q.map ∘ₗ B.di
 
 /-! ### Continuations from their correspondences -/
 
-/-- **The continuation with given correspondences**: a family of maps `X_CD` from `C` to `D`
+/-- *The continuation with given correspondences*: a family of maps $`X_{CD}` from $`C` to $`D`
 satisfying the component identity of a continuation chain map,
-`(-1)^λ'_D ∂' X_CD + ∑_E F'_ED X_CE = (-1)^λ_C X_CD ∂ + ∑_E X_ED F_CE`, is the family of signed
-correspondences of the continuation pushforwards `(-1)^ψ_CD X_CD`
-(`TauCeti.BottChainData.Continuation.correspondence_ofCorrespondence`). This is the converse of
-`TauCeti.BottChainData.Continuation.boundary_comp_correspondence_add`. -/
+$`(-1)^{\lambda'_D} \partial' X_{CD} + \sum_E F'_{ED} X_{CE} = (-1)^{\lambda_C} X_{CD} \partial + \sum_E X_{ED} F_{CE}`,
+is the family of signed correspondences of the continuation pushforwards $`(-1)^{\psi_{CD}} X_{CD}`
+({forward}`TauCeti.BottChainData.Continuation.correspondence_ofCorrespondence`). This is the
+converse of {name}`TauCeti.BottChainData.Continuation.boundary_comp_correspondence_add`. -/
 def ofCorrespondence (X : ∀ C D, M C →ₗ[R] M' D)
     (hX : ∀ C D, (B'.rank D : ℤ).negOnePow • (B'.boundary D ∘ₗ X C D) +
         ∑ E, B'.correspondence E D ∘ₗ X C E =
@@ -539,8 +558,8 @@ theorem ofCorrespondence_pushforward (X : ∀ C D, M C →ₗ[R] M' D)
       (bottContinuationExponent B.rank B'.rank B.dim C D).negOnePow • X C D :=
   (rfl)
 
-/-- The signed correspondences of `TauCeti.BottChainData.Continuation.ofCorrespondence X hX` are
-the maps `X`. -/
+/-- The signed correspondences of {lean}`TauCeti.BottChainData.Continuation.ofCorrespondence X hX`
+are the maps {lean}`X`. -/
 @[simp]
 theorem correspondence_ofCorrespondence (X : ∀ C D, M C →ₗ[R] M' D)
     (hX : ∀ C D, (B'.rank D : ℤ).negOnePow • (B'.boundary D ∘ₗ X C D) +
@@ -550,7 +569,7 @@ theorem correspondence_ofCorrespondence (X : ∀ C D, M C →ₗ[R] M' D)
     (ofCorrespondence X hX).correspondence C D = X C D := by
   rw [correspondence, ofCorrespondence_pushforward, smul_smul, Int.units_mul_self, one_smul]
 
-/-- **Continuations are determined by their correspondences.** -/
+/-- *Continuations are determined by their correspondences.* -/
 theorem ext_correspondence {Q₁ Q₂ : Continuation B B'}
     (h : ∀ C D, Q₁.correspondence C D = Q₂.correspondence C D) : Q₁ = Q₂ := by
   ext1
@@ -570,8 +589,10 @@ section Refl
 
 variable [DecidableEq ι] (B : BottChainData R ι M)
 
-/-- The face relation of the identity continuation, whose pushforward from `C` to `D` is
-`(-1)^(λ_C + dim C (λ_C + 1))` times the identity of `M C` when `C = D`, and `0` otherwise. -/
+/-- The face relation of the identity continuation, whose pushforward from {lean}`C` to {lean}`D` is
+$`(-1)^{\lambda_C + \dim C (\lambda_C + 1)}` times the identity of {lean}`M C` when $`C = D`, and
+$`0` otherwise.
+-/
 private theorem boundary_comp_reflPushforward (C D : ι) :
     B.boundary D ∘ₗ (((B.rank C : ℤ) + B.dim C * (B.rank C + 1)).negOnePow •
         (LinearMap.proj D ∘ₗ LinearMap.single R M C)) =
@@ -606,9 +627,10 @@ private theorem boundary_comp_reflPushforward (C D : ι) :
     rw [Pi.single_eq_same, Pi.single_eq_same, sub_self, Int.negOnePow_zero, one_smul]
   · rw [Pi.single_eq_of_ne' h, Pi.single_eq_of_ne' h, map_zero, smul_zero, smul_zero]
 
-/-- **The identity continuation** of Bott data `B`, the continuation pushforwards of the constant
-homotopy: the constant continuation trajectories from `C` to `C` form a copy of `C` with the sign
-`(-1)^(λ_C + dim C (λ_C + 1))`, and the pushforwards between distinct components vanish. -/
+/-- *The identity continuation* of Bott data {lean}`B`, the continuation pushforwards of the
+constant homotopy: the constant continuation trajectories from $`C` to $`C` form a copy of $`C` with
+the sign $`(-1)^{\lambda_C + \dim C (\lambda_C + 1)}`, and the pushforwards between distinct
+components vanish. -/
 def refl : Continuation B B where
   pushforward C D := ((B.rank C : ℤ) + B.dim C * (B.rank C + 1)).negOnePow •
     (LinearMap.proj D ∘ₗ LinearMap.single R M C)
@@ -620,8 +642,8 @@ theorem refl_pushforward_apply (C D : ι) (x : M C) :
       ((B.rank C : ℤ) + B.dim C * (B.rank C + 1)).negOnePow • Pi.single C x D :=
   (rfl)
 
-/-- The constant continuation trajectories from `C` to `C` form a copy of `C` with the sign
-`(-1)^(λ_C + dim C (λ_C + 1))`. -/
+/-- The constant continuation trajectories from {lean}`C` to {lean}`C` form a copy of {lean}`C` with
+the sign $`(-1)^{\lambda_C + \dim C (\lambda_C + 1)}`. -/
 theorem refl_pushforward_self (C : ι) :
     (refl B).pushforward C C =
       ((B.rank C : ℤ) + B.dim C * (B.rank C + 1)).negOnePow • LinearMap.id :=
@@ -631,8 +653,8 @@ theorem refl_pushforward_self (C : ι) :
 theorem refl_pushforward_of_ne {C D : ι} (h : C ≠ D) : (refl B).pushforward C D = 0 :=
   LinearMap.ext fun x ↦ by simp [Pi.single_eq_of_ne' h]
 
-/-- **The correspondences of the identity continuation** are the identity of `M C` from `C` to
-`C` and vanish between distinct components. -/
+/-- *The correspondences of the identity continuation* are the identity of {lean}`M C` from
+{lean}`C` to {lean}`C` and vanish between distinct components. -/
 @[simp]
 theorem correspondence_refl (C D : ι) :
     (refl B).correspondence C D = LinearMap.proj D ∘ₗ LinearMap.single R M C := by
@@ -644,8 +666,8 @@ theorem correspondence_refl (C D : ι) :
     simp
   · simp [Pi.single_eq_of_ne' h]
 
-/-- **The identity continuation induces the identity**: its continuation map is the identity of
-the chains of `B`. -/
+/-- *The identity continuation induces the identity*: its continuation map is the identity of
+the chains of {lean}`B`. -/
 @[simp]
 theorem map_refl : (refl B).map = LinearMap.id := by
   refine LinearMap.ext fun x ↦ funext fun D ↦ ?_
@@ -667,15 +689,15 @@ variable {ι ι' : Type*} {R : Type*} [Semiring R] [Fintype ι] [Fintype ι'] {N
   {B' : BottChainData R ι' fun D ↦ N (.inr D)} (Q : Continuation B B')
 
 variable (B B') in
-/-- The boundaries of the chains of the cobordism function: those of `B` on `M × {0}` and those
-of `B'` on `M × {1}`. -/
+/-- The boundaries of the chains of the cobordism function: those of {lean}`B` on $`M \times \{0\}`
+and those of {lean}`B'` on $`M \times \{1\}`. -/
 private def cylinderBoundary : ∀ i, N i →ₗ[R] N i
   | .inl C => B.boundary C
   | .inr D => B'.boundary D
 
-/-- The pushforwards of the cobordism function: `(-1)^dim C P_CE` inside `M × {0}`, the
-continuation pushforwards `Q_CD` from `M × {0}` to `M × {1}`, `P'_ED` inside `M × {1}`, and none
-from `M × {1}` back to `M × {0}`. -/
+/-- The pushforwards of the cobordism function: $`(-1)^{\dim C} P_{CE}` inside $`M \times \{0\}`,
+the continuation pushforwards $`Q_{CD}` from $`M \times \{0\}` to $`M \times \{1\}`, $`P'_{ED}`
+inside $`M \times \{1\}`, and none from $`M \times \{1\}` back to $`M \times \{0\}`. -/
 private def cylinderPushforward : ∀ i j, N i →ₗ[R] N j
   | .inl C, .inl E => (B.dim C : ℤ).negOnePow • B.pushforward C E
   | .inl C, .inr D => Q.pushforward C D
@@ -709,10 +731,10 @@ private theorem cylinderBoundary_comp_cylinderPushforward (i j : ι ⊕ ι') :
     simpa only [bottDegreeShift_bottCylinderRank_inr_inr,
       bottBrokenFaceExponent_bottCylinderRank_inr_inr_inr] using B'.boundary_comp_pushforward C D
 
-/-- **The Bott data of the cobordism function** on `M × [0, 1]` built from continuation
-pushforwards between `B` and `B'`: its components are those of `B`, at rank `λ_C + 1`, and those of
-`B'`. Its face relation between a component of `B` and one of `B'` is the face relation of the
-continuation pushforwards. -/
+/-- *The Bott data of the cobordism function* on $`M \times [0, 1]` built from continuation
+pushforwards between {lean}`B` and {lean}`B'`: its components are those of {lean}`B`, at rank
+$`\lambda_C + 1`, and those of {lean}`B'`. Its face relation between a component of {lean}`B` and
+one of {lean}`B'` is the face relation of the continuation pushforwards. -/
 def cylinder : BottChainData R (ι ⊕ ι') N where
   rank := bottCylinderRank B.rank B'.rank
   dim := Sum.elim B.dim B'.dim
@@ -759,8 +781,8 @@ theorem cylinder_pushforward_inr_inr (E D : ι') :
     Q.cylinder.pushforward (.inr E) (.inr D) = B'.pushforward E D :=
   (rfl)
 
-/-- **The continuation correspondences are the off-diagonal block of the cobordism function**:
-its correspondence from `C × {0}` to `D × {1}` is `(-1)^λ_C Ψ_CD`. -/
+/-- *The continuation correspondences are the off-diagonal block of the cobordism function*:
+its correspondence from $`C \times \{0\}` to $`D \times \{1\}` is $`(-1)^{\lambda_C} \Psi_{CD}`. -/
 @[simp]
 theorem correspondence_cylinder_inl_inr (C : ι) (D : ι') :
     Q.cylinder.correspondence (.inl C) (.inr D) =
@@ -770,8 +792,9 @@ theorem correspondence_cylinder_inl_inr (C : ι) (D : ι') :
     bottContinuationExponent_eq_add_bottCorrespondenceExponent (dim' := B'.dim), Int.negOnePow_add,
     ← mul_assoc]
 
-/-- Inside `M × {0}`, the correspondences of the cobordism function are `-(-1)^(λ_C + λ_E)` times
-those of `B`: the Bott complex of `B` with its degrees shifted by one. -/
+/-- Inside $`M \times \{0\}`, the correspondences of the cobordism function are
+$`-(-1)^{\lambda_C + \lambda_E}` times those of {lean}`B`: the Bott complex of {lean}`B` with its
+degrees shifted by one. -/
 @[simp]
 theorem correspondence_cylinder_inl_inl (C E : ι) :
     Q.cylinder.correspondence (.inl C) (.inl E) =
@@ -780,7 +803,8 @@ theorem correspondence_cylinder_inl_inl (C E : ι) :
   simp [BottChainData.correspondence_apply, smul_smul,
     negOnePow_bottCorrespondenceExponent_bottCylinderRank_inl_inl]
 
-/-- Inside `M × {1}`, the correspondences of the cobordism function are those of `B'`. -/
+/-- Inside $`M \times \{1\}`, the correspondences of the cobordism function are those of {lean}`B'`.
+-/
 @[simp]
 theorem correspondence_cylinder_inr_inr (E D : ι') :
     Q.cylinder.correspondence (.inr E) (.inr D) = B'.correspondence E D := by
@@ -795,9 +819,10 @@ theorem correspondence_cylinder_inr_inl (D : ι') (C : ι) :
   rw [BottChainData.correspondence_apply, cylinder_pushforward_inr_inl, LinearMap.zero_apply,
     smul_zero]
 
-/-- **The Bott differential of the cobordism function on `M × {1}`**: the component of
-`D x` at `D × {1}` is the Bott differential of `B'` applied to the chains on `M × {1}` plus the
-continuation map applied to the chains `(-1)^λ_C x_C` on `M × {0}`. -/
+/-- *The Bott differential of the cobordism function on $`M \times \{1\}`*: the component of $`D x`
+at $`D \times \{1\}` is the Bott differential of {lean}`B'` applied to the chains on
+$`M \times \{1\}` plus the continuation map applied to the chains $`(-1)^{\lambda_C} x_C` on
+$`M \times \{0\}`. -/
 theorem differential_cylinder_apply_inr (x : ∀ i, N i) (D : ι') :
     Q.cylinder.differential x (.inr D) =
       B'.differential (fun E ↦ x (.inr E)) D +
@@ -807,9 +832,9 @@ theorem differential_cylinder_apply_inr (x : ∀ i, N i) (D : ι') :
     map_apply, LinearMap.smul_apply, LinearMap.map_smul_of_tower]
   abel
 
-/-- **The Bott differential of the cobordism function on `M × {0}`**: up to the signs
-`(-1)^λ_C`, it is the negative of the Bott differential of `B`, which is the Bott complex of `B`
-with its degrees shifted by one. -/
+/-- *The Bott differential of the cobordism function on $`M \times \{0\}`*: up to the signs
+$`(-1)^{\lambda_C}`, it is the negative of the Bott differential of {lean}`B`, which is the Bott
+complex of {lean}`B` with its degrees shifted by one. -/
 theorem differential_cylinder_apply_inl (x : ∀ i, N i) (D : ι) :
     Q.cylinder.differential x (.inl D) =
       -((B.rank D : ℤ).negOnePow •
@@ -846,9 +871,9 @@ variable {ι ι' : Type u} {R : Type*} [Ring R] [Fintype ι] [Fintype ι'] {M : 
   [∀ D, Module R (M' D)] {B : BottChainData R ι M} {B' : BottChainData R ι' M'}
   (Q : Continuation B B') {S : ∀ C, ℤ → Submodule R (M C)} {S' : ∀ D, ℤ → Submodule R (M' D)}
 
-/-- **The continuation map preserves the total degree** when each pushforward `Q_CD` shifts the
-chain degree by `λ_C - λ'_D`, the dimension of the continuation trajectories less that of their
-source component. -/
+/-- *The continuation map preserves the total degree* when each pushforward $`Q_{CD}` shifts the
+chain degree by $`\lambda_C - \lambda'_D`, the dimension of the continuation trajectories less that
+of their source component. -/
 theorem map_mem_totalDegree
     (hpushforward : ∀ C D j, ∀ x ∈ S C j, Q.pushforward C D x ∈ S' D (j + (B.rank C - B'.rank D)))
     {k : ℤ} {x : ∀ C, M C} (hx : x ∈ B.totalDegree S k) : Q.map x ∈ B'.totalDegree S' k := by
@@ -869,8 +894,8 @@ variable (hboundary : ∀ C j, ∀ x ∈ S C j, B.boundary C x ∈ S C (j - 1))
     B'.pushforward C D x ∈ S' D (j + bottDegreeShift B'.rank C D))
   (hQ : ∀ C D j, ∀ x ∈ S C j, Q.pushforward C D x ∈ S' D (j + (B.rank C - B'.rank D)))
 
-/-- **The continuation chain map**: the continuation map, restricted to the total-degree pieces,
-is a morphism from the Bott chain complex of `B` to that of `B'`. -/
+/-- *The continuation chain map*: the continuation map, restricted to the total-degree pieces,
+is a morphism from the Bott chain complex of {lean}`B` to that of {lean}`B'`. -/
 noncomputable def chainMap :
     B.chainComplex hboundary hpushforward ⟶ B'.chainComplex hboundary' hpushforward' :=
   B.chainComplexHom B' hboundary hpushforward hboundary' hpushforward' Q.map
@@ -901,7 +926,7 @@ variable {ι : Type u} {R : Type*} [Ring R] [Fintype ι] [DecidableEq ι] {M : �
   [∀ C, AddCommGroup (M C)] [∀ C, Module R (M C)] {B : BottChainData R ι M}
   {S : ∀ C, ℤ → Submodule R (M C)}
 
-/-- The pushforwards of the identity continuation preserve the chain degree, as `chainMap`
+/-- The pushforwards of the identity continuation preserve the chain degree, as {name}`chainMap`
 requires. -/
 theorem refl_pushforward_mem (C D : ι) (j : ℤ) (x : M C) (hx : x ∈ S C j) :
     (refl B).pushforward C D x ∈ S D (j + (B.rank C - B.rank D)) := by
@@ -913,7 +938,7 @@ theorem refl_pushforward_mem (C D : ι) (j : ℤ) (x : M C) (hx : x ∈ S C j) :
   · rw [Pi.single_eq_of_ne' h]
     exact zero_mem _
 
-/-- **The identity continuation induces the identity** of the Bott chain complex. -/
+/-- *The identity continuation induces the identity* of the Bott chain complex. -/
 @[simp]
 theorem chainMap_refl
     (hboundary : ∀ C j, ∀ x ∈ S C j, B.boundary C x ∈ S C (j - 1))

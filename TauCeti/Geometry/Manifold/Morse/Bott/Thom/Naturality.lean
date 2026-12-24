@@ -8,95 +8,109 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair
 public import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative disc-sphere pairs and Thom pairs along a map
 
-Let `σ : M → M'` be a `C¹` map between boundaryless manifolds, `f : M' → ℝ`, and let `i : S → M`
-and `i' : S → M'` be embeddings with `σ ∘ i = i'`, such that `i` is a critical submanifold of
-`f ∘ σ` and `i'` one of `f`, and suppose that `σ` is `C²` with invertible differential at the
-points of `i`. The main case is a diffeomorphism `σ` and a critical submanifold `i'` of `f`, with
-`i = σ⁻¹ ∘ i'`. Let `g` and `g'` be fibre metrics on the normal bundles of `i` and `i'` which
-correspond under the normal maps induced by `dσ`; for every `g'` there is such a `g`, namely `g'`
-pulled back along these normal maps.
+Let $`\sigma : M \to M'` be a $`C^1` map between boundaryless manifolds, $`f : M' \to \mathbb{R}`,
+and let $`i : S \to M` and $`i' : S \to M'` be embeddings with $`\sigma \circ i = i'`, such that
+$`i` is a critical submanifold of $`f \circ \sigma` and $`i'` one of $`f`, and suppose that
+$`\sigma` is $`C^2` with invertible differential at the points of $`i`. The main case is a
+diffeomorphism $`\sigma` and a critical submanifold $`i'` of $`f`, with $`i = \sigma^{-1} \circ i'`.
+Let $`g` and $`g'` be fibre metrics on the normal bundles of $`i` and $`i'` which correspond under
+the normal maps induced by $`d\sigma`; for every $`g'` there is such a $`g`, namely $`g'` pulled
+back along these normal maps.
 
-The map of normal bundles induced by `dσ` (`TauCeti.SmoothEmbedding.normalBundleMap`) then carries
-the negative disc bundle `D_ε` of `f ∘ σ` into that of `f`, and the negative sphere bundle `S_ε`
-into that of `f`, because it carries the normal Hessian of `f` back to that of `f ∘ σ`. So it is
-a map of negative disc-sphere pairs
-`(D_ε(f ∘ σ), S_ε(f ∘ σ)) ⟶ (D_ε(f), S_ε(f))`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePairMap`).
+The map of normal bundles induced by $`d\sigma` ({name}`TauCeti.SmoothEmbedding.normalBundleMap`)
+then carries the negative disc bundle $`D_{\varepsilon}` of $`f \circ \sigma` into that of $`f`, and
+the negative sphere bundle $`S_{\varepsilon}` into that of $`f`, because it carries the normal
+Hessian of $`f` back to that of $`f \circ \sigma`. So it is a map of negative disc-sphere pairs
+$`(D_{\varepsilon}(f \circ \sigma), S_{\varepsilon}(f \circ \sigma)) \longrightarrow (D_{\varepsilon}(f), S_{\varepsilon}(f))`
+({forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePairMap`).
 
-When both submanifolds are nondegenerate, their negative normal bundles `ν⁻` are identified by
-the fibrewise isomorphisms `negativeNormalSpaceEquivOfComp`, the normal map induced by `dσ`
-followed by the projection onto the negative normal space of `g'`. For corresponding metrics the
-normal map already carries negative normal vectors to negative normal vectors, so these
-isomorphisms are the normal map itself
-(`IsNondegenerateCriticalSubmanifold.coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq`), and
-they are continuous on the total spaces of the negative normal bundles, whatever model fibre
+When both submanifolds are nondegenerate, their negative normal bundles $`\nu^-` are identified by
+the fibrewise isomorphisms
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`,
+the normal map induced by $`d\sigma` followed by the projection onto the negative normal space of
+$`g'`. For corresponding metrics the normal map already carries negative normal vectors to negative
+normal vectors, so these isomorphisms are the normal map itself
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq)}`IsNondegenerateCriticalSubmanifold.coe_negativeNormalSpaceEquivOfComp_apply_of_inner_eq`),
+and they are continuous on the total spaces of the negative normal bundles, whatever model fibre
 labels them
-(`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp`).
-The inclusions of the negative disc-sphere pairs into the Thom pairs `(ν⁻, ν⁻₀)` of the negative
-normal bundles then form a commutative square with the map of disc-sphere pairs above and the map
-of Thom pairs of these fibrewise isomorphisms (`TauCeti.thomPairMapOfFiberwise`)
-(`IsNondegenerateCriticalSubmanifold.negativeDiscSpherePairMap_comp_negativeDiscThomPairMap`).
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp)}`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquivOfComp`).
+The inclusions of the negative disc-sphere pairs into the Thom pairs $`(\nu^-, \nu^-_0)` of the
+negative normal bundles then form a commutative square with the map of disc-sphere pairs above and
+the map of Thom pairs of these fibrewise isomorphisms ({name}`TauCeti.thomPairMapOfFiberwise`)
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeDiscSpherePairMap_comp_negativeDiscThomPairMap)}`IsNondegenerateCriticalSubmanifold.negativeDiscSpherePairMap_comp_negativeDiscThomPairMap`).
 
-The relative homology across a critical level is computed through the negative disc-sphere pair,
-its inclusion into the Thom pair of `ν⁻`, and the twisted Thom isomorphism of `ν⁻`. The square
-here is the step of the comparison of these identifications for `f ∘ σ` and for `f` that passes
-from the disc-sphere pairs to the Thom pairs; on the Thom pairs, the fibrewise isomorphisms
-`negativeNormalSpaceEquivOfComp` are those which identify the orientation local systems of the
-two negative normal bundles
-(`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp`).
+The relative homology across a critical level is computed through the negative disc-sphere pair, its
+inclusion into the Thom pair of $`\nu^-`, and the twisted Thom isomorphism of $`\nu^-`. The square
+here is the step of the comparison of these identifications for $`f \circ \sigma` and for $`f` that
+passes from the disc-sphere pairs to the Thom pairs; on the Thom pairs, the fibrewise isomorphisms
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceEquivOfComp)}`negativeNormalSpaceEquivOfComp`
+are those which identify the orientation local systems of the two negative normal bundles
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp)}`IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIsoOfComp`).
 
 For corresponding metrics, these fibrewise isomorphisms also carry the gauge
-`v ↦ √(-½ Hessₛ (v, v) / ε)` of the negative disc bundles of `f ∘ σ` to that of `f`
-(`IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp`), so they
-map the disc-sphere pairs of these gauges, the sources of the characteristic maps
-(`IsCriticalSubmanifold.negativeDiscCharacteristicMap`), to one another. For a diffeomorphism `σ`,
-a Morse–Bott normal form `Θ` of `f` pulls back to the normal form `Θ_σ = σ⁻¹ ∘ Θ ∘ dσ` of `f ∘ σ`
-(`TauCeti.SmoothEmbedding.comapNormalBundlePartialDiffeomorph`). On the negative disc bundles, `σ`
-carries the characteristic map of `Θ_σ` at a vector to the characteristic map of `Θ` at its image
-under these isomorphisms (`apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`,
-in the namespace `IsNondegenerateCriticalSubmanifold`).
-This is the comparison, through `σ`, of the attachments of the negative disc bundles of `f ∘ σ`
-and of `f` across a critical level, by which the relative homology across the level is identified
-with that of the disc-sphere pairs. As maps of pairs, the characteristic map `ψ'` of `Θ_σ` followed
-by the map of sublevel pairs `σ_*` induced by `σ` (`TauCeti.sublevelPairMap`) is the map `φ_*` of
-gauge disc-sphere pairs of these isomorphisms (`TauCeti.gaugeDiscSpherePairMapOfFiberwise`)
-followed by the characteristic map `ψ` of `Θ`, `ψ' ≫ σ_* = φ_* ≫ ψ`
-(`negativeDiscCharacteristicMap_comp_sublevelPairMap`, in the namespace
-`IsNondegenerateCriticalSubmanifold`). This is the hypothesis under which the twisted homology of
-disc-bundle attachments is natural along bundle isomorphisms
-(`singularHomologyIsoTwistedHomologyOfGaugeDiscSpherePair_hom_naturality`, in the namespace
-`TauCeti.VectorBundleOrientationCover`), so through it `σ` acts on the twisted description of the
-homology across the level by the change of coefficients along the identification of the
-orientation local systems.
+$`v \mapsto \sqrt{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon}` of the negative disc
+bundles of $`f \circ \sigma` to that of $`f`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp)}`IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp`),
+so they map the disc-sphere pairs of these gauges, the sources of the characteristic maps
+({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap)}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`),
+to one another. For a diffeomorphism $`\sigma`, a Morse–Bott normal form $`\Theta` of $`f` pulls
+back to the normal form $`\Theta_{\sigma} = \sigma^{-1} \circ \Theta \circ d\sigma` of
+$`f \circ \sigma` ({name}`TauCeti.SmoothEmbedding.comapNormalBundlePartialDiffeomorph`). On the
+negative disc bundles, $`\sigma` carries the characteristic map of $`\Theta_{\sigma}` at a vector to
+the characteristic map of $`\Theta` at its image under these isomorphisms
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph)}`apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). This is the
+comparison, through $`\sigma`, of the attachments of the negative disc bundles of $`f \circ \sigma`
+and of $`f` across a critical level, by which the relative homology across the level is identified
+with that of the disc-sphere pairs. As maps of pairs, the characteristic map $`\psi'` of
+$`\Theta_{\sigma}` followed by the map of sublevel pairs $`\sigma_*` induced by $`\sigma`
+({name}`TauCeti.sublevelPairMap`) is the map $`\varphi_*` of gauge disc-sphere pairs of these
+isomorphisms ({name}`TauCeti.gaugeDiscSpherePairMapOfFiberwise`) followed by the characteristic map
+$`\psi` of $`\Theta`, $`\psi' \gg \sigma_* = \varphi_* \gg \psi`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeDiscCharacteristicMap_comp_sublevelPairMap)}`negativeDiscCharacteristicMap_comp_sublevelPairMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). This is the
+hypothesis under which the twisted homology of disc-bundle attachments is natural along bundle
+isomorphisms
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.Orientation.DiscSpherePair")}`TauCeti.VectorBundleOrientationCover.singularHomologyIsoTwistedHomologyOfGaugeDiscSpherePair_hom_naturality`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`), so through it $`\sigma` acts on the
+twisted description of the homology across the level by the change of coefficients along the
+identification of the orientation local systems.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePairMap`: the map of negative
-  disc-sphere pairs induced by `dσ`.
+* {forward}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscSpherePairMap`: the map of
+  negative disc-sphere pairs induced by $`d\sigma`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `negativeDiscSpherePairMap_comp_negativeDiscThomPairMap`: the square of maps of pairs
-  `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` commutes.
-* `negativeNormalGauge_negativeNormalSpaceEquivOfComp` and
-  `mk_negativeNormalSpaceEquivOfComp_mem_gaugeDiscBundle_iff`: the identifications of the negative
-  normal bundles preserve the gauges of the negative disc bundles and their disc bundles.
-* `apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`: `σ` carries the
-  characteristic map of the pulled-back normal form to that of the normal form.
-* `negativeDiscCharacteristicMap_comp_sublevelPairMap`: the same comparison as a square of maps of
-  pairs, `ψ' ≫ σ_* = φ_* ≫ ψ`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeDiscSpherePairMap_comp_negativeDiscThomPairMap)}`negativeDiscSpherePairMap_comp_negativeDiscThomPairMap`:
+  the square of maps of pairs $`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)`
+  commutes.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalGauge_negativeNormalSpaceEquivOfComp)}`negativeNormalGauge_negativeNormalSpaceEquivOfComp`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mk_negativeNormalSpaceEquivOfComp_mem_gaugeDiscBundle_iff)}`mk_negativeNormalSpaceEquivOfComp_mem_gaugeDiscBundle_iff`:
+  the identifications of the negative normal bundles preserve the gauges of the negative disc
+  bundles and their disc bundles.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph)}`apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`:
+  $`\sigma` carries the characteristic map of the pulled-back normal form to that of the normal
+  form.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeDiscCharacteristicMap_comp_sublevelPairMap)}`negativeDiscCharacteristicMap_comp_sublevelPairMap`:
+  the same comparison as a square of maps of pairs, $`\psi' \gg \sigma_* = \varphi_* \gg \psi`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
-  Princeton (1974), §3 (bundle maps) and §9 (the Thom pair `(E, E₀)`).
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
+  Princeton (1974), §3 (bundle maps) and §9 (the Thom pair $`(E, E_0)`).
 -/
 
 public section
@@ -128,9 +142,10 @@ namespace IsCriticalSubmanifold
 variable (h : i.IsCriticalSubmanifold (f ∘ σ)) (h' : i'.IsCriticalSubmanifold f)
 
 include h h' in
-/-- For corresponding metrics, the map of normal bundles induced by `σ` carries the subspace
-`D_ε ∩ {-½ Hessₛ (v, v) = ε}` of the negative disc-sphere pair of `f ∘ σ` relative to `g` into
-that of `f` relative to `g'`. -/
+/-- For corresponding metrics, the map of normal bundles induced by {lean}`σ` carries the subspace
+$`D_{\varepsilon} \cap \{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon\}` of the negative
+disc-sphere pair of $`f \circ \sigma` relative to {lean}`g` into that of {lean}`f` relative to
+{lean}`g'`. -/
 private theorem normalBundleMap_mem_negativeDiscBundle_inter
     (hσ : ∀ s, ContMDiffAt I I' 2 σ (i s)) (hσs : ∀ s, (mfderiv I I' σ (i s)).IsInvertible)
     (hg : ∀ s v w, g'.inner s (i.normalMap i' (u := fun s ↦ s) hn hn' (.of_eq hσi) v)
@@ -146,12 +161,14 @@ private theorem normalBundleMap_mem_negativeDiscBundle_inter
     h.normalHessian_normalMap hn hn' hσi h' (hσ x.proj)]
   exact hx.2
 
-/-- **The map of negative disc-sphere pairs along a map.** Let `σ` be a `C¹` map with
-`σ ∘ i = i'`, where `i` is a critical submanifold of `f ∘ σ` and `i'` one of `f`, and suppose that
-`σ` is `C²` with invertible differential at the points of `i` and that the normal maps induced by
-`dσ` carry the fibre metric `g` to `g'`. Then the map of normal bundles induced by `dσ` is a map of
-negative disc-sphere pairs `(D_ε(f ∘ σ), S_ε(f ∘ σ)) ⟶ (D_ε(f), S_ε(f))`, the pairs taken relative
-to `g` and to `g'`. -/
+/-- *The map of negative disc-sphere pairs along a map.* Let {lean}`σ` be a $`C^1` map with
+$`\sigma \circ i = i'`, where {lean}`i` is a critical submanifold of $`f \circ \sigma` and
+{lean}`i'` one of {lean}`f`, and suppose that {lean}`σ` is $`C^2` with invertible differential at
+the points of {lean}`i` and that the normal maps induced by $`d\sigma` carry the fibre metric
+{lean}`g` to {lean}`g'`. Then the map of normal bundles induced by $`d\sigma` is a map of negative
+disc-sphere pairs
+$`(D_{\varepsilon}(f \circ \sigma), S_{\varepsilon}(f \circ \sigma)) \longrightarrow (D_{\varepsilon}(f), S_{\varepsilon}(f))`,
+the pairs taken relative to {lean}`g` and to {lean}`g'`. -/
 def negativeDiscSpherePairMap (hσ : ContMDiff I I' 1 σ)
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
     (hσs : ∀ s, (mfderiv I I' σ (i s)).IsInvertible)
@@ -167,8 +184,8 @@ def negativeDiscSpherePairMap (hσ : ContMDiff I I' 1 σ)
     fun _ hx ↦ normalBundleMap_mem_negativeDiscBundle_inter hn hn' hσi P P' h h'
       hσ₂ hσs hg hx
 
-/-- On the negative disc bundle, the map of negative disc-sphere pairs along `σ` is the map of
-normal bundles induced by `dσ`. -/
+/-- On the negative disc bundle, the map of negative disc-sphere pairs along {lean}`σ` is the map of
+normal bundles induced by $`d\sigma`. -/
 @[simp]
 theorem coe_negativeDiscSpherePairMap_fst_apply (hσ : ContMDiff I I' 1 σ)
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
@@ -181,8 +198,8 @@ theorem coe_negativeDiscSpherePairMap_fst_apply (hσ : ContMDiff I I' 1 σ)
   rw [negativeDiscSpherePairMap, TopPair.ofInclusionMap_fst_apply]
   rfl
 
-/-- On the negative sphere bundle, the map of negative disc-sphere pairs along `σ` is the map of
-normal bundles induced by `dσ`. -/
+/-- On the negative sphere bundle, the map of negative disc-sphere pairs along {lean}`σ` is the map
+of normal bundles induced by $`d\sigma`. -/
 @[simp]
 theorem coe_negativeDiscSpherePairMap_snd_apply (hσ : ContMDiff I I' 1 σ)
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
@@ -204,13 +221,16 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
   (h : i.IsNondegenerateCriticalSubmanifold (f ∘ σ))
   (h' : i'.IsNondegenerateCriticalSubmanifold f)
 
-/-- **The negative disc-sphere pairs and the Thom pairs along a map.** Let `σ` be a `C¹` map with
-`σ ∘ i = i'`, where `i` is a Morse–Bott submanifold of `f ∘ σ` and `i'` one of `f`, and suppose
-that `σ` is `C²` with invertible differential at the points of `i` and that the normal maps induced
-by `dσ` carry the fibre metric `g` to `g'`. Let `r` be the rank of the negative normal bundles and
-`ε > 0`. Then the inclusions `(D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` of the negative disc-sphere pairs into the
-Thom pairs of the negative normal bundles intertwine the map of disc-sphere pairs induced by `dσ`
-with the map of Thom pairs of the fibrewise isomorphisms `negativeNormalSpaceEquivOfComp`. -/
+/-- *The negative disc-sphere pairs and the Thom pairs along a map.* Let {lean}`σ` be a $`C^1` map
+with $`\sigma \circ i = i'`, where {lean}`i` is a Morse–Bott submanifold of $`f \circ \sigma` and
+{lean}`i'` one of {lean}`f`, and suppose that {lean}`σ` is $`C^2` with invertible differential at
+the points of {lean}`i` and that the normal maps induced by $`d\sigma` carry the fibre metric
+{lean}`g` to {lean}`g'`. Let {lean}`r` be the rank of the negative normal bundles and
+$`\varepsilon > 0`. Then the inclusions
+$`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` of the negative disc-sphere
+pairs into the Thom pairs of the negative normal bundles intertwine the map of disc-sphere pairs
+induced by $`d\sigma` with the map of Thom pairs of the fibrewise isomorphisms
+{name}`negativeNormalSpaceEquivOfComp`. -/
 @[reassoc]
 theorem negativeDiscSpherePairMap_comp_negativeDiscThomPairMap (hσ : ContMDiff I I' 1 σ)
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
@@ -260,13 +280,16 @@ theorem negativeDiscSpherePairMap_comp_negativeDiscThomPairMap (hσ : ContMDiff 
       (congrArg Subtype.val
         (congrFun (LinearEquiv.coe_toContinuousLinearEquiv' _) _).symm))
 
-/-- **The gauges of the negative disc bundles along a map.** Let `σ` be `C²` with invertible
-differential at the points of `i`, with `σ ∘ i = i'`, where `i` is a Morse–Bott submanifold of
-`f ∘ σ` and `i'` one of `f`, and let the normal maps induced by `dσ` carry the fibre metric `g` to
-`g'`. Then the identifications `negativeNormalSpaceEquivOfComp` of the negative normal bundles
-carry the gauge `v ↦ √(-½ Hessₛ (v, v) / ε)` of the negative disc bundles of `f ∘ σ` relative to
-`g` to that of `f` relative to `g'`, whatever model fibre `F''` labels the negative normal bundles.
-So they carry the disc and sphere bundles of the one gauge onto those of the other. -/
+/-- *The gauges of the negative disc bundles along a map.* Let {lean}`σ` be $`C^2` with invertible
+differential at the points of {lean}`i`, with $`\sigma \circ i = i'`, where {lean}`i` is a
+Morse–Bott submanifold of $`f \circ \sigma` and {lean}`i'` one of {lean}`f`, and let the normal maps
+induced by $`d\sigma` carry the fibre metric {lean}`g` to {lean}`g'`. Then the identifications
+{name}`negativeNormalSpaceEquivOfComp` of the negative normal bundles carry the gauge
+$`v \mapsto \sqrt{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon}` of the negative disc
+bundles of $`f \circ \sigma` relative to {lean}`g` to that of {lean}`f` relative to {lean}`g'`,
+whatever model fibre {lean}`F''` labels the negative normal bundles. So they carry the disc and
+sphere bundles of the one gauge onto those of the other.
+-/
 theorem negativeNormalGauge_negativeNormalSpaceEquivOfComp
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
     (hσs : ∀ s, (mfderiv I I' σ (i s)).IsInvertible)
@@ -282,9 +305,10 @@ theorem negativeNormalGauge_negativeNormalSpaceEquivOfComp
       (hσs v.proj) (hg v.proj),
     h.normalHessian_normalMap hn hn' hσi h'.toIsCriticalSubmanifold (hσ₂ v.proj)]
 
-/-- In the setting of `negativeNormalGauge_negativeNormalSpaceEquivOfComp`, the identification
-`negativeNormalSpaceEquivOfComp` of the negative normal bundles carries a vector into the disc
-bundle of the gauge of size `ε` of `f` exactly when the vector lies in that of `f ∘ σ`. -/
+/-- In the setting of {name}`negativeNormalGauge_negativeNormalSpaceEquivOfComp`, the identification
+{name}`negativeNormalSpaceEquivOfComp` of the negative normal bundles carries a vector into the disc
+bundle of the gauge of size {lean}`ε` of {lean}`f` exactly when the vector lies in that of
+$`f \circ \sigma`. -/
 theorem mk_negativeNormalSpaceEquivOfComp_mem_gaugeDiscBundle_iff
     (hσ₂ : ∀ s, ContMDiffAt I I' 2 σ (i s))
     (hσs : ∀ s, (mfderiv I I' σ (i s)).IsInvertible)
@@ -339,19 +363,21 @@ variable {E M E' M' S : Type u} {H H' : Type*} [NormedAddCommGroup E] [NormedSpa
     f (Θ x) = c + 2⁻¹ * h'.normalHessian hn' x.proj x.snd x.snd)
 
 include hg in
-/-- **The characteristic maps of a normal form and of its pullback along a diffeomorphism.** Let
-`σ : M → M'` be a diffeomorphism with `σ ∘ i = i'`, where `i` is a Morse–Bott submanifold of
-`f ∘ σ` and `i'` one of `f`, and let the normal maps induced by `dσ` carry the fibre metric `g` to
-`g'`. Let `Θ` be a partial diffeomorphism from the normal bundle of `i'` to `M'` which is
-continuous on the negative disc bundle `D_ε(f)`, `ε > 0`, and puts `f` in the Morse–Bott normal
-form there, and let `Θ_σ = σ⁻¹ ∘ Θ ∘ dσ` be its pullback, which does the same for `f ∘ σ` on
-`D_ε(f ∘ σ)`. Then `σ` carries the characteristic map
-`(D_ρ(ν⁻), S_ρ(ν⁻)) ⟶ ({f ∘ σ ≤ c + ε}, {f ∘ σ ≤ c - ε})` of `Θ_σ` at each vector `v` to the
-characteristic map of `Θ` at the image of `v` under the identification
-`negativeNormalSpaceEquivOfComp` of the negative normal bundles, which preserves the gauges
-(`negativeNormalGauge_negativeNormalSpaceEquivOfComp`). This is the square comparing the
-attachments of the negative disc bundles of `f ∘ σ` and of `f` across the level `c` through `σ`,
-read on the disc bundle. -/
+/-- *The characteristic maps of a normal form and of its pullback along a diffeomorphism.* Let
+$`\sigma : M \to M'` be a diffeomorphism with $`\sigma \circ i = i'`, where {lean}`i` is a
+Morse–Bott submanifold of $`f \circ \sigma` and {lean}`i'` one of {lean}`f`, and let the normal maps
+induced by $`d\sigma` carry the fibre metric {lean}`g` to {lean}`g'`. Let {lean}`Θ` be a partial
+diffeomorphism from the normal bundle of {lean}`i'` to {lean}`M'` which is continuous on the
+negative disc bundle $`D_{\varepsilon}(f)`, $`\varepsilon > 0`, and puts {lean}`f` in the Morse–Bott
+normal form there, and let $`\Theta_{\sigma} = \sigma^{-1} \circ \Theta \circ d\sigma` be its
+pullback, which does the same for $`f \circ \sigma` on $`D_{\varepsilon}(f \circ \sigma)`. Then
+{lean}`σ` carries the characteristic map
+$`(D_{\rho}(\nu^-), S_{\rho}(\nu^-)) \longrightarrow (\{f \circ \sigma \le c + \varepsilon\}, \{f \circ \sigma \le c - \varepsilon\})`
+of $`\Theta_{\sigma}` at each vector {lean}`v` to the characteristic map of {lean}`Θ` at the image
+of {lean}`v` under the identification {name}`negativeNormalSpaceEquivOfComp` of the negative normal
+bundles, which preserves the gauges ({name}`negativeNormalGauge_negativeNormalSpaceEquivOfComp`).
+This is the square comparing the attachments of the negative disc bundles of $`f \circ \sigma` and
+of {lean}`f` across the level {lean}`c` through {lean}`σ`, read on the disc bundle. -/
 theorem apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph
     (v : gaugeDiscBundle (h.negativeNormalGauge hn g F'' ε)) :
     letI := subbundleTopology P (F' := F'') (h.negativeNormalSpace hn g)
@@ -374,18 +400,20 @@ theorem apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph
       (σ.isInvertible_mfderiv (ne_bot_of_le_ne_bot (by simp) hm2)) (hg _) _).symm)
 
 include hg in
-/-- **The characteristic maps of a normal form and of its pullback, as maps of pairs.** In the
-setting of `apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`, the
-characteristic map `ψ'` of the pulled-back normal form `Θ_σ = σ⁻¹ ∘ Θ ∘ dσ`, followed by the map of
-sublevel pairs `({f ∘ σ ≤ c + ε}, {f ∘ σ ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induced by `σ`, is
-the map of disc-sphere pairs `φ_*` of the identification `φ = negativeNormalSpaceEquivOfComp` of the
-negative normal bundles, followed by the characteristic map `ψ` of `Θ`:
+/-- *The characteristic maps of a normal form and of its pullback, as maps of pairs.* In the setting
+of {name}`apply_negativeDiscCharacteristicMap_comapNormalBundlePartialDiffeomorph`, the
+characteristic map $`\psi'` of the pulled-back normal form
+$`\Theta_{\sigma} = \sigma^{-1} \circ \Theta \circ d\sigma`, followed by the map of sublevel pairs
+$`(\{f \circ \sigma \le c + \varepsilon\}, \{f \circ \sigma \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induced by {lean}`σ`, is the map of disc-sphere pairs $`\varphi_*` of the identification
+$`\varphi =` {name}`negativeNormalSpaceEquivOfComp` of the negative normal bundles, followed by the
+characteristic map $`\psi` of {lean}`Θ`:
 
-`ψ' ≫ σ_* = φ_* ≫ ψ`.
+$`\psi' \gg \sigma_* = \varphi_* \gg \psi`.
 
-So `σ` intertwines the attachments of the negative disc bundles of `f ∘ σ` and of `f` across the
-level `c`, and with it the identifications of the relative homology across the level that these
-attachments give. -/
+So {lean}`σ` intertwines the attachments of the negative disc bundles of $`f \circ \sigma` and of
+{lean}`f` across the level {lean}`c`, and with it the identifications of the relative homology
+across the level that these attachments give. -/
 @[reassoc]
 theorem negativeDiscCharacteristicMap_comp_sublevelPairMap :
     letI := subbundleTopology P (F' := F'') (h.negativeNormalSpace hn g)

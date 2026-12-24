@@ -10,63 +10,68 @@ import TauCeti.Geometry.Manifold.LinearSlice
 import TauCeti.Geometry.Manifold.Morse.Bott.Lemma
 import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 import TauCeti.Geometry.Manifold.RegularValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott functions, intrinsically
 
-A smooth function `f` on a manifold `M` is **Morse–Bott** when its critical set is, near each of
-its points, a smooth submanifold along which the kernel of the critical Hessian is exactly the
-tangent space of the submanifold. This file states this condition intrinsically, with no choice
-of critical submanifolds (`TauCeti.IsMorseBott`): every critical point `x` lies in the source of a
-smooth chart `q : M → E` of `M` with smooth inverse which flattens the critical set onto a linear
-subspace `V` of the model space, so that on the source of `q` a point is critical exactly when its
-coordinates lie in `V`, and at every critical point `z` in the source of `q` the kernel of the
-critical Hessian is `(dq_z)⁻¹ V`, the tangent space at `z` of the flattened critical set. The
-condition is stated without any assumption on the dimension of the model space. Different
+A smooth function $`f` on a manifold $`M` is *Morse–Bott* when its critical set is, near each of its
+points, a smooth submanifold along which the kernel of the critical Hessian is exactly the tangent
+space of the submanifold. This file states this condition intrinsically, with no choice of critical
+submanifolds ({forward}`TauCeti.IsMorseBott`): every critical point $`x` lies in the source of a
+smooth chart $`q : M \to E` of $`M` with smooth inverse which flattens the critical set onto a
+linear subspace $`V` of the model space, so that on the source of $`q` a point is critical exactly
+when its coordinates lie in $`V`, and at every critical point $`z` in the source of $`q` the kernel
+of the critical Hessian is $`(dq_z)^{-1} V`, the tangent space at $`z` of the flattened critical
+set. The condition is stated without any assumption on the dimension of the model space. Different
 components of the critical set may have different dimensions.
 
-The Morse–Bott theory of `TauCeti.Geometry.Manifold.Morse.Bott` runs on a family of smooth
-embeddings `i a : S a → M` presenting the critical submanifolds (`TauCeti.IsMorseBottFamily`).
-This file shows that the two notions agree, on a boundaryless manifold modelled on a
-finite-dimensional space.
+The Morse–Bott theory of the Morse–Bott module runs on a family of smooth
+embeddings $`i a : S a \to M` presenting the critical submanifolds
+({name}`TauCeti.IsMorseBottFamily`). This file shows that the two notions agree, on a boundaryless
+manifold modelled on a finite-dimensional space.
 
-* **Families give the intrinsic condition** (`TauCeti.IsMorseBottFamily.isMorseBott`). Near a
-  point of a nondegenerate critical submanifold `i : S → M`, the slice chart of the embedding
-  (`TauCeti.exists_contMDiffOn_isSliceChart_of_isEmbedding_of_isImmersionAtOfComplement`) flattens
-  the image of `i`, which near that point is the whole critical set
-  (`IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range`). The
-  kernel of the critical Hessian at each of its points is the tangent space of `S`, which the
-  derivative of the chart carries into the slice, and both have the dimension of `S`
-  (`IsCriticalSubmanifold.isNondegenerateCriticalSubmanifold_iff_finrank_ker`, both in the
-  namespace `TauCeti.SmoothEmbedding`). This is
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sliceChart`.
-* **The intrinsic condition gives a family** (`TauCeti.IsMorseBott.exists_isMorseBottFamily`).
-  The derivative of a slice chart is invertible, so the kernel of the critical Hessian has the
-  dimension of the slice, which is therefore locally constant along the critical set
-  (`TauCeti.IsMorseBott.eventually_finrank_ker_criticalHessian_eq`), hence constant on each of its
-  connected components
-  (`TauCeti.IsMorseBott.finrank_ker_criticalHessian_eq_of_mem_connectedComponentIn`). Near each
-  of its points, a connected component is flattened by a slice chart of the critical set cut down to
-  a convex coordinate ball (`TauCeti.IsMorseBott.exists_sliceChart_connectedComponentIn`), so it
-  is an embedded submanifold modelled on a subspace of its dimension
-  (`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts`). Its inclusion is a critical
-  submanifold along which the kernel of the critical Hessian has the dimension of the
-  component, hence a nondegenerate one, and the connected components of the critical set,
-  each with this embedding, form a Morse–Bott family
-  (`TauCeti.IsMorseBottFamily.of_pairwise_disjoint`).
+* *Families give the intrinsic condition* ({forward}`TauCeti.IsMorseBottFamily.isMorseBott`). Near a
+  point of a nondegenerate critical submanifold $`i : S \to M`, the slice chart of the embedding
+  ({name}`TauCeti.exists_contMDiffOn_isSliceChart_of_isEmbedding_of_isImmersionAtOfComplement`)
+  flattens the image of $`i`, which near that point is the whole critical set
+  ({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range)}`IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range`).
+  The kernel of the critical Hessian at each of its points is the tangent space of $`S`, which the
+  derivative of the chart carries into the slice, and both have the dimension of $`S`
+  ({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isNondegenerateCriticalSubmanifold_iff_finrank_ker)}`IsCriticalSubmanifold.isNondegenerateCriticalSubmanifold_iff_finrank_ker`,
+  both in the namespace {name}`TauCeti.SmoothEmbedding`). This is
+  {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sliceChart`.
+* *The intrinsic condition gives a family*
+  ({forward}`TauCeti.IsMorseBott.exists_isMorseBottFamily`). The derivative of a slice chart is
+  invertible, so the kernel of the critical Hessian has the dimension of the slice, which is
+  therefore locally constant along the critical set
+  ({forward}`TauCeti.IsMorseBott.eventually_finrank_ker_criticalHessian_eq`), hence constant on each
+  of its connected components
+  ({forward}`TauCeti.IsMorseBott.finrank_ker_criticalHessian_eq_of_mem_connectedComponentIn`). Near
+  each of its points, a connected component is flattened by a slice chart of the critical set cut
+  down to a convex coordinate ball
+  ({forward}`TauCeti.IsMorseBott.exists_sliceChart_connectedComponentIn`), so it is an embedded
+  submanifold modelled on a subspace of its dimension
+  ({name}`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts`). Its inclusion is a critical
+  submanifold along which the kernel of the critical Hessian has the dimension of the component,
+  hence a nondegenerate one, and the connected components of the critical set, each with this
+  embedding, form a Morse–Bott family ({name}`TauCeti.IsMorseBottFamily.of_pairwise_disjoint`).
 
-Together, `TauCeti.isMorseBott_iff_exists_isMorseBottFamily`: a function is Morse–Bott exactly
-when some family of embedded submanifolds, each modelled on a subspace of the model space,
-exhibits it as one. In particular Morse functions are Morse–Bott (`TauCeti.IsMorse.isMorseBott`),
-as are constant functions (`TauCeti.isMorseBott_const`), and `f` is Morse–Bott exactly when `-f`
-is (`TauCeti.isMorseBott_neg_iff`).
+Together, {forward}`TauCeti.isMorseBott_iff_exists_isMorseBottFamily`: a function is Morse–Bott
+exactly when some family of embedded submanifolds, each modelled on a subspace of the model space,
+exhibits it as one. In particular Morse functions are Morse–Bott
+({forward}`TauCeti.IsMorse.isMorseBott`), as are constant functions
+({forward}`TauCeti.isMorseBott_const`), and $`f` is Morse–Bott exactly when $`-f` is
+({forward}`TauCeti.isMorseBott_neg_iff`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Chapter 5 (slice charts of
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Chapter 5 (slice charts of
   embedded submanifolds).
 -/
 
@@ -83,12 +88,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {f : M → ℝ} {x y : M}
 
-/-- A function `f` on `M` is **Morse–Bott** when it is smooth and, near each critical point `x`,
-a smooth chart `q : M → E` with smooth inverse flattens the critical set onto a linear subspace
-`V` of the model space, such that at every critical point `z` in the source of `q` the kernel of
-the critical Hessian is `(dq_z)⁻¹ V`, the tangent space of the critical set at `z`. On a
-boundaryless manifold modelled on a finite-dimensional space, the equivalent description by a
-family of critical submanifolds is `TauCeti.isMorseBott_iff_exists_isMorseBottFamily`. -/
+/-- A function {lean}`f` on {lean}`M` is *Morse–Bott* when it is smooth and, near each critical
+point $`x`, a smooth chart $`q : M \to E` with smooth inverse flattens the critical set onto a
+linear subspace $`V` of the model space, such that at every critical point $`z` in the source of
+$`q` the kernel of the critical Hessian is $`(dq_z)^{-1} V`, the tangent space of the critical set
+at $`z`. On a boundaryless manifold modelled on a finite-dimensional space, the equivalent
+description by a family of critical submanifolds is
+{forward}`TauCeti.isMorseBott_iff_exists_isMorseBottFamily`. -/
 structure IsMorseBott (I : ModelWithCorners ℝ E H) (f : M → ℝ) : Prop where
   /-- The function is smooth. -/
   contMDiff : ContMDiff I 𝓘(ℝ) ∞ f
@@ -103,8 +109,8 @@ structure IsMorseBott (I : ModelWithCorners ℝ E H) (f : M → ℝ) : Prop wher
       ∀ z ∈ q.source, z ∈ criticalPoints I f →
         (criticalHessian I f z).ker = V.comap (mfderiv I 𝓘(ℝ, E) q z).toLinearMap
 
-/-- `f` is Morse–Bott exactly when `-f` is: the two functions have the same critical points, and
-their critical Hessians are opposite, with the same kernels. -/
+/-- {lean}`f` is Morse–Bott exactly when $`-f` is: the two functions have the same critical points,
+and their critical Hessians are opposite, with the same kernels. -/
 @[simp]
 theorem isMorseBott_neg_iff : IsMorseBott I (-f) ↔ IsMorseBott I f := by
   have key {g : M → ℝ} (hg : IsMorseBott I g) : IsMorseBott I (-g) := by
@@ -116,7 +122,7 @@ theorem isMorseBott_neg_iff : IsMorseBott I (-f) ↔ IsMorseBott I f := by
       hdim z hz hzc]
   exact ⟨fun h ↦ by simpa only [neg_neg] using key h, key⟩
 
-/-- If `f` is Morse–Bott, so is `-f`. -/
+/-- If {lean}`f` is Morse–Bott, so is $`-f`. -/
 theorem IsMorseBott.neg (hf : IsMorseBott I f) : IsMorseBott I (-f) :=
   isMorseBott_neg_iff.2 hf
 
@@ -129,11 +135,11 @@ variable [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I 2 M]
   {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace S] [ChartedSpace H' S]
   {n : ℕ∞ω} {i : SmoothEmbedding J I n S M}
 
-/-- **A Morse–Bott critical submanifold is flattened by a slice chart of the critical set.** Near
-each point of a smooth nondegenerate critical submanifold `i : S → M` modelled without boundary,
-a smooth chart `q` of `M` with values in the model space flattens the critical set onto a linear
-subspace `V`, whose preimage under the derivative of `q` at every critical point of the chart is the
-kernel of the critical Hessian. -/
+/-- *A Morse–Bott critical submanifold is flattened by a slice chart of the critical set.* Near each
+point of a smooth nondegenerate critical submanifold $`i : S \to M` modelled without boundary, a
+smooth chart $`q` of {lean}`M` with values in the model space flattens the critical set onto a
+linear subspace $`V`, whose preimage under the derivative of $`q` at every critical point of the
+chart is the kernel of the critical Hessian. -/
 theorem SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sliceChart
     (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : ∞ ≤ n) (s : S) :
     ∃ (q : OpenPartialHomeomorph M E) (V : Submodule ℝ E), i s ∈ q.source ∧
@@ -198,8 +204,8 @@ variable {ι : Type*} {E' : ι → Type*} [∀ a, NormedAddCommGroup (E' a)]
   [∀ a, TopologicalSpace (S a)] [∀ a, ChartedSpace (H' a) (S a)]
   {i : ∀ a, SmoothEmbedding (J a) I n (S a) M}
 
-/-- **A Morse–Bott family makes its function Morse–Bott.** If a family of smooth embeddings
-modelled without boundary exhibits `f` as a Morse–Bott function, then `f` is Morse–Bott in the
+/-- *A Morse–Bott family makes its function Morse–Bott.* If a family of smooth embeddings modelled
+without boundary exhibits {lean}`f` as a Morse–Bott function, then {lean}`f` is Morse–Bott in the
 intrinsic sense. -/
 theorem IsMorseBottFamily.isMorseBott (h : IsMorseBottFamily i f) (hn : ∞ ≤ n) :
     IsMorseBott I f := by
@@ -216,7 +222,7 @@ namespace IsMorseBott
 variable (hf : IsMorseBott I f)
 include hf
 
-/-- **The nullity of the critical Hessian is locally constant along the critical set** of a
+/-- *The nullity of the critical Hessian is locally constant along the critical set* of a
 Morse–Bott function: it is the dimension of the critical set. -/
 theorem eventually_finrank_ker_criticalHessian_eq (hx : x ∈ criticalPoints I f) :
     ∀ᶠ z in 𝓝[criticalPoints I f] x, Module.finrank ℝ (criticalHessian I f z).ker =
@@ -227,8 +233,8 @@ theorem eventually_finrank_ker_criticalHessian_eq (hx : x ∈ criticalPoints I f
     OpenPartialHomeomorph.finrank_comap_mfderiv (by simp) hq hqs V hz.2,
     OpenPartialHomeomorph.finrank_comap_mfderiv (by simp) hq hqs V hxq]
 
-/-- **The nullity of the critical Hessian is constant on each connected component of the
-critical set** of a Morse–Bott function. -/
+/-- *The nullity of the critical Hessian is constant on each connected component of the
+critical set* of a Morse–Bott function. -/
 theorem finrank_ker_criticalHessian_eq_of_mem_connectedComponentIn (hx : x ∈ criticalPoints I f)
     (hy : y ∈ connectedComponentIn (criticalPoints I f) x) :
     Module.finrank ℝ (criticalHessian I f y).ker = Module.finrank ℝ (criticalHessian I f x).ker :=
@@ -239,10 +245,10 @@ theorem finrank_ker_criticalHessian_eq_of_mem_connectedComponentIn (hx : x ∈ c
       |>.filter_mono (nhdsWithin_mono _ (connectedComponentIn_subset _ _))))
     hy (mem_connectedComponentIn hx)
 
-/-- **A connected component of the critical set is flattened by a slice chart.** Near each
-critical point `x` of a Morse–Bott function, a smooth chart with values in the model space
-flattens the connected component of `x` in the critical set onto a linear subspace whose
-dimension is that of the kernel of the critical Hessian at `x`. -/
+/-- *A connected component of the critical set is flattened by a slice chart.* Near each
+critical point {lean}`x` of a Morse–Bott function, a smooth chart with values in the model space
+flattens the connected component of {lean}`x` in the critical set onto a linear subspace whose
+dimension is that of the kernel of the critical Hessian at {lean}`x`. -/
 theorem exists_sliceChart_connectedComponentIn (hx : x ∈ criticalPoints I f) :
     ∃ (q : OpenPartialHomeomorph M E) (V : Submodule ℝ E), x ∈ q.source ∧
       (∀ z ∈ q.source, ContMDiffAt I 𝓘(ℝ, E) ∞ q z) ∧
@@ -272,11 +278,11 @@ theorem exists_sliceChart_connectedComponentIn (hx : x ∈ criticalPoints I f) :
 
 end IsMorseBott
 
-/-- **The connected components of the critical set are embedded submanifolds.** On a boundaryless
-manifold modelled on a finite-dimensional space, the connected component of a critical point `x`
-of a Morse–Bott function in the critical set is a smooth manifold modelled on any subspace `L` of
-the model space whose dimension is that of the kernel of the critical Hessian at `x`, and its
-inclusion into `M` is a smooth embedding. -/
+/-- *The connected components of the critical set are embedded submanifolds.* On a boundaryless
+manifold modelled on a finite-dimensional space, the connected component of a critical point
+{lean}`x` of a Morse–Bott function in the critical set is a smooth manifold modelled on any subspace
+{lean}`L` of the model space whose dimension is that of the kernel of the critical Hessian at
+{lean}`x`, and its inclusion into {lean}`M` is a smooth embedding. -/
 theorem IsMorseBott.exists_isSmoothEmbedding_connectedComponentIn [I.Boundaryless]
     [FiniteDimensional ℝ E] [IsManifold I ∞ M] (hf : IsMorseBott I f)
     (hx : x ∈ criticalPoints I f) (L : Submodule ℝ E)
@@ -293,10 +299,10 @@ theorem IsMorseBott.exists_isSmoothEmbedding_connectedComponentIn [I.Boundaryles
     exact hV z hz
   · rw [hdim, hL, hf.finrank_ker_criticalHessian_eq_of_mem_connectedComponentIn hx hy]
 
-/-- **A Morse–Bott function has a Morse–Bott family.** On a boundaryless manifold modelled on a
+/-- *A Morse–Bott function has a Morse–Bott family.* On a boundaryless manifold modelled on a
 finite-dimensional space, the connected components of the critical set of a Morse–Bott function,
-each an embedded submanifold of `M` modelled on a subspace `L a` of the model space, form a
-Morse–Bott family of `f`. -/
+each an embedded submanifold of {lean}`M` modelled on a subspace $`L(a)` of the model space, form a
+Morse–Bott family of {lean}`f`. -/
 theorem IsMorseBott.exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] (hf : IsMorseBott I f) :
     ∃ (ι : Type u) (L : ι → Submodule ℝ E) (S : ι → Set M) (_ : ∀ a, ChartedSpace (L a) (S a))
@@ -343,10 +349,10 @@ theorem IsMorseBott.exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensional
     rw [hrange, hxC]
     exact mem_connectedComponentIn hy
 
-/-- **Morse–Bott functions are those with a Morse–Bott family.** On a boundaryless manifold
-modelled on a finite-dimensional space, a function is Morse–Bott exactly when some family of
-smooth embeddings of subsets of `M`, each modelled on a subspace of the model space, exhibits it as
-a Morse–Bott function. -/
+/-- *Morse–Bott functions are those with a Morse–Bott family.* On a boundaryless manifold modelled
+on a finite-dimensional space, a function is Morse–Bott exactly when some family of smooth
+embeddings of subsets of {lean}`M`, each modelled on a subspace of the model space, exhibits it as a
+Morse–Bott function. -/
 theorem isMorseBott_iff_exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] :
     IsMorseBott I f ↔
@@ -356,13 +362,13 @@ theorem isMorseBott_iff_exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensi
   obtain ⟨ι, L, S, C, i, -, h⟩ := hf.exists_isMorseBottFamily
   exact ⟨ι, L, S, C, i, h⟩
 
-/-- **Morse functions are Morse–Bott**: their critical submanifolds are their critical points. -/
+/-- *Morse functions are Morse–Bott*: their critical submanifolds are their critical points. -/
 theorem IsMorse.isMorseBott [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     (hf : IsMorse I f) : IsMorseBott I f := by
   obtain ⟨i, -, h⟩ := hf.exists_isMorseBottFamily (n := ∞) (by simp) (Fin 0 → ℝ)
   exact h.isMorseBott le_rfl
 
-/-- **A constant function is Morse–Bott**: every point is critical, the critical Hessian vanishes,
+/-- *A constant function is Morse–Bott*: every point is critical, the critical Hessian vanishes,
 and the preferred extended chart at a point flattens the critical set onto the whole model space. -/
 theorem isMorseBott_const [I.Boundaryless] [IsManifold I ∞ M] (c : ℝ) :
     IsMorseBott I (fun _ : M ↦ c) := by

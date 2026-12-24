@@ -11,28 +11,35 @@ public import TauCeti.Geometry.Manifold.Measure.Atlas
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.TangentHom
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable differential coefficients of a map between manifolds
 
-Let `u : M → N` be a map between manifolds modelled on real normed spaces `E` and `E'`, and let
-`Du x : T_xM →L[ℝ] T_{u x}N` be a family of linear maps along `u`, such as a candidate weak
-differential. The family need not be continuous, nor `u`, so `Du` is not a section of a continuous
-bundle over `M`. Its *coefficients* in a source chart `φ = extChartAt I x₀` and a target chart
-`ψ = extChartAt J y₀` are the maps `y ↦ dψ_{u(φ⁻¹ y)} ∘ Du (φ⁻¹ y) ∘ dφ⁻¹_y : E →L[ℝ] E'`
-(`TauCeti.chartTangentHom` at the preferred charts), read on the part of the target of `φ` that is
-mapped into the source of `ψ`. This set need not be open. The family is *chart measurable*,
-`TauCeti.IsChartMeasurableMFDeriv I J u Du`, when every such coefficient map is almost everywhere
-strongly measurable on that set for the measure `volume` on the model.
+Let $`u : M \to N` be a map between manifolds modelled on real normed spaces $`E` and $`E'`, and let
+$`Du(x)`, a continuous $`\mathbb{R}`-linear map from $`T_xM` to $`T_{u(x)}N`, be a family of linear
+maps along $`u`, such as a candidate weak differential. The family need not be continuous, nor $`u`,
+so $`Du` is not a section of a continuous bundle over $`M`. Its _coefficients_ in a source chart
+$`\varphi = \operatorname{extChartAt}(I, x_0)` and a target chart
+$`\psi = \operatorname{extChartAt}(J, y_0)` are the maps
+$`y \mapsto d\psi_{u(\varphi^{-1}(y))} \circ Du(\varphi^{-1}(y)) \circ d\varphi^{-1}_y : E \to_{L[\mathbb{R}]} E'`
+({name}`TauCeti.chartTangentHom` at the preferred charts), read on the part of the target of
+$`\varphi` that is mapped into the source of $`\psi`. This set need not be open. The family is
+_chart measurable_, {forward}`TauCeti.IsChartMeasurableMFDeriv` applied to $`I`, $`J`, $`u` and
+$`Du`, when every such coefficient map is almost everywhere strongly measurable on that set for the
+measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the model.
 
-* Changing `Du` on a null set of `M` (`TauCeti.Manifold.ae`) keeps chart measurability
-  (`TauCeti.IsChartMeasurableMFDeriv.congr_ae`).
+* Changing $`Du` on a null set of $`M` ({name}`TauCeti.Manifold.ae`) keeps chart measurability
+  ({forward}`TauCeti.IsChartMeasurableMFDeriv.congr_ae`).
 * For maps between normed spaces seen as manifolds over themselves, chart measurability is almost
-  everywhere strong measurability of `Du`
-  (`TauCeti.isChartMeasurableMFDeriv_modelWithCornersSelf_iff`).
-* On a boundaryless source, the differential of a `C¹` map is chart measurable
-  (`ContMDiff.isChartMeasurableMFDeriv_mfderiv`): its coefficients are the derivatives of the
-  coordinate expressions `ψ ∘ u ∘ φ⁻¹`, continuous on the open set where they are read.
+  everywhere strong measurability of $`Du`
+  ({forward}`TauCeti.isChartMeasurableMFDeriv_modelWithCornersSelf_iff`).
+* On a boundaryless source, the differential of a $`C^1` map is chart measurable
+  ({forward}`ContMDiff.isChartMeasurableMFDeriv_mfderiv`): its coefficients are the derivatives of
+  the coordinate expressions $`\psi \circ u \circ \varphi^{-1}`, continuous on the open set where
+  they are read.
 
 ## References
 
@@ -57,25 +64,26 @@ variable {E H M E' H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Top
 variable [MeasureSpace E]
 
 variable (I J) in
-/-- A family `Du x : T_xM →L[ℝ] T_{u x}N` along `u` is *chart measurable* when, in the preferred
-charts `chartAt H x₀` and `chartAt H' y₀`, for every `x₀ : M` and `y₀ : N`, its coefficients are
-almost everywhere strongly measurable, for the measure `volume` on the model, on the set of points
-of the source chart target that `u` maps into the target chart source. -/
+/-- A family $`Du(x)`, a continuous $`\mathbb{R}`-linear map from $`T_xM` to $`T_{u(x)}N`, along
+{lean}`u` is _chart measurable_ when, in the preferred charts $`\operatorname{chartAt}(H, x_0)` and
+$`\operatorname{chartAt}(H', y_0)`, for every $`x_0 : M` and $`y_0 : N`, its coefficients are almost
+everywhere strongly measurable, for the measure {name}`volume` on the model, on the set of points of
+the source chart target that {lean}`u` maps into the target chart source. -/
 def IsChartMeasurableMFDeriv (u : M → N)
     (Du : (x : M) → TangentSpace I x →L[ℝ] TangentSpace J (u x)) : Prop :=
   ∀ (x₀ : M) (y₀ : N),
     AEStronglyMeasurable (chartTangentHom I J (chartAt H x₀) (chartAt H' y₀) u Du)
       (volume.restrict (chartPreimageDomain I J x₀ y₀ u))
 
-/-- Unfolding characterization of `IsChartMeasurableMFDeriv`. -/
+/-- Unfolding characterization of {name}`IsChartMeasurableMFDeriv`. -/
 theorem isChartMeasurableMFDeriv_iff :
     IsChartMeasurableMFDeriv I J u Du ↔ ∀ (x₀ : M) (y₀ : N),
       AEStronglyMeasurable (chartTangentHom I J (chartAt H x₀) (chartAt H' y₀) u Du)
         (volume.restrict (chartPreimageDomain I J x₀ y₀ u)) :=
   Iff.rfl
 
-/-- For maps between normed spaces seen as manifolds over themselves, a family along `u` is chart
-measurable exactly when it is almost everywhere strongly measurable. -/
+/-- For maps between normed spaces seen as manifolds over themselves, a family along {lean}`u` is
+chart measurable exactly when it is almost everywhere strongly measurable. -/
 theorem isChartMeasurableMFDeriv_modelWithCornersSelf_iff {u : E → E'}
     {Du : (x : E) → TangentSpace 𝓘(ℝ, E) x →L[ℝ] TangentSpace 𝓘(ℝ, E') (u x)} :
     IsChartMeasurableMFDeriv 𝓘(ℝ, E) 𝓘(ℝ, E') u Du ↔
@@ -95,14 +103,14 @@ theorem isChartMeasurableMFDeriv_modelWithCornersSelf_iff {u : E → E'}
     ext; simp
   simp only [isChartMeasurableMFDeriv_iff, hcoeff, hdom, Measure.restrict_univ, forall_const]
 
-/-! ### Almost-everywhere changes and `C¹` maps -/
+/-! ### Almost-everywhere changes and $`C^1` maps -/
 
 section Atlas
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
   [IsManifold I 1 M]
 
-/-- Changing a family along `u` on a null set of `M` keeps chart measurability. -/
+/-- Changing a family along {lean}`u` on a null set of {lean}`M` keeps chart measurability. -/
 theorem IsChartMeasurableMFDeriv.congr_ae (hDu : IsChartMeasurableMFDeriv I J u Du)
     (h : ∀ᶠ x in Manifold.ae I M, Du x = Du' x) : IsChartMeasurableMFDeriv I J u Du' :=
   fun x₀ y₀ ↦ by
@@ -115,9 +123,9 @@ theorem IsChartMeasurableMFDeriv.congr_ae (hDu : IsChartMeasurableMFDeriv I J u 
   exact chartTangentHom_congr hy'
 
 omit [(volume : Measure E).IsAddHaarMeasure] in
-/-- On a boundaryless source, the differential of a `C¹` map is chart measurable: its coefficients
-in a pair of preferred charts are the derivatives of the coordinate expression `ψ ∘ u ∘ φ⁻¹`, which
-are continuous on the open set where they are read. -/
+/-- On a boundaryless source, the differential of a $`C^1` map is chart measurable: its coefficients
+in a pair of preferred charts are the derivatives of the coordinate expression
+$`\psi \circ u \circ \varphi^{-1}`, which are continuous on the open set where they are read. -/
 theorem _root_.ContMDiff.isChartMeasurableMFDeriv_mfderiv [I.Boundaryless] [IsManifold J 1 N]
     (hu : ContMDiff I J 1 u) : IsChartMeasurableMFDeriv I J u (fun x ↦ mfderiv I J u x) :=
   fun x₀ y₀ ↦ by

@@ -14,106 +14,111 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow of a Morse–Bott pseudo-gradient and its local stable sets
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold: near each critical
-point `x` there is a Morse–Bott chart in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`, with weights
-`wᵢ ∈ {-1, 0, 1}`. Its flow (`TauCeti.IsBottAdaptedPseudoGradient.flow`) is therefore the linear
-flow `z ↦ (e^{-wᵢ t} zᵢ)ᵢ` for as long as an orbit stays in such a chart. This flow fixes the
-coordinates of weight `0`, which run along the critical set, contracts those of weight `1` and
-expands those of weight `-1`.
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold: near each critical
+point $`x` there is a Morse–Bott chart in which $`X` is the linear field $`z \mapsto (-w_i z_i)_i`,
+with weights $`w_i \in \{-1, 0, 1\}`. Its flow ({forward}`TauCeti.IsBottAdaptedPseudoGradient.flow`)
+is therefore the linear flow $`z \mapsto (e^{-w_i t} z_i)_i` for as long as an orbit stays in such a
+chart. This flow fixes the coordinates of weight $`0`, which run along the critical set, contracts
+those of weight $`1` and expands those of weight $`-1`.
 
-This file describes the local stable sets. Near `x`, the orbit of a point `y` whose coordinates of
-negative weight vanish converges to the point `p(y)` of the critical set whose coordinates of
-weight `0` are those of `y` and whose other coordinates vanish
-(`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_of_forall_coord_eq_zero`). If instead some
-coordinate of negative weight of `y` is nonzero, the orbit reaches a level below `f x`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_flow_lt_of_coord_ne_zero`). Since
-`f` decreases along orbits and takes the value `f x` at every critical point near `x`, such an orbit
-cannot converge to any of them. Hence, on a small coordinate cube, `y` lies in the stable set
-`W^s(p)` of a critical point `p` exactly when the coordinates of negative weight of `y` vanish and
-its coordinates of weight `0` are those of `p`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`). So the points of the cube
-whose orbits converge to a critical point of the chart form the coordinate slice of dimension
-`n - λ` on which the `λ` coordinates of negative weight vanish, and the map sending such a point to
-the limit of its orbit is the projection of that slice onto the critical set along the coordinates
-of positive weight.
+This file describes the local stable sets. Near $`x`, the orbit of a point $`y` whose coordinates of
+negative weight vanish converges to the point $`p(y)` of the critical set whose coordinates of
+weight $`0` are those of $`y` and whose other coordinates vanish
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_of_forall_coord_eq_zero`). If instead
+some coordinate of negative weight of $`y` is nonzero, the orbit reaches a level below $`f(x)`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_flow_lt_of_coord_ne_zero`). Since $`f`
+decreases along orbits and takes the value $`f(x)` at every critical point near $`x`, such an orbit
+cannot converge to any of them. Hence, on a small coordinate cube, $`y` lies in the stable set
+$`W^s(p)` of a critical point $`p` exactly when the coordinates of negative weight of $`y` vanish
+and its coordinates of weight $`0` are those of $`p`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`). So the points of
+the cube whose orbits converge to a critical point of the chart form the coordinate slice of
+dimension $`n - \lambda` on which the $`\lambda` coordinates of negative weight vanish, and the map
+sending such a point to the limit of its orbit is the projection of that slice onto the critical set
+along the coordinates of positive weight.
 
 These estimates make every orbit converge, forward and backward in time, to a single critical point
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`,
-`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atBot`), although the critical points are not
-isolated. The ω-limit set of an orbit consists of critical points at one level `c`. Once the orbit
-comes close to one of them, it cannot cross the level `c`, so it lies on the stable slice of a
-Morse–Bott chart and converges along the linear flow. These limits are the endpoint maps of the
-trajectories between critical submanifolds of a Morse–Bott function. Since `f` does not increase
-along orbits, it is at least `f y` at the backward endpoint of `y` and at most `f y` at its forward
-endpoint. So, when `f` takes its values in `[a, b]` and its only critical values are `a` and `b`,
-every point off the level `a` flows backward from the level `b`, and every point off the level `b`
-flows forward to the level `a`.
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`,
+{forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atBot`), although the critical points
+are not isolated. The ω-limit set of an orbit consists of critical points at one level $`c`. Once
+the orbit comes close to one of them, it cannot cross the level $`c`, so it lies on the stable slice
+of a Morse–Bott chart and converges along the linear flow. These limits are the endpoint maps of the
+trajectories between critical submanifolds of a Morse–Bott function. Since $`f` does not increase
+along orbits, it is at least $`f(y)` at the backward endpoint of $`y` and at most $`f(y)` at its
+forward endpoint. So, when $`f` takes its values in $`[a, b]` and its only critical values are $`a`
+and $`b`, every point off the level $`a` flows backward from the level $`b`, and every point off the
+level $`b` flows forward to the level $`a`.
 
 A pseudo-gradient adapted to a Morse function is adapted in the Morse–Bott sense, with no weight
-`0`; the corresponding statements for Morse charts, in
-`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic`, are the special case in which the
-critical point `p` is the centre of the chart.
+$`0`; the corresponding statements for Morse charts, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic`, are the special case
+in which the critical point $`p` is the centre of the chart.
 
 ## Main declarations
 
-* `TauCeti.IsBottAdaptedPseudoGradient.flow`: the flow of an adapted pseudo-gradient on a compact
-  manifold, which depends only on the field (`TauCeti.IsBottAdaptedPseudoGradient.flow_congr`),
-  with `TauCeti.IsBottAdaptedPseudoGradient.neg_flow`: the flow of `-X` is the reversed flow.
-* `TauCeti.IsBottAdaptedPseudoGradient.isSliceChart_flowDiffeomorph_trans_restr`,
-  `TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_of_flow_mem`: a chart composed with a
-  time-`T` map of the flow is a slice chart for every flow-invariant set it flattens, used for the
-  stable manifolds in `TauCeti.Geometry.Manifold.Morse.Bott.StableManifold` and
-  `TauCeti.Geometry.Manifold.Morse.Stable.Manifold`.
-* `TauCeti.IsBottAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`: in a Morse–Bott
-  chart the flow is the linear flow while the linear orbit stays in the chart.
-* `TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_of_forall_coord_eq_zero`: points of the stable
-  slice converge to their projection onto the critical set.
-* `TauCeti.IsBottAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`,
-  `TauCeti.IsBottAdaptedPseudoGradient.exists_flow_lt_of_coord_ne_zero`: the energy barrier for the
-  other points near the critical set, and
-  `TauCeti.IsBottAdaptedPseudoGradient.forall_coord_eq_zero_of_forall_le_apply_flow`: so an orbit
-  that never goes below `f x` starts on the stable slice.
-* `TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`: on a small coordinate cube,
-  the stable set of a critical point `p` is the slice of the points with vanishing coordinates of
-  negative weight and the coordinates of weight `0` of `p`.
-* `TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`,
-  `TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atBot`: every orbit converges to a critical
-  point forward, and backward, in time.
-* `TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`,
-  `TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`: the endpoint maps, sending a point to
-  the limit of its orbit forward, and backward, in time, characterised by
-  `TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_eq_iff_mem_stableSet` and
-  `TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint_eq_iff_mem_unstableSet`, constant along
-  orbits (`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_flow`) and fixing the critical
-  points.
-* `TauCeti.IsBottAdaptedPseudoGradient.apply_lt_of_mem_unstableSet_of_ne`,
-  `TauCeti.IsBottAdaptedPseudoGradient.lt_apply_of_mem_stableSet_of_ne`: `f` drops strictly along
-  a trajectory leaving or entering a critical point.
-* `TauCeti.IsBottAdaptedPseudoGradient.isClosed_criticalPoints`,
-  `TauCeti.IsBottAdaptedPseudoGradient.finite_image_criticalPoints`: the critical set is
-  closed, the set of fixed points of the flow, and `f` has finitely many critical values.
-* `TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_singleton_eq_setOf_lt`,
-  `TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_singleton_eq_setOf_lt`: for a
-  function whose critical points lie at the levels `a < b`, the unstable set of the level `b` is
-  `{a < f}` and the stable set of the level `a` is `{f < b}`.
-* `TauCeti.IsBottAdaptedPseudoGradient.flow_zero`,
-  `TauCeti.IsBottAdaptedPseudoGradient.flow_zero_apply`,
-  `TauCeti.IsBottAdaptedPseudoGradient.stableSet_zero` and
-  `TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_zero`, with their unstable counterparts: the
-  zero field, adapted to a constant function, has the identity flow and endpoint maps.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.flow`: the flow of an adapted pseudo-gradient on a
+  compact manifold, which depends only on the field
+  ({forward}`TauCeti.IsBottAdaptedPseudoGradient.flow_congr`), with
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.neg_flow`: the flow of $`-X` is the reversed flow.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.isSliceChart_flowDiffeomorph_trans_restr`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_of_flow_mem`: a chart composed
+  with a time-$`T` map of the flow is a slice chart for every flow-invariant set it flattens, used
+  for the stable manifolds in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.StableManifold`
+  and {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Manifold`.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`: in a
+  Morse–Bott chart the flow is the linear flow while the linear orbit stays in the chart.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_of_forall_coord_eq_zero`: points of the
+  stable slice converge to their projection onto the critical set.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_flow_lt_of_coord_ne_zero`: the energy barrier
+  for the other points near the critical set, and
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.forall_coord_eq_zero_of_forall_le_apply_flow`: so an
+  orbit that never goes below $`f(x)` starts on the stable slice.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`: on a small
+  coordinate cube, the stable set of a critical point $`p` is the slice of the points with vanishing
+  coordinates of negative weight and the coordinates of weight $`0` of $`p`.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atBot`: every orbit converges to a
+  critical point forward, and backward, in time.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`: the endpoint maps, sending a
+  point to the limit of its orbit forward, and backward, in time, characterised by
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_eq_iff_mem_stableSet` and
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint_eq_iff_mem_unstableSet`, constant
+  along orbits ({forward}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_flow`) and fixing the
+  critical points.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.apply_lt_of_mem_unstableSet_of_ne`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.lt_apply_of_mem_stableSet_of_ne`: $`f` drops
+  strictly along a trajectory leaving or entering a critical point.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.isClosed_criticalPoints`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.finite_image_criticalPoints`: the critical set is
+  closed, the set of fixed points of the flow, and $`f` has finitely many critical values.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage_singleton_eq_setOf_lt`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage_singleton_eq_setOf_lt`:
+  for a function whose critical points lie at the levels $`a < b`, the unstable set of the level
+  $`b` is $`\{a < f\}` and the stable set of the level $`a` is $`\{f < b\}`.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.flow_zero`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.flow_zero_apply`,
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.stableSet_zero` and
+  {forward}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint_zero`, with their unstable
+  counterparts: the zero field, adapted to a constant function, has the identity flow and endpoint
+  maps.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and their gradient flows).
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 (the Morse case).
 -/
 
@@ -128,7 +133,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   {f : M → ℝ} {x : M} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
-/-- The cube of size `r / (4 (n + 1))` lies in the cube of size `r / 2`. -/
+/-- The cube of size {lean}`r / (4 * (n + 1))` lies in the cube of size $`r / 2`. -/
 private theorem lt_half_of_lt_div {a r : ℝ} (hr : 0 < r) {n : ℕ} (h : a < r / (4 * (n + 1))) :
     a < r / 2 :=
   h.trans_le <| by
@@ -145,18 +150,19 @@ theorem isCompleteVectorField (hX : IsBottAdaptedPseudoGradient f X) :
     IsCompleteVectorField X :=
   isCompleteVectorField_of_compactSpace (hX.contMDiff.of_le (by simp))
 
-/-- The flow of a pseudo-gradient adapted to `f` in the Morse–Bott sense on a compact boundaryless
-manifold. -/
+/-- The flow of a pseudo-gradient adapted to {lean}`f` in the Morse–Bott sense on a compact
+boundaryless manifold. -/
 noncomputable def flow (hX : IsBottAdaptedPseudoGradient f X) : Flow ℝ M :=
   globalFlow X (hX.contMDiff.of_le (by simp)) hX.isCompleteVectorField
 
 variable (hX : IsBottAdaptedPseudoGradient f X)
 
-/-- The flow at time `t` is the maximal integral curve of the pseudo-gradient at time `t`. -/
+/-- The flow at time {lean}`t` is the maximal integral curve of the pseudo-gradient at time
+{lean}`t`. -/
 theorem flow_apply (t : ℝ) (y : M) : hX.flow t y = maximalIntegralCurve X y t := by
   rw [flow, globalFlow_apply]
 
-/-- The flow depends only on the field: two proofs that `X` is adapted, possibly to different
+/-- The flow depends only on the field: two proofs that {lean}`X` is adapted, possibly to different
 functions, give the same flow. -/
 theorem flow_congr {f' : M → ℝ} (hX' : IsBottAdaptedPseudoGradient f' X) : hX.flow = hX'.flow :=
   Flow.ext fun t y ↦ by rw [hX.flow_apply, hX'.flow_apply]
@@ -165,29 +171,30 @@ theorem flow_congr {f' : M → ℝ} (hX' : IsBottAdaptedPseudoGradient f' X) : h
 theorem isMIntegralCurve_flow (y : M) : IsMIntegralCurve (fun t ↦ hX.flow t y) X :=
   isMIntegralCurve_globalFlow _ hX.isCompleteVectorField y
 
-/-- For a fixed time `t`, the time-`t` map of the flow is smooth. -/
+/-- For a fixed time {lean}`t`, the time-{lean}`t` map of the flow is smooth. -/
 theorem contMDiff_flow_apply (t : ℝ) : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (hX.flow t) :=
   contMDiff_globalFlow_apply hX.isCompleteVectorField (n := ⊤) le_top hX.contMDiff t
 
-/-- The time-`t` map of the flow, as a diffeomorphism. Its inverse is the time-`(-t)` map. -/
+/-- The time-{lean}`t` map of the flow, as a diffeomorphism. Its inverse is the time-$`(-t)` map. -/
 noncomputable def flowDiffeomorph (t : ℝ) : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M :=
   globalFlowDiffeomorph hX.isCompleteVectorField (n := ⊤) le_top hX.contMDiff t
 
-/-- The diffeomorphism `flowDiffeomorph t` is the time-`t` map of the flow. -/
+/-- The diffeomorphism {lean}`hX.flowDiffeomorph t` is the time-{lean}`t` map of the flow. -/
 @[simp]
 theorem flowDiffeomorph_apply (t : ℝ) (y : M) : hX.flowDiffeomorph t y = hX.flow t y := by
   rw [flowDiffeomorph, globalFlowDiffeomorph_apply, hX.flow_apply, globalFlow_apply]
 
-/-- The inverse of `flowDiffeomorph t` is the time-`(-t)` map of the flow. -/
+/-- The inverse of {lean}`hX.flowDiffeomorph t` is the time-$`(-t)` map of the flow. -/
 @[simp]
 theorem flowDiffeomorph_symm_apply (t : ℝ) (y : M) :
     (hX.flowDiffeomorph t).symm y = hX.flow (-t) y := by
   rw [flowDiffeomorph, globalFlowDiffeomorph_symm_apply, hX.flow_apply, globalFlow_apply]
 
-/-- **Slice charts along the flow.** Let `W` be a set invariant under the flow, and `D` an open
-set on which a chart `e` flattens `W` onto a set `L`: a point of `D` lies in `W` exactly when its
-image under `e` lies in `L`. For every time `T`, the chart `e` restricted to `D`, composed with the
-time-`T` map of the flow, flattens `W` onto `L`. -/
+/-- *Slice charts along the flow.* Let {lean}`W` be a set invariant under the flow, and {lean}`D` an
+open set on which a chart {lean}`e` flattens {lean}`W` onto a set {lean}`L`: a point of {lean}`D`
+lies in {lean}`W` exactly when its image under {lean}`e` lies in {lean}`L`. For every time
+{lean}`T`, the chart {lean}`e` restricted to {lean}`D`, composed with the time-{lean}`T` map of the
+flow, flattens {lean}`W` onto {lean}`L`. -/
 theorem isSliceChart_flowDiffeomorph_trans_restr {e : OpenPartialHomeomorph M E} {L : Set E}
     {W D : Set M} (hW : ∀ t y, hX.flow t y ∈ W ↔ y ∈ W) (hD : IsOpen D)
     (hDW : ∀ y ∈ D, y ∈ W ↔ e y ∈ L) (T : ℝ) :
@@ -200,10 +207,10 @@ theorem isSliceChart_flowDiffeomorph_trans_restr {e : OpenPartialHomeomorph M E}
     Diffeomorph.coe_toHomeomorph, comp_apply, flowDiffeomorph_apply]
   rw [← hDW _ hz.2, hW]
 
-/-- **A slice chart at a point whose orbit enters `D`.** If the chart `e` of the maximal atlas,
-restricted to an open subset `D` of its source and composed with the time-`T` map of the flow, is a
-slice chart for `W`, then this chart is a chart of the maximal atlas at every point `y` whose orbit
-is in `D` at time `T`. -/
+/-- *A slice chart at a point whose orbit enters {lean}`D`.* If the chart {lean}`e` of the maximal
+atlas, restricted to an open subset {lean}`D` of its source and composed with the time-{lean}`T` map
+of the flow, is a slice chart for {lean}`W`, then this chart is a chart of the maximal atlas at
+every point {lean}`y` whose orbit is in {lean}`D` at time {lean}`T`. -/
 theorem exists_isSliceChart_of_flow_mem {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {L : Set E} {W D : Set M} (hD : IsOpen D)
     (hDs : D ⊆ e.source) {T : ℝ}
@@ -217,17 +224,17 @@ theorem exists_isSliceChart_of_flow_mem {e : OpenPartialHomeomorph M E}
     hD.interior_eq, mem_preimage, Diffeomorph.coe_toHomeomorph, flowDiffeomorph_apply]
   exact ⟨hDs hT, hT⟩
 
-/-- `f` is antitone along every orbit of the flow. -/
+/-- {lean}`f` is antitone along every orbit of the flow. -/
 theorem antitone_flow (y : M) : Antitone fun t ↦ f (hX.flow t y) :=
   hX.antitone_comp (hX.isMIntegralCurve_flow y)
 
-/-- Critical points of `f` are rest points of the flow. -/
+/-- Critical points of {lean}`f` are rest points of the flow. -/
 theorem flow_apply_of_mfderiv_eq_zero {p : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (t : ℝ) :
     hX.flow t p = p :=
   globalFlow_eq_of_isMIntegralCurve _ hX.isCompleteVectorField
     (isMIntegralCurve_const (hX.eq_zero_of_mfderiv_eq_zero hp)) t
 
-/-- **The orbit of a regular point consists of regular points**: a critical point is a rest point
+/-- *The orbit of a regular point consists of regular points*: a critical point is a rest point
 of the flow, so an orbit through one is constant. -/
 theorem mfderiv_flow_ne_zero {y : M} (hy : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) (t : ℝ) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (hX.flow t y) ≠ 0 := fun h ↦ hy <| by
@@ -235,12 +242,12 @@ theorem mfderiv_flow_ne_zero {y : M} (hy : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y �
   rw [← Flow.map_add, neg_add_cancel, Flow.map_zero_apply] at this
   rwa [this]
 
-/-- **`f` strictly decreases along the orbit of a regular point.** -/
+/-- *{lean}`f` strictly decreases along the orbit of a regular point.* -/
 theorem strictAnti_flow_of_mfderiv_ne_zero {y : M} (hy : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) :
     StrictAnti fun t ↦ f (hX.flow t y) :=
   hX.strictAnti_comp (hX.isMIntegralCurve_flow y) (hX.mfderiv_flow_ne_zero hy)
 
-/-- A point along whose orbit `f` is constant is a critical point of `f`. -/
+/-- A point along whose orbit {lean}`f` is constant is a critical point of {lean}`f`. -/
 theorem mfderiv_eq_zero_of_forall_eq {z : M}
     (hz : ∀ t, f (hX.flow t z) = f z) : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f z = 0 := by
   by_contra hcrit
@@ -250,17 +257,18 @@ theorem mfderiv_eq_zero_of_forall_eq {z : M}
   rw [Flow.map_zero_apply] at h
   exact (hX.mvfderiv_apply_lt_zero z hcrit).ne h
 
-/-- A point with a nonempty stable set is a critical point of `f`: it is fixed by the flow. -/
+/-- A point with a nonempty stable set is a critical point of {lean}`f`: it is fixed by the flow. -/
 theorem mfderiv_eq_zero_of_mem_stableSet {a y : M} (hy : y ∈ hX.flow.stableSet a) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 :=
   hX.mfderiv_eq_zero_of_forall_eq fun t ↦ by rw [Flow.fixed_of_mem_stableSet hy t]
 
-/-- A point with a nonempty unstable set is a critical point of `f`: it is fixed by the flow. -/
+/-- A point with a nonempty unstable set is a critical point of {lean}`f`: it is fixed by the flow.
+-/
 theorem mfderiv_eq_zero_of_mem_unstableSet {a y : M} (hy : y ∈ hX.flow.unstableSet a) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 :=
   hX.mfderiv_eq_zero_of_forall_eq fun t ↦ by rw [Flow.fixed_of_mem_unstableSet hy t]
 
-/-- The flow of `-X`, adapted to `-f`, is the flow of `X` run backwards. -/
+/-- The flow of $`-X`, adapted to $`-f`, is the flow of {lean}`X` run backwards. -/
 theorem neg_flow : hX.neg.flow = hX.flow.reverse := by
   ext t y
   have h := globalFlow_eq_of_isMIntegralCurve (hX.neg.contMDiff.of_le (by simp))
@@ -268,10 +276,10 @@ theorem neg_flow : hX.neg.flow = hX.flow.reverse := by
   simp only [neg_zero, Flow.map_zero_apply] at h
   rw [Flow.reverse_apply, ← h, hX.neg.flow_apply, globalFlow_apply]
 
-/-- **In a Morse–Bott chart, the flow of an adapted pseudo-gradient is linear.** If `X` is the
-linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and the linear orbit of `z` stays in the
-chart for times in `(a, b)`, then for those times the flow of `X` from the point with coordinates
-`z` is the point with coordinates `(e^{-wᵢ t} zᵢ)ᵢ`. -/
+/-- *In a Morse–Bott chart, the flow of an adapted pseudo-gradient is linear.* If {lean}`X` is the
+linear field $`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and the linear orbit of
+{lean}`z` stays in the chart for times in $`(a, b)`, then for those times the flow of {lean}`X` from
+the point with coordinates {lean}`z` is the point with coordinates $`(e^{-w_i t} z_i)_i`. -/
 theorem flow_toChart_symm (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -286,10 +294,11 @@ theorem flow_toChart_symm (φ : MorseBottChart E f x)
   rw [hX.flow_apply]
   exact heq ht
 
-/-- **In a Morse–Bott chart, the flow of an adapted pseudo-gradient is linear up to time `t`.** If
-`X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and the linear orbit of `z`
-stays in the chart for all times between `0` and `t`, then at time `t` the flow of `X` from the
-point with coordinates `z` is the point with coordinates `(e^{-wᵢ t} zᵢ)ᵢ`. -/
+/-- *In a Morse–Bott chart, the flow of an adapted pseudo-gradient is linear up to time {lean}`t`.*
+If {lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and
+the linear orbit of {lean}`z` stays in the chart for all times between $`0` and {lean}`t`, then at
+time {lean}`t` the flow of {lean}`X` from the point with coordinates {lean}`z` is the point with
+coordinates $`(e^{-w_i t} z_i)_i`. -/
 theorem flow_toChart_symm_of_forall_mem_uIcc (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -321,10 +330,10 @@ theorem flow_toChart_symm_of_forall_mem_uIcc (φ : MorseBottChart E f x)
     exact ⟨ha.trans_le hs.1, hs.2.trans_lt hb⟩
   exact hX.flow_toChart_symm φ hφ (hmem left_mem_uIcc) hab (hmem right_mem_uIcc)
 
-/-- **On the stable slice the flow is the linear flow.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and let `z` be small coordinates vanishing in every
-direction of negative weight. Then for `t ≥ 0` the flow moves the point with coordinates `z` to the
-point with coordinates `(e^{-wᵢ t} zᵢ)ᵢ`. -/
+/-- *On the stable slice the flow is the linear flow.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and let {lean}`z` be small coordinates
+vanishing in every direction of negative weight. Then for $`t \ge 0` the flow moves the point with
+coordinates {lean}`z` to the point with coordinates $`(e^{-w_i t} z_i)_i`. -/
 theorem flow_toChart_symm_of_forall_coord_eq_zero (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -340,11 +349,12 @@ theorem flow_toChart_symm_of_forall_coord_eq_zero (φ : MorseBottChart E f x)
   rw [hu i hi, abs_zero, mul_zero]
   exact hr
 
-/-- **Points of the stable slice converge to the critical set.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and let the coordinates of `y` be small and vanish in
-every direction of negative weight. Then the orbit of `y` converges to the point of the chart whose
-coordinates of weight `0` are those of `y` and whose other coordinates vanish, a critical point of
-`f` by `TauCeti.MorseBottChart.mfderiv_toChart_symm_coord_symm_eq_zero`. -/
+/-- *Points of the stable slice converge to the critical set.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and let the coordinates of {lean}`y` be
+small and vanish in every direction of negative weight. Then the orbit of {lean}`y` converges to the
+point of the chart whose coordinates of weight $`0` are those of {lean}`y` and whose other
+coordinates vanish, a critical point of {lean}`f` by
+{name}`TauCeti.MorseBottChart.mfderiv_toChart_symm_coord_symm_eq_zero`. -/
 theorem tendsto_flow_of_forall_coord_eq_zero (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -365,11 +375,11 @@ theorem tendsto_flow_of_forall_coord_eq_zero (φ : MorseBottChart E f x)
   rw [comp_apply, ← hX.flow_toChart_symm_of_forall_coord_eq_zero φ hφ hrT hyr hu ht,
     φ.toChart_symm_coord_symm_coord hy]
 
-/-- **The flow is linear until a coordinate of negative weight grows.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and let the coordinates of `y` have norm less than
-`r / 2`. At a time `t ≥ 0` by which no coordinate of negative weight of the linear orbit has grown
-to size `r`, the linear orbit has norm less than `r`, and the orbit of `y` is the linear orbit read
-on the manifold. -/
+/-- *The flow is linear until a coordinate of negative weight grows.* Let {lean}`X` be the linear
+field $`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and let the coordinates of
+{lean}`y` have norm less than $`r / 2`. At a time $`t \ge 0` by which no coordinate of negative
+weight of the linear orbit has grown to size {lean}`r`, the linear orbit has norm less than
+{lean}`r`, and the orbit of {lean}`y` is the linear orbit read on the manifold. -/
 theorem norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -388,10 +398,11 @@ theorem norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt (φ : MorseBottChart E f x)
   rw [φ.toChart_symm_coord_symm_coord hy] at hflow
   exact ⟨hnorm t right_mem_uIcc, hflow⟩
 
-/-- **The energy barrier, with a time bound.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the
-Morse–Bott chart `φ`, and let the coordinates of `y` be small compared with `r`. At every time `t`
-by which a coordinate of negative weight of the linear orbit has grown to size `r`, the orbit of `y`
-is below the level `f x`. -/
+/-- *The energy barrier, with a time bound.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and let the coordinates of {lean}`y` be
+small compared with {lean}`r`. At every time {lean}`t` by which a coordinate of negative weight of
+the linear orbit has grown to size {lean}`r`, the orbit of {lean}`y` is below the level {lean}`f x`.
+-/
 theorem apply_flow_lt_of_le_exp_mul (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -444,9 +455,10 @@ theorem apply_flow_lt_of_le_exp_mul (φ : MorseBottChart E f x)
     nlinarith
   exact (hX.antitone_flow y hTt).trans_lt hfT
 
-/-- **The energy barrier.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart
-`φ`, and let the coordinates of `y` be small, with some coordinate of negative weight nonzero. Then
-the orbit of `y` reaches a level below `f x` at a positive time. -/
+/-- *The energy barrier.* Let {lean}`X` be the linear field $`z \mapsto (-w_i z_i)_i` in the
+Morse–Bott chart {lean}`φ`, and let the coordinates of {lean}`y` be small, with some coordinate of
+negative weight nonzero. Then the orbit of {lean}`y` reaches a level below {lean}`f x` at a positive
+time. -/
 theorem exists_flow_lt_of_coord_ne_zero (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -466,9 +478,10 @@ theorem exists_flow_lt_of_coord_ne_zero (φ : MorseBottChart E f x)
         gcongr
         linarith [Real.add_one_le_exp (r / |φ.coord (φ.toChart y) j|)]
 
-/-- **An orbit above the critical level starts on the stable slice.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and let the coordinates of `y` be small. If the orbit
-of `y` never goes below the level `f x`, then the coordinates of negative weight of `y` vanish. -/
+/-- *An orbit above the critical level starts on the stable slice.* Let {lean}`X` be the linear
+field $`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`, and let the coordinates of
+{lean}`y` be small. If the orbit of {lean}`y` never goes below the level {lean}`f x`, then the
+coordinates of negative weight of {lean}`y` vanish. -/
 theorem forall_coord_eq_zero_of_forall_le_apply_flow (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -480,10 +493,11 @@ theorem forall_coord_eq_zero_of_forall_le_apply_flow (φ : MorseBottChart E f x)
   let ⟨T, _, hT⟩ := hX.exists_flow_lt_of_coord_ne_zero φ hφ hrT hy hyr hi hz
   hT.not_ge (hle T)
 
-/-- **The local stable sets in a Morse–Bott chart.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ`
-in the Morse–Bott chart `φ`. On a small coordinate cube around `x`, a point `y` lies in the stable
-set `W^s(p)` of a critical point `p` in the chart exactly when the coordinates of negative weight of
-`y` vanish and its coordinates of weight `0` are those of `p`. -/
+/-- *The local stable sets in a Morse–Bott chart.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ`. On a small coordinate cube around
+{lean}`x`, a point $`y` lies in the stable set $`W^s(p)` of a critical point $`p` in the chart
+exactly when the coordinates of negative weight of $`y` vanish and its coordinates of weight $`0`
+are those of $`p`. -/
 theorem exists_forall_mem_stableSet_iff (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i)) :
@@ -525,9 +539,9 @@ theorem exists_forall_mem_stableSet_iff (φ : MorseBottChart E f x)
     rw [hproj h0, φ.toChart_symm_coord_symm_coord hp] at hlim
     exact Flow.mem_stableSet.2 hlim
 
-/-- **Every orbit converges forward in time to a critical point.** For every `y`, the forward
-orbit `t ↦ hX.flow t y` converges to a single critical point of `f`, even though the critical points
-of `f` need not be isolated. -/
+/-- *Every orbit converges forward in time to a critical point.* For every {lean}`y`, the forward
+orbit {lean}`fun t ↦ hX.flow t y` converges to a single critical point of {lean}`f`, even though the
+critical points of {lean}`f` need not be isolated. -/
 theorem exists_tendsto_atTop (y : M) :
     ∃ p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0 ∧ Tendsto (fun t ↦ hX.flow t y) atTop (𝓝 p) := by
   -- The ω-limit set of the orbit consists of critical points at a single level; once the orbit
@@ -559,8 +573,9 @@ theorem exists_tendsto_atTop (y : M) :
       (tendsto_atTop_add_const_right _ (-t₀) tendsto_id)).congr fun t ↦ ?_⟩
   simp only [comp_apply, id_eq, γ, ← Flow.map_add, neg_add_cancel_right]
 
-/-- **Every orbit converges backward in time to a critical point.** For every `y`, the backward
-orbit `t ↦ hX.flow t y` converges, as `t → -∞`, to a single critical point of `f`. -/
+/-- *Every orbit converges backward in time to a critical point.* For every {lean}`y`, the backward
+orbit {lean}`fun t ↦ hX.flow t y` converges, as $`t \to -\infty`, to a single critical point of
+{lean}`f`. -/
 theorem exists_tendsto_atBot (y : M) :
     ∃ p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0 ∧ Tendsto (fun t ↦ hX.flow t y) atBot (𝓝 p) := by
   -- Apply `exists_tendsto_atTop` to the reversed pseudo-gradient `-X`, adapted to `-f`, whose flow
@@ -582,51 +597,55 @@ theorem exists_mem_unstableSet (y : M) :
   let ⟨p, hp, hlim⟩ := hX.exists_tendsto_atBot y
   ⟨p, hp, Flow.mem_unstableSet.2 hlim⟩
 
-/-- The **forward endpoint** of the orbit of `y`: the critical point to which `hX.flow t y`
-converges as `t → ∞` (`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_stableEndpoint`), that is,
-the critical point whose stable set contains `y`. -/
+/-- The *forward endpoint* of the orbit of {lean}`y`: the critical point to which {lean}`hX.flow` at
+time $`t` applied to {lean}`y` converges as $`t \to \infty`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_stableEndpoint`), that is, the critical
+point whose stable set contains {lean}`y`. -/
 noncomputable def stableEndpoint (y : M) : M :=
   letI : Nonempty M := ⟨y⟩
   limUnder atTop fun t ↦ hX.flow t y
 
-/-- The **backward endpoint** of the orbit of `y`: the critical point to which `hX.flow t y`
-converges as `t → -∞` (`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_unstableEndpoint`), that
-is, the critical point whose unstable set contains `y`. -/
+/-- The *backward endpoint* of the orbit of {lean}`y`: the critical point to which {lean}`hX.flow`
+at time $`t` applied to {lean}`y` converges as $`t \to -\infty`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.tendsto_flow_unstableEndpoint`), that is, the
+critical point whose unstable set contains {lean}`y`. -/
 noncomputable def unstableEndpoint (y : M) : M :=
   letI : Nonempty M := ⟨y⟩
   limUnder atBot fun t ↦ hX.flow t y
 
-/-- The orbit of `y` converges to its forward endpoint as `t → ∞`. -/
+/-- The orbit of {lean}`y` converges to its forward endpoint as $`t \to \infty`. -/
 theorem tendsto_flow_stableEndpoint (y : M) :
     Tendsto (fun t ↦ hX.flow t y) atTop (𝓝 (hX.stableEndpoint y)) :=
   let ⟨_, _, hlim⟩ := hX.exists_tendsto_atTop y
   tendsto_nhds_limUnder ⟨_, hlim⟩
 
-/-- The orbit of `y` converges to its backward endpoint as `t → -∞`. -/
+/-- The orbit of {lean}`y` converges to its backward endpoint as $`t \to -\infty`. -/
 theorem tendsto_flow_unstableEndpoint (y : M) :
     Tendsto (fun t ↦ hX.flow t y) atBot (𝓝 (hX.unstableEndpoint y)) :=
   let ⟨_, _, hlim⟩ := hX.exists_tendsto_atBot y
   tendsto_nhds_limUnder ⟨_, hlim⟩
 
-/-- The forward endpoint of `y` is `p` exactly when `y` lies in the stable set of `p`. -/
+/-- The forward endpoint of {lean}`y` is {lean}`p` exactly when {lean}`y` lies in the stable set of
+{lean}`p`. -/
 theorem stableEndpoint_eq_iff_mem_stableSet {p y : M} :
     hX.stableEndpoint y = p ↔ y ∈ hX.flow.stableSet p :=
   ⟨fun h ↦ h ▸ Flow.mem_stableSet.2 (hX.tendsto_flow_stableEndpoint y),
     fun hy ↦ tendsto_nhds_unique (hX.tendsto_flow_stableEndpoint y) (Flow.mem_stableSet.1 hy)⟩
 
-/-- The backward endpoint of `y` is `p` exactly when `y` lies in the unstable set of `p`. -/
+/-- The backward endpoint of {lean}`y` is {lean}`p` exactly when {lean}`y` lies in the unstable set
+of {lean}`p`. -/
 theorem unstableEndpoint_eq_iff_mem_unstableSet {p y : M} :
     hX.unstableEndpoint y = p ↔ y ∈ hX.flow.unstableSet p :=
   ⟨fun h ↦ h ▸ Flow.mem_unstableSet.2 (hX.tendsto_flow_unstableEndpoint y),
     fun hy ↦
       tendsto_nhds_unique (hX.tendsto_flow_unstableEndpoint y) (Flow.mem_unstableSet.1 hy)⟩
 
-/-- The forward endpoint of every orbit is a critical point of `f`. -/
+/-- The forward endpoint of every orbit is a critical point of {lean}`f`. -/
 theorem mfderiv_stableEndpoint_eq_zero (y : M) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (hX.stableEndpoint y) = 0 :=
   hX.mfderiv_eq_zero_of_mem_stableSet (Flow.mem_stableSet.2 (hX.tendsto_flow_stableEndpoint y))
 
-/-- The backward endpoint of every orbit is a critical point of `f`. -/
+/-- The backward endpoint of every orbit is a critical point of {lean}`f`. -/
 theorem mfderiv_unstableEndpoint_eq_zero (y : M) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (hX.unstableEndpoint y) = 0 :=
   hX.mfderiv_eq_zero_of_mem_unstableSet
@@ -646,47 +665,47 @@ theorem unstableEndpoint_flow (t : ℝ) (y : M) :
   hX.unstableEndpoint_eq_iff_mem_unstableSet.2 <|
     (Flow.apply_mem_unstableSet_iff _ t).2 (hX.unstableEndpoint_eq_iff_mem_unstableSet.1 rfl)
 
-/-- A critical point of `f` is its own forward endpoint. -/
+/-- A critical point of {lean}`f` is its own forward endpoint. -/
 theorem stableEndpoint_eq_self_of_mfderiv_eq_zero {p : M}
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) : hX.stableEndpoint p = p :=
   hX.stableEndpoint_eq_iff_mem_stableSet.2
     (Flow.self_mem_stableSet_iff.2 (hX.flow_apply_of_mfderiv_eq_zero hp))
 
-/-- A critical point of `f` is its own backward endpoint. -/
+/-- A critical point of {lean}`f` is its own backward endpoint. -/
 theorem unstableEndpoint_eq_self_of_mfderiv_eq_zero {p : M}
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) : hX.unstableEndpoint p = p :=
   hX.unstableEndpoint_eq_iff_mem_unstableSet.2
     (Flow.self_mem_unstableSet_iff.2 (hX.flow_apply_of_mfderiv_eq_zero hp))
 
-/-- The stable set of a set `S` of critical points is the preimage of `S` under the forward endpoint
-map. -/
+/-- The stable set of a set {lean}`S` of critical points is the preimage of {lean}`S` under the
+forward endpoint map. -/
 theorem mem_biUnion_stableSet_iff {S : Set M} {y : M} :
     y ∈ ⋃ p ∈ S, hX.flow.stableSet p ↔ hX.stableEndpoint y ∈ S := by
   simp only [mem_iUnion₂, exists_prop, ← hX.stableEndpoint_eq_iff_mem_stableSet, exists_eq_right']
 
-/-- The unstable set of a set `S` of critical points is the preimage of `S` under the backward
-endpoint map. -/
+/-- The unstable set of a set {lean}`S` of critical points is the preimage of {lean}`S` under the
+backward endpoint map. -/
 theorem mem_biUnion_unstableSet_iff {S : Set M} {y : M} :
     y ∈ ⋃ p ∈ S, hX.flow.unstableSet p ↔ hX.unstableEndpoint y ∈ S := by
   simp only [mem_iUnion₂, exists_prop, ← hX.unstableEndpoint_eq_iff_mem_unstableSet,
     exists_eq_right']
 
-/-- `f` at the forward endpoint of `y` is at most `f y`, since `f` does not increase along
-orbits. -/
+/-- {lean}`f` at the forward endpoint of {lean}`y` is at most {lean}`f y`, since {lean}`f` does not
+increase along orbits. -/
 theorem apply_stableEndpoint_le (y : M) : f (hX.stableEndpoint y) ≤ f y :=
   le_of_tendsto (hX.mdifferentiable.continuous.tendsto _ |>.comp
     (hX.tendsto_flow_stableEndpoint y)) <| (eventually_ge_atTop 0).mono fun t ht ↦ by
       simpa using hX.antitone_flow y ht
 
-/-- `f` at the backward endpoint of `y` is at least `f y`, since `f` does not increase along
-orbits. -/
+/-- {lean}`f` at the backward endpoint of {lean}`y` is at least {lean}`f y`, since {lean}`f` does
+not increase along orbits. -/
 theorem le_apply_unstableEndpoint (y : M) : f y ≤ f (hX.unstableEndpoint y) :=
   ge_of_tendsto (hX.mdifferentiable.continuous.tendsto _ |>.comp
     (hX.tendsto_flow_unstableEndpoint y)) <| (eventually_le_atBot 0).mono fun t ht ↦ by
       simpa using hX.antitone_flow y ht
 
-/-- **`f` drops along a trajectory leaving a critical point.** A point `z ≠ x` of the unstable set
-of `x` lies strictly below `x`. -/
+/-- *{lean}`f` drops along a trajectory leaving a critical point.* A point $`z \ne x` of the
+unstable set of {lean}`x` lies strictly below {lean}`x`. -/
 theorem apply_lt_of_mem_unstableSet_of_ne {z : M} (hz : z ∈ hX.flow.unstableSet x)
     (hzx : z ≠ x) : f z < f x := by
   -- `z` is not critical: a critical point is fixed by the flow, so it would equal `x`.
@@ -699,8 +718,8 @@ theorem apply_lt_of_mem_unstableSet_of_ne {z : M} (hz : z ∈ hX.flow.unstableSe
   simp only [Flow.map_zero_apply] at hanti
   exact hanti.trans_le hle
 
-/-- **`f` drops along a trajectory entering a critical point.** A point `z ≠ x` of the stable set
-of `x` lies strictly above `x`. -/
+/-- *{lean}`f` drops along a trajectory entering a critical point.* A point $`z \ne x` of the stable
+set of {lean}`x` lies strictly above {lean}`x`. -/
 theorem lt_apply_of_mem_stableSet_of_ne {z : M} (hz : z ∈ hX.flow.stableSet x)
     (hzx : z ≠ x) : f x < f z := by
   have h := hX.neg.apply_lt_of_mem_unstableSet_of_ne (x := x)
@@ -708,7 +727,7 @@ theorem lt_apply_of_mem_stableSet_of_ne {z : M} (hz : z ∈ hX.flow.stableSet x)
   simpa using h
 
 include hX in
-/-- The critical set of `f` is closed: it is the set of fixed points of the flow. -/
+/-- The critical set of {lean}`f` is closed: it is the set of fixed points of the flow. -/
 theorem isClosed_criticalPoints : IsClosed (criticalPoints 𝓘(ℝ, E) f) := by
   have h : criticalPoints 𝓘(ℝ, E) f = ⋂ t, {p | hX.flow t p = p} := by
     ext p
@@ -719,9 +738,9 @@ theorem isClosed_criticalPoints : IsClosed (criticalPoints 𝓘(ℝ, E) f) := by
   exact isClosed_iInter fun t ↦ isClosed_eq (hX.flow.continuous_toFun t) continuous_id
 
 include hX in
-/-- **A Morse–Bott function on a compact manifold has finitely many critical values**: the critical
-set is compact, and in a Morse–Bott chart at a critical point `x` every critical point lies on the
-level of `x`. -/
+/-- *A Morse–Bott function on a compact manifold has finitely many critical values*: the critical
+set is compact, and in a Morse–Bott chart at a critical point $`x` every critical point lies on the
+level of $`x`. -/
 theorem finite_image_criticalPoints : (f '' criticalPoints 𝓘(ℝ, E) f).Finite := by
   classical
   set U : M → Set M := fun p ↦
@@ -741,9 +760,9 @@ theorem finite_image_criticalPoints : (f '' criticalPoints 𝓘(ℝ, E) f).Finit
   exact ⟨p, hpt, ((hX.exists_morseBottChart p hp).choose.apply_eq_of_mfderiv_eq_zero hqp
     (mem_criticalPoints_iff_mfderiv_eq_zero.1 hq)).symm⟩
 
-/-- **The unstable manifold of the top level** of a function with two critical values. If `a < b`
-and every critical point of `f` lies at the level `a` or `b`, then the unstable set of the level
-`f = b` is the complement `{a < f}` of the level `f = a`. -/
+/-- *The unstable manifold of the top level* of a function with two critical values. If $`a < b` and
+every critical point of {lean}`f` lies at the level {lean}`a` or {lean}`b`, then the unstable set of
+the level $`f = b` is the complement $`\{a < f\}` of the level $`f = a`. -/
 theorem biUnion_unstableSet_preimage_singleton_eq_setOf_lt {a b : ℝ} (hab : a < b)
     (hcrit : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → f y = b ∨ f y = a) :
     ⋃ p ∈ f ⁻¹' {b}, hX.flow.unstableSet p = {y | a < f y} := by
@@ -762,9 +781,9 @@ theorem biUnion_unstableSet_preimage_singleton_eq_setOf_lt {a b : ℝ} (hab : a 
     (hmin.mem_criticalPoints BoundarylessManifold.isInteriorPoint)), ← hy] at h
   exact hab.ne h
 
-/-- **The stable manifold of the bottom level** of a function with two critical values. If `a < b`
-and every critical point of `f` lies at the level `a` or `b`, then the stable set of the level
-`f = a` is the complement `{f < b}` of the level `f = b`. -/
+/-- *The stable manifold of the bottom level* of a function with two critical values. If $`a < b`
+and every critical point of {lean}`f` lies at the level {lean}`a` or {lean}`b`, then the stable set
+of the level $`f = a` is the complement $`\{f < b\}` of the level $`f = b`. -/
 theorem biUnion_stableSet_preimage_singleton_eq_setOf_lt {a b : ℝ} (hab : a < b)
     (hcrit : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → f y = b ∨ f y = a) :
     ⋃ r ∈ f ⁻¹' {a}, hX.flow.stableSet r = {y | f y < b} := by
@@ -783,14 +802,16 @@ theorem biUnion_stableSet_preimage_singleton_eq_setOf_lt {a b : ℝ} (hab : a < 
     (hmax.mem_criticalPoints BoundarylessManifold.isInteriorPoint)), hy] at h
   exact hab.ne' h
 
-/-- The forward endpoint map of `-X`, adapted to `-f`, is the backward endpoint map of `X`. -/
+/-- The forward endpoint map of $`-X`, adapted to $`-f`, is the backward endpoint map of {lean}`X`.
+-/
 @[simp]
 theorem neg_stableEndpoint : hX.neg.stableEndpoint = hX.unstableEndpoint := by
   ext y
   rw [stableEndpoint_eq_iff_mem_stableSet, hX.neg_flow, Flow.stableSet_reverse]
   exact Flow.mem_unstableSet.2 (hX.tendsto_flow_unstableEndpoint y)
 
-/-- The backward endpoint map of `-X`, adapted to `-f`, is the forward endpoint map of `X`. -/
+/-- The backward endpoint map of $`-X`, adapted to $`-f`, is the forward endpoint map of {lean}`X`.
+-/
 @[simp]
 theorem neg_unstableEndpoint : hX.neg.unstableEndpoint = hX.stableEndpoint := by
   ext y

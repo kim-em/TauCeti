@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Bott lemma on a manifold
@@ -22,77 +25,80 @@ Near each point of a Morse–Bott critical submanifold, a function is, in suitab
 constant critical value plus a nondegenerate quadratic form in the normal directions. This file
 proves this in the slice charts of the submanifold.
 
-Let `i : S → M` be a nondegenerate critical submanifold of `f`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`) and let `h` be immersion data of
-`i` at `s` (`Manifold.IsImmersionAtOfComplement`) with complement `F`: charts `φ = h.domChart` of
-`S` and `e = h.codChart` of `M` and a linear isomorphism `L = h.equiv : E' × F ≃ E` in which `i`
-reads `b ↦ (b, 0)`. The coordinate expression `g = f ∘ e⁻¹ ∘ L` on `E' × F` then has a critical
-zero section, and the kernel of its Hessian at `(φ s, 0)` consists of base directions: it contains
-them because the zero section is critical, and its dimension is that of the kernel of the critical
-Hessian of `f` at `i s`, which for a Morse–Bott submanifold is the dimension of `S`. The Morse–Bott
-lemma in product coordinates (`TauCeti.exists_morseBott_chart_of_contDiffOn`) then applies to `g`.
+Let $`i : S \to M` be a nondegenerate critical submanifold of $`f`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`) and let $`h` be immersion data
+of $`i` at $`s` ({name}`Manifold.IsImmersionAtOfComplement`) with complement $`F`: charts
+$`\varphi` ({name}`Manifold.IsImmersionAtOfComplement.domChart`) of $`S` and $`e`
+({name}`Manifold.IsImmersionAtOfComplement.codChart`) of $`M` and a continuous linear isomorphism
+$`L : E' \times F \simeq_L E` ({name}`Manifold.IsImmersionAtOfComplement.equiv`) in which
+$`i` reads $`b \mapsto (b, 0)`. The coordinate expression
+$`g = f \circ e^{-1} \circ L` on $`E' \times F` then has a critical zero section, and the kernel of
+its Hessian at $`(\varphi s, 0)` consists of base directions: it contains them because the zero
+section is critical, and its dimension is that of the kernel of the critical Hessian of $`f` at
+$`i(s)`, which for a Morse–Bott submanifold is the dimension of $`S`. The Morse–Bott lemma in
+product coordinates ({name}`TauCeti.exists_morseBott_chart_of_contDiffOn`) then applies to $`g`.
 
-The resulting chart `ψ` changes only the normal coordinate, fixes the zero section, which is
-the submanifold itself, and puts `g` in the form
-`g z = f (i s) + ½ D²(g (z.1, ·))(0) ((ψ z).2, (ψ z).2)` with invertible vertical Hessians
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_chart`). In
-particular `f` is constant along `i` near `s`.
+The resulting chart $`\psi` changes only the normal coordinate, fixes the zero section, which is the
+submanifold itself, and puts $`g` in the form
+$`g(z) = f(i(s)) + \tfrac{1}{2} D^2(g(z_1, \cdot))(0)\big((\psi(z))_2, (\psi(z))_2\big)` with
+invertible vertical Hessians
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_chart`). In
+particular $`f` is constant along $`i` near $`s`.
 
 A further base-dependent linear change of the normal coordinates diagonalizes the normal form
-(`OpenPartialHomeomorph.exists_normalized_morseBott_chart`). This gives the **normalized
-Morse–Bott lemma**
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`):
-in a chart onto an open subset of `E' × ℝᵐ`, `m` the codimension of `S`,
+({name}`OpenPartialHomeomorph.exists_normalized_morseBott_chart`). This gives the *normalized
+Morse–Bott lemma*
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`):
+in a chart onto an open subset of $`E' \times \mathbb{R}^m`, $`m` the codimension of $`S`,
 
-`g z = f (i s) - Σ_{j < λ} (ψ z).2ⱼ² + Σ_{j ≥ λ} (ψ z).2ⱼ²`,
+$`g(z) = f(i(s)) - \sum_{j < \lambda} (\psi(z))_{2,j}^2 + \sum_{j \ge \lambda} (\psi(z))_{2,j}^2`,
 
-where `λ` is the Morse index of `f` at `i s`. This is the local model of the negative and positive
-normal directions of a Morse–Bott critical submanifold.
+where $`\lambda` is the Morse index of $`f` at $`i(s)`. This is the local model of the negative and
+positive normal directions of a Morse–Bott critical submanifold.
 
-The same slice coordinates show that a Morse–Bott critical submanifold is **isolated in the
-critical set**: when `i` is `C²`, the critical points of `f` near `i s` all lie on the
-submanifold (`IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints`, in
-the namespace `TauCeti.SmoothEmbedding`).
-In the coordinates `g` the zero section is critical and the kernel of the Hessian at `(φ s, 0)`
-consists of base directions, so the critical points of `g` near `(φ s, 0)` are those of the zero
-section (`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`). Hence the image of `i` is cut out of
-the critical set by an open subset of `M`, and when it is closed and `S` is preconnected it is a
-connected component of the critical set. These are the facts that make the critical components of
-a Morse–Bott function isolated, so that a compact critical component has a neighbourhood free of
-other critical points.
+The same slice coordinates show that a Morse–Bott critical submanifold is *isolated in the critical
+set*: when $`i` is $`C^2`, the critical points of $`f` near $`i(s)` all lie on the submanifold
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints)}`IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). In the coordinates $`g` the zero section is
+critical and the kernel of the Hessian at $`(\varphi s, 0)` consists of base directions, so the
+critical points of $`g` near $`(\varphi s, 0)` are those of the zero section
+({name}`TauCeti.eventually_fderiv_eq_zero_iff_snd_eq_zero`). Hence the image of $`i` is cut out of
+the critical set by an open subset of $`M`, and when it is closed and $`S` is preconnected it is a
+connected component of the critical set. These are the facts that make the critical components of a
+Morse–Bott function isolated, so that a compact critical component has a neighbourhood free of other
+critical points.
 
-The slice coordinates also carry the **Morse–Bott form of Łojasiewicz's gradient inequality**
-(`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`) to the manifold: near `i s`,
-`lam * |f y - f (i s)|` is at most the squared norm of the differential of `f` read in the
-preferred chart at `i s`
-(`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`).
-The change of coordinates from the slice chart to the preferred chart is `C¹`, so it distorts the
+The slice coordinates also carry the *Morse–Bott form of Łojasiewicz's gradient inequality*
+({name}`TauCeti.exists_mul_abs_sub_le_norm_fderiv_sq_of_ker_le`) to the manifold: near $`i(s)`,
+$`\mathit{lam} \cdot |f(y) - f(i(s))|` is at most the squared norm of the differential of $`f` read
+in the preferred chart at $`i(s)`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq)}`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`).
+The change of coordinates from the slice chart to the preferred chart is $`C^1`, so it distorts the
 differential by a bounded factor.
 
 ## Main declarations
 
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_chart`: the
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_chart`: the
   Morse–Bott lemma in a slice chart of a Morse–Bott critical submanifold.
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`:
-  the normalized Morse–Bott lemma, with the normal form a signed sum of squares of the Morse
-  index.
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`:
+  the normalized Morse–Bott lemma, with the normal form a signed sum of squares of the Morse index.
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints`: critical points
-  near a Morse–Bott critical submanifold lie on it.
-* `IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`:
-  the Morse–Bott form of Łojasiewicz's gradient inequality, in the preferred chart at a point of
-  the submanifold.
-* `IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range`: its image is
-  open in the critical set.
-* `IsNondegenerateCriticalSubmanifold.range_eq_connectedComponentIn`: a closed image of a
-  preconnected source is a connected component of the critical set.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints)}`IsNondegenerateCriticalSubmanifold.eventually_mem_range_of_mem_criticalPoints`:
+  critical points near a Morse–Bott critical submanifold lie on it.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq)}`IsNondegenerateCriticalSubmanifold.exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq`:
+  the Morse–Bott form of Łojasiewicz's gradient inequality, in the preferred chart at a point of the
+  submanifold.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range)}`IsNondegenerateCriticalSubmanifold.exists_isOpen_criticalPoints_inter_eq_range`:
+  its image is open in the critical set.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.range_eq_connectedComponentIn)}`IsNondegenerateCriticalSubmanifold.range_eq_connectedComponentIn`:
+  a closed image of a preconnected source is a connected component of the critical set.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
 -/
 
@@ -114,11 +120,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 namespace SmoothEmbedding.IsNondegenerateCriticalSubmanifold
 
 omit [J.Boundaryless] in
-/-- In a chart `e` of `M` and coordinates `L : E' × F ≃ E` in which a point `(a, 0)` of a critical
-zero section corresponds to the point `i s` of a Morse–Bott critical submanifold, the kernel of the
-Hessian of the coordinate expression of `f` at `(a, 0)` consists of base directions. It contains
-them because the zero section is critical, and it has the dimension of `S` because it corresponds
-to the kernel of the critical Hessian of `f` at `i s` under the derivative of the chart. -/
+/-- In a chart {lean}`e` of {lean}`M` and coordinates $`L : E' \times F \simeq E` in which a point
+$`(a, 0)` of a critical zero section corresponds to the point {lean}`i s` of a Morse–Bott critical
+submanifold, the kernel of the Hessian of the coordinate expression of {lean}`f` at $`(a, 0)`
+consists of base directions. It contains them because the zero section is critical, and it has the
+dimension of {lean}`S` because it corresponds to the kernel of the critical Hessian of {lean}`f` at
+{lean}`i s` under the derivative of the chart. -/
 private theorem ker_fderiv_fderiv_comp_le_range_inl (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : n ≠ 0) {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 2 M)
     {L : (E' × F) ≃L[ℝ] E} {a : E'} (hx : i s ∈ e.source) (hxL : e.extend I (i s) = L (a, 0))
@@ -163,10 +170,11 @@ private theorem ker_fderiv_fderiv_comp_le_range_inl (hi : i.IsNondegenerateCriti
     hi.ker_criticalHessian hn s, LinearMap.finrank_range_of_inj LinearMap.inl_injective]
   exact (LinearMap.finrank_range_of_inj (i.isImmersion.mfderiv_injective hn s)).le
 
-/-- In slice charts `h` of a Morse–Bott critical submanifold at `s`, with `i` of class `C²`, write
-`a = h.domChart.extend J s` and `g = f ∘ (h.codChart.extend I).symm ∘ h.equiv`. Then `i s` lies in
-the chart of `M` and corresponds to `(a, 0)`, `g` is `C²` at `(a, 0)`, the zero section is critical
-for `g` near `a`, and the kernel of the Hessian of `g` at `(a, 0)` consists of base directions. -/
+/-- In slice charts {lean}`h` of a Morse–Bott critical submanifold at {lean}`s`, with {lean}`i` of
+class $`C^2`, write $`a =` {lean}`h.domChart.extend J s` and $`g =`
+{lean}`f ∘ (h.codChart.extend I).symm ∘ h.equiv`. Then {lean}`i s` lies in the chart of {lean}`M`
+and corresponds to $`(a, 0)`, $`g` is $`C^2` at $`(a, 0)`, the zero section is critical for $`g`
+near $`a`, and the kernel of the Hessian of $`g` at $`(a, 0)` consists of base directions. -/
 private theorem sliceChart_criticalZeroSection (hi : i.IsNondegenerateCriticalSubmanifold f)
     (h : IsImmersionAtOfComplement F J I n i s) (hn : 2 ≤ n) :
     i s ∈ h.codChart.source ∧
@@ -205,17 +213,20 @@ private theorem sliceChart_criticalZeroSection (hi : i.IsNondegenerateCriticalSu
   exact ⟨hx.1, hx.2.1, hga, hcrit, hi.ker_fderiv_fderiv_comp_le_range_inl
     (by rintro rfl; simp at hn) he2 hx.1 hx.2.1 hcrit⟩
 
-/-- **The Morse–Bott lemma.** Let `i : S → M` be a Morse–Bott critical submanifold of `f`, with
-slice charts `h.domChart` of `S` and `h.codChart` of `M` at `s` and `h.equiv : E' × F ≃ E` in which
-`i` reads `b ↦ (b, 0)`, and let `f` be `C^{k+2}` near `i s` with `1 ≤ k` and `k + 2 ≤ n`. Write
-`g = f ∘ (h.codChart.extend I).symm ∘ h.equiv`. There is a `C^k` chart `ψ` of `E' × F` with
-product source `U ×ˢ V` around `(h.domChart.extend J s, 0)`, inside the chart domains, preserving
-the base coordinate and fixing the zero section, such that
+/-- *The Morse–Bott lemma.* Let $`i : S \to M` be a Morse–Bott critical submanifold of {lean}`f`,
+with slice charts {lean}`h.domChart` of {lean}`S` and {lean}`h.codChart` of {lean}`M` at {lean}`s`
+and {lean}`h.equiv : E' × F ≃ E` in which {lean}`i` reads $`b \mapsto (b, 0)`, and let {lean}`f` be
+$`C^{k+2}` near {lean}`i s` with $`1 \le k` and $`k + 2 \le n`. Write $`g =`
+{lean}`f ∘ (h.codChart.extend I).symm ∘ h.equiv`. There is a $`C^k` chart $`\psi` of $`E' \times F`
+with product source {forward_lean}`U ×ˢ V` around {lean}`(h.domChart.extend J s, 0)`, inside the
+chart domains, preserving the base coordinate and fixing the zero section, such that
 
-* the zero section over `U` is the submanifold: `g` there reads `f ∘ i` in the chart of `S`,
-* `f` is constant, equal to `f (i s)`, along the submanifold over `U`,
-* the vertical Hessian of `g` at each point of the zero section over `U` is invertible, and
-* `g z = f (i s) + ½ D²(g (z.1, ·))(0) ((ψ z).2, (ψ z).2)` on the source of `ψ`. -/
+* the zero section over $`U` is the submanifold: $`g` there reads $`f \circ i` in the chart of
+  {lean}`S`,
+* {lean}`f` is constant, equal to {lean}`f (i s)`, along the submanifold over $`U`,
+* the vertical Hessian of $`g` at each point of the zero section over $`U` is invertible, and
+* $`g(z) = f(i(s)) + \tfrac{1}{2} D^2(g(z_1, \cdot))(0)\big((\psi(z))_2, (\psi(z))_2\big)` on the
+  source of $`\psi`. -/
 theorem exists_morseBott_chart (hi : i.IsNondegenerateCriticalSubmanifold f)
     (h : IsImmersionAtOfComplement F J I n i s) (hkn : (k : ℕ∞ω) + 2 ≤ n) (hk : k ≠ 0)
     (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt I 𝓘(ℝ) (k + 2) f y) :
@@ -291,18 +302,19 @@ theorem exists_morseBott_chart (hi : i.IsNondegenerateCriticalSubmanifold f)
     fun b hb ↦ by rw [← hval (hUφ hb), hconst b hb, hga0], hinv, fun z hz ↦ ?_⟩
   rw [hψg z hz, hga0]
 
-/-- **The normalized Morse–Bott lemma.** Let `i : S → M` be a Morse–Bott critical submanifold of
-`f`, with slice charts `h.domChart` of `S` and `h.codChart` of `M` at `s` and
-`h.equiv : E' × F ≃ E` in which `i` reads `b ↦ (b, 0)`, and let `f` be `C^{k+2}` near `i s` with
-`1 ≤ k` and `k + 2 ≤ n`. Write `g = f ∘ (h.codChart.extend I).symm ∘ h.equiv`. There is a `C^k`
-chart `ψ` from a product neighbourhood `U ×ˢ V` of `(h.domChart.extend J s, 0)`, inside the chart
-domains, onto an open subset of `E' × ℝᵐ`, where `m = dim F` is the codimension of `S`, preserving
-the base coordinate and fixing the zero section, whose zero section over `U` is the submanifold,
-and in which
+/-- *The normalized Morse–Bott lemma.* Let $`i : S \to M` be a Morse–Bott critical submanifold of
+{lean}`f`, with slice charts {lean}`h.domChart` of {lean}`S` and {lean}`h.codChart` of {lean}`M` at
+{lean}`s` and {lean}`h.equiv : E' × F ≃ E` in which {lean}`i` reads $`b \mapsto (b, 0)`, and let
+{lean}`f` be $`C^{k+2}` near {lean}`i s` with $`1 \le k` and $`k + 2 \le n`. Write $`g =`
+{lean}`f ∘ (h.codChart.extend I).symm ∘ h.equiv`. There is a $`C^k` chart $`\psi` from a product
+neighbourhood {forward_lean}`U ×ˢ V` of {lean}`(h.domChart.extend J s, 0)`, inside the chart
+domains, onto an open subset of $`E' \times \mathbb{R}^m`, where $`m = \dim F` is the codimension of
+{lean}`S`, preserving the base coordinate and fixing the zero section, whose zero section over $`U`
+is the submanifold, and in which
 
-`g z = f (i s) - Σ_{j < λ} (ψ z).2ⱼ² + Σ_{j ≥ λ} (ψ z).2ⱼ²`
+$`g(z) = f(i(s)) - \sum_{j < \lambda} (\psi(z))_{2,j}^2 + \sum_{j \ge \lambda} (\psi(z))_{2,j}^2`
 
-on the whole source, where `λ` is the Morse index of `f` at `i s`. -/
+on the whole source, where $`\lambda` is the Morse index of {lean}`f` at {lean}`i s`. -/
 theorem exists_normalized_morseBott_chart (hi : i.IsNondegenerateCriticalSubmanifold f)
     (h : IsImmersionAtOfComplement F J I n i s) (hkn : (k : ℕ∞ω) + 2 ≤ n) (hk : k ≠ 0)
     (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt I 𝓘(ℝ) (k + 2) f y) :
@@ -377,9 +389,10 @@ theorem exists_normalized_morseBott_chart (hi : i.IsNondegenerateCriticalSubmani
     (prod_mono hU'U subset_rfl).trans hUVξ, fun b hb ↦ hsec b (hU'U hb), hψ'fst, hψ'0, hψ'symm,
     hψ', hψ'inv, hψ'g⟩
 
-/-- **A Morse–Bott critical submanifold is isolated in the critical set.** If `i : S → M` is a
-nondegenerate critical submanifold of `f`, with `i` of class `C²`, then every critical point of
-`f` close enough to a point `i s` of the submanifold lies on the submanifold. -/
+/-- *A Morse–Bott critical submanifold is isolated in the critical set.* If $`i : S \to M` is a
+nondegenerate critical submanifold of {lean}`f`, with {lean}`i` of class $`C^2`, then every critical
+point of {lean}`f` close enough to a point {lean}`i s` of the submanifold lies on the submanifold.
+-/
 theorem eventually_mem_range_of_mem_criticalPoints (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : 2 ≤ n) (s : S) : ∀ᶠ x in 𝓝 (i s), x ∈ criticalPoints I f → x ∈ range i := by
   -- Slice charts of `i` at `s`, with complement `F`.
@@ -426,11 +439,12 @@ theorem eventually_mem_range_of_mem_criticalPoints (hi : i.IsNondegenerateCritic
     (by simpa [hξ] using hxe) ?_⟩
   rw [hw, ← hz, L.apply_symm_apply]
 
-/-- **The Morse–Bott form of Łojasiewicz's gradient inequality, in a chart.** If `i : S → M` is a
-nondegenerate critical submanifold of `f`, with `i` of class `C²`, then near each point `i s` the
-absolute energy difference `|f y - f (i s)|` is bounded by a multiple of the squared norm of the
-differential of `f`, read in the preferred extended chart at `i s`: the Łojasiewicz inequality
-with exponent `1 / 2`, although the critical points near `i s` need not be isolated. -/
+/-- *The Morse–Bott form of Łojasiewicz's gradient inequality, in a chart.* If $`i : S \to M` is a
+nondegenerate critical submanifold of {lean}`f`, with {lean}`i` of class $`C^2`, then near each
+point {lean}`i s` the absolute energy difference $`|f(y) - f(i(s))|` is bounded by a multiple of the
+squared norm of the differential of {lean}`f`, read in the preferred extended chart at {lean}`i s`:
+the Łojasiewicz inequality with exponent $`1 / 2`, although the critical points near {lean}`i s`
+need not be isolated. -/
 theorem exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq
     (hi : i.IsNondegenerateCriticalSubmanifold f) (hn : 2 ≤ n) (s : S) :
     ∃ lam > 0, ∀ᶠ y in 𝓝 (i s), lam * |f y - f (i s)| ≤
@@ -471,8 +485,8 @@ theorem exists_mul_abs_sub_le_norm_fderiv_comp_extChartAt_symm_sq
     rw [mul_comm, mul_assoc]
     exact mul_le_mul (le_add_of_nonneg_right zero_le_one) hyK (norm_nonneg _) (by positivity)
 
-/-- **The image of a Morse–Bott critical submanifold is open in the critical set**: it is cut out
-of the critical set by an open subset of `M`. -/
+/-- *The image of a Morse–Bott critical submanifold is open in the critical set*: it is cut out
+of the critical set by an open subset of {lean}`M`. -/
 theorem exists_isOpen_criticalPoints_inter_eq_range (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : 2 ≤ n) : ∃ U : Set M, IsOpen U ∧ criticalPoints I f ∩ U = range i := by
   choose U hU hUo hsU using fun s ↦
@@ -484,10 +498,10 @@ theorem exists_isOpen_criticalPoints_inter_eq_range (hi : i.IsNondegenerateCriti
   · rintro _ ⟨s, rfl⟩
     exact ⟨hi.mem_criticalPoints s, mem_iUnion.2 ⟨s, hsU s⟩⟩
 
-/-- **A closed connected Morse–Bott critical submanifold is a connected component of the critical
-set.** If `S` is preconnected and the image of `i` is closed, for instance when `S` is compact and
-`M` is Hausdorff, then the image of `i` is the connected component of the critical set through any
-of its points. -/
+/-- *A closed connected Morse–Bott critical submanifold is a connected component of the critical
+set.* If {lean}`S` is preconnected and the image of {lean}`i` is closed, for instance when {lean}`S`
+is compact and {lean}`M` is Hausdorff, then the image of {lean}`i` is the connected component of the
+critical set through any of its points. -/
 theorem range_eq_connectedComponentIn (hi : i.IsNondegenerateCriticalSubmanifold f)
     (hn : 2 ≤ n) [PreconnectedSpace S] (hclosed : IsClosed (range i)) (s : S) :
     range i = connectedComponentIn (criticalPoints I f) (i s) := by

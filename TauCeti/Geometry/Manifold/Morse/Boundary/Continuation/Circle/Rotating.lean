@@ -9,84 +9,95 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Signe
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.RotatingField
 import TauCeti.Algebra.AddCircle
 import TauCeti.Analysis.Normed.Group.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation maps of the rotating continuation fields of the circle
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, let `X` be a pseudo-gradient adapted to `f(θ) = δ cos (2 θ)` with
-`δ > 0`, and let `t ↦ r t` be a smooth path of angles, equal to `r₀` for `t ≤ t₀` and to `r₁` for
-`t ≥ t₁`, where `0 < t₀, t₁ < 1`. The rotating continuation field
-`C t (1 - t²) ∂_t + X (θ - r t)` (`TauCeti.circleRotatingContinuationField X r C`) is a smooth
-continuation field from the rotation `X₀` of `X` by `r₀`, adapted to
-`f_{r₀}(θ) = δ cos (2 (θ - r₀))`, to its rotation `X₁` by `r₁`, adapted to `f_{r₁}`. This file
-computes its integral continuation map, along its transition diffeomorphisms
-(`TauCeti.continuationTransition`), for all large rates `C`. It is the integral form of the circle
-continuation examples, whose mod-two continuation maps are computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic`.
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, let $`X` be a pseudo-gradient adapted to
+$`f(\theta) = \delta \cos (2 \theta)` with $`\delta > 0`, and let $`t \mapsto r t` be a smooth path
+of angles, equal to $`r_0` for $`t \le t_0` and to $`r_1` for $`t \ge t_1`, where
+$`0 < t_0, t_1 < 1`. The rotating continuation field $`C t (1 - t^2) \partial_t + X(\theta - r(t))`
+({forward}`TauCeti.circleRotatingContinuationField` applied to $`X`, $`r` and $`C`) is a smooth
+continuation field from the rotation $`X_0` of $`X` by $`r_0`, adapted to
+$`f_{r_0}(\theta) = \delta \cos (2 (\theta - r_0))`, to its rotation $`X_1` by $`r_1`, adapted to
+$`f_{r_1}`. This file computes its integral continuation map, along its transition diffeomorphisms
+({name}`TauCeti.continuationTransition`), for all large rates $`C`. It is the integral form of the
+circle continuation examples, whose mod-two continuation maps are computed in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic`.
 
-**The transition diffeomorphism is close to a rotation.** Let `n` be an integer with
-`|c| < π / 2`, where `c = r₁ - r₀ - n π` is the residual rotation carrying the critical points of
-`f_{r₀}` to those of `f_{r₁}`. For window times `s₀ = (U(t₀) - 1) / C` and `s₁ = (U(t₁) + 1) / C`,
-where `U` is the time coordinate of the interval base (`TauCeti.intervalBaseTimeCoordinate`), the
-transition diffeomorphism `Φ` from `a ≤ s₀` to `b ≥ s₁` is the flow of `X₀`, then the time-dependent
-flow across the window, then the flow of `X₁`
-(`TauCeti.continuationTransition_circleRotatingContinuationField_apply`). For large `C` the window
-flow moves every angle by less than `π / 2 - |c|`
-(`TauCeti.eventually_dist_timeDependentFlowOf_circleRotatingContinuationField_lt`). The flow of
-`X₀` fixes a minimum `p` of `f_{r₀}`, so the window carries `p` into the open arc of length `π`
-around the minimum `p + c` of `f_{r₁}`, its stable manifold for `X₁`
-(`TauCeti.IsAdaptedPseudoGradient.mem_stableSet_circleCosTwoMin_iff`), which the flow of `X₁`
-preserves. So `Φ p = p + c + e` with `|e| < π / 2`. Dually `Φ⁻¹ q = q - c - e` with `|e| < π / 2`
-at every maximum `q` of `f_{r₁}`, and `Φ` preserves orientations, being a time map of a
-time-dependent flow (`TauCeti.isOrientationPreservingAt_continuationTransition`). These are the
-hypotheses of `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`, which gives
-the coefficients: the coefficient of `q` in the image of `p` is the product of the signs of `p` and
-`q` when `q = p + c`, and `0` otherwise.
+*The transition diffeomorphism is close to a rotation.* Let $`n` be an integer with
+$`|c| < \pi / 2`, where $`c = r_1 - r_0 - n \pi` is the residual rotation carrying the critical
+points of $`f_{r_0}` to those of $`f_{r_1}`. For window times $`s_0 = (U(t_0) - 1) / C` and
+$`s_1 = (U(t_1) + 1) / C`, where $`U` is the time coordinate of the interval base
+({name}`TauCeti.intervalBaseTimeCoordinate`), the transition diffeomorphism $`\Phi` from
+$`a \le s_0` to $`b \ge s_1` is the flow of $`X_0`, then the time-dependent flow across the window,
+then the flow of $`X_1`
+({name}`TauCeti.continuationTransition_circleRotatingContinuationField_apply`). For large $`C` the
+window flow moves every angle by less than $`\pi / 2 - |c|`
+({name}`TauCeti.eventually_dist_timeDependentFlowOf_circleRotatingContinuationField_lt`). The flow
+of $`X_0` fixes a minimum $`p` of $`f_{r_0}`, so the window carries $`p` into the open arc of length
+$`\pi` around the minimum $`p + c` of $`f_{r_1}`, its stable manifold for $`X_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.mem_stableSet_circleCosTwoMin_iff`), which the flow of
+$`X_1` preserves. So $`\Phi p = p + c + e` with $`|e| < \pi / 2`. Dually $`\Phi^{-1} q = q - c - e`
+with $`|e| < \pi / 2` at every maximum $`q` of $`f_{r_1}`, and $`\Phi` preserves orientations, being
+a time map of a time-dependent flow
+({name}`TauCeti.isOrientationPreservingAt_continuationTransition`). These are the hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`, which gives the
+coefficients: the coefficient of $`q` in the image of $`p` is the product of the signs of $`p` and
+$`q` when $`q = p + c`, and $`0` otherwise.
 
-**The examples.** Orient the unstable lines of both maxima by `+∂_θ` and both minima negatively,
-as for the integral Morse differential `I - S` of
-`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`. Then each critical
-point `p` of `f_{r₀}` goes to the critical point `p + c` of `f_{r₁}` with coefficient `1`. Let `ρ`
-be smooth, `0` for `t ≤ 1/3` and `1` for `t ≥ 2/3`.
+*The examples.* Orient the unstable lines of both maxima by $`+\partial_\theta` and both minima
+negatively, as for the integral Morse differential $`I - S` of
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`. Then each
+critical point $`p` of $`f_{r_0}` goes to the critical point $`p + c` of $`f_{r_1}` with coefficient
+$`1`. Let $`\rho` be smooth, $`0` for $`t \le 1/3` and $`1` for $`t \ge 2/3`.
 
-* For the half-turn `r = r₀ + π ρ`, from `f_{r₀}` to the same function `f_{r₀ + π}`, the integral
-  continuation map is the identity in the fixed spatial basis: it sends the maximum `p_j(r₀)` to the
-  maximum `p_{j + 1}(r₀ + π)` at the same angle, and similarly for the minima. In the labels
-  `p_j(r₀) ↦ p_j(r₀ + π)` tracked along the path it is the exchange `S`, in both degrees.
-* For the third-turns `Γ₁ = r₀ + (π / 3) ρ`, and `Γ₂` the same from `r₀ + π / 3`, the integral
-  continuation map is the identity `I` in the tracked labels, but for their concatenation
-  `Γ₂ * Γ₁`, run at double speed on `[0, 1/2]` and `[1/2, 1]`, it is `S`. The concatenation is
-  smooth: it is `r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)`, since `ρ (2 t - 1) = 0` for
-  `t ≤ 1/2` and `ρ (2 t) = 1` for `t ≥ 1/2`.
+* For the half-turn $`r = r_0 + \pi \rho`, from $`f_{r_0}` to the same function $`f_{r_0 + \pi}`,
+  the integral continuation map is the identity in the fixed spatial basis: it sends the maximum
+  $`p_j(r_0)` to the maximum $`p_{j + 1}(r_0 + \pi)` at the same angle, and similarly for the
+  minima. In the labels $`p_j(r_0) \mapsto p_j(r_0 + \pi)` tracked along the path it is the exchange
+  $`S`, in both degrees.
+* For the third-turns $`\Gamma_1 = r_0 + (\pi / 3) \rho`, and $`\Gamma_2` the same from
+  $`r_0 + \pi / 3`, the integral continuation map is the identity $`I` in the tracked labels, but
+  for their concatenation $`\Gamma_2 \cdot \Gamma_1`, run at double speed on $`[0, 1/2]` and
+  $`[1/2, 1]`, it is $`S`. The concatenation is smooth: it is
+  $`r_0 + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)`, since $`\rho (2 t - 1) = 0` for
+  $`t \le 1/2` and $`\rho (2 t) = 1` for $`t \ge 1/2`.
 
-So `Φ_{Γ₁} = Φ_{Γ₂} = I` but `Φ_{Γ₂ * Γ₁} = S` over `ℤ`: integral continuation maps do not compose
-strictly either. The exchange `S` is chain homotopic to the identity through `K = -I`
-(`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`), so the maps agree on homology.
+So $`\Phi_{\Gamma_1} = \Phi_{\Gamma_2} = I` but $`\Phi_{\Gamma_2 \cdot \Gamma_1} = S` over
+$`\mathbb{Z}`: integral continuation maps do not compose strictly either. The exchange $`S` is chain
+homotopic to the identity through $`K = -I`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Homology")}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy`),
+so the maps agree on homology.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `eventually_signedContinuationCoeff_circleRotatingContinuationField`: for all large rates, the
-  integral continuation coefficients along the transition diffeomorphisms from beyond the window.
-* `eventually_signedContinuationMap_circleRotatingContinuationField_single_max`,
-  `eventually_signedContinuationMap_circleRotatingContinuationField_single_min`:
-  the integral continuation map sends each critical point `p` to `p + c`, weighted by the product
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationCoeff_circleRotatingContinuationField)}`eventually_signedContinuationCoeff_circleRotatingContinuationField`:
+  for all large rates, the integral continuation coefficients along the transition diffeomorphisms
+  from beyond the window.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_circleRotatingContinuationField_single_max)}`eventually_signedContinuationMap_circleRotatingContinuationField_single_max`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_circleRotatingContinuationField_single_min)}`eventually_signedContinuationMap_circleRotatingContinuationField_single_min`:
+  the integral continuation map sends each critical point $`p` to $`p + c`, weighted by the product
   of their signs.
-* `eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi`,
-  `eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi`: the half-turn exchanges the
-  tracked labels.
-* `eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`,
-  `eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three`: a third-turn
-  keeps them.
-* `eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three`,
-  `eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three`: the
-  concatenation of two third-turns exchanges them.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi)}`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi)}`eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi`:
+  the half-turn exchanges the tracked labels.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three)}`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three)}`eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three`:
+  a third-turn keeps them.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three)}`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three)}`eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three`:
+  the concatenation of two third-turns exchanges them.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over `ℤ`).
+  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over $`\mathbb{Z}`).
 -/
 
 public section
@@ -103,8 +114,9 @@ namespace IsAdaptedPseudoGradient
 variable {δ r₀ r₁ t₀ t₁ C : ℝ} {r : ℝ → ℝ} {X : (θ : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) θ}
   (hX : IsAdaptedPseudoGradient (circleCosTwo δ 0) X) (hr : ContDiff ℝ ∞ r)
 
-/-- The flow of the rotation of `X` by `r`, adapted to the rotation of `δ cos (2 θ)`, is its flow
-adapted to `δ cos (2 (θ - r))`: both are the flow of the same field. -/
+/-- The flow of the rotation of {lean}`X` by {lean}`r`, adapted to the rotation of
+$`\delta \cos (2 \theta)`, is its flow adapted to $`\delta \cos (2 (\theta - r))`: both are the flow
+of the same field. -/
 private theorem flow_circleRotatedField_eq (r : ℝ) :
     (hX.circleRotatedField r).flow = (hX.circleRotatedField_circleCosTwo r).flow :=
   Flow.ext fun t y ↦ by rw [flow_apply, flow_apply]
@@ -120,10 +132,11 @@ variable (ht₀ : t₀ ∈ Ioo 0 1) (ht₁ : t₁ ∈ Ioo 0 1) (hr₀ : ∀ t �
   (hb : (intervalBaseTimeCoordinate t₁ + 1) / C ≤ b)
 include ht₀ ht₁ hr₀ hr₁ hδ hC hε ha hb
 
-/-- **The transition diffeomorphism near the minima.** If the window flow, from
-`s₀ = (U(t₀) - 1) / C` to `s₁ = (U(t₁) + 1) / C`, moves every angle by less than `ε`, where
-`|c| + ε ≤ π / 2` for the residual rotation `c = r₁ - r₀ - n π`, then the transition diffeomorphism
-from `a ≤ s₀` to `b ≥ s₁` moves each minimum `p` of `f_{r₀}` to `p + c + e` with `|e| < π / 2`. -/
+/-- *The transition diffeomorphism near the minima.* If the window flow, from
+$`s_0 = (U(t_0) - 1) / C` to $`s_1 = (U(t_1) + 1) / C`, moves every angle by less than {lean}`ε`,
+where $`|c| + \varepsilon \le \pi / 2` for the residual rotation $`c = r_1 - r_0 - n \pi`, then the
+transition diffeomorphism from $`a \le s_0` to $`b \ge s_1` moves each minimum $`p` of $`f_{r_0}` to
+$`p + c + e` with $`|e| < \pi / 2`. -/
 private theorem exists_continuationTransition_circleCosTwoMin_eq
     (hdrift : ∀ θ, dist (timeDependentFlowOf
       (continuationSpaceField C (circleRotatingContinuationField X r C))
@@ -167,11 +180,11 @@ private theorem exists_continuationTransition_circleCosTwoMin_eq
   congr 1
   ring
 
-/-- **The transition diffeomorphism near the maxima.** If the window flow, from
-`s₁ = (U(t₁) + 1) / C` back to `s₀ = (U(t₀) - 1) / C`, moves every angle by less than `ε`, where
-`|c| + ε ≤ π / 2` for the residual rotation `c = r₁ - r₀ - n π`, then the inverse of the transition
-diffeomorphism from `a ≤ s₀` to `b ≥ s₁` moves each maximum `q` of `f_{r₁}` to `q - c - e` with
-`|e| < π / 2`. -/
+/-- *The transition diffeomorphism near the maxima.* If the window flow, from
+$`s_1 = (U(t_1) + 1) / C` back to $`s_0 = (U(t_0) - 1) / C`, moves every angle by less than
+{lean}`ε`, where $`|c| + \varepsilon \le \pi / 2` for the residual rotation
+$`c = r_1 - r_0 - n \pi`, then the inverse of the transition diffeomorphism from $`a \le s_0` to
+$`b \ge s_1` moves each maximum $`q` of $`f_{r_1}` to $`q - c - e` with $`|e| < \pi / 2`. -/
 private theorem exists_continuationTransition_symm_circleCosTwoMax_eq
     (hdrift : ∀ θ, dist (timeDependentFlowOf
       (continuationSpaceField C (circleRotatingContinuationField X r C))
@@ -230,16 +243,17 @@ variable (ht₀ : t₀ ∈ Ioo 0 1) (ht₁ : t₁ ∈ Ioo 0 1) (hr₀ : ∀ t �
 include ht₀ ht₁ hr₀ hr₁ hδ
 
 open scoped Classical in
-/-- **The integral continuation coefficients of a rotating continuation field.** Let `X` be a
-pseudo-gradient adapted to `δ cos (2 θ)` with `δ > 0`, let `r` be a smooth path of angles, `r₀` for
-`t ≤ t₀` and `r₁` for `t ≥ t₁`, with `t₀, t₁ ∈ (0, 1)`, and let `n` be an integer with
-`|c| < π / 2`, where `c = r₁ - r₀ - n π`. For all large rates `C`, and all times `a` before
-`(U(t₀) - 1) / C` and `b` after `(U(t₁) + 1) / C`, the coefficient of a critical point `q` of
-`f_{r₁}` in the image of a critical point `p` of `f_{r₀}` under the integral continuation map along
-the transition diffeomorphism of the rotating continuation field from `a` to `b` is the product of
-the signs of `p` and `q` when `q = p + c`, and `0` otherwise. The sign of a critical point is its
-augmentation sign at a minimum and its fundamental sign for `oM` at a maximum, the other summand
-being `0`. -/
+/-- *The integral continuation coefficients of a rotating continuation field.* Let {lean}`X` be a
+pseudo-gradient adapted to $`\delta \cos (2 \theta)` with $`\delta > 0`, let {lean}`r` be a smooth
+path of angles, {lean}`r₀` for $`t \le t_0` and {lean}`r₁` for $`t \ge t_1`, with
+$`t_0, t_1 \in (0, 1)`, and let {lean}`n` be an integer with $`|c| < \pi / 2`, where
+$`c = r_1 - r_0 - n \pi`. For all large rates $`C`, and all times $`a` before $`(U(t_0) - 1) / C`
+and $`b` after $`(U(t_1) + 1) / C`, the coefficient of a critical point $`q` of $`f_{r_1}` in the
+image of a critical point $`p` of $`f_{r_0}` under the integral continuation map along the
+transition diffeomorphism of the rotating continuation field from $`a` to $`b` is the product of the
+signs of $`p` and $`q` when $`q = p + c`, and $`0` otherwise. The sign of a critical point is its
+augmentation sign at a minimum and its fundamental sign for {lean}`oM` at a maximum, the other
+summand being $`0`. -/
 theorem eventually_signedContinuationCoeff_circleRotatingContinuationField (n : ℤ)
     (hn : |r₁ - r₀ - n * π| < π / 2)
     (oM : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
@@ -269,11 +283,11 @@ theorem eventually_signedContinuationCoeff_circleRotatingContinuationField (n : 
       fun θ ↦ (hdrift θ).2)
     (fun j ↦ isOrientationPreservingAt_continuationTransition _ oM a b _) p q
 
-/-- **A rotating continuation field sends a maximum to its residual rotation.** In the setting of
-`IsAdaptedPseudoGradient.eventually_signedContinuationCoeff_circleRotatingContinuationField`,
-if the maximum `p_j(r₁)` of `f_{r₁}` is the rotation by `c = r₁ - r₀ - n π` of the maximum
-`p_i(r₀)` of `f_{r₀}`, then for all large rates `C` the integral continuation map along the
-transition diffeomorphisms from beyond the window sends `p_i(r₀)` to `p_j(r₁)`, weighted by the
+/-- *A rotating continuation field sends a maximum to its residual rotation.* In the setting of
+{name}`IsAdaptedPseudoGradient.eventually_signedContinuationCoeff_circleRotatingContinuationField`,
+if the maximum $`p_j(r_1)` of $`f_{r_1}` is the rotation by $`c = r_1 - r_0 - n \pi` of the maximum
+$`p_i(r_0)` of $`f_{r_0}`, then for all large rates $`C` the integral continuation map along the
+transition diffeomorphisms from beyond the window sends $`p_i(r_0)` to $`p_j(r_1)`, weighted by the
 product of their fundamental signs. -/
 theorem eventually_signedContinuationMap_circleRotatingContinuationField_single_max
     (n : ℤ) (hn : |r₁ - r₀ - n * π| < π / 2)
@@ -309,11 +323,11 @@ theorem eventually_signedContinuationMap_circleRotatingContinuationField_single_
         rw [coe_circleCosTwoMaxCrit, hij, h, coe_circleCosTwoMaxCrit])), ite_eq_right (Ne.symm hq),
       Int.cast_zero]
 
-/-- **A rotating continuation field sends a minimum to its residual rotation.** In the setting of
-`IsAdaptedPseudoGradient.eventually_signedContinuationCoeff_circleRotatingContinuationField`,
-if the minimum `q_j(r₁)` of `f_{r₁}` is the rotation by `c = r₁ - r₀ - n π` of the minimum
-`q_i(r₀)` of `f_{r₀}`, then for all large rates `C` the integral continuation map along the
-transition diffeomorphisms from beyond the window sends `q_i(r₀)` to `q_j(r₁)`, weighted by the
+/-- *A rotating continuation field sends a minimum to its residual rotation.* In the setting of
+{name}`IsAdaptedPseudoGradient.eventually_signedContinuationCoeff_circleRotatingContinuationField`,
+if the minimum $`q_j(r_1)` of $`f_{r_1}` is the rotation by $`c = r_1 - r_0 - n \pi` of the minimum
+$`q_i(r_0)` of $`f_{r_0}`, then for all large rates $`C` the integral continuation map along the
+transition diffeomorphisms from beyond the window sends $`q_i(r_0)` to $`q_j(r_1)`, weighted by the
 product of their augmentation signs. -/
 theorem eventually_signedContinuationMap_circleRotatingContinuationField_single_min
     (n : ℤ) (hn : |r₁ - r₀ - n * π| < π / 2) {i j : Fin 2}
@@ -352,13 +366,13 @@ end Coeff
 
 /-! ### The rotation paths -/
 
-/-- The rotation path `r₀ + κ ρ` is `r₀` up to `t = 1/3`. -/
+/-- The rotation path $`r_0 + \kappa \rho` is {lean}`r₀` up to $`t = 1/3`. -/
 private theorem rotation_eq_of_le {ρ : ℝ → ℝ} (h0 : ∀ t ≤ 1 / 3, ρ t = 0) {r₀ κ t : ℝ}
     (ht : t ≤ 1 / 3) :
     r₀ + κ * ρ t = r₀ := by
   rw [h0 t ht, mul_zero, add_zero]
 
-/-- The rotation path `r₀ + κ ρ` is `r₀ + κ` from `t = 2/3` on. -/
+/-- The rotation path $`r_0 + \kappa \rho` is $`r_0 + \kappa` from $`t = 2/3` on. -/
 private theorem rotation_eq_of_ge {ρ : ℝ → ℝ} (h1 : ∀ t ≥ 2 / 3, ρ t = 1) {r₀ κ t : ℝ}
     (ht : t ≥ 2 / 3) :
     r₀ + κ * ρ t = r₀ + κ := by
@@ -366,7 +380,7 @@ private theorem rotation_eq_of_ge {ρ : ℝ → ℝ} (h1 : ∀ t ≥ 2 / 3, ρ t
 
 /-! ### The half-turn and the third-turn -/
 
-/-- The half-turn carries the maximum `p_j` to the maximum `p_{j + 1}` of the rotation by `π`,
+/-- The half-turn carries the maximum $`p_j` to the maximum $`p_{j + 1}` of the rotation by $`\pi`,
 with no residual rotation. -/
 private theorem circleCosTwoMax_add_pi_shift (r₀ : ℝ) (j : Fin 2) :
     circleCosTwoMax (r₀ + π) (j + 1) =
@@ -374,7 +388,7 @@ private theorem circleCosTwoMax_add_pi_shift (r₀ : ℝ) (j : Fin 2) :
   rw [circleCosTwoMax_add_pi, add_assoc, show (1 : Fin 2) + 1 = 0 by decide, add_zero,
     show r₀ + π - r₀ - ((1 : ℤ) : ℝ) * π = 0 by push_cast; ring, AddCircle.coe_zero, add_zero]
 
-/-- The half-turn carries the minimum `q_j` to the minimum `q_{j + 1}` of the rotation by `π`,
+/-- The half-turn carries the minimum $`q_j` to the minimum $`q_{j + 1}` of the rotation by $`\pi`,
 with no residual rotation. -/
 private theorem circleCosTwoMin_add_pi_shift (r₀ : ℝ) (j : Fin 2) :
     circleCosTwoMin (r₀ + π) (j + 1) =
@@ -382,7 +396,7 @@ private theorem circleCosTwoMin_add_pi_shift (r₀ : ℝ) (j : Fin 2) :
   rw [circleCosTwoMin_add_pi, add_assoc, show (1 : Fin 2) + 1 = 0 by decide, add_zero,
     show r₀ + π - r₀ - ((1 : ℤ) : ℝ) * π = 0 by push_cast; ring, AddCircle.coe_zero, add_zero]
 
-/-- The residual rotation `π / 3` of a third-turn is less than `π / 2` in absolute value. -/
+/-- The residual rotation $`\pi / 3` of a third-turn is less than $`\pi / 2` in absolute value. -/
 private theorem abs_pi_div_three_sub_lt (r₀ : ℝ) :
     |r₀ + π / 3 - r₀ - ((0 : ℤ) : ℝ) * π| < π / 2 := by
   rw [Int.cast_zero, zero_mul, sub_zero, add_sub_cancel_left,
@@ -391,23 +405,23 @@ private theorem abs_pi_div_three_sub_lt (r₀ : ℝ) :
 
 /-! ### Two third-turns -/
 
-/-- The concatenation `r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)` of two third-turns is `r₀` up
-to `t = 1/6`. -/
+/-- The concatenation $`r_0 + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)` of two third-turns is
+{lean}`r₀` up to $`t = 1/6`. -/
 private theorem concat_eq_of_le {ρ : ℝ → ℝ} (h0 : ∀ t ≤ 1 / 3, ρ t = 0) {r₀ t : ℝ}
     (ht : t ≤ 1 / 6) :
     r₀ + π / 3 * ρ (2 * t) + π / 3 * ρ (2 * t - 1) = r₀ := by
   rw [h0 _ (by linarith), h0 _ (by linarith), mul_zero, add_zero, add_zero]
 
-/-- The concatenation `r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)` of two third-turns is
-`r₀ + 2 π / 3` from `t = 5/6` on. -/
+/-- The concatenation $`r_0 + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)` of two third-turns is
+$`r_0 + 2 \pi / 3` from $`t = 5/6` on. -/
 private theorem concat_eq_of_ge {ρ : ℝ → ℝ} (h1 : ∀ t ≥ 2 / 3, ρ t = 1) {r₀ t : ℝ}
     (ht : t ≥ 5 / 6) :
     r₀ + π / 3 * ρ (2 * t) + π / 3 * ρ (2 * t - 1) = r₀ + 2 * π / 3 := by
   rw [h1 _ (by linarith), h1 _ (by linarith)]
   ring
 
-/-- The residual rotation `2 π / 3 - π` of two third-turns carries the maximum `p_j` to the
-maximum `p_{j + 1}` of the rotation by `2 π / 3`. -/
+/-- The residual rotation $`2 \pi / 3 - \pi` of two third-turns carries the maximum $`p_j` to the
+maximum $`p_{j + 1}` of the rotation by $`2 \pi / 3`. -/
 private theorem circleCosTwoMax_add_two_mul_pi_div_three (r₀ : ℝ) (j : Fin 2) :
     circleCosTwoMax (r₀ + 2 * π / 3) (j + 1) =
       circleCosTwoMax r₀ j +
@@ -415,8 +429,8 @@ private theorem circleCosTwoMax_add_two_mul_pi_div_three (r₀ : ℝ) (j : Fin 2
   rw [circleCosTwoMax_add_coe, ← circleCosTwoMax_add_pi, circleCosTwoMax_def, circleCosTwoMax_def]
   exact AddCircle.coe_eq_coe_iff_exists_zsmul.2 ⟨1, by rw [one_zsmul]; push_cast; ring⟩
 
-/-- The residual rotation `2 π / 3 - π` of two third-turns carries the minimum `q_j` to the
-minimum `q_{j + 1}` of the rotation by `2 π / 3`. -/
+/-- The residual rotation $`2 \pi / 3 - \pi` of two third-turns carries the minimum $`q_j` to the
+minimum $`q_{j + 1}` of the rotation by $`2 \pi / 3`. -/
 private theorem circleCosTwoMin_add_two_mul_pi_div_three (r₀ : ℝ) (j : Fin 2) :
     circleCosTwoMin (r₀ + 2 * π / 3) (j + 1) =
       circleCosTwoMin r₀ j +
@@ -424,7 +438,7 @@ private theorem circleCosTwoMin_add_two_mul_pi_div_three (r₀ : ℝ) (j : Fin 2
   rw [circleCosTwoMin_add_coe, ← circleCosTwoMin_add_pi, circleCosTwoMin_def, circleCosTwoMin_def]
   exact AddCircle.coe_eq_coe_iff_exists_zsmul.2 ⟨1, by rw [one_zsmul]; push_cast; ring⟩
 
-/-- The residual rotation `2 π / 3 - π` of two third-turns is less than `π / 2` in absolute
+/-- The residual rotation $`2 \pi / 3 - \pi` of two third-turns is less than $`\pi / 2` in absolute
 value. -/
 private theorem abs_two_mul_pi_div_three_sub_lt (r₀ : ℝ) :
     |r₀ + 2 * π / 3 - r₀ - ((1 : ℤ) : ℝ) * π| < π / 2 := by
@@ -439,11 +453,12 @@ variable {ρ : ℝ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (h0 : ∀ t ≤ 1 / 3, �
   (hδ : 0 < δ) (oM : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
 include hρ h0 h1 hδ
 
-/-- **The half-turn exchanges the tracked maxima, over `ℤ`.** For the path `r = r₀ + π ρ`, from
-`f_{r₀}` to the same function `f_{r₀ + π}`, and orientations of the maxima for which their
-fundamental signs are `1`, for all large rates `C` the integral continuation map sends the maximum
-`p_j(r₀)` to the maximum `p_{j + 1}(r₀ + π)` at the same angle: in the fixed spatial basis it is
-the identity, while in the labels tracked along the path it is the exchange `S`. -/
+/-- *The half-turn exchanges the tracked maxima, over $`\mathbb{Z}`.* For the path
+$`r = r_0 + \pi \rho`, from $`f_{r_0}` to the same function $`f_{r_0 + \pi}`, and orientations of
+the maxima for which their fundamental signs are $`1`, for all large rates $`C` the integral
+continuation map sends the maximum $`p_j(r_0)` to the maximum $`p_{j + 1}(r_0 + \pi)` at the same
+angle: in the fixed spatial basis it is the identity, while in the labels tracked along the path it
+is the exchange $`S`. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
     (𝔬₁ : MorseOrientation (circleCosTwo δ (r₀ + π)) (circleRotatedField X (r₀ + π))) (j : Fin 2)
@@ -470,10 +485,11 @@ theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi
     R] with C hC a ha b hb
   rw [hC a ha b hb, h𝔬₀, h𝔬₁, mul_one, Int.cast_one]
 
-/-- **The half-turn exchanges the tracked minima, over `ℤ`.** For the path `r = r₀ + π ρ`, and
-orientations of the minima for which their augmentation signs are `-1`, for all large rates `C` the
-integral continuation map sends the minimum `q_j(r₀)` to the minimum `q_{j + 1}(r₀ + π)` at the same
-angle, not to the minimum `q_j(r₀ + π)` tracked from it along the path. -/
+/-- *The half-turn exchanges the tracked minima, over $`\mathbb{Z}`.* For the path
+$`r = r_0 + \pi \rho`, and orientations of the minima for which their augmentation signs are $`-1`,
+for all large rates $`C` the integral continuation map sends the minimum $`q_j(r_0)` to the minimum
+$`q_{j + 1}(r_0 + \pi)` at the same angle, not to the minimum $`q_j(r_0 + \pi)` tracked from it
+along the path. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
     (𝔬₁ : MorseOrientation (circleCosTwo δ (r₀ + π)) (circleRotatedField X (r₀ + π))) (j : Fin 2)
@@ -499,10 +515,10 @@ theorem eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi
   rw [hC a ha b hb, h𝔬₀, h𝔬₁]
   norm_num
 
-/-- **A third of a turn agrees with the tracked maxima, over `ℤ`.** For the path
-`r = r₀ + (π / 3) ρ`, and orientations of the maxima for which their fundamental signs are `1`, for
-all large rates `C` the integral continuation map sends the maximum `p_j(r₀)` to the maximum
-`p_j(r₀ + π / 3)` tracked from it: in the tracked labels it is the identity. -/
+/-- *A third of a turn agrees with the tracked maxima, over $`\mathbb{Z}`.* For the path
+$`r = r_0 + (\pi / 3) \rho`, and orientations of the maxima for which their fundamental signs are
+$`1`, for all large rates $`C` the integral continuation map sends the maximum $`p_j(r_0)` to the
+maximum $`p_j(r_0 + \pi / 3)` tracked from it: in the tracked labels it is the identity. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
     (𝔬₁ : MorseOrientation (circleCosTwo δ (r₀ + π / 3)) (circleRotatedField X (r₀ + π / 3)))
@@ -530,10 +546,10 @@ theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_t
     with C hC a ha b hb
   rw [hC a ha b hb, h𝔬₀, h𝔬₁, mul_one, Int.cast_one]
 
-/-- **A third of a turn agrees with the tracked minima, over `ℤ`.** For the path
-`r = r₀ + (π / 3) ρ`, and orientations of the minima for which their augmentation signs are `-1`,
-for all large rates `C` the integral continuation map sends the minimum `q_j(r₀)` to the minimum
-`q_j(r₀ + π / 3)` tracked from it: in the tracked labels it is the identity. -/
+/-- *A third of a turn agrees with the tracked minima, over $`\mathbb{Z}`.* For the path
+$`r = r_0 + (\pi / 3) \rho`, and orientations of the minima for which their augmentation signs are
+$`-1`, for all large rates $`C` the integral continuation map sends the minimum $`q_j(r_0)` to the
+minimum $`q_j(r_0 + \pi / 3)` tracked from it: in the tracked labels it is the identity. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi_div_three
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
     (𝔬₁ : MorseOrientation (circleCosTwo δ (r₀ + π / 3)) (circleRotatedField X (r₀ + π / 3)))
@@ -559,15 +575,15 @@ theorem eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_pi_div_t
   rw [hC a ha b hb, h𝔬₀, h𝔬₁]
   norm_num
 
-/-- **The concatenation of two third-turns exchanges the tracked maxima, over `ℤ`.** Let
-`Γ₁ = r₀ + (π / 3) ρ` and `Γ₂ = r₀ + π / 3 + (π / 3) ρ` be the third-turns, and run them at double
-speed on `[0, 1/2]` and `[1/2, 1]`: their concatenation is
-`r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)`, since `ρ (2 t - 1) = 0` for `t ≤ 1/2` and
-`ρ (2 t) = 1` for `t ≥ 1/2`. For orientations of the maxima for which their fundamental signs are
-`1`, for all large rates `C` its integral continuation map sends the maximum `p_j(r₀)` to the
-maximum `p_{j + 1}(r₀ + 2 π / 3)`, not to the maximum `p_j(r₀ + 2 π / 3)` tracked from it. Each
-third-turn agrees with the tracked labels
-(`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`), but their
+/-- *The concatenation of two third-turns exchanges the tracked maxima, over $`\mathbb{Z}`.* Let
+$`\Gamma_1 = r_0 + (\pi / 3) \rho` and $`\Gamma_2 = r_0 + \pi / 3 + (\pi / 3) \rho` be the
+third-turns, and run them at double speed on $`[0, 1/2]` and $`[1/2, 1]`: their concatenation is
+$`r_0 + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)`, since $`\rho (2 t - 1) = 0` for
+$`t \le 1/2` and $`\rho (2 t) = 1` for $`t \ge 1/2`. For orientations of the maxima for which their
+fundamental signs are $`1`, for all large rates $`C` its integral continuation map sends the maximum
+$`p_j(r_0)` to the maximum $`p_{j + 1}(r_0 + 2 \pi / 3)`, not to the maximum $`p_j(r_0 + 2 \pi / 3)`
+tracked from it. Each third-turn agrees with the tracked labels
+({name}`eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_pi_div_three`), but their
 concatenation exchanges them: integral continuation maps do not compose strictly. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_pi_div_three
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
@@ -597,11 +613,12 @@ theorem eventually_signedContinuationMap_single_circleCosTwoMaxCrit_add_two_mul_
     with C hC a ha b hb
   rw [hC a ha b hb, h𝔬₀, h𝔬₁, mul_one, Int.cast_one]
 
-/-- **The concatenation of two third-turns exchanges the tracked minima, over `ℤ`.** For the
-concatenation `r₀ + (π / 3) ρ (2 t) + (π / 3) ρ (2 t - 1)` of the third-turns `r₀ + (π / 3) ρ` and
-`r₀ + π / 3 + (π / 3) ρ`, and orientations of the minima for which their augmentation signs are
-`-1`, for all large rates `C` the integral continuation map sends the minimum `q_j(r₀)` to the
-minimum `q_{j + 1}(r₀ + 2 π / 3)`, not to the minimum `q_j(r₀ + 2 π / 3)` tracked from it. -/
+/-- *The concatenation of two third-turns exchanges the tracked minima, over $`\mathbb{Z}`.* For the
+concatenation $`r_0 + (\pi / 3) \rho (2 t) + (\pi / 3) \rho (2 t - 1)` of the third-turns
+$`r_0 + (\pi / 3) \rho` and $`r_0 + \pi / 3 + (\pi / 3) \rho`, and orientations of the minima for
+which their augmentation signs are $`-1`, for all large rates $`C` the integral continuation map
+sends the minimum $`q_j(r_0)` to the minimum $`q_{j + 1}(r_0 + 2 \pi / 3)`, not to the minimum
+$`q_j(r_0 + 2 \pi / 3)` tracked from it. -/
 theorem eventually_signedContinuationMap_single_circleCosTwoMinCrit_add_two_mul_pi_div_three
     (𝔬₀ : MorseOrientation (circleCosTwo δ r₀) (circleRotatedField X r₀))
     (𝔬₁ : MorseOrientation (circleCosTwo δ (r₀ + 2 * π / 3))

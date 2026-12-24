@@ -9,88 +9,99 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Basic
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic
 import TauCeti.Data.Set.Card
 import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation homotopy of the mod-two Morse cup product
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them, and let `g₀`, `g₁` and `g₂` be a second triple
-of Morse functions, with pseudo-gradients `Y₀`, `Y₁` and `Y₂`. Each triple has a mod-two Morse cup
-product (`TauCeti.morseCupProduct`), counting the Y-flow lines of a slice family: `S` for the first
-triple and `S'` for the second. Fields `V₀`, `V₁` and `V₂` on `M × ℝ` have continuation maps
-`Φᵢ = TauCeti.morseContinuationMap` from the mod-two Morse chains of `fᵢ` to those of `gᵢ`. The cup
-product is natural under continuation on cohomology: for linear forms `a` and `b` on the Morse
-chains of `g₁` and `g₂`, the forms `(a ∪' b) ∘ Φ₀` and `(a ∘ Φ₁) ∪ (b ∘ Φ₂)` on the Morse chains
-of `f₀` differ by a coboundary when `a` and `b` are cocycles. This file develops the chain homotopy
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them, and let $`g_0`, $`g_1` and $`g_2` be a
+second triple of Morse functions, with pseudo-gradients $`Y_0`, $`Y_1` and $`Y_2`. Each triple has a
+mod-two Morse cup product ({name}`TauCeti.morseCupProduct`), counting the Y-flow lines of a slice
+family: $`S` for the first triple and $`S'` for the second. Fields $`V_0`, $`V_1` and $`V_2` on
+$`M \times \mathbb{R}` have continuation maps $`\Phi_i` = {name}`TauCeti.morseContinuationMap` from
+the mod-two Morse chains of $`f_i` to those of $`g_i`. The cup product is natural under continuation
+on cohomology: for linear forms $`a` and $`b` on the Morse chains of $`g_1` and $`g_2`, the forms
+$`(a \cup' b) \circ \Phi_0` and $`(a \circ \Phi_1) \cup (b \circ \Phi_2)` on the Morse chains of
+$`f_0` differ by a coboundary when $`a` and $`b` are cocycles. This file develops the chain homotopy
 between them, which counts Y-flow lines along which the continuation moves from the root to the
 leaves.
 
-**Continuation Y-flow lines.** In a one-parameter family of Y-shaped flow lines, the root edge
-changes from `X₀` to `Y₀` along a continuation, and the two leaf edges change from `X₁` to `Y₁` and
-from `X₂` to `Y₂`; the parameter slides the three continuations along the edges, from far out on the
-root, before the vertex, at one end of the family, to far out on the leaves, after the vertex, at
-the other. Such a flow line runs from a critical point `p` of `f₀` to critical points
-`q` and `r` of `g₁` and `g₂`, and for generic data these flow lines form a manifold of dimension
-`ind p - ind q - ind r + 1`, finite when `ind p + 1 = ind q + ind r`. As for the Morse diagonal
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`), this file develops, for an arbitrary
-family `T : M → M → M → Set β` of such slices, the part of the argument that does not depend on what
-the slices are.
+*Continuation Y-flow lines.* In a one-parameter family of Y-shaped flow lines, the root edge changes
+from $`X_0` to $`Y_0` along a continuation, and the two leaf edges change from $`X_1` to $`Y_1` and
+from $`X_2` to $`Y_2`; the parameter slides the three continuations along the edges, from far out on
+the root, before the vertex, at one end of the family, to far out on the leaves, after the vertex,
+at the other. Such a flow line runs from a critical point $`p` of $`f_0` to critical points $`q` and
+$`r` of $`g_1` and $`g_2`, and for generic data these flow lines form a manifold of dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) - \operatorname{ind}(r) + 1`, finite when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)`. As for the Morse
+diagonal ({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`), this file develops,
+for an arbitrary family $`T : M \to M \to M \to \operatorname{Set}(\beta)` of such slices, the part
+of the argument that does not depend on what the slices are.
 
-**The continuation homotopy.** The **continuation homotopy**
-`K = TauCeti.morseCupContinuationHomotopy f₀ hg₁ hg₂ T` is the bilinear map sending linear forms `a`
-and `b` on the mod-two Morse chains of `g₁` and `g₂` to the linear form on those of `f₀` whose value
-at `p` is the sum, over the pairs `(q, r)` with `ind q + ind r = ind p + 1`, of the number of points
-of `T p q r` modulo two times `a q * b r` (`TauCeti.morseCupContinuationHomotopy_apply_single`). It
-lowers the total degree by one.
+*The continuation homotopy.* The *continuation homotopy* $`K` =
+{forward}`TauCeti.morseCupContinuationHomotopy` applied to $`f_0`, the Morse hypotheses on $`g_1`
+and $`g_2`, and $`T` is the bilinear map sending linear forms $`a` and $`b` on the mod-two Morse
+chains of $`g_1` and $`g_2` to the linear form on those of $`f_0` whose value at $`p` is the sum,
+over the pairs $`(q, r)` with
+$`\operatorname{ind}(q) + \operatorname{ind}(r) = \operatorname{ind}(p) + 1`, of the number of
+points of $`T(p, q, r)` modulo two times $`a(q) \cdot b(r)`
+({forward}`TauCeti.morseCupContinuationHomotopy_apply_single`). It lowers the total degree by one.
 
-**Ends of the family.** For `ind p = ind q + ind r` the continuation Y-flow lines form a
-one-dimensional space, whose ends are of five kinds:
+*Ends of the family.* For $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`
+the continuation Y-flow lines form a one-dimensional space, whose ends are of five kinds:
 
 * at the end of the family where the continuations sit at the root
-  (`TauCeti.morseRootContinuationDiagonalSet`): a trajectory of `V₀` from `p` to a critical point
-  `p'` of `g₀` of the same index, followed by a point of `S' p' q r`; they count the coefficients of
-  `(a ∪' b) ∘ Φ₀`;
-* at the end where they sit at the leaves (`TauCeti.morseLeafContinuationDiagonalSet`): a point of
-  `S p q' r'`, for critical points `q'` and `r'` of `f₁` and `f₂` of the indices of `q` and `r`,
-  followed by trajectories of `V₁` from `q'` to `q` and of `V₂` from `r'` to `r`; they count the
-  coefficients of `(a ∘ Φ₁) ∪ (b ∘ Φ₂)`;
-* broken at the root (`TauCeti.morseRootBrokenCupContinuationSet`), counting `K(a, b) ∘ ∂₀`;
-* broken at the first or second leaf (`TauCeti.morseFirstLeafBrokenCupContinuationSet`,
-  `TauCeti.morseSecondLeafBrokenCupContinuationSet`), counting `K(a ∘ ∂₁', b)` and
-  `K(a, b ∘ ∂₂')` for the Morse boundaries `∂₁'` and `∂₂'` of `Y₁` and `Y₂`.
+  ({forward}`TauCeti.morseRootContinuationDiagonalSet`): a trajectory of $`V_0` from $`p` to a
+  critical point $`p'` of $`g_0` of the same index, followed by a point of $`S'(p', q, r)`; they
+  count the coefficients of $`(a \cup' b) \circ \Phi_0`;
+* at the end where they sit at the leaves ({forward}`TauCeti.morseLeafContinuationDiagonalSet`): a
+  point of $`S(p, q', r')`, for critical points $`q'` and $`r'` of $`f_1` and $`f_2` of the indices
+  of $`q` and $`r`, followed by trajectories of $`V_1` from $`q'` to $`q` and of $`V_2` from $`r'`
+  to $`r`; they count the coefficients of $`(a \circ \Phi_1) \cup (b \circ \Phi_2)`;
+* broken at the root ({forward}`TauCeti.morseRootBrokenCupContinuationSet`), counting
+  $`K(a, b) \circ \partial_0`;
+* broken at the first or second leaf ({forward}`TauCeti.morseFirstLeafBrokenCupContinuationSet`,
+  {forward}`TauCeti.morseSecondLeafBrokenCupContinuationSet`), counting $`K(a \circ \partial_1', b)`
+  and $`K(a, b \circ \partial_2')` for the Morse boundaries $`\partial_1'` and $`\partial_2'` of
+  $`Y_1` and $`Y_2`.
 
 When the slices are finite, the continuation homotopy therefore satisfies
 
-`(a ∪' b) ∘ Φ₀ + (a ∘ Φ₁) ∪ (b ∘ Φ₂) = K(a, b) ∘ ∂₀ + K(a ∘ ∂₁', b) + K(a, b ∘ ∂₂')`
+$`(a \cup' b) \circ \Phi_0 + (a \circ \Phi_1) \cup (b \circ \Phi_2) = K(a, b) \circ \partial_0 + K(a \circ \partial_1', b) + K(a, b \circ \partial_2')`
 
-for all linear forms `a` and `b` exactly when the ends of the five kinds are evenly many in total
-(`TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`). Over `ZMod 2` the signs of the
-homotopy formula play no role. Only the pseudo-gradients `X₀`, `Y₁` and `Y₂` enter through their
-Morse boundaries, so only they are assumed Morse–Smale. The geometric half, that for the geometric
-slices the ends are those of compactified one-dimensional spaces of continuation Y-flow lines and so
-come in pairs, needs the compactness and gluing of these spaces and is not proved here. Given it,
-the formula makes `(a ∪' b) ∘ Φ₀` and `(a ∘ Φ₁) ∪ (b ∘ Φ₂)` differ by the coboundary
-`K(a, b) ∘ ∂₀` for cocycles `a` and `b`, which is the naturality of the cup product under
-continuation on cohomology.
+for all linear forms $`a` and $`b` exactly when the ends of the five kinds are evenly many in total
+({forward}`TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`). Over {lean}`ZMod 2` the
+signs of the homotopy formula play no role. Only the pseudo-gradients $`X_0`, $`Y_1` and $`Y_2`
+enter through their Morse boundaries, so only they are assumed Morse–Smale. The geometric half, that
+for the geometric slices the ends are those of compactified one-dimensional spaces of continuation
+Y-flow lines and so come in pairs, needs the compactness and gluing of these spaces and is not
+proved here. Given it, the formula makes $`(a \cup' b) \circ \Phi_0` and
+$`(a \circ \Phi_1) \cup (b \circ \Phi_2)` differ by the coboundary $`K(a, b) \circ \partial_0` for
+cocycles $`a` and $`b`, which is the naturality of the cup product under continuation on cohomology.
 
 ## Main declarations
 
-* `TauCeti.morseCupContinuationCoeff`, `TauCeti.morseCupContinuationHomotopy`: the coefficients of
-  the continuation homotopy of a slice family, and the homotopy.
-* `TauCeti.morseRootContinuationDiagonalSet`, `TauCeti.morseLeafContinuationDiagonalSet`: the ends
-  of the family where the continuations sit at the root and at the leaves.
-* `TauCeti.morseRootBrokenCupContinuationSet`, `TauCeti.morseFirstLeafBrokenCupContinuationSet`,
-  `TauCeti.morseSecondLeafBrokenCupContinuationSet`: the continuation Y-flow lines broken at the
-  root and at the leaves.
-* `TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`: the continuation homotopy formula
-  holds exactly when the ends are evenly many.
+* {forward}`TauCeti.morseCupContinuationCoeff`, {forward}`TauCeti.morseCupContinuationHomotopy`: the
+  coefficients of the continuation homotopy of a slice family, and the homotopy.
+* {forward}`TauCeti.morseRootContinuationDiagonalSet`,
+  {forward}`TauCeti.morseLeafContinuationDiagonalSet`: the ends of the family where the
+  continuations sit at the root and at the leaves.
+* {forward}`TauCeti.morseRootBrokenCupContinuationSet`,
+  {forward}`TauCeti.morseFirstLeafBrokenCupContinuationSet`,
+  {forward}`TauCeti.morseSecondLeafBrokenCupContinuationSet`: the continuation Y-flow lines broken
+  at the root and at the leaves.
+* {forward}`TauCeti.morseCupProduct_comp_morseContinuationMap_add_eq_iff`: the continuation homotopy
+  formula holds exactly when the ends are evenly many.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (continuation maps and their chain homotopies count the ends
   of one-parameter families of trajectories).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (Y-flow lines with perturbed edges and the independence of the Morse cup
   product from its data).
 -/
@@ -113,10 +124,12 @@ variable {f₀ f₁ f₂ g₀ g₁ g₂ : M → ℝ} {S S' : M → M → M → S
   {V₀ V₁ V₂ : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
 
 variable (f₀ g₁ g₂ T) in
-/-- The coefficient of `(q, r)` in the continuation homotopy of the slice family `T` at `p`, for
-critical points `p`, `q` and `r` of `f₀`, `g₁` and `g₂`: the number of points of `T p q r` modulo
-two when `ind p + 1 = ind q + ind r`, and `0` otherwise. It is a count of continuation Y-flow lines
-only when `T p q r` is finite; an infinite slice contributes `0`. -/
+/-- The coefficient of $`(q, r)` in the continuation homotopy of the slice family {lean}`T` at
+{lean}`p`, for critical points {lean}`p`, {lean}`q` and {lean}`r` of {lean}`f₀`, {lean}`g₁` and
+{lean}`g₂`: the number of points of {lean}`T p q r` modulo two when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)`, and $`0` otherwise. It
+is a count of continuation Y-flow lines only when {lean}`T p q r` is finite; an infinite slice
+contributes $`0`. -/
 noncomputable def morseCupContinuationCoeff (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂) : ZMod 2 :=
   if manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 =
@@ -124,8 +137,8 @@ noncomputable def morseCupContinuationCoeff (p : criticalPoints 𝓘(ℝ, E) f�
     (T p q r).ncard
   else 0
 
-/-- When `ind p + 1 = ind q + ind r`, the coefficient of the continuation homotopy is the number of
-points of the slice modulo two. -/
+/-- When $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)`, the
+coefficient of the continuation homotopy is the number of points of the slice modulo two. -/
 theorem morseCupContinuationCoeff_eq_ncard {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) g₁} {r : criticalPoints 𝓘(ℝ, E) g₂}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 =
@@ -133,7 +146,8 @@ theorem morseCupContinuationCoeff_eq_ncard {p : criticalPoints 𝓘(ℝ, E) f₀
     morseCupContinuationCoeff f₀ g₁ g₂ T p q r = (T p q r).ncard :=
   ite_eq_left hind
 
-/-- When `ind p + 1 ≠ ind q + ind r`, the coefficient of the continuation homotopy vanishes. -/
+/-- When $`\operatorname{ind}(p) + 1 \ne \operatorname{ind}(q) + \operatorname{ind}(r)`, the
+coefficient of the continuation homotopy vanishes. -/
 @[simp]
 theorem morseCupContinuationCoeff_eq_zero_of_manifoldMorseIndex_ne
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) g₁}
@@ -146,10 +160,12 @@ theorem morseCupContinuationCoeff_eq_zero_of_manifoldMorseIndex_ne
 /-! ### The ends of the family -/
 
 variable (g₀) in
-/-- The continuation Y-flow lines from `p` to `q` and `r` at the end of the family where the
-continuations sit at the root: triples `(p', z, y)` of a critical point `p'` of `g₀` with
-`ind p = ind p'` and `ind p' = ind q + ind r`, a point `z` on the middle level of the trajectories
-of `V₀` from `(p, 0)` to `(p', 1)`, and a point `y` of the slice `S' p' q r`. -/
+/-- The continuation Y-flow lines from {lean}`p` to {lean}`q` and {lean}`r` at the end of the family
+where the continuations sit at the root: triples $`(p', z, y)` of a critical point $`p'` of
+{lean}`g₀` with $`\operatorname{ind}(p) = \operatorname{ind}(p')` and
+$`\operatorname{ind}(p') = \operatorname{ind}(q) + \operatorname{ind}(r)`, a point $`z` on the
+middle level of the trajectories of {lean}`V₀` from $`(p, 0)` to $`(p', 1)`, and a point $`y` of the
+slice $`S'(p', q, r)`. -/
 def morseRootContinuationDiagonalSet (V₀ : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z)
     (S' : M → M → M → Set α) (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) g₁)
     (r : criticalPoints 𝓘(ℝ, E) g₂) : Set (criticalPoints 𝓘(ℝ, E) g₀ × M × α) :=
@@ -171,11 +187,14 @@ theorem mem_morseRootContinuationDiagonalSet {p : criticalPoints 𝓘(ℝ, E) f�
   Iff.rfl
 
 variable (f₁ f₂) in
-/-- The continuation Y-flow lines from `p` to `q` and `r` at the end of the family where the
-continuations sit at the leaves: triples `((q', r'), y, (z₁, z₂))` of critical points `q'` and `r'`
-of `f₁` and `f₂` with `ind p = ind q' + ind r'`, `ind q' = ind q` and `ind r' = ind r`, a point `y`
-of the slice `S p q' r'`, and points `z₁` and `z₂` on the middle levels of the trajectories of `V₁`
-from `(q', 0)` to `(q, 1)` and of `V₂` from `(r', 0)` to `(r, 1)`. -/
+/-- The continuation Y-flow lines from {lean}`p` to {lean}`q` and {lean}`r` at the end of the family
+where the continuations sit at the leaves: triples $`((q', r'), y, (z_1, z_2))` of critical points
+$`q'` and $`r'` of {lean}`f₁` and {lean}`f₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q') + \operatorname{ind}(r')`,
+$`\operatorname{ind}(q') = \operatorname{ind}(q)` and
+$`\operatorname{ind}(r') = \operatorname{ind}(r)`, a point $`y` of the slice $`S(p, q', r')`, and
+points $`z_1` and $`z_2` on the middle levels of the trajectories of {lean}`V₁` from $`(q', 0)` to
+$`(q, 1)` and of {lean}`V₂` from $`(r', 0)` to $`(r, 1)`. -/
 def morseLeafContinuationDiagonalSet (S : M → M → M → Set α)
     (V₁ V₂ : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂) :
@@ -204,13 +223,14 @@ theorem mem_morseLeafContinuationDiagonalSet {p : criticalPoints 𝓘(ℝ, E) f�
 variable [CompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 variable (f₀) in
-/-- **The continuation homotopy** of a slice family `T`: the bilinear map sending linear forms `a`
-and `b` on the mod-two Morse chains of `g₁` and `g₂` to the linear form on those of `f₀` whose value
-at a critical point `p` is the sum, over the pairs `(q, r)` with `ind q + ind r = ind p + 1`, of the
-number of points of `T p q r` modulo two times `a q * b r`
-(`TauCeti.morseCupContinuationHomotopy_apply_single`), an infinite slice counting `0`. It is the
-cup product `LinearMap.cupProduct` along the map sending `p` to the sum of the tensors `q ⊗ r`
-weighted by `TauCeti.morseCupContinuationCoeff`. -/
+/-- *The continuation homotopy* of a slice family {lean}`T`: the bilinear map sending linear forms
+$`a` and $`b` on the mod-two Morse chains of {lean}`g₁` and {lean}`g₂` to the linear form on those
+of {lean}`f₀` whose value at a critical point $`p` is the sum, over the pairs $`(q, r)` with
+$`\operatorname{ind}(q) + \operatorname{ind}(r) = \operatorname{ind}(p) + 1`, of the number of
+points of $`T(p, q, r)` modulo two times $`a(q) \cdot b(r)`
+({forward}`TauCeti.morseCupContinuationHomotopy_apply_single`), an infinite slice counting $`0`. It
+is the cup product {name}`LinearMap.cupProduct` along the map sending $`p` to the sum of the tensors
+$`q \otimes r` weighted by {name}`TauCeti.morseCupContinuationCoeff`. -/
 noncomputable def morseCupContinuationHomotopy (hg₁ : IsMorse 𝓘(ℝ, E) g₁)
     (hg₂ : IsMorse 𝓘(ℝ, E) g₂) (T : M → M → M → Set β) :
     ((criticalPoints 𝓘(ℝ, E) g₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) →ₗ[ZMod 2]
@@ -222,9 +242,9 @@ noncomputable def morseCupContinuationHomotopy (hg₁ : IsMorse 𝓘(ℝ, E) g�
     Finsupp.linearCombination (ZMod 2) fun p ↦
       Finsupp.ofSupportFinite (fun x ↦ morseCupContinuationCoeff f₀ g₁ g₂ T p x.1 x.2) (toFinite _)
 
-/-- **The continuation homotopy on a critical point.** The value of `K(a, b)` at a critical point
-`p` of `f₀` is the sum, over the critical points `q` and `r` of `g₁` and `g₂`, of the coefficient
-`morseCupContinuationCoeff` times `a q * b r`. -/
+/-- *The continuation homotopy on a critical point.* The value of $`K(a, b)` at a critical point
+{lean}`p` of {lean}`f₀` is the sum, over the critical points $`q` and $`r` of {lean}`g₁` and
+{lean}`g₂`, of the coefficient {name}`morseCupContinuationCoeff` times $`a(q) \cdot b(r)`. -/
 theorem morseCupContinuationHomotopy_apply_single [Fintype (criticalPoints 𝓘(ℝ, E) g₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) g₂)] (hg₁ : IsMorse 𝓘(ℝ, E) g₁) (hg₂ : IsMorse 𝓘(ℝ, E) g₂)
     (a : (criticalPoints 𝓘(ℝ, E) g₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
@@ -236,9 +256,10 @@ theorem morseCupContinuationHomotopy_apply_single [Fintype (criticalPoints 𝓘(
   rw [morseCupContinuationHomotopy, LinearMap.cupProduct_apply_eq_sum, Fintype.sum_prod_type]
   simp [Finsupp.ofSupportFinite_coe]
 
-/-- **Finitely many continuation Y-flow lines with the continuations at the root**, when the
-middle-level slices of `V₀` between critical points of equal index and the slices `S' p' q r` with
-`ind p' = ind q + ind r` are finite. -/
+/-- *Finitely many continuation Y-flow lines with the continuations at the root*, when the
+middle-level slices of {lean}`V₀` between critical points of equal index and the slices
+$`S'(p', q, r)` with $`\operatorname{ind}(p') = \operatorname{ind}(q) + \operatorname{ind}(r)` are
+finite. -/
 theorem finite_morseRootContinuationDiagonalSet (hg₀ : IsMorse 𝓘(ℝ, E) g₀)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) g₁)
     (r : criticalPoints 𝓘(ℝ, E) g₂)
@@ -250,9 +271,11 @@ theorem finite_morseRootContinuationDiagonalSet (hg₀ : IsMorse 𝓘(ℝ, E) g�
   have := hg₀.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hV₀ hS'
 
-/-- **Finitely many continuation Y-flow lines with the continuations at the leaves**, when the
-slices `S p q' r'` with `ind p = ind q' + ind r'` and the middle-level slices of `V₁` and `V₂`
-between critical points of equal index are finite. -/
+/-- *Finitely many continuation Y-flow lines with the continuations at the leaves*, when the slices
+$`S(p, q', r')` with $`\operatorname{ind}(p) = \operatorname{ind}(q') + \operatorname{ind}(r')` and
+the middle-level slices of {lean}`V₁` and {lean}`V₂` between critical points of equal index are
+finite.
+-/
 theorem finite_morseLeafContinuationDiagonalSet (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) g₁)
     (r : criticalPoints 𝓘(ℝ, E) g₂)
@@ -274,10 +297,10 @@ theorem finite_morseLeafContinuationDiagonalSet (hf₁ : IsMorse 𝓘(ℝ, E) f�
       manifoldMorseIndex 𝓘(ℝ, E) f₂ y.2 = manifoldMorseIndex 𝓘(ℝ, E) g₂ r)
     (fun y h ↦ hS y.1 y.2 h) fun y h ↦ (hV₁ y.1 h.1).prod (hV₂ y.2 h.2)
 
-/-- **`(a ∪' b) ∘ Φ₀` counts continuation Y-flow lines with the continuations at the root.** When
-they are finitely many, the value of `(a ∪' b) ∘ Φ₀` at `p`, for the cup product of `S'` and the
-continuation map `Φ₀` of `V₀`, is the sum over `(q, r)` of their number modulo two times
-`a q * b r`. -/
+/-- *$`(a \cup' b) \circ \Phi_0` counts continuation Y-flow lines with the continuations at the
+root.* When they are finitely many, the value of $`(a \cup' b) \circ \Phi_0` at {lean}`p`, for the
+cup product of {lean}`S'` and the continuation map $`\Phi_0` of {lean}`V₀`, is the sum over
+$`(q, r)` of their number modulo two times $`a(q) \cdot b(r)`. -/
 theorem morseCupProduct_apply_morseContinuationMap_single (hg₀ : IsMorse 𝓘(ℝ, E) g₀)
     (hg₁ : IsMorse 𝓘(ℝ, E) g₁) (hg₂ : IsMorse 𝓘(ℝ, E) g₂) [Fintype (criticalPoints 𝓘(ℝ, E) g₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) g₂)]
@@ -317,10 +340,11 @@ theorem morseCupProduct_apply_morseContinuationMap_single (hg₀ : IsMorse 𝓘(
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     by ring
 
-/-- **`(a ∘ Φ₁) ∪ (b ∘ Φ₂)` counts continuation Y-flow lines with the continuations at the
-leaves.** When they are finitely many, the value of `(a ∘ Φ₁) ∪ (b ∘ Φ₂)` at `p`, for the cup
-product of `S` and the continuation maps `Φ₁` and `Φ₂` of `V₁` and `V₂`, is the sum over `(q, r)` of
-their number modulo two times `a q * b r`. -/
+/-- *$`(a \circ \Phi_1) \cup (b \circ \Phi_2)` counts continuation Y-flow lines with the
+continuations at the leaves.* When they are finitely many, the value of
+$`(a \circ \Phi_1) \cup (b \circ \Phi_2)` at {lean}`p`, for the cup product of {lean}`S` and the
+continuation maps $`\Phi_1` and $`\Phi_2` of {lean}`V₁` and {lean}`V₂`, is the sum over $`(q, r)` of
+their number modulo two times $`a(q) \cdot b(r)`. -/
 theorem morseCupProduct_comp_morseContinuationMap_apply_single (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hg₁ : IsMorse 𝓘(ℝ, E) g₁) (hg₂ : IsMorse 𝓘(ℝ, E) g₂)
     [Fintype (criticalPoints 𝓘(ℝ, E) g₁)] [Fintype (criticalPoints 𝓘(ℝ, E) g₂)]
@@ -390,10 +414,12 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hY₁ : IsAdaptedPseudoGra
   (hY₂ : IsAdaptedPseudoGradient g₂ Y₂)
 
 variable (g₁ g₂ T) in
-/-- The continuation Y-flow lines of the slice family `T` from `p` to `q` and `r` broken at the
-root: triples `(p', z, y)` of a critical point `p'` of `f₀` with `ind p = ind p' + 1` and
-`ind p' + 1 = ind q + ind r`, a point `z` on the middle-level slice of the trajectories of `X₀` from
-`p` to `p'`, and a point `y` of the slice `T p' q r`. -/
+/-- The continuation Y-flow lines of the slice family {lean}`T` from {lean}`p` to {lean}`q` and
+{lean}`r` broken at the root: triples $`(p', z, y)` of a critical point $`p'` of {lean}`f₀` with
+$`\operatorname{ind}(p) = \operatorname{ind}(p') + 1` and
+$`\operatorname{ind}(p') + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)`, a point $`z` on the
+middle-level slice of the trajectories of {lean}`X₀` from {lean}`p` to $`p'`, and a point $`y` of
+the slice $`T(p', q, r)`. -/
 def morseRootBrokenCupContinuationSet (p q r : M) : Set (criticalPoints 𝓘(ℝ, E) f₀ × M × β) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 =
@@ -412,10 +438,11 @@ theorem mem_morseRootBrokenCupContinuationSet {p q r : M}
   Iff.rfl
 
 variable (f₀ g₂ T) in
-/-- The continuation Y-flow lines of the slice family `T` from `p` to `q` and `r` broken at the
-first leaf: triples `(q', y, z)` of a critical point `q'` of `g₁` with `ind p + 1 = ind q' + ind r`
-and `ind q' = ind q + 1`, a point `y` of the slice `T p q' r`, and a point `z` on the middle-level
-slice of the trajectories of `Y₁` from `q'` to `q`. -/
+/-- The continuation Y-flow lines of the slice family {lean}`T` from {lean}`p` to {lean}`q` and
+{lean}`r` broken at the first leaf: triples $`(q', y, z)` of a critical point $`q'` of {lean}`g₁`
+with $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q') + \operatorname{ind}(r)` and
+$`\operatorname{ind}(q') = \operatorname{ind}(q) + 1`, a point $`y` of the slice $`T(p, q', r)`, and
+a point $`z` on the middle-level slice of the trajectories of {lean}`Y₁` from $`q'` to {lean}`q`. -/
 def morseFirstLeafBrokenCupContinuationSet (p q r : M) :
     Set (criticalPoints 𝓘(ℝ, E) g₁ × β × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 =
@@ -435,10 +462,11 @@ theorem mem_morseFirstLeafBrokenCupContinuationSet {p q r : M}
   Iff.rfl
 
 variable (f₀ g₁ T) in
-/-- The continuation Y-flow lines of the slice family `T` from `p` to `q` and `r` broken at the
-second leaf: triples `(r', y, z)` of a critical point `r'` of `g₂` with `ind p + 1 = ind q + ind r'`
-and `ind r' = ind r + 1`, a point `y` of the slice `T p q r'`, and a point `z` on the middle-level
-slice of the trajectories of `Y₂` from `r'` to `r`. -/
+/-- The continuation Y-flow lines of the slice family {lean}`T` from {lean}`p` to {lean}`q` and
+{lean}`r` broken at the second leaf: triples $`(r', y, z)` of a critical point $`r'` of {lean}`g₂`
+with $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r')` and
+$`\operatorname{ind}(r') = \operatorname{ind}(r) + 1`, a point $`y` of the slice $`T(p, q, r')`, and
+a point $`z` on the middle-level slice of the trajectories of {lean}`Y₂` from $`r'` to {lean}`r`. -/
 def morseSecondLeafBrokenCupContinuationSet (p q r : M) :
     Set (criticalPoints 𝓘(ℝ, E) g₂ × β × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 =
@@ -464,8 +492,8 @@ section Finite
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hY₁ : IsAdaptedPseudoGradient g₁ Y₁}
   {hY₂ : IsAdaptedPseudoGradient g₂ Y₂}
 
-/-- **Finitely many continuation Y-flow lines broken at the root**, when the slices `T p' q r` with
-`ind p' + 1 = ind q + ind r` are finite. -/
+/-- *Finitely many continuation Y-flow lines broken at the root*, when the slices $`T(p', q, r)`
+with $`\operatorname{ind}(p') + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite. -/
 theorem finite_morseRootBrokenCupContinuationSet (h₀ : hX₀.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂)
@@ -475,8 +503,9 @@ theorem finite_morseRootBrokenCupContinuationSet (h₀ : hX₀.IsMorseSmale)
   have := hf₀.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem (fun _ ↦ h₀.finite_morseTrajectorySlice hf₀) hT
 
-/-- **Finitely many continuation Y-flow lines broken at the first leaf**, when the slices
-`T p q' r` with `ind p + 1 = ind q' + ind r` are finite. -/
+/-- *Finitely many continuation Y-flow lines broken at the first leaf*, when the slices
+$`T(p, q', r)` with $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q') + \operatorname{ind}(r)`
+are finite. -/
 theorem finite_morseFirstLeafBrokenCupContinuationSet (k₁ : hY₁.IsMorseSmale)
     (hg₁ : IsMorse 𝓘(ℝ, E) g₁) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂)
@@ -486,8 +515,9 @@ theorem finite_morseFirstLeafBrokenCupContinuationSet (k₁ : hY₁.IsMorseSmale
   have := hg₁.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hT fun _ ↦ k₁.finite_morseTrajectorySlice hg₁
 
-/-- **Finitely many continuation Y-flow lines broken at the second leaf**, when the slices
-`T p q r'` with `ind p + 1 = ind q + ind r'` are finite. -/
+/-- *Finitely many continuation Y-flow lines broken at the second leaf*, when the slices
+$`T(p, q, r')` with $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r')`
+are finite. -/
 theorem finite_morseSecondLeafBrokenCupContinuationSet (k₂ : hY₂.IsMorseSmale)
     (hg₂ : IsMorse 𝓘(ℝ, E) g₂) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂)
@@ -513,9 +543,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hY₁ : IsAdaptedPseudoGra
   (b : (criticalPoints 𝓘(ℝ, E) g₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
 
 include h₀ in
-/-- **`K(a, b) ∘ ∂₀` counts continuation Y-flow lines broken at the root.** When they are finitely
-many, the value of `K(a, b)` on the Morse boundary of `p` is the sum over `(q, r)` of their number
-modulo two times `a q * b r`. -/
+/-- *$`K(a, b) \circ \partial_0` counts continuation Y-flow lines broken at the root.* When they are
+finitely many, the value of $`K(a, b)` on the Morse boundary of {lean}`p` is the sum over $`(q, r)`
+of their number modulo two times $`a(q) \cdot b(r)`. -/
 theorem morseCupContinuationHomotopy_apply_morseBoundary_single (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂),
       (morseRootBrokenCupContinuationSet g₁ g₂ T hX₀ p q r).Finite) :
@@ -551,9 +581,9 @@ theorem morseCupContinuationHomotopy_apply_morseBoundary_single (p : criticalPoi
     by ring
 
 include k₁ in
-/-- **`K(a ∘ ∂₁', b)` counts continuation Y-flow lines broken at the first leaf.** When they are
-finitely many, the value of `K(a ∘ ∂₁', b)` at `p` is the sum over `(q, r)` of their number modulo
-two times `a q * b r`. -/
+/-- *$`K(a \circ \partial_1', b)` counts continuation Y-flow lines broken at the first leaf.* When
+they are finitely many, the value of $`K(a \circ \partial_1', b)` at {lean}`p` is the sum over
+$`(q, r)` of their number modulo two times $`a(q) \cdot b(r)`. -/
 theorem morseCupContinuationHomotopy_comp_morseBoundary_left_apply_single
     (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂),
@@ -589,9 +619,9 @@ theorem morseCupContinuationHomotopy_comp_morseBoundary_left_apply_single
     by ring
 
 include k₂ in
-/-- **`K(a, b ∘ ∂₂')` counts continuation Y-flow lines broken at the second leaf.** When they are
-finitely many, the value of `K(a, b ∘ ∂₂')` at `p` is the sum over `(q, r)` of their number modulo
-two times `a q * b r`. -/
+/-- *$`K(a, b \circ \partial_2')` counts continuation Y-flow lines broken at the second leaf.* When
+they are finitely many, the value of $`K(a, b \circ \partial_2')` at {lean}`p` is the sum over
+$`(q, r)` of their number modulo two times $`a(q) \cdot b(r)`. -/
 theorem morseCupContinuationHomotopy_comp_morseBoundary_right_apply_single
     (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂),
@@ -638,9 +668,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hY₁ : IsAdaptedPseudoGra
   (k₁ : hY₁.IsMorseSmale) (hg₁ : IsMorse 𝓘(ℝ, E) g₁)
   (k₂ : hY₂.IsMorseSmale) (hg₂ : IsMorse 𝓘(ℝ, E) g₂)
 
-/-- The continuation homotopy formula at the coefficient of `(q, r)` in the image of `p`: the counts
-of the ends of the family agree modulo two with the counts of the broken continuation Y-flow lines
-exactly when all of them are evenly many, or the indices do not fit. -/
+/-- The continuation homotopy formula at the coefficient of $`(q, r)` in the image of {lean}`p`: the
+counts of the ends of the family agree modulo two with the counts of the broken continuation Y-flow
+lines exactly when all of them are evenly many, or the indices do not fit. -/
 private theorem natCast_ncard_add_eq_iff (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) g₁) (r : criticalPoints 𝓘(ℝ, E) g₂) :
     ((morseRootContinuationDiagonalSet g₀ V₀ S' p q r).ncard : ZMod 2) +
@@ -680,8 +710,8 @@ private theorem natCast_ncard_add_eq_iff (p : criticalPoints 𝓘(ℝ, E) f₀)
     simp [hroot, hleaf, hrootBroken, hfirst, hsecond, hind]
 
 include h₀ hf₀ k₁ k₂ in
-/-- Both sides of the continuation homotopy formula, evaluated at a critical point `p`, are sums
-over `(q, r)` of counts of ends times `a q * b r`. -/
+/-- Both sides of the continuation homotopy formula, evaluated at a critical point {lean}`p`, are
+sums over $`(q, r)` of counts of ends times $`a(q) \cdot b(r)`. -/
 private theorem morseCupContinuationHomotopy_formula_apply_single_iff
     [Fintype (criticalPoints 𝓘(ℝ, E) g₁)] [Fintype (criticalPoints 𝓘(ℝ, E) g₂)]
     (hS : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
@@ -735,20 +765,23 @@ private theorem morseCupContinuationHomotopy_formula_apply_single_iff
     ← Finset.sum_add_distrib, ← add_mul]
 
 include h₀ hf₀ k₁ k₂ in
-/-- **The continuation homotopy formula holds exactly when the ends come in pairs.** Let `S` and
-`S'` be slice families whose slices are finite for fitting indices, defining the cup products `∪`
-of `(f₀; f₁, f₂)` and `∪'` of `(g₀; g₁, g₂)`, let the continuation maps `Φᵢ` from the Morse chains
-of `fᵢ` to those of `gᵢ` be those of fields `Vᵢ` whose middle-level slices between critical points
-of equal index are finite, and let `T` be a slice family whose slices `T p q r` with
-`ind p + 1 = ind q + ind r` are finite. Then the continuation homotopy `K` of `T` satisfies
+/-- *The continuation homotopy formula holds exactly when the ends come in pairs.* Let {lean}`S` and
+{lean}`S'` be slice families whose slices are finite for fitting indices, defining the cup products
+$`\cup` of $`(f_0; f_1, f_2)` and $`\cup'` of $`(g_0; g_1, g_2)`, let the continuation maps
+$`\Phi_i` from the Morse chains of $`f_i` to those of $`g_i` be those of fields $`V_i` whose
+middle-level slices between critical points of equal index are finite, and let {lean}`T` be a slice
+family whose slices $`T(p, q, r)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite. Then the
+continuation homotopy $`K` of {lean}`T` satisfies
 
-`(a ∪' b) ∘ Φ₀ + (a ∘ Φ₁) ∪ (b ∘ Φ₂) = K(a, b) ∘ ∂₀ + K(a ∘ ∂₁', b) + K(a, b ∘ ∂₂')`
+$`(a \cup' b) \circ \Phi_0 + (a \circ \Phi_1) \cup (b \circ \Phi_2) = K(a, b) \circ \partial_0 + K(a \circ \partial_1', b) + K(a, b \circ \partial_2')`
 
-for all linear forms `a` and `b` on the Morse chains of `g₁` and `g₂` exactly when, for all critical
-points `p`, `q` and `r` of `f₀`, `g₁` and `g₂` with `ind p = ind q + ind r`, the continuation Y-flow
-lines from `p` to `q` and `r` at the two ends of the family, broken at the root and broken at each
-leaf are evenly many in total. Here `∂₀` is the Morse boundary of `X₀`, and `∂₁'` and `∂₂'` are
-those of `Y₁` and `Y₂`. -/
+for all linear forms $`a` and $`b` on the Morse chains of {lean}`g₁` and {lean}`g₂` exactly when,
+for all critical points $`p`, $`q` and $`r` of {lean}`f₀`, {lean}`g₁` and {lean}`g₂` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)`, the continuation Y-flow
+lines from $`p` to $`q` and $`r` at the two ends of the family, broken at the root and broken at
+each leaf are evenly many in total. Here $`\partial_0` is the Morse boundary of {lean}`X₀`, and
+$`\partial_1'` and $`\partial_2'` are those of {lean}`Y₁` and {lean}`Y₂`. -/
 theorem morseCupProduct_comp_morseContinuationMap_add_eq_iff
     (hS : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
       (r : criticalPoints 𝓘(ℝ, E) f₂), manifoldMorseIndex 𝓘(ℝ, E) f₀ p =

@@ -11,69 +11,79 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.OrientingCoordin
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation near the broken ends of a one-dimensional Y-slice, read through crossing times
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them, forming a Morse–Smale triple, with orientation
-data `𝔬₀`, `𝔬₁` and `𝔬₂`, and `p`, `q`, `r` critical points of `f₀`, `f₁`, `f₂` with
-`ind p = ind q + ind r + 1`. The Y-slice `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is
-one-dimensional, oriented at each point by `TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`,
-and its compactification, built from records in `M × M × M × M`
-(`TauCeti.IsAdaptedPseudoGradient.yRecord`), has the records of the Y-flow lines broken at the root,
-at the first leaf and at the second leaf as endpoints. This file turns the sign criteria of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Direction` into orders along `S` near these
-endpoints, through the times at which the orbits cross the levels of the records. It is the Y-slice
-analogue of `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+Morse–Smale pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them, forming a Morse–Smale
+triple, with orientation data $`\mathfrak{o}_0`, $`\mathfrak{o}_1` and $`\mathfrak{o}_2`, and $`p`,
+$`q`, $`r` critical points of $`f_0`, $`f_1`, $`f_2` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`. The Y-slice
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` is one-dimensional, oriented at each point
+by {name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`, and its compactification, built
+from records in $`M \times M \times M \times M` ({name}`TauCeti.IsAdaptedPseudoGradient.yRecord`),
+has the records of the Y-flow lines broken at the root, at the first leaf and at the second leaf as
+endpoints. This file turns the sign criteria of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Direction` into orders along $`S` near
+these endpoints, through the times at which the orbits cross the levels of the records. It is the
+Y-slice analogue of {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`.
 
-* **At the root.** Near the record of a Y-flow line `(a, z, y)` broken at the root, the vertices
-  `w` of the records lie below the level `c₀` of the record, and their `X₀`-orbits cross it at
-  times `σ(w) → -∞` (`IsMorseSmaleTriple.tendsto_of_mem_morseRootBrokenDiagonalSet`). At such `w`,
-  some positive vector of the tangent line of `S` is one along which `ε f₀ ∘ Φ_{σ(w)}` increases,
-  `ε` being the sign of the broken Y-flow line. Since `f₀ ∘ Φ_{σ(w)}` exceeds its value `c₀` at `w`
-  exactly at the points crossing the level later than `w` (`Flow.lt_levelCrossingTime_iff`,
-  `Flow.levelCrossingTime_lt_iff`), near `w` the function `ε σ` orders `S` as any function
-  increasing along the orientation does
-  (`IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet`).
-* **At the first leaf.** Near the record of a Y-flow line broken at the first leaf, the `X₁`-orbits
-  cross the level `c₁` at times `τ(w) → ∞`
-  (`IsMorseSmaleTriple.tendsto_of_mem_morseFirstLeafBrokenDiagonalSet`), and `ε τ` orders `S` near
-  `w` as the orientation does
-  (`IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet`).
-* **At the second leaf.** The same holds for the `X₂`-orbits and the level `c₂`, with the Koszul
-  sign `(-1) ^ ind q` in front of the sign of the broken Y-flow line
-  (`IsMorseSmaleTriple.tendsto_of_mem_morseSecondLeafBrokenDiagonalSet`,
-  `IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet`).
+* *At the root.* Near the record of a Y-flow line $`(a, z, y)` broken at the root, the vertices $`w`
+  of the records lie below the level $`c_0` of the record, and their $`X_0`-orbits cross it at times
+  $`\sigma(w) \to -\infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseRootBrokenDiagonalSet)}`IsMorseSmaleTriple.tendsto_of_mem_morseRootBrokenDiagonalSet`).
+  At such $`w`, some positive vector of the tangent line of $`S` is one along which
+  $`\varepsilon f_0 \circ \Phi_{\sigma(w)}` increases, $`\varepsilon` being the sign of the broken
+  Y-flow line. Since $`f_0 \circ \Phi_{\sigma(w)}` exceeds its value $`c_0` at $`w` exactly at the
+  points crossing the level later than $`w` ({name}`Flow.lt_levelCrossingTime_iff`,
+  {name}`Flow.levelCrossingTime_lt_iff`), near $`w` the function $`\varepsilon \sigma` orders $`S`
+  as any function increasing along the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet)}`IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet`).
+* *At the first leaf.* Near the record of a Y-flow line broken at the first leaf, the $`X_1`-orbits
+  cross the level $`c_1` at times $`\tau(w) \to \infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseFirstLeafBrokenDiagonalSet)}`IsMorseSmaleTriple.tendsto_of_mem_morseFirstLeafBrokenDiagonalSet`),
+  and $`\varepsilon \tau` orders $`S` near $`w` as the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet)}`IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet`).
+* *At the second leaf.* The same holds for the $`X_2`-orbits and the level $`c_2`, with the Koszul
+  sign $`(-1)^{\operatorname{ind}(q)}` in front of the sign of the broken Y-flow line
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseSecondLeafBrokenDiagonalSet)}`IsMorseSmaleTriple.tendsto_of_mem_morseSecondLeafBrokenDiagonalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet)}`IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet`).
 
 The positive tangent vectors come from vectors of the kernels of the comparison maps converging to
 the limiting kernel, of which the orientation is computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`, through
-`TauCeti.eventually_exists_basis_orientation_eq_and_pos`. These orders are the input of the oriented
-count of the endpoints of the compactified Y-slice, which makes the signed counts of broken Y-flow
-lines in `TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken`, through
+{name}`TauCeti.eventually_exists_basis_orientation_eq_and_pos`. These orders are the input of the
+oriented count of the endpoints of the compactified Y-slice, which makes the signed counts of broken
+Y-flow lines in
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`
 vanish.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`:
 
-* `morseRootBrokenDiagonalSign_eq_one_or_eq_neg_one`,
-  `morseFirstLeafBrokenDiagonalSign_eq_one_or_eq_neg_one`,
-  `morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_neg_one`: every broken Y-flow line has sign
-  `±1`.
-* `tendsto_of_mem_morseRootBrokenDiagonalSet`, `tendsto_of_mem_morseFirstLeafBrokenDiagonalSet`,
-  `tendsto_of_mem_morseSecondLeafBrokenDiagonalSet`: the crossing times tend to `-∞`, respectively
-  `+∞`, at the records of broken Y-flow lines.
-* `eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet`,
-  `eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet`,
-  `eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet`: near these records,
-  the signed crossing time orders the Y-slice as its orientation does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseRootBrokenDiagonalSign_eq_one_or_eq_neg_one)}`morseRootBrokenDiagonalSign_eq_one_or_eq_neg_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseFirstLeafBrokenDiagonalSign_eq_one_or_eq_neg_one)}`morseFirstLeafBrokenDiagonalSign_eq_one_or_eq_neg_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_neg_one)}`morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_neg_one`:
+  every broken Y-flow line has sign $`\pm1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseRootBrokenDiagonalSet)}`tendsto_of_mem_morseRootBrokenDiagonalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseFirstLeafBrokenDiagonalSet)}`tendsto_of_mem_morseFirstLeafBrokenDiagonalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.tendsto_of_mem_morseSecondLeafBrokenDiagonalSet)}`tendsto_of_mem_morseSecondLeafBrokenDiagonalSet`:
+  the crossing times tend to $`-\infty`, respectively $`+\infty`, at the records of broken Y-flow
+  lines.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet)}`eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet)}`eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet)}`eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet`:
+  near these records, the signed crossing time orders the Y-slice as its orientation does.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 and Appendix A (Y-flow lines, the
   boundary of their one-dimensional moduli spaces and its orientation).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -109,7 +119,7 @@ variable (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (h₀ : hX₀.IsMorseSmale) 
   {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
 
 include h h₀ hf₀ in
-/-- **Every Y-flow line broken at the root has sign `±1`.** -/
+/-- *Every Y-flow line broken at the root has sign $`\pm1`.* -/
 theorem morseRootBrokenDiagonalSign_eq_one_or_eq_neg_one {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r) :
     hX₀.morseRootBrokenDiagonalSign hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ p q r x = 1 ∨
@@ -126,7 +136,7 @@ theorem morseRootBrokenDiagonalSign_eq_one_or_eq_neg_one {x : criticalPoints �
     simp [hs₁, hs₂]
 
 include h h₁ hf₀ hf₁ in
-/-- **Every Y-flow line broken at the first leaf has sign `±1`.** -/
+/-- *Every Y-flow line broken at the first leaf has sign $`\pm1`.* -/
 theorem morseFirstLeafBrokenDiagonalSign_eq_one_or_eq_neg_one
     {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ morseFirstLeafBrokenDiagonalSet f₀ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₁ p q r) :
@@ -144,7 +154,7 @@ theorem morseFirstLeafBrokenDiagonalSign_eq_one_or_eq_neg_one
     simp [hs₁, hs₂]
 
 include h h₂ hf₀ hf₂ in
-/-- **Every Y-flow line broken at the second leaf has sign `±1`.** -/
+/-- *Every Y-flow line broken at the second leaf has sign $`\pm1`.* -/
 theorem morseSecondLeafBrokenDiagonalSign_eq_one_or_eq_neg_one
     {x : criticalPoints 𝓘(ℝ, E) f₂ × M × M}
     (hx : x ∈ morseSecondLeafBrokenDiagonalSet f₀ f₁ (hX₀.morseYSlice hX₁ hX₂) hX₂ p q r) :
@@ -179,12 +189,13 @@ variable (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (h₀ : hX₀.IsMorseSmale) 
   (hc₁ : f₁ q < c₁) (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ q < f₁ x → c₁ < f₁ x)
   (hc₂ : f₂ r < c₂) (hgap₂ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₂, f₂ r < f₂ x → c₂ < f₂ x)
 
-/-- **The crossing time orders the Y-slice near a point.** Let `g` be increasing along the
-orientation of the Y-slice `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, `z` a point of `S`, and
-`σ` the time at which the orbits of a pseudo-gradient `Y` adapted to `f` cross a level `c`. If near
-`z` in `S` these orbits cross `c` with `f` strictly decreasing along them, and `ε f ∘ Ψ_{σ z}`
-increases along a positive vector of the tangent line of `S` at `z`, `ε = ± 1`, then near `z` the
-function `ε σ` orders `S` as `g z` does. -/
+/-- *The crossing time orders the Y-slice near a point.* Let {lean}`g` be increasing along the
+orientation of the Y-slice $`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, {lean}`z` a
+point of $`S`, and $`\sigma` the time at which the orbits of a pseudo-gradient {lean}`Y` adapted to
+{lean}`f` cross a level {lean}`c`. If near {lean}`z` in $`S` these orbits cross {lean}`c` with
+{lean}`f` strictly decreasing along them, and $`\varepsilon f \circ \Psi_{\sigma z}` increases along
+a positive vector of the tangent line of $`S` at {lean}`z`, $`\varepsilon = \pm 1`, then near
+{lean}`z` the function $`\varepsilon \sigma` orders $`S` as {lean}`g z` does. -/
 private theorem eventually_mul_levelCrossingTime_lt_iff {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -223,8 +234,9 @@ private theorem eventually_mul_levelCrossingTime_lt_iff {g : M → M → ℝ}
 /-! #### At the root -/
 
 include hc₀ hgap₀ in
-/-- At a Y-flow line `(a, z, y)` broken at the root, `p ≠ a`, `a` lies below the level `c₀`, and the
-level point of `z` on `c₀` lies in `W^u_{X₀}(p) ∩ W^s_{X₀}(a) ∩ {f₀ = c₀}`. -/
+/-- At a Y-flow line $`(a, z, y)` broken at the root, $`p \ne a`, $`a` lies below the level
+{lean}`c₀`, and the level point of $`z` on {lean}`c₀` lies in
+$`W^u_{X_0}(p) \cap W^s_{X_0}(a) \cap \{f_0 = c_0\}`. -/
 private theorem levelPoint_mem_of_mem_morseRootBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r) :
@@ -236,11 +248,11 @@ private theorem levelPoint_mem_of_mem_morseRootBrokenDiagonalSet
   exact ⟨hpa', hac, hX₀.mapsTo_levelPoint hpa' hac hc₀ ⟨hz₁, hz₂⟩⟩
 
 include hc₀ hgap₀ in
-/-- **Crossing times near a Y-flow line broken at the root.** At the records `w` of points of the
-Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending to the record of a Y-flow line
-`(a, z, y)` broken at the root, the vertex `w.2.1` lies below the level `c₀`, its `X₀`-orbit crosses
-`c₀` at a time `σ → -∞`, and the crossing point tends to the point of the trajectory through `z` on
-the level `c₀`. -/
+/-- *Crossing times near a Y-flow line broken at the root.* At the records $`w` of points of the
+Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to the record of a Y-flow line
+$`(a, z, y)` broken at the root, the vertex $`w_2`, the second component of $`w`, lies below the
+level {lean}`c₀`, its {lean}`X₀`-orbit crosses {lean}`c₀` at a time $`\sigma \to -\infty`, and the
+crossing point tends to the point of the trajectory through $`z` on the level {lean}`c₀`. -/
 theorem tendsto_of_mem_morseRootBrokenDiagonalSet {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r) :
     Tendsto (fun w : M × M × M × M ↦ Flow.levelCrossingTime hX₀.flow f₀ c₀ w.2.1)
@@ -285,11 +297,12 @@ theorem tendsto_of_mem_morseRootBrokenDiagonalSet {x : criticalPoints 𝓘(ℝ, 
   simpa only [Flow.map_neg_apply_map] using hw
 
 include h h₀ hf₀ hind hc₀ hgap₀ in
-/-- **The orientation near a Y-flow line broken at the root, read through the crossing time.** Let
-`x = (a, z, y)` be a Y-flow line broken at the root. At the records `w` of points of the Y-slice
-near its record, the `X₀`-orbit of `w.2.1` crosses the level `c₀` at a time `σ`, and some positive
-vector of the kernel of the comparison map at `w.2.1` is one along which `ε f₀ ∘ Φ_σ` increases, `ε`
-being the sign of the broken Y-flow line. -/
+/-- *The orientation near a Y-flow line broken at the root, read through the crossing time.* Let
+$`x = (a, z, y)` be a Y-flow line broken at the root. At the records $`w` of points of the Y-slice
+near its record, the {lean}`X₀`-orbit of $`w_2` crosses the level {lean}`c₀` at a time $`\sigma`,
+and some positive vector of the kernel of the comparison map at $`w_2`, the second component of
+$`w`, is one along which $`\varepsilon f_0 \circ \Phi_{\sigma}` increases, $`\varepsilon` being the
+sign of the broken Y-flow line. -/
 private theorem eventually_exists_basis_of_mem_morseRootBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ morseRootBrokenDiagonalSet f₁ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₀ p q r) :
@@ -353,11 +366,12 @@ private theorem eventually_exists_basis_of_mem_morseRootBrokenDiagonalSet
   simpa only [← Int.cast_mul, hε, neg_neg] using this
 
 include h h₀ hf₀ hind hc₀ hgap₀ in
-/-- **Near a Y-flow line broken at the root, the crossing time orders the arcs.** Let `g z` be
+/-- *Near a Y-flow line broken at the root, the crossing time orders the arcs.* Let $`g(z)` be
 functions increasing along the orientation of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at each of its points `z`. At the records `w` near the
-record of a Y-flow line broken at the root, of sign `ε`, the function `ε σ`, `σ` the time at which
-the `X₀`-orbit crosses the level `c₀`, orders the Y-slice near `w.2.1` as `g w.2.1` does. -/
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at each of its points $`z`. At the records $`w`
+near the record of a Y-flow line broken at the root, of sign $`\varepsilon`, the function
+$`\varepsilon \sigma`, $`\sigma` the time at which the {lean}`X₀`-orbit crosses the level
+{lean}`c₀`, orders the Y-slice near $`w_2`, the second component of $`w`, as $`g(w_2)` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -396,8 +410,9 @@ theorem eventually_eventually_mul_lt_iff_of_mem_morseRootBrokenDiagonalSet {g : 
 /-! #### At the first leaf -/
 
 include hc₁ hgap₁ in
-/-- At a Y-flow line `(b, y, z)` broken at the first leaf, `b ≠ q`, `b` lies above the level `c₁`,
-and the level point of `z` on `c₁` lies in `W^u_{X₁}(b) ∩ W^s_{X₁}(q) ∩ {f₁ = c₁}`. -/
+/-- At a Y-flow line $`(b, y, z)` broken at the first leaf, $`b \ne q`, $`b` lies above the level
+{lean}`c₁`, and the level point of $`z` on {lean}`c₁` lies in
+$`W^u_{X_1}(b) \cap W^s_{X_1}(q) \cap \{f_1 = c_1\}`. -/
 private theorem levelPoint_mem_of_mem_morseFirstLeafBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ morseFirstLeafBrokenDiagonalSet f₀ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₁ p q r) :
@@ -409,11 +424,11 @@ private theorem levelPoint_mem_of_mem_morseFirstLeafBrokenDiagonalSet
   exact ⟨hbq', hcb, hX₁.mapsTo_levelPoint hbq' hc₁ hcb ⟨hz₁, hz₂⟩⟩
 
 include hc₁ hgap₁ in
-/-- **Crossing times near a Y-flow line broken at the first leaf.** At the records `w` of points of
-the Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending to the record of a Y-flow line
-`(b, y, z)` broken at the first leaf, the vertex `w.2.1` lies above the level `c₁`, its `X₁`-orbit
-crosses `c₁` at a time `τ → ∞`, and the crossing point tends to the point of the trajectory through
-`z` on the level `c₁`. -/
+/-- *Crossing times near a Y-flow line broken at the first leaf.* At the records $`w` of points of
+the Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to the record of a Y-flow
+line $`(b, y, z)` broken at the first leaf, the vertex $`w_2`, the second component of $`w`, lies
+above the level {lean}`c₁`, its {lean}`X₁`-orbit crosses {lean}`c₁` at a time $`\tau \to \infty`,
+and the crossing point tends to the point of the trajectory through $`z` on the level {lean}`c₁`. -/
 theorem tendsto_of_mem_morseFirstLeafBrokenDiagonalSet {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ morseFirstLeafBrokenDiagonalSet f₀ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₁ p q r) :
     Tendsto (fun w : M × M × M × M ↦ Flow.levelCrossingTime hX₁.flow f₁ c₁ w.2.1)
@@ -458,11 +473,12 @@ theorem tendsto_of_mem_morseFirstLeafBrokenDiagonalSet {x : criticalPoints 𝓘(
     hw hz₀, hz₀, hev.mono fun _ h ↦ h.1⟩
 
 include h h₁ hf₀ hf₁ hind hc₁ hgap₁ in
-/-- **The orientation near a Y-flow line broken at the first leaf, read through the crossing
-time.** Let `x = (b, y, z)` be a Y-flow line broken at the first leaf. At the records `w` of points
-of the Y-slice near its record, the `X₁`-orbit of `w.2.1` crosses the level `c₁` at a time `τ`, and
-some positive vector of the kernel of the comparison map at `w.2.1` is one along which
-`ε f₁ ∘ Ψ_τ` increases, `ε` being the sign of the broken Y-flow line. -/
+/-- *The orientation near a Y-flow line broken at the first leaf, read through the crossing time.*
+Let $`x = (b, y, z)` be a Y-flow line broken at the first leaf. At the records $`w` of points of the
+Y-slice near its record, the {lean}`X₁`-orbit of $`w_2` crosses the level {lean}`c₁` at a time
+$`\tau`, and some positive vector of the kernel of the comparison map at $`w_2`, the second
+component of $`w`, is one along which $`\varepsilon f_1 \circ \Psi_{\tau}` increases, $`\varepsilon`
+being the sign of the broken Y-flow line. -/
 private theorem eventually_exists_basis_of_mem_morseFirstLeafBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ morseFirstLeafBrokenDiagonalSet f₀ f₂ (hX₀.morseYSlice hX₁ hX₂) hX₁ p q r) :
@@ -524,11 +540,12 @@ private theorem eventually_exists_basis_of_mem_morseFirstLeafBrokenDiagonalSet
   simpa only [← Int.cast_mul, hε] using this
 
 include h h₁ hf₀ hf₁ hind hc₁ hgap₁ in
-/-- **Near a Y-flow line broken at the first leaf, the crossing time orders the arcs.** Let `g z`
-be functions increasing along the orientation of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at each of its points `z`. At the records `w` near the
-record of a Y-flow line broken at the first leaf, of sign `ε`, the function `ε τ`, `τ` the time at
-which the `X₁`-orbit crosses the level `c₁`, orders the Y-slice near `w.2.1` as `g w.2.1` does. -/
+/-- *Near a Y-flow line broken at the first leaf, the crossing time orders the arcs.* Let $`g(z)` be
+functions increasing along the orientation of the Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at each of its points $`z`. At the records $`w`
+near the record of a Y-flow line broken at the first leaf, of sign $`\varepsilon`, the function
+$`\varepsilon \tau`, $`\tau` the time at which the {lean}`X₁`-orbit crosses the level {lean}`c₁`,
+orders the Y-slice near $`w_2`, the second component of $`w`, as $`g(w_2)` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)
@@ -567,8 +584,9 @@ theorem eventually_eventually_mul_lt_iff_of_mem_morseFirstLeafBrokenDiagonalSet 
 /-! #### At the second leaf -/
 
 include hc₂ hgap₂ in
-/-- At a Y-flow line `(c, y, z)` broken at the second leaf, `c ≠ r`, `c` lies above the level `c₂`,
-and the level point of `z` on `c₂` lies in `W^u_{X₂}(c) ∩ W^s_{X₂}(r) ∩ {f₂ = c₂}`. -/
+/-- At a Y-flow line $`(c, y, z)` broken at the second leaf, $`c \ne r`, $`c` lies above the level
+{lean}`c₂`, and the level point of $`z` on {lean}`c₂` lies in
+$`W^u_{X_2}(c) \cap W^s_{X_2}(r) \cap \{f_2 = c_2\}`. -/
 private theorem levelPoint_mem_of_mem_morseSecondLeafBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₂ × M × M}
     (hx : x ∈ morseSecondLeafBrokenDiagonalSet f₀ f₁ (hX₀.morseYSlice hX₁ hX₂) hX₂ p q r) :
@@ -580,11 +598,11 @@ private theorem levelPoint_mem_of_mem_morseSecondLeafBrokenDiagonalSet
   exact ⟨hcr', hcc, hX₂.mapsTo_levelPoint hcr' hc₂ hcc ⟨hz₁, hz₂⟩⟩
 
 include hc₂ hgap₂ in
-/-- **Crossing times near a Y-flow line broken at the second leaf.** At the records `w` of points of
-the Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending to the record of a Y-flow line
-`(c, y, z)` broken at the second leaf, the vertex `w.2.1` lies above the level `c₂`, its `X₂`-orbit
-crosses `c₂` at a time `τ → ∞`, and the crossing point tends to the point of the trajectory through
-`z` on the level `c₂`. -/
+/-- *Crossing times near a Y-flow line broken at the second leaf.* At the records $`w` of points of
+the Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to the record of a Y-flow
+line $`(c, y, z)` broken at the second leaf, the vertex $`w_2`, the second component of $`w`, lies
+above the level {lean}`c₂`, its {lean}`X₂`-orbit crosses {lean}`c₂` at a time $`\tau \to \infty`,
+and the crossing point tends to the point of the trajectory through $`z` on the level {lean}`c₂`. -/
 theorem tendsto_of_mem_morseSecondLeafBrokenDiagonalSet {x : criticalPoints 𝓘(ℝ, E) f₂ × M × M}
     (hx : x ∈ morseSecondLeafBrokenDiagonalSet f₀ f₁ (hX₀.morseYSlice hX₁ hX₂) hX₂ p q r) :
     Tendsto (fun w : M × M × M × M ↦ Flow.levelCrossingTime hX₂.flow f₂ c₂ w.2.1)
@@ -630,11 +648,13 @@ theorem tendsto_of_mem_morseSecondLeafBrokenDiagonalSet {x : criticalPoints 𝓘
     hw hz₀, hz₀, hev.mono fun _ h ↦ h.1⟩
 
 include h h₂ hf₀ hf₂ hind hc₂ hgap₂ in
-/-- **The orientation near a Y-flow line broken at the second leaf, read through the crossing
-time.** Let `x = (c, y, z)` be a Y-flow line broken at the second leaf. At the records `w` of points
-of the Y-slice near its record, the `X₂`-orbit of `w.2.1` crosses the level `c₂` at a time `τ`, and
-some positive vector of the kernel of the comparison map at `w.2.1` is one along which
-`(-1) ^ ind q ε f₂ ∘ Ψ_τ` increases, `ε` being the sign of the broken Y-flow line. -/
+/-- *The orientation near a Y-flow line broken at the second leaf, read through the crossing time.*
+Let $`x = (c, y, z)` be a Y-flow line broken at the second leaf. At the records $`w` of points of
+the Y-slice near its record, the {lean}`X₂`-orbit of $`w_2` crosses the level {lean}`c₂` at a time
+$`\tau`, and some positive vector of the kernel of the comparison map at $`w_2`, the second
+component of $`w`, is one along which
+$`(-1)^{\operatorname{ind}(q)} \varepsilon f_2 \circ \Psi_{\tau}` increases, $`\varepsilon` being
+the sign of the broken Y-flow line. -/
 private theorem eventually_exists_basis_of_mem_morseSecondLeafBrokenDiagonalSet
     {x : criticalPoints 𝓘(ℝ, E) f₂ × M × M}
     (hx : x ∈ morseSecondLeafBrokenDiagonalSet f₀ f₁ (hX₀.morseYSlice hX₁ hX₂) hX₂ p q r) :
@@ -703,12 +723,13 @@ private theorem eventually_exists_basis_of_mem_morseSecondLeafBrokenDiagonalSet
   simpa only [hε] using this
 
 include h h₂ hf₀ hf₂ hind hc₂ hgap₂ in
-/-- **Near a Y-flow line broken at the second leaf, the crossing time orders the arcs.** Let `g z`
+/-- *Near a Y-flow line broken at the second leaf, the crossing time orders the arcs.* Let $`g(z)`
 be functions increasing along the orientation of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` at each of its points `z`. At the records `w` near the
-record of a Y-flow line broken at the second leaf, of sign `ε`, the function `(-1) ^ ind q ε τ`, `τ`
-the time at which the `X₂`-orbit crosses the level `c₂`, orders the Y-slice near `w.2.1` as
-`g w.2.1` does. -/
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` at each of its points $`z`. At the records $`w`
+near the record of a Y-flow line broken at the second leaf, of sign $`\varepsilon`, the function
+$`(-1)^{\operatorname{ind}(q)} \varepsilon \tau`, $`\tau` the time at which the {lean}`X₂`-orbit
+crosses the level {lean}`c₂`, orders the Y-slice near $`w_2`, the second component of $`w`, as
+$`g(w_2)` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseSecondLeafBrokenDiagonalSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart q)
       (𝔬₂.coord_mfderiv_chart r) hf₀ (𝔬₀.orientation p) (𝔬₁.orientation q) (𝔬₂.orientation r)

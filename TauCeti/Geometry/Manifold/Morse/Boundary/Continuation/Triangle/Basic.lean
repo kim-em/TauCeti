@@ -15,86 +15,100 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangle fields and their strict Lyapunov function
 
-Let `X₀`, `X₁` and `X₂` be vector fields on a manifold `M`, such as pseudo-gradients adapted to
-Morse functions `f₀`, `f₁` and `f₂`. The composite of the continuations `f₀ ⇝ f₁ ⇝ f₂` and the
-direct continuation `f₀ ⇝ f₂` are compared through a vector field `W` on `M × ℝ²` over the ordered
-triangle `0 ≤ v ≤ u ≤ 1` (`TauCeti.triangleBase`). A **triangle field** from `X₀` through `X₁` to
-`X₂` at rate `C` (`TauCeti.IsTriangleField`) is such a field whose base component is the field
-`(C u (1 - u²), C v (1 - v²))` of the ordered-triangle base, and whose space component is `X₀`, `X₁`
-and `X₂` near the source `(0, 0)`, the corner `(1, 0)` and the sink `(1, 1)` of the triangle. The
-product of a field `X` with the base field is one (`TauCeti.isTriangleField_prodVectorField`).
+Let $`X_0`, $`X_1` and $`X_2` be vector fields on a manifold $`M`, such as pseudo-gradients adapted
+to Morse functions $`f_0`, $`f_1` and $`f_2`. The composite of the continuations
+$`f_0 \rightsquigarrow f_1 \rightsquigarrow f_2` and the direct continuation
+$`f_0 \rightsquigarrow f_2` are compared through a vector field $`W` on $`M \times \mathbb{R}^2`
+over the ordered triangle $`0 \le v \le u \le 1` ({name}`TauCeti.triangleBase`). A *triangle field*
+from $`X_0` through $`X_1` to $`X_2` at rate $`C` ({forward}`TauCeti.IsTriangleField`) is such a
+field whose base component is the field $`(C u (1 - u^2), C v (1 - v^2))` of the ordered-triangle
+base, and whose space component is $`X_0`, $`X_1` and $`X_2` near the source $`(0, 0)`, the corner
+$`(1, 0)` and the sink $`(1, 1)` of the triangle. The product of a field $`X` with the base field is
+one ({forward}`TauCeti.isTriangleField_prodVectorField`).
 
 This file proves that the trajectories of a triangle field through the triangle are confined to it,
 run between the vertices, and admit a strict Lyapunov function.
 
-* **Confinement.** The base component of every trajectory is a trajectory of the triangle base
-  (`TauCeti.IsTriangleField.isIntegralCurve_snd`), and of a trajectory meeting the triangle it is a
-  flow line of the triangle base (`TauCeti.IsTriangleField.snd_eq_triangleBaseFlow`). So a
-  trajectory meeting the triangle stays in it, as does one meeting an edge of the triangle
-  (`TauCeti.IsTriangleField.snd_snd_eq_zero`, `TauCeti.IsTriangleField.snd_fst_eq_one`,
-  `TauCeti.IsTriangleField.snd_fst_eq_snd_snd`), and one meeting it away from the vertices never
-  reaches a vertex (`TauCeti.IsTriangleField.gradient_snd_ne_zero`).
-* **Limits at the vertices.** For `C > 0`, a trajectory through the triangle tends at `-∞` to
-  `(p, (0, 0))` for a critical point `p` of `f₀` when `u < 1`, and to `(q, (1, 0))` for a critical
-  point `q` of `f₁` on the edge `u = 1` away from the sink; at `+∞` it tends to `(r, (1, 1))` for a
-  critical point `r` of `f₂` when `0 < v`, and to `(q, (1, 0))` on the edge `v = 0` away from the
-  source. These follow from the limits of a trajectory of a field on a product whose base component
-  converges (`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_atBot_of_tendsto_snd` and
-  `TauCeti.IsAdaptedPseudoGradient.exists_tendsto_atTop_of_tendsto_snd`).
-* **The Lyapunov function.** Let `F` be a `C¹` function on `M × ℝ²` equal to `f₀ (x)`, `f₁ (x)`
-  and `f₂ (x)` near the three vertices, uniformly in `x`, and suppose that `fᵢ` does not increase
-  along `Xᵢ`. For a large constant `K` the function
+* *Confinement.* The base component of every trajectory is a trajectory of the triangle base
+  ({forward}`TauCeti.IsTriangleField.isIntegralCurve_snd`), and of a trajectory meeting the triangle
+  it is a flow line of the triangle base
+  ({forward}`TauCeti.IsTriangleField.snd_eq_triangleBaseFlow`). So a trajectory meeting the triangle
+  stays in it, as does one meeting an edge of the triangle
+  ({forward}`TauCeti.IsTriangleField.snd_snd_eq_zero`,
+  {forward}`TauCeti.IsTriangleField.snd_fst_eq_one`,
+  {forward}`TauCeti.IsTriangleField.snd_fst_eq_snd_snd`), and one meeting it away from the vertices
+  never reaches a vertex ({forward}`TauCeti.IsTriangleField.gradient_snd_ne_zero`).
+* *Limits at the vertices.* For $`C > 0`, a trajectory through the triangle tends at $`-\infty` to
+  $`(p, (0, 0))` for a critical point $`p` of $`f_0` when $`u < 1`, and to $`(q, (1, 0))` for a
+  critical point $`q` of $`f_1` on the edge $`u = 1` away from the sink; at $`+\infty` it tends to
+  $`(r, (1, 1))` for a critical point $`r` of $`f_2` when $`0 < v`, and to $`(q, (1, 0))` on the
+  edge $`v = 0` away from the source. These follow from the limits of a trajectory of a field on a
+  product whose base component converges
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_atBot_of_tendsto_snd` and
+  {name}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_atTop_of_tendsto_snd`).
+* *The Lyapunov function.* Let $`F` be a $`C^1` function on $`M \times \mathbb{R}^2` equal to
+  $`f_0 (x)`, $`f_1 (x)` and $`f_2 (x)` near the three vertices, uniformly in $`x`, and suppose that
+  $`f_i` does not increase along $`X_i`. For a large constant $`K` the function
 
-  `L (x, (u, v)) = K (u + v) - F (x, (u, v))`
+  $`L(x, (u, v)) = K(u + v) - F(x, (u, v))`
 
   strictly increases along every trajectory through the triangle away from its vertices
-  (`TauCeti.IsTriangleField.eventually_strictMono_mul_add_sub`). Its derivative along `W` is
-  `K C (u (1 - u²) + v (1 - v²)) - dF(W)`. Near the vertices `dF(W) = dfᵢ(Xᵢ) ≤ 0`, while the base
-  speed `u (1 - u²) + v (1 - v²)` is positive on the triangle away from them; on the compact rest of
-  the triangle the base speed is bounded below and `dF(W)` above, so a large `K` dominates
-  (`TauCeti.IsTriangleField.eventually_forall_mvfderiv_apply_lt_mul_add`). Along a trajectory from
-  `(p, (0, 0))` to `(r, (1, 1))` through the triangle, `L` stays strictly between its limits
-  `-f₀ (p)` and `2 K - f₂ (r)` (`TauCeti.IsTriangleField.eventually_mul_add_sub_mem_Ioo`). For `C¹`
-  functions `f₀`, `f₁`, `f₂` such an `F` exists
-  (`TauCeti.IsTriangleField.exists_strictMono_mul_add_sub`).
+  ({forward}`TauCeti.IsTriangleField.eventually_strictMono_mul_add_sub`). Its derivative along $`W`
+  is $`K(C, u(1 - u^2) + v(1 - v^2)) - \operatorname{dF}(W)`. Near the vertices
+  $`\operatorname{dF}(W) = df_i(X_i) \le 0`, while the base speed $`u (1 - u^2) + v (1 - v^2)` is
+  positive on the triangle away from them; on the compact rest of the triangle the base speed is
+  bounded below and $`\operatorname{dF}(W)` above, so a large $`K` dominates
+  ({forward}`TauCeti.IsTriangleField.eventually_forall_mvfderiv_apply_lt_mul_add`). Along a
+  trajectory from $`(p, (0, 0))` to $`(r, (1, 1))` through the triangle, $`L` stays strictly between
+  its limits $`-f_0 (p)` and $`2 K - f_2 (r)`
+  ({forward}`TauCeti.IsTriangleField.eventually_mul_add_sub_mem_Ioo`). For $`C^1` functions $`f_0`,
+  $`f_1`, $`f_2` such an $`F` exists
+  ({forward}`TauCeti.IsTriangleField.exists_strictMono_mul_add_sub`).
 
-This is the triangle counterpart of the Lyapunov function `K t - F` of a continuation field over the
-interval base in `TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Lyapunov`: it makes a
+This is the triangle counterpart of the Lyapunov function $`K t - F` of a continuation field over
+the interval base in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Lyapunov`: it makes a
 triangle field gradient-like on the triangle away from its vertices, as the compactification of the
 triangle trajectory spaces requires.
 
 ## Main declarations
 
-* `TauCeti.IsTriangleField`: the triangle fields, and the product witness
-  `TauCeti.isTriangleField_prodVectorField`.
-* `TauCeti.IsTriangleField.isIntegralCurve_snd`, `TauCeti.IsTriangleField.snd_eq_triangleBaseFlow`,
-  `TauCeti.IsTriangleField.snd_mem_triangleBase`, `TauCeti.IsTriangleField.gradient_snd_ne_zero`:
-  confinement of the base component.
-* `TauCeti.IsTriangleField.snd_snd_eq_zero`, `TauCeti.IsTriangleField.snd_fst_eq_one`,
-  `TauCeti.IsTriangleField.snd_fst_eq_snd_snd`: a trajectory meeting an edge of the triangle stays
-  on it.
-* `TauCeti.IsTriangleField.tendsto_snd_atBot_of_tendsto_triangleBaseFlow`,
-  `TauCeti.IsTriangleField.tendsto_snd_atTop_of_tendsto_triangleBaseFlow`: the base component of a
-  trajectory through the triangle tends, within the triangle, to the limits of its base flow line.
-* `TauCeti.IsTriangleField.exists_tendsto_atBot_source`,
-  `TauCeti.IsTriangleField.exists_tendsto_atBot_corner`,
-  `TauCeti.IsTriangleField.exists_tendsto_atTop_sink`,
-  `TauCeti.IsTriangleField.exists_tendsto_atTop_corner`: the limits at the vertices.
-* `TauCeti.IsTriangleField.eventually_forall_mvfderiv_apply_lt_mul_add`,
-  `TauCeti.IsTriangleField.eventually_strictMono_mul_add_sub`,
-  `TauCeti.IsTriangleField.eventually_mul_add_sub_mem_Ioo`,
-  `TauCeti.IsTriangleField.exists_strictMono_mul_add_sub`: the strict Lyapunov function.
+* {forward}`TauCeti.IsTriangleField`: the triangle fields, and the product witness
+  {forward}`TauCeti.isTriangleField_prodVectorField`.
+* {forward}`TauCeti.IsTriangleField.isIntegralCurve_snd`,
+  {forward}`TauCeti.IsTriangleField.snd_eq_triangleBaseFlow`,
+  {forward}`TauCeti.IsTriangleField.snd_mem_triangleBase`,
+  {forward}`TauCeti.IsTriangleField.gradient_snd_ne_zero`: confinement of the base component.
+* {forward}`TauCeti.IsTriangleField.snd_snd_eq_zero`,
+  {forward}`TauCeti.IsTriangleField.snd_fst_eq_one`,
+  {forward}`TauCeti.IsTriangleField.snd_fst_eq_snd_snd`: a trajectory meeting an edge of the
+  triangle stays on it.
+* {forward}`TauCeti.IsTriangleField.tendsto_snd_atBot_of_tendsto_triangleBaseFlow`,
+  {forward}`TauCeti.IsTriangleField.tendsto_snd_atTop_of_tendsto_triangleBaseFlow`: the base
+  component of a trajectory through the triangle tends, within the triangle, to the limits of its
+  base flow line.
+* {forward}`TauCeti.IsTriangleField.exists_tendsto_atBot_source`,
+  {forward}`TauCeti.IsTriangleField.exists_tendsto_atBot_corner`,
+  {forward}`TauCeti.IsTriangleField.exists_tendsto_atTop_sink`,
+  {forward}`TauCeti.IsTriangleField.exists_tendsto_atTop_corner`: the limits at the vertices.
+* {forward}`TauCeti.IsTriangleField.eventually_forall_mvfderiv_apply_lt_mul_add`,
+  {forward}`TauCeti.IsTriangleField.eventually_strictMono_mul_add_sub`,
+  {forward}`TauCeti.IsTriangleField.eventually_mul_add_sub_mem_Ioo`,
+  {forward}`TauCeti.IsTriangleField.exists_strictMono_mul_add_sub`: the strict Lyapunov function.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2, Lemma 4.3 (the composition of continuation maps, through
   a two-parameter family of functions).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -112,31 +126,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Definition
 
-/-- A vector field `W` on `M × ℝ²` is a **triangle field** from `X₀` through `X₁` to `X₂` at rate
-`C` if its base component is the field `(C u (1 - u²), C v (1 - v²))` of the ordered-triangle base,
-the negative gradient of `TauCeti.triangleBasePotential C`, and if near the source `(0, 0)`, the
-corner `(1, 0)` and the sink `(1, 1)` of the triangle its space component is `X₀`, `X₁` and `X₂`.
-These are the fields over the triangle of the composition of continuations: the edge `v = 0`
-carries a continuation from `X₀` to `X₁`, the edge `u = 1` one from `X₁` to `X₂`, and the diagonal
-one from `X₀` to `X₂`. -/
+/-- A vector field {lean}`W` on $`M \times \mathbb{R}^2` is a *triangle field* from {lean}`X₀`
+through {lean}`X₁` to {lean}`X₂` at rate {lean}`C` if its base component is the field
+$`(C u (1 - u^2), C v (1 - v^2))` of the ordered-triangle base, the negative gradient of
+{lean}`TauCeti.triangleBasePotential C`, and if near the source $`(0, 0)`, the corner $`(1, 0)` and
+the sink $`(1, 1)` of the triangle its space component is {lean}`X₀`, {lean}`X₁` and {lean}`X₂`.
+These are the fields over the triangle of the composition of continuations: the edge $`v = 0`
+carries a continuation from {lean}`X₀` to {lean}`X₁`, the edge $`u = 1` one from {lean}`X₁` to
+{lean}`X₂`, and the diagonal one from {lean}`X₀` to {lean}`X₂`. -/
 structure IsTriangleField (X₀ X₁ X₂ : (x : M) → TangentSpace 𝓘(ℝ, E) x) (C : ℝ)
     (W : (z : M × WithLp 2 (ℝ × ℝ)) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ, WithLp 2 (ℝ × ℝ))) z) :
     Prop where
   /-- The base component is the field of the ordered-triangle base. -/
   snd_eq : ∀ z : M × WithLp 2 (ℝ × ℝ),
     (W z : E × WithLp 2 (ℝ × ℝ)).2 = -∇ (triangleBasePotential C) z.2
-  /-- Near the source `(0, 0)` of the triangle, the space component is `X₀`. -/
+  /-- Near the source $`(0, 0)` of the triangle, the space component is {lean}`X₀`. -/
   eventually_fst_eq_source : ∀ᶠ b in 𝓝[triangleBase] WithLp.toLp 2 ((0 : ℝ), (0 : ℝ)),
     ∀ x, (W (x, b) : E × WithLp 2 (ℝ × ℝ)).1 = X₀ x
-  /-- Near the corner `(1, 0)` of the triangle, the space component is `X₁`. -/
+  /-- Near the corner $`(1, 0)` of the triangle, the space component is {lean}`X₁`. -/
   eventually_fst_eq_corner : ∀ᶠ b in 𝓝[triangleBase] WithLp.toLp 2 ((1 : ℝ), (0 : ℝ)),
     ∀ x, (W (x, b) : E × WithLp 2 (ℝ × ℝ)).1 = X₁ x
-  /-- Near the sink `(1, 1)` of the triangle, the space component is `X₂`. -/
+  /-- Near the sink $`(1, 1)` of the triangle, the space component is {lean}`X₂`. -/
   eventually_fst_eq_sink : ∀ᶠ b in 𝓝[triangleBase] WithLp.toLp 2 ((1 : ℝ), (1 : ℝ)),
     ∀ x, (W (x, b) : E × WithLp 2 (ℝ × ℝ)).1 = X₂ x
 
-/-- **The product triangle field.** For a vector field `X` on `M`, the product of `X` with the field
-of the ordered-triangle base is a triangle field from `X` through `X` to `X`. -/
+/-- *The product triangle field.* For a vector field {lean}`X` on {lean}`M`, the product of
+{lean}`X` with the field of the ordered-triangle base is a triangle field from {lean}`X` through
+{lean}`X` to {lean}`X`. -/
 theorem isTriangleField_prodVectorField (X : (x : M) → TangentSpace 𝓘(ℝ, E) x) (C : ℝ) :
     IsTriangleField X X X C
       (Manifold.prodVectorField X fun b ↦ -∇ (triangleBasePotential C) b) where
@@ -153,8 +169,8 @@ variable {X₀ X₁ X₂ : (x : M) → TangentSpace 𝓘(ℝ, E) x} {C : ℝ}
   {W : (z : M × WithLp 2 (ℝ × ℝ)) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ, WithLp 2 (ℝ × ℝ))) z}
   {γ : ℝ → M × WithLp 2 (ℝ × ℝ)} {s₀ : ℝ}
 
-/-- The sum of the coordinates of the base component of a triangle field is `C` times the base
-speed `u (1 - u²) + v (1 - v²)`. -/
+/-- The sum of the coordinates of the base component of a triangle field is {lean}`C` times the base
+speed $`u (1 - u^2) + v (1 - v^2)`. -/
 theorem snd_fst_add_snd_snd (hW : IsTriangleField X₀ X₁ X₂ C W) (z : M × WithLp 2 (ℝ × ℝ)) :
     (W z : E × WithLp 2 (ℝ × ℝ)).2.fst + (W z : E × WithLp 2 (ℝ × ℝ)).2.snd =
       C * (z.2.fst * (1 - z.2.fst ^ 2) + z.2.snd * (1 - z.2.snd ^ 2)) := by
@@ -169,39 +185,40 @@ section Confinement
 variable (hW : IsTriangleField X₀ X₁ X₂ C W) (hγ : IsMIntegralCurve γ W)
 include hW hγ
 
-/-- **The base component of a trajectory is a trajectory of the triangle base.** -/
+/-- *The base component of a trajectory is a trajectory of the triangle base.* -/
 theorem isIntegralCurve_snd :
     IsIntegralCurve (fun s ↦ (γ s).2) (fun _ b ↦ -∇ (triangleBasePotential C) b) := fun s ↦ by
   simpa only [hW.snd_eq] using hγ.hasDerivAt_snd s
 
-/-- **The base component of a trajectory is a flow line of the triangle base.** For an integral
-curve `γ` of a triangle field whose base component lies in the triangle at time `s₀`, the base
-component at time `s` is the image of `(γ s₀).2` under the flow of the base for time `s - s₀`. -/
+/-- *The base component of a trajectory is a flow line of the triangle base.* For an integral curve
+{lean}`γ` of a triangle field whose base component lies in the triangle at time {lean}`s₀`, the base
+component at time {lean}`s` is the image of {lean}`(γ s₀).2` under the flow of the base for time
+$`s - s_0`. -/
 theorem snd_eq_triangleBaseFlow (h₀ : (γ s₀).2 ∈ triangleBase) (s : ℝ) :
     (γ s).2 = triangleBaseFlow C (s - s₀) (γ s₀).2 :=
   have h := mem_triangleBase.1 h₀
   eq_triangleBaseFlow_of_isIntegralCurve (γ := fun s ↦ (γ s).2) (hW.isIntegralCurve_snd hγ)
     ⟨by linarith [h.1, h.2.1], h.2.2⟩ ⟨by linarith [h.1], h.2.1.trans h.2.2⟩ s
 
-/-- **A trajectory meeting the triangle stays in it.** -/
+/-- *A trajectory meeting the triangle stays in it.* -/
 theorem snd_mem_triangleBase (h₀ : (γ s₀).2 ∈ triangleBase) (s : ℝ) : (γ s).2 ∈ triangleBase := by
   rw [hW.snd_eq_triangleBaseFlow hγ h₀ s]
   exact mapsTo_triangleBaseFlow C _ h₀
 
-/-- **A trajectory meeting the edge `v = 0` stays on it.** -/
+/-- *A trajectory meeting the edge $`v = 0` stays on it.* -/
 theorem snd_snd_eq_zero (h₀ : (γ s₀).2 ∈ triangleBase) (hv : (γ s₀).2.snd = 0) (s : ℝ) :
     (γ s).2.snd = 0 := by
   rw [hW.snd_eq_triangleBaseFlow hγ h₀ s]
   exact (snd_triangleBaseFlow_eq_zero_iff C _ (by simp [hv])).2 hv
 
-/-- **A trajectory meeting the edge `u = 1` stays on it.** -/
+/-- *A trajectory meeting the edge $`u = 1` stays on it.* -/
 theorem snd_fst_eq_one (h₀ : (γ s₀).2 ∈ triangleBase) (hu : (γ s₀).2.fst = 1) (s : ℝ) :
     (γ s).2.fst = 1 := by
   have h := mem_triangleBase.1 h₀
   rw [hW.snd_eq_triangleBaseFlow hγ h₀ s]
   exact (fst_triangleBaseFlow_eq_one_iff C _ ⟨by linarith, h.2.2⟩).2 hu
 
-/-- **A trajectory meeting the diagonal `u = v` stays on it.** -/
+/-- *A trajectory meeting the diagonal $`u = v` stays on it.* -/
 theorem snd_fst_eq_snd_snd (h₀ : (γ s₀).2 ∈ triangleBase) (huv : (γ s₀).2.fst = (γ s₀).2.snd)
     (s : ℝ) : (γ s).2.fst = (γ s).2.snd := by
   have h := mem_triangleBase.1 h₀
@@ -209,10 +226,10 @@ theorem snd_fst_eq_snd_snd (h₀ : (γ s₀).2 ∈ triangleBase) (huv : (γ s₀
   exact (fst_triangleBaseFlow_eq_snd_iff C _ ⟨by linarith, h.2.2⟩
     ⟨by linarith, by linarith⟩).2 huv
 
-/-- **A trajectory not at a vertex never reaches one.** If the base component of an integral curve
-of a triangle field is not a zero of the base field at one time, it is not one at any time: the
-zeros are stationary points of the base, so a trajectory through one of them stays there. On the
-triangle these zeros are its three vertices (`TauCeti.gradient_triangleBasePotential_eq_zero_iff`).
+/-- *A trajectory not at a vertex never reaches one.* If the base component of an integral curve of
+a triangle field is not a zero of the base field at one time, it is not one at any time: the zeros
+are stationary points of the base, so a trajectory through one of them stays there. On the triangle
+these zeros are its three vertices ({name}`TauCeti.gradient_triangleBasePotential_eq_zero_iff`).
 -/
 theorem gradient_snd_ne_zero (h₀ : ∇ (triangleBasePotential C) (γ s₀).2 ≠ 0) (s : ℝ) :
     ∇ (triangleBasePotential C) (γ s).2 ≠ 0 := by
@@ -225,9 +242,9 @@ theorem gradient_snd_ne_zero (h₀ : ∇ (triangleBasePotential C) (γ s₀).2 �
     hconst (t₀ := s) rfl) s₀
   exact h₀ (h ▸ hs)
 
-/-- **Base limits at `-∞`.** If the flow line of the triangle base through the base component
-`(γ s₀).2 ∈ triangleBase` of a trajectory tends to `b` at `-∞`, the base component of the
-trajectory tends to `b` within the triangle. -/
+/-- *Base limits at $`-\infty`.* If the flow line of the triangle base through the base component
+{lean}`(γ s₀).2 ∈ triangleBase` of a trajectory tends to {lean}`b` at $`-\infty`, the base component
+of the trajectory tends to {lean}`b` within the triangle. -/
 theorem tendsto_snd_atBot_of_tendsto_triangleBaseFlow (h₀ : (γ s₀).2 ∈ triangleBase)
     {b : WithLp 2 (ℝ × ℝ)} (hb : Tendsto (fun s ↦ triangleBaseFlow C s (γ s₀).2) atBot (𝓝 b)) :
     Tendsto (fun s ↦ (γ s).2) atBot (𝓝[triangleBase] b) := by
@@ -235,9 +252,9 @@ theorem tendsto_snd_atBot_of_tendsto_triangleBaseFlow (h₀ : (γ s₀).2 ∈ tr
   rw [funext (hW.snd_eq_triangleBaseFlow hγ h₀)]
   exact hb.comp (tendsto_atBot_add_const_right _ _ tendsto_id)
 
-/-- **Base limits at `+∞`.** If the flow line of the triangle base through the base component
-`(γ s₀).2 ∈ triangleBase` of a trajectory tends to `b` at `+∞`, the base component of the
-trajectory tends to `b` within the triangle. -/
+/-- *Base limits at $`+\infty`.* If the flow line of the triangle base through the base component
+{lean}`(γ s₀).2 ∈ triangleBase` of a trajectory tends to {lean}`b` at $`+\infty`, the base component
+of the trajectory tends to {lean}`b` within the triangle. -/
 theorem tendsto_snd_atTop_of_tendsto_triangleBaseFlow (h₀ : (γ s₀).2 ∈ triangleBase)
     {b : WithLp 2 (ℝ × ℝ)} (hb : Tendsto (fun s ↦ triangleBaseFlow C s (γ s₀).2) atTop (𝓝 b)) :
     Tendsto (fun s ↦ (γ s).2) atTop (𝓝[triangleBase] b) := by
@@ -264,9 +281,10 @@ variable {f₀ f₁ f₂ : M → ℝ} {X₀ X₁ X₂ : (x : M) → TangentSpace
   (h₀ : (γ s₀).2 ∈ triangleBase)
 include hW hC hγ h₀
 
-/-- **A trajectory off the edge `u = 1` comes from the source.** For `C > 0`, an integral curve of
-a triangle field from a pseudo-gradient `X₀` adapted to `f₀`, whose base component lies in the
-triangle with `u < 1`, tends at `-∞` to `(p, (0, 0))` for a critical point `p` of `f₀`. -/
+/-- *A trajectory off the edge $`u = 1` comes from the source.* For $`C > 0`, an integral curve of a
+triangle field from a pseudo-gradient {lean}`X₀` adapted to {lean}`f₀`, whose base component lies in
+the triangle with $`u < 1`, tends at $`-\infty` to $`(p, (0, 0))` for a critical point $`p` of
+{lean}`f₀`. -/
 theorem exists_tendsto_atBot_source (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hu : (γ s₀).2.fst < 1) :
     ∃ p ∈ criticalPoints 𝓘(ℝ, E) f₀, Tendsto γ atBot (𝓝 (p, WithLp.toLp 2 (0, 0))) := by
@@ -276,9 +294,10 @@ theorem exists_tendsto_atBot_source (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
       (tendsto_triangleBaseFlow_atBot_toLp_zero_zero hC ⟨by linarith [hb.1, hb.2.1], hu⟩
         ⟨by linarith [hb.1], by linarith [hb.2.1]⟩))
 
-/-- **A trajectory on the edge `u = 1` comes from the corner.** For `C > 0`, an integral curve of
-a triangle field through a pseudo-gradient `X₁` adapted to `f₁`, whose base component lies on the
-edge `u = 1` away from the sink, tends at `-∞` to `(q, (1, 0))` for a critical point `q` of `f₁`. -/
+/-- *A trajectory on the edge $`u = 1` comes from the corner.* For $`C > 0`, an integral curve of a
+triangle field through a pseudo-gradient {lean}`X₁` adapted to {lean}`f₁`, whose base component lies
+on the edge $`u = 1` away from the sink, tends at $`-\infty` to $`(q, (1, 0))` for a critical point
+$`q` of {lean}`f₁`. -/
 theorem exists_tendsto_atBot_corner (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hu : (γ s₀).2.fst = 1) (hv : (γ s₀).2.snd < 1) :
     ∃ q ∈ criticalPoints 𝓘(ℝ, E) f₁, Tendsto γ atBot (𝓝 (q, WithLp.toLp 2 (1, 0))) := by
@@ -287,9 +306,10 @@ theorem exists_tendsto_atBot_corner (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hW.tendsto_snd_atBot_of_tendsto_triangleBaseFlow hγ h₀
       (tendsto_triangleBaseFlow_atBot_toLp_one_zero hC hu ⟨by linarith [hb.1], hv⟩))
 
-/-- **A trajectory off the edge `v = 0` goes to the sink.** For `C > 0`, an integral curve of a
-triangle field to a pseudo-gradient `X₂` adapted to `f₂`, whose base component lies in the
-triangle with `0 < v`, tends at `+∞` to `(r, (1, 1))` for a critical point `r` of `f₂`. -/
+/-- *A trajectory off the edge $`v = 0` goes to the sink.* For $`C > 0`, an integral curve of a
+triangle field to a pseudo-gradient {lean}`X₂` adapted to {lean}`f₂`, whose base component lies in
+the triangle with $`0 < v`, tends at $`+\infty` to $`(r, (1, 1))` for a critical point $`r` of
+{lean}`f₂`. -/
 theorem exists_tendsto_atTop_sink (hX₂ : IsAdaptedPseudoGradient f₂ X₂)
     (hv : 0 < (γ s₀).2.snd) :
     ∃ r ∈ criticalPoints 𝓘(ℝ, E) f₂, Tendsto γ atTop (𝓝 (r, WithLp.toLp 2 (1, 1))) := by
@@ -299,10 +319,10 @@ theorem exists_tendsto_atTop_sink (hX₂ : IsAdaptedPseudoGradient f₂ X₂)
       (tendsto_triangleBaseFlow_atTop_toLp_one_one hC ⟨hv.trans_le hb.2.1, hb.2.2⟩
         ⟨hv, hb.2.1.trans hb.2.2⟩))
 
-/-- **A trajectory on the edge `v = 0` goes to the corner.** For `C > 0`, an integral curve of a
-triangle field through a pseudo-gradient `X₁` adapted to `f₁`, whose base component lies on the
-edge `v = 0` away from the source, tends at `+∞` to `(q, (1, 0))` for a critical point `q` of
-`f₁`. -/
+/-- *A trajectory on the edge $`v = 0` goes to the corner.* For $`C > 0`, an integral curve of a
+triangle field through a pseudo-gradient {lean}`X₁` adapted to {lean}`f₁`, whose base component lies
+on the edge $`v = 0` away from the source, tends at $`+\infty` to $`(q, (1, 0))` for a critical
+point $`q` of {lean}`f₁`. -/
 theorem exists_tendsto_atTop_corner (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
     (hu : 0 < (γ s₀).2.fst) (hv : (γ s₀).2.snd = 0) :
     ∃ q ∈ criticalPoints 𝓘(ℝ, E) f₁, Tendsto γ atTop (𝓝 (q, WithLp.toLp 2 (1, 0))) := by
@@ -326,8 +346,9 @@ variable [IsManifold 𝓘(ℝ, E) 1 M] [CompactSpace M]
   {F : M × WithLp 2 (ℝ × ℝ) → ℝ}
 
 omit [IsManifold 𝓘(ℝ, E) 1 M] [CompactSpace M] in
-/-- Near a vertex `v` where the space component of `W` is `X` and `F` is `f`, with `f`
-nonincreasing along `X`, the derivative of `F` along `W` is nonpositive on the triangle. -/
+/-- Near a vertex {lean}`v` where the space component of {lean}`W` is {lean}`X` and {lean}`F` is
+{lean}`f`, with {lean}`f` nonincreasing along {lean}`X`, the derivative of {lean}`F` along {lean}`W`
+is nonpositive on the triangle. -/
 private theorem exists_isOpen_forall_mvfderiv_apply_nonpos {v : WithLp 2 (ℝ × ℝ)}
     {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {f : M → ℝ}
     (hWv : ∀ᶠ b in 𝓝[triangleBase] v, ∀ x, (W (x, b) : E × WithLp 2 (ℝ × ℝ)).1 = X x)
@@ -353,11 +374,12 @@ variable (hW : IsTriangleField X₀ X₁ X₂ C W) (hC : 0 < C)
   (hX₂ : ∀ x, mvfderiv 𝓘(ℝ, E) f₂ x (X₂ x) ≤ 0)
 include hW hC hWc hF hF₀ hF₁ hF₂ hX₀ hX₁ hX₂
 
-/-- **The derivative of the interpolation along a triangle field is dominated by the base field.**
-For all large `K`, at every point of `M` times the triangle away from its vertices (the zeros of the
-base field), the derivative `dF(W)` of `F` along the triangle field `W` is less than `K` times the
-sum `C (u (1 - u²) + v (1 - v²))` of the coordinates of the base component of `W`. Equivalently,
-`K (u + v) - F` has positive derivative along `W` there. -/
+/-- *The derivative of the interpolation along a triangle field is dominated by the base field.* For
+all large $`K`, at every point of {lean}`M` times the triangle away from its vertices (the zeros of
+the base field), the derivative $`\operatorname{dF}(W)` of {lean}`F` along the triangle field
+{lean}`W` is less than $`K` times the sum $`C (u (1 - u^2) + v (1 - v^2))` of the coordinates of the
+base component of {lean}`W`. Equivalently, $`K(u + v) - F` has positive derivative along {lean}`W`
+there. -/
 theorem eventually_forall_mvfderiv_apply_lt_mul_add :
     ∀ᶠ K in atTop, ∀ z : M × WithLp 2 (ℝ × ℝ), z.2 ∈ triangleBase →
       ∇ (triangleBasePotential C) z.2 ≠ 0 →
@@ -407,9 +429,9 @@ theorem eventually_forall_mvfderiv_apply_lt_mul_add :
       _ < K * (C * m) := hKB
       _ ≤ K * (C * g z.2) := by gcongr; exact hmS z.2 hzS
 
-/-- **A strict Lyapunov function for a triangle field.** For all large `K`, the function
-`K (u + v) - F` strictly increases along every integral curve of the triangle field `W` which meets
-the triangle away from its vertices (the zeros of the base field). -/
+/-- *A strict Lyapunov function for a triangle field.* For all large $`K`, the function
+$`K(u + v) - F` strictly increases along every integral curve of the triangle field {lean}`W` which
+meets the triangle away from its vertices (the zeros of the base field). -/
 theorem eventually_strictMono_mul_add_sub :
     ∀ᶠ K in atTop, ∀ γ : ℝ → M × WithLp 2 (ℝ × ℝ), IsMIntegralCurve γ W → ∀ s₀,
       (γ s₀).2 ∈ triangleBase → ∇ (triangleBasePotential C) (γ s₀).2 ≠ 0 →
@@ -430,10 +452,10 @@ theorem eventually_strictMono_mul_add_sub :
   exact strictMono_of_hasDerivAt_pos hd fun s ↦ sub_pos.2 <|
     hK (γ s) (hW.snd_mem_triangleBase hγ h₀ s) (hW.gradient_snd_ne_zero hγ hgrad₀ s)
 
-/-- **The Lyapunov function along a triangle trajectory.** For all large `K`, along an integral
-curve `γ` of the triangle field `W` from `(p, (0, 0))` at `-∞` to `(r, (1, 1))` at `+∞` which meets
-the triangle, the function `K (u + v) - F` takes values strictly between its limits `-f₀ (p)` and
-`2 K - f₂ (r)`. In particular `f₂ (r) - f₀ (p) < 2 K`. -/
+/-- *The Lyapunov function along a triangle trajectory.* For all large $`K`, along an integral curve
+$`\gamma` of the triangle field {lean}`W` from $`(p, (0, 0))` at $`-\infty` to $`(r, (1, 1))` at
+$`+\infty` which meets the triangle, the function $`K(u + v) - F` takes values strictly between its
+limits $`-f_0 (p)` and $`2 K - f_2 (r)`. In particular $`f_2 (r) - f_0 (p) < 2 K`. -/
 theorem eventually_mul_add_sub_mem_Ioo :
     ∀ᶠ K in atTop, ∀ {p r : M} (γ : ℝ → M × WithLp 2 (ℝ × ℝ)), IsMIntegralCurve γ W →
       ∀ s₀, (γ s₀).2 ∈ triangleBase →
@@ -473,9 +495,9 @@ theorem eventually_mul_add_sub_mem_Ioo :
 
 end Lyapunov
 
-/-- An interpolation of three `C¹` functions over the triangle: a `C¹` function on `M × ℝ²` equal
-to `f₀` where `u, v ≤ 1 / 3`, to `f₁` where `2 / 3 ≤ u` and `v ≤ 1 / 3`, and to `f₂` where
-`2 / 3 ≤ u, v`. -/
+/-- An interpolation of three $`C^1` functions over the triangle: a $`C^1` function on
+$`M \times \mathbb{R}^2` equal to {lean}`f₀` where $`u, v \le 1 / 3`, to {lean}`f₁` where
+$`2 / 3 \le u` and $`v \le 1 / 3`, and to {lean}`f₂` where $`2 / 3 \le u, v`. -/
 private theorem exists_contMDiff_interpolation {f₀ f₁ f₂ : M → ℝ}
     (hf₀ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 1 f₀) (hf₁ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 1 f₁)
     (hf₂ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 1 f₂) :
@@ -518,14 +540,15 @@ private theorem exists_contMDiff_interpolation {f₀ f₁ f₂ : M → ℝ}
     simp [F, Φ, hρ₁ hu, hρ₁ hv]
   exact ⟨F, hF, hF₀, hF₁, hF₂⟩
 
-/-- **Existence of a strict Lyapunov function for a triangle field.** Let `W` be a continuous
-triangle field from `X₀` through `X₁` to `X₂` at rate `C > 0`, and let `f₀`, `f₁` and `f₂` be `C¹`
-functions that do not increase along `X₀`, `X₁` and `X₂`. Then there is a `C¹` function `F` on
-`M × ℝ²`, equal to `f₀` where `u, v ≤ 1 / 3`, to `f₁` where `2 / 3 ≤ u` and `v ≤ 1 / 3`, and to
-`f₂` where `2 / 3 ≤ u, v`, such that for all large `K` the function `K (u + v) - F` strictly
-increases along every integral curve of `W` meeting the triangle away from its vertices, and along
-every such curve from `(p, (0, 0))` at `-∞` to `(r, (1, 1))` at `+∞` takes values strictly between
-`-f₀ (p)` and `2 K - f₂ (r)`. -/
+/-- *Existence of a strict Lyapunov function for a triangle field.* Let {lean}`W` be a continuous
+triangle field from {lean}`X₀` through {lean}`X₁` to {lean}`X₂` at rate $`C > 0`, and let
+{lean}`f₀`, {lean}`f₁` and {lean}`f₂` be $`C^1` functions that do not increase along {lean}`X₀`,
+{lean}`X₁` and {lean}`X₂`. Then there is a $`C^1` function $`F` on $`M \times \mathbb{R}^2`, equal
+to {lean}`f₀` where $`u, v \le 1 / 3`, to {lean}`f₁` where $`2 / 3 \le u` and $`v \le 1 / 3`, and to
+{lean}`f₂` where $`2 / 3 \le u, v`, such that for all large $`K` the function $`K(u + v) - F`
+strictly increases along every integral curve of {lean}`W` meeting the triangle away from its
+vertices, and along every such curve from $`(p, (0, 0))` at $`-\infty` to $`(r, (1, 1))` at
+$`+\infty` takes values strictly between $`-f_0 (p)` and $`2 K - f_2 (r)`. -/
 theorem exists_strictMono_mul_add_sub [IsManifold 𝓘(ℝ, E) 1 M] [CompactSpace M] {f₀ f₁ f₂ : M → ℝ}
     {X₀ X₁ X₂ : (x : M) → TangentSpace 𝓘(ℝ, E) x} {C : ℝ}
     {W : (z : M × WithLp 2 (ℝ × ℝ)) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ, WithLp 2 (ℝ × ℝ))) z}

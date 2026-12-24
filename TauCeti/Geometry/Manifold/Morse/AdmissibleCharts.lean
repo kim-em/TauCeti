@@ -9,47 +9,54 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.NormalizedChart
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint Morse charts at a critical level
 
-Passing a critical value `c` of a Morse function `f` attaches one handle at each critical point
-on the level `f⁻¹(c)`. Milnor's construction (*Morse Theory*, Theorem 3.2) works in normalized
+Passing a critical value $`c` of a Morse function $`f` attaches one handle at each critical point
+on the level $`f^{-1}(c)`. Milnor's construction (_Morse Theory_, Theorem 3.2) works in normalized
 Morse charts around these points, in which
 
-`f = c - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`,
+$`f = c - \sum_{i < \lambda} y_i^2 + \sum_{i \ge \lambda} y_i^2`,
 
-modifies `f` inside the ellipsoid `‖u‖² + 2‖v‖² ≤ 2ε` of each chart, and attaches the cell
-`{‖u‖² ≤ ε, v = 0}`; here `u` collects the `λ` negative coordinates and `v` the others. Before any
-of this can be done, the charts and the width `ε` have to be chosen compatibly:
+modifies $`f` inside the ellipsoid $`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon` of each chart, and
+attaches the cell $`\{\|u\|^2 \le \varepsilon, v = 0\}`; here $`u` collects the $`\lambda` negative
+coordinates and $`v` the others. Before any of this can be done, the charts and the width
+$`\varepsilon` have to be chosen compatibly:
 
-* the band `f⁻¹[c - ε, c + ε]` contains no critical points except those on the level `f⁻¹(c)`;
+* the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` contains no critical points except those on
+  the level $`f^{-1}(c)`;
 * the charts at the distinct critical points on that level have pairwise disjoint sources;
-* the image of every chart contains the closed ball of radius `√(2ε)` about its centre, and hence
-  both the ellipsoid and the closed negative-coordinate disc of radius `√ε`.
+* the image of every chart contains the closed ball of radius $`\sqrt{2\varepsilon}` about its
+  centre, and hence both the ellipsoid and the closed negative-coordinate disc of radius
+  $`\sqrt{\varepsilon}`.
 
-This file proves that such choices exist when the band `f⁻¹[c - δ, c + δ]` is compact, for every
-`0 < δ`. Each condition persists when `ε` decreases. The charts can moreover be placed inside
-prescribed neighbourhoods of their centres; the disjoint charts themselves come from
-`TauCeti.exists_pairwise_disjoint_normalized_morseCharts`.
+This file proves that such choices exist when the band $`f^{-1}[c - \delta, c + \delta]` is compact,
+for every $`0 < \delta`. Each condition persists when $`\varepsilon` decreases. The charts can
+moreover be placed inside prescribed neighbourhoods of their centres; the disjoint charts themselves
+come from {name}`TauCeti.exists_pairwise_disjoint_normalized_morseCharts`.
 
-A critical point lying in the source of a normal-form chart is on the level `f⁻¹(c)`
-(`PartialDiffeomorph.eq_of_mem_criticalPoints_of_mem_source`), so a band whose critical points lie
-in such charts has no critical value other than `c`.
+A critical point lying in the source of a normal-form chart is on the level $`f^{-1}(c)`
+({forward}`PartialDiffeomorph.eq_of_mem_criticalPoints_of_mem_source`), so a band whose critical
+points lie in such charts has no critical value other than $`c`.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_admissible_morseCharts`: the compatible choice of the width `ε` and of
-  disjoint normalized Morse charts at all critical points on the level `f⁻¹(c)`.
-* `TauCeti.IsMorse.exists_morseCharts_of_isCompact`: such charts with the compact band
-  `f⁻¹[c - ε, c + ε]` and its critical points covered by the chart sources, the hypotheses of
-  Milnor's constructions.
-* `PartialDiffeomorph.eq_of_mem_criticalPoints_of_mem_source`: a critical point in a normal-form
-  chart lies on the critical level.
+* {forward}`TauCeti.IsMorse.exists_admissible_morseCharts`: the compatible choice of the width
+  $`\varepsilon` and of disjoint normalized Morse charts at all critical points on the level
+  $`f^{-1}(c)`.
+* {forward}`TauCeti.IsMorse.exists_morseCharts_of_isCompact`: such charts with the compact band
+  $`f^{-1}[c - \varepsilon, c + \varepsilon]` and its critical points covered by the chart sources,
+  the hypotheses of Milnor's constructions.
+* {forward}`PartialDiffeomorph.eq_of_mem_criticalPoints_of_mem_source`: a critical point in a
+  normal-form chart lies on the critical level.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, proof of Theorem 3.2 and Remark 3.3.
 -/
 
@@ -64,19 +71,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] {f : M → ℝ} {x : M}
 
-/-- **Admissible Morse charts at a critical level.** Let `f` be a Morse function on a Hausdorff
-manifold whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`. Then there are a width
-`0 < ε ≤ δ` and normalized Morse charts `ψ p`, indexed by the critical points `p` on the level
-`f⁻¹(c)`, such that
+/-- *Admissible Morse charts at a critical level.* Let {lean}`f` be a Morse function on a Hausdorff
+manifold whose band $`f^{-1}[c - \delta, c + \delta]` is compact, for some $`0 < \delta`. Then there
+are a width $`0 < \varepsilon \le \delta` and normalized Morse charts $`\psi p`, indexed by the
+critical points $`p` on the level $`f^{-1}(c)`, such that
 
-* the only critical points in the band `f⁻¹[c - ε, c + ε]` are those on the level `f⁻¹(c)`;
-* the chart sources are pairwise disjoint, and each lies in a prescribed neighbourhood `U p`;
-* `ψ p p = 0`, and `f = c - Σ_{i < λ} (ψ p)ᵢ² + Σ_{i ≥ λ} (ψ p)ᵢ²` on the source of `ψ p`, where
-  `λ` is the Morse index of `f` at `p`;
-* the target of each chart contains the closed ball of radius `√(2ε)` about `0`.
+* the only critical points in the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` are those on the
+  level $`f^{-1}(c)`;
+* the chart sources are pairwise disjoint, and each lies in a prescribed neighbourhood {lean}`U` of
+  $`p`;
+* $`\psi p p = 0`, and
+  $`f = c - \sum_{i < \lambda} (\psi p)_i^2 + \sum_{i \ge \lambda} (\psi p)_i^2` on the source of
+  $`\psi p`, where $`\lambda` is the Morse index of {lean}`f` at $`p`;
+* the target of each chart contains the closed ball of radius $`\sqrt{2\varepsilon}` about $`0`.
 
-The last condition places Milnor's ellipsoid `‖u‖² + 2‖v‖² ≤ 2ε` inside every chart. All of these
-conditions persist when `ε` is decreased. -/
+The last condition places Milnor's ellipsoid $`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon` inside every
+chart. All of these conditions persist when $`\varepsilon` is decreased. -/
 theorem IsMorse.exists_admissible_morseCharts [T2Space M] (hf : IsMorse I f) {c δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) {U : M → Set M}
     (hU : ∀ x ∈ criticalPoints I f ∩ f ⁻¹' {c}, U x ∈ 𝓝 x) :
@@ -108,13 +118,16 @@ theorem IsMorse.exists_admissible_morseCharts [T2Space M] (hf : IsMorse I f) {c 
   · rw [Real.sqrt_le_left hr.le]
     linarith [min_le_right ε₁ (r ^ 2 / 2)]
 
-/-- **Admissible Morse charts on a compact band.** Let `f` be a Morse function on a Hausdorff
-manifold whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`. Then the critical points on
-the level `f⁻¹(c)` are finite, and there are a width `0 < ε ≤ δ` and normalized Morse charts `ψ p`
-at these points, with pairwise disjoint sources, `ψ p p = 0`, the closed ball of radius `√(2ε)` in
-their targets, and in which `f = c - Σ_{i < λ} (ψ p)ᵢ² + Σ_{i ≥ λ} (ψ p)ᵢ²`, where `λ` is the Morse
-index of `f` at `p`, such that the band `f⁻¹[c - ε, c + ε]` is compact and its critical points lie
-in the chart sources. These are the hypotheses of Milnor's constructions for given charts. -/
+/-- *Admissible Morse charts on a compact band.* Let {lean}`f` be a Morse function on a Hausdorff
+manifold whose band $`f^{-1}[c - \delta, c + \delta]` is compact, for some $`0 < \delta`. Then the
+critical points on the level $`f^{-1}(c)` are finite, and there are a width
+$`0 < \varepsilon \le \delta` and normalized Morse charts $`\psi p` at these points, with pairwise
+disjoint sources, $`\psi p p = 0`, the closed ball of radius $`\sqrt{2\varepsilon}` in their
+targets, and in which
+$`f = c - \sum_{i < \lambda} (\psi p)_i^2 + \sum_{i \ge \lambda} (\psi p)_i^2`, where $`\lambda` is
+the Morse index of {lean}`f` at $`p`, such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and its critical points lie in the chart sources. These are the hypotheses of Milnor's
+constructions for given charts. -/
 theorem IsMorse.exists_morseCharts_of_isCompact [T2Space M] (hf : IsMorse I f) {c δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     Finite ↥(criticalPoints I f ∩ f ⁻¹' {c}) ∧ ∃ ε, 0 < ε ∧ ε ≤ δ ∧
@@ -138,9 +151,9 @@ theorem IsMorse.exists_morseCharts_of_isCompact [T2Space M] (hf : IsMorse I f) {
     fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx.1, hband hx⟩, hmem _⟩⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- **A critical point in a normal-form chart lies on the critical level.** If
-`f = c + Σ_{j < k} -yⱼ² + Σ_{j ≥ k} yⱼ²` on the source of a smooth chart `ψ`, then every critical
-point of `f` in that source has value `c`. -/
+/-- *A critical point in a normal-form chart lies on the critical level.* If
+$`f = c + \Sigma_{j < k} -y_j^2 + \Sigma_{j \ge k} y_j^2` on the source of a smooth chart {lean}`ψ`,
+then every critical point of {lean}`f` in that source has value {lean}`c`. -/
 theorem _root_.PartialDiffeomorph.eq_of_mem_criticalPoints_of_mem_source {c : ℝ} {n k : ℕ}
     (ψ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hf : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2)

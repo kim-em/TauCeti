@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 
+set_option doc.verso true
+
 /-!
 # Extended charts after restriction of scalars
 
@@ -16,7 +18,7 @@ Consequently its extended charts are unchanged as partial equivalences. This com
 allows differentiability and smoothness arguments in these coordinates to use scalar
 restriction without replacing the charted space, including for product and recharted models.
 
-For underlying real manifolds, see Huybrechts, *Complex Geometry*, Chapter 1.
+For underlying real manifolds, see Huybrechts, _Complex Geometry_, Chapter 1.
 -/
 
 public section

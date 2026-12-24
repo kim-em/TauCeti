@@ -21,64 +21,74 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
 import TauCeti.Topology.VectorBundle.DiscSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching negative disc bundles of bundle normal forms across a Morse–Bott critical level
 
-Let `f` be a smooth function on a boundaryless finite-dimensional manifold `M`, and let `c` be a
-critical value. Near a compact nondegenerate critical submanifold `C` of index `λ`, the Morse–Bott
-lemma puts `f` in the form `f = c - ‖u‖² + ‖v‖²` on a neighbourhood of the zero section of the
-Whitney sum `ν⁻ ⊕ ν⁺` of the negative and positive normal bundles of `C`, where `u` runs over the
-fibre of `ν⁻`, of rank `λ`, and `v` over the fibre of `ν⁺`. Bott's theorem says that passing the
-level `c` attaches the disc bundle of `ν⁻` along its sphere bundle: for small `ε > 0`, the sublevel
-`M_{c+ε} = {f ≤ c + ε}` deformation retracts onto the lower sublevel `M_{c-ε} = {f ≤ c - ε}`
-together with the negative disc bundles `{‖u‖² ≤ ε, v = 0}` of the critical submanifolds on the
-level. For a single critical point the base is a point, and this is Milnor's attachment of a
-`λ`-cell.
+Let $`f` be a smooth function on a boundaryless finite-dimensional manifold $`M`, and let $`c` be a
+critical value. Near a compact nondegenerate critical submanifold $`C` of index $`\lambda`, the
+Morse–Bott lemma puts $`f` in the form $`f = c - \|u\|^2 + \|v\|^2` on a neighbourhood of the zero
+section of the Whitney sum $`\nu^- \oplus \nu^+` of the negative and positive normal bundles of
+$`C`, where $`u` runs over the fibre of $`\nu^-`, of rank $`\lambda`, and $`v` over the fibre of
+$`\nu^+`. Bott's theorem says that passing the level $`c` attaches the disc bundle of $`\nu^-` along
+its sphere bundle: for small $`\varepsilon > 0`, the sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}` deformation retracts onto the lower sublevel
+$`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` together with the negative disc bundles
+$`\{\|u\|^2 \le \varepsilon, v = 0\}` of the critical submanifolds on the level. For a single
+critical point the base is a point, and this is Milnor's attachment of a $`\lambda`-cell.
 
 This file proves this in the form taking the normal forms as input. Each critical submanifold is
-represented by a partial diffeomorphism `Ψ i` from an open subset of `M` to the total space of a
-Whitney sum `Eᵤ i ×ᵇ Eₛ i` of two smooth vector bundles with smooth fibre metrics over a compact
-base `B i`, whose target contains the closed tube `‖u‖² + ‖v‖² ≤ 2ε` and in which
-`f = c - ‖u‖² + ‖v‖²`. Different submanifolds may have different dimensions, indices and
-codimensions. If the sources of the `Ψ i` are disjoint, the band `f⁻¹[c - ε, c + ε]` is compact
-and its critical points lie in these sources, then the intersection with `M_{c+ε}` of `M_{c-ε}`
-with the negative disc bundles of the `Ψ i` attached is a strong deformation retract of `M_{c+ε}`
-(`TauCeti.exists_sublevel_union_negativeDiscBundles_deformation`). For `0 ≤ ε` the intersection
-is `M_{c-ε}` with the negative disc bundles attached; for `ε ≤ 0` it is `M_{c+ε}` itself, and the
-retraction is the identity. The companion theorem
-`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation` (`Morse/Bott/Attachment.lean`)
-states the attachment intrinsically on `M`, for a tube carrying the squared norms `s, t` and a
-scaling of the positive directions; here the normal forms are maps to actual Whitney sums of
-vector bundles, whose targets need not be star-shaped in the positive directions.
+represented by a partial diffeomorphism $`\Psi i` from an open subset of $`M` to the total space of
+a Whitney sum $`E_u(i) \times^b E_s(i)` of two smooth vector bundles with smooth fibre metrics over
+a compact base $`B(i)`, whose target contains the closed tube $`\|u\|^2 + \|v\|^2 \le 2\varepsilon`
+and in which $`f = c - \|u\|^2 + \|v\|^2`. Different submanifolds may have different dimensions,
+indices and codimensions. If the sources of the $`\Psi i` are disjoint, the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in these sources,
+then the intersection with $`M_{c+\varepsilon}` of $`M_{c-\varepsilon}` with the negative disc
+bundles of the $`\Psi i` attached is a strong deformation retract of $`M_{c+\varepsilon}`
+({forward}`TauCeti.exists_sublevel_union_negativeDiscBundles_deformation`). For $`0 \le \varepsilon`
+the intersection is $`M_{c-\varepsilon}` with the negative disc bundles attached; for
+$`\varepsilon \le 0` it is $`M_{c+\varepsilon}` itself, and the retraction is the identity. The
+companion theorem
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Attachment")}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Attachment`) states the attachment
+intrinsically on $`M`, for a tube carrying the squared norms $`s, t` and a scaling of the positive
+directions; here the normal forms are maps to actual Whitney sums of vector bundles, whose targets
+need not be star-shaped in the positive directions.
 
-The proof is Milnor's (Theorem 3.2), run fibrewise. The function `F = f - μ(‖u‖² + 2‖v‖²)`, where
-`μ` is a smooth nonincreasing cutoff with `μ = 2ε` on `(-∞, ε]` and `μ = 0` on `[2ε, ∞)`, agrees
-with `f` outside the tubes `‖u‖² + 2‖v‖² ≤ 2ε`, which are compact because the bases are; its
+The proof is Milnor's (Theorem 3.2), run fibrewise. The function $`F = f - \mu(\|u\|^2 + 2\|v\|^2)`,
+where $`\mu` is a smooth nonincreasing cutoff with $`\mu = 2\varepsilon` on
+$`(-\infty, \varepsilon]` and $`\mu = 0` on $`[2\varepsilon, \infty)`, agrees with $`f` outside the
+tubes $`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon`, which are compact because the bases are; its
 smoothness and the absence of critical points outside the tubes come from the construction
-`TauCeti.lowerOn` shared with the cell attachment theorem. It has the same sublevel
-`{F ≤ c + ε} = M_{c+ε}`, and no critical points in the band `F⁻¹[c - ε, c + ε]`. Inside a tube,
-the derivative of `F` along the curve which scales `v` is `2‖v‖²(1 - 2μ') > 0` unless `v = 0`, and
-on `v = 0` the value `c - ‖u‖² - μ(‖u‖²)` lies below `c - ε`. Only fibre directions are
-differentiated, so no metric connection or horizontal derivative is involved. Hence `M_{c+ε}`
-deformation retracts onto `{F ≤ c - ε}` (`TauCeti.exists_sublevelDeformation`). This set is
-preserved by shrinking `v`, so Milnor's fibrewise retraction
-`TauCeti.bundleQuadraticHandleDeformation`, read in the `Ψ i` and glued to the identity outside them
-(`TauCeti.exists_inter_deformation_of_charts`), retracts it onto `M_{c-ε}` with the negative disc
-bundles attached.
+{name}`TauCeti.lowerOn` shared with the cell attachment theorem. It has the same sublevel
+$`\{F \le c + \varepsilon\} = M_{c+\varepsilon}`, and no critical points in the band
+$`F^{-1}[c - \varepsilon, c + \varepsilon]`. Inside a tube, the derivative of $`F` along the curve
+which scales $`v` is $`2\|v\|^2(1 - 2\mu') > 0` unless $`v = 0`, and on $`v = 0` the value
+$`c - \|u\|^2 - \mu(\|u\|^2)` lies below $`c - \varepsilon`. Only fibre directions are
+differentiated, so no metric connection or horizontal derivative is involved. Hence
+$`M_{c+\varepsilon}` deformation retracts onto $`\{F \le c - \varepsilon\}`
+({name}`TauCeti.exists_sublevelDeformation`). This set is preserved by shrinking $`v`, so Milnor's
+fibrewise retraction {name}`TauCeti.bundleQuadraticHandleDeformation`, read in the $`\Psi i` and
+glued to the identity outside them ({name}`TauCeti.exists_inter_deformation_of_charts`), retracts it
+onto $`M_{c-\varepsilon}` with the negative disc bundles attached.
 
 ## Main results
 
-* `TauCeti.exists_sublevel_union_negativeDiscBundles_deformation`: the sublevel `M_{c+ε}` strong
-  deformation retracts onto its intersection with `M_{c-ε}` with the negative disc bundles of
-  Morse–Bott normal forms attached; for `0 ≤ ε` this is `M_{c-ε}` with the negative disc bundles
-  attached, and for `ε ≤ 0` the retraction is the identity.
+* {forward}`TauCeti.exists_sublevel_union_negativeDiscBundles_deformation`: the sublevel
+  $`M_{c+\varepsilon}` strong deformation retracts onto its intersection with $`M_{c-\varepsilon}`
+  with the negative disc bundles of Morse–Bott normal forms attached; for $`0 \le \varepsilon` this
+  is $`M_{c-\varepsilon}` with the negative disc bundles attached, and for $`\varepsilon \le 0` the
+  retraction is the identity.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse Theory: Lecture Notes*, Theorem 15.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse Theory: Lecture Notes_, Theorem 15.4.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2.
 -/
 
@@ -96,8 +106,8 @@ section Scaling
 variable {B Fᵤ Fₛ : Type*} {Eᵤ Eₛ : B → Type*} [∀ b, NormedAddCommGroup (Eᵤ b)]
   [∀ b, NormedAddCommGroup (Eₛ b)] [∀ b, NormedSpace ℝ (Eₛ b)]
 
-/-- Scaling the second component `v` of a vector `(u, v)` of the Whitney sum `Eᵤ ×ᵇ Eₛ` by `σ`,
-keeping its base point and its first component. -/
+/-- Scaling the second component $`v` of a vector $`(u, v)` of the Whitney sum {lean}`Eᵤ ×ᵇ Eₛ` by
+{lean}`σ`, keeping its base point and its first component. -/
 private def fibreScale (σ : ℝ) (z : TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)) :
     TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ) :=
   ⟨z.proj, (z.snd.1, σ • z.snd.2)⟩
@@ -112,8 +122,8 @@ private theorem norm_fibreScale_snd_snd (σ : ℝ) (z : TotalSpace (Fᵤ × Fₛ
   rw [← Real.norm_eq_abs]
   exact norm_smul σ z.snd.2
 
-/-- Scaling the second component of a point of the closed tube `‖u‖² + ‖v‖² ≤ r` by a factor in
-`[0, 1]` keeps it in the tube. -/
+/-- Scaling the second component of a point of the closed tube $`\|u\|^2 + \|v\|^2 \le r` by a
+factor in $`[0, 1]` keeps it in the tube. -/
 private theorem fibreScale_mem_tube {r s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
     {z : TotalSpace (Fᵤ × Fₛ) (Eᵤ ×ᵇ Eₛ)} (hz : z ∈ {z | ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ≤ r}) :
     fibreScale s z ∈ {z | ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ≤ r} := by
@@ -156,15 +166,15 @@ variable
     (TotalSpace (Fᵤ i × Fₛ i) (Eᵤ i ×ᵇ Eₛ i)) ∞}
   {μ : ℝ → ℝ} {i : ι} {x : M}
 
-/-- Milnor's function `f - μ(‖u‖² + 2‖v‖²)`, lowered in the source of each `Ψ i`, where
-`Ψ i x = (u, v)`, and equal to `f` outside these sources. -/
+/-- Milnor's function $`f - \mu(\|u\|^2 + 2\|v\|^2)`, lowered in the source of each $`\Psi i`, where
+$`\Psi i x = (u, v)`, and equal to {lean}`f` outside these sources. -/
 private def milnorBottFunction [Fintype ι]
     (Ψ : ∀ i, PartialDiffeomorph I ((IB i).prod 𝓘(ℝ, Fᵤ i × Fₛ i)) M
       (TotalSpace (Fᵤ i × Fₛ i) (Eᵤ i ×ᵇ Eₛ i)) ∞)
     (f : M → ℝ) (μ : ℝ → ℝ) : M → ℝ :=
   lowerOn (fun i ↦ (Ψ i).source) (fun i y ↦ μ (‖(Ψ i y).snd.1‖ ^ 2 + 2 * ‖(Ψ i y).snd.2‖ ^ 2)) f
 
-/-- In a normal form, the model set `bundleQuadraticSublevelUnionCell` of Milnor's retraction
+/-- In a normal form, the model set {name}`bundleQuadraticSublevelUnionCell` of Milnor's retraction
 is the part of the source in the lower sublevel or in the negative disc bundle. -/
 private theorem mem_bundleQuadraticSublevelUnionCell_iff
     (hf : ∀ y ∈ (Ψ i).source, f y = c - ‖(Ψ i y).snd.1‖ ^ 2 + ‖(Ψ i y).snd.2‖ ^ 2)
@@ -175,7 +185,7 @@ private theorem mem_bundleQuadraticSublevelUnionCell_iff
   exact or_congr ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩ (by simp [hx])
 
 /-- Each lowering term of Milnor's function vanishes in the source of its normal form outside
-the image of the closed tube `‖u‖² + ‖v‖² ≤ 2ε`. -/
+the image of the closed tube $`\|u\|^2 + \|v\|^2 \le 2\varepsilon`. -/
 private theorem eqOn_zero_of_notMem_image (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0) (i : ι) :
     EqOn (fun y ↦ μ (‖(Ψ i y).snd.1‖ ^ 2 + 2 * ‖(Ψ i y).snd.2‖ ^ 2)) 0
       ((Ψ i).source \ (Ψ i).toOpenPartialHomeomorph.symm ''
@@ -189,7 +199,7 @@ private theorem eqOn_zero_of_notMem_image (hμ₀ : ∀ r, 2 * ε ≤ r → μ r
 variable [Fintype ι] (hΨ : Pairwise (Disjoint on fun i ↦ (Ψ i).source))
 include hΨ
 
-/-- In the source of `Ψ i`, Milnor's function is `f - μ(‖u‖² + 2‖v‖²)`. -/
+/-- In the source of {lean}`Ψ i`, Milnor's function is $`f - \mu(\|u\|^2 + 2\|v\|^2)`. -/
 private theorem milnorBottFunction_of_mem (hx : x ∈ (Ψ i).source) :
     milnorBottFunction Ψ f μ x = f x - μ (‖(Ψ i x).snd.1‖ ^ 2 + 2 * ‖(Ψ i x).snd.2‖ ^ 2) :=
   lowerOn_of_mem hΨ hx
@@ -197,8 +207,8 @@ private theorem milnorBottFunction_of_mem (hx : x ∈ (Ψ i).source) :
 variable (hf : ∀ i, ∀ y ∈ (Ψ i).source, f y = c - ‖(Ψ i y).snd.1‖ ^ 2 + ‖(Ψ i y).snd.2‖ ^ 2)
 include hf
 
-/-- In the coordinates `(u, v)` of a normal form, `f` is `c - ‖u‖² + ‖v‖²` and Milnor's function
-is `c - ‖u‖² + ‖v‖² - μ(‖u‖² + 2‖v‖²)`. -/
+/-- In the coordinates $`(u, v)` of a normal form, {lean}`f` is $`c - \|u\|^2 + \|v\|^2` and
+Milnor's function is $`c - \|u\|^2 + \|v\|^2 - \mu(\|u\|^2 + 2\|v\|^2)`. -/
 private theorem milnorBottFunction_symm_apply {z : TotalSpace (Fᵤ i × Fₛ i) (Eᵤ i ×ᵇ Eₛ i)}
     (hz : z ∈ (Ψ i).target) :
     f ((Ψ i).toOpenPartialHomeomorph.symm z) = c - ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ∧
@@ -213,8 +223,8 @@ private theorem milnorBottFunction_symm_apply {z : TotalSpace (Fᵤ i × Fₛ i)
   rw [milnorBottFunction_of_mem hΨ hx, hΨz, hfz]
 
 variable [∀ i b, NormedSpace ℝ (Eₛ i b)] in
-/-- Scaling the second component of a point of the closed tube `‖u‖² + ‖v‖² ≤ 2ε` by a factor
-in `[0, 1]` does not increase Milnor's function. -/
+/-- Scaling the second component of a point of the closed tube $`\|u\|^2 + \|v\|^2 \le 2\varepsilon`
+by a factor in $`[0, 1]` does not increase Milnor's function. -/
 private theorem milnorBottFunction_symm_scale_le (hμa : Antitone μ)
     (hdisc : {z | ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ≤ 2 * ε} ⊆ (Ψ i).target) (hx : x ∈ (Ψ i).source)
     (hxε : Ψ i x ∈ {z | ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ≤ 2 * ε}) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -229,8 +239,8 @@ private theorem milnorBottFunction_symm_scale_le (hμa : Antitone μ)
     linarith
   linarith [hμa harg]
 
-/-- Milnor's function lies below `c - ε` on the negative disc bundle `{‖u‖² ≤ ε, v = 0}` of a
-normal form. -/
+/-- Milnor's function lies below $`c - \varepsilon` on the negative disc bundle
+$`\{\|u\|^2 \le \varepsilon, v = 0\}` of a normal form. -/
 private theorem milnorBottFunction_le_of_mem_disc (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
     (hx : x ∈ (Ψ i).source) (hxε : ‖(Ψ i x).snd.1‖ ^ 2 ≤ ε) (hxv : (Ψ i x).snd.2 = 0) :
     milnorBottFunction Ψ f μ x ≤ c - ε := by
@@ -239,9 +249,9 @@ private theorem milnorBottFunction_le_of_mem_disc (hμ_eq : ∀ r ≤ ε, μ r =
   rw [hμ_eq _ hxε]
   linarith [sq_nonneg ‖(Ψ i x).snd.1‖]
 
-/-- A point of `{F ≤ c - ε}` lies in the lower sublevel with the negative disc bundles attached
-exactly when its image in every normal form containing it lies in the model set of Milnor's
-retraction. -/
+/-- A point of $`\{F \le c - \varepsilon\}` lies in the lower sublevel with the negative disc
+bundles attached exactly when its image in every normal form containing it lies in the model set of
+Milnor's retraction. -/
 private theorem mem_sublevel_union_negativeDiscBundles_iff
     (hxX : milnorBottFunction Ψ f μ x ≤ c - ε) :
     x ∈ {x | f x ≤ c - ε} ∪ ⋃ i, (Ψ i).source ∩ Ψ i ⁻¹' {z | ‖z.snd.1‖ ^ 2 ≤ ε ∧ z.snd.2 = 0} ↔
@@ -268,8 +278,9 @@ private theorem mem_sublevel_union_negativeDiscBundles_iff
 variable (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
 include hμ₀
 
-/-- Milnor's function has the same sublevel `{F ≤ c + ε}` as `f`: inside the tube
-`‖u‖² + 2‖v‖² < 2ε` of a normal form, `f = c - ‖u‖² + ‖v‖² < c + ε`. -/
+/-- Milnor's function has the same sublevel $`\{F \le c + \varepsilon\}` as {lean}`f`: inside the
+tube $`\|u\|^2 + 2\|v\|^2 < 2\varepsilon` of a normal form,
+$`f = c - \|u\|^2 + \|v\|^2 < c + \varepsilon`. -/
 private theorem setOf_milnorBottFunction_le (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     {x | milnorBottFunction Ψ f μ x ≤ c + ε} = {x | f x ≤ c + ε} :=
   setOf_lowerOn_le hΨ (fun _ _ _ ↦ hμ_nonneg _) fun i x hx hμx ↦ by
@@ -278,9 +289,9 @@ private theorem setOf_milnorBottFunction_le (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     rw [hf i x hx]
     nlinarith [sq_nonneg ‖(Ψ i x).snd.1‖]
 
-/-- Points of `{F ≤ c - ε}` moved by Milnor's retraction lie in the closed tubes
-`‖u‖² + ‖v‖² ≤ 2ε`, where the retraction only shrinks the second component, so it keeps them
-in the tube and in `{F ≤ c - ε}`. -/
+/-- Points of $`\{F \le c - \varepsilon\}` moved by Milnor's retraction lie in the closed tubes
+$`\|u\|^2 + \|v\|^2 \le 2\varepsilon`, where the retraction only shrinks the second component, so it
+keeps them in the tube and in $`\{F \le c - \varepsilon\}`. -/
 private theorem bundleQuadraticHandleDeformation_mem_tube_and_mem
     [∀ i b, InnerProductSpace ℝ (Eᵤ i b)] [∀ i b, InnerProductSpace ℝ (Eₛ i b)]
     [∀ i, VectorBundle ℝ (Fᵤ i) (Eᵤ i)] [∀ i, VectorBundle ℝ (Fₛ i) (Eₛ i)]
@@ -322,10 +333,10 @@ private theorem bundleQuadraticHandleDeformation_mem_tube_and_mem
 
 omit hμ₀ in
 variable [∀ i b, NormedSpace ℝ (Eₛ i b)] [∀ i, VectorBundle ℝ (Fₛ i) (Eₛ i)] in
-/-- At a critical point `x` of Milnor's function in the source of `Ψ i`, the second component `v`
-of `Ψ i x` vanishes. Along the curve scaling `v` by `t`, Milnor's function is
-`c - ‖u‖² + t²‖v‖² - μ(‖u‖² + 2t²‖v‖²)`, whose derivative `2‖v‖²(1 - 2μ')` at `t = 1` is `0`,
-while `μ' ≤ 0`. -/
+/-- At a critical point {lean}`x` of Milnor's function in the source of {lean}`Ψ i`, the second
+component $`v` of {lean}`Ψ i x` vanishes. Along the curve scaling $`v` by $`t`, Milnor's function is
+$`c - \|u\|^2 + t^2\|v\|^2 - \mu(\|u\|^2 + 2t^2\|v\|^2)`, whose derivative $`2\|v\|^2(1 - 2\mu')` at
+$`t = 1` is $`0`, while $`\mu' \le 0`. -/
 private theorem snd_eq_zero_of_mfderiv_milnorBottFunction_eq_zero (hμ : ContDiff ℝ ∞ μ)
     (hμa : Antitone μ) (hF : MDifferentiableAt I 𝓘(ℝ) (milnorBottFunction Ψ f μ) x)
     (hx : x ∈ (Ψ i).source) (h0 : mfderiv I 𝓘(ℝ) (milnorBottFunction Ψ f μ) x = 0) :
@@ -366,9 +377,9 @@ private theorem snd_eq_zero_of_mfderiv_milnorBottFunction_eq_zero (hμ : ContDif
 
 omit hμ₀ in
 variable [∀ i b, NormedSpace ℝ (Eₛ i b)] [∀ i, VectorBundle ℝ (Fₛ i) (Eₛ i)] in
-/-- **Milnor's function has no critical points in the sources of the normal forms above
-`c - ε`.** At a critical point the second component vanishes, and there Milnor's function is
-`c - ‖u‖² - μ(‖u‖²) < c - ε`. -/
+/-- *Milnor's function has no critical points in the sources of the normal forms above
+$`c - \varepsilon`.* At a critical point the second component vanishes, and there Milnor's function
+is $`c - \|u\|^2 - \mu(\|u\|^2) < c - \varepsilon`. -/
 private theorem mfderiv_milnorBottFunction_ne_zero (hε : 0 < ε) (hμ : ContDiff ℝ ∞ μ)
     (hμa : Antitone μ) (hμ_nonneg : ∀ r, 0 ≤ μ r) (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
     (hF : MDifferentiableAt I 𝓘(ℝ) (milnorBottFunction Ψ f μ) x) (hx : x ∈ (Ψ i).source)
@@ -397,7 +408,8 @@ include hdisc
 variable [T2Space M]
 
 omit [Fintype ι] hΨ hf hμ₀ in
-/-- The image of the closed tube `‖u‖² + ‖v‖² ≤ 2ε` is closed, as the tube is compact. -/
+/-- The image of the closed tube $`\|u\|^2 + \|v\|^2 \le 2\varepsilon` is closed, as the tube is
+compact. -/
 private theorem isClosed_image_tube (i : ι) :
     IsClosed ((Ψ i).toOpenPartialHomeomorph.symm ''
       {z | ‖z.snd.1‖ ^ 2 + ‖z.snd.2‖ ^ 2 ≤ 2 * ε}) :=
@@ -410,7 +422,7 @@ private theorem isClosed_image_tube (i : ι) :
     (hdisc i)
 
 omit hΨ hf in
-/-- **Milnor's function is smooth.** -/
+/-- *Milnor's function is smooth.* -/
 private theorem contMDiff_milnorBottFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hμ : ContDiff ℝ ∞ μ) : ContMDiff I 𝓘(ℝ) ∞ (milnorBottFunction Ψ f μ) :=
   contMDiff_lowerOn (eqOn_zero_of_notMem_image hμ₀) (isClosed_image_tube hdisc)
@@ -425,8 +437,9 @@ private theorem contMDiff_milnorBottFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
       (((contMDiff_norm_sq_bundle (IB := IB i) (n := ∞) (Fₛ i) (Eₛ i)).comp
         Bundle.Prod.contMDiff_snd).comp_contMDiffOn (Ψ i).contMDiffOn))
 
-/-- Milnor's function has no critical points in the band `F⁻¹[c - ε, c + ε]`, provided the
-critical points of `f` in the band `f⁻¹[c - ε, c + ε]` lie in the sources of the normal forms. -/
+/-- Milnor's function has no critical points in the band
+$`F^{-1}[c - \varepsilon, c + \varepsilon]`, provided the critical points of {lean}`f` in the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` lie in the sources of the normal forms. -/
 private theorem mfderiv_milnorBottFunction_ne_zero_of_mem_Icc
     (hε : 0 < ε) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hμ : ContDiff ℝ ∞ μ) (hμa : Antitone μ)
     (hμ_nonneg : ∀ r, 0 ≤ μ r) (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
@@ -454,23 +467,24 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Spac
   [∀ i, CompactSpace (B i)]
   [∀ i, FiniteDimensional ℝ (Fᵤ i)] [∀ i, FiniteDimensional ℝ (Fₛ i)]
 
-/-- **Attaching negative disc bundles across a Morse–Bott critical level** (Bott; Milnor's
-Theorem 3.2 run fibrewise). Let `f` be smooth, and let `Ψ i` be partial diffeomorphisms from
-open subsets of `M`, with pairwise disjoint sources, onto open subsets of the total spaces of
-Whitney sums `Eᵤ i ×ᵇ Eₛ i` of smooth vector bundles with smooth fibre metrics and
-finite-dimensional fibres over compact bases, in which
-`f = c - ‖u‖² + ‖v‖²` for `Ψ i x = (u, v)`. Suppose each target contains the closed tube
-`‖u‖² + ‖v‖² ≤ 2ε`, the band `f⁻¹[c - ε, c + ε]` is compact, and its critical points lie in the
-sources of the `Ψ i`. The negative disc bundle of `Ψ i` is the set of points with
-`‖u‖² ≤ ε` and `v = 0`.
+/-- *Attaching negative disc bundles across a Morse–Bott critical level* (Bott; Milnor's Theorem 3.2
+run fibrewise). Let {lean}`f` be smooth, and let $`\Psi i` be partial diffeomorphisms from open
+subsets of {lean}`M`, with pairwise disjoint sources, onto open subsets of the total spaces of
+Whitney sums $`E_u(i) \times^b E_s(i)` of smooth vector bundles with smooth fibre metrics and
+finite-dimensional fibres over compact bases, in which $`f = c - \|u\|^2 + \|v\|^2` for
+$`\Psi i x = (u, v)`. Suppose each target contains the closed tube
+$`\|u\|^2 + \|v\|^2 \le 2\varepsilon`, the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` is
+compact, and its critical points lie in the sources of the $`\Psi i`. The negative disc bundle of
+$`\Psi i` is the set of points with $`\|u\|^2 \le \varepsilon` and $`v = 0`.
 
-Then the intersection with `{f ≤ c + ε}` of the lower sublevel `{f ≤ c - ε}` with these negative
-disc bundles attached is a strong deformation retract of `{f ≤ c + ε}`: there is a retraction of
-`{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}` from this retraction to the identity which
-fixes it pointwise. For `0 ≤ ε` the disc bundles lie in `{f ≤ c}`, so the intersection does not
-change the retract: it is the lower sublevel with the negative disc bundles attached. For `ε ≤ 0`
-the sublevel `{f ≤ c + ε}` lies in `{f ≤ c - ε}`, so the intersection is `{f ≤ c + ε}` itself and
-the retraction is the identity. -/
+Then the intersection with $`\{f \le c + \varepsilon\}` of the lower sublevel
+$`\{f \le c - \varepsilon\}` with these negative disc bundles attached is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise. For $`0 \le \varepsilon` the disc bundles lie in $`\{f \le c\}`, so the intersection
+does not change the retract: it is the lower sublevel with the negative disc bundles attached. For
+$`\varepsilon \le 0` the sublevel $`\{f \le c + \varepsilon\}` lies in $`\{f \le c - \varepsilon\}`,
+so the intersection is $`\{f \le c + \varepsilon\}` itself and the retraction is the identity. -/
 theorem exists_sublevel_union_negativeDiscBundles_deformation [Finite ι]
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (Ψ : ∀ i, PartialDiffeomorph I ((IB i).prod 𝓘(ℝ, Fᵤ i × Fₛ i)) M

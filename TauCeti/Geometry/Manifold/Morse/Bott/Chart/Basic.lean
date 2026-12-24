@@ -10,61 +10,68 @@ public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott charts
 
-Near a point `x` of a Morse–Bott critical submanifold of a function `f`, there is a chart of the
-maximal atlas, centred at `x`, in which `f` is its critical value plus a diagonal quadratic form
+Near a point $`x` of a Morse–Bott critical submanifold of a function $`f`, there is a chart of the
+maximal atlas, centred at $`x`, in which $`f` is its critical value plus a diagonal quadratic form
 that ignores the directions along the submanifold: after a linear change of coordinates
-`L : E ≃ (Fin n → ℝ)`,
+$`L : E \simeq (\operatorname{Fin}(n) \to \mathbb{R})`,
 
-`f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²`, with every `wᵢ ∈ {-1, 0, 1}`.
+$`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2`, with every $`w_i \in \{-1, 0, 1\}`.
 
-Such a chart is recorded as a `TauCeti.MorseBottChart`. The coordinates of weight `0` are the
-coordinates along the critical submanifold and those of weight `±1` its negative and positive
-normal coordinates. The Morse charts `TauCeti.MorseChart`, in which every weight is `±1`, extend
-this structure, so the chart calculus of this file applies to them as well.
+Such a chart is recorded as a {forward}`TauCeti.MorseBottChart`. The coordinates of weight $`0` are
+the coordinates along the critical submanifold and those of weight $`\pm1` its negative and positive
+normal coordinates. The Morse charts
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Lemma")}`TauCeti.MorseChart`, in which every weight
+is $`\pm1`, extend this structure, so the chart calculus of this file applies to them as well.
 
-In a Morse–Bott chart the critical points of `f` are exactly the points whose coordinates of
-nonzero weight vanish (`TauCeti.MorseBottChart.mfderiv_eq_zero_iff`): the chart straightens the
-critical set into the coordinate plane of the weight-zero coordinates, on which `f` is constant
-(`TauCeti.MorseBottChart.apply_eq_of_mfderiv_eq_zero`). The existence of Morse–Bott charts at the
-points of a Morse–Bott critical submanifold is in
-`TauCeti.Geometry.Manifold.Morse.Bott.Chart.Existence`.
+In a Morse–Bott chart the critical points of $`f` are exactly the points whose coordinates of
+nonzero weight vanish ({forward}`TauCeti.MorseBottChart.mfderiv_eq_zero_iff`): the chart straightens
+the critical set into the coordinate plane of the weight-zero coordinates, on which $`f` is constant
+({forward}`TauCeti.MorseBottChart.apply_eq_of_mfderiv_eq_zero`). The existence of Morse–Bott charts
+at the points of a Morse–Bott critical submanifold is in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Chart.Existence`.
 
-A constant function `c` has a Morse–Bott chart at every point, with all weights `0`
-(`TauCeti.MorseBottChart.const`): every point is critical, and the whole space is the critical
-submanifold. Its chart is the preferred chart translated to send the point to `0`, and the zero
-field is the linear field of this chart.
+A constant function $`c` has a Morse–Bott chart at every point, with all weights $`0`
+({forward}`TauCeti.MorseBottChart.const`): every point is critical, and the whole space is the
+critical submanifold. Its chart is the preferred chart translated to send the point to $`0`, and the
+zero field is the linear field of this chart.
 
-Morse–Bott charts are the local models in which the negative gradient flow of a Morse–Bott
-function is normalized: the linear field `z ↦ (-wᵢ zᵢ)ᵢ` is the negative gradient of the normal
-form for the Euclidean metric of the coordinates, and its flow `z ↦ (e^{-wᵢ t} zᵢ)ᵢ` fixes the
-coordinates along the critical submanifold and is linear in the normal ones. The pseudo-gradients
-that are linear in such charts are in `TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient`.
+Morse–Bott charts are the local models in which the negative gradient flow of a Morse–Bott function
+is normalized: the linear field $`z \mapsto (-w_i z_i)_i` is the negative gradient of the normal
+form for the Euclidean metric of the coordinates, and its flow $`z \mapsto (e^{-w_i t} z_i)_i` fixes
+the coordinates along the critical submanifold and is linear in the normal ones. The
+pseudo-gradients that are linear in such charts are in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient`.
 
 ## Main declarations
 
-* `TauCeti.MorseBottChart`: a chart centred at a critical point in which the function is a
-  diagonal quadratic form with weights in `{-1, 0, 1}`.
-* `TauCeti.MorseBottChart.restr`, `TauCeti.MorseBottChart.neg`: restriction to an open
-  neighbourhood of the centre, and the chart of `-f` with the opposite weights.
-* `TauCeti.MorseBottChart.congr`: the same chart for a function agreeing with `f` on its source.
-* `TauCeti.MorseBottChart.quadratic`: the quadratic normal form, with
-  `TauCeti.MorseBottChart.eqOn_quadratic` and `TauCeti.MorseBottChart.contDiff_quadratic`.
-* `TauCeti.MorseBottChart.contMDiffOn` and `TauCeti.MorseBottChart.contMDiffAt`: a function is
-  smooth on the source of a Morse–Bott chart.
-* `TauCeti.MorseBottChart.mvfderiv_apply`: the differential of `f` in a Morse–Bott chart.
-* `TauCeti.MorseBottChart.mfderiv_eq_zero_iff`: the critical points in a Morse–Bott chart are the
-  points whose coordinates of nonzero weight vanish.
-* `TauCeti.MorseBottChart.const`: the Morse–Bott chart of a constant function at a point, with
-  all weights `0`, and `TauCeti.MorseBottChart.coord_mfderiv_const_zero`: the zero field is linear
-  in it.
+* {forward}`TauCeti.MorseBottChart`: a chart centred at a critical point in which the function is a
+  diagonal quadratic form with weights in $`\{-1, 0, 1\}`.
+* {forward}`TauCeti.MorseBottChart.restr`, {forward}`TauCeti.MorseBottChart.neg`: restriction to an
+  open neighbourhood of the centre, and the chart of $`-f` with the opposite weights.
+* {forward}`TauCeti.MorseBottChart.congr`: the same chart for a function agreeing with $`f` on its
+  source.
+* {forward}`TauCeti.MorseBottChart.quadratic`: the quadratic normal form, with
+  {forward}`TauCeti.MorseBottChart.eqOn_quadratic` and
+  {forward}`TauCeti.MorseBottChart.contDiff_quadratic`.
+* {forward}`TauCeti.MorseBottChart.contMDiffOn` and {forward}`TauCeti.MorseBottChart.contMDiffAt`: a
+  function is smooth on the source of a Morse–Bott chart.
+* {forward}`TauCeti.MorseBottChart.mvfderiv_apply`: the differential of $`f` in a Morse–Bott chart.
+* {forward}`TauCeti.MorseBottChart.mfderiv_eq_zero_iff`: the critical points in a Morse–Bott chart
+  are the points whose coordinates of nonzero weight vanish.
+* {forward}`TauCeti.MorseBottChart.const`: the Morse–Bott chart of a constant function at a point,
+  with all weights $`0`, and {forward}`TauCeti.MorseBottChart.coord_mfderiv_const_zero`: the zero
+  field is linear in it.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and their gradient flows).
 -/
@@ -81,10 +88,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : M → ℝ} {x : M}
 
 variable (E) in
-/-- A **Morse–Bott chart** for `f` at `x`: a chart of the maximal atlas, centred at `x`, together
-with a linear change of coordinates `L : E ≃ (Fin n → ℝ)` and weights `wᵢ ∈ {-1, 0, 1}`, such that
-on the source of the chart `f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²`. The coordinates of weight `0`
-run along the critical set and those of weight `±1` across it. -/
+/-- A *Morse–Bott chart* for {lean}`f` at {lean}`x`: a chart of the maximal atlas, centred at
+{lean}`x`, together with a linear change of coordinates
+$`L : E \simeq (\operatorname{Fin}(n) \to \mathbb{R})` and weights $`w_i \in \{-1, 0, 1\}`, such
+that on the source of the chart $`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2`. The coordinates
+of weight $`0` run along the critical set and those of weight $`\pm1` across it. -/
 structure MorseBottChart (f : M → ℝ) (x : M) where
   /-- The chart. -/
   toChart : OpenPartialHomeomorph M E
@@ -93,7 +101,7 @@ structure MorseBottChart (f : M → ℝ) (x : M) where
   apply_self : toChart x = 0
   /-- The linear change of coordinates that diagonalizes the normal form. -/
   coord : E ≃ₗ[ℝ] (Fin (Module.finrank ℝ E) → ℝ)
-  /-- The diagonal weights of the normal form: `0` along the critical set, `±1` across it. -/
+  /-- The diagonal weights of the normal form: $`0` along the critical set, $`\pm1` across it. -/
   weight : Fin (Module.finrank ℝ E) → ℝ
   weight_eq_neg_one_or_eq_zero_or_eq_one : ∀ i, weight i = -1 ∨ weight i = 0 ∨ weight i = 1
   eq_quadratic : ∀ y ∈ toChart.source,
@@ -103,8 +111,8 @@ attribute [simp] MorseBottChart.mem_source MorseBottChart.apply_self
 
 namespace MorseBottChart
 
-/-- The restriction of a Morse–Bott chart to an open neighbourhood `s` of its centre: the chart is
-restricted to `s`, and the coordinates and weights are unchanged. -/
+/-- The restriction of a Morse–Bott chart to an open neighbourhood {lean}`s` of its centre: the
+chart is restricted to {lean}`s`, and the coordinates and weights are unchanged. -/
 noncomputable def restr (φ : MorseBottChart E f x) {s : Set M} (hs : IsOpen s) (hx : x ∈ s) :
     MorseBottChart E f x where
   toChart := φ.toChart.restr s
@@ -137,13 +145,13 @@ theorem restr_coord : (φ.restr hs hx).coord = φ.coord := by
 theorem restr_weight : (φ.restr hs hx).weight = φ.weight := by
   rw [restr]
 
-/-- The source of a restricted Morse–Bott chart is the intersection of the source with `s`. -/
+/-- The source of a restricted Morse–Bott chart is the intersection of the source with {lean}`s`. -/
 theorem restr_source : (φ.restr hs hx).toChart.source = φ.toChart.source ∩ s := by
   rw [restr_toChart, φ.toChart.restr_source' s hs]
 
 end Restr
 
-/-- A Morse–Bott chart for `f` is a Morse–Bott chart for `-f`, with the opposite weights. -/
+/-- A Morse–Bott chart for {lean}`f` is a Morse–Bott chart for $`-f`, with the opposite weights. -/
 def neg : MorseBottChart E (-f) x where
   toChart := φ.toChart
   mem_maximalAtlas := φ.mem_maximalAtlas
@@ -177,8 +185,8 @@ section Congr
 
 variable {g : M → ℝ} (h : EqOn f g φ.toChart.source)
 
-/-- A Morse–Bott chart for `f` is a Morse–Bott chart for every function `g` that agrees with `f`
-on its source, with the same chart, coordinates and weights. -/
+/-- A Morse–Bott chart for {lean}`f` is a Morse–Bott chart for every function {lean}`g` that agrees
+with {lean}`f` on its source, with the same chart, coordinates and weights. -/
 def congr : MorseBottChart E g x where
   toChart := φ.toChart
   mem_maximalAtlas := φ.mem_maximalAtlas
@@ -189,29 +197,29 @@ def congr : MorseBottChart E g x where
   weight_eq_neg_one_or_eq_zero_or_eq_one := φ.weight_eq_neg_one_or_eq_zero_or_eq_one
   eq_quadratic y hy := by rw [← h hy, ← h φ.mem_source]; exact φ.eq_quadratic y hy
 
-/-- The Morse–Bott chart of a function agreeing with `f` has the same chart. -/
+/-- The Morse–Bott chart of a function agreeing with {lean}`f` has the same chart. -/
 @[simp]
 theorem congr_toChart : (φ.congr h).toChart = φ.toChart := by
   rw [congr]
 
-/-- The Morse–Bott chart of a function agreeing with `f` has the same coordinates. -/
+/-- The Morse–Bott chart of a function agreeing with {lean}`f` has the same coordinates. -/
 @[simp]
 theorem congr_coord : (φ.congr h).coord = φ.coord := by
   rw [congr]
 
-/-- The Morse–Bott chart of a function agreeing with `f` has the same weights. -/
+/-- The Morse–Bott chart of a function agreeing with {lean}`f` has the same weights. -/
 @[simp]
 theorem congr_weight : (φ.congr h).weight = φ.weight := by
   rw [congr]
 
 end Congr
 
-/-- The inverse of the chart of a Morse–Bott chart sends `0` to the centre. -/
+/-- The inverse of the chart of a Morse–Bott chart sends $`0` to the centre. -/
 @[simp]
 theorem toChart_symm_zero : φ.toChart.symm 0 = x := by
   rw [← φ.apply_self, φ.toChart.left_inv φ.mem_source]
 
-/-- A Morse–Bott chart belongs to the `C¹` maximal atlas. -/
+/-- A Morse–Bott chart belongs to the $`C^1` maximal atlas. -/
 theorem mem_maximalAtlas_one : φ.toChart ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M :=
   IsManifold.maximalAtlas_subset_of_le (by simp) φ.mem_maximalAtlas
 
@@ -220,12 +228,12 @@ theorem toChart_symm_coord_symm_coord {y : M} (hy : y ∈ φ.toChart.source) :
     φ.toChart.symm (φ.coord.symm (φ.coord (φ.toChart y))) = y := by
   rw [LinearEquiv.symm_apply_apply, φ.toChart.left_inv hy]
 
-/-- The centre is the only point of the source sent to `0`. -/
+/-- The centre is the only point of the source sent to $`0`. -/
 theorem toChart_eq_zero_iff {y : M} (hy : y ∈ φ.toChart.source) : φ.toChart y = 0 ↔ y = x := by
   refine ⟨fun h ↦ φ.toChart.injOn hy φ.mem_source ?_, fun h ↦ h ▸ φ.apply_self⟩
   rw [h, φ.apply_self]
 
-/-- The centre is the point with coordinates `0`. -/
+/-- The centre is the point with coordinates $`0`. -/
 theorem toChart_symm_coord_symm_zero : φ.toChart.symm (φ.coord.symm 0) = x := by
   rw [map_zero, φ.toChart_symm_zero]
 
@@ -239,12 +247,12 @@ include φ in
 theorem finiteDimensional : FiniteDimensional ℝ E :=
   Module.Finite.equiv φ.coord.symm
 
-/-- A weight of a Morse–Bott chart is nonzero exactly when its square is `1`. -/
+/-- A weight of a Morse–Bott chart is nonzero exactly when its square is $`1`. -/
 theorem weight_ne_zero_iff (i : Fin (Module.finrank ℝ E)) :
     φ.weight i ≠ 0 ↔ φ.weight i ^ 2 = 1 := by
   rcases φ.weight_eq_neg_one_or_eq_zero_or_eq_one i with h | h | h <;> simp [h]
 
-/-- The projection of `z` onto the coordinates of weight `0` has norm at most `‖z‖`. -/
+/-- The projection of {lean}`z` onto the coordinates of weight $`0` has norm at most $`\|z\|`. -/
 theorem norm_ite_weight_eq_zero_le (z : Fin (Module.finrank ℝ E) → ℝ) :
     ‖fun i ↦ if φ.weight i = 0 then z i else 0‖ ≤ ‖z‖ := by
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg z)).2 fun i ↦ ?_
@@ -257,12 +265,12 @@ noncomputable def coordL : E ≃L[ℝ] (Fin (Module.finrank ℝ E) → ℝ) :=
   have := φ.finiteDimensional
   φ.coord.toContinuousLinearEquiv
 
-/-- `coordL` is `coord`. -/
+/-- {name}`coordL` is {name}`coord`. -/
 @[simp]
 theorem coordL_apply (z : E) : φ.coordL z = φ.coord z := by
   simp [coordL]
 
-/-- The inverse of `coordL` is the inverse of `coord`. -/
+/-- The inverse of {name}`coordL` is the inverse of {name}`coord`. -/
 @[simp]
 theorem coordL_symm_apply (z : Fin (Module.finrank ℝ E) → ℝ) :
     φ.coordL.symm z = φ.coord.symm z := by
@@ -273,7 +281,7 @@ theorem isOpen_preimage_coord_symm_target : IsOpen (φ.coord.symm ⁻¹' φ.toCh
   have h := φ.toChart.open_target.preimage φ.coordL.symm.continuous
   rwa [show (φ.coordL.symm : _ → E) = φ.coord.symm from funext φ.coordL_symm_apply] at h
 
-/-- The coordinates `0`, those of the centre, are the coordinates of a point of the chart. -/
+/-- The coordinates $`0`, those of the centre, are the coordinates of a point of the chart. -/
 theorem zero_mem_preimage_coord_symm_target :
     (0 : Fin (Module.finrank ℝ E) → ℝ) ∈ φ.coord.symm ⁻¹' φ.toChart.target := by
   rw [mem_preimage, map_zero, ← φ.apply_self]
@@ -292,7 +300,7 @@ theorem continuous_coord : Continuous φ.coord := by
   exact φ.coordL.continuous.congr φ.coordL_apply
 
 open Filter in
-/-- The points of the chart source whose coordinates have norm less than `ρ` form a
+/-- The points of the chart source whose coordinates have norm less than {lean}`ρ` form a
 neighbourhood of each such point. -/
 theorem eventually_mem_source_norm_coord_lt_of_mem {ρ : ℝ} {y : M} (hy : y ∈ φ.toChart.source)
     (hyρ : ‖φ.coord (φ.toChart y)‖ < ρ) :
@@ -303,14 +311,14 @@ theorem eventually_mem_source_norm_coord_lt_of_mem {ρ : ℝ} {y : M} (hy : y �
     with w hw hwρ using ⟨hw, hwρ⟩
 
 open Filter in
-/-- The points of the chart source whose coordinates have norm less than `ρ > 0` form a
+/-- The points of the chart source whose coordinates have norm less than $`\rho > 0` form a
 neighbourhood of the centre. -/
 theorem eventually_mem_source_norm_coord_lt {ρ : ℝ} (hρ : 0 < ρ) :
     ∀ᶠ w in 𝓝 x, w ∈ φ.toChart.source ∧ ‖φ.coord (φ.toChart w)‖ < ρ :=
   φ.eventually_mem_source_norm_coord_lt_of_mem φ.mem_source (by simpa [φ.apply_self] using hρ)
 
 open Filter in
-/-- The point with coordinates `w` tends to the centre as `w` tends to `0`. -/
+/-- The point with coordinates $`w` tends to the centre as $`w` tends to $`0`. -/
 theorem tendsto_toChart_symm_coord_symm_nhds_zero :
     Tendsto (fun w ↦ φ.toChart.symm (φ.coord.symm w)) (𝓝 0) (𝓝 x) := by
   have := φ.finiteDimensional
@@ -328,7 +336,8 @@ theorem quadratic_apply (z : E) :
     φ.quadratic z = f x + (2 : ℝ)⁻¹ * ∑ i, φ.weight i * (φ.coord z i) ^ 2 :=
   (rfl)
 
-/-- On the source of a Morse–Bott chart, `f` is the quadratic normal form read in the chart. -/
+/-- On the source of a Morse–Bott chart, {lean}`f` is the quadratic normal form read in the chart.
+-/
 theorem eqOn_quadratic : EqOn f (φ.quadratic ∘ φ.toChart) φ.toChart.source := fun y hy ↦ by
   simp only [comp_apply, quadratic_apply]
   exact φ.eq_quadratic y hy
@@ -370,7 +379,7 @@ theorem differentiableAt_quadratic (z : E) : DifferentiableAt ℝ φ.quadratic z
   have := φ.finiteDimensional
   exact (φ.hasFDerivAt_quadratic z).differentiableAt
 
-/-- The derivative of the quadratic normal form is `v ↦ Σᵢ wᵢ (L z)ᵢ (L v)ᵢ`. -/
+/-- The derivative of the quadratic normal form is $`v \mapsto \sum_i w_i (L(z))_i (L(v))_i`. -/
 theorem fderiv_quadratic_apply (z v : E) :
     fderiv ℝ φ.quadratic z v = ∑ i, φ.weight i * φ.coord z i * φ.coord v i := by
   rw [(φ.hasFDerivAt_quadratic z).fderiv]
@@ -398,7 +407,8 @@ theorem fderiv_quadratic_eq_zero_iff {z : E} :
     · simp [hi]
     · simp [h i hi]
 
-/-- **The differential of `f` in a Morse–Bott chart** is `v ↦ Σᵢ wᵢ (L (ψ y))ᵢ (L (dψ v))ᵢ`. -/
+/-- *The differential of {lean}`f` in a Morse–Bott chart* is
+$`v \mapsto \sum_i w_i (L(\psi(y)))_i (L(d\psi(v)))_i`. -/
 theorem mvfderiv_apply {y : M} (hy : y ∈ φ.toChart.source) (v : TangentSpace 𝓘(ℝ, E) y) :
     mvfderiv 𝓘(ℝ, E) f y v = ∑ i, φ.weight i * φ.coord (φ.toChart y) i *
       φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y v) i := by
@@ -408,7 +418,7 @@ theorem mvfderiv_apply {y : M} (hy : y ∈ φ.toChart.source) (v : TangentSpace 
     mfderiv_eq_fderiv_comp_of_eqOn φ.mem_maximalAtlas_one φ.eqOn_quadratic hy]
   exact φ.fderiv_quadratic_apply _ _
 
-/-- **The critical points in a Morse–Bott chart** are the points of its source whose coordinates
+/-- *The critical points in a Morse–Bott chart* are the points of its source whose coordinates
 of nonzero weight vanish: the chart straightens the critical set into the coordinate plane of the
 weight-zero coordinates. -/
 theorem mfderiv_eq_zero_iff {y : M} (hy : y ∈ φ.toChart.source) :
@@ -416,9 +426,9 @@ theorem mfderiv_eq_zero_iff {y : M} (hy : y ∈ φ.toChart.source) :
   rw [mfderiv_eq_zero_iff_of_eqOn φ.mem_maximalAtlas_one φ.eqOn_quadratic hy,
     φ.fderiv_quadratic_eq_zero_iff]
 
-/-- **The points of the coordinate plane of weight `0` are critical points.** If the coordinates
-`w` vanish in every direction of nonzero weight, the point with coordinates `w` is a critical point
-of `f`. The converse is `TauCeti.MorseBottChart.mfderiv_eq_zero_iff`. -/
+/-- *The points of the coordinate plane of weight $`0` are critical points.* If the coordinates
+{lean}`w` vanish in every direction of nonzero weight, the point with coordinates {lean}`w` is a
+critical point of {lean}`f`. The converse is {name}`TauCeti.MorseBottChart.mfderiv_eq_zero_iff`. -/
 theorem mfderiv_toChart_symm_coord_symm_eq_zero {w : Fin (Module.finrank ℝ E) → ℝ}
     (hw : φ.coord.symm w ∈ φ.toChart.target) (h0 : ∀ i, φ.weight i ≠ 0 → w i = 0) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (φ.toChart.symm (φ.coord.symm w)) = 0 :=
@@ -431,8 +441,8 @@ include φ in
 theorem mfderiv_self : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 :=
   (φ.mfderiv_eq_zero_iff φ.mem_source).2 fun i _ ↦ by simp
 
-/-- `f` takes the critical value `f x` at every critical point in the source of a Morse–Bott
-chart. -/
+/-- {lean}`f` takes the critical value {lean}`f x` at every critical point in the source of a
+Morse–Bott chart. -/
 theorem apply_eq_of_mfderiv_eq_zero {y : M} (hy : y ∈ φ.toChart.source)
     (hcrit : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0) : f y = f x := by
   rw [φ.eq_quadratic y hy, add_eq_left]
@@ -448,9 +458,9 @@ section Const
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 variable (E) in
-/-- **The Morse–Bott chart of a constant function.** At every point `x`, the preferred chart
-translated to send `x` to `0` is a Morse–Bott chart for the constant function `c`, with all
-weights `0`: the whole manifold is its critical submanifold. -/
+/-- *The Morse–Bott chart of a constant function.* At every point {lean}`x`, the preferred chart
+translated to send {lean}`x` to $`0` is a Morse–Bott chart for the constant function {lean}`c`, with
+all weights $`0`: the whole manifold is its critical submanifold. -/
 noncomputable def const (c : ℝ) (x : M) : MorseBottChart E (fun _ : M ↦ c) x :=
   let Φ := (Homeomorph.subRight (chartAt E x x)).toOpenPartialHomeomorph
   { toChart := (chartAt E x).trans Φ
@@ -466,37 +476,38 @@ noncomputable def const (c : ℝ) (x : M) : MorseBottChart E (fun _ : M ↦ c) x
 
 variable (c : ℝ) (x : M)
 
-/-- The chart of a constant function at `x` is the preferred chart followed by the translation by
-`-chartAt E x x`. -/
+/-- The chart of a constant function at {lean}`x` is the preferred chart followed by the translation
+by {lean}`-chartAt E x x`. -/
 @[simp]
 theorem const_toChart :
     (const E c x).toChart =
       (chartAt E x).trans (Homeomorph.subRight (chartAt E x x)).toOpenPartialHomeomorph := by
   rw [const]
 
-/-- The chart of a constant function at `x` sends `y` to `chartAt E x y - chartAt E x x`. -/
+/-- The chart of a constant function at {lean}`x` sends {lean}`y` to
+{lean}`chartAt E x y - chartAt E x x`. -/
 theorem const_toChart_apply (y : M) :
     (const E c x).toChart y = chartAt E x y - chartAt E x x := by
   simp
 
-/-- The source of the chart of a constant function at `x` is that of the preferred chart. -/
+/-- The source of the chart of a constant function at {lean}`x` is that of the preferred chart. -/
 theorem const_source : (const E c x).toChart.source = (chartAt E x).source := by
   simp
 
 /-- The coordinates of the chart of a constant function are those of the standard basis
-`Module.finBasis ℝ E`. -/
+{lean}`Module.finBasis ℝ E`. -/
 @[simp]
 theorem const_coord : (const E c x).coord = (Module.finBasis ℝ E).equivFun := by
   rw [const]
 
-/-- All the weights of the chart of a constant function are `0`. -/
+/-- All the weights of the chart of a constant function are $`0`. -/
 @[simp]
 theorem const_weight : (const E c x).weight = 0 := by
   rw [const]
   rfl
 
-/-- **The zero field is linear in the chart of a constant function**: it reads `z ↦ (-wᵢ zᵢ)ᵢ`,
-since all the weights vanish. -/
+/-- *The zero field is linear in the chart of a constant function*: it reads
+$`z \mapsto (-w_i z_i)_i`, since all the weights vanish. -/
 theorem coord_mfderiv_const_zero {y : M} :
     (const E c x).coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (const E c x).toChart y
       ((0 : (z : M) → TangentSpace 𝓘(ℝ, E) z) y)) =

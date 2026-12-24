@@ -12,53 +12,61 @@ import TauCeti.Dynamics.Flow.LevelCrossing
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level crossings of the flow of a Morse–Bott pseudo-gradient
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M`, and let `C` and `D`
-be sets of points. This file collects the facts about how the levels of `f` meet the trajectories of
-`X` and the sets invariant under its flow, using only the flow and tangent cones. They give the
-level slices of the trajectory spaces, both between critical submanifolds
-(`TauCeti.Geometry.Manifold.Morse.Bott.Transversality`) and between isolated critical points
-(`TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice`).
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M`, and let $`C`
+and $`D` be sets of points. This file collects the facts about how the levels of $`f` meet the
+trajectories of $`X` and the sets invariant under its flow, using only the flow and tangent cones.
+They give the level slices of the trajectory spaces, both between critical submanifolds
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Transversality`) and between isolated
+critical points ({module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice`).
 
-* **Level crossings.** If `C` and `D` are disjoint, no point of
-  `W^u(C) ∩ W^s(D) = (⋃ p ∈ C, W^u(p)) ∩ ⋃ q ∈ D, W^s(q)` is critical, so `f` strictly decreases
-  along each trajectory from `C` to `D`. If `C` and `D` lie on the levels `c` and `d`, such a
-  trajectory runs strictly between them and crosses every level strictly between `d` and `c`
-  exactly once.
-* **Level slices of invariant sets.** At a noncritical point `y` of a set `T` invariant under the
-  flow, the velocity `X y` is tangent to `T` and `df_y (X y) < 0`, so the level of `f` through `y`
-  cuts `T` transversally, in one dimension less. If `f` is smooth and `T` is flattened by a chart
-  near `y`, then so is the level slice of `T`.
+* *Level crossings.* If $`C` and $`D` are disjoint, no point of
+  $`W^u(C) \cap W^s(D) = (\bigcup p \in C, W^u(p)) \cap \bigcup q \in D, W^s(q)` is critical, so
+  $`f` strictly decreases along each trajectory from $`C` to $`D`. If $`C` and $`D` lie on the
+  levels $`c` and $`d`, such a trajectory runs strictly between them and crosses every level
+  strictly between $`d` and $`c` exactly once.
+* *Level slices of invariant sets.* At a noncritical point $`y` of a set $`T` invariant under the
+  flow, the velocity $`X(y)` is tangent to $`T` and $`df_y(X(y)) < 0`, so the level of $`f` through
+  $`y` cuts $`T` transversally, in one dimension less. If $`f` is smooth and $`T` is flattened by a
+  chart near $`y`, then so is the level slice of $`T`.
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `mem_mtangentConeAt_of_isInvariant`: the velocity of the flow is tangent to invariant sets.
-* `mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`,
-  `strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`,
-  `mem_Ioo_of_mem_biUnion_unstableSet_inter_biUnion_stableSet` and
-  `existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`: trajectories between
-  disjoint sets avoid the critical points, `f` strictly decreases along them, they run strictly
-  between the levels of their ends, and they cross each intermediate level once.
-* `exists_forall_exists_flow_eq`: some level is met by every trajectory between disjoint pieces.
-* `span_mtangentConeAt_sup_ker_eq_top_of_isInvariant`,
-  `finrank_span_mtangentConeAt_inf_ker_add_one_of_isInvariant`,
-  `exists_isSliceChart_inter_level_of_isInvariant` and
-  `span_mtangentConeAt_inter_level_of_isInvariant`: a level cuts a flow-invariant set transversally
-  at a noncritical point, in a slice flattened by a chart and of one dimension less.
-* `span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_sup_ker_eq_top`: in particular,
-  levels are transverse to the trajectories between disjoint sets.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.mem_mtangentConeAt_of_isInvariant)}`mem_mtangentConeAt_of_isInvariant`:
+  the velocity of the flow is tangent to invariant sets.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet)}`mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet)}`strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.mem_Ioo_of_mem_biUnion_unstableSet_inter_biUnion_stableSet)}`mem_Ioo_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`
+  and
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet)}`existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`:
+  trajectories between disjoint sets avoid the critical points, $`f` strictly decreases along them,
+  they run strictly between the levels of their ends, and they cross each intermediate level once.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_forall_exists_flow_eq)}`exists_forall_exists_flow_eq`:
+  some level is met by every trajectory between disjoint pieces.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_sup_ker_eq_top_of_isInvariant)}`span_mtangentConeAt_sup_ker_eq_top_of_isInvariant`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_inf_ker_add_one_of_isInvariant)}`finrank_span_mtangentConeAt_inf_ker_add_one_of_isInvariant`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_inter_level_of_isInvariant)}`exists_isSliceChart_inter_level_of_isInvariant`
+  and
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_inter_level_of_isInvariant)}`span_mtangentConeAt_inter_level_of_isInvariant`:
+  a level cuts a flow-invariant set transversally at a noncritical point, in a slice flattened by a
+  chart and of one dimension less.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_sup_ker_eq_top)}`span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_sup_ker_eq_top`:
+  in particular, levels are transverse to the trajectories between disjoint sets.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
 -/
 
@@ -79,8 +87,9 @@ namespace IsBottAdaptedPseudoGradient
 variable (hX : IsBottAdaptedPseudoGradient f X)
 include hX
 
-/-- The velocity `X y` of the trajectory through a point `y` of a set `T` invariant under the flow
-is tangent to `T`, since the trajectory stays in `T`. This applies to `W^u(C) ∩ W^s(D)`. -/
+/-- The velocity {lean}`X y` of the trajectory through a point {lean}`y` of a set {lean}`T`
+invariant under the flow is tangent to {lean}`T`, since the trajectory stays in {lean}`T`. This
+applies to $`W^u(C) \cap W^s(D)`. -/
 theorem mem_mtangentConeAt_of_isInvariant {T : Set M} (hT : IsInvariant hX.flow T) (hy : y ∈ T) :
     X y ∈ mtangentConeAt 𝓘(ℝ, E) T y := by
   have h := ((hX.isMIntegralCurve_flow y).isMIntegralCurveAt 0).mem_mtangentConeAt (s := T)
@@ -91,9 +100,10 @@ theorem mem_mtangentConeAt_of_isInvariant {T : Set M} (hT : IsInvariant hX.flow 
 
 section LevelCrossing
 
-/-- **Trajectories between disjoint pieces avoid the critical points.** A point `y` on a trajectory
-from a point of `C` to a point of `D`, with `C` and `D` disjoint, is not a critical point of `f`:
-a critical point is a rest point of the flow, whose limits in both directions of time are itself.
+/-- *Trajectories between disjoint pieces avoid the critical points.* A point {lean}`y` on a
+trajectory from a point of {lean}`C` to a point of {lean}`D`, with {lean}`C` and {lean}`D` disjoint,
+is not a critical point of {lean}`f`: a critical point is a rest point of the flow, whose limits in
+both directions of time are itself.
 -/
 theorem mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hCD : Disjoint C D)
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q) :
@@ -105,7 +115,7 @@ theorem mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hCD 
   simp only [hX.flow_apply_of_mfderiv_eq_zero h0, tendsto_const_nhds_iff] at hyp' hyq'
   exact hCD.ne_of_mem hp hq (hyp'.symm.trans hyq')
 
-/-- **`f` strictly decreases along a trajectory between disjoint pieces.** -/
+/-- *{lean}`f` strictly decreases along a trajectory between disjoint pieces.* -/
 theorem strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hCD : Disjoint C D)
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q) :
     StrictAnti fun t ↦ f (hX.flow t y) :=
@@ -113,9 +123,9 @@ theorem strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hCD 
     hX.mfderiv_ne_zero_of_mem_biUnion_unstableSet_inter_biUnion_stableSet hCD
       (Flow.isInvariant_biUnion_unstableSet_inter_biUnion_stableSet _ C D t hy)
 
-/-- **Trajectories between pieces lie strictly between their levels.** A point `y` on a trajectory
-from a point of `C`, on the level `c`, to a point of `D`, on the level `d`, with `C` and `D`
-disjoint, satisfies `d < f y < c`. -/
+/-- *Trajectories between pieces lie strictly between their levels.* A point {lean}`y` on a
+trajectory from a point of {lean}`C`, on the level {lean}`c`, to a point of {lean}`D`, on the level
+{lean}`d`, with {lean}`C` and {lean}`D` disjoint, satisfies {lean}`d < f y ∧ f y < c`. -/
 theorem mem_Ioo_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hC : ∀ p ∈ C, f p = c)
     (hD : ∀ q ∈ D, f q = d) (hCD : Disjoint C D)
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q) :
@@ -138,9 +148,10 @@ theorem mem_Ioo_of_mem_biUnion_unstableSet_inter_biUnion_stableSet (hC : ∀ p �
   rw [hC p hp] at hc
   exact ⟨hd.trans_lt h₁, h₂.trans_le hc⟩
 
-/-- **A trajectory crosses each intermediate level exactly once.** Along a trajectory from a point
-of `C`, on the level `c`, to a point of `D`, on the level `d`, the function `f` strictly decreases
-from `c` to `d`, so it takes each value `e` with `d < e < c` at exactly one time. -/
+/-- *A trajectory crosses each intermediate level exactly once.* Along a trajectory from a point of
+{lean}`C`, on the level {lean}`c`, to a point of {lean}`D`, on the level {lean}`d`, the function
+{lean}`f` strictly decreases from {lean}`c` to {lean}`d`, so it takes each value {lean}`e` with
+$`d < e < c` at exactly one time. -/
 theorem existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet
     (hC : ∀ p ∈ C, f p = c) (hD : ∀ q ∈ D, f q = d)
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
@@ -158,9 +169,10 @@ theorem existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet
     (hX.strictAnti_flow_of_mem_biUnion_unstableSet_inter_biUnion_stableSet hCD hy) ⟨hyp, hyq⟩
     ⟨(hD q hq).symm ▸ hde, (hC p hp).symm ▸ hec⟩
 
-/-- **Some level is met by every trajectory between pieces.** For disjoint pieces `C` and `D` on
-the levels `c` and `d`, some value `e` is taken by `f` along every trajectory from `C` to `D`: if
-there are trajectories, the level of any point on one of them. -/
+/-- *Some level is met by every trajectory between pieces.* For disjoint pieces {lean}`C` and
+{lean}`D` on the levels {lean}`c` and {lean}`d`, some value $`e` is taken by {lean}`f` along every
+trajectory from {lean}`C` to {lean}`D`: if there are trajectories, the level of any point on one of
+them. -/
 theorem exists_forall_exists_flow_eq (hC : ∀ p ∈ C, f p = c) (hD : ∀ q ∈ D, f q = d)
     (hCD : Disjoint C D) :
     ∃ e, ∀ y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q,
@@ -173,10 +185,11 @@ theorem exists_forall_exists_flow_eq (hC : ∀ p ∈ C, f p = c) (hD : ∀ q ∈
       (hX.existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet hC hD hz he.1
         he.2).exists⟩
 
-/-- **Levels are transverse to invariant sets away from the critical points.** At a point `y` of a
-set `T` invariant under the flow where `f` is not critical, the tangent space of `T` and the kernel
-of `df_y`, the tangent space of the level of `f` through `y`, span the tangent space of `M`: the
-velocity `X y` is tangent to `T`, and `df_y (X y) < 0`. -/
+/-- *Levels are transverse to invariant sets away from the critical points.* At a point {lean}`y` of
+a set {lean}`T` invariant under the flow where {lean}`f` is not critical, the tangent space of
+{lean}`T` and the kernel of $`df_y`, the tangent space of the level of {lean}`f` through {lean}`y`,
+span the tangent space of {lean}`M`: the velocity {lean}`X y` is tangent to {lean}`T`, and
+$`df_y(X(y)) < 0`. -/
 theorem span_mtangentConeAt_sup_ker_eq_top_of_isInvariant {T : Set M}
     (hT : IsInvariant hX.flow T) (hyT : y ∈ T) (hy : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) T y) ⊔ (mvfderiv 𝓘(ℝ, E) f y).ker = ⊤ := by
@@ -185,9 +198,9 @@ theorem span_mtangentConeAt_sup_ker_eq_top_of_isInvariant {T : Set M}
     (hX.mvfderiv_apply_lt_zero y hy).ne).ge.trans
       (sup_le_sup_right ((Submodule.span_singleton_le_iff_mem _ _).2 hmem) _))
 
-/-- **A level cuts an invariant set in one dimension less.** At a point `y` of a set `T` invariant
-under the flow where `f` is not critical, cutting the tangent space of `T` by the hyperplane
-`ker df_y`, which misses the velocity `X y`, drops one dimension. -/
+/-- *A level cuts an invariant set in one dimension less.* At a point {lean}`y` of a set {lean}`T`
+invariant under the flow where {lean}`f` is not critical, cutting the tangent space of {lean}`T` by
+the hyperplane $`\ker df_y`, which misses the velocity {lean}`X y`, drops one dimension. -/
 theorem finrank_span_mtangentConeAt_inf_ker_add_one_of_isInvariant {T : Set M}
     (hT : IsInvariant hX.flow T) (hyT : y ∈ T) (hy : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0) :
     Module.finrank ℝ ↥(Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) T y) ⊓
@@ -197,9 +210,10 @@ theorem finrank_span_mtangentConeAt_inf_ker_add_one_of_isInvariant {T : Set M}
     (Submodule.subset_span (R := ℝ) (hX.mem_mtangentConeAt_of_isInvariant hT hyT))
     (hX.mvfderiv_apply_lt_zero y hy).ne
 
-/-- **Levels are transverse to trajectories between disjoint pieces.** At a point `y` of
-`W^u(C) ∩ W^s(D)` with `C` and `D` disjoint, the tangent space of `W^u(C) ∩ W^s(D)` and the kernel
-of `df_y`, the tangent space of the level of `f` through `y`, span the tangent space of `M`. -/
+/-- *Levels are transverse to trajectories between disjoint pieces.* At a point {lean}`y` of
+$`W^u(C) \cap W^s(D)` with {lean}`C` and {lean}`D` disjoint, the tangent space of
+$`W^u(C) \cap W^s(D)` and the kernel of $`df_y`, the tangent space of the level of {lean}`f` through
+{lean}`y`, span the tangent space of {lean}`M`. -/
 theorem span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_sup_ker_eq_top
     (hCD : Disjoint C D)
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q) :
@@ -222,10 +236,11 @@ variable (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) {T : Set M} (hT : IsInva
   (hs : IsSliceChart ψ (L : Set E) T)
 include hfs hT hyT hy hψ hyψ hs
 
-/-- Let `f` be smooth and `T` a set invariant under the flow, flattened onto a subspace near a
-point `y ∈ T` where `f` is not critical by a chart of the maximal atlas. If `f y = e`, then near
-`y` a chart of the maximal atlas flattens `T ∩ {f = e}` onto the tangent space of `T` cut by
-`ker df_y`, which is the tangent space of `T ∩ {f = e}` at `y`. -/
+/-- Let {lean}`f` be smooth and {lean}`T` a set invariant under the flow, flattened onto a subspace
+near a point $`y \in T` where {lean}`f` is not critical by a chart of the maximal atlas. If
+{lean}`f y = e`, then near {lean}`y` a chart of the maximal atlas flattens {lean}`T ∩ {x | f x = e}`
+onto the tangent space of {lean}`T` cut by $`\ker df_y`, which is the tangent space of
+{lean}`T ∩ {x | f x = e}` at {lean}`y`. -/
 private theorem inter_level_of_isInvariant (hye : f y = e) :
     (∃ ψ' : OpenPartialHomeomorph M E, y ∈ ψ'.source ∧
       ψ' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M ∧
@@ -246,11 +261,11 @@ private theorem inter_level_of_isInvariant (hye : f y = e) :
     span_mtangentConeAt_inter_preimage_of_span_mtangentConeAt_sup_ker_eq_top (by simp) hψ hs
       hyψ isOpen_univ (mem_univ y) hfs.contMDiffOn hye hrange htr (hcc _) (hcc _) (hcc _)⟩
 
-/-- **A regular level cuts a flattened invariant set in a flattened slice.** Let `f` be smooth and
-`T` a set invariant under the flow, flattened onto a subspace near a point `y ∈ T` where `f` is not
-critical by a chart `ψ` of the maximal atlas. If `f y = e`, then near `y` a chart of the
-maximal atlas flattens the level slice `T ∩ {f = e}` onto the tangent space of `T` cut by
-`ker df_y`. -/
+/-- *A regular level cuts a flattened invariant set in a flattened slice.* Let {lean}`f` be smooth
+and {lean}`T` a set invariant under the flow, flattened onto a subspace near a point $`y \in T`
+where {lean}`f` is not critical by a chart {lean}`ψ` of the maximal atlas. If {lean}`f y = e`, then
+near {lean}`y` a chart of the maximal atlas flattens the level slice {lean}`T ∩ {x | f x = e}` onto
+the tangent space of {lean}`T` cut by $`\ker df_y`. -/
 theorem exists_isSliceChart_inter_level_of_isInvariant (hye : f y = e) :
     ∃ ψ' : OpenPartialHomeomorph M E, y ∈ ψ'.source ∧
       ψ' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M ∧
@@ -258,10 +273,11 @@ theorem exists_isSliceChart_inter_level_of_isInvariant (hye : f y = e) :
           (mvfderiv 𝓘(ℝ, E) f y).ker : Submodule ℝ E) : Set E) (T ∩ {x | f x = e}) :=
   (hX.inter_level_of_isInvariant hfs hT hyT hy hψ hyψ hs hye).1
 
-/-- **The tangent space of a regular level slice of an invariant set.** Let `f` be smooth and `T` a
-set invariant under the flow, flattened onto a subspace near a point `y ∈ T` where `f` is not
-critical by a chart of the maximal atlas. If `f y = e`, then the tangent space of the level slice
-`T ∩ {f = e}` at `y` is the tangent space of `T` cut by `ker df_y`. -/
+/-- *The tangent space of a regular level slice of an invariant set.* Let {lean}`f` be smooth and
+{lean}`T` a set invariant under the flow, flattened onto a subspace near a point $`y \in T` where
+{lean}`f` is not critical by a chart of the maximal atlas. If {lean}`f y = e`, then the tangent
+space of the level slice {lean}`T ∩ {x | f x = e}` at {lean}`y` is the tangent space of {lean}`T`
+cut by $`\ker df_y`. -/
 theorem span_mtangentConeAt_inter_level_of_isInvariant (hye : f y = e) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (T ∩ {x | f x = e}) y) =
       Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) T y) ⊓ (mvfderiv 𝓘(ℝ, E) f y).ker :=

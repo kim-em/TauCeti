@@ -9,38 +9,45 @@ public import TauCeti.Geometry.Manifold.Measure.MemLpLoc
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ExtChartAt.ExtendCoordChange
 import TauCeti.MeasureTheory.Measure.Haar.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart almost-everywhere measurable maps on a manifold
 
-A map `u : M → N` from a manifold modelled on a finite-dimensional real normed space `E` into a
-measurable space `N` is *chart almost-everywhere measurable*,
-`TauCeti.IsChartAEMeasurableMap I u`, when each of its preferred chart representatives
-`u ∘ (extChartAt I x).symm` is almost everywhere measurable on the chart target for the measure
-`volume` on the model. Neither a metric nor a measure on `M`, nor any structure on `N` beyond its
-measurable sets, enters the definition; `N` need not be a manifold.
+A map $`u : M \to N` from a manifold modelled on a finite-dimensional real normed space $`E` into a
+measurable space $`N` is _chart almost-everywhere measurable_,
+{forward}`TauCeti.IsChartAEMeasurableMap` applied to $`I` and $`u`, when each of its preferred chart
+representatives $`u \circ (\operatorname{extChartAt}(I, x))^{-1}` is almost everywhere measurable on
+the chart target for the measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the
+model. Neither a metric nor a measure on $`M`, nor any structure on $`N` beyond its measurable sets,
+enters the definition; $`N` need not be a manifold.
 
-When the model `E` is finite-dimensional with its Borel sets and `volume` is an additive Haar
-measure, the notion is independent of the choices made in its definition, in the following sense.
+When the model $`E` is finite-dimensional with its Borel sets and
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is an additive Haar measure, the notion
+is independent of the choices made in its definition, in the following sense.
 
 * It does not depend on the additive Haar measure on the model
-  (`TauCeti.isChartAEMeasurableMap_iff_of_isAddHaarMeasure`).
-* On a boundaryless `C¹` manifold it does not depend on the atlas: a chart almost-everywhere
-  measurable map is read as an almost everywhere measurable map in every chart of the `C¹` maximal
-  atlas (`TauCeti.IsChartAEMeasurableMap.aemeasurable_extend`), and it suffices to test the charts
-  of any atlas (`TauCeti.isChartAEMeasurableMap_iff_of_iUnion_source_eq_univ`). Chart changes are
-  `C¹` maps with invertible derivative, which pull back null sets to null sets
-  (`ContDiffOn.quasiMeasurePreserving_restrict_of_surjective_fderiv`); a chart target is covered
-  by countably many of the open sets on which a given chart change is defined, since the model is
-  second countable.
+  ({forward}`TauCeti.isChartAEMeasurableMap_iff_of_isAddHaarMeasure`).
+* On a boundaryless $`C^1` manifold it does not depend on the atlas: a chart almost-everywhere
+  measurable map is read as an almost everywhere measurable map in every chart of the $`C^1` maximal
+  atlas ({forward}`TauCeti.IsChartAEMeasurableMap.aemeasurable_extend`), and it suffices to test the
+  charts of any atlas ({forward}`TauCeti.isChartAEMeasurableMap_iff_of_iUnion_source_eq_univ`).
+  Chart changes are $`C^1` maps with invertible derivative, which pull back null sets to null sets
+  ({name}`ContDiffOn.quasiMeasurePreserving_restrict_of_surjective_fderiv`); a chart target is
+  covered by countably many of the open sets on which a given chart change is defined, since the
+  model is second countable.
 
-On a normed space seen as a manifold over itself, the notion is almost everywhere measurability
-for `volume` (`TauCeti.isChartAEMeasurableMap_modelWithCornersSelf_iff`). Constant maps
-(`TauCeti.isChartAEMeasurableMap_const`) and continuous maps into a space with its Borel sets are
-chart almost-everywhere measurable (`Continuous.isChartAEMeasurableMap`), the notion is preserved
-by composition with measurable maps (`Measurable.comp_isChartAEMeasurableMap`), and locally `Lᵖ`
-functions with values in a normed space with its Borel sets are chart almost-everywhere measurable
-(`TauCeti.MemLpLocM.isChartAEMeasurableMap`).
+On a normed space seen as a manifold over itself, the notion is almost everywhere measurability for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+({forward}`TauCeti.isChartAEMeasurableMap_modelWithCornersSelf_iff`). Constant maps
+({forward}`TauCeti.isChartAEMeasurableMap_const`) and continuous maps into a space with its Borel
+sets are chart almost-everywhere measurable ({forward}`Continuous.isChartAEMeasurableMap`), the
+notion is preserved by composition with measurable maps
+({forward}`Measurable.comp_isChartAEMeasurableMap`), and locally $`L^p` functions with values in a
+normed space with its Borel sets are chart almost-everywhere measurable
+({forward}`TauCeti.MemLpLocM.isChartAEMeasurableMap`).
 
 ## References
 
@@ -61,13 +68,13 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSp
   [MeasurableSpace N] {u : M → N}
 
 variable (I) in
-/-- A map from a manifold into a measurable space is *chart almost-everywhere measurable* when, in
+/-- A map from a manifold into a measurable space is _chart almost-everywhere measurable_ when, in
 every preferred chart, its chart representative is almost everywhere measurable on the chart
-target for the measure `volume` on the model. -/
+target for the measure {name}`volume` on the model. -/
 def IsChartAEMeasurableMap (u : M → N) : Prop :=
   ∀ x : M, AEMeasurable (u ∘ (extChartAt I x).symm) (volume.restrict (extChartAt I x).target)
 
-/-- Unfolding characterization of `IsChartAEMeasurableMap`. -/
+/-- Unfolding characterization of {name}`IsChartAEMeasurableMap`. -/
 theorem isChartAEMeasurableMap_iff :
     IsChartAEMeasurableMap I u ↔
       ∀ x : M, AEMeasurable (u ∘ (extChartAt I x).symm)
@@ -91,7 +98,7 @@ theorem _root_.Continuous.isChartAEMeasurableMap [OpensMeasurableSpace E] [Topol
   fun x ↦ (hu.comp_continuousOn (continuousOn_extChartAt_symm x)).aemeasurable
     (measurableSet_extChartAt_target x)
 
-/-- A locally `Lᵖ` function with values in a normed space with its Borel sets is chart
+/-- A locally $`L^p` function with values in a normed space with its Borel sets is chart
 almost-everywhere measurable. -/
 theorem MemLpLocM.isChartAEMeasurableMap [FiniteDimensional ℝ E] {F : Type*}
     [NormedAddCommGroup F] [MeasurableSpace F] [BorelSpace F] {p : ℝ≥0∞} {v : M → F}
@@ -100,14 +107,14 @@ theorem MemLpLocM.isChartAEMeasurableMap [FiniteDimensional ℝ E] {F : Type*}
     (isLocallyClosed_extChartAt_target x)).aemeasurable
 
 /-- On a normed space seen as a manifold over itself, chart almost-everywhere measurability is
-almost everywhere measurability for `volume`. -/
+almost everywhere measurability for {name}`volume`. -/
 theorem isChartAEMeasurableMap_modelWithCornersSelf_iff {u : E → N} :
     IsChartAEMeasurableMap 𝓘(ℝ, E) u ↔ AEMeasurable u volume := by
   simp only [isChartAEMeasurableMap_iff, extChartAt_model_space_eq_id, PartialEquiv.refl_target,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, Function.comp_id, Measure.restrict_univ,
     forall_const]
 
-/-- **Independence of the Haar measure.** Chart almost-everywhere measurability can be tested in
+/-- *Independence of the Haar measure.* Chart almost-everywhere measurability can be tested in
 the preferred charts with any additive Haar measure on the finite-dimensional model. -/
 theorem isChartAEMeasurableMap_iff_of_isAddHaarMeasure [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] (ν : Measure E) [ν.IsAddHaarMeasure] :
@@ -125,9 +132,10 @@ section Atlas
 variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
   [I.Boundaryless] {e e' : OpenPartialHomeomorph M H}
 
-/-- **Change of charts.** If `u` is read as an almost everywhere measurable map in a chart `e` of
-the `C¹` maximal atlas, then it is read as one in any other chart `e'` of the maximal atlas, on the
-part of the target of `e'` that corresponds to the source of `e`. -/
+/-- *Change of charts.* If {lean}`u` is read as an almost everywhere measurable map in a chart
+{lean}`e` of the $`C^1` maximal atlas, then it is read as one in any other chart {lean}`e'` of the
+maximal atlas, on the part of the target of {lean}`e'` that corresponds to the source of {lean}`e`.
+-/
 theorem aemeasurable_extend_target_inter_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (he' : e' ∈ IsManifold.maximalAtlas I 1 M)
     (hu : AEMeasurable (u ∘ (e.extend I).symm) (volume.restrict (e.extend I).target)) :
@@ -144,9 +152,9 @@ theorem aemeasurable_extend_target_inter_of_mem_maximalAtlas
   filter_upwards [ae_restrict_mem hΩ.measurableSet] with y hy
   simp only [Function.comp_apply, e.extend_left_inv hy.2]
 
-/-- **Locality in charts.** If every point of the source of a chart `e'` of the `C¹` maximal atlas
-lies in the source of a chart of the maximal atlas in which `u` is read as an almost everywhere
-measurable map, then `u` is read as one in `e'`. -/
+/-- *Locality in charts.* If every point of the source of a chart {lean}`e'` of the $`C^1` maximal
+atlas lies in the source of a chart of the maximal atlas in which {lean}`u` is read as an almost
+everywhere measurable map, then {lean}`u` is read as one in {lean}`e'`. -/
 theorem aemeasurable_extend_of_forall_exists (he' : e' ∈ IsManifold.maximalAtlas I 1 M)
     (h : ∀ x ∈ e'.source, ∃ e ∈ IsManifold.maximalAtlas I 1 M, x ∈ e.source ∧
       AEMeasurable (u ∘ (e.extend I).symm) (volume.restrict (e.extend I).target)) :
@@ -171,7 +179,7 @@ theorem aemeasurable_extend_of_forall_exists (he' : e' ∈ IsManifold.maximalAtl
 variable [IsManifold I 1 M]
 
 /-- Chart almost-everywhere measurability is almost everywhere measurability of the
-representatives in every chart of the `C¹` maximal atlas. -/
+representatives in every chart of the $`C^1` maximal atlas. -/
 theorem isChartAEMeasurableMap_iff_forall_mem_maximalAtlas :
     IsChartAEMeasurableMap I u ↔ ∀ e ∈ IsManifold.maximalAtlas I 1 M,
       AEMeasurable (u ∘ (e.extend I).symm) (volume.restrict (e.extend I).target) :=
@@ -179,14 +187,14 @@ theorem isChartAEMeasurableMap_iff_forall_mem_maximalAtlas :
     IsManifold.chart_mem_maximalAtlas (iUnion_source_chartAt H M)).symm
 
 /-- A chart almost-everywhere measurable map is read as an almost everywhere measurable map in
-every chart of the `C¹` maximal atlas, not only in the preferred charts. -/
+every chart of the $`C^1` maximal atlas, not only in the preferred charts. -/
 theorem IsChartAEMeasurableMap.aemeasurable_extend (hu : IsChartAEMeasurableMap I u)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) :
     AEMeasurable (u ∘ (e.extend I).symm) (volume.restrict (e.extend I).target) :=
   isChartAEMeasurableMap_iff_forall_mem_maximalAtlas.1 hu e he
 
-/-- **Independence of the atlas.** If the sources of a family of charts of the `C¹` maximal atlas
-cover `M`, a map is chart almost-everywhere measurable exactly when it is read as an almost
+/-- *Independence of the atlas.* If the sources of a family of charts of the $`C^1` maximal atlas
+cover {lean}`M`, a map is chart almost-everywhere measurable exactly when it is read as an almost
 everywhere measurable map in each of these charts. -/
 theorem isChartAEMeasurableMap_iff_of_iUnion_source_eq_univ {ι : Sort*}
     {e : ι → OpenPartialHomeomorph M H} (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M)

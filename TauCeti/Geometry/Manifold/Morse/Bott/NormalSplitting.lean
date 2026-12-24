@@ -9,61 +9,70 @@ public import TauCeti.Analysis.InnerProductSpace.Spectral.Inertia
 public import TauCeti.Analysis.InnerProductSpace.Spectral.Projection
 public import TauCeti.Geometry.Manifold.Morse.Bott.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth spectral splitting of the normal Hessian
 
-Let `i : S → M` be a Morse–Bott critical submanifold of `f`. Read in a local trivialization of
-the normal bundle with fibre model a finite-dimensional real inner product space `P`, the normal
-Hessian becomes a family `Q s` of symmetric nondegenerate bilinear forms on `P`
-(`IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`
-in the namespace `TauCeti.SmoothEmbedding`).
-Through the inner product of `P`, each `Q s` is represented by an invertible self-adjoint
-operator, its Riesz operator `(Q s)♯`, with `⟪(Q s)♯ u, v⟫ = Q s u v`. The negative and positive
-spectral subspaces of `(Q s)♯` split `P` into a subspace on which `Q s` is negative definite and
-one on which it is positive definite.
+Let $`i : S \to M` be a Morse–Bott critical submanifold of $`f`. Read in a local trivialization of
+the normal bundle with fibre model a finite-dimensional real inner product space $`P`, the normal
+Hessian becomes a family $`Q(s)` of symmetric nondegenerate bilinear forms on $`P`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization)}`IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization`
+in the namespace {name}`TauCeti.SmoothEmbedding`). Through the inner product of $`P`, each $`Q(s)`
+is represented by an invertible self-adjoint operator, its Riesz operator $`Q(s)^\sharp`, with
+$`\langle Q(s)^\sharp u, v \rangle = Q(s)(u, v)`. The negative and positive spectral subspaces of
+$`Q(s)^\sharp` split $`P` into a subspace on which $`Q(s)` is negative definite and one on which it
+is positive definite.
 
 This file shows that this splitting is as regular as the normal Hessian and has the dimensions
-predicted by the index: when `f` is `C^{k+2}` along the submanifold, the orthogonal projections
-onto the negative and positive spectral subspaces of `(Q s)♯` are `C^k` in `s` over the base set
-of the trivialization, and the two subspaces have dimensions the Morse indices of `f` and `-f` at
-`i s`. Transported back along the trivialization, they are local `C^k` families of negative and
-positive definite subspaces of the normal spaces: the local form of the splitting of the normal
-bundle into negative and positive normal subbundles. The subspaces themselves depend on the
-inner product chosen on `P` and on the trivialization; their dimensions do not.
+predicted by the index: when $`f` is $`C^{k+2}` along the submanifold, the orthogonal projections
+onto the negative and positive spectral subspaces of $`Q(s)^\sharp` are $`C^k` in $`s` over the base
+set of the trivialization, and the two subspaces have dimensions the Morse indices of $`f` and $`-f`
+at $`i(s)`. Transported back along the trivialization, they are local $`C^k` families of negative
+and positive definite subspaces of the normal spaces: the local form of the splitting of the normal
+bundle into negative and positive normal subbundles. The subspaces themselves depend on the inner
+product chosen on $`P` and on the trivialization; their dimensions do not.
 
-The pointwise statements need only some linear equivalence `L : P ≃ₗ[ℝ] NormalSpace s` with
-`Q (u, v) = Hess (L u, L v)`, such as `(e.linearEquivAt ℝ s hs).symm` for a normal-bundle
-trivialization `e`. Such a form is negative definite on the negative spectral subspace of its
-Riesz operator and positive definite on the positive one: apply
-`InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin` and
-`InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin` to
-`IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin`. For a Morse–Bott submanifold
-the form is injective (`IsNondegenerateCriticalSubmanifold.injective_of_normalHessian_eq`), so its
-Riesz operator is invertible by `InnerProductSpace.isUnit_continuousLinearMapOfBilin`.
+The pointwise statements need only some $`\mathbb{R}`-linear equivalence $`L` from $`P` to
+the normal space {name}`Manifold.IsImmersion.NormalSpace` at $`s` with
+$`Q(u, v) = \operatorname{Hess}(L(u), L(v))`, such as the inverse of the $`\mathbb{R}`-linear
+equivalence {name}`Bundle.Trivialization.linearEquivAt` of $`e` at $`s` (given $`hs`) for a
+normal-bundle trivialization $`e`. Such a form is negative definite on the negative spectral
+subspace of its Riesz operator and positive definite on the positive one: apply
+{name}`InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`
+and
+{name}`InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`
+to
+{forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin)}`IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin`.
+For a Morse–Bott submanifold the form is injective
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.injective_of_normalHessian_eq)}`IsNondegenerateCriticalSubmanifold.injective_of_normalHessian_eq`),
+so its Riesz operator is invertible by {name}`InnerProductSpace.isUnit_continuousLinearMapOfBilin`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
 
-* `isSelfAdjoint_continuousLinearMapOfBilin`: a form representing the normal Hessian has a
-  self-adjoint Riesz operator.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin)}`isSelfAdjoint_continuousLinearMapOfBilin`:
+  a form representing the normal Hessian has a self-adjoint Riesz operator.
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin`: for a Morse–Bott
-  submanifold, the negative and positive spectral subspaces of the Riesz operator are
-  complementary.
-* `finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
-  `finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`: the negative and positive
-  spectral subspaces of the Riesz operator have dimensions the Morse index of `f` and the Morse
-  index of `-f`.
-* `exists_contMDiffOn_starProjection_pointSpectralSubspace`: in each normal-bundle trivialization,
-  the negative and positive spectral projections of the normal Hessian are `C^k`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin)}`isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin`:
+  for a Morse–Bott submanifold, the negative and positive spectral subspaces of the Riesz operator
+  are complementary.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin)}`finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`,
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin)}`finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`:
+  the negative and positive spectral subspaces of the Riesz operator have dimensions the Morse index
+  of $`f` and the Morse index of $`-f`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_starProjection_pointSpectralSubspace)}`exists_contMDiffOn_starProjection_pointSpectralSubspace`:
+  in each normal-bundle trivialization, the negative and positive spectral projections of the normal
+  Hessian are $`C^k`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -96,8 +105,8 @@ private theorem symm_of_normalHessian_eq (h : i.IsCriticalSubmanifold f) {s : S}
     Q u v = Q v u := by
   rw [← hQ, ← hQ, (h.isSymm_normalHessian hn s).eq]
 
-/-- A bilinear form on an inner product space `P` representing the normal Hessian of a critical
-submanifold through a linear equivalence `L` has a self-adjoint Riesz operator. -/
+/-- A bilinear form on an inner product space {lean}`P` representing the normal Hessian of a
+critical submanifold through a linear equivalence {lean}`L` has a self-adjoint Riesz operator. -/
 theorem isSelfAdjoint_continuousLinearMapOfBilin (h : i.IsCriticalSubmanifold f) {s : S}
     (L : P ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn) {Q : P →L[ℝ] P →L[ℝ] ℝ}
     (hQ : ∀ u v, h.normalHessian hn s (L u) (L v) = Q u v) : IsSelfAdjoint Q♯ :=
@@ -110,9 +119,9 @@ namespace IsNondegenerateCriticalSubmanifold
 
 variable [I.Boundaryless] [IsManifold I 2 M]
 
-/-- **The normal splitting.** For a bilinear form `Q` representing the normal Hessian of a
-Morse–Bott critical submanifold through a linear equivalence `L`, the negative and positive
-spectral subspaces of its Riesz operator are complementary, so `P` is their direct sum. -/
+/-- *The normal splitting.* For a bilinear form {lean}`Q` representing the normal Hessian of a
+Morse–Bott critical submanifold through a linear equivalence {lean}`L`, the negative and positive
+spectral subspaces of its Riesz operator are complementary, so {lean}`P` is their direct sum. -/
 theorem isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin
     (h : i.IsNondegenerateCriticalSubmanifold f) {s : S}
         (L : P ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn)
@@ -124,7 +133,7 @@ theorem isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin
       (LinearMap.ker_eq_bot.mpr (h.injective_of_normalHessian_eq hn L hQ))
 
 omit [FiniteDimensional ℝ P] in
-/-- The quadratic form of a bilinear form representing the normal Hessian through `L` is
+/-- The quadratic form of a bilinear form representing the normal Hessian through {lean}`L` is
 isometric to the quadratic form of the normal Hessian. -/
 private theorem equivalent_toQuadraticMap (h : i.IsNondegenerateCriticalSubmanifold f) {s : S}
     (L : P ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn) {Q : P →L[ℝ] P →L[ℝ] ℝ}
@@ -134,10 +143,10 @@ private theorem equivalent_toQuadraticMap (h : i.IsNondegenerateCriticalSubmanif
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The negative normal subspace has the dimension of the index.** If a bilinear form `Q` on an
-inner product space `P` represents the normal Hessian of a Morse–Bott critical submanifold at `s`
-through a linear equivalence, the negative spectral subspace of its Riesz operator, on which `Q`
-is negative definite, has dimension the Morse index of `f` at `i s`. -/
+/-- *The negative normal subspace has the dimension of the index.* If a bilinear form {lean}`Q` on
+an inner product space {lean}`P` represents the normal Hessian of a Morse–Bott critical submanifold
+at {lean}`s` through a linear equivalence, the negative spectral subspace of its Riesz operator, on
+which {lean}`Q` is negative definite, has dimension the Morse index of {lean}`f` at {lean}`i s`. -/
 theorem finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin
     (h : i.IsNondegenerateCriticalSubmanifold f) {s : S}
         (L : P ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn)
@@ -148,10 +157,10 @@ theorem finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin
     (h.symm_of_normalHessian_eq hn L hQ), (h.equivalent_toQuadraticMap hn L hQ).sigNeg_eq,
     h.sigNeg_normalHessian hn s]
 
-/-- **The positive normal subspace has the dimension of the coindex.** If a bilinear form `Q` on
-an inner product space `P` represents the normal Hessian of a Morse–Bott critical submanifold at
-`s` through a linear equivalence, the positive spectral subspace of its Riesz operator, on which
-`Q` is positive definite, has dimension the Morse index of `-f` at `i s`. -/
+/-- *The positive normal subspace has the dimension of the coindex.* If a bilinear form {lean}`Q` on
+an inner product space {lean}`P` represents the normal Hessian of a Morse–Bott critical submanifold
+at {lean}`s` through a linear equivalence, the positive spectral subspace of its Riesz operator, on
+which {lean}`Q` is positive definite, has dimension the Morse index of $`-f` at {lean}`i s`. -/
 theorem finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin
     (h : i.IsNondegenerateCriticalSubmanifold f) {s : S}
         (L : P ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn)
@@ -168,23 +177,26 @@ namespace IsNondegenerateCriticalSubmanifold
 
 variable [I.Boundaryless] [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J 1 S]
 
-/-- **The spectral splitting of the normal Hessian is `C^k`.** Let `i` be a Morse–Bott critical
-submanifold of `f`, with `f` of class `C^{k+2}` at every point of the submanifold and `k ≤ n`.
-In the preferred normal-bundle trivialization at any point `s₀`, with fibre model a
-finite-dimensional real inner product space `P`, the normal Hessian is given over the base set by
-a `C^k` family `Q` of bilinear forms on `P`, and the orthogonal projections onto the negative and
-positive spectral subspaces of the Riesz operators `(Q s)♯` are `C^k` on the base set.
+/-- *The spectral splitting of the normal Hessian is $`C^k`.* Let {lean}`i` be a Morse–Bott critical
+submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` at every point of the submanifold and
+$`k \le n`. In the preferred normal-bundle trivialization at any point {lean}`s₀`, with fibre model
+a finite-dimensional real inner product space {lean}`P`, the normal Hessian is given over the base
+set by a $`C^k` family $`Q` of bilinear forms on {lean}`P`, and the orthogonal projections onto the
+negative and positive spectral subspaces of the Riesz operators $`Q(s)^\sharp` are $`C^k` on the
+base set.
 
 The ranges of these projections are the spectral subspaces themselves. They are complementary
-(`isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin`), `Q s` is negative,
+({name}`isCompl_pointSpectralSubspace_Iio_Ioi_continuousLinearMapOfBilin`), $`Q(s)` is negative,
 respectively positive, definite on them
-(`InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`
-and `InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`,
-applied to `IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin`), and their dimensions
-are the Morse indices of `f` and `-f` at `i s`
-(`finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin` and
-`finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`). Each of these applies to the
-linear equivalence `((i.normalSpaceTrivialization hn hdim s₀).linearEquivAt ℝ s hs).symm`. -/
+({name}`InnerProductSpace.apply_self_neg_of_mem_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`
+and
+{name}`InnerProductSpace.apply_self_pos_of_mem_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`,
+applied to {name}`IsCriticalSubmanifold.isSelfAdjoint_continuousLinearMapOfBilin`), and their
+dimensions are the Morse indices of {lean}`f` and $`-f` at $`i(s)`
+({name}`finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin` and
+{name}`finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`). Each of these applies to the
+inverse of the linear equivalence {name}`Bundle.Trivialization.linearEquivAt` at $`s` (given
+$`hs`) of the trivialization {name}`normalSpaceTrivialization` of {lean}`i` at {lean}`s₀`. -/
 theorem exists_contMDiffOn_starProjection_pointSpectralSubspace {k : ℕ∞ω}
     [IsManifold I (k + 2) M] (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))

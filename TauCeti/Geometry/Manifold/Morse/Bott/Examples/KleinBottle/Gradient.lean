@@ -11,77 +11,89 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product metric on the Klein bottle and the negative gradient flow of `cos θ`
+# The product metric on the Klein bottle and the negative gradient flow of $`\cos \theta`
 
-On the Klein bottle `K = (ℝ × S¹) / ((t + 1, z) ∼ (t, conj z))` (`TauCeti.KleinBottle`), write
-`[t, θ]` for the point `[t, e^{iθ}]` (`TauCeti.KleinBottle.mkAngle`). The height function
-`[t, θ] ↦ cos θ` (`TauCeti.KleinBottle.height`) is Morse–Bott, with the maximum circle
-`C₁ = {θ = 0}`, whose negative normal line is the Möbius line, and the minimum circle
-`C₀ = {θ = π}`. This file equips `K` itself with the product metric
+On the Klein bottle $`K = (\mathbb{R} \times S^1) / ((t + 1, z) \sim (t, \operatorname{conj}(z)))`
+({name}`TauCeti.KleinBottle`), write $`[t, \theta]` for the point $`[t, e^{i\theta}]`
+({name}`TauCeti.KleinBottle.mkAngle`). The height function $`[t, \theta] \mapsto \cos \theta`
+({name}`TauCeti.KleinBottle.height`) is Morse–Bott, with the maximum circle $`C_1 = \{\theta = 0\}`,
+whose negative normal line is the Möbius line, and the minimum circle $`C_0 = \{\theta = \pi\}`.
+This file equips $`K` itself with the product metric
 
-`g = h(θ) dθ² + dt²`
+$`g = h(\theta)\, d\theta^2 + dt^2`
 
-for a `C^n` profile `h > 0` which is even and `2π`-periodic, and identifies the negative gradient
-flow of the height for `g` on `K` with the flow of the field `(sin θ / h θ) ∂_θ` on the plane of
-angular coordinates, whose trajectories are described in
-`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Trajectory`.
+for a $`C^n` profile $`h > 0` which is even and $`2\pi`-periodic, and identifies the negative
+gradient flow of the height for $`g` on $`K` with the flow of the field
+$`(\sin \theta / h(\theta))\, \partial_{\theta}` on the plane of angular coordinates, whose
+trajectories are described in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Trajectory`.
 
-* **The angular cover.** The map `(θ, t) ↦ [t, e^{iθ}]` (`TauCeti.KleinBottle.angleCover`, in
-  `TauCeti.Geometry.Manifold.Instances.KleinBottle`) is a surjective smooth local diffeomorphism
-  from the plane onto `K` (`TauCeti.KleinBottle.isLocalDiffeomorph_angleCover`). Its fibres are
-  the orbits of the deck transformations `(θ, t) ↦ ((-1) ^ k (θ + 2πm), t + k)`, `k m : ℤ`
-  (`TauCeti.KleinBottle.angleCover_eq_angleCover_iff`): moving `t` across the seam
-  `[t + 1, θ] = [t, -θ]` reflects the angle.
-* **The metric.** On the plane, `g` is the sheared metric of the torus without shear
-  (`TauCeti.shearedPlaneRiemannianMetric` with `a = 0`). It has no `dθ dt` term, and the deck
-  transformations act on tangent vectors by `(v_θ, v_t) ↦ (±v_θ, v_t)`, so `g` is invariant under
-  them exactly because `h` is even and `2π`-periodic. Hence `g` descends to a `C^n` metric on `K`
-  (`TauCeti.KleinBottle.productRiemannianMetric`), which in the angular coordinates is `g` again
-  (`TauCeti.KleinBottle.productRiemannianMetric_inner_mfderiv`).
-* **The gradient.** At `[t, θ]`, the negative gradient of the height for this metric is the image
-  of `(sin θ / h θ) ∂_θ` under the angular cover
-  (`TauCeti.KleinBottle.mgradient_height_angleCover`); it vanishes exactly on the two critical
-  circles (`TauCeti.KleinBottle.mgradient_height_angleCover_eq_zero_iff`).
-* **The trajectories.** Integral curves on the plane project to negative gradient trajectories on
-  `K`, and for `n ≥ 1` the flow on `K` is complete and every trajectory is such a projection
-  (`TauCeti.KleinBottle.exists_isMIntegralCurve_neg_mgradient_height`,
-  `TauCeti.KleinBottle.eq_angleCover_comp_of_isMIntegralCurve`). Trajectories keep `t` constant:
-  the projection of `K` to its base circle is constant along each of them
-  (`TauCeti.KleinBottle.proj_eq_of_isMIntegralCurve`). A trajectory through a point off the
-  critical circles runs from `[t, 0] ∈ C₁` to `[t, π] ∈ C₀` over a single base point `[t]`
-  (`TauCeti.KleinBottle.exists_tendsto_of_isMIntegralCurve_of_height_mem_Ioo`): both of its
-  endpoints lie over the same base point as the trajectory. The projections to `K` of these
-  trajectories are parametrized by `ℝ / 2ℤ`: every point of `K` off the critical circles lies on
-  the projection of the plane trajectory through `(π / 2, s)` for exactly one `s` modulo `2`
-  (`TauCeti.KleinBottle.existsUnique_mkAngle_eq_of_height_mem_Ioo`). The space of trajectories on
-  `K` and its endpoint maps, as a double cover of the base circle, are not formalized here.
+* *The angular cover.* The map $`(\theta, t) \mapsto [t, e^{i\theta}]`
+  ({name}`TauCeti.KleinBottle.angleCover`, in
+  {module}`TauCeti.Geometry.Manifold.Instances.KleinBottle`) is a surjective smooth local
+  diffeomorphism from the plane onto $`K`
+  ({name}`TauCeti.KleinBottle.isLocalDiffeomorph_angleCover`). Its fibres are the orbits of the deck
+  transformations $`(\theta, t) \mapsto ((-1)^k (\theta + 2\pi m), t + k)`, $`k m : \mathbb{Z}`
+  ({name}`TauCeti.KleinBottle.angleCover_eq_angleCover_iff`): moving $`t` across the seam
+  $`[t + 1, \theta] = [t, -\theta]` reflects the angle.
+* *The metric.* On the plane, $`g` is the sheared metric of the torus without shear
+  ({name}`TauCeti.shearedPlaneRiemannianMetric` with $`a = 0`). It has no $`d\theta\, dt` term, and
+  the deck transformations act on tangent vectors by
+  $`(v_{\theta}, v_t) \mapsto (\pm v_{\theta}, v_t)`, so $`g` is invariant under them exactly
+  because $`h` is even and $`2\pi`-periodic. Hence $`g` descends to a $`C^n` metric on $`K`
+  ({forward}`TauCeti.KleinBottle.productRiemannianMetric`), which in the angular coordinates is $`g`
+  again ({forward}`TauCeti.KleinBottle.productRiemannianMetric_inner_mfderiv`).
+* *The gradient.* At $`[t, \theta]`, the negative gradient of the height for this metric is the
+  image of $`(\sin \theta / h(\theta))\, \partial_{\theta}` under the angular cover
+  ({forward}`TauCeti.KleinBottle.mgradient_height_angleCover`); it vanishes exactly on the two
+  critical circles ({forward}`TauCeti.KleinBottle.mgradient_height_angleCover_eq_zero_iff`).
+* *The trajectories.* Integral curves on the plane project to negative gradient trajectories on
+  $`K`, and for $`n \ge 1` the flow on $`K` is complete and every trajectory is such a projection
+  ({forward}`TauCeti.KleinBottle.exists_isMIntegralCurve_neg_mgradient_height`,
+  {forward}`TauCeti.KleinBottle.eq_angleCover_comp_of_isMIntegralCurve`). Trajectories keep $`t`
+  constant: the projection of $`K` to its base circle is constant along each of them
+  ({forward}`TauCeti.KleinBottle.proj_eq_of_isMIntegralCurve`). A trajectory through a point off the
+  critical circles runs from $`[t, 0] \in C_1` to $`[t, \pi] \in C_0` over a single base point
+  $`[t]` ({forward}`TauCeti.KleinBottle.exists_tendsto_of_isMIntegralCurve_of_height_mem_Ioo`): both
+  of its endpoints lie over the same base point as the trajectory. The projections to $`K` of these
+  trajectories are parametrized by $`\mathbb{R} / 2\mathbb{Z}`: every point of $`K` off the critical
+  circles lies on the projection of the plane trajectory through $`(\pi / 2, s)` for exactly one
+  $`s` modulo $`2` ({name}`TauCeti.KleinBottle.existsUnique_mkAngle_eq_of_height_mem_Ioo`). The
+  space of trajectories on $`K` and its endpoint maps, as a double cover of the base circle, are not
+  formalized here.
 
-The coefficient `TauCeti.shearedTorusCoeff` is smooth, positive, even and `2π`-periodic, and for
-it `g` is the Euclidean metric in the signed Morse coordinates of the two critical circles
-(`TauCeti.shearedTorusMetric_shearedTorusCoeff_of_le_cos`,
-`TauCeti.shearedTorusMetric_shearedTorusCoeff_of_cos_le`), so it is an instance of this
-construction. The transversality of the stable and unstable manifolds of the critical circles,
-and the signs of the trajectory correspondence, are not treated here.
+The coefficient
+{name (scope := "TauCeti.Analysis.Calculus.Morse.ShearedTorus.Standard")}`TauCeti.shearedTorusCoeff`
+is smooth, positive, even and $`2\pi`-periodic, and for it $`g` is the Euclidean metric in the
+signed Morse coordinates of the two critical circles
+({name (scope := "TauCeti.Analysis.Calculus.Morse.ShearedTorus.Standard")}`TauCeti.shearedTorusMetric_shearedTorusCoeff_of_le_cos`,
+{name (scope := "TauCeti.Analysis.Calculus.Morse.ShearedTorus.Standard")}`TauCeti.shearedTorusMetric_shearedTorusCoeff_of_cos_le`),
+so it is an instance of this construction. The transversality of the stable and unstable manifolds
+of the critical circles, and the signs of the trajectory correspondence, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.KleinBottle.productRiemannianMetric`: the product metric `h(θ) dθ² + dt²` on `K`.
+* {forward}`TauCeti.KleinBottle.productRiemannianMetric`: the product metric
+  $`h(\theta)\, d\theta^2 + dt^2` on $`K`.
 
 ## Main results
 
-* `TauCeti.KleinBottle.mgradient_height_angleCover`: the gradient of the height.
-* `TauCeti.KleinBottle.exists_isMIntegralCurve_neg_mgradient_height`: the flow is complete.
-* `TauCeti.KleinBottle.proj_eq_of_isMIntegralCurve`: trajectories keep `t` constant.
-* `TauCeti.KleinBottle.exists_tendsto_of_isMIntegralCurve_of_height_mem_Ioo`: the endpoints of the
-  trajectories from `C₁` to `C₀`.
+* {forward}`TauCeti.KleinBottle.mgradient_height_angleCover`: the gradient of the height.
+* {forward}`TauCeti.KleinBottle.exists_isMIntegralCurve_neg_mgradient_height`: the flow is complete.
+* {forward}`TauCeti.KleinBottle.proj_eq_of_isMIntegralCurve`: trajectories keep $`t` constant.
+* {forward}`TauCeti.KleinBottle.exists_tendsto_of_isMIntegralCurve_of_height_mem_Ioo`: the endpoints
+  of the trajectories from $`C_1` to $`C_0`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (Morse–Bott homology and its orientation local systems).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian coverings and quotients by isometric group actions).
 -/
 
@@ -106,7 +118,7 @@ variable {n : ℕ∞} {h : ℝ → ℝ} (hh : ContDiff ℝ n h) (hpos : ∀ θ, 
   (hhp : Periodic h (2 * π))
 
 include heven hhp in
-/-- The deck transformations preserve the product metric `h(θ) dθ² + dt²`. -/
+/-- The deck transformations preserve the product metric $`h(\theta)\, d\theta^2 + dt^2`. -/
 private theorem shearedTorusMetric_zero_deck (k m : ℤ) (θ : ℝ) (v w : ℝ × ℝ) :
     shearedTorusMetric h 0 ((-1) ^ k * (θ + m * (2 * π)))
         ((((-1 : ℝ) ^ k • ContinuousLinearMap.fst ℝ ℝ ℝ).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)) v)
@@ -124,10 +136,11 @@ private theorem shearedTorusMetric_zero_deck (k m : ℤ) (θ : ℝ) (v w : ℝ �
   linear_combination (h θ * v.1 * w.1) * hsq
 
 include heven hhp in
-/-- The product metric `h(θ) dθ² + dt²` on the plane is compatible with the angular cover:
-tangent vectors at two points of one fibre with the same images in the Klein bottle have the same
-inner products. The deck transformations act on tangent vectors by `(v_θ, v_t) ↦ (±v_θ, v_t)`,
-which preserves the metric since `h` is even and `2π`-periodic. -/
+/-- The product metric $`h(\theta)\, d\theta^2 + dt^2` on the plane is compatible with the angular
+cover: tangent vectors at two points of one fibre with the same images in the Klein bottle have the
+same inner products. The deck transformations act on tangent vectors by
+$`(v_{\theta}, v_t) \mapsto (\pm v_{\theta}, v_t)`, which preserves the metric since {lean}`h` is
+even and $`2\pi`-periodic. -/
 private theorem shearedPlaneRiemannianMetric_compatible (x x' : ℝ × ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) (v' w' : TangentSpace 𝓘(ℝ, ℝ × ℝ) x')
     (hxx' : angleCover x = angleCover x')
@@ -159,17 +172,17 @@ private theorem shearedPlaneRiemannianMetric_compatible (x x' : ℝ × ℝ)
     _ = (shearedPlaneRiemannianMetric hh contDiff_zero_fun hpos).inner x' v' w' := by
         rw [hL v v' hv, hL w w' hw]
 
-/-- The angular cover is a `C^(n + 1)` local diffeomorphism, for every `n : ℕ∞`. -/
+/-- The angular cover is a $`C^{n + 1}` local diffeomorphism, for every {lean}`n : ℕ∞`. -/
 private theorem isLocalDiffeomorph_angleCover_of_le :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod (𝓡 1)) ((n : ℕ∞ω) + 1) angleCover :=
   isLocalDiffeomorph_angleCover.of_le (by exact_mod_cast le_top)
 
-/-- **The product metric on the Klein bottle.** For a `C^n` profile `h > 0` which is even and
-`2π`-periodic, the metric `h(θ) dθ² + dt²` on the plane of angular coordinates `(θ, t)` is
-invariant under the deck transformations of the angular cover, so it descends to a `C^n` metric
-on the Klein bottle. It is a product metric for the coordinates `(θ, t)`, with no `dθ dt` term,
-and it is invariant under the reflection `θ ↦ -θ`, which is what makes it well defined across the
-seam `[t + 1, θ] = [t, -θ]`. -/
+/-- *The product metric on the Klein bottle.* For a $`C^n` profile $`h > 0` which is even and
+$`2\pi`-periodic, the metric $`h(\theta)\, d\theta^2 + dt^2` on the plane of angular coordinates
+$`(\theta, t)` is invariant under the deck transformations of the angular cover, so it descends to a
+$`C^n` metric on the Klein bottle. It is a product metric for the coordinates $`(\theta, t)`, with
+no $`d\theta\, dt` term, and it is invariant under the reflection $`\theta \mapsto -\theta`, which
+is what makes it well defined across the seam $`[t + 1, \theta] = [t, -\theta]`. -/
 def productRiemannianMetric :
     ContMDiffRiemannianMetric (𝓘(ℝ).prod (𝓡 1)) n (ℝ × EuclideanSpace ℝ (Fin 1))
       (fun y : KleinBottle ↦ TangentSpace (𝓘(ℝ).prod (𝓡 1)) y) :=
@@ -177,8 +190,8 @@ def productRiemannianMetric :
     isLocalDiffeomorph_angleCover_of_le angleCover_surjective
     (shearedPlaneRiemannianMetric_compatible hh hpos heven hhp)
 
-/-- In the angular coordinates, the product metric pairs the images of `v` and `w` at
-`[t, e^{iθ}]` to `h(θ) v_θ w_θ + v_t w_t`. -/
+/-- In the angular coordinates, the product metric pairs the images of {lean}`v` and {lean}`w` at
+$`[t, e^{i\theta}]` to $`h(\theta) v_{\theta} w_{\theta} + v_t w_t`. -/
 @[simp]
 theorem productRiemannianMetric_inner_mfderiv (x v w : ℝ × ℝ) :
     (productRiemannianMetric hh hpos heven hhp).inner (angleCover x)
@@ -199,9 +212,10 @@ abbrev productRiemannianBundle :
 
 /-! ### The gradient of the height function -/
 
-/-- **The negative gradient of the height.** For the product metric `h(θ) dθ² + dt²`, the
-negative gradient of `cos θ` at `[t, e^{iθ}]` is the image under the angular cover of the field
-`(sin θ / h θ) ∂_θ` (`TauCeti.shearedTorusField h 0`). -/
+/-- *The negative gradient of the height.* For the product metric $`h(\theta)\, d\theta^2 + dt^2`,
+the negative gradient of $`\cos \theta` at $`[t, e^{i\theta}]` is the image under the angular cover
+of the field $`(\sin \theta / h(\theta))\, \partial_{\theta}`
+({lean}`TauCeti.shearedTorusField h 0`). -/
 theorem mgradient_height_angleCover (x : ℝ × ℝ) :
     letI := productRiemannianBundle hh hpos heven hhp
     mgradient (𝓘(ℝ).prod (𝓡 1)) height (angleCover x) =
@@ -231,7 +245,7 @@ theorem mgradient_height_angleCover (x : ℝ × ℝ) :
     _ = _ := (mvfderiv_eq_fderiv_apply (fun y : ℝ × ℝ ↦ cos y.1) x u).symm.trans
           (DFunLike.congr_fun hd u)
 
-/-- The gradient of the height vanishes exactly on the two critical circles `sin θ = 0`. -/
+/-- The gradient of the height vanishes exactly on the two critical circles $`\sin \theta = 0`. -/
 theorem mgradient_height_angleCover_eq_zero_iff (x : ℝ × ℝ) :
     letI := productRiemannianBundle hh hpos heven hhp
     mgradient (𝓘(ℝ).prod (𝓡 1)) height (angleCover x) = 0 ↔ sin x.1 = 0 := by
@@ -244,9 +258,9 @@ theorem mgradient_height_angleCover_eq_zero_iff (x : ℝ × ℝ) :
 
 /-! ### Trajectories -/
 
-/-- **Trajectories descend.** The image in the Klein bottle of an integral curve of
-`(sin θ / h θ) ∂_θ` on the plane is a negative gradient trajectory of the height for the product
-metric. -/
+/-- *Trajectories descend.* The image in the Klein bottle of an integral curve of
+$`(\sin \theta / h(\theta))\, \partial_{\theta}` on the plane is a negative gradient trajectory of
+the height for the product metric. -/
 theorem isMIntegralCurve_angleCover_comp_of_hasDerivAt_shearedTorusField {γ : ℝ → ℝ × ℝ}
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h 0 (γ t)) t) :
     letI := productRiemannianBundle hh hpos heven hhp
@@ -260,7 +274,7 @@ theorem isMIntegralCurve_angleCover_comp_of_hasDerivAt_shearedTorusField {γ : �
     (isLocalDiffeomorph_angleCover (γ t)).mdifferentiableAt (by simp)) fun t _ ↦ ?_
   rw [Pi.neg_apply, mgradient_height_angleCover, neg_neg]
 
-/-- **The flow is complete.** For a `C¹` product metric, through every point of the Klein bottle
+/-- *The flow is complete.* For a $`C^1` product metric, through every point of the Klein bottle
 passes a negative gradient trajectory of the height defined for all times. -/
 theorem exists_isMIntegralCurve_neg_mgradient_height (hn : 1 ≤ n) (y : KleinBottle) :
     letI := productRiemannianBundle hh hpos heven hhp
@@ -272,7 +286,7 @@ theorem exists_isMIntegralCurve_neg_mgradient_height (hn : 1 ≤ n) (y : KleinBo
   exact ⟨angleCover ∘ γ, by rw [comp_apply, hγ0],
     isMIntegralCurve_angleCover_comp_of_hasDerivAt_shearedTorusField hh hpos heven hhp hγ⟩
 
-/-- For a `C^n` product metric with `n ≥ 1`, the metric is `C¹`. -/
+/-- For a $`C^n` product metric with $`n \ge 1`, the metric is $`C^1`. -/
 theorem isContMDiffRiemannianBundle_one_productRiemannianBundle (hn : 1 ≤ n) :
     letI := productRiemannianBundle hh hpos heven hhp
     IsContMDiffRiemannianBundle (𝓘(ℝ).prod (𝓡 1)) 1 (ℝ × EuclideanSpace ℝ (Fin 1))
@@ -280,8 +294,8 @@ theorem isContMDiffRiemannianBundle_one_productRiemannianBundle (hn : 1 ≤ n) :
   letI := productRiemannianBundle hh hpos heven hhp
   IsContMDiffRiemannianBundle.of_le (n := n) (by exact_mod_cast hn)
 
-/-- For a `C^n` product metric with `n ≥ 1`, the negative gradient of the height is a `C¹` vector
-field on the Klein bottle. -/
+/-- For a $`C^n` product metric with $`n \ge 1`, the negative gradient of the height is a $`C^1`
+vector field on the Klein bottle. -/
 theorem contMDiff_neg_mgradient_height (hn : 1 ≤ n) :
     letI := productRiemannianBundle hh hpos heven hhp
     ContMDiff (𝓘(ℝ).prod (𝓡 1)) (𝓘(ℝ).prod (𝓡 1)).tangent 1
@@ -291,9 +305,10 @@ theorem contMDiff_neg_mgradient_height (hn : 1 ≤ n) :
   have := isContMDiffRiemannianBundle_one_productRiemannianBundle hh hpos heven hhp hn
   exact contMDiff_neg_mgradient_one (contMDiff_height.of_le (by simp))
 
-/-- **Lifting trajectories.** For a `C¹` product metric, a negative gradient trajectory `γ` of the
-height on the Klein bottle is the image of the integral curve of `(sin θ / h θ) ∂_θ` on the plane
-starting at any lift of `γ 0`. -/
+/-- *Lifting trajectories.* For a $`C^1` product metric, a negative gradient trajectory {lean}`γ` of
+the height on the Klein bottle is the image of the integral curve of
+$`(\sin \theta / h(\theta))\, \partial_{\theta}` on the plane starting at any lift of {lean}`γ 0`.
+-/
 theorem eq_angleCover_comp_of_isMIntegralCurve (hn : 1 ≤ n) {γ : ℝ → KleinBottle}
     (hγ : letI := productRiemannianBundle hh hpos heven hhp
       IsMIntegralCurve γ (-mgradient (𝓘(ℝ).prod (𝓡 1)) height))
@@ -304,9 +319,9 @@ theorem eq_angleCover_comp_of_isMIntegralCurve (hn : 1 ≤ n) {γ : ℝ → Klei
     (contMDiff_neg_mgradient_height hh hpos heven hhp hn) hγ
     (isMIntegralCurve_angleCover_comp_of_hasDerivAt_shearedTorusField hh hpos heven hhp hγ') h0
 
-/-- **Trajectories keep the base coordinate.** For a `C¹` product metric, the projection
-`[t, z] ↦ [t]` of the Klein bottle to its base circle is constant along every negative gradient
-trajectory of the height: trajectories have `t` constant. -/
+/-- *Trajectories keep the base coordinate.* For a $`C^1` product metric, the projection
+$`[t, z] \mapsto [t]` of the Klein bottle to its base circle is constant along every negative
+gradient trajectory of the height: trajectories have $`t` constant. -/
 theorem proj_eq_of_isMIntegralCurve (hn : 1 ≤ n) {γ : ℝ → KleinBottle}
     (hγ : letI := productRiemannianBundle hh hpos heven hhp
       IsMIntegralCurve γ (-mgradient (𝓘(ℝ).prod (𝓡 1)) height)) (s : ℝ) :
@@ -319,9 +334,10 @@ theorem proj_eq_of_isMIntegralCurve (hn : 1 ≤ n) {γ : ℝ → KleinBottle}
   simp only [comp_apply, angleCover_apply, proj_mkAngle]
   rw [snd_eq_of_hasDerivAt_shearedTorusField hγ' fun _ _ ↦ rfl]
 
-/-- **Trajectories through the critical circles are constant.** For a `C¹` product metric, a
-negative gradient trajectory of the height through a point `[t, e^{iθ}]` with `sin θ = 0`, on the
-maximum circle `θ = 0` or the minimum circle `θ = π`, stays at that point. -/
+/-- *Trajectories through the critical circles are constant.* For a $`C^1` product metric, a
+negative gradient trajectory of the height through a point $`[t, e^{i\theta}]` with
+$`\sin \theta = 0`, on the maximum circle $`\theta = 0` or the minimum circle $`\theta = \pi`, stays
+at that point. -/
 theorem eq_const_of_isMIntegralCurve_of_sin_eq_zero (hn : 1 ≤ n) {γ : ℝ → KleinBottle}
     (hγ : letI := productRiemannianBundle hh hpos heven hhp
       IsMIntegralCurve γ (-mgradient (𝓘(ℝ).prod (𝓡 1)) height))
@@ -331,10 +347,11 @@ theorem eq_const_of_isMIntegralCurve_of_sin_eq_zero (hn : 1 ≤ n) {γ : ℝ →
       rw [shearedTorusField_apply, hx]
       simp only [zero_div, mul_zero, Prod.mk_zero_zero]) h0
 
-/-- **The trajectories from the maximum circle to the minimum circle.** For a `C¹` product
-metric, a negative gradient trajectory of the height through a point `[t, e^{iθ}]` with
-`0 < θ < π` comes from `[t, 1]` on the maximum circle `C₁` and goes to `[t, -1]` on the minimum
-circle `C₀`, keeping `t`: both endpoints lie over the base point `[t]` of the trajectory. -/
+/-- *The trajectories from the maximum circle to the minimum circle.* For a $`C^1` product metric, a
+negative gradient trajectory of the height through a point $`[t, e^{i\theta}]` with
+$`0 < \theta < \pi` comes from $`[t, 1]` on the maximum circle $`C_1` and goes to $`[t, -1]` on the
+minimum circle $`C_0`, keeping {lean}`t`: both endpoints lie over the base point $`[t]` of the
+trajectory. -/
 theorem tendsto_of_isMIntegralCurve_of_mem_Ioo_zero_pi (hn : 1 ≤ n) {γ : ℝ → KleinBottle}
     (hγ : letI := productRiemannianBundle hh hpos heven hhp
       IsMIntegralCurve γ (-mgradient (𝓘(ℝ).prod (𝓡 1)) height))
@@ -352,10 +369,10 @@ theorem tendsto_of_isMIntegralCurve_of_mem_Ioo_zero_pi (hn : 1 ≤ n) {γ : ℝ 
   rw [hγ'0] at h1 h2
   exact ⟨h1, h2⟩
 
-/-- **Every nonconstant trajectory runs over a single base point.** For a `C¹` product metric, a
+/-- *Every nonconstant trajectory runs over a single base point.* For a $`C^1` product metric, a
 negative gradient trajectory of the height through a point off the two critical circles, that is
-with height strictly between `-1` and `1`, runs from `[t, 1] ∈ C₁` to `[t, -1] ∈ C₀` for some `t`,
-and its base coordinate stays `[t]`. -/
+with height strictly between $`-1` and $`1`, runs from $`[t, 1] \in C_1` to $`[t, -1] \in C_0` for
+some $`t`, and its base coordinate stays $`[t]`. -/
 theorem exists_tendsto_of_isMIntegralCurve_of_height_mem_Ioo (hn : 1 ≤ n)
     {γ : ℝ → KleinBottle}
     (hγ : letI := productRiemannianBundle hh hpos heven hhp

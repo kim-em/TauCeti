@@ -18,68 +18,78 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Global
 import TauCeti.Geometry.Manifold.Instances.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A path of Morse–Smale functions on the circle along which continuation is not transverse
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, let `X` be a pseudo-gradient adapted to `f(θ) = δ cos (2 θ)` with
-`δ > 0`, and let `ρ` be smooth with `ρ = 0` for `t ≤ 1/3` and `ρ = 1` for `t ≥ 2/3`. Along the
-half-turn `r = π ρ`, from `f_0` to `f_π = f_0`, every slice `f_{r(t)}(θ) = δ cos (2 (θ - r(t)))`
-is a Morse function and every rotation `X (θ - r(t))` of `X` is a Morse–Smale pseudo-gradient
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_circleCosTwo`). This file shows that, nevertheless,
-the rotating continuation field `C t (1 - t²) ∂_t + X (θ - r(t))`
-(`TauCeti.circleRotatingContinuationField`) is **not** transverse for some rate `C > 0`
-(`IsAdaptedPseudoGradient.exists_not_isTransverseContinuation_circleRotatingContinuationField` in
-the namespace `TauCeti`): the transversality condition for continuations
-(`TauCeti.IsTransverseContinuation`) is a condition on the trajectories of the whole field on the
-cylinder, not on its slices.
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, let $`X` be a pseudo-gradient adapted to
+$`f(\theta) = \delta \cos (2 \theta)` with $`\delta > 0`, and let $`\rho` be smooth with $`\rho = 0`
+for $`t \le 1/3` and $`\rho = 1` for $`t \ge 2/3`. Along the half-turn $`r = \pi \rho`, from $`f_0`
+to $`f_{\pi} = f_0`, every slice $`f_{r(t)}(\theta) = \delta \cos (2 (\theta - r(t)))` is a Morse
+function and every rotation $`X (\theta - r(t))` of $`X` is a Morse–Smale pseudo-gradient
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Circle")}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_circleCosTwo`).
+This file shows that, nevertheless, the rotating continuation field
+$`C t (1 - t^2) \partial_t + X(\theta - r(t))` ({name}`TauCeti.circleRotatingContinuationField`) is
+*not* transverse for some rate $`C > 0`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_not_isTransverseContinuation_circleRotatingContinuationField)}`IsAdaptedPseudoGradient.exists_not_isTransverseContinuation_circleRotatingContinuationField`
+in the namespace TauCeti): the transversality condition for continuations
+({name}`TauCeti.IsTransverseContinuation`) is a condition on the trajectories of the whole field on
+the cylinder, not on its slices.
 
 For all large rates the continuation is the one computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Rotating`: the trajectory leaving
-the minimum `q₀ = π / 2` of `f_0` drifts by little across the window where `r` varies. Slowing
-the rate down instead, the rotation drags that trajectory along. Write `θ(t)` for the lifted angle
-of the trajectory at the level `t`, so that `θ' = X (θ - π ρ(t)) / (C t (1 - t²))` with
-`θ(1/4) = π / 2`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Rotating`: the
+trajectory leaving the minimum $`q_0 = \pi / 2` of $`f_0` drifts by little across the window where
+$`r` varies. Slowing the rate down instead, the rotation drags that trajectory along. Write
+$`\theta(t)` for the lifted angle of the trajectory at the level $`t`, so that
+$`\theta' = X (\theta - \pi \rho(t)) / (C t (1 - t^2))` with $`\theta(1/4) = \pi / 2`.
 
-* **Trapping.** Since `X (π / 4) > 0`, for `C` so small that `π ρ'(t) < X (π / 4) / C` on
-  `[1/4, 5/6]` the relative angle `ψ = θ - π ρ` cannot cross `π / 4` downwards, so it stays in
-  `[π / 4, ∞)`; at the level `5/6`, where `ρ = 1`, the lifted angle exceeds `π + π / 4`.
-* **Small drift.** For large `C` the lifted angle moves by less than `π / 2` between the levels
-  `1/4` and `5/6`, so it ends below `π`.
-* **Parameter continuity.** By Grönwall's inequality the angle at the level `5/6` depends
-  continuously on `C`, so by the intermediate value theorem it equals `π` for some `C`
-  (`IsAdaptedPseudoGradient.exists_timeDependentFlowOf_circleRotatingContinuationField_eq`).
+* *Trapping.* Since $`X (\pi / 4) > 0`, for $`C` so small that $`\pi \rho'(t) < X (\pi / 4) / C` on
+  $`[1/4, 5/6]` the relative angle $`\psi = \theta - \pi \rho` cannot cross $`\pi / 4` downwards, so
+  it stays in $`[\pi / 4, \infty)`; at the level $`5/6`, where $`\rho = 1`, the lifted angle exceeds
+  $`\pi + \pi / 4`.
+* *Small drift.* For large $`C` the lifted angle moves by less than $`\pi / 2` between the levels
+  $`1/4` and $`5/6`, so it ends below $`\pi`.
+* *Parameter continuity.* By Grönwall's inequality the angle at the level $`5/6` depends
+  continuously on $`C`, so by the intermediate value theorem it equals $`\pi` for some $`C`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_timeDependentFlowOf_circleRotatingContinuationField_eq)}`IsAdaptedPseudoGradient.exists_timeDependentFlowOf_circleRotatingContinuationField_eq`).
 
-The point `π` is a maximum of `f_π`, at which the field is stationary once `ρ = 1`. So for that
-rate the trajectory from `(q₀, 0)` runs to `(π, 1)`
-(`IsAdaptedPseudoGradient.exists_nonempty_morseContinuationSlice_circleRotatingContinuationField`).
-Both are critical points of index `1` of the continuation field: `q₀` is a minimum of `f_0`, of
-index `0`, whose index goes up by one in the repelling direction `t = 0`, and `π` is a maximum of
-`f_π`, of index `1`, at the attracting end `t = 1`. A transverse continuation has no trajectory
-raising the index (`TauCeti.IsTransverseContinuation.morseContinuationSlice_eq_empty`), so the
-continuation is not transverse.
+The point $`\pi` is a maximum of $`f_{\pi}`, at which the field is stationary once $`\rho = 1`. So
+for that rate the trajectory from $`(q_0, 0)` runs to $`(\pi, 1)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_nonempty_morseContinuationSlice_circleRotatingContinuationField)}`IsAdaptedPseudoGradient.exists_nonempty_morseContinuationSlice_circleRotatingContinuationField`).
+Both are critical points of index $`1` of the continuation field: $`q_0` is a minimum of $`f_0`, of
+index $`0`, whose index goes up by one in the repelling direction $`t = 0`, and $`\pi` is a maximum
+of $`f_{\pi}`, of index $`1`, at the attracting end $`t = 1`. A transverse continuation has no
+trajectory raising the index
+({name}`TauCeti.IsTransverseContinuation.morseContinuationSlice_eq_empty`), so the continuation is
+not transverse.
 
-The rotating field uses a fixed adapted pseudo-gradient `X` and a variable rate `C`; up to the
-change of time by the factor `C`, this is the same as fixing the rate and scaling the space
-component by `1 / C`, as in a family `2 δ sin (2 (θ - r(t))) ∂_θ` with variable `δ`. For that
-explicit family on the universal cover the trajectory from `(π / 2, 0)` to `(π, 1)` is
-`TauCeti.exists_circleContinuationField_connection`. Its space component has eigenvalues `± 4 δ`
-at the critical points, whereas an adapted pseudo-gradient is linear with weights `± 1` in Morse
-charts, so it is not in general a continuation field between adapted pseudo-gradients, for which
-`TauCeti.IsTransverseContinuation` is stated. Here the trapping and continuity arguments are run for
-an arbitrary adapted `X`, of which only the sign at `π / 4`, a bound and a Lipschitz constant enter.
+The rotating field uses a fixed adapted pseudo-gradient $`X` and a variable rate $`C`; up to the
+change of time by the factor $`C`, this is the same as fixing the rate and scaling the space
+component by $`1 / C`, as in a family $`2 \delta \sin(2 (\theta - r(t))) \partial_\theta` with
+variable $`\delta`. For that explicit family on the universal cover the trajectory from
+$`(\pi / 2, 0)` to $`(\pi, 1)` is {name}`TauCeti.exists_circleContinuationField_connection`. Its
+space component has eigenvalues $`\pm 4 \delta` at the critical points, whereas an adapted
+pseudo-gradient is linear with weights $`\pm 1` in Morse charts, so it is not in general a
+continuation field between adapted pseudo-gradients, for which
+{name}`TauCeti.IsTransverseContinuation` is stated. Here the trapping and continuity arguments are
+run for an arbitrary adapted $`X`, of which only the sign at $`\pi / 4`, a bound and a Lipschitz
+constant enter.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_timeDependentFlowOf_circleRotatingContinuationField_eq`: for some rate, the flow of the
-  space component from the level `1/4` to the level `5/6` sends the minimum `π / 2` of `f_0` to the
-  maximum `π` of `f_π`.
-* `exists_nonempty_morseContinuationSlice_circleRotatingContinuationField`: for some rate there is a
-  continuation trajectory from the minimum `π / 2` of `f_0` to the maximum `π` of `f_π`.
-* `exists_not_isTransverseContinuation_circleRotatingContinuationField`: for some rate the rotating
-  continuation along the half-turn is not transverse.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_timeDependentFlowOf_circleRotatingContinuationField_eq)}`exists_timeDependentFlowOf_circleRotatingContinuationField_eq`:
+  for some rate, the flow of the space component from the level $`1/4` to the level $`5/6` sends the
+  minimum $`\pi / 2` of $`f_0` to the maximum $`\pi` of $`f_{\pi}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_nonempty_morseContinuationSlice_circleRotatingContinuationField)}`exists_nonempty_morseContinuationSlice_circleRotatingContinuationField`:
+  for some rate there is a continuation trajectory from the minimum $`\pi / 2` of $`f_0` to the
+  maximum $`\pi` of $`f_{\pi}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_not_isTransverseContinuation_circleRotatingContinuationField)}`exists_not_isTransverseContinuation_circleRotatingContinuationField`:
+  for some rate the rotating continuation along the half-turn is not transverse.
 
 ## References
 
@@ -103,19 +113,20 @@ section Lifted
 
 variable {w r : ℝ → ℝ}
 
-/-- On `[1/4, 5/6]` the factor `t (1 - t²)` is at least `1 / 5`. -/
+/-- On $`[1/4, 5/6]` the factor $`t (1 - t^2)` is at least $`1 / 5`. -/
 private theorem one_fifth_le_mul_one_sub_sq {t : ℝ} (ht : t ∈ Icc (1 / 4 : ℝ) (5 / 6)) :
     1 / 5 ≤ t * (1 - t ^ 2) := by
   nlinarith [mul_nonneg (sub_nonneg.2 ht.1) (sub_nonneg.2 ht.2), ht.1, ht.2]
 
-/-- The window `[1/4, 5/6]` lies in `(0, 1)`. -/
+/-- The window $`[1/4, 5/6]` lies in $`(0, 1)`. -/
 private theorem Icc_subset_Ioo_zero_one : Icc (1 / 4 : ℝ) (5 / 6) ⊆ Ioo 0 1 :=
   Icc_subset_Ioo (by norm_num) (by norm_num)
 
-/-- **Trapping.** Let `ρ(1/4) = 0` and `ρ(5/6) = 1`, and let the rate `C > 0` be so small that
-`π |ρ'| C < w (π / 4)` on `[1/4, 5/6]`. A solution of `θ' = (w (θ - π ρ(t)) / C) / (t (1 - t²))`
-with `θ(1/4) = π / 2` ends beyond `π` at the level `5/6`: its relative angle `θ - π ρ` can only
-cross `π / 4` upwards, so it stays at least `π / 4`. -/
+/-- *Trapping.* Let $`\rho(1/4) = 0` and $`\rho(5/6) = 1`, and let the rate $`C > 0` be so small
+that $`\pi |\rho'| C < w (\pi / 4)` on $`[1/4, 5/6]`. A solution of
+$`\theta' = (w (\theta - \pi \rho(t)) / C) / (t (1 - t^2))` with $`\theta(1/4) = \pi / 2` ends
+beyond $`\pi` at the level $`5/6`: its relative angle $`\theta - \pi \rho` can only cross $`\pi / 4`
+upwards, so it stays at least $`\pi / 4`. -/
 private theorem pi_lt_apply_five_div_six {ρ Θ : ℝ → ℝ} {C : ℝ}
     (hρ : ∀ t ∈ Icc (1 / 4 : ℝ) (5 / 6), HasDerivAt ρ (deriv ρ t) t)
     (hρw : ∀ t ∈ Icc (1 / 4 : ℝ) (5 / 6), π * |deriv ρ t| * C < w (π / 4)) (hC : 0 < C)
@@ -137,9 +148,10 @@ private theorem pi_lt_apply_five_div_six {ρ Θ : ℝ → ℝ} {C : ℝ}
   simp only [hρ₁, mul_one] at htrap
   linarith [Real.pi_pos]
 
-/-- **Small drift.** If `|w| ≤ L`, a solution of `θ' = (w (θ - r t) / C) / (t (1 - t²))` moves by
-at most `(5 L / C) (5/6 - 1/4)` between the levels `1/4` and `5/6`: by Grönwall's estimate, it
-stays that close to the constant solution of the zero field. -/
+/-- *Small drift.* If $`|w| \le L`, a solution of
+$`\theta' = (w(\theta - r(t)) / C) / (t (1 - t^2))` moves by at most $`(5 L / C) (5/6 - 1/4)`
+between the levels $`1/4` and $`5/6`: by Grönwall's estimate, it stays that close to the constant
+solution of the zero field. -/
 private theorem abs_sub_le_of_hasDerivAt {Θ : ℝ → ℝ} {C L : ℝ} (hC : 0 < C)
     (hL : ∀ y, |w y| ≤ L)
     (hΘ : ∀ t ∈ Ioo (0 : ℝ) 1, HasDerivAt Θ (w (Θ t - r t) / C / (t * (1 - t ^ 2))) t) :
@@ -156,11 +168,11 @@ private theorem abs_sub_le_of_hasDerivAt {Θ : ℝ → ℝ} {C L : ℝ} (hC : 0 
   rw [sub_self, abs_zero, NNReal.coe_zero, zero_div] at h
   simpa only [gronwallBound_K0, zero_add] using h
 
-/-- **The angle at the level `5/6` depends continuously on the rate.** For a family of solutions
-`Θ C` of `θ' = (w (θ - r t) / C) / (t (1 - t²))`, `C > 0`, all with the same value at the level
-`1/4`, the value at the level `5/6` is continuous in `C`, when `w` is Lipschitz and bounded: by
-Grönwall's estimate, since the fields at the rates `C` and `C'` differ by at most
-`L |1 / C' - 1 / C|`. -/
+/-- *The angle at the level $`5/6` depends continuously on the rate.* For a family of solutions
+$`\Theta C` of $`\theta' = (w(\theta - r(t)) / C) / (t (1 - t^2))`, $`C > 0`, all with the same
+value at the level $`1/4`, the value at the level $`5/6` is continuous in $`C`, when {lean}`w` is
+Lipschitz and bounded: by Grönwall's estimate, since the fields at the rates $`C` and $`C'` differ
+by at most $`L \left|1 / C' - 1 / C\right|`. -/
 private theorem continuousOn_apply_five_div_six {K : ℝ≥0} (hK : LipschitzWith K w) {L : ℝ}
     (hL : ∀ y, |w y| ≤ L) {Θ : ℝ → ℝ → ℝ} {θ₀ : ℝ} (hΘ₀ : ∀ C, 0 < C → Θ C (1 / 4) = θ₀)
     (hΘ : ∀ C, 0 < C → ∀ t ∈ Ioo (0 : ℝ) 1,
@@ -204,15 +216,17 @@ namespace IsAdaptedPseudoGradient
 
 variable {δ C : ℝ} {X : (θ : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) θ} {ρ : ℝ → ℝ}
 
-/-- A vector field on the circle read on `ℝ`: the value at `y` is `X y`, in the tangent line `ℝ`. -/
+/-- A vector field on the circle read on $`\mathbb{R}`: the value at {lean}`y` is {lean}`X y`, in
+the tangent line $`\mathbb{R}`. -/
 private noncomputable def liftField (X : (θ : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) θ) (y : ℝ) :
     ℝ :=
   X (y : AddCircle (2 * π))
 
-/-- **The lifted trajectory.** For a smooth field `X` on the circle, a smooth `ρ` and a rate
-`C > 0`, the flow of the space component of the rotating field along `π ρ`, from the level `1/4` to
-the level `t`, applied to `π / 2`, is the class of `θ(t)`, where `θ(1/4) = π / 2` and
-`θ' = (X (θ - π ρ(t)) / C) / (t (1 - t²))` on `(0, 1)`. -/
+/-- *The lifted trajectory.* For a smooth field {lean}`X` on the circle, a smooth {lean}`ρ` and a
+rate $`C > 0`, the flow of the space component of the rotating field along $`\pi \rho`, from the
+level $`1/4` to the level $`t`, applied to $`\pi / 2`, is the class of $`\theta(t)`, where
+$`\theta(1/4) = \pi / 2` and $`\theta' = (X (\theta - \pi \rho(t)) / C) / (t (1 - t^2))` on
+$`(0, 1)`. -/
 private theorem exists_lift_timeDependentFlowOf
     (hXs : ContMDiff 𝓘(ℝ) 𝓘(ℝ).tangent ∞
       fun θ ↦ (⟨θ, X θ⟩ : TangentBundle 𝓘(ℝ) (AddCircle (2 * π))))
@@ -262,8 +276,8 @@ private theorem exists_lift_timeDependentFlowOf
 variable (hδ : 0 < δ) (hX : IsAdaptedPseudoGradient (circleCosTwo δ 0) X)
 
 include hδ hX in
-/-- An adapted pseudo-gradient of `δ cos (2 θ)` points forwards at `π / 4`, from the maximum `0`
-to the minimum `π / 2`. -/
+/-- An adapted pseudo-gradient of $`\delta \cos (2 \theta)` points forwards at $`\pi / 4`, from the
+maximum $`0` to the minimum $`\pi / 2`. -/
 private theorem pos_liftField_pi_div_four : 0 < liftField X (π / 4) := by
   have hd := mvfderiv_circleCosTwo_coe δ 0 (π / 4)
   rw [sub_zero, show 2 * (π / 4) = π / 2 by ring, Real.sin_pi_div_two, mul_one] at hd
@@ -283,7 +297,7 @@ private theorem pos_liftField_pi_div_four : 0 < liftField X (π / 4) := by
   nlinarith
 
 include hX in
-/-- The lift `θ ↦ X θ` of the field to `ℝ` is Lipschitz and bounded. -/
+/-- The lift $`\theta \mapsto X \theta` of the field to $`\mathbb{R}` is Lipschitz and bounded. -/
 private theorem exists_lipschitzWith_liftField_and_bound :
     ∃ (K : ℝ≥0) (L : ℝ), LipschitzWith K (liftField X) ∧ ∀ y : ℝ, |liftField X y| ≤ L := by
   have hXr : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ fun θ : AddCircle (2 * π) ↦ (X θ : ℝ) :=
@@ -298,12 +312,13 @@ private theorem exists_lipschitzWith_liftField_and_bound :
   exact ⟨K, L, hK, fun y ↦ hL _ (mem_univ _)⟩
 
 include hδ hX in
-/-- **The trajectory from the minimum `π / 2` reaches the maximum `π`.** Let `X` be a
-pseudo-gradient adapted to `δ cos (2 θ)` with `δ > 0` and `ρ` smooth with `ρ(1/4) = 0` and
-`ρ(5/6) = 1`. For some rate `C > 0`, the time-dependent flow of the space component of the rotating
-continuation field along `π ρ`, from the time `U(1/4) / C` at which the base trajectory crosses the
-level `1/4` to the time `U(5/6) / C` at which it crosses the level `5/6`, sends the minimum
-`π / 2` of `δ cos (2 θ)` to the maximum `π` of `δ cos (2 (θ - π))`. -/
+/-- *The trajectory from the minimum $`\pi / 2` reaches the maximum $`\pi`.* Let {lean}`X` be a
+pseudo-gradient adapted to $`\delta \cos (2 \theta)` with $`\delta > 0` and {lean}`ρ` smooth with
+$`\rho(1/4) = 0` and $`\rho(5/6) = 1`. For some rate $`C > 0`, the time-dependent flow of the space
+component of the rotating continuation field along $`\pi \rho`, from the time $`U(1/4) / C` at which
+the base trajectory crosses the level $`1/4` to the time $`U(5/6) / C` at which it crosses the level
+$`5/6`, sends the minimum $`\pi / 2` of $`\delta \cos (2 \theta)` to the maximum $`\pi` of
+$`\delta \cos (2 (\theta - \pi))`. -/
 theorem exists_timeDependentFlowOf_circleRotatingContinuationField_eq (hρ : ContDiff ℝ ∞ ρ)
     (hρ₀ : ρ (1 / 4) = 0) (hρ₁ : ρ (5 / 6) = 1) :
     ∃ C > 0, timeDependentFlowOf
@@ -352,8 +367,9 @@ theorem exists_timeDependentFlowOf_circleRotatingContinuationField_eq (hρ : Con
   rw [show Θ C (5 / 6) = π from hgC] at hflow
   simpa [circleCosTwoMin_def, circleCosTwoMax_def] using hflow.symm
 
-/-- Along the half-turn `π ρ`, with `ρ = 0` for `t ≤ 1/3` and `ρ = 1` for `t ≥ 2/3`, the rotating
-field is a continuation field from the rotation of `X` by `0` to its rotation by `π`. -/
+/-- Along the half-turn $`\pi \rho`, with $`\rho = 0` for $`t \le 1/3` and $`\rho = 1` for
+$`t \ge 2/3`, the rotating field is a continuation field from the rotation of {lean}`X` by $`0` to
+its rotation by $`\pi`. -/
 private theorem isContinuationField_halfTurn (hρ₀ : ∀ t ≤ 1 / 3, ρ t = 0)
     (hρ₁ : ∀ t ≥ 2 / 3, ρ t = 1) (C : ℝ) :
     IsContinuationField (circleRotatedField X 0) (circleRotatedField X π) C
@@ -363,7 +379,7 @@ private theorem isContinuationField_halfTurn (hρ₀ : ∀ t ≤ 1 / 3, ρ t = 0
     (fun t ht ↦ by rw [hρ₁ t ht, mul_one]) C
 
 include hX in
-/-- For smooth `ρ`, the rotating field along the half-turn `π ρ` is smooth. -/
+/-- For smooth {lean}`ρ`, the rotating field along the half-turn $`\pi \rho` is smooth. -/
 private theorem contMDiff_halfTurn (hρ : ContDiff ℝ ∞ ρ) (C : ℝ) :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, circleRotatingContinuationField X (fun t ↦ π * ρ t) C z⟩ :
@@ -371,11 +387,12 @@ private theorem contMDiff_halfTurn (hρ : ContDiff ℝ ∞ ρ) (C : ℝ) :
   contMDiff_circleRotatingContinuationField hX.contMDiff ((contDiff_const (c := π)).mul hρ) C
 
 include hδ hX in
-/-- **A continuation trajectory from a minimum to a maximum.** Let `X` be a pseudo-gradient adapted
-to `δ cos (2 θ)` with `δ > 0` and `ρ` smooth with `ρ = 0` for `t ≤ 1/3` and `ρ = 1` for `t ≥ 2/3`.
-For some rate `C > 0`, the rotating continuation field along the half-turn `π ρ` has a trajectory
-from `(π / 2, 0)` to `(π, 1)`: from the minimum `π / 2` of `δ cos (2 θ)`, of index `0`, to the
-maximum `π` of `δ cos (2 (θ - π))`, of index `1`. -/
+/-- *A continuation trajectory from a minimum to a maximum.* Let {lean}`X` be a pseudo-gradient
+adapted to $`\delta \cos (2 \theta)` with $`\delta > 0` and {lean}`ρ` smooth with $`\rho = 0` for
+$`t \le 1/3` and $`\rho = 1` for $`t \ge 2/3`. For some rate $`C > 0`, the rotating continuation
+field along the half-turn $`\pi \rho` has a trajectory from $`(\pi / 2, 0)` to $`(\pi, 1)`: from the
+minimum $`\pi / 2` of $`\delta \cos (2 \theta)`, of index $`0`, to the maximum $`\pi` of
+$`\delta \cos (2 (\theta - \pi))`, of index $`1`. -/
 theorem exists_nonempty_morseContinuationSlice_circleRotatingContinuationField
     (hρ : ContDiff ℝ ∞ ρ) (hρ₀ : ∀ t ≤ 1 / 3, ρ t = 0) (hρ₁ : ∀ t ≥ 2 / 3, ρ t = 1) :
     ∃ C > 0, (morseContinuationSlice (circleRotatingContinuationField X (fun t ↦ π * ρ t) C)
@@ -416,12 +433,12 @@ theorem exists_nonempty_morseContinuationSlice_circleRotatingContinuationField
       (mvfderiv_eq_zero_iff.1 (mem_criticalPoints.1 (circleCosTwoMax_mem_criticalPoints δ π 0)))).2
 
 include hδ hX in
-/-- **Slice-wise Morse–Smale paths need not give transverse continuations.** Let `X` be a
-pseudo-gradient adapted to `δ cos (2 θ)` with `δ > 0` and `ρ` smooth with `ρ = 0` for `t ≤ 1/3`
-and `ρ = 1` for `t ≥ 2/3`. Every rotation of `X` is a Morse–Smale pseudo-gradient, but for some
-rate `C > 0` the rotating continuation along the half-turn `π ρ`, from the rotation of `X` by `0`
-to its rotation by `π`, is not transverse: it has a trajectory from a critical point of index `0` to
-one of index `1`. -/
+/-- *Slice-wise Morse–Smale paths need not give transverse continuations.* Let {lean}`X` be a
+pseudo-gradient adapted to $`\delta \cos (2 \theta)` with $`\delta > 0` and {lean}`ρ` smooth with
+$`\rho = 0` for $`t \le 1/3` and $`\rho = 1` for $`t \ge 2/3`. Every rotation of {lean}`X` is a
+Morse–Smale pseudo-gradient, but for some rate $`C > 0` the rotating continuation along the
+half-turn $`\pi \rho`, from the rotation of {lean}`X` by $`0` to its rotation by $`\pi`, is not
+transverse: it has a trajectory from a critical point of index $`0` to one of index $`1`. -/
 theorem exists_not_isTransverseContinuation_circleRotatingContinuationField
     (hρ : ContDiff ℝ ∞ ρ) (hρ₀ : ∀ t ≤ 1 / 3, ρ t = 0) (hρ₁ : ∀ t ≥ 2 / 3, ρ t = 1) :
     ∃ C > 0, ¬IsTransverseContinuation C (circleRotatingContinuationField X (fun t ↦ π * ρ t) C)

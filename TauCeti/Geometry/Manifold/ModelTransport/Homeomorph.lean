@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.HasGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the model space along a homeomorphism
 
-Following every chart of a charted space `M` on `H` with an open partial homeomorphism
-`e : OpenPartialHomeomorph H H'` defined on all of `H`, such as an open embedding, gives charts of
-`M` on `H'` (`OpenPartialHomeomorph.chartedSpaceComp`), whose chart at a point is the chart of `M`
-followed by `e` (`OpenPartialHomeomorph.chartAt_chartedSpaceComp`); its atlas consists of the
-charts of `M` followed by `e` (`OpenPartialHomeomorph.atlas_chartedSpaceComp`).
+Following every chart of a charted space $`M` on $`H` with an open partial homeomorphism $`e` (an
+{name}`OpenPartialHomeomorph` from $`H` to $`H'`) defined on all of $`H`, such as an open embedding,
+gives charts of $`M` on $`H'` ({forward}`OpenPartialHomeomorph.chartedSpaceComp`), whose chart at a
+point is the chart of $`M` followed by $`e`
+({forward}`OpenPartialHomeomorph.chartAt_chartedSpaceComp`); its atlas consists of the charts of
+$`M` followed by $`e` ({forward}`OpenPartialHomeomorph.atlas_chartedSpaceComp`).
 
-The case of a homeomorphism `Φ : H ≃ₜ H'` is `Homeomorph.chartedSpaceComp`, with
-`Homeomorph.chartAt_chartedSpaceComp` and `Homeomorph.atlas_chartedSpaceComp`;
-`Homeomorph.chartedSpaceComp_def` identifies it with the general construction.
+The case of a homeomorphism $`\Phi` (a {name}`Homeomorph` from $`H` to $`H'`) is
+{forward}`Homeomorph.chartedSpaceComp`, with {forward}`Homeomorph.chartAt_chartedSpaceComp` and
+{forward}`Homeomorph.atlas_chartedSpaceComp`; {forward}`Homeomorph.chartedSpaceComp_def` identifies
+it with the general construction.
 -/
 
 public section
@@ -30,22 +35,25 @@ variable {H : Type*} [TopologicalSpace H] {H' : Type*} [TopologicalSpace H']
 
 namespace OpenPartialHomeomorph
 
-/-- The charts of `M` modelled on `H'` obtained by following each chart of `M` with an open
-partial homeomorphism `e` of models defined on all of `H`: the composite charts
-`ChartedSpace.comp H' H M`, where `H` carries the single chart `e`. -/
+/-- The charts of {lean}`M` modelled on {lean}`H'` obtained by following each chart of {lean}`M`
+with an open partial homeomorphism {lean}`e` of models defined on all of {lean}`H`: the composite
+charts {name}`ChartedSpace.comp` applied to {lean}`H'`, {lean}`H` and {lean}`M`, where {lean}`H`
+carries the single chart {lean}`e`. -/
 @[instance_reducible]
 def chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] : ChartedSpace H' M :=
   letI := e.singletonChartedSpace he
   ChartedSpace.comp H' H M
 
-/-- The chart of `e.chartedSpaceComp he M` at `x` is the chart of `M` at `x` followed by `e`. -/
+/-- The chart of {lean}`e.chartedSpaceComp he M` at {lean}`x` is the chart of {lean}`M` at {lean}`x`
+followed by {lean}`e`. -/
 theorem chartAt_chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ)
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (x : M) :
     @chartAt H' _ M _ (e.chartedSpaceComp he M) x = chartAt H x ≫ₕ e := by
   rw [chartedSpaceComp, chartAt_comp, singletonChartedSpace_chartAt_eq]
 
-/-- The atlas of `e.chartedSpaceComp he M` consists of the charts of `M` followed by `e`. -/
+/-- The atlas of {lean}`e.chartedSpaceComp he M` consists of the charts of {lean}`M` followed by
+{lean}`e`. -/
 theorem atlas_chartedSpaceComp (e : OpenPartialHomeomorph H H') (he : e.source = univ)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     @atlas H' _ M _ (e.chartedSpaceComp he M) = (· ≫ₕ e) '' atlas H M := by
@@ -59,27 +67,29 @@ end OpenPartialHomeomorph
 
 namespace Homeomorph
 
-/-- The charts of `M` modelled on `H'` obtained by following each chart of `M` with a
-homeomorphism of models `Φ`: the composite charts `ChartedSpace.comp H' H M`, where `H` carries
-the single chart `Φ`. -/
+/-- The charts of {lean}`M` modelled on {lean}`H'` obtained by following each chart of {lean}`M`
+with a homeomorphism of models {lean}`Φ`: the composite charts {name}`ChartedSpace.comp` applied to
+{lean}`H'`, {lean}`H` and {lean}`M`, where {lean}`H` carries the single chart {lean}`Φ`. -/
 @[instance_reducible]
 def chartedSpaceComp (Φ : H ≃ₜ H') (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     ChartedSpace H' M :=
   Φ.toOpenPartialHomeomorph.chartedSpaceComp (by simp) M
 
-/-- The charts `Φ.chartedSpaceComp M` are the change of model along the open partial
-homeomorphism `Φ.toOpenPartialHomeomorph`, which is defined on all of `H`. -/
+/-- The charts {lean}`Φ.chartedSpaceComp M` are the change of model along the open partial
+homeomorphism {lean}`Φ.toOpenPartialHomeomorph`, which is defined on all of {lean}`H`. -/
 theorem chartedSpaceComp_def (Φ : H ≃ₜ H') (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     Φ.chartedSpaceComp M = Φ.toOpenPartialHomeomorph.chartedSpaceComp (by simp) M := by
   rw [chartedSpaceComp]
 
-/-- The chart of `Φ.chartedSpaceComp M` at `x` is the chart of `M` at `x` followed by `Φ`. -/
+/-- The chart of {lean}`Φ.chartedSpaceComp M` at {lean}`x` is the chart of {lean}`M` at {lean}`x`
+followed by {lean}`Φ`. -/
 theorem chartAt_chartedSpaceComp (Φ : H ≃ₜ H') {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (x : M) :
     @chartAt H' _ M _ (Φ.chartedSpaceComp M) x = chartAt H x ≫ₕ Φ.toOpenPartialHomeomorph :=
   Φ.toOpenPartialHomeomorph.chartAt_chartedSpaceComp _ x
 
-/-- The atlas of `Φ.chartedSpaceComp M` consists of the charts of `M` followed by `Φ`. -/
+/-- The atlas of {lean}`Φ.chartedSpaceComp M` consists of the charts of {lean}`M` followed by
+{lean}`Φ`. -/
 theorem atlas_chartedSpaceComp (Φ : H ≃ₜ H') (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] :
     @atlas H' _ M _ (Φ.chartedSpaceComp M) = (· ≫ₕ Φ.toOpenPartialHomeomorph) '' atlas H M :=

@@ -9,59 +9,69 @@ public import TauCeti.AlgebraicTopology.Singular.Empty
 public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.Geometry.Manifold.Morse.Bott.Homology
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing the level of a Morse–Bott submanifold of index zero
 
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f`, on the level
-`f = c`, along which the Morse index of `f` is `0`: the normal Hessian is positive definite, so
-`f` has a local minimum along the submanifold. Let `a < c < b` be such that the band `f⁻¹[a, b]` is
-compact and all its critical points lie on `i`. Write `M_t = {f ≤ t}`. Then the inclusion of pairs
-`(i(S), ∅) ⟶ (M_b, M_a)` induces isomorphisms on relative singular homology, in every degree and
-for every coefficient object of an abelian category with coproducts, so that
-`Hₙ(M_b, M_a) ≅ Hₙ(S)`: crossing the level adds a disjoint copy of the critical submanifold to the
-lower sublevel.
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function $`f`, on the level
+$`f = c`, along which the Morse index of $`f` is $`0`: the normal Hessian is positive definite, so
+$`f` has a local minimum along the submanifold. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and all its critical points lie on $`i`. Write $`M_t = \{f \le t\}`. Then
+the inclusion of pairs $`(i(S), \emptyset) \longrightarrow (M_b, M_a)` induces isomorphisms on
+relative singular homology, in every degree and for every coefficient object of an abelian category
+with coproducts, so that $`H_n(M_b, M_a) \cong H_n(S)`: crossing the level adds a disjoint copy of
+the critical submanifold to the lower sublevel.
 
 This is the index-zero case of Bott's identification of the relative homology across a critical
 level with the homology of the critical submanifold, shifted by the index and twisted by the
-orientation of the negative normal bundle. In index zero the negative normal bundle has rank `0`, so
-there is neither a shift nor a twist, and no Thom isomorphism is needed. For a function which is
+orientation of the negative normal bundle. In index zero the negative normal bundle has rank $`0`,
+so there is neither a shift nor a twist, and no Thom isomorphism is needed. For a function which is
 constant on a connected component of a manifold, the component is a critical submanifold of index
 zero; for an isolated nondegenerate local minimum the submanifold is a point.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `image_negativeDiscBundle_eq_range_of_manifoldMorseIndex_eq_zero`: in index zero a Morse–Bott
-  normal form carries the negative disc bundle onto the critical submanifold.
-* `exists_isIso_singularHomologyMap_range_of_manifoldMorseIndex_eq_zero`: for all small `ε > 0`,
-  the inclusion `(i(S), ∅) ⟶ (M_{c+ε}, M_{c-ε})` induces isomorphisms on relative homology.
-* `isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero`: the same for
-  `(i(S), ∅) ⟶ (M_b, M_a)`, for any band `f⁻¹[a, b]` around the level as above.
-* `singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero`: `Hₙ(S) ≅ Hₙ(M_b, M_a)`, induced by
-  `i` and the inclusion of pairs.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.image_negativeDiscBundle_eq_range_of_manifoldMorseIndex_eq_zero)}`image_negativeDiscBundle_eq_range_of_manifoldMorseIndex_eq_zero`:
+  in index zero a Morse–Bott normal form carries the negative disc bundle onto the critical
+  submanifold.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_range_of_manifoldMorseIndex_eq_zero)}`exists_isIso_singularHomologyMap_range_of_manifoldMorseIndex_eq_zero`:
+  for all small $`\varepsilon > 0`, the inclusion
+  $`(i(S), \emptyset) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})` induces isomorphisms
+  on relative homology.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero)}`isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero`:
+  the same for $`(i(S), \emptyset) \longrightarrow (M_b, M_a)`, for any band $`f^{-1}[a, b]` around
+  the level as above.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero)}`singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero`:
+  $`H_n(S) \cong H_n(M_b, M_a)`, induced by $`i` and the inclusion of pairs.
 
 ## The proof
 
 Choose a smooth fibre metric on the normal bundle
-(`TauCeti.SmoothEmbedding.nonempty_contMDiffRiemannianMetric_normalSpace`). For small `ε > 0` the
-inclusion of pairs `(M_{c-ε} ∪ Θ(D_ε), M_{c-ε}) ⟶ (M_{c+ε}, M_{c-ε})` induces isomorphisms on
-relative homology, where `D_ε` is the negative disc bundle and `Θ` a Morse–Bott normal form
-(`IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle`). The
-negative normal spaces have dimension the Morse index
-(`IsNondegenerateCriticalSubmanifold.finrank_negativeNormalSpace`), so in index zero `D_ε` is the
-zero section and `Θ(D_ε)` is the image of `i`, a compact set on the level `c`, disjoint from the
-closed set `M_{c-ε}`. Excising `M_{c-ε}`
-(`TopPair.isIso_singularHomologyMap_ofInclusionMap_union_of_disjoint`) leaves the homology of the
-image of `i`, which is homeomorphic to `S`. Finally the regular collars `f⁻¹[a, c - ε]` and
-`f⁻¹[c + ε, b]` carry no relative homology, so they can be cut off
-(`TauCeti.isIso_singularHomologyMap_ofInclusionMap_sublevelPair_iff`).
+({name}`TauCeti.SmoothEmbedding.nonempty_contMDiffRiemannianMetric_normalSpace`). For small
+$`\varepsilon > 0` the inclusion of pairs
+$`(M_{c-\varepsilon} \cup \Theta(D_{\varepsilon}), M_{c-\varepsilon}) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})`
+induces isomorphisms on relative homology, where $`D_{\varepsilon}` is the negative disc bundle and
+$`\Theta` a Morse–Bott normal form
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle`).
+The negative normal spaces have dimension the Morse index
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.finrank_negativeNormalSpace)}`IsNondegenerateCriticalSubmanifold.finrank_negativeNormalSpace`),
+so in index zero $`D_{\varepsilon}` is the zero section and $`\Theta(D_{\varepsilon})` is the image
+of $`i`, a compact set on the level $`c`, disjoint from the closed set $`M_{c-\varepsilon}`.
+Excising $`M_{c-\varepsilon}`
+({name}`TopPair.isIso_singularHomologyMap_ofInclusionMap_union_of_disjoint`) leaves the homology of
+the image of $`i`, which is homeomorphic to $`S`. Finally the regular collars
+$`f^{-1}[a, c - \varepsilon]` and $`f^{-1}[c + \varepsilon, b]` carry no relative homology, so they
+can be cut off ({name}`TauCeti.isIso_singularHomologyMap_ofInclusionMap_sublevelPair_iff`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
 -/
 
@@ -88,10 +98,10 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 namespace IsNondegenerateCriticalSubmanifold
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ S] in
-/-- **The negative disc bundle in index zero is the zero section.** If the Morse index of `f`
-vanishes along a nondegenerate critical submanifold `i`, the negative normal spaces are `0`, so for
-`ε ≥ 0` a Morse–Bott normal form `Θ` sending the zero section to `i` carries the negative disc
-bundle of size `ε` onto the image of `i`. -/
+/-- *The negative disc bundle in index zero is the zero section.* If the Morse index of {lean}`f`
+vanishes along a nondegenerate critical submanifold {lean}`i`, the negative normal spaces are $`0`,
+so for $`\varepsilon \ge 0` a Morse–Bott normal form {lean}`Θ` sending the zero section to {lean}`i`
+carries the negative disc bundle of size {lean}`ε` onto the image of {lean}`i`. -/
 theorem image_negativeDiscBundle_eq_range_of_manifoldMorseIndex_eq_zero {P : Type*}
     (hn : (∞ : ℕ∞ω) ≠ 0) (h : i.IsNondegenerateCriticalSubmanifold f)
     (hidx : ∀ s, manifoldMorseIndex I f (i s) = 0)
@@ -111,9 +121,9 @@ theorem image_negativeDiscBundle_eq_range_of_manifoldMorseIndex_eq_zero {P : Typ
   subst hv0
   exact ⟨s, (hΘi s).symm⟩
 
-/-- In index zero, crossing the level attaches the image of `i` to the lower sublevel: for a fibre
-metric chosen on the normal bundle, the negative disc bundle of
-`exists_isIso_singularHomologyMap_negativeDiscBundle` is the zero section. -/
+/-- In index zero, crossing the level attaches the image of {lean}`i` to the lower sublevel: for a
+fibre metric chosen on the normal bundle, the negative disc bundle of
+{name}`exists_isIso_singularHomologyMap_negativeDiscBundle` is the zero section. -/
 private theorem exists_isIso_singularHomologyMap_union_range [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -147,13 +157,16 @@ private theorem exists_isIso_singularHomologyMap_union_range [T2Space M]
     g.toRiemannianMetric hΘi hε.le] at hmε
   exact ⟨hmε.2.1, fun R n ↦ hmε.2.2 R n⟩
 
-/-- **The relative homology across the level of a Morse–Bott submanifold of index zero.** Let
-`i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, with `S` nonempty, `f = c` along `i`
-and Morse index `0` at every point of `i`. Then there is an `ε₀ > 0` such that for `0 < ε < ε₀`
-with the band `f⁻¹[c - ε, c + ε]` compact and all its critical points on `i`, the inclusion of
-pairs `(i(S), ∅) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms on relative singular homology,
-in every degree and for every coefficient object of an abelian category with coproducts. -/
+/-- *The relative homology across the level of a Morse–Bott submanifold of index zero.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` nonempty,
+$`f = c` along {lean}`i` and Morse index $`0` at every point of {lean}`i`. Then there is an
+$`\varepsilon_0 > 0` such that for $`0 < \varepsilon < \varepsilon_0` with the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and all its critical points on {lean}`i`, the
+inclusion of pairs
+$`(i(S), \emptyset) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` induces
+isomorphisms on relative singular homology, in every degree and for every coefficient object of an
+abelian category with coproducts. -/
 theorem exists_isIso_singularHomologyMap_range_of_manifoldMorseIndex_eq_zero [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -191,15 +204,16 @@ theorem exists_isIso_singularHomologyMap_range_of_manifoldMorseIndex_eq_zero [T2
   exact (congrArg IsIso ((congrArg (TopPair.singularHomologyMap · R n) hfac).trans
     (TopPair.singularHomologyMap_comp _ R _ n))).mpr (IsIso.comp_isIso' hexc (hiso R n))
 
-/-- **Crossing the level of a Morse–Bott submanifold of index zero adds a copy of the
-submanifold.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on
-a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with `S` nonempty,
-`f = c` along `i` and Morse index `0` at every point of `i`. Let `a < c < b` be such that the band
-`f⁻¹[a, b]` is compact and all its critical points lie on `i`.
+/-- *Crossing the level of a Morse–Bott submanifold of index zero adds a copy of the submanifold.*
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` nonempty,
+$`f = c` along {lean}`i` and Morse index $`0` at every point of {lean}`i`. Let $`a < c < b` be such
+that the band $`f^{-1}[a, b]` is compact and all its critical points lie on {lean}`i`.
 
-Then the inclusion of pairs `(i(S), ∅) ⟶ ({f ≤ b}, {f ≤ a})` induces isomorphisms on relative
-singular homology, in every degree and for every coefficient object of an abelian category with
-coproducts: `Hₙ({f ≤ b}, {f ≤ a})` is the singular homology of the image of `i`. -/
+Then the inclusion of pairs $`(i(S), \emptyset) \longrightarrow (\{f \le b\}, \{f \le a\})` induces
+isomorphisms on relative singular homology, in every degree and for every coefficient object of an
+abelian category with coproducts: $`H_n(\{f \le b\}, \{f \le a\})` is the singular homology of the
+image of {lean}`i`. -/
 theorem isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero
     [T2Space M] [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -238,14 +252,14 @@ theorem isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_ze
     (fun x hx ↦ hcrit ⟨hx.1, (by linarith [hx.2.1] : a ≤ f x), (by linarith [hx.2.2] : f x ≤ b)⟩)
     R n
 
-/-- **The relative homology across the level of a Morse–Bott submanifold of index zero is the
-homology of the submanifold.** Under the hypotheses of
-`isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero`, for `S` in the
-universe of `M`, `Hₙ(S) ≅ Hₙ({f ≤ b}, {f ≤ a})`, in every degree and for every coefficient object
-of an abelian category with coproducts. The forward map is induced by `i`, followed by the quotient
-map from absolute to relative homology of `(i(S), ∅)` and by the inclusion of pairs
-`(i(S), ∅) ⟶ ({f ≤ b}, {f ≤ a})`
-(`singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero_hom`). -/
+/-- *The relative homology across the level of a Morse–Bott submanifold of index zero is the
+homology of the submanifold.* Under the hypotheses of
+{name}`isIso_singularHomologyMap_range_sublevelPair_of_manifoldMorseIndex_eq_zero`, for {lean}`S` in
+the universe of {lean}`M`, $`H_n(S) \cong H_n(\{f \le b\}, \{f \le a\})`, in every degree and for
+every coefficient object of an abelian category with coproducts. The forward map is induced by
+{lean}`i`, followed by the quotient map from absolute to relative homology of $`(i(S), \emptyset)`
+and by the inclusion of pairs $`(i(S), \emptyset) \longrightarrow (\{f \le b\}, \{f \le a\})`
+({forward}`singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero_hom`). -/
 def singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero {S : Type u}
     [TopologicalSpace S] [ChartedSpace H' S] [IsManifold J ∞ S] {i : SmoothEmbedding J I ∞ S M}
     [T2Space M] [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
@@ -271,9 +285,10 @@ def singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero {S : Type u}
       (ContinuousMap.inclusion (range_subset_iff.2 fun s ↦ (hc s).trans_le hcb.le))
       fun _ hx ↦ hx.elim) R n) :)
 
-/-- The forward map of `singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero` is induced by
-`i : S → i(S)`, followed by the quotient map from absolute to relative homology of `(i(S), ∅)` and
-by the inclusion of pairs `(i(S), ∅) ⟶ ({f ≤ b}, {f ≤ a})`. -/
+/-- The forward map of {name}`singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero` is induced
+by $`i : S \to i(S)`, followed by the quotient map from absolute to relative homology of
+$`(i(S), \emptyset)` and by the inclusion of pairs
+$`(i(S), \emptyset) \longrightarrow (\{f \le b\}, \{f \le a\})`. -/
 @[reassoc]
 theorem singularHomologyIsoSublevelPairOfManifoldMorseIndexEqZero_hom {S : Type u}
     [TopologicalSpace S] [ChartedSpace H' S] [IsManifold J ∞ S] {i : SmoothEmbedding J I ∞ S M}

@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Chart.Basic
 public import TauCeti.Geometry.Manifold.Morse.Bott.Family
 public import TauCeti.Geometry.Manifold.Morse.Bott.Lemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Morse–Bott charts
 
 Every point of a Morse–Bott critical submanifold of a smooth function has a Morse–Bott chart
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_morseBottChart`): it is the
-normalized Morse–Bott lemma
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`,
-read as a single chart of the maximal atlas of `M`, with its normal coordinates rescaled by `√2`.
-So every critical point of a Morse–Bott function has one
-(`TauCeti.IsMorseBottFamily.nonempty_morseBottChart`).
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_morseBottChart`): it
+is the normalized Morse–Bott lemma
+{name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_normalized_morseBott_chart`,
+read as a single chart of the maximal atlas of $`M`, with its normal coordinates rescaled by
+$`\sqrt{2}`. So every critical point of a Morse–Bott function has one
+({forward}`TauCeti.IsMorseBottFamily.nonempty_morseBottChart`).
 
 ## Main declarations
 
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_morseBottChart`: every point
-  of a Morse–Bott critical submanifold of a smooth function has a Morse–Bott chart.
-* `TauCeti.IsMorseBottFamily.nonempty_morseBottChart`: every critical point of a Morse–Bott
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_morseBottChart`:
+  every point of a Morse–Bott critical submanifold of a smooth function has a Morse–Bott chart.
+* {forward}`TauCeti.IsMorseBottFamily.nonempty_morseBottChart`: every critical point of a Morse–Bott
   function has a Morse–Bott chart.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
 -/
 
@@ -54,9 +57,9 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
   {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace S] [ChartedSpace H' S]
   {i : SmoothEmbedding J 𝓘(ℝ, E) ∞ S M}
 
-/-- Coordinates `(b, y)` on `E' × ℝᵐ` in which `Σⱼ ±yⱼ²` is a diagonal quadratic form with
-weights `0` on the base and `±1` on the fibre: a basis of `E'` on the base and `√2 y` on the fibre,
-indexed by `Fin N` for any `N = dim E' + m`. -/
+/-- Coordinates $`(b, y)` on $`E' \times \mathbb{R}^m` in which $`\Sigma_j \pm y_j^2` is a diagonal
+quadratic form with weights $`0` on the base and $`\pm1` on the fibre: a basis of {lean}`E'` on the
+base and $`\sqrt{2} y` on the fibre, indexed by {lean}`Fin N` for any $`N = \dim E' + m`. -/
 private theorem exists_linearEquiv_weight [FiniteDimensional ℝ E'] {m N : ℕ}
     (hN : N = Module.finrank ℝ E' + m) (ind : ℕ) :
     ∃ (T : (E' × EuclideanSpace ℝ (Fin m)) ≃ₗ[ℝ] (Fin N → ℝ)) (w : Fin N → ℝ),
@@ -95,10 +98,10 @@ private theorem exists_linearEquiv_weight [FiniteDimensional ℝ E'] {m N : ℕ}
 
 namespace SmoothEmbedding.IsNondegenerateCriticalSubmanifold
 
-/-- **The Morse–Bott lemma as a chart of the maximal atlas.** Every point `i s` of a Morse–Bott
-critical submanifold of a function `f`, smooth near `i s`, has a Morse–Bott chart: a chart of the
-maximal atlas of `M`, centred at `i s`, in which `f y = f (i s) + (1/2) Σⱼ wⱼ (L (ψ y))ⱼ²` with
-weights `wⱼ ∈ {-1, 0, 1}`. -/
+/-- *The Morse–Bott lemma as a chart of the maximal atlas.* Every point {lean}`i s` of a Morse–Bott
+critical submanifold of a function {lean}`f`, smooth near {lean}`i s`, has a Morse–Bott chart: a
+chart of the maximal atlas of {lean}`M`, centred at {lean}`i s`, in which
+$`f y = f (i s) + (1/2) \Sigma_j w_j (L (\psi y))_j^2` with weights $`w_j \in \{-1, 0, 1\}`. -/
 theorem nonempty_morseBottChart (hi : i.IsNondegenerateCriticalSubmanifold f) (s : S)
     (hf : ∀ᶠ y in 𝓝 (i s), ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) ∞ f y) :
     Nonempty (MorseBottChart E f (i s)) := by
@@ -170,7 +173,7 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
   [∀ a, (J a).Boundaryless] {S : ι → Type*} [∀ a, TopologicalSpace (S a)]
   [∀ a, ChartedSpace (H' a) (S a)] {i : ∀ a, SmoothEmbedding (J a) 𝓘(ℝ, E) ∞ (S a) M}
 
-/-- **Every critical point of a Morse–Bott function has a Morse–Bott chart.** -/
+/-- *Every critical point of a Morse–Bott function has a Morse–Bott chart.* -/
 theorem IsMorseBottFamily.nonempty_morseBottChart (h : IsMorseBottFamily i f)
     (hx : x ∈ criticalPoints 𝓘(ℝ, E) f) : Nonempty (MorseBottChart E f x) := by
   obtain ⟨a, s, rfl⟩ := mem_iUnion.1 (h.criticalPoints_subset_iUnion_range hx)

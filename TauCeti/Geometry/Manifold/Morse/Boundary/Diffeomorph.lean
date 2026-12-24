@@ -9,74 +9,85 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Diffeomorph
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the integral Morse boundary under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds, `f` and `f'` Morse
-functions with `f' ∘ σ = f`, and `X`, `X'` pseudo-gradients adapted to `f` and `f'` which `σ`
-intertwines: `dσ (X y) = X' (σ y)`. Then `σ` carries every object of the integral Morse complex of
-`(f, X)` to the corresponding object of `(f', X')`, and this file proves that it does so
-compatibly with the signs.
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds, $`f` and $`f'`
+Morse functions with $`f' \circ \sigma = f`, and $`X`, $`X'` pseudo-gradients adapted to $`f` and
+$`f'` which $`\sigma` intertwines: $`d\sigma(X(y)) = X'(\sigma(y))`. Then $`\sigma` carries every
+object of the integral Morse complex of $`(f, X)` to the corresponding object of $`(f', X')`, and
+this file proves that it does so compatibly with the signs.
 
-* **Flows.** `σ` conjugates the flows, `Φ'_t ∘ σ = σ ∘ Φ_t`
-  (`TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph`, in
-  `TauCeti/Geometry/Manifold/Morse/PseudoGradient/Diffeomorph.lean`), so it carries stable and
-  unstable manifolds and the middle-level slices of trajectories to those of `(f', X')`.
-* **Morse charts.** A Morse chart `φ` for `f'` at `σ x` pulls back to the Morse chart `φ ∘ σ` for
-  `f` at `x`, with the same coordinates and weights (`TauCeti.MorseChart.pullback`, in
-  `TauCeti/Geometry/Manifold/Morse/Diffeomorph.lean`); if `X'` is linear in `φ`, then `X` is linear
-  in `φ ∘ σ`. The Morse indices of `f` at `x` and of `f'` at `σ x` agree.
-* **Frames and signs.** In the pulled-back charts, the unstable frames, the normal coordinates of
-  the stable manifolds and the comparison maps of `(f, X)` at `y` are those of `(f', X')` at
-  `σ y`, read through `dσ`. Hence the sign of the trajectory through `y`, for orientations
-  transported along the pulled-back charts, is the sign of the trajectory through `σ y`
-  (`TauCeti.IsAdaptedPseudoGradient.trajectorySign_pullback`), and the signed counts agree.
-* **The boundary.** Orientation data `𝔬'` for `(f', X')` pull back to orientation data for
-  `(f, X)` (`TauCeti.MorseOrientation.pullback`), and the bijection between the critical points
-  of `f` and of `f'` induced by `σ` (`TauCeti.criticalPointsEquivOfComp`) intertwines the two
-  integral Morse boundaries, over every ring of coefficients
-  (`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`).
+* *Flows.* $`\sigma` conjugates the flows, $`\Phi'_t \circ \sigma = \sigma \circ \Phi_t`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph`, in
+  {module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Diffeomorph`), so it carries stable and
+  unstable manifolds and the middle-level slices of trajectories to those of $`(f', X')`.
+* *Morse charts.* A Morse chart $`\varphi` for $`f'` at $`\sigma x` pulls back to the Morse chart
+  $`\varphi \circ \sigma` for $`f` at $`x`, with the same coordinates and weights
+  ({name}`TauCeti.MorseChart.pullback`, in {module}`TauCeti.Geometry.Manifold.Morse.Diffeomorph`);
+  if $`X'` is linear in $`\varphi`, then $`X` is linear in $`\varphi \circ \sigma`. The Morse
+  indices of $`f` at $`x` and of $`f'` at $`\sigma x` agree.
+* *Frames and signs.* In the pulled-back charts, the unstable frames, the normal coordinates of the
+  stable manifolds and the comparison maps of $`(f, X)` at $`y` are those of $`(f', X')` at
+  $`\sigma y`, read through $`d\sigma`. Hence the sign of the trajectory through $`y`, for
+  orientations transported along the pulled-back charts, is the sign of the trajectory through
+  $`\sigma y` ({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_pullback`), and the signed
+  counts agree.
+* *The boundary.* Orientation data $`\mathfrak{o}'` for $`(f', X')` pull back to orientation data
+  for $`(f, X)` ({forward}`TauCeti.MorseOrientation.pullback`), and the bijection between the
+  critical points of $`f` and of $`f'` induced by $`\sigma`
+  ({name}`TauCeti.criticalPointsEquivOfComp`) intertwines the two integral Morse boundaries, over
+  every ring of coefficients
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`).
 
-Taking `M' = M`, this applies to a symmetry `σ` of `(f, X)` fixing two critical points `p` and
-`q`: it permutes the trajectories from `p` to `q`, and a trajectory and its image have the same
-sign once the orientations are transported along `σ`. Comparing the transported orientations with
-the original ones in the same charts
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_map_negativeChange`) then relates the signs of
-two trajectories exchanged by `σ` through the effect of `σ` on the orientations of the unstable
-manifolds at `p` and at `q`, read off from the action of its derivative on the unstable frames at
-`p` and at `q` (`TauCeti.IsAdaptedPseudoGradient.trajectorySign_apply_eq_mul_mul_trajectorySign`).
-For instance, on the real projective plane with its moment function,
-the reflection negating the coordinate of the saddle fixes the three critical points, and for a
-pseudo-gradient invariant under it, it exchanges the two trajectories from the maximum to the
-saddle and the two from the saddle to the minimum.
+Taking $`M' = M`, this applies to a symmetry $`\sigma` of $`(f, X)` fixing two critical points $`p`
+and $`q`: it permutes the trajectories from $`p` to $`q`, and a trajectory and its image have the
+same sign once the orientations are transported along $`\sigma`. Comparing the transported
+orientations with the original ones in the same charts
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_map_negativeChange`) then relates the signs
+of two trajectories exchanged by $`\sigma` through the effect of $`\sigma` on the orientations of
+the unstable manifolds at $`p` and at $`q`, read off from the action of its derivative on the
+unstable frames at $`p` and at $`q`
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_apply_eq_mul_mul_trajectorySign`). For
+instance, on the real projective plane with its moment function, the reflection negating the
+coordinate of the saddle fixes the three critical points, and for a pseudo-gradient invariant under
+it, it exchanges the two trajectories from the maximum to the saddle and the two from the saddle to
+the minimum.
 
 ## Main definitions
 
-* `TauCeti.MorseOrientation.pullback`: the pullback of orientation data along a diffeomorphism
-  intertwining the pseudo-gradients.
+* {forward}`TauCeti.MorseOrientation.pullback`: the pullback of orientation data along a
+  diffeomorphism intertwining the pseudo-gradients.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `preimage_morseTrajectorySlice_diffeomorph`: the diffeomorphism carries the slices of
-  trajectories to those of `(f', X')`.
-* `trajectoryComparison_pullback`: the comparison maps agree.
-* `trajectorySign_pullback`, `signedTrajectoryCount_pullback`: so do the signs of the trajectories
-  and their signed counts.
-* `signedMorseBoundaryCoeff_pullback`, `domLCongr_comp_signedMorseBoundary_pullback`: the
-  diffeomorphism intertwines the integral Morse boundaries.
-* `trajectorySign_apply_eq_mul_mul_trajectorySign`: a symmetry fixing `p` and `q`, acting on the
-  orientations of the unstable manifolds at `p` and `q` by signs `up` and `uq`, multiplies the
-  sign of each trajectory from `p` to `q` by `up * uq`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.preimage_morseTrajectorySlice_diffeomorph)}`preimage_morseTrajectorySlice_diffeomorph`:
+  the diffeomorphism carries the slices of trajectories to those of $`(f', X')`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_pullback)}`trajectoryComparison_pullback`:
+  the comparison maps agree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_pullback)}`trajectorySign_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount_pullback)}`signedTrajectoryCount_pullback`:
+  so do the signs of the trajectories and their signed counts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_pullback)}`signedMorseBoundaryCoeff_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback)}`domLCongr_comp_signedMorseBoundary_pullback`:
+  the diffeomorphism intertwines the integral Morse boundaries.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_apply_eq_mul_mul_trajectorySign)}`trajectorySign_apply_eq_mul_mul_trajectorySign`:
+  a symmetry fixing $`p` and $`q`, acting on the orientations of the unstable manifolds at $`p` and
+  $`q` by signs $`u_p` and $`u_q`, multiplies the sign of each trajectory from $`p` to $`q` by
+  $`u_p u_q`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds and the signs
   of flow lines).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -116,9 +127,9 @@ theorem pullback_negativeExtend : (φ.pullback hf).negativeExtend = φ.negativeE
   · exact (coord_negativeExtend_of_not_weight_neg (φ.pullback hf) c hi).trans
       (coord_negativeExtend_of_not_weight_neg φ c hi).symm
 
-/-- **The target orientation pulls back.** Transporting the orientation `oq` of the coordinates of
-negative weight of `φ` to the pullback, by recasting its index type, recasts the target orientation
-of the trajectories ending at the centre. -/
+/-- *The target orientation pulls back.* Transporting the orientation {lean}`oq` of the coordinates
+of negative weight of {lean}`φ` to the pullback, by recasting its index type, recasts the target
+orientation of the trajectories ending at the centre. -/
 theorem trajectoryTargetOrientation_pullback {p : M}
     (oq : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f' (σ x))))
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + 1)
@@ -137,10 +148,11 @@ namespace MorseOrientation
 
 variable (hσX : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ y (X y) = X' (σ y))
 
-/-- **The pullback of orientation data along a diffeomorphism.** If `f' ∘ σ = f` and `σ` carries
-`X` to `X'`, orientation data `𝔬'` for `(f', X')` give orientation data for `(f, X)`: at a critical
-point `p` of `f`, the pullback of the Morse chart of `𝔬'` at `σ p`, with the orientation of `𝔬'`
-at `σ p`, its index type recast along the equality of the Morse indices. -/
+/-- *The pullback of orientation data along a diffeomorphism.* If $`f' \circ \sigma = f` and
+{lean}`σ` carries {lean}`X` to {lean}`X'`, orientation data {lean}`𝔬'` for $`(f', X')` give
+orientation data for $`(f, X)`: at a critical point $`p` of {lean}`f`, the pullback of the Morse
+chart of {lean}`𝔬'` at $`\sigma p`, with the orientation of {lean}`𝔬'` at $`\sigma p`, its index
+type recast along the equality of the Morse indices. -/
 -- The body is exposed: the type of `orientation` depends on `chart`, and stating
 -- `pullback_orientation` needs `(𝔬'.pullback hf hσX).chart` to reduce to the pulled-back charts.
 @[expose]
@@ -161,7 +173,7 @@ theorem pullback_chart (p : criticalPoints 𝓘(ℝ, E) f) :
     (𝔬'.pullback hf hσX).chart p = (𝔬'.chart (criticalPointsEquivOfComp hf p)).pullback hf :=
   rfl
 
-/-- The orientations of the pullback are those of `𝔬'`, with their index types recast. -/
+/-- The orientations of the pullback are those of {lean}`𝔬'`, with their index types recast. -/
 @[simp]
 theorem pullback_orientation (p : criticalPoints 𝓘(ℝ, E) f) :
     (𝔬'.pullback hf hσX).orientation p = Orientation.reindex ℝ _
@@ -170,9 +182,9 @@ theorem pullback_orientation (p : criticalPoints 𝓘(ℝ, E) f) :
   rfl
 
 open scoped Classical in
-/-- **Reversing orientations commutes with the pullback**: pulling back the orientations of `𝔬'`
-reversed at the critical points of `S` gives the pulled-back orientations reversed at the critical
-points that `σ` carries into `S`. -/
+/-- *Reversing orientations commutes with the pullback*: pulling back the orientations of {lean}`𝔬'`
+reversed at the critical points of {lean}`S` gives the pulled-back orientations reversed at the
+critical points that {lean}`σ` carries into {lean}`S`. -/
 theorem pullback_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f')) [DecidablePred (· ∈ S)] :
     (𝔬'.reverse S).pullback hf hσX =
       (𝔬'.pullback hf hσX).reverse (criticalPointsEquivOfComp hf ⁻¹' S) := by
@@ -198,8 +210,9 @@ include hσX
 /-! ### Trajectories -/
 
 include hf in
-/-- **`σ` carries trajectories to trajectories**: the middle-level slice of the trajectories of `X`
-from `p` to `q` is the preimage of the slice of the trajectories of `X'` from `σ p` to `σ q`. -/
+/-- *{lean}`σ` carries trajectories to trajectories*: the middle-level slice of the trajectories of
+{lean}`X` from {lean}`p` to {lean}`q` is the preimage of the slice of the trajectories of {lean}`X'`
+from {lean}`σ p` to {lean}`σ q`. -/
 theorem preimage_morseTrajectorySlice_diffeomorph (p q : M) :
     σ ⁻¹' hX'.morseTrajectorySlice (σ p) (σ q) = hX.morseTrajectorySlice p q := by
   ext y
@@ -208,8 +221,8 @@ theorem preimage_morseTrajectorySlice_diffeomorph (p q : M) :
   simp only [mem_preimage, ← hf, comp_apply]
 
 include hf in
-/-- The middle-level slice of the trajectories of `X'` from `σ p` to `σ q` is the image under `σ`
-of that of `X` from `p` to `q`. -/
+/-- The middle-level slice of the trajectories of {lean}`X'` from {lean}`σ p` to {lean}`σ q` is the
+image under {lean}`σ` of that of {lean}`X` from {lean}`p` to {lean}`q`. -/
 theorem image_morseTrajectorySlice_diffeomorph (p q : M) :
     σ '' hX.morseTrajectorySlice p q = hX'.morseTrajectorySlice (σ p) (σ q) := by
   rw [← preimage_morseTrajectorySlice_diffeomorph hf hX hX' hσX]
@@ -220,7 +233,8 @@ theorem image_morseTrajectorySlice_diffeomorph (p q : M) :
 variable {x : M} {φ : MorseChart E f' (σ x)}
 
 include hf in
-/-- The times of linear forward flow of `y` in the pullback of `φ` are those of `σ y` in `φ`. -/
+/-- The times of linear forward flow of {lean}`y` in the pullback of {lean}`φ` are those of
+{lean}`σ y` in {lean}`φ`. -/
 theorem linearForwardTimes_pullback (y : M) :
     hX.linearForwardTimes (φ.pullback hf) y = hX'.linearForwardTimes φ (σ y) := by
   ext T
@@ -230,7 +244,8 @@ theorem linearForwardTimes_pullback (y : M) :
   simp only [flow_apply_diffeomorph hX hX' hσX, comp_apply, mem_preimage]
 
 include hf in
-/-- The times of linear backward flow of `y` in the pullback of `φ` are those of `σ y` in `φ`. -/
+/-- The times of linear backward flow of {lean}`y` in the pullback of {lean}`φ` are those of
+{lean}`σ y` in {lean}`φ`. -/
 theorem linearBackwardTimes_pullback (y : M) :
     hX.linearBackwardTimes (φ.pullback hf) y = hX'.linearBackwardTimes φ (σ y) := by
   ext T
@@ -239,17 +254,18 @@ theorem linearBackwardTimes_pullback (y : M) :
     MorseChart.pullback_linearFlow]
   simp only [flow_apply_diffeomorph hX hX' hσX, comp_apply, mem_preimage]
 
-/-- In the pullback of a chart, the chart composed with the time-`t` map of the flow of `X` is the
-chart composed with the time-`t` map of the flow of `X'`, composed with `σ`. -/
+/-- In the pullback of a chart, the chart composed with the time-{lean}`t` map of the flow of
+{lean}`X` is the chart composed with the time-{lean}`t` map of the flow of {lean}`X'`, composed with
+{lean}`σ`. -/
 private theorem toChart_comp_flow_pullback (t : ℝ) :
     (φ.pullback hf).toChart ∘ hX.flow t = (φ.toChart ∘ hX'.flow t) ∘ σ := by
   ext y
   simp [flow_apply_diffeomorph hX hX' hσX]
 
 include hf in
-/-- In the pullback of a chart, the differential at `y` of the chart composed with the time-`t` map
-of the flow of `X` is the differential at `σ y` of the chart composed with the time-`t` map of the
-flow of `X'`, read through `dσ`. -/
+/-- In the pullback of a chart, the differential at {lean}`y` of the chart composed with the
+time-{lean}`t` map of the flow of {lean}`X` is the differential at {lean}`σ y` of the chart composed
+with the time-{lean}`t` map of the flow of {lean}`X'`, read through $`d\sigma`. -/
 private theorem mfderiv_toChart_comp_flow_pullback_apply (t : ℝ) (y : M)
     (w : TangentSpace 𝓘(ℝ, E) y) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ((φ.pullback hf).toChart ∘ hX.flow t) y w =
@@ -262,9 +278,9 @@ variable (hφ : ∀ y ∈ φ.toChart.source,
     fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 include hφ
 
-/-- **The normal coordinates pull back.** At a point `y` of `W^s(x)`, the normal coordinates of
-the stable manifold in the pullback of `φ` are those of `W'^s(σ x)` at `σ y` in `φ`, read through
-`dσ`. -/
+/-- *The normal coordinates pull back.* At a point {lean}`y` of $`W^s(x)`, the normal coordinates of
+the stable manifold in the pullback of {lean}`φ` are those of $`W'^s(\sigma x)` at {lean}`σ y` in
+{lean}`φ`, read through $`d\sigma`. -/
 theorem stableNormal_pullback_apply {y : M} (hy : y ∈ hX.flow.stableSet x)
     (w : TangentSpace 𝓘(ℝ, E) y) :
     hX.stableNormal (φ.pullback hf) y w =
@@ -278,8 +294,9 @@ theorem stableNormal_pullback_apply {y : M} (hy : y ∈ hX.flow.stableSet x)
     mfderiv_toChart_comp_flow_pullback_apply hf hX hX' hσX,
     MorseChart.pullback_negativeCoord, stableNormal_apply hφ hT]
 
-/-- **The unstable frame pulls back.** At a point `y` of `W^u(x)`, `dσ` carries the unstable frame
-of `W^u(x)` in the pullback of `φ` to that of `W'^u(σ x)` at `σ y` in `φ`. -/
+/-- *The unstable frame pulls back.* At a point {lean}`y` of $`W^u(x)`, $`d\sigma` carries the
+unstable frame of $`W^u(x)` in the pullback of {lean}`φ` to that of $`W'^u(\sigma x)` at {lean}`σ y`
+in {lean}`φ`. -/
 theorem mfderiv_unstableFrame_pullback (hf' : IsMorse 𝓘(ℝ, E) f') {y : M}
     (hy : y ∈ hX.flow.unstableSet x) (c : {i // φ.weight i < 0} → ℝ) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ y (hX.unstableFrame (φ.pullback hf) y c) =
@@ -299,9 +316,10 @@ theorem mfderiv_unstableFrame_pullback (hf' : IsMorse 𝓘(ℝ, E) f') {y : M}
 
 omit hφ
 
-/-- **The comparison maps pull back.** At a point `y` of a trajectory of `X` from `p` to `q`, the
-comparison map in the pullbacks of Morse charts `φp` at `σ p` and `φq` at `σ q` is the comparison
-map of `X'` in `φp` and `φq` at `σ y`. -/
+/-- *The comparison maps pull back.* At a point {lean}`y` of a trajectory of {lean}`X` from
+{lean}`p` to {lean}`q`, the comparison map in the pullbacks of Morse charts {lean}`φp` at
+{lean}`σ p` and {lean}`φq` at {lean}`σ q` is the comparison map of {lean}`X'` in {lean}`φp` and
+{lean}`φq` at {lean}`σ y`. -/
 theorem trajectoryComparison_pullback (hf' : IsMorse 𝓘(ℝ, E) f') {p q : M}
     {φp : MorseChart E f' (σ p)} {φq : MorseChart E f' (σ q)}
     (hφp : ∀ y ∈ φp.toChart.source,
@@ -336,9 +354,9 @@ variable {p q : M} {φp : MorseChart E f' (σ p)} {φq : MorseChart E f' (σ q)}
 
 include hφp hφq
 
-/-- **Signs of trajectories pull back.** The sign of the trajectory of `X` through `y`, for the
-pullbacks of the Morse charts `φp` and `φq` and the orientations `op` and `oq` transported to them,
-is the sign of the trajectory of `X'` through `σ y`. -/
+/-- *Signs of trajectories pull back.* The sign of the trajectory of {lean}`X` through {lean}`y`,
+for the pullbacks of the Morse charts {lean}`φp` and {lean}`φq` and the orientations {lean}`op` and
+{lean}`oq` transported to them, is the sign of the trajectory of {lean}`X'` through {lean}`σ y`. -/
 theorem trajectorySign_pullback (hf' : IsMorse 𝓘(ℝ, E) f') {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) :
     hX.trajectorySign (φp.pullback hf) (φq.pullback hf)
@@ -363,9 +381,10 @@ theorem trajectorySign_pullback (hf' : IsMorse 𝓘(ℝ, E) f') {y : M}
       rwa [hC]
     rw [trajectorySign_of_not_bijective hb', trajectorySign_of_not_bijective hb]
 
-/-- **Signed counts pull back.** The number of trajectories of `X` from `p` to `q` counted with
-their signs, in the pullbacks of the Morse charts `φp` and `φq` and for the orientations `op` and
-`oq` transported to them, is the signed count of the trajectories of `X'` from `σ p` to `σ q`. -/
+/-- *Signed counts pull back.* The number of trajectories of {lean}`X` from {lean}`p` to {lean}`q`
+counted with their signs, in the pullbacks of the Morse charts {lean}`φp` and {lean}`φq` and for the
+orientations {lean}`op` and {lean}`oq` transported to them, is the signed count of the trajectories
+of {lean}`X'` from {lean}`σ p` to {lean}`σ q`. -/
 theorem signedTrajectoryCount_pullback (hf' : IsMorse 𝓘(ℝ, E) f') :
     hX.signedTrajectoryCount (φp.pullback hf) (φq.pullback hf)
         (Orientation.reindex ℝ _ (finCongr (φp.manifoldMorseIndex_eq_of_comp hf).symm) op)
@@ -386,9 +405,9 @@ omit hφp hφq op oq hpq
 variable (𝔬' : MorseOrientation f' X') (hf' : IsMorse 𝓘(ℝ, E) f')
 include hf'
 
-/-- **The boundary coefficients pull back.** The coefficient of `q` in the integral Morse boundary
-of `p`, for the orientation data pulled back from `𝔬'`, is the coefficient of `σ q` in the
-boundary of `σ p` for `𝔬'`. -/
+/-- *The boundary coefficients pull back.* The coefficient of {lean}`q` in the integral Morse
+boundary of {lean}`p`, for the orientation data pulled back from {lean}`𝔬'`, is the coefficient of
+{lean}`σ q` in the boundary of {lean}`σ p` for {lean}`𝔬'`. -/
 theorem signedMorseBoundaryCoeff_pullback (p q : criticalPoints 𝓘(ℝ, E) f) :
     hX.signedMorseBoundaryCoeff (𝔬'.pullback hf hσX) p q =
       hX'.signedMorseBoundaryCoeff 𝔬' (criticalPointsEquivOfComp hf p)
@@ -408,10 +427,10 @@ theorem signedMorseBoundaryCoeff_pullback (p q : criticalPoints 𝓘(ℝ, E) f) 
       signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one]
     simpa [← hp, ← hq] using hpq
 
-/-- **Naturality of the integral Morse boundary.** The bijection between the critical points of
-`f` and of `f'` given by `σ` intertwines the Morse boundary of `(f, X)`, for the orientation data
-pulled back from `𝔬'`, with the Morse boundary of `(f', X')` for `𝔬'`, over every ring of
-coefficients. -/
+/-- *Naturality of the integral Morse boundary.* The bijection between the critical points of
+{lean}`f` and of {lean}`f'` given by {lean}`σ` intertwines the Morse boundary of $`(f, X)`, for the
+orientation data pulled back from {lean}`𝔬'`, with the Morse boundary of $`(f', X')` for {lean}`𝔬'`,
+over every ring of coefficients. -/
 theorem domLCongr_comp_signedMorseBoundary_pullback (R : Type*) [Ring R] :
     (Finsupp.domLCongr (criticalPointsEquivOfComp hf)).toLinearMap ∘ₗ
         hX.signedMorseBoundary (𝔬'.pullback hf hσX)
@@ -432,9 +451,9 @@ section Symmetry
 
 variable [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
 
-/-- At a critical point `p`, a change of negative coordinates `N` from the chart of `𝔬` at `p` to
-the chart of `𝔬` at `c = p` which agrees with `L` through the unstable frames transports the
-orientation of `𝔬` at `p` as `L` does. -/
+/-- At a critical point {lean}`p`, a change of negative coordinates {lean}`N` from the chart of
+{lean}`𝔬` at {lean}`p` to the chart of {lean}`𝔬` at $`c = p` which agrees with {lean}`L` through the
+unstable frames transports the orientation of {lean}`𝔬` at {lean}`p` as {lean}`L` does. -/
 private theorem map_orientation_eq_units_smul_reindex (hX : IsAdaptedPseudoGradient f X)
     (hf' : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrientation f X) {p c : criticalPoints 𝓘(ℝ, E) f}
     (hc : c = p)
@@ -456,12 +475,14 @@ private theorem map_orientation_eq_units_smul_reindex (hX : IsAdaptedPseudoGradi
     hX.injective_unstableFrame_of_mem (𝔬.coord_mfderiv_chart c) hf' hc (hN v)
   rw [hNL, hu, finCongr_refl, Orientation.reindex_refl, Equiv.refl_apply]
 
-/-- **Signs of trajectories under a symmetry.** Let `σ` be a diffeomorphism of `M` preserving `f`
-and `X` and fixing the critical points `p` and `q`, where `ind p = ind q + 1`. Suppose that the
-derivative of `σ` acts on the unstable frames of the orientation data `𝔬` at `p` and at `q` through
-linear isomorphisms `Lp` and `Lq` of the coordinates of negative weight, which multiply the
-orientations of `𝔬` at `p` and at `q` by the signs `up` and `uq`. Then the sign of the image under
-`σ` of a trajectory from `p` to `q` is `up * uq` times the sign of the trajectory. -/
+/-- *Signs of trajectories under a symmetry.* Let {lean}`σ` be a diffeomorphism of {lean}`M`
+preserving {lean}`f` and {lean}`X` and fixing the critical points {lean}`p` and {lean}`q`, where
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`. Suppose that the derivative of {lean}`σ` acts
+on the unstable frames of the orientation data {lean}`𝔬` at {lean}`p` and at {lean}`q` through
+linear isomorphisms {lean}`Lp` and {lean}`Lq` of the coordinates of negative weight, which multiply
+the orientations of {lean}`𝔬` at {lean}`p` and at {lean}`q` by the signs {name}`up` and {lean}`uq`.
+Then the sign of the image under {lean}`σ` of a trajectory from {lean}`p` to {lean}`q` is
+{lean}`up * uq` times the sign of the trajectory. -/
 theorem trajectorySign_apply_eq_mul_mul_trajectorySign (hX : IsAdaptedPseudoGradient f X)
     (hf' : IsMorse 𝓘(ℝ, E) f) (σ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) (hσf : f ∘ σ = f)
     (hσX : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ y (X y) = X (σ y)) (𝔬 : MorseOrientation f X)

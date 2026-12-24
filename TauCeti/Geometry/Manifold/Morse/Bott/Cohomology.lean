@@ -13,61 +13,71 @@ public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 public import TauCeti.Topology.VectorBundle.Thom.Isomorphism
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent
 import TauCeti.Topology.VectorBundle.Thom.Attachment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology across the level of a Morse–Bott critical submanifold
 
-Let `f` be a smooth function on a boundaryless manifold `M`, in the quadratic normal form
-`f = c - s + t` on a tube `W` around a critical submanifold on the level `c`, and write
-`M_t = {f ≤ t}`. Crossing the level attaches the negative disc bundle
-`{x ∈ W | t x = 0, s x ≤ ε}` to `M_{c-ε}`
-(`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`). Suppose that this negative disc
-bundle is parametrized by the disc bundle `D_ρ(V)` of a fibre gauge `ρ` on a real vector bundle
-`V → B` of rank `r`: a map `g` restricting to a closed embedding of `D_ρ(V)` onto it and carrying
-the sphere bundle `S_ρ(V)` onto its boundary `{t = 0, s = ε}`. This file computes the relative
-cohomology `Hⁿ(M_{c+ε}, M_{c-ε})` from these data, which is Bott's description of the contribution
-of a critical submanifold of index `r`: the cohomology of the base, shifted up by the index.
+Let $`f` be a smooth function on a boundaryless manifold $`M`, in the quadratic normal form
+$`f = c - s + t` on a tube $`W` around a critical submanifold on the level $`c`, and write
+$`M_t = \{f \le t\}`. Crossing the level attaches the negative disc bundle
+$`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` to $`M_{c-\varepsilon}`
+({name}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`). Suppose that this negative
+disc bundle is parametrized by the disc bundle $`D_{\rho}(V)` of a fibre gauge $`\rho` on a real
+vector bundle $`V \to B` of rank $`r`: a map $`g` restricting to a closed embedding of
+$`D_{\rho}(V)` onto it and carrying the sphere bundle $`S_{\rho}(V)` onto its boundary
+$`\{t = 0,\ s = \varepsilon\}`. This file computes the relative cohomology
+$`H^n(M_{c+\varepsilon}, M_{c-\varepsilon})` from these data, which is Bott's description of the
+contribution of a critical submanifold of index $`r`: the cohomology of the base, shifted up by the
+index.
 
-* The map of pairs `(D_ρ(V), S_ρ(V)) ⟶ (M_{c+ε}, M_{c-ε})` induced by `g` is an isomorphism on
-  relative singular cohomology with arbitrary coefficients, in every degree
-  (`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`), so
-  `Hⁿ(M_{c+ε}, M_{c-ε}) ≅ Hⁿ(V, V₀)` for the Thom pair of `V`
-  (`TauCeti.nonempty_singularCohomology_sublevelPair_iso_thomPair`). These are the cohomological
-  forms of `TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle` and
-  `TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`.
-* For a commutative ring `K`, a Thom class `u ∈ Hʳ(V, V₀; K)` and a `K`-module `N`, the Thom
-  isomorphism `a ↦ π^*a ⌣ u` (`TauCeti.thomMap`) then gives
-  `Hᵖ⁺ʳ(M_{c+ε}, M_{c-ε}; N) ≅ Hᵖ(B; N)` in every degree `p`
-  (`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`).
-* Such a Thom class exists with no orientation when `2 = 0` in `K`, as for `K = ZMod 2`
-  (`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`),
-  and for every commutative ring `K`, in particular for `ℤ`, when `V` is oriented
-  (`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_vectorBundleOrientation`).
-* For a non-orientable negative bundle and a ring in which `2 ≠ 0` the cohomology of the base must
-  be twisted by the orientation local system `o(V)`: for every commutative ring `K` and every
-  `K`-module `N`, for instance `K = N = ℤ`,
-  `Hᵖ⁺ʳ(M_{c+ε}, M_{c-ε}; K, N) ≅ Hᵖ(B; o(V) ⊗ K, N)` with no orientation of `V`
-  (`nonempty_singularCohomology_sublevelPair_iso_twistedCohomology_signLocalSystem`).
+* The map of pairs
+  $`(D_{\rho}(V), S_{\rho}(V)) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})` induced by
+  $`g` is an isomorphism on relative singular cohomology with arbitrary coefficients, in every
+  degree ({forward}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`),
+  so $`H^n(M_{c+\varepsilon}, M_{c-\varepsilon}) \cong H^n(V, V_0)` for the Thom pair of $`V`
+  ({forward}`TauCeti.nonempty_singularCohomology_sublevelPair_iso_thomPair`). These are the
+  cohomological forms of
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Homology")}`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Homology")}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`.
+* For a commutative ring $`K`, a Thom class $`u \in H^r(V, V_0; K)` and a $`K`-module $`N`, the Thom
+  isomorphism $`a \mapsto \pi^* a \smile u` ({name}`TauCeti.thomMap`) then gives
+  $`H^{p+r}(M_{c+\varepsilon}, M_{c-\varepsilon}; N) \cong H^p(B; N)` in every degree $`p`
+  ({forward}`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`).
+* Such a Thom class exists with no orientation when $`2 = 0` in $`K`, as for
+  {forward_lean}`K = ZMod 2`
+  ({forward}`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`),
+  and for every commutative ring $`K`, in particular for $`\mathbb{Z}`, when $`V` is oriented
+  ({forward (full := TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_vectorBundleOrientation)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_vectorBundleOrientation`).
+* For a non-orientable negative bundle and a ring in which $`2 \ne 0` the cohomology of the base
+  must be twisted by the orientation local system $`o(V)`: for every commutative ring $`K` and every
+  $`K`-module $`N`, for instance $`K = N = \mathbb{Z}`,
+  $`H^{p+r}(M_{c+\varepsilon}, M_{c-\varepsilon}; K, N) \cong H^p(B; o(V) \otimes K, N)` with no
+  orientation of $`V`
+  ({forward (full := TauCeti.nonempty_singularCohomology_sublevelPair_iso_twistedCohomology_signLocalSystem)}`nonempty_singularCohomology_sublevelPair_iso_twistedCohomology_signLocalSystem`).
 
 The Thom isomorphism in cohomology holds over every commutative ring and for every module of
 coefficients, so the oriented statement gives the integral cohomology across the level of a
 critical submanifold whose negative bundle is oriented, for instance a complex vector bundle.
 
-The base `B` is compact, since `g` embeds the disc bundle, which contains the zero section, as a
-closed subset of the compact set `{x ∈ W | s x + 2 t x ≤ 2ε}`
-(`TauCeti.compactSpace_of_isClosedEmbedding_gaugeDiscBundle`); the Thom isomorphism is used over a
-compact base (`TauCeti.thomEquivOfCompactSpace`). Its twisted form holds over any base
-(`nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem`, in the namespace
-`TauCeti.VectorBundleOrientationCover`). Both forms hold with the base, the fibres and the ring in
-any common universe, so every statement here takes the manifold, the base, the model fibre and the
-ring in one universe `u`.
+The base $`B` is compact, since $`g` embeds the disc bundle, which contains the zero section, as a
+closed subset of the compact set $`\{x \in W \mid s(x) + 2 t(x) \le 2\varepsilon\}`
+({name}`TauCeti.compactSpace_of_isClosedEmbedding_gaugeDiscBundle`); the Thom isomorphism is used
+over a compact base ({name}`TauCeti.thomEquivOfCompactSpace`). Its twisted form holds over any base
+({name (full := TauCeti.VectorBundleOrientationCover.nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem)}`nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`). Both forms hold with the base, the
+fibres and the ring in any common universe, so every statement here takes the manifold, the base,
+the model fibre and the ring in one universe $`u`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Theorem 10.4.
 -/
 
@@ -90,14 +100,16 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   {ρ : TotalSpace F V → ℝ} {g : TotalSpace F V → M}
 
-/-- **The relative cohomology across a Morse–Bott critical level is that of the disc-sphere pair of
-the negative bundle.** Under the hypotheses of
-`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`, where `g` restricts
-to a closed embedding of the disc bundle `D_ρ(V)` onto the negative disc bundle
-`{x ∈ W | t x = 0, s x ≤ ε}` of the quadratic normal form `f = c - s + t`, carrying the sphere
-bundle `S_ρ(V)` onto `{x ∈ W | t x = 0, s x = ε}`, the map of pairs
-`(D_ρ(V), S_ρ(V)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induced by `g` is an isomorphism on relative
-singular cohomology, with arbitrary coefficients, in every degree. -/
+/-- *The relative cohomology across a Morse–Bott critical level is that of the disc-sphere pair of
+the negative bundle.* Under the hypotheses of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Homology")}`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`,
+where {lean}`g` restricts to a closed embedding of the disc bundle $`D_{\rho}(V)` onto the negative
+disc bundle $`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` of the quadratic normal form
+$`f = c - s + t`, carrying the sphere bundle $`S_{\rho}(V)` onto
+$`\{x \in W \mid t(x) = 0,\ s(x) = \varepsilon\}`, the map of pairs
+$`(D_{\rho}(V), S_{\rho}(V)) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induced by {lean}`g` is an isomorphism on relative singular cohomology, with arbitrary coefficients,
+in every degree. -/
 theorem exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -127,12 +139,12 @@ theorem exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle
     (fun v hv ↦ apply_le_sub_iff_mem_gaugeSphereBundle hf (injOn_iff_injective.2 hg.injective) hgD
       hgS hv) r G
 
-/-- **The relative cohomology across a Morse–Bott critical level is that of the Thom pair of the
-negative bundle.** Under the hypotheses of
-`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, the relative
-singular cohomology `Hⁿ({f ≤ c + ε}, {f ≤ c - ε})` is isomorphic to the relative cohomology
-`Hⁿ(V, V₀)` of the Thom pair of `V`, `V₀` the complement of the zero section, with arbitrary
-coefficients. -/
+/-- *The relative cohomology across a Morse–Bott critical level is that of the Thom pair of the
+negative bundle.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, the relative
+singular cohomology $`H^n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` is isomorphic to
+the relative cohomology $`H^n(V, V_0)` of the Thom pair of {lean}`V`, $`V_0` the complement of the
+zero section, with arbitrary coefficients. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_thomPair
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -161,13 +173,14 @@ theorem nonempty_singularCohomology_sublevelPair_iso_thomPair
     (asIso (TopPair.singularCohomologyMap (R := R) (k := k) (M := N)
       (gaugeDiscSpherePairMap hρ) n)).symm⟩
 
-/-- **Across a Morse–Bott level the relative cohomology is the shifted cohomology of the critical
-submanifold.** Under the hypotheses of
-`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
-negative disc bundle of the quadratic normal form `f = c - s + t` is parametrized by the disc
-bundle of a real vector bundle `V → B` of rank `r`, let `u` be a Thom class of `V` with
-coefficients in a commutative ring `K`. Then
-`Hᵖ⁺ʳ({f ≤ c + ε}, {f ≤ c - ε}; N) ≅ Hᵖ(B; N)` for every `K`-module `N` and every degree `p`. -/
+/-- *Across a Morse–Bott level the relative cohomology is the shifted cohomology of the critical
+submanifold.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
+negative disc bundle of the quadratic normal form $`f = c - s + t` is parametrized by the disc
+bundle of a real vector bundle $`V \to B` of rank $`r`, let {lean}`u` be a Thom class of {lean}`V`
+with coefficients in a commutative ring {lean}`K`. Then
+$`H^{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; N) \cong H^p(B; N)` for every
+{lean}`K`-module {lean}`N` and every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -197,13 +210,14 @@ theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isTho
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Across a Morse–Bott level the relative cohomology in characteristic two is the shifted
-cohomology of the critical submanifold, with no orientation.** Under the hypotheses of
-`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
-negative disc bundle of the quadratic normal form `f = c - s + t` is parametrized by the disc
-bundle of a real vector bundle `V → B` of rank `r`, let `K` be a commutative ring in which
-`2 = 0`, such as `ZMod 2`. Then `Hᵖ⁺ʳ({f ≤ c + ε}, {f ≤ c - ε}; N) ≅ Hᵖ(B; N)` for every
-`K`-module `N` and every degree `p`. -/
+/-- *Across a Morse–Bott level the relative cohomology in characteristic two is the shifted
+cohomology of the critical submanifold, with no orientation.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
+negative disc bundle of the quadratic normal form $`f = c - s + t` is parametrized by the disc
+bundle of a real vector bundle $`V \to B` of rank $`r`, let {lean}`K` be a commutative ring in which
+$`2 = 0`, such as {lean}`ZMod 2`. Then
+$`H^{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; N) \cong H^p(B; N)` for every
+{lean}`K`-module {lean}`N` and every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -229,13 +243,14 @@ theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_e
   nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass hfs hW hs ht hs₀
     ht₀ hf hdir φ hφs hφt hφ₁ hφ₀ hε hK hcompact hcrit hρ hg hgD hgS hu N p
 
-/-- **Across a Morse–Bott level with oriented negative bundle the relative cohomology is the
-shifted cohomology of the critical submanifold.** Under the hypotheses of
-`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
-negative disc bundle of the quadratic normal form `f = c - s + t` is parametrized by the disc
-bundle of an oriented real vector bundle `V → B` of rank `r`, for every commutative ring `K`,
-for instance `ℤ`, `Hᵖ⁺ʳ({f ≤ c + ε}, {f ≤ c - ε}; N) ≅ Hᵖ(B; N)` for every `K`-module `N` and every
-degree `p`. -/
+/-- *Across a Morse–Bott level with oriented negative bundle the relative cohomology is the shifted
+cohomology of the critical submanifold.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
+negative disc bundle of the quadratic normal form $`f = c - s + t` is parametrized by the disc
+bundle of an oriented real vector bundle $`V \to B` of rank $`r`, for every commutative ring
+{lean}`K`, for instance $`\mathbb{Z}`,
+$`H^{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; N) \cong H^p(B; N)` for every
+{lean}`K`-module {lean}`N` and every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_vectorBundleOrientation
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -261,14 +276,15 @@ theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_vecto
   nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass hfs hW hs ht hs₀
     ht₀ hf hdir φ hφs hφt hφ₁ hφ₀ hε hK hcompact hcrit hρ hg hgD hgS hu N p
 
-/-- **Across a Morse–Bott level the relative cohomology is the shifted cohomology of the critical
-submanifold twisted by the orientation of the negative bundle.** Under the hypotheses of
-`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
-negative disc bundle of the quadratic normal form `f = c - s + t` is parametrized by the disc
-bundle of a real vector bundle `V → B` of rank `r`, orientable or not, with orientation local
-system `o(V)` (`TauCeti.VectorBundleOrientationCover.signLocalSystem`), let `K` be a commutative
-ring and `N` a `K`-module, for instance `K = N = ℤ`. Then
-`Hᵖ⁺ʳ({f ≤ c + ε}, {f ≤ c - ε}; K, N) ≅ Hᵖ(B; o(V) ⊗ K, N)` in every degree `p`. -/
+/-- *Across a Morse–Bott level the relative cohomology is the shifted cohomology of the critical
+submanifold twisted by the orientation of the negative bundle.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularCohomologyMap_sublevelPair_of_negativeDiscBundle`, where the
+negative disc bundle of the quadratic normal form $`f = c - s + t` is parametrized by the disc
+bundle of a real vector bundle $`V \to B` of rank $`r`, orientable or not, with orientation local
+system $`o(V)` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), let {lean}`K` be a
+commutative ring and {lean}`N` a {lean}`K`-module, for instance $`K = N = \mathbb{Z}`. Then
+$`H^{p+r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K, N) \cong H^p(B; o(V) \otimes K, N)`
+in every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_twistedCohomology_signLocalSystem
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)

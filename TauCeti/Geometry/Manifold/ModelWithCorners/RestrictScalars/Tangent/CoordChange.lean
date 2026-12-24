@@ -9,32 +9,40 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent coordinate changes after restriction of scalars
 
-Let `E` be a normed space over two fields `𝕜` and `𝕜'`, compatibly: every `𝕜'`-linear endomorphism
-of `E` is `𝕜`-linear (`LinearMap.CompatibleSMul E E 𝕜 𝕜'`), as scalar towers provide. A boundaryless
-model `I` over `𝕜'` and its scalar restriction `I.restrictScalars 𝕜` have the same extended charts
-(`ModelWithCorners.extChartAt_restrictScalars`), so on the overlap of two charts their tangent
-coordinate changes are the derivatives of the same chart transition over the two fields. For a
-manifold with `C¹` structures `IsManifold I 1 M` and `IsManifold (I.restrictScalars 𝕜) 1 M`, the
-tangent coordinate change for `I.restrictScalars 𝕜` is therefore the one for `I` with scalars
-restricted to `𝕜`, and in particular it is `𝕜'`-linear.
+Let $`E` be a normed space over two fields $`\mathbb{k}` and $`\mathbb{k}'`, compatibly: every
+$`\mathbb{k}'`-linear endomorphism of $`E` is $`\mathbb{k}`-linear
+({name}`LinearMap.CompatibleSMul`), as scalar towers provide. A boundaryless model $`I` over
+$`\mathbb{k}'` and its restriction to $`\mathbb{k}` ({name}`ModelWithCorners.restrictScalars`) have
+the same extended charts ({name}`ModelWithCorners.extChartAt_restrictScalars`), so on the overlap
+of two charts their tangent coordinate changes are the derivatives of the same chart transition
+over the two fields. For a manifold $`M` with $`C^1` structures ({name}`IsManifold`) for both $`I`
+and its restriction to $`\mathbb{k}`, the tangent coordinate change for the restricted model is
+therefore the one for $`I` with scalars restricted to $`\mathbb{k}`, and in particular it is
+$`\mathbb{k}'`-linear.
 
-The main example is a complex manifold modelled on a boundaryless model `I`, regarded as a real
-manifold modelled on `I.restrictScalars ℝ`: its real tangent coordinate changes are complex linear.
-For the self models, `modelWithCornersSelf_restrictScalars` identifies `𝓘(𝕜', E).restrictScalars 𝕜`
-with `𝓘(𝕜, E)`.
+The main example is a complex manifold modelled on a boundaryless model $`I`, regarded as a real
+manifold modelled on the restriction of $`I` to $`\mathbb{R}`: its real tangent coordinate changes
+are complex linear. For the self models, {name}`modelWithCornersSelf_restrictScalars` identifies
+the restriction of $`\mathcal{I}(\mathbb{k}', E)` to $`\mathbb{k}` with
+$`\mathcal{I}(\mathbb{k}, E)`.
 
 ## Main results
 
-* `ModelWithCorners.tangentCoordChange_restrictScalars`: on the overlap of two charts, the tangent
-  coordinate change for `I.restrictScalars 𝕜` is that for `I` with scalars restricted to `𝕜`.
-* `ModelWithCorners.tangentCoordChange_smul`: on the overlap of two charts, the tangent coordinate
-  change for `I.restrictScalars 𝕜` is `𝕜'`-linear.
-* `TauCeti.tangentCoordChange_modelWithCornersSelf_restrictScalars_apply`: for the self models,
-  the tangent coordinate changes for `𝓘(𝕜, E)` and `𝓘(𝕜', E)` agree on chart overlaps.
+* {forward}`ModelWithCorners.tangentCoordChange_restrictScalars`: on the overlap of two charts, the
+  tangent coordinate change for the restriction of $`I` to $`\mathbb{k}` is that for $`I` with
+  scalars restricted to $`\mathbb{k}`.
+* {forward}`ModelWithCorners.tangentCoordChange_smul`: on the overlap of two charts, the tangent
+  coordinate change for the restriction of $`I` to $`\mathbb{k}` is $`\mathbb{k}'`-linear.
+* {forward}`TauCeti.tangentCoordChange_modelWithCornersSelf_restrictScalars_apply`: for the self
+  models, the tangent coordinate changes for $`\mathcal{I}(\mathbb{k}, E)` and
+  $`\mathcal{I}(\mathbb{k}', E)` agree on chart overlaps.
 -/
 
 public section
@@ -52,11 +60,11 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
 
 variable (𝕜)
 
-/-- On the overlap of the charts at `x` and `y`, the tangent coordinate change for the scalar
-restriction `I.restrictScalars 𝕜` of a boundaryless model `I` over `𝕜'` is the tangent coordinate
-change for `I`, with scalars restricted to `𝕜`: both are the derivative of the same chart
-transition. For instance, the tangent coordinate changes of a complex manifold, regarded as a real
-manifold, are complex linear. -/
+/-- On the overlap of the charts at {lean}`x` and {lean}`y`, the tangent coordinate change for the
+scalar restriction {lean}`I.restrictScalars 𝕜` of a boundaryless model {lean}`I` over {lean}`𝕜'` is
+the tangent coordinate change for {lean}`I`, with scalars restricted to {lean}`𝕜`: both are the
+derivative of the same chart transition. For instance, the tangent coordinate changes of a complex
+manifold, regarded as a real manifold, are complex linear. -/
 theorem tangentCoordChange_restrictScalars {x y z : M}
     (h : z ∈ (chartAt H x).source ∩ (chartAt H y).source) :
     tangentCoordChange (I.restrictScalars 𝕜) x y z =
@@ -70,8 +78,9 @@ theorem tangentCoordChange_restrictScalars {x y z : M}
     hasFDerivWithinAt_univ] at h₁ h₂
   exact h₂.unique ((TauCeti.hasFDerivAtFilter_restrictScalars_iff 𝕜).2 h₁)
 
-/-- On the overlap of the charts at `x` and `y`, the tangent coordinate change for the scalar
-restriction `I.restrictScalars 𝕜` of a boundaryless model `I` over `𝕜'` is `𝕜'`-linear. -/
+/-- On the overlap of the charts at {lean}`x` and {lean}`y`, the tangent coordinate change for the
+scalar restriction {lean}`I.restrictScalars 𝕜` of a boundaryless model {lean}`I` over {lean}`𝕜'` is
+{lean}`𝕜'`-linear. -/
 theorem tangentCoordChange_smul {x y z : M}
     (h : z ∈ (chartAt H x).source ∩ (chartAt H y).source) (c : 𝕜') (w : E) :
     tangentCoordChange (I.restrictScalars 𝕜) x y z (c • w) =
@@ -88,9 +97,9 @@ variable (𝕜 : Type*) {𝕜' : Type*} [NontriviallyNormedField 𝕜] [Nontrivi
   [LinearMap.CompatibleSMul E E 𝕜 𝕜'] {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(𝕜', E) 1 M] [IsManifold 𝓘(𝕜, E) 1 M]
 
-/-- For the self models, on the overlap of the charts at `x` and `y`, the tangent coordinate
-change for `𝓘(𝕜, E)` is the one for `𝓘(𝕜', E)`. For instance, the real tangent coordinate changes
-of a complex manifold are the complex ones. -/
+/-- For the self models, on the overlap of the charts at {lean}`x` and {lean}`y`, the tangent
+coordinate change for $`\mathcal{I}(\mathbb{k}, E)` is the one for $`\mathcal{I}(\mathbb{k}', E)`.
+For instance, the real tangent coordinate changes of a complex manifold are the complex ones. -/
 theorem tangentCoordChange_modelWithCornersSelf_restrictScalars_apply {x y z : M}
     (h : z ∈ (chartAt E x).source ∩ (chartAt E y).source) (v : E) :
     tangentCoordChange 𝓘(𝕜, E) x y z v = tangentCoordChange 𝓘(𝕜', E) x y z v := by

@@ -9,82 +9,91 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.NegativeBlock
 public import TauCeti.Geometry.Manifold.Morse.Bott.Transition
 import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
 import TauCeti.Geometry.Manifold.Morse.Bott.Thom.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic maps of two Morse–Bott normal forms
 
-Let `i : S → M` be a compact nondegenerate critical submanifold of a smooth function `f` on a
-boundaryless manifold, with a smooth fibre metric `g` on its normal bundle `ν`, and let `Θ₀` and
-`Θ₁` be two Morse–Bott normal forms of `f` along `i`: partial diffeomorphisms from a neighbourhood
-of the zero section of `ν` to `M`, sending `0_s` to `i s`, with `f (Θ v) = c + ½ Hessₛ (v, v)`.
-Crossing the level `c`, each attaches the negative disc bundle `D_ε` through its characteristic
-map `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`).
+Let $`i : S \to M` be a compact nondegenerate critical submanifold of a smooth function $`f` on a
+boundaryless manifold, with a smooth fibre metric $`g` on its normal bundle $`\nu`, and let
+$`\Theta_0` and $`\Theta_1` be two Morse–Bott normal forms of $`f` along $`i`: partial
+diffeomorphisms from a neighbourhood of the zero section of $`\nu` to $`M`, sending $`0_s` to
+$`i(s)`, with $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. Crossing the level
+$`c`, each attaches the negative disc bundle $`D_{\varepsilon}` through its characteristic map
+$`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`).
 
-Let `L` be the vertical linearization of the transition `Θ₀⁻¹ ∘ Θ₁` along the zero section
-(`TauCeti.verticalLinearization`). Near the zero section, `Θ₁` is homotopic to `v ↦ Θ₀ (L v)`
-through maps along which `f` is constant at each point
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_homotopy_normalForm_verticalLinearization`).
-This file restricts that homotopy to the small negative disc bundles. For all small `ε > 0`, the
-map `v ↦ Θ₀ (L v)` is again continuous on `D_ε` and in the normal form
-`f (Θ₀ (L v)) = c + ½ Hessₛ (v, v)` there, so it has a characteristic map as well, and the
-characteristic maps of `Θ₁` and of `v ↦ Θ₀ (L v)` are homotopic as maps of pairs
-(`exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Along the homotopy `f` keeps its
-value, so `D_ε` stays below the level `c` and `S_ε` stays on the level `c - ε` (in the namespace
-`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`,
-`nonempty_homotopy_negativeDiscCharacteristicMap_of_homotopy`). Hence the two characteristic maps
-induce the same maps on relative singular homology and cohomology, by
-`TopPair.Homotopy.congr_singularHomologyMap` and
-`TopPair.Homotopy.congr_singularCohomologyMap`.
+Let $`L` be the vertical linearization of the transition $`\Theta_0^{-1} \circ \Theta_1` along the
+zero section ({name}`TauCeti.verticalLinearization`). Near the zero section, $`\Theta_1` is
+homotopic to $`v \mapsto \Theta_0(L(v))` through maps along which $`f` is constant at each point
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_homotopy_normalForm_verticalLinearization`).
+This file restricts that homotopy to the small negative disc bundles. For all small
+$`\varepsilon > 0`, the map $`v \mapsto \Theta_0(L(v))` is again continuous on $`D_{\varepsilon}`
+and in the normal form $`f(\Theta_0(L(v))) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there, so
+it has a characteristic map as well, and the characteristic maps of $`\Theta_1` and of
+$`v \mapsto \Theta_0(L(v))` are homotopic as maps of pairs
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization)}`exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Along the
+homotopy $`f` keeps its value, so $`D_{\varepsilon}` stays below the level $`c` and
+$`S_{\varepsilon}` stays on the level $`c - \varepsilon` (in the namespace
+{name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`,
+{name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.nonempty_homotopy_negativeDiscCharacteristicMap_of_homotopy)}`nonempty_homotopy_negativeDiscCharacteristicMap_of_homotopy`).
+Hence the two characteristic maps induce the same maps on relative singular homology and cohomology,
+by {name}`TopPair.Homotopy.congr_singularHomologyMap` and
+{name}`TopPair.Homotopy.congr_singularCohomologyMap`.
 
-This is the first stage of Milnor's comparison of the cells attached by two Morse charts
-(*Morse Theory*, Lemma 3.6), carried out over a critical submanifold: it replaces the second normal
-form `Θ₁` by the first one composed with a fibrewise linear map that preserves the normal Hessian
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_verticalLinearization`), and which is
-continuous on the total space (`TauCeti.continuous_verticalLinearization_symm_comp`).
+This is the first stage of Milnor's comparison of the cells attached by two Morse charts (_Morse
+Theory_, Lemma 3.6), carried out over a critical submanifold: it replaces the second normal form
+$`\Theta_1` by the first one composed with a fibrewise linear map that preserves the normal Hessian
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_verticalLinearization`), and
+which is continuous on the total space ({name}`TauCeti.continuous_verticalLinearization_symm_comp`).
 
 The second stage computes the effect of such a linear map on homology across the level
-(`exists_singularHomologyMap_negativeDiscCharacteristicMap_comp_eq`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.NegativeBlock`). Together they compare the two normal
-forms on homology. Suppose that the negative normal spaces of `g` form a vector bundle `ν⁻` of
-rank `r`, with local frames, and let `A` be the negative block of `L`, the fibrewise automorphism
-`v ↦ P⁻ (L v)` of `ν⁻` where `P⁻` projects onto `ν⁻` along the positive normal bundle
-(`negativeBlockContinuousLinearEquiv`). Then for all small `ε > 0` the characteristic maps `χ₀`
-and `χ₁` of `Θ₀` and `Θ₁` satisfy
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_negativeDiscCharacteristicMap_comp_eq)}`exists_singularHomologyMap_negativeDiscCharacteristicMap_comp_eq`,
+in {module}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.NegativeBlock`). Together they compare the two
+normal forms on homology. Suppose that the negative normal spaces of $`g` form a vector bundle
+$`\nu^-` of rank $`r`, with local frames, and let $`A` be the negative block of $`L`, the fibrewise
+automorphism $`v \mapsto P^- (L v)` of $`\nu^-` where $`P^-` projects onto $`\nu^-` along the
+positive normal bundle
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`).
+Then for all small $`\varepsilon > 0` the characteristic maps $`\chi_0` and $`\chi_1` of $`\Theta_0`
+and $`\Theta_1` satisfy
 
-`(χ₁)_* = j_* ≫ A_* ≫ j_*⁻¹ ≫ (χ₀)_*`
+$`(\chi_1)_* = j_* \gg A_* \gg j_*^{-1} \gg (\chi_0)_*`
 
 on relative singular homology, with coefficients in any abelian category with coproducts, where
-`j : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion into the Thom pair (`TauCeti.gaugeDiscSpherePairMap`),
-an isomorphism on homology, and `A_*` is induced by the map of Thom pairs of `A`
-(`TauCeti.thomPairMapOfFiberwise`)
-(`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`); dually,
-`(χ₁)^* = (χ₀)^* ≫ (j^*)⁻¹ ≫ A^* ≫ j^*` on relative singular cohomology
-(`exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`). So on homology two
-normal forms attach `D_ε` in the same way up to the action of a bundle automorphism of `ν⁻` on its
-Thom pair, which the Thom isomorphism computes. No orientation of `ν⁻` is assumed, and `A` need not
-preserve the disc bundles `D_ε`.
+$`j : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the inclusion into the
+Thom pair ({name}`TauCeti.gaugeDiscSpherePairMap`), an isomorphism on homology, and $`A_*` is
+induced by the map of Thom pairs of $`A` ({name}`TauCeti.thomPairMapOfFiberwise`)
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`);
+dually, $`(\chi_1)^* = (\chi_0)^* \gg (j^*)^{-1} \gg A^* \gg j^*` on relative singular cohomology
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`).
+So on homology two normal forms attach $`D_{\varepsilon}` in the same way up to the action of a
+bundle automorphism of $`\nu^-` on its Thom pair, which the Thom isomorphism computes. No
+orientation of $`\nu^-` is assumed, and $`A` need not preserve the disc bundles $`D_{\varepsilon}`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`: for all small `ε > 0`
-  the characteristic maps of `Θ₁` and of `Θ₀ ∘ L` are homotopic as maps of pairs.
-* `continuous_negativeBlockContinuousLinearEquiv_verticalLinearization_symm_comp`: the negative
-  block of `L` is continuous on the total space of `ν⁻`.
-* `exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`: for all small
-  `ε > 0` the characteristic maps of `Θ₁` and `Θ₀` differ on homology by the map of Thom pairs of
-  the negative block of `L`.
-* `exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`: the same on
-  cohomology.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization)}`exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`:
+  for all small $`\varepsilon > 0` the characteristic maps of $`\Theta_1` and of $`\Theta_0 \circ L`
+  are homotopic as maps of pairs.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeBlockContinuousLinearEquiv_verticalLinearization_symm_comp)}`continuous_negativeBlockContinuousLinearEquiv_verticalLinearization_symm_comp`:
+  the negative block of $`L` is continuous on the total space of $`\nu^-`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`:
+  for all small $`\varepsilon > 0` the characteristic maps of $`\Theta_1` and $`\Theta_0` differ on
+  homology by the map of Thom pairs of the negative block of $`L`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock)}`exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`:
+  the same on cohomology.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -106,21 +115,24 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold J ∞ S] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
   {f : M → ℝ} {i : SmoothEmbedding J I ∞ S M} (hn : (∞ : ℕ∞ω) ≠ 0) {k : ℕ∞ω}
 
-/-- **The characteristic maps of two Morse–Bott normal forms are homotopic up to the vertical
-linearization of their transition.** Let `i : S → M` be a nondegenerate critical submanifold of a
-smooth function `f` on a boundaryless manifold, with `S` compact and Hausdorff, and let `g` be a
-smooth fibre metric on its normal bundle. Let `Θ₀` and `Θ₁` be `C^k` partial diffeomorphisms
-(`k ≥ 1`) from the total space of the normal bundle to `M`, each defined on a neighbourhood of the
-zero section and sending `0_s` to `i s`, which put `f` in the Morse–Bott normal form
-`f (Θ v) = c + ½ Hessₛ (v, v)`, and let `L` be the vertical linearization of `Θ₀⁻¹ ∘ Θ₁`.
+/-- *The characteristic maps of two Morse–Bott normal forms are homotopic up to the vertical
+linearization of their transition.* Let $`i : S \to M` be a nondegenerate critical submanifold of a
+smooth function {lean}`f` on a boundaryless manifold, with {lean}`S` compact and Hausdorff, and let
+{lean}`g` be a smooth fibre metric on its normal bundle. Let {lean}`Θ₀` and {lean}`Θ₁` be $`C^k`
+partial diffeomorphisms ($`k \ge 1`) from the total space of the normal bundle to {lean}`M`, each
+defined on a neighbourhood of the zero section and sending $`0_s` to $`i(s)`, which put {lean}`f` in
+the Morse–Bott normal form $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and let
+$`L` be the vertical linearization of $`\Theta_0^{-1} \circ \Theta_1`.
 
-Then there is a `δ > 0` such that `Θ₁` is defined on the negative disc bundle `D_δ`, and
-`v ↦ Θ₀ (L v)` is continuous on `D_δ` and in the same normal form there. For every
-`0 < ε ≤ δ`, the characteristic maps `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of `Θ₁` and of
-`v ↦ Θ₀ (L v)` (`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) are homotopic as maps of
-pairs, for any model fibre `F'` labelling the negative normal spaces. The conditions under which the
-characteristic maps are defined are taken as arguments, and any proofs of them may be supplied;
-they follow from those on `D_δ` (`IsCriticalSubmanifold.negativeDiscBundle_mono`). -/
+Then there is a $`\delta > 0` such that {lean}`Θ₁` is defined on the negative disc bundle
+$`D_{\delta}`, and $`v \mapsto \Theta_0(L(v))` is continuous on $`D_{\delta}` and in the same normal
+form there. For every $`0 < \varepsilon \le \delta`, the characteristic maps
+$`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of {lean}`Θ₁` and of $`v \mapsto \Theta_0(L(v))`
+({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) are homotopic as maps of pairs, for
+any model fibre {lean}`F'` labelling the negative normal spaces. The conditions under which the
+characteristic maps are defined are taken as arguments, and any proofs of them may be supplied; they
+follow from those on $`D_{\delta}` ({name}`IsCriticalSubmanifold.negativeDiscBundle_mono`). -/
 theorem exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization [T2Space S]
     [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     {c : ℝ} (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -182,14 +194,16 @@ theorem exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization [T2S
     hΘ₁c hΘ₁f' hΘLc hΘLf (fun v hv ↦ (hδW (h.negativeDiscBundle_mono hn P g.toRiemannianMetric
       hεδ hv)).1) H hH₀ hH₁ hHf
 
-/-- **The negative block of the transition between two Morse–Bott normal forms is continuous.**
-Let `i : S → M` be a nondegenerate critical submanifold of `f`, with `f` smooth along it, and let
-`g` be a smooth fibre metric on its normal bundle. Let `Θ₀` and `Θ₁` be `C^k` partial
-diffeomorphisms (`k ≥ 1`) from the total space of the normal bundle to `M`, each defined on a
-neighbourhood of the zero section and sending `0_s` to `i s`, which put `f` in the Morse–Bott normal
-form `f (Θ v) = c + ½ Hessₛ (v, v)`. Then the negative block `v ↦ P⁻ (L v)` of the vertical
-linearization `L` of `Θ₀⁻¹ ∘ Θ₁` (`negativeBlockContinuousLinearEquiv`) is continuous on the total
-space of the negative normal bundle, for any model fibre `F'` labelling the negative normal spaces.
+/-- *The negative block of the transition between two Morse–Bott normal forms is continuous.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`f` smooth along it,
+and let {lean}`g` be a smooth fibre metric on its normal bundle. Let {lean}`Θ₀` and {lean}`Θ₁` be
+$`C^k` partial diffeomorphisms ($`k \ge 1`) from the total space of the normal bundle to {lean}`M`,
+each defined on a neighbourhood of the zero section and sending $`0_s` to $`i(s)`, which put
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. Then the negative block
+$`v \mapsto P^- (L v)` of the vertical linearization $`L` of $`\Theta_0^{-1} \circ \Theta_1`
+({name}`negativeBlockContinuousLinearEquiv`) is continuous on the total space of the negative normal
+bundle, for any model fibre {lean}`F'` labelling the negative normal spaces.
 -/
 theorem continuous_negativeBlockContinuousLinearEquiv_verticalLinearization_symm_comp
     (h : i.IsNondegenerateCriticalSubmanifold f) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) ∞ f (i s))
@@ -223,32 +237,36 @@ theorem continuous_negativeBlockContinuousLinearEquiv_verticalLinearization_symm
     (continuous_verticalLinearization_symm_comp hk Θ₀ Θ₁ hΘ₀z hΘ₁z
       fun s ↦ (hΘ₁i s).trans (hΘ₀i s).symm) _ F'
 
-/-- **The characteristic maps of two Morse–Bott normal forms differ on homology by the negative
-block of their transition.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth
-function `f` on a boundaryless manifold, with `S` compact and Hausdorff, and let `g` be a smooth
-fibre metric on its normal bundle, whose negative normal spaces have continuous local frames
-indexed by a finite type `κ`, so that they form a vector bundle `ν⁻` of rank `|κ|`. Let `Θ₀` and
-`Θ₁` be `C^k` partial diffeomorphisms (`k ≥ 1`) from the total space of the normal bundle to `M`,
-each defined on a neighbourhood of the zero section and sending `0_s` to `i s`, which put `f` in
-the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`. Let `L` be the vertical linearization
-of `Θ₀⁻¹ ∘ Θ₁` and `A` its negative block (`negativeBlockContinuousLinearEquiv`), a fibrewise
-automorphism of `ν⁻`, continuous on its total space.
+/-- *The characteristic maps of two Morse–Bott normal forms differ on homology by the negative block
+of their transition.* Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth
+function {lean}`f` on a boundaryless manifold, with {lean}`S` compact and Hausdorff, and let
+{lean}`g` be a smooth fibre metric on its normal bundle, whose negative normal spaces have
+continuous local frames indexed by a finite type {lean}`κ`, so that they form a vector bundle
+$`\nu^-` of rank $`|\kappa|`. Let {lean}`Θ₀` and {lean}`Θ₁` be $`C^k` partial diffeomorphisms
+($`k \ge 1`) from the total space of the normal bundle to {lean}`M`, each defined on a neighbourhood
+of the zero section and sending $`0_s` to $`i(s)`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. Let $`L` be the vertical
+linearization of $`\Theta_0^{-1} \circ \Theta_1` and $`A` its negative block
+({name}`negativeBlockContinuousLinearEquiv`), a fibrewise automorphism of $`\nu^-`, continuous on
+its total space.
 
-Then there is a `δ > 0` such that both `Θ₀` and `Θ₁` are defined on the negative disc bundle `D_δ`,
-and for every `0 < ε ≤ δ` the characteristic maps `χ₀, χ₁ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-of `Θ₀` and `Θ₁` (`IsCriticalSubmanifold.negativeDiscCharacteristicMap`), read on the disc-sphere
-pair of the gauge of size `ε` of `ν⁻`, satisfy
+Then there is a $`\delta > 0` such that both {lean}`Θ₀` and {lean}`Θ₁` are defined on the negative
+disc bundle $`D_{\delta}`, and for every $`0 < \varepsilon \le \delta` the characteristic maps
+$`\chi_0, \chi_1 : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of {lean}`Θ₀` and {lean}`Θ₁` ({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`), read on
+the disc-sphere pair of the gauge of size $`\varepsilon` of $`\nu^-`, satisfy
 
-`(χ₁)_* = j_* ≫ A_* ≫ j_*⁻¹ ≫ (χ₀)_*`
+$`(\chi_1)_* = j_* \gg A_* \gg j_*^{-1} \gg (\chi_0)_*`
 
 on relative singular homology, with coefficients in any abelian category with coproducts, in every
-degree. Here `j : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion into the Thom pair
-(`TauCeti.gaugeDiscSpherePairMap`), an isomorphism on homology
-(`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`), and `A_*` is induced by the map of
-Thom pairs of `A` (`TauCeti.thomPairMapOfFiberwise`). The conditions under which these maps are
-defined are taken as arguments, and any proofs of them may be supplied: the continuity and
-normal-form conditions of the characteristic maps follow from those of `Θ₀` and `Θ₁` on `D_δ`,
-and the gauge is a fibre gauge (`IsCriticalSubmanifold.isFiberGauge_negativeNormalGauge`). -/
+degree. Here $`j : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the
+inclusion into the Thom pair ({name}`TauCeti.gaugeDiscSpherePairMap`), an isomorphism on homology
+({name}`TauCeti.isIso_singularHomologyMap_gaugeDiscSpherePairMap`), and $`A_*` is induced by the map
+of Thom pairs of $`A` ({name}`TauCeti.thomPairMapOfFiberwise`). The conditions under which these
+maps are defined are taken as arguments, and any proofs of them may be supplied: the continuity and
+normal-form conditions of the characteristic maps follow from those of {lean}`Θ₀` and {lean}`Θ₁` on
+$`D_{\delta}`, and the gauge is a fibre gauge
+({name}`IsCriticalSubmanifold.isFiberGauge_negativeNormalGauge`). -/
 theorem exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock
     [T2Space S] [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -325,18 +343,20 @@ theorem exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBloc
   rw [G.congr_singularHomologyMap R n]
   exact hL ε hε (hεδ.trans (min_le_left _ _)) hΘ₀c hΘ₀f' _ _ hρ R n
 
-/-- **The characteristic maps of two Morse–Bott normal forms differ on cohomology by the negative
-block of their transition.** Under the hypotheses of
-`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`, there is a `δ > 0`
-such that both `Θ₀` and `Θ₁` are defined on the negative disc bundle `D_δ`, and for every
-`0 < ε ≤ δ` the characteristic maps `χ₀, χ₁ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of `Θ₀` and
-`Θ₁` satisfy
+/-- *The characteristic maps of two Morse–Bott normal forms differ on cohomology by the negative
+block of their transition.* Under the hypotheses of
+{name}`exists_singularHomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock`, there is a
+$`\delta > 0` such that both {lean}`Θ₀` and {lean}`Θ₁` are defined on the negative disc bundle
+$`D_{\delta}`, and for every $`0 < \varepsilon \le \delta` the characteristic maps
+$`\chi_0, \chi_1 : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of {lean}`Θ₀` and {lean}`Θ₁` satisfy
 
-`(χ₁)^* = (χ₀)^* ≫ (j^*)⁻¹ ≫ A^* ≫ j^*`
+$`(\chi_1)^* = (\chi_0)^* \gg (j^*)^{-1} \gg A^* \gg j^*`
 
 on relative singular cohomology, with arbitrary coefficients, in every degree, where
-`j : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion into the Thom pair and `A^*` is induced by the map of
-Thom pairs of the negative block `A` of the vertical linearization of `Θ₀⁻¹ ∘ Θ₁`. -/
+$`j : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the inclusion into the
+Thom pair and $`A^*` is induced by the map of Thom pairs of the negative block $`A` of the vertical
+linearization of $`\Theta_0^{-1} \circ \Theta_1`. -/
 theorem exists_singularCohomologyMap_negativeDiscCharacteristicMap_eq_negativeBlock
     [T2Space S] [CompactSpace S] (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}

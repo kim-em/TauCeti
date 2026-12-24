@@ -7,56 +7,68 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.NegativeNormal
 public import TauCeti.LinearAlgebra.Projection.SplittingEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the fibre metric of the negative and positive normal spaces
 
-Let `i : S → M` be a nondegenerate critical submanifold of a function `f`. A fibre metric `g` on
-its normal spaces splits each normal space into the negative normal space `ν⁻_g`, on which the
-normal Hessian is negative definite, and the positive normal space `ν⁺_g`, on which it is positive
-definite (`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). These subspaces
-depend on `g`, but their isomorphism classes do not. For a second fibre metric `g'`, the space
-`ν⁻_g` is also a complement of `ν⁺_{g'}`, since a vector in both is `0` by definiteness, and
-likewise `ν⁺_g` is a complement of `ν⁻_{g'}` (`isCompl_negativeNormalSpace_positiveNormalSpace`,
-in the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
-So projecting `ν⁻_g` onto `ν⁻_{g'}` along `ν⁺_{g'}`, and `ν⁺_g` onto `ν⁺_{g'}` along `ν⁻_{g'}`,
-defines a linear automorphism of the normal space (`normalMetricChange`, built from
-`Submodule.splittingEquiv`), which carries `ν⁻_g` onto `ν⁻_{g'}` and `ν⁺_g` onto `ν⁺_{g'}`, and
-is the identity when `g' = g`.
+Let $`i : S \to M` be a nondegenerate critical submanifold of a function $`f`. A fibre metric $`g`
+on its normal spaces splits each normal space into the negative normal space $`\nu^-_g`, on which
+the normal Hessian is negative definite, and the positive normal space $`\nu^+_g`, on which it is
+positive definite ({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`). These
+subspaces depend on $`g`, but their isomorphism classes do not. For a second fibre metric $`g'`, the
+space $`\nu^-_g` is also a complement of $`\nu^+_{g'}`, since a vector in both is $`0` by
+definiteness, and likewise $`\nu^+_g` is a complement of $`\nu^-_{g'}`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isCompl_negativeNormalSpace_positiveNormalSpace)}`isCompl_negativeNormalSpace_positiveNormalSpace`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). So projecting
+$`\nu^-_g` onto $`\nu^-_{g'}` along $`\nu^+_{g'}`, and $`\nu^+_g` onto $`\nu^+_{g'}` along
+$`\nu^-_{g'}`, defines a linear automorphism of the normal space
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalMetricChange)}`normalMetricChange`,
+built from {name}`Submodule.splittingEquiv`), which carries $`\nu^-_g` onto $`\nu^-_{g'}` and
+$`\nu^+_g` onto $`\nu^+_{g'}`, and is the identity when $`g' = g`.
 
-This automorphism is as smooth as the metrics and the function allow. In the preferred
-normal-bundle trivialization at any point, with fibre model `P`, write the two fibre metrics as
-`C^k` families `G` and `G'` of forms on `P`, with `f` of class `C^{k+2}` along the submanifold. If
-`p` and `p'` read the projections onto the negative normal spaces for `g` and for `g'` along the
-positive ones, the automorphism reads
-`p' ∘ p + (1 - p') ∘ (1 - p)` in the trivialization, a `C^k` family of invertible operators whose
-inverses form a `C^k` family as well (`exists_contMDiffOn_normalMetricChange`). The projections
-`p` and `p'` come from `exists_contMDiffOn_negativeNormalProjection`. Hence a change of
-fibre metric is a `C^k` automorphism of the normal bundle carrying the negative and positive
-normal spaces of one metric onto those of the other. No eigenbasis of the normal Hessian is
-chosen.
+This automorphism is as smooth as the metrics and the function allow. In the preferred normal-bundle
+trivialization at any point, with fibre model $`P`, write the two fibre metrics as $`C^k` families
+$`G` and $`G'` of forms on $`P`, with $`f` of class $`C^{k+2}` along the submanifold. If $`p` and
+$`p'` read the projections onto the negative normal spaces for $`g` and for $`g'` along the positive
+ones, the automorphism reads $`p' \circ p + (1 - p') \circ (1 - p)` in the trivialization, a $`C^k`
+family of invertible operators whose inverses form a $`C^k` family as well
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalMetricChange)}`exists_contMDiffOn_normalMetricChange`).
+The projections $`p` and $`p'` come from
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_negativeNormalProjection)}`exists_contMDiffOn_negativeNormalProjection`.
+Hence a change of fibre metric is a $`C^k` automorphism of the normal bundle carrying the negative
+and positive normal spaces of one metric onto those of the other. No eigenbasis of the normal
+Hessian is chosen.
 
 ## Main definitions
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `normalMetricChange`: the automorphism of the normal space carrying the negative and positive
-  normal spaces for the fibre metric `g` onto those for `g'`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalMetricChange)}`normalMetricChange`:
+  the automorphism of the normal space carrying the negative and positive normal spaces for the
+  fibre metric $`g` onto those for $`g'`.
 
 ## Main results
 
-* `map_negativeNormalSpace_normalMetricChange` and `map_positiveNormalSpace_normalMetricChange`:
-  the automorphism carries `ν⁻_g` onto `ν⁻_{g'}` and `ν⁺_g` onto `ν⁺_{g'}`.
-* `normalMetricChange_symm_apply`: the inverse projects `ν⁻_{g'}` onto `ν⁻_g` along `ν⁺_{g'}`, and
-  `ν⁺_{g'}` onto `ν⁺_g` along `ν⁻_{g'}`.
-* `normalMetricChange_self`: for `g' = g` it is the identity.
-* `exists_contMDiffOn_normalMetricChange`: in each normal-bundle trivialization the automorphism
-  and its inverse are `C^k` families of operators.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.map_negativeNormalSpace_normalMetricChange)}`map_negativeNormalSpace_normalMetricChange`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.map_positiveNormalSpace_normalMetricChange)}`map_positiveNormalSpace_normalMetricChange`:
+  the automorphism carries $`\nu^-_g` onto $`\nu^-_{g'}` and $`\nu^+_g` onto $`\nu^+_{g'}`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalMetricChange_symm_apply)}`normalMetricChange_symm_apply`:
+  the inverse projects $`\nu^-_{g'}` onto $`\nu^-_g` along $`\nu^+_{g'}`, and $`\nu^+_{g'}` onto
+  $`\nu^+_g` along $`\nu^-_{g'}`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalMetricChange_self)}`normalMetricChange_self`:
+  for $`g' = g` it is the identity.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalMetricChange)}`exists_contMDiffOn_normalMetricChange`:
+  in each normal-bundle trivialization the automorphism and its inverse are $`C^k` families of
+  operators.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5.
 -/
 
 public section
@@ -80,10 +92,11 @@ section Pointwise
 variable [IsManifold I 2 M] (h : i.IsNondegenerateCriticalSubmanifold f)
   (g g' : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
 
-/-- The **change of fibre metric** on the normal space of a Morse–Bott submanifold at `s`: the
-automorphism which projects the negative normal space for `g` onto the negative normal space for
-`g'` along the positive normal space for `g'`, and the positive normal space for `g` onto the
-positive normal space for `g'` along the negative normal space for `g'`. -/
+/-- The *change of fibre metric* on the normal space of a Morse–Bott submanifold at {lean}`s`: the
+automorphism which projects the negative normal space for {lean}`g` onto the negative normal space
+for {lean}`g'` along the positive normal space for {lean}`g'`, and the positive normal space for
+{lean}`g` onto the positive normal space for {lean}`g'` along the negative normal space for
+{lean}`g'`. -/
 def normalMetricChange
     (s : S) : i.isImmersion.NormalSpace s hn ≃ₗ[ℝ] i.isImmersion.NormalSpace s hn :=
   Submodule.splittingEquiv (h.isCompl_negativeNormalSpace_positiveNormalSpace hn g g s)
@@ -91,8 +104,8 @@ def normalMetricChange
     (h.isCompl_negativeNormalSpace_positiveNormalSpace hn g g' s)
     (h.isCompl_negativeNormalSpace_positiveNormalSpace hn g' g s).symm
 
-/-- On the negative normal space for `g`, the change of fibre metric is the projection onto the
-negative normal space for `g'` along the positive normal space for `g'`. -/
+/-- On the negative normal space for {lean}`g`, the change of fibre metric is the projection onto
+the negative normal space for {lean}`g'` along the positive normal space for {lean}`g'`. -/
 theorem normalMetricChange_apply_of_mem_negativeNormalSpace {s : S}
     {v : i.isImmersion.NormalSpace s hn}
     (hv : v ∈ h.negativeNormalSpace hn g s) :
@@ -100,8 +113,8 @@ theorem normalMetricChange_apply_of_mem_negativeNormalSpace {s : S}
   simpa only [normalMetricChange, negativeNormalProjection_def] using
     Submodule.splittingEquiv_apply_of_mem_left _ _ _ _ hv
 
-/-- On the positive normal space for `g`, the change of fibre metric is the projection onto the
-positive normal space for `g'` along the negative normal space for `g'`. -/
+/-- On the positive normal space for {lean}`g`, the change of fibre metric is the projection onto
+the positive normal space for {lean}`g'` along the negative normal space for {lean}`g'`. -/
 theorem normalMetricChange_apply_of_mem_positiveNormalSpace {s : S}
     {v : i.isImmersion.NormalSpace s hn}
     (hv : v ∈ h.positiveNormalSpace hn g s) :
@@ -109,8 +122,9 @@ theorem normalMetricChange_apply_of_mem_positiveNormalSpace {s : S}
   (Submodule.splittingEquiv_apply_of_mem_right _ _ _ _ hv).trans
     (h.projection_positiveNormalSpace_apply hn g' v)
 
-/-- The change of fibre metric projects the negative part of `v` for `g` onto the negative normal
-space for `g'`, and its positive part onto the positive normal space for `g'`. -/
+/-- The change of fibre metric projects the negative part of {lean}`v` for {lean}`g` onto the
+negative normal space for {lean}`g'`, and its positive part onto the positive normal space for
+{lean}`g'`. -/
 theorem normalMetricChange_apply (s : S) (v : i.isImmersion.NormalSpace s hn) :
     h.normalMetricChange hn g g' s v =
       h.negativeNormalProjection hn g' s (h.negativeNormalProjection hn g s v) +
@@ -120,8 +134,9 @@ theorem normalMetricChange_apply (s : S) (v : i.isImmersion.NormalSpace s hn) :
     ← h.negativeNormalProjection_def hn g', h.projection_positiveNormalSpace_apply hn g,
     h.projection_positiveNormalSpace_apply hn g']
 
-/-- On the negative normal space for `g'`, the inverse change of fibre metric is the projection
-onto the negative normal space for `g` along the positive normal space for `g'`. -/
+/-- On the negative normal space for {lean}`g'`, the inverse change of fibre metric is the
+projection onto the negative normal space for {lean}`g` along the positive normal space for
+{lean}`g'`. -/
 theorem normalMetricChange_symm_apply_of_mem_negativeNormalSpace {s : S}
     {v : i.isImmersion.NormalSpace s hn} (hv : v ∈ h.negativeNormalSpace hn g' s) :
     (h.normalMetricChange hn g g' s).symm v =
@@ -129,8 +144,9 @@ theorem normalMetricChange_symm_apply_of_mem_negativeNormalSpace {s : S}
         (h.isCompl_negativeNormalSpace_positiveNormalSpace hn g g' s) v :=
   Submodule.splittingEquiv_symm_apply_of_mem_left _ _ _ _ hv
 
-/-- On the positive normal space for `g'`, the inverse change of fibre metric is the projection
-onto the positive normal space for `g` along the negative normal space for `g'`. -/
+/-- On the positive normal space for {lean}`g'`, the inverse change of fibre metric is the
+projection onto the positive normal space for {lean}`g` along the negative normal space for
+{lean}`g'`. -/
 theorem normalMetricChange_symm_apply_of_mem_positiveNormalSpace {s : S}
     {v : i.isImmersion.NormalSpace s hn} (hv : v ∈ h.positiveNormalSpace hn g' s) :
     (h.normalMetricChange hn g g' s).symm v =
@@ -138,9 +154,10 @@ theorem normalMetricChange_symm_apply_of_mem_positiveNormalSpace {s : S}
         (h.isCompl_negativeNormalSpace_positiveNormalSpace hn g' g s).symm v :=
   Submodule.splittingEquiv_symm_apply_of_mem_right _ _ _ _ hv
 
-/-- The inverse change of fibre metric projects the negative part of `v` for `g'` onto the negative
-normal space for `g` along the positive normal space for `g'`, and its positive part onto the
-positive normal space for `g` along the negative normal space for `g'`. -/
+/-- The inverse change of fibre metric projects the negative part of {lean}`v` for {lean}`g'` onto
+the negative normal space for {lean}`g` along the positive normal space for {lean}`g'`, and its
+positive part onto the positive normal space for {lean}`g` along the negative normal space for
+{lean}`g'`. -/
 theorem normalMetricChange_symm_apply (s : S) (v : i.isImmersion.NormalSpace s hn) :
     (h.normalMetricChange hn g g' s).symm v =
       (h.negativeNormalSpace hn g s).projection (h.positiveNormalSpace hn g' s)
@@ -152,15 +169,15 @@ theorem normalMetricChange_symm_apply (s : S) (v : i.isImmersion.NormalSpace s h
   rw [normalMetricChange, Submodule.splittingEquiv_symm_apply,
     ← h.negativeNormalProjection_def hn g', h.projection_positiveNormalSpace_apply hn g']
 
-/-- **A change of fibre metric carries the negative normal space for `g` onto the negative normal
-space for `g'`.** In particular the two negative normal spaces are isomorphic. -/
+/-- *A change of fibre metric carries the negative normal space for {lean}`g` onto the negative
+normal space for {lean}`g'`.* In particular the two negative normal spaces are isomorphic. -/
 theorem map_negativeNormalSpace_normalMetricChange (s : S) :
     (h.negativeNormalSpace hn g s).map (h.normalMetricChange hn g g' s : _ →ₗ[ℝ] _) =
       h.negativeNormalSpace hn g' s :=
   Submodule.map_splittingEquiv_left _ _ _ _
 
-/-- **A change of fibre metric carries the positive normal space for `g` onto the positive normal
-space for `g'`.** In particular the two positive normal spaces are isomorphic. -/
+/-- *A change of fibre metric carries the positive normal space for {lean}`g` onto the positive
+normal space for {lean}`g'`.* In particular the two positive normal spaces are isomorphic. -/
 theorem map_positiveNormalSpace_normalMetricChange (s : S) :
     (h.positiveNormalSpace hn g s).map (h.normalMetricChange hn g g' s : _ →ₗ[ℝ] _) =
       h.positiveNormalSpace hn g' s :=
@@ -179,15 +196,17 @@ section Smooth
 variable [FiniteDimensional ℝ E'] [IsManifold J 1 S]
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **A change of fibre metric is a `C^k` automorphism of the normal bundle.** Let `i` be a
-nondegenerate critical submanifold of `f`, with `f` of class `C^{k+2}` along it and `k ≤ n`, and
-let `g` and `g'` be fibre metrics on its normal spaces. In the preferred normal-bundle
-trivialization `e` at `s₀`, with fibre model `P`, suppose `g` and `g'` are read as `C^k`
-families `G` and `G'` of bilinear forms on `P` over a set `U`. Then over the intersection of `U`
-with the base set of `e`, the change of fibre metric `normalMetricChange g g'` and its inverse are
-given by `C^k` families `A` and `B` of operators on `P`. The automorphism carries the negative and
-positive normal spaces for `g` onto those for `g'`
-(`map_negativeNormalSpace_normalMetricChange`, `map_positiveNormalSpace_normalMetricChange`). -/
+/-- *A change of fibre metric is a $`C^k` automorphism of the normal bundle.* Let {lean}`i` be a
+nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` along it and
+$`k \le n`, and let {lean}`g` and {lean}`g'` be fibre metrics on its normal spaces. In the preferred
+normal-bundle trivialization $`e` at {lean}`s₀`, with fibre model {lean}`P`, suppose {lean}`g` and
+{lean}`g'` are read as $`C^k` families {lean}`G` and {lean}`G'` of bilinear forms on {lean}`P` over
+a set {lean}`U`. Then over the intersection of {lean}`U` with the base set of $`e`, the change of
+fibre metric {name}`normalMetricChange` from {lean}`g` to {lean}`g'` and its inverse are given by
+$`C^k` families $`A` and $`B` of operators on {lean}`P`. The automorphism carries the negative
+and positive normal spaces for {lean}`g` onto those for {lean}`g'`
+({name}`map_negativeNormalSpace_normalMetricChange`,
+{name}`map_positiveNormalSpace_normalMetricChange`). -/
 theorem exists_contMDiffOn_normalMetricChange {k : ℕ∞ω} [IsManifold I (k + 2) M]
     (h : i.IsNondegenerateCriticalSubmanifold f)
     (g g' : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)

@@ -13,37 +13,40 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation invariance from a vanishing directional derivative
 
-A differentiable map `u` from a real normed space `E` to a manifold is invariant under every
-translation along a vector `v`, `u (z + t • v) = u z`, exactly when its derivative in the direction
-`v` vanishes everywhere (`MDifferentiable.forall_periodic_smul_iff`). The derivative of
-`t ↦ u (z + t • v)` is the derivative of `u` in the direction `v`, and a map from `ℝ` with zero
-derivative is constant.
+A differentiable map $`u` from a real normed space $`E` to a manifold is invariant under every
+translation along a vector $`v`, $`u (z + t \cdot v) = u z`, exactly when its derivative in the
+direction $`v` vanishes everywhere ({forward}`MDifferentiable.forall_periodic_smul_iff`). The
+derivative of $`t \mapsto u (z + t \cdot v)` is the derivative of $`u` in the direction $`v`, and a
+map from $`\mathbb{R}` with zero derivative is constant.
 
 ## Main results
 
-* `TauCeti.mfderiv_comp_add_right`, `HasMFDerivAt.comp_add_right`: the derivative of a translate
-  of `u` is the translate of the derivative of `u`.
-* `HasMFDerivAt.comp_const_sub`: the derivative of the reflection `w ↦ u (c - w)` at `z` is minus
-  the derivative of `u` at `c - z`.
-* `ContinuousLinearEquiv.comp_right_mfderiv`: the derivative of `u ∘ L` for a continuous linear
-  equivalence `L` is the derivative of `u` precomposed with `L`.
-* `TauCeti.mfderiv_comp_neg`: the derivative of the reflection `w ↦ u (-w)` at `z` is minus the
-  derivative of `u` at `-z`.
-* `TauCeti.mfderiv_comp_prodMap_neg_id_apply`: the derivative of the reflection
-  `w ↦ u (-w.1, w.2)` of the first coordinate at `z` is the derivative of `u` at `(-z.1, z.2)`
-  precomposed with the same reflection; on the two factors
-  (`TauCeti.mfderiv_comp_prodMap_neg_id_apply_mk_zero`,
-  `TauCeti.mfderiv_comp_prodMap_neg_id_apply_zero_mk`) it negates the derivative along the first
-  and keeps the derivative along the second.
-* `MDifferentiableAt.hasMFDerivAt_comp_add_smul`,
-  `MDifferentiableAt.mfderiv_comp_add_smul_apply_one`: the derivative of `u` along the line
-  `t ↦ z + t • v` is the derivative of `u` in the direction `v`.
-* `MDifferentiable.forall_periodic_smul_iff`: `u` is invariant under the translations along `v`
-  exactly when its derivative in the direction `v` vanishes.
+* {forward}`TauCeti.mfderiv_comp_add_right`, {forward}`HasMFDerivAt.comp_add_right`: the derivative
+  of a translate of $`u` is the translate of the derivative of $`u`.
+* {forward}`HasMFDerivAt.comp_const_sub`: the derivative of the reflection $`w \mapsto u (c - w)` at
+  $`z` is minus the derivative of $`u` at $`c - z`.
+* {forward}`ContinuousLinearEquiv.comp_right_mfderiv`: the derivative of $`u \circ L` for a
+  continuous linear equivalence $`L` is the derivative of $`u` precomposed with $`L`.
+* {forward}`TauCeti.mfderiv_comp_neg`: the derivative of the reflection $`w \mapsto u (-w)` at $`z`
+  is minus the derivative of $`u` at $`-z`.
+* {forward}`TauCeti.mfderiv_comp_prodMap_neg_id_apply`: the derivative of the reflection
+  $`w \mapsto u(-w_1, w_2)` of the first coordinate at $`z` is the derivative of $`u` at
+  $`(-z_1, z_2)` precomposed with the same reflection; on the two factors
+  ({forward}`TauCeti.mfderiv_comp_prodMap_neg_id_apply_mk_zero`,
+  {forward}`TauCeti.mfderiv_comp_prodMap_neg_id_apply_zero_mk`) it negates the derivative along the
+  first and keeps the derivative along the second.
+* {forward}`MDifferentiableAt.hasMFDerivAt_comp_add_smul`,
+  {forward}`MDifferentiableAt.mfderiv_comp_add_smul_apply_one`: the derivative of $`u` along the
+  line $`t \mapsto z + t \cdot v` is the derivative of $`u` in the direction $`v`.
+* {forward}`MDifferentiable.forall_periodic_smul_iff`: $`u` is invariant under the translations
+  along $`v` exactly when its derivative in the direction $`v` vanishes.
 
 ## References
 
@@ -63,8 +66,9 @@ variable {𝕜 E E' F H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddComm
   [NormedSpace 𝕜 F] [TopologicalSpace H] {I : ModelWithCorners 𝕜 F H} [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- The derivative of `u ∘ L` for a continuous linear equivalence `L` is the derivative of `u` at
-`L z` precomposed with `L`, as in `ContinuousLinearEquiv.comp_right_fderiv`. -/
+/-- The derivative of $`u \circ L` for a continuous linear equivalence {lean}`L` is the derivative
+of {lean}`u` at {lean}`L z` precomposed with {lean}`L`, as in
+{name}`ContinuousLinearEquiv.comp_right_fderiv`. -/
 theorem comp_right_mfderiv (L : E ≃L[𝕜] E') (u : E' → M) (z : E) :
     mfderiv 𝓘(𝕜, E) I (u ∘ L) z = (mfderiv 𝓘(𝕜, E') I u (L z)).comp (L : E →L[𝕜] E') := by
   by_cases hu : MDifferentiableAt 𝓘(𝕜, E') I u (L z)
@@ -86,7 +90,8 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The derivative of a translate `w ↦ u (w + c)` at `z` is the derivative of `u` at `z + c`. -/
+/-- The derivative of a translate $`w \mapsto u (w + c)` at {lean}`z` is the derivative of {lean}`u`
+at $`z + c`. -/
 theorem mfderiv_comp_add_right (u : E → M) (z c : E) :
     mfderiv 𝓘(ℝ, E) I (fun w ↦ u (w + c)) z = mfderiv 𝓘(ℝ, E) I u (z + c) := by
   by_cases hu : MDifferentiableAt 𝓘(ℝ, E) I u (z + c)
@@ -100,16 +105,17 @@ theorem mfderiv_comp_add_right (u : E → M) (z c : E) :
   rw [mfderiv_zero_of_not_mdifferentiableAt hu, mfderiv_zero_of_not_mdifferentiableAt hu']
   rfl
 
-/-- The derivative of the reflection `w ↦ u (-w)` at `z` is minus the derivative of `u` at
-`-z`. -/
+/-- The derivative of the reflection $`w \mapsto u (-w)` at {lean}`z` is minus the derivative of
+{lean}`u` at $`-z`. -/
 theorem mfderiv_comp_neg (u : E → M) (z : E) :
     mfderiv 𝓘(ℝ, E) I (fun w ↦ u (-w)) z = -mfderiv 𝓘(ℝ, E) I u (-z) := by
   refine ((ContinuousLinearEquiv.neg ℝ).comp_right_mfderiv u z).trans ?_
   ext v
   exact map_neg (mfderiv 𝓘(ℝ, E) I u (-z)) v
 
-/-- The derivative of the reflection `w ↦ u (-w.1, w.2)` of the first coordinate, at `z` and on a
-vector `v`, is the derivative of `u` at `(-z.1, z.2)` on the reflected vector `(-v.1, v.2)`. -/
+/-- The derivative of the reflection $`w \mapsto u(-w_1, w_2)` of the first coordinate, at {lean}`z`
+and on a vector {lean}`v`, is the derivative of {lean}`u` at {lean}`(-z.1, z.2)` on the reflected
+vector {lean}`(-v.1, v.2)`. -/
 theorem mfderiv_comp_prodMap_neg_id_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (u : E × E' → M) (z v : E × E') :
     mfderiv 𝓘(ℝ, E × E') I (fun w ↦ u (-w.1, w.2)) z v =
@@ -128,8 +134,8 @@ theorem mfderiv_comp_prodMap_neg_id_apply {E' : Type*} [NormedAddCommGroup E'] [
   exact key _ _ (LinearIsometryEquiv.negFst_apply ℝ E E' z)
     (LinearIsometryEquiv.negFst_apply ℝ E E' v)
 
-/-- The reflection `w ↦ u (-w.1, w.2)` of the first coordinate negates the derivative along the
-first factor. -/
+/-- The reflection $`w \mapsto u(-w_1, w_2)` of the first coordinate negates the derivative along
+the first factor. -/
 theorem mfderiv_comp_prodMap_neg_id_apply_mk_zero {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] (u : E × E' → M) (z : E × E') (x : E) :
     mfderiv 𝓘(ℝ, E × E') I (fun w ↦ u (-w.1, w.2)) z (x, 0) =
@@ -141,7 +147,7 @@ theorem mfderiv_comp_prodMap_neg_id_apply_mk_zero {E' : Type*} [NormedAddCommGro
     Prod.ext rfl neg_zero.symm
   exact (congrArg (mfderiv 𝓘(ℝ, E × E') I u (-z.1, z.2)) h).trans (map_neg _ _)
 
-/-- The reflection `w ↦ u (-w.1, w.2)` of the first coordinate keeps the derivative along the
+/-- The reflection $`w \mapsto u(-w_1, w_2)` of the first coordinate keeps the derivative along the
 second factor. -/
 theorem mfderiv_comp_prodMap_neg_id_apply_zero_mk {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] (u : E × E' → M) (z : E × E') (y : E') :
@@ -158,14 +164,16 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A translate `w ↦ u (w + c)` has at `z` the derivative that `u` has at `z + c`. -/
+/-- A translate $`w \mapsto u (w + c)` has at {lean}`z` the derivative that {lean}`u` has at
+$`z + c`. -/
 theorem comp_add_right {u : E → M} {z c : E} {f' : E →L[ℝ] F}
     (h : HasMFDerivAt 𝓘(ℝ, E) I u (z + c) f') :
     HasMFDerivAt 𝓘(ℝ, E) I (fun w ↦ u (w + c)) z f' :=
   -- The translation has derivative `id`, and `f'` composed with `id` is `f'`.
   (h.comp z ((hasFDerivAt_id z).add_const c).hasMFDerivAt).congr_mfderiv (f'.comp_id)
 
-/-- A reflection `w ↦ u (c - w)` has at `z` minus the derivative that `u` has at `c - z`. -/
+/-- A reflection $`w \mapsto u (c - w)` has at {lean}`z` minus the derivative that {lean}`u` has at
+$`c - z`. -/
 theorem comp_const_sub {u : E → M} {z c : E} {f' : E →L[ℝ] F}
     (h : HasMFDerivAt 𝓘(ℝ, E) I u (c - z) f') :
     HasMFDerivAt 𝓘(ℝ, E) I (fun w ↦ u (c - w)) z (-f') :=
@@ -181,8 +189,8 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The derivative of `u` along the line `s ↦ z + s • v` is the derivative of `u` in the direction
-`v`. -/
+/-- The derivative of {lean}`u` along the line $`s \mapsto z + s \cdot v` is the derivative of
+{lean}`u` in the direction {lean}`v`. -/
 theorem hasMFDerivAt_comp_add_smul {u : E → M} {z v : E} {t : ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, E) I u (z + t • v)) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ u (z + s • v)) t
@@ -191,8 +199,8 @@ theorem hasMFDerivAt_comp_add_smul {u : E → M} {z v : E} {t : ℝ}
     simpa using (((hasDerivAt_id t).smul_const v).const_add z).hasFDerivAt
   exact hu.hasMFDerivAt.comp t hℓ.hasMFDerivAt
 
-/-- The derivative of `s ↦ u (z + s • v)` at `t`, evaluated on `1`, is the derivative of `u` at
-`z + t • v` in the direction `v`. -/
+/-- The derivative of $`s \mapsto u (z + s \cdot v)` at {lean}`t`, evaluated on $`1`, is the
+derivative of {lean}`u` at $`z + t \cdot v` in the direction {lean}`v`. -/
 theorem mfderiv_comp_add_smul_apply_one {u : E → M} {z v : E} {t : ℝ}
     (hu : MDifferentiableAt 𝓘(ℝ, E) I u (z + t • v)) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ u (z + s • v)) t (1 : ℝ) =
@@ -208,9 +216,9 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- **Translation invariance from a vanishing directional derivative.** A differentiable map `u`
-from a real normed space to a manifold satisfies `u (z + t • v) = u z` for all `t` and `z` exactly
-when its derivative in the direction `v` vanishes everywhere. -/
+/-- *Translation invariance from a vanishing directional derivative.* A differentiable map {lean}`u`
+from a real normed space to a manifold satisfies $`u (z + t \cdot v) = u z` for all $`t` and $`z`
+exactly when its derivative in the direction {lean}`v` vanishes everywhere. -/
 theorem forall_periodic_smul_iff {u : E → M} (hu : MDifferentiable 𝓘(ℝ, E) I u) {v : E} :
     (∀ t : ℝ, Periodic u (t • v)) ↔ ∀ z, mfderiv 𝓘(ℝ, E) I u z v = 0 := by
   constructor

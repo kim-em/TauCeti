@@ -9,37 +9,45 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-value bands and component complexes of the Bott filtration
 
-When all critical components in an order-connected set `s` of values share the same critical value,
+When all critical components in an order-connected set $`s` of values share the same critical value,
 there are no trajectories between them
-(`TauCeti.BottChainData.restrict_differential_apply_of_value_eq`), so the Bott complex of `s` is
-the direct sum of the Bott complexes `TauCeti.BottChainData.componentComplex` of its individual
-components (`TauCeti.BottChainData.isBilimitComplexOnBicone`).
+({forward}`TauCeti.BottChainData.restrict_differential_apply_of_value_eq`), so the Bott complex of
+$`s` is the direct sum of the Bott complexes {forward}`TauCeti.BottChainData.componentComplex` of
+its individual components ({forward}`TauCeti.BottChainData.isBilimitComplexOnBicone`).
 
-The Bott complex of a single component `C` has in total degree `n` the chains of degree `n - λ_C`
-on `C` (`TauCeti.BottChainData.mem_totalDegree_restrictGrading_eq_iff`), with differential
-`(-1)^λ_C ∂`, so its homology in total degree `n` is the homology `H_(n - λ_C)(C)` of the chain
-complex `TauCeti.BottChainData.componentChains` of the chains on `C` with the boundary `∂`
-(`TauCeti.BottChainData.componentComplexHomologyIso`, up to a universe lift). Consequently, if a
-band of the critical-value filtration (`TauCeti.Geometry.Manifold.Morse.Bott.Filtration`) contains
-a single critical value, the first page of the critical-value spectral sequence at `(p, q)` with
-`p + q = -n` is `E_(p,q) = ⊕_(C in the band) H_(n - λ_C)(C)`, the direct sum of the shifted
-homologies of its components (`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`).
+The Bott complex of a single component $`C` has in total degree $`n` the chains of degree
+$`n - \lambda_C` on $`C` ({name}`TauCeti.BottChainData.mem_totalDegree_restrictGrading_eq_iff`),
+with differential $`(-1)^{\lambda_C} \partial`, so its homology in total degree $`n` is the homology
+$`H_{n - \lambda_C}(C)` of the chain complex {forward}`TauCeti.BottChainData.componentChains` of the
+chains on $`C` with the boundary $`\partial`
+({forward}`TauCeti.BottChainData.componentComplexHomologyIso`, up to a universe lift). Consequently,
+if a band of the critical-value filtration
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration`) contains a single critical value, the
+first page of the critical-value spectral sequence at $`(p, q)` with $`p + q = -n` is
+$`E_{p,q} = \bigoplus_{C \text{ in the band}} H_{n - \lambda_C}(C)`, the direct sum of the shifted
+homologies of its components
+({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`).
 
 ## Main declarations
 
-* `TauCeti.BottChainData.restrict_differential_apply_of_value_eq`: a band with a single critical
-  value carries no trajectories.
-* `TauCeti.BottChainData.componentChains`, `TauCeti.BottChainData.componentComplex`,
-  `TauCeti.BottChainData.componentComplexHomologyIso`: the chain complex of a single component, its
-  Bott complex, and the shifted homology identification.
-* `TauCeti.BottChainData.complexOnBicone`, `TauCeti.BottChainData.isBilimitComplexOnBicone`,
-  `TauCeti.BottChainData.homologyComplexOnIsoBiproduct`: direct-sum decomposition of a single-value
-  band and its homology.
-* `TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`: the first page of the
+* {forward}`TauCeti.BottChainData.restrict_differential_apply_of_value_eq`: a band with a single
+  critical value carries no trajectories.
+* {forward}`TauCeti.BottChainData.componentChains`,
+  {forward}`TauCeti.BottChainData.componentComplex`,
+  {forward}`TauCeti.BottChainData.componentComplexHomologyIso`: the chain complex of a single
+  component, its Bott complex, and the shifted homology identification.
+* {forward}`TauCeti.BottChainData.complexOnBicone`,
+  {forward}`TauCeti.BottChainData.isBilimitComplexOnBicone`,
+  {forward}`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`: direct-sum decomposition of a
+  single-value band and its homology.
+* {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIsoBiproduct`: the first page of the
   critical-value spectral sequence for a band with a single critical value.
 
 ## References
@@ -61,9 +69,9 @@ variable {R : Type*} [Ring R] {ι : Type*} {M : ι → Type*} [∀ C, AddCommGro
   [∀ C, Module R (M C)] [Fintype ι] (B : BottChainData R ι M)
   (v : ι → ℝ) (hv : ∀ C D, v C ≤ v D → B.pushforward C D = 0)
 
-/-- **A band with a single value carries no trajectories.** If all values in `s` agree, no
-pushforward joins two components with value in `s`, so the Bott differential of these components
-is the internal boundary `(-1)^λ_C ∂` of each of them. -/
+/-- *A band with a single value carries no trajectories.* If all values in {lean}`s` agree, no
+pushforward joins two components with value in {lean}`s`, so the Bott differential of these
+components is the internal boundary $`(-1)^{\lambda_C} \partial` of each of them. -/
 theorem restrict_differential_apply_of_value_eq (s : Set ℝ) [s.OrdConnected]
     [DecidablePred (· ∈ s)] (hs : ∀ C D, v C ∈ s → v D ∈ s → v C = v D) (x : ∀ C, M C)
     (D : ι) :
@@ -95,8 +103,8 @@ theorem pushforward_comp_pushforward_eq_zero_of_eq (C : ι) (D E F : ι) (hD : D
   · rw [hv C E h, LinearMap.comp_zero]
   · rw [hv E C (not_le.1 h).le, LinearMap.zero_comp]
 
-/-- **The chain complex of a component** `C`: the chains `S C j` of degree `j` on `C`, with the
-internal boundary `∂` of `C`. -/
+/-- *The chain complex of a component* {lean}`C`: the chains $`S(C, j)` of degree $`j` on {lean}`C`,
+with the internal boundary $`\partial` of {lean}`C`. -/
 -- The body is exposed so that the terms of the complex compute to the chains of each degree,
 -- which the identification `TauCeti.BottChainData.componentComplexHomologyIso` is built on.
 @[expose]
@@ -108,12 +116,12 @@ noncomputable def componentChains (C : ι) : ChainComplex (ModuleCat R) ℤ :=
       ext x : 2
       exact Subtype.ext (LinearMap.congr_fun (B.boundary_comp_boundary C) x.val))
 
-/-- The term of the chain complex of `C` in degree `j` consists of the chains of degree `j` on
-`C`. -/
+/-- The term of the chain complex of {lean}`C` in degree {lean}`j` consists of the chains of degree
+{lean}`j` on {lean}`C`. -/
 theorem componentChains_X (C : ι) (j : ℤ) :
     (B.componentChains hboundary C).X j = ModuleCat.of R (S C j) := (rfl)
 
-/-- The differential of the chain complex of `C` is the boundary of `C`. -/
+/-- The differential of the chain complex of {lean}`C` is the boundary of {lean}`C`. -/
 theorem componentChains_d_apply (C : ι) {i k : ℤ} (hik : i = k + 1) (x : S C i) :
     ((((B.componentChains hboundary C).d i k).hom x : S C k)).val = B.boundary C x.val := by
   subst hik
@@ -122,17 +130,19 @@ theorem componentChains_d_apply (C : ι) {i k : ℤ} (hik : i = k + 1) (x : S C 
 
 variable [DecidableEq ι]
 
-/-- **The Bott complex of a single component** `C`: its chains in total degree `n` are the chains
-of degree `n - λ_C` on `C`, with differential `(-1)^λ_C ∂`. -/
+/-- *The Bott complex of a single component* {lean}`C`: its chains in total degree $`n` are the
+chains of degree $`n - \lambda_C` on {lean}`C`, with differential $`(-1)^{\lambda_C} \partial`. -/
 noncomputable abbrev componentComplex (C : ι) : ChainComplex (ModuleCat R) ℤ :=
   B.chainComplexOn (· = C) (B.pushforward_comp_pushforward_eq_zero_of_eq v hv C) hboundary
     hpushforward
 
-/-- **The Bott data of a single component** `C`: the boundary of `C`, and no pushforwards. -/
+/-- *The Bott data of a single component* {lean}`C`: the boundary of {lean}`C`, and no pushforwards.
+-/
 abbrev componentData (C : ι) : BottChainData R ι M :=
   B.restrict (· = C) (B.pushforward_comp_pushforward_eq_zero_of_eq v hv C)
 
-/-- The differential of the Bott complex of a single component `C` is `(-1)^λ_C ∂`. -/
+/-- The differential of the Bott complex of a single component {lean}`C` is
+$`(-1)^{\lambda_C} \partial`. -/
 theorem componentComplex_d_apply (C : ι) {i k : ℤ} (hik : i = k + 1)
     (x : (B.componentData v hv C).totalDegree (restrictGrading (· = C) S) i) :
     (((B.componentComplex v hv hboundary hpushforward C).d i k).hom x :
@@ -145,10 +155,10 @@ theorem componentComplex_d_apply (C : ι) {i k : ℤ} (hik : i = k + 1)
   · rw [hD.1, correspondence_apply, hv C C le_rfl, LinearMap.zero_apply, smul_zero]
   · rfl
 
-/-- The short complex of the Bott complex of a single component `C` in total degree `n` is that of
-the chain complex of `C` in degree `n - λ_C`, lifted to the universe of the Bott complex:
-evaluation at `C`, multiplied by `(-1)^λ_C` in total degree `n`, identifies the differential
-`(-1)^λ_C ∂` with `∂`. -/
+/-- The short complex of the Bott complex of a single component {lean}`C` in total degree {lean}`n`
+is that of the chain complex of {lean}`C` in degree $`n - \lambda_C`, lifted to the universe of the
+Bott complex: evaluation at {lean}`C`, multiplied by $`(-1)^{\lambda_C}` in total degree {lean}`n`,
+identifies the differential $`(-1)^{\lambda_C} \partial` with $`\partial`. -/
 noncomputable def componentComplexScIso (C : ι) (n : ℤ) :
     (B.componentComplex v hv hboundary hpushforward C).sc' (n + 1) n (n - 1) ≅
       ((B.componentChains hboundary C).sc' (n - B.rank C + 1) (n - B.rank C)
@@ -193,8 +203,9 @@ noncomputable def componentComplexScIso (C : ι) (n : ℤ) :
       rw [B.componentComplex_d_apply v hv hboundary hpushforward C (by ring), one_smul,
         LinearMap.map_smul_of_tower]))))
 
-/-- In total degree `n`, the identification `TauCeti.BottChainData.componentComplexScIso`
-evaluates a chain at `C` and multiplies it by `(-1)^λ_C`. -/
+/-- In total degree {lean}`n`, the identification
+{name}`TauCeti.BottChainData.componentComplexScIso` evaluates a chain at {lean}`C` and multiplies it
+by $`(-1)^{\lambda_C}`. -/
 theorem componentComplexScIso_hom_τ₂_apply (C : ι) (n : ℤ)
     (x : (B.componentData v hv C).totalDegree (restrictGrading (· = C) S) n) :
     Subtype.val (p := (· ∈ S C (n - B.rank C)))
@@ -202,9 +213,9 @@ theorem componentComplexScIso_hom_τ₂_apply (C : ι) (n : ℤ)
       (B.rank C : ℤ).negOnePow • x.val C :=
   (B.componentData v hv C).componentTotalDegreeEquiv_apply_coe C (B.rank C : ℤ).negOnePow _ x
 
-/-- **The homology of the Bott complex of a single component** `C` in total degree `n` is the
-homology `H_(n - λ_C)(C)` of the chains on `C`, lifted to the universe of the Bott complex
-(`TauCeti.BottChainData.componentComplexScIso`). -/
+/-- *The homology of the Bott complex of a single component* {lean}`C` in total degree {lean}`n` is
+the homology $`H_{n - \lambda_C}(C)` of the chains on {lean}`C`, lifted to the universe of the Bott
+complex ({name}`TauCeti.BottChainData.componentComplexScIso`). -/
 noncomputable def componentComplexHomologyIso (C : ι) (n : ℤ) :
     (B.componentComplex v hv hboundary hpushforward C).homology n ≅
       (ModuleCat.uliftFunctor R).obj ((B.componentChains hboundary C).homology (n - B.rank C)) :=
@@ -218,9 +229,9 @@ noncomputable def componentComplexHomologyIso (C : ι) (n : ℤ) :
 variable (s : Set ℝ) [s.OrdConnected] [DecidablePred (· ∈ s)]
   (hs : ∀ C D, v C ∈ s → v D ∈ s → v C = v D)
 
-/-- The bicone exhibiting the Bott complex of the components with value in `s`, all of the same
-value, as the direct sum of the Bott complexes of these components: the inclusions of the single
-components and the projections onto them. -/
+/-- The bicone exhibiting the Bott complex of the components with value in {lean}`s`, all of the
+same value, as the direct sum of the Bott complexes of these components: the inclusions of the
+single components and the projections onto them. -/
 -- The body is exposed so that the vertex, projections and inclusions of the bicone, stated by the
 -- `@[simps]` lemmas, are the complex of the band and the restrictions to and inclusions of its
 -- components.
@@ -254,8 +265,8 @@ noncomputable def complexOnBicone :
           fun h' ↦ h (Subtype.ext h'.symm)
       · simp [hE]
 
-/-- The bicone of the components with value in `s` is a direct sum: the chains on the components
-with value in `s` are the sums of their projections to the single components. -/
+/-- The bicone of the components with value in {lean}`s` is a direct sum: the chains on the
+components with value in {lean}`s` are the sums of their projections to the single components. -/
 noncomputable def isBilimitComplexOnBicone :
     (B.complexOnBicone v hv hboundary hpushforward s hs).IsBilimit :=
   isBilimitOfTotal _ <| HomologicalComplex.hom_ext _ _ fun k ↦ by
@@ -299,10 +310,10 @@ noncomputable def isBilimitComplexOnBicone :
         exact (B.apply_eq_zero_of_mem_restrict_totalDegree _ _ x.property hE).symm
     exact key
 
-/-- **The homology of a band with a single value is the direct sum of the homologies of its
-components.** If all values in `s` agree, there are no trajectories between the components with
-value in `s`, so their Bott complex is the direct sum of the Bott complexes of the single
-components (`TauCeti.BottChainData.isBilimitComplexOnBicone`), and its homology is the direct
+/-- *The homology of a band with a single value is the direct sum of the homologies of its
+components.* If all values in {lean}`s` agree, there are no trajectories between the components with
+value in {lean}`s`, so their Bott complex is the direct sum of the Bott complexes of the single
+components ({name}`TauCeti.BottChainData.isBilimitComplexOnBicone`), and its homology is the direct
 sum of their homologies. -/
 noncomputable def homologyComplexOnIsoBiproduct (n : ℤ) :
     (B.complexOn v hv hboundary hpushforward s).homology n ≅
@@ -326,11 +337,12 @@ end Component
 
 variable {a : ℤ → ℝ} (ha : Monotone a)
 
-/-- **The first page of the critical-value spectral sequence for a single critical value per
-band.** If all values in the band `Ioc (a q) (a (q + 1))` agree, the object at `(p, q)` on the first
-page, with `p + q = -n`, is the direct sum `⊕ H_(n - λ_C)(C)` over the components `C` in the band
-of the homology in degree `n - λ_C` of the chains on `C` (`TauCeti.BottChainData.componentChains`),
-lifted to the universe of the Bott complex (`TauCeti.BottChainData.componentComplexHomologyIso`).
+/-- *The first page of the critical-value spectral sequence for a single critical value per band.*
+If all values in the band $`\operatorname{Ioc}(a(q), a(q + 1))` agree, the object at $`(p, q)` on
+the first page, with $`p + q = -n`, is the direct sum $`\bigoplus H_{n - \lambda_C}(C)` over the
+components $`C` in the band of the homology in degree $`n - \lambda_C` of the chains on $`C`
+({name}`TauCeti.BottChainData.componentChains`), lifted to the universe of the Bott complex
+({name}`TauCeti.BottChainData.componentComplexHomologyIso`).
 -/
 noncomputable def spectralSequenceFirstPageXIsoBiproduct [DecidableEq ι] (pq : ℤ × ℤ) (n : ℤ)
     (hn : pq.1 + pq.2 = -n)
@@ -345,8 +357,8 @@ noncomputable def spectralSequenceFirstPageXIsoBiproduct [DecidableEq ι] (pq : 
 
 /-- The identification of the first page with a direct sum of homologies of components is the
 identification with the homology of the band
-(`TauCeti.BottChainData.spectralSequenceFirstPageXIso`) followed by the splitting of the band into
-its components (`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`). -/
+({name}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`) followed by the splitting of the band
+into its components ({name}`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`). -/
 theorem spectralSequenceFirstPageXIsoBiproduct_def [DecidableEq ι] (pq : ℤ × ℤ) (n : ℤ)
     (hn : pq.1 + pq.2 = -n)
     (hband : ∀ C D, v C ∈ Ioc (a pq.2) (a (pq.2 + 1)) → v D ∈ Ioc (a pq.2) (a (pq.2 + 1)) →

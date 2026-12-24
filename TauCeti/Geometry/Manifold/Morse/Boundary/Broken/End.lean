@@ -8,67 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Direction
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Compactification
 import TauCeti.Dynamics.Flow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The broken ends of the compactified space of index-two trajectories
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold, and let
-`p`, `r` be critical points. The trajectories from `p` to `r` are recorded by their pairs of points
-`(y, z)` on two levels `c₁ > c₂` (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`), and
-when `ind p = ind r + 2` the closure of these pairs adds the trajectories broken once, at a
-critical point `q` of intermediate index: the pairs `x = (x₁, x₂)` with `x₁` on a trajectory from
-`p` to `q` and `x₂` on a trajectory from `q` to `r`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryPairs`). This file describes the unbroken
-pairs near such a broken end `x`, in the form needed to compare the orientation of the arcs of the
-compactified space with the signs of broken trajectories.
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold, and let $`p`,
+$`r` be critical points. The trajectories from $`p` to $`r` are recorded by their pairs of points
+$`(y, z)` on two levels $`c_1 > c_2` ({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`),
+and when $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2` the closure of these pairs adds the
+trajectories broken once, at a critical point $`q` of intermediate index: the pairs
+$`x = (x_1, x_2)` with $`x_1` on a trajectory from $`p` to $`q` and $`x_2` on a trajectory from $`q`
+to $`r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryPairs`). This file describes
+the unbroken pairs near such a broken end $`x`, in the form needed to compare the orientation of the
+arcs of the compactified space with the signs of broken trajectories.
 
-* **The crossing times diverge.** The time `T` taking the first point of an unbroken pair to its
-  second point, which is positive since `f` decreases along the flow, tends to `+∞` as the pairs
-  tend to `x` (`tendsto_atTop_of_tendsto_morseTrajectoryPairs`): no time takes `x₁ ∈ W^s(q)` to
-  `x₂ ∈ W^s(r)`, so by `Flow.tendsto_abs_atTop_of_forall_apply_ne` the times cannot stay bounded.
-  These are the times along which the nearby orbits cross the Morse chart of `q` linearly, as in
-  `TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`.
-* **The comparison maps converge.** For Morse charts `φp`, `φq`, `φr` in which `X` is linear, the
-  comparison maps `C_{pr}(y)` of the unbroken pairs `(y, z)` tend to `(id × B₂) ∘ C_{pq}(x₁)`, where
-  `B₂` is the second component of `C_{qr}(x₂)`
-  (`tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs`). Their kernels are the tangent
-  lines of the arc of unbroken trajectories, and the kernel of the limit is the line spanned by the
-  gluing direction (`TauCeti.LinearAlgebra.Orientation.Breaking`).
-* **The broken end is a strict local minimum of the leaving coordinate.** Let `a` be a time of
-  linear forward flow of `x₁` in the chart `φq`, and `ℓ` a linear form positive on the direction in
-  which `x₂` leaves `q`. The function `h (y, z) = ℓ (N(φq (Φ_a y)))`, which reads the coordinates
-  `N` of negative weight in `φq`, vanishes at `x`, since `x₁ ∈ W^s(q)`
-  (`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`), and is
-  positive at the unbroken pairs near `x`
-  (`eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs`). Under the
-  Morse–Smale condition, near `x` the compactified space consists of `x` and unbroken pairs, so `h`
-  is positive on the compactified space near `x` away from `x`
-  (`IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`). Along the gluing
-  direction `h` decreases
-  (`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`),
+* *The crossing times diverge.* The time $`T` taking the first point of an unbroken pair to its
+  second point, which is positive since $`f` decreases along the flow, tends to $`+\infty` as the
+  pairs tend to $`x`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_morseTrajectoryPairs)}`tendsto_atTop_of_tendsto_morseTrajectoryPairs`):
+  no time takes $`x_1 \in W^s(q)` to $`x_2 \in W^s(r)`, so by
+  {name}`Flow.tendsto_abs_atTop_of_forall_apply_ne` the times cannot stay bounded. These are the
+  times along which the nearby orbits cross the Morse chart of $`q` linearly, as in
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Crossing")}`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`.
+* *The comparison maps converge.* For Morse charts $`\varphi_p`, $`\varphi_q`, $`\varphi_r` in which
+  $`X` is linear, the comparison maps $`C_{pr}(y)` of the unbroken pairs $`(y, z)` tend to
+  $`(id \times B_2) \circ C_{pq}(x_1)`, where $`B_2` is the second component of $`C_{qr}(x_2)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs)}`tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs`).
+  Their kernels are the tangent lines of the arc of unbroken trajectories, and the kernel of the
+  limit is the line spanned by the gluing direction
+  ({module -checked}`TauCeti.LinearAlgebra.Orientation.Breaking`).
+* *The broken end is a strict local minimum of the leaving coordinate.* Let $`a` be a time of linear
+  forward flow of $`x_1` in the chart $`\varphi_q`, and $`\mathcal{l}` a linear form positive on the
+  direction in which $`x_2` leaves $`q`. The function $`h(y, z) = \ell(N(\varphi_q(\Phi_a(y))))`,
+  which reads the coordinates $`N` of negative weight in $`\varphi_q`, vanishes at $`x`, since
+  $`x_1 \in W^s(q)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`), and
+  is positive at the unbroken pairs near $`x`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs)}`eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs`).
+  Under the Morse–Smale condition, near $`x` the compactified space consists of $`x` and unbroken
+  pairs, so $`h` is positive on the compactified space near $`x` away from $`x`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure)}`IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`).
+  Along the gluing direction $`h` decreases
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq)}`apply_negativeCoord_mfderiv_unstableFrame_lt_zero_of_trajectoryComparison_eq`),
   so this direction points out of the compactified space at its broken end.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_atTop_of_tendsto_morseTrajectoryPairs`: the crossing times of unbroken pairs tending
-  to a broken end tend to `+∞`.
-* `exists_tendsto_atTop_tendsto_flow_of_tendsto_morseTrajectoryPairs`: such pairs have crossing
-  times tending to `+∞` along which their first points flow to their second points, as the
-  broken-trajectory limit theorems require.
-* `tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs`: their comparison maps converge.
-* `eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs`: they lie on the
-  positive side of the leaving coordinate.
-* `IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`: the broken end is a
-  strict local minimum of the leaving coordinate on the compactified space.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_morseTrajectoryPairs)}`tendsto_atTop_of_tendsto_morseTrajectoryPairs`:
+  the crossing times of unbroken pairs tending to a broken end tend to $`+\infty`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_atTop_tendsto_flow_of_tendsto_morseTrajectoryPairs)}`exists_tendsto_atTop_tendsto_flow_of_tendsto_morseTrajectoryPairs`:
+  such pairs have crossing times tending to $`+\infty` along which their first points flow to their
+  second points, as the broken-trajectory limit theorems require.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs)}`tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs`:
+  their comparison maps converge.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs)}`eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs`:
+  they lie on the positive side of the leaving coordinate.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure)}`IsMorseSmale.eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure`:
+  the broken end is a strict local minimum of the leaving coordinate on the compactified space.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (the boundary of the compactified space of index-two
   trajectories and its orientation at the broken trajectories).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (the compactified space of index-two trajectories as a manifold with boundary).
 -/
 
@@ -90,10 +98,10 @@ variable {hX : IsAdaptedPseudoGradient f X} {p q r : M} {c₁ c₂ : ℝ}
 
 /-! ### Crossing times -/
 
-/-- **The crossing times diverge at a broken end.** Let unbroken pairs `w n` on the levels
-`c₁ > c₂` tend to a pair `x` whose first point lies in `W^s(q)` and whose second point lies in
-`W^s(r)`, for `q ≠ r`, as the broken trajectory pairs through `q` do. Then the times `T n` taking
-the first point of `w n` to its second point tend to `+∞`. -/
+/-- *The crossing times diverge at a broken end.* Let unbroken pairs $`w(n)` on the levels
+$`c_1 > c_2` tend to a pair {lean}`x` whose first point lies in $`W^s(q)` and whose second point
+lies in $`W^s(r)`, for $`q \ne r`, as the broken trajectory pairs through {lean}`q` do. Then the
+times $`T(n)` taking the first point of $`w(n)` to its second point tend to $`+\infty`. -/
 theorem tendsto_atTop_of_tendsto_morseTrajectoryPairs (h₂₁ : c₂ < c₁) {x : M × M}
     (hx₁ : x.1 ∈ hX.flow.stableSet q) (hx₂ : x.2 ∈ hX.flow.stableSet r) (hqr : q ≠ r)
     {ι : Type*} {l : Filter ι} {w : ι → M × M} {T : ι → ℝ} (hw : Tendsto w l (𝓝 x))
@@ -112,11 +120,11 @@ theorem tendsto_atTop_of_tendsto_morseTrajectoryPairs (h₂₁ : c₂ < c₁) {x
   obtain ⟨-, hn₁, hn₂, -⟩ := hX.mem_morseTrajectoryPairs.1 hn
   exact (hX.antitone_flow (w n).1).reflect_lt (by simpa [hTn, hn₁, hn₂] using h₂₁)
 
-/-- **Crossing times at a broken end.** Let unbroken pairs `w n` on the levels `c₁ > c₂` tend to a
-pair `x` whose first point lies in `W^s(q)` and whose second point lies in `W^s(r)`, for `q ≠ r`.
-Then there are times `T n → +∞` with `Φ_{T n}` of the first point of `w n` tending to `x₂`: the time
-hypotheses of the limit theorems near a broken trajectory, such as
-`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`. -/
+/-- *Crossing times at a broken end.* Let unbroken pairs $`w(n)` on the levels $`c_1 > c_2` tend to
+a pair {lean}`x` whose first point lies in $`W^s(q)` and whose second point lies in $`W^s(r)`, for
+$`q \ne r`. Then there are times $`T n \to +\infty` with $`\Phi_{T n}` of the first point of $`w(n)`
+tending to $`x_2`: the time hypotheses of the limit theorems near a broken trajectory, such as
+{name}`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`. -/
 theorem exists_tendsto_atTop_tendsto_flow_of_tendsto_morseTrajectoryPairs (h₂₁ : c₂ < c₁)
     {x : M × M} (hx₁ : x.1 ∈ hX.flow.stableSet q) (hx₂ : x.2 ∈ hX.flow.stableSet r) (hqr : q ≠ r)
     {ι : Type*} {l : Filter ι} {w : ι → M × M} (hw : Tendsto w l (𝓝 x))
@@ -142,14 +150,15 @@ variable (hφq : ∀ y ∈ φq.toChart.source,
       fun i ↦ -(φq.weight i * φq.coord (φq.toChart y) i))
 include hφq
 
-/-- **Unbroken pairs near a broken end lie on the positive side of the leaving coordinate.** Let
-`x = (x₁, x₂)` be a pair with `x₁ ∈ W^s(q)` and `x₂ ∈ W^u(q) ∩ W^s(r)`, for `q ≠ r`, let `a` be a
-time of linear forward flow of `x₁` and `b` a time of linear backward flow of `x₂` in the Morse
-chart `φq`, and let `ℓ` be a linear form positive on the leaving direction, the coordinates of
-negative weight of `Φ_{-b} x₂`. If unbroken pairs `w n` on the levels `c₁ > c₂` tend to `x`, then
-eventually `ℓ` is positive on the coordinates of negative weight of `Φ_a` of their first points.
-At `x₁` itself these coordinates vanish
-(`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`). -/
+/-- *Unbroken pairs near a broken end lie on the positive side of the leaving coordinate.* Let
+$`x = (x_1, x_2)` be a pair with $`x_1 \in W^s(q)` and $`x_2 \in W^u(q) \cap W^s(r)`, for
+$`q \ne r`, let {lean}`a` be a time of linear forward flow of $`x_1` and {lean}`b` a time of linear
+backward flow of $`x_2` in the Morse chart {lean}`φq`, and let {lean}`ℓ` be a linear form positive
+on the leaving direction, the coordinates of negative weight of $`\Phi_{-b} x_2`. If unbroken pairs
+$`w(n)` on the levels $`c_1 > c_2` tend to {lean}`x`, then eventually {lean}`ℓ` is positive on the
+coordinates of negative weight of $`\Phi_a` of their first points. At $`x_1` itself these
+coordinates vanish
+({name}`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`). -/
 theorem eventually_pos_negativeCoord_toChart_flow_of_tendsto_morseTrajectoryPairs
     (hf : IsMorse 𝓘(ℝ, E) f) (h₂₁ : c₂ < c₁) {x : M × M} (hx₁ : x.1 ∈ hX.flow.stableSet q)
     (hx₂ : x.2 ∈ hX.flow.unstableSet q ∩ hX.flow.stableSet r) (hqr : q ≠ r) {a b : ℝ}
@@ -172,12 +181,12 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφr
 
-/-- **Comparison maps near a broken end.** Let `x = (x₁, x₂)` be a pair with
-`x₁ ∈ W^u(p) ∩ W^s(q)` and `x₂ ∈ W^u(q) ∩ W^s(r)`, for `q ≠ r`, let `a` be a time of linear forward
-flow of `x₁` and `b` a time of linear backward flow of `x₂` in the Morse chart `φq`. If unbroken
-pairs `w n` on the levels `c₁ > c₂` tend to `x`, then the comparison maps `C_{pr}` at their first
-points tend to `(id × B₂) ∘ C_{pq}(x₁)`, where `B₂ = N_r(x₂) ∘ F_q(x₂)` is the second component of
-`C_{qr}(x₂)`. -/
+/-- *Comparison maps near a broken end.* Let $`x = (x_1, x_2)` be a pair with
+$`x_1 \in W^u(p) \cap W^s(q)` and $`x_2 \in W^u(q) \cap W^s(r)`, for $`q \ne r`, let {lean}`a` be a
+time of linear forward flow of $`x_1` and {lean}`b` a time of linear backward flow of $`x_2` in the
+Morse chart {lean}`φq`. If unbroken pairs $`w(n)` on the levels $`c_1 > c_2` tend to {lean}`x`, then
+the comparison maps $`C_{pr}` at their first points tend to $`(id \times B_2) \circ C_{pq}(x_1)`,
+where $`B_2 = N_r(x_2) \circ F_q(x_2)` is the second component of $`C_{qr}(x_2)`. -/
 theorem tendsto_trajectoryComparison_of_tendsto_morseTrajectoryPairs (hf : IsMorse 𝓘(ℝ, E) f)
     (h₂₁ : c₂ < c₁) {x : M × M} (hx₁ : x.1 ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
     (hx₂ : x.2 ∈ hX.flow.unstableSet q ∩ hX.flow.stableSet r) (hqr : q ≠ r) {a b : ℝ}
@@ -201,14 +210,16 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 
 include h in
-/-- **The broken end is a strict local minimum of the leaving coordinate.** Let `p` and `r` be
-critical points with `ind p = ind r + 2`, and let the levels `f r < c₂ < c₁ < f p` separate every
-critical value strictly between `f r` and `f p` from `f r` and `f p`. Let `x = (x₁, x₂)` be a
-broken pair through `q`, with `x₁ ∈ W^s(q)` and `x₂ ∈ W^u(q) ∩ W^s(r)`, let `a` and `b` be times of
-linear forward and backward flow of `x₁` and `x₂` in the Morse chart `φq`, and let `ℓ` be a linear
-form positive on the leaving direction. Then, on the compactified space of trajectories near `x`,
-the function `(y, z) ↦ ℓ (N(φq (Φ_a y)))` is positive away from `x`, where it vanishes
-(`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`). -/
+/-- *The broken end is a strict local minimum of the leaving coordinate.* Let {lean}`p` and
+{lean}`r` be critical points with $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and let the
+levels $`f r < c_2 < c_1 < f p` separate every critical value strictly between {lean}`f r` and
+{lean}`f p` from {lean}`f r` and {lean}`f p`. Let $`x = (x_1, x_2)` be a broken pair through
+{lean}`q`, with $`x_1 \in W^s(q)` and $`x_2 \in W^u(q) \cap W^s(r)`, let {lean}`a` and {lean}`b` be
+times of linear forward and backward flow of $`x_1` and $`x_2` in the Morse chart {lean}`φq`, and
+let {lean}`ℓ` be a linear form positive on the leaving direction. Then, on the compactified space of
+trajectories near {lean}`x`, the function $`(y, z) \mapsto \ell(N(\varphi_q(\Phi_a(y))))` is
+positive away from {lean}`x`, where it vanishes
+({name}`TauCeti.IsAdaptedPseudoGradient.negativeCoord_toChart_flow_eq_zero_of_mem_stableSet`). -/
 theorem eventually_pos_negativeCoord_toChart_flow_nhdsWithin_closure (hf : IsMorse 𝓘(ℝ, E) f)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2)
     (hr₂ : f r < c₂) (h₂₁ : c₂ < c₁) (h₁p : c₁ < f p)

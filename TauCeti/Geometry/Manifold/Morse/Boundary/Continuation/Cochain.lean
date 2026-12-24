@@ -9,31 +9,36 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Cochain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Commutation
 import TauCeti.Algebra.Homology.LinearYoneda
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation map on mod-two Morse cohomology
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them, and let `V` be a field on `M × ℝ` whose mod-two
-continuation map `Φ = TauCeti.morseContinuationMap` commutes with the Morse boundaries, so that it
-is a continuation morphism of mod-two Morse chain complexes (`TauCeti.morseContinuationHom`) from
-that of `f₀` to that of `f₁`. Precomposition with `Φ` is a map of mod-two Morse cochain complexes in
-the opposite direction (`TauCeti.morseContinuationCochainHom`), sending a cochain `a` of degree `n`
-to the cochain `c ↦ a (Φ c)` (`TauCeti.morseContinuationCochainHom_f_hom_hom_apply`). It induces
-the continuation map `Φ^*` on mod-two Morse cohomology. Since `Φ` preserves the Morse index, the
-extension by zero of `Φ^* a` to a linear form on all Morse chains is the extension of `a` composed
-with the total continuation map (`TauCeti.morseCochainExtension_morseContinuationCochainHom`). The
-continuation cochain map of a constant path is the identity.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`V` be a field on
+$`M \times \mathbb{R}` whose mod-two continuation map $`\Phi` ({name}`TauCeti.morseContinuationMap`)
+commutes with the Morse boundaries, so that it is a continuation morphism of mod-two Morse chain
+complexes ({name}`TauCeti.morseContinuationHom`) from that of $`f_0` to that of $`f_1`.
+Precomposition with $`\Phi` is a map of mod-two Morse cochain complexes in the opposite direction
+({forward}`TauCeti.morseContinuationCochainHom`), sending a cochain $`a` of degree $`n` to the
+cochain $`c \mapsto a(\Phi(c))` ({forward}`TauCeti.morseContinuationCochainHom_f_hom_hom_apply`). It
+induces the continuation map $`\Phi^*` on mod-two Morse cohomology. Since $`\Phi` preserves the
+Morse index, the extension by zero of $`\Phi^* a` to a linear form on all Morse chains is the
+extension of $`a` composed with the total continuation map
+({forward}`TauCeti.morseCochainExtension_morseContinuationCochainHom`). The continuation cochain map
+of a constant path is the identity.
 
 ## Main declarations
 
-* `TauCeti.morseContinuationCochainHom`: the map of mod-two Morse cochain complexes induced by a
-  continuation morphism.
-* `TauCeti.morseCochainExtension_morseContinuationCochainHom`: the extension by zero of a pulled
-  back cochain is the pulled back extension.
-* `IsMorseSmale.morseContinuationCochainHom_constantContinuationField`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the continuation cochain map of a constant path is the
-  identity.
+* {forward}`TauCeti.morseContinuationCochainHom`: the map of mod-two Morse cochain complexes induced
+  by a continuation morphism.
+* {forward}`TauCeti.morseCochainExtension_morseContinuationCochainHom`: the extension by zero of a
+  pulled back cochain is the pulled back extension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseContinuationCochainHom_constantContinuationField)}`IsMorseSmale.morseContinuationCochainHom_constantContinuationField`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the continuation cochain map of a
+  constant path is the identity.
 
 ## References
 
@@ -64,17 +69,19 @@ variable {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ,
   (hcomm : h₁.morseBoundary hf₁ ∘ₗ morseContinuationMap f₀ hf₁ V =
     morseContinuationMap f₀ hf₁ V ∘ₗ h₀.morseBoundary hf₀)
 
-/-- **The continuation cochain map.** For a mod-two continuation map along `V` that commutes with
-the Morse boundaries, the map from the mod-two Morse cochain complex of `(f₁, X₁)` to that of
-`(f₀, X₀)` given by precomposition with the continuation morphism
-`TauCeti.morseContinuationHom`. It induces the continuation map on mod-two Morse cohomology. -/
+/-- *The continuation cochain map.* For a mod-two continuation map along {lean}`V` that commutes
+with the Morse boundaries, the map from the mod-two Morse cochain complex of $`(f_1, X_1)` to that
+of $`(f_0, X_0)` given by precomposition with the continuation morphism
+{name}`TauCeti.morseContinuationHom`. It induces the continuation map on mod-two Morse cohomology.
+-/
 def morseContinuationCochainHom :
     h₁.morseCochainComplex hf₁ ⟶ h₀.morseCochainComplex hf₀ :=
   (ChainComplex.linearYonedaFunctor (ZMod 2) (ModuleCat.of (ZMod 2) (ULift.{u} (ZMod 2)))).map
     (morseContinuationHom h₀ hf₀ h₁ hf₁ hcomm).op
 
-/-- The continuation cochain map sends a cochain `a` of degree `n` to the cochain whose value on a
-chain `c` of index `n` is the value of `a` on the graded continuation of `c`. -/
+/-- The continuation cochain map sends a cochain {lean}`a` of degree {lean}`n` to the cochain whose
+value on a chain {lean}`c` of index {lean}`n` is the value of {lean}`a` on the graded continuation
+of {lean}`c`. -/
 @[simp]
 theorem morseContinuationCochainHom_f_hom_hom_apply (n : ℕ) (a : (h₁.morseCochainComplex hf₁).X n)
     (c : {p : criticalPoints 𝓘(ℝ, E) f₀ // manifoldMorseIndex 𝓘(ℝ, E) f₀ p = n} →₀ ZMod 2) :
@@ -93,8 +100,8 @@ theorem morseContinuationCochainHom_f_hom_hom_apply (n : ℕ) (a : (h₁.morseCo
   rw [hpre, morseContinuationHom_f]
   exact ModuleCat.comp_apply (ModuleCat.ofHom (morseContinuationMapAt f₀ hf₁ V n)) a c
 
-/-- The continuation cochain map in degree `n` is the restriction to the chains of index `n` of the
-extension by zero of a cochain composed with the total continuation map. -/
+/-- The continuation cochain map in degree {lean}`n` is the restriction to the chains of index
+{lean}`n` of the extension by zero of a cochain composed with the total continuation map. -/
 theorem morseContinuationCochainHom_f_hom (n : ℕ) (a : (h₁.morseCochainComplex hf₁).X n) :
     ((morseContinuationCochainHom h₀ hf₀ h₁ hf₁ hcomm).f n).hom a =
       h₀.morseCochainRestriction hf₀ n
@@ -105,10 +112,10 @@ theorem morseContinuationCochainHom_f_hom (n : ℕ) (a : (h₁.morseCochainCompl
     LinearMap.comp_apply, ← mapDomain_morseContinuationMapAt, h₁.morseCochainExtension_apply,
     Finsupp.subtypeDomain_mapDomain_subtype]
 
-/-- **The extension of a pulled back cochain.** The extension by zero of the image of a cochain `a`
-of degree `n` under the continuation cochain map is the extension of `a` composed with the total
-continuation map: the latter already vanishes at the critical points of index other than `n`, since
-the continuation map preserves the Morse index. -/
+/-- *The extension of a pulled back cochain.* The extension by zero of the image of a cochain
+{lean}`a` of degree {lean}`n` under the continuation cochain map is the extension of {lean}`a`
+composed with the total continuation map: the latter already vanishes at the critical points of
+index other than {lean}`n`, since the continuation map preserves the Morse index. -/
 theorem morseCochainExtension_morseContinuationCochainHom (n : ℕ)
     (a : (h₁.morseCochainComplex hf₁).X n) :
     h₀.morseCochainExtension hf₀ n (((morseContinuationCochainHom h₀ hf₀ h₁ hf₁ hcomm).f n).hom a) =
@@ -125,7 +132,7 @@ theorem morseCochainExtension_morseContinuationCochainHom (n : ℕ)
   rw [LinearMap.comp_apply, h₁.morseCochainExtension_apply, h0]
   exact congrArg ULift.down (map_zero a.hom)
 
-/-- **The continuation cochain map of a constant path is the identity** of the mod-two Morse
+/-- *The continuation cochain map of a constant path is the identity* of the mod-two Morse
 cochain complex, so it induces the identity on mod-two Morse cohomology. -/
 theorem IsAdaptedPseudoGradient.IsMorseSmale.morseContinuationCochainHom_constantContinuationField
     {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {C : ℝ} {hX : IsAdaptedPseudoGradient f X}

@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Velocity lifts of manifold-valued curves
@@ -18,34 +21,41 @@ characterizes the next order of differentiability of the original curve.
 
 ## Main results
 
-* `TauCeti.Manifold.curveVelocityLiftWithin` and `TauCeti.Manifold.curveVelocityLift`: the
-  corresponding curves in the tangent bundle, together with their projection and fibre formulas.
-  By `Filter.EventuallyEq.curveVelocityLiftWithin_eq`, the velocity lift within `s` at `t`
-  depends only on the germ of the curve within `s` at `t` and on its value at `t`.
-* `TauCeti.Manifold.tangentMap_curveVelocityLiftWithin`: tangent maps carry velocity lifts to
-  velocity lifts, with `TauCeti.Manifold.tangentMap_curveVelocityLift` as its unrestricted form.
-* `TauCeti.Manifold.eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt`: a curve in the tangent
-  bundle whose velocity projects to the curve itself is the velocity lift of its base curve, as
-  along integral curves of second-order vector fields, with
-  `TauCeti.Manifold.eq_curveVelocityLift_of_hasMFDerivAt` as its unrestricted form.
-* `ContMDiffOn.contMDiffOn_curveVelocityLiftWithin`: the within-domain velocity lift of a
-  `C^(m + 1)` curve is `C^m` on a unique-differentiability domain, and
-  `ContMDiffOn.continuousOn_curveVelocityLiftWithin` is its continuous case, with open-domain and
-  unrestricted forms for `curveVelocityLift`.
-* `ContMDiffWithinAt.contMDiffWithinAt_curveVelocityLiftWithin` and
-  `ContMDiffAt.contMDiffAt_curveVelocityLift`: regularity of the velocity lift at a parameter.
-* `TauCeti.Manifold.contMDiffOn_succ_iff_contMDiffOn_curveVelocityLiftWithin`: conversely, a
-  differentiable curve whose velocity lift is `C^n` is `C^(n + 1)`, so that a curve is `C^(n + 1)`
-  exactly when it is differentiable with `C^n` velocity lift. This is the bootstrapping step for
-  curves solving a first-order equation on the tangent bundle, such as geodesics.
-* `TauCeti.Manifold.extChartAt_tangent_curveVelocityLift`: the velocity lift of a curve has
-  coordinates `(ψ ∘ c, (ψ ∘ c)')` in a tangent-bundle chart.
-* `TauCeti.Manifold.curveVelocityLift_mem_extChartAt_tangent_source`: the velocity lift of a curve
-  through the source of an extended chart lies in the source of the tangent-bundle chart over it.
-* `TauCeti.Manifold.curveVelocityLift_eq_of_mdifferentiableAt_if_le`: two real curves meeting at
-  `c`, whose concatenation at `c` is differentiable there, have the same velocity at `c`.
-* `TauCeti.Manifold.curveVelocity_cast_eq_of_curveVelocityLift_eq`: equality of the velocity
-  lifts at `0` and `1` gives endpoint matching of the velocities.
+* {forward}`TauCeti.Manifold.curveVelocityLiftWithin` and
+  {forward}`TauCeti.Manifold.curveVelocityLift`: the corresponding curves in the tangent bundle,
+  together with their projection and fibre formulas. By
+  {forward}`Filter.EventuallyEq.curveVelocityLiftWithin_eq`, the velocity lift within $`s` at $`t`
+  depends only on the germ of the curve within $`s` at $`t` and on its value at $`t`.
+* {forward}`TauCeti.Manifold.tangentMap_curveVelocityLiftWithin`: tangent maps carry velocity lifts
+  to velocity lifts, with {forward}`TauCeti.Manifold.tangentMap_curveVelocityLift` as its
+  unrestricted form.
+* {forward}`TauCeti.Manifold.eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt`: a curve in the
+  tangent bundle whose velocity projects to the curve itself is the velocity lift of its base curve,
+  as along integral curves of second-order vector fields, with
+  {forward}`TauCeti.Manifold.eq_curveVelocityLift_of_hasMFDerivAt` as its unrestricted form.
+* {forward}`ContMDiffOn.contMDiffOn_curveVelocityLiftWithin`: the within-domain velocity lift of a
+  $`C^{m + 1}` curve is $`C^m` on a unique-differentiability domain, and
+  {forward}`ContMDiffOn.continuousOn_curveVelocityLiftWithin` is its continuous case, with
+  open-domain and unrestricted forms for
+  {forward (full := TauCeti.Manifold.curveVelocityLift)}`curveVelocityLift`.
+* {forward}`ContMDiffWithinAt.contMDiffWithinAt_curveVelocityLiftWithin` and
+  {forward}`ContMDiffAt.contMDiffAt_curveVelocityLift`: regularity of the velocity lift at a
+  parameter.
+* {forward}`TauCeti.Manifold.contMDiffOn_succ_iff_contMDiffOn_curveVelocityLiftWithin`: conversely,
+  a differentiable curve whose velocity lift is $`C^n` is $`C^{n + 1}`, so that a curve is
+  $`C^{n + 1}` exactly when it is differentiable with $`C^n` velocity lift. This is the
+  bootstrapping step for curves solving a first-order equation on the tangent bundle, such as
+  geodesics.
+* {forward}`TauCeti.Manifold.extChartAt_tangent_curveVelocityLift`: the velocity lift of a curve has
+  coordinates $`(\psi \circ c, (\psi \circ c)')` in a tangent-bundle chart.
+* {forward}`TauCeti.Manifold.curveVelocityLift_mem_extChartAt_tangent_source`: the velocity lift of
+  a curve through the source of an extended chart lies in the source of the tangent-bundle chart
+  over it.
+* {forward}`TauCeti.Manifold.curveVelocityLift_eq_of_mdifferentiableAt_if_le`: two real curves
+  meeting at $`c`, whose concatenation at $`c` is differentiable there, have the same velocity at
+  $`c`.
+* {forward}`TauCeti.Manifold.curveVelocity_cast_eq_of_curveVelocityLift_eq`: equality of the
+  velocity lifts at $`0` and $`1` gives endpoint matching of the velocities.
 -/
 
 public section
@@ -66,15 +76,16 @@ variable
   {γ : 𝕜 → M} {s : Set 𝕜} {t : 𝕜}
 
 variable (I) in
-/-- **The velocity lift** of a curve to the tangent bundle: the curve `t ↦ (γ t, γ' t)`, with the
-velocity taken within the parameter set `s`. It inherits the junk values of
-`TauCeti.Manifold.curveVelocityWithin` where `γ` is not differentiable within `s`. -/
+/-- *The velocity lift* of a curve to the tangent bundle: the curve
+$`t \mapsto (\gamma t, \gamma' t)`, with the velocity taken within the parameter set {lean}`s`. It
+inherits the junk values of {name}`TauCeti.Manifold.curveVelocityWithin` where {lean}`γ` is not
+differentiable within {lean}`s`. -/
 def curveVelocityLiftWithin (γ : 𝕜 → M) (s : Set 𝕜) (t : 𝕜) : TangentBundle I M :=
   TotalSpace.mk' E (γ t) (curveVelocityWithin I γ s t)
 
 variable (I) in
-/-- The velocity lift of a curve, with unrestricted velocity. This is the `s = Set.univ` case of
-`TauCeti.Manifold.curveVelocityLiftWithin`. -/
+/-- The velocity lift of a curve, with unrestricted velocity. This is the
+{forward_lean}`s = Set.univ` case of {name}`TauCeti.Manifold.curveVelocityLiftWithin`. -/
 def curveVelocityLift (γ : 𝕜 → M) : 𝕜 → TangentBundle I M :=
   curveVelocityLiftWithin I γ Set.univ
 
@@ -124,9 +135,10 @@ theorem curveVelocity_cast_eq_of_curveVelocityLift_eq {s t : 𝕜} (h : γ t = �
     exact hvel
   exact eq_of_heq (rec_heq_of_heq h (TotalSpace.ext_iff.mp h').2.symm)
 
-/-- Two curves which agree within `s` near `t`, and at `t`, have the same velocity lift within
-`s` at `t`. No differentiability is assumed; the velocities are compared as points of the tangent
-bundle, since the two curves pass through `t` at propositionally equal points. -/
+/-- Two curves which agree within {lean}`s` near {lean}`t`, and at {lean}`t`, have the same velocity
+lift within {lean}`s` at {lean}`t`. No differentiability is assumed; the velocities are compared as
+points of the tangent bundle, since the two curves pass through {lean}`t` at propositionally equal
+points. -/
 theorem _root_.Filter.EventuallyEq.curveVelocityLiftWithin_eq {δ : 𝕜 → M}
     (h : γ =ᶠ[𝓝[s] t] δ) (ht : γ t = δ t) :
     curveVelocityLiftWithin I γ s t = curveVelocityLiftWithin I δ s t := by
@@ -187,11 +199,12 @@ section IsManifold
 
 variable [IsManifold I 1 M]
 
-/-- **A curve in `TM` over the velocity of its base curve is a velocity lift.** If the velocity `w`
-of a curve `z` in the tangent bundle at `t`, within a parameter set `s` with unique derivatives at
-`t`, projects under the derivative of the bundle projection to the point `z t` itself, then `z t`
-is the velocity within `s` of the base curve `r ↦ (z r).proj` at `t`. This holds along every
-integral curve of a second-order vector field on `TM`. -/
+/-- *A curve in $`TM` over the velocity of its base curve is a velocity lift.* If the velocity
+{lean}`w` of a curve {lean}`z` in the tangent bundle at {lean}`t`, within a parameter set {lean}`s`
+with unique derivatives at {lean}`t`, projects under the derivative of the bundle projection to the
+point {lean}`z t` itself, then {lean}`z t` is the velocity within {lean}`s` of the base curve
+{lean}`fun r ↦ (z r).proj` at {lean}`t`. This holds along every integral curve of a second-order
+vector field on $`TM`. -/
 theorem eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt {z : 𝕜 → TangentBundle I M} {s : Set 𝕜}
     {t : 𝕜} {w : TangentSpace I.tangent (z t)} (hs : UniqueDiffWithinAt 𝕜 s t)
     (hz : HasMFDerivWithinAt 𝓘(𝕜, 𝕜) I.tangent z s t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight w))
@@ -204,9 +217,9 @@ theorem eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt {z : 𝕜 → TangentBu
     rw [curveVelocityWithin_eq_of_hasMFDerivWithinAt hz hs, hw]
   rw [curveVelocityLiftWithin_apply, hvel]
 
-/-- The all-time case of `TauCeti.Manifold.eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt`: a
-curve in `TM` whose velocity at `t` projects to `z t` is the velocity lift of its base curve at
-`t`. -/
+/-- The all-time case of {name}`TauCeti.Manifold.eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt`:
+a curve in $`TM` whose velocity at {lean}`t` projects to {lean}`z t` is the velocity lift of its
+base curve at {lean}`t`. -/
 theorem eq_curveVelocityLift_of_hasMFDerivAt {z : 𝕜 → TangentBundle I M} {t : 𝕜}
     {w : TangentSpace I.tangent (z t)}
     (hz : HasMFDerivAt 𝓘(𝕜, 𝕜) I.tangent z t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight w))
@@ -216,8 +229,8 @@ theorem eq_curveVelocityLift_of_hasMFDerivAt {z : 𝕜 → TangentBundle I M} {t
   exact eq_curveVelocityLiftWithin_of_hasMFDerivWithinAt uniqueDiffWithinAt_univ
     hz.hasMFDerivWithinAt hw
 
-/-- The within-domain velocity lift of a curve that is `C^n` within a set with unique
-manifold derivatives is `C^m` there when `m + 1 ≤ n`. -/
+/-- The within-domain velocity lift of a curve that is $`C^n` within a set with unique
+manifold derivatives is $`C^m` there when $`m + 1 \le n`. -/
 theorem _root_.ContMDiffWithinAt.contMDiffWithinAt_curveVelocityLiftWithin
     {m n : ℕ∞ω} {u : Set 𝕜}
     (hγ : ContMDiffWithinAt 𝓘(𝕜, 𝕜) I n γ u t) (ht : t ∈ u) (hmn : m + 1 ≤ n)
@@ -234,16 +247,16 @@ theorem _root_.ContMDiffWithinAt.contMDiffWithinAt_curveVelocityLiftWithin
     (tangentMapWithin_unit_eq_curveVelocityLiftWithin (I := I) (u := u) r).symm)
     (tangentMapWithin_unit_eq_curveVelocityLiftWithin (I := I) (u := u) t).symm
 
-/-- The within-domain velocity lift of a `C^n` curve is `C^m` on a domain with unique manifold
-derivatives, when `m + 1 ≤ n`. -/
+/-- The within-domain velocity lift of a $`C^n` curve is $`C^m` on a domain with unique manifold
+derivatives, when $`m + 1 \le n`. -/
 theorem _root_.ContMDiffOn.contMDiffOn_curveVelocityLiftWithin {m n : ℕ∞ω} {u : Set 𝕜}
     (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I n γ u) (hmn : m + 1 ≤ n)
     (hu : UniqueMDiffOn 𝓘(𝕜, 𝕜) u) :
     ContMDiffOn 𝓘(𝕜, 𝕜) I.tangent m (curveVelocityLiftWithin I γ u) u :=
   fun t ht ↦ (hγ t ht).contMDiffWithinAt_curveVelocityLiftWithin ht hmn hu
 
-/-- The velocity lift of a curve that is `C^n` at a parameter is `C^m` there when
-`m + 1 ≤ n`. -/
+/-- The velocity lift of a curve that is $`C^n` at a parameter is $`C^m` there when
+$`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_curveVelocityLift {m n : ℕ∞ω}
     (hγ : ContMDiffAt 𝓘(𝕜, 𝕜) I n γ t) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜) I.tangent m (curveVelocityLift I γ) t := by
@@ -251,13 +264,13 @@ theorem _root_.ContMDiffAt.contMDiffAt_curveVelocityLift {m n : ℕ∞ω}
     hγ.contMDiffWithinAt.contMDiffWithinAt_curveVelocityLiftWithin (Set.mem_univ t) hmn
       uniqueMDiffOn_univ
 
-/-- The velocity lift of a `C^n` curve is `C^m` when `m + 1 ≤ n`. -/
+/-- The velocity lift of a $`C^n` curve is $`C^m` when $`m + 1 \le n`. -/
 theorem _root_.ContMDiff.contMDiff_curveVelocityLift {m n : ℕ∞ω}
     (hγ : ContMDiff 𝓘(𝕜, 𝕜) I n γ) (hmn : m + 1 ≤ n) :
     ContMDiff 𝓘(𝕜, 𝕜) I.tangent m (curveVelocityLift I γ) :=
   fun _ ↦ hγ.contMDiffAt.contMDiffAt_curveVelocityLift hmn
 
-/-- The within-domain velocity lift of a `C¹` curve is continuous on a domain with unique
+/-- The within-domain velocity lift of a $`C^1` curve is continuous on a domain with unique
 manifold derivatives. -/
 theorem _root_.ContMDiffOn.continuousOn_curveVelocityLiftWithin {u : Set 𝕜}
     (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I 1 γ u)
@@ -265,9 +278,9 @@ theorem _root_.ContMDiffOn.continuousOn_curveVelocityLiftWithin {u : Set 𝕜}
     ContinuousOn (curveVelocityLiftWithin I γ u) u :=
   (hγ.contMDiffOn_curveVelocityLiftWithin (m := 0) (by simp) hu).continuousOn
 
-/-- The velocity lift of a `C¹` curve is continuous on an open parameter set. The openness
-ensures that the unrestricted velocity in `curveVelocityLift` agrees with the derivative within
-the parameter set. -/
+/-- The velocity lift of a $`C^1` curve is continuous on an open parameter set. The openness ensures
+that the unrestricted velocity in {name}`curveVelocityLift` agrees with the derivative within the
+parameter set. -/
 theorem _root_.ContMDiffOn.continuousOn_curveVelocityLift {u : Set 𝕜}
     (hγ : ContMDiffOn 𝓘(𝕜, 𝕜) I 1 γ u) (hu : IsOpen u) :
     ContinuousOn (curveVelocityLift I γ) u := by
@@ -276,15 +289,15 @@ theorem _root_.ContMDiffOn.continuousOn_curveVelocityLift {u : Set 𝕜}
   rw [curveVelocityLiftWithin_apply, curveVelocityLift_apply,
     curveVelocityWithin_of_mem_nhds (hu.mem_nhds ht)]
 
-/-- The unrestricted case of `ContMDiffOn.continuousOn_curveVelocityLift`. -/
+/-- The unrestricted case of {name}`ContMDiffOn.continuousOn_curveVelocityLift`. -/
 theorem _root_.ContMDiff.continuous_curveVelocityLift
     (hγ : ContMDiff 𝓘(𝕜, 𝕜) I 1 γ) : Continuous (curveVelocityLift I γ) := by
   rw [← continuousOn_univ, ← curveVelocityLiftWithin_univ]
   exact ContMDiffOn.continuousOn_curveVelocityLiftWithin hγ.contMDiffOn uniqueMDiffOn_univ
 
-/-- **A curve gains one derivative over its velocity lift.**  A curve which is differentiable on
-a parameter set with unique derivatives, and whose velocity lift within that set is `C^n` there,
-is `C^(n + 1)` there. -/
+/-- *A curve gains one derivative over its velocity lift.*  A curve which is differentiable on
+a parameter set with unique derivatives, and whose velocity lift within that set is $`C^n` there,
+is $`C^{n + 1}` there. -/
 theorem contMDiffOn_succ_of_contMDiffOn_curveVelocityLiftWithin {n : ℕ}
     [IsManifold I (n + 1) M] (hs : UniqueDiffOn 𝕜 s) (hγ : MDifferentiableOn 𝓘(𝕜, 𝕜) I γ s)
     (hlift : ContMDiffOn 𝓘(𝕜, 𝕜) I.tangent n (curveVelocityLiftWithin I γ s) s) :
@@ -329,9 +342,9 @@ theorem contMDiffOn_succ_of_contMDiffOn_curveVelocityLiftWithin {n : ℕ}
   exact (contDiffWithinAt_inter' (hnhds t₀ ⟨ht₀, mem_chart_source H (γ t₀)⟩)).1
     (hf t₀ ⟨ht₀, mem_chart_source H (γ t₀)⟩)
 
-/-- **Regularity of a curve through its velocity lift.**  On a parameter set with unique
-derivatives, a curve is `C^(n + 1)` exactly when it is differentiable and its velocity lift is
-`C^n`. -/
+/-- *Regularity of a curve through its velocity lift.*  On a parameter set with unique
+derivatives, a curve is $`C^{n + 1}` exactly when it is differentiable and its velocity lift is
+$`C^n`. -/
 theorem contMDiffOn_succ_iff_contMDiffOn_curveVelocityLiftWithin {n : ℕ}
     [IsManifold I (n + 1) M] (hs : UniqueDiffOn 𝕜 s) :
     ContMDiffOn 𝓘(𝕜, 𝕜) I (n + 1) γ s ↔
@@ -341,9 +354,9 @@ theorem contMDiffOn_succ_iff_contMDiffOn_curveVelocityLiftWithin {n : ℕ}
       hγ.contMDiffOn_curveVelocityLiftWithin le_rfl hs.uniqueMDiffOn⟩,
     fun h ↦ contMDiffOn_succ_of_contMDiffOn_curveVelocityLiftWithin hs h.1 h.2⟩
 
-/-- **The velocity lift in a tangent-bundle chart.** A curve `c` differentiable at `t`, with `c t`
-in the source of the extended chart `ψ` at `w₀.proj`, has velocity lift with coordinates
-`(ψ (c t), (ψ ∘ c)'(t))` in the tangent-bundle chart at `w₀`. -/
+/-- *The velocity lift in a tangent-bundle chart.* A curve {lean}`c` differentiable at {lean}`t`,
+with {lean}`c t` in the source of the extended chart $`\psi` at {lean}`w₀.proj`, has velocity lift
+with coordinates $`(\psi(c(t)), (\psi \circ c)'(t))` in the tangent-bundle chart at {lean}`w₀`. -/
 theorem extChartAt_tangent_curveVelocityLift {c : 𝕜 → M} {t : 𝕜}
     (hc : MDifferentiableAt 𝓘(𝕜, 𝕜) I c t) (w₀ : TangentBundle I M)
     (hsrc : c t ∈ (extChartAt I w₀.proj).source) :
@@ -357,8 +370,8 @@ theorem extChartAt_tangent_curveVelocityLift {c : 𝕜 → M} {t : 𝕜}
       modelWithCornersSelf_coe, id_eq, TangentBundle.coe_chartAt_snd, curveVelocityLift_proj,
       curveVelocityLift_snd]
 
-/-- The velocity lift of a curve `c` at `t`, with `c t` in the source of the extended chart at
-`w₀.proj`, lies in the source of the tangent-bundle chart at `w₀`. -/
+/-- The velocity lift of a curve {lean}`c` at {lean}`t`, with {lean}`c t` in the source of the
+extended chart at {lean}`w₀.proj`, lies in the source of the tangent-bundle chart at {lean}`w₀`. -/
 theorem curveVelocityLift_mem_extChartAt_tangent_source {c : 𝕜 → M} {t : 𝕜}
     (w₀ : TangentBundle I M) (hc : c t ∈ (extChartAt I w₀.proj).source) :
     curveVelocityLift I c t ∈ (extChartAt I.tangent w₀).source := by
@@ -376,10 +389,11 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N]
   {γ : ℝ → N}
 
-/-- **Velocities at a differentiable junction.** Let `δ` and `γ` be real curves which meet at the
-parameter `c` and are differentiable there. If the curve which follows `δ` up to `c` and `γ`
-after `c` is differentiable at `c`, then `δ` and `γ` have the same velocity at `c`: their
-velocity lifts at `c` are the same point of the tangent bundle. -/
+/-- *Velocities at a differentiable junction.* Let {lean}`δ` and {lean}`γ` be real curves which meet
+at the parameter {lean}`c` and are differentiable there. If the curve which follows {lean}`δ` up to
+{lean}`c` and {lean}`γ` after {lean}`c` is differentiable at {lean}`c`, then {lean}`δ` and {lean}`γ`
+have the same velocity at {lean}`c`: their velocity lifts at {lean}`c` are the same point of the
+tangent bundle. -/
 theorem curveVelocityLift_eq_of_mdifferentiableAt_if_le {δ : ℝ → N} {c : ℝ}
     (hjoin : δ c = γ c) (hδ : MDifferentiableAt 𝓘(ℝ, ℝ) I δ c)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ c)

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import Mathlib.Order.Filter.AtTopBot.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large frequencies of scaled covectors
 
-Let `M` be a manifold modelled on a real Hilbert space `E`, with the trivial model `𝓘(ℝ, E)`. A
-covector `ξ ∈ T*ₓM` is read in a chart `e` of the maximal atlas at `x` as its frequency, the vector
-of `E` dual to `ξ ∘ (de_x)⁻¹`, which is nonzero when `ξ` is
-(`TauCeti.toDual_symm_comp_inverse_mvfderiv_ne_zero`). Scaling `ξ` by `t` scales its frequency by
-`t`, so a nonzero covector scaled by a large `t > 0` has frequencies as large as we like in finitely
-many charts at once.
+Let $`M` be a manifold modelled on a real Hilbert space $`E`, with the trivial model
+$`\mathcal{I}(\mathbb{R}, E)`. A covector $`\xi \in T^*_x M` is read in a chart $`e` of the maximal
+atlas at $`x` as its frequency, the vector of $`E` dual to $`\xi \circ (de_x)^{-1}`, which is
+nonzero when $`\xi` is ({name}`TauCeti.toDual_symm_comp_inverse_mvfderiv_ne_zero`). Scaling $`\xi`
+by $`t` scales its frequency by $`t`, so a nonzero covector scaled by a large $`t > 0` has
+frequencies as large as we like in finitely many charts at once.
 
 Arguments about principal symbols use this to pass from statements about large frequencies to
 statements about all nonzero covectors, through the homogeneity of principal symbols.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_lt_norm_toDual_symm_comp_inverse_mvfderiv_smul`: a nonzero covector,
-  scaled by a large `t > 0`, has frequencies of norm greater than `R` in finitely many given
-  charts.
+* {forward}`TauCeti.exists_pos_forall_lt_norm_toDual_symm_comp_inverse_mvfderiv_smul`: a nonzero
+  covector, scaled by a large $`t > 0`, has frequencies of norm greater than $`R` in finitely many
+  given charts.
 -/
 
 public section
@@ -35,10 +38,11 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- **Scaling a covector makes its chart frequencies large.** For finitely many charts `eᵢ` of the
-`C¹` maximal atlas of a manifold modelled on a real Hilbert space `E`, a nonzero covector
-`ξ ∈ T*ₓM` and a real `R`, there is `t > 0` such that in every chart `eᵢ` whose source contains
-`x`, the frequency dual to `(t ξ) ∘ (deᵢ)ₓ⁻¹` has norm greater than `R`. -/
+/-- *Scaling a covector makes its chart frequencies large.* For finitely many charts $`e_i` of the
+$`C^1` maximal atlas of a manifold modelled on a real Hilbert space {lean}`E`, a nonzero covector
+$`\xi \in T^*_x M` and a real {lean}`R`, there is $`t > 0` such that in every chart $`e_i` whose
+source contains {lean}`x`, the frequency dual to $`(t \xi) \circ (de_i)_x^{-1}` has norm greater
+than {lean}`R`. -/
 theorem exists_pos_forall_lt_norm_toDual_symm_comp_inverse_mvfderiv_smul {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {M : Type*}
     [TopologicalSpace M] [ChartedSpace E M] {ι : Type*} [Finite ι]

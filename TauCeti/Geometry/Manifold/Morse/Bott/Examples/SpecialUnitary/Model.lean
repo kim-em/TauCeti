@@ -10,88 +10,96 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.IndexFiltration
 public import TauCeti.AlgebraicTopology.Singular.SpecialUnitary
 public import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
 import TauCeti.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite Bott model of `SU(2) → SU(3) → S⁵`
+# The finite Bott model of $`\operatorname{SU}(2) \to \operatorname{SU}(3) \to S^5`
 
-The height function of `S⁵` pulled back to `SU(3)` along `A ↦ A e₀`
-(`TauCeti.specialUnitaryHeight`) is Morse–Bott, with two critical manifolds: the fibres over the
-poles `-v` and `v`, copies of `SU(2) ≅ S³`, of negative-normal ranks `0` and `5`
-(`TauCeti.SpecialUnitaryThreeComponent.manifoldMorseIndex_specialUnitaryHeight_eq_rank`). This file
-computes the Bott complex of this function in the finite model in which the chains on each critical
-fibre are replaced by the homology of `S³`: `R × R`, with the vertex in degree `0` and the top cell
-in degree `3` (`TauCeti.sphereCellGrading`). It computes the homology of this model, `R` in the
-degrees `0`, `3`, `5` and `8`, by collapse for degree reasons; this agrees abstractly with the
-singular homology of `SU(3)`.
+The height function of $`S^5` pulled back to $`\operatorname{SU}(3)` along $`A \mapsto A e_0`
+({name}`TauCeti.specialUnitaryHeight`) is Morse–Bott, with two critical manifolds: the fibres over
+the poles $`-v` and $`v`, copies of $`\operatorname{SU}(2) \cong S^3`, of negative-normal ranks $`0`
+and $`5`
+({forward}`TauCeti.SpecialUnitaryThreeComponent.manifoldMorseIndex_specialUnitaryHeight_eq_rank`).
+This file computes the Bott complex of this function in the finite model in which the chains on each
+critical fibre are replaced by the homology of $`S^3`: $`R \times R`, with the vertex in degree $`0`
+and the top cell in degree $`3` ({name}`TauCeti.sphereCellGrading`). It computes the homology of
+this model, $`R` in the degrees $`0`, $`3`, $`5` and $`8`, by collapse for degree reasons; this
+agrees abstractly with the singular homology of $`\operatorname{SU}(3)`.
 
-* **Degree reasons.** For any Bott data on the two fibres with these ranks and chains, every
-  boundary and every trajectory correspondence vanishes
-  (`TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`): the pushforward from `C`
-  to `D` shifts the chain degree by `λ_C - λ_D - 1`, which is `4` from the high fibre to the low
-  one, `-6` in the other direction and `-1` from a fibre to itself, and none of these shifts
-  carries the cell degrees `0` and `3` to `0` or `3`. So the Bott differential vanishes, whatever
-  the trajectories between the fibres
-  (`TauCeti.BottChainData.differential_eq_zero_of_sphereCellGrading_three`), and the Bott complex
-  of any such data is that of the model `TauCeti.BottChainData.specialUnitaryThree`, which has no
-  correspondences (`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex`).
-* **Homology.** The Bott complex `TauCeti.BottChainData.specialUnitaryThreeComplex` has zero
-  differentials, `R` in the total degrees `0`, `3` (the vertex and the top cell of the low fibre),
-  `5` and `8` (those of the high fibre, shifted by its rank), and zero elsewhere. Its homology is
-  `R` in these four degrees and zero otherwise
-  (`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv`,
-  `TauCeti.BottChainData.isZero_homology_specialUnitaryThreeComplex`). Each total degree carries a
-  single cell, so there is no extension problem and no torsion. This is the singular homology of
-  `SU(3)` (`TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv`).
-* **Spectral sequences.** For the filtration of the model by any values of the two fibres, such as
-  the critical values or the ranks, the first page vanishes off the total degrees `0`, `3`, `5` and
-  `8` (`TauCeti.BottChainData.isZero_specialUnitaryThree_spectralSequence_page_two_X`). Of two
-  consecutive total degrees at most one is among these, so every differential on every page
-  vanishes (`TauCeti.BottChainData.specialUnitaryThree_spectralSequence_page_d_eq_zero`) and the
-  first page survives to every later page
-  (`TauCeti.BottChainData.nonempty_specialUnitaryThree_spectralSequence_page_X_iso`). For the
-  index filtration (`TauCeti.BottChainData.specialUnitaryThreeIndexSpectralSequence`), the first
-  page has exactly four nonzero entries, each `R`, at the cells: in the homological indexing
-  `E¹_(0,0)`, `E¹_(0,3)`, `E¹_(5,0)` and `E¹_(5,3)`, of total degrees `0`, `3`, `5` and `8`
-  (`TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv`,
-  `TauCeti.BottChainData.isZero_specialUnitaryThreeIndexSpectralSequence_page_two_X`).
+* *Degree reasons.* For any Bott data on the two fibres with these ranks and chains, every boundary
+  and every trajectory correspondence vanishes
+  ({forward}`TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`): the pushforward
+  from $`C` to $`D` shifts the chain degree by $`\lambda_C - \lambda_D - 1`, which is $`4` from the
+  high fibre to the low one, $`-6` in the other direction and $`-1` from a fibre to itself, and none
+  of these shifts carries the cell degrees $`0` and $`3` to $`0` or $`3`. So the Bott differential
+  vanishes, whatever the trajectories between the fibres
+  ({forward}`TauCeti.BottChainData.differential_eq_zero_of_sphereCellGrading_three`), and the Bott
+  complex of any such data is that of the model
+  {forward}`TauCeti.BottChainData.specialUnitaryThree`, which has no correspondences
+  ({forward}`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex`).
+* *Homology.* The Bott complex {forward}`TauCeti.BottChainData.specialUnitaryThreeComplex` has zero
+  differentials, $`R` in the total degrees $`0`, $`3` (the vertex and the top cell of the low
+  fibre), $`5` and $`8` (those of the high fibre, shifted by its rank), and zero elsewhere. Its
+  homology is $`R` in these four degrees and zero otherwise
+  ({forward}`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv`,
+  {forward}`TauCeti.BottChainData.isZero_homology_specialUnitaryThreeComplex`). Each total degree
+  carries a single cell, so there is no extension problem and no torsion. This is the singular
+  homology of $`\operatorname{SU}(3)`
+  ({forward}`TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv`).
+* *Spectral sequences.* For the filtration of the model by any values of the two fibres, such as the
+  critical values or the ranks, the first page vanishes off the total degrees $`0`, $`3`, $`5` and
+  $`8` ({forward}`TauCeti.BottChainData.isZero_specialUnitaryThree_spectralSequence_page_two_X`). Of
+  two consecutive total degrees at most one is among these, so every differential on every page
+  vanishes ({forward}`TauCeti.BottChainData.specialUnitaryThree_spectralSequence_page_d_eq_zero`)
+  and the first page survives to every later page
+  ({forward}`TauCeti.BottChainData.nonempty_specialUnitaryThree_spectralSequence_page_X_iso`). For
+  the index filtration ({forward}`TauCeti.BottChainData.specialUnitaryThreeIndexSpectralSequence`),
+  the first page has exactly four nonzero entries, each $`R`, at the cells: in the homological
+  indexing $`E^1_{0,0}`, $`E^1_{0,3}`, $`E^1_{5,0}` and $`E^1_{5,3}`, of total degrees $`0`, $`3`,
+  $`5` and $`8` ({forward}`TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv`,
+  {forward}`TauCeti.BottChainData.isZero_specialUnitaryThreeIndexSpectralSequence_page_two_X`).
 
-Only the model is constructed here: identifying it with the Bott complex of geometric chains of
-the function needs the trajectory spaces between the critical fibres, which this file does not
-use. The degree argument shows that these trajectories cannot contribute to the differential. The
-comparison with singular homology is defined through the computations of both sides; it is not
-induced by a chain map. The ring structure `H^*(SU(3); ℤ) = Λ(x₃, x₅)` is not computed.
+Only the model is constructed here: identifying it with the Bott complex of geometric chains of the
+function needs the trajectory spaces between the critical fibres, which this file does not use. The
+degree argument shows that these trajectories cannot contribute to the differential. The comparison
+with singular homology is defined through the computations of both sides; it is not induced by a
+chain map. The ring structure $`H^*(\operatorname{SU}(3); \mathbb{Z}) = \Lambda(x_3, x_5)` is not
+computed.
 
 ## Main definitions
 
-* `TauCeti.SpecialUnitaryThreeComponent`: the two critical fibres, with their ranks.
-* `TauCeti.BottChainData.specialUnitaryThree`, `TauCeti.BottChainData.specialUnitaryThreeComplex`:
-  the finite model and its Bott complex.
-* `TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv`: its homology in the degrees `0`, `3`,
-  `5` and `8` is `R`.
-* `TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv`: its comparison with the
-  singular homology of `SU(3)`.
-* `TauCeti.BottChainData.specialUnitaryThreeIndexSpectralSequence`,
-  `TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv`: the index spectral sequence and
-  its four nonzero first-page entries.
+* {forward}`TauCeti.SpecialUnitaryThreeComponent`: the two critical fibres, with their ranks.
+* {forward}`TauCeti.BottChainData.specialUnitaryThree`,
+  {forward}`TauCeti.BottChainData.specialUnitaryThreeComplex`: the finite model and its Bott
+  complex.
+* {forward}`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv`: its homology in the degrees
+  $`0`, $`3`, $`5` and $`8` is $`R`.
+* {forward}`TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv`: its comparison with the
+  singular homology of $`\operatorname{SU}(3)`.
+* {forward}`TauCeti.BottChainData.specialUnitaryThreeIndexSpectralSequence`,
+  {forward}`TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv`: the index spectral
+  sequence and its four nonzero first-page entries.
 
 ## Main results
 
-* `TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`,
-  `TauCeti.BottChainData.differential_eq_zero_of_sphereCellGrading_three`: the correspondences and
-  the Bott differential vanish for degree reasons.
-* `TauCeti.BottChainData.isZero_homology_specialUnitaryThreeComplex`: the other homology groups
-  vanish.
-* `TauCeti.BottChainData.specialUnitaryThree_spectralSequence_page_d_eq_zero`: the spectral
+* {forward}`TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`,
+  {forward}`TauCeti.BottChainData.differential_eq_zero_of_sphereCellGrading_three`: the
+  correspondences and the Bott differential vanish for degree reasons.
+* {forward}`TauCeti.BottChainData.isZero_homology_specialUnitaryThreeComplex`: the other homology
+  groups vanish.
+* {forward}`TauCeti.BottChainData.specialUnitaryThree_spectralSequence_page_d_eq_zero`: the spectral
   sequences of the model collapse.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2.4 (the Morse–Bott complex) and §6.4 (its filtrations and
   spectral sequences).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.D (the homology of
-  `SU(n)`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.D (the homology of
+  $`\operatorname{SU}(n)`).
 -/
 
 public section
@@ -103,9 +111,10 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 namespace TauCeti
 
-/-- **The critical fibres of the height function on `SU(3)`** pulled back from `S⁵` along
-`A ↦ A e₀` (`TauCeti.specialUnitaryHeight`): the fibre over the pole `-v`, where the function is
-minimal, and the fibre over the pole `v`, where it is maximal. Both are copies of `SU(2) ≅ S³`. -/
+/-- *The critical fibres of the height function on $`\operatorname{SU}(3)`* pulled back from $`S^5`
+along $`A \mapsto A e_0` ({name}`TauCeti.specialUnitaryHeight`): the fibre over the pole $`-v`,
+where the function is minimal, and the fibre over the pole $`v`, where it is maximal. Both are
+copies of $`\operatorname{SU}(2) \cong S^3`. -/
 inductive SpecialUnitaryThreeComponent
   | lowFiber
   | highFiber
@@ -113,14 +122,14 @@ inductive SpecialUnitaryThreeComponent
 
 namespace SpecialUnitaryThreeComponent
 
-/-- The negative-normal ranks `λ_C` of the critical fibres: `0` for the fibre over `-v` and `5`
-for the fibre over `v`. -/
+/-- The negative-normal ranks $`\lambda_C` of the critical fibres: $`0` for the fibre over $`-v` and
+$`5` for the fibre over $`v`. -/
 abbrev rank : SpecialUnitaryThreeComponent → ℕ
   | lowFiber => 0
   | highFiber => 5
 
-/-- The pole of `S⁵` under each critical fibre: `-v` under the low fibre and `v` under the high
-one. -/
+/-- The pole of $`S^5` under each critical fibre: $`-v` under the low fibre and {lean}`v` under the
+high one. -/
 noncomputable def pole (v : sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1) :
     SpecialUnitaryThreeComponent → sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1
   | lowFiber => -v
@@ -135,9 +144,9 @@ theorem pole_highFiber (v : sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1) :
     pole v highFiber = v :=
   (rfl)
 
-/-- **The ranks are the Morse indices of the critical fibres.** Along the fibre of `A ↦ A e₀` over
-the pole of the component `C`, the Morse index of the height function pulled back to `SU(3)` is
-`λ_C`: `0` over `-v` and `5` over `v`. -/
+/-- *The ranks are the Morse indices of the critical fibres.* Along the fibre of $`A \mapsto A e_0`
+over the pole of the component {lean}`C`, the Morse index of the height function pulled back to
+$`\operatorname{SU}(3)` is $`\lambda_C`: $`0` over $`-v` and $`5` over {lean}`v`. -/
 theorem manifoldMorseIndex_specialUnitaryHeight_eq_rank
     (v : sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1) (C : SpecialUnitaryThreeComponent)
     {A : specialUnitaryGroup (Fin (1 + 2)) ℂ}
@@ -163,12 +172,12 @@ section DegreeReasons
 variable {V E : Type*} [AddCommGroup V] [Module R V] [AddCommGroup E] [Module R E]
   {B : BottChainData R SpecialUnitaryThreeComponent fun _ ↦ V × E}
 
-/-- **The trajectory correspondences of the `SU(3)` model vanish for degree reasons.** For Bott
-data on the two critical fibres of ranks `0` and `5` whose chains are graded like the homology of
-`S³`, in degrees `0` and `3`, every pushforward is zero. The pushforward from `C` to `D` shifts the
-chain degree by `λ_C - λ_D - 1`, that is by `4` from the high fibre to the low one, by `-6` in the
-other direction and by `-1` from a fibre to itself, and none of these shifts carries the degrees
-`0` and `3` to `0` or `3`. -/
+/-- *The trajectory correspondences of the $`\operatorname{SU}(3)` model vanish for degree reasons.*
+For Bott data on the two critical fibres of ranks $`0` and $`5` whose chains are graded like the
+homology of $`S^3`, in degrees $`0` and $`3`, every pushforward is zero. The pushforward from
+{lean}`C` to {lean}`D` shifts the chain degree by $`\lambda_C - \lambda_D - 1`, that is by $`4` from
+the high fibre to the low one, by $`-6` in the other direction and by $`-1` from a fibre to itself,
+and none of these shifts carries the degrees $`0` and $`3` to $`0` or $`3`. -/
 theorem pushforward_eq_zero_of_sphereCellGrading_three
     (hrank : B.rank = SpecialUnitaryThreeComponent.rank)
     (hpushforward : ∀ C D j, ∀ x ∈ sphereCellGrading R V E 3 j,
@@ -177,9 +186,10 @@ theorem pushforward_eq_zero_of_sphereCellGrading_three
   refine eq_zero_of_map_mem_sphereCellGrading (hpushforward C D) ?_ ?_ ?_ ?_ <;>
     cases C <;> cases D <;> simp [bottDegreeShift_def, hrank]
 
-/-- **The Bott differential of the `SU(3)` model vanishes for degree reasons**, whatever the
-pushforwards along the trajectories between the two critical fibres. The boundaries vanish too: they
-lower the chain degree by one, and the cells of `S³` do not have adjacent degrees. -/
+/-- *The Bott differential of the $`\operatorname{SU}(3)` model vanishes for degree reasons*,
+whatever the pushforwards along the trajectories between the two critical fibres. The boundaries
+vanish too: they lower the chain degree by one, and the cells of $`S^3` do not have adjacent
+degrees. -/
 theorem differential_eq_zero_of_sphereCellGrading_three
     (hrank : B.rank = SpecialUnitaryThreeComponent.rank)
     (hboundary : ∀ C j, ∀ x ∈ sphereCellGrading R V E 3 j,
@@ -200,12 +210,12 @@ end DegreeReasons
 /-! ### The model and its Bott complex -/
 
 variable (R) in
-/-- **The finite Bott model of the height function on `SU(3)`**, pulled back from `S⁵`. The
-components are the two critical fibres, copies of `S³` of negative-normal ranks `0` and `5`. The
-chains on each are the homology of `S³`, `R × R` with the vertex in degree `0` and the top cell in
-degree `3` (`TauCeti.sphereCellGrading`), with zero boundary, and there are no correspondences: for
-any Bott data of this shape they vanish for degree reasons
-(`TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`). -/
+/-- *The finite Bott model of the height function on $`\operatorname{SU}(3)`*, pulled back from
+$`S^5`. The components are the two critical fibres, copies of $`S^3` of negative-normal ranks $`0`
+and $`5`. The chains on each are the homology of $`S^3`, $`R \times R` with the vertex in degree
+$`0` and the top cell in degree $`3` ({name}`TauCeti.sphereCellGrading`), with zero boundary, and
+there are no correspondences: for any Bott data of this shape they vanish for degree reasons
+({name}`TauCeti.BottChainData.pushforward_eq_zero_of_sphereCellGrading_three`). -/
 def specialUnitaryThree : BottChainData R SpecialUnitaryThreeComponent fun _ ↦ R × R :=
   ofBoundary SpecialUnitaryThreeComponent.rank (fun _ ↦ 3) (fun _ ↦ 0)
     fun _ ↦ LinearMap.zero_comp 0
@@ -241,7 +251,7 @@ theorem specialUnitaryThree_boundary_mem (C : SpecialUnitaryThreeComponent) (j :
     (specialUnitaryThree R).boundary C x ∈ sphereCellGrading R R R 3 (j - 1) := by
   simp
 
-/-- The pushforwards of the model shift the grading by `d_CD`: they vanish. -/
+/-- The pushforwards of the model shift the grading by $`d_{CD}`: they vanish. -/
 theorem specialUnitaryThree_pushforward_mem (C D : SpecialUnitaryThreeComponent) (j : ℤ)
     (x : R × R) (_ : x ∈ sphereCellGrading R R R 3 j) :
     (specialUnitaryThree R).pushforward C D x ∈
@@ -249,14 +259,15 @@ theorem specialUnitaryThree_pushforward_mem (C D : SpecialUnitaryThreeComponent)
   simp
 
 variable (R) in
-/-- The chains of the model of total degree `k`, a submodule of the chains on the two fibres. -/
+/-- The chains of the model of total degree {lean}`k`, a submodule of the chains on the two fibres.
+-/
 abbrev specialUnitaryThreeChains (k : ℤ) : Submodule R (SpecialUnitaryThreeComponent → R × R) :=
   (specialUnitaryThree R).totalDegree (fun _ ↦ sphereCellGrading R R R 3) k
 
-/-- **The cells of the model and their total degrees.** A chain of the model has total degree `k`
-exactly when its coefficients vanish on the vertex, respectively the top cell, of the low fibre
-unless `k = 0`, respectively `k = 3`, and on those of the high fibre, shifted by the rank `5`,
-unless `k = 5`, respectively `k = 8`. -/
+/-- *The cells of the model and their total degrees.* A chain of the model has total degree
+{lean}`k` exactly when its coefficients vanish on the vertex, respectively the top cell, of the low
+fibre unless $`k = 0`, respectively $`k = 3`, and on those of the high fibre, shifted by the rank
+$`5`, unless $`k = 5`, respectively $`k = 8`. -/
 theorem mem_specialUnitaryThreeChains_iff {k : ℤ} {x : SpecialUnitaryThreeComponent → R × R} :
     x ∈ specialUnitaryThreeChains R k ↔
       (k ≠ 0 → (x lowFiber).1 = 0) ∧ (k ≠ 3 → (x lowFiber).2 = 0) ∧
@@ -272,7 +283,7 @@ theorem mem_specialUnitaryThreeChains_iff {k : ℤ} {x : SpecialUnitaryThreeComp
     · exact ⟨fun hk ↦ h₁ (by simpa using hk), fun hk ↦ h₂ (by simp at hk; omega)⟩
     · exact ⟨fun hk ↦ h₃ (by simp at hk; omega), fun hk ↦ h₄ (by simp at hk; omega)⟩
 
-/-- The chains of the model of total degree `k ∉ {0, 3, 5, 8}` vanish. -/
+/-- The chains of the model of total degree $`k \notin \{0, 3, 5, 8\}` vanish. -/
 theorem eq_zero_of_mem_specialUnitaryThreeChains {k : ℤ} (h₀ : k ≠ 0) (h₃ : k ≠ 3) (h₅ : k ≠ 5)
     (h₈ : k ≠ 8) {x : SpecialUnitaryThreeComponent → R × R}
     (hx : x ∈ specialUnitaryThreeChains R k) : x = 0 := by
@@ -283,22 +294,23 @@ theorem eq_zero_of_mem_specialUnitaryThreeChains {k : ℤ} (h₀ : k ≠ 0) (h�
   · exact Prod.ext (h₃' h₅) (h₄ h₈)
 
 variable (R) in
-/-- **The Bott complex of the model**: `R` in each of the total degrees `0`, `3` (the vertex and
-the top cell of the low fibre), `5` and `8` (those of the high fibre), and zero elsewhere. Its
-term of degree `k` is `ModuleCat.of R (specialUnitaryThreeChains R k)`
-(`TauCeti.BottChainData.specialUnitaryThreeComplex_X`). -/
+/-- *The Bott complex of the model*: {lean}`R` in each of the total degrees $`0`, $`3` (the vertex
+and the top cell of the low fibre), $`5` and $`8` (those of the high fibre), and zero elsewhere. Its
+term of degree $`k` is {name}`ModuleCat.of` of
+{name}`TauCeti.BottChainData.specialUnitaryThreeChains` applied to $`R` and $`k`
+({forward}`TauCeti.BottChainData.specialUnitaryThreeComplex_X`). -/
 @[expose] noncomputable def specialUnitaryThreeComplex : ChainComplex (ModuleCat R) ℤ :=
   (specialUnitaryThree R).chainComplex (S := fun _ ↦ sphereCellGrading R R R 3)
     specialUnitaryThree_boundary_mem specialUnitaryThree_pushforward_mem
 
-/-- The term of degree `k` of the Bott complex of the model is the module of chains of total
-degree `k`. -/
+/-- The term of degree {lean}`k` of the Bott complex of the model is the module of chains of total
+degree {lean}`k`. -/
 @[simp]
 theorem specialUnitaryThreeComplex_X (k : ℤ) :
     (specialUnitaryThreeComplex R).X k = ModuleCat.of R (specialUnitaryThreeChains R k) :=
   (rfl)
 
-/-- **The differentials of the Bott complex of the model vanish.** -/
+/-- *The differentials of the Bott complex of the model vanish.* -/
 @[simp]
 theorem specialUnitaryThreeComplex_d (i j : ℤ) : (specialUnitaryThreeComplex R).d i j = 0 := by
   by_cases hij : i = j + 1
@@ -309,11 +321,11 @@ theorem specialUnitaryThreeComplex_d (i j : ℤ) : (specialUnitaryThreeComplex R
     exact (ZeroMemClass.coe_zero (specialUnitaryThreeChains R j)).symm
   · exact (specialUnitaryThreeComplex R).shape _ _ (by simp only [ComplexShape.down_Rel]; omega)
 
-/-- **Any Bott data of the shape of the model has the Bott complex of the model.** Bott data on the
-two critical fibres of ranks `0` and `5`, with chains `R × R` graded like the homology of `S³`,
-has the same chains as the model in every total degree, and the same Bott differential, zero for
-degree reasons; so its Bott complex is that of the model, by the identity on chains
-(`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex_hom_f_apply`). -/
+/-- *Any Bott data of the shape of the model has the Bott complex of the model.* Bott data on the
+two critical fibres of ranks $`0` and $`5`, with chains $`R \times R` graded like the homology of
+$`S^3`, has the same chains as the model in every total degree, and the same Bott differential, zero
+for degree reasons; so its Bott complex is that of the model, by the identity on chains
+({forward}`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex_hom_f_apply`). -/
 noncomputable def chainComplexIsoSpecialUnitaryThreeComplex
     (B : BottChainData R SpecialUnitaryThreeComponent fun _ ↦ R × R)
     (hrank : B.rank = SpecialUnitaryThreeComponent.rank)
@@ -326,7 +338,7 @@ noncomputable def chainComplexIsoSpecialUnitaryThreeComplex
     (by simp) (LinearEquiv.refl R _) (fun k ↦ by ext; simp [mem_totalDegree_iff, hrank])
     (fun x ↦ by simp [differential_eq_zero_of_sphereCellGrading_three hrank hboundary hpushforward])
 
-/-- The isomorphism `TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex` is the
+/-- The isomorphism {name}`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex` is the
 identity on chains. -/
 @[simp]
 theorem chainComplexIsoSpecialUnitaryThreeComplex_hom_f_apply
@@ -342,7 +354,7 @@ theorem chainComplexIsoSpecialUnitaryThreeComplex_hom_f_apply
   B.chainComplexIsoOfLinearEquiv_hom_f_apply (specialUnitaryThree R) hboundary hpushforward _ _ _ _
     _ k x
 
-/-- The inverse of `TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex` is the
+/-- The inverse of {name}`TauCeti.BottChainData.chainComplexIsoSpecialUnitaryThreeComplex` is the
 identity on chains. -/
 @[simp]
 theorem chainComplexIsoSpecialUnitaryThreeComplex_inv_f_apply
@@ -361,9 +373,9 @@ theorem chainComplexIsoSpecialUnitaryThreeComplex_inv_f_apply
 /-! ### Homology -/
 
 variable (R) in
-/-- **The chains of the model in the total degrees `0`, `3`, `5` and `8` are `R`**: each of these
-degrees carries a single cell, and a chain corresponds to its coefficient on that cell, the sum of
-its four coefficients. -/
+/-- *The chains of the model in the total degrees $`0`, $`3`, $`5` and $`8` are {lean}`R`*: each of
+these degrees carries a single cell, and a chain corresponds to its coefficient on that cell, the
+sum of its four coefficients. -/
 noncomputable def specialUnitaryThreeChainsEquiv {k : ℤ} (hk : k = 0 ∨ k = 3 ∨ k = 5 ∨ k = 8) :
     (specialUnitaryThreeComplex R).X k ≃ₗ[R] R where
   toFun x := ((x : specialUnitaryThreeChains R k).val lowFiber).1 +
@@ -406,8 +418,8 @@ theorem specialUnitaryThreeChainsEquiv_apply {k : ℤ} (hk : k = 0 ∨ k = 3 ∨
         ((x : specialUnitaryThreeChains R k).val highFiber).2 :=
   (rfl)
 
-/-- The chain of total degree `k ∈ {0, 3, 5, 8}` with coefficient `r` is `r` on the cell of
-degree `k` and zero on the other cells. -/
+/-- The chain of total degree $`k \in \{0, 3, 5, 8\}` with coefficient {lean}`r` is {lean}`r` on the
+cell of degree {lean}`k` and zero on the other cells. -/
 @[simp]
 theorem coe_specialUnitaryThreeChainsEquiv_symm_apply {k : ℤ}
     (hk : k = 0 ∨ k = 3 ∨ k = 5 ∨ k = 8) (r : R) (C : SpecialUnitaryThreeComponent) :
@@ -416,18 +428,18 @@ theorem coe_specialUnitaryThreeChainsEquiv_symm_apply {k : ℤ}
   (rfl)
 
 variable (R) in
-/-- **The homology of the model is `R` in the total degrees `0`, `3`, `5` and `8`**: the
+/-- *The homology of the model is {lean}`R` in the total degrees $`0`, $`3`, $`5` and $`8`*: the
 differentials vanish, so every chain is a cycle and only zero is a boundary
-(`HomologicalComplex.XIsoHomologyOfDEqZero`), and the class of a chain corresponds to its
+({name}`HomologicalComplex.XIsoHomologyOfDEqZero`), and the class of a chain corresponds to its
 coefficient on the cell of its degree
-(`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv_homologyπ`). -/
+({forward}`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv_homologyπ`). -/
 noncomputable def specialUnitaryThreeHomologyEquiv {k : ℤ} (hk : k = 0 ∨ k = 3 ∨ k = 5 ∨ k = 8) :
     (specialUnitaryThreeComplex R).homology k ≃ₗ[R] R :=
   ((specialUnitaryThreeComplex R).XIsoHomologyOfDEqZero k (by simp)
     (by simp)).symm.toLinearEquiv ≪≫ₗ specialUnitaryThreeChainsEquiv R hk
 
-/-- The class of a cycle of total degree `k ∈ {0, 3, 5, 8}` in `H_k = R` is its coefficient on the
-cell of degree `k`. -/
+/-- The class of a cycle of total degree $`k \in \{0, 3, 5, 8\}` in $`H_k = R` is its coefficient on
+the cell of degree {lean}`k`. -/
 @[simp]
 theorem specialUnitaryThreeHomologyEquiv_homologyπ {k : ℤ} (hk : k = 0 ∨ k = 3 ∨ k = 5 ∨ k = 8)
     (y : (specialUnitaryThreeComplex R).cycles k) :
@@ -438,19 +450,20 @@ theorem specialUnitaryThreeHomologyEquiv_homologyπ {k : ℤ} (hk : k = 0 ∨ k 
     Iso.symm_hom, ← HomologicalComplex.iCycles_XIsoHomologyOfDEqZero_hom _ k (by simp) (by simp),
     ModuleCat.hom_comp, LinearMap.comp_apply, Iso.hom_inv_id_apply]
 
-/-- **The other homology groups of the model vanish.** -/
+/-- *The other homology groups of the model vanish.* -/
 theorem isZero_homology_specialUnitaryThreeComplex {k : ℤ} (h₀ : k ≠ 0) (h₃ : k ≠ 3) (h₅ : k ≠ 5)
     (h₈ : k ≠ 8) : IsZero ((specialUnitaryThreeComplex R).homology k) :=
   ShortComplex.isZero_homology_of_isZero_X₂ _ (ModuleCat.isZero_of_forall_mem_eq_zero
     fun _ ↦ eq_zero_of_mem_specialUnitaryThreeChains h₀ h₃ h₅ h₈)
 
-/-- **The model has the homology of `SU(3)`**: in every degree `k`, the homology of the Bott
-complex of the model is isomorphic to the singular homology `H_k(SU(3); R)`. Both are `R` in the
-degrees `0`, `3`, `5` and `8` and zero otherwise; in those four degrees the isomorphism is
-`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv` followed by the inverse of
-`TauCeti.singularHomologySpecialUnitaryGroupThreeIso`
-(`TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv_apply`). The isomorphisms are not
-induced by chain maps between the model and singular chains. -/
+/-- *The model has the homology of $`\operatorname{SU}(3)`*: in every degree {lean}`k`, the homology
+of the Bott complex of the model is isomorphic to the singular homology
+$`H_k(\operatorname{SU}(3); R)`. Both are {lean}`R` in the degrees $`0`, $`3`, $`5` and $`8` and
+zero otherwise; in those four degrees the isomorphism is
+{name}`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv` followed by the inverse of
+{name}`TauCeti.singularHomologySpecialUnitaryGroupThreeIso`
+({forward}`TauCeti.BottChainData.specialUnitaryThreeSingularHomologyEquiv_apply`). The isomorphisms
+are not induced by chain maps between the model and singular chains. -/
 noncomputable def specialUnitaryThreeSingularHomologyEquiv (R : Type) [Ring R] (k : ℕ) :
     (specialUnitaryThreeComplex R).homology k ≃ₗ[R]
       ((singularHomologyFunctor (ModuleCat.{0} R) k).obj (ModuleCat.of R R)).obj
@@ -467,9 +480,9 @@ noncomputable def specialUnitaryThreeSingularHomologyEquiv (R : Type) [Ring R] (
       (by exact_mod_cast h₅) (by exact_mod_cast h₈)).iso
         (isZero_singularHomology_specialUnitaryGroup_three R h₀ h₃ h₅ h₈)).toLinearEquiv
 
-/-- In the degrees `k ∈ {0, 3, 5, 8}`, the comparison with singular homology is
-`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv` followed by the inverse of
-`TauCeti.singularHomologySpecialUnitaryGroupThreeIso`. -/
+/-- In the degrees $`k \in \{0, 3, 5, 8\}`, the comparison with singular homology is
+{name}`TauCeti.BottChainData.specialUnitaryThreeHomologyEquiv` followed by the inverse of
+{name}`TauCeti.singularHomologySpecialUnitaryGroupThreeIso`. -/
 theorem specialUnitaryThreeSingularHomologyEquiv_apply (R : Type) [Ring R] {k : ℕ}
     (hk : k = 0 ∨ k = 3 ∨ k = 5 ∨ k = 8) (x : (specialUnitaryThreeComplex R).homology k) :
     specialUnitaryThreeSingularHomologyEquiv R k x =
@@ -486,8 +499,8 @@ variable (v : SpecialUnitaryThreeComponent → ℝ)
   (hv : ∀ C D, v C ≤ v D → (specialUnitaryThree R).pushforward C D = 0) {a : ℤ → ℝ}
   (ha : Monotone a)
 
-/-- **The first page of a filtration of the model vanishes off the total degrees `0`, `3`, `5`
-and `8`.** This holds for the spectral sequence of the filtration by any values of the two fibres
+/-- *The first page of a filtration of the model vanishes off the total degrees $`0`, $`3`, $`5`
+and $`8`.* This holds for the spectral sequence of the filtration by any values of the two fibres
 and any cut values, among them the critical-value and the index filtrations. -/
 theorem isZero_specialUnitaryThree_spectralSequence_page_two_X (pq : ℤ × ℤ)
     (h₀ : pq.1 + pq.2 ≠ 0) (h₃ : pq.1 + pq.2 ≠ -3) (h₅ : pq.1 + pq.2 ≠ -5)
@@ -499,7 +512,7 @@ theorem isZero_specialUnitaryThree_spectralSequence_page_two_X (pq : ℤ × ℤ)
     fun _ hx ↦ eq_zero_of_mem_specialUnitaryThreeChains (by omega) (by omega) (by omega)
       (by omega) hx
 
-/-- **Of two consecutive total degrees at most one is among `0`, `3`, `5` and `8`**, so at one of
+/-- *Of two consecutive total degrees at most one is among $`0`, $`3`, $`5` and $`8`*, so at one of
 any two positions whose total degrees differ by one, the first page of a filtration of the model
 vanishes. -/
 theorem isZero_specialUnitaryThree_spectralSequence_page_two_X_or_isZero (pq pq' : ℤ × ℤ)
@@ -516,10 +529,10 @@ theorem isZero_specialUnitaryThree_spectralSequence_page_two_X_or_isZero (pq pq'
   · exact Or.inl (isZero_specialUnitaryThree_spectralSequence_page_two_X v hv ha pq
       (by omega) (by omega) (by omega) (by omega))
 
-/-- **The spectral sequences of the model collapse.** Every differential on every page of the
+/-- *The spectral sequences of the model collapse.* Every differential on every page of the
 spectral sequence of a filtration of the model vanishes: it raises the total degree by one in the
-cohomological indexing, and of two consecutive total degrees at most one is among `0`, `3`, `5`
-and `8`, so its source or its target is zero. -/
+cohomological indexing, and of two consecutive total degrees at most one is among $`0`, $`3`, $`5`
+and $`8`, so its source or its target is zero. -/
 theorem specialUnitaryThree_spectralSequence_page_d_eq_zero (r : ℤ) (hr : 2 ≤ r)
     (pq pq' : ℤ × ℤ) :
     (((specialUnitaryThree R).spectralSequence v hv
@@ -528,8 +541,8 @@ theorem specialUnitaryThree_spectralSequence_page_d_eq_zero (r : ℤ) (hr : 2 �
   SpectralSequence.page_d_eq_zero_of_isZero_or_isZero _
     (isZero_specialUnitaryThree_spectralSequence_page_two_X_or_isZero v hv ha) r hr pq pq'
 
-/-- **The first page of a filtration of the model survives to every later page**: at every
-position, the object on the page `r ≥ 2` is isomorphic to the object on the first page. -/
+/-- *The first page of a filtration of the model survives to every later page*: at every
+position, the object on the page $`r \ge 2` is isomorphic to the object on the first page. -/
 theorem nonempty_specialUnitaryThree_spectralSequence_page_X_iso (r : ℤ) (hr : 2 ≤ r)
     (pq : ℤ × ℤ) :
     Nonempty ((((specialUnitaryThree R).spectralSequence v hv
@@ -550,18 +563,18 @@ end SpectralSequence
 section Index
 
 variable (R) in
-/-- **The index spectral sequence of the model**: the spectral sequence of the filtration by the
-negative-normal rank (`TauCeti.BottChainData.indexSpectralSequence`), whose two bands are the low
-fibre, of rank `0`, and the high fibre, of rank `5`. In the cohomological indexing the object at
-`(p, q)` lies in the band of rank `q + 1` and total degree `-(p + q)`. -/
+/-- *The index spectral sequence of the model*: the spectral sequence of the filtration by the
+negative-normal rank ({name}`TauCeti.BottChainData.indexSpectralSequence`), whose two bands are the
+low fibre, of rank $`0`, and the high fibre, of rank $`5`. In the cohomological indexing the object
+at $`(p, q)` lies in the band of rank $`q + 1` and total degree $`-(p + q)`. -/
 noncomputable abbrev specialUnitaryThreeIndexSpectralSequence :=
   (specialUnitaryThree R).indexSpectralSequence (S := fun _ ↦ sphereCellGrading R R R 3)
     specialUnitaryThree_boundary_mem specialUnitaryThree_pushforward_mem
     fun C D _ ↦ specialUnitaryThree_pushforward C D
 
-/-- On a set `p` of components consisting of those of rank `q + 1`, a chain of total degree `n`
-vanishes on the components of other ranks, and on a component of rank `q + 1` it has chain degree
-`n - λ_C`. -/
+/-- On a set {lean}`p` of components consisting of those of rank $`q + 1`, a chain of total degree
+{lean}`n` vanishes on the components of other ranks, and on a component of rank $`q + 1` it has
+chain degree $`n - \lambda_C`. -/
 private theorem mem_specialUnitaryThree_restrict_totalDegree_iff
     {p : SpecialUnitaryThreeComponent → Prop} [DecidablePred p]
     {hp : ∀ C E D, p C → p D → ¬p E →
@@ -581,9 +594,10 @@ private theorem mem_specialUnitaryThree_restrict_totalDegree_iff
   · have hC' : (C.rank : ℤ) ≠ q + 1 := fun h ↦ hC ((hpq C).2 h)
     simp [hC, hC']
 
-/-- **In the total degree of a cell, the band of the index filtration holding it carries all the
-chains**: the low fibre, of rank `0`, carries the total degrees `0` and `3`, and the high fibre, of
-rank `5`, the total degrees `5` and `8`. Here `p` is the set of components of rank `q + 1`. -/
+/-- *In the total degree of a cell, the band of the index filtration holding it carries all the
+chains*: the low fibre, of rank $`0`, carries the total degrees $`0` and $`3`, and the high fibre,
+of rank $`5`, the total degrees $`5` and $`8`. Here {lean}`p` is the set of components of rank
+$`q + 1`. -/
 private theorem specialUnitaryThree_restrict_totalDegree_eq
     {p : SpecialUnitaryThreeComponent → Prop} [DecidablePred p]
     {hp : ∀ C E D, p C → p D → ¬p E →
@@ -606,11 +620,12 @@ private theorem specialUnitaryThree_restrict_totalDegree_eq
       simp_all [mem_sphereCellGrading_iff, Prod.ext_iff]
 
 variable (R) in
-/-- **The four nonzero entries of the first page of the index spectral sequence are `R`.** At
-`(p, q)` with `p + q = -n`, the first page is `R` when `q = -1` and `n ∈ {0, 3}`, the vertex and
-the top cell of the low fibre, and when `q = 4` and `n ∈ {5, 8}`, those of the high fibre: in the
-homological indexing `E¹_(0,0)`, `E¹_(0,3)`, `E¹_(5,0)` and `E¹_(5,3)`. A chain corresponds to
-its coefficient on the cell (`TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv_apply`).
+/-- *The four nonzero entries of the first page of the index spectral sequence are {lean}`R`.* At
+$`(p, q)` with $`p + q = -n`, the first page is {lean}`R` when $`q = -1` and $`n \in \{0, 3\}`, the
+vertex and the top cell of the low fibre, and when $`q = 4` and $`n \in \{5, 8\}`, those of the high
+fibre: in the homological indexing $`E^1_{0,0}`, $`E^1_{0,3}`, $`E^1_{5,0}` and $`E^1_{5,3}`. A
+chain corresponds to its coefficient on the cell
+({forward}`TauCeti.BottChainData.specialUnitaryThreeIndexFirstPageEquiv_apply`).
 -/
 noncomputable def specialUnitaryThreeIndexFirstPageEquiv (pq : ℤ × ℤ) {n : ℤ}
     (hn : pq.1 + pq.2 = -n) (hq : (pq.2 = -1 ∧ (n = 0 ∨ n = 3)) ∨ (pq.2 = 4 ∧ (n = 5 ∨ n = 8))) :
@@ -625,8 +640,8 @@ noncomputable def specialUnitaryThreeIndexFirstPageEquiv (pq : ℤ × ℤ) {n : 
 
 /-- An entry of the first page of the index spectral sequence at a cell corresponds to the
 coefficient, on that cell, of the chain of the band it comes from
-(`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`): the sum of the four coefficients of
-the chain, all but one of which vanish. -/
+({name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`): the sum of the four
+coefficients of the chain, all but one of which vanish. -/
 theorem specialUnitaryThreeIndexFirstPageEquiv_apply (pq : ℤ × ℤ) {n : ℤ}
     (hn : pq.1 + pq.2 = -n) (hq : (pq.2 = -1 ∧ (n = 0 ∨ n = 3)) ∨ (pq.2 = 4 ∧ (n = 5 ∨ n = 8)))
     (y : ((specialUnitaryThree R).complexOn (fun C ↦ ((specialUnitaryThree R).rank C : ℝ))
@@ -642,7 +657,7 @@ theorem specialUnitaryThreeIndexFirstPageEquiv_apply (pq : ℤ × ℤ) {n : ℤ}
   exact congrArg (fun z ↦ (z.val lowFiber).1 + (z.val lowFiber).2 +
     (z.val highFiber).1 + (z.val highFiber).2) (Iso.inv_hom_id_apply _ y)
 
-/-- **The other entries of the first page of the index spectral sequence vanish.** -/
+/-- *The other entries of the first page of the index spectral sequence vanish.* -/
 theorem isZero_specialUnitaryThreeIndexSpectralSequence_page_two_X (pq : ℤ × ℤ) {n : ℤ}
     (hn : pq.1 + pq.2 = -n)
     (hq : ¬((pq.2 = -1 ∧ (n = 0 ∨ n = 3)) ∨ (pq.2 = 4 ∧ (n = 5 ∨ n = 8)))) :

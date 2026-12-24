@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 public import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating manifold maps by their differentials
 
-A differentiable map on a product whose differential kills the second tangent factor
-is independent of the second variable when that factor is preconnected; both factors
-may have boundary or corners. The corresponding statement holds for the first factor.
-For maps between products, vanishing of both mixed differential blocks characterizes
-separation into a product map. A map `M × N → P × N` whose differential sends horizontal vectors
-to vectors with vanishing second component, and which preserves the second coordinate on one
-slice `{x₀} × N` of a preconnected `M`, preserves the second coordinate everywhere
-(`MDifferentiable.snd_apply_eq_of_snd_mfderiv_apply_eq_zero`).
+A differentiable map on a product whose differential kills the second tangent factor is independent
+of the second variable when that factor is preconnected; both factors may have boundary or corners.
+The corresponding statement holds for the first factor. For maps between products, vanishing of both
+mixed differential blocks characterizes separation into a product map. A map
+$`M \times N \to P \times N` whose differential sends horizontal vectors to vectors with vanishing
+second component, and which preserves the second coordinate on one slice $`\{x_0\} \times N` of a
+preconnected $`M`, preserves the second coordinate everywhere
+({forward}`MDifferentiable.snd_apply_eq_of_snd_mfderiv_apply_eq_zero`).
 
 This is the passage from preservation of tangent factors to global separation needed
 in the classification of isometries of product Riemannian manifolds. The result concerns
@@ -81,16 +84,17 @@ theorem apply_eq_of_mfderiv_inl_eq_zero [IsManifold I 1 M]
     (DFunLike.congr_fun hcomp v).trans (hzero (z, y) v)
 
 omit [IsManifold K 1 P] in
-/-- **A map preserving the second coordinate on one slice, with horizontal derivatives having
-vanishing second component, preserves the second coordinate.** Let `f : M × N → P × N` be
-differentiable, with `M` preconnected. If `f` maps the slice `{x₀} × N` by `(f (x₀, y)).2 = y`, and
-`df_p (v, 0)` has vanishing second component for every `p` and every `v`, then `(f p).2 = p.2` for
-every `p`.
+/-- *A map preserving the second coordinate on one slice, with horizontal derivatives having
+vanishing second component, preserves the second coordinate.* Let $`f : M \times N \to P \times N`
+be differentiable, with {lean}`M` preconnected. If {lean}`f` maps the slice $`\{x_0\} \times N` by
+{lean}`∀ y, (f (x₀, y)).2 = y`, and $`df_p (v, 0)` has vanishing second component for every
+{lean}`p` and every $`v`, then {lean}`(f p).2 = p.2` for every {lean}`p`.
 
-Neither the condition on one slice nor the preconnectedness of `M` can be dropped. On `ℝ × ℝ` the
-translation `(x, y) ↦ (x, y + 1)` has differential the identity but moves every slice. If `M` is a
-discrete two-point space `{x₀, x₁}`, which has only zero tangent vectors, the map equal to the
-identity on `{x₀} × ℝ` and to `(x₁, y) ↦ (x₁, y + 1)` on `{x₁} × ℝ` moves the second slice. -/
+Neither the condition on one slice nor the preconnectedness of {lean}`M` can be dropped. On
+$`\mathbb{R} \times \mathbb{R}` the translation $`(x, y) \mapsto (x, y + 1)` has differential the
+identity but moves every slice. If {lean}`M` is a discrete two-point space $`\{x_0, x_1\}`, which
+has only zero tangent vectors, the map equal to the identity on $`\{x_0\} \times \mathbb{R}` and to
+$`(x_1, y) \mapsto (x_1, y + 1)` on $`\{x_1\} \times \mathbb{R}` moves the second slice. -/
 theorem snd_apply_eq_of_snd_mfderiv_apply_eq_zero [IsManifold I 1 M] [IsManifold J 1 N]
     [PreconnectedSpace M] {f : M × N → P × N}
     (hf : MDifferentiable (I.prod J) (K.prod J) f) {x₀ : M} (hx₀ : ∀ y, (f (x₀, y)).2 = y)

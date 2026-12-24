@@ -7,59 +7,74 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space charts for a manifold without boundary
 
-A manifold `M` modelled on `ℝⁿ⁺¹` (`EuclideanSpace ℝ (Fin (n + 1))`, with the model `𝓡 (n + 1)`)
-can also be read as a manifold modelled on the closed half-space `EuclideanHalfSpace (n + 1)`,
-with the model with corners `𝓡∂ (n + 1)`, all of whose points are interior points. Following each
-chart of `M` by `TauCeti.EuclideanHalfSpace.interiorEmbedding n`, the diffeomorphism of `ℝⁿ⁺¹`
-onto the open half-space `{x | 0 < x 0}` that exponentiates the zeroth coordinate, gives a
-half-space atlas whose transition maps are those of `M` conjugated by `interiorEmbedding n`. This
-is the change of model `OpenPartialHomeomorph.chartedSpaceComp` along `interiorEmbedding n`, and
-its smoothness and the comparison of the two atlases come from
-`OpenPartialHomeomorph.isManifold_chartedSpaceComp` and
-`OpenPartialHomeomorph.chartedSpaceCompDiffeomorph`.
+A manifold $`M` modelled on $`\mathbb{R}^{n+1}` ({forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`,
+with the model $`\mathcal{R} (n + 1)`) can also be read as a manifold modelled on the closed
+half-space {forward_lean}`EuclideanHalfSpace (n + 1)`, with the model with corners
+$`\mathcal{R}\partial (n + 1)`, all of whose points are interior points. Following each chart of
+$`M` by {forward_lean}`TauCeti.EuclideanHalfSpace.interiorEmbedding n`, the diffeomorphism of
+$`\mathbb{R}^{n+1}` onto the open half-space
+{forward_lean}`{x : EuclideanSpace ℝ (Fin (n + 1)) | 0 < x 0}` that exponentiates the zeroth
+coordinate, gives a half-space atlas whose transition maps are those of $`M` conjugated by
+$`\operatorname{interiorEmbedding}(n)`. This is the change of model
+{name}`OpenPartialHomeomorph.chartedSpaceComp` along $`\operatorname{interiorEmbedding}(n)`, and its
+smoothness and the comparison of the two atlases come from
+{name}`OpenPartialHomeomorph.isManifold_chartedSpaceComp` and
+{name}`OpenPartialHomeomorph.chartedSpaceCompDiffeomorph`.
 
 This lets statements made for manifolds with boundary, which are modelled on the half-space, be
-applied to boundaryless manifolds given with charts in `ℝⁿ⁺¹`, and back: closed surfaces are
-usually given with charts in the plane, while the theory of compact surfaces, possibly with
-boundary, is stated on the half-plane model. The converse construction, from a half-space
+applied to boundaryless manifolds given with charts in $`\mathbb{R}^{n+1}`, and back: closed
+surfaces are usually given with charts in the plane, while the theory of compact surfaces, possibly
+with boundary, is stated on the half-plane model. The converse construction, from a half-space
 manifold with empty boundary to a vector-space atlas, is
-`TauCeti.BoundarylessModel.interiorChartedSpace`.
+{name (scope := "TauCeti.Geometry.Manifold.ModelTransport.Interior")}`TauCeti.BoundarylessModel.interiorChartedSpace`.
 
-To avoid a second charted-space instance on `M` itself, the half-space atlas lives on the type
-synonym `TauCeti.HalfSpaceModel n M`, which carries the topology of `M`; the identity map
-`TauCeti.HalfSpaceModel.homeomorph n M` compares the two.
+To avoid a second charted-space instance on $`M` itself, the half-space atlas lives on the type
+synonym {forward_lean}`TauCeti.HalfSpaceModel n M`, which carries the topology of $`M`; the identity
+map {forward}`TauCeti.HalfSpaceModel.homeomorph` applied to $`n` and $`M` compares the two.
 
 ## Main definitions
 
-* `TauCeti.HalfSpaceModel n M`: a copy of `M`, with the topology of `M` and the half-space atlas.
-* `TauCeti.HalfSpaceModel.diffeomorph n M k`: the identity of `M` as a `C^k` diffeomorphism
-  from the `ℝⁿ⁺¹` atlas to the half-space atlas.
+* {forward_lean}`TauCeti.HalfSpaceModel n M`: a copy of $`M`, with the topology of $`M` and the
+  half-space atlas.
+* {forward}`TauCeti.HalfSpaceModel.diffeomorph` applied to $`n`, $`M` and $`k`: the identity of $`M`
+  as a $`C^k` diffeomorphism from the $`\mathbb{R}^{n+1}` atlas to the half-space atlas.
 
 ## Main results
 
-* `TauCeti.HalfSpaceModel.instIsManifold`: the half-space atlas of a `C^k` manifold is `C^k`.
-* `TauCeti.HalfSpaceModel.instBoundarylessManifold`: every point of the half-space model is an
-  interior point, so its boundary `(𝓡∂ (n + 1)).boundary (HalfSpaceModel n M)` is empty
-  (`ModelWithCorners.Boundaryless.boundary_eq_empty`).
-* `TauCeti.HalfSpaceModel.contMDiff_homeomorph_comp_comp_homeomorph_symm_iff`: a map between two
-  such manifolds is `C^k` for the half-space atlases exactly when it is `C^k` for the original
-  ones.
+* {forward}`TauCeti.HalfSpaceModel.instIsManifold`: the half-space atlas of a $`C^k` manifold is
+  $`C^k`.
+* {forward}`TauCeti.HalfSpaceModel.instBoundarylessManifold`: every point of the half-space model is
+  an interior point, so its boundary
+  $`\operatorname{boundary}_{\mathcal{R}\partial (n + 1)}(\operatorname{HalfSpaceModel}(n, M))` is
+  empty ({name}`ModelWithCorners.Boundaryless.boundary_eq_empty`).
+* {forward}`TauCeti.HalfSpaceModel.contMDiff_homeomorph_comp_comp_homeomorph_symm_iff`: a map
+  between two such manifolds is $`C^k` for the half-space atlases exactly when it is $`C^k` for the
+  original ones.
 
-Through `Diffeomorph.diffCongr`, the diffeomorphism `TauCeti.HalfSpaceModel.diffeomorph n M k`
-identifies the self-diffeomorphism groups `TauCeti.Diff (𝓡 (n + 1)) M k` and
-`TauCeti.Diff (𝓡∂ (n + 1)) (HalfSpaceModel n M) k`, compatibly with the underlying homeomorphisms
-(`Diffeomorph.toHomeomorph_diffCongr`); for compact `M`, `Diffeomorph.diffCongrContinuousMulEquiv`
+Through {name (scope := "TauCeti.Geometry.Diffeomorphism.Congr")}`Diffeomorph.diffCongr`, the
+diffeomorphism {forward}`TauCeti.HalfSpaceModel.diffeomorph` applied to $`n`, $`M` and $`k`
+identifies the self-diffeomorphism groups $`\operatorname{Diff}(\mathcal{R}(n + 1), M, k)` and
+$`\operatorname{Diff}(\mathcal{R}\partial(n + 1), \operatorname{HalfSpaceModel}(n, M), k)`,
+compatibly with the underlying homeomorphisms
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Congr")}`Diffeomorph.toHomeomorph_diffCongr`); for
+compact $`M`,
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Congr")}`Diffeomorph.diffCongrContinuousMulEquiv`
 makes this identification a homeomorphism for the weak Whitney topologies. Likewise
-`Diffeomorph.diffeotopyCongr` identifies the diffeotopies of `M` for the two atlases, so that
-corresponding diffeotopies have corresponding time slices (`Diffeomorph.timeSlice_diffeotopyCongr`).
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Congr")}`Diffeomorph.diffeotopyCongr`
+identifies the diffeotopies of $`M` for the two atlases, so that corresponding diffeotopies have
+corresponding time slices
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Congr")}`Diffeomorph.timeSlice_diffeotopyCongr`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 1, section Manifolds with Boundary.
 -/
 
@@ -70,9 +85,10 @@ open scoped Manifold ContDiff Topology
 
 namespace TauCeti
 
-/-- A copy of a manifold `M` modelled on `ℝⁿ⁺¹`, carrying the topology of `M` and the atlas modelled
-on the closed half-space `EuclideanHalfSpace (n + 1)` obtained by following each chart of `M` by
-`TauCeti.EuclideanHalfSpace.interiorEmbedding n`. -/
+/-- A copy of a manifold {lean}`M` modelled on $`\mathbb{R}^{n+1}`, carrying the topology of
+{lean}`M` and the atlas modelled on the closed half-space {forward_lean}`EuclideanHalfSpace (n + 1)`
+obtained by following each chart of {lean}`M` by
+{forward_lean}`TauCeti.EuclideanHalfSpace.interiorEmbedding n`. -/
 -- The exported carrier and chart equalities require this body under Lean's module system.
 @[expose] def HalfSpaceModel (_n : ℕ) (M : Type*) := M
 
@@ -99,7 +115,7 @@ instance [PreconnectedSpace M] : PreconnectedSpace (HalfSpaceModel n M) :=
 instance [ConnectedSpace M] : ConnectedSpace (HalfSpaceModel n M) :=
   inferInstanceAs (ConnectedSpace M)
 
-/-- The identity homeomorphism from `M` to its half-space model. -/
+/-- The identity homeomorphism from {lean}`M` to its half-space model. -/
 def homeomorph : M ≃ₜ HalfSpaceModel n M :=
   Homeomorph.refl M
 
@@ -108,27 +124,29 @@ def homeomorph : M ≃ₜ HalfSpaceModel n M :=
 theorem homeomorph_apply (x : M) : homeomorph n M x = x :=
   (rfl)
 
-/-- The inverse identity homeomorphism sends each point back to the same point of `M`. -/
+/-- The inverse identity homeomorphism sends each point back to the same point of {lean}`M`. -/
 @[simp]
 theorem homeomorph_symm_apply (x : HalfSpaceModel n M) : (homeomorph n M).symm x = x :=
   (rfl)
 
 variable {n M} [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
 
-/-- The half-space atlas: the charts of `M` followed by `interiorEmbedding n`. -/
+/-- The half-space atlas: the charts of {lean}`M` followed by
+$`\operatorname{interiorEmbedding}(n)`. -/
 instance instChartedSpace : ChartedSpace (EuclideanHalfSpace (n + 1)) (HalfSpaceModel n M) :=
   ((EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding n).toOpenPartialHomeomorph
     (EuclideanHalfSpace.interiorEmbedding n)).chartedSpaceComp (by simp) M
 
-/-- The half-space atlas consists of the charts of `M` followed by `interiorEmbedding n`. -/
+/-- The half-space atlas consists of the charts of {lean}`M` followed by
+$`\operatorname{interiorEmbedding}(n)`. -/
 theorem atlas_eq :
     atlas (EuclideanHalfSpace (n + 1)) (HalfSpaceModel n M) =
       (· ≫ₕ (EuclideanHalfSpace.isOpenEmbedding_interiorEmbedding n).toOpenPartialHomeomorph
         (EuclideanHalfSpace.interiorEmbedding n)) '' atlas (EuclideanSpace ℝ (Fin (n + 1))) M :=
   OpenPartialHomeomorph.atlas_chartedSpaceComp _ _ M
 
-/-- The preferred half-space chart at `x` is the preferred chart of `M` at `x` followed by
-`interiorEmbedding n`. -/
+/-- The preferred half-space chart at {lean}`x` is the preferred chart of {lean}`M` at {lean}`x`
+followed by $`\operatorname{interiorEmbedding}(n)`. -/
 theorem chartAt_eq (x : HalfSpaceModel n M) :
     chartAt (EuclideanHalfSpace (n + 1)) x =
       chartAt (EuclideanSpace ℝ (Fin (n + 1))) ((homeomorph n M).symm x) ≫ₕ
@@ -136,8 +154,8 @@ theorem chartAt_eq (x : HalfSpaceModel n M) :
           (EuclideanHalfSpace.interiorEmbedding n) :=
   OpenPartialHomeomorph.chartAt_chartedSpaceComp _ _ ((homeomorph n M).symm x)
 
-/-- The preferred half-space chart at `x` applies the preferred chart of `M` at `x` and then
-`interiorEmbedding n`. -/
+/-- The preferred half-space chart at {lean}`x` applies the preferred chart of {lean}`M` at
+{lean}`x` and then $`\operatorname{interiorEmbedding}(n)`. -/
 @[simp]
 theorem chartAt_apply (x y : HalfSpaceModel n M) :
     chartAt (EuclideanHalfSpace (n + 1)) x y =
@@ -146,8 +164,8 @@ theorem chartAt_apply (x y : HalfSpaceModel n M) :
           ((homeomorph n M).symm y)) :=
   congrArg (· ((homeomorph n M).symm y)) (chartAt_eq x)
 
-/-- The inverse of the preferred half-space chart at `x` undoes `interiorEmbedding n` and then the
-preferred chart of `M` at `x`. -/
+/-- The inverse of the preferred half-space chart at {lean}`x` undoes
+$`\operatorname{interiorEmbedding}(n)` and then the preferred chart of {lean}`M` at {lean}`x`. -/
 @[simp]
 theorem chartAt_symm_apply (x : HalfSpaceModel n M) (v : EuclideanSpace ℝ (Fin (n + 1))) :
     (chartAt (EuclideanHalfSpace (n + 1)) x).symm (EuclideanHalfSpace.interiorEmbedding n v) =
@@ -162,7 +180,7 @@ theorem chartAt_symm_apply (x : HalfSpaceModel n M) (v : EuclideanSpace ℝ (Fin
 
 variable {k : ℕ∞ω}
 
-/-- The half-space atlas of a `C^k` manifold is a `C^k` atlas. -/
+/-- The half-space atlas of a $`C^k` manifold is a $`C^k` atlas. -/
 instance instIsManifold [IsManifold (𝓡 (n + 1)) k M] :
     IsManifold (𝓡∂ (n + 1)) k (HalfSpaceModel n M) :=
   OpenPartialHomeomorph.isManifold_chartedSpaceComp _ (by simp)
@@ -178,8 +196,8 @@ instance instBoundarylessManifold :
       EuclideanHalfSpace.interiorEmbedding_coe_apply_zero] using Real.exp_pos _
 
 variable (n M k) in
-/-- The identity of `M` as a `C^k` diffeomorphism from the original atlas, modelled on `ℝⁿ⁺¹`,
-to the half-space atlas. -/
+/-- The identity of {lean}`M` as a $`C^k` diffeomorphism from the original atlas, modelled on
+$`\mathbb{R}^{n+1}`, to the half-space atlas. -/
 def diffeomorph :
     M ≃ₘ^k⟮𝓡 (n + 1), 𝓡∂ (n + 1)⟯ HalfSpaceModel n M :=
   Diffeomorph.symm <|
@@ -188,7 +206,7 @@ def diffeomorph :
       (EuclideanHalfSpace.contMDiff_interiorEmbedding n)
       (EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm_target n) M
 
-/-- The diffeomorphism `diffeomorph n M k` is the identity homeomorphism. -/
+/-- The diffeomorphism {lean}`diffeomorph n M k` is the identity homeomorphism. -/
 @[simp]
 theorem coe_diffeomorph :
     ⇑(diffeomorph n M k) = homeomorph n M :=
@@ -201,7 +219,7 @@ theorem coe_diffeomorph :
     (EuclideanHalfSpace.contMDiff_interiorEmbedding n)
     (EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm_target n) M
 
-/-- The inverse of `diffeomorph n M k` is the inverse identity homeomorphism. -/
+/-- The inverse of {lean}`diffeomorph n M k` is the inverse identity homeomorphism. -/
 @[simp]
 theorem coe_diffeomorph_symm :
     ⇑(diffeomorph n M k).symm = (homeomorph n M).symm :=
@@ -213,14 +231,14 @@ theorem coe_diffeomorph_symm :
     (EuclideanHalfSpace.contMDiff_interiorEmbedding n)
     (EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm_target n) M
 
-/-- The homeomorphism underlying `diffeomorph n M k` is `homeomorph n M`. -/
+/-- The homeomorphism underlying {lean}`diffeomorph n M k` is {lean}`homeomorph n M`. -/
 @[simp]
 theorem toHomeomorph_diffeomorph :
     (diffeomorph n M k).toHomeomorph = homeomorph n M :=
   Homeomorph.ext (congrFun coe_diffeomorph)
 
-/-- A map between two manifolds modelled on Euclidean spaces is `C^k` for their half-space atlases
-exactly when it is `C^k` for their original atlases. -/
+/-- A map between two manifolds modelled on Euclidean spaces is $`C^k` for their half-space atlases
+exactly when it is $`C^k` for their original atlases. -/
 theorem contMDiff_homeomorph_comp_comp_homeomorph_symm_iff
     {m : ℕ} {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin (m + 1))) N]
     {f : M → N} :

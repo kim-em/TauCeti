@@ -9,84 +9,95 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top Morse cohomology and degree-one cup products of the two-torus
 
-On the two-torus `T = S¹ × S¹`, with `S¹ = ℝ ⧸ 2πℤ`, this file computes the top Morse cohomology
-`H²(T; R)` and the integral Morse cup products of the classes of degree one built from the
-factors. The cup products are those of the Morse data of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`, which evaluates them on the chain `[T]`
-at the level of cochains; here they become relations between cohomology classes, with coefficients
-in any commutative ring `R`.
+On the two-torus $`T = S^1 \times S^1`, with $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, this file
+computes the top Morse cohomology $`H^2(T; R)` and the integral Morse cup products of the classes of
+degree one built from the factors. The cup products are those of the Morse data of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`, which evaluates them on the chain
+$`[T]` at the level of cochains; here they become relations between cohomology classes, with
+coefficients in any commutative ring $`R`.
 
-**The top cohomology.** Let `f = δ cos (2 (θ - r))` and `g = δ' cos (2 (θ' - r'))` with
-`δ, δ' > 0` (`TauCeti.circleCosTwo`), with arbitrary adapted pseudo-gradients and orientation data,
-and let `[T]` be the cross product of the fundamental chains of the two circles. On the circle, a
-linear form `α` of degree one on the Morse chains that vanishes on the fundamental chain `[S¹]` is a
-coboundary `η ∘ ∂` with `η` of degree zero
-(`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`): the two maxima
-`p₀`, `p₁` are joined to the minimum `q₀` by trajectories whose signs `c₀`, `c₁` satisfy
-`σ₀ c₀ + σ₁ c₁ = 0`, the coefficient of `q₀` in `∂ [S¹] = 0`, where `σⱼ` are the fundamental signs.
-On the torus, a form of degree two is a combination of the cross products of the duals of the
-maxima of the two factors. Writing each factor as a multiple of a fixed form plus a coboundary and
-using the Leibniz rule for the cross product
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCrossProduct_comp_signedMorseBoundary`), a form
-of degree two on `T` vanishing on `[T]` is a coboundary
-(`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_prod_circleCosTwo`). Since
-`[T]` is a cycle, a cochain of degree two of the integral Morse cochain complex of `f ⊞ g` is a
-coboundary exactly when it vanishes on `[T]`
-(`TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff`), and
-evaluation on `[T]` is an isomorphism
+*The top cohomology.* Let $`f = \delta \cos (2 (\theta - r))` and
+$`g = \delta' \cos (2 (\theta' - r'))` with $`\delta, \delta' > 0` ({name}`TauCeti.circleCosTwo`),
+with arbitrary adapted pseudo-gradients and orientation data, and let $`[T]` be the cross product of
+the fundamental chains of the two circles. On the circle, a linear form $`\alpha` of degree one on
+the Morse chains that vanishes on the fundamental chain $`[S^1]` is a coboundary
+$`\eta \circ \partial` with $`\eta` of degree zero
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`): the two
+maxima $`p_0`, $`p_1` are joined to the minimum $`q_0` by trajectories whose signs $`c_0`, $`c_1`
+satisfy $`\sigma_0 c_0 + \sigma_1 c_1 = 0`, the coefficient of $`q_0` in $`\partial [S^1] = 0`,
+where $`\sigma_j` are the fundamental signs. On the torus, a form of degree two is a combination of
+the cross products of the duals of the maxima of the two factors. Writing each factor as a multiple
+of a fixed form plus a coboundary and using the Leibniz rule for the cross product
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCrossProduct_comp_signedMorseBoundary`), a
+form of degree two on $`T` vanishing on $`[T]` is a coboundary
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_prod_circleCosTwo`).
+Since $`[T]` is a cycle, a cochain of degree two of the integral Morse cochain complex of
+$`f \boxplus g` is a coboundary exactly when it vanishes on $`[T]`
+({forward}`TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff`),
+and evaluation on $`[T]` is an isomorphism
 
-`H²(f ⊞ g; R) ≃ R`
+$`H^2(f \boxplus g; R) \simeq R`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo`).
 
-**Classes of degree one.** For a cochain `a` of degree one of `f` and the unit cocycle `ε'` of `g`
-(`TauCeti.MorseOrientation.signedMorseCochainUnit`), the cross product `a × ε'` is a cocycle of
-degree one of `f ⊞ g`, and so is `ε × b` for the unit cocycle `ε` of `f` and a cochain `b` of
-degree one of `g`, since `a` and `b` have top degree
-(`signedMorseCochainComplex_d_signedMorseCochainCrossProduct_unit_right_of_finrank_le`).
+*Classes of degree one.* For a cochain $`a` of degree one of $`f` and the unit cocycle
+$`\varepsilon'` of $`g` ({name}`TauCeti.MorseOrientation.signedMorseCochainUnit`), the cross product
+$`a \times \varepsilon'` is a cocycle of degree one of $`f \boxplus g`, and so is
+$`\varepsilon \times b` for the unit cocycle $`\varepsilon` of $`f` and a cochain $`b` of degree one
+of $`g`, since $`a` and $`b` have top degree
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex_d_signedMorseCochainCrossProduct_unit_right_of_finrank_le)}`signedMorseCochainComplex_d_signedMorseCochainCrossProduct_unit_right_of_finrank_le`).
 They are the Morse counterparts of the classes of degree one pulled back from the two factors.
 
-**The cup products.** Take the root `f ⊞ f`, the first leaf `f ⊞ f'` and the second leaf `f' ⊞ f`
-of `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`, with `f = cos 2θ` and
-`f' = cos (2θ - π / 2)`. For cochains of degree one taking the value `1` on the fundamental chains,
-let `a = α × ε'` and `b' = ε × β'` be the cocycles of the first leaf and `a' = α' × ε` and
-`b = ε' × β` those of the second. Under the isomorphism `H²(f ⊞ f; R) ≃ R`,
+*The cup products.* Take the root $`f \boxplus f`, the first leaf $`f \boxplus f'` and the second
+leaf $`f' \boxplus f` of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`, with
+$`f = \cos 2\theta` and $`f' = \cos (2\theta - \pi / 2)`. For cochains of degree one taking the
+value $`1` on the fundamental chains, let $`a = \alpha \times \varepsilon'` and
+$`b' = \varepsilon \times \beta'` be the cocycles of the first leaf and
+$`a' = \alpha' \times \varepsilon` and $`b = \varepsilon' \times \beta` those of the second. Under
+the isomorphism $`H^2(f \boxplus f; R) \simeq R`,
 
-`[a] ∪ [b] ↦ 1`, `[b'] ∪ [a'] ↦ -1`, `[a] ∪ [a'] = 0`, `[b'] ∪ [b] = 0`.
+$`[a] \cup [b] \mapsto 1`, $`[b'] \cup [a'] \mapsto -1`, $`[a] \cup [a'] = 0`, $`[b'] \cup [b] = 0`.
 
-These are the relations of the exterior algebra over `R` on two generators of degree one: the
+These are the relations of the exterior algebra over $`R` on two generators of degree one: the
 product of the two generators spans the top degree, exchanging them changes the sign, and each
-squares to zero. In particular `[a]` and `[b']` are linearly independent in `H¹(f ⊞ f'; R)`, since
-their products with `[b]` and `[a']` form the matrix `[[1, 0], [0, -1]]`. They also span `H¹`
-(`TauCeti.IsAdaptedPseudoGradient.span_homologyπ_circleCosTwo_eq_top`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.DegreeOne`), so they form a basis. The
-identification of the Morse cohomologies of the three Morse data with each other and with the
-singular cohomology of `T`, so that the two classes of each leaf become the same generators, is not
-proved here.
+squares to zero. In particular $`[a]` and $`[b']` are linearly independent in
+$`H^1(f \boxplus f'; R)`, since their products with $`[b]` and $`[a']` form the matrix
+$`[[1, 0], [0, -1]]`. They also span $`H^1`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.DegreeOne")}`TauCeti.IsAdaptedPseudoGradient.span_homologyπ_circleCosTwo_eq_top`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.DegreeOne`), so they
+form a basis. The identification of the Morse cohomologies of the three Morse data with each other
+and with the singular cohomology of $`T`, so that the two classes of each leaf become the same
+generators, is not proved here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_eq_comp_signedMorseBoundary_prod_circleCosTwo`: a form of degree two on the torus
-  vanishing on `[T]` is a coboundary.
-* `mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff`: the coboundaries of degree two of
-  the torus are the cochains vanishing on `[T]`.
-* `signedMorseCohomologyTwoEquivCircleCosTwo`,
-  `signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ`: `H²(T; R) ≃ R` by evaluation on `[T]`.
-* `signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`,
-  `signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_snd_fst`,
-  `signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_fst_fst`,
-  `signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_snd_snd`: the four cup products.
-* `linearIndependent_homologyπ_circleCosTwo`: `[a]` and `[b']` are linearly independent.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_prod_circleCosTwo)}`exists_eq_comp_signedMorseBoundary_prod_circleCosTwo`:
+  a form of degree two on the torus vanishing on $`[T]` is a coboundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff)}`mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff`:
+  the coboundaries of degree two of the torus are the cochains vanishing on $`[T]`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo)}`signedMorseCohomologyTwoEquivCircleCosTwo`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ)}`signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ`:
+  $`H^2(T; R) \simeq R` by evaluation on $`[T]`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd)}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_snd_fst)}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_snd_fst`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_fst_fst)}`signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_fst_fst`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_snd_snd)}`signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_snd_snd`:
+  the four cup products.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.linearIndependent_homologyπ_circleCosTwo)}`linearIndependent_homologyπ_circleCosTwo`:
+  $`[a]` and $`[b']` are linearly independent.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (the cup product from Y-flow lines of three Morse functions).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (the Morse complex of a product, and Morse cohomology).
@@ -122,7 +133,7 @@ variable {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X}
 
 /-- The cross product of two forms of degree one on the circles is, modulo coboundaries of the
 torus, the product of their values on the fundamental chains times the cross product of two forms
-taking the value `1` there. -/
+taking the value $`1` there. -/
 private theorem morseCrossProduct_sub_smul_mem_range_lcomp (hδ : 0 < δ) (hδ' : 0 < δ')
     {α u : (criticalPoints 𝓘(ℝ) (circleCosTwo δ r) →₀ R) →ₗ[R] R}
     {β u' : (criticalPoints 𝓘(ℝ) (circleCosTwo δ' r') →₀ R) →ₗ[R] R}
@@ -167,8 +178,8 @@ private theorem morseCrossProduct_sub_smul_mem_range_lcomp (hδ : 0 < δ) (hδ' 
   module
 
 /-- A linear form of degree two on the Morse chains of the torus is determined by its values at the
-four critical points `(p_i, p'_j)` of index two, pairs of maxima: it is the sum of these values
-times the cross products of the dual forms of `p_i` and `p'_j`. -/
+four critical points $`(p_i, p'_j)` of index two, pairs of maxima: it is the sum of these values
+times the cross products of the dual forms of $`p_i` and $`p'_j`. -/
 private theorem eq_sum_smul_morseCrossProduct_lapply (hδ : 0 < δ) (hδ' : 0 < δ')
     {Φ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
       →₀ R) →ₗ[R] R}
@@ -207,13 +218,13 @@ private theorem eq_sum_smul_morseCrossProduct_lapply (hδ : 0 < δ) (hδ' : 0 < 
     simp
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **Forms of degree two vanishing on the fundamental chain are coboundaries on the two-torus.**
-On `T = S¹ × S¹`, with the separated sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` for
-`δ, δ' > 0`, arbitrary adapted pseudo-gradients `X` and `Y`, arbitrary orientation data and the
-product data, a linear form `Φ` of degree two on the Morse chains with coefficients in a
-commutative ring `R` is the coboundary `Ψ ∘ ∂` of a linear form `Ψ` as soon as it vanishes on the
-cross product `[T]` of the fundamental chains of the two circles, for an orientation `oS` of the
-circle. -/
+/-- *Forms of degree two vanishing on the fundamental chain are coboundaries on the two-torus.* On
+$`T = S^1 \times S^1`, with the separated sum of $`\delta \cos (2 (\theta - r))` and
+$`\delta' \cos (2 (\theta' - r'))` for $`\delta, \delta' > 0`, arbitrary adapted pseudo-gradients
+{lean}`X` and {lean}`Y`, arbitrary orientation data and the product data, a linear form {lean}`Φ` of
+degree two on the Morse chains with coefficients in a commutative ring {lean}`R` is the coboundary
+$`\Psi \circ \partial` of a linear form $`\Psi` as soon as it vanishes on the cross product $`[T]`
+of the fundamental chains of the two circles, for an orientation {lean}`oS` of the circle. -/
 theorem exists_eq_comp_signedMorseBoundary_prod_circleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     {Φ : (criticalPoints 𝓘(ℝ, ℝ × ℝ) (circleCosTwo δ r ∘ Prod.fst + circleCosTwo δ' r' ∘ Prod.snd)
@@ -281,11 +292,11 @@ theorem exists_eq_comp_signedMorseBoundary_prod_circleCosTwo (hδ : 0 < δ) (hδ
 variable (hMS : (hX.prod hY).IsMorseSmale)
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The coboundaries of degree two of the two-torus.** For the integral Morse cochain complex of
-the separated sum of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` on `T = S¹ × S¹`, with
-`δ, δ' > 0` and coefficients in a commutative ring `R`, a cochain `c` of degree two is a
-coboundary exactly when its extension to all Morse chains vanishes on the cross product `[T]` of
-the fundamental chains of the two circles. -/
+/-- *The coboundaries of degree two of the two-torus.* For the integral Morse cochain complex of the
+separated sum of $`\delta \cos (2 (\theta - r))` and $`\delta' \cos (2 (\theta' - r'))` on
+$`T = S^1 \times S^1`, with $`\delta, \delta' > 0` and coefficients in a commutative ring {lean}`R`,
+a cochain {lean}`c` of degree two is a coboundary exactly when its extension to all Morse chains
+vanishes on the cross product $`[T]` of the fundamental chains of the two circles. -/
 theorem mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (c : (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -325,8 +336,8 @@ theorem mem_range_signedMorseCochainComplex_d_prod_circleCosTwo_iff (hδ : 0 < �
     exact hMS.signedMorseCochainRestriction_comp_signedMorseBoundary_mem_range 2 Ψ
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- Evaluation on `[T]` of the integral Morse cohomology of the two-torus in degree two: the class
-of a cocycle `c` goes to the value of its extension on `[T]`, which vanishes on coboundaries. -/
+/-- Evaluation on $`[T]` of the integral Morse cohomology of the two-torus in degree two: the class
+of a cocycle $`c` goes to the value of its extension on $`[T]`, which vanishes on coboundaries. -/
 private noncomputable def signedMorseCohomologyTwoEvalCircleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -362,10 +373,10 @@ private theorem signedMorseCohomologyTwoEvalCircleCosTwo_homologyπ (hδ : 0 < �
   ConcreteCategory.congr_hom (CokernelCofork.IsColimit.desc' _ _ _).property z
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- Evaluation on `[T]` is bijective on the integral Morse cohomology of the two-torus in degree
-two: a class vanishing on `[T]` is the class of a coboundary, and the class of `a • (u × u')`, for
-forms `u` and `u'` of degree one taking the value `1` on the fundamental chains, takes the value
-`a`. -/
+/-- Evaluation on $`[T]` is bijective on the integral Morse cohomology of the two-torus in degree
+two: a class vanishing on $`[T]` is the class of a coboundary, and the class of
+$`a \cdot (u \times u')`, for forms $`u` and $`u'` of degree one taking the value $`1` on the
+fundamental chains, takes the value $`a`. -/
 private theorem bijective_signedMorseCohomologyTwoEvalCircleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     Function.Bijective
@@ -401,12 +412,12 @@ private theorem bijective_signedMorseCohomologyTwoEvalCircleCosTwo (hδ : 0 < δ
     morseCrossProduct_apply_symm_tmul, hu₁, hu'₁, mul_one, smul_eq_mul, mul_one]
 
 variable (hX hY 𝔬 𝔬' hf hg R) in
-/-- **The integral Morse cohomology of the two-torus in degree two is `R`.** For the separated sum
-of `δ cos (2 (θ - r))` and `δ' cos (2 (θ' - r'))` on `T = S¹ × S¹`, with `δ, δ' > 0`, arbitrary
-adapted pseudo-gradients and orientation data, and coefficients in a commutative ring `R`,
-evaluation on the cross product `[T]` of the fundamental chains of the two circles is an
-isomorphism `H²(T; R) ≃ R`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ`). -/
+/-- *The integral Morse cohomology of the two-torus in degree two is {lean}`R`.* For the separated
+sum of $`\delta \cos (2 (\theta - r))` and $`\delta' \cos (2 (\theta' - r'))` on
+$`T = S^1 \times S^1`, with $`\delta, \delta' > 0`, arbitrary adapted pseudo-gradients and
+orientation data, and coefficients in a commutative ring {lean}`R`, evaluation on the cross product
+$`[T]` of the fundamental chains of the two circles is an isomorphism $`H^2(T; R) \simeq R`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ`). -/
 noncomputable def signedMorseCohomologyTwoEquivCircleCosTwo (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) :
     (hMS.signedMorseCochainComplex (𝔬.prod 𝔬' hX.mdifferentiable hY.mdifferentiable)
@@ -415,8 +426,8 @@ noncomputable def signedMorseCohomologyTwoEquivCircleCosTwo (hδ : 0 < δ) (hδ'
     (bijective_signedMorseCohomologyTwoEvalCircleCosTwo (R := R) hX hY 𝔬 𝔬' hf hg hMS hδ hδ' oS)
 
 variable (hX hY 𝔬 𝔬' hf hg) in
-/-- **The isomorphism `H²(T; R) ≃ R` is evaluation on `[T]`**: it sends the class of a cocycle `z`
-of degree two to the value on `[T]` of its extension to all Morse chains. -/
+/-- *The isomorphism $`H^2(T; R) \simeq R` is evaluation on $`[T]`*: it sends the class of a cocycle
+{lean}`z` of degree two to the value on $`[T]` of its extension to all Morse chains. -/
 @[simp]
 theorem signedMorseCohomologyTwoEquivCircleCosTwo_homologyπ (hδ : 0 < δ) (hδ' : 0 < δ')
     (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
@@ -449,8 +460,8 @@ variable {X' : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x}
   (hMS₀ : (hX.prod hX).IsMorseSmale) (hMS₁ : (hX.prod hX').IsMorseSmale)
   (hMS₂ : (hX'.prod hX).IsMorseSmale)
 
-/-- The isomorphism `H²(T; R) ≃ R` evaluates the cup product of the classes of two cocycles on
-`[T]`, through the cup product of their extensions to linear forms on all Morse chains. -/
+/-- The isomorphism $`H^2(T; R) \simeq R` evaluates the cup product of the classes of two cocycles
+on $`[T]`, through the cup product of their extensions to linear forms on all Morse chains. -/
 private theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct
     (z₁ : (hMS₁.signedMorseCochainComplex
       (𝔬.prod 𝔬' hX.mdifferentiable hX'.mdifferentiable)
@@ -505,15 +516,17 @@ private theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyC
       (hf₁ := hf.comp_fst_add_comp_snd_chartedSpaceProd hf')
       (hf₂ := hf'.comp_fst_add_comp_snd_chartedSpaceProd hf) (i := 1) (j := 1) (n := 2) rfl _ _) _)
 
-/-- **`[a] ∪ [b]` generates `H²` of the two-torus.** On `T = S¹ × S¹`, take the root `f ⊞ f`, the
-first leaf `f ⊞ f'` and the second leaf `f' ⊞ f`, where `f = cos 2θ` and `f' = cos (2θ - π / 2)`,
-with arbitrary adapted pseudo-gradients and orientation data, as in
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_torus`. Let `α`
-and `β` be cochains of degree one of `f` whose extensions take the value `1` on the fundamental
-chain of the circle for an orientation `oS`. Then the integral Morse cup product of the classes of
-the cocycles `a = α × ε'` of the first leaf and `b = ε' × β` of the second, for the unit cocycle
-`ε'` of `f'`, is the class of `H²(f ⊞ f; R)` that evaluation on `[T]` sends to `1`
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo`). -/
+/-- *$`[a] \cup [b]` generates $`H^2` of the two-torus.* On $`T = S^1 \times S^1`, take the root
+$`f \boxplus f`, the first leaf $`f \boxplus f'` and the second leaf $`f' \boxplus f`, where
+$`f = \cos 2\theta` and $`f' = \cos (2\theta - \pi / 2)`, with arbitrary adapted pseudo-gradients
+and orientation data, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_torus`. Let
+{lean}`α` and {lean}`β` be cochains of degree one of $`f` whose extensions take the value $`1` on
+the fundamental chain of the circle for an orientation {lean}`oS`. Then the integral Morse cup
+product of the classes of the cocycles $`a = \alpha \times \varepsilon'` of the first leaf and
+$`b = \varepsilon' \times \beta` of the second, for the unit cocycle $`\varepsilon'` of $`f'`, is
+the class of $`H^2(f \boxplus f; R)` that evaluation on $`[T]` sends to $`1`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyTwoEquivCircleCosTwo`). -/
 theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd
     (α β : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo 1 0) p = 1} →₀ ℤ) →ₗ[ℤ] R)
@@ -558,13 +571,14 @@ theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduc
     signedMorseCochainExtension_signedMorseCochainCrossProduct_unit_left 𝔬' hf' hf]
   exact signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd hX hX' oS _ _ hα hβ
 
-/-- **`[b'] ∪ [a']` evaluates to `-1` on the two-torus.** For the Morse data of
-`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`, let `α'` and
-`β'` be cochains of degree one of `f' = cos (2θ - π / 2)` whose extensions take the value `1` on its
-fundamental chain. Then the cup product of the classes of `b' = ε × β'` and `a' = α' × ε`, for the
-unit cocycle `ε` of `f = cos 2θ`, is sent to `-1` by evaluation on `[T]`, while
-`[a] ∪ [b]` is sent to `1`
-(`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`). -/
+/-- *$`[b'] \cup [a']` evaluates to $`-1` on the two-torus.* For the Morse data of
+{name}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`, let
+{lean}`α'` and {lean}`β'` be cochains of degree one of $`f' = \cos (2\theta - \pi / 2)` whose
+extensions take the value $`1` on its fundamental chain. Then the cup product of the classes of
+$`b' = \varepsilon \times \beta'` and $`a' = \alpha' \times \varepsilon`, for the unit cocycle
+$`\varepsilon` of $`f = \cos 2\theta`, is sent to $`-1` by evaluation on $`[T]`, while
+$`[a] \cup [b]` is sent to $`1`
+({name}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`). -/
 theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_snd_fst
     (α' β' : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo 1 (π / 4)) p = 1} →₀ ℤ) →ₗ[ℤ] R)
@@ -611,10 +625,13 @@ theorem signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduc
     (fun _ hr ↦ signedMorseCochainExtension_single_of_ne _ α' hr 1)
     (fun _ hq ↦ signedMorseCochainExtension_single_of_ne _ β' hq 1) hα' hβ'
 
-/-- **`[a] ∪ [a'] = 0` on the two-torus.** For the Morse data of
-`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd` and cochains
-`α` of degree one of `f = cos 2θ` and `α'` of degree one of `f' = cos (2θ - π / 2)`, the cup product
-of the classes of `a = α × ε'` and `a' = α' × ε` vanishes in `H²(f ⊞ f; R)`. -/
+/-- *$`[a] \cup [a'] = 0` on the two-torus.* For the Morse data of
+{name}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd` and
+cochains {lean}`α` of degree one of $`f = \cos 2\theta` and {lean}`α'` of degree one of
+$`f' = \cos (2\theta - \pi / 2)`, the cup product of the classes of
+$`a = \alpha \times \varepsilon'` and $`a' = \alpha' \times \varepsilon` vanishes in
+$`H^2(f \boxplus f; R)`.
+-/
 theorem signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_fst_fst
     (α : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo 1 0) p = 1} →₀ ℤ) →ₗ[ℤ] R)
@@ -663,10 +680,11 @@ theorem signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_fst_fst
       (fun _ hq ↦ signedMorseCochainExtension_single_of_ne _ α hq 1)
       (fun _ hr ↦ signedMorseCochainExtension_single_of_ne _ α' hr 1), LinearMap.zero_apply]
 
-/-- **`[b'] ∪ [b] = 0` on the two-torus.** For the Morse data of
-`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd` and cochains
-`β'` of degree one of `f' = cos (2θ - π / 2)` and `β` of degree one of `f = cos 2θ`, the cup product
-of the classes of `b' = ε × β'` and `b = ε' × β` vanishes in `H²(f ⊞ f; R)`. -/
+/-- *$`[b'] \cup [b] = 0` on the two-torus.* For the Morse data of
+{name}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd` and
+cochains {lean}`β'` of degree one of $`f' = \cos (2\theta - \pi / 2)` and {lean}`β` of degree one of
+$`f = \cos 2\theta`, the cup product of the classes of $`b' = \varepsilon \times \beta'` and
+$`b = \varepsilon' \times \beta` vanishes in $`H^2(f \boxplus f; R)`. -/
 theorem signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_snd_snd
     (β' : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo 1 (π / 4)) p = 1} →₀ ℤ) →ₗ[ℤ] R)
@@ -715,14 +733,16 @@ theorem signedMorseCohomologyCupProduct_homologyπ_circleCosTwo_snd_snd
       (fun _ hq ↦ signedMorseCochainExtension_single_of_ne _ β' hq 1)
       (fun _ hr ↦ signedMorseCochainExtension_single_of_ne _ β hr 1), LinearMap.zero_apply]
 
-/-- **The classes `[a]` and `[b']` of degree one of the two-torus are linearly independent.** For
+/-- *The classes $`[a]` and $`[b']` of degree one of the two-torus are linearly independent.* For
 the Morse data of
-`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`, let `α` be a
-cochain of degree one of `f = cos 2θ` and `β'` one of `f' = cos (2θ - π / 2)` whose extensions take
-the value `1` on the fundamental chains of the circle. Then the classes of `a = α × ε'` and
-`b' = ε × β'` in `H¹(f ⊞ f'; R)` are linearly independent over `R`: their cup products with the
-classes of `ε' × β` and `α' × ε` of `H¹(f' ⊞ f; R)` form the matrix `[[1, 0], [0, -1]]` under the
-isomorphism `H²(f ⊞ f; R) ≃ R`. -/
+{name}`signedMorseCohomologyTwoEquivCircleCosTwo_signedMorseCohomologyCupProduct_fst_snd`, let
+{lean}`α` be a cochain of degree one of $`f = \cos 2\theta` and {lean}`β'` one of
+$`f' = \cos (2\theta - \pi / 2)` whose extensions take the value $`1` on the fundamental chains of
+the circle. Then the classes of $`a = \alpha \times \varepsilon'` and
+$`b' = \varepsilon \times \beta'` in $`H^1(f \boxplus f'; R)` are linearly independent over
+{lean}`R`: their cup products with the classes of $`\varepsilon' \times \beta` and
+$`\alpha' \times \varepsilon` of $`H^1(f' \boxplus f; R)` form the matrix $`[[1, 0], [0, -1]]` under
+the isomorphism $`H^2(f \boxplus f; R) \simeq R`. -/
 theorem linearIndependent_homologyπ_circleCosTwo
     (α : ({p : criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo 1 0) p = 1} →₀ ℤ) →ₗ[ℤ] R)

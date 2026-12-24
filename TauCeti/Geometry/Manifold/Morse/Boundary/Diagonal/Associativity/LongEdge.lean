@@ -9,83 +9,101 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Tr
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Transverse
 public import TauCeti.Geometry.Manifold.Morse.Stable.LongNeck
 import Mathlib.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric flow trees with long internal edges
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold `M`,
-with Morse–Smale pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them. The
-associativity homotopy of the Morse cup product counts the metric flow trees from a critical point
-`p` of `f₀` to critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃`, recorded by their signed
-internal length `t` and their root vertex `v`: the points of the tree slice
-`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`. Limits of trees of bounded length break at the
-root and at the leaves (`TauCeti.IsAdaptedPseudoGradient.exists_mem_morseTreeSlice_of_mem_closure`).
-This file treats the trees whose internal edge becomes long, which break along that edge.
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M`, with Morse–Smale pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and $`Y'`
+adapted to them. The associativity homotopy of the Morse cup product counts the metric flow trees
+from a critical point $`p` of $`f_0` to critical points $`q`, $`r` and $`s` of $`f_1`, $`f_2` and
+$`f_3`, recorded by their signed internal length $`t` and their root vertex $`v`: the points of the
+tree slice {name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`. Limits of trees of bounded length
+break at the root and at the leaves
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_mem_morseTreeSlice_of_mem_closure`). This file treats
+the trees whose internal edge becomes long, which break along that edge.
 
-**Long internal edges.** Consider points `vₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` whose images
-`wₙ = Φ_Z^{tₙ}(vₙ)` under the flow of a pseudo-gradient `Z` adapted to `g` lie in
-`W^s_{X₂}(r) ∩ W^s_{X₃}(s)`, with `tₙ → +∞`, `vₙ → v` and `wₙ → w`. These are trees of the second
-shape for `Z = Y'`, and, exchanging the roles of the leaves, of the first shape for `Z = Y`. Then
-`v` lies on a Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(b) ∩ W^s_Z(e)` and `w` on a Y-slice
-`W^u_Z(e') ∩ W^s_{X₂}(c) ∩ W^s_{X₃}(d)`, where the root has broken downwards, the leaves upwards,
-and `ind e' ≤ ind e`, since the long segments of `Z`-trajectories from `vₙ` to `wₙ` break along a
-chain of trajectories of `Z` from `e` to `e'`
-(`TauCeti.IsAdaptedPseudoGradient.exists_mem_morseYSlice_of_tendsto_flow`). When the triples
-`(X₀; X₁, Z)` and `(Z; X₂, X₃)` are Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), each Y-slice bounds the indices of its
+*Long internal edges.* Consider points $`v_n \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` whose images
+$`w_n = \Phi_Z^{t_n}(v_n)` under the flow of a pseudo-gradient $`Z` adapted to $`g` lie in
+$`W^s_{X_2}(r) \cap W^s_{X_3}(s)`, with $`t_n \to +\infty`, $`v_n \to v` and $`w_n \to w`. These are
+trees of the second shape for $`Z = Y'`, and, exchanging the roles of the leaves, of the first shape
+for $`Z = Y`. Then $`v` lies on a Y-slice $`W^u_{X_0}(a) \cap W^s_{X_1}(b) \cap W^s_Z(e)` and $`w`
+on a Y-slice $`W^u_Z(e') \cap W^s_{X_2}(c) \cap W^s_{X_3}(d)`, where the root has broken downwards,
+the leaves upwards, and $`\operatorname{ind}(e') \le \operatorname{ind}(e)`, since the long segments
+of $`Z`-trajectories from $`v_n` to $`w_n` break along a chain of trajectories of $`Z` from $`e` to
+$`e'` ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_morseYSlice_of_tendsto_flow`). When the
+triples $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` are Morse–Smale
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), each Y-slice bounds the indices of its
 leaves by that of its root, and the indices add up to
 
-`ind q + ind r + ind s ≤ ind b + ind c + ind d ≤ ind b + ind e' ≤ ind b + ind e ≤ ind a ≤ ind p`
+$`\operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s) \le \operatorname{ind}(b) + \operatorname{ind}(c) + \operatorname{ind}(d) \le \operatorname{ind}(b) + \operatorname{ind}(e') \le \operatorname{ind}(b) + \operatorname{ind}(e) \le \operatorname{ind}(a) \le \operatorname{ind}(p)`
 
-(`IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`, like the declarations named below). So:
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow)}`IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, like the declarations named below). So:
 
-* **Bounded length.** When `ind p < ind q + ind r + ind s`, the lengths of these trees are bounded
-  (`IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt`), and so are the signed lengths
-  of the trees of a tree slice (`exists_forall_mem_morseTreeSlice_abs_fst_le`).
-* **Finite rigid counts.** Hence for data that are Morse–Smale for trees
-  (`IsMorseSmaleTree`), with the triples `(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and
-  `(Y'; X₂, X₃)` of both bracketings Morse–Smale, every rigid tree slice, with
-  `ind p + 1 = ind q + ind r + ind s`, is finite (`IsMorseSmaleTree.finite_morseTreeSlice`):
+* *Bounded length.* When
+  $`\operatorname{ind}(p) < \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+  the lengths of these trees are bounded
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt)}`IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt`),
+  and so are the signed lengths of the trees of a tree slice
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_morseTreeSlice_abs_fst_le)}`exists_forall_mem_morseTreeSlice_abs_fst_le`).
+* *Finite rigid counts.* Hence for data that are Morse–Smale for trees
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree)}`IsMorseSmaleTree`), with the
+  triples $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)` of both
+  bracketings Morse–Smale, every rigid tree slice, with
+  $`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+  is finite
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice)}`IsMorseSmaleTree.finite_morseTreeSlice`):
   its trees have bounded length, and those of bounded length are finitely many
-  (`IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`). This is the finiteness hypothesis
-  of the signed counts in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Sign`.
-* **Ends at infinite length.** When `ind p = ind q + ind r + ind s`, every inequality in the chain
-  is an equality, so nothing breaks at the root or at the leaves and `e = e'`
-  (`IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`). The limit is then a pair of
-  rigid Y-flow lines meeting at `e`: as the signed length tends to `+∞`, a tree broken along the
-  internal edge of the second shape (`exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop`), and as
-  it tends to `-∞`, one broken along the internal edge of the first shape
-  (`exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot`). These are the two broken binary products
-  counted by `TauCeti.morseRightBrokenTreeSet` and `TauCeti.morseLeftBrokenTreeSet`.
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact)}`IsMorseSmaleTree.finite_morseTreeSlice_inter_of_isCompact`).
+  This is the finiteness hypothesis of the signed counts in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Sign`.
+* *Ends at infinite length.* When
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+  every inequality in the chain is an equality, so nothing breaks at the root or at the leaves and
+  $`e = e'`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le)}`IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`).
+  The limit is then a pair of rigid Y-flow lines meeting at $`e`: as the signed length tends to
+  $`+\infty`, a tree broken along the internal edge of the second shape
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop)}`exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop`),
+  and as it tends to $`-\infty`, one broken along the internal edge of the first shape
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot)}`exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot`).
+  These are the two broken binary products counted by {name}`TauCeti.morseRightBrokenTreeSet` and
+  {name}`TauCeti.morseLeftBrokenTreeSet`.
 
 The converse, the gluing half of the argument, is in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Gluing`: near each broken tree
-there is exactly one tree of each large length, so the trees of a large length are as many as the
-broken trees.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Gluing`: near each
+broken tree there is exactly one tree of each large length, so the trees of a large length are as
+many as the broken trees.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_mem_morseYSlice_of_tendsto_flow`: limits of trees with long internal edges lie on two
-  Y-slices joined along the internal edge.
-* `IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow`: the index count for such
-  limits.
-* `IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt`,
-  `exists_forall_mem_morseTreeSlice_abs_fst_le`: bounded internal lengths.
-* `IsMorseSmaleTree.finite_morseTreeSlice`: rigid tree slices are finite.
-* `IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`,
-  `exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop`,
-  `exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot`: the ends at infinite length of the
-  one-dimensional tree slices are trees broken along their internal edge.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseYSlice_of_tendsto_flow)}`exists_mem_morseYSlice_of_tendsto_flow`:
+  limits of trees with long internal edges lie on two Y-slices joined along the internal edge.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow)}`IsMorseSmaleTriple.manifoldMorseIndex_add_add_le_of_tendsto_flow`:
+  the index count for such limits.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt)}`IsMorseSmaleTriple.exists_forall_le_of_manifoldMorseIndex_lt`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_morseTreeSlice_abs_fst_le)}`exists_forall_mem_morseTreeSlice_abs_fst_le`:
+  bounded internal lengths.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice)}`IsMorseSmaleTree.finite_morseTreeSlice`:
+  rigid tree slices are finite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le)}`IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop)}`exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot)}`exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot`:
+  the ends at infinite length of the one-dimensional tree slices are trees broken along their
+  internal edge.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§4–5 (compactness of the moduli spaces of metric trees with three leaves, whose
   ends at infinite internal length are the broken binary products).
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (flow trees for several Morse
   functions).
 -/
@@ -109,13 +127,17 @@ namespace IsAdaptedPseudoGradient
 
 /-! ### Limits of trees with long internal edges -/
 
-/-- **Trees with long internal edges break along it.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Z` be
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀`, `f₁`, `f₂`, `f₃` and `g`. Let
-`u n ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` converge to `v`, with `Φ_Z^{t n}(u n) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`
-converging to `w`, for lengths `t n → +∞`. Then `v` lies on the Y-slice of `(X₀; X₁, Z)` from `a`
-to `b` and `e`, and `w` on the Y-slice of `(Z; X₂, X₃)` from `e'` to `c` and `d`, where `a = p` or
-`ind a < ind p`, `b = q` or `ind q < ind b`, `c = r` or `ind r < ind c`, `d = s` or
-`ind s < ind d`, and `ind e' ≤ ind e`. -/
+/-- *Trees with long internal edges break along it.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`,
+{lean}`X₃` and {lean}`Z` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂`, {lean}`f₃` and {lean}`g`. Let $`u n \in W^u_{X_0}(p) \cap W^s_{X_1}(q)`
+converge to {lean}`v`, with $`\Phi_Z^{t n}(u n) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` converging to
+{lean}`w`, for lengths $`t n \to +\infty`. Then {lean}`v` lies on the Y-slice of $`(X_0; X_1, Z)`
+from $`a` to $`b` and $`e`, and {lean}`w` on the Y-slice of $`(Z; X_2, X_3)` from $`e'` to $`c` and
+$`d`, where $`a = p` or $`\operatorname{ind}(a) < \operatorname{ind}(p)`, $`b = q` or
+$`\operatorname{ind}(q) < \operatorname{ind}(b)`, $`c = r` or
+$`\operatorname{ind}(r) < \operatorname{ind}(c)`, $`d = s` or
+$`\operatorname{ind}(s) < \operatorname{ind}(d)`, and
+$`\operatorname{ind}(e') \le \operatorname{ind}(e)`. -/
 theorem exists_mem_morseYSlice_of_tendsto_flow (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hZs : hZ.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
@@ -160,10 +182,13 @@ theorem exists_mem_morseYSlice_of_tendsto_flow (h₀ : hX₀.IsMorseSmale) (h₁
 
 namespace IsMorseSmaleTriple
 
-/-- **The index count along long internal edges.** Let `(X₀; X₁, Z)` and `(Z; X₂, X₃)` be
+/-- *The index count along long internal edges.* Let $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` be
 Morse–Smale triples of Morse–Smale pseudo-gradients adapted to Morse functions. If
-`u n ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` converge, with `Φ_Z^{t n}(u n) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`
-converging too, for lengths `t n → +∞`, then `ind q + ind r + ind s ≤ ind p`. -/
+$`u n \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` converge, with
+$`\Phi_Z^{t n}(u n) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` converging too, for lengths
+$`t n \to +\infty`, then
+$`\operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s) \le \operatorname{ind}(p)`.
+-/
 theorem manifoldMorseIndex_add_add_le_of_tendsto_flow (hA : IsMorseSmaleTriple hX₀ hX₁ hZ)
     (hB : IsMorseSmaleTriple hZ hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hZs : hZ.IsMorseSmale)
@@ -182,14 +207,17 @@ theorem manifoldMorseIndex_add_add_le_of_tendsto_flow (hA : IsMorseSmaleTriple h
   rcases hap with rfl | hap <;> rcases hbq with rfl | hbq <;> rcases hcr with rfl | hcr <;>
     rcases hds with rfl | hds <;> omega
 
-/-- **The limits at infinite length of one-dimensional families are broken along the internal
-edge.** Let `(X₀; X₁, Z)` and `(Z; X₂, X₃)` be Morse–Smale triples of Morse–Smale pseudo-gradients
-adapted to Morse functions, and `ind p ≤ ind q + ind r + ind s`. If
-`u n ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` converge to `v`, with
-`Φ_Z^{t n}(u n) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)` converging to `w`, for lengths `t n → +∞`, then for a
-critical point `e` of `g` with `ind p = ind q + ind e` and `ind e = ind r + ind s`, the point `v`
-lies on the Y-slice of `(X₀; X₁, Z)` from `p` to `q` and `e`, and `w` on the Y-slice of
-`(Z; X₂, X₃)` from `e` to `r` and `s`. -/
+/-- *The limits at infinite length of one-dimensional families are broken along the internal edge.*
+Let $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` be Morse–Smale triples of Morse–Smale pseudo-gradients
+adapted to Morse functions, and
+$`\operatorname{ind}(p) \le \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+If $`u n \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` converge to {lean}`v`, with
+$`\Phi_Z^{t n}(u n) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` converging to {lean}`w`, for lengths
+$`t n \to +\infty`, then for a critical point $`e` of {lean}`g` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`, the point {lean}`v` lies
+on the Y-slice of $`(X_0; X_1, Z)` from {lean}`p` to {lean}`q` and $`e`, and {lean}`w` on the
+Y-slice of $`(Z; X_2, X_3)` from $`e` to {lean}`r` and {lean}`s`. -/
 theorem exists_mem_morseYSlice_of_tendsto_flow_of_le (hA : IsMorseSmaleTriple hX₀ hX₁ hZ)
     (hB : IsMorseSmaleTriple hZ hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hZs : hZ.IsMorseSmale)
@@ -226,10 +254,11 @@ theorem exists_mem_morseYSlice_of_tendsto_flow_of_le (hA : IsMorseSmaleTriple hX
   exact ⟨e, mem_criticalPoints_iff_mfderiv_eq_zero.2 (hZ.mfderiv_eq_zero_of_mem_stableSet hve),
     by omega, by omega, hv', hw'⟩
 
-/-- **Bounded internal lengths.** Let `(X₀; X₁, Z)` and `(Z; X₂, X₃)` be Morse–Smale triples of
-Morse–Smale pseudo-gradients adapted to Morse functions, and `ind p < ind q + ind r + ind s`. Then
-the lengths `t` of the trees with root vertex `v ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and inner vertex
-`Φ_Z^t(v) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)` are bounded above. -/
+/-- *Bounded internal lengths.* Let $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` be Morse–Smale triples of
+Morse–Smale pseudo-gradients adapted to Morse functions, and
+$`\operatorname{ind}(p) < \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Then the lengths $`t` of the trees with root vertex $`v \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and
+inner vertex $`\Phi_Z^t(v) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` are bounded above. -/
 theorem exists_forall_le_of_manifoldMorseIndex_lt (hA : IsMorseSmaleTriple hX₀ hX₁ hZ)
     (hB : IsMorseSmaleTriple hZ hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hZs : hZ.IsMorseSmale)
@@ -259,11 +288,12 @@ end IsMorseSmaleTriple
 variable {g' : M → ℝ} {Y Y' : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **The internal lengths of a tree slice are bounded.** Let `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'`
-be Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples `(X₀; Y, X₃)`,
-`(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)`, those of the two bracketings of the cup product.
-If `ind p < ind q + ind r + ind s`, the signed lengths of the trees from `p` to `q`, `r` and `s` are
-bounded. -/
+/-- *The internal lengths of a tree slice are bounded.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`,
+{lean}`X₃`, {lean}`Y` and {lean}`Y'` be Morse–Smale pseudo-gradients adapted to Morse functions,
+with Morse–Smale triples $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and
+$`(Y'; X_2, X_3)`, those of the two bracketings of the cup product. If
+$`\operatorname{ind}(p) < \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the signed lengths of the trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` are bounded. -/
 theorem exists_forall_mem_morseTreeSlice_abs_fst_le (hYₗ : IsMorseSmaleTriple hX₀ hY hX₃)
     (hYₗ' : IsMorseSmaleTriple hY hX₁ hX₂) (hYᵣ : IsMorseSmaleTriple hX₀ hX₁ hY')
     (hYᵣ' : IsMorseSmaleTriple hY' hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
@@ -288,11 +318,13 @@ theorem exists_forall_mem_morseTreeSlice_abs_fst_le (hYₗ : IsMorseSmaleTriple 
   · rw [abs_of_nonneg ht]
     exact (hC' _ _ hp hq hr hs).trans (le_max_right _ _)
 
-/-- **Rigid tree slices are finite.** Let the data be Morse–Smale for trees, with Morse–Smale
-pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to Morse functions and Morse–Smale
-triples `(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)`. If
-`ind p + 1 ≤ ind q + ind r + ind s`, the tree slice from `p` to `q`, `r` and `s` is finite: there
-are no rigid trees of unbounded length, and finitely many of bounded length. -/
+/-- *Rigid tree slices are finite.* Let the data be Morse–Smale for trees, with Morse–Smale
+pseudo-gradients {lean}`X₀`, {lean}`X₁`, {lean}`X₂`, {lean}`X₃`, {lean}`Y` and {lean}`Y'` adapted to
+Morse functions and Morse–Smale triples $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and
+$`(Y'; X_2, X_3)`. If
+$`\operatorname{ind}(p) + 1 \le \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the tree slice from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` is finite: there are no rigid
+trees of unbounded length, and finitely many of bounded length. -/
 theorem IsMorseSmaleTree.finite_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hYₗ : IsMorseSmaleTriple hX₀ hY hX₃) (hYₗ' : IsMorseSmaleTriple hY hX₁ hX₂)
     (hYᵣ : IsMorseSmaleTriple hX₀ hX₁ hY') (hYᵣ' : IsMorseSmaleTriple hY' hX₂ hX₃)
@@ -309,13 +341,16 @@ theorem IsMorseSmaleTree.finite_morseTreeSlice (h : IsMorseSmaleTree hX₀ hX₁
     ((isCompact_Icc (a := -C) (b := C)).prod (isCompact_univ (X := M)))).subset
     fun x hx ↦ ⟨hx, abs_le.1 (hC x hx), mem_univ _⟩
 
-/-- **The ends of one-dimensional tree slices at length `+∞`.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Y'`
-be Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples `(X₀; X₁, Y')`
-and `(Y'; X₂, X₃)`, and `ind p = ind q + ind r + ind s`. If trees `x n` from `p` to `q`, `r` and
-`s` have signed lengths tending to `+∞`, root vertices converging to `v` and inner vertices
-`Φ_{Y'}^{(x n).1}((x n).2)` converging to `w`, then `(e, v, w)` is a tree broken along the internal
-edge of the second shape, for a critical point `e` of `g'`: a point of
-`TauCeti.morseRightBrokenTreeSet` for the Y-slices of `(X₀; X₁, Y')` and `(Y'; X₂, X₃)`. -/
+/-- *The ends of one-dimensional tree slices at length $`+\infty`.* Let {lean}`X₀`, {lean}`X₁`,
+{lean}`X₂`, {lean}`X₃` and {lean}`Y'` be Morse–Smale pseudo-gradients adapted to Morse functions,
+with Morse–Smale triples $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`. If
+trees $`x(n)` from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` have signed lengths tending to
+$`+\infty`, root vertices converging to {lean}`v` and inner vertices $`\Phi_{Y'}^{t}(y)`, where
+$`(t, y) = x(n)` converging to {lean}`w`, then $`(e, v, w)` is a tree broken along the internal edge
+of the second shape, for a critical point $`e` of {lean}`g'`: a point of
+{name}`TauCeti.morseRightBrokenTreeSet` for the Y-slices of $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)`.
+-/
 theorem exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop (hYᵣ : IsMorseSmaleTriple hX₀ hX₁ hY')
     (hYᵣ' : IsMorseSmaleTriple hY' hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hY's : hY'.IsMorseSmale)
@@ -341,13 +376,15 @@ theorem exists_mem_morseRightBrokenTreeSet_of_tendsto_atTop (hYᵣ : IsMorseSmal
       (hw.comp (tendsto_add_atTop_nat N))
   exact ⟨⟨e, he⟩, mem_morseRightBrokenTreeSet.2 ⟨hpe, her, hv', hw'⟩⟩
 
-/-- **The ends of one-dimensional tree slices at length `-∞`.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Y`
-be Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples `(X₀; Y, X₃)`
-and `(Y; X₁, X₂)`, and `ind p = ind q + ind r + ind s`. If trees `x n` from `p` to `q`, `r` and `s`
-have signed lengths tending to `-∞`, root vertices converging to `v` and inner vertices
-`Φ_Y^{-(x n).1}((x n).2)` converging to `w`, then `(e, v, w)` is a tree broken along the internal
-edge of the first shape, for a critical point `e` of `g`: a point of
-`TauCeti.morseLeftBrokenTreeSet` for the Y-slices of `(X₀; Y, X₃)` and `(Y; X₁, X₂)`. -/
+/-- *The ends of one-dimensional tree slices at length $`-\infty`.* Let {lean}`X₀`, {lean}`X₁`,
+{lean}`X₂`, {lean}`X₃` and {lean}`Y` be Morse–Smale pseudo-gradients adapted to Morse functions,
+with Morse–Smale triples $`(X_0; Y, X_3)` and $`(Y; X_1, X_2)`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`. If
+trees $`x(n)` from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` have signed lengths tending to
+$`-\infty`, root vertices converging to {lean}`v` and inner vertices $`\Phi_Y^{-t}(y)`, where
+$`(t, y) = x(n)` converging to {lean}`w`, then $`(e, v, w)` is a tree broken along the internal edge
+of the first shape, for a critical point $`e` of {lean}`g`: a point of
+{name}`TauCeti.morseLeftBrokenTreeSet` for the Y-slices of $`(X_0; Y, X_3)` and $`(Y; X_1, X_2)`. -/
 theorem exists_mem_morseLeftBrokenTreeSet_of_tendsto_atBot (hYₗ : IsMorseSmaleTriple hX₀ hY hX₃)
     (hYₗ' : IsMorseSmaleTriple hY hX₁ hX₂) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hYs : hY.IsMorseSmale)

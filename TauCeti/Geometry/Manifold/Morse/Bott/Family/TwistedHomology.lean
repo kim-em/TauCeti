@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Family
 import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.EulerCharacteristic
 import TauCeti.Geometry.Manifold.ModelTransport.Interior
 import TauCeti.Geometry.Manifold.Morse.CWModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a Morse–Bott piece with local coefficients
@@ -17,7 +20,7 @@ import TauCeti.Geometry.Manifold.Morse.CWModel
 A piece contained in a compact set is compact. Its intrinsic boundarylessness gives a
 finite CW model even when the model with corners has boundary. This yields finite generation
 of its twisted homology for any local system of finitely generated modules over a Noetherian
-ring (`TauCeti.IsMorseBottFamily.finite_twistedHomology_of_range_subset`).
+ring ({forward}`TauCeti.IsMorseBottFamily.finite_twistedHomology_of_range_subset`).
 -/
 
 public section
@@ -39,7 +42,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (h : IsMorseBottFamily i f)
 
 include h in
-/-- A smooth Hausdorff piece of a Morse–Bott family in a `C¹` manifold has finitely generated
+/-- A smooth Hausdorff piece of a Morse–Bott family in a $`C^1` manifold has finitely generated
 twisted homology if its image lies in a compact set and the local coefficients are finitely
 generated over a Noetherian ring. The embeddings may have any regularity. -/
 theorem finite_twistedHomology_of_range_subset (K : Type v) [Ring K] [IsNoetherianRing K]

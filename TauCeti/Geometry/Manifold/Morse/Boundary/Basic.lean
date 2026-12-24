@@ -12,59 +12,68 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Geometry.Manifold.Morse.Stable.TrajectorySpace
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse boundary on a compact manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition. The mod-two Morse chains are the finitely
-supported `ZMod 2`-valued functions on the critical points of `f`. The coefficient of `q` in the
-boundary of `p` counts, modulo two, the trajectories of `X` from `p` to `q` when
-`ind p = ind q + 1`, and is zero otherwise.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+field adapted to $`f` satisfying the Morse–Smale condition. The mod-two Morse chains are the
+finitely supported {lean}`ZMod 2`-valued functions on the critical points of $`f`. The coefficient
+of $`q` in the boundary of $`p` counts, modulo two, the trajectories of $`X` from $`p` to $`q` when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and is zero otherwise.
 
-A trajectory from `p` to `q` is represented by its unique point on the level `(f p + f q) / 2`
-halfway between the critical values. When the indices differ by one, these points form a finite
-set (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseTrajectorySlice`). This combines
+A trajectory from $`p` to $`q` is represented by its unique point on the level $`(f(p) + f(q)) / 2`
+halfway between the critical values. When the indices differ by one, these points form a finite set
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseTrajectorySlice`). This combines
 the finiteness of the index-one level slices strictly between the critical values with the
-observation that the slice is empty unless `f q < f p`. The boundary is the linear extension of
+observation that the slice is empty unless $`f(q) < f(p)`. The boundary is the linear extension of
 the resulting counts. Showing that it squares to zero needs the compactification and gluing of
 index-two trajectory spaces, and is not asserted here; see
-`TauCeti.Geometry.Manifold.Morse.Boundary.Square` for its reduction to counting broken
-trajectories.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Square` for its reduction to counting
+broken trajectories.
 
-This is the manifold form of `TauCeti.Analysis.Calculus.Morse.Boundary.Basic`, which treats the
-negative-gradient flow of a function with compact sublevels on a vector space. On a compact
-manifold, the critical points of a Morse function are finite in number, so no sublevel
+This is the manifold form of {module -checked}`TauCeti.Analysis.Calculus.Morse.Boundary.Basic`,
+which treats the negative-gradient flow of a function with compact sublevels on a vector space. On a
+compact manifold, the critical points of a Morse function are finite in number, so no sublevel
 hypothesis is needed.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseTrajectorySlice`: the points of the trajectories from `p` to `q` on the middle level.
-* `neg_morseTrajectorySlice`: reversing the pseudo-gradient reverses the trajectories.
-* `morseTrajectorySlice_eq_image_of_stableSet_subset`: the trajectories into `q` read off a
-  decomposition of the stable set of `q` into orbits.
-* `ncard_morseTrajectorySlice_eq_one_of_unstableSet_inter_stableSet_eq_orbit`: a single orbit of
-  trajectories from `p` to `q` gives a single point of the slice.
-* `IsMorseSmale.finite_morseTrajectorySlice`: for consecutive indices it is finite.
-* `natCard_orbitQuotient_eq_ncard_morseTrajectorySlice`: the slice has as many points as there are
-  unparametrized trajectories from `p` to `q`.
-* `bijOn_levelPoint_morseTrajectorySlice_source` and
-  `bijOn_levelPoint_morseTrajectorySlice_target`: moving the trajectory of a configuration broken at
-  the source or at the target to a separating level identifies the configurations with their
-  records.
-* `IsMorseSmale.morseBoundaryCoeff`: the coefficient of `q` in the boundary of `p`.
-* `IsMorseSmale.morseBoundaryCoeff_eq_natCard`: it is the number of unparametrized trajectories
-  modulo two.
-* `IsMorseSmale.morseBoundary`: the mod-two Morse boundary, an endomorphism of the free
-  `ZMod 2`-module on the critical points.
-* `IsMorseSmale.morseBoundary_single_apply`: the boundary of a critical point has the trajectory
-  counts as coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice)}`morseTrajectorySlice`:
+  the points of the trajectories from $`p` to $`q` on the middle level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.neg_morseTrajectorySlice)}`neg_morseTrajectorySlice`:
+  reversing the pseudo-gradient reverses the trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_eq_image_of_stableSet_subset)}`morseTrajectorySlice_eq_image_of_stableSet_subset`:
+  the trajectories into $`q` read off a decomposition of the stable set of $`q` into orbits.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.ncard_morseTrajectorySlice_eq_one_of_unstableSet_inter_stableSet_eq_orbit)}`ncard_morseTrajectorySlice_eq_one_of_unstableSet_inter_stableSet_eq_orbit`:
+  a single orbit of trajectories from $`p` to $`q` gives a single point of the slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseTrajectorySlice)}`IsMorseSmale.finite_morseTrajectorySlice`:
+  for consecutive indices it is finite.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.natCard_orbitQuotient_eq_ncard_morseTrajectorySlice)}`natCard_orbitQuotient_eq_ncard_morseTrajectorySlice`:
+  the slice has as many points as there are unparametrized trajectories from $`p` to $`q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.bijOn_levelPoint_morseTrajectorySlice_source)}`bijOn_levelPoint_morseTrajectorySlice_source`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.bijOn_levelPoint_morseTrajectorySlice_target)}`bijOn_levelPoint_morseTrajectorySlice_target`:
+  moving the trajectory of a configuration broken at the source or at the target to a separating
+  level identifies the configurations with their records.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff)}`IsMorseSmale.morseBoundaryCoeff`:
+  the coefficient of $`q` in the boundary of $`p`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff_eq_natCard)}`IsMorseSmale.morseBoundaryCoeff_eq_natCard`:
+  it is the number of unparametrized trajectories modulo two.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary)}`IsMorseSmale.morseBoundary`:
+  the mod-two Morse boundary, an endomorphism of the free {lean}`ZMod 2`-module on the critical
+  points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_single_apply)}`IsMorseSmale.morseBoundary_single_apply`:
+  the boundary of a critical point has the trajectory counts as coefficients.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -84,9 +93,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- The points on the level `(f p + f q) / 2` of the trajectories of an adapted pseudo-gradient
-from `p` to `q`. For distinct critical points `p` and `q`, every trajectory from `p` to `q`
-crosses this level exactly once, so the set stands for the unparametrized trajectories. -/
+/-- The points on the level {lean}`(f p + f q) / 2` of the trajectories of an adapted
+pseudo-gradient from {lean}`p` to {lean}`q`. For distinct critical points {lean}`p` and {lean}`q`,
+every trajectory from {lean}`p` to {lean}`q` crosses this level exactly once, so the set stands for
+the unparametrized trajectories. -/
 noncomputable def morseTrajectorySlice (p q : M) : Set M :=
   hX.flow.unstableSet p ∩ hX.flow.stableSet q ∩ {z | f z = (f p + f q) / 2}
 
@@ -97,22 +107,22 @@ theorem mem_morseTrajectorySlice {p q z : M} :
       z ∈ hX.flow.unstableSet p ∧ z ∈ hX.flow.stableSet q ∧ f z = (f p + f q) / 2 := by
   simp only [morseTrajectorySlice, mem_inter_iff, mem_ofPred_eq, and_assoc]
 
-/-- The points of the middle-level slice lie on trajectories from `p` to `q`. -/
+/-- The points of the middle-level slice lie on trajectories from {lean}`p` to {lean}`q`. -/
 theorem morseTrajectorySlice_subset (p q : M) :
     hX.morseTrajectorySlice p q ⊆ hX.flow.unstableSet p ∩ hX.flow.stableSet q :=
   inter_subset_left
 
 /-- The middle-level slice of trajectories between distinct points is empty unless the value of
-`f` drops strictly from the source to the target. -/
+{lean}`f` drops strictly from the source to the target. -/
 theorem value_lt_of_mem_morseTrajectorySlice {p q z : M}
     (hpq : p ≠ q) (hz : z ∈ hX.morseTrajectorySlice p q) : f q < f p := by
   rw [mem_morseTrajectorySlice] at hz
   have h := hX.mem_Ioo_of_mem_unstableSet_inter_stableSet hpq ⟨hz.1, hz.2.1⟩
   exact h.1.trans h.2
 
-/-- **Reversing the pseudo-gradient reverses the trajectories.** The middle-level slice of the
-trajectories of `-X` from `q` to `p` is the middle-level slice of the trajectories of `X` from `p`
-to `q`. -/
+/-- *Reversing the pseudo-gradient reverses the trajectories.* The middle-level slice of the
+trajectories of $`-X` from {lean}`q` to {lean}`p` is the middle-level slice of the trajectories of
+{lean}`X` from {lean}`p` to {lean}`q`. -/
 theorem neg_morseTrajectorySlice (hf : IsMorse 𝓘(ℝ, E) f) (p q : M) :
     (hX.neg hf).morseTrajectorySlice q p = hX.morseTrajectorySlice p q := by
   ext z
@@ -120,11 +130,11 @@ theorem neg_morseTrajectorySlice (hf : IsMorse 𝓘(ℝ, E) f) (p q : M) :
     Flow.stableSet_reverse, Pi.neg_apply]
   exact ⟨fun ⟨h₁, h₂, _⟩ ↦ ⟨h₂, h₁, by linarith⟩, fun ⟨h₁, h₂, _⟩ ↦ ⟨h₂, h₁, by linarith⟩⟩
 
-/-- **Trajectories read off a decomposition of a stable set.** Suppose that, apart from `q` itself,
-the stable set of a point `q` is covered by the orbits of points `y i`, where `y i` flows
-from a point `a i` to `q` and crosses the middle level between `a i` and `q` at time `τ i`.
-Then the trajectories from a point `p ≠ q` to `q` are the crossings of the orbits starting at
-`p`. -/
+/-- *Trajectories read off a decomposition of a stable set.* Suppose that, apart from {lean}`q`
+itself, the stable set of a point {lean}`q` is covered by the orbits of points $`y(i)`, where
+$`y(i)` flows from a point $`a(i)` to {lean}`q` and crosses the middle level between $`a(i)` and
+{lean}`q` at time $`\tau i`. Then the trajectories from a point $`p \ne q` to {lean}`q` are the
+crossings of the orbits starting at {lean}`p`. -/
 theorem morseTrajectorySlice_eq_image_of_stableSet_subset
     {ι : Type*} {p q : M} {a y : ι → M} {τ : ι → ℝ}
     (hpq : p ≠ q)
@@ -156,9 +166,10 @@ theorem morseTrajectorySlice_eq_image_of_stableSet_subset
     exact ⟨(Flow.apply_mem_unstableSet_iff _ _).2 (hy i).1,
       (Flow.apply_mem_stableSet_iff _ _).2 (hy i).2, hτ i⟩
 
-/-- **A single orbit of trajectories crosses the middle level once.** If the trajectories from `p`
-to a different point `q` form the single orbit of `z`, then the middle-level slice from `p` to `q`
-is a single point, where the orbit of `z` crosses the level. -/
+/-- *A single orbit of trajectories crosses the middle level once.* If the trajectories from
+{lean}`p` to a different point {lean}`q` form the single orbit of {lean}`z`, then the middle-level
+slice from {lean}`p` to {lean}`q` is a single point, where the orbit of {lean}`z` crosses the level.
+-/
 theorem ncard_morseTrajectorySlice_eq_one_of_unstableSet_inter_stableSet_eq_orbit {p q z : M}
     (hpq : p ≠ q) (hz : hX.flow.unstableSet p ∩ hX.flow.stableSet q = hX.flow.orbit z) :
     (hX.morseTrajectorySlice p q).ncard = 1 := by
@@ -176,18 +187,18 @@ theorem ncard_morseTrajectorySlice_eq_one_of_unstableSet_inter_stableSet_eq_orbi
       hs⟩
 
 omit hX in
-/-- **Finitely many trajectories between critical points of consecutive index.** Under the
-Morse–Smale condition, if `ind p = ind q + 1`, then the middle-level slice of trajectories from
-`p` to `q` is finite. -/
+/-- *Finitely many trajectories between critical points of consecutive index.* Under the Morse–Smale
+condition, if $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, then the middle-level slice of
+trajectories from {lean}`p` to {lean}`q` is finite. -/
 theorem IsMorseSmale.finite_morseTrajectorySlice {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p q : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) :
     (hX.morseTrajectorySlice p q).Finite :=
   h.finite_unstableSet_inter_stableSet_inter_level hf hind _
 
-/-- **Counting unparametrized trajectories.** For all points `p` and `q`, the unparametrized
-trajectories from `p` to `q` are as many as the points of the middle-level slice
-`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`. -/
+/-- *Counting unparametrized trajectories.* For all points {lean}`p` and {lean}`q`, the
+unparametrized trajectories from {lean}`p` to {lean}`q` are as many as the points of the
+middle-level slice {name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`. -/
 theorem natCard_orbitQuotient_eq_ncard_morseTrajectorySlice {p q : M} :
     Nat.card (Quotient (Flow.connectingOrbitSetoid hX.flow p q)) =
       (hX.morseTrajectorySlice p q).ncard := by
@@ -219,11 +230,12 @@ theorem natCard_orbitQuotient_eq_ncard_morseTrajectorySlice {p q : M} :
       infer_instance
     rw [Nat.card_of_isEmpty, hC, empty_inter, ncard_empty]
 
-/-- **Level points of trajectories broken at the source.** Let `c < f p` lie above every critical
-value of `f` below `f p`. Moving the point `z` of the middle-level slice of a trajectory from `p` to
-a critical point `a` with `ind p = ind a + 1` to the level `c` is a bijection from the triples
-`(a, z, y)` with `Q a` and `R a y` onto the pairs `(u, y)` of a point `u` on the level `c` of a
-trajectory from `p` to such an `a` and a point `y` with `R a y`. -/
+/-- *Level points of trajectories broken at the source.* Let {lean}`c < f p` lie above every
+critical value of {lean}`f` below {lean}`f p`. Moving the point $`z` of the middle-level slice of a
+trajectory from {lean}`p` to a critical point $`a` with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` to the level {lean}`c` is a bijection from the
+triples $`(a, z, y)` with $`Q(a)` and $`R(a, y)` onto the pairs $`(u, y)` of a point $`u` on the
+level {lean}`c` of a trajectory from {lean}`p` to such an $`a` and a point $`y` with $`R(a, y)`. -/
 theorem bijOn_levelPoint_morseTrajectorySlice_source {α : Type*} (Q : M → Prop)
     (R : M → α → Prop) {p : M} {c : ℝ} (hc : c < f p)
     (hgap : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f, f x < f p → f x < c) :
@@ -259,11 +271,12 @@ theorem bijOn_levelPoint_morseTrajectorySlice_source {α : Type*} (Q : M → Pro
     exact ⟨(⟨a, ha⟩, z, y), ⟨hpa, hQ, (hX.mem_morseTrajectorySlice).2 ⟨hz.1.1, hz.1.2, hz.2⟩, hy⟩,
       Prod.ext hzu rfl⟩
 
-/-- **Level points of trajectories broken at the target.** Let `f q < c` lie below every critical
-value of `f` above `f q`. Moving the point `z` of the middle-level slice of a trajectory from a
-critical point `b` with `ind b = ind q + 1` to `q` to the level `c` is a bijection from the triples
-`(b, y, z)` with `Q b` and `R b y` onto the pairs `(y, u)` of a point `y` with `R b y` and a point
-`u` on the level `c` of a trajectory from such a `b` to `q`. -/
+/-- *Level points of trajectories broken at the target.* Let {lean}`f q < c` lie below every
+critical value of {lean}`f` above {lean}`f q`. Moving the point $`z` of the middle-level slice of a
+trajectory from a critical point $`b` with $`\operatorname{ind}(b) = \operatorname{ind}(q) + 1` to
+{lean}`q` to the level {lean}`c` is a bijection from the triples $`(b, y, z)` with $`Q(b)` and
+$`R(b, y)` onto the pairs $`(y, u)` of a point $`y` with $`R(b, y)` and a point $`u` on the level
+{lean}`c` of a trajectory from such a $`b` to {lean}`q`. -/
 theorem bijOn_levelPoint_morseTrajectorySlice_target {α : Type*} (Q : M → Prop)
     (R : M → α → Prop) {q : M} {c : ℝ} (hc : f q < c)
     (hgap : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f, f q < f x → c < f x) :
@@ -304,10 +317,10 @@ namespace IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- The coefficient of the critical point `q` in the mod-two Morse boundary of the critical point
-`p`: the number of trajectories from `p` to `q` modulo two when `ind p = ind q + 1`, and `0`
-otherwise. The finiteness of the trajectory slice enters the definition, so no infinite slice is
-silently counted as zero. -/
+/-- The coefficient of the critical point {lean}`q` in the mod-two Morse boundary of the critical
+point {lean}`p`: the number of trajectories from {lean}`p` to {lean}`q` modulo two when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and $`0` otherwise. The finiteness of the
+trajectory slice enters the definition, so no infinite slice is silently counted as zero. -/
 noncomputable def morseBoundaryCoeff (p q : criticalPoints 𝓘(ℝ, E) f) : ZMod 2 :=
   if hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1 then
     (h.finite_morseTrajectorySlice hf hind).toFinset.card
@@ -321,9 +334,9 @@ theorem morseBoundaryCoeff_eq_ncard {p q : criticalPoints 𝓘(ℝ, E) f}
   rw [morseBoundaryCoeff, dite_eq_left hind, ncard_eq_toFinset_card _
     (h.finite_morseTrajectorySlice hf hind)]
 
-/-- **The Morse boundary counts unparametrized trajectories.** For critical points of consecutive
-index, the coefficient of `q` in the mod-two Morse boundary of `p` is the number of unparametrized
-trajectories from `p` to `q`, modulo two. -/
+/-- *The Morse boundary counts unparametrized trajectories.* For critical points of consecutive
+index, the coefficient of {lean}`q` in the mod-two Morse boundary of {lean}`p` is the number of
+unparametrized trajectories from {lean}`p` to {lean}`q`, modulo two. -/
 theorem morseBoundaryCoeff_eq_natCard {p q : criticalPoints 𝓘(ℝ, E) f}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) :
     h.morseBoundaryCoeff hf p q =
@@ -363,33 +376,36 @@ theorem morseBoundaryCoeff_eq_zero_of_value_le {p q : criticalPoints 𝓘(ℝ, E
   by_contra hne
   exact (h.value_lt_of_morseBoundaryCoeff_ne_zero hf hne).not_ge hpq
 
-/-- **The mod-two Morse boundary.** The `ZMod 2`-linear endomorphism of the free module on the
-critical points of `f` sending a critical point `p` to the sum of the critical points `q` with
-`ind q = ind p - 1`, each weighted by the number of trajectories from `p` to `q` modulo two. -/
+/-- *The mod-two Morse boundary.* The {lean}`ZMod 2`-linear endomorphism of the free module on the
+critical points of {lean}`f` sending a critical point $`p` to the sum of the critical points $`q`
+with $`\operatorname{ind}(q) = \operatorname{ind}(p) - 1`, each weighted by the number of
+trajectories from $`p` to $`q` modulo two. -/
 noncomputable def morseBoundary :
     (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) :=
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.linearCombination (ZMod 2) fun p ↦
     Finsupp.ofSupportFinite (h.morseBoundaryCoeff hf p) (toFinite _)
 
-/-- The coefficient of `q` in the Morse boundary of a chain `c` is the sum over the critical
-points `p` of `c p` times the boundary coefficient `morseBoundaryCoeff`: the number of
-trajectories from `p` to `q` modulo two when `ind p = ind q + 1`, and zero otherwise. -/
+/-- The coefficient of {lean}`q` in the Morse boundary of a chain {lean}`c` is the sum over the
+critical points $`p` of $`c(p)` times the boundary coefficient {name}`morseBoundaryCoeff`: the
+number of trajectories from $`p` to {lean}`q` modulo two when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and zero otherwise. -/
 theorem morseBoundary_apply (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2)
     (q : criticalPoints 𝓘(ℝ, E) f) :
     h.morseBoundary hf c q = c.sum fun p a ↦ a * h.morseBoundaryCoeff hf p q := by
   simp [morseBoundary, Finsupp.linearCombination_apply, Finsupp.ofSupportFinite_coe]
 
-/-- The coefficient of `q` in the Morse boundary of `a • p` is `a` times the boundary
-coefficient `morseBoundaryCoeff`: the number of trajectories from `p` to `q` modulo two when
-`ind p = ind q + 1`, and zero otherwise. -/
+/-- The coefficient of {lean}`q` in the Morse boundary of $`a \cdot p` is {lean}`a` times the
+boundary coefficient {name}`morseBoundaryCoeff`: the number of trajectories from {lean}`p` to
+{lean}`q` modulo two when $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and zero otherwise.
+-/
 @[simp]
 theorem morseBoundary_single_apply (p q : criticalPoints 𝓘(ℝ, E) f) (a : ZMod 2) :
     h.morseBoundary hf (Finsupp.single p a) q = a * h.morseBoundaryCoeff hf p q := by
   rw [morseBoundary_apply, Finsupp.sum_single_index (zero_mul _)]
 
-/-- A linear map `φ` takes the Morse boundary of a critical point `p` to the sum over the critical
-points `q` of the boundary coefficient of `(p, q)` times `φ q`. -/
+/-- A linear map {lean}`φ` takes the Morse boundary of a critical point {lean}`p` to the sum over
+the critical points $`q` of the boundary coefficient of $`(p, q)` times $`\varphi q`. -/
 theorem apply_morseBoundary_single [Fintype (criticalPoints 𝓘(ℝ, E) f)] {N : Type*}
     [AddCommMonoid N] [Module (ZMod 2) N]
     (φ : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] N) (p : criticalPoints 𝓘(ℝ, E) f) :

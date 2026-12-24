@@ -11,48 +11,53 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.Topology.MappingSpace.FreeLoop
 public import TauCeti.Topology.MappingSpace.NeighborhoodRetract
 import TauCeti.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping spaces into manifolds are locally path-connected and semilocally simply connected
 
-Let `M` be a Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real normed
-space, and let `K` be a compact space. The mapping space `C(K, M)`, with the compact-open
-topology, is locally path-connected (`ContinuousMap.locallyPathConnectedSpace_of_isManifold`) and
-semilocally simply connected (`ContinuousMap.semilocallySimplyConnectedSpace_of_isManifold`). No
-compactness, second countability or paracompactness is assumed of `M`.
+Let $`M` be a Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real normed
+space, and let $`K` be a compact space. The mapping space $`C(K, M)`, with the compact-open
+topology, is locally path-connected
+({forward}`ContinuousMap.locallyPathConnectedSpace_of_isManifold`) and semilocally simply connected
+({forward}`ContinuousMap.semilocallySimplyConnectedSpace_of_isManifold`). No compactness, second
+countability or paracompactness is assumed of $`M`.
 
-The image of a map `f : K → M` is compact, so it has an open neighbourhood `W` with a smooth map
-into a Euclidean space and a retraction onto `W` of an open neighbourhood of the image of `W`
-(`IsCompact.exists_euclidean_retraction`, from a Euclidean embedding of `W` and a tubular
-neighbourhood of its image). So `W` is a neighbourhood retract of a Euclidean space, and
-`C(K, W)` has both properties by `TauCeti.Topology.MappingSpace.NeighborhoodRetract`. Since `K` is
-compact, `C(K, W)` is an open neighbourhood of `f` in `C(K, M)`
-(`ContinuousMap.isOpenEmbedding_postcomp`), and both properties are local.
+The image of a map $`f : K \to M` is compact, so it has an open neighbourhood $`W` with a smooth map
+into a Euclidean space and a retraction onto $`W` of an open neighbourhood of the image of $`W`
+({name}`IsCompact.exists_euclidean_retraction`, from a Euclidean embedding of $`W` and a tubular
+neighbourhood of its image). So $`W` is a neighbourhood retract of a Euclidean space, and $`C(K, W)`
+has both properties by {module}`TauCeti.Topology.MappingSpace.NeighborhoodRetract`. Since $`K` is
+compact, $`C(K, W)` is an open neighbourhood of $`f` in $`C(K, M)`
+({name}`ContinuousMap.isOpenEmbedding_postcomp`), and both properties are local.
 
-For `K` the circle this applies to the free loop space `𝓛M = C(S¹, M)`. Its subspace `𝓛₀M` of
-contractible loops is a union of path components, hence open, and it inherits both properties
-(`TauCeti.locallyPathConnectedSpace_contractibleLoops`,
-`TauCeti.semilocallySimplyConnectedSpace_contractibleLoops`, for any space in place of `M`;
-`TauCeti.locallyPathConnectedSpace_contractibleLoops_of_isManifold`,
-`TauCeti.semilocallySimplyConnectedSpace_contractibleLoops_of_isManifold`). These are the
-hypotheses under which the connected covering spaces of each path component of `𝓛₀M`, such as
-the covering by capped loops of Hamiltonian Floer theory, are classified by subgroups of its
+For $`K` the circle this applies to the free loop space $`\mathcal{L}M = C(S^1, M)`. Its subspace
+$`\mathcal{L}_0M` of contractible loops is a union of path components, hence open, and it inherits
+both properties ({name}`TauCeti.locallyPathConnectedSpace_contractibleLoops`,
+{name}`TauCeti.semilocallySimplyConnectedSpace_contractibleLoops`, for any space in place of $`M`;
+{forward}`TauCeti.locallyPathConnectedSpace_contractibleLoops_of_isManifold`,
+{forward}`TauCeti.semilocallySimplyConnectedSpace_contractibleLoops_of_isManifold`). These are the
+hypotheses under which the connected covering spaces of each path component of $`\mathcal{L}_0M`,
+such as the covering by capped loops of Hamiltonian Floer theory, are classified by subgroups of its
 fundamental group.
 
 ## Main results
 
-* `ContinuousMap.locallyPathConnectedSpace_of_isManifold`: `C(K, M)` is locally path-connected.
-* `ContinuousMap.semilocallySimplyConnectedSpace_of_isManifold`: `C(K, M)` is semilocally simply
-  connected.
-* `TauCeti.locallyPathConnectedSpace_contractibleLoops_of_isManifold`,
-  `TauCeti.semilocallySimplyConnectedSpace_contractibleLoops_of_isManifold`: the same for the
-  contractible free loops `𝓛₀M`.
+* {forward}`ContinuousMap.locallyPathConnectedSpace_of_isManifold`: $`C(K, M)` is locally
+  path-connected.
+* {forward}`ContinuousMap.semilocallySimplyConnectedSpace_of_isManifold`: $`C(K, M)` is semilocally
+  simply connected.
+* {forward}`TauCeti.locallyPathConnectedSpace_contractibleLoops_of_isManifold`,
+  {forward}`TauCeti.semilocallySimplyConnectedSpace_contractibleLoops_of_isManifold`: the same for
+  the contractible free loops $`\mathcal{L}_0M`.
 
 ## References
 
-* R. S. Palais, *Homotopy theory of infinite dimensional manifolds*, Topology 5 (1966), 1–16.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
-  Progr. Math. 133 (1995), 483–524, for the covering of `𝓛₀M` by capped loops.
+* R. S. Palais, _Homotopy theory of infinite dimensional manifolds_, Topology 5 (1966), 1–16.
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
+  Progr. Math. 133 (1995), 483–524, for the covering of $`\mathcal{L}_0M` by capped loops.
 -/
 
 public section
@@ -67,10 +72,10 @@ variable {K M E H : Type*} [TopologicalSpace K] [CompactSpace K] [TopologicalSpa
 namespace ContinuousMap
 
 include I in
-/-- Every map from a nonempty compact space into a manifold has a neighbourhood in `C(K, M)` that
+/-- Every map from a nonempty compact space into a manifold has a neighbourhood in $`C(K, M)` that
 is locally path-connected and semilocally simply connected. The map takes values in an open subset
-`W` that is a neighbourhood retract of a Euclidean space, and the image of `C(K, W)` is an open
-neighbourhood of the map in `C(K, M)`. -/
+$`W` that is a neighbourhood retract of a Euclidean space, and the image of $`C(K, W)` is an open
+neighbourhood of the map in $`C(K, M)`. -/
 private theorem exists_mem_nhds_locallyPathConnectedSpace_semilocallySimplyConnectedSpace
     [Nonempty K] (f : C(K, M)) :
     ∃ U ∈ 𝓝 f, LocallyPathConnectedSpace U ∧ TauCeti.SemilocallySimplyConnectedSpace U := by
@@ -94,9 +99,9 @@ private theorem exists_mem_nhds_locallyPathConnectedSpace_semilocallySimplyConne
 
 include I in
 variable (K M) in
-/-- **Mapping spaces into a manifold are locally path-connected.** For a compact space `K` and a
-Hausdorff boundaryless smooth manifold `M` modelled on a finite-dimensional real normed space,
-the mapping space `C(K, M)` with the compact-open topology is locally path-connected. -/
+/-- *Mapping spaces into a manifold are locally path-connected.* For a compact space {lean}`K` and a
+Hausdorff boundaryless smooth manifold {lean}`M` modelled on a finite-dimensional real normed space,
+the mapping space $`C(K, M)` with the compact-open topology is locally path-connected. -/
 theorem locallyPathConnectedSpace_of_isManifold : LocallyPathConnectedSpace C(K, M) := by
   rcases isEmpty_or_nonempty K with hK | hK
   · infer_instance
@@ -107,9 +112,9 @@ theorem locallyPathConnectedSpace_of_isManifold : LocallyPathConnectedSpace C(K,
 
 include I in
 variable (K M) in
-/-- **Mapping spaces into a manifold are semilocally simply connected.** For a compact space `K`
-and a Hausdorff boundaryless smooth manifold `M` modelled on a finite-dimensional real normed
-space, the mapping space `C(K, M)` with the compact-open topology is semilocally simply
+/-- *Mapping spaces into a manifold are semilocally simply connected.* For a compact space {lean}`K`
+and a Hausdorff boundaryless smooth manifold {lean}`M` modelled on a finite-dimensional real normed
+space, the mapping space $`C(K, M)` with the compact-open topology is semilocally simply
 connected. -/
 theorem semilocallySimplyConnectedSpace_of_isManifold :
     TauCeti.SemilocallySimplyConnectedSpace C(K, M) := by
@@ -126,9 +131,9 @@ namespace TauCeti
 
 include I in
 variable (M) in
-/-- **The contractible free loops of a manifold are locally path-connected.** The free loop space
-`C(S¹, M)` is locally path-connected, so its path components are open, and the contractible free
-loops `𝓛₀M` form a union of them. -/
+/-- *The contractible free loops of a manifold are locally path-connected.* The free loop space
+$`C(S^1, M)` is locally path-connected, so its path components are open, and the contractible free
+loops $`\mathcal{L}_0M` form a union of them. -/
 theorem locallyPathConnectedSpace_contractibleLoops_of_isManifold :
     LocallyPathConnectedSpace (contractibleLoops M) :=
   have := ContinuousMap.locallyPathConnectedSpace_of_isManifold Circle M I
@@ -136,9 +141,9 @@ theorem locallyPathConnectedSpace_contractibleLoops_of_isManifold :
 
 include I in
 variable (M) in
-/-- **The contractible free loops of a manifold are semilocally simply connected.** The free loop
-space `C(S¹, M)` is semilocally simply connected, and a null-homotopy of a loop of contractible
-free loops stays in `𝓛₀M`, a union of path components. -/
+/-- *The contractible free loops of a manifold are semilocally simply connected.* The free loop
+space $`C(S^1, M)` is semilocally simply connected, and a null-homotopy of a loop of contractible
+free loops stays in $`\mathcal{L}_0M`, a union of path components. -/
 theorem semilocallySimplyConnectedSpace_contractibleLoops_of_isManifold :
     SemilocallySimplyConnectedSpace (contractibleLoops M) :=
   have := ContinuousMap.semilocallySimplyConnectedSpace_of_isManifold Circle M I

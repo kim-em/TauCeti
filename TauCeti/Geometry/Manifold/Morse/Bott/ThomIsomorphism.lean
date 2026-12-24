@@ -9,50 +9,57 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Homology
 public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 public import TauCeti.Topology.VectorBundle.Thom.Homology
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shifted homology of the critical submanifold across a Morse–Bott level
 
-Let `f` be a smooth function on a boundaryless manifold `M`, in the quadratic normal form
-`f = c - s + t` on a tube `W` around a critical submanifold on the level `c`, and suppose that the
-negative disc bundle `{x ∈ W | t x = 0, s x ≤ ε}` is parametrized by the disc bundle `D_ρ(V)` of a
-real vector bundle `V → B` of rank `r`, as in
-`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`. That theorem identifies the
-relative homology `Hₙ(M_{c+ε}, M_{c-ε})` of the sublevels `M_t = {f ≤ t}` with the homology
-`Hₙ(V, V₀)` of the Thom pair of `V`. This file applies the Thom isomorphism to it, which gives
-Bott's description of the contribution of a critical submanifold of index `r`: the homology of the
-base, shifted up by the index.
+Let $`f` be a smooth function on a boundaryless manifold $`M`, in the quadratic normal form
+$`f = c - s + t` on a tube $`W` around a critical submanifold on the level $`c`, and suppose that
+the negative disc bundle $`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` is parametrized by the
+disc bundle $`D_{\rho}(V)` of a real vector bundle $`V \to B` of rank $`r`, as in
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`. That theorem identifies the
+relative homology $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon})` of the sublevels $`M_t = \{f \le t\}`
+with the homology $`H_n(V, V_0)` of the Thom pair of $`V`. This file applies the Thom isomorphism to
+it, which gives Bott's description of the contribution of a critical submanifold of index $`r`: the
+homology of the base, shifted up by the index.
 
-* Below the index the relative homology vanishes: `Hₙ(M_{c+ε}, M_{c-ε}) = 0` for `n < r`, with
-  coefficients in any abelian category with coproducts and exact filtered colimits
-  (`TauCeti.isZero_singularHomology_sublevelPair_of_lt_finrank`).
-* For a field `K` and a Thom class of `V` with coefficients in `K`,
-  `Hₚ₊ᵣ(M_{c+ε}, M_{c-ε}; K) ≅ Hₚ(B; K)` in every degree `p`
-  (`TauCeti.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`).
-* Such a Thom class exists with no orientation when `2 = 0` in `K`, as for `K = ZMod 2`
-  (`TauCeti.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_two_eq_zero`),
-  and for every field when `V` is oriented
-  (`nonempty_singularHomology_sublevelPair_iso_singularHomology_of_vectorBundleOrientation`).
+* Below the index the relative homology vanishes: $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon}) = 0`
+  for $`n < r`, with coefficients in any abelian category with coproducts and exact filtered
+  colimits ({forward}`TauCeti.isZero_singularHomology_sublevelPair_of_lt_finrank`).
+* For a field $`K` and a Thom class of $`V` with coefficients in $`K`,
+  $`H_{p+r}(M_{c+\varepsilon}, M_{c-\varepsilon}; K) \cong H_p(B; K)` in every degree $`p`
+  ({forward}`TauCeti.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`).
+* Such a Thom class exists with no orientation when $`2 = 0` in $`K`, as for
+  {forward_lean}`K = ZMod 2`
+  ({forward}`TauCeti.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_two_eq_zero`),
+  and for every field when $`V` is oriented
+  ({forward (full := TauCeti.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_vectorBundleOrientation)}`nonempty_singularHomology_sublevelPair_iso_singularHomology_of_vectorBundleOrientation`).
 * For a non-orientable negative bundle the shifted homology of the base must be taken with
-  coefficients twisted by the orientation local system `o(V)`: for every commutative ring `K`,
-  `ℤ` included, `Hₚ₊ᵣ(M_{c+ε}, M_{c-ε}; K) ≅ Hₚ(B; o(V) ⊗ K)` with no orientation of `V`
-  (`TauCeti.nonempty_singularHomology_sublevelPair_iso_twistedHomology_signLocalSystem`). For a
-  Möbius negative line over a critical circle and `K = ℤ`, the circle contributes
-  `H₀(S¹; o(V)) ≅ ℤ/2` in degree `1`, where constant coefficients would give `ℤ`
-  (`TauCeti.not_nonempty_moebiusThomPair_singularHomology_one_linearEquiv`).
+  coefficients twisted by the orientation local system $`o(V)`: for every commutative ring $`K`,
+  $`\mathbb{Z}` included,
+  $`H_{p+r}(M_{c+\varepsilon}, M_{c-\varepsilon}; K) \cong H_p(B; o(V) \otimes K)` with no
+  orientation of $`V`
+  ({forward}`TauCeti.nonempty_singularHomology_sublevelPair_iso_twistedHomology_signLocalSystem`).
+  For a Möbius negative line over a critical circle and $`K = \mathbb{Z}`, the circle contributes
+  $`H_0(S^1; o(V)) \cong \mathbb{Z}/2` in degree $`1`, where constant coefficients would give
+  $`\mathbb{Z}`
+  ({name (scope := "TauCeti.Topology.VectorBundle.Thom.Moebius")}`TauCeti.not_nonempty_moebiusThomPair_singularHomology_one_linearEquiv`).
 
 The twisted identification follows from the twisted Thom isomorphism, which holds over any base
-(`nonempty_singularHomology_thomPair_iso_twistedHomology_signLocalSystem`, in the namespace
-`TauCeti.VectorBundleOrientationCover`). That isomorphism holds with the base, the fibres and the
-ring in any common universe, so every statement here takes the manifold, the base, the model fibre
-and the ring in one universe `u`.
+({name (full := TauCeti.VectorBundleOrientationCover.nonempty_singularHomology_thomPair_iso_twistedHomology_signLocalSystem)}`nonempty_singularHomology_thomPair_iso_twistedHomology_signLocalSystem`,
+in the namespace {name}`TauCeti.VectorBundleOrientationCover`). That isomorphism holds with the
+base, the fibres and the ring in any common universe, so every statement here takes the manifold,
+the base, the model fibre and the ring in one universe $`u`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Theorem 10.4.
 -/
 
@@ -76,11 +83,12 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   {ρ : TotalSpace F V → ℝ} {g : TotalSpace F V → M}
 
-/-- **Across a Morse–Bott level the relative homology vanishes below the index.** In the setting
-of `TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, where the negative disc bundle of
-the quadratic normal form `f = c - s + t` is parametrized by the disc bundle of a real vector
-bundle `V → B` of rank `r`, the relative homology `Hₙ({f ≤ c + ε}, {f ≤ c - ε})` is zero for
-`n < r`, with coefficients in any abelian category with coproducts and exact filtered colimits. -/
+/-- *Across a Morse–Bott level the relative homology vanishes below the index.* In the setting of
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, where the negative disc bundle
+of the quadratic normal form $`f = c - s + t` is parametrized by the disc bundle of a real vector
+bundle $`V \to B` of rank $`r`, the relative homology
+$`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` is zero for $`n < r`, with coefficients
+in any abelian category with coproducts and exact filtered colimits. -/
 theorem isZero_singularHomology_sublevelPair_of_lt_finrank
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -106,12 +114,13 @@ theorem isZero_singularHomology_sublevelPair_of_lt_finrank
   (isZero_singularHomology_thomPair R hn).of_iso e
 
 omit [FiniteDimensional ℝ F] in
-/-- **Across a Morse–Bott level the relative homology is the shifted homology of the critical
-submanifold.** In the setting of `TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`,
-let the negative disc bundle of the quadratic normal form `f = c - s + t` be parametrized by the
-disc bundle of a real vector bundle `V → B` of rank `r`, and let `u` be a Thom class of `V`
-with coefficients in a field `K`. Then `H_{p + r}({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ Hₚ(B; K)` for
-every degree `p`. -/
+/-- *Across a Morse–Bott level the relative homology is the shifted homology of the critical
+submanifold.* In the setting of {name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`,
+let the negative disc bundle of the quadratic normal form $`f = c - s + t` be parametrized by the
+disc bundle of a real vector bundle $`V \to B` of rank $`r`, and let {lean}`u` be a Thom class of
+{lean}`V` with coefficients in a field {lean}`K`. Then
+$`H_{p + r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong H_p(B; K)` for every
+degree {lean}`p`. -/
 theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -139,12 +148,15 @@ theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomCla
     hφs hφt hφ₁ hφ₀ hε hK hcompact hcrit hρ hg hgD hgS (ModuleCat.of K K) (finrank ℝ F + p)
   exact ⟨e ≪≫ homologyThomIso F V p _ rfl u hu⟩
 
-/-- **Across a Morse–Bott level the relative homology in characteristic two is the shifted homology
-of the critical submanifold, with no orientation.** In the setting of
-`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of the
-quadratic normal form `f = c - s + t` be parametrized by the disc bundle of a real vector bundle
-`V → B` of rank `r`, and let `K` be a field of characteristic two, such as `ZMod 2`. Then
-`H_{p + r}({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ Hₚ(B; K)` for every degree `p`. -/
+/-- *Across a Morse–Bott level the relative homology in characteristic two is the shifted homology
+of the critical submanifold, with no orientation.* In the setting of
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of
+the quadratic normal form $`f = c - s + t` be parametrized by the disc bundle of a real vector
+bundle $`V \to B` of rank $`r`, and let {lean}`K` be a field of characteristic two, such as
+{lean}`ZMod 2`. Then
+$`H_{p + r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong H_p(B; K)` for every
+degree {lean}`p`.
+-/
 theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_two_eq_zero
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -169,13 +181,13 @@ theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_two_eq_ze
   nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass hfs hW hs ht hs₀ ht₀
     hf hdir φ hφs hφt hφ₁ hφ₀ hε hK hcompact hcrit hρ hg hgD hgS hu p
 
-/-- **Across a Morse–Bott level with oriented negative bundle the relative homology is the shifted
-homology of the critical submanifold.** In the setting of
-`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of the
-quadratic normal form `f = c - s + t` be parametrized by the disc bundle of an oriented real vector
-bundle `V → B` of rank `r`. Then
-`H_{p + r}({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ Hₚ(B; K)` for every field `K`, for instance `ℚ`, and
-every degree `p`. -/
+/-- *Across a Morse–Bott level with oriented negative bundle the relative homology is the shifted
+homology of the critical submanifold.* In the setting of
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of
+the quadratic normal form $`f = c - s + t` be parametrized by the disc bundle of an oriented real
+vector bundle $`V \to B` of rank $`r`. Then
+$`H_{p + r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong H_p(B; K)` for every
+field {lean}`K`, for instance $`\mathbb{Q}`, and every degree {lean}`p`. -/
 theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_vectorBundleOrientation
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -202,14 +214,14 @@ theorem nonempty_singularHomology_sublevelPair_iso_singularHomology_of_vectorBun
   nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass hfs hW hs ht hs₀ ht₀
     hf hdir φ hφs hφt hφ₁ hφ₀ hε hK hcompact hcrit hρ hg hgD hgS hu p
 
-/-- **Across a Morse–Bott level the relative homology is the shifted homology of the critical
-submanifold twisted by the orientation of the negative bundle.** In the setting of
-`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of the
-quadratic normal form `f = c - s + t` be parametrized by the disc bundle of a real vector bundle
-`V → B` of rank `r`, orientable or not, with orientation local system `o(V)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`). Then
-`H_{p + r}({f ≤ c + ε}, {f ≤ c - ε}; K) ≅ Hₚ(B; o(V) ⊗ K)` for every commutative ring `K`, for
-instance `ℤ`, and every degree `p`. -/
+/-- *Across a Morse–Bott level the relative homology is the shifted homology of the critical
+submanifold twisted by the orientation of the negative bundle.* In the setting of
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, let the negative disc bundle of
+the quadratic normal form $`f = c - s + t` be parametrized by the disc bundle of a real vector
+bundle $`V \to B` of rank $`r`, orientable or not, with orientation local system $`o(V)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`). Then
+$`H_{p + r}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; K) \cong H_p(B; o(V) \otimes K)`
+for every commutative ring {lean}`K`, for instance $`\mathbb{Z}`, and every degree {lean}`p`. -/
 theorem nonempty_singularHomology_sublevelPair_iso_twistedHomology_signLocalSystem
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)

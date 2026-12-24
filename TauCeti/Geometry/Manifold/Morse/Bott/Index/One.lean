@@ -8,56 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair
 public import TauCeti.Topology.VectorBundle.Thom.LineBundle
 import TauCeti.Geometry.Manifold.Morse.Bott.Thom.DiscSpherePair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing the level of a Morse–Bott submanifold of index one
 
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on the level
-`f = c`, along which the Morse index of `f` is `1`, and let `g` be a fibre metric on its normal
-bundle. The negative normal spaces relative to `g` then form a real line bundle `ν⁻ → S`, the
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function $`f` on the level
+$`f = c`, along which the Morse index of $`f` is $`1`, and let $`g` be a fibre metric on its normal
+bundle. The negative normal spaces relative to $`g` then form a real line bundle $`\nu^- \to S`, the
 negative normal bundle, which need not be orientable. Bott's theorem identifies the relative
-homology across the level with the homology of `S` shifted by the index and twisted by the
-orientation local system `o(ν⁻)` (`TauCeti.VectorBundleOrientationCover.signLocalSystem`). This
-file proves that identification in index one, in every degree and over every ring `R`, for
-instance `ℤ`, with no orientation of `ν⁻`:
+homology across the level with the homology of $`S` shifted by the index and twisted by the
+orientation local system $`o(\nu^-)` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`).
+This file proves that identification in index one, in every degree and over every ring $`R`, for
+instance $`\mathbb{Z}`, with no orientation of $`\nu^-`:
 
-* for `ε > 0` the negative disc bundle `D_ε`, relative to the negative sphere bundle `S_ε`, has
-  `Hₙ₊₁(D_ε, S_ε; R) ≅ Hₙ(S; o(ν⁻))`
-  (`nonempty_singularHomology_negativeDiscSpherePair_succ_iso_twistedHomology`, in the namespace
-  `TauCeti.SmoothEmbedding.IsCriticalSubmanifold`);
-* if `a < c < b`, the band `f⁻¹[a, b]` is compact and all its critical points lie on `i`, then
-  `Hₙ₊₁({f ≤ b}, {f ≤ a}; R) ≅ Hₙ(S; o(ν⁻))`
-  (`nonempty_singularHomology_sublevelPair_succ_iso_twistedHomology`, in the namespace
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+* for $`\varepsilon > 0` the negative disc bundle $`D_{\varepsilon}`, relative to the negative
+  sphere bundle $`S_{\varepsilon}`, has
+  $`H_{n+1}(D_{\varepsilon}, S_{\varepsilon}; R) \cong H_n(S; o(\nu^-))`
+  ({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.nonempty_singularHomology_negativeDiscSpherePair_succ_iso_twistedHomology)}`nonempty_singularHomology_negativeDiscSpherePair_succ_iso_twistedHomology`,
+  in the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`);
+* if $`a < c < b`, the band $`f^{-1}[a, b]` is compact and all its critical points lie on $`i`, then
+  $`H_{n+1}(\{f \le b\}, \{f \le a\}; R) \cong H_n(S; o(\nu^-))`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_succ_iso_twistedHomology)}`nonempty_singularHomology_sublevelPair_succ_iso_twistedHomology`,
+  in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
-In degree `0` the relative homology vanishes, as it does below the index in every rank
-(`isZero_singularHomology_sublevelPair_of_lt`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), so these statements compute the
-relative homology across the level in all degrees. With a Thom class of `ν⁻`, for instance over
-`ZMod 2` or for an orientable `ν⁻`, the twist can be dropped
-(`nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`); over `ℤ` and for a non-orientable
-`ν⁻` it cannot. For a critical circle whose negative normal bundle is a Möbius line,
-`H₁({f ≤ b}, {f ≤ a}; ℤ)` is `H₀(S¹; o(ν⁻)) ≅ ℤ/2` rather than `H₀(S¹; ℤ) ≅ ℤ`.
+In degree $`0` the relative homology vanishes, as it does below the index in every rank
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.RankDegreeHomology")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isZero_singularHomology_sublevelPair_of_lt`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), so these
+statements compute the relative homology across the level in all degrees. With a Thom class of
+$`\nu^-`, for instance over {lean}`ZMod 2` or for an orientable $`\nu^-`, the twist can be dropped
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.ThomIsomorphism")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`); over
+$`\mathbb{Z}` and for a non-orientable $`\nu^-` it cannot. For a critical circle whose negative
+normal bundle is a Möbius line, $`H_1(\{f \le b\}, \{f \le a\}; \mathbb{Z})` is
+$`H_0(S^1; o(\nu^-)) \cong \mathbb{Z}/2` rather than $`H_0(S^1; \mathbb{Z}) \cong \mathbb{Z}`.
 
-The proof equips `ν⁻` with the norm of the inner product `-½ Hessₛ`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalNorm`), which is continuous on the
-total space and whose unit disc and sphere bundles are `D_1` and `S_1`. The pair `(D_ε, S_ε)` has
-the homology of the Thom pair `(ν⁻, ν⁻₀)`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularHomologyMap_negativeDiscThomPairMap`),
+The proof equips $`\nu^-` with the norm of the inner product $`-\tfrac{1}{2} \operatorname{Hess}_s`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalNorm`), which is continuous on
+the total space and whose unit disc and sphere bundles are $`D_1` and $`S_1`. The pair
+$`(D_{\varepsilon}, S_{\varepsilon})` has the homology of the Thom pair $`(\nu^-, \nu^-_0)`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.isIso_singularHomologyMap_negativeDiscThomPairMap`),
 and the Thom isomorphism of a line bundle with orientation coefficients,
-`Hₙ₊₁(ν⁻, ν⁻₀; R) ≅ Hₙ(S; o(ν⁻))`
-(`TauCeti.thomPairSingularHomologySuccIsoOrientationTwistedHomology`), computes it from the double
-cover `S_1 → S`. The band has the homology of `(D_ε, S_ε)` for small `ε`
-(`nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
+$`H_{n+1}(\nu^-, \nu^-_0; R) \cong H_n(S; o(\nu^-))`
+({name}`TauCeti.thomPairSingularHomologySuccIsoOrientationTwistedHomology`), computes it from the
+double cover $`S_1 \to S`. The band has the homology of $`(D_{\varepsilon}, S_{\varepsilon})` for
+small $`\varepsilon`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair)}`nonempty_singularHomology_sublevelPair_iso_negativeDiscSpherePair`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients and the local system of a
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients and the local system of a
   covering space).
 -/
 
@@ -87,13 +93,14 @@ variable {E S : Type u} {H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ P] (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {ε : ℝ}
   (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
 
-/-- **The homology of the negative disc bundle of a negative normal line bundle.** Let `i` be a
-critical submanifold of `f`, let `g` be a fibre metric on its normal bundle, and suppose that the
-negative normal spaces have continuous local frames of size one, so that they form a real line
-bundle `ν⁻`. Then for `ε > 0` the negative disc bundle `D_ε`, relative to the negative sphere bundle
-`S_ε`, has the homology of `S` with coefficients in the orientation local system `o(ν⁻)`, shifted
-by one: `Hₖ₊₁(D_ε, S_ε; R) ≅ Hₖ(S; o(ν⁻))` for every ring `R` and every degree `k`. No orientation
-of `ν⁻` is assumed. -/
+/-- *The homology of the negative disc bundle of a negative normal line bundle.* Let {lean}`i` be a
+critical submanifold of {lean}`f`, let {lean}`g` be a fibre metric on its normal bundle, and suppose
+that the negative normal spaces have continuous local frames of size one, so that they form a real
+line bundle $`\nu^-`. Then for $`\varepsilon > 0` the negative disc bundle $`D_{\varepsilon}`,
+relative to the negative sphere bundle $`S_{\varepsilon}`, has the homology of {lean}`S` with
+coefficients in the orientation local system $`o(\nu^-)`, shifted by one:
+$`H_{k+1}(D_{\varepsilon}, S_{\varepsilon}; R) \cong H_k(S; o(\nu^-))` for every ring {lean}`R` and
+every degree {lean}`k`. No orientation of $`\nu^-` is assumed. -/
 theorem nonempty_singularHomology_negativeDiscSpherePair_succ_iso_twistedHomology
     (hV : letI := i.normalSpaceFiberBundle hn hdim
       HasLocalSubbundleFrames P (Fin 1) (h.negativeNormalSpace hn g))
@@ -144,18 +151,19 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     ContMDiffRiemannianMetric J ∞ P fun s ↦ i.isImmersion.NormalSpace s hn)
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **Across a Morse–Bott level of index one, the relative homology is the homology of the
-critical submanifold with orientation coefficients, shifted by one.** Let `i : S → M` be a
-nondegenerate critical submanifold of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, with `f = c` along `i`, and let `g` be a smooth fibre
-metric on its normal bundle. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all
-its critical points lie on `i`. Suppose that the negative normal spaces relative to `g` have
-continuous local frames of size one, so that they form the negative normal bundle `ν⁻`, a real line
-bundle; the Morse index of `f` along `i` is then `1`, and conversely such frames exist when the
-Morse index is `1` at every point of `i`
-(`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`). Then
-`Hₖ₊₁({f ≤ b}, {f ≤ a}; R) ≅ Hₖ(S; o(ν⁻))` for every ring `R`, for instance `ℤ`, and every degree
-`k`, where `o(ν⁻)` is the orientation local system of `ν⁻`. No orientation of `ν⁻` is assumed. -/
+/-- *Across a Morse–Bott level of index one, the relative homology is the homology of the critical
+submanifold with orientation coefficients, shifted by one.* Let $`i : S \to M` be a nondegenerate
+critical submanifold of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, with $`f = c` along {lean}`i`, and let {lean}`g` be a
+smooth fibre metric on its normal bundle. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is
+compact and all its critical points lie on {lean}`i`. Suppose that the negative normal spaces
+relative to {lean}`g` have continuous local frames of size one, so that they form the negative
+normal bundle $`\nu^-`, a real line bundle; the Morse index of {lean}`f` along {lean}`i` is then
+$`1`, and conversely such frames exist when the Morse index is $`1` at every point of {lean}`i`
+({name}`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`).
+Then $`H_{k+1}(\{f \le b\}, \{f \le a\}; R) \cong H_k(S; o(\nu^-))` for every ring {lean}`R`, for
+instance $`\mathbb{Z}`, and every degree {lean}`k`, where $`o(\nu^-)` is the orientation local
+system of $`\nu^-`. No orientation of $`\nu^-` is assumed. -/
 theorem nonempty_singularHomology_sublevelPair_succ_iso_twistedHomology
     (hV : letI := i.normalSpaceFiberBundle hn hdim
       letI := i.normalSpaceVectorBundle hn hdim

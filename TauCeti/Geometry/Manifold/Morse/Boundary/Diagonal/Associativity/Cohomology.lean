@@ -9,93 +9,98 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Ba
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Cohomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Associativity
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the Morse cup product on cohomology
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold
-`M`, with Morse–Smale pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them. The
-mod-two Morse cup product on cohomology
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`) of a Morse–Smale
-triple counts Y-shaped flow lines. A triple product `α ∪ β ∪ γ` of classes of `f₁`, `f₂` and `f₃`
-can be bracketed in two ways, through `g` or through `g'`:
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M`, with Morse–Smale pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and $`Y'`
+adapted to them. The mod-two Morse cup product on cohomology
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct`) of a
+Morse–Smale triple counts Y-shaped flow lines. A triple product $`\alpha \cup \beta \cup \gamma` of
+classes of $`f_1`, $`f_2` and $`f_3` can be bracketed in two ways, through $`g` or through $`g'`:
 
-* `(α ∪ β) ∪ γ`, with the cup products of the triples `(Y; X₁, X₂)` and `(X₀; Y, X₃)`;
-* `α ∪ (β ∪ γ)`, with the cup products of the triples `(Y'; X₂, X₃)` and `(X₀; X₁, Y')`.
+* $`(\alpha \cup \beta) \cup \gamma`, with the cup products of the triples $`(Y; X_1, X_2)` and
+  $`(X_0; Y, X_3)`;
+* $`\alpha \cup (\beta \cup \gamma)`, with the cup products of the triples $`(Y'; X_2, X_3)` and
+  $`(X_0; X_1, Y')`.
 
 The cup product need not be associative on cochains. It is associative on cohomology as soon as
 the two bracketings of cocycles differ by a coboundary, which is what an associativity homotopy
 provides. This file proves both steps.
 
-* **From cocycles to cohomology.** Work with linear forms on all mod-two Morse chains, on which the
-  cup products of `TauCeti.morseCupProduct` act. Suppose that for all linear forms `a`, `b` and `c`
-  vanishing on boundaries the sum `(a ∪ b) ∪ c + a ∪ (b ∪ c)` is of the form `φ ∘ ∂₀`. Then the two
-  bracketings agree on cohomology
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_exists`).
-  The graded cup product of cochains of degrees `i` and `j` is the restriction to degree `i + j` of
-  the cup product of their extensions by zero, which is concentrated in that degree
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension_morseCochainCupProduct`),
-  so the graded bracketings of cocycles differ by the restriction of `φ ∘ ∂₀` to degree `n`. That
-  is the coboundary of the restriction of `φ` to degree `n - 1`, and it vanishes for `n = 0`. Over
-  `ZMod 2` a sum is a difference, so the general statement
-  `TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range` applies.
-* **From broken trees to cohomology.** The associativity homotopy
-  `TauCeti.morseTreeHomotopy` of a family of tree slices `T` satisfies the associativity homotopy
-  formula exactly when the six kinds of broken trees are evenly many
-  (`TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`). On forms vanishing on boundaries the
-  formula reads `(a ∪ b) ∪ c + a ∪ (b ∪ c) = H(a, b, c) ∘ ∂₀`, so when the tree slices of the
-  rigid trees are finite and the broken trees are evenly many, the Morse cup product is
-  associative on cohomology
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_even`).
+* *From cocycles to cohomology.* Work with linear forms on all mod-two Morse chains, on which the
+  cup products of {name}`TauCeti.morseCupProduct` act. Suppose that for all linear forms $`a`, $`b`
+  and $`c` vanishing on boundaries the sum $`(a \cup b) \cup c + a \cup (b \cup c)` is of the form
+  $`\varphi \circ \partial_0`. Then the two bracketings agree on cohomology
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_exists`).
+  The graded cup product of cochains of degrees $`i` and $`j` is the restriction to degree $`i + j`
+  of the cup product of their extensions by zero, which is concentrated in that degree
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCochainExtension_morseCochainCupProduct`),
+  so the graded bracketings of cocycles differ by the restriction of $`\varphi \circ \partial_0` to
+  degree $`n`. That is the coboundary of the restriction of $`\varphi` to degree $`n - 1`, and it
+  vanishes for $`n = 0`. Over {lean}`ZMod 2` a sum is a difference, so the general statement
+  {name}`TauCeti.CochainComplex.moduleCatHomologyMap₂_assoc_of_sub_mem_range` applies.
+* *From broken trees to cohomology.* The associativity homotopy {name}`TauCeti.morseTreeHomotopy` of
+  a family of tree slices $`T` satisfies the associativity homotopy formula exactly when the six
+  kinds of broken trees are evenly many
+  ({name}`TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`). On forms vanishing on boundaries the
+  formula reads $`(a \cup b) \cup c + a \cup (b \cup c) = H(a, b, c) \circ \partial_0`, so when the
+  tree slices of the rigid trees are finite and the broken trees are evenly many, the Morse cup
+  product is associative on cohomology
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_even`).
 
-For the geometric tree slices `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`, that the rigid
+For the geometric tree slices {name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`, that the rigid
 tree slices are finite and that the broken trees are evenly many, as the ends of compact
 one-dimensional spaces of trees, needs the compactness and gluing of tree spaces; both are
 hypotheses here.
 
-**The integral cup product.** The same reduction applies to the integral Morse cup product
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct` with coefficients in a
-commutative ring `R`, which counts Y-shaped flow lines with signs and is defined for Morse–Smale
-pseudo-gradients when the integral Morse diagonals are chain maps. If for all
-`R`-linear forms `a`, `b` and `c` on the Morse chains with coefficients in `R` vanishing on
-boundaries the difference `(a ∪ b) ∪ c - a ∪ (b ∪ c)` is of the form `φ ∘ ∂₀`, then the integral
-cup product is associative on cohomology
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_exists`). Here the
-extension of the cup product of integral cochains is
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainExtension_signedMorseCochainCupProduct`. The
-associativity homotopy `TauCeti.signedMorseTreeHomotopy` of integer tree counts `τ` provides such
-forms `φ` when the defects of its homotopy formula vanish
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`): on
-forms vanishing on boundaries the formula reads `(a ∪ b) ∪ c - a ∪ (b ∪ c) = H(a, b, c) ∘ ∂₀`, so
-then the integral cup product is associative on cohomology
-(`signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-For the geometric data `τ` counts the rigid trees with signs from orientations of the tree spaces,
-and the defects vanish because the broken trees are the oriented ends of the one-dimensional tree
-spaces; neither is constructed here.
+*The integral cup product.* The same reduction applies to the integral Morse cup product
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct` with coefficients in a
+commutative ring $`R`, which counts Y-shaped flow lines with signs and is defined for Morse–Smale
+pseudo-gradients when the integral Morse diagonals are chain maps. If for all $`R`-linear forms
+$`a`, $`b` and $`c` on the Morse chains with coefficients in $`R` vanishing on boundaries the
+difference $`(a \cup b) \cup c - a \cup (b \cup c)` is of the form $`\varphi \circ \partial_0`, then
+the integral cup product is associative on cohomology
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_exists`). Here
+the extension of the cup product of integral cochains is
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainExtension_signedMorseCochainCupProduct`.
+The associativity homotopy {name}`TauCeti.signedMorseTreeHomotopy` of integer tree counts $`\tau`
+provides such forms $`\varphi` when the defects of its homotopy formula vanish
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_signedMorseCupProduct_sub_eq_iff`): on
+forms vanishing on boundaries the formula reads
+$`(a \cup b) \cup c - a \cup (b \cup c) = H(a, b, c) \circ \partial_0`, so then the integral cup
+product is associative on cohomology
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero)}`signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). For the geometric data $`\tau` counts the
+rigid trees with signs from orientations of the tree spaces, and the defects vanish because the
+broken trees are the oriented ends of the one-dimensional tree spaces; neither is constructed here.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_exists`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_exists`:
   the mod-two Morse cup product is associative on cohomology when the two bracketings of forms
   vanishing on boundaries differ by a form composed with the Morse boundary.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_even`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.morseCohomologyCupProduct_assoc_of_even`:
   it is associative on cohomology when the rigid tree slices are finite and the broken trees are
   evenly many.
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_exists`: the integral
-  Morse cup product with coefficients in a commutative ring is associative on cohomology when the
-  two bracketings of forms vanishing on boundaries differ by a form composed with the Morse
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_exists`: the
+  integral Morse cup product with coefficients in a commutative ring is associative on cohomology
+  when the two bracketings of forms vanishing on boundaries differ by a form composed with the Morse
   boundary.
-* `signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero` (in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`): it is associative on cohomology when the defects of the
-  associativity homotopy formula of some integer tree counts vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero)}`signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero`
+  (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): it is associative on cohomology when
+  the defects of the associativity homotopy formula of some integer tree counts vanish.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (the associativity of the Morse cup
   product on cohomology through flow trees with three leaves).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (the associativity homotopy of the Morse cup product and the induced
   associative product on Morse cohomology).
 -/
@@ -128,13 +133,16 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (hg : IsMorse 𝓘(ℝ, E) g) (hg' : IsMorse 𝓘(ℝ, E) g')
 
 include hL hL' hR hR' in
-/-- **The mod-two Morse cup product is associative on cohomology when the bracketings of cocycles
-differ by a coboundary.** Let `(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)` be
-Morse–Smale triples of Morse–Smale pseudo-gradients. Suppose that for all linear forms `a`, `b` and
-`c` on the mod-two Morse chains of `f₁`, `f₂` and `f₃` vanishing on boundaries, the sum of the two
-bracketings `(a ∪ b) ∪ c + a ∪ (b ∪ c)`, through `g` and through `g'`, is a linear form composed
-with the Morse boundary of `f₀`. Then for classes `α`, `β` and `γ` of degrees `i`, `j` and `k`,
-`(α ∪ β) ∪ γ = α ∪ (β ∪ γ)` in the mod-two Morse cohomology of `f₀`. -/
+/-- *The mod-two Morse cup product is associative on cohomology when the bracketings of cocycles
+differ by a coboundary.* Let $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and
+$`(Y'; X_2, X_3)` be Morse–Smale triples of Morse–Smale pseudo-gradients. Suppose that for all
+linear forms $`a`, $`b` and $`c` on the mod-two Morse chains of {lean}`f₁`, {lean}`f₂` and
+{lean}`f₃` vanishing on boundaries, the sum of the two bracketings
+$`(a \cup b) \cup c + a \cup (b \cup c)`, through {lean}`g` and through {lean}`g'`, is a linear form
+composed with the Morse boundary of {lean}`f₀`. Then for classes {lean}`α`, {lean}`β` and {lean}`γ`
+of degrees {lean}`i`, {lean}`j` and {lean}`k`,
+$`(\alpha \cup \beta) \cup \gamma = \alpha \cup (\beta \cup \gamma)` in the mod-two Morse cohomology
+of {lean}`f₀`. -/
 theorem morseCohomologyCupProduct_assoc_of_exists
     (hassoc : ∀ (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
       (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
@@ -176,16 +184,21 @@ theorem morseCohomologyCupProduct_assoc_of_exists
   exact hsum ▸ h₀.morseCochainRestriction_comp_morseBoundary_mem_range hf₀ n φ
 
 include hL hL' hR hR' in
-/-- **The mod-two Morse cup product is associative on cohomology when the broken trees come in
-pairs.** Let `(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)` be Morse–Smale triples
-of Morse–Smale pseudo-gradients, and `T` a tree family whose slices `T p q r s` with
-`ind p + 1 = ind q + ind r + ind s` are finite. Suppose that for all critical points `p`, `q`, `r`
-and `s` of `f₀`, `f₁`, `f₂` and `f₃` with `ind p = ind q + ind r + ind s`, the trees from `p` to
-`q`, `r` and `s` broken along either internal edge, at the root and at each leaf
-(`TauCeti.morseLeftBrokenTreeSet` and its five companions, for the Y-slices of the four triples)
-are evenly many in total. Then for classes `α`, `β` and `γ` of degrees `i`, `j` and `k`,
-`(α ∪ β) ∪ γ = α ∪ (β ∪ γ)` in the mod-two Morse cohomology of `f₀`: the associativity homotopy
-`TauCeti.morseTreeHomotopy` of `T` relates the two bracketings. -/
+/-- *The mod-two Morse cup product is associative on cohomology when the broken trees come in
+pairs.* Let $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)` be
+Morse–Smale triples of Morse–Smale pseudo-gradients, and {lean}`T` a tree family whose slices
+$`T(p, q, r, s)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+are finite. Suppose that for all critical points $`p`, $`q`, $`r` and $`s` of {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂` and {lean}`f₃` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the trees from $`p` to $`q`, $`r` and $`s` broken along either internal edge, at the root and at
+each leaf ({name}`TauCeti.morseLeftBrokenTreeSet` and its five companions, for the Y-slices of the
+four triples) are evenly many in total. Then for classes {lean}`α`, {lean}`β` and {lean}`γ` of
+degrees {lean}`i`, {lean}`j` and {lean}`k`,
+$`(\alpha \cup \beta) \cup \gamma = \alpha \cup (\beta \cup \gamma)` in the mod-two Morse cohomology
+of {lean}`f₀`: the associativity homotopy {name}`TauCeti.morseTreeHomotopy` of {lean}`T` relates the
+two bracketings. -/
 theorem morseCohomologyCupProduct_assoc_of_even {γ' : Type*} {T : M → M → M → M → Set γ'}
     (hT : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
       (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃),
@@ -272,16 +285,18 @@ variable
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale)
   (hₑ : hY.IsMorseSmale) (hₑ' : hY'.IsMorseSmale)
 
-/-- **The integral Morse cup product is associative on cohomology when the bracketings of cocycles
-differ by a coboundary.** Let `R` be a commutative ring, and let the integral Morse diagonals of
-`(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)` be chain maps and the six
-pseudo-gradients be Morse–Smale, so that the integral Morse cup products on cohomology with
-coefficients in `R` are defined. Suppose that for all `R`-linear forms
-`a`, `b` and `c` on the Morse chains of `f₁`, `f₂` and `f₃` with coefficients in `R` vanishing on
-boundaries, the difference of the two bracketings `(a ∪ b) ∪ c - a ∪ (b ∪ c)`, through `g` and
-through `g'`, is a linear form composed with the Morse boundary of `f₀`. Then for classes `α`, `β`
-and `γ` of degrees `i`, `j` and `k`, `(α ∪ β) ∪ γ = α ∪ (β ∪ γ)` in the Morse cohomology of `f₀`
-with coefficients in `R`. -/
+/-- *The integral Morse cup product is associative on cohomology when the bracketings of cocycles
+differ by a coboundary.* Let {lean}`R` be a commutative ring, and let the integral Morse diagonals
+of $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)` be chain maps and the
+six pseudo-gradients be Morse–Smale, so that the integral Morse cup products on cohomology with
+coefficients in {lean}`R` are defined. Suppose that for all {lean}`R`-linear forms $`a`, $`b` and
+$`c` on the Morse chains of {lean}`f₁`, {lean}`f₂` and {lean}`f₃` with coefficients in {lean}`R`
+vanishing on boundaries, the difference of the two bracketings
+$`(a \cup b) \cup c - a \cup (b \cup c)`, through {lean}`g` and through {lean}`g'`, is a linear form
+composed with the Morse boundary of {lean}`f₀`. Then for classes {lean}`α`, {lean}`β` and {lean}`γ`
+of degrees {lean}`i`, {lean}`j` and {lean}`k`,
+$`(\alpha \cup \beta) \cup \gamma = \alpha \cup (\beta \cup \gamma)` in the Morse cohomology of
+{lean}`f₀` with coefficients in {lean}`R`. -/
 theorem signedMorseCohomologyCupProduct_assoc_of_exists
     (hassoc : ∀ (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R)
       (b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R) (c : (criticalPoints 𝓘(ℝ, E) f₃ →₀ R) →ₗ[R] R),
@@ -336,15 +351,17 @@ theorem signedMorseCohomologyCupProduct_assoc_of_exists
         (signedMorseCochainExtension_signedMorseCochainCupProduct hjl b c))
   exact hsub ▸ h₀.signedMorseCochainRestriction_comp_signedMorseBoundary_mem_range n φ
 
-/-- **The integral Morse cup product is associative on cohomology when the defects of an
-associativity homotopy vanish.** Let `R` be a commutative ring, and let the integral Morse
-diagonals of `(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)` be chain maps and the
-six pseudo-gradients be Morse–Smale, so that the integral Morse cup products on cohomology with
-coefficients in `R` are defined. Suppose that for some integer tree
-counts `τ` the defect `signedMorseTreeDefect` of the associativity homotopy formula vanishes in `R`
-at all critical points `p`, `q`, `r` and `s` with `ind p = ind q + ind r + ind s`. Then for classes
-`α`, `β` and `γ` of degrees `i`, `j` and `k`, `(α ∪ β) ∪ γ = α ∪ (β ∪ γ)` in the Morse cohomology
-of `f₀` with coefficients in `R`. -/
+/-- *The integral Morse cup product is associative on cohomology when the defects of an
+associativity homotopy vanish.* Let {lean}`R` be a commutative ring, and let the integral Morse
+diagonals of $`(X_0; Y, X_3)`, $`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)` be chain
+maps and the six pseudo-gradients be Morse–Smale, so that the integral Morse cup products on
+cohomology with coefficients in {lean}`R` are defined. Suppose that for some integer tree counts
+{lean}`τ` the defect {name}`signedMorseTreeDefect` of the associativity homotopy formula vanishes in
+{lean}`R` at all critical points $`p`, $`q`, $`r` and $`s` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Then for classes {lean}`α`, {lean}`β` and {lean}`γ` of degrees {lean}`i`, {lean}`j` and {lean}`k`,
+$`(\alpha \cup \beta) \cup \gamma = \alpha \cup (\beta \cup \gamma)` in the Morse cohomology of
+{lean}`f₀` with coefficients in {lean}`R`. -/
 theorem signedMorseCohomologyCupProduct_assoc_of_signedMorseTreeDefect_eq_zero
     (τ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₁ →
       criticalPoints 𝓘(ℝ, E) f₂ → criticalPoints 𝓘(ℝ, E) f₃ → ℤ)

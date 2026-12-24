@@ -7,33 +7,38 @@ module
 
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions under boundaryless model transport
 
-Replacing a boundaryless model `I : ModelWithCorners 𝕜 E H` of `M` by its vector space `E`, as in
-`TauCeti.BoundarylessModel I M`, neither creates nor destroys immersions or smooth embeddings, on
-either the source or the target side.
+Replacing a boundaryless model $`I : \operatorname{ModelWithCorners}(\Bbbk, E, H)` of $`M` by its
+vector space $`E`, as in {name}`TauCeti.BoundarylessModel` applied to $`I` and $`M`, neither creates
+nor destroys immersions or smooth embeddings, on either the source or the target side.
 
-The comparison is made chart by chart. An `H`-valued chart `c` of `M` and the `E`-valued chart
-`TauCeti.BoundarylessModel.chart I c` of the copy have the same extended coordinates, and every
-maximal chart of the copy arises in this way from `TauCeti.BoundarylessModel.originalChart`. So a
-normal form `u ↦ (u, 0)` of a map in one pair of charts is literally a normal form of the
-transported map in the corresponding pair, with the same complement and the same linear
-equivalence. In particular no composition theorem for immersions is used: Mathlib's
-`Manifold.IsImmersionAtOfComplement.comp_diffeomorph` only treats diffeomorphisms for a single
-model, and the identity `M → BoundarylessModel I M` changes the model from `H` to `E`.
+The comparison is made chart by chart. An $`H`-valued chart $`c` of $`M` and the $`E`-valued chart
+{name}`TauCeti.BoundarylessModel.chart` applied to $`I` and $`c` of the copy have the same extended
+coordinates, and every maximal chart of the copy arises in this way from
+{name}`TauCeti.BoundarylessModel.originalChart`. So a normal form $`u \mapsto (u, 0)` of a map in
+one pair of charts is literally a normal form of the transported map in the corresponding pair,
+with the same complement and the same linear equivalence. In particular no composition theorem
+for immersions is used: Mathlib's {name}`Manifold.IsImmersionAtOfComplement.comp_diffeomorph` only
+treats diffeomorphisms for a single model, and the identity
+$`M \to \operatorname{BoundarylessModel}(I, M)` changes the model from $`H` to $`E`.
 
 This lets an immersion constructed on a self-modelled manifold, for instance from an
 implicit-function chart, be read as an immersion into the original manifold.
 
 ## Main results
 
-* `TauCeti.BoundarylessModel.isImmersionAtOfComplement_target_iff` and
-  `TauCeti.BoundarylessModel.isImmersionAtOfComplement_source_iff`: the pointwise normal form with
-  a fixed complement is preserved by changing the target or the source model.
-* The corresponding statements for `Manifold.IsImmersionAt`, `Manifold.IsImmersionOfComplement`,
-  `Manifold.IsImmersion` and `Manifold.IsSmoothEmbedding`.
+* {forward}`TauCeti.BoundarylessModel.isImmersionAtOfComplement_target_iff` and
+  {forward}`TauCeti.BoundarylessModel.isImmersionAtOfComplement_source_iff`: the pointwise normal
+  form with a fixed complement is preserved by changing the target or the source model.
+* The corresponding statements for {name}`Manifold.IsImmersionAt`,
+  {name}`Manifold.IsImmersionOfComplement`, {name}`Manifold.IsImmersion` and
+  {name}`Manifold.IsSmoothEmbedding`.
 -/
 
 public section
@@ -53,11 +58,11 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜]
   {J : ModelWithCorners 𝕜 E' G} {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
 
-/-- **Changing the target model preserves the immersion normal form at a point.** A map `g` into
-`M` is an immersion at `x` with complement `F` exactly when it is one as a map into the
-self-modelled copy of `M`. The charts of the two normal forms correspond under
-`TauCeti.BoundarylessModel.chart` and `TauCeti.BoundarylessModel.originalChart`, with the same
-linear equivalence. -/
+/-- *Changing the target model preserves the immersion normal form at a point.* A map {lean}`g` into
+{lean}`M` is an immersion at {lean}`x` with complement {lean}`F` exactly when it is one as a map
+into the self-modelled copy of {lean}`M`. The charts of the two normal forms correspond under
+{name}`TauCeti.BoundarylessModel.chart` and {name}`TauCeti.BoundarylessModel.originalChart`, with
+the same linear equivalence. -/
 @[simp]
 theorem isImmersionAtOfComplement_target_iff {g : N → M} {x : N} :
     IsImmersionAtOfComplement F J 𝓘(𝕜, E) n (homeomorph I M ∘ g) x ↔
@@ -118,11 +123,11 @@ theorem isSmoothEmbedding_target_iff {g : N → M} :
   rw [isSmoothEmbedding_iff, isSmoothEmbedding_iff, isImmersion_target_iff,
     Homeomorph.comp_isEmbedding_iff]
 
-/-- **Changing the source model preserves the immersion normal form at a point.** A map `g` on
-`M` is an immersion at a point with complement `F` exactly when it is one as a map on the
-self-modelled copy of `M`. The charts of the two normal forms correspond under
-`TauCeti.BoundarylessModel.chart` and `TauCeti.BoundarylessModel.originalChart`, with the same
-linear equivalence. -/
+/-- *Changing the source model preserves the immersion normal form at a point.* A map {lean}`g` on
+{lean}`M` is an immersion at a point with complement {lean}`F` exactly when it is one as a map on
+the self-modelled copy of {lean}`M`. The charts of the two normal forms correspond under
+{name}`TauCeti.BoundarylessModel.chart` and {name}`TauCeti.BoundarylessModel.originalChart`, with
+the same linear equivalence. -/
 @[simp]
 theorem isImmersionAtOfComplement_source_iff {g : M → N} {x : BoundarylessModel I M} :
     IsImmersionAtOfComplement F 𝓘(𝕜, E) J n (g ∘ (homeomorph I M).symm) x ↔

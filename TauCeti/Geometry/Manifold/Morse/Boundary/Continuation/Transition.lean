@@ -9,103 +9,112 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Basic
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Parametric
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation trajectories through the transition diffeomorphisms of the slab
 
-Let `V` be a continuation field on `M × ℝ` from a pseudo-gradient `X₀` to a pseudo-gradient `X₁`
-at rate `C > 0` (`TauCeti.IsContinuationField`), on a compact boundaryless manifold `M`. In the
-open slab `M × (0, 1)` the time component of `V` is `C t (1 - t²)`, so along every trajectory
-through the slab the time component is a translate of the base trajectory
-`β = TauCeti.intervalBaseOrbit C`. Reading the space component of `V` along `β` gives a
-time-dependent vector field on `M`,
+Let $`V` be a continuation field on $`M \times \mathbb{R}` from a pseudo-gradient $`X_0` to a
+pseudo-gradient $`X_1` at rate $`C > 0` ({name}`TauCeti.IsContinuationField`), on a compact
+boundaryless manifold $`M`. In the open slab $`M \times (0, 1)` the time component of $`V` is
+$`C t (1 - t^2)`, so along every trajectory through the slab the time component is a translate of
+the base trajectory {forward_lean}`β = TauCeti.intervalBaseOrbit C`. Reading the space component of
+$`V` along $`\beta` gives a time-dependent vector field on $`M`,
 
-`Y s x = (V (x, β s)).1` (`TauCeti.continuationSpaceField`),
+$`Y(s, x) = V(x, \beta(s))_1` ({forward}`TauCeti.continuationSpaceField`),
 
-and the trajectories of `V` through the slab are exactly the curves `s ↦ (φ_{τ, s} x, β s)`, up to
-translation of time, where `φ_{s, t}` is the time-dependent flow of `Y`
-(`TauCeti.timeDependentFlowOf`). This is the time-dependent formulation of a continuation used by
-Hutchings: a trajectory from `(p, 0)` to `(q, 1)` is a solution of `x' = Y_s(x)` which tends to
-`p` at `-∞` and to `q` at `+∞`. On a compact manifold the time-dependent flow of `Y` is defined at
-all times, and each of its time maps is a diffeomorphism of `M`
-(`TauCeti.timeDependentFlowDiffeomorph`).
+and the trajectories of $`V` through the slab are exactly the curves
+$`s \mapsto (\varphi_{\tau, s} x, \beta s)`, up to translation of time, where $`\varphi_{s, t}` is
+the time-dependent flow of $`Y` ({name}`TauCeti.timeDependentFlowOf`). This is the time-dependent
+formulation of a continuation used by Hutchings: a trajectory from $`(p, 0)` to $`(q, 1)` is a
+solution of $`x' = Y_s(x)` which tends to $`p` at $`-\infty` and to $`q` at $`+\infty`. On a compact
+manifold the time-dependent flow of $`Y` is defined at all times, and each of its time maps is a
+diffeomorphism of $`M` ({name}`TauCeti.timeDependentFlowDiffeomorph`).
 
-Since `V` agrees with `X₀` near `t = 0` and with `X₁` near `t = 1`, the field `Y` is `X₀` for very
-negative times and `X₁` for very positive times. There the time-dependent flow is the flow of `X₀`
-and of `X₁` (`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_lt`,
-`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_gt`), which preserves their
-unstable and stable manifolds. So a solution tends to `p` at `-∞` exactly when its value at one very
-negative time `a` lies in the unstable manifold `W^u(p)` of `X₀`, and to `q` at `+∞` exactly when
-its value at one very positive time `b` lies in the stable manifold `W^s(q)` of `X₁`. Reading
-trajectories on the middle level `t = 1 / 2`, at the time `σ` with `β σ = 1 / 2`, this identifies
-the slices of the continuation map
-(`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage`):
+Since $`V` agrees with $`X_0` near $`t = 0` and with $`X_1` near $`t = 1`, the field $`Y` is $`X_0`
+for very negative times and $`X_1` for very positive times. There the time-dependent flow is the
+flow of $`X_0` and of $`X_1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_lt`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_gt`), which preserves
+their unstable and stable manifolds. So a solution tends to $`p` at $`-\infty` exactly when its
+value at one very negative time $`a` lies in the unstable manifold $`W^u(p)` of $`X_0`, and to $`q`
+at $`+\infty` exactly when its value at one very positive time $`b` lies in the stable manifold
+$`W^s(q)` of $`X_1`. Reading trajectories on the middle level $`t = 1 / 2`, at the time $`\sigma`
+with $`\beta \sigma = 1 / 2`, this identifies the slices of the continuation map
+({forward}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage`):
 
-`TauCeti.morseContinuationSlice V p q = φ_{σ, a}⁻¹ (W^u(p)) ∩ φ_{σ, b}⁻¹ (W^s(q))`.
+$`\operatorname{morseContinuationSlice}(V, p, q) = \varphi_{\sigma, a}^{-1}(W^u(p)) \cap \varphi_{\sigma, b}^{-1}(W^s(q))`.
 
-Since `φ_{σ, b} = φ_{a, b} ∘ φ_{σ, a}` and `φ_{σ, a}` is a bijection, the slice of `(p, q)` is in
-bijection with the intersection `W^u(p) ∩ Φ⁻¹ (W^s(q))` for the single transition map
-`Φ = φ_{a, b}` of the slab, a diffeomorphism of `M` carrying the very negative level of the slab to
-the very positive one; the same `Φ` serves all pairs of critical points
-(`TauCeti.IsContinuationField.eventually_ncard_morseContinuationSlice_eq`). So the coefficients
-of the mod-two continuation map are intersection counts of the unstable manifolds of `X₀` with the
-preimages under `Φ` of the stable manifolds of `X₁`
-(`TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`). In
-this form the transversality condition for continuations is the transversality of `W^u(p)` and
-`Φ⁻¹ (W^s(q))`, which is the stable manifold of `Φ⁻¹ q` for the pullback of `X₁` by `Φ`.
+Since $`\varphi_{\sigma, b} = \varphi_{a, b} \circ \varphi_{\sigma, a}` and $`\varphi_{\sigma, a}`
+is a bijection, the slice of $`(p, q)` is in bijection with the intersection
+$`W^u(p) \cap \Phi^{-1} (W^s(q))` for the single transition map $`\Phi = \varphi_{a, b}` of the
+slab, a diffeomorphism of $`M` carrying the very negative level of the slab to the very positive
+one; the same $`\Phi` serves all pairs of critical points
+({forward}`TauCeti.IsContinuationField.eventually_ncard_morseContinuationSlice_eq`). So the
+coefficients of the mod-two continuation map are intersection counts of the unstable manifolds of
+$`X_0` with the preimages under $`\Phi` of the stable manifolds of $`X_1`
+({forward}`TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`).
+In this form the transversality condition for continuations is the transversality of $`W^u(p)` and
+$`\Phi^{-1} (W^s(q))`, which is the stable manifold of $`\Phi^{-1} q` for the pullback of $`X_1` by
+$`\Phi`.
 
 ## Main declarations
 
-* `TauCeti.continuationSpaceField`: the space component of a field on `M × ℝ` along the base
-  trajectory, a time-dependent vector field on `M`.
-* `TauCeti.contMDiff_continuationSpaceField`: it is as smooth as the field, and
-  `TauCeti.contMDiff_continuationSpaceField_param` states this for families of fields.
-* `TauCeti.isMIntegralCurve_timeDependentFlowOf_continuationSpaceField`: the curves
-  `s ↦ (φ_{τ, s} x, β s)` are trajectories of `V`.
-* `TauCeti.exists_eq_timeDependentFlowOf_continuationSpaceField`: every trajectory of `V` through
-  the slab is such a curve, up to translation of time.
-* `TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_lt`,
-  `TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_gt`: a time-dependent flow
-  follows the flow of an adapted pseudo-gradient on the times where its field is that
+* {forward}`TauCeti.continuationSpaceField`: the space component of a field on
+  $`M \times \mathbb{R}` along the base trajectory, a time-dependent vector field on $`M`.
+* {forward}`TauCeti.contMDiff_continuationSpaceField`: it is as smooth as the field, and
+  {forward}`TauCeti.contMDiff_continuationSpaceField_param` states this for families of fields.
+* {forward}`TauCeti.isMIntegralCurve_timeDependentFlowOf_continuationSpaceField`: the curves
+  $`s \mapsto (\varphi_{\tau, s} x, \beta s)` are trajectories of $`V`.
+* {forward}`TauCeti.exists_eq_timeDependentFlowOf_continuationSpaceField`: every trajectory of $`V`
+  through the slab is such a curve, up to translation of time.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_lt`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.eqOn_timeDependentFlowOf_flow_of_gt`: a time-dependent
+  flow follows the flow of an adapted pseudo-gradient on the times where its field is that
   pseudo-gradient.
-* `TauCeti.IsAdaptedPseudoGradient.timeDependentFlowOf_eq_flow_of_lt`,
-  `TauCeti.IsAdaptedPseudoGradient.timeDependentFlowOf_eq_flow_of_gt`: between two such times
-  the time-dependent flow is the flow of that pseudo-gradient.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_atBot_iff_timeDependentFlowOf_mem_unstableSet`,
-  `TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_iff_timeDependentFlowOf_mem_stableSet`: a
-  time-dependent flow line `s ↦ φ_{τ, s} x` tends to a point `p` at `-∞`, resp. `+∞`,
-  exactly when its value at one very negative, resp. very positive, time lies in the unstable,
-  resp. stable, manifold of `p`.
-* `TauCeti.timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow`,
-  `TauCeti.timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow_symm`: when the field is `X₀`
-  before a window and `X₁` after it, the time-dependent flow from before the window to after it,
-  and back, is the flow across the window between the end flows of `X₀` and `X₁`.
-* `TauCeti.IsContinuationField.eventually_atBot_continuationSpaceField_eq`,
-  `TauCeti.IsContinuationField.eventually_atTop_continuationSpaceField_eq`: the space component
-  along the base trajectory is `X₀` at very negative times and `X₁` at very positive times.
-* `TauCeti.IsContinuationField.morseContinuationSlice_eq_preimage`,
-  `TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage`: the slices of the
-  continuation map are preimages of unstable and stable manifolds under the transition maps, for
-  times `a` and `b` beyond given windows on which the space component is `X₀` and `X₁`, and so
-  for all sufficiently negative `a` and sufficiently positive `b`.
-* `TauCeti.IsContinuationField.eventually_ncard_morseContinuationSlice_eq`: the slices have as
-  many points as `W^u(p) ∩ φ_{a, b}⁻¹ (W^s(q))`.
-* `TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`: the
-  continuation coefficients count the points of `W^u(p) ∩ φ_{a, b}⁻¹ (W^s(q))` modulo two.
-* `TauCeti.continuationTransition`: the transition map `φ_{a, b}` of a smooth field on `M × ℝ`,
-  as a smooth diffeomorphism of `M`.
-* `TauCeti.IsContinuationField.eventually_continuationTransition_apply_eq_flow`: moving the
-  endpoints `a` and `b` further out composes the transition map with the flows of `X₀` and `X₁`.
-* `TauCeti.contMDiff_uncurry_timeDependentFlowOf_continuationSpaceField`: on a compact manifold
-  `M`, the transition maps of a smooth family of fields, indexed by a boundaryless manifold, are
-  jointly smooth in the parameter and the point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.timeDependentFlowOf_eq_flow_of_lt`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.timeDependentFlowOf_eq_flow_of_gt`: between two such
+  times the time-dependent flow is the flow of that pseudo-gradient.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_atBot_iff_timeDependentFlowOf_mem_unstableSet`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_iff_timeDependentFlowOf_mem_stableSet`: a
+  time-dependent flow line $`s \mapsto \varphi_{\tau, s} x` tends to a point $`p` at $`-\infty`,
+  resp. $`+\infty`, exactly when its value at one very negative, resp. very positive, time lies in
+  the unstable, resp. stable, manifold of $`p`.
+* {forward}`TauCeti.timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow`,
+  {forward}`TauCeti.timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow_symm`: when the field is
+  $`X_0` before a window and $`X_1` after it, the time-dependent flow from before the window to
+  after it, and back, is the flow across the window between the end flows of $`X_0` and $`X_1`.
+* {forward}`TauCeti.IsContinuationField.eventually_atBot_continuationSpaceField_eq`,
+  {forward}`TauCeti.IsContinuationField.eventually_atTop_continuationSpaceField_eq`: the space
+  component along the base trajectory is $`X_0` at very negative times and $`X_1` at very positive
+  times.
+* {forward}`TauCeti.IsContinuationField.morseContinuationSlice_eq_preimage`,
+  {forward}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage`: the slices
+  of the continuation map are preimages of unstable and stable manifolds under the transition maps,
+  for times $`a` and $`b` beyond given windows on which the space component is $`X_0` and $`X_1`,
+  and so for all sufficiently negative $`a` and sufficiently positive $`b`.
+* {forward}`TauCeti.IsContinuationField.eventually_ncard_morseContinuationSlice_eq`: the slices have
+  as many points as $`W^u(p) \cap \varphi_{a, b}^{-1} (W^s(q))`.
+* {forward}`TauCeti.IsContinuationField.eventually_morseContinuationCoeff_eq_ncard_inter_preimage`:
+  the continuation coefficients count the points of $`W^u(p) \cap \varphi_{a, b}^{-1} (W^s(q))`
+  modulo two.
+* {forward}`TauCeti.continuationTransition`: the transition map $`\varphi_{a, b}` of a smooth field
+  on $`M \times \mathbb{R}`, as a smooth diffeomorphism of $`M`.
+* {forward}`TauCeti.IsContinuationField.eventually_continuationTransition_apply_eq_flow`: moving the
+  endpoints $`a` and $`b` further out composes the transition map with the flows of $`X_0` and
+  $`X_1`.
+* {forward}`TauCeti.contMDiff_uncurry_timeDependentFlowOf_continuationSpaceField`: on a compact
+  manifold $`M`, the transition maps of a smooth family of fields, indexed by a boundaryless
+  manifold, are jointly smooth in the parameter and the point.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1 (the continuation map, defined by a time-dependent
   pseudo-gradient interpolating between the two ends).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -121,11 +130,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The space component along the base trajectory -/
 
-/-- The **space component of a field `V` on `M × ℝ` along the base trajectory**: the
-time-dependent vector field on `M` whose value at time `s` is the space component of `V` on the
-level `t = β s` of the base trajectory `β = TauCeti.intervalBaseOrbit C`. When the time component
-of `V` in the open slab is `C t (1 - t²)`, the trajectories of `V` through the slab are the curves
-`s ↦ (x s, β (s + τ))` with `x' = Y (s + τ) x`. -/
+/-- The *space component of a field {lean}`V` on $`M \times \mathbb{R}` along the base trajectory*:
+the time-dependent vector field on {lean}`M` whose value at time {lean}`s` is the space component of
+{lean}`V` on the level $`t = \beta s` of the base trajectory
+{forward_lean}`β = TauCeti.intervalBaseOrbit C`. When the time component of {lean}`V` in the open
+slab is $`C t (1 - t^2)`, the trajectories of {lean}`V` through the slab are the curves
+$`s \mapsto (x s, \beta (s + \tau))` with $`x' = Y (s + \tau) x`. -/
 noncomputable def continuationSpaceField (C : ℝ)
     (V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z) (s : ℝ) (x : M) :
     TangentSpace 𝓘(ℝ, E) x :=
@@ -139,10 +149,11 @@ theorem continuationSpaceField_apply (s : ℝ) (x : M) :
     continuationSpaceField C V s x = (V (x, intervalBaseOrbit C s) : E × ℝ).1 :=
   (rfl)
 
-/-- **The space components of a family of fields form a family**: for a family `V a` of vector
-fields on `M × ℝ`, indexed by the points `a` of a manifold `N` and jointly `C^n` in the parameter
-and the point, the time-dependent fields `continuationSpaceField C (V a)` are jointly `C^n` in the
-parameter, the time and the point. -/
+/-- *The space components of a family of fields form a family*: for a family $`V(a)` of vector
+fields on $`M \times \mathbb{R}`, indexed by the points $`a` of a manifold {lean}`N` and jointly
+$`C^n` in the parameter and the point, the time-dependent fields
+{lean}`fun a ↦ continuationSpaceField C (V a)` are jointly $`C^n` in the parameter, the time and the
+point. -/
 theorem contMDiff_continuationSpaceField_param [IsManifold 𝓘(ℝ, E) 1 M] {n : ℕ∞ω}
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
@@ -162,9 +173,9 @@ theorem contMDiff_continuationSpaceField_param [IsManifold 𝓘(ℝ, E) 1 M] {n 
   -- section is the space component.
   exact contMDiff_fst.comp (contMDiff_equivTangentBundleProd.comp (hV.comp hg))
 
-/-- **The space component along the base trajectory is as smooth as the field**: for a `C^n`
-vector field `V` on `M × ℝ`, the time-dependent field `continuationSpaceField C V` is jointly
-`C^n` in the time and the point. -/
+/-- *The space component along the base trajectory is as smooth as the field*: for a $`C^n` vector
+field {lean}`V` on $`M \times \mathbb{R}`, the time-dependent field
+{lean}`continuationSpaceField C V` is jointly $`C^n` in the time and the point. -/
 theorem contMDiff_continuationSpaceField [IsManifold 𝓘(ℝ, E) 1 M] {n : ℕ∞ω}
     (hV : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent n
       fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ))) :
@@ -184,10 +195,11 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) 1 M] [CompactSpace M
     fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 
 include hsnd hV in
-/-- **The time-dependent flow along the base trajectory gives trajectories of `V`.** If the time
-component of a `C¹` field `V` on `M × ℝ` is `C t (1 - t²)` in the open slab, then for every point
-`x` of the compact manifold `M` and every time `τ`, the curve `s ↦ (φ_{τ, s} x, β s)` is an
-integral curve of `V`, where `φ` is the time-dependent flow of `continuationSpaceField C V`. -/
+/-- *The time-dependent flow along the base trajectory gives trajectories of {lean}`V`.* If the time
+component of a $`C^1` field {lean}`V` on $`M \times \mathbb{R}` is $`C t (1 - t^2)` in the open
+slab, then for every point {lean}`x` of the compact manifold {lean}`M` and every time {lean}`τ`, the
+curve $`s \mapsto (\varphi_{\tau, s} x, \beta s)` is an integral curve of {lean}`V`, where
+$`\varphi` is the time-dependent flow of {lean}`continuationSpaceField C V`. -/
 theorem isMIntegralCurve_timeDependentFlowOf_continuationSpaceField (τ : ℝ) (x : M) :
     IsMIntegralCurve
       (fun s ↦ (timeDependentFlowOf (continuationSpaceField C V) τ s x, intervalBaseOrbit C s))
@@ -208,11 +220,11 @@ theorem isMIntegralCurve_timeDependentFlowOf_continuationSpaceField (τ : ℝ) (
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
 include hsnd hV in
-/-- **Every trajectory of `V` through the slab comes from the time-dependent flow.** If the time
-component of a `C¹` field `V` on `M × ℝ` is `C t (1 - t²)` in the open slab, with `C ≠ 0`, then
-an integral curve `γ` of `V` which meets the open slab at time `0` is
-`s ↦ (φ_{τ, s + τ} (γ 0).1, β (s + τ))` for some shift `τ`, where `φ` is the time-dependent flow
-of `continuationSpaceField C V`. -/
+/-- *Every trajectory of {lean}`V` through the slab comes from the time-dependent flow.* If the time
+component of a $`C^1` field {lean}`V` on $`M \times \mathbb{R}` is $`C t (1 - t^2)` in the open
+slab, with $`C \ne 0`, then an integral curve {lean}`γ` of {lean}`V` which meets the open slab at
+time $`0` is $`s \mapsto (\varphi_{\tau, s + \tau}(\gamma(0)_1), \beta(s + \tau))` for some shift
+$`\tau`, where $`\varphi` is the time-dependent flow of {lean}`continuationSpaceField C V`. -/
 theorem exists_eq_timeDependentFlowOf_continuationSpaceField (hC : C ≠ 0) {γ : ℝ → M × ℝ}
     (hγ : IsMIntegralCurve γ V) (h₀ : (γ 0).2 ∈ Ioo 0 1) :
     ∃ τ, ∀ s, γ s = (timeDependentFlowOf (continuationSpaceField C V) τ (s + τ) (γ 0).1,
@@ -258,30 +270,32 @@ namespace IsAdaptedPseudoGradient
 
 include hX hY
 
-/-- **Before a time `b` up to which a time-dependent field is `X`, its flow follows the flow of
-`X`.** If the `C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times
-before `b`, then for `a < b` the curve `u ↦ φ_{τ, u} x` of its time-dependent flow is, up to time
-`a`, the orbit of `φ_{τ, a} x` under the flow of `X`, shifted by `a`. -/
+/-- *Before a time {lean}`b` up to which a time-dependent field is {lean}`X`, its flow follows the
+flow of {lean}`X`.* If the $`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient
+{lean}`X` at all times before {lean}`b`, then for $`a < b` the curve
+$`u \mapsto \varphi_{\tau, u} x` of its time-dependent flow is, up to time {lean}`a`, the orbit of
+$`\varphi_{\tau, a} x` under the flow of {lean}`X`, shifted by {lean}`a`. -/
 theorem eqOn_timeDependentFlowOf_flow_of_lt (hYX : ∀ u < b, Y u = X) (hab : a < b) :
     EqOn (fun u ↦ timeDependentFlowOf Y τ u x)
       (fun u ↦ hX.flow (u - a) (timeDependentFlowOf Y τ a x)) (Iic a) :=
   hX.eqOn_flow_of_isMIntegralCurveOn_Iio (isMIntegralCurveOn_timeDependentFlowOf
     (isCompleteVectorField_timeDependentSuspensionField_of_compactSpace hY) hY (T := Iio b) hYX) hab
 
-/-- **After a time `a` from which on a time-dependent field is `X`, its flow follows the flow of
-`X`.** If the `C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times after
-`a`, then for `a < b` the curve `u ↦ φ_{τ, u} x` of its time-dependent flow is, from time `b` on,
-the orbit of `φ_{τ, b} x` under the flow of `X`, shifted by `b`. -/
+/-- *After a time {lean}`a` from which on a time-dependent field is {lean}`X`, its flow follows the
+flow of {lean}`X`.* If the $`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient
+{lean}`X` at all times after {lean}`a`, then for $`a < b` the curve $`u \mapsto \varphi_{\tau, u} x`
+of its time-dependent flow is, from time {lean}`b` on, the orbit of $`\varphi_{\tau, b} x` under the
+flow of {lean}`X`, shifted by {lean}`b`. -/
 theorem eqOn_timeDependentFlowOf_flow_of_gt (hYX : ∀ u > a, Y u = X) (hab : a < b) :
     EqOn (fun u ↦ timeDependentFlowOf Y τ u x)
       (fun u ↦ hX.flow (u - b) (timeDependentFlowOf Y τ b x)) (Ici b) :=
   hX.eqOn_flow_of_isMIntegralCurveOn_Ioi (isMIntegralCurveOn_timeDependentFlowOf
     (isCompleteVectorField_timeDependentSuspensionField_of_compactSpace hY) hY (T := Ioi a) hYX) hab
 
-/-- **Before a time `b` up to which a time-dependent field is `X`, its flow is the flow of `X`.**
-If the `C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times before `b`,
-then for times `τ, a < b` the time-dependent flow from `τ` to `a` is the flow of `X` for the time
-`a - τ`. -/
+/-- *Before a time {lean}`b` up to which a time-dependent field is {lean}`X`, its flow is the flow
+of {lean}`X`.* If the $`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient {lean}`X`
+at all times before {lean}`b`, then for times $`\tau, a < b` the time-dependent flow from {lean}`τ`
+to {lean}`a` is the flow of {lean}`X` for the time $`a - \tau`. -/
 theorem timeDependentFlowOf_eq_flow_of_lt (hYX : ∀ u < b, Y u = X) (hτ : τ < b) (ha : a < b) :
     timeDependentFlowOf Y τ a x = hX.flow (a - τ) x := by
   have h := hX.eqOn_timeDependentFlowOf_flow_of_lt hY (τ := τ) (x := x) hYX (max_lt hτ ha)
@@ -291,10 +305,10 @@ theorem timeDependentFlowOf_eq_flow_of_lt (hYX : ∀ u < b, Y u = X) (hτ : τ <
   -- The flows at the times `a - τ` and `τ - max τ a` compose.
   conv_rhs => rw [hx, ← Flow.map_add, sub_add_sub_cancel]
 
-/-- **After a time `a` from which on a time-dependent field is `X`, its flow is the flow of `X`.**
-If the `C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times after `a`,
-then for times `τ, b > a` the time-dependent flow from `τ` to `b` is the flow of `X` for the time
-`b - τ`. -/
+/-- *After a time {lean}`a` from which on a time-dependent field is {lean}`X`, its flow is the flow
+of {lean}`X`.* If the $`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient {lean}`X`
+at all times after {lean}`a`, then for times $`\tau, b > a` the time-dependent flow from {lean}`τ`
+to {lean}`b` is the flow of {lean}`X` for the time $`b - \tau`. -/
 theorem timeDependentFlowOf_eq_flow_of_gt (hYX : ∀ u > a, Y u = X) (hτ : a < τ) (hb : a < b) :
     timeDependentFlowOf Y τ b x = hX.flow (b - τ) x := by
   have h := hX.eqOn_timeDependentFlowOf_flow_of_gt hY (τ := τ) (x := x) hYX (lt_min hτ hb)
@@ -304,20 +318,22 @@ theorem timeDependentFlowOf_eq_flow_of_gt (hYX : ∀ u > a, Y u = X) (hτ : a < 
   -- The flows at the times `b - τ` and `τ - min τ b` compose.
   conv_rhs => rw [hx, ← Flow.map_add, sub_add_sub_cancel]
 
-/-- **A time-dependent flow line tends to a point at `-∞` along its unstable manifold.** If the
-`C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times before `b`, and
-`a < b`, then the curve `s ↦ φ_{τ, s} x` of its time-dependent flow tends to `p` at `-∞` exactly
-when `φ_{τ, a} x` lies in the unstable manifold of `p` for `X`. -/
+/-- *A time-dependent flow line tends to a point at $`-\infty` along its unstable manifold.* If the
+$`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient {lean}`X` at all times before
+{lean}`b`, and $`a < b`, then the curve $`s \mapsto \varphi_{\tau, s} x` of its time-dependent flow
+tends to {lean}`p` at $`-\infty` exactly when $`\varphi_{\tau, a} x` lies in the unstable manifold
+of {lean}`p` for {lean}`X`. -/
 theorem tendsto_atBot_iff_timeDependentFlowOf_mem_unstableSet (hYX : ∀ u < b, Y u = X)
     (hab : a < b) :
     Tendsto (fun s ↦ timeDependentFlowOf Y τ s x) atBot (𝓝 p) ↔
       timeDependentFlowOf Y τ a x ∈ hX.flow.unstableSet p :=
   Flow.tendsto_atBot_iff_mem_unstableSet_of_eqOn (hX.eqOn_timeDependentFlowOf_flow_of_lt hY hYX hab)
 
-/-- **A time-dependent flow line tends to a point at `+∞` along its stable manifold.** If the
-`C¹` time-dependent field `Y` is the adapted pseudo-gradient `X` at all times after `a`, and
-`a < b`, then the curve `s ↦ φ_{τ, s} x` of its time-dependent flow tends to `p` at `+∞` exactly
-when `φ_{τ, b} x` lies in the stable manifold of `p` for `X`. -/
+/-- *A time-dependent flow line tends to a point at $`+\infty` along its stable manifold.* If the
+$`C^1` time-dependent field {lean}`Y` is the adapted pseudo-gradient {lean}`X` at all times after
+{lean}`a`, and $`a < b`, then the curve $`s \mapsto \varphi_{\tau, s} x` of its time-dependent flow
+tends to {lean}`p` at $`+\infty` exactly when $`\varphi_{\tau, b} x` lies in the stable manifold of
+{lean}`p` for {lean}`X`. -/
 theorem tendsto_atTop_iff_timeDependentFlowOf_mem_stableSet (hYX : ∀ u > a, Y u = X)
     (hab : a < b) :
     Tendsto (fun s ↦ timeDependentFlowOf Y τ s x) atTop (𝓝 p) ↔
@@ -342,11 +358,12 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
   (hs₀ : s₀ < T₀) (hs₁ : T₁ < s₁) (ha : a ≤ s₀) (hb : s₁ ≤ b)
 include hX₀ hX₁ hY hY₀ hY₁ hs₀ hs₁ ha hb
 
-/-- **A time-dependent flow across a window.** Let the `C¹` time-dependent field `Y` be the adapted
-pseudo-gradient `X₀` before the time `T₀` and the adapted pseudo-gradient `X₁` after the time `T₁`.
-For times `s₀ < T₀` and `s₁ > T₁`, the time-dependent flow from a time `a ≤ s₀` to a time `b ≥ s₁`
-is the flow of `X₀` for the time `s₀ - a`, then the time-dependent flow across the window from `s₀`
-to `s₁`, then the flow of `X₁` for the time `b - s₁`. -/
+/-- *A time-dependent flow across a window.* Let the $`C^1` time-dependent field {lean}`Y` be the
+adapted pseudo-gradient {lean}`X₀` before the time {lean}`T₀` and the adapted pseudo-gradient
+{lean}`X₁` after the time {lean}`T₁`. For times $`s_0 < T_0` and $`s_1 > T_1`, the time-dependent
+flow from a time $`a \le s_0` to a time $`b \ge s_1` is the flow of {lean}`X₀` for the time
+$`s_0 - a`, then the time-dependent flow across the window from {lean}`s₀` to {lean}`s₁`, then the
+flow of {lean}`X₁` for the time $`b - s_1`. -/
 theorem timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow (x : M) :
     timeDependentFlowOf Y a b x =
       hX₁.flow (b - s₁) (timeDependentFlowOf Y s₀ s₁ (hX₀.flow (s₀ - a) x)) := by
@@ -356,11 +373,12 @@ theorem timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow (x : M) :
     ← hX₁.timeDependentFlowOf_eq_flow_of_gt hY hY₁ hs₁ (hs₁.trans_le hb),
     timeDependentFlowOf_trans hcomp hY, timeDependentFlowOf_trans hcomp hY]
 
-/-- **A time-dependent flow back across a window.** Let the `C¹` time-dependent field `Y` be the
-adapted pseudo-gradient `X₀` before the time `T₀` and the adapted pseudo-gradient `X₁` after the
-time `T₁`. For times `s₀ < T₀` and `s₁ > T₁`, the time-dependent flow from a time `b ≥ s₁` back to
-a time `a ≤ s₀` is the flow of `X₁` for the time `s₁ - b`, then the time-dependent flow back across
-the window from `s₁` to `s₀`, then the flow of `X₀` for the time `a - s₀`. -/
+/-- *A time-dependent flow back across a window.* Let the $`C^1` time-dependent field {lean}`Y` be
+the adapted pseudo-gradient {lean}`X₀` before the time {lean}`T₀` and the adapted pseudo-gradient
+{lean}`X₁` after the time {lean}`T₁`. For times $`s_0 < T_0` and $`s_1 > T_1`, the time-dependent
+flow from a time $`b \ge s_1` back to a time $`a \le s_0` is the flow of {lean}`X₁` for the time
+$`s_1 - b`, then the time-dependent flow back across the window from {lean}`s₁` to {lean}`s₀`, then
+the flow of {lean}`X₀` for the time $`a - s_0`. -/
 theorem timeDependentFlowOf_eq_flow_timeDependentFlowOf_flow_symm (x : M) :
     timeDependentFlowOf Y b a x =
       hX₀.flow (a - s₀) (timeDependentFlowOf Y s₁ s₀ (hX₁.flow (s₁ - b) x)) := by
@@ -385,8 +403,8 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
 include hV hC in
-/-- For `C > 0`, the space component of a continuation field from `X₀` along the base trajectory
-is `X₀` at all sufficiently negative times. -/
+/-- For $`C > 0`, the space component of a continuation field from {lean}`X₀` along the base
+trajectory is {lean}`X₀` at all sufficiently negative times. -/
 theorem eventually_atBot_continuationSpaceField_eq :
     ∀ᶠ s in atBot, continuationSpaceField C V s = X₀ := by
   filter_upwards [(tendsto_intervalBaseOrbit_atBot_nhdsGT hC).eventually hV.eventually_fst_eq_left]
@@ -395,8 +413,8 @@ theorem eventually_atBot_continuationSpaceField_eq :
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
 include hV hC in
-/-- For `C > 0`, the space component of a continuation field to `X₁` along the base trajectory
-is `X₁` at all sufficiently positive times. -/
+/-- For $`C > 0`, the space component of a continuation field to {lean}`X₁` along the base
+trajectory is {lean}`X₁` at all sufficiently positive times. -/
 theorem eventually_atTop_continuationSpaceField_eq :
     ∀ᶠ s in atTop, continuationSpaceField C V s = X₁ := by
   filter_upwards [(tendsto_intervalBaseOrbit_atTop_nhdsLT hC).eventually hV.eventually_fst_eq_right]
@@ -404,13 +422,14 @@ theorem eventually_atTop_continuationSpaceField_eq :
   exact funext fun x ↦ hs x
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The slices of the continuation map through given transition maps of the slab.** Let `V` be
-a `C¹` continuation field from `X₀` to `X₁` at rate `C > 0`, let `φ` be the time-dependent flow of
-its space component `continuationSpaceField C V` along the base trajectory `β`, and let `σ` be
-the time at which `β σ = 1 / 2`. If the space component is `X₀` at all times before `a₀` and `X₁`
-at all times after `b₀`, then for `a < a₀` and `b₀ < b` the points on the middle level of the
-trajectories from `(p, 0)` to `(q, 1)` are the points `x` with `φ_{σ, a} x` in the unstable
-manifold of `p` for `X₀` and `φ_{σ, b} x` in the stable manifold of `q` for `X₁`. -/
+/-- *The slices of the continuation map through given transition maps of the slab.* Let {lean}`V` be
+a $`C^1` continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, let $`\varphi` be the
+time-dependent flow of its space component {lean}`continuationSpaceField C V` along the base
+trajectory $`\beta`, and let {lean}`σ` be the time at which $`\beta \sigma = 1 / 2`. If the space
+component is {lean}`X₀` at all times before {lean}`a₀` and {lean}`X₁` at all times after {lean}`b₀`,
+then for $`a < a_0` and $`b_0 < b` the points on the middle level of the trajectories from $`(p, 0)`
+to $`(q, 1)` are the points $`x` with $`\varphi_{\sigma, a} x` in the unstable manifold of {lean}`p`
+for {lean}`X₀` and $`\varphi_{\sigma, b} x` in the stable manifold of {lean}`q` for {lean}`X₁`. -/
 theorem morseContinuationSlice_eq_preimage {σ : ℝ} (hσ : intervalBaseOrbit C σ = 1 / 2)
     {a₀ b₀ a b : ℝ} (ha₀ : ∀ s < a₀, continuationSpaceField C V s = X₀)
     (hb₀ : ∀ s > b₀, continuationSpaceField C V s = X₁) (ha : a < a₀) (hb : b₀ < b) (p q : M) :
@@ -458,13 +477,15 @@ theorem morseContinuationSlice_eq_preimage {σ : ℝ} (hσ : intervalBaseOrbit C
   exact ⟨(hbot x).1 hp, (htop x).1 hq⟩
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The slices of the continuation map through the transition maps of the slab.** Let `V` be a
-`C¹` continuation field from `X₀` to `X₁` at rate `C > 0`, let `φ` be the time-dependent flow of
-its space component `continuationSpaceField C V` along the base trajectory `β`, and let `σ` be
-the time at which `β σ = 1 / 2`. Then for every sufficiently negative time `a` and every
-sufficiently positive time `b`, the points on the middle level of the trajectories from `(p, 0)`
-to `(q, 1)` are the points `x` with `φ_{σ, a} x` in the unstable manifold of `p` for `X₀` and
-`φ_{σ, b} x` in the stable manifold of `q` for `X₁`, for all `p` and `q` at once. -/
+/-- *The slices of the continuation map through the transition maps of the slab.* Let {lean}`V` be a
+$`C^1` continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, let $`\varphi` be the
+time-dependent flow of its space component {lean}`continuationSpaceField C V` along the base
+trajectory $`\beta`, and let {lean}`σ` be the time at which $`\beta \sigma = 1 / 2`. Then for every
+sufficiently negative time $`a` and every sufficiently positive time $`b`, the points on the middle
+level of the trajectories from $`(p, 0)` to $`(q, 1)` are the points $`x` with
+$`\varphi_{\sigma, a} x` in the unstable manifold of $`p` for {lean}`X₀` and
+$`\varphi_{\sigma, b} x` in the stable manifold of $`q` for {lean}`X₁`, for all $`p` and $`q` at
+once. -/
 theorem eventually_morseContinuationSlice_eq_preimage {σ : ℝ}
     (hσ : intervalBaseOrbit C σ = 1 / 2) :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, ∀ p q : M, morseContinuationSlice V p q =
@@ -478,13 +499,13 @@ theorem eventually_morseContinuationSlice_eq_preimage {σ : ℝ}
     (fun s hs ↦ hb₀ s hs.le) ha hb
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The continuation slices count the intersections through the transition maps.** Let `V` be a
-`C¹` continuation field from `X₀` to `X₁` at rate `C > 0`, and let `φ` be the time-dependent flow
-of its space component `continuationSpaceField C V` along the base trajectory. Then for every
-sufficiently negative time `a` and every sufficiently positive time `b`, the continuation
-trajectories from `(p, 0)` to `(q, 1)` are as many as the points of the unstable manifold of `p`
-for `X₀` which the transition map `φ_{a, b}` of the slab carries into the stable manifold of `q`
-for `X₁`, for all `p` and `q` at once. -/
+/-- *The continuation slices count the intersections through the transition maps.* Let {lean}`V` be
+a $`C^1` continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, and let $`\varphi` be
+the time-dependent flow of its space component {lean}`continuationSpaceField C V` along the base
+trajectory. Then for every sufficiently negative time $`a` and every sufficiently positive time
+$`b`, the continuation trajectories from $`(p, 0)` to $`(q, 1)` are as many as the points of the
+unstable manifold of $`p` for {lean}`X₀` which the transition map $`\varphi_{a, b}` of the slab
+carries into the stable manifold of $`q` for {lean}`X₁`, for all $`p` and $`q` at once. -/
 theorem eventually_ncard_morseContinuationSlice_eq :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, ∀ p q : M, (morseContinuationSlice V p q).ncard =
       (hX₀.flow.unstableSet p ∩
@@ -507,14 +528,15 @@ theorem eventually_ncard_morseContinuationSlice_eq :
     Set.ncard_preimage_of_injective_subset_range Φ.injective fun y _ ↦ Φ.surjective y]
 
 include hV hX₀ hX₁ hC hVs in
-/-- **The continuation coefficients are intersection counts.** Let `V` be a `C¹` continuation
-field from `X₀` to `X₁` at rate `C > 0`, between pseudo-gradients adapted to Morse functions `f₀`
-and `f₁`, and let `φ` be the time-dependent flow of its space component
-`continuationSpaceField C V` along the base trajectory. Then for every sufficiently negative time
-`a` and every sufficiently positive time `b`, and all critical points `p` of `f₀` and `q` of `f₁`
-of equal index, the coefficient of `q` in the continuation of `p` is the number, modulo two, of
-points of the unstable manifold of `p` for `X₀` which the transition map `φ_{a, b}` of the slab
-carries into the stable manifold of `q` for `X₁`. -/
+/-- *The continuation coefficients are intersection counts.* Let {lean}`V` be a $`C^1` continuation
+field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between pseudo-gradients adapted to Morse
+functions {lean}`f₀` and {lean}`f₁`, and let $`\varphi` be the time-dependent flow of its space
+component {lean}`continuationSpaceField C V` along the base trajectory. Then for every sufficiently
+negative time $`a` and every sufficiently positive time $`b`, and all critical points $`p` of
+{lean}`f₀` and $`q` of {lean}`f₁` of equal index, the coefficient of $`q` in the continuation of
+$`p` is the number, modulo two, of points of the unstable manifold of $`p` for {lean}`X₀` which the
+transition map $`\varphi_{a, b}` of the slab carries into the stable manifold of $`q` for
+{lean}`X₁`. -/
 theorem eventually_morseContinuationCoeff_eq_ncard_inter_preimage :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop, ∀ (p : criticalPoints 𝓘(ℝ, E) f₀)
       (q : criticalPoints 𝓘(ℝ, E) f₁),
@@ -537,11 +559,12 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
     fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 
 variable (C) in
-/-- The **transition diffeomorphism** from time `a` to time `b` of a smooth field `V` on `M × ℝ`:
-the time-dependent flow `φ_{a, b}` of the space component of `V` along the base trajectory
-`TauCeti.intervalBaseOrbit C` (`TauCeti.continuationSpaceField`), a smooth diffeomorphism of the
-compact manifold `M`. For a continuation field, very negative `a` and very positive `b`, it
-carries the level of the slab where `V` is `X₀` to the level where `V` is `X₁`. -/
+/-- The *transition diffeomorphism* from time {lean}`a` to time {lean}`b` of a smooth field
+{lean}`V` on $`M \times \mathbb{R}`: the time-dependent flow $`\varphi_{a, b}` of the space
+component of {lean}`V` along the base trajectory {lean}`TauCeti.intervalBaseOrbit C`
+({name}`TauCeti.continuationSpaceField`), a smooth diffeomorphism of the compact manifold {lean}`M`.
+For a continuation field, very negative {lean}`a` and very positive {lean}`b`, it carries the level
+of the slab where {lean}`V` is $`X_0` to the level where {lean}`V` is $`X_1`. -/
 noncomputable def continuationTransition (a b : ℝ) : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M :=
   timeDependentFlowDiffeomorph
     (isCompleteVectorField_timeDependentSuspensionField_of_compactSpace
@@ -554,8 +577,8 @@ theorem coe_continuationTransition (a b : ℝ) :
     ⇑(continuationTransition C hVs a b) = timeDependentFlowOf (continuationSpaceField C V) a b :=
   funext (timeDependentFlowDiffeomorph_apply _ _ _ a b)
 
-/-- The inverse of the transition diffeomorphism from `a` to `b` is the time-dependent flow of the
-space component from `b` to `a`. -/
+/-- The inverse of the transition diffeomorphism from {lean}`a` to {lean}`b` is the time-dependent
+flow of the space component from {lean}`b` to {lean}`a`. -/
 @[simp]
 theorem continuationTransition_symm_apply (a b : ℝ) (x : M) :
     (continuationTransition C hVs a b).symm x =
@@ -573,13 +596,13 @@ variable [CompleteSpace E] [IsManifold 𝓘(ℝ, E) 1 M] [CompactSpace M] [T2Spa
   {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N] [T2Space N]
   [BoundarylessManifold J N] [IsManifold J 1 N]
 
-/-- **The transition maps of a family of fields depend smoothly on the parameter.** Let `M` be
-compact, and let `V a` be a family of vector fields on `M × ℝ`, indexed by the points `a` of a
-boundaryless manifold `N` and jointly `C^n` in the parameter and the point, with `1 ≤ n`. Let
-`φ^a_{s, t}` be the time-dependent flow of the space component of `V a` along the base trajectory
-(`TauCeti.continuationSpaceField`), which is defined at all times since `M` is compact. Then for
-all times `a₀` and `b₀` the transition maps `(a, y) ↦ φ^a_{a₀, b₀} y` are jointly `C^n` in the
-parameter and the point. -/
+/-- *The transition maps of a family of fields depend smoothly on the parameter.* Let {lean}`M` be
+compact, and let $`V(a)` be a family of vector fields on $`M \times \mathbb{R}`, indexed by the
+points $`a` of a boundaryless manifold {lean}`N` and jointly $`C^n` in the parameter and the point,
+with $`1 \le n`. Let $`\varphi^a_{s, t}` be the time-dependent flow of the space component of
+$`V(a)` along the base trajectory ({name}`TauCeti.continuationSpaceField`), which is defined at all
+times since {lean}`M` is compact. Then for all times {lean}`a₀` and {lean}`b₀` the transition maps
+$`(a, y) \mapsto \varphi^a_{a_0, b_0} y` are jointly $`C^n` in the parameter and the point. -/
 theorem contMDiff_uncurry_timeDependentFlowOf_continuationSpaceField {n : ℕ∞} (hn : 1 ≤ n)
     [IsManifold 𝓘(ℝ, E) n M] [IsManifold J n N]
     {V : N → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z}
@@ -605,12 +628,13 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
     fun z ↦ (⟨z, V z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
 include hV hX₀ hX₁ hC
 
-/-- **Moving the endpoints of the slab composes with the end flows.** Let `V` be a smooth
-continuation field from `X₀` to `X₁` at rate `C > 0`. For all sufficiently negative `a₀` and
-sufficiently positive `b₀`, and all `a ≤ a₀` and `b ≥ b₀`, the transition diffeomorphism from `a`
-to `b` is the one from `a₀` to `b₀`, preceded by the time-`(a₀ - a)` map of the flow of `X₀` and
-followed by the time-`(b - b₀)` map of the flow of `X₁`: before `a₀` and after `b₀` the space
-component of `V` along the base trajectory is `X₀` and `X₁`. -/
+/-- *Moving the endpoints of the slab composes with the end flows.* Let {lean}`V` be a smooth
+continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`. For all sufficiently negative
+$`a_0` and sufficiently positive $`b_0`, and all $`a \le a_0` and $`b \ge b_0`, the transition
+diffeomorphism from $`a` to $`b` is the one from $`a_0` to $`b_0`, preceded by the time-$`(a_0 - a)`
+map of the flow of {lean}`X₀` and followed by the time-$`(b - b_0)` map of the flow of {lean}`X₁`:
+before $`a_0` and after $`b_0` the space component of {lean}`V` along the base trajectory is
+{lean}`X₀` and {lean}`X₁`. -/
 theorem eventually_continuationTransition_apply_eq_flow :
     ∀ᶠ a₀ in atBot, ∀ᶠ b₀ in atTop, ∀ a ≤ a₀, ∀ b, b₀ ≤ b → ∀ x,
       continuationTransition C hVs a b x =

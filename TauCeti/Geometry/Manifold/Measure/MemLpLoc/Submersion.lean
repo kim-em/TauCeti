@@ -9,27 +9,30 @@ public import TauCeti.Geometry.Manifold.Measure.MemLpLoc
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.Split
 import TauCeti.MeasureTheory.Function.MemLpLoc.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `Lᵖ` functions pull back along submersions
+# Local $`L^p` functions pull back along submersions
 
-Let `M` and `N` be manifolds modelled on finite-dimensional real normed spaces, the model of `M`
-without boundary, and let `f : M → N` be `C¹` with surjective differential at every point. If
-`u : N → F` is locally `Lᵖ` (`TauCeti.MemLpLocM`), then so is `u ∘ f`
-(`TauCeti.MemLpLocM.comp_of_surjective_mfderiv`); in particular local `Lᵖ` functions, and the
-chart-measurable functions among them, pull back along `C¹` submersions
-(`TauCeti.MemLpLocM.comp_isSubmersion`). The map `f` need not be injective, proper or surjective,
-and the dimensions of `M` and `N` may differ.
+Let $`M` and $`N` be manifolds modelled on finite-dimensional real normed spaces, the model of $`M`
+without boundary, and let $`f : M \to N` be $`C^1` with surjective differential at every point. If
+$`u : N \to F` is locally $`L^p` ({name}`TauCeti.MemLpLocM`), then so is $`u \circ f`
+({forward}`TauCeti.MemLpLocM.comp_of_surjective_mfderiv`); in particular local $`L^p` functions, and
+the chart-measurable functions among them, pull back along $`C^1` submersions
+({forward}`TauCeti.MemLpLocM.comp_isSubmersion`). The map $`f` need not be injective, proper or
+surjective, and the dimensions of $`M` and $`N` may differ.
 
-Around each point, `f` reads in a chart of the maximal atlas of `M` and the preferred chart of `N`
-as a surjective linear map (`ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderiv`),
-which pulls back local `Lᵖ` classes (`TauCeti.MemLpLoc.comp_surjective`). Membership in a chart is
-local and does not depend on the chart of the maximal atlas
-(`TauCeti.memLpLoc_extend_of_forall_exists`).
+Around each point, $`f` reads in a chart of the maximal atlas of $`M` and the preferred chart of
+$`N` as a surjective linear map
+({name}`ContMDiffOn.exists_domChart_mem_maximalAtlas_of_surjective_mfderiv`), which pulls back local
+$`L^p` classes ({name}`TauCeti.MemLpLoc.comp_surjective`). Membership in a chart is local and does
+not depend on the chart of the maximal atlas ({name}`TauCeti.memLpLoc_extend_of_forall_exists`).
 
-Surjectivity of the differential cannot be dropped, even at a single point: `y ↦ y³` on `ℝ` is
-smooth with derivative `0` at `0`, and it pulls the locally `L²` function `|y|^{-1/3}` back to
-`|x|⁻¹`, which is not locally integrable.
+Surjectivity of the differential cannot be dropped, even at a single point: $`y \mapsto y^3` on
+$`\mathbb{R}` is smooth with derivative $`0` at $`0`, and it pulls the locally $`L^2` function
+$`|y|^{-1/3}` back to $`|x|^{-1}`, which is not locally integrable.
 -/
 
 public section
@@ -50,9 +53,9 @@ variable {E E' H G M N F : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
   [NormedAddCommGroup F] {p : ℝ≥0∞} {n : ℕ∞ω} {f : M → N} {u : N → F}
 
-/-- **Pullback of local `Lᵖ` functions.** If `f : M → N` is `C^n`, `1 ≤ n`, with surjective
-differential at every point, the model of `M` being boundaryless, then `u ∘ f` is locally `Lᵖ`
-whenever `u` is. -/
+/-- *Pullback of local $`L^p` functions.* If $`f : M \to N` is $`C^n`, $`1 \le n`, with surjective
+differential at every point, the model of {lean}`M` being boundaryless, then $`u \circ f` is locally
+$`L^p` whenever {lean}`u` is. -/
 theorem MemLpLocM.comp_of_surjective_mfderiv (hu : MemLpLocM J p u) (hf : ContMDiff I J n f)
     (hn : 1 ≤ n) (hs : ∀ x, Surjective (mfderiv I J f x)) : MemLpLocM I p (u ∘ f) := by
   replace hf := hf.of_le hn
@@ -77,9 +80,9 @@ theorem MemLpLocM.comp_of_surjective_mfderiv (hu : MemLpLocM J p u) (hf : ContMD
     exact (extChartAt J (f y)).map_source (hsrc z hz)
   · simp only [comp_apply, ← hAeq z hz, (extChartAt J (f y)).left_inv (hsrc z hz)]
 
-/-- **Pullback along a submersion.** A `C^n` submersion, `1 ≤ n`, between manifolds modelled on
+/-- *Pullback along a submersion.* A $`C^n` submersion, $`1 \le n`, between manifolds modelled on
 finite-dimensional real normed spaces, the model of the source being boundaryless, pulls locally
-`Lᵖ` functions back to locally `Lᵖ` functions. -/
+$`L^p` functions back to locally $`L^p` functions. -/
 theorem MemLpLocM.comp_isSubmersion (hu : MemLpLocM J p u) (hf : Manifold.IsSubmersion I J n f)
     (hn : 1 ≤ n) : MemLpLocM I p (u ∘ f) :=
   hu.comp_of_surjective_mfderiv hf.contMDiff hn

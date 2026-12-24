@@ -10,51 +10,57 @@ import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.DiscreteSubset
 import TauCeti.Geometry.Manifold.ExtChartAt.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coincidences of two maps with disjoint tangent ranges are isolated
 
-Let `f : N₀ → M` and `g : N₁ → M` be maps of manifolds, where `N₀` and `N₁` are modelled on
-finite-dimensional spaces over a complete field. A **coincidence** of `f` and `g` is a pair
-`(a, b)` with `f a = g b`, a point of the fibre product of `f` and `g`. When `f` and `g` are
-embeddings these are the intersection points of their images, such as the intersection points of
-two Lagrangian submanifolds, which generate their Floer complex.
+Let $`f : N_0 \to M` and $`g : N_1 \to M` be maps of manifolds, where $`N_0` and $`N_1` are modelled
+on finite-dimensional spaces over a complete field. A *coincidence* of $`f` and $`g` is a pair
+$`(a, b)` with $`f(a) = g(b)`, a point of the fibre product of $`f` and $`g`. When $`f` and $`g` are
+embeddings these are the intersection points of their images, such as the intersection points of two
+Lagrangian submanifolds, which generate their Floer complex.
 
-If both differentials `df_a` and `dg_b` are injective and their ranges meet only in `0`, then the
-coincidence `(a, b)` is isolated: no other pair `(a', b')` close to `(a, b)` is a coincidence
-(`TauCeti.eventually_apply_ne_apply_of_disjoint_range_mfderiv`). For maps with injective
-differentials whose dimensions add up to that of a finite-dimensional `M`, as for two Lagrangian
-immersions, these conditions say that the ranges of `df_a` and `dg_b` are complementary, which is
-then the same as `f` and `g` meeting transversally at `(a, b)`. In general, transversality only
-asks the two ranges to span the tangent space of `M`, and does not imply that they are disjoint.
+If both differentials $`df_a` and $`dg_b` are injective and their ranges meet only in $`0`, then the
+coincidence $`(a, b)` is isolated: no other pair $`(a', b')` close to $`(a, b)` is a coincidence
+({forward}`TauCeti.eventually_apply_ne_apply_of_disjoint_range_mfderiv`). For maps with injective
+differentials whose dimensions add up to that of a finite-dimensional $`M`, as for two Lagrangian
+immersions, these conditions say that the ranges of $`df_a` and $`dg_b` are complementary, which is
+then the same as $`f` and $`g` meeting transversally at $`(a, b)`. In general, transversality only
+asks the two ranges to span the tangent space of $`M`, and does not imply that they are disjoint.
 
-The proof reads `f` and `g` in extended charts at `a`, `b` and at the common value `f a = g b`.
-The difference `(x, y) ↦ φ (f (φ₀⁻¹ x)) - φ (g (φ₁⁻¹ y))` of the coordinate expressions has the
-derivative `(u, v) ↦ df_a u - dg_b v` within the product of the ranges of the models, and this
-derivative is injective. An injective linear map out of a finite-dimensional space is bounded
-below, so the difference does not vanish at points other than `(φ₀ a, φ₁ b)` close to it
-(`HasFDerivWithinAt.eventually_ne`). The argument is carried out within the ranges of the models
-with corners, so `N₀` and `N₁` may have boundary or corners, and no smoothness beyond
-differentiability at `a` and `b` is used. This is the coincidence counterpart of
-`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`, the fixed points of a self-map being
-its coincidences with the identity.
+The proof reads $`f` and $`g` in extended charts at $`a`, $`b` and at the common value
+$`f(a) = g(b)`. The difference
+$`(x, y) \mapsto \varphi(f(\varphi_0^{-1}(x))) - \varphi(g(\varphi_1^{-1}(y)))` of the coordinate
+expressions has the derivative $`(u, v) \mapsto df_a u - dg_b v` within the product of the ranges of
+the models, and this derivative is injective. An injective linear map out of a finite-dimensional
+space is bounded below, so the difference does not vanish at points other than
+$`(\varphi_0 a, \varphi_1 b)` close to it ({name}`HasFDerivWithinAt.eventually_ne`). The argument is
+carried out within the ranges of the models with corners, so $`N_0` and $`N_1` may have boundary or
+corners, and no smoothness beyond differentiability at $`a` and $`b` is used. This is the
+coincidence counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint")}`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`,
+the fixed points of a self-map being its coincidences with the identity.
 
 Consequently a compact set of such coincidences is discrete, hence finite
-(`IsCompact.finite_of_disjoint_range_mfderiv`), and two continuous maps of compact manifolds which
-meet in this way at each of their coincidences have only finitely many of them
-(`TauCeti.finite_setOf_apply_eq_apply_of_disjoint_range_mfderiv`).
+({forward}`IsCompact.finite_of_disjoint_range_mfderiv`), and two continuous maps of compact
+manifolds which meet in this way at each of their coincidences have only finitely many of them
+({forward}`TauCeti.finite_setOf_apply_eq_apply_of_disjoint_range_mfderiv`).
 
 ## Main results
 
-* `TauCeti.eventually_apply_ne_apply_of_disjoint_range_mfderiv`: a coincidence of two maps with
-  injective differentials whose ranges meet only in `0` is isolated among the coincidences.
-* `IsCompact.finite_of_disjoint_range_mfderiv`: a compact set of such coincidences is finite.
-* `TauCeti.finite_setOf_apply_eq_apply_of_disjoint_range_mfderiv`: two continuous maps of compact
-  manifolds meeting in this way at every coincidence have finitely many coincidences.
+* {forward}`TauCeti.eventually_apply_ne_apply_of_disjoint_range_mfderiv`: a coincidence of two maps
+  with injective differentials whose ranges meet only in $`0` is isolated among the coincidences.
+* {forward}`IsCompact.finite_of_disjoint_range_mfderiv`: a compact set of such coincidences is
+  finite.
+* {forward}`TauCeti.finite_setOf_apply_eq_apply_of_disjoint_range_mfderiv`: two continuous maps of
+  compact manifolds meeting in this way at every coincidence have finitely many coincidences.
 
 ## References
 
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §5
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §5
   (transversality), and Chapter 2, §4 (transverse intersections of complementary dimension in a
   compact manifold are finite).
 -/
@@ -77,11 +83,11 @@ namespace TauCeti
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E₀] [FiniteDimensional 𝕜 E₁]
 
-/-- **Coincidences with disjoint tangent ranges are isolated.** Let `f : N₀ → M` and
-`g : N₁ → M` be maps of manifolds modelled on finite-dimensional spaces over a complete field,
-with `f a = g b`. If the differentials `df_a` and `dg_b` are injective and their ranges meet only
-in `0`, then no pair `(a', b') ≠ (a, b)` close to `(a, b)` satisfies `f a' = g b'`. The manifolds
-`N₀` and `N₁` may have boundary or corners. -/
+/-- *Coincidences with disjoint tangent ranges are isolated.* Let $`f : N_0 \to M` and
+$`g : N_1 \to M` be maps of manifolds modelled on finite-dimensional spaces over a complete field,
+with {lean}`f a = g b`. If the differentials $`df_a` and $`dg_b` are injective and their ranges meet
+only in $`0`, then no pair $`(a', b') \ne (a, b)` close to $`(a, b)` satisfies $`f(a') = g(b')`. The
+manifolds {lean}`N₀` and {lean}`N₁` may have boundary or corners. -/
 theorem eventually_apply_ne_apply_of_disjoint_range_mfderiv {a : N₀} {b : N₁} (hab : f a = g b)
     (hf : Injective (mfderiv I₀ I f a)) (hg : Injective (mfderiv I₁ I g b))
     (hfg : Disjoint (LinearMap.range (mfderiv I₀ I f a).toLinearMap)
@@ -134,11 +140,11 @@ theorem eventually_apply_ne_apply_of_disjoint_range_mfderiv {a : N₀} {b : N₁
   apply hp
   simp only [φ₀.left_inv hps.1, φ₁.left_inv hps.2, hfg, sub_self]
 
-/-- **Finiteness of compact sets of coincidences with disjoint tangent ranges.** Let
-`f : N₀ → M` and `g : N₁ → M` be maps of manifolds modelled on finite-dimensional spaces over a
-complete field. A compact set of coincidences `(a, b)`, `f a = g b`, at each of which `df_a` and
-`dg_b` are injective with ranges meeting only in `0`, is finite, since each of its points is
-isolated among the coincidences. -/
+/-- *Finiteness of compact sets of coincidences with disjoint tangent ranges.* Let $`f : N_0 \to M`
+and $`g : N_1 \to M` be maps of manifolds modelled on finite-dimensional spaces over a complete
+field. A compact set of coincidences $`(a, b)`, $`f(a) = g(b)`, at each of which $`df_a` and $`dg_b`
+are injective with ranges meeting only in $`0`, is finite, since each of its points is isolated
+among the coincidences. -/
 theorem _root_.IsCompact.finite_of_disjoint_range_mfderiv {s : Set (N₀ × N₁)} (hs : IsCompact s)
     (hsfg : ∀ p ∈ s, f p.1 = g p.2)
     (hf : ∀ p ∈ s, Injective (mfderiv I₀ I f p.1)) (hg : ∀ p ∈ s, Injective (mfderiv I₁ I g p.2))
@@ -149,11 +155,11 @@ theorem _root_.IsCompact.finite_of_disjoint_range_mfderiv {s : Set (N₀ × N₁
     (eventually_apply_ne_apply_of_disjoint_range_mfderiv (hsfg p hp) (hf p hp) (hg p hp)
       (hfg p hp)).mono fun q hq hqs ↦ hq (hsfg q hqs)
 
-/-- **Finiteness of coincidences with disjoint tangent ranges.** Let `f : N₀ → M` and
-`g : N₁ → M` be continuous maps from compact manifolds, modelled on finite-dimensional spaces over
-a complete field, to a Hausdorff manifold. If at every coincidence `f a = g b` the differentials
-`df_a` and `dg_b` are injective with ranges meeting only in `0`, then there are only finitely many
-coincidences. -/
+/-- *Finiteness of coincidences with disjoint tangent ranges.* Let $`f : N_0 \to M` and
+$`g : N_1 \to M` be continuous maps from compact manifolds, modelled on finite-dimensional spaces
+over a complete field, to a Hausdorff manifold. If at every coincidence $`f(a) = g(b)` the
+differentials $`df_a` and $`dg_b` are injective with ranges meeting only in $`0`, then there are
+only finitely many coincidences. -/
 theorem finite_setOf_apply_eq_apply_of_disjoint_range_mfderiv [CompactSpace N₀] [CompactSpace N₁]
     [T2Space M] (hfc : Continuous f) (hgc : Continuous g)
     (hf : ∀ a b, f a = g b → Injective (mfderiv I₀ I f a))

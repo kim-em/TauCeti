@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Algebra.Monoid
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-space charts for a manifold with no boundary
@@ -21,38 +24,61 @@ both directions are smooth at every regularity. The smooth identity homomorphism
 constructions over a vector-space model be transported back to their original models, and
 supply the native Lie-algebra comparison.
 
-The construction uses `TauCeti.BoundarylessModel`, preserving its carrier and topology.
-`TauCeti.BoundarylessModel.interiorChartedSpace` explicitly selects the extended atlas on this
-copy; the original manifold retains its atlas.
+The construction uses {name}`TauCeti.BoundarylessModel`, preserving its carrier and topology.
+{forward}`TauCeti.BoundarylessModel.interiorChartedSpace` explicitly selects the extended atlas on
+this copy; the original manifold retains its atlas.
 
 ## Main results
 
-* `TauCeti.BoundarylessModel.interiorChart`, `interiorChart_toPartialEquiv`, and
-  `interiorChart_source`, `interiorChart_apply`, `interiorChart_symm_apply`, and
-  `interiorChart_target`: the transported chart and its coordinates, source and target.
-* `TauCeti.BoundarylessModel.interiorChartedSpace`: the vector-space atlas constructor.
-* `TauCeti.BoundarylessModel.interior_atlas_eq`, `interiorChartAt_eq`,
-  `interiorChartAt_apply`, and `interiorChartAt_symm_apply`: its chosen-chart equations.
-* `TauCeti.BoundarylessModel.interiorChart_eq_chart` and `interiorChartedSpace_eq`:
+* {forward}`TauCeti.BoundarylessModel.interiorChart`,
+  {forward (full := TauCeti.BoundarylessModel.interiorChart_toPartialEquiv)}`interiorChart_toPartialEquiv`,
+  and {forward (full := TauCeti.BoundarylessModel.interiorChart_source)}`interiorChart_source`,
+  {forward (full := TauCeti.BoundarylessModel.interiorChart_apply)}`interiorChart_apply`,
+  {forward (full := TauCeti.BoundarylessModel.interiorChart_symm_apply)}`interiorChart_symm_apply`,
+  and {forward (full := TauCeti.BoundarylessModel.interiorChart_target)}`interiorChart_target`: the
+  transported chart and its coordinates, source and target.
+* {forward}`TauCeti.BoundarylessModel.interiorChartedSpace`: the vector-space atlas constructor.
+* {forward}`TauCeti.BoundarylessModel.interior_atlas_eq`,
+  {forward (full := TauCeti.BoundarylessModel.interiorChartAt_eq)}`interiorChartAt_eq`,
+  {forward (full := TauCeti.BoundarylessModel.interiorChartAt_apply)}`interiorChartAt_apply`, and
+  {forward (full := TauCeti.BoundarylessModel.interiorChartAt_symm_apply)}`interiorChartAt_symm_apply`:
+  its chosen-chart equations.
+* {forward}`TauCeti.BoundarylessModel.interiorChart_eq_chart` and
+  {forward (full := TauCeti.BoundarylessModel.interiorChartedSpace_eq)}`interiorChartedSpace_eq`:
   comparison with the chosen atlas for globally boundaryless models.
-* `TauCeti.BoundarylessModel.instIsManifoldInteriorChartedSpace`: preservation of regularity.
-* `TauCeti.BoundarylessModel.interiorExtChartAt_eq`: the preferred extended-chart comparison.
-* `TauCeti.BoundarylessModel.interiorDiffeomorph`, `coe_interiorDiffeomorph`, and
-  `coe_interiorDiffeomorph_symm`: the identity diffeomorphism and its coercion laws.
-* `TauCeti.BoundarylessModel.interiorLieGroup` and `interiorLieAddGroup`: transport of
-  smooth group operations at every regularity.
-* `TauCeti.BoundarylessModel.toInteriorModelHom`, `fromInteriorModelHom`,
-  `toInteriorModelAddHom`, and `fromInteriorModelAddHom`: the smooth identity morphisms.
-* `TauCeti.BoundarylessModel.coe_toInteriorModelHom`, `coe_fromInteriorModelHom`,
-  `coe_toInteriorModelAddHom`, and `coe_fromInteriorModelAddHom`: their coercion laws.
-* `TauCeti.BoundarylessModel.fromInteriorModelHom_comp_toInteriorModelHom`,
-  `toInteriorModelHom_comp_fromInteriorModelHom`,
-  `fromInteriorModelAddHom_comp_toInteriorModelAddHom`, and
-  `toInteriorModelAddHom_comp_fromInteriorModelAddHom`: the inverse composition identities.
+* {forward}`TauCeti.BoundarylessModel.instIsManifoldInteriorChartedSpace`: preservation of
+  regularity.
+* {forward}`TauCeti.BoundarylessModel.interiorExtChartAt_eq`: the preferred extended-chart
+  comparison.
+* {forward}`TauCeti.BoundarylessModel.interiorDiffeomorph`,
+  {forward (full := TauCeti.BoundarylessModel.coe_interiorDiffeomorph)}`coe_interiorDiffeomorph`,
+  and
+  {forward (full := TauCeti.BoundarylessModel.coe_interiorDiffeomorph_symm)}`coe_interiorDiffeomorph_symm`:
+  the identity diffeomorphism and its coercion laws.
+* {forward}`TauCeti.BoundarylessModel.interiorLieGroup` and
+  {forward (full := TauCeti.BoundarylessModel.interiorLieAddGroup)}`interiorLieAddGroup`: transport
+  of smooth group operations at every regularity.
+* {forward}`TauCeti.BoundarylessModel.toInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.fromInteriorModelHom)}`fromInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.toInteriorModelAddHom)}`toInteriorModelAddHom`, and
+  {forward (full := TauCeti.BoundarylessModel.fromInteriorModelAddHom)}`fromInteriorModelAddHom`:
+  the smooth identity morphisms.
+* {forward}`TauCeti.BoundarylessModel.coe_toInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.coe_fromInteriorModelHom)}`coe_fromInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.coe_toInteriorModelAddHom)}`coe_toInteriorModelAddHom`,
+  and
+  {forward (full := TauCeti.BoundarylessModel.coe_fromInteriorModelAddHom)}`coe_fromInteriorModelAddHom`:
+  their coercion laws.
+* {forward}`TauCeti.BoundarylessModel.fromInteriorModelHom_comp_toInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.toInteriorModelHom_comp_fromInteriorModelHom)}`toInteriorModelHom_comp_fromInteriorModelHom`,
+  {forward (full := TauCeti.BoundarylessModel.fromInteriorModelAddHom_comp_toInteriorModelAddHom)}`fromInteriorModelAddHom_comp_toInteriorModelAddHom`,
+  and
+  {forward (full := TauCeti.BoundarylessModel.toInteriorModelAddHom_comp_fromInteriorModelAddHom)}`toInteriorModelAddHom_comp_fromInteriorModelAddHom`:
+  the inverse composition identities.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 1 (Smooth Manifolds), section Smooth Structures, Proposition 1.17, pp.13–14.
 -/
 

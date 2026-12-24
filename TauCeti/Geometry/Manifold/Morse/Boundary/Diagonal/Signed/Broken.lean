@@ -9,95 +9,109 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CupProduct
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 import TauCeti.Data.Set.Card
 import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken Y-flow lines with signs and the Leibniz rule of the integral Morse cup product
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and orientation data `𝔬₀`, `𝔬₁` and `𝔬₂`.
-The integral Morse diagonal `Δ` (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`) counts
-with signs the Y-flow lines from a critical point `p` of `f₀` to critical points `q` of `f₁` and
-`r` of `f₂`, recorded by their vertices in the Y-slices
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. This file is the integral counterpart of the algebraic
-half of `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`: it reduces the Leibniz rule of
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+Morse–Smale pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and orientation data
+$`\mathfrak{o}_0`, $`\mathfrak{o}_1` and $`\mathfrak{o}_2`. The integral Morse diagonal $`\Delta`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`) counts with signs the Y-flow lines
+from a critical point $`p` of $`f_0` to critical points $`q` of $`f_1` and $`r` of $`f_2`, recorded
+by their vertices in the Y-slices $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`. This file is
+the integral counterpart of the algebraic half of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`: it reduces the Leibniz rule of
 the integral cup product to signed counts of broken Y-flow lines.
 
-**The Koszul tensor differential.** The boundary of the tensor product of the Morse complexes of
-`f₁` and `f₂` is `∂₁ ⊗ 1 + ε₁ ⊗ ∂₂`, where `ε₁` multiplies a critical point `q` of `f₁` by the
-Koszul sign `(-1) ^ ind q`, as for the Morse complex of a product
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`):
-`∂ (q ⊗ r) = ∂q ⊗ r + (-1) ^ ind q q ⊗ ∂r`.
+*The Koszul tensor differential.* The boundary of the tensor product of the Morse complexes of
+$`f_1` and $`f_2` is $`\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2`, where
+$`\varepsilon_1` multiplies a critical point $`q` of $`f_1` by the Koszul sign
+$`(-1)^{\operatorname{ind}(q)}`, as for the Morse complex of a product
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`):
+$`\partial(q \otimes r) = \partial q \otimes r + (-1)^{\operatorname{ind}(q)} \, q \otimes \partial r`.
 
-**Defects.** Whether `Δ` is a chain map can be read off the coefficients alone. The defect
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect` at `(p, q, r)` is the integer
-coefficient of `q ⊗ r` in `Δ (∂₀ p) - (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) (Δ p)`, written through the coefficients
-of the integral Morse boundaries and diagonal, and `Δ` is a chain map over a commutative ring `R`
-exactly when all the defects vanish in `R`
-(`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-This form needs no transversality; it is how the chain-map identity of a product manifold is
-reduced to those of its factors in `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`.
+*Defects.* Whether $`\Delta` is a chain map can be read off the coefficients alone. The defect
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect` at $`(p, q, r)` is the integer
+coefficient of $`q \otimes r` in
+$`\Delta(\partial_0 p) - (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2)(\Delta p)`,
+written through the coefficients of the integral Morse boundaries and diagonal, and $`\Delta` is a
+chain map over a commutative ring $`R` exactly when all the defects vanish in $`R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect)}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). This form needs no transversality; it is
+how the chain-map identity of a product manifold is reduced to those of its factors in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`.
 
-**Broken Y-flow lines with signs.** For `ind p = ind q + ind r + 1`, the Y-flow lines broken along
-one edge are the points of the sets `TauCeti.morseRootBrokenDiagonalSet`,
-`TauCeti.morseFirstLeafBrokenDiagonalSet` and `TauCeti.morseSecondLeafBrokenDiagonalSet` of the
-Y-slices. Each carries the product of the sign of its trajectory
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign`) and of the sign of its Y-flow line
-(`TauCeti.IsAdaptedPseudoGradient.morseYSign`):
-`TauCeti.IsAdaptedPseudoGradient.morseRootBrokenDiagonalSign`,
-`TauCeti.IsAdaptedPseudoGradient.morseFirstLeafBrokenDiagonalSign` and
-`TauCeti.IsAdaptedPseudoGradient.morseSecondLeafBrokenDiagonalSign`. When the Y-slices with
-`ind p = ind q + ind r` are finite, the sums of these signs are the `(q, r)`-coefficients of
-`Δ (∂₀ p)`, of `(∂₁ ⊗ 1) (Δ p)` and of `(1 ⊗ ∂₂) (Δ p)`, with coefficients in any commutative ring.
-So `Δ` is a chain map, `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, exactly when for all `p`, `q` and `r`
+*Broken Y-flow lines with signs.* For
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`, the Y-flow lines
+broken along one edge are the points of the sets {name}`TauCeti.morseRootBrokenDiagonalSet`,
+{name}`TauCeti.morseFirstLeafBrokenDiagonalSet` and {name}`TauCeti.morseSecondLeafBrokenDiagonalSet`
+of the Y-slices. Each carries the product of the sign of its trajectory
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign`) and of the sign of its Y-flow line
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSign`):
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseRootBrokenDiagonalSign`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseFirstLeafBrokenDiagonalSign` and
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseSecondLeafBrokenDiagonalSign`. When the Y-slices with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite, the sums of
+these signs are the $`(q, r)`-coefficients of $`\Delta(\partial_0 p)`, of
+$`(\partial_1 \otimes 1)(\Delta p)` and of $`(1 \otimes \partial_2)(\Delta p)`, with coefficients in
+any commutative ring. So $`\Delta` is a chain map,
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+exactly when for all $`p`, $`q` and $`r`
 
-`Σ root - Σ first leaf - (-1) ^ ind q Σ second leaf = 0`
+$`\sum \text{root} - \sum \text{first leaf} - (-1)^{\operatorname{ind}(q)} \sum \text{second leaf} = 0`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`). The
-geometric half, that the broken Y-flow lines are the oriented ends of the compactified
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`).
+The geometric half, that the broken Y-flow lines are the oriented ends of the compactified
 one-dimensional spaces of Y-flow lines so that these sums vanish, is proved in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.ChainMap`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.ChainMap`.
 
-**The integral cup product.** For the integral cup product
-`a ∪ b = (a ⊗ b) ∘ Δ` (`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct`) and the coboundary
-`δa = a ∘ ∂`, the Leibniz rule
+*The integral cup product.* For the integral cup product $`a \cup b = (a \otimes b) \circ \Delta`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct`) and the coboundary
+$`\delta a = a \circ \partial`, the Leibniz rule
 
-`δ(a ∪ b) = δa ∪ b + (a ∘ ε₁) ∪ δb`
+$`\delta(a \cup b) = \delta a \cup b + (a \circ \varepsilon_1) \cup \delta b`
 
-holds for all `a` and `b` exactly when `Δ` is a chain map
-(`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`), hence
-exactly when the signed counts of broken Y-flow lines vanish
-(`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`).
+holds for all $`a` and $`b` exactly when $`\Delta` is a chain map
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`),
+hence exactly when the signed counts of broken Y-flow lines vanish
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseDiagonalDefect`: the defect of the chain-map identity of the integral Morse diagonal.
-* `morseRootBrokenDiagonalSign`, `morseFirstLeafBrokenDiagonalSign`,
-  `morseSecondLeafBrokenDiagonalSign`: the signs of the Y-flow lines broken at the root, at the
-  first leaf and at the second leaf.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect)}`signedMorseDiagonalDefect`:
+  the defect of the chain-map identity of the integral Morse diagonal.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseRootBrokenDiagonalSign)}`morseRootBrokenDiagonalSign`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseFirstLeafBrokenDiagonalSign)}`morseFirstLeafBrokenDiagonalSign`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseSecondLeafBrokenDiagonalSign)}`morseSecondLeafBrokenDiagonalSign`:
+  the signs of the Y-flow lines broken at the root, at the first leaf and at the second leaf.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect`: the integral
-  diagonal is a chain map exactly when its defects vanish.
-* `finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_apply`,
-  `finsuppTensorFinsupp'_rTensor_signedMorseBoundary_signedMorseDiagonalMap_single_apply`,
-  `finsuppTensorFinsupp'_map_signEquiv_signedMorseBoundary_signedMorseDiagonalMap_single_apply`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect)}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect`:
+  the integral diagonal is a chain map exactly when its defects vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_apply)}`finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_apply`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finsuppTensorFinsupp'_rTensor_signedMorseBoundary_signedMorseDiagonalMap_single_apply)}`finsuppTensorFinsupp'_rTensor_signedMorseBoundary_signedMorseDiagonalMap_single_apply`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finsuppTensorFinsupp'_map_signEquiv_signedMorseBoundary_signedMorseDiagonalMap_single_apply)}`finsuppTensorFinsupp'_map_signEquiv_signedMorseBoundary_signedMorseDiagonalMap_single_apply`:
   the three terms of the chain-map identity count broken Y-flow lines with signs.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`: the integral diagonal is a chain map
-  for the Koszul tensor differential exactly when the signed counts of broken Y-flow lines vanish.
-* `signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`: the Leibniz rule of the integral cup
-  product holds exactly when the signed counts of broken Y-flow lines vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff)}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`:
+  the integral diagonal is a chain map for the Koszul tensor differential exactly when the signed
+  counts of broken Y-flow lines vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff`:
+  the Leibniz rule of the integral cup product holds exactly when the signed counts of broken Y-flow
+  lines vanish.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (signed counts of broken trajectories).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 and Appendix A (the Morse cup product from Y-flow lines and its
   Leibniz rule with signs).
 -/
@@ -124,10 +138,11 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (𝔬₀ : MorseOrientation f₀ X₀)
   (𝔬₁ : MorseOrientation f₁ X₁) (𝔬₂ : MorseOrientation f₂ X₂)
 
-/-- The **sign of a Y-flow line broken at the root** `x = (p', z, y)` from `p` to `q` and `r`: the
-product of the sign of the trajectory of `X₀` from `p` to `p'` through `z` and the sign of the
-Y-flow line from `p'` to `q` and `r` with vertex `y`, when `ind p = ind p' + 1` and
-`ind p' = ind q + ind r`, and `0` otherwise. -/
+/-- The *sign of a Y-flow line broken at the root* $`x = (p', z, y)` from {lean}`p` to {lean}`q` and
+{lean}`r`: the product of the sign of the trajectory of {lean}`X₀` from {lean}`p` to $`p'` through
+$`z` and the sign of the Y-flow line from $`p'` to {lean}`q` and {lean}`r` with vertex $`y`, when
+$`\operatorname{ind}(p) = \operatorname{ind}(p') + 1` and
+$`\operatorname{ind}(p') = \operatorname{ind}(q) + \operatorname{ind}(r)`, and $`0` otherwise. -/
 noncomputable def morseRootBrokenDiagonalSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (x : criticalPoints 𝓘(ℝ, E) f₀ × M × M) : ℤ :=
@@ -140,10 +155,11 @@ noncomputable def morseRootBrokenDiagonalSign (p : criticalPoints 𝓘(ℝ, E) f
         (𝔬₁.orientation q) (𝔬₂.orientation r) h.2 x.2.2
   else 0
 
-/-- The **sign of a Y-flow line broken at the first leaf** `x = (q', y, z)` from `p` to `q` and
-`r`: the product of the sign of the Y-flow line from `p` to `q'` and `r` with vertex `y` and the
-sign of the trajectory of `X₁` from `q'` to `q` through `z`, when `ind p = ind q' + ind r` and
-`ind q' = ind q + 1`, and `0` otherwise. -/
+/-- The *sign of a Y-flow line broken at the first leaf* $`x = (q', y, z)` from {lean}`p` to
+{lean}`q` and {lean}`r`: the product of the sign of the Y-flow line from {lean}`p` to $`q'` and
+{lean}`r` with vertex $`y` and the sign of the trajectory of {lean}`X₁` from $`q'` to {lean}`q`
+through $`z`, when $`\operatorname{ind}(p) = \operatorname{ind}(q') + \operatorname{ind}(r)` and
+$`\operatorname{ind}(q') = \operatorname{ind}(q) + 1`, and $`0` otherwise. -/
 noncomputable def morseFirstLeafBrokenDiagonalSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (x : criticalPoints 𝓘(ℝ, E) f₁ × M × M) : ℤ :=
@@ -156,10 +172,11 @@ noncomputable def morseFirstLeafBrokenDiagonalSign (p : criticalPoints 𝓘(ℝ,
         x.2.2
   else 0
 
-/-- The **sign of a Y-flow line broken at the second leaf** `x = (r', y, z)` from `p` to `q` and
-`r`: the product of the sign of the Y-flow line from `p` to `q` and `r'` with vertex `y` and the
-sign of the trajectory of `X₂` from `r'` to `r` through `z`, when `ind p = ind q + ind r'` and
-`ind r' = ind r + 1`, and `0` otherwise. -/
+/-- The *sign of a Y-flow line broken at the second leaf* $`x = (r', y, z)` from {lean}`p` to
+{lean}`q` and {lean}`r`: the product of the sign of the Y-flow line from {lean}`p` to {lean}`q` and
+$`r'` with vertex $`y` and the sign of the trajectory of {lean}`X₂` from $`r'` to {lean}`r` through
+$`z`, when $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r')` and
+$`\operatorname{ind}(r') = \operatorname{ind}(r) + 1`, and $`0` otherwise. -/
 noncomputable def morseSecondLeafBrokenDiagonalSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (x : criticalPoints 𝓘(ℝ, E) f₂ × M × M) : ℤ :=
@@ -256,12 +273,14 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (𝔬₀ : MorseOrientation f₀ X₀)
   (𝔬₁ : MorseOrientation f₁ X₁) (𝔬₂ : MorseOrientation f₂ X₂)
 
-/-- The **defect of the chain-map identity** of the integral Morse diagonal at critical points `p`,
-`q` and `r` of `f₀`, `f₁` and `f₂`: the integer coefficient of `q ⊗ r` in
-`Δ (∂₀ p) - (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) (Δ p)`, for the Koszul sign `ε₁ : q ↦ (-1) ^ ind q • q`. It is
-expressed through the coefficients of the integral Morse boundaries and diagonal alone, and the
-diagonal is a chain map over a commutative ring `R` exactly when all the defects vanish in `R`
-(`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect`). -/
+/-- The *defect of the chain-map identity* of the integral Morse diagonal at critical points
+{lean}`p`, {lean}`q` and {lean}`r` of {lean}`f₀`, {lean}`f₁` and {lean}`f₂`: the integer coefficient
+of $`q \otimes r` in
+$`\Delta(\partial_0 p) - (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2)(\Delta p)`, for
+the Koszul sign $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q`. It is expressed through
+the coefficients of the integral Morse boundaries and diagonal alone, and the diagonal is a chain
+map over a commutative ring $`R` exactly when all the defects vanish in $`R`
+({forward}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect`). -/
 noncomputable def signedMorseDiagonalDefect (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) : ℤ :=
   ∑ᶠ p', hX₀.signedMorseBoundaryCoeff 𝔬₀ p p' *
@@ -287,7 +306,8 @@ theorem signedMorseDiagonalDefect_def (p : criticalPoints 𝓘(ℝ, E) f₀)
 
 variable {hX₀ hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂}
 
-/-- **The defect vanishes for index reasons** unless `ind p = ind q + ind r + 1`: each of its terms
+/-- *The defect vanishes for index reasons* unless
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`: each of its terms
 composes a boundary coefficient, which vanishes unless it lowers the index by one, with a diagonal
 coefficient, which vanishes unless it preserves the total index. -/
 theorem signedMorseDiagonalDefect_eq_zero_of_morseIndex_ne {p : criticalPoints 𝓘(ℝ, E) f₀}
@@ -319,8 +339,9 @@ theorem signedMorseDiagonalDefect_eq_zero_of_morseIndex_ne {p : criticalPoints �
 variable (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
   (hf₂ : IsMorse 𝓘(ℝ, E) f₂) {R : Type*} [CommRing R]
 
-/-- The coefficient of `q ⊗ r` in `Δ (∂₀ p)` minus that in `(∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) (Δ p)` is the
-defect `signedMorseDiagonalDefect`, cast to the ring of coefficients. -/
+/-- The coefficient of $`q \otimes r` in $`\Delta(\partial_0 p)` minus that in
+$`(\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2)(\Delta p)` is the defect
+{name}`signedMorseDiagonalDefect`, cast to the ring of coefficients. -/
 theorem finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_apply_sub
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) :
@@ -348,13 +369,14 @@ theorem finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_
     signedMorseBoundary_single_apply, Finsupp.single_apply]
   ring
 
-/-- **The integral Morse diagonal is a chain map exactly when its defects vanish.** Over a
-commutative ring `R`, the integral Morse diagonal `Δ` satisfies `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`,
-for the Koszul sign `ε₁ : q ↦ (-1) ^ ind q • q`, exactly when the integer defect
-`signedMorseDiagonalDefect` vanishes in `R` at all critical points `p`, `q` and `r`. In
-particular, if the integer defects vanish, then the diagonal is a chain map over every commutative
-ring. Unlike `signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`, this needs neither
-transversality nor finiteness of the Y-slices. -/
+/-- *The integral Morse diagonal is a chain map exactly when its defects vanish.* Over a commutative
+ring {lean}`R`, the integral Morse diagonal $`\Delta` satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+for the Koszul sign $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q`, exactly when the
+integer defect {name}`signedMorseDiagonalDefect` vanishes in {lean}`R` at all critical points $`p`,
+$`q` and $`r`. In particular, if the integer defects vanish, then the diagonal is a chain map over
+every commutative ring. Unlike {forward}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff`,
+this needs neither transversality nor finiteness of the Y-slices. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalDefect :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R =
         ((hX₁.signedMorseBoundary 𝔬₁ hf₁ R).rTensor (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) +
@@ -392,8 +414,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
       manifoldMorseIndex 𝓘(ℝ, E) f₁ q + manifoldMorseIndex 𝓘(ℝ, E) f₂ r →
     (hX₀.morseYSlice hX₁ hX₂ p q r).Finite)
 
-/-- When `ind p = ind q + ind r` and the Y-slice is finite, the coefficient of the integral Morse
-diagonal is the sum of the signs over the Y-slice, written with the index condition inside. -/
+/-- When $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)` and the Y-slice is
+finite, the coefficient of the integral Morse diagonal is the sum of the signs over the Y-slice,
+written with the index condition inside. -/
 private theorem signedMorseDiagonalCoeff_eq_finsum_mem {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
     (hpqr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
@@ -409,10 +432,11 @@ private theorem signedMorseDiagonalCoeff_eq_finsum_mem {p : criticalPoints 𝓘(
   exact finsum_mem_congr rfl fun _ _ ↦ by rw [dite_eq_left hpqr]
 
 include h₀ hS in
-/-- **`Δ ∘ ∂₀` counts Y-flow lines broken at the root with signs.** When the Y-slices with
-`ind p' = ind q + ind r` are finite, the `(q, r)`-coefficient of the integral Morse diagonal of the
-integral Morse boundary of `p` is the sum of the signs of the Y-flow lines from `p` to `q` and `r`
-broken at the root. -/
+/-- *$`\Delta \circ \partial_0` counts Y-flow lines broken at the root with signs.* When the
+Y-slices with $`\operatorname{ind}(p') = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite,
+the $`(q, r)`-coefficient of the integral Morse diagonal of the integral Morse boundary of {lean}`p`
+is the sum of the signs of the Y-flow lines from {lean}`p` to {lean}`q` and {lean}`r` broken at the
+root. -/
 theorem finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_apply
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) :
@@ -444,9 +468,11 @@ theorem finsuppTensorFinsupp'_signedMorseDiagonalMap_signedMorseBoundary_single_
   rw [morseRootBrokenDiagonalSign_of_morseIndex_eq hpp hpqr, dite_eq_left hpp, dite_eq_left hpqr]
 
 include h₁ hS in
-/-- **`(∂₁ ⊗ 1) ∘ Δ` counts Y-flow lines broken at the first leaf with signs.** When the Y-slices
-with `ind p = ind q' + ind r` are finite, the `(q, r)`-coefficient of `(∂₁ ⊗ 1) (Δ p)` is the sum
-of the signs of the Y-flow lines from `p` to `q` and `r` broken at the first leaf. -/
+/-- *$`(\partial_1 \otimes 1) \circ \Delta` counts Y-flow lines broken at the first leaf with
+signs.* When the Y-slices with
+$`\operatorname{ind}(p) = \operatorname{ind}(q') + \operatorname{ind}(r)` are finite, the
+$`(q, r)`-coefficient of $`(\partial_1 \otimes 1)(\Delta p)` is the sum of the signs of the Y-flow
+lines from {lean}`p` to {lean}`q` and {lean}`r` broken at the first leaf. -/
 theorem finsuppTensorFinsupp'_rTensor_signedMorseBoundary_signedMorseDiagonalMap_single_apply
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) :
@@ -478,10 +504,13 @@ theorem finsuppTensorFinsupp'_rTensor_signedMorseBoundary_signedMorseDiagonalMap
     dite_eq_left hqq]
 
 include h₂ hS in
-/-- **`(ε₁ ⊗ ∂₂) ∘ Δ` counts Y-flow lines broken at the second leaf with signs.** When the
-Y-slices with `ind p = ind q + ind r'` are finite, the `(q, r)`-coefficient of `(ε₁ ⊗ ∂₂) (Δ p)`,
-for the Koszul sign `ε₁ : q ↦ (-1) ^ ind q • q`, is `(-1) ^ ind q` times the sum of the signs of
-the Y-flow lines from `p` to `q` and `r` broken at the second leaf. -/
+/-- *$`(\varepsilon_1 \otimes \partial_2) \circ \Delta` counts Y-flow lines broken at the second
+leaf with signs.* When the Y-slices with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r')` are finite, the
+$`(q, r)`-coefficient of $`(\varepsilon_1 \otimes \partial_2)(\Delta p)`, for the Koszul sign
+$`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q`, is $`(-1)^{\operatorname{ind}(q)}`
+times the sum of the signs of the Y-flow lines from {lean}`p` to {lean}`q` and {lean}`r` broken at
+the second leaf. -/
 theorem finsuppTensorFinsupp'_map_signEquiv_signedMorseBoundary_signedMorseDiagonalMap_single_apply
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) :
@@ -519,14 +548,17 @@ theorem finsuppTensorFinsupp'_map_signEquiv_signedMorseBoundary_signedMorseDiago
     dite_eq_left hrr]
 
 include h₀ h₁ h₂ hS in
-/-- **The integral Morse diagonal is a chain map exactly when the signed counts of broken Y-flow
-lines vanish.** When the Y-slices with `ind p = ind q + ind r` are finite, the integral Morse
-diagonal `Δ` with coefficients in a commutative ring `R` satisfies
-`Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, for the Koszul sign `ε₁ : q ↦ (-1) ^ ind q • q`, exactly when
-for all critical points `p`, `q` and `r` of `f₀`, `f₁` and `f₂` the signs of the Y-flow lines from
-`p` to `q` and `r` broken at the root, minus those broken at the first leaf, minus `(-1) ^ ind q`
-times those broken at the second leaf, sum to zero in `R`. In particular, if these integer sums
-vanish, then the diagonal is a chain map over every commutative ring. -/
+/-- *The integral Morse diagonal is a chain map exactly when the signed counts of broken Y-flow
+lines vanish.* When the Y-slices with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite, the integral
+Morse diagonal $`\Delta` with coefficients in a commutative ring {lean}`R` satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+for the Koszul sign $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q`, exactly when for
+all critical points $`p`, $`q` and $`r` of {lean}`f₀`, {lean}`f₁` and {lean}`f₂` the signs of the
+Y-flow lines from $`p` to $`q` and $`r` broken at the root, minus those broken at the first leaf,
+minus $`(-1)^{\operatorname{ind}(q)}` times those broken at the second leaf, sum to zero in
+{lean}`R`. In particular, if these integer sums vanish, then the diagonal is a chain map over every
+commutative ring. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R =
         ((hX₁.signedMorseBoundary 𝔬₁ hf₁ R).rTensor _ + TensorProduct.map
@@ -568,13 +600,15 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (h₂ : hX₂.IsMorseSmale)
 
 include h₀ h₁ h₂ in
-/-- **The Leibniz rule of the integral cup product holds exactly when the signed counts of broken
-Y-flow lines vanish.** When the Y-slices with `ind p = ind q + ind r` are finite, the integral cup
-product with coefficients in a commutative ring `R` satisfies `δ(a ∪ b) = δa ∪ b + (a ∘ ε₁) ∪ δb`
-for all linear forms `a` and `b`, where `ε₁ : q ↦ (-1) ^ ind q • q` is the Koszul sign, exactly
-when for all critical points `p`, `q` and `r` the signs of the Y-flow lines from `p` to `q` and `r`
-broken at the root, minus those broken at the first leaf, minus `(-1) ^ ind q` times those broken
-at the second leaf, sum to zero in `R`. -/
+/-- *The Leibniz rule of the integral cup product holds exactly when the signed counts of broken
+Y-flow lines vanish.* When the Y-slices with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r)` are finite, the integral
+cup product with coefficients in a commutative ring {lean}`R` satisfies
+$`\delta(a \cup b) = \delta a \cup b + (a \circ \varepsilon_1) \cup \delta b` for all linear forms
+$`a` and $`b`, where $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} q` is the Koszul sign,
+exactly when for all critical points $`p`, $`q` and $`r` the signs of the Y-flow lines from $`p` to
+$`q` and $`r` broken at the root, minus those broken at the first leaf, minus
+$`(-1)^{\operatorname{ind}(q)}` times those broken at the second leaf, sum to zero in {lean}`R`. -/
 theorem signedMorseCupProduct_comp_signedMorseBoundary_eq_iff
     (hS : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
       (r : criticalPoints 𝓘(ℝ, E) f₂), manifoldMorseIndex 𝓘(ℝ, E) f₀ p =

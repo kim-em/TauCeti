@@ -15,107 +15,119 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Topology.Sequences
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence of nondegenerate periodic points under perturbations in a chart
 
-Let `g : M → M` be a `C¹` map of a Hausdorff boundaryless manifold modelled on a
-finite-dimensional real space, `K ⊆ M` compact and `k` a period, and suppose that every point
-`x ∈ K` with `g^[k] x = x` is a nondegenerate fixed point of `g^[k]`
-(`TauCeti.IsNondegenerateFixedPt`). Perturb `g` to `g ∘ Φ`, where `Φ : M → M` is continuous,
-equal to the identity outside a closed subset `L` of the source of a partial diffeomorphism
-`κ : M → V` into a normed space, such as a Darboux chart, and is read through `κ` as a map `ψ` of
-`V`: `Φ = κ⁻¹ ∘ ψ ∘ κ` on the source of `κ`. This file shows that if `ψ` is close enough to the
-identity in value and derivative,
+Let $`g : M \to M` be a $`C^1` map of a Hausdorff boundaryless manifold modelled on a
+finite-dimensional real space, $`K \subseteq M` compact and $`k` a period, and suppose that every
+point $`x \in K` with $`g^k x = x` is a nondegenerate fixed point of $`g^k`
+({name}`TauCeti.IsNondegenerateFixedPt`). Perturb $`g` to $`g \circ \Phi`, where $`\Phi : M \to M`
+is continuous, equal to the identity outside a closed subset $`L` of the source of a partial
+diffeomorphism $`\kappa : M \to V` into a normed space, such as a Darboux chart, and is read through
+$`\kappa` as a map $`\psi` of $`V`: $`\Phi = \kappa^{-1} \circ \psi \circ \kappa` on the source of
+$`\kappa`. This file shows that if $`\psi` is close enough to the identity in value and derivative,
 
-`‖ψ z - z‖ ≤ ε`  and  `‖Dψ(z) - 1‖ ≤ ε`  for all `z`,
+$`\|\psi z - z\| \le \varepsilon`  and  $`\|D\psi(z) - 1\| \le \varepsilon`  for all $`z`,
 
-then every point of `K` of period `k` for `g ∘ Φ` is again nondegenerate
-(`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp`), and that if no point of `K`
-has period `k` for `g`, none has for `g ∘ Φ` as soon as `ψ` is close enough to the identity in
-value (`IsCompact.eventually_forall_not_isFixedPt_iterate_comp`). Likewise, if an iterate `g^[j]`
-maps `K` into an open set `O`, so does `(g ∘ Φ)^[j]` for `ψ` close enough to the identity in value
-(`IsCompact.eventually_forall_mapsTo_iterate_comp`). These conditions generate the compact-open
-topology, so `(g ∘ Φ)^[j]` tends to `g^[j]` in `C(M, M)` as `ψ` tends to the identity in value,
-uniformly in the perturbations (`Continuous.eventually_forall_mk_iterate_comp_mem`). Finally, a
-perturbation keeping the points of `K` of period `k` periodic creates no other such points in `K`
-(`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`): near each of them the
+then every point of $`K` of period $`k` for $`g \circ \Phi` is again nondegenerate
+({forward}`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp`), and that if no point
+of $`K` has period $`k` for $`g`, none has for $`g \circ \Phi` as soon as $`\psi` is close enough to
+the identity in value ({forward}`IsCompact.eventually_forall_not_isFixedPt_iterate_comp`). Likewise,
+if an iterate $`g^j` maps $`K` into an open set $`O`, so does $`(g \circ \Phi)^j` for $`\psi` close
+enough to the identity in value ({forward}`IsCompact.eventually_forall_mapsTo_iterate_comp`). These
+conditions generate the compact-open topology, so $`(g \circ \Phi)^j` tends to $`g^j` in $`C(M, M)`
+as $`\psi` tends to the identity in value, uniformly in the perturbations
+({forward}`Continuous.eventually_forall_mk_iterate_comp_mem`). Finally, a perturbation keeping the
+points of $`K` of period $`k` periodic creates no other such points in $`K`
+({forward}`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`): near each of them the
 nondegeneracy makes it the only fixed point of the perturbed iterate, uniformly, by the mean value
-inequality in a chart.
-All hold for all small enough `ε > 0`, so finitely many such conditions hold together.
+inequality in a chart. All hold for all small enough $`\varepsilon > 0`, so finitely many such
+conditions hold together.
 
-A property of self-maps of `M` that persists in this way at every `C¹` map having it is
-*stable under perturbations in charts* (`TauCeti.IsStableUnderChartPerturbation`). Such
-properties are closed under finite conjunctions, so a perturbation built as a composite of finitely
-many perturbations in charts, each chosen small enough after the previous ones, keeps them all.
-The invariant of the induction over the periods up to a cutoff `N` is one: if every point of `K` of
-period at most `n` is a nondegenerate fixed point of every `g^[k]`, `1 ≤ k ≤ N`, that fixes it
-(`TauCeti.IsNondegenerateCoversUpToPeriod`), then this persists
-(`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`), because these points
-are isolated among the points of period at most `N`.
+A property of self-maps of $`M` that persists in this way at every $`C^1` map having it is _stable
+under perturbations in charts_ ({forward}`TauCeti.IsStableUnderChartPerturbation`). Such properties
+are closed under finite conjunctions, so a perturbation built as a composite of finitely many
+perturbations in charts, each chosen small enough after the previous ones, keeps them all. The
+invariant of the induction over the periods up to a cutoff $`N` is one: if every point of $`K` of
+period at most $`n` is a nondegenerate fixed point of every $`g^k`, $`1 \le k \le N`, that fixes it
+({forward}`TauCeti.IsNondegenerateCoversUpToPeriod`), then this persists
+({forward}`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`), because these
+points are isolated among the points of period at most $`N`.
 
 These are the persistence statements of Robinson's Baire argument on a manifold: the perturbations
 making the periodic points of an area-preserving surface map nondegenerate, one chart ball at a
 time, are of this form, by
-`exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp` in the namespace
-`TauCeti.SmoothTwoForm.IsSymplectic`, and each must be small enough not to destroy the
-nondegeneracy reached before. On a vector space, where the perturbation is measured by global
-`C¹` norms, this is `IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`. On a manifold
-the orbits of the points of `K` pass through other charts on their way, so the perturbation is
-measured in the one chart that carries it, and the iterates are read through the extended charts
-at the orbit points.
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TranslationPerturbation")}`TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`
+in the namespace
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.IsSymplectic`,
+and each must be small enough not to destroy the nondegeneracy reached before. On a vector space,
+where the perturbation is measured by global $`C^1` norms, this is
+{name (scope := "TauCeti.Dynamics.PeriodicPts.Persistence")}`IsCompact.exists_pos_forall_isNondegenerateFixedPt_iterate`.
+On a manifold the orbits of the points of $`K` pass through other charts on their way, so the
+perturbation is measured in the one chart that carries it, and the iterates are read through the
+extended charts at the orbit points.
 
-**The proof.** Suppose that perturbations `Φₘ`, read as `ψₘ` with `ψₘ → id` in `C¹`, have
-degenerate points `xₘ ∈ K` of period `k`. A subsequence of `xₘ` converges to some `x ∈ K`. Read in
-extended charts, the `k`-th iterates of `g ∘ Φₘ` converge to that of `g` in `C¹` along sequences
-of points: their values and derivatives at points tending to `z` tend to the value and derivative
-of the limit at `z`. This is proved one step of the orbit at a time. The factors coming from `g` do
-not move; a factor coming from `Φₘ`, read in the chart at an orbit point `y`, is the identity near
-`y` when `y` lies outside `L`, and is `ψₘ` composed with two fixed transition maps when `y` lies in
-the source of `κ`. Hence `x` is fixed by `g^[k]`, and, in the chart at `x`, the derivatives of the
-iterates of `g ∘ Φₘ` at `xₘ`, which have the eigenvalue `1`, tend to that of `g^[k]` at `x`. The
-determinant of `1 - D` is continuous, so the limit has the eigenvalue `1` too, against the
-nondegeneracy of `x`. Nondegeneracy is read in a chart by determinants, by
-`PartialDiffeomorph.isNondegenerateFixedPt_iff_det_id_sub_fderiv_ne_zero`.
+*The proof.* Suppose that perturbations $`\Phi_m`, read as $`\psi_m` with $`\psi_m \to id` in
+$`C^1`, have degenerate points $`x_m \in K` of period $`k`. A subsequence of $`x_m` converges to
+some $`x \in K`. Read in extended charts, the $`k`-th iterates of $`g \circ \Phi_m` converge to that
+of $`g` in $`C^1` along sequences of points: their values and derivatives at points tending to $`z`
+tend to the value and derivative of the limit at $`z`. This is proved one step of the orbit at a
+time. The factors coming from $`g` do not move; a factor coming from $`\Phi_m`, read in the chart at
+an orbit point $`y`, is the identity near $`y` when $`y` lies outside $`L`, and is $`\psi_m`
+composed with two fixed transition maps when $`y` lies in the source of $`\kappa`. Hence $`x` is
+fixed by $`g^k`, and, in the chart at $`x`, the derivatives of the iterates of $`g \circ \Phi_m` at
+$`x_m`, which have the eigenvalue $`1`, tend to that of $`g^k` at $`x`. The determinant of $`1 - D`
+is continuous, so the limit has the eigenvalue $`1` too, against the nondegeneracy of $`x`.
+Nondegeneracy is read in a chart by determinants, by
+{name}`PartialDiffeomorph.isNondegenerateFixedPt_iff_det_id_sub_fderiv_ne_zero`.
 
 ## Main definitions
 
-* `TauCeti.IsStableUnderChartPerturbation`: properties of self-maps persisting under every small
-  enough perturbation in a chart.
-* `TauCeti.IsNondegenerateCoversUpToPeriod I g K N n`: every point of `K` of period at most `n` is
-  a nondegenerate fixed point of every iterate `g^[k]`, `1 ≤ k ≤ N`, that fixes it.
+* {forward}`TauCeti.IsStableUnderChartPerturbation`: properties of self-maps persisting under every
+  small enough perturbation in a chart.
+* {forward}`TauCeti.IsNondegenerateCoversUpToPeriod` applied to $`I`, $`g`, $`K`, $`N` and $`n`:
+  every point of $`K` of period at most $`n` is a nondegenerate fixed point of every iterate $`g^k`,
+  $`1 \le k \le N`, that fixes it.
 
 ## Main results
 
-* `IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp`: nondegeneracy of the points
-  of period `k` in `K` survives every perturbation in a chart that is small enough in `C¹`.
-* `IsCompact.eventually_forall_not_isFixedPt_iterate_comp`: so does the absence of points of
-  period `k` in `K`, under every perturbation small enough in value; this only needs `g`
+* {forward}`IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp`: nondegeneracy of the
+  points of period $`k` in $`K` survives every perturbation in a chart that is small enough in
+  $`C^1`.
+* {forward}`IsCompact.eventually_forall_not_isFixedPt_iterate_comp`: so does the absence of points
+  of period $`k` in $`K`, under every perturbation small enough in value; this only needs $`g`
   continuous.
-* `IsCompact.eventually_forall_mapsTo_iterate_comp`: so does the condition that `g^[j]` maps `K`
-  into an open set, under every perturbation small enough in value.
-* `Continuous.eventually_forall_mk_iterate_comp_mem`: hence the perturbed iterates converge in the
-  compact-open topology, uniformly in the perturbations small enough in value.
-* `IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`: a perturbation small enough in
-  `C¹` that keeps the nondegenerate points of period `k` in `K` periodic adds no new ones.
-* `TauCeti.IsStableUnderChartPerturbation.and`,
-  `TauCeti.isStableUnderChartPerturbation_forall_mem_finset`: properties stable under perturbations
-  in charts are closed under finite conjunctions. Nondegeneracy of the points of period `k` in `K`,
-  their absence, and `g^[j]` mapping `K` into an open set, the conditions of the first three results
-  above, are examples (`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
-  `TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`,
-  `TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`).
-* `TauCeti.isNondegenerateCoversUpToPeriod_succ`: the invariant passes from `n` to `n + 1` once
-  the orbits of least period `n + 1` are nondegenerate in all their covers up to period `N`.
-* `TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`: nondegeneracy of the
-  covers of the periodic orbits of period at most `n` through `K` is stable under perturbations in
-  charts.
+* {forward}`IsCompact.eventually_forall_mapsTo_iterate_comp`: so does the condition that $`g^j` maps
+  $`K` into an open set, under every perturbation small enough in value.
+* {forward}`Continuous.eventually_forall_mk_iterate_comp_mem`: hence the perturbed iterates converge
+  in the compact-open topology, uniformly in the perturbations small enough in value.
+* {forward}`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`: a perturbation small
+  enough in $`C^1` that keeps the nondegenerate points of period $`k` in $`K` periodic adds no new
+  ones.
+* {forward}`TauCeti.IsStableUnderChartPerturbation.and`,
+  {forward}`TauCeti.isStableUnderChartPerturbation_forall_mem_finset`: properties stable under
+  perturbations in charts are closed under finite conjunctions. Nondegeneracy of the points of
+  period $`k` in $`K`, their absence, and $`g^j` mapping $`K` into an open set, the conditions of
+  the first three results above, are examples
+  ({forward}`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
+  {forward}`TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`,
+  {forward}`TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`).
+* {forward}`TauCeti.isNondegenerateCoversUpToPeriod_succ`: the invariant passes from $`n` to
+  $`n + 1` once the orbits of least period $`n + 1` are nondegenerate in all their covers up to
+  period $`N`.
+* {forward}`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`: nondegeneracy
+  of the covers of the periodic orbits of period at most $`n` through $`K` is stable under
+  perturbations in charts.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603.
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 3, §4.
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 3, §4.
 -/
 
 public section
@@ -127,30 +139,30 @@ open scoped Topology Manifold ContDiff
 
 namespace TauCeti
 
-/-! ### Convergence in `C¹` along sequences of points -/
+/-! ### Convergence in $`C^1` along sequences of points -/
 
 section Sequence
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The maps `A m` converge to `f` in `C¹` at `z` along sequences: `f` is differentiable at `z`,
-and along every sequence of points `u m → z` the maps `A m` are eventually differentiable at
-`u m`, with `A m (u m) → f z` and `D(A m)(u m) → Df(z)`. -/
+/-- The maps $`A(m)` converge to {lean}`f` in $`C^1` at {lean}`z` along sequences: {lean}`f` is
+differentiable at {lean}`z`, and along every sequence of points $`u m \to z` the maps $`A(m)` are
+eventually differentiable at $`u(m)`, with $`A(m)(u(m)) \to f(z)` and $`D(A(m))(u(m)) \to Df(z)`. -/
 private def TendstoCOneAt (A : ℕ → E → F) (f : E → F) (z : E) : Prop :=
   DifferentiableAt ℝ f z ∧ ∀ u : ℕ → E, Tendsto u atTop (𝓝 z) →
     (∀ᶠ m in atTop, DifferentiableAt ℝ (A m) (u m)) ∧
       Tendsto (fun m ↦ A m (u m)) atTop (𝓝 (f z)) ∧
       Tendsto (fun m ↦ fderiv ℝ (A m) (u m)) atTop (𝓝 (fderiv ℝ f z))
 
-/-- A fixed map that is `C¹` at `z` converges to itself in `C¹` at `z`. -/
+/-- A fixed map that is $`C^1` at {lean}`z` converges to itself in $`C^1` at {lean}`z`. -/
 private theorem tendstoCOneAt_const {f : E → F} {z : E} (hf : ContDiffAt ℝ 1 f z) :
     TendstoCOneAt (fun _ ↦ f) f z := by
   refine ⟨hf.differentiableAt one_ne_zero, fun u hu ↦ ⟨?_, hf.continuousAt.tendsto.comp hu,
     ((hf.fderiv_right (m := 0) (by norm_num)).continuousAt.tendsto).comp hu⟩⟩
   exact (hu.eventually (hf.eventually (by simp))).mono fun m h ↦ h.differentiableAt one_ne_zero
 
-/-- Convergence in `C¹` along sequences is compatible with composition. -/
+/-- Convergence in $`C^1` along sequences is compatible with composition. -/
 private theorem TendstoCOneAt.comp {A : ℕ → E → F} {f : E → F} {Γ : ℕ → F → G} {γ : F → G}
     {z : E} (hΓ : TendstoCOneAt Γ γ (f z)) (hF : TendstoCOneAt A f z) :
     TendstoCOneAt (fun m ↦ Γ m ∘ A m) (γ ∘ f) z := by
@@ -165,8 +177,8 @@ private theorem TendstoCOneAt.comp {A : ℕ → E → F} {f : E → F} {Γ : ℕ
   rw [fderiv_comp z hΓ.1 hF.1]
   exact hD.congr' ((hΓd.and hFd).mono fun m h ↦ (fderiv_comp (u m) h.1 h.2).symm)
 
-/-- Convergence in `C¹` along sequences only depends on the maps near the points of the
-sequences, and on the limit near `z`. -/
+/-- Convergence in $`C^1` along sequences only depends on the maps near the points of the
+sequences, and on the limit near {lean}`z`. -/
 private theorem TendstoCOneAt.congr {A A' : ℕ → E → F} {f f' : E → F} {z : E}
     (hF : TendstoCOneAt A f z)
     (hFF' : ∀ u : ℕ → E, Tendsto u atTop (𝓝 z) → ∀ᶠ m in atTop, A' m =ᶠ[𝓝 (u m)] A m)
@@ -180,8 +192,8 @@ private theorem TendstoCOneAt.congr {A A' : ℕ → E → F} {f f' : E → F} {z
   · rw [hff'.fderiv_eq]
     exact hD.congr' (he.mono fun m h ↦ h.fderiv_eq.symm)
 
-/-- `TendstoCOneAt.congr` for maps and limits that agree with the given ones on a fixed
-neighbourhood of `z`. -/
+/-- {name}`TendstoCOneAt.congr` for maps and limits that agree with the given ones on a fixed
+neighbourhood of {lean}`z`. -/
 private theorem TendstoCOneAt.congr_of_eqOn {A A' : ℕ → E → F} {f f' : E → F} {z : E}
     (hF : TendstoCOneAt A f z) {U : Set E} (hU : U ∈ 𝓝 z) (hAA' : ∀ m, EqOn (A' m) (A m) U)
     (hff' : EqOn f' f U) : TendstoCOneAt A' f' z := by
@@ -191,7 +203,7 @@ private theorem TendstoCOneAt.congr_of_eqOn {A A' : ℕ → E → F} {f f' : E �
   exact eventually_of_mem (isOpen_interior.mem_nhds hm) fun w hw ↦ hAA' m (interior_subset hw)
 
 /-- Maps tending to the identity along sequences of points, with derivatives uniformly close to
-the identity, with closeness tending to zero, converge to the identity in `C¹` at every point. -/
+the identity, with closeness tending to zero, converge to the identity in $`C^1` at every point. -/
 private theorem tendstoCOneAt_id_of_norm_le {ψ : ℕ → E → E} {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0)) (hψ : ∀ m, Differentiable ℝ (ψ m))
     (h₀ : ∀ z (u : ℕ → E), Tendsto u atTop (𝓝 z) → Tendsto (fun m ↦ ψ m (u m)) atTop (𝓝 z))
@@ -202,9 +214,9 @@ private theorem tendstoCOneAt_id_of_norm_le {ψ : ℕ → E → E} {ε : ℕ →
   exact tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero_norm' (.of_forall fun m ↦ by
     rw [norm_norm]; exact h₁ m (u m)) hε)
 
-/-- Along the segments from `z` to points `u m → z`, maps converging in `C¹` at `z` are eventually
-differentiable with derivatives `δ`-close to the limit derivative: otherwise bad points on the
-segments would converge to `z`. -/
+/-- Along the segments from {lean}`z` to points $`u m \to z`, maps converging in $`C^1` at {lean}`z`
+are eventually differentiable with derivatives {lean}`δ`-close to the limit derivative: otherwise
+bad points on the segments would converge to {lean}`z`. -/
 private theorem TendstoCOneAt.eventually_forall_mem_segment {A : ℕ → E → F} {f : E → F} {z : E}
     (hA : TendstoCOneAt A f z) {u : ℕ → E} (hu : Tendsto u atTop (𝓝 z)) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ m in atTop, ∀ w ∈ segment ℝ z (u m),
@@ -233,11 +245,11 @@ private theorem TendstoCOneAt.eventually_forall_mem_segment {A : ℕ → E → F
   obtain ⟨m, hbadm, hdm, hcm⟩ := (hcon.and_eventually (hd.and hclose)).exists
   exact hwbad m hbadm ⟨hdm, hcm⟩
 
-/-- **Fixed points near a nondegenerate one are unique, uniformly along `C¹`-convergent maps.** Let
-`A m` converge in `C¹` at `z` to `f`, with `1 - Df(z)` invertible. If the maps `A m` eventually fix
-`z` and the points `u m → z`, then eventually `u m = z`. On the segment from `z` to `u m` the
-derivative of `A m` is close to `Df(z)`, so the mean value inequality bounds
-`‖(1 - Df(z)) (u m - z)‖` by a small multiple of `‖u m - z‖`. -/
+/-- *Fixed points near a nondegenerate one are unique, uniformly along $`C^1`-convergent maps.* Let
+$`A(m)` converge in $`C^1` at {lean}`z` to {lean}`f`, with $`1 - Df(z)` invertible. If the maps
+$`A(m)` eventually fix {lean}`z` and the points $`u m \to z`, then eventually $`u(m) = z`. On the
+segment from {lean}`z` to $`u(m)` the derivative of $`A(m)` is close to $`Df(z)`, so the mean value
+inequality bounds $`\|(1 - Df(z))(u(m) - z)\|` by a small multiple of $`\|u m - z\|`. -/
 private theorem TendstoCOneAt.eventually_eq_of_isFixedPt [FiniteDimensional ℝ E]
     {A : ℕ → E → E} {f : E → E} {z : E} (hA : TendstoCOneAt A f z)
     (hdet : (ContinuousLinearMap.id ℝ E - fderiv ℝ f z).det ≠ 0) {u : ℕ → E}
@@ -275,9 +287,9 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologic
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
   [NormedAddCommGroup V] [NormedSpace ℝ V] {κ : PartialDiffeomorph I 𝓘(ℝ, V) M V n}
 
-/-- A sequence of perturbations `Φ m` carried by the partial diffeomorphism `κ`: each is
-continuous, the identity outside the closed set `L` inside the source of `κ`, and read through `κ`
-as `ψ m`, with `ψ m` tending to the identity along sequences of points. -/
+/-- A sequence of perturbations $`\Phi m` carried by the partial diffeomorphism {lean}`κ`: each is
+continuous, the identity outside the closed set {lean}`L` inside the source of {lean}`κ`, and read
+through {lean}`κ` as $`\psi m`, with $`\psi m` tending to the identity along sequences of points. -/
 private structure IsChartPerturbationSeq (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V n) (L : Set M)
     (Φ : ℕ → M → M) (ψ : ℕ → V → V) : Prop where
   isClosed : IsClosed L
@@ -305,8 +317,8 @@ private theorem tendsto_apply (hP : IsChartPerturbationSeq κ L Φ ψ) {q : ℕ 
     exact hq.congr' ((hq.eventually (hP.isClosed.isOpen_compl.mem_nhds hyL)).mono fun m hm ↦
       (hP.eq_self m _ hm).symm)
 
-/-- The iterates of the perturbed maps `g ∘ Φ m` tend to those of `g` along sequences of
-points. -/
+/-- The iterates of the perturbed maps $`g \circ \Phi m` tend to those of {lean}`g` along sequences
+of points. -/
 private theorem tendsto_iterate_comp (hP : IsChartPerturbationSeq κ L Φ ψ) {g : M → M}
     (hg : Continuous g) (j : ℕ) {q : ℕ → M} {y : M} (hq : Tendsto q atTop (𝓝 y)) :
     Tendsto (fun m ↦ (g ∘ Φ m)^[j] (q m)) atTop (𝓝 (g^[j] y)) := by
@@ -316,8 +328,9 @@ private theorem tendsto_iterate_comp (hP : IsChartPerturbationSeq κ L Φ ψ) {g
     simp only [iterate_succ_apply', comp_apply]
     exact (hg.tendsto _).comp (hP.tendsto_apply ih)
 
-/-- If moreover the derivatives of `ψ m` are uniformly close to the identity, with closeness
-`ε m < 1` tending to zero, then `ψ m` converges to the identity in `C¹` at every point. -/
+/-- If moreover the derivatives of $`\psi m` are uniformly close to the identity, with closeness
+$`\varepsilon m < 1` tending to zero, then $`\psi m` converges to the identity in $`C^1` at every
+point. -/
 private theorem tendstoCOneAt_id (hP : IsChartPerturbationSeq κ L Φ ψ) {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0)) (hε₁ : ∀ m, ε m < 1)
     (h₁ : ∀ m z, ‖fderiv ℝ (ψ m) z - ContinuousLinearMap.id ℝ V‖ ≤ ε m) (z : V) :
@@ -333,10 +346,10 @@ private theorem tendstoCOneAt_id (hP : IsChartPerturbationSeq κ L Φ ψ) {ε : 
       ContinuousLinearMap.norm_id] at this
     linarith [hε₁ m]
 
-/-- If `ψ m` converges to the identity in `C¹`, then, read in a chart `κ'` at `y`, the perturbations
-converge to the identity in `C¹` at `κ' y`. Near a point outside `L` they are the identity; near a
-point of the source of `κ` they are `ψ m` composed with the transition maps between `κ'` and
-`κ`. -/
+/-- If $`\psi m` converges to the identity in $`C^1`, then, read in a chart {lean}`κ'` at {lean}`y`,
+the perturbations converge to the identity in $`C^1` at {lean}`κ' y`. Near a point outside {lean}`L`
+they are the identity; near a point of the source of {lean}`κ` they are $`\psi m` composed with the
+transition maps between {lean}`κ'` and {lean}`κ`. -/
 private theorem tendstoCOneAt_chart (hP : IsChartPerturbationSeq κ L Φ ψ)
     (hψ : ∀ z, TendstoCOneAt ψ id z) (hn : 1 ≤ n)
     (κ' : PartialDiffeomorph I 𝓘(ℝ, E) M E n) {y : M} (hy : y ∈ κ'.source) :
@@ -373,8 +386,8 @@ private theorem tendstoCOneAt_chart (hP : IsChartPerturbationSeq κ L Φ ψ)
 
 variable [IsManifold I n M] [BoundarylessManifold I M]
 
-/-- The inductive step of `IsChartPerturbationSeq.tendstoCOneAt_iterate_comp`: from the `j`-th
-iterates to the `(j + 1)`-th, through the chart at `g^[j] x`. -/
+/-- The inductive step of {forward}`TauCeti.IsChartPerturbationSeq.tendstoCOneAt_iterate_comp`: from
+the {lean}`j`-th iterates to the $`(j + 1)`-th, through the chart at $`g^j x`. -/
 private theorem tendstoCOneAt_iterate_comp_succ (hP : IsChartPerturbationSeq κ L Φ ψ)
     (hψ : ∀ z, TendstoCOneAt ψ id z) (hn : 1 ≤ n) {g : M → M} (hg : ContMDiff I I 1 g) (x : M)
     (j : ℕ)
@@ -427,9 +440,9 @@ private theorem tendstoCOneAt_iterate_comp_succ (hP : IsChartPerturbationSeq κ 
     simp only [comp_apply] at hw ⊢
     rw [(c y).symm_apply_apply hw, ← iterate_succ_apply' g]
 
-/-- **The iterates in charts.** If `ψ m` converges to the identity in `C¹`, then, read in the
-extended charts at `x` and at `g^[j] x`, the `j`-th iterates of the perturbed maps `g ∘ Φ m`
-converge in `C¹` to that of `g` at the chart point of `x`. -/
+/-- *The iterates in charts.* If $`\psi m` converges to the identity in $`C^1`, then, read in the
+extended charts at {lean}`x` and at $`g^j x`, the {lean}`j`-th iterates of the perturbed maps
+$`g \circ \Phi m` converge in $`C^1` to that of {lean}`g` at the chart point of {lean}`x`. -/
 private theorem tendstoCOneAt_iterate_comp (hP : IsChartPerturbationSeq κ L Φ ψ)
     (hψ : ∀ z, TendstoCOneAt ψ id z) (hn : 1 ≤ n)
     {g : M → M} (hg : ContMDiff I I 1 g) (x : M) (j : ℕ) :
@@ -451,8 +464,9 @@ private theorem tendstoCOneAt_iterate_comp (hP : IsChartPerturbationSeq κ L Φ 
 
 end IsChartPerturbationSeq
 
-/-- Continuous maps `Φ m`, equal to the identity off `L` and read in the chart `κ` as `ψ m`, whose
-closeness `‖ψ m z - z‖ ≤ ε m` in value tends to zero, form an `IsChartPerturbationSeq`. -/
+/-- Continuous maps $`\Phi m`, equal to the identity off {lean}`L` and read in the chart {lean}`κ`
+as $`\psi m`, whose closeness $`\|\psi m z - z\| \le \varepsilon m` in value tends to zero, form an
+{name}`IsChartPerturbationSeq`. -/
 private theorem isChartPerturbationSeq_comp {L : Set M} (hL : IsClosed L)
     (hLκ : L ⊆ κ.source) {Φ : ℕ → M → M} {ψ : ℕ → V → V} {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝 0)) (hΦc : ∀ m, Continuous (Φ m))
@@ -468,30 +482,31 @@ private theorem isChartPerturbationSeq_comp {L : Set M} (hL : IsClosed L)
       squeeze_zero_norm (fun m ↦ h₀ m (u m)) hε
     simpa using h.add hu
 
-/-- A property `P ε` that is antitone in `ε` (`P ε'` implies `P ε` for `ε ≤ ε'`) and holds for some
-`ε > 0` holds for all small enough `ε > 0`, that is, eventually in `𝓝[>] 0`. -/
+/-- A property $`P \varepsilon` that is antitone in $`\varepsilon` ($`P \varepsilon'` implies
+$`P \varepsilon` for $`\varepsilon \le \varepsilon'`) and holds for some $`\varepsilon > 0` holds
+for all small enough $`\varepsilon > 0`, that is, eventually in $`\mathcal{N}[>] 0`. -/
 private theorem eventually_of_exists {P : ℝ → Prop} (hP : ∀ ε ε', ε ≤ ε' → P ε' → P ε)
     (h : ∃ ε > 0, P ε) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), P ε := by
   obtain ⟨ε₀, hε₀, h⟩ := h
   filter_upwards [Ioc_mem_nhdsGT hε₀] with ε hε
   exact hP ε ε₀ hε.2 h
 
-/-- The closeness `1 / (m + 1) / 2` of the counterexamples tends to zero. -/
+/-- The closeness $`1 / (m + 1) / 2` of the counterexamples tends to zero. -/
 private theorem tendsto_closeness :
     Tendsto (fun m : ℕ ↦ 1 / ((m : ℝ) + 1) / 2) atTop (𝓝 0) := by
   simpa using tendsto_one_div_add_atTop_nhds_zero_nat.div_const (2 : ℝ)
 
-/-- The closeness `1 / (m + 1) / 2` of the counterexamples is less than one. -/
+/-- The closeness $`1 / (m + 1) / 2` of the counterexamples is less than one. -/
 private theorem closeness_lt_one (m : ℕ) : 1 / ((m : ℝ) + 1) / 2 < 1 := by
   rw [div_lt_one two_pos]
   exact (div_le_one (by positivity)).2 (by simp) |>.trans_lt one_lt_two
 
-/-- **The contradiction setup shared by the persistence theorems.** A property `P Φ x` of the
-perturbations `Φ` carried by `κ` and of the points `x ∈ K` holds for all perturbations `ψ` small
-enough in value and satisfying a condition `D ε ψ` that weakens as `ε` grows, as soon as no
-sequence of perturbations `Φ m` in the sense of `IsChartPerturbationSeq`, with `D (ε m) (ψ m)` for
-some `ε m < 1` tending to zero, has points `x m` at which `P` fails, converging to a point of
-`K`. -/
+/-- *The contradiction setup shared by the persistence theorems.* A property $`P \Phi x` of the
+perturbations $`\Phi` carried by {lean}`κ` and of the points $`x \in K` holds for all perturbations
+$`\psi` small enough in value and satisfying a condition $`D \varepsilon \psi` that weakens as
+$`\varepsilon` grows, as soon as no sequence of perturbations $`\Phi m` in the sense of
+{name}`IsChartPerturbationSeq`, with $`D(\varepsilon(m), \psi(m))` for some $`\varepsilon m < 1`
+tending to zero, has points $`x(m)` at which {lean}`P` fails, converging to a point of {lean}`K`. -/
 private theorem eventually_forall_of_isChartPerturbationSeq {K : Set M} (hK : IsCompact K)
     {L : Set M} (hL : IsClosed L) (hLκ : L ⊆ κ.source) {D : ℝ → (V → V) → Prop}
     (hD : ∀ ε ε' ψ, ε ≤ ε' → D ε ψ → D ε' ψ) {P : (M → M) → M → Prop}
@@ -518,15 +533,16 @@ private theorem eventually_forall_of_isChartPerturbationSeq {K : Set M} (hK : Is
 
 variable [IsManifold I n M] [BoundarylessManifold I M]
 
-/-- **Nondegenerate periodic points persist under perturbations in a chart.** Let `g` be a `C¹`
-map of a Hausdorff boundaryless manifold `M` modelled on a finite-dimensional real space,
-`K ⊆ M` compact and `k` a period such that every point `x ∈ K` with `g^[k] x = x` is a
-nondegenerate fixed point of `g^[k]`. Let `κ` be a partial diffeomorphism from `M` to a normed
-space `V`, such as a Darboux chart, and `L` a closed subset of its source. For all small enough
-`ε > 0`, every continuous `Φ : M → M` equal to the identity outside `L` and read through `κ` as a
-map `ψ` of `V` with `‖ψ z - z‖ ≤ ε` and `‖Dψ(z) - 1‖ ≤ ε` for all `z` keeps the points of `K` of
-period `k` nondegenerate: every `x ∈ K` with `(g ∘ Φ)^[k] x = x` is a nondegenerate fixed point
-of `(g ∘ Φ)^[k]`. -/
+/-- *Nondegenerate periodic points persist under perturbations in a chart.* Let {lean}`g` be a
+$`C^1` map of a Hausdorff boundaryless manifold {lean}`M` modelled on a finite-dimensional real
+space, $`K \subseteq M` compact and {lean}`k` a period such that every point $`x \in K` with
+$`g^k x = x` is a nondegenerate fixed point of $`g^k`. Let {lean}`κ` be a partial diffeomorphism
+from {lean}`M` to a normed space {lean}`V`, such as a Darboux chart, and {lean}`L` a closed subset
+of its source. For all small enough $`\varepsilon > 0`, every continuous $`\Phi : M \to M` equal to
+the identity outside {lean}`L` and read through {lean}`κ` as a map $`\psi` of {lean}`V` with
+$`\|\psi z - z\| \le \varepsilon` and $`\|D\psi(z) - 1\| \le \varepsilon` for all $`z` keeps the
+points of {lean}`K` of period {lean}`k` nondegenerate: every $`x \in K` with
+$`(g \circ \Phi)^k x = x` is a nondegenerate fixed point of $`(g \circ \Phi)^k`. -/
 theorem _root_.IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp
     [FiniteDimensional ℝ E] [T2Space M] {K : Set M} (hK : IsCompact K) {g : M → M}
     (hg : ContMDiff I I 1 g) {k : ℕ}
@@ -567,14 +583,16 @@ theorem _root_.IsCompact.eventually_forall_isNondegenerateFixedPt_iterate_comp
     (hg.continuous.iterate k).continuousAt hfix₀ hT.1).1 (hnd x₀ hx₀K hfix₀)
     (tendsto_nhds_unique hdet (tendsto_const_nhds.congr' (hzero.mono fun m h ↦ h.symm)))
 
-/-- **No new periodic points appear under perturbations in a chart.** Let `g` be a `C¹` map of a
-Hausdorff boundaryless manifold `M` modelled on a finite-dimensional real space, `K ⊆ M` compact
-and `k` a period such that every point `x ∈ K` with `g^[k] x = x` is a nondegenerate fixed point
-of `g^[k]`. Let `κ` be a partial diffeomorphism from `M` to a normed space `V` and `L` a closed
-subset of its source. For all small enough `ε > 0`, every continuous `Φ : M → M` equal to the
-identity outside `L`, read through `κ` as a map `ψ` of `V` with `‖ψ z - z‖ ≤ ε` and
-`‖Dψ(z) - 1‖ ≤ ε` for all `z`, and keeping the points of `K` of period `k` for `g` periodic of
-period `k`, has no other points of period `k` in `K`. -/
+/-- *No new periodic points appear under perturbations in a chart.* Let {lean}`g` be a $`C^1` map of
+a Hausdorff boundaryless manifold {lean}`M` modelled on a finite-dimensional real space,
+$`K \subseteq M` compact and {lean}`k` a period such that every point $`x \in K` with $`g^k x = x`
+is a nondegenerate fixed point of $`g^k`. Let {lean}`κ` be a partial diffeomorphism from {lean}`M`
+to a normed space {lean}`V` and {lean}`L` a closed subset of its source. For all small enough
+$`\varepsilon > 0`, every continuous $`\Phi : M \to M` equal to the identity outside {lean}`L`, read
+through {lean}`κ` as a map $`\psi` of {lean}`V` with $`\|\psi z - z\| \le \varepsilon` and
+$`\|D\psi(z) - 1\| \le \varepsilon` for all $`z`, and keeping the points of {lean}`K` of period
+{lean}`k` for {lean}`g` periodic of period {lean}`k`, has no other points of period {lean}`k` in
+{lean}`K`. -/
 theorem _root_.IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq
     [FiniteDimensional ℝ E] [T2Space M] {K : Set M} (hK : IsCompact K) {g : M → M}
     (hg : ContMDiff I I 1 g) {k : ℕ}
@@ -626,12 +644,14 @@ theorem _root_.IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq
   exact hnot m (hxeq ▸ hfix₀)
 
 omit [IsManifold I n M] [BoundarylessManifold I M] in
-/-- **Absence of periodic points persists under perturbations in a chart.** Let `g` be a
-continuous map of a Hausdorff charted space `M`, `K ⊆ M` compact and `k` a period such that no
-point of `K` is fixed by `g^[k]`. Let `κ` be a partial diffeomorphism from `M` to a normed space
-`V` and `L` a closed subset of its source. For all small enough `ε > 0`, no continuous
-`Φ : M → M` equal to the identity outside `L` and read through `κ` as a map `ψ` of `V` with
-`‖ψ z - z‖ ≤ ε` for all `z` creates a point of `K` fixed by `(g ∘ Φ)^[k]`. -/
+/-- *Absence of periodic points persists under perturbations in a chart.* Let {lean}`g` be a
+continuous map of a Hausdorff charted space {lean}`M`, $`K \subseteq M` compact and {lean}`k` a
+period such that no point of {lean}`K` is fixed by $`g^k`. Let {lean}`κ` be a partial diffeomorphism
+from {lean}`M` to a normed space {lean}`V` and {lean}`L` a closed subset of its source. For all
+small enough $`\varepsilon > 0`, no continuous $`\Phi : M \to M` equal to the identity outside
+{lean}`L` and read through {lean}`κ` as a map $`\psi` of {lean}`V` with
+$`\|\psi z - z\| \le \varepsilon` for all $`z` creates a point of {lean}`K` fixed by
+$`(g \circ \Phi)^k`. -/
 theorem _root_.IsCompact.eventually_forall_not_isFixedPt_iterate_comp [T2Space M] {K : Set M}
     (hK : IsCompact K) {g : M → M} (hg : Continuous g) {k : ℕ}
     (hK₀ : ∀ x ∈ K, ¬IsFixedPt g^[k] x) (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V n) {L : Set M}
@@ -647,12 +667,13 @@ theorem _root_.IsCompact.eventually_forall_not_isFixedPt_iterate_comp [T2Space M
     (hx.congr fun m ↦ (not_not.1 (hfix m)).symm))
 
 omit [IsManifold I n M] [BoundarylessManifold I M] in
-/-- **Mapping a compact set into an open set persists under perturbations in a chart.** Let `g`
-be a continuous map of a charted space `M`, `K ⊆ M` compact and `O ⊆ M` open with
-`g^[j] '' K ⊆ O`. Let `κ` be a partial diffeomorphism from `M` to a normed space `V` and `L` a
-closed subset of its source. For all small enough `ε > 0`, every continuous `Φ : M → M` equal to
-the identity outside `L` and read through `κ` as a map `ψ` of `V` with `‖ψ z - z‖ ≤ ε` for all
-`z` keeps `(g ∘ Φ)^[j] '' K ⊆ O`. -/
+/-- *Mapping a compact set into an open set persists under perturbations in a chart.* Let {lean}`g`
+be a continuous map of a charted space {lean}`M`, $`K \subseteq M` compact and $`O \subseteq M` open
+with {lean}`g^[j] '' K ⊆ O`. Let {lean}`κ` be a partial diffeomorphism from {lean}`M` to a normed
+space {lean}`V` and {lean}`L` a closed subset of its source. For all small enough
+$`\varepsilon > 0`, every continuous $`\Phi : M \to M` equal to the identity outside {lean}`L` and
+read through {lean}`κ` as a map $`\psi` of {lean}`V` with $`\|\psi z - z\| \le \varepsilon` for all
+$`z` keeps {forward_lean}`(g ∘ Φ)^[j] '' K ⊆ O`. -/
 theorem _root_.IsCompact.eventually_forall_mapsTo_iterate_comp {K : Set M} (hK : IsCompact K)
     {g : M → M} (hg : Continuous g) {j : ℕ} {O : Set M} (hO : IsOpen O) (hKO : MapsTo g^[j] K O)
     (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V n) {L : Set M} (hL : IsClosed L)
@@ -669,12 +690,13 @@ theorem _root_.IsCompact.eventually_forall_mapsTo_iterate_comp {K : Set M} (hK :
   exact hxO m hm
 
 omit [IsManifold I n M] [BoundarylessManifold I M] in
-/-- **Perturbations in a chart converge in the compact-open topology.** Let `g` be a continuous
-self-map of `M`, `k` a period, `κ` a partial diffeomorphism from `M` to a normed space `V` and `L`
-a closed subset of its source. Every neighbourhood of `g^[k]` in the compact-open topology contains,
-for all small enough `ε > 0`, the iterate `(g ∘ Φ)^[k]` of every perturbation by a continuous
-`Φ : M → M` equal to the identity outside `L` and read through `κ` as a map `ψ` of `V` with
-`‖ψ z - z‖ ≤ ε` for all `z`. -/
+/-- *Perturbations in a chart converge in the compact-open topology.* Let {lean}`g` be a continuous
+self-map of {lean}`M`, {lean}`k` a period, {lean}`κ` a partial diffeomorphism from {lean}`M` to a
+normed space {lean}`V` and {lean}`L` a closed subset of its source. Every neighbourhood of $`g^k` in
+the compact-open topology contains, for all small enough $`\varepsilon > 0`, the iterate
+$`(g \circ \Phi)^k` of every perturbation by a continuous $`\Phi : M \to M` equal to the identity
+outside {lean}`L` and read through {lean}`κ` as a map $`\psi` of {lean}`V` with
+$`\|\psi z - z\| \le \varepsilon` for all $`z`. -/
 theorem _root_.Continuous.eventually_forall_mk_iterate_comp_mem {g : M → M} (hg : Continuous g)
     (k : ℕ) {N : Set C(M, M)} (hN : N ∈ 𝓝 (⟨g^[k], hg.iterate k⟩ : C(M, M)))
     (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V n) {L : Set M} (hL : IsClosed L)
@@ -707,18 +729,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]
   (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A property `P` of self-maps of `M` is *stable under perturbations in charts into `V`* when it
-survives every small enough perturbation carried by a smooth partial diffeomorphism
-`κ : M → V`, at every `C¹` map having it. Explicitly: for every `C¹` map `g` with `P g`, every
-such `κ` and every closed subset `L` of its source, for all small enough `ε > 0`, the property
-`P (g ∘ Φ)` holds for every continuous `Φ : M → M` equal to the identity outside `L` and read
-through `κ` as a map `ψ` of `V` with `‖ψ z - z‖ ≤ ε` and `‖Dψ(z) - 1‖ ≤ ε` for all `z`.
+/-- A property {lean}`P` of self-maps of {lean}`M` is _stable under perturbations in charts into
+{lean}`V`_ when it survives every small enough perturbation carried by a smooth partial
+diffeomorphism $`\kappa : M \to V`, at every $`C^1` map having it. Explicitly: for every $`C^1` map
+$`g` with $`P(g)`, every such $`\kappa` and every closed subset $`L` of its source, for all small
+enough $`\varepsilon > 0`, the property $`P (g \circ \Phi)` holds for every continuous
+$`\Phi : M \to M` equal to the identity outside $`L` and read through $`\kappa` as a map $`\psi` of
+{lean}`V` with $`\|\psi z - z\| \le \varepsilon` and $`\|D\psi(z) - 1\| \le \varepsilon` for all
+$`z`.
 
 Nondegeneracy of the points of a given period in a compact set, absence of such points, and an
 iterate mapping a compact set into an open set are examples
-(`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
-`TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`,
-`TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`). -/
+({forward}`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
+{forward}`TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`,
+{forward}`TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`). -/
 def IsStableUnderChartPerturbation (P : (M → M) → Prop) : Prop :=
   ∀ g : M → M, ContMDiff I I 1 g → P g → ∀ (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞) (L : Set M),
     IsClosed L → L ⊆ κ.source → ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ (Φ : M → M) (ψ : V → V),
@@ -728,7 +752,7 @@ def IsStableUnderChartPerturbation (P : (M → M) → Prop) : Prop :=
 
 variable {I V}
 
-/-- The defining property of `TauCeti.IsStableUnderChartPerturbation`. -/
+/-- The defining property of {name}`TauCeti.IsStableUnderChartPerturbation`. -/
 theorem isStableUnderChartPerturbation_iff {P : (M → M) → Prop} :
     IsStableUnderChartPerturbation I V P ↔
       ∀ g : M → M, ContMDiff I I 1 g → P g → ∀ (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞)
@@ -738,9 +762,9 @@ theorem isStableUnderChartPerturbation_iff {P : (M → M) → Prop} :
           P (g ∘ Φ) :=
   Iff.rfl
 
-/-- A property stable under perturbations in charts, at a `C¹` map `g` having it, survives every
-small enough perturbation of `g` in a chart `κ` that is the identity outside a closed subset `L` of
-its source. -/
+/-- A property stable under perturbations in charts, at a $`C^1` map {lean}`g` having it, survives
+every small enough perturbation of {lean}`g` in a chart {lean}`κ` that is the identity outside a
+closed subset {lean}`L` of its source. -/
 theorem IsStableUnderChartPerturbation.eventually {P : (M → M) → Prop}
     (hP : IsStableUnderChartPerturbation I V P) {g : M → M} (hg : ContMDiff I I 1 g) (hPg : P g)
     (κ : PartialDiffeomorph I 𝓘(ℝ, V) M V ∞) {L : Set M} (hL : IsClosed L) (hLκ : L ⊆ κ.source) :
@@ -749,7 +773,7 @@ theorem IsStableUnderChartPerturbation.eventually {P : (M → M) → Prop}
       (∀ z, ‖fderiv ℝ ψ z - ContinuousLinearMap.id ℝ V‖ ≤ ε) → P (g ∘ Φ) :=
   hP g hg hPg κ L hL hLκ
 
-/-- A constant property, such as `True`, is stable under perturbations in charts. -/
+/-- A constant property, such as {name}`True`, is stable under perturbations in charts. -/
 theorem isStableUnderChartPerturbation_const (p : Prop) :
     IsStableUnderChartPerturbation I V fun _ : M → M ↦ p :=
   fun _ _ hp _ _ _ _ ↦ Eventually.of_forall fun _ _ _ _ _ _ _ _ ↦ hp
@@ -777,7 +801,7 @@ theorem isStableUnderChartPerturbation_mapsTo_iterate {K O : Set M} (hK : IsComp
   fun _ hg hKO κ _ hL hLκ ↦ (hK.eventually_forall_mapsTo_iterate_comp hg.continuous hO hKO κ hL
     hLκ).mono fun _ h Φ ψ hΦc hΦL hΦκ h₀ _ ↦ h Φ ψ hΦc hΦL hΦκ h₀
 
-/-- Having no point of period `k` in a compact set is a property stable under perturbations in
+/-- Having no point of period {lean}`k` in a compact set is a property stable under perturbations in
 charts. -/
 theorem isStableUnderChartPerturbation_forall_not_isFixedPt [T2Space M] {K : Set M}
     (hK : IsCompact K) (k : ℕ) :
@@ -786,7 +810,8 @@ theorem isStableUnderChartPerturbation_forall_not_isFixedPt [T2Space M] {K : Set
     hLκ).mono fun _ h Φ ψ hΦc hΦL hΦκ h₀ _ ↦ h Φ ψ hΦc hΦL hΦκ h₀
 
 /-- On a Hausdorff boundaryless manifold modelled on a finite-dimensional space, nondegeneracy of
-the points of period `k` in a compact set is a property stable under perturbations in charts. -/
+the points of period {lean}`k` in a compact set is a property stable under perturbations in charts.
+-/
 theorem isStableUnderChartPerturbation_forall_isNondegenerateFixedPt [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M] {K : Set M} (hK : IsCompact K)
     (k : ℕ) :
@@ -795,8 +820,9 @@ theorem isStableUnderChartPerturbation_forall_isNondegenerateFixedPt [FiniteDime
   fun _ hg hnd κ _ hL hLκ ↦
     hK.eventually_forall_isNondegenerateFixedPt_iterate_comp hg hnd (by simp) κ hL hLκ
 
-/-- A property `P` is stable under perturbations in charts as soon as every `C¹` map `g` with
-`P g` has a property `Q` stable under perturbations in charts, with `Q g`, that implies `P`. -/
+/-- A property {lean}`P` is stable under perturbations in charts as soon as every $`C^1` map
+{lean}`g` with {lean}`P g` has a property $`Q` stable under perturbations in charts, with $`Q(g)`,
+that implies {lean}`P`. -/
 theorem IsStableUnderChartPerturbation.of_forall_exists {P : (M → M) → Prop}
     (h : ∀ g : M → M, ContMDiff I I 1 g → P g → ∃ Q : (M → M) → Prop,
       IsStableUnderChartPerturbation I V Q ∧ Q g ∧ ∀ g', Q g' → P g') :
@@ -806,33 +832,33 @@ theorem IsStableUnderChartPerturbation.of_forall_exists {P : (M → M) → Prop}
     hQP _ (h' Φ ψ hΦc hΦL hΦκ h₀ h₁)
 
 variable (I) in
-/-- The periodic orbits of period at most `n` through `K` are **nondegenerate in all their covers
-up to period `N`**: every point `x ∈ K` fixed by some `g^[j]`, `1 ≤ j ≤ n`, is a nondegenerate
-fixed point of every iterate `g^[k]`, `1 ≤ k ≤ N`, that fixes it. This is the invariant of
-Robinson's induction over the periods up to the cutoff `N`. -/
+/-- The periodic orbits of period at most {lean}`n` through {lean}`K` are *nondegenerate in all
+their covers up to period {lean}`N`*: every point $`x \in K` fixed by some $`g^j`, $`1 \le j \le n`,
+is a nondegenerate fixed point of every iterate $`g^k`, $`1 \le k \le N`, that fixes it. This is the
+invariant of Robinson's induction over the periods up to the cutoff {lean}`N`. -/
 def IsNondegenerateCoversUpToPeriod (g : M → M) (K : Set M) (N n : ℕ) : Prop :=
   ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt g^[k] x → (∃ j ∈ Finset.Icc 1 n, IsFixedPt g^[j] x) →
     IsNondegenerateFixedPt I g^[k] x
 
-/-- The defining property of `TauCeti.IsNondegenerateCoversUpToPeriod`. -/
+/-- The defining property of {name}`TauCeti.IsNondegenerateCoversUpToPeriod`. -/
 theorem isNondegenerateCoversUpToPeriod_iff {g : M → M} {K : Set M} {N n : ℕ} :
     IsNondegenerateCoversUpToPeriod I g K N n ↔
       ∀ k ∈ Finset.Icc 1 N, ∀ x ∈ K, IsFixedPt g^[k] x →
         (∃ j ∈ Finset.Icc 1 n, IsFixedPt g^[j] x) → IsNondegenerateFixedPt I g^[k] x :=
   Iff.rfl
 
-/-- The covers of the orbits of period at most `0` are vacuously nondegenerate. -/
+/-- The covers of the orbits of period at most $`0` are vacuously nondegenerate. -/
 @[simp]
 theorem isNondegenerateCoversUpToPeriod_zero (g : M → M) (K : Set M) (N : ℕ) :
     IsNondegenerateCoversUpToPeriod I g K N 0 := by
   rintro k - x - - ⟨j, hj, -⟩
   simp at hj
 
-/-- The successor step of `TauCeti.IsNondegenerateCoversUpToPeriod`: if the orbits of period at
-most `n` through `K` are nondegenerate in all their covers up to period `N`, and so are the orbits
-of least period `n + 1`, then so are the orbits of period at most `n + 1`. A point of `K` of
-period at most `n + 1` but of no period at most `n` has least period `n + 1`, so its periods are
-the multiples of `n + 1`. -/
+/-- The successor step of {name}`TauCeti.IsNondegenerateCoversUpToPeriod`: if the orbits of period
+at most {lean}`n` through {lean}`K` are nondegenerate in all their covers up to period {lean}`N`,
+and so are the orbits of least period $`n + 1`, then so are the orbits of period at most $`n + 1`. A
+point of {lean}`K` of period at most $`n + 1` but of no period at most {lean}`n` has least period
+$`n + 1`, so its periods are the multiples of $`n + 1`. -/
 theorem isNondegenerateCoversUpToPeriod_succ {g : M → M} {K : Set M} {N n : ℕ}
     (hP : IsNondegenerateCoversUpToPeriod I g K N n)
     (hcov : ∀ x ∈ K, IsFixedPt g^[n + 1] x → (∀ j ∈ Finset.Icc 1 n, ¬IsFixedPt g^[j] x) →
@@ -857,18 +883,19 @@ theorem isNondegenerateCoversUpToPeriod_succ {g : M → M} {K : Set M} {N n : �
   obtain ⟨m, rfl⟩ : n + 1 ∣ k := hmp ▸ IsPeriodicPt.minimalPeriod_dvd (n := k) hfix
   exact hcov x hxK hjx hsmall m (by rintro rfl; simp at hk) (Finset.mem_Icc.1 hk).2
 
-/-- **Nondegeneracy of the covers of short orbits is stable under perturbations in charts.** On a
-Hausdorff boundaryless manifold modelled on a finite-dimensional space, let `K` be compact and
-`n, N` periods. The property `TauCeti.IsNondegenerateCoversUpToPeriod`, that every point `x ∈ K`
-fixed by some `g^[j]`, `1 ≤ j ≤ n`, is a nondegenerate fixed point of every `g^[k]`, `1 ≤ k ≤ N`,
-that fixes it, is stable under perturbations in charts: the periodic orbits of period at most `n`
-through `K` stay nondegenerate in all their covers of period at most `N`.
+/-- *Nondegeneracy of the covers of short orbits is stable under perturbations in charts.* On a
+Hausdorff boundaryless manifold modelled on a finite-dimensional space, let {lean}`K` be compact and
+$`n, N` periods. The property {name}`TauCeti.IsNondegenerateCoversUpToPeriod`, that every point
+$`x \in K` fixed by some $`g^j`, $`1 \le j \le n`, is a nondegenerate fixed point of every $`g^k`,
+$`1 \le k \le N`, that fixes it, is stable under perturbations in charts: the periodic orbits of
+period at most {lean}`n` through {lean}`K` stay nondegenerate in all their covers of period at most
+{lean}`N`.
 
-At a map `g` with this property, the points of `K` of period at most `n` are isolated among the
-points of period at most `N`. Small compact neighbourhoods of finitely many of them, on which
-the only points of period at most `N` are their centres, cover them. On these neighbourhoods the
-points of every period `k ≤ N` stay nondegenerate, and on the rest of `K` no point of period at
-most `n` appears. -/
+At a map {lean}`g` with this property, the points of {lean}`K` of period at most {lean}`n` are
+isolated among the points of period at most {lean}`N`. Small compact neighbourhoods of finitely many
+of them, on which the only points of period at most {lean}`N` are their centres, cover them. On
+these neighbourhoods the points of every period $`k \le N` stay nondegenerate, and on the rest of
+{lean}`K` no point of period at most {lean}`n` appears. -/
 theorem isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod
     [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M] {K : Set M}
     (hK : IsCompact K) (N n : ℕ) :

@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundaryless models have polyhedral range
 
 The range of a boundaryless real model with corners is the whole model vector space, so it is a
-convex polyhedron (`ModelWithCorners.isConvexPolyhedron_range`). Results on PL manifolds that
-require a convex polyhedral model range, such as the PL inverse theorem `TauCeti.IsPLMap.symm`,
-therefore apply to every boundaryless model. For the half-space model see
-`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`.
+convex polyhedron ({forward}`ModelWithCorners.isConvexPolyhedron_range`). Results on PL manifolds
+that require a convex polyhedral model range, such as the PL inverse theorem
+{name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Inverse")}`TauCeti.IsPLMap.symm`, therefore
+apply to every boundaryless model. For the half-space model see
+{name (scope := "TauCeti.Geometry.Manifold.Instances.HalfSpace")}`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`.
 -/
 
 public section

@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bott complexes of sets of components graded by coordinates
 
-For Bott data whose chains on a component `C` are `Fin (d C + 1) → R`, graded by coordinates
-(`TauCeti.coordinateGrading`), this file specializes two results of
-`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Restrict` on the Bott complex of a set of
+For Bott data whose chains on a component $`C` are $`\operatorname{Fin}(d(C) + 1) \to R`, graded by
+coordinates ({name}`TauCeti.coordinateGrading`), this file specializes two results of
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Restrict` on the Bott complex of a set of
 components.
 
 ## Main declarations
 
-* `TauCeti.BottChainData.isZero_chainComplexOn_X_coordinateGrading`: the Bott complex of a set of
-  components vanishes off the coordinates (`TauCeti.BottChainData.isZero_chainComplexOn_X`).
-* `TauCeti.BottChainData.restrictTotalDegreeCoordinateEquiv`: the chains of a single component in a
-  given total degree are the multiples of one coordinate
-  (`TauCeti.BottChainData.restrictTotalDegreeEquiv`).
+* {forward}`TauCeti.BottChainData.isZero_chainComplexOn_X_coordinateGrading`: the Bott complex of a
+  set of components vanishes off the coordinates
+  ({name}`TauCeti.BottChainData.isZero_chainComplexOn_X`).
+* {forward}`TauCeti.BottChainData.restrictTotalDegreeCoordinateEquiv`: the chains of a single
+  component in a given total degree are the multiples of one coordinate
+  ({name}`TauCeti.BottChainData.restrictTotalDegreeEquiv`).
 -/
 
 public section
@@ -34,8 +38,9 @@ namespace BottChainData
 
 variable {R : Type*} [Ring R] {ι : Type*} [Fintype ι] (p : ι → Prop) [DecidablePred p]
 
-/-- **The Bott complex of `p` graded by coordinates vanishes off the coordinates.** It is zero in
-total degree `k` when no coordinate `i` on any component `C` of `p` has chain degree `k - λ_C`. -/
+/-- *The Bott complex of {lean}`p` graded by coordinates vanishes off the coordinates.* It is zero
+in total degree {lean}`k` when no coordinate $`i` on any component $`C` of {lean}`p` has chain
+degree $`k - \lambda_C`. -/
 theorem isZero_chainComplexOn_X_coordinateGrading {d : ι → ℕ}
     {B : BottChainData R ι fun C ↦ Fin (d C + 1) → R}
     {hp : ∀ C E D, p C → p D → ¬p E → B.pushforward E D ∘ₗ B.pushforward C E = 0}
@@ -52,12 +57,12 @@ section SingleComponent
 
 variable [DecidableEq ι]
 
-/-- **The chains of a single component graded by coordinates.** If `p` holds exactly at the
-component `C`, whose chains are `Fin (d C + 1) → R` graded by coordinates, the chains of total
-degree `n = i + λ_C` on the components of `p` are the multiples of the coordinate `i` on `C`: the
-coefficient of that coordinate is a linear isomorphism onto `R`. It is the evaluation at `C`
-(`TauCeti.BottChainData.restrictTotalDegreeEquiv`) followed by the coefficient of the coordinate
-`i` (`TauCeti.coordinateGradingEquiv`). -/
+/-- *The chains of a single component graded by coordinates.* If {lean}`p` holds exactly at the
+component {lean}`C`, whose chains are {lean}`Fin (d C + 1) → R` graded by coordinates, the chains of
+total degree $`n = i + \lambda_C` on the components of {lean}`p` are the multiples of the coordinate
+{lean}`i` on {lean}`C`: the coefficient of that coordinate is a linear isomorphism onto {lean}`R`.
+It is the evaluation at {lean}`C` ({name}`TauCeti.BottChainData.restrictTotalDegreeEquiv`) followed
+by the coefficient of the coordinate {lean}`i` ({name}`TauCeti.coordinateGradingEquiv`). -/
 noncomputable def restrictTotalDegreeCoordinateEquiv {d : ι → ℕ}
     (B : BottChainData R ι fun C ↦ Fin (d C + 1) → R)
     (hp : ∀ C E D, p C → p D → ¬p E → B.pushforward E D ∘ₗ B.pushforward C E = 0) {C : ι}

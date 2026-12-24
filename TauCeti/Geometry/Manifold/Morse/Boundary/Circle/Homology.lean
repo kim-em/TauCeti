@@ -7,60 +7,77 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle
 import TauCeti.Algebra.Homology.ModuleCat.HomologyOfDEqZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral Morse homology of `δ cos (2 (θ - r))` on the circle
+# The integral Morse homology of $`\delta \cos (2 (\theta - r))` on the circle
 
-On the circle `ℝ ⧸ 2πℤ`, the function `f_r(θ) = δ cos (2 (θ - r))` with `δ > 0`
-(`TauCeti.circleCosTwo δ r`) has the two maxima `p_j = r + j π`, of index `1`, and the two minima
-`q_j = r + π / 2 + j π`, of index `0`. Its integral Morse boundary is computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Circle`: with `ε_j` the fundamental sign of `p_j` and
-`η_i` the augmentation sign of `q_i`, the coefficient of `q_i` in the boundary of `p_j` is
-`-ε_j η_i` for `i = j` and `ε_j η_i` otherwise. This file computes its integral Morse homology.
+On the circle $`\mathbb{R} / 2\pi\mathbb{Z}`, the function
+$`f_r(\theta) = \delta \cos (2 (\theta - r))` with $`\delta > 0`
+({forward_lean}`TauCeti.circleCosTwo δ r`) has the two maxima $`p_j = r + j \pi`, of index $`1`, and
+the two minima $`q_j = r + \pi / 2 + j \pi`, of index $`0`. Its integral Morse boundary is computed
+in {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Circle`: with $`\varepsilon_j` the fundamental
+sign of $`p_j` and $`\eta_i` the augmentation sign of $`q_i`, the coefficient of $`q_i` in the
+boundary of $`p_j` is $`-\varepsilon_j \eta_i` for $`i = j` and $`\varepsilon_j \eta_i` otherwise.
+This file computes its integral Morse homology.
 
-**Homology.** Over every ring `R` and for every choice of orientations, the complex is
-`R² → R²` in degrees `1 → 0`, and `∂² = 0` holds since the circle has dimension one
-(`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`). A chain `c` of index
-`1` is a cycle exactly when `c(p₀) ε₀ = c(p₁) ε₁`
-(`signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff`), so the cycles are the multiples of
-`ε₀ p₀ + ε₁ p₁` and `H₁ = R` (`nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo`);
-the boundaries are the kernel of the signed augmentation `c ↦ c(q₀) η₀ + c(q₁) η₁`
-(`mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`), so `H₀ = R`
-(`nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo`). This is the integral
-homology of the circle.
+*Homology.* Over every ring $`R` and for every choice of orientations, the complex is $`R^2 \to R^2`
+in degrees $`1 \to 0`, and $`\partial^2 = 0` holds since the circle has dimension one
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one)}`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`).
+A chain $`c` of index $`1` is a cycle exactly when $`c(p_0) \varepsilon_0 = c(p_1) \varepsilon_1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff)}`signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff`),
+so the cycles are the multiples of $`\varepsilon_0 p_0 + \varepsilon_1 p_1` and $`H_1 = R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo)}`nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo`);
+the boundaries are the kernel of the signed augmentation $`c \mapsto c(q_0) \eta_0 + c(q_1) \eta_1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff)}`mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`),
+so $`H_0 = R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo)}`nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo`).
+This is the integral homology of the circle.
 
-**The exchange and the chain homotopy `K = -I`.** When the differential is `D = I - S`, the
-exchange `S` of the two maxima and of the two minima is a chain map
-(`circleCosTwoExchange`), and the map `K = -I : q_i ↦ -p_i` from degree `0` to degree `1`
-satisfies `D K = S - I` and `K D = S - I` in the two degrees where they act. So `K` is a chain
-homotopy from `S` to the identity (`circleCosTwoExchangeHomotopy`), and `S` induces the identity on
-homology (`homologyMap_circleCosTwoExchange`). These are the matrices `D = I - S`, `S` and
-`K = -I` of the circle continuation examples, where continuation maps computed along different
-paths differ on chains by the exchange `S` (modulo two,
-`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi`). The integral continuation maps
-on homology are compared in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Homology`.
+*The exchange and the chain homotopy $`K = -I`.* When the differential is $`D = I - S`, the exchange
+$`S` of the two maxima and of the two minima is a chain map
+({forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchange)}`circleCosTwoExchange`),
+and the map $`K = -I : q_i \mapsto -p_i` from degree $`0` to degree $`1` satisfies $`D K = S - I`
+and $`K D = S - I` in the two degrees where they act. So $`K` is a chain homotopy from $`S` to the
+identity
+({forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy)}`circleCosTwoExchangeHomotopy`),
+and $`S` induces the identity on homology
+({forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_circleCosTwoExchange)}`homologyMap_circleCosTwoExchange`).
+These are the matrices $`D = I - S`, $`S` and $`K = -I` of the circle continuation examples, where
+continuation maps computed along different paths differ on chains by the exchange $`S` (modulo two,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic")}`TauCeti.morseContinuationMap_single_circleCosTwoMaxCrit_add_pi`).
+The integral continuation maps on homology are compared in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Homology`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff`: the cycles of degree one.
-* `mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`: the boundaries of degree zero.
-* `nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo`,
-  `nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo`: `H₀ = H₁ = R`.
-* `signedMorseComplex_circleCosTwo_hom_ext`: a morphism out of the integral Morse complex is
-  determined by its values on the critical points.
-* `circleCosTwoExchange`, `circleCosTwoExchange_f_zero_single`,
-  `circleCosTwoExchange_f_one_single`: the exchange `S` as a chain map, when `D = I - S`.
-* `circleCosTwoExchangeHomotopy`, `circleCosTwoExchangeHomotopy_hom_zero_one_single`: the chain
-  homotopy `K = -I` from `S` to the identity.
-* `homologyMap_circleCosTwoExchange`: `S` induces the identity on homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff)}`signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff`:
+  the cycles of degree one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff)}`mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`:
+  the boundaries of degree zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo)}`nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo)}`nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo`:
+  $`H_0 = H_1 = R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseComplex_circleCosTwo_hom_ext)}`signedMorseComplex_circleCosTwo_hom_ext`:
+  a morphism out of the integral Morse complex is determined by its values on the critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchange)}`circleCosTwoExchange`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchange_f_zero_single)}`circleCosTwoExchange_f_zero_single`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchange_f_one_single)}`circleCosTwoExchange_f_one_single`:
+  the exchange $`S` as a chain map, when $`D = I - S`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy)}`circleCosTwoExchangeHomotopy`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTwoExchangeHomotopy_hom_zero_one_single)}`circleCosTwoExchangeHomotopy_hom_zero_one_single`:
+  the chain homotopy $`K = -I` from $`S` to the identity.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_circleCosTwoExchange)}`homologyMap_circleCosTwoExchange`:
+  $`S` induces the identity on homology.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over `ℤ`) and
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over $`\mathbb{Z}`) and
   §4.1–4.2 (continuation maps).
 -/
 
@@ -79,7 +96,7 @@ namespace IsAdaptedPseudoGradient
 
 /-! ### The integral Morse homology of the circle -/
 
-/-- A chain of index `1` is the sum of its terms at the two maxima. -/
+/-- A chain of index $`1` is the sum of its terms at the two maxima. -/
 private theorem eq_single_add_single_circleCosTwoMaxEquiv {R : Type*} [Ring R] (hδ : 0 < δ)
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} →₀ R) :
@@ -94,8 +111,8 @@ section Homology
 variable {R : Type*} [Ring R] {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X}
   {𝔬 : MorseOrientation (circleCosTwo δ r) X} {hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)}
 
-/-- The graded integral differential of the circle on a chain of index `1`, at the minimum `q_i`:
-`(∂ c)(q_i) = ∑ j, c(p_j) [∂ p_j : q_i]`. -/
+/-- The graded integral differential of the circle on a chain of index $`1`, at the minimum $`q_i`:
+$`(\partial c)(q_i) = \sum_j c(p_j) [\partial p_j : q_i]`. -/
 private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_eq_sum (hδ : 0 < δ)
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} →₀ R) (i : Fin 2) :
@@ -108,8 +125,8 @@ private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_eq_sum (h�
     signedMorseBoundaryAt_single_apply, Fin.sum_univ_two]
   simp only [circleCosTwoMaxEquiv_apply, circleCosTwoMinEquiv_apply]
 
-/-- The graded integral differential of the circle at the minimum `q_i`, in normal form:
-`(∂ c)(q_i) = (c(p_{i + 1}) ε_{i + 1} - c(p_i) ε_i) η_i`. -/
+/-- The graded integral differential of the circle at the minimum $`q_i`, in normal form:
+$`(\partial c)(q_i) = (c(p_{i + 1}) \varepsilon_{i + 1} - c(p_i) \varepsilon_i) \eta_i`. -/
 private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_eq_sub_mul (hδ : 0 < δ)
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} →₀ R) (i : Fin 2) :
@@ -134,7 +151,7 @@ private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_eq_sub_mul
     push_cast
     noncomm_ring
 
-/-- A chain of index `0` vanishes when it vanishes at both minima. -/
+/-- A chain of index $`0` vanishes when it vanishes at both minima. -/
 private theorem eq_zero_of_forall_circleCosTwoMinEquiv (hδ : 0 < δ)
     {c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 0} →₀ R}
@@ -143,11 +160,11 @@ private theorem eq_zero_of_forall_circleCosTwoMinEquiv (hδ : 0 < δ)
   obtain ⟨i, rfl⟩ := (circleCosTwoMinEquiv hδ r).surjective q
   exact h i
 
-/-- **The cycles of degree one of the circle.** For `δ > 0`, every adapted pseudo-gradient and
-every choice of orientations, a chain `c` of index `1` with coefficients in a ring `R` is an
-integral Morse cycle exactly when `c(p₀) ε₀ = c(p₁) ε₁`, where `ε_j = ±1` is the fundamental sign
-of the maximum `p_j` for the positive orientation of the circle. So the cycles are the multiples of
-`ε₀ p₀ + ε₁ p₁`. -/
+/-- *The cycles of degree one of the circle.* For $`\delta > 0`, every adapted pseudo-gradient and
+every choice of orientations, a chain {lean}`c` of index $`1` with coefficients in a ring {lean}`R`
+is an integral Morse cycle exactly when $`c(p_0) \varepsilon_0 = c(p_1) \varepsilon_1`, where
+$`\varepsilon_j = \pm1` is the fundamental sign of the maximum $`p_j` for the positive orientation
+of the circle. So the cycles are the multiples of $`\varepsilon_0 p_0 + \varepsilon_1 p_1`. -/
 theorem signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff (hδ : 0 < δ)
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} →₀ R) :
@@ -174,9 +191,9 @@ theorem signedMorseBoundaryAt_zero_circleCosTwo_eq_zero_iff (hδ : 0 < δ)
   simp only [signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_eq_sub_mul, hcancel, zero_add,
     Fin.reduceAdd, sub_eq_zero, eq_comm (a := c (circleCosTwoMaxEquiv hδ r 1) * _), and_self]
 
-/-- **`H₁` of the circle is `R`.** For `δ > 0`, every adapted pseudo-gradient, every choice of
-orientations and every ring `R` of coefficients, the integral Morse homology of
-`θ ↦ δ cos (2 (θ - r))` in degree `1` is isomorphic to `R`. -/
+/-- *$`H_1` of the circle is {lean}`R`.* For $`\delta > 0`, every adapted pseudo-gradient, every
+choice of orientations and every ring {lean}`R` of coefficients, the integral Morse homology of
+$`\theta \mapsto \delta \cos (2 (\theta - r))` in degree $`1` is isomorphic to {lean}`R`. -/
 theorem nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo (hδ : 0 < δ)
     (hMS : hX.IsMorseSmale) :
     Nonempty ((hMS.signedMorseComplex 𝔬 hf R).homology 1 ≃ₗ[R] R) := by
@@ -228,10 +245,11 @@ theorem nonempty_linearEquiv_homology_one_signedMorseComplex_circleCosTwo (hδ :
     (LinearMap.range φ) ((hg _ (ChainComplex.next_nat_succ 0)).trans hrange.symm)
   exact ⟨e₁.trans (e₂.trans (LinearEquiv.ofInjective φ hφ).symm)⟩
 
-/-- **The boundaries of degree zero of the circle.** For `δ > 0`, every adapted pseudo-gradient
-and every choice of orientations, a chain `c` of index `0` with coefficients in a ring `R` is an
-integral Morse boundary exactly when its signed augmentation `c(q₀) η₀ + c(q₁) η₁` vanishes, where
-`η_i = ±1` is the augmentation sign of the minimum `q_i`. -/
+/-- *The boundaries of degree zero of the circle.* For $`\delta > 0`, every adapted pseudo-gradient
+and every choice of orientations, a chain {lean}`c` of index $`0` with coefficients in a ring
+{lean}`R` is an integral Morse boundary exactly when its signed augmentation
+$`c(q_0) \eta_0 + c(q_1) \eta_1` vanishes, where $`\eta_i = \pm1` is the augmentation sign of the
+minimum $`q_i`. -/
 theorem mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff (hδ : 0 < δ)
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 0} →₀ R) :
@@ -281,10 +299,10 @@ theorem mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff (hδ : 0 < δ)
         Finsupp.single_eq_of_ne ((circleCosTwoMaxEquiv hδ r).injective.ne zero_ne_one), zero_mul,
         zero_sub, mul_assoc, hε, mul_one, neg_mul]
 
-/-- **`H₀` of the circle is `R`.** For `δ > 0`, every adapted pseudo-gradient, every choice of
-orientations and every ring `R` of coefficients, the integral Morse homology of
-`θ ↦ δ cos (2 (θ - r))` in degree `0` is isomorphic to `R`. The boundaries are described by
-`mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`. -/
+/-- *$`H_0` of the circle is {lean}`R`.* For $`\delta > 0`, every adapted pseudo-gradient, every
+choice of orientations and every ring {lean}`R` of coefficients, the integral Morse homology of
+$`\theta \mapsto \delta \cos (2 (\theta - r))` in degree $`0` is isomorphic to {lean}`R`. The
+boundaries are described by {name}`mem_range_signedMorseBoundaryAt_zero_circleCosTwo_iff`. -/
 theorem nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo (hδ : 0 < δ)
     (hMS : hX.IsMorseSmale) :
     Nonempty ((hMS.signedMorseComplex 𝔬 hf R).homology 0 ≃ₗ[R] R) := by
@@ -310,10 +328,11 @@ theorem nonempty_linearEquiv_homology_zero_signedMorseComplex_circleCosTwo (hδ 
   exact ⟨(K.homologyLinearEquivQuotOfOutgoingDEqZero rfl ChainComplex.next_nat_zero
     (K.shape 0 0 (by simp))).trans (hexact.linearEquivOfSurjective hψ)⟩
 
-/-- **Morphisms out of the integral Morse complex of the circle are determined on the critical
-points.** For `δ > 0`, two morphisms from the integral Morse complex of `θ ↦ δ cos (2 (θ - r))` to a
-chain complex of `R`-modules agree when they agree on the minima `q_i` in degree `0` and on the
-maxima `p_j` in degree `1`: there are no other critical points, and no chains of higher index. -/
+/-- *Morphisms out of the integral Morse complex of the circle are determined on the critical
+points.* For $`\delta > 0`, two morphisms from the integral Morse complex of
+$`\theta \mapsto \delta \cos (2 (\theta - r))` to a chain complex of {lean}`R`-modules agree when
+they agree on the minima $`q_i` in degree $`0` and on the maxima $`p_j` in degree $`1`: there are no
+other critical points, and no chains of higher index. -/
 theorem signedMorseComplex_circleCosTwo_hom_ext (hδ : 0 < δ)
     {hMS : hX.IsMorseSmale}
     {C : ChainComplex (ModuleCat R) ℕ} {F G : hMS.signedMorseComplex 𝔬 hf R ⟶ C}
@@ -346,9 +365,9 @@ theorem signedMorseComplex_circleCosTwo_hom_ext (hδ : 0 < δ)
     -- There are no chains of index `n + 2`.
     exact (hMS.isZero_signedMorseComplex_X_of_finrank_lt (by simp)).eq_of_src _ _
 
-/-! ### The exchange of the critical points and the chain homotopy `K = -I` -/
+/-! ### The exchange of the critical points and the chain homotopy $`K = -I` -/
 
-/-- The exchange `p_j ↦ p_{j + 1}` of the two maxima. -/
+/-- The exchange $`p_j \mapsto p_{j + 1}` of the two maxima. -/
 private noncomputable def circleCosTwoMaxSwap (hδ : 0 < δ) (r : ℝ) :
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} ≃
@@ -356,7 +375,7 @@ private noncomputable def circleCosTwoMaxSwap (hδ : 0 < δ) (r : ℝ) :
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} :=
   (circleCosTwoMaxEquiv hδ r).permCongr (Equiv.addRight 1)
 
-/-- The exchange `q_i ↦ q_{i + 1}` of the two minima. -/
+/-- The exchange $`q_i \mapsto q_{i + 1}` of the two minima. -/
 private noncomputable def circleCosTwoMinSwap (hδ : 0 < δ) (r : ℝ) :
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 0} ≃
@@ -386,7 +405,7 @@ private theorem circleCosTwoMinSwap_symm_apply (hδ : 0 < δ) (i : Fin 2) :
   rw [Equiv.symm_apply_eq, circleCosTwoMinSwap_apply]
   fin_cases i <;> rfl
 
-/-- The map `q_i ↦ -p_i` from the chains of index `0` to those of index `1`. -/
+/-- The map $`q_i \mapsto -p_i` from the chains of index $`0` to those of index $`1`. -/
 private noncomputable def circleCosTwoHomotopyMap (hδ : 0 < δ) (r : ℝ) :
     ({p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 0} →₀ R) →ₗ[R]
@@ -413,7 +432,7 @@ variable (hδ : 0 < δ)
     (circleCosTwoMinCrit δ r i) = if i = j then 1 else -1)
 
 include hD in
-/-- When the differential is `I - S`, `(∂ c)(q_i) = c(p_i) - c(p_{i + 1})`. -/
+/-- When the differential is $`I - S`, $`(\partial c)(q_i) = c(p_i) - c(p_{i + 1})`. -/
 private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_of_eq_ite
     (c : {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} →₀ R) (i : Fin 2) :
@@ -423,7 +442,8 @@ private theorem signedMorseBoundaryAt_zero_apply_circleCosTwoMinEquiv_of_eq_ite
   fin_cases i <;> simp <;> abel
 
 include hD in
-/-- `∂ ∘ S = S ∘ ∂` on chains of index `1`, when the differential is `I - S`. -/
+/-- $`\partial \circ S = S \circ \partial` on chains of index $`1`, when the differential is
+$`I - S`. -/
 private theorem signedMorseBoundaryAt_zero_comp_domLCongr_circleCosTwoMaxSwap :
     hX.signedMorseBoundaryAt 𝔬 hf R 0 ∘ₗ
         (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMaxSwap hδ r)).toLinearMap =
@@ -437,7 +457,7 @@ private theorem signedMorseBoundaryAt_zero_comp_domLCongr_circleCosTwoMaxSwap :
     circleCosTwoMaxSwap_symm_apply]
 
 include hD in
-/-- `D K + I = S` on chains of index `0`, when the differential is `D = I - S` and `K = -I`. -/
+/-- $`D K + I = S` on chains of index $`0`, when the differential is $`D = I - S` and $`K = -I`. -/
 private theorem signedMorseBoundaryAt_zero_comp_circleCosTwoHomotopyMap_add_id :
     hX.signedMorseBoundaryAt 𝔬 hf R 0 ∘ₗ circleCosTwoHomotopyMap hδ r + LinearMap.id =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMinSwap hδ r)).toLinearMap := by
@@ -452,7 +472,7 @@ private theorem signedMorseBoundaryAt_zero_comp_circleCosTwoHomotopyMap_add_id :
   abel
 
 include hD in
-/-- `K D + I = S` on chains of index `1`, when the differential is `D = I - S` and `K = -I`. -/
+/-- $`K D + I = S` on chains of index $`1`, when the differential is $`D = I - S` and $`K = -I`. -/
 private theorem circleCosTwoHomotopyMap_comp_signedMorseBoundaryAt_zero_add_id :
     circleCosTwoHomotopyMap hδ r ∘ₗ hX.signedMorseBoundaryAt 𝔬 hf R 0 + LinearMap.id =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMaxSwap hδ r)).toLinearMap := by
@@ -466,7 +486,7 @@ private theorem circleCosTwoHomotopyMap_comp_signedMorseBoundaryAt_zero_add_id :
   abel
 
 variable (R 𝔬 hf) in
-/-- The degree-`n` component of `circleCosTwoExchange`. -/
+/-- The degree-{lean}`n` component of {forward}`circleCosTwoExchange`. -/
 private noncomputable def circleCosTwoExchangeF :
     (n : ℕ) → (hMS.signedMorseComplex 𝔬 hf R).X n ⟶ (hMS.signedMorseComplex 𝔬 hf R).X n
   | 0 => ModuleCat.ofHom (Finsupp.domLCongr (circleCosTwoMinSwap hδ r)).toLinearMap
@@ -474,49 +494,49 @@ private noncomputable def circleCosTwoExchangeF :
   | _ + 2 => CategoryTheory.CategoryStruct.id _
 
 variable (R 𝔬 hf) in
-/-- The components of `circleCosTwoExchangeHomotopy`: `K = -I` from degree `0` to degree `1`,
-and `0` otherwise. -/
+/-- The components of {forward}`circleCosTwoExchangeHomotopy`: $`K = -I` from degree $`0` to degree
+$`1`, and $`0` otherwise. -/
 private noncomputable def circleCosTwoExchangeHomotopyHom :
     (i j : ℕ) → (hMS.signedMorseComplex 𝔬 hf R).X i ⟶ (hMS.signedMorseComplex 𝔬 hf R).X j
   | 0, 1 => ModuleCat.ofHom (circleCosTwoHomotopyMap hδ r)
   | _, _ => 0
 
-/-- The differential from degree `1` to degree `0`, as a linear map, is the graded boundary. -/
+/-- The differential from degree $`1` to degree $`0`, as a linear map, is the graded boundary. -/
 private theorem signedMorseComplex_d_one_zero_hom :
     ((hMS.signedMorseComplex 𝔬 hf R).d 1 0).hom = hX.signedMorseBoundaryAt 𝔬 hf R 0 :=
   LinearMap.ext (hMS.signedMorseComplex_d_apply 0)
 
-/-- In degree `0`, `circleCosTwoExchangeF` is the exchange of the minima. -/
+/-- In degree $`0`, {name}`circleCosTwoExchangeF` is the exchange of the minima. -/
 private theorem circleCosTwoExchangeF_zero_hom :
     (circleCosTwoExchangeF R 𝔬 hf hδ hMS 0).hom =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMinSwap hδ r)).toLinearMap :=
   rfl
 
-/-- In degree `1`, `circleCosTwoExchangeF` is the exchange of the maxima. -/
+/-- In degree $`1`, {name}`circleCosTwoExchangeF` is the exchange of the maxima. -/
 private theorem circleCosTwoExchangeF_one_hom :
     (circleCosTwoExchangeF R 𝔬 hf hδ hMS 1).hom =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMaxSwap hδ r)).toLinearMap :=
   rfl
 
-/-- From degree `0` to degree `1`, `circleCosTwoExchangeHomotopyHom` is `K = -I`. -/
+/-- From degree $`0` to degree $`1`, {name}`circleCosTwoExchangeHomotopyHom` is $`K = -I`. -/
 private theorem circleCosTwoExchangeHomotopyHom_zero_one_hom :
     (circleCosTwoExchangeHomotopyHom R 𝔬 hf hδ hMS 0 1).hom = circleCosTwoHomotopyMap hδ r :=
   rfl
 
-/-- From degree `1` to degree `2`, `circleCosTwoExchangeHomotopyHom` vanishes. -/
+/-- From degree $`1` to degree $`2`, {name}`circleCosTwoExchangeHomotopyHom` vanishes. -/
 private theorem circleCosTwoExchangeHomotopyHom_one_two :
     circleCosTwoExchangeHomotopyHom R 𝔬 hf hδ hMS 1 2 = 0 :=
   rfl
 
 include hD in
 variable (R hf) in
-/-- **The exchange `S` of the critical points of the circle.** For `δ > 0`, an adapted
+/-- *The exchange $`S` of the critical points of the circle.* For $`\delta > 0`, an adapted
 pseudo-gradient and orientations for which the integral Morse differential of
-`θ ↦ δ cos (2 (θ - r))` is `I - S` (the coefficient of `q_i` in `∂ p_j` is `1` for `i = j` and
-`-1` otherwise, as for the orientations of
-`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`), the exchange
-`p_j ↦ p_{j + 1}`, `q_i ↦ q_{i + 1}` of the two maxima and of the two minima is a chain map of the
-integral Morse complex. -/
+$`\theta \mapsto \delta \cos (2 (\theta - r))` is $`I - S` (the coefficient of $`q_i` in
+$`\partial p_j` is $`1` for $`i = j` and $`-1` otherwise, as for the orientations of
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite`), the exchange
+$`p_j \mapsto p_{j + 1}`, $`q_i \mapsto q_{i + 1}` of the two maxima and of the two minima is a
+chain map of the integral Morse complex. -/
 noncomputable def circleCosTwoExchange :
     hMS.signedMorseComplex 𝔬 hf R ⟶ hMS.signedMorseComplex 𝔬 hf R where
   f := circleCosTwoExchangeF R 𝔬 hf hδ hMS
@@ -531,19 +551,19 @@ noncomputable def circleCosTwoExchange :
     · -- There are no chains of index `n + 2`.
       exact (hMS.isZero_signedMorseComplex_X_of_finrank_lt (by simp)).eq_of_src _ _
 
-/-- In degree `0`, `circleCosTwoExchange` is the exchange of the minima. -/
+/-- In degree $`0`, {name}`circleCosTwoExchange` is the exchange of the minima. -/
 private theorem circleCosTwoExchange_f_zero_hom :
     ((circleCosTwoExchange R hf hδ hMS hD).f 0).hom =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMinSwap hδ r)).toLinearMap :=
   circleCosTwoExchangeF_zero_hom hδ hMS
 
-/-- In degree `1`, `circleCosTwoExchange` is the exchange of the maxima. -/
+/-- In degree $`1`, {name}`circleCosTwoExchange` is the exchange of the maxima. -/
 private theorem circleCosTwoExchange_f_one_hom :
     ((circleCosTwoExchange R hf hδ hMS hD).f 1).hom =
       (Finsupp.domLCongr (R := R) (M := R) (circleCosTwoMaxSwap hδ r)).toLinearMap :=
   circleCosTwoExchangeF_one_hom hδ hMS
 
-/-- The exchange `S` sends the minimum `q_i` to `q_{i + 1}`. -/
+/-- The exchange $`S` sends the minimum $`q_i` to $`q_{i + 1}`. -/
 @[simp]
 theorem circleCosTwoExchange_f_zero_single (i : Fin 2) (a : R) :
     ((circleCosTwoExchange R hf hδ hMS hD).f 0).hom (Finsupp.single
@@ -555,7 +575,7 @@ theorem circleCosTwoExchange_f_zero_single (i : Fin 2) (a : R) :
   exact (Finsupp.domLCongr_single _ _ _).trans
     (congrArg (Finsupp.single · a) (circleCosTwoMinSwap_apply hδ i))
 
-/-- The exchange `S` sends the maximum `p_j` to `p_{j + 1}`. -/
+/-- The exchange $`S` sends the maximum $`p_j` to $`p_{j + 1}`. -/
 @[simp]
 theorem circleCosTwoExchange_f_one_single (j : Fin 2) (a : R) :
     ((circleCosTwoExchange R hf hδ hMS hD).f 1).hom (Finsupp.single
@@ -568,10 +588,11 @@ theorem circleCosTwoExchange_f_one_single (j : Fin 2) (a : R) :
     (congrArg (Finsupp.single · a) (circleCosTwoMaxSwap_apply hδ j))
 
 variable (R hf) in
-/-- **The chain homotopy `K = -I` between the exchange and the identity.** When the integral Morse
-differential of `θ ↦ δ cos (2 (θ - r))` is `D = I - S`, the map `K = -I : q_i ↦ -p_i` from
-degree `0` to degree `1` satisfies `D K = S - I` in degree `0` and `K D = S - I` in degree `1`, so
-it is a chain homotopy from the exchange `S` to the identity. -/
+/-- *The chain homotopy $`K = -I` between the exchange and the identity.* When the integral Morse
+differential of $`\theta \mapsto \delta \cos (2 (\theta - r))` is $`D = I - S`, the map
+$`K = -I : q_i \mapsto -p_i` from degree $`0` to degree $`1` satisfies $`D K = S - I` in degree $`0`
+and $`K D = S - I` in degree $`1`, so it is a chain homotopy from the exchange $`S` to the identity.
+-/
 noncomputable def circleCosTwoExchangeHomotopy :
     Homotopy (circleCosTwoExchange R hf hδ hMS hD) (CategoryTheory.CategoryStruct.id _) where
   hom := circleCosTwoExchangeHomotopyHom R 𝔬 hf hδ hMS
@@ -600,7 +621,7 @@ noncomputable def circleCosTwoExchangeHomotopy :
       exact (circleCosTwoHomotopyMap_comp_signedMorseBoundaryAt_zero_add_id hδ hD).symm
     | n + 2 => (hMS.isZero_signedMorseComplex_X_of_finrank_lt (by simp)).eq_of_src _ _
 
-/-- The chain homotopy `K` sends the minimum `q_i` to `-p_i`. -/
+/-- The chain homotopy $`K` sends the minimum $`q_i` to $`-p_i`. -/
 @[simp]
 theorem circleCosTwoExchangeHomotopy_hom_zero_one_single (i : Fin 2) (a : R) :
     ((circleCosTwoExchangeHomotopy R hf hδ hMS hD).hom 0 1).hom (Finsupp.single
@@ -610,10 +631,10 @@ theorem circleCosTwoExchangeHomotopy_hom_zero_one_single (i : Fin 2) (a : R) :
   rw [← circleCosTwoMinEquiv_apply hδ i, ← circleCosTwoMaxEquiv_apply hδ i]
   exact circleCosTwoHomotopyMap_single hδ i a
 
-/-- **The exchange acts trivially on the integral Morse homology of the circle.** When the integral
-Morse differential of `θ ↦ δ cos (2 (θ - r))` is `I - S`, the exchange `S` of the critical points
-induces the identity on homology in every degree, being chain homotopic to the identity through
-`K = -I`. -/
+/-- *The exchange acts trivially on the integral Morse homology of the circle.* When the integral
+Morse differential of $`\theta \mapsto \delta \cos (2 (\theta - r))` is $`I - S`, the exchange $`S`
+of the critical points induces the identity on homology in every degree, being chain homotopic to
+the identity through $`K = -I`. -/
 theorem homologyMap_circleCosTwoExchange (n : ℕ) :
     HomologicalComplex.homologyMap (circleCosTwoExchange R hf hδ hMS hD) n =
       CategoryTheory.CategoryStruct.id _ :=

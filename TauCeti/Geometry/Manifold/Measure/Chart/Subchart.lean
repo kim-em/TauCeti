@@ -9,16 +9,20 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures read in a chart and in a smaller chart
 
-Let `e₁` be a chart of a space `M` and `e` a chart whose target lies in that of `e₁` and whose
-inverse agrees with that of `e₁` on its target, such as the restriction of `e₁` to an open subset of
-its source. A measure `μ` on `M` reads in `e` as the restriction to the target of `e` of its
-reading in `e₁` (`OpenPartialHomeomorph.map_restrict_source_eq_restrict_map_restrict_source`). So
-a density of `μ` in the chart `e₁` is a density of `μ` in the chart `e` as well, smooth up to the
-boundary of the target of `e` when that boundary lies in the target of `e₁`.
+Let $`e_1` be a chart of a space $`M` and $`e` a chart whose target lies in that of $`e_1` and whose
+inverse agrees with that of $`e_1` on its target, such as the restriction of $`e_1` to an open
+subset of its source. A measure $`\mu` on $`M` reads in $`e` as the restriction to the target of
+$`e` of its reading in $`e_1`
+({forward}`OpenPartialHomeomorph.map_restrict_source_eq_restrict_map_restrict_source`). So a density
+of $`\mu` in the chart $`e_1` is a density of $`\mu` in the chart $`e` as well, smooth up to the
+boundary of the target of $`e` when that boundary lies in the target of $`e_1`.
 -/
 
 public section
@@ -30,9 +34,11 @@ namespace OpenPartialHomeomorph
 variable {M E : Type*} [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
   [TopologicalSpace E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **A measure read in a smaller chart.** If the target of the chart `e` lies in that of `e₁`
-and their inverses agree on it, then the reading `(μ|_{e.source}).map e` of `μ` in `e` is the
-restriction to the target of `e` of its reading `(μ|_{e₁.source}).map e₁` in `e₁`. -/
+/-- *A measure read in a smaller chart.* If the target of the chart {lean}`e` lies in that of
+{lean}`e₁` and their inverses agree on it, then the reading
+$`(\mu|_{\operatorname{source}(e)}).\operatorname{map}(e)` of {lean}`μ` in {lean}`e` is the
+restriction to the target of {lean}`e` of its reading
+$`(\mu|_{\operatorname{source}(e_1)}).\operatorname{map}(e_1)` in {lean}`e₁`. -/
 theorem map_restrict_source_eq_restrict_map_restrict_source {e e₁ : OpenPartialHomeomorph M E}
     (hee₁ : e.target ⊆ e₁.target) (hsymm : EqOn e.symm e₁.symm e.target) (μ : Measure M) :
     (μ.restrict e.source).map e = ((μ.restrict e₁.source).map e₁).restrict e.target := by

@@ -9,31 +9,36 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Analysis.Calculus.ContDiff.LocalInjectivity
 import TauCeti.Geometry.Manifold.ExtChartAt.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local injectivity of maps with injective manifold derivative
 
-A map `f : M → N` between manifolds over `ℝ` or `ℂ` (more generally, over a field `𝕜` with
-`IsRCLikeNormedField 𝕜`) that is `C^n`, `n ≠ 0`, at `x`, where the model space of `M` is
-finite-dimensional and the manifold derivative `mfderiv I J f x` is injective, is injective on a
-neighbourhood of `x` (`ContMDiffAt.exists_mem_nhds_injOn`).
+A map $`f : M \to N` between manifolds over $`\mathbb{R}` or $`\mathbb{C}` (more generally, over a
+field $`\mathbb{k}` with {name}`IsRCLikeNormedField` 𝕜) that is $`C^n`, $`n \ne 0`, at $`x`, where
+the model space of $`M` is finite-dimensional and the manifold derivative
+$`\operatorname{mfderiv}(I, J, f, x)` is injective, is injective on a neighbourhood of $`x`
+({forward}`ContMDiffAt.exists_mem_nhds_injOn`).
 
-No boundary or smoothness assumption is placed on `M` or `N`: in the extended charts at `x` and
-`f x`, the coordinate expression of `f` is `C^n` within the convex range of the model with corners,
-and its derivative within that range is `mfderiv I J f x`, so the relative local injectivity
-theorem `ContDiffWithinAt.exists_nhdsWithin_injOn` applies. In particular this covers boundary
-points, where the inverse function theorem is not available.
+No boundary or smoothness assumption is placed on $`M` or $`N`: in the extended charts at $`x` and
+$`f(x)`, the coordinate expression of $`f` is $`C^n` within the convex range of the model with
+corners, and its derivative within that range is $`\operatorname{mfderiv}(I, J, f, x)`, so the
+relative local injectivity theorem {name}`ContDiffWithinAt.exists_nhdsWithin_injOn` applies. In
+particular this covers boundary points, where the inverse function theorem is not available.
 
-In particular a curve which is `C^n`, `n ≠ 0`, at a parameter where its velocity does not vanish
-is injective near that parameter (`ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero`).
+In particular a curve which is $`C^n`, $`n \ne 0`, at a parameter where its velocity does not vanish
+is injective near that parameter
+({forward}`ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero`).
 
-Without any smoothness assumption, an injective manifold derivative at `x` still isolates `x` in
-its fibre (`TauCeti.eventually_ne_of_mfderiv_injective`): the derivative of the coordinate
+Without any smoothness assumption, an injective manifold derivative at $`x` still isolates $`x` in
+its fibre ({forward}`TauCeti.eventually_ne_of_mfderiv_injective`): the derivative of the coordinate
 expression within the range of the model is injective, hence antilipschitz.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 4, where immersions are shown to be locally injective by the rank
   theorem; the argument here avoids the rank theorem so that it also applies at boundary points.
 -/
@@ -50,9 +55,9 @@ variable {𝕜 E H M E' H' N : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNo
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   {f : M → N} {x : M}
 
-/-- A map between real or complex manifolds, the source modelled on a finite-dimensional space,
-that is `C^n`, `n ≠ 0`, at `x` and has injective manifold derivative at `x` is injective on a
-neighbourhood of `x`. The manifolds may have boundary or corners. -/
+/-- A map between real or complex manifolds, the source modelled on a finite-dimensional space, that
+is $`C^n`, $`n \ne 0`, at {lean}`x` and has injective manifold derivative at {lean}`x` is injective
+on a neighbourhood of {lean}`x`. The manifolds may have boundary or corners. -/
 theorem ContMDiffAt.exists_mem_nhds_injOn {n : WithTop ℕ∞} (hf : ContMDiffAt I J n f x)
     (hn : n ≠ 0) (hinj : Injective (mfderiv I J f x)) : ∃ t ∈ 𝓝 x, InjOn f t := by
   let := IsRCLikeNormedField.rclike 𝕜
@@ -73,8 +78,9 @@ theorem ContMDiffAt.exists_mem_nhds_injOn {n : WithTop ℕ∞} (hf : ContMDiffAt
   refine (extChartAt I x).injOn ha hb (hinjt hat hbt ?_)
   simp only [comp_apply, (extChartAt I x).left_inv ha, (extChartAt I x).left_inv hb, hab]
 
-/-- A curve in a real or complex manifold that is `C^n`, `n ≠ 0`, at `t` and has nonzero velocity
-at `t` is injective on a neighbourhood of `t`. The manifold may have boundary or corners. -/
+/-- A curve in a real or complex manifold that is $`C^n`, $`n \ne 0`, at {lean}`t` and has nonzero
+velocity at {lean}`t` is injective on a neighbourhood of {lean}`t`. The manifold may have boundary
+or corners. -/
 theorem ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero {n : WithTop ℕ∞} {γ : 𝕜 → N}
     {t : 𝕜} (hγ : ContMDiffAt 𝓘(𝕜, 𝕜) J n γ t) (hn : n ≠ 0)
     (hv : TauCeti.Manifold.curveVelocity J γ t ≠ 0) : ∃ u ∈ 𝓝 t, InjOn γ u := by
@@ -88,11 +94,11 @@ theorem ContMDiffAt.exists_mem_nhds_injOn_of_curveVelocity_ne_zero {n : WithTop 
 
 namespace TauCeti
 
-/-- A map between real or complex manifolds, the source modelled on a finite-dimensional space,
-with injective manifold derivative at `x` takes values different from `f x` at all points near `x`
-other than `x`: the point `x` is isolated in its fibre. Only differentiability at `x` is used,
-which follows from the injectivity of the derivative, and the manifolds may have boundary or
-corners. -/
+/-- A map between real or complex manifolds, the source modelled on a finite-dimensional space, with
+injective manifold derivative at {lean}`x` takes values different from {lean}`f x` at all points
+near {lean}`x` other than {lean}`x`: the point {lean}`x` is isolated in its fibre. Only
+differentiability at {lean}`x` is used, which follows from the injectivity of the derivative, and
+the manifolds may have boundary or corners. -/
 theorem eventually_ne_of_mfderiv_injective (hinj : Injective (mfderiv I J f x)) :
     ∀ᶠ z in 𝓝[≠] x, f z ≠ f x := by
   let := IsRCLikeNormedField.rclike 𝕜

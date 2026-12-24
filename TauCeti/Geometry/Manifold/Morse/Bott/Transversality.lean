@@ -11,82 +11,90 @@ public import TauCeti.Geometry.Manifold.TangentCone.Basic
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse trajectory spaces between critical submanifolds of a Morse–Bott function
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M` of dimension `n`,
-and let `C` and `D` be pieces of the critical set: sets of critical points on single levels `c`
-and `d` of `f`, each containing every critical point near each of its points, such as two
-critical submanifolds. The trajectories of `X` from `C` to `D` are the points of
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M` of dimension
+$`n`, and let $`C` and $`D` be pieces of the critical set: sets of critical points on single levels
+$`c` and $`d` of $`f`, each containing every critical point near each of its points, such as two
+critical submanifolds. The trajectories of $`X` from $`C` to $`D` are the points of
 
-`W^u(C) ∩ W^s(D) = (⋃ p ∈ C, W^u(p)) ∩ ⋃ q ∈ D, W^s(q)`.
+$`W^u(C) \cap W^s(D) = (\bigcup p \in C, W^u(p)) \cap \bigcup q \in D, W^s(q)`.
 
-The unstable and stable manifolds `W^u(C)` and `W^s(D)` are flattened by slice charts
-(`TauCeti.Geometry.Manifold.Morse.Bott.StableManifold`), of dimensions `n - λ⁻_p` and `n - λ_q`
-at points of `W^u(p)` and `W^s(q)`, where `λ_q` is the Morse index of `f` at `q` and `λ⁻_p` that
-of `-f` at `p`. Their transversality is a hypothesis on the Morse–Bott data, asked of the two
-manifolds at each point of `W^u(C) ∩ W^s(D)`: their tangent spaces span the tangent space of `M`.
-This file proves its consequences; the declarations named below are in the namespace
-`TauCeti.IsBottAdaptedPseudoGradient`.
+The unstable and stable manifolds $`W^u(C)` and $`W^s(D)` are flattened by slice charts
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.StableManifold`), of dimensions $`n - \lambda^-_p`
+and $`n - \lambda_q` at points of $`W^u(p)` and $`W^s(q)`, where $`\lambda_q` is the Morse index of
+$`f` at $`q` and $`\lambda^-_p` that of $`-f` at $`p`. Their transversality is a hypothesis on the
+Morse–Bott data, asked of the two manifolds at each point of $`W^u(C) \cap W^s(D)`: their tangent
+spaces span the tangent space of $`M`. This file proves its consequences; the declarations named
+below are in the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`.
 
-* **Trajectories.** Near a point where the two manifolds meet transversally, a chart of the maximal
-  atlas flattens `W^u(C) ∩ W^s(D)` onto the intersection of their tangent spaces
-  (`exists_biUnion_unstableSet_inter_biUnion_stableSet_chart`), of dimension `n - λ⁻_p - λ_q`.
-  If they meet transversally everywhere and the indices are constant on `C` and `D`, then
-  `W^u(C) ∩ W^s(D)` is an embedded submanifold of `M`.
-* **Level slices.** If `C` and `D` are disjoint, each trajectory from `C` to `D` crosses every
-  level strictly between `d` and `c` exactly once
-  (`TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing`), so the level slice
-  `W^u(C) ∩ W^s(D) ∩ {f = e}` contains one point of each unparametrized trajectory. For smooth `f`,
-  the level `{f = e}` cuts `W^u(C) ∩ W^s(D)` transversally, since the velocity `X y` is tangent to
-  it and `df_y (X y) < 0`.
-  So the level slice is flattened by a chart onto a space of dimension `n - λ⁻_p - λ_q - 1`, and
-  under transversality and constant indices it is an embedded submanifold of that dimension.
+* *Trajectories.* Near a point where the two manifolds meet transversally, a chart of the maximal
+  atlas flattens $`W^u(C) \cap W^s(D)` onto the intersection of their tangent spaces
+  ({forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_biUnion_unstableSet_inter_biUnion_stableSet_chart)}`exists_biUnion_unstableSet_inter_biUnion_stableSet_chart`),
+  of dimension $`n - \lambda^-_p - \lambda_q`. If they meet transversally everywhere and the indices
+  are constant on $`C` and $`D`, then $`W^u(C) \cap W^s(D)` is an embedded submanifold of $`M`.
+* *Level slices.* If $`C` and $`D` are disjoint, each trajectory from $`C` to $`D` crosses every
+  level strictly between $`d` and $`c` exactly once
+  ({module}`TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing`), so the level slice
+  $`W^u(C) \cap W^s(D) \cap \{f = e\}` contains one point of each unparametrized trajectory. For
+  smooth $`f`, the level $`\{f = e\}` cuts $`W^u(C) \cap W^s(D)` transversally, since the velocity
+  $`X(y)` is tangent to it and $`df_y(X(y)) < 0`. So the level slice is flattened by a chart onto a
+  space of dimension $`n - \lambda^-_p - \lambda_q - 1`, and under transversality and constant
+  indices it is an embedded submanifold of that dimension.
 
-For critical submanifolds the dimension is the one of Morse–Bott homology. At a point `p` of a
-Morse–Bott critical submanifold `C`, the indices of `f` and `-f` and the dimension of `C` add up to
-`n` (`IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_manifoldMorseIndex_neg_add_finrank`
-in the namespace `TauCeti.SmoothEmbedding`), so the level slice of the trajectories from `C` to `D`
-has dimension `λ_C - λ_D + dim C - 1`
-(`finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add`).
-For isolated critical points this is the dimension `ind p - ind q - 1` of the Morse trajectory
-spaces of `TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice`.
+For critical submanifolds the dimension is the one of Morse–Bott homology. At a point $`p` of a
+Morse–Bott critical submanifold $`C`, the indices of $`f` and $`-f` and the dimension of $`C` add up
+to $`n`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_manifoldMorseIndex_neg_add_finrank)}`IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_manifoldMorseIndex_neg_add_finrank`
+in the namespace {name}`TauCeti.SmoothEmbedding`), so the level slice of the trajectories from $`C`
+to $`D` has dimension $`\lambda_C - \lambda_D + \dim C - 1`
+({forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add)}`finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add`).
+For isolated critical points this is the dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) - 1` of the Morse trajectory spaces of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice`.
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex`,
-  `finrank_span_mtangentConeAt_biUnion_unstableSet_add_manifoldMorseIndex_neg`: the dimensions of
-  the tangent spaces of `W^s(D)` and `W^u(C)`.
-* `exists_biUnion_unstableSet_inter_biUnion_stableSet_chart`,
-  `span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet` and
-  `finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_add`: a transverse
-  intersection is flattened onto the intersection of the tangent spaces, of dimension
-  `n - λ⁻_p - λ_q`.
-* `exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet`: the space of
-  parametrized trajectories from `C` to `D` is an embedded submanifold.
-* `exists_biUnion_unstableSet_inter_biUnion_stableSet_level_chart`,
-  `span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level` and
-  `finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add`: the level
-  slice is flattened by a chart, with tangent space of dimension `n - λ⁻_p - λ_q - 1`.
-* `exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet_level`: the level
-  slice is an embedded submanifold.
-* `finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add`:
-  for a Morse–Bott critical submanifold `C`, the level slice has dimension
-  `λ_C - λ_D + dim C - 1`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex)}`finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_unstableSet_add_manifoldMorseIndex_neg)}`finrank_span_mtangentConeAt_biUnion_unstableSet_add_manifoldMorseIndex_neg`:
+  the dimensions of the tangent spaces of $`W^s(D)` and $`W^u(C)`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_biUnion_unstableSet_inter_biUnion_stableSet_chart)}`exists_biUnion_unstableSet_inter_biUnion_stableSet_chart`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet)}`span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet`
+  and
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_add)}`finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_add`:
+  a transverse intersection is flattened onto the intersection of the tangent spaces, of dimension
+  $`n - \lambda^-_p - \lambda_q`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet)}`exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet`:
+  the space of parametrized trajectories from $`C` to $`D` is an embedded submanifold.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_biUnion_unstableSet_inter_biUnion_stableSet_level_chart)}`exists_biUnion_unstableSet_inter_biUnion_stableSet_level_chart`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level)}`span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level`
+  and
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add)}`finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add`:
+  the level slice is flattened by a chart, with tangent space of dimension
+  $`n - \lambda^-_p - \lambda_q - 1`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet_level)}`exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet_level`:
+  the level slice is an embedded submanifold.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add)}`finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add`:
+  for a Morse–Bott critical submanifold $`C`, the level slice has dimension
+  $`\lambda_C - \lambda_D + \dim C - 1`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (trajectory spaces between critical submanifolds
   and their dimension).
-* D. M. Austin and P. J. Braam, *Morse–Bott theory and equivariant cohomology*, in *The Floer
+* D. M. Austin and P. J. Braam, _Morse–Bott theory and equivariant cohomology_, in *The Floer
   memorial volume*, Progr. Math. 133, Birkhäuser, 1995, Section 3 (transversality of unstable and
   stable manifolds of critical submanifolds).
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
 -/
 
@@ -111,8 +119,9 @@ include hX
 
 section TangentSpaces
 
-/-- The tangent space of the stable manifold `⋃ p ∈ S, W^s(p)` of a piece `S` of the critical set,
-at a point of `W^s(p)`, has dimension `n - λ`, where `λ` is the Morse index of `f` at `p`. -/
+/-- The tangent space of the stable manifold $`\bigcup p \in S, W^s(p)` of a piece {lean}`S` of the
+critical set, at a point of $`W^s(p)`, has dimension $`n - \lambda`, where $`\lambda` is the Morse
+index of {lean}`f` at {lean}`p`. -/
 theorem finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex
     (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
@@ -124,9 +133,9 @@ theorem finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex
   rwa [hs.finrank_span_mtangentConeAt (by simp) hψ L.isClosed_of_finiteDimensional hyψ
     (mem_iUnion₂.2 ⟨p, hp, hy⟩)]
 
-/-- The tangent space of the unstable manifold `⋃ p ∈ S, W^u(p)` of a piece `S` of the critical
-set, at a point of `W^u(p)`, has dimension `n - λ⁻`, where `λ⁻` is the Morse index of `-f` at
-`p`. -/
+/-- The tangent space of the unstable manifold $`\bigcup p \in S, W^u(p)` of a piece {lean}`S` of
+the critical set, at a point of $`W^u(p)`, has dimension $`n - \lambda^-`, where $`\lambda^-` is the
+Morse index of $`-f` at {lean}`p`. -/
 theorem finrank_span_mtangentConeAt_biUnion_unstableSet_add_manifoldMorseIndex_neg
     (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
@@ -150,9 +159,9 @@ variable (hC : ∀ p ∈ C, f p = c)
   (hDo : ∀ q ∈ D, ∀ᶠ r in 𝓝 q, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0 → r ∈ D)
 include hC hCo hD hDo
 
-/-- Under transversality at `y`, near `y` a chart of the maximal atlas flattens
-`W^u(C) ∩ W^s(D)` onto the intersection of the tangent spaces of `W^u(C)` and `W^s(D)`, which is
-the tangent space of `W^u(C) ∩ W^s(D)` at `y`. -/
+/-- Under transversality at {lean}`y`, near {lean}`y` a chart of the maximal atlas flattens
+$`W^u(C) \cap W^s(D)` onto the intersection of the tangent spaces of $`W^u(C)` and $`W^s(D)`, which
+is the tangent space of $`W^u(C) \cap W^s(D)` at {lean}`y`. -/
 private theorem transverse_inter
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -176,9 +185,10 @@ private theorem transverse_inter
     (by simp) hψ₁ hψ₂ h₁ h₂ hy₁ hy₂ htr
   exact ⟨⟨ψ, hyψ, hψ, hs⟩, hT⟩
 
-/-- **A slice chart for a transverse intersection.** If `W^u(C)` and `W^s(D)` meet transversally at
-`y`, then near `y` a chart of the maximal atlas flattens their intersection, the set of points on
-trajectories from `C` to `D`, onto the intersection of their tangent spaces. -/
+/-- *A slice chart for a transverse intersection.* If $`W^u(C)` and $`W^s(D)` meet transversally at
+{lean}`y`, then near {lean}`y` a chart of the maximal atlas flattens their intersection, the set of
+points on trajectories from {lean}`C` to {lean}`D`, onto the intersection of their tangent spaces.
+-/
 theorem exists_biUnion_unstableSet_inter_biUnion_stableSet_chart
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -192,9 +202,9 @@ theorem exists_biUnion_unstableSet_inter_biUnion_stableSet_chart
         ((⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q) :=
   (hX.transverse_inter hC hCo hD hDo hy htr).1
 
-/-- **The tangent space of a transverse intersection.** If `W^u(C)` and `W^s(D)` meet transversally
-at `y`, then the tangent space of `W^u(C) ∩ W^s(D)` at `y` is the intersection of their tangent
-spaces. -/
+/-- *The tangent space of a transverse intersection.* If $`W^u(C)` and $`W^s(D)` meet transversally
+at {lean}`y`, then the tangent space of $`W^u(C) \cap W^s(D)` at {lean}`y` is the intersection of
+their tangent spaces. -/
 theorem span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -205,10 +215,10 @@ theorem span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet
         Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ q ∈ D, hX.flow.stableSet q) y) :=
   (hX.transverse_inter hC hCo hD hDo hy htr).2
 
-/-- **The dimension of a transverse intersection.** If `W^u(C)` and `W^s(D)` meet transversally at
-a point `y` of `W^u(p) ∩ W^s(q)`, with `p ∈ C` and `q ∈ D`, then the tangent space of
-`W^u(C) ∩ W^s(D)` at `y` has dimension `n - λ⁻_p - λ_q`, where `λ_q` is the Morse index of `f` at
-`q` and `λ⁻_p` that of `-f` at `p`. -/
+/-- *The dimension of a transverse intersection.* If $`W^u(C)` and $`W^s(D)` meet transversally at a
+point {lean}`y` of $`W^u(p) \cap W^s(q)`, with $`p \in C` and $`q \in D`, then the tangent space of
+$`W^u(C) \cap W^s(D)` at {lean}`y` has dimension $`n - \lambda^-_p - \lambda_q`, where $`\lambda_q`
+is the Morse index of {lean}`f` at {lean}`q` and $`\lambda^-_p` that of $`-f` at {lean}`p`. -/
 theorem finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_add
     (hp : p ∈ C) (hyp : y ∈ hX.flow.unstableSet p) (hq : q ∈ D) (hyq : y ∈ hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -227,11 +237,12 @@ theorem finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_
   have hs := hX.finrank_span_mtangentConeAt_biUnion_stableSet_add_manifoldMorseIndex hD hDo hq hyq
   omega
 
-/-- **Transverse trajectory spaces are embedded submanifolds.** Let the Morse index of `-f` be `k`
-on `C` and that of `f` be `l` on `D`. If `W^u(C)` and `W^s(D)` meet transversally at each of their
-common points, then `W^u(C) ∩ W^s(D)`, the space of parametrized trajectories from `C` to `D`,
-carries a smooth manifold structure modelled on any subspace `L` of dimension `n - k - l`, with its
-subspace topology, for which the inclusion into `M` is a smooth embedding. -/
+/-- *Transverse trajectory spaces are embedded submanifolds.* Let the Morse index of $`-f` be
+{lean}`k` on {lean}`C` and that of {lean}`f` be {lean}`l` on {lean}`D`. If $`W^u(C)` and $`W^s(D)`
+meet transversally at each of their common points, then $`W^u(C) \cap W^s(D)`, the space of
+parametrized trajectories from {lean}`C` to {lean}`D`, carries a smooth manifold structure modelled
+on any subspace {lean}`L` of dimension $`n - k - l`, with its subspace topology, for which the
+inclusion into {lean}`M` is a smooth embedding. -/
 theorem exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet {k l : ℕ}
     (hk : ∀ p ∈ C, manifoldMorseIndex 𝓘(ℝ, E) (-f) p = k)
     (hl : ∀ q ∈ D, manifoldMorseIndex 𝓘(ℝ, E) f q = l)
@@ -270,9 +281,9 @@ variable (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hC : ∀ p ∈ C, f p =
   (hDo : ∀ q ∈ D, ∀ᶠ r in 𝓝 q, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0 → r ∈ D) (hCD : Disjoint C D)
 include hfs hC hCo hD hDo hCD
 
-/-- Under transversality, the level slice through `y` is cut out of `W^u(C) ∩ W^s(D)` by a
+/-- Under transversality, the level slice through {lean}`y` is cut out of $`W^u(C) \cap W^s(D)` by a
 transverse regular level set: it is flattened by a chart of the maximal atlas, and its tangent
-space is that of `W^u(C) ∩ W^s(D)` cut by `ker df_y`. -/
+space is that of $`W^u(C) \cap W^s(D)` cut by $`\ker df_y`. -/
 private theorem level_slice
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -296,10 +307,10 @@ private theorem level_slice
   exact ⟨hX.exists_isSliceChart_inter_level_of_isInvariant hfs hT hy hy0 hψ hyψ hs hye,
     hX.span_mtangentConeAt_inter_level_of_isInvariant hfs hT hy hy0 hψ hyψ hs hye⟩
 
-/-- **A slice chart for a transverse level slice.** If `W^u(C)` and `W^s(D)` meet transversally at
-`y`, with `C` and `D` disjoint, and `f y = e`, then near `y` a chart of the maximal atlas flattens
-the level slice `W^u(C) ∩ W^s(D) ∩ {f = e}` onto the intersection of the tangent spaces of `W^u(C)`
-and `W^s(D)` with `ker df_y`. -/
+/-- *A slice chart for a transverse level slice.* If $`W^u(C)` and $`W^s(D)` meet transversally at
+{lean}`y`, with {lean}`C` and {lean}`D` disjoint, and {lean}`f y = e`, then near {lean}`y` a chart
+of the maximal atlas flattens the level slice $`W^u(C) \cap W^s(D) \cap \{f = e\}` onto the
+intersection of the tangent spaces of $`W^u(C)` and $`W^s(D)` with $`\ker df_y`. -/
 theorem exists_biUnion_unstableSet_inter_biUnion_stableSet_level_chart
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -317,10 +328,10 @@ theorem exists_biUnion_unstableSet_inter_biUnion_stableSet_level_chart
     htr] at hs
   exact ⟨ψ, hyψ, hψ, hs⟩
 
-/-- **The tangent space of a transverse level slice.** If `W^u(C)` and `W^s(D)` meet transversally
-at `y`, with `C` and `D` disjoint, and `f y = e`, then the tangent space of the level slice
-`W^u(C) ∩ W^s(D) ∩ {f = e}` at `y` is the intersection of the tangent spaces of `W^u(C)` and
-`W^s(D)` with `ker df_y`. -/
+/-- *The tangent space of a transverse level slice.* If $`W^u(C)` and $`W^s(D)` meet transversally
+at {lean}`y`, with {lean}`C` and {lean}`D` disjoint, and {lean}`f y = e`, then the tangent space of
+the level slice $`W^u(C) \cap W^s(D) \cap \{f = e\}` at {lean}`y` is the intersection of the tangent
+spaces of $`W^u(C)` and $`W^s(D)` with $`\ker df_y`. -/
 theorem span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level
     (hy : y ∈ (⋃ p ∈ C, hX.flow.unstableSet p) ∩ ⋃ q ∈ D, hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -334,10 +345,12 @@ theorem span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level
   rw [(hX.level_slice hfs hC hCo hD hDo hCD hy htr hye).2,
     hX.span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet hC hCo hD hDo hy htr]
 
-/-- **The dimension of a transverse level slice.** If `W^u(C)` and `W^s(D)` meet transversally at a
-point `y` of `W^u(p) ∩ W^s(q)`, with `p ∈ C`, `q ∈ D` and `C` and `D` disjoint, then the tangent
-space at `y` of the level slice `W^u(C) ∩ W^s(D) ∩ {f = f y}` has dimension `n - λ⁻_p - λ_q - 1`,
-where `λ_q` is the Morse index of `f` at `q` and `λ⁻_p` that of `-f` at `p`. -/
+/-- *The dimension of a transverse level slice.* If $`W^u(C)` and $`W^s(D)` meet transversally at a
+point {lean}`y` of $`W^u(p) \cap W^s(q)`, with $`p \in C`, $`q \in D` and {lean}`C` and {lean}`D`
+disjoint, then the tangent space at {lean}`y` of the level slice
+$`W^u(C) \cap W^s(D) \cap \{f = f(y)\}` has dimension $`n - \lambda^-_p - \lambda_q - 1`, where
+$`\lambda_q` is the Morse index of {lean}`f` at {lean}`q` and $`\lambda^-_p` that of $`-f` at
+{lean}`p`. -/
 theorem finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add
     (hp : p ∈ C) (hyp : y ∈ hX.flow.unstableSet p) (hq : q ∈ D) (hyq : y ∈ hX.flow.stableSet q)
     (htr : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E) (⋃ p ∈ C, hX.flow.unstableSet p) y) ⊔
@@ -358,13 +371,14 @@ theorem finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_
     hC hCo hD hDo hp hyp hq hyq htr
   omega
 
-/-- **Transverse level slices are embedded submanifolds.** Let the Morse index of `-f` be `k` on
-`C` and that of `f` be `l` on `D`, with `C` and `D` disjoint. If `W^u(C)` and `W^s(D)` meet
-transversally at each point of the level slice `W^u(C) ∩ W^s(D) ∩ {f = e}`, then the slice carries
-a smooth manifold structure modelled on any subspace `L` of dimension `n - k - l - 1`, with its
-subspace topology, for which the inclusion into `M` is a smooth embedding. Each unparametrized
-trajectory from `C` to `D` meets the slice once when `d < e < c`
-(`existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`). -/
+/-- *Transverse level slices are embedded submanifolds.* Let the Morse index of $`-f` be {lean}`k`
+on {lean}`C` and that of {lean}`f` be {lean}`l` on {lean}`D`, with {lean}`C` and {lean}`D` disjoint.
+If $`W^u(C)` and $`W^s(D)` meet transversally at each point of the level slice
+$`W^u(C) \cap W^s(D) \cap \{f = e\}`, then the slice carries a smooth manifold structure modelled on
+any subspace {lean}`L` of dimension $`n - k - l - 1`, with its subspace topology, for which the
+inclusion into {lean}`M` is a smooth embedding. Each unparametrized trajectory from {lean}`C` to
+{lean}`D` meets the slice once when $`d < e < c`
+({name}`existsUnique_flow_eq_of_mem_biUnion_unstableSet_inter_biUnion_stableSet`). -/
 theorem exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_stableSet_level
     {k l : ℕ} (hk : ∀ p ∈ C, manifoldMorseIndex 𝓘(ℝ, E) (-f) p = k)
     (hl : ∀ q ∈ D, manifoldMorseIndex 𝓘(ℝ, E) f q = l)
@@ -396,12 +410,13 @@ theorem exists_isManifold_isSmoothEmbedding_biUnion_unstableSet_inter_biUnion_st
   exact ⟨ψ, _, hyψ, fun z hz ↦ contMDiffAt_of_mem_maximalAtlas hψ hz,
     fun z hz ↦ contMDiffAt_symm_of_mem_maximalAtlas hψ hz, isSliceChart_iff.1 hs, by omega⟩
 
-/-- **The dimension of Morse–Bott trajectory spaces.** Let `C` contain the image of a Morse–Bott
-critical submanifold `i : N → M` modelled on `E'`. If `W^u(C)` and `W^s(D)` meet transversally at a
-point `y` of `W^u(i s) ∩ W^s(q)`, with `q ∈ D` and `C` and `D` disjoint, then the tangent space at
-`y` of the level slice `W^u(C) ∩ W^s(D) ∩ {f = f y}`, the space of unparametrized trajectories
-from `C` to `D`, has dimension `λ_C - λ_D + dim N - 1`, where `λ_C` is the Morse index of `f` at
-`i s` and `λ_D` that at `q`. -/
+/-- *The dimension of Morse–Bott trajectory spaces.* Let {lean}`C` contain the image of a Morse–Bott
+critical submanifold $`i : N \to M` modelled on {lean}`E'`. If $`W^u(C)` and $`W^s(D)` meet
+transversally at a point {lean}`y` of $`W^u(i s) \cap W^s(q)`, with $`q \in D` and {lean}`C` and
+{lean}`D` disjoint, then the tangent space at {lean}`y` of the level slice
+$`W^u(C) \cap W^s(D) \cap \{f = f(y)\}`, the space of unparametrized trajectories from {lean}`C` to
+{lean}`D`, has dimension $`\lambda_C - \lambda_D + \dim N - 1`, where $`\lambda_C` is the Morse
+index of {lean}`f` at {lean}`i s` and $`\lambda_D` that at {lean}`q`. -/
 theorem finrank_span_mtangentConeAt_biUnion_unstableSet_inter_biUnion_stableSet_level_add_eq_add
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}

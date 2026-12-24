@@ -6,49 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative discs of Morse–Bott submanifolds and Morse cells
 
-Let `i : S → M` be a nondegenerate critical submanifold of a function `f`, with a fibre metric
-`g` on its normal bundle `ν`, and let `D_ε = {v ∈ ν⁻ | -½ Hessₛ (v, v) ≤ ε}` be its negative
-disc bundle (`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`). This file shows
-that each fibre of `D_ε` is a closed disc whose dimension is the Morse index `λ`, and deduces that
-for a critical submanifold consisting of one point, the Morse–Bott attachment theorem
-`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation` is
-Milnor's attachment of a cell of dimension `λ`. So the Morse–Bott attachment specializes to the
-cell attachment of an ordinary Morse function at an isolated critical point.
+Let $`i : S \to M` be a nondegenerate critical submanifold of a function $`f`, with a fibre metric
+$`g` on its normal bundle $`\nu`, and let
+$`D_{\varepsilon} = \{v \in \nu^- \mid -\tfrac{1}{2} \operatorname{Hess}_s(v, v) \le \varepsilon\}`
+be its negative disc bundle
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscBundle`). This file shows that
+each fibre of $`D_{\varepsilon}` is a closed disc whose dimension is the Morse index $`\lambda`, and
+deduces that for a critical submanifold consisting of one point, the Morse–Bott attachment theorem
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`
+is Milnor's attachment of a cell of dimension $`\lambda`. So the Morse–Bott attachment specializes
+to the cell attachment of an ordinary Morse function at an isolated critical point.
 
-On the negative normal space at `s` the form `-½ Hessₛ` is positive definite, so it is the
-squared norm of a Euclidean space of dimension `λ`
-(`IsNondegenerateCriticalSubmanifold.exists_linearEquiv_negativeNormalSpace`). Reading this
-linear equivalence in the fibre over `s` of the normal bundle gives a closed embedding
-`x ↦ (s, L x)` of `ℝ^λ` into the total space which carries the closed ball of radius `√ε` onto
-the fibre of `D_ε` over `s`.
+On the negative normal space at $`s` the form $`-\tfrac{1}{2} \operatorname{Hess}_s` is positive
+definite, so it is the squared norm of a Euclidean space of dimension $`\lambda`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_linearEquiv_negativeNormalSpace)}`IsNondegenerateCriticalSubmanifold.exists_linearEquiv_negativeNormalSpace`).
+Reading this linear equivalence in the fibre over $`s` of the normal bundle gives a closed embedding
+$`x \mapsto (s, L x)` of $`\mathbb{R}^\lambda` into the total space which carries the closed ball of
+radius $`\sqrt{\varepsilon}` onto the fibre of $`D_{\varepsilon}` over $`s`.
 
-When `S` is a point `s₀`, the negative disc bundle is this single fibre. Composing the embedding
-with the Morse–Bott normal form `Θ : ν → M`, in which `f (Θ v) = c + ½ Hessₛ (v, v)`, gives a map
-`e` from `ℝ^λ` to `M` with `e 0 = i s₀` and `f (e x) = c - ‖x‖²` on the closed ball of radius
-`√ε`, injective and continuous there, such that `{f ≤ c + ε}` strong deformation retracts onto
-`{f ≤ c - ε} ∪ e(closedBall 0 √ε)`. The formula for `f` places the boundary sphere of the cell on
-the level `c - ε` and its interior above it, so this is the attachment of a cell of dimension `λ`
-along its boundary sphere.
+When $`S` is a point $`s_0`, the negative disc bundle is this single fibre. Composing the embedding
+with the Morse–Bott normal form $`\Theta : \nu \to M`, in which
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, gives a map $`e` from
+$`\mathbb{R}^\lambda` to $`M` with $`e 0 = i s_0` and $`f(e(x)) = c - \|x\|^2` on the closed ball of
+radius $`\sqrt{\varepsilon}`, injective and continuous there, such that $`\{f \le c + \varepsilon\}`
+strong deformation retracts onto
+$`\{f \le c - \varepsilon\} \cup e(\operatorname{closedBall}(0, \sqrt{\varepsilon}))`. The formula
+for $`f` places the boundary sphere of the cell on the level $`c - \varepsilon` and its interior
+above it, so this is the attachment of a cell of dimension $`\lambda` along its boundary sphere.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_isClosedEmbedding_image_closedBall_eq_negativeDiscBundle_inter`: each fibre of the
-  negative disc bundle of size `ε ≥ 0` is the image of the closed ball of radius `√ε` in a
-  Euclidean space whose dimension is the Morse index.
-* `exists_sublevel_union_image_closedBall_deformation`: crossing the level of a Morse–Bott
-  critical point attaches a cell whose dimension is its Morse index.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isClosedEmbedding_image_closedBall_eq_negativeDiscBundle_inter)}`exists_isClosedEmbedding_image_closedBall_eq_negativeDiscBundle_inter`:
+  each fibre of the negative disc bundle of size $`\varepsilon \ge 0` is the image of the closed
+  ball of radius $`\sqrt{\varepsilon}` in a Euclidean space whose dimension is the Morse index.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_image_closedBall_deformation)}`exists_sublevel_union_image_closedBall_deformation`:
+  crossing the level of a Morse–Bott critical point attaches a cell whose dimension is its Morse
+  index.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -73,12 +81,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H' S] [TopologicalSpace P] {f : M → ℝ} {n : ℕ∞ω} {i : SmoothEmbedding J I n S M}
   (hn : n ≠ 0)
 
-/-- **The fibres of the negative disc bundle are discs whose dimension is the Morse index.** For a
-Morse–Bott submanifold and a point `s`, there is an injective linear map `L` from the Euclidean
-space whose dimension is the Morse index at `i s` to the normal space at `s`, along which
-`-½ Hessₛ (v, v)` is the squared norm, such that `x ↦ (s, L x)` is a closed embedding into the
-normal bundle carrying the closed ball of radius `√ε` onto the fibre over `s` of the negative disc
-bundle of size `ε`, for every `ε ≥ 0`. -/
+/-- *The fibres of the negative disc bundle are discs whose dimension is the Morse index.* For a
+Morse–Bott submanifold and a point {lean}`s`, there is an injective linear map $`L` from the
+Euclidean space whose dimension is the Morse index at {lean}`i s` to the normal space at {lean}`s`,
+along which $`-\tfrac{1}{2} \operatorname{Hess}_s(v, v)` is the squared norm, such that
+$`x \mapsto (s, L x)` is a closed embedding into the normal bundle carrying the closed ball of
+radius $`\sqrt{\varepsilon}` onto the fibre over {lean}`s` of the negative disc bundle of size
+$`\varepsilon`, for every $`\varepsilon \ge 0`. -/
 theorem exists_isClosedEmbedding_image_closedBall_eq_negativeDiscBundle_inter [T1Space S]
     [FiberBundle P fun s ↦ i.isImmersion.NormalSpace s hn]
         (h : i.IsNondegenerateCriticalSubmanifold f)
@@ -133,14 +142,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : M → ℝ} {i : SmoothEmbedding J I ∞ S M}
   (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **Crossing the level of a Morse–Bott critical point attaches a cell whose dimension is its
-Morse index.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth `f` whose source
-is the single point `s₀`, with `f (i s₀) = c` and a smooth fibre metric `g` on its normal bundle.
-Then there are a map `e` from the Euclidean space whose dimension is the Morse index at `i s₀` to
-`M`, with `e 0 = i s₀`, and an `ε₀ > 0` with the following property. For `0 < ε < ε₀`, if the band
-`f⁻¹[c - ε, c + ε]` is compact and its only critical point is `i s₀`, then `e` is continuous and
-injective on the closed ball of radius `√ε`, with `f (e x) = c - ‖x‖²` there, and the sublevel
-`{f ≤ c + ε}` strong deformation retracts onto `{f ≤ c - ε} ∪ e(closedBall 0 √ε)`. -/
+/-- *Crossing the level of a Morse–Bott critical point attaches a cell whose dimension is its Morse
+index.* Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth {lean}`f` whose
+source is the single point {lean}`s₀`, with {lean}`f (i s₀) = c` and a smooth fibre metric {lean}`g`
+on its normal bundle. Then there are a map $`e` from the Euclidean space whose dimension is the
+Morse index at {lean}`i s₀` to {lean}`M`, with $`e 0 = i s_0`, and an $`\varepsilon_0 > 0` with the
+following property. For $`0 < \varepsilon < \varepsilon_0`, if the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its only critical point is {lean}`i s₀`,
+then $`e` is continuous and injective on the closed ball of radius $`\sqrt{\varepsilon}`, with
+$`f(e(x)) = c - \|x\|^2` there, and the sublevel $`\{f \le c + \varepsilon\}` strong deformation
+retracts onto $`\{f \le c - \varepsilon\} \cup e(\operatorname{closedBall}(0, \sqrt{\varepsilon}))`.
+-/
 theorem exists_sublevel_union_image_closedBall_deformation [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Subsingleton S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (s₀ : S) {c : ℝ}

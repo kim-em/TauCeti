@@ -11,89 +11,99 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
 import TauCeti.Algebra.Homology.Linear
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients and the Bockstein map in Morse cohomology
 
-Let `f` be a Morse function on a compact boundaryless manifold, `X` a Morse–Smale adapted
-pseudo-gradient and `𝔬` orientations of its unstable manifolds, with Morse cochain complexes
-`C^*_M(f; R) = Hom_ℤ(CM_*(f; ℤ), R)`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`) for every ring `R`.
+Let $`f` be a Morse function on a compact boundaryless manifold, $`X` a Morse–Smale adapted
+pseudo-gradient and $`\mathfrak{o}` orientations of its unstable manifolds, with Morse cochain
+complexes $`C^*_M(f; R) = \operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`) for every ring
+$`R`.
 
-**Change of coefficients.** A ring homomorphism `φ : R →+* S` acts on cochains by postcomposition,
-`a ↦ φ ∘ a`. This map is `φ`-semilinear, so it is a cochain map from `C^*_M(f; R)` to the
-restriction of scalars of `C^*_M(f; S)` along `φ`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap`). Restriction of
-scalars is exact, so it commutes with cohomology, and the cochain map induces the **change of
-coefficients** `H^n_M(f; R) → H^n_M(f; S)` on Morse cohomology, a `φ`-semilinear map
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap`). For a cocycle `a`,
-the cochain `φ ∘ a` is again a cocycle
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_iCycles_eq_toIntLinearMap_comp_iCycles`), and
-the change of coefficients sends the class of `a` to the class of `φ ∘ a`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_homologyπ`). The change
-of coefficients is functorial: it is the identity along the identity ring homomorphism, and along a
-composite `ψ.comp φ` it is the change along `φ` followed by the change along `ψ`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_id` and
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_comp`, with the
+*Change of coefficients.* A ring homomorphism $`\varphi` from $`R` to $`S` acts on cochains by
+postcomposition, $`a \mapsto \varphi \circ a`. This map is $`\varphi`-semilinear, so it is a cochain
+map from $`C^*_M(f; R)` to the restriction of scalars of $`C^*_M(f; S)` along $`\varphi`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap`).
+Restriction of scalars is exact, so it commutes with cohomology, and the cochain map induces the
+*change of coefficients* $`H^n_M(f; R) \to H^n_M(f; S)` on Morse cohomology, a $`\varphi`-semilinear
+map ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap`). For a
+cocycle $`a`, the cochain $`\varphi \circ a` is again a cocycle
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_iCycles_eq_toIntLinearMap_comp_iCycles`),
+and the change of coefficients sends the class of $`a` to the class of $`\varphi \circ a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_homologyπ`).
+The change of coefficients is functorial: it is the identity along the identity ring homomorphism,
+and along a composite $`\psi \circ \varphi` it is the change along $`\varphi` followed by the change
+along $`\psi`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_id` and
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_comp`, with the
 cochain-level
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap_id_f_apply` and
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap_comp_f_apply`).
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap_id_f_apply`
+and
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap_comp_f_apply`).
 
-**The Bockstein map.** For `n ≠ 0`, the coefficient sequence `0 → ℤ --n--> ℤ → ℤ/n → 0` stays
-exact after applying `Hom_ℤ(CM_k(f; ℤ), -)`, because the integral Morse chains are free. So
+*The Bockstein map.* For $`n \ne 0`, the coefficient sequence
+$`0 \to \mathbb{Z} --n-\to \mathbb{Z} \to \mathbb{Z}/n \to 0` stays exact after applying
+$`\operatorname{Hom}_{\mathbb{Z}}(CM_k(f; \mathbb{Z}), -)`, because the integral Morse chains are
+free. So
 
-`0 → C^*_M(f; ℤ) --n--> C^*_M(f; ℤ) --ρ--> C^*_M(f; ℤ/n) → 0`
+$`0 \to C^*_M(f; \mathbb{Z}) \xrightarrow{n} C^*_M(f; \mathbb{Z}) \xrightarrow{\rho} C^*_M(f; \mathbb{Z}/n) \to 0`
 
 is a short exact sequence of cochain complexes of abelian groups
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.shortExact_signedMorseBocksteinShortComplex`), where
-`ρ` is the reduction modulo `n`. Its connecting map is the **Bockstein map**
-`β : H^i_M(f; ℤ/n) → H^{i+1}_M(f; ℤ)`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein`). It sends the class of a
-cocycle `ā` to the class of `(1/n) δa` for an integral lift `a` of `ā`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_homologyπ`). The long exact
-cohomology sequence of the coefficient sequence reads
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.shortExact_signedMorseBocksteinShortComplex`),
+where $`\rho` is the reduction modulo $`n`. Its connecting map is the *Bockstein map*
+$`\beta \colon H^i_M(f; \mathbb{Z}/n) \to H^{i+1}_M(f; \mathbb{Z})`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein`). It sends the class
+of a cocycle {forward_lean}`ā` to the class of $`\frac{1}{n} \delta a` for an integral lift $`a` of
+{forward_lean}`ā`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_homologyπ`). The long
+exact cohomology sequence of the coefficient sequence reads
 
-`H^i_M(f; ℤ) --n--> H^i_M(f; ℤ) --ρ--> H^i_M(f; ℤ/n) --β--> H^{i+1}_M(f; ℤ) --n--> H^{i+1}_M(f; ℤ)`
+$`H^i_M(f; \mathbb{Z}) \xrightarrow{n} H^i_M(f; \mathbb{Z}) \xrightarrow{\rho} H^i_M(f; \mathbb{Z}/n) \xrightarrow{\beta} H^{i+1}_M(f; \mathbb{Z}) \xrightarrow{n} H^{i+1}_M(f; \mathbb{Z})`
 
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_eq_zero_iff`,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_eq_zero_iff` and
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_signedMorseBockstein_eq_iff`): the integral
-classes which reduce to zero are the multiples of `n`, the classes modulo `n` which are reductions
-of integral classes are those with vanishing Bockstein, and the Bocksteins are the integral classes
-killed by `n`. So the Bockstein map measures the `n`-torsion of integral Morse cohomology. This is
-the Morse counterpart of the Bockstein map of singular cohomology,
-`TopCat.singularCohomologyBockstein`.
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_eq_zero_iff`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_eq_zero_iff` and
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_signedMorseBockstein_eq_iff`): the
+integral classes which reduce to zero are the multiples of $`n`, the classes modulo $`n` which are
+reductions of integral classes are those with vanishing Bockstein, and the Bocksteins are the
+integral classes killed by $`n`. So the Bockstein map measures the $`n`-torsion of integral Morse
+cohomology. This is the Morse counterpart of the Bockstein map of singular cohomology,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Bockstein")}`TopCat.singularCohomologyBockstein`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap`: change of
-  coefficients on Morse cochains along a ring homomorphism.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap`: change of
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexCoeffMap`: change
+  of coefficients on Morse cochains along a ring homomorphism.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap`: change of
   coefficients on Morse cohomology.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBocksteinShortComplex`: the short exact
-  sequence of Morse cochain complexes of `0 → ℤ --n--> ℤ → ℤ/n → 0`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein`: the Bockstein map
-  `H^i_M(f; ℤ/n) → H^{i+1}_M(f; ℤ)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBocksteinShortComplex`: the
+  short exact sequence of Morse cochain complexes of
+  $`0 \to \mathbb{Z} --n-\to \mathbb{Z} \to \mathbb{Z}/n \to 0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein`: the Bockstein map
+  $`H^i_M(f; \mathbb{Z}/n) \to H^{i+1}_M(f; \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_iCycles_eq_toIntLinearMap_comp_iCycles`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_iCycles_eq_toIntLinearMap_comp_iCycles`:
   change of coefficients on cocycles.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_homologyπ`: change of
-  coefficients on classes of cocycles.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_id` and
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_comp`: functoriality
-  of the change of coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_homologyπ`: the Bockstein map
-  on classes of cocycles.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_eq_zero_iff`,
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_eq_zero_iff` and
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_signedMorseBockstein_eq_iff`: the long exact
-  cohomology sequence of the coefficient sequence.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_homologyπ`:
+  change of coefficients on classes of cocycles.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_id` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_comp`:
+  functoriality of the change of coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_homologyπ`: the
+  Bockstein map on classes of cocycles.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_eq_zero_iff`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBockstein_eq_zero_iff` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_signedMorseBockstein_eq_iff`: the
+  long exact cohomology sequence of the coefficient sequence.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.E (Bockstein
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.E (Bockstein
   homomorphisms).
 -/
 
@@ -125,10 +135,11 @@ section ChangeOfCoefficients
 variable {R S : Type v} [Ring R] [Ring S] (φ : R →+* S)
 
 variable (𝔬 hf) in
-/-- **Change of coefficients on Morse cochains.** A ring homomorphism `φ : R →+* S` sends a Morse
-cochain `a : CM_n(f; ℤ) → R` to `φ ∘ a`. These maps commute with the coboundaries `δa = a ∘ ∂`, so
-they form a cochain map from the Morse cochain complex with coefficients in `R` to the restriction
-of scalars along `φ` of the Morse cochain complex with coefficients in `S`. -/
+/-- *Change of coefficients on Morse cochains.* A ring homomorphism {lean}`φ : R →+* S` sends a
+Morse cochain $`a \colon CM_n(f; \mathbb{Z}) \to R` to $`\varphi \circ a`. These maps commute with
+the coboundaries $`\delta a = a \circ \partial`, so they form a cochain map from the Morse cochain
+complex with coefficients in {lean}`R` to the restriction of scalars along {lean}`φ` of the Morse
+cochain complex with coefficients in {lean}`S`. -/
 noncomputable def signedMorseCochainComplexCoeffMap :
     hMS.signedMorseCochainComplex 𝔬 hf R ⟶
       ((ModuleCat.restrictScalars φ).mapHomologicalComplex _).obj
@@ -146,7 +157,8 @@ noncomputable def signedMorseCochainComplexCoeffMap :
     -- Both sides send a cochain `a` to `φ ∘ a ∘ ∂`, by definition of the composites.
     exact ModuleCat.hom_ext (LinearMap.ext fun a ↦ LinearMap.ext fun c ↦ rfl)
 
-/-- The change of coefficients along `φ` sends a Morse cochain `a` to `φ ∘ a`. -/
+/-- The change of coefficients along {lean}`φ` sends a Morse cochain {lean}`a` to
+$`\varphi \circ a`. -/
 -- `simp` writes the terms of the restriction of scalars of a complex as the restrictions of scalars
 -- of its terms, so the target of the morphism applied is named in that form.
 @[simp]
@@ -169,8 +181,8 @@ theorem signedMorseCochainComplexCoeffMap_id_f_apply (n : ℕ)
   (rfl)
 
 -- Not `@[simp]`: `signedMorseCochainComplexCoeffMap_f_apply` already rewrites both sides.
-/-- The change of coefficients along a composite `ψ.comp φ` of ring homomorphisms is the change of
-coefficients along `φ` followed by the change of coefficients along `ψ`. -/
+/-- The change of coefficients along a composite {lean}`ψ.comp φ` of ring homomorphisms is the
+change of coefficients along {lean}`φ` followed by the change of coefficients along {lean}`ψ`. -/
 theorem signedMorseCochainComplexCoeffMap_comp_f_apply {T : Type v} [Ring T] (ψ : S →+* T)
     (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
@@ -187,10 +199,10 @@ theorem signedMorseCochainComplexCoeffMap_comp_f_apply {T : Type v} [Ring T] (ψ
   (rfl)
 
 variable (𝔬 hf) in
-/-- **Change of coefficients on Morse cohomology.** The map `H^n_M(f; R) → H^n_M(f; S)` induced by
-a ring homomorphism `φ : R →+* S`, as a morphism of `R`-modules into the restriction of scalars of
-`H^n_M(f; S)` along `φ`, that is, as a `φ`-semilinear map. Restriction of scalars is exact, so it
-commutes with cohomology. -/
+/-- *Change of coefficients on Morse cohomology.* The map $`H^n_M(f; R) \to H^n_M(f; S)` induced by
+a ring homomorphism {lean}`φ : R →+* S`, as a morphism of {lean}`R`-modules into the restriction of
+scalars of $`H^n_M(f; S)` along {lean}`φ`, that is, as a {lean}`φ`-semilinear map. Restriction of
+scalars is exact, so it commutes with cohomology. -/
 noncomputable def signedMorseCohomologyCoeffMap (n : ℕ) :
     (hMS.signedMorseCochainComplex 𝔬 hf R).homology n ⟶
       (ModuleCat.restrictScalars φ).obj ((hMS.signedMorseCochainComplex 𝔬 hf S).homology n) :=
@@ -198,8 +210,8 @@ noncomputable def signedMorseCohomologyCoeffMap (n : ℕ) :
     ((ModuleCat.restrictScalars φ).mapHomologicalComplexCompHomologyFunctorIso _ n).hom.app _
 
 /-- The change of coefficients is the map induced on cohomology by the cochain map
-`signedMorseCochainComplexCoeffMap`, followed by the identification of the cohomology of the
-restriction of scalars of `C^*_M(f; S)` with the restriction of scalars of its cohomology. -/
+{name}`signedMorseCochainComplexCoeffMap`, followed by the identification of the cohomology of the
+restriction of scalars of $`C^*_M(f; S)` with the restriction of scalars of its cohomology. -/
 theorem signedMorseCohomologyCoeffMap_apply {n : ℕ}
     (y : (hMS.signedMorseCochainComplex 𝔬 hf R).homology n) :
     hMS.signedMorseCohomologyCoeffMap 𝔬 hf φ n y =
@@ -207,9 +219,9 @@ theorem signedMorseCohomologyCoeffMap_apply {n : ℕ}
         (HomologicalComplex.homologyMap (hMS.signedMorseCochainComplexCoeffMap 𝔬 hf φ) n y) :=
   (rfl)
 
-/-- **Change of coefficients on cocycles.** For a cocycle `z` of the Morse cochain complex with
-coefficients in `R`, the cochain `φ ∘ z` is a cocycle with coefficients in `S`: its coboundary is
-`φ ∘ z ∘ ∂ = φ ∘ δz = 0`. -/
+/-- *Change of coefficients on cocycles.* For a cocycle {lean}`z` of the Morse cochain complex with
+coefficients in {lean}`R`, the cochain $`\varphi \circ z` is a cocycle with coefficients in
+{lean}`S`: its coboundary is $`\varphi \circ z \circ \partial = \varphi \circ \delta z = 0`. -/
 theorem exists_iCycles_eq_toIntLinearMap_comp_iCycles {n : ℕ}
     (z : (hMS.signedMorseCochainComplex 𝔬 hf R).cycles n) :
     ∃ z' : (hMS.signedMorseCochainComplex 𝔬 hf S).cycles n,
@@ -222,9 +234,9 @@ theorem exists_iCycles_eq_toIntLinearMap_comp_iCycles {n : ℕ}
     ((hMS.signedMorseCochainComplex_d_apply n _).trans
       (LinearMap.ext fun c ↦ (congrArg φ (LinearMap.congr_fun h0 c)).trans (map_zero φ)))⟩
 
-/-- **Change of coefficients on classes.** If the cocycle `z'` with coefficients in `S` is the
-cocycle `z` with coefficients in `R` composed with `φ`, the change of coefficients sends the class
-of `z` to the class of `z'`. -/
+/-- *Change of coefficients on classes.* If the cocycle {lean}`z'` with coefficients in {lean}`S` is
+the cocycle {lean}`z` with coefficients in {lean}`R` composed with {lean}`φ`, the change of
+coefficients sends the class of {lean}`z` to the class of {lean}`z'`. -/
 theorem signedMorseCohomologyCoeffMap_homologyπ {n : ℕ}
     (z : (hMS.signedMorseCochainComplex 𝔬 hf R).cycles n)
     (z' : (hMS.signedMorseCochainComplex 𝔬 hf S).cycles n)
@@ -259,7 +271,7 @@ theorem signedMorseCohomologyCoeffMap_homologyπ {n : ℕ}
   exact congrArg (fun g ↦ ModuleCat.Hom.hom g z)
     (HomologicalComplex.cyclesMap_i (hMS.signedMorseCochainComplexCoeffMap 𝔬 hf φ) n)
 
-/-- **Change of coefficients along the identity.** The change of coefficients along the identity
+/-- *Change of coefficients along the identity.* The change of coefficients along the identity
 ring homomorphism is the identity of Morse cohomology. -/
 theorem signedMorseCohomologyCoeffMap_id {n : ℕ}
     (y : (hMS.signedMorseCochainComplex 𝔬 hf R).homology n) :
@@ -267,9 +279,9 @@ theorem signedMorseCohomologyCoeffMap_id {n : ℕ}
   obtain ⟨z, rfl⟩ := (hMS.signedMorseCochainComplex 𝔬 hf R).moduleCat_homologyπ_surjective n y
   exact hMS.signedMorseCohomologyCoeffMap_homologyπ _ z z rfl
 
-/-- **Change of coefficients along a composite.** The change of coefficients along a composite
-`ψ.comp φ` of ring homomorphisms is the change of coefficients along `φ` followed by the change of
-coefficients along `ψ`. -/
+/-- *Change of coefficients along a composite.* The change of coefficients along a composite
+{lean}`ψ.comp φ` of ring homomorphisms is the change of coefficients along {lean}`φ` followed by the
+change of coefficients along {lean}`ψ`. -/
 theorem signedMorseCohomologyCoeffMap_comp {T : Type v} [Ring T] (ψ : S →+* T) {n : ℕ}
     (y : (hMS.signedMorseCochainComplex 𝔬 hf R).homology n) :
     hMS.signedMorseCohomologyCoeffMap 𝔬 hf (ψ.comp φ) n y =
@@ -294,9 +306,11 @@ section Bockstein
 variable (n : ℕ)
 
 variable (𝔬 hf) in
-/-- The sequence `C^*_M(f; ℤ) --n--> C^*_M(f; ℤ) --ρ--> C^*_M(f; ℤ/n)` of Morse cochain complexes of
-abelian groups, where `ρ` is the reduction of the coefficients modulo `n`, induced by the
-coefficient sequence `0 → ℤ --n--> ℤ → ℤ/n → 0`. -/
+/-- The sequence
+$`C^*_M(f; \mathbb{Z}) \xrightarrow{n} C^*_M(f; \mathbb{Z}) \xrightarrow{\rho} C^*_M(f; \mathbb{Z}/n)`
+of Morse cochain complexes of abelian groups, where $`\rho` is the reduction of the coefficients
+modulo {lean}`n`, induced by the coefficient sequence
+$`0 \to \mathbb{Z} --n-\to \mathbb{Z} \to \mathbb{Z}/n \to 0`. -/
 noncomputable abbrev signedMorseBocksteinShortComplex :
     ShortComplex (CochainComplex (ModuleCat.{u} ℤ) ℕ) :=
   ShortComplex.mk ((n : ℤ) • 𝟙 (hMS.signedMorseCochainComplex 𝔬 hf ℤ))
@@ -310,7 +324,7 @@ noncomputable abbrev signedMorseBocksteinShortComplex :
         (LinearMap.ext fun c ↦ by simp :
           (Int.castRingHom (ZMod n)).toAddMonoidHom.toIntLinearMap ∘ₗ ((n : ℤ) • a) = 0)
 
-/-- The first map of the Bockstein sequence induces multiplication by `n` on cohomology. -/
+/-- The first map of the Bockstein sequence induces multiplication by {lean}`n` on cohomology. -/
 private theorem homologyMap_signedMorseBocksteinShortComplex_f_apply {i : ℕ}
     (y : (hMS.signedMorseCochainComplex 𝔬 hf ℤ).homology i) :
     HomologicalComplex.homologyMap (hMS.signedMorseBocksteinShortComplex 𝔬 hf n).f i y =
@@ -321,10 +335,11 @@ private theorem homologyMap_signedMorseBocksteinShortComplex_f_apply {i : ℕ}
 variable [NeZero n]
 
 variable (𝔬 hf) in
-/-- **The Bockstein sequence is short exact.** Since the integral Morse chains are free abelian
-groups, `Hom_ℤ(CM_k(f; ℤ), -)` keeps the coefficient sequence `0 → ℤ --n--> ℤ → ℤ/n → 0` exact, so
-`0 → C^*_M(f; ℤ) --n--> C^*_M(f; ℤ) --ρ--> C^*_M(f; ℤ/n) → 0` is a short exact sequence of cochain
-complexes. -/
+/-- *The Bockstein sequence is short exact.* Since the integral Morse chains are free abelian
+groups, $`\operatorname{Hom}_{\mathbb{Z}}(CM_k(f; \mathbb{Z}), -)` keeps the coefficient sequence
+$`0 \to \mathbb{Z} --n-\to \mathbb{Z} \to \mathbb{Z}/n \to 0` exact, so
+$`0 \to C^*_M(f; \mathbb{Z}) \xrightarrow{n} C^*_M(f; \mathbb{Z}) \xrightarrow{\rho} C^*_M(f; \mathbb{Z}/n) \to 0`
+is a short exact sequence of cochain complexes. -/
 theorem shortExact_signedMorseBocksteinShortComplex :
     (hMS.signedMorseBocksteinShortComplex 𝔬 hf n).ShortExact := by
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun k ↦ ?_
@@ -359,9 +374,10 @@ theorem shortExact_signedMorseBocksteinShortComplex :
     exact (ModuleCat.epi_iff_surjective _).2 fun a ↦ hsurj a
 
 variable (𝔬 hf) in
-/-- **The Bockstein map** `H^i_M(f; ℤ/n) → H^j_M(f; ℤ)`, for `i + 1 = j`: the connecting map of the
-short exact sequence `0 → C^*_M(f; ℤ) --n--> C^*_M(f; ℤ) → C^*_M(f; ℤ/n) → 0` of Morse cochain
-complexes, as a morphism of abelian groups. -/
+/-- *The Bockstein map* $`H^i_M(f; \mathbb{Z}/n) \to H^j_M(f; \mathbb{Z})`, for $`i + 1 = j`: the
+connecting map of the short exact sequence
+$`0 \to C^*_M(f; \mathbb{Z}) \xrightarrow{n} C^*_M(f; \mathbb{Z}) \to C^*_M(f; \mathbb{Z}/n) \to 0`
+of Morse cochain complexes, as a morphism of abelian groups. -/
 noncomputable def signedMorseBockstein (i j : ℕ) (hij : i + 1 = j) :
     (ModuleCat.restrictScalars (Int.castRingHom (ZMod n))).obj
         ((hMS.signedMorseCochainComplex 𝔬 hf (ZMod n)).homology i) ⟶
@@ -370,9 +386,10 @@ noncomputable def signedMorseBockstein (i j : ℕ) (hij : i + 1 = j) :
       (ModuleCat.restrictScalars (Int.castRingHom (ZMod n))) _ i).inv.app _ ≫
     (hMS.shortExact_signedMorseBocksteinShortComplex 𝔬 hf n).δ i j hij
 
-/-- **The Bockstein map on classes.** Let `z` be a cocycle of degree `i` with coefficients in
-`ℤ/n`, `a` an integral cochain lifting it, and `b` an integral cocycle of degree `j` with
-`n • b = δa`. Then the Bockstein map sends the class of `z` to the class of `b`. -/
+/-- *The Bockstein map on classes.* Let {lean}`z` be a cocycle of degree {lean}`i` with coefficients
+in $`\mathbb{Z}/n`, {lean}`a` an integral cochain lifting it, and {lean}`b` an integral cocycle of
+degree {lean}`j` with $`n \cdot b = \delta a`. Then the Bockstein map sends the class of {lean}`z`
+to the class of {lean}`b`. -/
 theorem signedMorseBockstein_homologyπ {i j : ℕ} (hij : i + 1 = j)
     (z : (hMS.signedMorseCochainComplex 𝔬 hf (ZMod n)).cycles i)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i} →₀ ℤ) →ₗ[ℤ] ℤ)
@@ -400,7 +417,7 @@ theorem signedMorseBockstein_homologyπ {i j : ℕ} (hij : i + 1 = j)
       (ha.trans h₂.symm) b hb)
 
 /-- The Bockstein map is the connecting map of the Bockstein sequence after the identification of
-the restriction of scalars of the cohomology of `C^*_M(f; ℤ/n)` with the cohomology of its
+the restriction of scalars of the cohomology of $`C^*_M(f; \mathbb{Z}/n)` with the cohomology of its
 restriction of scalars. -/
 theorem signedMorseBockstein_eq_δ {i j : ℕ} (hij : i + 1 = j)
     (x : (ModuleCat.restrictScalars (Int.castRingHom (ZMod n))).obj
@@ -411,8 +428,8 @@ theorem signedMorseBockstein_eq_δ {i j : ℕ} (hij : i + 1 = j)
           (ModuleCat.restrictScalars (Int.castRingHom (ZMod n))) _ i).inv.app _ x) :=
   (rfl)
 
-/-- **Exactness at `H^i_M(f; ℤ)` after multiplication by `n`.** An integral class reduces to zero
-modulo `n` exactly when it is divisible by `n`. -/
+/-- *Exactness at $`H^i_M(f; \mathbb{Z})` after multiplication by {lean}`n`.* An integral class
+reduces to zero modulo {lean}`n` exactly when it is divisible by {lean}`n`. -/
 theorem signedMorseCohomologyCoeffMap_eq_zero_iff {i : ℕ}
     (y : (hMS.signedMorseCochainComplex 𝔬 hf ℤ).homology i) :
     hMS.signedMorseCohomologyCoeffMap 𝔬 hf (Int.castRingHom (ZMod n)) i y = 0 ↔
@@ -432,8 +449,8 @@ theorem signedMorseCohomologyCoeffMap_eq_zero_iff {i : ℕ}
       HomologicalComplex.homologyMap_zero]
     simp
 
-/-- **Exactness at `H^i_M(f; ℤ/n)`.** A class modulo `n` is the reduction of an integral class
-exactly when its Bockstein vanishes. -/
+/-- *Exactness at $`H^i_M(f; \mathbb{Z}/n)`.* A class modulo {lean}`n` is the reduction of an
+integral class exactly when its Bockstein vanishes. -/
 theorem signedMorseBockstein_eq_zero_iff {i j : ℕ} (hij : i + 1 = j)
     (x : (ModuleCat.restrictScalars (Int.castRingHom (ZMod n))).obj
       ((hMS.signedMorseCochainComplex 𝔬 hf (ZMod n)).homology i)) :
@@ -452,8 +469,8 @@ theorem signedMorseBockstein_eq_zero_iff {i j : ℕ} (hij : i + 1 = j)
       ← ModuleCat.comp_apply, hS.comp_δ]
     simp
 
-/-- **Exactness at `H^j_M(f; ℤ)` before multiplication by `n`.** The Bocksteins of classes modulo
-`n` are exactly the integral classes killed by `n`. -/
+/-- *Exactness at $`H^j_M(f; \mathbb{Z})` before multiplication by {lean}`n`.* The Bocksteins of
+classes modulo {lean}`n` are exactly the integral classes killed by {lean}`n`. -/
 theorem exists_signedMorseBockstein_eq_iff {i j : ℕ} (hij : i + 1 = j)
     (y : (hMS.signedMorseCochainComplex 𝔬 hf ℤ).homology j) :
     (∃ x, hMS.signedMorseBockstein 𝔬 hf n i j hij x = y) ↔ n • y = 0 := by

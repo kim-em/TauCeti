@@ -6,37 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear orbits near the stable and unstable planes of a Morse chart
 
-In the coordinates of a Morse–Bott chart with weights `wᵢ = ±1`, the linear flow
-`Λ_t z = (e^{-wᵢ t} zᵢ)ᵢ` contracts the coordinates of positive weight and expands those of
-negative weight. Let `V` be an open set of coordinates containing the origin and `w₀` a point
-without coordinates of negative weight whose forward linear orbit stays in `V`. This file shows
-that there is `c > 0` such that for every `w` near `w₀`, either the whole forward linear orbit of
-`w` stays in `V`, or it stays in `V` up to a time `e` at which the quadratic form
-`(1/2) Σᵢ wᵢ zᵢ²` is at most `-c`. Indeed, up to a fixed time the orbit of `w` follows that of
-`w₀`; then it lies in a small cube about the origin, in which the coordinates of positive weight
-keep shrinking, until the coordinates of negative weight have grown to the size of the cube, which
-makes the quadratic form negative. The backward statement, near a point without coordinates of
+In the coordinates of a Morse–Bott chart with weights $`w_i = \pm1`, the linear flow
+$`\Lambda_t z = (e^{-w_i t} z_i)_i` contracts the coordinates of positive weight and expands those
+of negative weight. Let $`V` be an open set of coordinates containing the origin and $`w_0` a point
+without coordinates of negative weight whose forward linear orbit stays in $`V`. This file shows
+that there is $`c > 0` such that for every $`w` near $`w_0`, either the whole forward linear orbit
+of $`w` stays in $`V`, or it stays in $`V` up to a time $`e` at which the quadratic form
+$`(1/2) \Sigma_i w_i z_i^2` is at most $`-c`. Indeed, up to a fixed time the orbit of $`w` follows
+that of $`w_0`; then it lies in a small cube about the origin, in which the coordinates of positive
+weight keep shrinking, until the coordinates of negative weight have grown to the size of the cube,
+which makes the quadratic form negative. The backward statement, near a point without coordinates of
 positive weight, follows by negating the chart.
 
 These model statements are the chart-level input to the crossing of a Morse chart by orbits near a
 broken trajectory
-(`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`).
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Crossing")}`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`).
 
 ## Main results
 
-* `TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`: forward
-  linear orbits near an orbit of the stable plane stay in `V` or leave it after the quadratic form
-  has dropped to `-c`.
-* `TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_neg_mem_or_exists_le`: the
-  backward counterpart near an orbit of the unstable plane.
+* {forward}`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`:
+  forward linear orbits near an orbit of the stable plane stay in $`V` or leave it after the
+  quadratic form has dropped to $`-c`.
+* {forward}`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_neg_mem_or_exists_le`:
+  the backward counterpart near an orbit of the unstable plane.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the passage near a hyperbolic critical point).
 -/
 
@@ -53,8 +56,8 @@ namespace MorseBottChart
 
 variable (φ : MorseBottChart E f x)
 
-/-- With weights `±1`, the quadratic form along the linear flow is `e^{-2t} P - e^{2t} S`, where
-`P` and `S` are the sums of the squares of the coordinates of positive and negative weight. -/
+/-- With weights $`\pm1`, the quadratic form along the linear flow is $`e^{-2t} P - e^{2t} S`, where
+$`P` and $`S` are the sums of the squares of the coordinates of positive and negative weight. -/
 private theorem sum_weight_mul_linearFlow_sq (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1)
     (t : ℝ) (z : Fin (Module.finrank ℝ E) → ℝ) :
     ∑ i, φ.weight i * φ.linearFlow t z i ^ 2 =
@@ -69,10 +72,11 @@ private theorem sum_weight_mul_linearFlow_sq (hw : ∀ i, φ.weight i = -1 ∨ �
   · simp only [linearFlow_apply, hi, mul_pow, h2, ite_true]
     ring_nf
 
-/-- **The exit time.** With weights `±1`, let `S > 0` and `P` be the sums of the squares of the
-coordinates of `w` of negative and of positive weight, with `S ≤ ρ²` and `S P ≤ ρ⁴ / 2`. At the time
-`e ≥ 0` with `e^{e} √S = ρ`, the coordinates of negative weight are at most `ρ` and the quadratic
-form `(1/2) Σᵢ wᵢ zᵢ²` of the linear flow is at most `-ρ² / 4`. -/
+/-- *The exit time.* With weights $`\pm1`, let $`S > 0` and $`P` be the sums of the squares of the
+coordinates of {lean}`w` of negative and of positive weight, with $`S \le \rho^2` and
+$`S P \le \rho^4 / 2`. At the time $`e \ge 0` with $`e^e \sqrt{S} = \rho`, the coordinates of
+negative weight are at most {lean}`ρ` and the quadratic form $`(1/2) \Sigma_i w_i z_i^2` of the
+linear flow is at most $`-\rho^2 / 4`. -/
 private theorem exists_exit_time (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1) {ρ : ℝ}
     (hρ : 0 < ρ) {w : Fin (Module.finrank ℝ E) → ℝ}
     (hS : 0 < ∑ i, (if φ.weight i = 1 then 0 else w i ^ 2))
@@ -108,8 +112,9 @@ private theorem exists_exit_time (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i =
       div_mul_cancel₀ _ hS.ne']
     linarith
 
-/-- With weights `±1`, after the time `t₀` the linear flow of `w` lies in the cube of radius `ρ`,
-as long as its coordinates of negative weight do, provided `e^{-t₀} ‖w‖ ≤ ρ`. -/
+/-- With weights $`\pm1`, after the time {lean}`t₀` the linear flow of {lean}`w` lies in the cube of
+radius {lean}`ρ`, as long as its coordinates of negative weight do, provided
+$`e^{-t_0} \|w\| \le \rho`. -/
 private theorem norm_linearFlow_le_of_le (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1)
     {w : Fin (Module.finrank ℝ E) → ℝ} {ρ t₀ t : ℝ} (hρ : 0 ≤ ρ) (ht : t₀ ≤ t)
     (hw₀ : Real.exp (-t₀) * ‖w‖ ≤ ρ) (hneg : ∀ i, φ.weight i ≠ 1 → Real.exp t * |w i| ≤ ρ) :
@@ -125,9 +130,9 @@ private theorem norm_linearFlow_le_of_le (hw : ∀ i, φ.weight i = -1 ∨ φ.we
           exact norm_le_pi_norm w i
       _ ≤ ρ := hw₀
 
-/-- Near a point `w₀` without coordinates of negative weight, the sum `S` of the squares of the
-coordinates of negative weight is small, and so is its product with the sum `P` of the squares of
-those of positive weight: `S ≤ ρ²` and `S P ≤ ρ⁴ / 2`. -/
+/-- Near a point {lean}`w₀` without coordinates of negative weight, the sum $`S` of the squares of
+the coordinates of negative weight is small, and so is its product with the sum $`P` of the squares
+of those of positive weight: $`S \le \rho^2` and $`S P \le \rho^4 / 2`. -/
 private theorem eventually_sum_sq_le (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1)
     {w₀ : Fin (Module.finrank ℝ E) → ℝ} (hw₀ : ∀ i, φ.weight i < 0 → w₀ i = 0) {ρ : ℝ}
     (hρ : 0 < ρ) :
@@ -151,11 +156,11 @@ private theorem eventually_sum_sq_le (hw : ∀ i, φ.weight i = -1 ∨ φ.weight
   exact (hS.eventually (ge_mem_nhds (by positivity))).and
     (hSP.eventually (ge_mem_nhds (by positivity)))
 
-/-- **Linear orbits near an orbit of the stable plane.** Let the weights be `±1`, let `V` be an
-open set of coordinates containing the origin, and let `w₀` have no coordinates of negative weight,
-with forward linear orbit in `V`. There is `c > 0` such that for every `w` near `w₀`, either the
-whole forward linear orbit of `w` lies in `V`, or it lies in `V` up to a time `e ≥ 0` at which the
-quadratic form `(1/2) Σᵢ wᵢ zᵢ²` is at most `-c`. -/
+/-- *Linear orbits near an orbit of the stable plane.* Let the weights be $`\pm1`, let {lean}`V` be
+an open set of coordinates containing the origin, and let {lean}`w₀` have no coordinates of negative
+weight, with forward linear orbit in {lean}`V`. There is $`c > 0` such that for every $`w` near
+{lean}`w₀`, either the whole forward linear orbit of $`w` lies in {lean}`V`, or it lies in {lean}`V`
+up to a time $`e \ge 0` at which the quadratic form $`(1/2) \Sigma_i w_i z_i^2` is at most $`-c`. -/
 theorem exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg
     (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1) {V : Set (Fin (Module.finrank ℝ E) → ℝ)}
     (hV : IsOpen V) (h0 : 0 ∈ V) {w₀ : Fin (Module.finrank ℝ E) → ℝ}
@@ -203,12 +208,13 @@ theorem exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg
       (fun h ↦ hlate t h fun i hi ↦ le_trans (by gcongr; exact ht.2) (heneg i hi))
       fun h ↦ hinitw t ⟨ht.1, h⟩, heQ⟩
 
-/-- **Linear orbits near an orbit of the unstable plane**, the backward counterpart of
-`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`. Let the
-weights be `±1`, let `V` be an open set of coordinates containing the origin, and let `ζ₀` have no
-coordinates of positive weight, with backward linear orbit in `V`. There is `c > 0` such that for
-every `ζ` near `ζ₀`, either the whole backward linear orbit of `ζ` lies in `V`, or it lies in `V`
-back to a time `-e ≤ 0` at which the quadratic form `(1/2) Σᵢ wᵢ zᵢ²` is at least `c`. -/
+/-- *Linear orbits near an orbit of the unstable plane*, the backward counterpart of
+{name}`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`. Let the
+weights be $`\pm1`, let {lean}`V` be an open set of coordinates containing the origin, and let
+{lean}`ζ₀` have no coordinates of positive weight, with backward linear orbit in {lean}`V`. There is
+$`c > 0` such that for every $`\zeta` near {lean}`ζ₀`, either the whole backward linear orbit of
+$`\zeta` lies in {lean}`V`, or it lies in {lean}`V` back to a time $`-e \le 0` at which the
+quadratic form $`(1/2) \Sigma_i w_i z_i^2` is at least $`c`. -/
 theorem exists_pos_eventually_forall_linearFlow_neg_mem_or_exists_le
     (hw : ∀ i, φ.weight i = -1 ∨ φ.weight i = 1) {V : Set (Fin (Module.finrank ℝ E) → ℝ)}
     (hV : IsOpen V) (h0 : 0 ∈ V) {ζ₀ : Fin (Module.finrank ℝ E) → ℝ}

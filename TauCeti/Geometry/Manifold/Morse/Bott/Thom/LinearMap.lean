@@ -9,84 +9,102 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair
 public import TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv
 import TauCeti.Geometry.Manifold.Morse.Bott.NegativeDisc
 import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Morse–Bott normal form composed with a fibrewise linear map, across a level
 
-Let `i : S → M` be a compact Morse–Bott submanifold of a smooth function `f`, with a smooth fibre
-metric `g` on its normal bundle `ν`, negative normal bundle `ν⁻` of rank `r`, normal Hessian
-`Hessₛ` and projection `P⁻` onto `ν⁻` along the positive normal bundle. Let `Θ` be a Morse–Bott
-normal form of `f` along `i`, continuous on an open neighbourhood `O` of the zero section with
-`f (Θ v) = c + ½ Hessₛ (v, v)` on `O`. For `ε > 0` its characteristic map
-`χ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`) attaches the
-negative disc bundle `D_ε` across the level `c`, read on the disc-sphere pair of the gauge
-`√(-½ Hessₛ (v, v) / ε)` of `ν⁻`.
+Let $`i : S \to M` be a compact Morse–Bott submanifold of a smooth function $`f`, with a smooth
+fibre metric $`g` on its normal bundle $`\nu`, negative normal bundle $`\nu^-` of rank $`r`, normal
+Hessian $`\operatorname{Hess}_s` and projection $`P^-` onto $`\nu^-` along the positive normal
+bundle. Let $`\Theta` be a Morse–Bott normal form of $`f` along $`i`, continuous on an open
+neighbourhood $`O` of the zero section with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on $`O`. For $`\varepsilon > 0` its
+characteristic map
+$`\chi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`) attaches the
+negative disc bundle $`D_{\varepsilon}` across the level $`c`, read on the disc-sphere pair of the
+gauge $`\sqrt{-\tfrac{1}{2} \operatorname{Hess}_s(v, v) / \varepsilon}` of $`\nu^-`.
 
-When two normal forms `Θ₀` and `Θ₁` of the same submanifold are compared, as Milnor compares the
-cells attached by two Morse charts, the attaching map of `Θ₁` is first deformed to `Θ₀ ∘ L` for a
-continuous fibrewise linear map `L` of `ν` which does not raise the normal Hessian on `ν⁻`, such as
-the linearization of `Θ₀⁻¹ ∘ Θ₁` along the fibres. This file computes the map that `Θ₀ ∘ L`
-induces on homology across the level. Let `A` be a fibrewise continuous linear automorphism of
-`ν⁻`, continuous on the total space, with `A v = P⁻ (L v)` on `ν⁻`; the negative block of `L` is
-one (`negativeBlockContinuousLinearEquiv` and `continuous_negativeBlockContinuousLinearEquiv`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock`). Unqualified names here are in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`. For all small `ε > 0`, every map of
-pairs `ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` given by `v ↦ Θ (L v)` induces
+When two normal forms $`\Theta_0` and $`\Theta_1` of the same submanifold are compared, as Milnor
+compares the cells attached by two Morse charts, the attaching map of $`\Theta_1` is first deformed
+to $`\Theta_0 \circ L` for a continuous fibrewise linear map $`L` of $`\nu` which does not raise the
+normal Hessian on $`\nu^-`, such as the linearization of $`\Theta_0^{-1} \circ \Theta_1` along the
+fibres. This file computes the map that $`\Theta_0 \circ L` induces on homology across the level.
+Let $`A` be a fibrewise continuous linear automorphism of $`\nu^-`, continuous on the total space,
+with $`A v = P^- (L v)` on $`\nu^-`; the negative block of $`L` is one
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeBlockContinuousLinearEquiv`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock`). Unqualified names here
+are in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`. For all
+small $`\varepsilon > 0`, every map of pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` induces
 
-`ψ_* = ι_* ≫ A_* ≫ ι_*⁻¹ ≫ χ_*`
+$`\psi_* = \iota_* \gg A_* \gg \iota_*^{-1} \gg \chi_*`
 
-on relative singular homology, where `ι : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion of the
-disc-sphere pair into the Thom pair (`TauCeti.gaugeDiscSpherePairMap`) and `A_*` is the map of
-Thom pairs of `A` (`TauCeti.thomPairMapOfFiberwise`)
-(`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`), and dually in cohomology
-(`exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap`). So the effect of `L` on the
-homology across the level is the effect of its negative block on the homology of the Thom pair of
-`ν⁻`, which the Thom isomorphism computes. In particular no compactness of the band is needed and
-`χ` need not be an isomorphism.
+on relative singular homology, where
+$`\iota : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the inclusion of
+the disc-sphere pair into the Thom pair ({name}`TauCeti.gaugeDiscSpherePairMap`) and $`A_*` is the
+map of Thom pairs of $`A` ({name}`TauCeti.thomPairMapOfFiberwise`)
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap)}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`),
+and dually in cohomology
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap)}`exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap`).
+So the effect of $`L` on the homology across the level is the effect of its negative block on the
+homology of the Thom pair of $`\nu^-`, which the Thom isomorphism computes. In particular no
+compactness of the band is needed and $`\chi` need not be an isomorphism.
 
-Over every commutative ring `K`, `ℤ` included, and with no orientation of `ν⁻`, the twisted Thom
-isomorphism computes `A_*` from the signs of the determinants of the `A s`
-(`TauCeti.singularHomologyMap_thomPairMapOfFiberwise_eq_id_of_det_pos`,
-`TauCeti.singularHomologyMap_thomPairMapOfFiberwise_eq_neg_id_of_det_neg`). So `ψ_* = χ_*` when
-every `A s` preserves orientation
-(`exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos`), `ψ_* = -χ_*` when
-every `A s` reverses it
-(`exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg`), and over a
-preconnected `S` one of the two holds
-(`exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap`). Once the attaching
-map of a second normal form `Θ₁` is deformed to that of `Θ₀ ∘ L`, this says that `Θ₀` and `Θ₁`
-induce the same map on homology across the level, or opposite ones, over a connected critical
-submanifold.
+Over every commutative ring $`K`, $`\mathbb{Z}` included, and with no orientation of $`\nu^-`, the
+twisted Thom isomorphism computes $`A_*` from the signs of the determinants of the $`A(s)`
+({name}`TauCeti.singularHomologyMap_thomPairMapOfFiberwise_eq_id_of_det_pos`,
+{name}`TauCeti.singularHomologyMap_thomPairMapOfFiberwise_eq_neg_id_of_det_neg`). So
+$`\psi_* = \chi_*` when every $`A(s)` preserves orientation
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos)}`exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos`),
+$`\psi_* = -\chi_*` when every $`A(s)` reverses it
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg)}`exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg`),
+and over a preconnected $`S` one of the two holds
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap)}`exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap`).
+Once the attaching map of a second normal form $`\Theta_1` is deformed to that of
+$`\Theta_0 \circ L`, this says that $`\Theta_0` and $`\Theta_1` induce the same map on homology
+across the level, or opposite ones, over a connected critical submanifold.
 
-The proof composes two deformations. On the manifold, the positive component of `L v` is
-contracted and its negative component rescaled to the normal Hessian of `v`
-(`exists_homotopy_comp_negativeComponentRescale`), which deforms `ψ` to `χ` precomposed with the
-self-map `σ` of `(D_ε, S_ε)` sending `v` to the rescaled negative component
-`√(Hessₛ (v, v) / Hessₛ (A v, A v)) • A v` (`negativeComponentRescale`). In the Thom pair
-`(ν⁻, ν⁻₀)`, `σ v` is a positive multiple of `A v` over `S_ε`, so `σ` acts on homology as `A`
-acts on the Thom pair (`TauCeti.gaugeDiscSpherePair_singularHomologyMap_eq_of_pos_smul`).
+The proof composes two deformations. On the manifold, the positive component of $`L(v)` is
+contracted and its negative component rescaled to the normal Hessian of $`v`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_comp_negativeComponentRescale)}`exists_homotopy_comp_negativeComponentRescale`),
+which deforms $`\psi` to $`\chi` precomposed with the self-map $`\sigma` of
+$`(D_{\varepsilon}, S_{\varepsilon})` sending $`v` to the rescaled negative component
+$`\sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(A(v), A(v))} \cdot A(v)`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeComponentRescale`). In
+the Thom pair $`(\nu^-, \nu^-_0)`, $`\sigma v` is a positive multiple of $`A(v)` over
+$`S_{\varepsilon}`, so $`\sigma` acts on homology as $`A` acts on the Thom pair
+({name}`TauCeti.gaugeDiscSpherePair_singularHomologyMap_eq_of_pos_smul`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`: `Θ ∘ L` induces
-  `ι_* ≫ A_* ≫ ι_*⁻¹ ≫ χ_*` on relative singular homology across the level.
-* `exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap`: `Θ ∘ L` induces
-  `χ^* ≫ (ι^*)⁻¹ ≫ A^* ≫ ι^*` on relative singular cohomology across the level.
-* `exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos`,
-  `exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg`: with coefficients
-  in a commutative ring, `Θ ∘ L` induces `χ_*` or `-χ_*` across the level when the negative block
-  of `L` preserves or reverses the orientations of the fibres of `ν⁻`.
-* `exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap`: over a preconnected
-  critical submanifold, `Θ ∘ L` induces `±χ_*` across the level.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap)}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`:
+  $`\Theta \circ L` induces $`\iota_* \gg A_* \gg \iota_*^{-1} \gg \chi_*` on relative singular
+  homology across the level.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap)}`exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap`:
+  $`\Theta \circ L` induces $`\chi^* \gg (\iota^*)^{-1} \gg A^* \gg \iota^*` on relative singular
+  cohomology across the level.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos)}`exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos`,
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg)}`exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg`:
+  with coefficients in a commutative ring, $`\Theta \circ L` induces $`\chi_*` or $`-\chi_*` across
+  the level when the negative block of $`L` preserves or reverses the orientations of the fibres of
+  $`\nu^-`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap)}`exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap`:
+  over a preconnected critical submanifold, $`\Theta \circ L` induces $`\pm\chi_*` across the level.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -108,10 +126,11 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : M → ℝ}
   {i : SmoothEmbedding J I ∞ S M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- The self-map of the disc-sphere pair of the gauge of size `ε` of the negative normal bundle
-which sends `v` to the rescaled negative component of `L v`,
-`√(Hessₛ (v, v) / Hessₛ (P⁻ (L v), P⁻ (L v))) • P⁻ (L v)`, for a continuous fibrewise linear map
-`L` of the normal bundle which does not raise the normal Hessian on the negative normal spaces. -/
+/-- The self-map of the disc-sphere pair of the gauge of size {lean}`ε` of the negative normal
+bundle which sends $`v` to the rescaled negative component of $`L(v)`,
+$`\sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(P^-(L(v)), P^-(L(v)))} \cdot P^-(L(v))`,
+for a continuous fibrewise linear map {lean}`L` of the normal bundle which does not raise the normal
+Hessian on the negative normal spaces. -/
 private def negativeRescalePairMap (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
     (g : letI := i.normalSpaceFiberBundle hn hdim
@@ -164,8 +183,8 @@ private def negativeRescalePairMap (h : i.IsNondegenerateCriticalSubmanifold f)
         (fun w hw ↦ hTD w (h.negativeSphereBundle_subset_negativeDiscBundle hn P _ ε hw))
         ((IsCriticalSubmanifold.mem_gaugeSphereBundle_negativeNormalGauge hn hε).1 hv))
 
-/-- The rescaled negative component of `L`, read through `negativeRescalePairMap` as a normal
-vector. -/
+/-- The rescaled negative component of {lean}`L`, read through {name}`negativeRescalePairMap` as a
+normal vector. -/
 private theorem negativeRescalePairMap_fst_apply (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
     (g : letI := i.normalSpaceFiberBundle hn hdim
@@ -195,10 +214,10 @@ private theorem negativeRescalePairMap_fst_apply (h : i.IsNondegenerateCriticalS
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ S] [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] in
-/-- A homotopy `H` on the disc bundle of the gauge of size `ε` along which
-`f (H (t, v)) ≤ c + ½ Hessₛ (v, v)` is a homotopy of maps of pairs into
-`({f ≤ c + ε}, {f ≤ c - ε})`: the normal Hessian is nonpositive on the negative normal spaces and
-equals `-2ε` on the sphere bundle. -/
+/-- A homotopy {lean}`H` on the disc bundle of the gauge of size {lean}`ε` along which
+$`f(H(t, v)) \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` is a homotopy of maps of pairs into
+$`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`: the normal Hessian is nonpositive on the
+negative normal spaces and equals $`-2\varepsilon` on the sphere bundle. -/
 private theorem nonempty_homotopy_of_le_normalHessian (h : i.IsCriticalSubmanifold f)
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) (F' : Type*) {c ε : ℝ}
     (hε : 0 < ε) :
@@ -241,10 +260,11 @@ private theorem nonempty_homotopy_of_le_normalHessian (h : i.IsCriticalSubmanifo
   rw [hend 0 hH₀, hend 1 hH₁]
   exact ⟨TopPair.ofInclusionHomotopy F hF⟩
 
-/-- **Deforming `Θ ∘ L` to the characteristic map of `Θ` after a self-map of the disc-sphere
-pair.** For all small `ε > 0`, every map of pairs `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` given
-by `v ↦ Θ (L v)` is homotopic to the characteristic map of `Θ` precomposed with
-`negativeRescalePairMap`. -/
+/-- *Deforming $`\Theta \circ L` to the characteristic map of {lean}`Θ` after a self-map of the
+disc-sphere pair.* For all small $`\varepsilon > 0`, every map of pairs
+$`(D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` is homotopic to the characteristic map of {lean}`Θ` precomposed
+with {name}`negativeRescalePairMap`. -/
 private theorem exists_homotopy_negativeRescalePairMap [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -304,10 +324,12 @@ private theorem exists_homotopy_negativeRescalePairMap [T2Space S] [CompactSpace
     (congrArg Θ (negativeRescalePairMap_fst_apply hn h hfs hdim g F' L hL hLQ hε v))).trans
       (hH₁ (e v)).symm
 
-/-- **`negativeRescalePairMap` is a positive multiple of the negative block.** For a fibrewise
-automorphism `A` of `ν⁻` with `A v = P⁻ (L v)`, the self-map `negativeRescalePairMap` sends `v` to
-`√(Hessₛ (v, v) / Hessₛ (A v, A v)) • A v`, and this factor is positive on the sphere bundle, where
-`Hessₛ (v, v) = -2ε < 0`. -/
+/-- *{name}`negativeRescalePairMap` is a positive multiple of the negative block.* For a fibrewise
+automorphism {lean}`A` of $`\nu^-` with $`A v = P^- (L v)`, the self-map
+{name}`negativeRescalePairMap` sends $`v` to
+$`\sqrt{\operatorname{Hess}_s(v, v) / \operatorname{Hess}_s(A(v), A(v))} \cdot A(v)`, and this
+factor is positive on the sphere bundle, where $`\operatorname{Hess}_s(v, v) = -2\varepsilon < 0`.
+-/
 private theorem exists_negativeRescalePairMap_fst_eq_smul
     (h : i.IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -367,30 +389,38 @@ private theorem exists_negativeRescalePairMap_fst_eq_smul
   exact h.normalHessian_apply_self_neg_of_mem_negativeNormalSpace hn g.toRiemannianMetric
     (A w.proj w.snd).property hA0
 
-/-- **A normal form composed with a fibrewise linear map, on homology across a Morse–Bott
-level.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a
-finite-dimensional boundaryless manifold, with `S` compact and Hausdorff, and let `g` be a smooth
-fibre metric on its normal bundle. Suppose that the negative normal spaces have continuous local
-frames of size `r`, so that, with the topology of a subspace of the normal bundle, they form a
-vector bundle `ν⁻` of rank `r`. Let `Θ` be continuous on an open neighbourhood `O` of the zero
-section, with `f (Θ v) = c + ½ Hessₛ (v, v)` on `O`. Let `L` be a fibrewise continuous linear map
-of the normal bundle, continuous on the total space, with `Hessₛ (L v, L v) ≤ Hessₛ (v, v)` on
-`ν⁻`, and let `A` be a fibrewise continuous linear automorphism of `ν⁻`, continuous on the total
-space, with `A v = P⁻ (L v)` for `v ∈ ν⁻`, where `P⁻` projects onto `ν⁻` along the positive normal
+/-- *A normal form composed with a fibrewise linear map, on homology across a Morse–Bott level.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+finite-dimensional boundaryless manifold, with {lean}`S` compact and Hausdorff, and let {lean}`g` be
+a smooth fibre metric on its normal bundle. Suppose that the negative normal spaces have continuous
+local frames of size {lean}`r`, so that, with the topology of a subspace of the normal bundle, they
+form a vector bundle $`\nu^-` of rank {lean}`r`. Let {lean}`Θ` be continuous on an open
+neighbourhood {lean}`O` of the zero section, with
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` on {lean}`O`. Let {lean}`L` be a
+fibrewise continuous linear map of the normal bundle, continuous on the total space, with
+$`\operatorname{Hess}_s(L(v), L(v)) \le \operatorname{Hess}_s(v, v)` on $`\nu^-`, and let {lean}`A`
+be a fibrewise continuous linear automorphism of $`\nu^-`, continuous on the total space, with
+$`A v = P^- (L v)` for $`v \in \nu^-`, where $`P^-` projects onto $`\nu^-` along the positive normal
 bundle.
 
-Then there is a `δ > 0`, with the negative disc bundle `D_δ` inside `O`, such that for
-`0 < ε ≤ δ` every map of pairs `ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` from the disc-sphere
-pair of the gauge of size `ε` given by `v ↦ Θ (L v)` induces on relative singular homology, with
-coefficients in any abelian category with coproducts, in every degree,
+Then there is a $`\delta > 0`, with the negative disc bundle $`D_{\delta}` inside {lean}`O`, such
+that for $`0 < \varepsilon \le \delta` every map of pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+from the disc-sphere pair of the gauge of size $`\varepsilon` given by $`v \mapsto \Theta(L(v))`
+induces on relative singular homology, with coefficients in any abelian category with coproducts, in
+every degree,
 
-`ψ_* = ι_* ≫ A_* ≫ ι_*⁻¹ ≫ χ_*`,
+$`\psi_* = \iota_* \gg A_* \gg \iota_*^{-1} \gg \chi_*`,
 
-where `ι : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion into the Thom pair, `A_*` is induced by the
-map of Thom pairs of `A`, and `χ` is the characteristic map of `Θ`
-(`IsCriticalSubmanifold.negativeDiscCharacteristicMap`). The negative block of `L` is such an `A`
-(`negativeBlockContinuousLinearEquiv`, continuous by
-`continuous_negativeBlockContinuousLinearEquiv`). -/
+where $`\iota : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the
+inclusion into the Thom pair, $`A_*` is induced by the map of Thom pairs of {lean}`A`, and $`\chi`
+is the characteristic map of {lean}`Θ`
+({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`). The negative block of {lean}`L` is
+such an {lean}`A`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv`,
+continuous by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.NegativeBlock")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeBlockContinuousLinearEquiv`).
+-/
 theorem exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -481,9 +511,9 @@ theorem exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap
         hdim hε) hA hσ hc R k]
   simp only [Category.assoc]
 
-/-- The map that `Θ ∘ L` induces across the level is `z • χ_*` whenever the negative block `A`
-acts on the homology of the Thom pair of `ν⁻` by `z • 𝟙`, for an integer `z`, with coefficients in
-every commutative ring. -/
+/-- The map that $`\Theta \circ L` induces across the level is $`z \cdot \chi_*` whenever the
+negative block {lean}`A` acts on the homology of the Thom pair of $`\nu^-` by $`z \cdot 𝟙`, for an
+integer {lean}`z`, with coefficients in every commutative ring. -/
 private theorem exists_singularHomologyMap_eq_zsmul_negativeDiscCharacteristicMap
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -562,14 +592,15 @@ private theorem exists_singularHomologyMap_eq_zsmul_negativeDiscCharacteristicMa
   simp only [Preadditive.zsmul_comp, Preadditive.comp_zsmul, Category.id_comp,
     IsIso.hom_inv_id_assoc]
 
-/-- **A normal form composed with a fibrewise linear map whose negative block preserves
-orientations induces the same map on homology across a Morse–Bott level.** Under the hypotheses of
-`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, suppose moreover that every
-`A s` has positive determinant. Then there is a `δ > 0`, with the negative disc bundle `D_δ` inside
-`O`, such that for `0 < ε ≤ δ` every map of pairs `ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-given by `v ↦ Θ (L v)` induces on relative singular homology, with coefficients in any commutative
-ring `K`, `ℤ` included, in every degree, the same map `ψ_* = χ_*` as the characteristic map `χ`
-of `Θ`. No orientation of `ν⁻` is assumed. -/
+/-- *A normal form composed with a fibrewise linear map whose negative block preserves orientations
+induces the same map on homology across a Morse–Bott level.* Under the hypotheses of
+{name}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, suppose moreover that
+every $`A(s)` has positive determinant. Then there is a $`\delta > 0`, with the negative disc bundle
+$`D_{\delta}` inside {lean}`O`, such that for $`0 < \varepsilon \le \delta` every map of pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` induces on relative singular homology, with coefficients in any
+commutative ring $`K`, $`\mathbb{Z}` included, in every degree, the same map $`\psi_* = \chi_*` as
+the characteristic map $`\chi` of {lean}`Θ`. No orientation of $`\nu^-` is assumed. -/
 theorem exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -645,14 +676,15 @@ theorem exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos
         (singularHomologyMap_thomPairMapOfFiberwise_eq_id_of_det_pos hA K hdet k).trans
           (one_smul ℤ _).symm
 
-/-- **A normal form composed with a fibrewise linear map whose negative block reverses
-orientations induces the opposite map on homology across a Morse–Bott level.** Under the hypotheses
-of `exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, suppose moreover that every
-`A s` has negative determinant. Then there is a `δ > 0`, with the negative disc bundle `D_δ` inside
-`O`, such that for `0 < ε ≤ δ` every map of pairs `ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-given by `v ↦ Θ (L v)` induces on relative singular homology, with coefficients in any commutative
-ring `K`, `ℤ` included, in every degree, the map `ψ_* = -χ_*`, where `χ` is the characteristic map
-of `Θ`. No orientation of `ν⁻` is assumed. -/
+/-- *A normal form composed with a fibrewise linear map whose negative block reverses orientations
+induces the opposite map on homology across a Morse–Bott level.* Under the hypotheses of
+{name}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, suppose moreover that
+every $`A(s)` has negative determinant. Then there is a $`\delta > 0`, with the negative disc bundle
+$`D_{\delta}` inside {lean}`O`, such that for $`0 < \varepsilon \le \delta` every map of pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` induces on relative singular homology, with coefficients in any
+commutative ring $`K`, $`\mathbb{Z}` included, in every degree, the map $`\psi_* = -\chi_*`, where
+$`\chi` is the characteristic map of {lean}`Θ`. No orientation of $`\nu^-` is assumed. -/
 theorem exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -728,19 +760,21 @@ theorem exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_n
         (singularHomologyMap_thomPairMapOfFiberwise_eq_neg_id_of_det_neg hA K hdet k).trans
           (by rw [neg_smul, one_smul])
 
-/-- **Over a connected critical submanifold, a normal form composed with a fibrewise linear map
-induces `±` the map of the normal form on homology across a Morse–Bott level.** Under the
-hypotheses of `exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, with `S`
-preconnected, there are a sign `u = ±1` and a `δ > 0`, with the negative disc bundle `D_δ` inside
-`O`, such that for `0 < ε ≤ δ` every map of pairs `ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})`
-given by `v ↦ Θ (L v)` induces on relative singular homology, with coefficients in any commutative
-ring `K`, `ℤ` included, in every degree, `ψ_* = u • χ_*`, where `χ` is the characteristic map of
-`Θ`. This statement does not say which sign `u` is. The sign rule is given by
-`exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos` (`ψ_* = χ_*` when `A`
-preserves the orientations of the fibres of `ν⁻`) and
-`exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg` (`ψ_* = -χ_*` when
-`A` reverses them); over a preconnected base one of the two cases holds
-(`TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`). -/
+/-- *Over a connected critical submanifold, a normal form composed with a fibrewise linear map
+induces $`\pm` the map of the normal form on homology across a Morse–Bott level.* Under the
+hypotheses of {name}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, with
+{lean}`S` preconnected, there are a sign $`u = \pm1` and a $`\delta > 0`, with the negative disc
+bundle $`D_{\delta}` inside {lean}`O`, such that for $`0 < \varepsilon \le \delta` every map of
+pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` induces on relative singular homology, with coefficients in any
+commutative ring $`K`, $`\mathbb{Z}` included, in every degree, $`\psi_* = u \cdot \chi_*`, where
+$`\chi` is the characteristic map of {lean}`Θ`. This statement does not say which sign $`u` is. The
+sign rule is given by {name}`exists_singularHomologyMap_eq_negativeDiscCharacteristicMap_of_det_pos`
+($`\psi_* = \chi_*` when {lean}`A` preserves the orientations of the fibres of $`\nu^-`) and
+{name}`exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg`
+($`\psi_* = -\chi_*` when {lean}`A` reverses them); over a preconnected base one of the two cases
+holds ({name}`TauCeti.forall_det_pos_or_forall_det_neg_of_fiberwise`). -/
 theorem exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap [PreconnectedSpace S]
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -816,17 +850,19 @@ theorem exists_singularHomologyMap_eq_units_smul_negativeDiscCharacteristicMap [
       exists_singularHomologyMap_eq_neg_negativeDiscCharacteristicMap_of_det_neg
         hn h hfs hdim g hV hO hzO hΘ hΘf L hL hLQ hA hAL hdet
 
-/-- **A normal form composed with a fibrewise linear map, on cohomology across a Morse–Bott
-level.** Under the hypotheses of
-`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`, there is a `δ > 0`, with the
-negative disc bundle `D_δ` inside `O`, such that for `0 < ε ≤ δ` every map of pairs
-`ψ : (D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` given by `v ↦ Θ (L v)` induces on relative singular
-cohomology, with arbitrary coefficients, in every degree,
+/-- *A normal form composed with a fibrewise linear map, on cohomology across a Morse–Bott level.*
+Under the hypotheses of {name}`exists_singularHomologyMap_eq_comp_negativeDiscCharacteristicMap`,
+there is a $`\delta > 0`, with the negative disc bundle $`D_{\delta}` inside {lean}`O`, such that
+for $`0 < \varepsilon \le \delta` every map of pairs
+$`\psi : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+given by $`v \mapsto \Theta(L(v))` induces on relative singular cohomology, with arbitrary
+coefficients, in every degree,
 
-`ψ^* = χ^* ≫ (ι^*)⁻¹ ≫ A^* ≫ ι^*`,
+$`\psi^* = \chi^* \gg (\iota^*)^{-1} \gg A^* \gg \iota^*`,
 
-where `ι : (D_ε, S_ε) ⟶ (ν⁻, ν⁻₀)` is the inclusion into the Thom pair, `A^*` is induced by the map
-of Thom pairs of `A`, and `χ` is the characteristic map of `Θ`. -/
+where $`\iota : (D_{\varepsilon}, S_{\varepsilon}) \longrightarrow (\nu^-, \nu^-_0)` is the
+inclusion into the Thom pair, $`A^*` is induced by the map of Thom pairs of {lean}`A`, and $`\chi`
+is the characteristic map of {lean}`Θ`. -/
 theorem exists_singularCohomologyMap_eq_comp_negativeDiscCharacteristicMap
     [T2Space S] [CompactSpace S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)

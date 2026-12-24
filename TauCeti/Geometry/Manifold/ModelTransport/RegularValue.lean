@@ -7,20 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 public import TauCeti.Geometry.Manifold.RegularValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular points and values under boundaryless model transport
 
-Replacing a boundaryless source model `I` on `M` by its vector-space-modelled copy
-`TauCeti.BoundarylessModel I M` preserves regular points and regular values of maps into any
-charted target `(N, J)`, with no manifold smoothness or finite-dimensionality assumption.
+Replacing a boundaryless source model $`I` on $`M` by its vector-space-modelled copy
+{name}`TauCeti.BoundarylessModel` of $`I` and $`M` preserves regular points and regular values of
+maps into any charted target $`(N, J)`, with no manifold smoothness or finite-dimensionality
+assumption.
 
 ## Main results
 
-* `TauCeti.BoundarylessModel.isRegularPoint_comp_homeomorph_symm_iff`: precomposing with
-  `(TauCeti.BoundarylessModel.homeomorph I M).symm` preserves regular points.
-* `TauCeti.BoundarylessModel.isRegularValue_comp_homeomorph_symm_iff`: precomposing with
-  `(TauCeti.BoundarylessModel.homeomorph I M).symm` preserves regular values.
+* {forward}`TauCeti.BoundarylessModel.isRegularPoint_comp_homeomorph_symm_iff`: precomposing with
+  the inverse of {name}`TauCeti.BoundarylessModel.homeomorph` for $`I` and $`M` preserves regular
+  points.
+* {forward}`TauCeti.BoundarylessModel.isRegularValue_comp_homeomorph_symm_iff`: precomposing with
+  the inverse of {name}`TauCeti.BoundarylessModel.homeomorph` for $`I` and $`M` preserves regular
+  values.
 -/
 
 public section
@@ -37,8 +43,8 @@ variable {𝕜 E H M E' G N : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace G] {J : ModelWithCorners 𝕜 E' G}
   [TopologicalSpace N] [ChartedSpace G N]
 
-/-- Replacing a boundaryless source model `(M, I)` by `BoundarylessModel I M` preserves regular
-points. -/
+/-- Replacing a boundaryless source model $`(M, I)` by {lean}`BoundarylessModel I M` preserves
+regular points. -/
 @[simp]
 theorem isRegularPoint_comp_homeomorph_symm_iff (f : M → N) (x : BoundarylessModel I M) :
     IsRegularPoint 𝓘(𝕜, E) J (f ∘ (homeomorph I M).symm) x ↔
@@ -47,8 +53,8 @@ theorem isRegularPoint_comp_homeomorph_symm_iff (f : M → N) (x : BoundarylessM
     (diffeomorph I (M := M) 1).symm.isRegularPoint_comp_iff one_ne_zero
       (J := J) (f := f) (x := x)
 
-/-- Replacing a boundaryless source model `(M, I)` by `BoundarylessModel I M` preserves regular
-values. -/
+/-- Replacing a boundaryless source model $`(M, I)` by {lean}`BoundarylessModel I M` preserves
+regular values. -/
 @[simp]
 theorem isRegularValue_comp_homeomorph_symm_iff (f : M → N) (y : N) :
     IsRegularValue 𝓘(𝕜, E) J (f ∘ (homeomorph I M).symm) y ↔ IsRegularValue I J f y := by

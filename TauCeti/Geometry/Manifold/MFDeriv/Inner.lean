@@ -11,36 +11,42 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.NormPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of an inner product of vector-valued functions on a manifold
 
-For two functions `g, g' : M → F` from a real manifold to an `RCLike` inner product space, both
-differentiable at `x`, the derivative of `y ↦ ⟪g y, g' y⟫` obeys the product rule
-`d⟪g, g'⟫ = ⟪dg, g'⟫ + ⟪g, dg'⟫`. This is the manifold counterpart of Mathlib's
-`fderiv_inner_apply`, stated for `mvfderiv`.
+For two functions $`g, g' : M \to F` from a real manifold to an {name}`RCLike` inner product space,
+both differentiable at $`x`, the derivative of $`y \mapsto \langle g(y), g'(y) \rangle` obeys the
+product rule $`d\langle g, g' \rangle = \langle dg, g' \rangle + \langle g, dg' \rangle`. This is
+the manifold counterpart of Mathlib's {name}`fderiv_inner_apply`, stated for {name}`mvfderiv`.
 
 On an open subset of a real inner product space, the derivative of the squared distance
-`y ↦ ‖y - a‖ ^ 2` vanishes exactly at the centre `a`.
+$`y \mapsto \|y - a\|^2` vanishes exactly at the centre $`a`.
 The squared-norm chain rule gives the differential for any differentiable vector-valued map;
 at a zero of the map, this differential vanishes.
 
-On a real inner product space itself, the distance `‖· - c‖` to a point is smooth away from `c`,
-with differential `⟪y - c, ·⟫ / ‖y - c‖`; it and the squared distance have vanishing differential
-exactly at `c`.
+On a real inner product space itself, the distance $`\|\cdot - c\|` to a point is smooth away from
+$`c`, with differential $`\langle y - c, \cdot \rangle / \|y - c\|`; it and the squared distance
+have vanishing differential exactly at $`c`.
 
 ## Main results
 
-* `TauCeti.mvfderiv_inner_apply`: the product rule for the inner product.
-* `TauCeti.mvfderiv_inner_const_apply`: the derivative of `⟪g, e⟫` for a constant vector `e`.
-* `TauCeti.mvfderiv_norm_sq_comp`: the chain rule for the squared norm.
-* `TauCeti.mvfderiv_norm_sq_comp_eq_zero_of_eq_zero`: the squared norm of a differentiable
+* {forward}`TauCeti.mvfderiv_inner_apply`: the product rule for the inner product.
+* {forward}`TauCeti.mvfderiv_inner_const_apply`: the derivative of $`\langle g, e \rangle` for a
+  constant vector $`e`.
+* {forward}`TauCeti.mvfderiv_norm_sq_comp`: the chain rule for the squared norm.
+* {forward}`TauCeti.mvfderiv_norm_sq_comp_eq_zero_of_eq_zero`: the squared norm of a differentiable
   vector-valued map has vanishing differential at a zero.
-* `TauCeti.mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff`: along the inclusion of an open subset,
-  the only critical point of squared distance is the centre.
-* `TauCeti.mvfderiv_norm_sub_sq_model_space_apply`, `TauCeti.mvfderiv_norm_sub_model_space_apply`:
-  the differentials of the squared distance and of the distance to a point.
-* `TauCeti.contMDiffAt_norm_sub_model_space`: the distance to a point is smooth away from it.
+* {forward}`TauCeti.mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff`: along the inclusion of an open
+  subset, the only critical point of squared distance is the centre.
+* {forward}`TauCeti.mvfderiv_norm_sub_sq_model_space_apply`,
+  {forward}`TauCeti.mvfderiv_norm_sub_model_space_apply`: the differentials of the squared distance
+  and of the distance to a point.
+* {forward}`TauCeti.contMDiffAt_norm_sub_model_space`: the distance to a point is smooth away from
+  it.
 -/
 
 public section
@@ -56,7 +62,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- The **product rule** for the inner product of two vector-valued functions on a manifold. -/
+/-- The *product rule* for the inner product of two vector-valued functions on a manifold. -/
 theorem mvfderiv_inner_apply {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g' x)
     (v : TangentSpace I x) :
     mvfderiv I (fun y ↦ inner 𝕜 (g y) (g' y)) x v =
@@ -81,8 +87,8 @@ theorem mvfderiv_inner_apply {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : 
     hpair']
   simp only [fderivInnerCLM_apply, ContinuousLinearMap.prod_apply, add_comm]
 
-/-- The derivative of the inner product of a vector-valued function with a constant vector `e`:
-`d⟪g, e⟫ = ⟪dg, e⟫`. -/
+/-- The derivative of the inner product of a vector-valued function with a constant vector
+{lean}`e`: $`d\langle g, e \rangle = \langle dg, e \rangle`. -/
 theorem mvfderiv_inner_const_apply {g : M → F} {x : M} (hg : MDiffAt g x) (e : F)
     (v : TangentSpace I x) :
     mvfderiv I (fun y ↦ inner 𝕜 (g y) e) x v = inner 𝕜 (mvfderiv I g x v) e := by
@@ -125,7 +131,7 @@ theorem mvfderiv_norm_sq_comp_eq_zero_of_eq_zero {f : M → G} (hf : MDiffAt f p
   simp [mvfderiv_norm_sq_comp hf, hzero]
 
 /-- Along the inclusion of an open subset of a real inner product space, the squared distance
-from `a` has a critical point exactly at `a`. -/
+from {lean}`a` has a critical point exactly at {lean}`a`. -/
 @[simp]
 theorem mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff (U : Opens G) (a : G) (x : U) :
     mvfderiv 𝓘(ℝ, G) (fun y : U ↦ ‖(y : G) - a‖ ^ 2) x = 0 ↔ (x : G) = a := by
@@ -155,8 +161,8 @@ theorem mvfderiv_norm_sq_sub_subtypeVal_eq_zero_iff (U : Opens G) (a : G) (x : U
     rw [happ v, h, sub_self, inner_zero_left, mul_zero]
     rfl
 
-/-- The differential of the squared distance to `c` in the flat metric:
-`d‖· - c‖²_y v = 2 ⟪y - c, v⟫`. -/
+/-- The differential of the squared distance to {lean}`c` in the flat metric:
+$`d\|\cdot - c\|^2_y v = 2 \langle y - c, v \rangle`. -/
 theorem mvfderiv_norm_sub_sq_model_space_apply (c y : G) (v : TangentSpace 𝓘(ℝ, G) y) :
     mvfderiv 𝓘(ℝ, G) (fun z : G ↦ ‖z - c‖ ^ (2 : ℕ)) y v =
       2 * inner ℝ (y - c) (NormedSpace.fromTangentSpace y v) := by
@@ -166,7 +172,7 @@ theorem mvfderiv_norm_sub_sq_model_space_apply (c y : G) (v : TangentSpace 𝓘(
   rw [mvfderiv_eq_fderiv_apply, NormedSpace.fromTangentSpace_apply]
   exact key v
 
-/-- The squared distance to `c` has vanishing differential exactly at `c`. -/
+/-- The squared distance to {lean}`c` has vanishing differential exactly at {lean}`c`. -/
 theorem mvfderiv_norm_sub_sq_model_space_eq_zero_iff {c y : G} :
     mvfderiv 𝓘(ℝ, G) (fun z : G ↦ ‖z - c‖ ^ (2 : ℕ)) y = 0 ↔ y = c := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -179,13 +185,13 @@ theorem mvfderiv_norm_sub_sq_model_space_eq_zero_iff {c y : G} :
     rw [mvfderiv_norm_sub_sq_model_space_apply, sub_eq_zero.2 h, inner_zero_left, mul_zero,
       zero_apply]
 
-/-- The distance to `c` is smooth away from `c`. -/
+/-- The distance to {lean}`c` is smooth away from {lean}`c`. -/
 theorem contMDiffAt_norm_sub_model_space {c y : G} (hy : y ≠ c) {k : ℕ∞ω} :
     ContMDiffAt 𝓘(ℝ, G) 𝓘(ℝ) k (fun z : G ↦ ‖z - c‖) y :=
   ((contDiffAt_norm ℝ (sub_ne_zero.2 hy)).comp y (contDiffAt_id.sub contDiffAt_const)).contMDiffAt
 
-/-- **The differential of the distance to `c`.** Away from `c`, in the flat metric,
-`d‖· - c‖_y v = ⟪y - c, v⟫ / ‖y - c‖`. At `y = c` both sides vanish. -/
+/-- *The differential of the distance to {lean}`c`.* Away from {lean}`c`, in the flat metric,
+$`d\|\cdot - c\|_y v = \langle y - c, v \rangle / \|y - c\|`. At $`y = c` both sides vanish. -/
 theorem mvfderiv_norm_sub_model_space_apply (c y : G) (v : TangentSpace 𝓘(ℝ, G) y) :
     mvfderiv 𝓘(ℝ, G) (fun z : G ↦ ‖z - c‖) y v =
       inner ℝ (y - c) (NormedSpace.fromTangentSpace y v) / ‖y - c‖ := by
@@ -205,7 +211,7 @@ theorem mvfderiv_norm_sub_model_space_apply (c y : G) (v : TangentSpace 𝓘(ℝ
   rw [mvfderiv_eq_fderiv_apply, NormedSpace.fromTangentSpace_apply]
   exact key v
 
-/-- The distance to `c` has vanishing differential exactly at `c`. -/
+/-- The distance to {lean}`c` has vanishing differential exactly at {lean}`c`. -/
 theorem mvfderiv_norm_sub_model_space_eq_zero_iff {c y : G} :
     mvfderiv 𝓘(ℝ, G) (fun z : G ↦ ‖z - c‖) y = 0 ↔ y = c := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩

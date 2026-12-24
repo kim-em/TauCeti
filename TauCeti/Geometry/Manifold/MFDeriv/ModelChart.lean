@@ -19,84 +19,97 @@ import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.TangentCone.Chart
 import TauCeti.Geometry.Manifold.ContMDiff.Groupoid
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calculus in the charts of a manifold modelled on its own model space
 
-Let `M` be a manifold modelled on a normed space `E` over `𝕜` with the trivial model `𝓘(𝕜, E)`, so
-that a chart `e` of the maximal atlas is an honest map `M → E`. If `f = h ∘ e` on the source of `e`
-for a map `f : M → F` into a normed space `F`, then the differential of `f` is the Fréchet
-derivative of `h` composed with the derivative of the chart, which is invertible, so the
-differential of `f` vanishes at a point in the source of `e` if and only if the Fréchet derivative
-of `h` vanishes at its image under `e`. This file records these facts and their consequences in the
-preferred chart: the coordinate expression of a `C^n` map is `C^n`, the differential of a
-differentiable map vanishes at a point if and only if the Fréchet derivative of its coordinate
-expression vanishes there, and the points where the differential of a `C^1` map is nonzero form an
-open set.
+Let $`M` be a manifold modelled on a normed space $`E` over $`\mathbb{k}` with the trivial model
+$`\mathcal{I}(\mathbb{k}, E)`, so that a chart $`e` of the maximal atlas is an honest map
+$`M \to E`. If $`f = h \circ e` on the source of $`e` for a map $`f : M \to F` into a normed space
+$`F`, then the differential of $`f` is the Fréchet derivative of $`h` composed with the derivative
+of the chart, which is invertible, so the differential of $`f` vanishes at a point in the source of
+$`e` if and only if the Fréchet derivative of $`h` vanishes at its image under $`e`. This file
+records these facts and their consequences in the preferred chart: the coordinate expression of a
+$`C^n` map is $`C^n`, the differential of a differentiable map vanishes at a point if and only if
+the Fréchet derivative of its coordinate expression vanishes there, and the points where the
+differential of a $`C^1` map is nonzero form an open set.
 
 ## Main results
 
-* `TauCeti.mfderiv_eq_fderiv_comp_of_eqOn`: `df_y = dh_{e y} ∘ de_y` where `f = h ∘ e`.
-* `TauCeti.mvfderiv_apply_eq_fderiv_comp_symm`: the chain rule through a chart of the maximal
-  atlas, `dg_y v = d(g ∘ e⁻¹)_{e y} (de_y v)`.
-* `TauCeti.mvfderiv_mfderiv_apply_of_eqOn`: if `e ∘ ι = G ∘ c` for a chart `c` of the source of
-  `ι`, then `de (dι_y v) = dG_{c y} (dc_y v)`.
-* `TauCeti.isInvertible_mfderiv_chart`: the derivative of a chart of the `C^1` maximal atlas is
-  invertible, and so is the derivative of its inverse (`TauCeti.isInvertible_mfderiv_chart_symm`)
-  and the derivative read in the model space (`TauCeti.isInvertible_mvfderiv_chart`).
-* `TauCeti.mfderiv_chart_symm_apply_eq_symm_apply`: the derivative of the inverse chart inverts the
-  derivative of the chart, and `TauCeti.continuousOn_mk_mfderiv_chart_symm`: the tangent vector
-  which a chart reads as a fixed vector of the model space varies continuously along its source.
-* `TauCeti.hasMFDerivAt_iff_hasFDerivAt_comp_chartAt_symm`: a map into a normed space has a given
-  derivative if and only if its expression in the preferred chart does.
-* `TauCeti.contDiffAt_symm_trans_of_mem_maximalAtlas`: a transition map between two charts of the
-  `C^n` maximal atlas is `C^n` at every point of its source
-  (`TauCeti.contDiffOn_symm_trans_of_mem_maximalAtlas`: on its source), and
-  `TauCeti.contDiffAt_symm_trans_symm_of_mem_maximalAtlas`: its inverse is `C^n` on its target.
-* `TauCeti.exists_hasFDerivAt_symm_trans`: such a transition map, for `n ≠ 0`, has an invertible
-  derivative at each point of its source, which is strict over `ℝ` or `ℂ`
-  (`TauCeti.exists_hasStrictFDerivAt_symm_trans`), so the determinant of its derivative is nonzero
-  (`TauCeti.det_fderiv_symm_trans_ne_zero`), and the inverse of its derivative is `C^m` for
-  `m + 1 ≤ n` (`TauCeti.contDiffAt_ringInverse_fderiv_symm_trans`).
-* `TauCeti.exists_hasFDerivAt_symm_trans_of_mem_atlas`: the same when the first chart is in the
-  atlas, which avoids needing `IsManifold` to know that it lies in the maximal atlas; it rests on
-  `TauCeti.contDiffAt_of_mem_contDiffGroupoid`.
-* `TauCeti.fderiv_symm_trans_comp_eq`: the chain rule for transitions between open partial
+* {forward}`TauCeti.mfderiv_eq_fderiv_comp_of_eqOn`: $`df_y = dh_{e y} \circ de_y` where
+  $`f = h \circ e`.
+* {forward}`TauCeti.mvfderiv_apply_eq_fderiv_comp_symm`: the chain rule through a chart of the
+  maximal atlas, $`dg_y v = d(g \circ e^{-1})_{e y} (de_y v)`.
+* {forward}`TauCeti.mvfderiv_mfderiv_apply_of_eqOn`: if $`e \circ \iota = G \circ c` for a chart
+  $`c` of the source of $`\iota`, then $`de(d\iota_y v) = dG_{c y}(dc_y v)`.
+* {forward}`TauCeti.isInvertible_mfderiv_chart`: the derivative of a chart of the $`C^1` maximal
+  atlas is invertible, and so is the derivative of its inverse
+  ({forward}`TauCeti.isInvertible_mfderiv_chart_symm`) and the derivative read in the model space
+  ({forward}`TauCeti.isInvertible_mvfderiv_chart`).
+* {forward}`TauCeti.mfderiv_chart_symm_apply_eq_symm_apply`: the derivative of the inverse chart
+  inverts the derivative of the chart, and {forward}`TauCeti.continuousOn_mk_mfderiv_chart_symm`:
+  the tangent vector which a chart reads as a fixed vector of the model space varies continuously
+  along its source.
+* {forward}`TauCeti.hasMFDerivAt_iff_hasFDerivAt_comp_chartAt_symm`: a map into a normed space has a
+  given derivative if and only if its expression in the preferred chart does.
+* {forward}`TauCeti.contDiffAt_symm_trans_of_mem_maximalAtlas`: a transition map between two charts
+  of the $`C^n` maximal atlas is $`C^n` at every point of its source
+  ({forward}`TauCeti.contDiffOn_symm_trans_of_mem_maximalAtlas`: on its source), and
+  {forward}`TauCeti.contDiffAt_symm_trans_symm_of_mem_maximalAtlas`: its inverse is $`C^n` on its
+  target.
+* {forward}`TauCeti.exists_hasFDerivAt_symm_trans`: such a transition map, for $`n \ne 0`, has an
+  invertible derivative at each point of its source, which is strict over $`\mathbb{R}` or
+  $`\mathbb{C}` ({forward}`TauCeti.exists_hasStrictFDerivAt_symm_trans`), so the determinant of its
+  derivative is nonzero ({forward}`TauCeti.det_fderiv_symm_trans_ne_zero`), and the inverse of its
+  derivative is $`C^m` for $`m + 1 \le n`
+  ({forward}`TauCeti.contDiffAt_ringInverse_fderiv_symm_trans`).
+* {forward}`TauCeti.exists_hasFDerivAt_symm_trans_of_mem_atlas`: the same when the first chart is in
+  the atlas, which avoids needing {name}`IsManifold` to know that it lies in the maximal atlas; it
+  rests on {name}`TauCeti.contDiffAt_of_mem_contDiffGroupoid`.
+* {forward}`TauCeti.fderiv_symm_trans_comp_eq`: the chain rule for transitions between open partial
   homeomorphisms into the model space, read through the preferred chart.
-* `TauCeti.trans_mem_maximalAtlas_of_contDiffAt`: a chart of the `C^n` maximal atlas followed by a
-  `C^n` chart of the model space with `C^n` inverse is again in the maximal atlas.
-* `TauCeti.exists_trans_mem_maximalAtlas_of_contDiffOn`: in particular, so is a chart of the
-  maximal atlas followed by a `C^n` partial diffeomorphism between other normed spaces, conjugated
-  by linear isomorphisms and composed with a translation.
-* `TauCeti.mfderiv_eq_zero_iff_of_eqOn`: on the source of `e`, the differential of `f` vanishes at
-  `y` if and only if the Fréchet derivative of `h` vanishes at `e y`.
-* `TauCeti.isOpen_setOf_mfderiv_ne_zero`: the points where the differential of a `C^1` map is
-  nonzero form an open set.
-* `TauCeti.toDual_symm_comp_inverse_mvfderiv`: on a manifold modelled on a real Hilbert space, the
-  frequency in a chart `e₂` of the covector `⟪η, ·⟫ ∘ de₁_x` read in a chart `e₁` is the image of
-  `η` under the inverse adjoint of the derivative of the transition `e₂ ∘ e₁⁻¹`, the
-  transformation law of covectors; and
-  `TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`: a covector `ξ ∈ T*ₓM` is `⟪η, ·⟫ ∘ de_x`
-  for the frequency `η` dual to `ξ ∘ (de_x)⁻¹`, which is nonzero when `ξ` is
-  (`TauCeti.toDual_symm_comp_inverse_mvfderiv_ne_zero`).
-* `TauCeti.innerSL_adjoint_ringInverse_comp_mvfderiv`: the same transformation law for the
-  covector `⟪η, ·⟫ ∘ de` itself, which is `⟪(dτ⁻¹)† η, ·⟫ ∘ de'` for the transition `τ = e' ∘ e⁻¹`.
-* `TauCeti.exists_forall_norm_toDual_symm_comp_inverse_mvfderiv_rpow_le`: on a compact set in the
-  sources of two charts, every real power of the frequency in one chart of a covector with unit
-  frequency in the other is bounded.
-* `TauCeti.toDual_symm_mvfderiv_comp_inverse_eq_gradient`: the frequency dual to the differential
-  `df_x` read in a chart `e` is the gradient of `f ∘ e⁻¹` at `e x`.
-* `TauCeti.adjoint_ringInverse_fderiv_comp_symm_eq_one`: the inverse adjoint of the derivative of
-  the transition from a chart to itself is the identity on the chart target.
-* `OpenPartialHomeomorph.toDual_symm_comp_mfderiv_symm_eq_zero_iff`: in an open partial
-  homeomorphism `c` into a real Hilbert space, smooth with smooth inverse, a covector at a point of
+* {forward}`TauCeti.trans_mem_maximalAtlas_of_contDiffAt`: a chart of the $`C^n` maximal atlas
+  followed by a $`C^n` chart of the model space with $`C^n` inverse is again in the maximal atlas.
+* {forward}`TauCeti.exists_trans_mem_maximalAtlas_of_contDiffOn`: in particular, so is a chart of
+  the maximal atlas followed by a $`C^n` partial diffeomorphism between other normed spaces,
+  conjugated by linear isomorphisms and composed with a translation.
+* {forward}`TauCeti.mfderiv_eq_zero_iff_of_eqOn`: on the source of $`e`, the differential of $`f`
+  vanishes at $`y` if and only if the Fréchet derivative of $`h` vanishes at $`e y`.
+* {forward}`TauCeti.isOpen_setOf_mfderiv_ne_zero`: the points where the differential of a $`C^1` map
+  is nonzero form an open set.
+* {forward}`TauCeti.toDual_symm_comp_inverse_mvfderiv`: on a manifold modelled on a real Hilbert
+  space, the frequency in a chart $`e_2` of the covector
+  $`\langle \eta, \cdot \rangle \circ d(e_1)_x` read in a chart $`e_1` is the image of $`\eta` under
+  the inverse adjoint of the derivative of the transition $`e_2 \circ e_1^{-1}`, the transformation
+  law of covectors; and {forward}`TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`: a covector
+  $`\xi \in T^*_x M` is $`\langle \eta, \cdot \rangle \circ de_x` for the frequency $`\eta` dual to
+  $`\xi \circ (de_x)^{-1}`, which is nonzero when $`\xi` is
+  ({forward}`TauCeti.toDual_symm_comp_inverse_mvfderiv_ne_zero`).
+* {forward}`TauCeti.innerSL_adjoint_ringInverse_comp_mvfderiv`: the same transformation law for the
+  covector $`\langle \eta, \cdot \rangle \circ de` itself, which is
+  $`\langle (d\tau^{-1})^\dagger \eta, \cdot \rangle \circ de'` for the transition
+  $`\tau = e' \circ e^{-1}`.
+* {forward}`TauCeti.exists_forall_norm_toDual_symm_comp_inverse_mvfderiv_rpow_le`: on a compact set
+  in the sources of two charts, every real power of the frequency in one chart of a covector with
+  unit frequency in the other is bounded.
+* {forward}`TauCeti.toDual_symm_mvfderiv_comp_inverse_eq_gradient`: the frequency dual to the
+  differential $`df_x` read in a chart $`e` is the gradient of $`f \circ e^{-1}` at $`e x`.
+* {forward}`TauCeti.adjoint_ringInverse_fderiv_comp_symm_eq_one`: the inverse adjoint of the
+  derivative of the transition from a chart to itself is the identity on the chart target.
+* {forward}`OpenPartialHomeomorph.toDual_symm_comp_mfderiv_symm_eq_zero_iff`: in an open partial
+  homeomorphism $`c` into a real Hilbert space, smooth with smooth inverse, a covector at a point of
   the source is read as zero exactly when it is zero.
-* `OpenPartialHomeomorph.toDual_symm_comp_mfderiv_symm_toDual_comp_mfderiv`,
-  `OpenPartialHomeomorph.toDual_toDual_symm_comp_mfderiv_symm_comp_mfderiv`: in such a `c`,
-  reading covectors at a point of the source is inverse to `v ↦ ⟪v, ·⟫ ∘ D c`.
-* `OpenPartialHomeomorph.adjoint_fderiv_toDual_symm_comp_mfderiv_symm`: for a map `f` read in
-  open partial homeomorphisms `c`, `c'` into real Hilbert spaces, the transpose of the derivative of
-  `c' ∘ f ∘ c⁻¹` pulls a covector `η` read in `c'` back to `η ∘ df` read in `c`.
+* {forward}`OpenPartialHomeomorph.toDual_symm_comp_mfderiv_symm_toDual_comp_mfderiv`,
+  {forward}`OpenPartialHomeomorph.toDual_toDual_symm_comp_mfderiv_symm_comp_mfderiv`: in such a
+  $`c`, reading covectors at a point of the source is inverse to
+  $`v \mapsto \langle v, \cdot \rangle \circ D c`.
+* {forward}`OpenPartialHomeomorph.adjoint_fderiv_toDual_symm_comp_mfderiv_symm`: for a map $`f` read
+  in open partial homeomorphisms $`c`, $`c'` into real Hilbert spaces, the transpose of the
+  derivative of $`c' \circ f \circ c^{-1}` pulls a covector $`\eta` read in $`c'` back to
+  $`\eta \circ df` read in $`c`.
 -/
 
 public section
@@ -114,8 +127,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   {f : M → F} {e : OpenPartialHomeomorph M E} {h : E → F}
 
-/-- If `f = h ∘ e` on the source of a chart `e` of the `C^1` maximal atlas, then
-`df_y = dh_{e y} ∘ de_y`. -/
+/-- If $`f = h \circ e` on the source of a chart {lean}`e` of the $`C^1` maximal atlas, then
+$`df_y = dh_{e y} \circ de_y`. -/
 theorem mfderiv_eq_fderiv_comp_of_eqOn (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     (hfh : EqOn f (h ∘ e) e.source) {y : M} (hy : y ∈ e.source) :
     mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) f y =
@@ -141,10 +154,12 @@ theorem mfderiv_eq_fderiv_comp_of_eqOn (he : e ∈ IsManifold.maximalAtlas 𝓘(
   rw [mfderiv_zero_of_not_mdifferentiableAt hf, fderiv_zero_of_not_differentiableAt hh]
   exact (ContinuousLinearMap.zero_comp _).symm
 
-/-- **The chain rule through a chart of the maximal atlas.** For a chart `e` of the `C^1` maximal
-atlas and `y` in its source, the derivative of `g` at `y` along a tangent vector `v` is the Fréchet
-derivative of `g ∘ e⁻¹` at `e y` along the image of `v` under the derivative of `e`. This is the
-maximal-atlas form of `TauCeti.mvfderiv_comp_chartAt_apply`. -/
+/-- *The chain rule through a chart of the maximal atlas.* For a chart {lean}`e` of the $`C^1`
+maximal atlas and {lean}`y` in its source, the derivative of {lean}`g` at {lean}`y` along a tangent
+vector {lean}`v` is the Fréchet derivative of $`g \circ e^{-1}` at {lean}`e y` along the image of
+{lean}`v` under the derivative of {lean}`e`. This is the maximal-atlas form of
+{name (scope := "TauCeti.Geometry.Manifold.MFDeriv.NormedSpace")}`TauCeti.mvfderiv_comp_chartAt_apply`.
+-/
 theorem mvfderiv_apply_eq_fderiv_comp_symm (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     {y : M} (hy : y ∈ e.source) (g : M → F) (v : TangentSpace 𝓘(𝕜, E) y) :
     mvfderiv 𝓘(𝕜, E) g y v = fderiv 𝕜 (g ∘ e.symm) (e y) (mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) e y v) := by
@@ -154,9 +169,10 @@ theorem mvfderiv_apply_eq_fderiv_comp_symm (he : e ∈ IsManifold.maximalAtlas �
   -- with `F`, which is the identity.
   rfl
 
-/-- If, for a chart `e` of the `C^1` maximal atlas of `M`, the chart expression `e ∘ ι` of a map
-`ι : N → M` reads as `G ∘ c` through a chart `c` of `N` of the `C^1` maximal atlas, and `G` has
-derivative `L` at `c y`, then the derivative of `e` along `dι_y v` is `L (dc_y v)`. -/
+/-- If, for a chart {lean}`e` of the $`C^1` maximal atlas of {lean}`M`, the chart expression
+$`e \circ \iota` of a map $`\iota : N \to M` reads as $`G \circ c` through a chart {lean}`c` of
+{lean}`N` of the $`C^1` maximal atlas, and {lean}`G` has derivative {lean}`L` at {lean}`c y`, then
+the derivative of {lean}`e` along $`d\iota_y v` is $`L(dc_y v)`. -/
 theorem mvfderiv_mfderiv_apply_of_eqOn {D : Type*}
     [NormedAddCommGroup D] [NormedSpace 𝕜 D] {N : Type*} [TopologicalSpace N] [ChartedSpace D N]
     (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M) {c : OpenPartialHomeomorph N D}
@@ -174,24 +190,24 @@ theorem mvfderiv_mfderiv_apply_of_eqOn {D : Type*}
     rw [Function.comp_apply, hιG (c.map_target hz), Function.comp_apply, c.right_inv hz]
   rw [(hG.congr_of_eventuallyEq hev).fderiv]
 
-/-- `isInvertible_mfderiv_extend` for a chart of the `C^1` maximal atlas of a manifold modelled on
-its own model space, where the extended chart is the chart itself. -/
+/-- {name}`isInvertible_mfderiv_extend` for a chart of the $`C^1` maximal atlas of a manifold
+modelled on its own model space, where the extended chart is the chart itself. -/
 theorem isInvertible_mfderiv_chart (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     {y : M} (hy : y ∈ e.source) : (mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) e y).IsInvertible := by
   have := isInvertible_mfderiv_extend he hy
   have hext : (e.extend 𝓘(𝕜, E) : M → E) = e := by ext z; simp
   rwa [hext] at this
 
-/-- `isInvertible_mfderivWithin_extend_symm` for a chart of the `C^1` maximal atlas of a manifold
-modelled on its own model space: the derivative of the inverse chart is invertible at every point
-of the chart target. -/
+/-- {name}`isInvertible_mfderivWithin_extend_symm` for a chart of the $`C^1` maximal atlas of a
+manifold modelled on its own model space: the derivative of the inverse chart is invertible at every
+point of the chart target. -/
 theorem isInvertible_mfderiv_chart_symm (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     {z : E} (hz : z ∈ e.target) : (mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) e.symm z).IsInvertible := by
   have := isInvertible_mfderivWithin_extend_symm he (y := z) (by simpa using hz)
   have hext : ((e.extend 𝓘(𝕜, E)).symm : E → M) = e.symm := by ext w; simp
   rwa [hext, modelWithCornersSelf_coe, range_id, mfderivWithin_univ] at this
 
-/-- The derivative of a chart of the `C^1` maximal atlas of a manifold modelled on its own model
+/-- The derivative of a chart of the $`C^1` maximal atlas of a manifold modelled on its own model
 space, read in the model space, is invertible at every point of the chart source. -/
 theorem isInvertible_mvfderiv_chart (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     {y : M} (hy : y ∈ e.source) : (mvfderiv 𝓘(𝕜, E) e y).IsInvertible := by
@@ -200,7 +216,7 @@ theorem isInvertible_mvfderiv_chart (he : e ∈ IsManifold.maximalAtlas 𝓘(�
   exact ContinuousLinearMap.IsInvertible.comp ⟨NormedSpace.fromTangentSpace (e y), rfl⟩
     (isInvertible_mfderiv_chart he hy)
 
-/-- The derivative of the inverse of a chart of the `C^1` maximal atlas, at the image of a point of
+/-- The derivative of the inverse of a chart of the $`C^1` maximal atlas, at the image of a point of
 the source, inverts the derivative of the chart. -/
 theorem mfderiv_chart_symm_apply_eq_symm_apply (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     {y : M} (hy : y ∈ e.source) (L : TangentSpace 𝓘(𝕜, E) y ≃L[𝕜] TangentSpace 𝓘(𝕜, E) (e y))
@@ -211,8 +227,9 @@ theorem mfderiv_chart_symm_apply_eq_symm_apply (he : e ∈ IsManifold.maximalAtl
     (mdifferentiableAt_symm_of_mem_maximalAtlas he (e.map_source hy)) (L.symm v)
   rwa [← hL, ContinuousLinearEquiv.coe_coe, L.apply_symm_apply] at h
 
-/-- Along the source of a chart of the `C^1` maximal atlas, the tangent vector at `y` which the
-chart reads as a fixed vector `v` of the model space varies continuously in the tangent bundle. -/
+/-- Along the source of a chart of the $`C^1` maximal atlas, the tangent vector at $`y` which the
+chart reads as a fixed vector {lean}`v` of the model space varies continuously in the tangent
+bundle. -/
 theorem continuousOn_mk_mfderiv_chart_symm [IsManifold 𝓘(𝕜, E) 1 M]
     (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M) (v : E) :
     ContinuousOn (fun y ↦ (⟨y, mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) e.symm (e y) v⟩ : TangentBundle 𝓘(𝕜, E) M))
@@ -231,8 +248,9 @@ theorem continuousOn_mk_mfderiv_chart_symm [IsManifold 𝓘(𝕜, E) 1 M]
   simp only [Function.comp_apply, tangentMap]
   exact Bundle.TotalSpace.ext (e.left_inv hy).symm (by rw [e.left_inv hy])
 
-/-- Where `f = h ∘ e` on the source of a chart `e` of the `C^1` maximal atlas, the differential of
-`f` vanishes at `y` in the source if and only if the Fréchet derivative of `h` vanishes at `e y`. -/
+/-- Where $`f = h \circ e` on the source of a chart {lean}`e` of the $`C^1` maximal atlas, the
+differential of {lean}`f` vanishes at {lean}`y` in the source if and only if the Fréchet derivative
+of {lean}`h` vanishes at {lean}`e y`. -/
 theorem mfderiv_eq_zero_iff_of_eqOn (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) 1 M)
     (hfh : EqOn f (h ∘ e) e.source) {y : M} (hy : y ∈ e.source) :
     mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) f y = 0 ↔ fderiv 𝕜 h (e y) = 0 := by
@@ -249,8 +267,9 @@ theorem mfderiv_eq_zero_iff_of_eqOn (he : e ∈ IsManifold.maximalAtlas 𝓘(�
     rw [h0]
     exact ContinuousLinearMap.zero_comp _
 
-/-- A map `g : M → F` has derivative `A` at `y` if and only if its expression
-`g ∘ (chartAt E y)⁻¹` in the preferred chart at `y` has derivative `A` at the image of `y`. -/
+/-- A map $`g : M \to F` has derivative {lean}`A` at {lean}`y` if and only if its expression
+$`g \circ (\operatorname{chartAt}(E, y))^{-1}` in the preferred chart at {lean}`y` has derivative
+{lean}`A` at the image of {lean}`y`. -/
 theorem hasMFDerivAt_iff_hasFDerivAt_comp_chartAt_symm {g : M → F} {y : M} {A : E →L[𝕜] F} :
     HasMFDerivAt 𝓘(𝕜, E) 𝓘(𝕜, F) g y A ↔
       HasFDerivAt (g ∘ (chartAt E y).symm) A (chartAt E y y) := by
@@ -272,26 +291,27 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : WithTop ℕ∞}
   {q : OpenPartialHomeomorph M E}
 
-/-- A transition map `q.symm.trans q'` between two charts of the maximal atlas is `C^n` at every
-point of its source. -/
+/-- A transition map {lean}`q.symm.trans q'` between two charts of the maximal atlas is $`C^n` at
+every point of its source. -/
 theorem contDiffAt_symm_trans_of_mem_maximalAtlas {q' : OpenPartialHomeomorph M E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').source) : ContDiffAt 𝕜 n (q.symm.trans q') z :=
   contDiffAt_of_mem_contDiffGroupoid (IsManifold.compatible_of_mem_maximalAtlas hq hq') hz
 
-/-- A transition map `q.symm.trans q'` between two charts of the maximal atlas is `C^n` on its
-source. -/
+/-- A transition map {lean}`q.symm.trans q'` between two charts of the maximal atlas is $`C^n` on
+its source. -/
 theorem contDiffOn_symm_trans_of_mem_maximalAtlas {q' : OpenPartialHomeomorph M E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) :
     ContDiffOn 𝕜 n (q.symm.trans q') (q.symm.trans q').source := fun _ hz ↦
   (contDiffAt_symm_trans_of_mem_maximalAtlas hq hq' hz).contDiffWithinAt
 
-/-- **Chain rule for chart transitions.** Let `q` and `e` be open partial homeomorphisms from `M`
-to `E` with `y` in the source of `q`, and read them through the preferred chart at `y`: if the
-transition to `q` has an invertible derivative `A` at `chartAt E y y` and the transition to `e` has
-a derivative `B` there, then the derivative at `q y` of the transition `e ∘ q⁻¹`, composed with
-`A`, is `B`. -/
+/-- *Chain rule for chart transitions.* Let {lean}`q` and {lean}`e` be open partial homeomorphisms
+from {lean}`M` to {lean}`E` with {lean}`y` in the source of {lean}`q`, and read them through the
+preferred chart at {lean}`y`: if the transition to {lean}`q` has an invertible derivative {lean}`A`
+at {lean}`chartAt E y y` and the transition to {lean}`e` has a derivative {lean}`B` there, then the
+derivative at {lean}`q y` of the transition $`e \circ q^{-1}`, composed with {lean}`A`, is
+{lean}`B`. -/
 theorem fderiv_symm_trans_comp_eq {e : OpenPartialHomeomorph M E} {y : M}
     (hy : y ∈ q.source) {A : E ≃L[𝕜] E} {B : E →L[𝕜] E}
     (hA : HasFDerivAt ((chartAt E y).symm.trans q) (A : E →L[𝕜] E) (chartAt E y y))
@@ -311,8 +331,8 @@ theorem fderiv_symm_trans_comp_eq {e : OpenPartialHomeomorph M E} {y : M}
   ext v
   simp
 
-/-- The inverse of a transition map `q.symm.trans q'` between two charts of the maximal atlas is
-`C^n` at every point of its target. -/
+/-- The inverse of a transition map {lean}`q.symm.trans q'` between two charts of the maximal atlas
+is $`C^n` at every point of its target. -/
 theorem contDiffAt_symm_trans_symm_of_mem_maximalAtlas {q' : OpenPartialHomeomorph M E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').target) : ContDiffAt 𝕜 n (q.symm.trans q').symm z :=
@@ -321,8 +341,8 @@ theorem contDiffAt_symm_trans_symm_of_mem_maximalAtlas {q' : OpenPartialHomeomor
 
 variable [IsManifold 𝓘(𝕜, E) n M]
 
-/-- A chart `q` of the maximal atlas followed by a chart `e` of the model space which is `C^n` on
-its source, with `C^n` inverse on its target, is again a chart of the maximal atlas. -/
+/-- A chart {lean}`q` of the maximal atlas followed by a chart {lean}`e` of the model space which is
+$`C^n` on its source, with $`C^n` inverse on its target, is again a chart of the maximal atlas. -/
 theorem trans_mem_maximalAtlas_of_contDiffAt {e : OpenPartialHomeomorph E E}
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (he : ∀ z ∈ e.source, ContDiffAt 𝕜 n e z)
     (hes : ∀ z ∈ e.target, ContDiffAt 𝕜 n e.symm z) :
@@ -337,9 +357,10 @@ theorem trans_mem_maximalAtlas_of_contDiffAt {e : OpenPartialHomeomorph E E}
     exact ((contMDiffAt_symm_of_mem_maximalAtlas hq hz.2).comp z
       (contMDiffAt_iff_contDiffAt.2 (hes _ hz.1))).contMDiffWithinAt
 
-/-- A chart `q` of the maximal atlas, followed by the inverse of a linear isomorphism `L`, a
-partial homeomorphism `ψ` that is `C^n` with `C^n` inverse, the translation by `-b` and a linear
-isomorphism `K` back to the model, is again a chart of the maximal atlas. -/
+/-- A chart {lean}`q` of the maximal atlas, followed by the inverse of a linear isomorphism
+{lean}`L`, a partial homeomorphism {lean}`ψ` that is $`C^n` with $`C^n` inverse, the translation by
+$`-b` and a linear isomorphism {lean}`K` back to the model, is again a chart of the maximal atlas.
+-/
 theorem exists_trans_mem_maximalAtlas_of_contDiffOn {E₁ E₂ : Type*} [NormedAddCommGroup E₁]
     [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (L : E₁ ≃L[𝕜] E)
@@ -375,8 +396,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : WithTop ℕ∞}
   {q q' : OpenPartialHomeomorph M E}
 
-/-- The transition map `q.symm.trans q'` between two charts of the `C^n` maximal atlas, `n ≠ 0`,
-has an invertible derivative at each point of its source. -/
+/-- The transition map {lean}`q.symm.trans q'` between two charts of the $`C^n` maximal atlas,
+$`n \ne 0`, has an invertible derivative at each point of its source. -/
 theorem exists_hasFDerivAt_symm_trans (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').source) :
@@ -386,8 +407,8 @@ theorem exists_hasFDerivAt_symm_trans (hn : n ≠ 0)
     ((contDiffAt_symm_trans_symm_of_mem_maximalAtlas hq hq'
       ((q.symm.trans q').map_source hz)).differentiableAt hn)
 
-/-- The inverse of the derivative of the transition map `q.symm.trans q'` between two charts of
-the `C^n` maximal atlas is `C^m` at each point of its source, for `m + 1 ≤ n`. -/
+/-- The inverse of the derivative of the transition map {lean}`q.symm.trans q'` between two charts
+of the $`C^n` maximal atlas is $`C^m` at each point of its source, for $`m + 1 \le n`. -/
 theorem contDiffAt_ringInverse_fderiv_symm_trans [CompleteSpace E] {m : WithTop ℕ∞}
     (hmn : m + 1 ≤ n) (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) {z : E} (hz : z ∈ (q.symm.trans q').source) :
@@ -401,8 +422,8 @@ theorem contDiffAt_ringInverse_fderiv_symm_trans [CompleteSpace E] {m : WithTop 
   exact ((contDiffAt_symm_trans_of_mem_maximalAtlas hq hq' hz).fderiv_right hmn).inverse
     (hA.fderiv ▸ hAu)
 
-/-- The derivative of the transition map `q.symm.trans q'` between two charts of the `C^n` maximal
-atlas, `n ≠ 0`, has nonzero determinant at each point of its source. -/
+/-- The derivative of the transition map {lean}`q.symm.trans q'` between two charts of the $`C^n`
+maximal atlas, $`n \ne 0`, has nonzero determinant at each point of its source. -/
 theorem det_fderiv_symm_trans_ne_zero (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').source) :
@@ -411,10 +432,11 @@ theorem det_fderiv_symm_trans_ne_zero (hn : n ≠ 0)
   rw [hA.fderiv]
   exact A.toLinearEquiv.isUnit_det'.ne_zero
 
-/-- The transition map `q.symm.trans q'` from a chart `q` of the atlas to a chart `q'` of the
-`C^n` maximal atlas, `n ≠ 0`, has an invertible derivative at each point of its source. Since `q`
-is in the atlas, its membership in the `C^n` maximal atlas, which `exists_hasFDerivAt_symm_trans`
-takes as a hypothesis and which in general comes from an `IsManifold` instance, is not needed. -/
+/-- The transition map {lean}`q.symm.trans q'` from a chart {lean}`q` of the atlas to a chart
+{lean}`q'` of the $`C^n` maximal atlas, $`n \ne 0`, has an invertible derivative at each point of
+its source. Since {lean}`q` is in the atlas, its membership in the $`C^n` maximal atlas, which
+{name}`exists_hasFDerivAt_symm_trans` takes as a hypothesis and which in general comes from an
+{name}`IsManifold` instance, is not needed. -/
 theorem exists_hasFDerivAt_symm_trans_of_mem_atlas (hn : n ≠ 0) (hq : q ∈ atlas E M)
     (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').source) :
@@ -434,7 +456,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : WithTop ℕ∞}
   {q q' : OpenPartialHomeomorph M E}
 
-/-- Over `ℝ` or `ℂ`, the invertible derivative of `exists_hasFDerivAt_symm_trans` is strict. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the invertible derivative of
+{name}`exists_hasFDerivAt_symm_trans` is strict. -/
 theorem exists_hasStrictFDerivAt_symm_trans (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     {z : E} (hz : z ∈ (q.symm.trans q').source) :
@@ -442,9 +465,10 @@ theorem exists_hasStrictFDerivAt_symm_trans (hn : n ≠ 0)
   obtain ⟨A, hA⟩ := exists_hasFDerivAt_symm_trans hn hq hq' hz
   exact ⟨A, (contDiffAt_symm_trans_of_mem_maximalAtlas hq hq' hz).hasStrictFDerivAt hA hn⟩
 
-/-- In charts `q` and `q'` of the maximal atlas around `y`, the parametrization
-`z ↦ q.symm (q y + z)` of a subspace `F` is strictly differentiable at `0` in the chart `q'`, with
-derivative the derivative of the transition `q' ∘ q.symm` at `q y` restricted to `F`. -/
+/-- In charts {lean}`q` and {lean}`q'` of the maximal atlas around {lean}`y`, the parametrization
+{lean}`fun z : F ↦ q.symm (q y + (z : E))` of a subspace {lean}`F` is strictly differentiable at
+$`0` in the chart {lean}`q'`, with derivative the derivative of the transition {lean}`q' ∘ q.symm`
+at {lean}`q y` restricted to {lean}`F`. -/
 theorem hasStrictFDerivAt_comp_symm_add_subtypeL {y : M} (hn : n ≠ 0)
     (hq : q ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hq' : q' ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
@@ -464,8 +488,8 @@ end StrictFDeriv
 
 section Preferred
 
-/-- On the source of the preferred chart at `p`, `f` agrees with its coordinate expression
-`f ∘ (chartAt E p).symm` read through the chart. -/
+/-- On the source of the preferred chart at {lean}`p`, {lean}`f` agrees with its coordinate
+expression {lean}`f ∘ (chartAt E p).symm` read through the chart. -/
 theorem eqOn_comp_chartAt_symm {E M α : Type*} [TopologicalSpace E] [TopologicalSpace M]
     [ChartedSpace E M] {f : M → α} (p : M) :
     EqOn f ((f ∘ (chartAt E p).symm) ∘ chartAt E p) (chartAt E p).source := fun y hy ↦ by
@@ -477,7 +501,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   {f : M → F}
 
-/-- The coordinate expression of a `C^n` function is `C^n` on the chart target. -/
+/-- The coordinate expression of a $`C^n` function is $`C^n` on the chart target. -/
 theorem contDiffOn_comp_chartAt_symm {n : WithTop ℕ∞} [IsManifold 𝓘(𝕜, E) n M]
     (hf : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, F) n f) (p : M) :
     ContDiffOn 𝕜 n (f ∘ (chartAt E p).symm) (chartAt E p).target :=
@@ -485,7 +509,7 @@ theorem contDiffOn_comp_chartAt_symm {n : WithTop ℕ∞} [IsManifold 𝓘(𝕜,
 
 variable [IsManifold 𝓘(𝕜, E) 1 M]
 
-/-- The points where the differential of a `C^1` function is nonzero form an open set. -/
+/-- The points where the differential of a $`C^1` function is nonzero form an open set. -/
 theorem isOpen_setOf_mfderiv_ne_zero (hf : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, F) 1 f) :
     IsOpen {y : M | mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) f y ≠ 0} := by
   refine isOpen_iff_mem_nhds.2 fun y₀ hy₀ ↦ ?_
@@ -511,9 +535,10 @@ section Dual
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- **The transformation law of covectors under a change of chart.** The frequency in the chart
-`e₂` of the covector `⟪η, ·⟫ ∘ de₁_x` is the image of `η` under the inverse adjoint of the
-derivative of the transition `e₂ ∘ e₁⁻¹` at `e₁ x`. -/
+/-- *The transformation law of covectors under a change of chart.* The frequency in the chart
+{lean}`e₂` of the covector $`\langle \eta, \cdot \rangle \circ d(e_1)_x` is the image of {lean}`η`
+under the inverse adjoint of the derivative of the transition $`e_2 \circ e_1^{-1}` at {lean}`e₁ x`.
+-/
 theorem toDual_symm_comp_inverse_mvfderiv {e₁ e₂ : OpenPartialHomeomorph M E}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
     (he₂ : e₂ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
@@ -541,8 +566,8 @@ theorem toDual_symm_comp_inverse_mvfderiv {e₁ e₂ : OpenPartialHomeomorph M E
   simpa using (hD _).trans ((isInvertible_mvfderiv_chart he₂ hx₂).self_apply_inverse v)
 
 omit [ChartedSpace E M] in
-/-- The inverse adjoint of the derivative of the transition `e ∘ e⁻¹` from a chart to itself is the
-identity at every point of the chart target. -/
+/-- The inverse adjoint of the derivative of the transition $`e \circ e^{-1}` from a chart to itself
+is the identity at every point of the chart target. -/
 theorem adjoint_ringInverse_fderiv_comp_symm_eq_one {e : OpenPartialHomeomorph M E} {y : E}
     (hy : y ∈ e.target) :
     ContinuousLinearMap.adjoint (Ring.inverse (fderiv ℝ (e ∘ e.symm) y)) = 1 := by
@@ -551,8 +576,8 @@ theorem adjoint_ringInverse_fderiv_comp_symm_eq_one {e : OpenPartialHomeomorph M
     ContinuousLinearMap.adjoint_one]
 
 omit [CompleteSpace E] in
-/-- The covector `⟪η, ·⟫ ∘ de_x` read through a chart `e` at `x` vanishes exactly when `η = 0`,
-since `de_x` is invertible. -/
+/-- The covector $`\langle \eta, \cdot \rangle \circ de_x` read through a chart {lean}`e` at
+{lean}`x` vanishes exactly when $`\eta = 0`, since $`de_x` is invertible. -/
 theorem innerSL_comp_mvfderiv_eq_zero_iff {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) {x : M} (hx : x ∈ e.source) {η : E} :
     (innerSL ℝ η).comp (mvfderiv 𝓘(ℝ, E) e x) = 0 ↔ η = 0 := by
@@ -560,7 +585,8 @@ theorem innerSL_comp_mvfderiv_eq_zero_iff {e : OpenPartialHomeomorph M E}
   have h' := DFunLike.congr_fun h ((mvfderiv 𝓘(ℝ, E) e x).inverse η)
   simpa [(isInvertible_mvfderiv_chart he hx).self_apply_inverse] using h'
 
-/-- A covector `ξ ∈ T*ₓM` is `⟪η, ·⟫ ∘ de_x` for the frequency `η` dual to `ξ ∘ (de_x)⁻¹`. -/
+/-- A covector $`\xi \in T^*_x M` is $`\langle \eta, \cdot \rangle \circ de_x` for the frequency
+$`\eta` dual to $`\xi \circ (de_x)^{-1}`. -/
 theorem innerSL_toDual_symm_comp_inverse_mvfderiv {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) {x : M} (hx : x ∈ e.source)
     (ξ : TangentSpace 𝓘(ℝ, E) x →L[ℝ] ℝ) :
@@ -569,9 +595,10 @@ theorem innerSL_toDual_symm_comp_inverse_mvfderiv {e : OpenPartialHomeomorph M E
   ext v
   simp [InnerProductSpace.toDual_symm_apply, (isInvertible_mvfderiv_chart he hx).inverse_apply_self]
 
-/-- The frequency dual to `ξ ∘ (de_x)⁻¹` for the covector `ξ = ⟪η, ·⟫ ∘ de_x` is `η`: the converse
-of `TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`, and the one-chart case of
-`TauCeti.toDual_symm_comp_inverse_mvfderiv`. -/
+/-- The frequency dual to $`\xi \circ (de_x)^{-1}` for the covector
+$`\xi = \langle \eta, \cdot \rangle \circ de_x` is {lean}`η`: the converse of
+{name}`TauCeti.innerSL_toDual_symm_comp_inverse_mvfderiv`, and the one-chart case of
+{name}`TauCeti.toDual_symm_comp_inverse_mvfderiv`. -/
 theorem toDual_symm_innerSL_comp_mvfderiv_comp_inverse {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) {x : M} (hx : x ∈ e.source) (η : E) :
     (InnerProductSpace.toDual ℝ E).symm
@@ -580,9 +607,10 @@ theorem toDual_symm_innerSL_comp_mvfderiv_comp_inverse {e : OpenPartialHomeomorp
     ContinuousLinearMap.comp_id]
   exact (InnerProductSpace.toDual ℝ E).symm_apply_apply η
 
-/-- **The transformation law of covectors read in two charts.** For charts `e`, `e'` of the `C¹`
-maximal atlas and `z` in the source of the transition `τ = e' ∘ e⁻¹`, the covector `⟪η, ·⟫ ∘ de` at
-`e⁻¹ z` is `⟪(dτ_z⁻¹)† η, ·⟫ ∘ de'`. -/
+/-- *The transformation law of covectors read in two charts.* For charts {lean}`e`, {lean}`e'` of
+the $`C^1` maximal atlas and {lean}`z` in the source of the transition $`\tau = e' \circ e^{-1}`,
+the covector $`\langle \eta, \cdot \rangle \circ de` at $`e^{-1} z` is
+$`\langle (d\tau_z^{-1})^\dagger \eta, \cdot \rangle \circ de'`. -/
 theorem innerSL_adjoint_ringInverse_comp_mvfderiv {e e' : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
     {z : E} (hz : z ∈ (e.symm.trans e').source) (η : E) :
@@ -594,7 +622,8 @@ theorem innerSL_adjoint_ringInverse_comp_mvfderiv {e e' : OpenPartialHomeomorph 
   rw [e.right_inv hz.1] at key
   rw [← key, innerSL_toDual_symm_comp_inverse_mvfderiv he' hx]
 
-/-- The frequency `η` dual to `ξ ∘ (de_x)⁻¹` of a nonzero covector `ξ ∈ T*ₓM` is nonzero. -/
+/-- The frequency $`\eta` dual to $`\xi \circ (de_x)^{-1}` of a nonzero covector $`\xi \in T^*_x M`
+is nonzero. -/
 theorem toDual_symm_comp_inverse_mvfderiv_ne_zero {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) {x : M} (hx : x ∈ e.source)
     {ξ : TangentSpace 𝓘(ℝ, E) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
@@ -603,11 +632,12 @@ theorem toDual_symm_comp_inverse_mvfderiv_ne_zero {e : OpenPartialHomeomorph M E
     rw [← innerSL_toDual_symm_comp_inverse_mvfderiv he hx ξ, h0]
     simp
 
-/-- **Frequencies in two charts are bounded on compact sets.** On a compact set `K` in the sources
-of two charts `e₁`, `e₂` of the `C^1` maximal atlas of a manifold modelled on a
-finite-dimensional real inner product space, the `m`-th power of the norm of the frequency in `e₂`
-of the covector `⟪u, ·⟫ ∘ de₁_x`, for unit vectors `u`, is bounded, for every real `m`. These
-frequencies are nonzero, so negative powers are bounded too. -/
+/-- *Frequencies in two charts are bounded on compact sets.* On a compact set {lean}`K` in the
+sources of two charts {lean}`e₁`, {lean}`e₂` of the $`C^1` maximal atlas of a manifold modelled on a
+finite-dimensional real inner product space, the {lean}`m`-th power of the norm of the frequency in
+{lean}`e₂` of the covector $`\langle u, \cdot \rangle \circ d(e_1)_x`, for unit vectors $`u`, is
+bounded, for every real {lean}`m`. These frequencies are nonzero, so negative powers are bounded
+too. -/
 theorem exists_forall_norm_toDual_symm_comp_inverse_mvfderiv_rpow_le
     [FiniteDimensional ℝ E] {e₁ e₂ : OpenPartialHomeomorph M E}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
@@ -654,8 +684,9 @@ theorem exists_forall_norm_toDual_symm_comp_inverse_mvfderiv_rpow_le
   rw [toDual_symm_comp_inverse_mvfderiv he₁ he₂ (hK₁ hx) (hK₂ hx)]
   exact (Real.le_norm_self _).trans (hC (e₁ x, u) ⟨mem_image_of_mem _ hx, by simpa using hu⟩)
 
-/-- **The differential of a function read in a chart is a gradient.** If `h` agrees with `f ∘ e⁻¹`
-near `e x`, the frequency dual to `df_x ∘ (de_x)⁻¹` is the gradient of `h` at `e x`. -/
+/-- *The differential of a function read in a chart is a gradient.* If {lean}`h` agrees with
+$`f \circ e^{-1}` near {lean}`e x`, the frequency dual to $`df_x \circ (de_x)^{-1}` is the gradient
+of {lean}`h` at {lean}`e x`. -/
 theorem toDual_symm_mvfderiv_comp_inverse_eq_gradient {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M) {x : M} (hx : x ∈ e.source) {f : M → ℝ}
     {h : E → ℝ} (hh : h =ᶠ[𝓝 (e x)] fun y ↦ f (e.symm y)) :
@@ -685,9 +716,9 @@ variable {H H' M N : Type*} [TopologicalSpace H] [TopologicalSpace H']
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
   {IV : ModelWithCorners ℝ V H} {IW : ModelWithCorners ℝ W H'}
 
-/-- In an open partial homeomorphism `c` into a real Hilbert space, smooth on its source with
-smooth inverse on its target, a covector `ξ` at `x ∈ c.source` is read as the zero vector of `V`
-exactly when it is zero. -/
+/-- In an open partial homeomorphism {lean}`c` into a real Hilbert space, smooth on its source with
+smooth inverse on its target, a covector {lean}`ξ` at {lean}`x ∈ c.source` is read as the zero
+vector of {lean}`V` exactly when it is zero. -/
 theorem toDual_symm_comp_mfderiv_symm_eq_zero_iff (c : OpenPartialHomeomorph M V)
     (hc : ContMDiffOn IV 𝓘(ℝ, V) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, V) IV ∞ c.symm c.target)
     {x : M} (hx : x ∈ c.source) {ξ : TangentSpace IV x →L[ℝ] ℝ} :
@@ -702,8 +733,9 @@ theorem toDual_symm_comp_mfderiv_symm_eq_zero_iff (c : OpenPartialHomeomorph M V
   rw [← c.mfderiv_symm_apply_mfderiv_apply hx hcx hcsx v]
   exact congr($h (mfderiv IV 𝓘(ℝ, V) c x v))
 
-/-- In an open partial homeomorphism `c` into a real Hilbert space, smooth on its source with
-smooth inverse on its target, the covector `⟪v, ·⟫ ∘ D c(x)` at `x ∈ c.source` is read as `v`. -/
+/-- In an open partial homeomorphism {lean}`c` into a real Hilbert space, smooth on its source with
+smooth inverse on its target, the covector $`\langle v, \cdot \rangle \circ D c(x)` at
+{lean}`x ∈ c.source` is read as {lean}`v`. -/
 theorem toDual_symm_comp_mfderiv_symm_toDual_comp_mfderiv (c : OpenPartialHomeomorph M V)
     (hc : ContMDiffOn IV 𝓘(ℝ, V) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, V) IV ∞ c.symm c.target)
     {x : M} (hx : x ∈ c.source) (v : V) :
@@ -717,9 +749,9 @@ theorem toDual_symm_comp_mfderiv_symm_toDual_comp_mfderiv (c : OpenPartialHomeom
   rw [c.left_inv hx] at h
   exact congr_arg (toDual ℝ V v) h
 
-/-- In an open partial homeomorphism `c` into a real Hilbert space, smooth on its source with
-smooth inverse on its target, a covector `ξ` at `x ∈ c.source` is recovered from its reading
-`v = ξ ∘ D(c⁻¹)(c x)` in the chart as `⟪v, ·⟫ ∘ D c(x)`. -/
+/-- In an open partial homeomorphism {lean}`c` into a real Hilbert space, smooth on its source with
+smooth inverse on its target, a covector {lean}`ξ` at {lean}`x ∈ c.source` is recovered from its
+reading $`v = \xi \circ D(c^{-1})(c x)` in the chart as $`\langle v, \cdot \rangle \circ D c(x)`. -/
 theorem toDual_toDual_symm_comp_mfderiv_symm_comp_mfderiv (c : OpenPartialHomeomorph M V)
     (hc : ContMDiffOn IV 𝓘(ℝ, V) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, V) IV ∞ c.symm c.target)
     {x : M} (hx : x ∈ c.source) (ξ : TangentSpace IV x →L[ℝ] ℝ) :
@@ -734,11 +766,12 @@ theorem toDual_toDual_symm_comp_mfderiv_symm_comp_mfderiv (c : OpenPartialHomeom
   rw [LinearIsometryEquiv.apply_symm_apply]
   exact congr_arg ξ (c.mfderiv_symm_apply_mfderiv_apply hx hcx hcsx v)
 
-/-- **Covectors along a map, read in charts.** For a map `f : M → N`, open partial homeomorphisms
-`c` at `x` and `c'` at `f x` into real Hilbert spaces, and a covector `η` at `f x`, the transpose of
-the derivative of the coordinate expression `Φ = c' ∘ f ∘ c⁻¹` of `f` sends `η` read in `c'` to the
-pulled back covector `η ∘ df_x` read in `c`, provided `f`, `c'`, and the inverses `c⁻¹`, `c'⁻¹`
-are differentiable at the corresponding points. -/
+/-- *Covectors along a map, read in charts.* For a map $`f : M \to N`, open partial homeomorphisms
+{lean}`c` at {lean}`x` and {lean}`c'` at {lean}`f x` into real Hilbert spaces, and a covector
+{lean}`η` at {lean}`f x`, the transpose of the derivative of the coordinate expression
+$`\Phi = c' \circ f \circ c^{-1}` of {lean}`f` sends {lean}`η` read in {lean}`c'` to the pulled back
+covector $`\eta \circ df_x` read in {lean}`c`, provided {lean}`f`, {lean}`c'`, and the inverses
+$`c^{-1}`, $`c'^{-1}` are differentiable at the corresponding points. -/
 theorem adjoint_fderiv_toDual_symm_comp_mfderiv_symm {c : OpenPartialHomeomorph M V}
     {c' : OpenPartialHomeomorph N W} {f : M → N} {x : M} (hx : x ∈ c.source)
     (hfx : f x ∈ c'.source) (hcs : MDifferentiableAt 𝓘(ℝ, V) IV c.symm (c x))

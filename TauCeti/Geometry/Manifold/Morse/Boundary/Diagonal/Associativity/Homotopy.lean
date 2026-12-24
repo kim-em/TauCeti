@@ -9,53 +9,62 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.LinearAlgebra.Finsupp.LSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associativity homotopy of tree counts
 
-Let `f₀`, `f₁`, `f₂` and `f₃` be Morse functions on a compact boundaryless manifold `M`. The
-associativity homotopy of the Morse cup product counts the rigid metric flow trees from a critical
-point `p` of `f₀` to critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃`
-(`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`). This file develops the part of it that only
-depends on these counts, recorded by an arbitrary integer function `τ p q r s` and kept only when
-`ind p + 1 = ind q + ind r + ind s` (`TauCeti.signedMorseTreeCoeff`). It is shared by the mod-two
-associativity homotopy (`TauCeti.morseTreeHomotopy`, which takes for `τ` the numbers of points of a
-tree family) and the integral one, which counts the trees with signs.
+Let $`f_0`, $`f_1`, $`f_2` and $`f_3` be Morse functions on a compact boundaryless manifold $`M`.
+The associativity homotopy of the Morse cup product counts the rigid metric flow trees from a
+critical point $`p` of $`f_0` to critical points $`q`, $`r` and $`s` of $`f_1`, $`f_2` and $`f_3`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic")}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`).
+This file develops the part of it that only depends on these counts, recorded by an arbitrary
+integer function $`\tau p q r s` and kept only when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+({forward}`TauCeti.signedMorseTreeCoeff`). It is shared by the mod-two associativity homotopy
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Basic")}`TauCeti.morseTreeHomotopy`,
+which takes for $`\tau` the numbers of points of a tree family) and the integral one, which counts
+the trees with signs.
 
-The **associativity homotopy** `H = TauCeti.signedMorseTreeHomotopy` of `τ` with coefficients in a
-commutative ring `R` is the trilinear map sending linear forms `a`, `b` and `c` on the Morse chains
-of `f₁`, `f₂` and `f₃` to the linear form on those of `f₀` whose value at `p` is the sum over
-`(q, r, s)` of `signedMorseTreeCoeff τ p q r s * a q * b r * c s`
-(`TauCeti.signedMorseTreeHomotopy_apply_single`). It lowers the total degree by one
-(`TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`).
+The *associativity homotopy* $`H` = {forward}`TauCeti.signedMorseTreeHomotopy` of $`\tau` with
+coefficients in a commutative ring $`R` is the trilinear map sending linear forms $`a`, $`b` and
+$`c` on the Morse chains of $`f_1`, $`f_2` and $`f_3` to the linear form on those of $`f_0` whose
+value at $`p` is the sum over $`(q, r, s)` of
+$`\operatorname{signedMorseTreeCoeff}(\tau, p, q, r, s) \cdot a(q) \cdot b(r) \cdot c(s)`
+({forward}`TauCeti.signedMorseTreeHomotopy_apply_single`). It lowers the total degree by one
+({forward}`TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`).
 
-The terms of the associativity homotopy formula that involve `H` compose it with a linear map: the
-Morse boundary of `f₀` at the root, or that of `f₁`, `f₂` or `f₃` at a leaf. Their values at `p`
-are sums over `(q, r, s)` of a composite coefficient times `a q * b r * c s`
-(`TauCeti.signedMorseTreeHomotopy_apply` and
-`TauCeti.signedMorseTreeHomotopy_comp_left_apply_single` with its `middle` and `right` analogues),
-whatever the linear map is.
+The terms of the associativity homotopy formula that involve $`H` compose it with a linear map: the
+Morse boundary of $`f_0` at the root, or that of $`f_1`, $`f_2` or $`f_3` at a leaf. Their values at
+$`p` are sums over $`(q, r, s)` of a composite coefficient times $`a(q) \cdot b(r) \cdot c(s)`
+({forward}`TauCeti.signedMorseTreeHomotopy_apply` and
+{forward}`TauCeti.signedMorseTreeHomotopy_comp_left_apply_single` with its analogues
+{forward}`TauCeti.signedMorseTreeHomotopy_comp_middle_apply_single` and
+{forward}`TauCeti.signedMorseTreeHomotopy_comp_right_apply_single`), whatever the linear map is.
 
 ## Main definitions
 
-* `TauCeti.signedMorseTreeCoeff`: the coefficients of the associativity homotopy.
-* `TauCeti.signedMorseTreeHomotopy`: the associativity homotopy of tree counts.
+* {forward}`TauCeti.signedMorseTreeCoeff`: the coefficients of the associativity homotopy.
+* {forward}`TauCeti.signedMorseTreeHomotopy`: the associativity homotopy of tree counts.
 
 ## Main results
 
-* `TauCeti.signedMorseTreeHomotopy_apply_single`: the values of the homotopy.
-* `TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`: the homotopy has degree `-1`.
-* `TauCeti.signedMorseTreeHomotopy_apply`, `TauCeti.signedMorseTreeHomotopy_comp_left_apply_single`,
-  `TauCeti.signedMorseTreeHomotopy_comp_middle_apply_single`,
-  `TauCeti.signedMorseTreeHomotopy_comp_right_apply_single`: the homotopy composed with a linear map
-  at the root or at a leaf.
+* {forward}`TauCeti.signedMorseTreeHomotopy_apply_single`: the values of the homotopy.
+* {forward}`TauCeti.signedMorseTreeHomotopy_apply_single_eq_zero`: the homotopy has degree $`-1`.
+* {forward}`TauCeti.signedMorseTreeHomotopy_apply`,
+  {forward}`TauCeti.signedMorseTreeHomotopy_comp_left_apply_single`,
+  {forward}`TauCeti.signedMorseTreeHomotopy_comp_middle_apply_single`,
+  {forward}`TauCeti.signedMorseTreeHomotopy_comp_right_apply_single`: the homotopy composed with a
+  linear map at the root or at a leaf.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (products and their associativity by
   counting flow trees for several Morse functions).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (metric trees with three leaves and the associativity homotopy).
 -/
 
@@ -72,9 +81,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     criticalPoints 𝓘(ℝ, E) f₂ → criticalPoints 𝓘(ℝ, E) f₃ → ℤ}
 
 variable (τ) in
-/-- The coefficient of `(q, r, s)` in the associativity homotopy of the tree counts `τ` at `p`, for
-critical points `p`, `q`, `r` and `s` of `f₀`, `f₁`, `f₂` and `f₃`: `τ p q r s` when
-`ind p + 1 = ind q + ind r + ind s`, and `0` otherwise. -/
+/-- The coefficient of $`(q, r, s)` in the associativity homotopy of the tree counts {lean}`τ` at
+{lean}`p`, for critical points {lean}`p`, {lean}`q`, {lean}`r` and {lean}`s` of {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂` and {lean}`f₃`: {lean}`τ p q r s` when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+and $`0` otherwise. -/
 noncomputable def signedMorseTreeCoeff (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃) : ℤ :=
@@ -83,8 +94,9 @@ noncomputable def signedMorseTreeCoeff (p : criticalPoints 𝓘(ℝ, E) f₀)
     τ p q r s
   else 0
 
-/-- When `ind p + 1 = ind q + ind r + ind s`, the coefficient of the associativity homotopy is the
-tree count. -/
+/-- When
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the coefficient of the associativity homotopy is the tree count. -/
 theorem signedMorseTreeCoeff_of_manifoldMorseIndex_eq {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
     {s : criticalPoints 𝓘(ℝ, E) f₃}
@@ -93,8 +105,9 @@ theorem signedMorseTreeCoeff_of_manifoldMorseIndex_eq {p : criticalPoints 𝓘(�
     signedMorseTreeCoeff τ p q r s = τ p q r s :=
   ite_eq_left hind
 
-/-- When `ind p + 1 ≠ ind q + ind r + ind s`, the coefficient of the associativity homotopy
-vanishes. -/
+/-- When
+$`\operatorname{ind}(p) + 1 \ne \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the coefficient of the associativity homotopy vanishes. -/
 @[simp]
 theorem signedMorseTreeCoeff_eq_zero_of_manifoldMorseIndex_ne {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
@@ -106,11 +119,13 @@ theorem signedMorseTreeCoeff_eq_zero_of_manifoldMorseIndex_ne {p : criticalPoint
 
 variable [CompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **The associativity homotopy** of the tree counts `τ` with coefficients in a commutative ring
-`R`: the trilinear map sending linear forms `a`, `b` and `c` on the Morse chains of `f₁`, `f₂` and
-`f₃` to the linear form on those of `f₀` whose value at a critical point `p` is the sum, over the
-triples `(q, r, s)` with `ind q + ind r + ind s = ind p + 1`, of `τ p q r s * a q * b r * c s`
-(`TauCeti.signedMorseTreeHomotopy_apply_single`). -/
+/-- *The associativity homotopy* of the tree counts {lean}`τ` with coefficients in a commutative
+ring {lean}`R`: the trilinear map sending linear forms $`a`, $`b` and $`c` on the Morse chains of
+{lean}`f₁`, {lean}`f₂` and {lean}`f₃` to the linear form on those of {lean}`f₀` whose value at a
+critical point $`p` is the sum, over the triples $`(q, r, s)` with
+$`\operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s) = \operatorname{ind}(p) + 1`,
+of $`\tau(p, q, r, s) \cdot a(q) \cdot b(r) \cdot c(s)`
+({forward}`TauCeti.signedMorseTreeHomotopy_apply_single`). -/
 noncomputable def signedMorseTreeHomotopy (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
     (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
     (τ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₁ →
@@ -138,10 +153,10 @@ noncomputable def signedMorseTreeHomotopy (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (h
 
 variable {R : Type*} [CommRing R]
 
-/-- **The associativity homotopy only depends on the tree counts in `R`.** If two tree counts `τ`
-and `τ'` have the same image in `R` at every `(p, q, r, s)` with
-`ind p + 1 = ind q + ind r + ind s`, their associativity homotopies with coefficients in `R` are
-equal. -/
+/-- *The associativity homotopy only depends on the tree counts in {lean}`R`.* If two tree counts
+{lean}`τ` and {lean}`τ'` have the same image in {lean}`R` at every $`(p, q, r, s)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+their associativity homotopies with coefficients in {lean}`R` are equal. -/
 theorem signedMorseTreeHomotopy_congr {hf₁ : IsMorse 𝓘(ℝ, E) f₁} {hf₂ : IsMorse 𝓘(ℝ, E) f₂}
     {hf₃ : IsMorse 𝓘(ℝ, E) f₃}
     {τ' : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₁ →
@@ -163,9 +178,10 @@ theorem signedMorseTreeHomotopy_congr {hf₁ : IsMorse 𝓘(ℝ, E) f₁} {hf₂
         signedMorseTreeCoeff_eq_zero_of_manifoldMorseIndex_ne hind]
   simp only [signedMorseTreeHomotopy, hc]
 
-/-- **The associativity homotopy on a critical point.** The value of `H(a, b, c)` at a critical
-point `p` of `f₀` is the sum, over the critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃`, of
-the coefficient `signedMorseTreeCoeff` times `a q * b r * c s`. -/
+/-- *The associativity homotopy on a critical point.* The value of $`H(a, b, c)` at a critical point
+{lean}`p` of {lean}`f₀` is the sum, over the critical points $`q`, $`r` and $`s` of {lean}`f₁`,
+{lean}`f₂` and {lean}`f₃`, of the coefficient {name}`signedMorseTreeCoeff` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem signedMorseTreeHomotopy_apply_single [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₂)] [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
@@ -187,9 +203,10 @@ theorem signedMorseTreeHomotopy_apply_single [Fintype (criticalPoints 𝓘(ℝ, 
           Finsupp.linearCombination_single, smul_eq_mul, one_mul]
         ring
 
-/-- **The associativity homotopy has degree `-1`.** If the linear forms `a`, `b` and `c` vanish on
-the critical points of `f₁`, `f₂` and `f₃` of index other than `k`, `l` and `m`, then `H(a, b, c)`
-vanishes on the critical points `p` of `f₀` with `ind p + 1 ≠ k + l + m`. -/
+/-- *The associativity homotopy has degree $`-1`.* If the linear forms {lean}`a`, {lean}`b` and
+{lean}`c` vanish on the critical points of {lean}`f₁`, {lean}`f₂` and {lean}`f₃` of index other than
+{lean}`k`, {lean}`l` and {lean}`m`, then $`H(a, b, c)` vanishes on the critical points {lean}`p` of
+{lean}`f₀` with $`\operatorname{ind}(p) + 1 \ne k + l + m`. -/
 theorem signedMorseTreeHomotopy_apply_single_eq_zero (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃) {k l m : ℕ}
     {a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R} {b : (criticalPoints 𝓘(ℝ, E) f₂ →₀ R) →ₗ[R] R}
@@ -220,9 +237,11 @@ theorem signedMorseTreeHomotopy_apply_single_eq_zero (hf₁ : IsMorse 𝓘(ℝ, 
     · rw [hb r hr, mul_zero, zero_mul, mul_zero]
   · rw [ha q hq, zero_mul, zero_mul, mul_zero]
 
-/-- **The associativity homotopy on a chain.** The value of `H(a, b, c)` on a chain `x` of `f₀` is
-the sum over `(q, r, s)` of `Σ_p x p * signedMorseTreeCoeff τ p q r s` times `a q * b r * c s`; on
-the Morse boundary of a critical point it counts trees broken at the root. -/
+/-- *The associativity homotopy on a chain.* The value of $`H(a, b, c)` on a chain {lean}`x` of
+{lean}`f₀` is the sum over $`(q, r, s)` of
+$`\Sigma_p(x, p) \cdot \operatorname{signedMorseTreeCoeff}(\tau, p, q, r, s)` times
+$`a(q) \cdot b(r) \cdot c(s)`; on the Morse boundary of a critical point it counts trees broken at
+the root. -/
 theorem signedMorseTreeHomotopy_apply [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
@@ -243,10 +262,12 @@ theorem signedMorseTreeHomotopy_apply [Fintype (criticalPoints 𝓘(ℝ, E) f₀
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **The associativity homotopy composed with a linear map at the first leaf.** For a linear map
-`d` into the chains of a finite type `ι`, the value of `H(a ∘ d, b, c)` at `p` is the sum over
-`(i, r, s)` of `Σ_{q'} signedMorseTreeCoeff τ p q' r s * d(q')ᵢ` times `a i * b r * c s`; for the
-Morse boundary of `f₁` it counts trees broken at the first leaf. -/
+/-- *The associativity homotopy composed with a linear map at the first leaf.* For a linear map
+{lean}`d` into the chains of a finite type {lean}`ι`, the value of $`H(a \circ d, b, c)` at
+{lean}`p` is the sum over $`(i, r, s)` of
+$`\sum_{q'} \operatorname{signedMorseTreeCoeff}(\tau, p, q', r, s) \cdot d(q')_i` times
+$`a(i) \cdot b(r) \cdot c(s)`; for the Morse boundary of {lean}`f₁` it counts trees broken at the
+first leaf. -/
 theorem signedMorseTreeHomotopy_comp_left_apply_single {ι : Type*} [Fintype ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
@@ -267,10 +288,12 @@ theorem signedMorseTreeHomotopy_comp_left_apply_single {ι : Type*} [Fintype ι]
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **The associativity homotopy composed with a linear map at the second leaf.** For a linear map
-`d` into the chains of a finite type `ι`, the value of `H(a, b ∘ d, c)` at `p` is the sum over
-`(q, i, s)` of `Σ_{r'} signedMorseTreeCoeff τ p q r' s * d(r')ᵢ` times `a q * b i * c s`; for the
-Morse boundary of `f₂` it counts trees broken at the second leaf. -/
+/-- *The associativity homotopy composed with a linear map at the second leaf.* For a linear map
+{lean}`d` into the chains of a finite type {lean}`ι`, the value of $`H(a, b \circ d, c)` at
+{lean}`p` is the sum over $`(q, i, s)` of
+$`\sum_{r'} \operatorname{signedMorseTreeCoeff}(\tau, p, q, r', s) \cdot d(r')_i` times
+$`a(q) \cdot b(i) \cdot c(s)`; for the Morse boundary of {lean}`f₂` it counts trees broken at the
+second leaf. -/
 theorem signedMorseTreeHomotopy_comp_middle_apply_single {ι : Type*} [Fintype ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
@@ -291,10 +314,12 @@ theorem signedMorseTreeHomotopy_comp_middle_apply_single {ι : Type*} [Fintype �
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **The associativity homotopy composed with a linear map at the third leaf.** For a linear map
-`d` into the chains of a finite type `ι`, the value of `H(a, b, c ∘ d)` at `p` is the sum over
-`(q, r, i)` of `Σ_{s'} signedMorseTreeCoeff τ p q r s' * d(s')ᵢ` times `a q * b r * c i`; for the
-Morse boundary of `f₃` it counts trees broken at the third leaf. -/
+/-- *The associativity homotopy composed with a linear map at the third leaf.* For a linear map
+{lean}`d` into the chains of a finite type {lean}`ι`, the value of $`H(a, b, c \circ d)` at
+{lean}`p` is the sum over $`(q, r, i)` of
+$`\sum_{s'} \operatorname{signedMorseTreeCoeff}(\tau, p, q, r, s') \cdot d(s')_i` times
+$`a(q) \cdot b(r) \cdot c(i)`; for the Morse boundary of {lean}`f₃` it counts trees broken at the
+third leaf. -/
 theorem signedMorseTreeHomotopy_comp_right_apply_single {ι : Type*} [Fintype ι]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]

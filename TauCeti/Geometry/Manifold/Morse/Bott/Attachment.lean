@@ -15,69 +15,79 @@ import TauCeti.Geometry.Manifold.Morse.MilnorFunction
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.ContinuousMap.ApplyProdMk
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching the negative disc bundle across a Morse–Bott critical level
 
-Near a nondegenerate critical submanifold `C` of index `λ` with critical value `c`, a Morse–Bott
-function has, after the Morse–Bott lemma, the normal form `f = c - ‖u‖² + ‖v‖²` on a tube around
-`C`, where `u` and `v` are the components of a normal vector in the negative and positive normal
-bundles `ν⁻` and `ν⁺`. Passing the critical level attaches the negative disc bundle
-`{‖u‖² ≤ ε, v = 0}` of radius `√ε` to the lower sublevel `M_{c-ε} = {f ≤ c - ε}` along its sphere
-bundle. For an isolated nondegenerate critical point the base is a point and this is Milnor's
-attachment of a `λ`-cell.
+Near a nondegenerate critical submanifold $`C` of index $`\lambda` with critical value $`c`, a
+Morse–Bott function has, after the Morse–Bott lemma, the normal form $`f = c - \|u\|^2 + \|v\|^2` on
+a tube around $`C`, where $`u` and $`v` are the components of a normal vector in the negative and
+positive normal bundles $`\nu^-` and $`\nu^+`. Passing the critical level attaches the negative disc
+bundle $`\{\|u\|^2 \le \varepsilon,\ v = 0\}` of radius $`\sqrt{\varepsilon}` to the lower sublevel
+$`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` along its sphere bundle. For an isolated
+nondegenerate critical point the base is a point and this is Milnor's attachment of a
+$`\lambda`-cell.
 
-This file proves the deformation part of this attachment theorem from the normal form alone,
-written intrinsically on `M`. The tube is an open set `W` carrying smooth functions `s, t ≥ 0`, the
-squared norms `s = ‖u‖²` and `t = ‖v‖²`, with `f = c - s + t` on `W`, and a continuous scaling
-`φ : [0, 1] × W → W` of the positive directions, `(τ, u, v) ↦ (u, τ v)`: it preserves `s`,
-multiplies `t` by `τ²`, is the identity at `τ = 1` and fixes the points with `t = 0`. Moreover, at
-every point with `t ≠ 0` some tangent vector, `(0, v)` in the normal form, is killed by `ds` but
-not by `dt`. If the band `f⁻¹[c - ε, c + ε]` is compact, its critical points lie in `W`, and the
-part `{s + 2t ≤ 2ε}` of the tube is compact, then `M_{c+ε}` strong deformation retracts onto
-`M_{c-ε}` together with the negative disc bundle `{x ∈ W | t x = 0, s x ≤ ε}`
-(`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`). The tube may have several
+This file proves the deformation part of this attachment theorem from the normal form alone, written
+intrinsically on $`M`. The tube is an open set $`W` carrying smooth functions $`s, t \ge 0`, the
+squared norms $`s = \|u\|^2` and $`t = \|v\|^2`, with $`f = c - s + t` on $`W`, and a continuous
+scaling $`\varphi : [0, 1] \times W \to W` of the positive directions,
+$`(\tau, u, v) \mapsto (u, \tau v)`: it preserves $`s`, multiplies $`t` by $`\tau^2`, is the
+identity at $`\tau = 1` and fixes the points with $`t = 0`. Moreover, at every point with $`t \ne 0`
+some tangent vector, $`(0, v)` in the normal form, is killed by $`ds` but not by $`dt`. If the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact, its critical points lie in $`W`, and the
+part $`\{s + 2t \le 2\varepsilon\}` of the tube is compact, then $`M_{c+\varepsilon}` strong
+deformation retracts onto $`M_{c-\varepsilon}` together with the negative disc bundle
+$`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}`
+({forward}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`). The tube may have several
 components, for instance one for each critical submanifold on the level.
 
-The proof is Milnor's, adapting the argument of `TauCeti.exists_sublevel_union_cells_deformation`,
-the chart version for isolated nondegenerate critical points. The function `F = f - μ(s + 2t)`,
-lowered on the tube by a smooth nonincreasing cutoff `μ` equal to `2ε` on `(-∞, ε]` and to `0` on
-`[2ε, ∞)`, has the same sublevel `{F ≤ c + ε} = M_{c+ε}` and no critical points in the band
-`F⁻¹[c - ε, c + ε]`: off the tube it is `f` near the band, along a vector killed by `ds` its
-derivative is `(1 - 2μ') dt ≠ 0` where `t ≠ 0`, and where `t = 0` it lies below `c - ε`. So
-`M_{c+ε}` deformation retracts onto `{F ≤ c - ε}` (`TauCeti.exists_sublevelDeformation`). This
-sublevel in turn retracts onto `M_{c-ε}` with the disc bundle attached: at time `τ` the retraction
-scales the positive directions of a point by `(1 - τ) min 1 √((s - ε) / t) + τ`, which only lowers
-`F`. The scaling factor jumps where `t = 0`, but there `φ` does not move the point at any time, and
-since `[0, 1]` is compact the deformation is still continuous.
+The proof is Milnor's, adapting the argument of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Attachment")}`TauCeti.exists_sublevel_union_cells_deformation`,
+the chart version for isolated nondegenerate critical points. The function $`F = f - \mu(s + 2t)`,
+lowered on the tube by a smooth nonincreasing cutoff $`\mu` equal to $`2\varepsilon` on
+$`(-\infty, \varepsilon]` and to $`0` on $`[2\varepsilon, \infty)`, has the same sublevel
+$`\{F \le c + \varepsilon\} = M_{c+\varepsilon}` and no critical points in the band
+$`F^{-1}[c - \varepsilon, c + \varepsilon]`: off the tube it is $`f` near the band, along a vector
+killed by $`ds` its derivative is $`(1 - 2\mu') dt \ne 0` where $`t \ne 0`, and where $`t = 0` it
+lies below $`c - \varepsilon`. So $`M_{c+\varepsilon}` deformation retracts onto
+$`\{F \le c - \varepsilon\}` ({name}`TauCeti.exists_sublevelDeformation`). This sublevel in turn
+retracts onto $`M_{c-\varepsilon}` with the disc bundle attached: at time $`\tau` the retraction
+scales the positive directions of a point by
+$`(1 - \tau) \min(1, \sqrt{(s - \varepsilon) / t}) + \tau`, which only lowers $`F`. The scaling
+factor jumps where $`t = 0`, but there $`\varphi` does not move the point at any time, and since
+$`[0, 1]` is compact the deformation is still continuous.
 
 A critical level may carry several critical submanifolds, each with its own normal form
-`f ∘ Θ a = c - s a + t a` given by a partial diffeomorphism `Θ a : X a → M` near a compact core
-`Z a`, where the spaces `X a` may have different dimensions. When the images `Θ a '' Z a` are
-pairwise disjoint they have pairwise disjoint neighbourhoods, so for small `m` the tubes
-`Θ a '' {s a + 2 t a < m}` are disjoint open subsets of `M`. On their union the functions `s a` and
-`t a`, read through `Θ a⁻¹`, and the scalings of the positive directions glue to a single tube, and
-crossing the level attaches all the disc bundles at once
-(`TauCeti.exists_sublevel_union_iUnion_image_deformation`).
+$`f \circ \Theta a = c - s a + t a` given by a partial diffeomorphism $`\Theta a : X a \to M` near a
+compact core $`Z a`, where the spaces $`X a` may have different dimensions. When the images
+$`\Theta a '' Z a` are pairwise disjoint they have pairwise disjoint neighbourhoods, so for small
+$`m` the tubes $`\Theta a '' \{s a + 2 t a < m\}` are disjoint open subsets of $`M`. On their union
+the functions $`s a` and $`t a`, read through $`\Theta a^{-1}`, and the scalings of the positive
+directions glue to a single tube, and crossing the level attaches all the disc bundles at once
+({forward}`TauCeti.exists_sublevel_union_iUnion_image_deformation`).
 
 ## Main results
 
-* `TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`: across a compact band around a
-  critical level, the sublevel `M_{c+ε}` strong deformation retracts onto `M_{c-ε}` with the
-  negative disc bundle of a quadratic normal form attached.
-* `TauCeti.exists_sublevel_union_iUnion_image_deformation`: the same for finitely many normal forms
-  `f ∘ Θ a = c - s a + t a`, each given by a partial diffeomorphism `Θ a` near a compact core, with
-  pairwise disjoint cores and all small `ε > 0`, attaching all their disc bundles at once. The tube
-  is the union of the images under `Θ a` of sublevels `{s a + 2 t a < m}`, which for small `m` have
-  compact closed sublevels inside the source of `Θ a`
-  (`TauCeti.exists_gt_setOf_lt_subset_and_isCompact`).
+* {forward}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`: across a compact band
+  around a critical level, the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto
+  $`M_{c-\varepsilon}` with the negative disc bundle of a quadratic normal form attached.
+* {forward}`TauCeti.exists_sublevel_union_iUnion_image_deformation`: the same for finitely many
+  normal forms $`f \circ \Theta a = c - s a + t a`, each given by a partial diffeomorphism
+  $`\Theta a` near a compact core, with pairwise disjoint cores and all small $`\varepsilon > 0`,
+  attaching all their disc bundles at once. The tube is the union of the images under $`\Theta a` of
+  sublevels $`\{s a + 2 t a < m\}`, which for small $`m` have compact closed sublevels inside the
+  source of $`\Theta a` ({name}`TauCeti.exists_gt_setOf_lt_subset_and_isCompact`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse Theory*, lecture notes, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse Theory_, lecture notes, 2006,
   Theorem 15.4.
 -/
 
@@ -97,8 +107,9 @@ section Retraction
 variable {M : Type*} {f s t : M → ℝ} {c ε : ℝ} {W : Set M} {x : M}
 
 /-- The factor by which Milnor's retraction scales the positive directions of a point at time
-`τ`: the convex combination `(1 - τ) min 1 √((s - ε) / t) + τ`. At time `0` it brings the point to
-the level `t = s - ε` when it lies above it with `s ≥ ε`, and to `t = 0` when `s < ε`. -/
+{lean}`τ`: the convex combination $`(1 - \tau) \min(1, \sqrt{(s - \varepsilon) / t}) + \tau`. At
+time $`0` it brings the point to the level $`t = s - \varepsilon` when it lies above it with
+$`s \ge \varepsilon`, and to $`t = 0` when $`s < \varepsilon`. -/
 private def retractionScale (s t : M → ℝ) (ε : ℝ) (τ : unitInterval) (x : M) : unitInterval :=
   ⟨(1 - τ) * min 1 √((s x - ε) / t x) + τ, by
     have h₀ : 0 ≤ min 1 √((s x - ε) / t x) := le_min zero_le_one (Real.sqrt_nonneg _)
@@ -112,14 +123,14 @@ private theorem coe_retractionScale (τ : unitInterval) (x : M) :
 private theorem retractionScale_one (x : M) : retractionScale s t ε 1 x = 1 :=
   Subtype.ext (by simp [coe_retractionScale])
 
-/-- For `0 < t ≤ s - ε`, the scaling factor is `1` at all times. -/
+/-- For $`0 < t \le s - \varepsilon`, the scaling factor is $`1` at all times. -/
 private theorem retractionScale_eq_one (τ : unitInterval) (ht : 0 < t x)
     (hst : t x ≤ s x - ε) : retractionScale s t ε τ x = 1 := by
   have h1 : 1 ≤ √((s x - ε) / t x) := Real.one_le_sqrt.2 ((one_le_div ht).2 hst)
   exact Subtype.ext (by simp [coe_retractionScale, min_eq_left h1])
 
-/-- At time `0`, scaling the positive directions brings `t` down to at most `s - ε` when
-`s ≥ ε`. -/
+/-- At time $`0`, scaling the positive directions brings {lean}`t` down to at most
+$`s - \varepsilon` when $`s \ge \varepsilon`. -/
 private theorem retractionScale_zero_sq_mul_le (ht₀ : 0 ≤ t x) (hs : ε ≤ s x) :
     (retractionScale s t ε 0 x : ℝ) ^ 2 * t x ≤ s x - ε := by
   rcases ht₀.eq_or_lt with h0 | hpos
@@ -135,7 +146,7 @@ private theorem retractionScale_zero_sq_mul_le (ht₀ : 0 ≤ t x) (hs : ε ≤ 
   calc m ^ 2 * t x ≤ (s x - ε) / t x * t x := mul_le_mul_of_nonneg_right hm2 ht₀
     _ = s x - ε := div_mul_cancel₀ _ hpos.ne'
 
-/-- At time `0`, a point with `s < ε` is scaled onto `t = 0`. -/
+/-- At time $`0`, a point with $`s < \varepsilon` is scaled onto $`t = 0`. -/
 private theorem retractionScale_zero_eq_zero (ht₀ : 0 ≤ t x) (hs : s x < ε) :
     retractionScale s t ε 0 x = 0 := by
   have h : √((s x - ε) / t x) = 0 :=
@@ -145,9 +156,9 @@ private theorem retractionScale_zero_eq_zero (ht₀ : 0 ≤ t x) (hs : s x < ε)
 variable [TopologicalSpace M]
 
 open scoped Classical in
-/-- Milnor's retraction of a tube onto the lower sublevel with the negative disc bundle attached:
-at time `τ` it scales the positive directions of a point of the tube by `retractionScale`, and it
-fixes the points off the tube. -/
+/-- Milnor's retraction of a tube onto the lower sublevel with the negative disc bundle attached: at
+time {lean}`τ` it scales the positive directions of a point of the tube by {name}`retractionScale`,
+and it fixes the points off the tube. -/
 private def tubeRetraction (φ : C(unitInterval × W, W)) (s t : M → ℝ) (ε : ℝ) (τ : unitInterval)
     (x : M) : M :=
   if hx : x ∈ W then φ (retractionScale s t ε τ x, ⟨x, hx⟩) else x
@@ -172,8 +183,8 @@ private theorem tubeRetraction_one (x : M) : tubeRetraction φ s t ε 1 x = x :=
   · exact tubeRetraction_of_notMem _ hx
 
 include hφ₁ hφ₀ in
-/-- The retraction does not move the points of the tube with `t = 0` or on or below the level
-`t = s - ε`. -/
+/-- The retraction does not move the points of the tube with $`t = 0` or on or below the level
+$`t = s - \varepsilon`. -/
 private theorem tubeRetraction_eq_self (τ : unitInterval) (hx : x ∈ W) (ht₀ : 0 ≤ t x)
     (h : t x = 0 ∨ t x ≤ s x - ε) : tubeRetraction φ s t ε τ x = x := by
   rw [tubeRetraction_of_mem _ hx]
@@ -182,7 +193,7 @@ private theorem tubeRetraction_eq_self (τ : unitInterval) (hx : x ∈ W) (ht₀
   · rw [retractionScale_eq_one τ (lt_of_le_of_ne' ht₀ h0) (h.resolve_left h0), hφ₁]
 
 include hφs hφt in
-/-- At time `0` the retraction lands in the lower sublevel or in the negative disc bundle. -/
+/-- At time $`0` the retraction lands in the lower sublevel or in the negative disc bundle. -/
 private theorem tubeRetraction_zero_mem (hf : ∀ x ∈ W, f x = c - s x + t x)
     (ht₀ : ∀ x ∈ W, 0 ≤ t x) (hx : x ∈ W) :
     tubeRetraction φ s t ε 0 x ∈ {x | f x ≤ c - ε} ∪ {x | x ∈ W ∧ t x = 0 ∧ s x ≤ ε} := by
@@ -200,10 +211,10 @@ private theorem tubeRetraction_zero_mem (hf : ∀ x ∈ W, f x = c - s x + t x)
     linarith [retractionScale_zero_sq_mul_le (ht₀ x hx) hs]
 
 include hφ₀ in
-/-- **Milnor's retraction is continuous** on any set `X` whose points outside a closed subset `C`
-of the open tube are not moved. Where `t ≠ 0` the scaling factor is continuous; where `t = 0` it
-jumps, but `φ` does not move the point at any time, so by compactness of `[0, 1]` the scaled
-points of nearby points stay nearby. -/
+/-- *Milnor's retraction is continuous* on any set {lean}`X` whose points outside a closed subset
+{lean}`C` of the open tube are not moved. Where $`t \ne 0` the scaling factor is continuous; where
+$`t = 0` it jumps, but {lean}`φ` does not move the point at any time, so by compactness of $`[0, 1]`
+the scaled points of nearby points stay nearby. -/
 private theorem continuous_tubeRetraction (hW : IsOpen W) (hs : ContinuousOn s W)
     (ht : ContinuousOn t W) {X C : Set M} (hC : IsClosed C) (hCW : C ⊆ W)
     (hfix : ∀ x ∈ X, x ∉ C → ∀ τ, tubeRetraction φ s t ε τ x = x) :
@@ -249,11 +260,11 @@ private theorem continuous_tubeRetraction (hW : IsOpen W) (hs : ContinuousOn s W
     (A := {y : W | t y = 0}) (fun τ y hy ↦ hφ₀ τ y hy) hw hκ)).continuousAt
 
 include hφs hφt hφ₁ hφ₀ in
-/-- **Milnor's retraction onto the lower sublevel with the negative disc bundle attached.** Let
-`X` be a set preserved by scaling the positive directions of its points in the tube, whose points
-outside a closed subset `C` of the tube lie in `{f ≤ c - ε}`. Then the intersection of `X` with
-`{f ≤ c - ε}` and the negative disc bundle `{x ∈ W | t x = 0, s x ≤ ε}` is a strong deformation
-retract of `X`. -/
+/-- *Milnor's retraction onto the lower sublevel with the negative disc bundle attached.* Let
+{lean}`X` be a set preserved by scaling the positive directions of its points in the tube, whose
+points outside a closed subset {lean}`C` of the tube lie in $`\{f \le c - \varepsilon\}`. Then the
+intersection of {lean}`X` with $`\{f \le c - \varepsilon\}` and the negative disc bundle
+$`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` is a strong deformation retract of {lean}`X`. -/
 private theorem exists_inter_sublevel_union_negativeDiscBundle_deformation (hW : IsOpen W)
     (hs : ContinuousOn s W) (ht : ContinuousOn t W) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
     (hf : ∀ x ∈ W, f x = c - s x + t x) {X C : Set M} (hC : IsClosed C) (hCW : C ⊆ W)
@@ -303,7 +314,8 @@ section MilnorFunction
 variable {M : Type*} {f s t : M → ℝ} {c ε : ℝ} {W : Set M} {μ : ℝ → ℝ} {x : M}
 
 variable (f s t W μ) in
-/-- Milnor's function `f - μ(s + 2t)`, lowered on the tube `W` and equal to `f` off it. -/
+/-- Milnor's function $`f - \mu(s + 2t)`, lowered on the tube {lean}`W` and equal to {lean}`f` off
+it. -/
 private def tubeMilnorFunction : M → ℝ :=
   lowerOn (fun _ : Unit ↦ W) (fun _ y ↦ μ (s y + 2 * t y)) f
 
@@ -319,8 +331,8 @@ variable (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x) (hf :
   (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
 
 include hs₀ hf hμ₀ in
-/-- Milnor's function has the same sublevel `{F ≤ c + ε}` as `f`: where it is lowered,
-`s + 2t < 2ε`, so `f = c - s + t < c + ε`. -/
+/-- Milnor's function has the same sublevel $`\{F \le c + \varepsilon\}` as {lean}`f`: where it is
+lowered, $`s + 2t < 2\varepsilon`, so $`f = c - s + t < c + \varepsilon`. -/
 private theorem setOf_tubeMilnorFunction_le (hμ : ∀ r, 0 ≤ μ r) :
     {x | tubeMilnorFunction f s t W μ x ≤ c + ε} = {x | f x ≤ c + ε} :=
   setOf_lowerOn_le Subsingleton.pairwise (fun _ _ _ ↦ hμ _) fun _ x hxW hμx ↦ by
@@ -330,7 +342,7 @@ private theorem setOf_tubeMilnorFunction_le (hμ : ∀ r, 0 ≤ μ r) :
 
 include hμ₀ in
 /-- The lowering term of Milnor's function vanishes on the tube away from its part
-`{s + 2t ≤ 2ε}`. -/
+$`\{s + 2t \le 2\varepsilon\}`. -/
 private theorem eqOn_zero_of_notMem_tube :
     EqOn (fun y ↦ μ (s y + 2 * t y)) 0 (W \ {x | x ∈ W ∧ s x + 2 * t x ≤ 2 * ε}) :=
   fun _ hy ↦ hμ₀ _ (not_le.1 fun h ↦ hy.2 ⟨hy.1, h⟩).le
@@ -340,8 +352,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   (hK : IsCompact {x | x ∈ W ∧ s x + 2 * t x ≤ 2 * ε})
 
 include hμ₀ hK in
-/-- **Milnor's function is smooth.** The lowering term is supported in the compact part
-`{s + 2t ≤ 2ε}` of the open tube, where it is smooth. -/
+/-- *Milnor's function is smooth.* The lowering term is supported in the compact part
+$`\{s + 2t \le 2\varepsilon\}` of the open tube, where it is smooth. -/
 private theorem contMDiff_tubeMilnorFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W)
     (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W) (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hμs : ContDiff ℝ ∞ μ) :
     ContMDiff I 𝓘(ℝ) ∞ (tubeMilnorFunction f s t W μ) :=
@@ -354,9 +366,9 @@ private theorem contMDiff_tubeMilnorFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
 
 omit [T2Space M] in
 include hf in
-/-- **Milnor's function has no critical points where `t ≠ 0`.** Near a point of the tube it is
-`c - s + t - μ(s + 2t)`, whose derivative along a vector killed by `ds` is `(1 - 2μ') dt`, while
-`μ' ≤ 0`. -/
+/-- *Milnor's function has no critical points where $`t \ne 0`.* Near a point of the tube it is
+$`c - s + t - \mu(s + 2t)`, whose derivative along a vector killed by $`ds` is $`(1 - 2\mu') dt`,
+while $`\mu' \le 0`. -/
 private theorem mfderiv_tubeMilnorFunction_ne_zero (hW : IsOpen W)
     (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W) (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hμs : ContDiff ℝ ∞ μ)
     (hμa : Antitone μ)
@@ -406,20 +418,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {f s t : M → ℝ} {c ε : ℝ} {W : Set M}
 
-/-- **Attaching the negative disc bundle across a Morse–Bott critical level** (Milnor's
-Theorem 3.2 for a quadratic normal form). Let `f` be smooth and let `W` be an open tube on which
-`f = c - s + t` for smooth functions `s, t ≥ 0`, the squared norms of the negative and the
-positive normal components in a Morse–Bott normal form. Let `φ` scale the positive directions of
-the tube: `φ (τ, x)` has the same `s` as `x` and `t` multiplied by `τ²`, `φ (1, x) = x`, and `φ`
-fixes the points with `t = 0`. Suppose that at every point of the tube with `t ≠ 0` some tangent
-vector is killed by `ds` but not by `dt`, that the part `{s + 2t ≤ 2ε}` of the tube is compact,
-and that the band `f⁻¹[c - ε, c + ε]` is compact with its critical points in the tube.
+/-- *Attaching the negative disc bundle across a Morse–Bott critical level* (Milnor's Theorem 3.2
+for a quadratic normal form). Let {lean}`f` be smooth and let {lean}`W` be an open tube on which
+$`f = c - s + t` for smooth functions $`s, t \ge 0`, the squared norms of the negative and the
+positive normal components in a Morse–Bott normal form. Let {lean}`φ` scale the positive directions
+of the tube: $`\varphi (\tau, x)` has the same {lean}`s` as $`x` and {lean}`t` multiplied by
+$`\tau^2`, $`\varphi (1, x) = x`, and {lean}`φ` fixes the points with $`t = 0`. Suppose that at
+every point of the tube with $`t \ne 0` some tangent vector is killed by $`ds` but not by $`dt`,
+that the part $`\{s + 2t \le 2\varepsilon\}` of the tube is compact, and that the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact with its critical points in the tube.
 
-Then the lower sublevel `{f ≤ c - ε}` together with the negative disc bundle
-`{x ∈ W | t x = 0, s x ≤ ε}` is a strong deformation retract of `{f ≤ c + ε}`: there is a
-retraction of `{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}` from this retraction to the
-identity which fixes it pointwise. The disc bundle lies in `{f ≤ c}`, so intersecting with
-`{f ≤ c + ε}` does not change the retract. -/
+Then the lower sublevel $`\{f \le c - \varepsilon\}` together with the negative disc bundle
+$`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` is a strong deformation retract of
+$`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto it, and a
+homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes it
+pointwise. The disc bundle lies in $`\{f \le c\}`, so intersecting with $`\{f \le c + \varepsilon\}`
+does not change the retract. -/
 theorem exists_sublevel_union_negativeDiscBundle_deformation (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W) (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W)
     (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x) (hf : ∀ x ∈ W, f x = c - s x + t x)
@@ -504,8 +518,9 @@ section Transport
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- If a curve `γ` through `y` keeps `u` constant and `v` equal to `τ² b` near `τ = 1`, with
-`b ≠ 0`, then its velocity at `τ = 1` is killed by `du` but not by `dv`. -/
+/-- If a curve {lean}`γ` through {lean}`y` keeps {lean}`u` constant and {lean}`v` equal to
+$`\tau^2 b` near $`\tau = 1`, with $`b \ne 0`, then its velocity at $`\tau = 1` is killed by $`du`
+but not by $`dv`. -/
 private theorem exists_mfderiv_apply_eq_zero_and_ne_zero {u v : M → ℝ} {γ : ℝ → M} {y : M}
     {a b : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ) I γ 1) (hγy : γ 1 = y)
     (hu : MDifferentiableAt I 𝓘(ℝ) u y) (hv : MDifferentiableAt I 𝓘(ℝ) v y)
@@ -526,17 +541,18 @@ private theorem exists_mfderiv_apply_eq_zero_and_ne_zero {u v : M → ℝ} {γ :
 variable {F G X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
   {K : ModelWithCorners ℝ F G} [TopologicalSpace X] [ChartedSpace G X]
 
-/-- The image under a partial diffeomorphism `Θ` of a subset `W` of its source lies in its target,
-and `Θ⁻¹` maps it back into `W`. -/
+/-- The image under a partial diffeomorphism {lean}`Θ` of a subset {lean}`W` of its source lies in
+its target, and $`\Theta^{-1}` maps it back into {lean}`W`. -/
 private theorem image_subset_target_and_symm_mem (Θ : PartialDiffeomorph K I X M ∞) {W : Set X}
     (hWΘ : W ⊆ Θ.source) : Θ '' W ⊆ Θ.target ∧ ∀ y ∈ Θ '' W, Θ.toPartialEquiv.symm y ∈ W := by
   refine ⟨image_subset_iff.2 fun x hx ↦ Θ.map_source (hWΘ hx), ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   rwa [Θ.left_inv (hWΘ hx)]
 
-/-- Let `s` and `t` be smooth on `X`, and let `ρ b` preserve `s` and multiply `t` by `b²`, with
-`ρ 1 = id`. At a point `x` of the source of `Θ` with `t x ≠ 0`, the velocity at `b = 1` of the
-curve `b ↦ Θ (ρ b x)` is killed by the derivative of `s ∘ Θ⁻¹` but not by that of `t ∘ Θ⁻¹`. -/
+/-- Let {lean}`s` and {lean}`t` be smooth on {lean}`X`, and let $`\rho b` preserve {lean}`s` and
+multiply {lean}`t` by $`b^2`, with {lean}`ρ 1 = id`. At a point {lean}`x` of the source of {lean}`Θ`
+with {lean}`t x ≠ 0`, the velocity at $`b = 1` of the curve {lean}`fun b ↦ Θ (ρ b x)` is killed by
+the derivative of $`s \circ \Theta^{-1}` but not by that of $`t \circ \Theta^{-1}`. -/
 private theorem exists_mfderiv_comp_symm_apply_eq_zero_and_ne_zero
     (Θ : PartialDiffeomorph K I X M ∞) {s t : X → ℝ} (hs : ContMDiff K 𝓘(ℝ) ∞ s)
     (ht : ContMDiff K 𝓘(ℝ) ∞ t) (ρ : ℝ → X → X) (hρ : Continuous fun p : ℝ × X ↦ ρ p.1 p.2)
@@ -570,9 +586,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [∀ a, TopologicalSpace (G a)] {K : ∀ a, ModelWithCorners ℝ (F a) (G a)}
   [∀ a, TopologicalSpace (X a)] [∀ a, ChartedSpace (G a) (X a)]
 
-/-- The scalings `ρ a` of the positive directions of open subsets `W a` of the sources of partial
-diffeomorphisms `Θ a` with pairwise disjoint images, carried to the union of these images: at
-time `τ` the point `Θ a x` goes to `Θ a (ρ a τ x)`. -/
+/-- The scalings $`\rho a` of the positive directions of open subsets $`W a` of the sources of
+partial diffeomorphisms $`\Theta a` with pairwise disjoint images, carried to the union of these
+images: at time $`\tau` the point $`\Theta a x` goes to $`\Theta a (\rho a \tau x)`. -/
 private theorem exists_continuousMap_iUnion_image (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞)
     (ρ : ∀ a, ℝ → X a → X a) (hρ : ∀ a, Continuous fun p : ℝ × X a ↦ ρ a p.1 p.2)
     {W : ∀ a, Set (X a)} (hWo : ∀ a, IsOpen (W a)) (hWΘ : ∀ a, W a ⊆ (Θ a).source)
@@ -609,11 +625,11 @@ private theorem exists_continuousMap_iUnion_image (Θ : ∀ a, PartialDiffeomorp
 
 variable [Finite ι]
 
-/-- Functions `u a` on open subsets `W a` of the sources of partial diffeomorphisms `Θ a` with
-pairwise disjoint images, read on `M` through `Θ a⁻¹`, glue to a function `glue u` on `M` which
-agrees with `u a ∘ Θ a⁻¹` near each point of `Θ a '' W a`, so that `glue u (Θ a x) = u a x` for
-`x ∈ W a`, is smooth on the union of the images if the `u a` are, and is nonnegative if the `u a`
-are. -/
+/-- Functions $`u a` on open subsets $`W a` of the sources of partial diffeomorphisms $`\Theta a`
+with pairwise disjoint images, read on {lean}`M` through $`\Theta a^{-1}`, glue to a function
+$`\operatorname{glue}(u)` on {lean}`M` which agrees with $`u a \circ \Theta a^{-1}` near each point
+of $`\Theta a '' W a`, so that $`\operatorname{glue}(u, \Theta(a, x)) = u(a, x)` for $`x \in W a`,
+is smooth on the union of the images if the $`u a` are, and is nonnegative if the $`u a` are. -/
 private theorem exists_glue (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞) {W : ∀ a, Set (X a)}
     (hWo : ∀ a, IsOpen (W a)) (hWΘ : ∀ a, W a ⊆ (Θ a).source)
     (hd : Pairwise (Disjoint on fun a ↦ Θ a '' W a)) :
@@ -655,12 +671,12 @@ private theorem exists_glue (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞)
 
 variable [T2Space M]
 
-/-- Let `q a ≥ 0` be continuous functions on locally compact Hausdorff spaces `X a`, vanishing
-exactly on compact subsets `Z a` of the sources of partial diffeomorphisms `Θ a`, whose images
-`Θ a '' Z a` are pairwise disjoint, and suppose every point of `X a` is joined to `Z a` by a
-preconnected set on which `q a` does not increase. Then for some `m > 0` the sublevels
-`{q a < m}` lie in the sources of `Θ a`, have pairwise disjoint images, and their closed versions
-`{q a ≤ δ}`, `δ < m`, are compact. -/
+/-- Let $`q a \ge 0` be continuous functions on locally compact Hausdorff spaces $`X a`, vanishing
+exactly on compact subsets $`Z a` of the sources of partial diffeomorphisms $`\Theta a`, whose
+images $`\Theta a '' Z a` are pairwise disjoint, and suppose every point of $`X a` is joined to
+$`Z a` by a preconnected set on which $`q a` does not increase. Then for some $`m > 0` the sublevels
+$`\{q a < m\}` lie in the sources of $`\Theta a`, have pairwise disjoint images, and their closed
+versions $`\{q a \le \delta\}`, $`\delta < m`, are compact. -/
 private theorem exists_pairwise_disjoint_image_setOf_lt [∀ a, LocallyCompactSpace (X a)]
     [∀ a, T2Space (X a)] (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞) {Z : ∀ a, Set (X a)}
     (hZ : ∀ a, IsCompact (Z a)) (hZΘ : ∀ a, Z a ⊆ (Θ a).source)
@@ -695,15 +711,16 @@ private theorem exists_pairwise_disjoint_image_setOf_lt [∀ a, LocallyCompactSp
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] {f : M → ℝ} {c : ℝ}
 
-/-- The attachment theorem `TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`, read
-through finitely many partial diffeomorphisms `Θ a : X a → M`. On `X a`, the functions
-`s a, t a ≥ 0` are smooth with `f ∘ Θ a = c - s a + t a`, and `ρ a b` scales the positive
-directions: it preserves `s a`, multiplies `t a` by `b²`, is the identity for `b = 1` and fixes the
-points with `t a = 0`. If the `W a ⊆ X a` are open subsets of the sources preserved by `ρ a τ` for
-`τ ∈ [0, 1]`, with pairwise disjoint images, containing the disc bundles `{t a = 0, s a ≤ ε}`,
-whose parts `{s a + 2 t a ≤ 2ε}` are compact and whose images contain the critical points of the
-compact band `f⁻¹[c - ε, c + ε]`, then `{f ≤ c + ε}` strong deformation retracts onto
-`{f ≤ c - ε}` with the images of the disc bundles attached. -/
+/-- The attachment theorem {name}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`,
+read through finitely many partial diffeomorphisms $`\Theta a : X a \to M`. On $`X a`, the functions
+$`s a, t a \ge 0` are smooth with $`f \circ \Theta a = c - s a + t a`, and $`\rho a b` scales the
+positive directions: it preserves $`s a`, multiplies $`t a` by $`b^2`, is the identity for $`b = 1`
+and fixes the points with $`t a = 0`. If the $`W a \subseteq X a` are open subsets of the sources
+preserved by $`\rho a \tau` for $`\tau \in [0, 1]`, with pairwise disjoint images, containing the
+disc bundles $`\{t a = 0,\ s a \le \varepsilon\}`, whose parts $`\{s a + 2 t a \le 2\varepsilon\}`
+are compact and whose images contain the critical points of the compact band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]`, then $`\{f \le c + \varepsilon\}` strong deformation
+retracts onto $`\{f \le c - \varepsilon\}` with the images of the disc bundles attached. -/
 private theorem exists_sublevel_union_iUnion_image_deformation_of_tube
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞)
     {s t : ∀ a, X a → ℝ} (hs : ∀ a, ContMDiff (K a) 𝓘(ℝ) ∞ (s a))
@@ -774,24 +791,27 @@ private theorem exists_sublevel_union_iUnion_image_deformation_of_tube
     exact isCompact_iUnion fun a ↦ (hK a).image_of_continuousOn
       ((Θ a).contMDiffOn.continuousOn.mono fun x hx ↦ hWΘ a hx.1)
 
-/-- **Attaching the negative disc bundles of several normal forms with disjoint cores.** For each
-`a` in a finite index type, let `Θ a : X a → M` be a smooth partial diffeomorphism from a locally
-compact Hausdorff manifold, with a normal form `f ∘ Θ a = c - s a + t a` on the source of `Θ a`:
-the smooth functions `s a, t a ≥ 0` on `X a` vanish together exactly on a compact core `Z a` in the
-source of `Θ a`. Let the maps `σ a b' b : X a → X a`, continuous jointly in `b'`, `b` and the point,
-rescale `s a` by `b'²` and `t a` by `b²`; let `σ a 1 1` be the identity, `σ a 1 b` fix the points
-with `t a = 0` and be differentiable in `b` at `b = 1`, and let `σ a 0 0` map into `Z a`. Suppose
-the images `Θ a '' Z a` of the cores are pairwise disjoint; they are, for instance, the critical
-submanifolds of `f` on the level `c`.
+/-- *Attaching the negative disc bundles of several normal forms with disjoint cores.* For each $`a`
+in a finite index type, let $`\Theta a : X a \to M` be a smooth partial diffeomorphism from a
+locally compact Hausdorff manifold, with a normal form $`f \circ \Theta a = c - s a + t a` on the
+source of $`\Theta a`: the smooth functions $`s a, t a \ge 0` on $`X a` vanish together exactly on a
+compact core $`Z a` in the source of $`\Theta a`. Let the maps $`\sigma a b' b : X a \to X a`,
+continuous jointly in $`b'`, $`b` and the point, rescale $`s a` by $`b'^2` and $`t a` by $`b^2`; let
+$`\sigma a 1 1` be the identity, $`\sigma a 1 b` fix the points with $`t a = 0` and be
+differentiable in $`b` at $`b = 1`, and let $`\sigma a 0 0` map into $`Z a`. Suppose the images
+$`\Theta a '' Z a` of the cores are pairwise disjoint; they are, for instance, the critical
+submanifolds of {lean}`f` on the level {lean}`c`.
 
-Then there is an `ε₀ > 0` such that for `0 < ε < ε₀`, if the band `f⁻¹[c - ε, c + ε]` is compact
-and its critical points lie in the union of the `Θ a '' Z a`, each disc bundle
-`D a ε = {t a = 0, s a ≤ ε}` lies in the source of `Θ a`, the images `Θ a (D a ε)` are pairwise
-disjoint, and `{f ≤ c - ε} ∪ ⋃ a, Θ a (D a ε)` is a strong deformation retract of
-`{f ≤ c + ε}`: there is a retraction of `{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}`
-from this retraction to the identity which fixes it pointwise. This is
-`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation` for the tube
-`⋃ a, Θ a '' {s a + 2 t a < m}` with `m > 0` so small that these pieces are disjoint. -/
+Then there is an $`\varepsilon_0 > 0` such that for $`0 < \varepsilon < \varepsilon_0`, if the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the union of
+the $`\Theta a '' Z a`, each disc bundle $`D a \varepsilon = \{t a = 0,\ s a \le \varepsilon\}` lies
+in the source of $`\Theta a`, the images $`\Theta a (D a \varepsilon)` are pairwise disjoint, and
+$`\{f \le c - \varepsilon\} \cup \bigcup_a \Theta a (D a \varepsilon)` is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto
+it, and a homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes
+it pointwise. This is {name}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation` for the
+tube $`\bigcup_a \Theta a '' \{s a + 2 t a < m\}` with $`m > 0` so small that these pieces are
+disjoint. -/
 theorem exists_sublevel_union_iUnion_image_deformation [∀ a, LocallyCompactSpace (X a)]
     [∀ a, T2Space (X a)] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (Θ : ∀ a, PartialDiffeomorph (K a) I (X a) M ∞) {s t : ∀ a, X a → ℝ}

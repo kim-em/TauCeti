@@ -8,29 +8,33 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphisms of model spaces induced by linear equivalences
 
-Two models with corners `I : ModelWithCorners 𝕜 E H` and `I₁ : ModelWithCorners 𝕜 E₁ H₁` on
-different model spaces may be related by a continuous linear equivalence `A : E ≃L[𝕜] E₁`
-carrying the range of `I` onto the range of `I₁`. Then `h ↦ I₁.symm (A (I h))` is a
-homeomorphism `ContinuousLinearEquiv.modelHomeomorph A hA : H ≃ₜ H₁`, which reads as `A` through
-the two models and is smooth in both directions at every regularity. The basic example is the
-product of a boundaryless model with the half-line, which is linearly the half-space model one
-dimension up.
+Two models with corners $`I : \operatorname{ModelWithCorners}(\Bbbk, E, H)` and
+$`I_1 : \operatorname{ModelWithCorners}(\Bbbk, E_1, H_1)` on different model spaces may be related
+by a continuous linear equivalence $`A` over $`\Bbbk` from $`E` to $`E_1` carrying the range of $`I`
+onto the range of $`I_1`. Then $`h \mapsto I_1^{-1}(A(I(h)))` is a homeomorphism from $`H` to
+$`H_1`, {forward}`ContinuousLinearEquiv.modelHomeomorph` applied to $`A` and the range hypothesis,
+which reads as $`A` through the two models and is smooth in both directions at every regularity.
+The basic example is the product of a boundaryless model with the half-line, which is linearly
+the half-space model one dimension up.
 
-Because of this, charts can be moved between manifolds with the two models: a chart in the
-maximal atlas of `M`, pulled back along a diffeomorphism `e : M₁ ≃ₘ M` and followed by
-`modelHomeomorph`, lies in the maximal atlas of `M₁`
-(`ContinuousLinearEquiv.transHomeomorph_modelHomeomorph_mem_maximalAtlas`).
+Because of this, charts can be moved between manifolds with the two models: a chart in the maximal
+atlas of $`M`, pulled back along a diffeomorphism $`e` from $`M_1` to $`M` and followed by
+{forward (full := ContinuousLinearEquiv.modelHomeomorph)}`modelHomeomorph`, lies in the maximal
+atlas of $`M_1` ({forward}`ContinuousLinearEquiv.transHomeomorph_modelHomeomorph_mem_maximalAtlas`).
 
-This complements Mathlib's `ModelWithCorners.transContinuousLinearEquiv`, which changes the
+This complements Mathlib's {name}`ModelWithCorners.transContinuousLinearEquiv`, which changes the
 vector-space coordinates of a single model while keeping its model space.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, for models of
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, for models of
   manifolds with boundary and their changes of coordinates.
 -/
 
@@ -49,8 +53,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {H₁ : Type*} [TopologicalSpace H₁]
   {I : ModelWithCorners 𝕜 E H} {I₁ : ModelWithCorners 𝕜 E₁ H₁}
 
-/-- A continuous linear equivalence `A : E ≃L E₁` carrying the range of `I` onto the range of
-`I₁` induces the homeomorphism `h ↦ I₁.symm (A (I h))` of the model spaces. -/
+/-- A continuous linear equivalence $`A : E \simeq L E_1` carrying the range of {lean}`I` onto the
+range of {lean}`I₁` induces the homeomorphism $`h \mapsto I_1^{-1}(A(I(h)))` of the model spaces. -/
 def modelHomeomorph (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) : H ≃ₜ H₁ where
   toFun h := I₁.symm (A (I h))
   invFun h := I.symm (A.symm (I₁ h))
@@ -66,23 +70,24 @@ def modelHomeomorph (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) : H
   continuous_toFun := I₁.continuous_symm.comp (A.continuous.comp I.continuous)
   continuous_invFun := I.continuous_symm.comp (A.symm.continuous.comp I₁.continuous)
 
-/-- `modelHomeomorph A hA` sends `h` to `I₁.symm (A (I h))`. -/
+/-- {lean}`modelHomeomorph A hA` sends {lean}`h` to {lean}`I₁.symm (A (I h))`. -/
 theorem modelHomeomorph_apply (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) (h : H) :
     A.modelHomeomorph hA h = I₁.symm (A (I h)) := by
   rfl
 
-/-- The inverse of `modelHomeomorph A hA` sends `h` to `I.symm (A.symm (I₁ h))`. -/
+/-- The inverse of {lean}`modelHomeomorph A hA` sends {lean}`h` to {lean}`I.symm (A.symm (I₁ h))`.
+-/
 theorem modelHomeomorph_symm_apply (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) (h : H₁) :
     (A.modelHomeomorph hA).symm h = I.symm (A.symm (I₁ h)) := by
   rfl
 
-/-- Read through the models, `modelHomeomorph A hA` is `A`. -/
+/-- Read through the models, {lean}`modelHomeomorph A hA` is {lean}`A`. -/
 @[simp]
 theorem model_modelHomeomorph (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) (h : H) :
     I₁ (A.modelHomeomorph hA h) = A (I h) :=
   I₁.right_inv (hA ▸ mem_image_of_mem A (mem_range_self h))
 
-/-- Read through the models, the inverse of `modelHomeomorph A hA` is `A.symm`. -/
+/-- Read through the models, the inverse of {lean}`modelHomeomorph A hA` is {lean}`A.symm`. -/
 @[simp]
 theorem model_modelHomeomorph_symm (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁)
     (h : H₁) : I ((A.modelHomeomorph hA).symm h) = A.symm (I₁ h) := by
@@ -133,9 +138,9 @@ theorem mfderiv_modelHomeomorph_symm (A : E ≃L[𝕜] E₁) (hA : A '' range I 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H₁ M₁] {n m : ℕ∞ω}
 
-/-- A chart of `M` in the maximal atlas, pulled back along a `C^m` diffeomorphism
-`e : M₁ ≃ₘ M` and followed by the homeomorphism of model spaces induced by `A`, is a chart of
-`M₁` in the maximal atlas at any regularity `n ≤ m`. -/
+/-- A chart of {lean}`M` in the maximal atlas, pulled back along a $`C^m` diffeomorphism $`e` from
+$`M_1` to $`M` and followed by the homeomorphism of model spaces induced by {lean}`A`, is a chart of
+{lean}`M₁` in the maximal atlas at any regularity $`n \le m`. -/
 theorem transHomeomorph_modelHomeomorph_mem_maximalAtlas [IsManifold I₁ n M₁]
     (A : E ≃L[𝕜] E₁) (hA : A '' range I = range I₁) (e : M₁ ≃ₘ^m⟮I₁, I⟯ M) (hnm : n ≤ m)
     {φ : OpenPartialHomeomorph M H} (hφ : φ ∈ IsManifold.maximalAtlas I n M) :

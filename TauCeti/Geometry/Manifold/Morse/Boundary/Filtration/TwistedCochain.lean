@@ -7,80 +7,91 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.LocalCoefficient
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band duality for Morse cochains with values in a local system
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, not assumed
-orientable, `X` a pseudo-gradient adapted to `f` with orientation data `𝔬`, and `L` a local
-coefficient system of modules on `M`. This file filters the Morse cochains of `f` with values in
-`L` (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`) by critical values, and proves
-that the duality of these cochains with the Morse chains of `-f` with coefficients in
-`L ⊗ o(TM)` respects the filtration. It is the Morse-theoretic counterpart of Poincaré–Lefschetz
-duality `H^k(W, W₀; L) ≅ H_{n-k}(W, W₁; L ⊗ o(TM))` for a band `W = {a ≤ f ≤ b}` between regular
-values, with `W₀ = {f = a}` and `W₁ = {f = b}`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, not assumed
+orientable, $`X` a pseudo-gradient adapted to $`f` with orientation data $`\mathfrak{o}`, and $`L` a
+local coefficient system of modules on $`M`. This file filters the Morse cochains of $`f` with
+values in $`L` ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`) by critical
+values, and proves that the duality of these cochains with the Morse chains of $`-f` with
+coefficients in $`L \otimes o(TM)` respects the filtration. It is the Morse-theoretic counterpart of
+Poincaré–Lefschetz duality $`H^k(W, W_0; L) \cong H_{n-k}(W, W_1; L \otimes o(TM))` for a band
+$`W = \{a \le f \le b\}` between regular values, with $`W_0 = \{f = a\}` and $`W_1 = \{f = b\}`.
 
-* **The coboundary raises the critical value.** A trajectory from `p` to `q` has `f q < f p`, so
-  the component `L(q) → L(p)` of the coboundary vanishes as soon as `f p ≤ f q`
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap_eq_zero_of_value_le`).
-* **Value-filtered chain data.** So the coboundary, with the critical points valued by the critical
-  values of `-f` and graded by their Morse indices, is value-filtered chain data
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainFilteredChainData`). Its complex with
-  values in an order-connected set `s` (`TauCeti.ValueFilteredChainData.complexOn`) is the **Morse
-  cochain complex with values in `L` of the critical points `p` with `-f p ∈ s`**. For `s = univ`
-  it is the whole Morse cochain complex with values in `L`
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplexOnUnivIso`). For
-  `s = Ico (-b) (-a)` it is the band of the critical points with `a < f p ≤ b`: the cochains on
-  the sublevel `{f ≤ b}` vanishing on the sublevel `{f ≤ a}`, whose cohomology is the Morse
-  cohomology of the pair `({f ≤ b}, {f ≤ a})`. The value is that of `-f` so that the subcomplexes
-  of `ValueFilteredChainData`, the cochains supported on a lower part of the values of `-f`, are
-  the cochains vanishing on a sublevel of `f`, as relative cochains do.
-* **Duality.** Reading a cochain of `f` as a chain of `-f`
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainToNegChainEquiv`) fixes each critical point
-  and its value for `-f`, so for every order-connected `s` and `i + k = n` it identifies the
-  cohomology in degree `i` of the cochain complex of `f` with values in `L` and in `s` with the
-  Morse homology in degree `k` of `-f` with coefficients in `L ⊗ o(TM)` and values in `s`
-  (`IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
-  For `s = Ico (-b) (-a)` the right side is the Morse homology of the pair of superlevels
-  `({f > a}, {f > b})`, read through `-f`; for regular values `a < b` these model the pairs
-  `(W, W₀)` and `(W, W₁)` above, the trajectories of `X` leaving the band through `W₀` and those of
-  `-X` through `W₁`. As for the duality of the whole complexes
-  (`IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`), the coboundary of `f`
-  squares to zero (`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`).
+* *The coboundary raises the critical value.* A trajectory from $`p` to $`q` has $`f(q) < f(p)`, so
+  the component $`L(q) \to L(p)` of the coboundary vanishes as soon as $`f p \le f q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap_eq_zero_of_value_le`).
+* *Value-filtered chain data.* So the coboundary, with the critical points valued by the critical
+  values of $`-f` and graded by their Morse indices, is value-filtered chain data
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainFilteredChainData`). Its complex
+  with values in an order-connected set $`s` ({name}`TauCeti.ValueFilteredChainData.complexOn`) is
+  the *Morse cochain complex with values in $`L` of the critical points $`p` with $`-f p \in s`*.
+  For {forward_lean (ns := Set)}`s = univ` it is the whole Morse cochain complex with values in $`L`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplexOnUnivIso`). For
+  {forward_lean (ns := Set)}`s = Ico (-b : ℝ) (-a)` it is the band of the critical points with
+  $`a < f p \le b`: the cochains on the sublevel $`\{f \le b\}` vanishing on the sublevel
+  $`\{f \le a\}`, whose cohomology is the Morse cohomology of the pair
+  $`(\{f \le b\}, \{f \le a\})`. The value is that of $`-f` so that the subcomplexes of
+  {forward_lean (ns := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale)}`ValueFilteredChainData`, the
+  cochains supported on a lower part of the values of $`-f`, are the cochains vanishing on a
+  sublevel of $`f`, as relative cochains do.
+* *Duality.* Reading a cochain of $`f` as a chain of $`-f`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainToNegChainEquiv`) fixes each critical
+  point and its value for $`-f`, so for every order-connected $`s` and $`i + k = n` it identifies
+  the cohomology in degree $`i` of the cochain complex of $`f` with values in $`L` and in $`s` with
+  the Morse homology in degree $`k` of $`-f` with coefficients in $`L \otimes o(TM)` and values in
+  $`s`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn)}`IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). For
+  {forward_lean (ns := Set)}`s = Ico (-b : ℝ) (-a)` the right side is the Morse homology of the pair
+  of superlevels $`(\{f > a\}, \{f > b\})`, read through $`-f`; for regular values $`a < b` these
+  model the pairs $`(W, W_0)` and $`(W, W_1)` above, the trajectories of $`X` leaving the band
+  through $`W_0` and those of $`-X` through $`W_1`. As for the duality of the whole complexes
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology)}`IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`),
+  the coboundary of $`f` squares to zero
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`).
 
 The comparison itself is the general fact that a linear equivalence of value-filtered chain data
 which preserves the values, shifts the degrees by a constant and intertwines the differentials
 identifies the cohomology of their complexes with values in any order-connected set
-(`TauCeti.ValueFilteredChainData.complexOnHomologyEquivOfLinearEquiv`). It is stated first for any
-local system `N` whose boundary for `-f` matches the coboundary of `f`
-(`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyOnEquivNegHomologyOn`). Identifying
-these Morse groups with the singular (co)homology of the pairs with local coefficients is not
-part of this file.
+({name}`TauCeti.ValueFilteredChainData.complexOnHomologyEquivOfLinearEquiv`). It is stated first for
+any local system $`N` whose boundary for $`-f` matches the coboundary of $`f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyOnEquivNegHomologyOn`).
+Identifying these Morse groups with the singular (co)homology of the pairs with local coefficients
+is not part of this file.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `twistedMorseCoboundaryMap_eq_zero_of_value_le`: the coboundary raises the critical value.
-* `twistedMorseCochainFilteredChainData`: the coboundary as value-filtered chain data;
-  `twistedMorseCochainComplexOnUnivIso`: with all values, its complex is
-  `twistedMorseCochainComplex`.
-* `twistedMorseCochainToNegChainEquiv_restrictProj`: the signed equivalence commutes with
-  coordinate projections. The filtered form `twistedMorseCochainToNegChainEquiv_filtered_restrict`
-  gives compatibility with restriction to a set of critical values of `-f`.
-* `twistedMorseCochainCohomologyOnEquivNegHomologyOn`,
-  `twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ`: band duality for a boundary of `-f`
-  matching the coboundary of `f`, and its value on classes.
-* `IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn`: band duality with
-  values in `L` and coefficients in `L ⊗ o(TM)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap_eq_zero_of_value_le)}`twistedMorseCoboundaryMap_eq_zero_of_value_le`:
+  the coboundary raises the critical value.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainFilteredChainData)}`twistedMorseCochainFilteredChainData`:
+  the coboundary as value-filtered chain data;
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplexOnUnivIso)}`twistedMorseCochainComplexOnUnivIso`:
+  with all values, its complex is
+  {name (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex)}`twistedMorseCochainComplex`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainToNegChainEquiv_restrictProj)}`twistedMorseCochainToNegChainEquiv_restrictProj`:
+  the signed equivalence commutes with coordinate projections. The filtered form
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainToNegChainEquiv_filtered_restrict)}`twistedMorseCochainToNegChainEquiv_filtered_restrict`
+  gives compatibility with restriction to a set of critical values of $`-f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyOnEquivNegHomologyOn)}`twistedMorseCochainCohomologyOnEquivNegHomologyOn`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ)}`twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ`:
+  band duality for a boundary of $`-f` matching the coboundary of $`f`, and its value on classes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn)}`IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn`:
+  band duality with values in $`L` and coefficients in $`L \otimes o(TM)`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` and duality) and §6.4
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` and duality) and §6.4
   (the filtration by critical values).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.3 (Poincaré–Lefschetz
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.3 (Poincaré–Lefschetz
   duality) and §3.H (local coefficients).
 -/
 
@@ -102,8 +113,8 @@ namespace IsAdaptedPseudoGradient
 
 /-! ### Restriction to critical points -/
 
-/-- Reading a cochain of `f` as a chain of `-f` commutes with projection onto the coordinates
-satisfying any predicate on `M`. The two projections may decide the predicate independently
+/-- Reading a cochain of {lean}`f` as a chain of $`-f` commutes with projection onto the coordinates
+satisfying any predicate on {lean}`M`. The two projections may decide the predicate independently
 on their respective sets of critical points. -/
 theorem twistedMorseCochainToNegChainEquiv_restrictProj {S : Type u} [Ring S]
     {L : LocalCoefficientSystem.{u, uM, w} S (TopCat.of M)}
@@ -138,8 +149,8 @@ section Filtration
 variable {R : Type u} [Ring R] {hX : IsAdaptedPseudoGradient f X} {𝔬 : MorseOrientation f X}
   {L : LocalCoefficientSystem.{u, uM, w} R (TopCat.of M)}
 
-/-- **A nonzero component of the coboundary raises the critical value**: a trajectory from `p` to
-`q` has `f q < f p`. -/
+/-- *A nonzero component of the coboundary raises the critical value*: a trajectory from {lean}`p`
+to {lean}`q` has {lean}`f q < f p`. -/
 theorem value_lt_of_twistedMorseCoboundaryMap_ne_zero {q p : criticalPoints 𝓘(ℝ, E) f}
     (h : hX.twistedMorseCoboundaryMap 𝔬 L q p ≠ 0) : f q < f p := by
   by_contra hle
@@ -152,8 +163,8 @@ theorem value_lt_of_twistedMorseCoboundaryMap_ne_zero {q p : criticalPoints 𝓘
     omega
   · exact twistedMorseCoboundaryMap_of_not_morseIndex_eq_add_one hpq
 
-/-- **The component of the coboundary from `q` to `p` vanishes unless the critical value
-rises.** -/
+/-- *The component of the coboundary from {lean}`q` to {lean}`p` vanishes unless the critical value
+rises.* -/
 theorem twistedMorseCoboundaryMap_eq_zero_of_value_le {q p : criticalPoints 𝓘(ℝ, E) f}
     (hpq : f p ≤ f q) : hX.twistedMorseCoboundaryMap 𝔬 L q p = 0 := by
   by_contra hne
@@ -161,8 +172,8 @@ theorem twistedMorseCoboundaryMap_eq_zero_of_value_le {q p : criticalPoints 𝓘
 
 variable (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- The `p`-component of the coboundary of a cochain vanishing at every critical point below `p`
-is zero. -/
+/-- The {lean}`p`-component of the coboundary of a cochain vanishing at every critical point below
+{lean}`p` is zero. -/
 theorem twistedMorseCoboundary_apply_eq_zero_of_forall
     {a : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))}
     {p : criticalPoints 𝓘(ℝ, E) f} (h : ∀ q, a q ≠ 0 → f p ≤ f q) :
@@ -176,13 +187,13 @@ theorem twistedMorseCoboundary_apply_eq_zero_of_forall
 /-! ### Value-filtered chain data -/
 
 variable (hX 𝔬 L) in
-/-- **The coboundary with values in `L` as value-filtered chain data**, when it squares to zero:
-the critical points are valued by their critical values for `-f` and graded by their Morse
-indices, and the coboundary raises the critical value of `f`. Its complex with values in an
-order-connected set `s` (`TauCeti.ValueFilteredChainData.complexOn`) is the Morse cochain complex
-with values in `L` of the critical points `p` with `-f p ∈ s`; for `s = univ` it is
-`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`
-(`twistedMorseCochainComplexOnUnivIso`). -/
+/-- *The coboundary with values in {lean}`L` as value-filtered chain data*, when it squares to zero:
+the critical points are valued by their critical values for $`-f` and graded by their Morse indices,
+and the coboundary raises the critical value of {lean}`f`. Its complex with values in an
+order-connected set $`s` ({name}`TauCeti.ValueFilteredChainData.complexOn`) is the Morse cochain
+complex with values in {lean}`L` of the critical points $`p` with $`-f p \in s`; for
+{forward_lean}`s = univ` it is {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`
+({forward}`twistedMorseCochainComplexOnUnivIso`). -/
 def twistedMorseCochainFilteredChainData
     (hδ : hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0) :
     ValueFilteredChainData R
@@ -222,8 +233,8 @@ theorem twistedMorseCochainFilteredChainData_d :
     (hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).d = hX.twistedMorseCoboundary 𝔬 L hf :=
   (rfl)
 
-/-- **The Morse cochain complex with all critical values is the Morse cochain complex with values
-in `L`.** In each degree it is the identity on cochains. -/
+/-- *The Morse cochain complex with all critical values is the Morse cochain complex with values
+in {lean}`L`.* In each degree it is the identity on cochains. -/
 def twistedMorseCochainComplexOnUnivIso :
     (hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).complexOn univ ≅
       hX.twistedMorseCochainComplex 𝔬 L hf hδ :=
@@ -240,7 +251,7 @@ def twistedMorseCochainComplexOnUnivIso :
       ValueFilteredChainData.complexOnXEquiv_d_of_add_one_eq]
 
 /-- The identification of the Morse cochain complex with all critical values with the Morse
-cochain complex with values in `L` sends a cochain to the same cochain. -/
+cochain complex with values in {lean}`L` sends a cochain to the same cochain. -/
 @[simp]
 theorem twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexOnUnivIso_hom_f_apply (n : ℤ)
     (c : ((hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).complexOn univ).X n) :
@@ -250,7 +261,7 @@ theorem twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexOnUnivIso_hom
       (hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).complexOnXEquiv univ n c := by
   simp [twistedMorseCochainComplexOnUnivIso]
 
-/-- The inverse identification of the Morse cochain complex with values in `L` with the Morse
+/-- The inverse identification of the Morse cochain complex with values in {lean}`L` with the Morse
 cochain complex with all critical values sends a cochain to the same cochain. -/
 @[simp]
 theorem complexOnXEquiv_twistedMorseCochainComplexOnUnivIso_inv_f_apply (n : ℤ)
@@ -263,7 +274,7 @@ theorem complexOnXEquiv_twistedMorseCochainComplexOnUnivIso_inv_f_apply (n : ℤ
 
 end Filtration
 
-/-! ### Band duality with a matching boundary of `-f` -/
+/-! ### Band duality with a matching boundary of $`-f` -/
 
 section Comparison
 
@@ -283,8 +294,8 @@ variable (htr : ∀ c p, e p ((hX.neg hf).twistedMorseBoundary 𝔬' N hf.neg c 
   (hδ : hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0)
   (hMS : hX.IsMorseSmale)
 
-/-- Reading cochains of `f` as chains of `-f` commutes with the two filtered restrictions to
-values in `s`. Both projections keep the critical points `p` with `-f p ∈ s`. -/
+/-- Reading cochains of {lean}`f` as chains of $`-f` commutes with the two filtered restrictions to
+values in {lean}`s`. Both projections keep the critical points $`p` with $`-f p \in s`. -/
 theorem twistedMorseCochainToNegChainEquiv_filtered_restrict (s : Set ℝ)
     (a : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) :
     twistedMorseCochainToNegChainEquiv e
@@ -298,9 +309,9 @@ theorem twistedMorseCochainToNegChainEquiv_filtered_restrict (s : Set ℝ)
       s (fun q ↦ -f q ∈ s) (fun q ↦ by simp)]
   exact twistedMorseCochainToNegChainEquiv_restrictProj e (fun p ↦ -f p ∈ s) a
 
-/-- **Reading cochains of `f` as chains of `-f` shifts the filtered degree by `-n`**: in the
-gradings of the value-filtered chain data, a cochain of `f` lies in degree `k` exactly when the
-chain of `-f` read from it lies in degree `k - n`. -/
+/-- *Reading cochains of {lean}`f` as chains of $`-f` shifts the filtered degree by $`-n`*: in the
+gradings of the value-filtered chain data, a cochain of {lean}`f` lies in degree {lean}`k` exactly
+when the chain of $`-f` read from it lies in degree $`k - n`. -/
 theorem twistedMorseCochainToNegChainEquiv_mem_piDegreePiece_iff (k : ℤ)
     (a : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) :
     twistedMorseCochainToNegChainEquiv e a ∈ piDegreePiece S _
@@ -317,7 +328,7 @@ theorem twistedMorseCochainToNegChainEquiv_mem_piDegreePiece_iff (k : ℤ)
       twistedMorseCochainFilteredChainData_degree_eq])
 
 include htr in
-/-- **Reading cochains of `f` as chains of `-f` carries the coboundary to the boundary**, as
+/-- *Reading cochains of {lean}`f` as chains of $`-f` carries the coboundary to the boundary*, as
 differentials of the value-filtered chain data. -/
 theorem twistedMorseCochainToNegChainEquiv_d (a : (p : criticalPoints 𝓘(ℝ, E) f) →
       L.obj (FundamentalGroupoid.mk (p : M))) :
@@ -328,16 +339,18 @@ theorem twistedMorseCochainToNegChainEquiv_d (a : (p : criticalPoints 𝓘(ℝ, 
   exact (twistedMorseBoundary_neg_twistedMorseCochainToNegChainEquiv hf e htr a).symm
 
 include htr in
-/-- **Band duality for a matching boundary of `-f`.** If, under identifications `e` of the fibres
-of `N` at the critical points with those of `L`, the boundary of `-f` with coefficients in `N` is
-the coboundary of `f` with values in `L` up to the sign `(-1) ^ ind_f p`, then for every
-order-connected set `s` and `i + k = n`, reading cochains of `f` as chains of `-f` identifies the
-cohomology in degree `i` of the Morse cochain complex of `f` with values in `L` of the critical
-points `p` with `-f p ∈ s` with the Morse homology in degree `k`, the cohomology in degree `-k`, of
-the Morse complex of `-f` with coefficients in `N` of the same critical points. For `s = univ` these
-are the complexes of `twistedMorseCochainCohomologyEquivNegHomology`; for `s = Ico (-b) (-a)` it
-identifies the Morse cohomology of the pair `({f ≤ b}, {f ≤ a})` with the Morse homology of the
-pair of superlevels `({f > a}, {f > b})`, read through `-f`. -/
+/-- *Band duality for a matching boundary of $`-f`.* If, under identifications {lean}`e` of the
+fibres of {lean}`N` at the critical points with those of {lean}`L`, the boundary of $`-f` with
+coefficients in {lean}`N` is the coboundary of {lean}`f` with values in {lean}`L` up to the sign
+$`(-1)^{\operatorname{ind}_f(p)}`, then for every order-connected set {lean}`s` and $`i + k = n`,
+reading cochains of {lean}`f` as chains of $`-f` identifies the cohomology in degree {lean}`i` of
+the Morse cochain complex of {lean}`f` with values in {lean}`L` of the critical points $`p` with
+$`-f p \in s` with the Morse homology in degree {lean}`k`, the cohomology in degree $`-k`, of the
+Morse complex of $`-f` with coefficients in {lean}`N` of the same critical points. For
+{lean}`s = univ` these are the complexes of {name}`twistedMorseCochainCohomologyEquivNegHomology`;
+for {forward_lean}`s = Ico (-b) (-a)` it identifies the Morse cohomology of the pair
+$`(\{f \le b\}, \{f \le a\})` with the Morse homology of the pair of superlevels
+$`(\{f > a\}, \{f > b\})`, read through $`-f`. -/
 def twistedMorseCochainCohomologyOnEquivNegHomologyOn (s : Set ℝ) [s.OrdConnected] {i k : ℤ}
     (hik : i + k = Module.finrank ℝ E) :
     ((hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).complexOn s).homology i ≃ₗ[S]
@@ -347,9 +360,9 @@ def twistedMorseCochainCohomologyOnEquivNegHomologyOn (s : Set ℝ) [s.OrdConnec
     (twistedMorseCochainToNegChainEquiv_mem_piDegreePiece_iff hf e hδ hMS)
     (twistedMorseCochainToNegChainEquiv_d hf e htr hδ hMS) (by omega)
 
-/-- **Band duality for a matching boundary of `-f` on classes.** For `i + k = n`, the
-identification `twistedMorseCochainCohomologyOnEquivNegHomologyOn` sends the class of a cocycle `a`
-of `f` with values in `s` to the class of the cycle of `-f` read off from `a`. -/
+/-- *Band duality for a matching boundary of $`-f` on classes.* For $`i + k = n`, the identification
+{name}`twistedMorseCochainCohomologyOnEquivNegHomologyOn` sends the class of a cocycle $`a` of
+{lean}`f` with values in {lean}`s` to the class of the cycle of $`-f` read off from $`a`. -/
 theorem twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ (s : Set ℝ) [s.OrdConnected]
     {i k : ℤ} (hik : i + k = Module.finrank ℝ E)
     (x : ((hX.twistedMorseCochainFilteredChainData 𝔬 L hf hδ).complexOn s).cycles i) :
@@ -370,7 +383,7 @@ theorem twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ (s : Set �
 
 end Comparison
 
-/-! ### Band duality with coefficients in `L ⊗ o(TM)` -/
+/-! ### Band duality with coefficients in $`L \otimes o(TM)` -/
 
 section TensorSign
 
@@ -386,16 +399,16 @@ variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : 
   (L : LocalCoefficientSystem.{max uM uE, uM, max uM uE} S (TopCat.of M))
   (hMS : hX.IsMorseSmale)
 
-/-- **Poincaré–Lefschetz duality for the bands of a Morse function, with values in a local
-system.** On a compact manifold of dimension `n`, not assumed orientable, for every
-order-connected set `s` and `i + k = n`, the cohomology in degree `i` of the Morse cochain complex
-of `f` with values in `L` of the critical points `p` with `-f p ∈ s` is isomorphic to the Morse
-homology in degree `k` of `-f`, for the pseudo-gradient `-X` and the orientation data
-`𝔬.neg hf o'`, with coefficients in `L ⊗ o(TM)`, of the same critical points. For
-`s = Ico (-b) (-a)` with regular values `a < b`, this is the Morse-theoretic form of
-`H^i(W, W₀; L) ≅ H_k(W, W₁; L ⊗ o(TM))` for the band `W = {a ≤ f ≤ b}` with `W₀ = {f = a}` and
-`W₁ = {f = b}`. The coboundary of `f` squares to zero
-(`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`). -/
+/-- *Poincaré–Lefschetz duality for the bands of a Morse function, with values in a local system.*
+On a compact manifold of dimension $`n`, not assumed orientable, for every order-connected set
+{lean}`s` and $`i + k = n`, the cohomology in degree {lean}`i` of the Morse cochain complex of
+{lean}`f` with values in {lean}`L` of the critical points $`p` with $`-f p \in s` is isomorphic to
+the Morse homology in degree {lean}`k` of $`-f`, for the pseudo-gradient $`-X` and the orientation
+data {lean}`𝔬.neg hf o'`, with coefficients in $`L \otimes o(TM)`, of the same critical points. For
+{forward_lean}`s = Ico (-b) (-a)` with regular values $`a < b`, this is the Morse-theoretic form of
+$`H^i(W, W_0; L) \cong H_k(W, W_1; L \otimes o(TM))` for the band $`W = \{a \le f \le b\}` with
+$`W_0 = \{f = a\}` and $`W_1 = \{f = b\}`. The coboundary of {lean}`f` squares to zero
+({name}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`). -/
 def IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn (s : Set ℝ)
     [s.OrdConnected] {i k : ℤ} (hik : i + k = Module.finrank ℝ E) :
     ((hX.twistedMorseCochainFilteredChainData 𝔬 L hf
@@ -408,9 +421,11 @@ def IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn (s 
   twistedMorseCochainCohomologyOnEquivNegHomologyOn hf _
     (hMS.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_apply 𝔬 hf o' L) _ hMS s hik
 
-/-- Band duality with values in `L` is `twistedMorseCochainCohomologyOnEquivNegHomologyOn` for the
-fibre identifications `tensorSignLocalSystemFiberEquiv` of `L ⊗ o(TM)` with `L` at the critical
-points; it is computed on classes by `twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ`.
+/-- Band duality with values in {lean}`L` is
+{name}`twistedMorseCochainCohomologyOnEquivNegHomologyOn` for the fibre identifications
+{name (full := TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv)}`tensorSignLocalSystemFiberEquiv`
+of $`L \otimes o(TM)` with {lean}`L` at the critical points; it is computed on classes by
+{name}`twistedMorseCochainCohomologyOnEquivNegHomologyOn_homologyπ`.
 -/
 theorem IsMorseSmale.twistedMorseCochainCohomologyOnEquivNegTensorSignHomologyOn_def (s : Set ℝ)
     [s.OrdConnected] {i k : ℤ} (hik : i + k = Module.finrank ℝ E) :

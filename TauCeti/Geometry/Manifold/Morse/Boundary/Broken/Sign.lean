@@ -8,60 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Square
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of the integral Morse boundary counts broken trajectories with signs
 
-Let `f` be a Morse function on a compact boundaryless manifold, `X` a Morse–Smale pseudo-gradient
-adapted to `f`, and `𝔬 : TauCeti.MorseOrientation f X` a choice of orientations of the unstable
-manifolds. For critical points `p` and `r` whose Morse indices differ by two, a broken trajectory
-from `p` to `r` is recorded, as in `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet`, by
-a triple `(q, z₁, z₂)` of an intermediate critical point `q` and points `z₁`, `z₂` on the
-middle-level slices of trajectories from `p` to `q` and from `q` to `r`. Its **sign**
-(`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign`) is the product of the signs
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of its two components.
+Let $`f` be a Morse function on a compact boundaryless manifold, $`X` a Morse–Smale pseudo-gradient
+adapted to $`f`, and $`\mathfrak{o}` a choice of orientations of the unstable manifolds, that is, a
+term of {name}`TauCeti.MorseOrientation` for $`f` and $`X`. For critical points $`p` and $`r`
+whose Morse indices differ by two, a broken trajectory from $`p` to $`r` is recorded, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet`, by a triple $`(q, z_1, z_2)` of an
+intermediate critical point $`q` and points $`z_1`, $`z_2` on the middle-level slices of
+trajectories from $`p` to $`q` and from $`q` to $`r`. Its *sign*
+({forward}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign`) is the product of the signs
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of its two components.
 
-The `r`-coefficient of `∂ (∂ p)` for the Morse boundary with coefficients in any ring `R` is the
-sum of the signs of the broken trajectories from `p` to `r`
-(`IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply`). Consequently `∂ ∘ ∂ = 0`
-holds exactly when, between any two critical points, these signed counts vanish in `R`
-(`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`); in particular the
-vanishing of the integer signed counts gives `∂ ∘ ∂ = 0` over every ring at once. This is the
-algebraic half of `∂² = 0` over `ℤ`. The geometric half is that the broken trajectories are the
-ends of the compact one-dimensional space of index-two trajectories, and that the two ends of each
-of its arcs carry opposite signs; the pairing of the ends is the content of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`, which proves the mod-two statement.
+The $`r`-coefficient of $`\partial (\partial p)` for the Morse boundary with coefficients in any
+ring $`R` is the sum of the signs of the broken trajectories from $`p` to $`r`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply)}`IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply`).
+Consequently $`\partial \circ \partial = 0` holds exactly when, between any two critical points,
+these signed counts vanish in $`R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff)}`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`);
+in particular the vanishing of the integer signed counts gives $`\partial \circ \partial = 0` over
+every ring at once. This is the algebraic half of $`\partial^2 = 0` over $`\mathbb{Z}`. The
+geometric half is that the broken trajectories are the ends of the compact one-dimensional space of
+index-two trajectories, and that the two ends of each of its arcs carry opposite signs; the pairing
+of the ends is the content of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`, which proves the mod-two
+statement.
 
 The sign of a broken trajectory does not depend on the orientation chosen at the intermediate
-critical point: reversing the orientations on a set `S` multiplies it by `-1` once for each of its
-ends `p` and `r` lying in `S` (`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign_reverse`).
-Every broken trajectory has sign `±1`
-(`IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one`), so modulo two the signed count is
-the number of broken trajectories (`IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign`), whose
-parity is the mod-two coefficient of `∂ (∂ p)` of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Square`.
+critical point: reversing the orientations on a set $`S` multiplies it by $`-1` once for each of its
+ends $`p` and $`r` lying in $`S`
+({forward}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign_reverse`). Every broken trajectory
+has sign $`\pm1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one)}`IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one`),
+so modulo two the signed count is the number of broken trajectories
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign)}`IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign`),
+whose parity is the mod-two coefficient of $`\partial (\partial p)` of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Square`.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `brokenTrajectorySign`: the sign of a broken index-two trajectory.
-* `brokenTrajectorySign_reverse`: its change under reversal of orientations.
-* `IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one`: every broken trajectory has sign
-  `±1`.
-* `IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply`: the coefficients of
-  `∂ (∂ p)` are the signed counts of broken trajectories.
-* `IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`: `∂ ∘ ∂ = 0` exactly
-  when these signed counts vanish.
-* `IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign`: modulo two, the signed count is the
-  number of broken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign)}`brokenTrajectorySign`:
+  the sign of a broken index-two trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign_reverse)}`brokenTrajectorySign_reverse`:
+  its change under reversal of orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one)}`IsMorseSmale.brokenTrajectorySign_eq_one_or_eq_neg_one`:
+  every broken trajectory has sign $`\pm1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply)}`IsMorseSmale.signedMorseBoundary_signedMorseBoundary_single_apply`:
+  the coefficients of $`\partial (\partial p)` are the signed counts of broken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff)}`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`:
+  $`\partial \circ \partial = 0` exactly when these signed counts vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign)}`IsMorseSmale.intCast_finsum_mem_brokenTrajectorySign`:
+  modulo two, the signed count is the number of broken trajectories.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the proof of `∂² = 0` over `ℤ` writes the coefficient of
-  `r` in `∂ (∂ p)` as a signed count of broken trajectories).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (the proof of $`\partial^2 = 0` over $`\mathbb{Z}` writes
+  the coefficient of $`r` in $`\partial (\partial p)` as a signed count of broken trajectories).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -81,10 +92,11 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X)
 
-/-- The **sign of a broken index-two trajectory** `x = (q, z₁, z₂)` from `p` to `r`, for the
-orientations `𝔬`: the product of the sign of the trajectory from `p` to `q` through `z₁` and the
-sign of the trajectory from `q` to `r` through `z₂`, when `ind p = ind q + 1` and
-`ind q = ind r + 1`, and `0` otherwise. -/
+/-- The *sign of a broken index-two trajectory* $`x = (q, z_1, z_2)` from {lean}`p` to {lean}`r`,
+for the orientations {lean}`𝔬`: the product of the sign of the trajectory from {lean}`p` to $`q`
+through $`z_1` and the sign of the trajectory from $`q` to {lean}`r` through $`z_2`, when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1` and
+$`\operatorname{ind}(q) = \operatorname{ind}(r) + 1`, and $`0` otherwise. -/
 noncomputable def brokenTrajectorySign (p r : criticalPoints 𝓘(ℝ, E) f)
     (x : criticalPoints 𝓘(ℝ, E) f × M × M) : ℤ :=
   if h : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x.1 + 1 ∧
@@ -118,10 +130,10 @@ theorem brokenTrajectorySign_of_not_morseIndex_eq_add_one {p r : criticalPoints 
     hX.brokenTrajectorySign 𝔬 p r x = 0 :=
   dite_eq_right h
 
-/-- **Reversing orientations changes the signs of the broken trajectories at their ends only.**
-Reversing the orientations at the critical points of `S` multiplies the sign of a broken
-trajectory from `p` to `r` by `-1` for each of `p` and `r` that lies in `S`; the reversal at the
-intermediate critical point reverses both components and cancels. -/
+/-- *Reversing orientations changes the signs of the broken trajectories at their ends only.*
+Reversing the orientations at the critical points of {lean}`S` multiplies the sign of a broken
+trajectory from {lean}`p` to {lean}`r` by $`-1` for each of {lean}`p` and {lean}`r` that lies in
+{lean}`S`; the reversal at the intermediate critical point reverses both components and cancels. -/
 theorem brokenTrajectorySign_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f))
     [DecidablePred (· ∈ S)] (p r : criticalPoints 𝓘(ℝ, E) f)
     (x : criticalPoints 𝓘(ℝ, E) f × M × M) :
@@ -143,8 +155,8 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
 include h hf in
-/-- **Every broken trajectory has sign `±1`.** Under the Morse–Smale condition, both components of
-a broken index-two trajectory have sign `±1`. -/
+/-- *Every broken trajectory has sign $`\pm1`.* Under the Morse–Smale condition, both components of
+a broken index-two trajectory have sign $`\pm1`. -/
 theorem brokenTrajectorySign_eq_one_or_eq_neg_one {p r : criticalPoints 𝓘(ℝ, E) f}
     {x : criticalPoints 𝓘(ℝ, E) f × M × M} (hx : x ∈ hX.morseBrokenTrajectorySet p r) :
     hX.brokenTrajectorySign 𝔬 p r x = 1 ∨ hX.brokenTrajectorySign 𝔬 p r x = -1 := by
@@ -160,9 +172,11 @@ theorem brokenTrajectorySign_eq_one_or_eq_neg_one {p r : criticalPoints 𝓘(ℝ
     simp [h₁, h₂]
 
 include h in
-/-- **`∂ ∘ ∂` counts broken trajectories with signs.** For the Morse boundary with coefficients in
-a ring `R`, the `r`-coefficient of the boundary of the boundary of a critical point `p` is the sum
-of the signs of the broken index-two trajectories from `p` to `r`. -/
+/-- *$`\partial \circ \partial` counts broken trajectories with signs.* For the Morse boundary with
+coefficients in a ring {lean}`R`, the {lean}`r`-coefficient of the boundary of the boundary of a
+critical point {lean}`p` is the sum of the signs of the broken index-two trajectories from {lean}`p`
+to {lean}`r`.
+-/
 theorem signedMorseBoundary_signedMorseBoundary_single_apply {R : Type*} [Ring R]
     (p r : criticalPoints 𝓘(ℝ, E) f) :
     hX.signedMorseBoundary 𝔬 hf R (hX.signedMorseBoundary 𝔬 hf R (Finsupp.single p 1)) r =
@@ -193,9 +207,9 @@ theorem signedMorseBoundary_signedMorseBoundary_single_apply {R : Type*} [Ring R
   · exact signedMorseBoundaryCoeff_eq_finsum_mem hqr
 
 include h in
-/-- **`∂² = 0` reduces to signed counts of broken trajectories.** The Morse boundary with
-coefficients in a ring `R` squares to zero exactly when, between any two critical points, the
-signs of the broken index-two trajectories sum to zero in `R`. In particular, if these integer
+/-- *$`\partial^2 = 0` reduces to signed counts of broken trajectories.* The Morse boundary with
+coefficients in a ring {lean}`R` squares to zero exactly when, between any two critical points, the
+signs of the broken index-two trajectories sum to zero in {lean}`R`. In particular, if these integer
 sums vanish, then the boundary squares to zero over every ring. -/
 theorem signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff {R : Type*} [Ring R] :
     hX.signedMorseBoundary 𝔬 hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R = 0 ↔
@@ -213,7 +227,7 @@ theorem signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff {R : Type*} [Ri
     simp [h0]
 
 include h hf in
-/-- **The signed count of broken trajectories reduces to their number modulo two.** -/
+/-- *The signed count of broken trajectories reduces to their number modulo two.* -/
 theorem intCast_finsum_mem_brokenTrajectorySign (p r : criticalPoints 𝓘(ℝ, E) f) :
     ((∑ᶠ x ∈ hX.morseBrokenTrajectorySet p r, hX.brokenTrajectorySign 𝔬 p r x : ℤ) : ZMod 2) =
       ((hX.morseBrokenTrajectorySet p r).ncard : ZMod 2) := by

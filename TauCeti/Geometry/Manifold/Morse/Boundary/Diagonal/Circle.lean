@@ -8,66 +8,74 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ExtremeIndex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for the integral Morse diagonal of the circle
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, let `f = δ cos (2 (θ - r))` and `f' = δ' cos (2 (θ - r'))` with
-`δ, δ' > 0` and `r' = r + π / 4` (`TauCeti.circleCosTwo`), so that the critical points of `f'` lie
-halfway between those of `f`. Let `X` and `X'` be arbitrary pseudo-gradients adapted to `f` and
-`f'`, with arbitrary orientation data `𝔬` and `𝔬'`. This file proves that the integral Morse
-diagonal `Δ` (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`) of the triple
-`(f, X; f, X; f', X')`, whose root and first leaf agree, is a chain map for the Koszul differential:
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, let $`f = \delta \cos (2 (\theta - r))` and
+$`f' = \delta' \cos (2 (\theta - r'))` with $`\delta, \delta' > 0` and $`r' = r + \pi / 4`
+({name}`TauCeti.circleCosTwo`), so that the critical points of $`f'` lie halfway between those of
+$`f`. Let $`X` and $`X'` be arbitrary pseudo-gradients adapted to $`f` and $`f'`, with arbitrary
+orientation data $`\mathfrak{o}` and $`\mathfrak{o}'`. This file proves that the integral Morse
+diagonal $`\Delta` ({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`) of the triple
+$`(f, X; f, X; f', X')`, whose root and first leaf agree, is a chain map for the Koszul
+differential:
 
-`Δ ∘ ∂ = (∂ ⊗ 1 + ε ⊗ ∂') ∘ Δ`
+$`\Delta \circ \partial = (\partial \otimes 1 + \varepsilon \otimes \partial') \circ \Delta`
 
 with coefficients in every commutative ring
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`),
-and so is the diagonal of `(f, X; f', X'; f, X)`, whose root and second leaf agree, by the exchange
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`),
+and so is the diagonal of $`(f, X; f', X'; f, X)`, whose root and second leaf agree, by the exchange
 of the leaves
-(`signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-By `signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq` in the
-namespace `TauCeti.IsAdaptedPseudoGradient`, the integral Morse cup products of these triples
-satisfy the graded Leibniz rule, and they are the
-factors from which `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus` builds the cup product
-of the two-torus.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap)}`signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). By
+{name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq)}`signedMorseCupProduct_comp_signedMorseBoundary_eq_iff_signedMorseDiagonalMap_comp_eq`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, the integral Morse cup products of these
+triples satisfy the graded Leibniz rule, and they are the factors from which
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus` builds the cup product of
+the two-torus.
 
-**The computation.** Write `p_j = r + j π` and `q_i = r + π / 2 + i π` for the maxima and minima of
-`f`, and `p'_k`, `q'_l` for those of `f'`. By the index count
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_eq_zero_of_morseIndex_ne`), the defect
-of the chain-map identity can be nonzero only at a maximum `p_j` of the root and minima `q_i` and
-`q'_l` of the leaves. Every coefficient involved has an end of extreme index, so it is given by
-augmentation and fundamental signs
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ExtremeIndex`) and by the arcs of stable and
-unstable manifolds of `f` and `f'`
-(`TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo`):
+*The computation.* Write $`p_j = r + j \pi` and $`q_i = r + \pi / 2 + i \pi` for the maxima and
+minima of $`f`, and $`p'_k`, $`q'_l` for those of $`f'`. By the index count
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_eq_zero_of_morseIndex_ne`), the
+defect of the chain-map identity can be nonzero only at a maximum $`p_j` of the root and minima
+$`q_i` and $`q'_l` of the leaves. Every coefficient involved has an end of extreme index, so it is
+given by augmentation and fundamental signs
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.ExtremeIndex`) and by the arcs of stable
+and unstable manifolds of $`f` and $`f'`
+({name}`TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo`):
 
-* `Δ (∂ p_j)` only sees the minimum `q_i` of the root, which flows along `X'` to `q'_i`;
-* `(∂ ⊗ 1) (Δ p_j)` only sees the Y-flow line with vertex `p_j`, which flows along `X'` to
-  `q'_{j + 1}`;
-* `(ε ⊗ ∂') (Δ p_j)` only sees the Y-flow line with vertex `p'_j`, which lies on the trajectory of
-  `X` from `p_j` to `q_j`.
+* $`\Delta (\partial p_j)` only sees the minimum $`q_i` of the root, which flows along $`X'` to
+  $`q'_i`;
+* $`(\partial \otimes 1) (\Delta p_j)` only sees the Y-flow line with vertex $`p_j`, which flows
+  along $`X'` to $`q'_{j + 1}`;
+* $`(\varepsilon \otimes \partial') (\Delta p_j)` only sees the Y-flow line with vertex $`p'_j`,
+  which lies on the trajectory of $`X` from $`p_j` to $`q_j`.
 
-The boundary coefficients of `f` and `f'` (`signedMorseBoundaryCoeff_circleCosTwo`) then make the
-three contributions cancel.
+The boundary coefficients of $`f` and $`f'`
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo)}`signedMorseBoundaryCoeff_circleCosTwo`)
+then make the three contributions cancel.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseDiagonalDefect_eq_zero_circleCosTwo`: the defects of the chain-map identity vanish.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`: the Leibniz rule for
-  `(f, X; f, X; f', X')`.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap`: the Leibniz rule for
-  `(f, X; f', X'; f, X)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect_eq_zero_circleCosTwo)}`signedMorseDiagonalDefect_eq_zero_circleCosTwo`:
+  the defects of the chain-map identity vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo)}`signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`:
+  the Leibniz rule for $`(f, X; f, X; f', X')`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap)}`signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap`:
+  the Leibniz rule for $`(f, X; f', X'; f, X)`.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (the Morse cup product from Y-flow lines and its Leibniz rule).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over `ℤ`).
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over $`\mathbb{Z}`).
 -/
 
 public section
@@ -90,8 +98,8 @@ variable (hδ : 0 < δ) (hδ' : 0 < δ') (hr : r' = r + π / 4)
   (hX' : IsAdaptedPseudoGradient (circleCosTwo δ' r') X')
 
 include hδ' hr in
-/-- The minimum `q_i = r + π / 2 + i π` of `f` flows along `X'` to the minimum
-`q'_i = r' + π / 2 + i π` of `f'`, and to no other. -/
+/-- The minimum $`q_i = r + \pi / 2 + i \pi` of $`f` flows along {lean}`X'` to the minimum
+$`q'_i = r' + \pi / 2 + i \pi` of $`f'`, and to no other. -/
 private theorem circleCosTwoMin_mem_stableSet_circleCosTwoMin_iff (i l : Fin 2) :
     circleCosTwoMin r i ∈ hX'.flow.stableSet (circleCosTwoMin r' l) ↔ l = i := by
   have hπ := Real.pi_pos
@@ -102,8 +110,8 @@ private theorem circleCosTwoMin_mem_stableSet_circleCosTwoMin_iff (i l : Fin 2) 
   exact ⟨fun h' ↦ eq_of_mem_stableSet_circleCosTwoMin hX' h h', fun h' ↦ h' ▸ h⟩
 
 include hδ' hr in
-/-- The maximum `p_j = r + j π` of `f` flows along `X'` to the minimum `q'_{j + 1}` of `f'`, and to
-no other: it lies on the arc `(r' + (j - 1) π, r' + j π)`. -/
+/-- The maximum $`p_j = r + j \pi` of $`f` flows along {lean}`X'` to the minimum $`q'_{j + 1}` of
+$`f'`, and to no other: it lies on the arc $`(r' + (j - 1) \pi, r' + j \pi)`. -/
 private theorem circleCosTwoMax_mem_stableSet_circleCosTwoMin_iff (j l : Fin 2) :
     circleCosTwoMax r j ∈ hX'.flow.stableSet (circleCosTwoMin r' l) ↔ l = j + 1 := by
   have hπ := Real.pi_pos
@@ -126,8 +134,8 @@ private theorem circleCosTwoMax_mem_stableSet_circleCosTwoMin_iff (j l : Fin 2) 
   exact ⟨fun h' ↦ eq_of_mem_stableSet_circleCosTwoMin hX' h h', fun h' ↦ h' ▸ h⟩
 
 include hδ hr in
-/-- The maximum `p'_k = r' + k π` of `f'` comes along `X` from the maximum `p_k` of `f`, and from no
-other. -/
+/-- The maximum $`p'_k = r' + k \pi` of $`f'` comes along {lean}`X` from the maximum $`p_k` of $`f`,
+and from no other. -/
 private theorem rotatedMax_mem_unstableSet_circleCosTwoMax_iff (k j : Fin 2) :
     circleCosTwoMax r' k ∈ hX.flow.unstableSet (circleCosTwoMax r j) ↔ j = k := by
   subst hr
@@ -136,8 +144,8 @@ private theorem rotatedMax_mem_unstableSet_circleCosTwoMax_iff (k j : Fin 2) :
   exact ⟨fun h' ↦ eq_of_mem_unstableSet_circleCosTwoMax hX h h', fun h' ↦ h' ▸ h⟩
 
 include hδ hr in
-/-- The maximum `p'_k = r' + k π` of `f'` flows along `X` to the minimum `q_k` of `f`, and to no
-other. -/
+/-- The maximum $`p'_k = r' + k \pi` of $`f'` flows along {lean}`X` to the minimum $`q_k` of $`f`,
+and to no other. -/
 private theorem rotatedMax_mem_stableSet_circleCosTwoMin_iff (k i : Fin 2) :
     circleCosTwoMax r' k ∈ hX.flow.stableSet (circleCosTwoMin r i) ↔ i = k := by
   subst hr
@@ -150,9 +158,9 @@ private theorem rotatedMax_mem_stableSet_circleCosTwoMin_iff (k i : Fin 2) :
 variable (𝔬 : MorseOrientation (circleCosTwo δ r) X) (𝔬' : MorseOrientation (circleCosTwo δ' r') X')
 
 include hδ hδ' hr in
-/-- **`Δ (∂ p_j)` at `q_i ⊗ q'_l`.** Of the critical points in the boundary of the maximum `p_j`,
-only the minimum `q_i` reaches `q_i` along the first leaf, and it reaches `q'_l` along the second
-leaf exactly when `l = i`. -/
+/-- *$`\Delta (\partial p_j)` at $`q_i \otimes q'_l`.* Of the critical points in the boundary of the
+maximum $`p_j`, only the minimum $`q_i` reaches $`q_i` along the first leaf, and it reaches $`q'_l`
+along the second leaf exactly when $`l = i`. -/
 private theorem finsum_signedMorseBoundaryCoeff_mul_signedMorseDiagonalCoeff_circleCosTwo
     (j i l : Fin 2) :
     ∑ᶠ p', hX.signedMorseBoundaryCoeff 𝔬 (circleCosTwoMaxCrit δ r j) p' *
@@ -183,9 +191,9 @@ private theorem finsum_signedMorseBoundaryCoeff_mul_signedMorseDiagonalCoeff_cir
         rw [hmin, manifoldMorseIndex_circleCosTwoMinCrit hδ']; omega), mul_zero]
 
 include hδ hδ' hr in
-/-- **`(∂ ⊗ 1) (Δ p_j)` at `q_i ⊗ q'_l`.** The only Y-flow line from `p_j` whose first leaf ends at
-a maximum is the one with vertex `p_j`, and its second leaf ends at `q'_l` exactly when
-`l = j + 1`. -/
+/-- *$`(\partial \otimes 1) (\Delta p_j)` at $`q_i \otimes q'_l`.* The only Y-flow line from $`p_j`
+whose first leaf ends at a maximum is the one with vertex $`p_j`, and its second leaf ends at
+$`q'_l` exactly when $`l = j + 1`. -/
 private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_circleCosTwo_left
     (j i l : Fin 2) :
     ∑ᶠ q', hX.signedMorseDiagonalCoeff hX hX' 𝔬 𝔬 𝔬' (circleCosTwoMaxCrit δ r j) q'
@@ -218,9 +226,9 @@ private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_cir
     · rw [signedMorseDiagonalCoeff_eq_zero_of_manifoldMorseIndex_ne (by omega), zero_mul]
 
 include hδ hδ' hr in
-/-- **`(ε ⊗ ∂') (Δ p_j)` at `q_i ⊗ q'_l`.** The only Y-flow line from `p_j` to `q_i` whose second
-leaf ends at a maximum of `f'` is the one with vertex `p'_j`, which lies on the trajectory from
-`p_j` to `q_i` exactly when `i = j`. -/
+/-- *$`(\varepsilon \otimes \partial') (\Delta p_j)` at $`q_i \otimes q'_l`.* The only Y-flow line
+from $`p_j` to $`q_i` whose second leaf ends at a maximum of $`f'` is the one with vertex $`p'_j`,
+which lies on the trajectory from $`p_j` to $`q_i` exactly when $`i = j`. -/
 private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_circleCosTwo_right
     (j i l : Fin 2) :
     ∑ᶠ r'', hX.signedMorseDiagonalCoeff hX hX' 𝔬 𝔬 𝔬' (circleCosTwoMaxCrit δ r j)
@@ -263,8 +271,8 @@ private theorem finsum_signedMorseDiagonalCoeff_mul_signedMorseBoundaryCoeff_cir
 /-! ### The Leibniz rule -/
 
 include hδ hδ' hr in
-/-- The defect of the chain-map identity at a maximum `p_j` of the root and minima `q_i` and `q'_l`
-of the leaves vanishes. -/
+/-- The defect of the chain-map identity at a maximum $`p_j` of the root and minima $`q_i` and
+$`q'_l` of the leaves vanishes. -/
 private theorem signedMorseDiagonalDefect_eq_zero_circleCosTwoMaxCrit (j i l : Fin 2) :
     hX.signedMorseDiagonalDefect hX hX' 𝔬 𝔬 𝔬' (circleCosTwoMaxCrit δ r j)
       (circleCosTwoMinCrit δ r i) (circleCosTwoMinCrit δ' r' l) = 0 := by
@@ -301,10 +309,12 @@ private theorem signedMorseDiagonalDefect_eq_zero_circleCosTwoMaxCrit (j i l : F
     ring
 
 include hδ hδ' hr in
-/-- **The defects of the integral Morse diagonal of the circle vanish.** For the triple
-`(f, X; f, X; f', X')` with `f = δ cos (2 (θ - r))`, `f' = δ' cos (2 (θ - r'))`, `δ, δ' > 0` and
-`r' = r + π / 4`, and for all orientation data `𝔬` and `𝔬'`, the coefficient of `q ⊗ r''` in
-`Δ (∂ p) - (∂ ⊗ 1 + ε ⊗ ∂') (Δ p)` vanishes at all critical points `p`, `q` and `r''`. -/
+/-- *The defects of the integral Morse diagonal of the circle vanish.* For the triple
+$`(f, X; f, X; f', X')` with $`f = \delta \cos (2 (\theta - r))`,
+$`f' = \delta' \cos (2 (\theta - r'))`, $`\delta, \delta' > 0` and $`r' = r + \pi / 4`, and for all
+orientation data {lean}`𝔬` and {lean}`𝔬'`, the coefficient of $`q \otimes r''` in
+$`\Delta (\partial p) - (\partial \otimes 1 + \varepsilon \otimes \partial') (\Delta p)` vanishes at
+all critical points {lean}`p`, {lean}`q` and {lean}`r''`. -/
 theorem signedMorseDiagonalDefect_eq_zero_circleCosTwo
     (p q : criticalPoints 𝓘(ℝ) (circleCosTwo δ r))
     (r'' : criticalPoints 𝓘(ℝ) (circleCosTwo δ' r')) :
@@ -333,11 +343,13 @@ variable (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r)) (hf' : IsMorse 𝓘(ℝ) (
   (R : Type*) [CommRing R]
 
 include hδ hδ' hr in
-/-- **The Leibniz rule for the integral Morse diagonal of the circle.** For `f = δ cos (2 (θ - r))`
-and `f' = δ' cos (2 (θ - r'))` with `δ, δ' > 0` and `r' = r + π / 4`, every pair of adapted
-pseudo-gradients `X` and `X'` and all orientation data `𝔬` and `𝔬'`, the integral Morse diagonal
-`Δ` of `(f, X; f, X; f', X')` is a chain map for the Koszul differential,
-`Δ ∘ ∂ = (∂ ⊗ 1 + ε ⊗ ∂') ∘ Δ`, with coefficients in every commutative ring `R`. -/
+/-- *The Leibniz rule for the integral Morse diagonal of the circle.* For
+$`f = \delta \cos (2 (\theta - r))` and $`f' = \delta' \cos (2 (\theta - r'))` with
+$`\delta, \delta' > 0` and $`r' = r + \pi / 4`, every pair of adapted pseudo-gradients {lean}`X` and
+{lean}`X'` and all orientation data {lean}`𝔬` and {lean}`𝔬'`, the integral Morse diagonal $`\Delta`
+of $`(f, X; f, X; f', X')` is a chain map for the Koszul differential,
+$`\Delta \circ \partial = (\partial \otimes 1 + \varepsilon \otimes \partial') \circ \Delta`, with
+coefficients in every commutative ring {lean}`R`. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo :
     hX.signedMorseDiagonalMap hX hX' 𝔬 𝔬 𝔬' hf hf' R ∘ₗ hX.signedMorseBoundary 𝔬 hf R =
       ((hX.signedMorseBoundary 𝔬 hf R).rTensor (criticalPoints 𝓘(ℝ) (circleCosTwo δ' r') →₀ R) +
@@ -352,10 +364,11 @@ theorem signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo :
         Int.cast_zero]
 
 include hδ hδ' hr in
-/-- **The Leibniz rule for the integral Morse diagonal of the circle, with the leaves exchanged.**
-In the setting of `signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`, the integral
-Morse diagonal `Δ` of `(f, X; f', X'; f, X)` is a chain map for the Koszul differential,
-`Δ ∘ ∂ = (∂' ⊗ 1 + ε' ⊗ ∂) ∘ Δ`, with coefficients in every commutative ring `R`. -/
+/-- *The Leibniz rule for the integral Morse diagonal of the circle, with the leaves exchanged.* In
+the setting of {name}`signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo`, the integral
+Morse diagonal $`\Delta` of $`(f, X; f', X'; f, X)` is a chain map for the Koszul differential,
+$`\Delta \circ \partial = (\partial' \otimes 1 + \varepsilon' \otimes \partial) \circ \Delta`, with
+coefficients in every commutative ring {lean}`R`. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_circleCosTwo_swap :
     hX.signedMorseDiagonalMap hX' hX 𝔬 𝔬' 𝔬 hf' hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R =
       ((hX'.signedMorseBoundary 𝔬' hf' R).rTensor (criticalPoints 𝓘(ℝ) (circleCosTwo δ r) →₀ R) +

@@ -14,40 +14,49 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible manifold derivatives of composites
 
-If `f` has invertible manifold derivative at `x` and `g` has invertible manifold derivative at
-`f x`, then `g ∘ f` has invertible manifold derivative at `x`. No differentiability hypothesis is
-needed, since an invertible derivative forces differentiability
-(`mdifferentiableAt_of_isInvertible_mfderiv`), and no finite-dimensionality or smoothness of the
-manifolds is assumed. Precomposing with such an `f` also preserves criticality: for a map `g` into
-a normed space which is differentiable at `f x`, `d(g ∘ f)_x = 0` exactly when `dg_(f x) = 0`
-(`mvfderiv_comp_eq_zero_iff_of_isInvertible`).
+If $`f` has invertible manifold derivative at $`x` and $`g` has invertible manifold derivative at
+$`f(x)`, then $`g \circ f` has invertible manifold derivative at $`x`. No differentiability
+hypothesis is needed, since an invertible derivative forces differentiability
+({name}`mdifferentiableAt_of_isInvertible_mfderiv`), and no finite-dimensionality or smoothness of
+the manifolds is assumed. Precomposing with such an $`f` also preserves criticality: for a map $`g`
+into a normed space which is differentiable at $`f(x)`, $`d(g \circ f)_x = 0` exactly when
+$`dg_{f x} = 0`
+({forward (full := TauCeti.mvfderiv_comp_eq_zero_iff_of_isInvertible)}`mvfderiv_comp_eq_zero_iff_of_isInvertible`).
 
 If the target is modelled on a finite-dimensional space over a complete field and the source model
-has the same `Module.finrank`, a manifold derivative is invertible exactly when it is injective
-(`isInvertible_mfderiv_iff_injective`). An infinite-dimensional model has `finrank` zero, so the
-rank equality alone does not make the source model finite-dimensional; this follows instead from
-injectivity, since an injective derivative embeds the source model into the target model.
-Conversely to the first statement, if the middle manifold is modelled on a finite-dimensional
-space and the target model has the same `Module.finrank`, and a composite of differentiable maps
-has invertible manifold derivative, then so do both factors
-(`isInvertible_mfderiv_of_isInvertible_mfderiv_comp`); neither completeness of the field nor
-finite-dimensionality of the source or target model is assumed (the target is a quotient of the
-middle space).
+has the same {name}`Module.finrank`, a manifold derivative is invertible exactly when it is
+injective
+({forward (full := TauCeti.isInvertible_mfderiv_iff_injective)}`isInvertible_mfderiv_iff_injective`).
+An infinite-dimensional model has {name}`Module.finrank` zero, so the rank equality alone does not
+make the source model finite-dimensional; this follows instead from injectivity, since an injective
+derivative embeds the source model into the target model. Conversely to the first statement, if the
+middle manifold is modelled on a finite-dimensional space and the target model has the same
+{name}`Module.finrank`, and a composite of differentiable maps has invertible manifold derivative,
+then so do both factors
+({forward (full := TauCeti.isInvertible_mfderiv_of_isInvertible_mfderiv_comp)}`isInvertible_mfderiv_of_isInvertible_mfderiv_comp`);
+neither completeness of the field nor finite-dimensionality of the source or target model is assumed
+(the target is a quotient of the middle space).
 
 If the source is modelled on a finite-dimensional space over a complete field and the derivative
-carries a tangent basis `b` onto a basis `b'`, then it is the continuous linear equivalence mapping
-`b` to `b'` (`exists_coe_eq_mfderiv_of_basis`), so it is invertible
-(`isInvertible_mfderiv_of_basis`).
+carries a tangent basis $`b` onto a basis $`b'`, then it is the continuous linear equivalence
+mapping $`b` to $`b'`
+({forward (full := TauCeti.exists_coe_eq_mfderiv_of_basis)}`exists_coe_eq_mfderiv_of_basis`), so it
+is invertible
+({forward (full := TauCeti.isInvertible_mfderiv_of_basis)}`isInvertible_mfderiv_of_basis`).
 
-On a manifold without boundary, the inverse of an extended chart has invertible manifold
-derivative at every point of the chart target (`isInvertible_mfderiv_extChartAt_symm`).
+On a manifold without boundary, the inverse of an extended chart has invertible manifold derivative
+at every point of the chart target
+({forward (full := TauCeti.isInvertible_mfderiv_extChartAt_symm)}`isInvertible_mfderiv_extChartAt_symm`).
 
 A nonzero scalar derivative gives an invertible manifold derivative on the normed field
-(`HasDerivAt.isInvertible_mfderiv`).
+({forward}`HasDerivAt.isInvertible_mfderiv`).
 -/
 
 public section
@@ -70,8 +79,8 @@ theorem _root_.HasDerivAt.isInvertible_mfderiv {f : 𝕜 → 𝕜} {d x : 𝕜}
     (hf : HasDerivAt f d x) (hd : d ≠ 0) : (mfderiv 𝓘(𝕜) 𝓘(𝕜) f x).IsInvertible :=
   ⟨_, (hf.hasFDerivAt_equiv hd).hasMFDerivAt.mfderiv.symm⟩
 
-/-- A composite of maps with invertible manifold derivatives at `x` and `f x` has invertible
-manifold derivative at `x`. -/
+/-- A composite of maps with invertible manifold derivatives at {lean}`x` and {lean}`f x` has
+invertible manifold derivative at {lean}`x`. -/
 theorem isInvertible_mfderiv_comp {f : M → M'} {g : M' → M''} {x : M}
     (hdg : (mfderiv I' I'' g (f x)).IsInvertible) (hdf : (mfderiv I I' f x).IsInvertible) :
     (mfderiv I I'' (g ∘ f) x).IsInvertible := by
@@ -79,10 +88,12 @@ theorem isInvertible_mfderiv_comp {f : M → M'} {g : M' → M''} {x : M}
     (mdifferentiableAt_of_isInvertible_mfderiv hdf)]
   exact hdg.comp hdf
 
-/-- If `f` has invertible manifold derivative at `x` and `g` is a map into a normed space which is
-differentiable at `f x`, then the derivative of `g ∘ f` vanishes at `x` exactly when the derivative
-of `g` vanishes at `f x`. This is the manifold version of
-`TauCeti.fderiv_comp_eq_zero_iff_of_isInvertible`. -/
+/-- If {lean}`f` has invertible manifold derivative at {lean}`x` and {lean}`g` is a map into a
+normed space which is differentiable at {lean}`f x`, then the derivative of $`g \circ f` vanishes at
+{lean}`x` exactly when the derivative of {lean}`g` vanishes at {lean}`f x`. This is the manifold
+version of
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Comp")}`TauCeti.fderiv_comp_eq_zero_iff_of_isInvertible`.
+-/
 theorem mvfderiv_comp_eq_zero_iff_of_isInvertible {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {f : M → M'} {g : M' → F} {x : M}
     (hg : MDifferentiableAt I' 𝓘(𝕜, F) g (f x)) (hf : (mfderiv I I' f x).IsInvertible) :
@@ -93,10 +104,10 @@ theorem mvfderiv_comp_eq_zero_iff_of_isInvertible {F : Type*} [NormedAddCommGrou
   exact ContinuousLinearMap.comp_continuousLinearEquiv_eq_zero_iff _ e
 
 /-- If the target is modelled on a finite-dimensional space over a complete field and the source
-model has the same `Module.finrank`, a manifold derivative is invertible exactly when it is
+model has the same {name}`Module.finrank`, a manifold derivative is invertible exactly when it is
 injective; this is the manifold form of the operator criterion
-`ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq`. The source model need not be
-assumed finite-dimensional: an infinite-dimensional model has `finrank` zero, and
+{name}`ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq`. The source model need not be
+assumed finite-dimensional: an infinite-dimensional model has {name}`Module.finrank` zero, and
 finite-dimensionality of the source follows from injectivity, which embeds the source model into
 the target model, not from the rank equality alone. -/
 theorem isInvertible_mfderiv_iff_injective [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E']
@@ -106,11 +117,11 @@ theorem isInvertible_mfderiv_iff_injective [CompleteSpace 𝕜] [FiniteDimension
   ContinuousLinearMap.isInvertible_iff_injective_of_finrank_eq hdim
 
 /-- Between manifolds whose middle model is finite-dimensional and whose target model has the same
-`Module.finrank`, if a composite of differentiable maps has invertible manifold derivative, then so
-do both factors. The source and target models need not be assumed finite-dimensional (the target
-is a quotient of the middle space), and the field need not be complete. This specialises
-`ContinuousLinearMap.isInvertible_comp_iff_of_injective_left`: the rank equality makes the
-surjective derivative of `g` injective. -/
+{name}`Module.finrank`, if a composite of differentiable maps has invertible manifold derivative,
+then so do both factors. The source and target models need not be assumed finite-dimensional (the
+target is a quotient of the middle space), and the field need not be complete. This specialises
+{name}`ContinuousLinearMap.isInvertible_comp_iff_of_injective_left`: the rank equality makes the
+surjective derivative of {lean}`g` injective. -/
 theorem isInvertible_mfderiv_of_isInvertible_mfderiv_comp
     [FiniteDimensional 𝕜 E']
     {f : M → M'} {g : M' → M''} {x : M}
@@ -133,9 +144,10 @@ theorem isInvertible_mfderiv_of_isInvertible_mfderiv_comp
       (f := (g' : TangentSpace I' (f x) →ₗ[𝕜] TangentSpace I'' (g (f x)))) hdim').2 hsurj
   exact (ContinuousLinearMap.isInvertible_comp_iff_of_injective_left hinj).1 h
 
-/-- If the source is modelled on a finite-dimensional space over a complete field and the
-derivative at `x` carries a basis `b` of the tangent space at `x` to a basis `b'` of the tangent
-space at `f x`, then the derivative is a continuous linear equivalence mapping `b` to `b'`. -/
+/-- If the source is modelled on a finite-dimensional space over a complete field and the derivative
+at {lean}`x` carries a basis {lean}`b` of the tangent space at {lean}`x` to a basis {lean}`b'` of
+the tangent space at {lean}`f x`, then the derivative is a continuous linear equivalence mapping
+{lean}`b` to {lean}`b'`. -/
 theorem exists_coe_eq_mfderiv_of_basis [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] {ι : Type*}
     {f : M → M'} {x : M} (b : Module.Basis ι 𝕜 (TangentSpace I x))
     (b' : Module.Basis ι 𝕜 (TangentSpace I' (f x))) (hbb' : ∀ i, mfderiv I I' f x (b i) = b' i) :
@@ -147,9 +159,9 @@ theorem exists_coe_eq_mfderiv_of_basis [CompleteSpace 𝕜] [FiniteDimensional �
   · simp [Module.Basis.equiv_apply, hbb']
   · simp
 
-/-- If the source is modelled on a finite-dimensional space over a complete field and the
-derivative at `x` carries a basis `b` of the tangent space at `x` to a basis `b'` of the tangent
-space at `f x`, then it is invertible. -/
+/-- If the source is modelled on a finite-dimensional space over a complete field and the derivative
+at {lean}`x` carries a basis {lean}`b` of the tangent space at {lean}`x` to a basis {lean}`b'` of
+the tangent space at {lean}`f x`, then it is invertible. -/
 theorem isInvertible_mfderiv_of_basis [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] {ι : Type*}
     {f : M → M'} {x : M} (b : Module.Basis ι 𝕜 (TangentSpace I x))
     (b' : Module.Basis ι 𝕜 (TangentSpace I' (f x))) (hbb' : ∀ i, mfderiv I I' f x (b i) = b' i) :
@@ -159,8 +171,8 @@ theorem isInvertible_mfderiv_of_basis [CompleteSpace 𝕜] [FiniteDimensional �
 
 /-- On a manifold without boundary, the inverse of an extended chart has invertible manifold
 derivative at every point of the chart target. This is the boundaryless form of Mathlib's
-`isInvertible_mfderivWithin_extChartAt_symm`; in particular the inverse chart is differentiable
-there (`mdifferentiableAt_of_isInvertible_mfderiv`). -/
+{name}`isInvertible_mfderivWithin_extChartAt_symm`; in particular the inverse chart is
+differentiable there ({name}`mdifferentiableAt_of_isInvertible_mfderiv`). -/
 theorem isInvertible_mfderiv_extChartAt_symm [I.Boundaryless] [IsManifold I 1 M] {x : M} {y : E}
     (hy : y ∈ (extChartAt I x).target) :
     (mfderiv 𝓘(𝕜, E) I (extChartAt I x).symm y).IsInvertible := by

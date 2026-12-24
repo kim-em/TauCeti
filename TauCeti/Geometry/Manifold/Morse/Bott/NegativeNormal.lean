@@ -11,67 +11,71 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Splitting
 import TauCeti.LinearAlgebra.Projection
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local negative normal projections and normal forms of a Morse–Bott submanifold
 
-Let `i : S → M` be a nondegenerate critical submanifold of a function `f`. At each point of `S`
+Let $`i : S \to M` be a nondegenerate critical submanifold of a function $`f`. At each point of $`S`
 the normal Hessian is a nondegenerate symmetric bilinear form on the normal space, whose negative
-index of inertia is the Morse index of `f` at `i s`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.sigNeg_normalHessian`). Given a fibre
+index of inertia is the Morse index of $`f` at $`i(s)`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.sigNeg_normalHessian`). Given a fibre
 metric on the normal bundle, the normal space therefore splits, orthogonally for the metric and for
-the normal Hessian, into a **negative normal space**, on which the normal Hessian is negative
+the normal Hessian, into a *negative normal space*, on which the normal Hessian is negative
 definite, and a positive normal space, on which it is positive definite. The negative normal
 spaces are the fibres of the negative normal bundle along which the negative disc bundle of the
 critical submanifold is attached.
 
 This file shows that these splittings vary smoothly. In the preferred normal-bundle trivialization
-at any point `s₀`, with fibre model `P`, write the fibre metric as a `C^k` family `G` of positive
-definite bilinear forms on `P`. Then the projections onto the negative normal spaces along the
-positive ones form a `C^k` family of operators on `P` over the base set of the trivialization (or
-the part of it where `G` is given). Their ranges and kernels are the negative and positive
-relative spectral subspaces of the normal Hessian, read in the trivialization, with respect to `G`
-(`LinearMap.BilinForm.relativeSpectralSubspace`); their ranks are the Morse indices of `f` and
-their nullities those of `-f`. The projections come from the real-analytic family of relative
-spectral projections `TauCeti.exists_contDiffOn_range_eq_relativeSpectralSubspace`, applied to the
-normal Hessian, which is a `C^k` family of nondegenerate forms in these coordinates
-(`exists_contMDiffOn_normalHessian_normalSpaceTrivialization`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`).
-No eigenbasis of the normal Hessian is chosen, so no smoothly varying eigenvectors are needed, and
-`P` needs no inner product.
+at any point $`s_0`, with fibre model $`P`, write the fibre metric as a $`C^k` family $`G` of
+positive definite bilinear forms on $`P`. Then the projections onto the negative normal spaces along
+the positive ones form a $`C^k` family of operators on $`P` over the base set of the trivialization
+(or the part of it where $`G` is given). Their ranges and kernels are the negative and positive
+relative spectral subspaces of the normal Hessian, read in the trivialization, with respect to $`G`
+({name}`LinearMap.BilinForm.relativeSpectralSubspace`); their ranks are the Morse indices of $`f`
+and their nullities those of $`-f`. The projections come from the real-analytic family of relative
+spectral projections {name}`TauCeti.exists_contDiffOn_range_eq_relativeSpectralSubspace`, applied to
+the normal Hessian, which is a $`C^k` family of nondegenerate forms in these coordinates
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalSpaceTrivialization)}`exists_contMDiffOn_normalHessian_normalSpaceTrivialization`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). No eigenbasis
+of the normal Hessian is chosen, so no smoothly varying eigenvectors are needed, and $`P` needs no
+inner product.
 
-The same coordinates also bring the normal Hessian to normal form. There is a `C^k` family of
-invertible operators on `P` preserving the negative and positive relative spectral subspaces which
-carries the normal Hessian to `-G` on the first and to `G` on the second, so to the
-positive-minus-negative fibre quadratic form `G (u⁺, u⁺) - G (u⁻, u⁻)`. It comes from the
-canonical normalizing transport `ContinuousLinearMap.normalizingTransport` through
-`TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`.
+The same coordinates also bring the normal Hessian to normal form. There is a $`C^k` family of
+invertible operators on $`P` preserving the negative and positive relative spectral subspaces which
+carries the normal Hessian to $`-G` on the first and to $`G` on the second, so to the
+positive-minus-negative fibre quadratic form $`G (u^+, u^+) - G (u^-, u^-)`. It comes from the
+canonical normalizing transport {name}`ContinuousLinearMap.normalizingTransport` through
+{name}`TauCeti.exists_contDiffOn_apply_eq_of_mem_relativeSpectralSubspace`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_contMDiffOn_relativeNegativeSpectralProjection`: in each normal-bundle
-  trivialization, the projections onto the negative normal spaces of a Morse–Bott submanifold
-  relative to a `C^k` fibre metric form a `C^k` family, of rank the Morse index; their ranges and
-  kernels are the negative and positive relative spectral subspaces.
-* `exists_contMDiffOn_normalHessian_normalization`: in each normal-bundle trivialization, a `C^k`
-  family of invertible operators carries the normal Hessian to the positive-minus-negative fibre
-  quadratic form of a `C^k` fibre metric, and is determined by its listed properties.
-* `normalSpaceTrivialization_symm_negativeSpectralProjection_apply`: in a normal-bundle
-  trivialization, the negative spectral projection of the normal Hessian relative to a fibre
-  metric `g` reads the projection onto the negative normal space for `g`
-  (`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`) along the positive normal
-  space for `g`.
-* `exists_contMDiffOn_negativeNormalProjection`: these projections form a `C^k` family in
-  each normal-bundle trivialization, whose ranges and kernels read the negative and positive
-  normal spaces.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_relativeNegativeSpectralProjection)}`exists_contMDiffOn_relativeNegativeSpectralProjection`:
+  in each normal-bundle trivialization, the projections onto the negative normal spaces of a
+  Morse–Bott submanifold relative to a $`C^k` fibre metric form a $`C^k` family, of rank the Morse
+  index; their ranges and kernels are the negative and positive relative spectral subspaces.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_normalHessian_normalization)}`exists_contMDiffOn_normalHessian_normalization`:
+  in each normal-bundle trivialization, a $`C^k` family of invertible operators carries the normal
+  Hessian to the positive-minus-negative fibre quadratic form of a $`C^k` fibre metric, and is
+  determined by its listed properties.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalSpaceTrivialization_symm_negativeSpectralProjection_apply)}`normalSpaceTrivialization_symm_negativeSpectralProjection_apply`:
+  in a normal-bundle trivialization, the negative spectral projection of the normal Hessian relative
+  to a fibre metric $`g` reads the projection onto the negative normal space for $`g`
+  ({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeNormalSpace`) along the positive
+  normal space for $`g`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_contMDiffOn_negativeNormalProjection)}`exists_contMDiffOn_negativeNormalProjection`:
+  these projections form a $`C^k` family in each normal-bundle trivialization, whose ranges and
+  kernels read the negative and positive normal spaces.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.1.
 -/
 
@@ -95,11 +99,11 @@ section NormedSpace
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- The normal Hessian in the preferred normal-bundle trivialization `e` at `s₀`: a family `Q` of
-symmetric nondegenerate forms on `P` which reads the normal Hessian in the coordinates of `e`, and
-such that every real analytic function `Φ` of a symmetric nondegenerate form and a positive
-definite symmetric form, evaluated at `(Q s, G s)`, is a `C^k` family over the intersection of `U`
-with the base set of `e`. -/
+/-- The normal Hessian in the preferred normal-bundle trivialization $`e` at {lean}`s₀`: a family
+$`Q` of symmetric nondegenerate forms on {lean}`P` which reads the normal Hessian in the coordinates
+of $`e`, and such that every real analytic function $`\Phi` of a symmetric nondegenerate form and a
+positive definite symmetric form, evaluated at $`(Q(s), G(s))`, is a $`C^k` family over the
+intersection of {lean}`U` with the base set of $`e`. -/
 private theorem exists_normalHessian_normalSpaceTrivialization_contMDiffOn {k : ℕ∞ω}
     [IsManifold I (k + 2) M] (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -143,17 +147,18 @@ private theorem exists_normalHessian_normalSpaceTrivialization_contMDiffOn {k : 
   rw [ContinuousLinearMap.toBilinForm_apply, LinearMap.compl₁₂_apply, e.symmₗ_apply hs.2,
     e.symmₗ_apply hs.2, hN]
 
-/-- **The negative normal projections of a Morse–Bott submanifold are smooth.** Let `i` be a
-nondegenerate critical submanifold of `f`, with `f` of class `C^{k+2}` along it and `k ≤ n`, and
-let `G` be a `C^k` family of symmetric positive definite bilinear forms on the fibre model `P` over
-a set `U`, for instance a fibre metric on the normal bundle read in the preferred normal-bundle
-trivialization `e` at `s₀`. Write `N s u v` for the normal Hessian at `s` of the normal vectors
-with coordinates `u` and `v`. Then there is a `C^k` family `p` of operators on `P` over the
-intersection of `U` with the base set of `e` such that each `p s` is a projection whose range and
-kernel are the negative and positive relative spectral subspaces of `N s` with respect to `G s`.
-They are orthogonal for both `G s` and `N s`, with `N s` negative definite on the range and
-positive definite on the kernel. The rank of `p s` is the Morse index of `f` at `i s`, and its
-nullity is the Morse index of `-f`. -/
+/-- *The negative normal projections of a Morse–Bott submanifold are smooth.* Let {lean}`i` be a
+nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` along it and
+$`k \le n`, and let {lean}`G` be a $`C^k` family of symmetric positive definite bilinear forms on
+the fibre model {lean}`P` over a set {lean}`U`, for instance a fibre metric on the normal bundle
+read in the preferred normal-bundle trivialization $`e` at {lean}`s₀`. Write $`N(s)(u, v)` for the
+normal Hessian at $`s` of the normal vectors with coordinates $`u` and $`v`. Then there is a $`C^k`
+family $`p` of operators on {lean}`P` over the intersection of {lean}`U` with the base set of $`e`
+such that each $`p(s)` is a projection whose range and kernel are the negative and positive relative
+spectral subspaces of $`N(s)` with respect to $`G(s)`. They are orthogonal for both $`G(s)` and
+$`N(s)`, with $`N(s)` negative definite on the range and positive definite on the kernel. The rank
+of $`p(s)` is the Morse index of {lean}`f` at $`i(s)`, and its nullity is the Morse index of $`-f`.
+-/
 theorem exists_contMDiffOn_relativeNegativeSpectralProjection {k : ℕ∞ω}
     [IsManifold I (k + 2) M] (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -222,21 +227,22 @@ theorem exists_contMDiffOn_relativeNegativeSpectralProjection {k : ℕ∞ω}
   · rw [hker, LinearMap.BilinForm.finrank_relativeSpectralSubspace_Ioi hGs hGp hQs,
       QuadraticMap.Equivalent.sigPos_eq ⟨L⟩, h.sigPos_normalHessian hn s]
 
-/-- **The normal Hessian of a Morse–Bott submanifold in normal form.** Let `i` be a nondegenerate
-critical submanifold of `f`, with `f` of class `C^{k+2}` along it and `k ≤ n`, and let `G` be a
-`C^k` family of symmetric positive definite bilinear forms on the fibre model `P` over a set `U`,
-for instance a fibre metric on the normal bundle read in the preferred normal-bundle
-trivialization `e` at `s₀`. Write `N s u v` for the normal Hessian at `s` of the normal vectors
-with coordinates `u` and `v`. Then there is a `C^k` family `Ψ` of invertible operators on `P` over
-the intersection of `U` with the base set of `e`, each self-adjoint and positive definite for
-`G s` and self-adjoint for `N s`, which maps the negative and the positive relative spectral
-subspaces of `N s` with respect to `G s` into themselves, and carries `N s` to `-G s` on the
-negative one and to `G s` on the positive one. Since these subspaces are complementary and
-orthogonal for both `G s` and `N s`, this reads `N s (Ψ s w) (Ψ s w) = G s (w⁺, w⁺) - G s (w⁻, w⁻)`
-for `w = w⁻ + w⁺`: in the coordinates `w = (Ψ s)⁻¹ u` the normal Hessian is the
-positive-minus-negative fibre quadratic form. These properties determine each `Ψ s`: any operator
-`L` on `P` with them, even without self-adjointness for `G s` and with positive definiteness
-weakened to `0 ≤ G s (L u) u`, is `Ψ s`. -/
+/-- *The normal Hessian of a Morse–Bott submanifold in normal form.* Let {lean}`i` be a
+nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` along it and
+$`k \le n`, and let {lean}`G` be a $`C^k` family of symmetric positive definite bilinear forms on
+the fibre model {lean}`P` over a set {lean}`U`, for instance a fibre metric on the normal bundle
+read in the preferred normal-bundle trivialization $`e` at {lean}`s₀`. Write $`N(s)(u, v)` for the
+normal Hessian at $`s` of the normal vectors with coordinates $`u` and $`v`. Then there is a $`C^k`
+family $`\Psi` of invertible operators on {lean}`P` over the intersection of {lean}`U` with the base
+set of $`e`, each self-adjoint and positive definite for $`G(s)` and self-adjoint for $`N(s)`, which
+maps the negative and the positive relative spectral subspaces of $`N(s)` with respect to $`G(s)`
+into themselves, and carries $`N(s)` to $`-G(s)` on the negative one and to $`G(s)` on the positive
+one. Since these subspaces are complementary and orthogonal for both $`G(s)` and $`N(s)`, this reads
+$`N(s)(\Psi(s)(w), \Psi(s)(w)) = G(s)(w^+, w^+) - G(s)(w^-, w^-)` for $`w = w^- + w^+`: in the
+coordinates $`w = (\Psi s)^{-1} u` the normal Hessian is the positive-minus-negative fibre quadratic
+form. These properties determine each $`\Psi s`: any operator $`L` on {lean}`P` with them, even
+without self-adjointness for $`G(s)` and with positive definiteness weakened to
+$`0 \le G(s)(L(u), u)`, is $`\Psi s`. -/
 theorem exists_contMDiffOn_normalHessian_normalization {k : ℕ∞ω} [IsManifold I (k + 2) M]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -309,9 +315,9 @@ theorem exists_contMDiffOn_normalHessian_normalization {k : ℕ∞ω} [IsManifol
     exact hposL' u hu
 
 omit [FiniteDimensional ℝ E'] [IsManifold J 1 S] [FiniteDimensional ℝ P] in
-/-- A linear map into a normal space that carries the range and kernel of an idempotent `p` into
-the negative and positive normal spaces for `g` intertwines `p` with the projection onto the
-negative normal space along the positive one. -/
+/-- A linear map into a normal space that carries the range and kernel of an idempotent {lean}`p`
+into the negative and positive normal spaces for {lean}`g` intertwines {lean}`p` with the projection
+onto the negative normal space along the positive one. -/
 private theorem apply_eq_negativeNormalProjection_of_isIdempotentElem [IsManifold I 2 M]
     (h : i.IsNondegenerateCriticalSubmanifold f)
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
@@ -324,16 +330,17 @@ private theorem apply_eq_negativeNormalProjection_of_isIdempotentElem [IsManifol
   rw [← h.negativeNormalProjection_def hn g s, ← LinearMap.IsIdempotentElem.eq_projection hp] at hφ
   exact hφ.symm
 
-/-- **The projections onto the negative normal spaces are `C^k` in a normal-bundle
-trivialization.** Let `i` be a nondegenerate critical submanifold of `f`, with `f` of class
-`C^{k+2}` along it and `k ≤ n`, and let `g` be a fibre metric on its normal spaces, read in the
-preferred normal-bundle trivialization `e` at `s₀` as a `C^k` family `G` of bilinear forms on the
-fibre model `P` over a set `U`. Then over the intersection of `U` with the base set of `e` there is
-a `C^k` family `p` of projections of `P` whose ranges and kernels read, through `e`, the negative
-and positive normal spaces for `g`, and which reads the projection of the normal spaces onto the
-negative normal spaces for `g` along the positive normal spaces for `g`. The rank of `p s` is the
-Morse index of `f` at `i s`, and its nullity is the Morse index of `-f`. This identifies the family
-of `exists_contMDiffOn_relativeNegativeSpectralProjection` for the fibre metric `g`. -/
+/-- *The projections onto the negative normal spaces are $`C^k` in a normal-bundle trivialization.*
+Let {lean}`i` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class
+$`C^{k+2}` along it and $`k \le n`, and let {lean}`g` be a fibre metric on its normal spaces, read
+in the preferred normal-bundle trivialization $`e` at {lean}`s₀` as a $`C^k` family {lean}`G` of
+bilinear forms on the fibre model {lean}`P` over a set {lean}`U`. Then over the intersection of
+{lean}`U` with the base set of $`e` there is a $`C^k` family $`p` of projections of {lean}`P` whose
+ranges and kernels read, through $`e`, the negative and positive normal spaces for {lean}`g`, and
+which reads the projection of the normal spaces onto the negative normal spaces for {lean}`g` along
+the positive normal spaces for {lean}`g`. The rank of $`p(s)` is the Morse index of {lean}`f` at
+$`i(s)`, and its nullity is the Morse index of $`-f`. This identifies the family of
+{name}`exists_contMDiffOn_relativeNegativeSpectralProjection` for the fibre metric {lean}`g`. -/
 theorem exists_contMDiffOn_negativeNormalProjection {k : ℕ∞ω} [IsManifold I (k + 2) M]
     (h : i.IsNondegenerateCriticalSubmanifold f)
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
@@ -399,11 +406,12 @@ section InnerProductSpace
 
 variable {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P] [FiniteDimensional ℝ P]
 
-/-- **The negative spectral projection in a normal-bundle trivialization.** Let `Q` be the normal
-Hessian of a Morse–Bott submanifold at `s`, read in the preferred normal-bundle trivialization `e`
-at `s₀`, and let `G` be a fibre metric `g` read in `e`. Then the negative spectral projection of
-`Q` relative to `G` reads, through `e`, the projection of the normal space onto the negative normal
-space for `g` along the positive normal space for `g`. -/
+/-- *The negative spectral projection in a normal-bundle trivialization.* Let {lean}`Q` be the
+normal Hessian of a Morse–Bott submanifold at {lean}`s`, read in the preferred normal-bundle
+trivialization $`e` at {lean}`s₀`, and let {lean}`G` be a fibre metric {lean}`g` read in $`e`. Then
+the negative spectral projection of {lean}`Q` relative to {lean}`G` reads, through $`e`, the
+projection of the normal space onto the negative normal space for {lean}`g` along the positive
+normal space for {lean}`g`. -/
 theorem normalSpaceTrivialization_symm_negativeSpectralProjection_apply [IsManifold I 2 M]
     (h : i.IsNondegenerateCriticalSubmanifold f)
         (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)

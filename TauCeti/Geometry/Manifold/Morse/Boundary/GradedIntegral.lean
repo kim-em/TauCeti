@@ -8,72 +8,82 @@ module
 public import TauCeti.Data.Finsupp.MapDomain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ChainComplex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded integral Morse boundary
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f`, and `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable manifolds. The
-integral Morse boundary `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` is an endomorphism
-of the free `R`-module on all critical points. The integral Morse chain group of degree `n` is
-the free `R`-module `C_n` on the critical points of index `n`, and this file defines the
-**differential of degree `-1`**
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f`, and $`𝔬` a choice of orientations of the unstable manifolds (a
+{name}`TauCeti.MorseOrientation` of $`f` and $`X`). The integral Morse boundary {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` is an endomorphism of the
+free $`R`-module on all critical points. The integral Morse chain group of degree $`n` is the free
+$`R`-module $`C_n` on the critical points of index $`n`, and this file defines the *differential of
+degree $`-1`*
 
-`∂ₙ : C_{n+1} → C_n`
+$`\partial_n : C_{n+1} \to C_n`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt`), sending a critical point `p` of index
-`n + 1` to the sum of the critical points `q` of index `n`, each weighted by the signed count of the
-trajectories from `p` to `q`. It is the integral counterpart of the graded mod-two boundary
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryAt`, with coefficients in any ring.
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt`), sending a critical point $`p` of
+index $`n + 1` to the sum of the critical points $`q` of index $`n`, each weighted by the signed
+count of the trajectories from $`p` to $`q`. It is the integral counterpart of the graded mod-two
+boundary {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryAt`, with coefficients in
+any ring.
 
-Including the graded chains into all chains intertwines `∂ₙ` with the total boundary
-(`TauCeti.IsAdaptedPseudoGradient.mapDomain_signedMorseBoundaryAt`), because the total boundary
-lowers the index by one. Consequently the graded differentials compose to zero in every degree
-exactly when the total boundary squares to zero
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff`).
-Under the Morse–Smale condition this happens exactly when the signed counts of the broken
-index-two trajectories vanish
-(`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`); once they do, the graded differentials are the differentials
-of the integral Morse chain complex.
+Including the graded chains into all chains intertwines $`\partial_n` with the total boundary
+({forward}`TauCeti.IsAdaptedPseudoGradient.mapDomain_signedMorseBoundaryAt`), because the total
+boundary lowers the index by one. Consequently the graded differentials compose to zero in every
+degree exactly when the total boundary squares to zero
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff`).
+Under the Morse–Smale condition this happens exactly when the signed counts of the broken index-two
+trajectories vanish
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Sign")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`); once they do, the graded differentials
+are the differentials of the integral Morse chain complex.
 
 The graded differential inherits the properties of the total boundary.
 
-* **Change of coefficients.** An additive map of coefficients, for instance a ring homomorphism,
-  intertwines the differentials (`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundaryAt`).
-  With coefficients in `ZMod 2` and under the Morse–Smale condition, the differential is the
-  mod-two differential, whatever the orientations
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryAt_eq_morseBoundaryAt`).
-* **Change of orientations.** Reversing the orientations at the critical points of a set `S`
-  conjugates each differential by the involutions of the graded chains negating the coefficients
-  of the points of `S` (`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_reverse`), so the
-  differentials for any two choices of orientations in the same Morse charts are isomorphic.
-* **A unique minimum.** Under the Morse–Smale condition, if `f` has at most one critical point of
-  index `0`, the differential from degree `1` to degree `0` vanishes
-  (`IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero` in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
+* *Change of coefficients.* An additive map of coefficients, for instance a ring homomorphism,
+  intertwines the differentials
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundaryAt`). With coefficients in
+  {lean}`ZMod 2` and under the Morse–Smale condition, the differential is the mod-two differential,
+  whatever the orientations
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryAt_eq_morseBoundaryAt`).
+* *Change of orientations.* Reversing the orientations at the critical points of a set $`S`
+  conjugates each differential by the involutions of the graded chains negating the coefficients of
+  the points of $`S` ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_reverse`), so
+  the differentials for any two choices of orientations in the same Morse charts are isomorphic.
+* *A unique minimum.* Under the Morse–Smale condition, if $`f` has at most one critical point of
+  index $`0`, the differential from degree $`1` to degree $`0` vanishes
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero`
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseBoundaryAt`: the integral Morse differential from index `n + 1` to index `n`, with
-  coefficients in a ring `R`.
-* `mapDomain_signedMorseBoundaryAt`, `signedMorseBoundaryAt_subtypeDomain`: the graded
-  differential is the restriction of the total boundary.
-* `signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff`: the graded differentials
-  compose to zero in every degree exactly when the total boundary squares to zero.
-* `mapRange_signedMorseBoundaryAt`, `IsMorseSmale.signedMorseBoundaryAt_eq_morseBoundaryAt`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt)}`signedMorseBoundaryAt`:
+  the integral Morse differential from index $`n + 1` to index $`n`, with coefficients in a ring
+  $`R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mapDomain_signedMorseBoundaryAt)}`mapDomain_signedMorseBoundaryAt`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_subtypeDomain)}`signedMorseBoundaryAt_subtypeDomain`:
+  the graded differential is the restriction of the total boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff)}`signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff`:
+  the graded differentials compose to zero in every degree exactly when the total boundary squares
+  to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundaryAt)}`mapRange_signedMorseBoundaryAt`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryAt_eq_morseBoundaryAt)}`IsMorseSmale.signedMorseBoundaryAt_eq_morseBoundaryAt`:
   change of coefficients and the mod-two reduction.
-* `signedMorseBoundaryAt_reverse`: change of orientations.
-* `IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero`: with a unique minimum,
-  the differential in degree `1` vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_reverse)}`signedMorseBoundaryAt_reverse`:
+  change of orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero`:
+  with a unique minimum, the differential in degree $`1` vanishes.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -94,12 +104,12 @@ namespace IsAdaptedPseudoGradient
 variable (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X)
   (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **The graded integral Morse boundary.** The `R`-linear map from the free module on the
-critical points of index `n + 1` to the free module on the critical points of index `n` sending
-`p` to the sum of the critical points `q` of index `n`, each weighted by the boundary coefficient
-`signedMorseBoundaryCoeff`. When `X` is Morse–Smale this weight is the number of trajectories from
-`p` to `q` counted with their signs, and for `R = ℤ` this is the integral Morse differential of
-degree `-1`. -/
+/-- *The graded integral Morse boundary.* The {lean}`R`-linear map from the free module on the
+critical points of index $`n + 1` to the free module on the critical points of index {lean}`n`
+sending $`p` to the sum of the critical points $`q` of index {lean}`n`, each weighted by the
+boundary coefficient {name}`signedMorseBoundaryCoeff`. When {lean}`X` is Morse–Smale this weight is
+the number of trajectories from $`p` to $`q` counted with their signs, and for $`R = \mathbb{Z}`
+this is the integral Morse differential of degree $`-1`. -/
 noncomputable def signedMorseBoundaryAt (R : Type*) [Ring R] (n : ℕ) :
     ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R) →ₗ[R]
       ({q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = n} →₀ R) :=
@@ -108,9 +118,9 @@ noncomputable def signedMorseBoundaryAt (R : Type*) [Ring R] (n : ℕ) :
 
 variable {hX 𝔬} {R : Type*} [Ring R] {n : ℕ}
 
-/-- The coefficient of `q` in the graded boundary of a chain `c` is the sum over the critical
-points `p` of index `n + 1` of `c p` times the boundary coefficient of `q` in the boundary of
-`p`. -/
+/-- The coefficient of {lean}`q` in the graded boundary of a chain {lean}`c` is the sum over the
+critical points $`p` of index $`n + 1` of $`c(p)` times the boundary coefficient of {lean}`q` in the
+boundary of $`p`. -/
 theorem signedMorseBoundaryAt_apply
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R)
     (q : {q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = n}) :
@@ -119,8 +129,8 @@ theorem signedMorseBoundaryAt_apply
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_apply _ c q
 
-/-- The coefficient of `q` in the graded boundary of `a • p` is `a` times the boundary coefficient
-of `q` in the boundary of `p`. -/
+/-- The coefficient of {lean}`q` in the graded boundary of $`a \cdot p` is {lean}`a` times the
+boundary coefficient of {lean}`q` in the boundary of {lean}`p`. -/
 @[simp]
 theorem signedMorseBoundaryAt_single_apply
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1}) (a : R)
@@ -130,10 +140,10 @@ theorem signedMorseBoundaryAt_single_apply
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.intMatrixMap_single_apply _ p a q
 
-/-- **An integral cochain on a graded boundary.** The value of an additive map `a` from the integral
-chains of index `n` to `R` on the graded boundary of a critical point `p` of index `n + 1` is the
-sum over the critical points `q` of index `n` of the value of `a` at `q` times the boundary
-coefficient from `p` to `q`. -/
+/-- *An integral cochain on a graded boundary.* The value of an additive map {lean}`a` from the
+integral chains of index {lean}`n` to {lean}`R` on the graded boundary of a critical point {lean}`p`
+of index $`n + 1` is the sum over the critical points $`q` of index {lean}`n` of the value of
+{lean}`a` at $`q` times the boundary coefficient from {lean}`p` to $`q`. -/
 theorem apply_signedMorseBoundaryAt_single
     (a : ({q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = n} →₀ ℤ) →ₗ[ℤ] R)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1}) :
@@ -147,9 +157,10 @@ theorem apply_signedMorseBoundaryAt_single
   rw [signedMorseBoundaryAt_single_apply, one_mul, Int.cast_id, ← Finsupp.smul_single_one,
     map_zsmul, zsmul_eq_mul']
 
-/-- **The graded and total boundaries agree.** Including the chains of index `n + 1` and of index
-`n` into all Morse chains intertwines the graded boundary with the total boundary
-`signedMorseBoundary`: the boundary of a chain of index `n + 1` is a chain of index `n`. -/
+/-- *The graded and total boundaries agree.* Including the chains of index $`n + 1` and of index
+{lean}`n` into all Morse chains intertwines the graded boundary with the total boundary
+{name}`signedMorseBoundary`: the boundary of a chain of index $`n + 1` is a chain of index
+{lean}`n`. -/
 @[simp]
 theorem mapDomain_signedMorseBoundaryAt
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R) :
@@ -168,9 +179,9 @@ theorem mapDomain_signedMorseBoundaryAt
     rw [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one (by grind), Int.cast_zero,
       mul_zero]
 
-/-- **Restricting to an index intertwines the total and graded boundaries.** The part of index `n`
-of the total boundary `signedMorseBoundary` of a chain is the graded boundary of its part of index
-`n + 1`: the total boundary lowers the index by exactly one. -/
+/-- *Restricting to an index intertwines the total and graded boundaries.* The part of index
+{lean}`n` of the total boundary {name}`signedMorseBoundary` of a chain is the graded boundary of its
+part of index $`n + 1`: the total boundary lowers the index by exactly one. -/
 @[simp]
 theorem signedMorseBoundaryAt_subtypeDomain (c : criticalPoints 𝓘(ℝ, E) f →₀ R) :
     hX.signedMorseBoundaryAt 𝔬 hf R n (c.subtypeDomain fun p : criticalPoints 𝓘(ℝ, E) f ↦
@@ -193,12 +204,12 @@ theorem signedMorseBoundaryAt_subtypeDomain (c : criticalPoints 𝓘(ℝ, E) f �
       rw [Finsupp.subtypeDomain_single_of_neg (p := P) hp]
       simp [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hpq]
 
-/-- **The graded differentials compose to zero exactly when the total boundary squares to zero.**
-The graded boundaries `∂ₙ ∘ ∂ₙ₊₁` vanish in every degree `n` exactly when the total boundary
-`signedMorseBoundary` squares to zero. Under the Morse–Smale condition this happens exactly when
-the signed counts of the broken index-two trajectories vanish in `R`
-(`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). -/
+/-- *The graded differentials compose to zero exactly when the total boundary squares to zero.* The
+graded boundaries $`\partial_n \circ \partial_{n+1}` vanish in every degree $`n` exactly when the
+total boundary {name}`signedMorseBoundary` squares to zero. Under the Morse–Smale condition this
+happens exactly when the signed counts of the broken index-two trajectories vanish in {lean}`R`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Sign")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). -/
 theorem signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff :
     (∀ n, hX.signedMorseBoundaryAt 𝔬 hf R n ∘ₗ hX.signedMorseBoundaryAt 𝔬 hf R (n + 1) = 0) ↔
       hX.signedMorseBoundary 𝔬 hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R = 0 := by
@@ -233,9 +244,9 @@ theorem signedMorseBoundaryAt_comp_signedMorseBoundaryAt_eq_zero_iff :
     rw [LinearMap.comp_apply, LinearMap.zero_apply, mapDomain_signedMorseBoundaryAt,
       mapDomain_signedMorseBoundaryAt, h2, Finsupp.mapDomain_zero]
 
-/-- **Change of coefficients.** An additive map `g : R → R'`, for instance a ring homomorphism,
+/-- *Change of coefficients.* An additive map $`g : R \to R'`, for instance a ring homomorphism,
 applied to the coefficients of the chains, intertwines the graded boundaries with coefficients in
-`R` and in `R'`. -/
+{lean}`R` and in {lean}`R'`. -/
 theorem mapRange_signedMorseBoundaryAt {R' G : Type*} [Ring R'] [FunLike G R R']
     [AddMonoidHomClass G R R'] (g : G)
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1} →₀ R) :
@@ -244,10 +255,10 @@ theorem mapRange_signedMorseBoundaryAt {R' G : Type*} [Ring R'] [FunLike G R R']
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.mapRange_intMatrixMap _ g c
 
-/-- **Reversing orientations conjugates the graded boundary.** The graded boundary for the
-orientations reversed at the critical points of `S` is the conjugate of the original graded
-boundary by the involutions `Finsupp.signReversal` of the graded chains negating the coefficients
-of the points of `S`. -/
+/-- *Reversing orientations conjugates the graded boundary.* The graded boundary for the
+orientations reversed at the critical points of {lean}`S` is the conjugate of the original graded
+boundary by the involutions {name}`Finsupp.signReversal` of the graded chains negating the
+coefficients of the points of {lean}`S`. -/
 theorem signedMorseBoundaryAt_reverse (S : Set (criticalPoints 𝓘(ℝ, E) f))
     [DecidablePred (· ∈ S)] :
     hX.signedMorseBoundaryAt (𝔬.reverse S) hf R n =
@@ -262,10 +273,10 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 include h
 
-/-- **With coefficients in `ZMod 2`, the graded boundary is the mod-two graded boundary.** Under
+/-- *With coefficients in {lean}`ZMod 2`, the graded boundary is the mod-two graded boundary.* Under
 the Morse–Smale condition, the signs of the trajectories disappear modulo two, so the graded
 boundary does not depend on the orientations. Together with
-`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundaryAt`, this says that the integral
+{name}`TauCeti.IsAdaptedPseudoGradient.mapRange_signedMorseBoundaryAt`, this says that the integral
 differential reduces modulo two to the differential of the mod-two Morse chain complex. -/
 theorem signedMorseBoundaryAt_eq_morseBoundaryAt (n : ℕ) :
     hX.signedMorseBoundaryAt 𝔬 hf (ZMod 2) n = h.morseBoundaryAt hf n :=
@@ -273,9 +284,9 @@ theorem signedMorseBoundaryAt_eq_morseBoundaryAt (n : ℕ) :
     rw [signedMorseBoundaryAt_single_apply, h.morseBoundaryAt_single_apply,
       h.intCast_signedMorseBoundaryCoeff hf]
 
-/-- **With a unique minimum, the differential in degree one vanishes.** Under the Morse–Smale
-condition, if `f` has at most one critical point of index `0`, then the graded integral boundary
-from index `1` to index `0` is zero, with coefficients in any ring and whatever the
+/-- *With a unique minimum, the differential in degree one vanishes.* Under the Morse–Smale
+condition, if {lean}`f` has at most one critical point of index $`0`, then the graded integral
+boundary from index $`1` to index $`0` is zero, with coefficients in any ring and whatever the
 orientations. -/
 theorem signedMorseBoundaryAt_zero_eq_zero_of_unique_index_zero
     (hmin : {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 ∧

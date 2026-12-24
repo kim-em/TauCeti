@@ -13,78 +13,88 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.Bott.Flow.Related
 import TauCeti.Topology.FiberBundle.Trivialization
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectories of a lifted pseudo-gradient are base trajectories times the fibre
 
-Let `π : Z → B` be a differentiable map between compact boundaryless manifolds, `X` a
-pseudo-gradient adapted to `f` on `B` and `Y` one adapted to `f ∘ π` on `Z`, both in the
-Morse–Bott sense, with `dπ (Y z) = X (π z)`. The trajectories of `Y` lie over those of `X`
-(`TauCeti.IsBottAdaptedPseudoGradient.apply_flow`), and the trajectories of `Y` from the fibre
-`Z_a = π⁻¹ {a}` over a critical point `a` to the fibre over `b` are the points over the
-trajectories of `X` from `a` to `b`
-(`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage` and
-`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage`).
-This file identifies them with pairs of a base trajectory and a point of `Z_a`,
+Let $`\pi : Z \to B` be a differentiable map between compact boundaryless manifolds, $`X` a
+pseudo-gradient adapted to $`f` on $`B` and $`Y` one adapted to $`f \circ \pi` on $`Z`, both in the
+Morse–Bott sense, with $`d\pi(Y(z)) = X(\pi(z))`. The trajectories of $`Y` lie over those of $`X`
+({name}`TauCeti.IsBottAdaptedPseudoGradient.apply_flow`), and the trajectories of $`Y` from the
+fibre $`Z_a = \pi^{-1} \{a\}` over a critical point $`a` to the fibre over $`b` are the points over
+the trajectories of $`X` from $`a` to $`b`
+({name}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_unstableSet_preimage` and
+{name}`TauCeti.IsBottAdaptedPseudoGradient.biUnion_stableSet_preimage`). This file identifies them
+with pairs of a base trajectory and a point of $`Z_a`,
 
-`𝓜_Z(Z_a, Z_b) ≃ₜ 𝓜_B(a, b) × Z_a`,
+$`\mathcal{M}_Z(Z_a, Z_b) \simeq_t \mathcal{M}_B(a, b) \times Z_a`,
 
-the trajectory over a base trajectory `u` starting at the point `ε` of `Z_a` being the horizontal
-lift of `u` from `ε`, when `Y` is the horizontal lift of `X` for a connection which is the
-product connection of a local trivialization near `a`.
+the trajectory over a base trajectory $`u` starting at the point $`\varepsilon` of $`Z_a` being the
+horizontal lift of $`u` from $`\varepsilon`, when $`Y` is the horizontal lift of $`X` for a
+connection which is the product connection of a local trivialization near $`a`.
 
-**The product hypothesis.** Let `e : π⁻¹ U ≃ U × N` be a local trivialization of `π` over an open
-neighbourhood `U` of `a`, a `Bundle.Trivialization`. The hypothesis is that the fibre coordinate
-`(e z).2` is constant along the orbits of `Y` as long as they stay over `U`: in the coordinates of
-`e`, the field `Y` is `(X, 0)`. This holds for the horizontal lift of `X` for an Ehresmann
-connection equal to the product connection of `e` over `U`, and globally for the field `(X, 0)` on
-a product `B × N`.
+*The product hypothesis.* Let $`e : \pi^{-1} U \simeq U \times N` be a local trivialization of
+$`\pi` over an open neighbourhood $`U` of $`a`, a {name}`Bundle.Trivialization`. The hypothesis is
+that the fibre coordinate $`(e(z))_2` is constant along the orbits of $`Y` as long as they stay over
+$`U`: in the coordinates of $`e`, the field $`Y` is $`(X, 0)`. This holds for the horizontal lift of
+$`X` for an Ehresmann connection equal to the product connection of $`e` over $`U`, and globally for
+the field $`(X, 0)` on a product $`B \times N`.
 
-**The backward endpoint.** A point `z` over the unstable manifold of `a` flows backward into
-`π⁻¹ U` and stays there from some time `T` on. Its fibre coordinate is then constant, so the
-backward endpoint `ε(z) ∈ Z_a` has the fibre coordinate of `φ_T z`
-(`TauCeti.IsBottAdaptedPseudoGradient.snd_trivialization_unstableEndpoint`). Hence a point of `Z`
-over the unstable manifold of `a` is determined by its projection and its backward endpoint
-(`TauCeti.IsBottAdaptedPseudoGradient.eq_of_apply_eq_of_unstableEndpoint_eq`), and every pair of
-a point `y` of the unstable manifold and a point `ε` of `Z_a` arises: flow `y` backward into `U`,
-lift it there to the point of fibre coordinate `(e ε).2` and flow forward again
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_apply_eq_and_unstableEndpoint_eq`).
+*The backward endpoint.* A point $`z` over the unstable manifold of $`a` flows backward into
+$`\pi^{-1} U` and stays there from some time $`T` on. Its fibre coordinate is then constant, so the
+backward endpoint $`\varepsilon(z) \in Z_a` has the fibre coordinate of $`\varphi_T z`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.snd_trivialization_unstableEndpoint`). Hence a point
+of $`Z` over the unstable manifold of $`a` is determined by its projection and its backward endpoint
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.eq_of_apply_eq_of_unstableEndpoint_eq`), and every
+pair of a point $`y` of the unstable manifold and a point $`\varepsilon` of $`Z_a` arises: flow $`y`
+backward into $`U`, lift it there to the point of fibre coordinate $`(e(\varepsilon))_2` and flow
+forward again
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_apply_eq_and_unstableEndpoint_eq`).
 
-**The homeomorphism.** If moreover no other critical point of `f` lies near `a`, the backward
-endpoint map of `Y` is continuous on `π⁻¹ (W^u(a))`, so `z ↦ (π z, ε(z))` is a continuous
-bijection from `π⁻¹ s` onto `s × Z_a` for every subset `s` of the unstable manifold of `a`. Its
-first component is the restriction of the proper map `π`, so it is proper, hence a homeomorphism
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_homeomorph_preimage_prod_of_subset_unstableSet`).
-Taking for `s` a level slice of the trajectories from `a` to `b`, and identifying both trajectory
+*The homeomorphism.* If moreover no other critical point of $`f` lies near $`a`, the backward
+endpoint map of $`Y` is continuous on $`\pi^{-1} (W^u(a))`, so $`z \mapsto (\pi z, \varepsilon(z))`
+is a continuous bijection from $`\pi^{-1} s` onto $`s \times Z_a` for every subset $`s` of the
+unstable manifold of $`a`. Its first component is the restriction of the proper map $`\pi`, so it is
+proper, hence a homeomorphism
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_homeomorph_preimage_prod_of_subset_unstableSet`).
+Taking for $`s` a level slice of the trajectories from $`a` to $`b`, and identifying both trajectory
 spaces with their level slices
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`), gives the
+({name}`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_levelSlice`), gives the
 identification of the spaces of unparametrized trajectories, under which the source map of
-`𝓜_Z(Z_a, Z_b)` is the second projection
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod`). For the field
-`(X, 0)` on a product `B × N`, with its global trivialization, this is
-`𝓜_{B × N}({a} × N, {b} × N) ≃ₜ 𝓜_B(a, b) × N`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod_comp_fst`).
+$`\mathcal{M}_Z(Z_a, Z_b)` is the second projection
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod`). For the field
+$`(X, 0)` on a product $`B \times N`, with its global trivialization, this is
+$`\mathcal{M}_{B \times N}(\{a\} \times N, \{b\} \times N) \simeq_t \mathcal{M}_B(a, b) \times N`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod_comp_fst`).
 
 ## Main results
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `snd_trivialization_unstableEndpoint`: the fibre coordinate of the backward endpoint.
-* `eq_of_apply_eq_of_unstableEndpoint_eq`, `exists_apply_eq_and_unstableEndpoint_eq`: a point over
-  the unstable manifold of `a` is determined by its projection and its backward endpoint, and both
-  can be prescribed.
-* `exists_homeomorph_preimage_prod_of_subset_unstableSet`: `π⁻¹ s ≃ₜ s × Z_a` by
-  `z ↦ (π z, ε(z))`, for `s` in the unstable manifold of `a`.
-* `exists_orbitQuotient_homeomorph_prod`: `𝓜_Z(Z_a, Z_b) ≃ₜ 𝓜_B(a, b) × Z_a`, with the source map
-  as second component.
-* `exists_orbitQuotient_homeomorph_prod_comp_fst`: the case of the trivial bundle `B × N → B`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.snd_trivialization_unstableEndpoint)}`snd_trivialization_unstableEndpoint`:
+  the fibre coordinate of the backward endpoint.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.eq_of_apply_eq_of_unstableEndpoint_eq)}`eq_of_apply_eq_of_unstableEndpoint_eq`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_apply_eq_and_unstableEndpoint_eq)}`exists_apply_eq_and_unstableEndpoint_eq`:
+  a point over the unstable manifold of $`a` is determined by its projection and its backward
+  endpoint, and both can be prescribed.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_homeomorph_preimage_prod_of_subset_unstableSet)}`exists_homeomorph_preimage_prod_of_subset_unstableSet`:
+  $`\pi^{-1} s \simeq_t s \times Z_a` by $`z \mapsto (\pi z, \varepsilon(z))`, for $`s` in the
+  unstable manifold of $`a`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod)}`exists_orbitQuotient_homeomorph_prod`:
+  $`\mathcal{M}_Z(Z_a, Z_b) \simeq_t \mathcal{M}_B(a, b) \times Z_a`, with the source map as second
+  component.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_orbitQuotient_homeomorph_prod_comp_fst)}`exists_orbitQuotient_homeomorph_prod_comp_fst`:
+  the case of the trivial bundle $`B \times N \to B`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions pulled back to fibre
   bundles).
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
 -/
 
@@ -110,10 +120,11 @@ namespace IsBottAdaptedPseudoGradient
 /-! ### The fibre coordinate of the backward endpoint -/
 
 omit [CompactSpace B] [T2Space B] in
-/-- **The fibre coordinate of a backward endpoint.** Let `e` be a local trivialization of `π` in
-whose fibre coordinate the orbits of `Y` are constant as long as they lie over its base set. If
-the backward endpoint of `z` and the backward orbit of `z` from the time `T` on lie over the base
-set, then the backward endpoint of `z` has the fibre coordinate of `φ_T z`. -/
+/-- *The fibre coordinate of a backward endpoint.* Let {lean}`e` be a local trivialization of
+{lean}`π` in whose fibre coordinate the orbits of {lean}`Y` are constant as long as they lie over
+its base set. If the backward endpoint of {lean}`z` and the backward orbit of {lean}`z` from the
+time {lean}`T` on lie over the base set, then the backward endpoint of {lean}`z` has the fibre
+coordinate of $`\varphi_T z`. -/
 theorem snd_trivialization_unstableEndpoint {g : Z → ℝ} (hY : IsBottAdaptedPseudoGradient g Y)
     (e : Bundle.Trivialization N π)
     (hYe : ∀ z, ∀ t ≤ 0, (∀ s ∈ Icc t 0, π (hY.flow s z) ∈ e.baseSet) →
@@ -145,8 +156,8 @@ theorem snd_trivialization_unstableEndpoint {g : Z → ℝ} (hY : IsBottAdaptedP
   rw [hε, e.apply_symm_apply' hz]
 
 omit [CompactSpace B] [T2Space B] in
-/-- The backward orbit of a point whose backward endpoint lies over an open set `U` eventually
-lies over `U`. -/
+/-- The backward orbit of a point whose backward endpoint lies over an open set {lean}`U` eventually
+lies over {lean}`U`. -/
 private theorem exists_forall_le_apply_flow_mem {g : Z → ℝ} (hY : IsBottAdaptedPseudoGradient g Y)
     (hπ : Continuous π) {U : Set B} (hU : IsOpen U) {z : Z} (hz : π (hY.unstableEndpoint z) ∈ U) :
     ∃ T, ∀ s ≤ T, π (hY.flow s z) ∈ U :=
@@ -155,7 +166,7 @@ private theorem exists_forall_le_apply_flow_mem {g : Z → ℝ} (hY : IsBottAdap
 
 /-! ### Points over the unstable manifold -/
 
-/-- The backward endpoint of a point over the unstable manifold of `a` lies over `a`. -/
+/-- The backward endpoint of a point over the unstable manifold of {lean}`a` lies over {lean}`a`. -/
 private theorem apply_unstableEndpoint_eq (hX : IsBottAdaptedPseudoGradient f X)
     (hY : IsBottAdaptedPseudoGradient (f ∘ π) Y) (hπ : MDifferentiable 𝓘(ℝ, F) 𝓘(ℝ, E) π)
     (hYX : ∀ z, mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) π z (Y z) = X (π z)) {z : Z}
@@ -172,10 +183,10 @@ variable (hX : IsBottAdaptedPseudoGradient f X) (hY : IsBottAdaptedPseudoGradien
     (e (hY.flow t z)).2 = (e z).2)
 include hX hπ hYX hYe
 
-/-- **A point over the unstable manifold is determined by its projection and its backward
-endpoint.** If the fibre coordinate of a local trivialization `e` over a neighbourhood of `a` is
-constant along the orbits of `Y` over its base set, then two points of `Z` over the same point of
-the unstable manifold of `a` with the same backward endpoint are equal. -/
+/-- *A point over the unstable manifold is determined by its projection and its backward endpoint.*
+If the fibre coordinate of a local trivialization {lean}`e` over a neighbourhood of {lean}`a` is
+constant along the orbits of {lean}`Y` over its base set, then two points of {lean}`Z` over the same
+point of the unstable manifold of {lean}`a` with the same backward endpoint are equal. -/
 theorem eq_of_apply_eq_of_unstableEndpoint_eq (ha : a ∈ e.baseSet) {z z' : Z}
     (hz : π z ∈ hX.flow.unstableSet a) (hπz : π z = π z')
     (hzz' : hY.unstableEndpoint z = hY.unstableEndpoint z') : z = z' := by
@@ -199,11 +210,12 @@ theorem eq_of_apply_eq_of_unstableEndpoint_eq (ha : a ∈ e.baseSet) {z z' : Z}
     exact e.eq_of_proj_eq_of_snd_eq (hT S (min_le_left _ _)) hπS hsnd
   exact (hY.flow.toHomeomorph S).injective hS
 
-/-- **Every projection and backward endpoint is attained.** If the fibre coordinate of a local
-trivialization `e` over a neighbourhood of `a` is constant along the orbits of `Y` over its base
-set, then for every point `y` of the unstable manifold of `a` and every point `ε` of the fibre
-over `a` there is a point of `Z` over `y` with backward endpoint `ε`: the horizontal lift of the
-trajectory through `y` starting at `ε`. -/
+/-- *Every projection and backward endpoint is attained.* If the fibre coordinate of a local
+trivialization {lean}`e` over a neighbourhood of {lean}`a` is constant along the orbits of {lean}`Y`
+over its base set, then for every point {lean}`y` of the unstable manifold of {lean}`a` and every
+point {lean}`ε` of the fibre over {lean}`a` there is a point of {lean}`Z` over {lean}`y` with
+backward endpoint {lean}`ε`: the horizontal lift of the trajectory through {lean}`y` starting at
+{lean}`ε`. -/
 theorem exists_apply_eq_and_unstableEndpoint_eq (ha : a ∈ e.baseSet) {y : B}
     (hy : y ∈ hX.flow.unstableSet a) {ε : Z} (hε : π ε = a) :
     ∃ z, π z = y ∧ hY.unstableEndpoint z = ε := by
@@ -239,11 +251,12 @@ variable (hX : IsBottAdaptedPseudoGradient f X) (hY : IsBottAdaptedPseudoGradien
   (hiso : ∀ᶠ y in 𝓝 a, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → y = a) (ha : a ∈ e.baseSet)
 include hX hπ hYX hYe hiso ha
 
-/-- **Points over the unstable manifold are pairs.** Let `e` be a local trivialization of `π`
-over a neighbourhood of a point `a` with no other critical point of `f` near it, in whose fibre
-coordinate the orbits of `Y` are constant as long as they lie over its base set. For every
-subset `s` of the unstable manifold of `a`, the map `z ↦ (π z, ε(z))`, sending a point to its
-projection and its backward endpoint, is a homeomorphism from `π⁻¹ s` onto `s × π⁻¹ {a}`. -/
+/-- *Points over the unstable manifold are pairs.* Let {lean}`e` be a local trivialization of
+{lean}`π` over a neighbourhood of a point {lean}`a` with no other critical point of {lean}`f` near
+it, in whose fibre coordinate the orbits of {lean}`Y` are constant as long as they lie over its base
+set. For every subset {lean}`s` of the unstable manifold of {lean}`a`, the map
+$`z \mapsto (\pi z, \varepsilon(z))`, sending a point to its projection and its backward endpoint,
+is a homeomorphism from $`\pi^{-1} s` onto $`s \times \pi^{-1} \{a\}`. -/
 theorem exists_homeomorph_preimage_prod_of_subset_unstableSet {s : Set B}
     (hs : s ⊆ hX.flow.unstableSet a) :
     ∃ Φ : ↥(π ⁻¹' s) ≃ₜ ↥s × ↥(π ⁻¹' {a}),
@@ -287,13 +300,13 @@ end Homeomorph
 
 /-! ### Unparametrized trajectories -/
 
-/-- **Trajectories between critical fibres are base trajectories times the fibre.** Let `e` be a
-local trivialization of `π` over a neighbourhood of a point `a` with no other critical point of
-`f` near it, in whose fibre coordinate the orbits of `Y` are constant as long as they lie
-over its base set, and let `f b < f a`. The space `𝓜_Z(Z_a, Z_b)` of unparametrized trajectories
-of `Y` from the fibre over `a` to the fibre over `b` is homeomorphic to `𝓜_B(a, b) × Z_a`: the
-trajectory through `z` goes to the pair of the base trajectory through `π z` and the source of the
-trajectory, its backward endpoint. -/
+/-- *Trajectories between critical fibres are base trajectories times the fibre.* Let {lean}`e` be a
+local trivialization of {lean}`π` over a neighbourhood of a point {lean}`a` with no other critical
+point of {lean}`f` near it, in whose fibre coordinate the orbits of {lean}`Y` are constant as long
+as they lie over its base set, and let {lean}`f b < f a`. The space $`\mathcal{M}_Z(Z_a, Z_b)` of
+unparametrized trajectories of {lean}`Y` from the fibre over {lean}`a` to the fibre over {lean}`b`
+is homeomorphic to $`\mathcal{M}_B(a, b) \times Z_a`: the trajectory through $`z` goes to the pair
+of the base trajectory through $`\pi z` and the source of the trajectory, its backward endpoint. -/
 theorem exists_orbitQuotient_homeomorph_prod (hX : IsBottAdaptedPseudoGradient f X)
     (hY : IsBottAdaptedPseudoGradient (f ∘ π) Y) (hπ : MDifferentiable 𝓘(ℝ, F) 𝓘(ℝ, E) π)
     (hYX : ∀ z, mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) π z (Y z) = X (π z)) (e : Bundle.Trivialization N π)
@@ -355,12 +368,12 @@ attribute [local instance low] chartedSpaceProd
 
 attribute [local instance] isManifold_chartedSpaceProd
 
-/-- **Trajectories on a product are base trajectories times the fibre.** For a pseudo-gradient `X`
-adapted to `f` on `B` in the Morse–Bott sense, a point `a` with no other critical point of `f`
-near it, and `f b < f a`, the space of unparametrized trajectories of the field `(X, 0)`
-on `B × N` (`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`) from `{a} × N` to `{b} × N` is
-homeomorphic to `𝓜_B(a, b) × N`: the trajectory through `(y, n)` goes to the pair of the base
-trajectory through `y` and `n`. -/
+/-- *Trajectories on a product are base trajectories times the fibre.* For a pseudo-gradient
+{lean}`X` adapted to {lean}`f` on {lean}`B` in the Morse–Bott sense, a point {lean}`a` with no other
+critical point of {lean}`f` near it, and {lean}`f b < f a`, the space of unparametrized trajectories
+of the field $`(X, 0)` on $`B \times N` ({name}`TauCeti.IsBottAdaptedPseudoGradient.comp_fst`) from
+$`\{a\} \times N` to $`\{b\} \times N` is homeomorphic to $`\mathcal{M}_B(a, b) \times N`: the
+trajectory through $`(y, n)` goes to the pair of the base trajectory through $`y` and $`n`. -/
 theorem exists_orbitQuotient_homeomorph_prod_comp_fst (hX : IsBottAdaptedPseudoGradient f X)
     (hiso : ∀ᶠ y in 𝓝 a, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → y = a) (hab : f b < f a) :
     ∃ Ψ : Quotient ((hX.comp_fst (E' := G) (N := N)).flow.orbitRelOn

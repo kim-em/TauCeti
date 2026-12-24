@@ -12,54 +12,62 @@ import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Morse.Prod
 import TauCeti.Geometry.Manifold.Morse.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott functions on mapping tori
 
-Let `φ` be a diffeomorphism of a manifold `M` and `h : M → ℝ` a function invariant under `φ`,
-`h ∘ φ = h`. Then `[t, x] ↦ h x` is a well-defined function on the smooth mapping torus
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` (`TauCeti.SmoothMappingTorus.liftOfInvariant`). This
-file shows that the closed orbits of the suspension flow through the nondegenerate periodic critical
-points of `h` are Morse–Bott critical submanifolds of the induced function, and that they exhibit it
-as a Morse–Bott function when `h` is a Morse function whose critical points are fixed by `φ`.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` and $`h : M \to \mathbb{R}` a function
+invariant under $`\varphi`, $`h \circ \varphi = h`. Then $`[t, x] \mapsto h x` is a well-defined
+function on the smooth mapping torus
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))`
+({name}`TauCeti.SmoothMappingTorus.liftOfInvariant`). This file shows that the closed orbits of the
+suspension flow through the nondegenerate periodic critical points of $`h` are Morse–Bott critical
+submanifolds of the induced function, and that they exhibit it as a Morse–Bott function when $`h` is
+a Morse function whose critical points are fixed by $`\varphi`.
 
-On the cover `ℝ × M` the induced function is `h ∘ Prod.snd`, and the quotient map
-`(t, x) ↦ [t, x]` is a local diffeomorphism. So `[t, x]` is a critical point exactly when `x` is a
-critical point of `h` (`TauCeti.SmoothMappingTorus.mk_mem_criticalPoints_liftOfInvariant_iff`),
-with the same Morse index (`TauCeti.SmoothMappingTorus.manifoldMorseIndex_liftOfInvariant_mk`): the
-time direction contributes nothing to the Hessian. The critical set is therefore the union of the
-suspension orbits through the critical points of `h`, which are invariant under `φ`. If `x` is a
-critical point of least period `d` for `φ`, its suspension orbit is the closed orbit
-`TauCeti.SmoothMappingTorus.closedOrbit`, a smoothly embedded circle `ℝ / dℤ → Y_φ`
-(`TauCeti.SmoothMappingTorus.closedOrbitEmbedding`). When `x` is nondegenerate, the kernel of the
-critical Hessian at a point of this circle is spanned by the suspension vector field `∂_t`, which
-is the velocity of the circle; so the circle is a Morse–Bott critical submanifold
-(`TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`), whose
-negative normal space has the rank of the Morse index of `h` at `x`.
+On the cover $`\mathbb{R} \times M` the induced function is {forward_lean}`h ∘ Prod.snd`, and the
+quotient map $`(t, x) \mapsto [t, x]` is a local diffeomorphism. So $`[t, x]` is a critical point
+exactly when $`x` is a critical point of $`h`
+({forward}`TauCeti.SmoothMappingTorus.mk_mem_criticalPoints_liftOfInvariant_iff`), with the same
+Morse index ({forward}`TauCeti.SmoothMappingTorus.manifoldMorseIndex_liftOfInvariant_mk`): the time
+direction contributes nothing to the Hessian. The critical set is therefore the union of the
+suspension orbits through the critical points of $`h`, which are invariant under $`\varphi`. If $`x`
+is a critical point of least period $`d` for $`\varphi`, its suspension orbit is the closed orbit
+{name}`TauCeti.SmoothMappingTorus.closedOrbit`, a smoothly embedded circle
+$`\mathbb{R} / d\mathbb{Z} \to Y_\varphi` ({name}`TauCeti.SmoothMappingTorus.closedOrbitEmbedding`).
+When $`x` is nondegenerate, the kernel of the critical Hessian at a point of this circle is spanned
+by the suspension vector field $`\partial_t`, which is the velocity of the circle; so the circle is
+a Morse–Bott critical submanifold
+({forward}`TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`),
+whose negative normal space has the rank of the Morse index of $`h` at $`x`.
 
-When every critical point of the Morse function `h` is fixed by `φ`, these circles, one for each
-critical point, exhibit the induced function as a Morse–Bott function
-(`TauCeti.SmoothMappingTorus.isMorseBottFamily_liftOfInvariant`).
+When every critical point of the Morse function $`h` is fixed by $`\varphi`, these circles, one for
+each critical point, exhibit the induced function as a Morse–Bott function
+({forward}`TauCeti.SmoothMappingTorus.isMorseBottFamily_liftOfInvariant`).
 
-An instance is the function induced by `z + ε cos θ` on the oriented mapping torus of `S² × S¹` by a
-pair of reflections (`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`), whose
-four critical circles have Morse indices `3`, `2`, `1` and `0`.
+An instance is the function induced by $`z + \varepsilon \cos \theta` on the oriented mapping torus
+of $`S^2 \times S^1` by a pair of reflections
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`), whose four
+critical circles have Morse indices $`3`, $`2`, $`1` and $`0`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mk_mem_criticalPoints_liftOfInvariant_iff`: the critical points of the
-  induced function lie over the critical points of `h`.
-* `TauCeti.SmoothMappingTorus.manifoldMorseIndex_liftOfInvariant_mk`: its Morse index at `[t, x]` is
-  that of `h` at `x`.
-* `TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`: the closed
-  orbit through a nondegenerate periodic critical point is a Morse–Bott critical submanifold.
-* `TauCeti.SmoothMappingTorus.isMorseBottFamily_liftOfInvariant`: if `h` is Morse and `φ` fixes its
-  critical points, the closed orbits through them exhibit the induced function as a Morse–Bott
-  function.
+* {forward}`TauCeti.SmoothMappingTorus.mk_mem_criticalPoints_liftOfInvariant_iff`: the critical
+  points of the induced function lie over the critical points of $`h`.
+* {forward}`TauCeti.SmoothMappingTorus.manifoldMorseIndex_liftOfInvariant_mk`: its Morse index at
+  $`[t, x]` is that of $`h` at $`x`.
+* {forward}`TauCeti.SmoothMappingTorus.isNondegenerateCriticalSubmanifold_closedOrbitEmbedding`: the
+  closed orbit through a nondegenerate periodic critical point is a Morse–Bott critical submanifold.
+* {forward}`TauCeti.SmoothMappingTorus.isMorseBottFamily_liftOfInvariant`: if $`h` is Morse and
+  $`\varphi` fixes its critical points, the closed orbits through them exhibit the induced function
+  as a Morse–Bott function.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and the orientations of
   their trajectory spaces).
@@ -84,18 +92,18 @@ section Critical
 variable {n : ℕ∞ω} (φ : M ≃ₘ^n⟮I, I⟯ M) {h : M → ℝ} (hh : ∀ x, h (φ x) = h x)
   [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
-/-- **The critical points of the induced function** lie over the critical points of `h`: for
-`1 ≤ n`, the point `[t, x]` is a critical point of `[t, x] ↦ h x` exactly when `x` is a critical
-point of `h`. -/
+/-- *The critical points of the induced function* lie over the critical points of {lean}`h`: for
+$`1 \le n`, the point $`[t, x]` is a critical point of $`[t, x] \mapsto h x` exactly when {lean}`x`
+is a critical point of {lean}`h`. -/
 theorem mk_mem_criticalPoints_liftOfInvariant_iff (hn : 1 ≤ n) (t : ℝ) (x : M) :
     mk φ t x ∈ criticalPoints (𝓘(ℝ).prod I) (liftOfInvariant φ h hh) ↔ x ∈ criticalPoints I h := by
   rw [← uncurry_apply_pair (mk φ) t x,
     ← (isLocalDiffeomorph_uncurry_mk φ (t, x)).mem_criticalPoints_comp_iff hn,
     liftOfInvariant_comp_uncurry_mk, mem_criticalPoints_comp_snd_iff]
 
-/-- **The Morse index of the induced function** at `[t, x]` is the Morse index of `h` at a critical
-point `x` at which `h` is `C²`, for `2 ≤ n`: the time direction contributes nothing to the
-Hessian. -/
+/-- *The Morse index of the induced function* at $`[t, x]` is the Morse index of {lean}`h` at a
+critical point {lean}`x` at which {lean}`h` is $`C^2`, for $`2 \le n`: the time direction
+contributes nothing to the Hessian. -/
 theorem manifoldMorseIndex_liftOfInvariant_mk [I.Boundaryless] (hn : 2 ≤ n) {t : ℝ} {x : M}
     (hs : ContMDiffAt I 𝓘(ℝ) 2 h x) (hx : x ∈ criticalPoints I h) :
     manifoldMorseIndex (𝓘(ℝ).prod I) (liftOfInvariant φ h hh) (mk φ t x) =
@@ -117,11 +125,11 @@ variable [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] [I.Boundaryles
 
 variable {h : M → ℝ} (hh : ∀ x, h (φ x) = h x)
 
-/-- **Closed orbits through nondegenerate critical points are Morse–Bott.** Let `h` be a
-`φ`-invariant function and `x` a nondegenerate critical point of `h` of least period `d` for `φ`.
-Then the closed orbit `t ↦ [t, x]` is a Morse–Bott critical submanifold of the induced function
-`[t, x] ↦ h x`: along it, the kernel of the critical Hessian is the line spanned by the suspension
-vector field `∂_t`. -/
+/-- *Closed orbits through nondegenerate critical points are Morse–Bott.* Let {lean}`h` be a
+{lean}`φ`-invariant function and {lean}`x` a nondegenerate critical point of {lean}`h` of least
+period {lean}`d` for {lean}`φ`. Then the closed orbit $`t \mapsto [t, x]` is a Morse–Bott critical
+submanifold of the induced function $`[t, x] \mapsto h x`: along it, the kernel of the critical
+Hessian is the line spanned by the suspension vector field $`\partial_t`. -/
 theorem isNondegenerateCriticalSubmanifold_closedOrbitEmbedding (hx : IsPeriodicPt φ d x)
     (hd : minimalPeriod φ x = d) (hcrit : IsManifoldNondegenerateCriticalPoint I h x) :
     (closedOrbitEmbedding hx (by simp) hd).IsNondegenerateCriticalSubmanifold
@@ -173,10 +181,10 @@ theorem isNondegenerateCriticalSubmanifold_closedOrbitEmbedding (hx : IsPeriodic
   exact ContinuousLinearMap.smulRight_apply.trans
     (congrArg (· • _) (one_apply_eq_self (F := ℝ →L[ℝ] ℝ) a))
 
-/-- **The induced function of a Morse function is Morse–Bott.** Let `h` be a `φ`-invariant Morse
-function all of whose critical points are fixed by `φ`. Then the closed orbits through the critical
-points of `h`, embedded circles `ℝ / ℤ → Y_φ`, exhibit the induced function `[t, x] ↦ h x` on the
-mapping torus as a Morse–Bott function. -/
+/-- *The induced function of a Morse function is Morse–Bott.* Let {lean}`h` be a {lean}`φ`-invariant
+Morse function all of whose critical points are fixed by {lean}`φ`. Then the closed orbits through
+the critical points of {lean}`h`, embedded circles $`\mathbb{R} / \mathbb{Z} \to Y_{\varphi}`,
+exhibit the induced function $`[t, x] \mapsto h x` on the mapping torus as a Morse–Bott function. -/
 theorem isMorseBottFamily_liftOfInvariant (hm : IsMorse I h)
     (hfix : ∀ x ∈ criticalPoints I h, IsFixedPt φ x) :
     IsMorseBottFamily (fun x : criticalPoints I h ↦ closedOrbitEmbedding

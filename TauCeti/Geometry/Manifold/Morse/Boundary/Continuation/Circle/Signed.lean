@@ -7,56 +7,63 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ExtremeIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation maps of the circle examples along a near-rotation
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, let `X₀` and `X₁` be pseudo-gradients adapted to the functions
-`f₀ = δ₀ cos (2 (θ - r₀))` and `f₁ = δ₁ cos (2 (θ - r₁))` (`TauCeti.circleCosTwo`), with orientation
-data `𝔬₀` and `𝔬₁`, and let `Φ` be a diffeomorphism of the circle. This file computes every
-coefficient of the integral continuation map along `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) when `Φ` is close to a rotation at the
-critical points. For a continuation field, the integral continuation map is taken along its
-transition diffeomorphisms (`TauCeti.continuationTransition`).
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, let $`X_0` and $`X_1` be pseudo-gradients
+adapted to the functions $`f_0 = \delta_0 \cos (2 (\theta - r_0))` and
+$`f_1 = \delta_1 \cos (2 (\theta - r_1))` ({name}`TauCeti.circleCosTwo`), with orientation data
+$`\mathfrak{o}_0` and $`\mathfrak{o}_1`, and let $`\Phi` be a diffeomorphism of the circle. This
+file computes every coefficient of the integral continuation map along $`\Phi`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) when $`\Phi` is close to a rotation
+at the critical points. For a continuation field, the integral continuation map is taken along its
+transition diffeomorphisms ({name}`TauCeti.continuationTransition`).
 
-Every critical point has index `0` or `1 = dim S¹`, so the coefficients are given by
-`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero` and
-`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`: between minima,
-the coefficient of `q` in the image of `p` is the product of the augmentation signs when `Φ p` lies
-on the stable manifold of `q` for `X₁`, and between maxima it is the product of the fundamental
-signs when `Φ⁻¹ q` lies on the unstable manifold of `p` for `X₀`. For every adapted
-pseudo-gradient these manifolds are open arcs of length `π`
-(`TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo`,
-`TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`).
+Every critical point has index $`0` or $`1 = \dim S^1`, so the coefficients are given by
+{name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_zero` and
+{name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq_finrank`: between
+minima, the coefficient of $`q` in the image of $`p` is the product of the augmentation signs when
+$`\Phi p` lies on the stable manifold of $`q` for $`X_1`, and between maxima it is the product of
+the fundamental signs when $`\Phi^{-1} q` lies on the unstable manifold of $`p` for $`X_0`. For
+every adapted pseudo-gradient these manifolds are open arcs of length $`\pi`
+({name}`TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo`,
+{name}`TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`).
 
-Let `n` be an integer and `c = r₁ - r₀ - n π`, so that rotation by `c` carries the critical points
-of `f₀` to those of `f₁`, preserving their indices. Suppose that `δ₀, δ₁ > 0`, that `Φ` moves each
-minimum `p` of `f₀` to `p + c + e` and `Φ⁻¹` moves each maximum `q` of `f₁` to `q - c - e`, for
-some `e` (depending on the point) with `|e| < π / 2`, and that `Φ` preserves an orientation `oM` of
-the circle at these preimages `Φ⁻¹ q` of the maxima. Then the coefficient of `q` in the image of
-`p` is the product of the signs of `p` and `q` when `q = p + c`, and `0` otherwise, where the sign
-of a minimum is its augmentation sign and the sign of a maximum is its fundamental sign for `oM`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`).
-This has the shape of the mod-two count `TauCeti.morseContinuationCoeff_circleCylinderField` of
-the circle continuation examples. For the half-turn `r₁ = r₀ + π` with `δ₁ = δ₀`, where
-`f₁ = f₀` (`TauCeti.circleCosTwo_add_pi`), a diffeomorphism satisfying the hypotheses with
-`n = 1`, so `c = 0`, sends each critical point to itself with the weight of the signs: in the fixed
-spatial basis the matrix is diagonal, while in the labels `p_j(r₀) ↦ p_j(r₀ + π)` tracked along the
-path it is the exchange `S` (`TauCeti.circleCosTwoMax_add_pi`, `TauCeti.circleCosTwoMin_add_pi`).
+Let $`n` be an integer and $`c = r_1 - r_0 - n \pi`, so that rotation by $`c` carries the critical
+points of $`f_0` to those of $`f_1`, preserving their indices. Suppose that
+$`\delta_0, \delta_1 > 0`, that $`\Phi` moves each minimum $`p` of $`f_0` to $`p + c + e` and
+$`\Phi^{-1}` moves each maximum $`q` of $`f_1` to $`q - c - e`, for some $`e` (depending on the
+point) with $`|e| < \pi / 2`, and that $`\Phi` preserves an orientation $`oM` of the circle at these
+preimages $`\Phi^{-1} q` of the maxima. Then the coefficient of $`q` in the image of $`p` is the
+product of the signs of $`p` and $`q` when $`q = p + c`, and $`0` otherwise, where the sign of a
+minimum is its augmentation sign and the sign of a maximum is its fundamental sign for $`oM`
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`). This has the
+shape of the mod-two count
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Basic")}`TauCeti.morseContinuationCoeff_circleCylinderField`
+of the circle continuation examples. For the half-turn $`r_1 = r_0 + \pi` with
+$`\delta_1 = \delta_0`, where $`f_1 = f_0` ({name}`TauCeti.circleCosTwo_add_pi`), a diffeomorphism
+satisfying the hypotheses with $`n = 1`, so $`c = 0`, sends each critical point to itself with the
+weight of the signs: in the fixed spatial basis the matrix is diagonal, while in the labels
+$`p_j(r_0) \mapsto p_j(r_0 + \pi)` tracked along the path it is the exchange $`S`
+({name}`TauCeti.circleCosTwoMax_add_pi`, {name}`TauCeti.circleCosTwoMin_add_pi`).
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwoMaxCrit`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwoMinCrit`: the coefficients
-  between maxima and between minima.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`: all the integral
-  continuation coefficients along a diffeomorphism close to the rotation by `c` at the critical
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwoMaxCrit`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwoMinCrit`: the
+  coefficients between maxima and between minima.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_circleCosTwo`: all the integral
+  continuation coefficients along a diffeomorphism close to the rotation by $`c` at the critical
   points.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over `ℤ`).
+  pseudoholomorphic curves)*, 2002, §4.1–4.2 (continuation maps over $`\mathbb{Z}`).
 -/
 
 public section
@@ -77,12 +84,12 @@ variable {δ₀ δ₁ r₀ r₁ : ℝ} {X₀ X₁ : (x : AddCircle (2 * π)) →
   (Φ : AddCircle (2 * π) ≃ₘ^∞⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle (2 * π))
 
 open scoped Classical in
-/-- **The integral continuation coefficients between maxima.** Let `n` be an integer, and let the
-inverse of `Φ` move the maximum `p_j(r₁)` of `f₁` to `p_j(r₁) - c - e`, where
-`c = r₁ - r₀ - n π` and `|e| < π / 2`, and preserve an orientation `oM` of the circle there. Then
-the coefficient of `p_j(r₁)` in the image of the maximum `p_i(r₀)` of `f₀` under the integral
-continuation map along `Φ` is the product of their fundamental signs for `oM` when
-`p_j(r₁) = p_i(r₀) + c`, and `0` otherwise. -/
+/-- *The integral continuation coefficients between maxima.* Let {lean}`n` be an integer, and let
+the inverse of {lean}`Φ` move the maximum $`p_j(r_1)` of $`f_1` to $`p_j(r_1) - c - e`, where
+$`c = r_1 - r_0 - n \pi` and $`|e| < \pi / 2`, and preserve an orientation {lean}`oM` of the circle
+there. Then the coefficient of $`p_j(r_1)` in the image of the maximum $`p_i(r_0)` of $`f_0` under
+the integral continuation map along {lean}`Φ` is the product of their fundamental signs for
+{lean}`oM` when $`p_j(r_1) = p_i(r_0) + c`, and $`0` otherwise. -/
 theorem signedContinuationCoeff_circleCosTwoMaxCrit (hδ₀ : 0 < δ₀) (hδ₁ : 0 < δ₁) (n : ℤ)
     (oM : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) {i j : Fin 2}
     (hmax : ∃ e, |e| < π / 2 ∧
@@ -121,11 +128,11 @@ theorem signedContinuationCoeff_circleCosTwoMaxCrit (hδ₀ : 0 < δ₀) (hδ₁
   · rwa [← sub_eq_iff_eq_add.2 h]
 
 open scoped Classical in
-/-- **The integral continuation coefficients between minima.** Let `n` be an integer, and let `Φ`
-move the minimum `q_i(r₀)` of `f₀` to `q_i(r₀) + c + e`, where `c = r₁ - r₀ - n π` and
-`|e| < π / 2`. Then the coefficient of the minimum `q_j(r₁)` of `f₁` in the image of `q_i(r₀)`
-under the integral continuation map along `Φ` is the product of their augmentation signs when
-`q_j(r₁) = q_i(r₀) + c`, and `0` otherwise. -/
+/-- *The integral continuation coefficients between minima.* Let {lean}`n` be an integer, and let
+{lean}`Φ` move the minimum $`q_i(r_0)` of $`f_0` to $`q_i(r_0) + c + e`, where
+$`c = r_1 - r_0 - n \pi` and $`|e| < \pi / 2`. Then the coefficient of the minimum $`q_j(r_1)` of
+$`f_1` in the image of $`q_i(r_0)` under the integral continuation map along {lean}`Φ` is the
+product of their augmentation signs when $`q_j(r_1) = q_i(r_0) + c`, and $`0` otherwise. -/
 theorem signedContinuationCoeff_circleCosTwoMinCrit (hδ₀ : 0 < δ₀) (hδ₁ : 0 < δ₁) (n : ℤ)
     {i j : Fin 2}
     (hmin : ∃ e, |e| < π / 2 ∧
@@ -160,15 +167,16 @@ theorem signedContinuationCoeff_circleCosTwoMinCrit (hδ₀ : 0 < δ₀) (hδ₁
     (Flow.mem_stableSet.1 hmem), fun h ↦ h ▸ hmem⟩ rfl rfl
 
 open scoped Classical in
-/-- **The integral continuation coefficients of the circle examples.** Let `n` be an integer and
-`c = r₁ - r₀ - n π`, so that the rotation by `c` carries the critical points of
-`f₀ = δ₀ cos (2 (θ - r₀))` to those of `f₁ = δ₁ cos (2 (θ - r₁))`. Let `Φ` be a diffeomorphism of
-the circle which moves each minimum `p` of `f₀` to `p + c + e` and whose inverse moves each
-maximum `q` of `f₁` to `q - c - e`, with `|e| < π / 2`, and which preserves an orientation `oM` of
-the circle at the preimages of the maxima. Then the coefficient of `q` in the image of `p` under
-the integral continuation map along `Φ` is the product of the signs of `p` and `q` when
-`q = p + c`, and `0` otherwise. The sign of a critical point is its augmentation sign at a minimum
-and its fundamental sign for `oM` at a maximum, the other summand being `0`. -/
+/-- *The integral continuation coefficients of the circle examples.* Let {lean}`n` be an integer and
+$`c = r_1 - r_0 - n \pi`, so that the rotation by $`c` carries the critical points of
+$`f_0 = \delta_0 \cos (2 (\theta - r_0))` to those of $`f_1 = \delta_1 \cos (2 (\theta - r_1))`. Let
+{lean}`Φ` be a diffeomorphism of the circle which moves each minimum {lean}`p` of $`f_0` to
+$`p + c + e` and whose inverse moves each maximum {lean}`q` of $`f_1` to $`q - c - e`, with
+$`|e| < \pi / 2`, and which preserves an orientation {lean}`oM` of the circle at the preimages of
+the maxima. Then the coefficient of {lean}`q` in the image of {lean}`p` under the integral
+continuation map along {lean}`Φ` is the product of the signs of {lean}`p` and {lean}`q` when
+$`q = p + c`, and $`0` otherwise. The sign of a critical point is its augmentation sign at a minimum
+and its fundamental sign for {lean}`oM` at a maximum, the other summand being $`0`. -/
 theorem signedContinuationCoeff_circleCosTwo (hδ₀ : 0 < δ₀) (hδ₁ : 0 < δ₁) (n : ℤ)
     (oM : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ)))
     (hmin : ∀ i, ∃ e, |e| < π / 2 ∧

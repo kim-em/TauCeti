@@ -9,61 +9,73 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.CupProduct
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diffeomorph
 import TauCeti.LinearAlgebra.DirectSum.Finsupp
 import TauCeti.LinearAlgebra.TensorProduct.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Morse diagonal and the Morse cup product under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds. For `i = 0, 1, 2` let
-`fᵢ` be a Morse function on `M` with an adapted pseudo-gradient `Xᵢ`, and `fᵢ'` one on `M'` with an
-adapted pseudo-gradient `Xᵢ'`, such that `fᵢ' ∘ σ = fᵢ` and `σ` intertwines the fields,
-`dσ (Xᵢ y) = Xᵢ' (σ y)`. This file shows that `σ` carries the Y-shaped flow lines of the three
-fields `Xᵢ` to those of the `Xᵢ'`, with their signs, so that the bijections between the critical
-points of `fᵢ` and of `fᵢ'` given by `σ` (`TauCeti.criticalPointsEquivOfComp`) intertwine the
-Morse diagonals and the Morse cup products, mod two and over every commutative ring. This is the
-naturality of the cup product under diffeomorphisms of the Morse data, the analogue for the
-diagonal of the naturality of the integral Morse boundary
-(`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`).
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds. For
+$`i = 0, 1, 2` let $`f_i` be a Morse function on $`M` with an adapted pseudo-gradient $`X_i`, and
+$`f_i'` one on $`M'` with an adapted pseudo-gradient $`X_i'`, such that $`f_i' \circ \sigma = f_i`
+and $`\sigma` intertwines the fields, $`d\sigma(X_i(y)) = X_i'(\sigma(y))`. This file shows that
+$`\sigma` carries the Y-shaped flow lines of the three fields $`X_i` to those of the $`X_i'`, with
+their signs, so that the bijections between the critical points of $`f_i` and of $`f_i'` given by
+$`\sigma` ({name}`TauCeti.criticalPointsEquivOfComp`) intertwine the Morse diagonals and the Morse
+cup products, mod two and over every commutative ring. This is the naturality of the cup product
+under diffeomorphisms of the Morse data, the analogue for the diagonal of the naturality of the
+integral Morse boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_pullback`).
 
-* **Y-slices.** `σ` conjugates the flows, so it carries stable and unstable manifolds to stable
-  and unstable manifolds, and the Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` onto the Y-slice
-  of `(X₀', X₁', X₂')` from `σ p` to `σ q` and `σ r`
-  (`TauCeti.IsAdaptedPseudoGradient.image_morseYSlice_diffeomorph`). So the two Y-slices have the
-  same number of points, and the mod-two Morse diagonal of the `Xᵢ` is that of the `Xᵢ'` read
-  through `σ` (`TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_morseDiagonalMap_diffeomorph`).
-* **Signs.** Pulling back Morse charts `φp`, `φq` and `φr` of the `fᵢ'` at `σ p`, `σ q` and `σ r`
-  along `σ` gives Morse charts of the `fᵢ` at `p`, `q` and `r` with the same coordinates. In these
-  charts the unstable frame of `W^u_{X₀}(p)` is carried by `dσ` to that of `W^u_{X₀'}(σ p)`, and the
-  normal coordinates of the stable manifolds are those at the image point, so the comparison maps of
-  the Y-flow lines agree
-  (`TauCeti.IsAdaptedPseudoGradient.morseYComparison_pullback`). Hence a Y-flow line through `y`
-  and its image through `σ y` have the same sign, for the orientations transported along `σ`
-  (`TauCeti.IsAdaptedPseudoGradient.morseYSign_pullback`), and the signed counts agree.
-* **The integral diagonal and the cup product.** For orientation data `𝔬ᵢ'` of the `Xᵢ'` and their
-  pullbacks along `σ` (`TauCeti.MorseOrientation.pullback`), the bijections of critical points
-  intertwine the integral Morse diagonals
-  (`TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_signedMorseDiagonalMap_pullback`). Dually,
-  the cup product of two linear forms pulled back along `σ` is the pullback of their cup product
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_domLCongr_pullback`, and
-  `TauCeti.IsAdaptedPseudoGradient.morseCupProduct_comp_domLCongr_diffeomorph` mod two).
+* *Y-slices.* $`\sigma` conjugates the flows, so it carries stable and unstable manifolds to stable
+  and unstable manifolds, and the Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` onto
+  the Y-slice of $`(X_0', X_1', X_2')` from $`\sigma p` to $`\sigma q` and $`\sigma r`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.image_morseYSlice_diffeomorph`). So the two Y-slices
+  have the same number of points, and the mod-two Morse diagonal of the $`X_i` is that of the
+  $`X_i'` read through $`\sigma`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_morseDiagonalMap_diffeomorph`).
+* *Signs.* Pulling back Morse charts $`\varphi_p`, $`\varphi_q` and $`\varphi_r` of the $`f_i'` at
+  $`\sigma p`, $`\sigma q` and $`\sigma r` along $`\sigma` gives Morse charts of the $`f_i` at $`p`,
+  $`q` and $`r` with the same coordinates. In these charts the unstable frame of $`W^u_{X_0}(p)` is
+  carried by $`d\sigma` to that of $`W^u_{X_0'}(\sigma p)`, and the normal coordinates of the stable
+  manifolds are those at the image point, so the comparison maps of the Y-flow lines agree
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYComparison_pullback`). Hence a Y-flow line
+  through $`y` and its image through $`\sigma y` have the same sign, for the orientations
+  transported along $`\sigma` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseYSign_pullback`), and
+  the signed counts agree.
+* *The integral diagonal and the cup product.* For orientation data $`\mathfrak{o}_i'` of the
+  $`X_i'` and their pullbacks along $`\sigma` ({name}`TauCeti.MorseOrientation.pullback`), the
+  bijections of critical points intertwine the integral Morse diagonals
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_signedMorseDiagonalMap_pullback`).
+  Dually, the cup product of two linear forms pulled back along $`\sigma` is the pullback of their
+  cup product
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_domLCongr_pullback`, and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseCupProduct_comp_domLCongr_diffeomorph` mod two).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `preimage_morseYSlice_diffeomorph`, `image_morseYSlice_diffeomorph`: `σ` carries the Y-slices
-  of the `Xᵢ` onto those of the `Xᵢ'`.
-* `morseDiagonalCoeff_morseYSlice_diffeomorph`,
-  `map_domLCongr_comp_morseDiagonalMap_diffeomorph`, `morseCupProduct_comp_domLCongr_diffeomorph`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.preimage_morseYSlice_diffeomorph)}`preimage_morseYSlice_diffeomorph`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.image_morseYSlice_diffeomorph)}`image_morseYSlice_diffeomorph`:
+  $`\sigma` carries the Y-slices of the $`X_i` onto those of the $`X_i'`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseDiagonalCoeff_morseYSlice_diffeomorph)}`morseDiagonalCoeff_morseYSlice_diffeomorph`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_morseDiagonalMap_diffeomorph)}`map_domLCongr_comp_morseDiagonalMap_diffeomorph`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseCupProduct_comp_domLCongr_diffeomorph)}`morseCupProduct_comp_domLCongr_diffeomorph`:
   naturality of the mod-two Morse diagonal and cup product.
-* `morseYComparison_pullback`, `morseYSign_pullback`, `signedMorseYCount_pullback`: the comparison
-  maps, the signs and the signed counts of the Y-flow lines pull back.
-* `signedMorseDiagonalCoeff_pullback`, `map_domLCongr_comp_signedMorseDiagonalMap_pullback`,
-  `signedMorseCupProduct_comp_domLCongr_pullback`: naturality of the integral Morse diagonal and
-  cup product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYComparison_pullback)}`morseYComparison_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseYSign_pullback)}`morseYSign_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseYCount_pullback)}`signedMorseYCount_pullback`:
+  the comparison maps, the signs and the signed counts of the Y-flow lines pull back.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_pullback)}`signedMorseDiagonalCoeff_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.map_domLCongr_comp_signedMorseDiagonalMap_pullback)}`map_domLCongr_comp_signedMorseDiagonalMap_pullback`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_comp_domLCongr_pullback)}`signedMorseCupProduct_comp_domLCongr_pullback`:
+  naturality of the integral Morse diagonal and cup product.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 and Appendix A (Y-flow lines, their orientations and the cup product).
 -/
 
@@ -97,16 +109,18 @@ section YSlice
 
 include hσX₀ hσX₁ hσX₂
 
-/-- **`σ` carries Y-flow lines to Y-flow lines**: the Y-slice of `(X₀, X₁, X₂)` from `p` to `q`
-and `r` is the preimage of the Y-slice of `(X₀', X₁', X₂')` from `σ p` to `σ q` and `σ r`. -/
+/-- *{lean}`σ` carries Y-flow lines to Y-flow lines*: the Y-slice of $`(X_0, X_1, X_2)` from
+{lean}`p` to {lean}`q` and {lean}`r` is the preimage of the Y-slice of $`(X_0', X_1', X_2')` from
+{lean}`σ p` to {lean}`σ q` and {lean}`σ r`. -/
 theorem preimage_morseYSlice_diffeomorph (p q r : M) :
     σ ⁻¹' hX₀'.morseYSlice hX₁' hX₂' (σ p) (σ q) (σ r) = hX₀.morseYSlice hX₁ hX₂ p q r := by
   rw [morseYSlice_def, morseYSlice_def, preimage_inter, preimage_inter,
     preimage_unstableSet_diffeomorph hX₀ hX₀' hσX₀, preimage_stableSet_diffeomorph hX₁ hX₁' hσX₁,
     preimage_stableSet_diffeomorph hX₂ hX₂' hσX₂]
 
-/-- The Y-slice of `(X₀', X₁', X₂')` from `σ p` to `σ q` and `σ r` is the image under `σ` of the
-Y-slice of `(X₀, X₁, X₂)` from `p` to `q` and `r`. -/
+/-- The Y-slice of $`(X_0', X_1', X_2')` from {lean}`σ p` to {lean}`σ q` and {lean}`σ r` is the
+image under {lean}`σ` of the Y-slice of $`(X_0, X_1, X_2)` from {lean}`p` to {lean}`q` and
+{lean}`r`. -/
 theorem image_morseYSlice_diffeomorph (p q r : M) :
     σ '' hX₀.morseYSlice hX₁ hX₂ p q r = hX₀'.morseYSlice hX₁' hX₂' (σ p) (σ q) (σ r) := by
   rw [← preimage_morseYSlice_diffeomorph hX₀ hX₁ hX₂ hX₀' hX₁' hX₂' hσX₀ hσX₁ hσX₂]
@@ -122,9 +136,10 @@ variable (hσf₀ : f₀' ∘ σ = f₀) (hσf₁ : f₁' ∘ σ = f₁) (hσf�
 
 include hσX₀ hσX₁ hσX₂
 
-/-- **The coefficients of the mod-two Morse diagonal are natural.** The coefficient of `q ⊗ r` in
-the mod-two Morse diagonal of `p` for the Y-slices of `(X₀', X₁', X₂')`, at the critical points
-matched by `σ` with `p`, `q` and `r`, is that for the Y-slices of `(X₀, X₁, X₂)`. -/
+/-- *The coefficients of the mod-two Morse diagonal are natural.* The coefficient of $`q \otimes r`
+in the mod-two Morse diagonal of {lean}`p` for the Y-slices of $`(X_0', X_1', X_2')`, at the
+critical points matched by {lean}`σ` with {lean}`p`, {lean}`q` and {lean}`r`, is that for the
+Y-slices of $`(X_0, X_1, X_2)`. -/
 theorem morseDiagonalCoeff_morseYSlice_diffeomorph (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     morseDiagonalCoeff f₀' f₁' f₂' (hX₀'.morseYSlice hX₁' hX₂') (criticalPointsEquivOfComp hσf₀ p)
@@ -146,9 +161,9 @@ theorem morseDiagonalCoeff_morseYSlice_diffeomorph (p : criticalPoints 𝓘(ℝ,
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₁' : IsMorse 𝓘(ℝ, E) f₁')
   (hf₂' : IsMorse 𝓘(ℝ, E) f₂')
 
-/-- **Naturality of the mod-two Morse diagonal.** The bijections between the critical points of
-the `fᵢ` and of the `fᵢ'` given by `σ` intertwine the mod-two Morse diagonals of the Y-slices of
-`(X₀, X₁, X₂)` and of `(X₀', X₁', X₂')`. -/
+/-- *Naturality of the mod-two Morse diagonal.* The bijections between the critical points of the
+$`f_i` and of the $`f_i'` given by {lean}`σ` intertwine the mod-two Morse diagonals of the Y-slices
+of $`(X_0, X_1, X_2)` and of $`(X_0', X_1', X_2')`. -/
 theorem map_domLCongr_comp_morseDiagonalMap_diffeomorph :
     TensorProduct.map (Finsupp.domLCongr (criticalPointsEquivOfComp hσf₁)).toLinearMap
         (Finsupp.domLCongr (criticalPointsEquivOfComp hσf₂)).toLinearMap ∘ₗ
@@ -166,9 +181,9 @@ theorem map_domLCongr_comp_morseDiagonalMap_diffeomorph :
     Finsupp.domLCongr_single, finsuppTensorFinsupp'_morseDiagonalMap_single_apply,
     morseDiagonalCoeff_morseYSlice_diffeomorph hX₀ hX₁ hX₂ hX₀' hX₁' hX₂' hσX₀ hσX₁ hσX₂]
 
-/-- **Naturality of the mod-two Morse cup product.** The mod-two cup product, for the Y-slices of
-`(X₀, X₁, X₂)`, of two linear forms pulled back along the bijections of critical points given by
-`σ` is the pullback of their cup product for the Y-slices of `(X₀', X₁', X₂')`. -/
+/-- *Naturality of the mod-two Morse cup product.* The mod-two cup product, for the Y-slices of
+$`(X_0, X_1, X_2)`, of two linear forms pulled back along the bijections of critical points given by
+{lean}`σ` is the pullback of their cup product for the Y-slices of $`(X_0', X_1', X_2')`. -/
 theorem morseCupProduct_comp_domLCongr_diffeomorph
     (a : (criticalPoints 𝓘(ℝ, E) f₁' →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
     (b : (criticalPoints 𝓘(ℝ, E) f₂' →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) :
@@ -204,10 +219,11 @@ variable (hσf₀ : f₀' ∘ σ = f₀) (hσf₁ : f₁' ∘ σ = f₁) (hσf�
 
 include hσX₀ hσX₁ hσX₂ hφp hφq hφr
 
-/-- **The comparison maps of Y-flow lines pull back.** At a point `y` of the Y-slice of
-`(X₀, X₁, X₂)` from `p` to `q` and `r`, the comparison map in the pullbacks of Morse charts `φp`,
-`φq` and `φr` at `σ p`, `σ q` and `σ r` is the comparison map of `(X₀', X₁', X₂')` in `φp`, `φq`
-and `φr` at `σ y`. -/
+/-- *The comparison maps of Y-flow lines pull back.* At a point {lean}`y` of the Y-slice of
+$`(X_0, X_1, X_2)` from {lean}`p` to {lean}`q` and {lean}`r`, the comparison map in the pullbacks of
+Morse charts {lean}`φp`, {lean}`φq` and {lean}`φr` at {lean}`σ p`, {lean}`σ q` and {lean}`σ r` is
+the comparison map of $`(X_0', X_1', X_2')` in {lean}`φp`, {lean}`φq` and {lean}`φr` at {lean}`σ y`.
+-/
 theorem morseYComparison_pullback (hf₀' : IsMorse 𝓘(ℝ, E) f₀') {y : M}
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r) :
     hX₀.morseYComparison hX₁ hX₂ (φp.pullback hσf₀) (φq.pullback hσf₁) (φr.pullback hσf₂) y =
@@ -226,9 +242,10 @@ variable
   (hpqr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
     manifoldMorseIndex 𝓘(ℝ, E) f₁ q + manifoldMorseIndex 𝓘(ℝ, E) f₂ r)
 
-/-- **Signs of Y-flow lines pull back.** The sign of the Y-flow line of `(X₀, X₁, X₂)` through
-`y`, for the pullbacks of the Morse charts `φp`, `φq` and `φr` and the orientations `o₀`, `o₁` and
-`o₂` transported to them, is the sign of the Y-flow line of `(X₀', X₁', X₂')` through `σ y`. -/
+/-- *Signs of Y-flow lines pull back.* The sign of the Y-flow line of $`(X_0, X_1, X_2)` through
+{lean}`y`, for the pullbacks of the Morse charts {lean}`φp`, {lean}`φq` and {lean}`φr` and the
+orientations {lean}`o₀`, {lean}`o₁` and {lean}`o₂` transported to them, is the sign of the Y-flow
+line of $`(X_0', X_1', X_2')` through {lean}`σ y`. -/
 theorem morseYSign_pullback (hf₀' : IsMorse 𝓘(ℝ, E) f₀') {y : M}
     (hy : y ∈ hX₀.morseYSlice hX₁ hX₂ p q r) :
     hX₀.morseYSign hX₁ hX₂ (φp.pullback hσf₀) (φq.pullback hσf₁) (φr.pullback hσf₂)
@@ -246,10 +263,11 @@ theorem morseYSign_pullback (hf₀' : IsMorse 𝓘(ℝ, E) f₀') {y : M}
     ← Orientation.linearMapSign_reindex (finCongr (φp.manifoldMorseIndex_eq_of_comp hσf₀).symm)
       (o := o₀), Orientation.reindex_finCongr_reindex_finCongr]
 
-/-- **Signed counts of Y-flow lines pull back.** The number of Y-flow lines of `(X₀, X₁, X₂)` from
-`p` to `q` and `r` counted with their signs, in the pullbacks of the Morse charts `φp`, `φq` and
-`φr` and for the orientations `o₀`, `o₁` and `o₂` transported to them, is the signed count of the
-Y-flow lines of `(X₀', X₁', X₂')` from `σ p` to `σ q` and `σ r`. -/
+/-- *Signed counts of Y-flow lines pull back.* The number of Y-flow lines of $`(X_0, X_1, X_2)` from
+{lean}`p` to {lean}`q` and {lean}`r` counted with their signs, in the pullbacks of the Morse charts
+{lean}`φp`, {lean}`φq` and {lean}`φr` and for the orientations {lean}`o₀`, {lean}`o₁` and {lean}`o₂`
+transported to them, is the signed count of the Y-flow lines of $`(X_0', X_1', X_2')` from
+{lean}`σ p` to {lean}`σ q` and {lean}`σ r`. -/
 theorem signedMorseYCount_pullback (hf₀' : IsMorse 𝓘(ℝ, E) f₀') :
     hX₀.signedMorseYCount hX₁ hX₂ (φp.pullback hσf₀) (φq.pullback hσf₁) (φr.pullback hσf₂)
         (Orientation.reindex ℝ _ (finCongr (φp.manifoldMorseIndex_eq_of_comp hσf₀).symm) o₀)
@@ -277,10 +295,10 @@ variable (hσf₀ : f₀' ∘ σ = f₀) (hσf₁ : f₁' ∘ σ = f₁) (hσf�
 
 include hf₀'
 
-/-- **The coefficients of the integral Morse diagonal pull back.** The coefficient of `q ⊗ r` in
-the integral Morse diagonal of `p`, for the orientation data pulled back from `𝔬₀'`, `𝔬₁'` and
-`𝔬₂'`, is the coefficient of `σ q ⊗ σ r` in the integral Morse diagonal of `σ p` for `𝔬₀'`, `𝔬₁'`
-and `𝔬₂'`. -/
+/-- *The coefficients of the integral Morse diagonal pull back.* The coefficient of $`q \otimes r`
+in the integral Morse diagonal of {lean}`p`, for the orientation data pulled back from {lean}`𝔬₀'`,
+{lean}`𝔬₁'` and {lean}`𝔬₂'`, is the coefficient of $`\sigma q \otimes \sigma r` in the integral
+Morse diagonal of {lean}`σ p` for {lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'`. -/
 theorem signedMorseDiagonalCoeff_pullback (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     hX₀.signedMorseDiagonalCoeff hX₁ hX₂ (𝔬₀'.pullback hσf₀ hσX₀) (𝔬₁'.pullback hσf₁ hσX₁)
@@ -303,10 +321,11 @@ theorem signedMorseDiagonalCoeff_pullback (p : criticalPoints 𝓘(ℝ, E) f₀)
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₁' : IsMorse 𝓘(ℝ, E) f₁')
   (hf₂' : IsMorse 𝓘(ℝ, E) f₂') (R : Type*) [CommRing R]
 
-/-- **Naturality of the integral Morse diagonal.** The bijections between the critical points of
-the `fᵢ` and of the `fᵢ'` given by `σ` intertwine the integral Morse diagonal of `(X₀, X₁, X₂)`,
-for the orientation data pulled back from `𝔬₀'`, `𝔬₁'` and `𝔬₂'`, with that of `(X₀', X₁', X₂')`
-for `𝔬₀'`, `𝔬₁'` and `𝔬₂'`, over every commutative ring of coefficients. -/
+/-- *Naturality of the integral Morse diagonal.* The bijections between the critical points of the
+$`f_i` and of the $`f_i'` given by {lean}`σ` intertwine the integral Morse diagonal of
+$`(X_0, X_1, X_2)`, for the orientation data pulled back from {lean}`𝔬₀'`, {lean}`𝔬₁'` and
+{lean}`𝔬₂'`, with that of $`(X_0', X_1', X_2')` for {lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'`, over
+every commutative ring of coefficients. -/
 theorem map_domLCongr_comp_signedMorseDiagonalMap_pullback :
     TensorProduct.map (Finsupp.domLCongr (criticalPointsEquivOfComp hσf₁)).toLinearMap
         (Finsupp.domLCongr (criticalPointsEquivOfComp hσf₂)).toLinearMap ∘ₗ
@@ -326,10 +345,11 @@ theorem map_domLCongr_comp_signedMorseDiagonalMap_pullback :
     signedMorseDiagonalCoeff_pullback hX₀ hX₁ hX₂ hX₀' hX₁' hX₂' hσX₀ hσX₁ hσX₂ hσf₀ hσf₁ hσf₂ 𝔬₀'
       𝔬₁' 𝔬₂' hf₀']
 
-/-- **Naturality of the integral Morse cup product.** The cup product with coefficients in `R`, for
-`(X₀, X₁, X₂)` and the orientation data pulled back from `𝔬₀'`, `𝔬₁'` and `𝔬₂'`, of two linear
-forms pulled back along the bijections of critical points given by `σ` is the pullback of their cup
-product for `(X₀', X₁', X₂')` and `𝔬₀'`, `𝔬₁'` and `𝔬₂'`. -/
+/-- *Naturality of the integral Morse cup product.* The cup product with coefficients in {lean}`R`,
+for $`(X_0, X_1, X_2)` and the orientation data pulled back from {lean}`𝔬₀'`, {lean}`𝔬₁'` and
+{lean}`𝔬₂'`, of two linear forms pulled back along the bijections of critical points given by
+{lean}`σ` is the pullback of their cup product for $`(X_0', X_1', X_2')` and {lean}`𝔬₀'`,
+{lean}`𝔬₁'` and {lean}`𝔬₂'`. -/
 theorem signedMorseCupProduct_comp_domLCongr_pullback
     (a : (criticalPoints 𝓘(ℝ, E) f₁' →₀ R) →ₗ[R] R)
     (b : (criticalPoints 𝓘(ℝ, E) f₂' →₀ R) →ₗ[R] R) :

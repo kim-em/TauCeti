@@ -9,62 +9,78 @@ public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse cochains with values in a constant local system
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` an adapted pseudo-gradient
-satisfying the Morse–Smale condition, and `𝔬` orientations of the unstable manifolds. Two Morse
-cochain complexes with coefficients in a ring `R` are defined from these data:
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` an adapted
+pseudo-gradient satisfying the Morse–Smale condition, and $`\mathfrak{o}` orientations of the
+unstable manifolds. Two Morse cochain complexes with coefficients in a ring $`R` are defined from
+these data:
 
-* the Morse cochain complex with values in a local system `L`
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`), a cochain complex indexed by `ℤ`
-  whose term in degree `k` is the families `a` with `a p ∈ L(p)` supported on the critical points
-  of Morse index `k`, with the coboundary built from the signed transports along the reversed
-  trajectories; it is the complex of the Poincaré duality with local coefficients
-  `IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`;
+* the Morse cochain complex with values in a local system $`L`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`), a cochain complex indexed by
+  $`\mathbb{Z}` whose term in degree $`k` is the families $`a` with $`a p \in L(p)` supported on the
+  critical points of Morse index $`k`, with the coboundary built from the signed transports along
+  the reversed trajectories; it is the complex of the Poincaré duality with local coefficients
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology)}`IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`;
 * the integral Morse cochain complex
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`), a cochain complex
-  indexed by `ℕ` whose term in degree `n` is `Hom_ℤ(CM_n(f; ℤ), R)`, with coboundary `δa = a ∘ ∂`.
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`), a cochain
+  complex indexed by $`\mathbb{N}` whose term in degree $`n` is $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)`, with
+  coboundary $`\delta a = a \circ \partial`.
 
-This file identifies the first, for the constant local system with fibre `R`, with the second
-extended along `ℕ → ℤ` (`ComplexShape.embeddingUpNat`). It is the cochain counterpart of
-`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Constant.Basic`, which does the same for
-the Morse chains, and it ties the local-coefficient cochains to the integral ones on which the
-constant-coefficient results, such as the Morse cup product, are built.
+This file identifies the first, for the constant local system with fibre $`R`, with the second
+extended along $`\mathbb{N} \to \mathbb{Z}` ({name}`ComplexShape.embeddingUpNat`). It is the cochain
+counterpart of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Constant.Basic`, which
+does the same for the Morse chains, and it ties the local-coefficient cochains to the integral ones
+on which the constant-coefficient results, such as the Morse cup product, are built.
 
-* **The cochains.** In degree `n`, an integral cochain `a`, an additive map on the integral chains
-  of index `n`, corresponds to the family of its values `a(p)` on the critical points `p` of index
-  `n` (`IsMorseSmale.twistedMorseCochainComplexConstantXEquiv`): an additive map on a free abelian
-  group is determined by its values on the basis, and these can be arbitrary.
-* **The coboundary.** With constant coefficients the coboundary with values in `R` is
-  `a ↦ a ∘ ∂` for the integral boundary
-  (`twistedMorseCoboundary_constant`), so the families of values intertwine the
-  two coboundaries.
-* **The complexes.** The Morse cochain complex with values in the constant system `R` is the
-  integral Morse cochain complex extended along `ℕ → ℤ`
-  (`IsMorseSmale.twistedMorseCochainComplexConstantIso`); in negative degrees both vanish.
-* **Cohomology.** Its cohomology in degree `n` is the integral Morse cohomology of degree `n` with
-  coefficients in `R` (`IsMorseSmale.twistedMorseCochainComplexConstantCohomologyIso`).
+* *The cochains.* In degree $`n`, an integral cochain $`a`, an additive map on the integral chains
+  of index $`n`, corresponds to the family of its values $`a(p)` on the critical points $`p` of
+  index $`n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantXEquiv)}`IsMorseSmale.twistedMorseCochainComplexConstantXEquiv`):
+  an additive map on a free abelian group is determined by its values on the basis, and these can be
+  arbitrary.
+* *The coboundary.* With constant coefficients the coboundary with values in $`R` is
+  $`a \mapsto a \circ \partial` for the integral boundary
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundary_constant)}`twistedMorseCoboundary_constant`),
+  so the families of values intertwine the two coboundaries.
+* *The complexes.* The Morse cochain complex with values in the constant system $`R` is the integral
+  Morse cochain complex extended along $`\mathbb{N} \to \mathbb{Z}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantIso)}`IsMorseSmale.twistedMorseCochainComplexConstantIso`);
+  in negative degrees both vanish.
+* *Cohomology.* Its cohomology in degree $`n` is the integral Morse cohomology of degree $`n` with
+  coefficients in $`R`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantCohomologyIso)}`IsMorseSmale.twistedMorseCochainComplexConstantCohomologyIso`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `twistedMorseCochainComplexConstantXEquiv`: the cochains of degree `n` with values in the
-  constant system `R` are the additive maps from the integral chains of index `n` to `R`, with the
-  value lemmas `twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexConstantXEquiv_apply` and
-  `twistedMorseCochainComplexConstantXEquiv_symm_apply_single`.
-* `twistedMorseCochainComplexConstantIso`: the Morse cochain complex with constant coefficients is
-  the extension of the integral Morse cochain complex along `ℕ → ℤ`, with components described by
-  `twistedMorseCochainComplexConstantIso_hom_f` and `twistedMorseCochainComplexConstantIso_inv_f`.
-* `twistedMorseCochainComplexConstantCohomologyIso`: its cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantXEquiv)}`twistedMorseCochainComplexConstantXEquiv`:
+  the cochains of degree $`n` with values in the constant system $`R` are the additive maps from the
+  integral chains of index $`n` to $`R`, with the value lemmas
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexConstantXEquiv_apply)}`twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexConstantXEquiv_apply`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantXEquiv_symm_apply_single)}`twistedMorseCochainComplexConstantXEquiv_symm_apply_single`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantIso)}`twistedMorseCochainComplexConstantIso`:
+  the Morse cochain complex with constant coefficients is the extension of the integral Morse
+  cochain complex along $`\mathbb{N} \to \mathbb{Z}`, with components described by
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantIso_hom_f)}`twistedMorseCochainComplexConstantIso_hom_f`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantIso_inv_f)}`twistedMorseCochainComplexConstantIso_inv_f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexConstantCohomologyIso)}`twistedMorseCochainComplexConstantCohomologyIso`:
+  its cohomology.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (Morse cohomology as the homology of the dual complex).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (cohomology with local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (cohomology with local
   coefficients, which for a constant system is ordinary cohomology).
 -/
 
@@ -92,8 +108,8 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) {𝔬 : MorseO
 /-! ### The cochains -/
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The family of values of an integral cochain `a` of index `n`: its value at a critical point `p`
-of index `n` is `a(p)`, and it vanishes at the other critical points. -/
+/-- The family of values of an integral cochain $`a` of index {lean}`n`: its value at a critical
+point $`p` of index {lean}`n` is $`a(p)`, and it vanishes at the other critical points. -/
 private noncomputable def cochainValues (n : ℕ) :
     (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) →ₗ[R]
       (criticalPoints 𝓘(ℝ, E) f → R) :=
@@ -116,9 +132,9 @@ private theorem cochainValues_apply_of_ne {n : ℕ}
     Function.extend_apply' _ _ _ fun ⟨q, hq⟩ ↦ hp (hq ▸ q.property), Pi.zero_apply]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The family of values of an integral cochain of index `n`, read as a cochain with values in the
-constant system `R` (whose fibre at each point is `R`), lies in degree `n` of the Morse-index
-grading. -/
+/-- The family of values of an integral cochain of index {lean}`n`, read as a cochain with values in
+the constant system {lean}`R` (whose fibre at each point is {lean}`R`), lies in degree {lean}`n` of
+the Morse-index grading. -/
 private theorem cochainValues_mem {n : ℕ}
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
     (cochainValues n a : (p : criticalPoints 𝓘(ℝ, E) f) →
@@ -129,9 +145,10 @@ private theorem cochainValues_mem {n : ℕ}
   mem_twistedMorseCochainGrading_iff.2 fun _ hp ↦
     cochainValues_apply_of_ne a fun h ↦ hp (by rw [h])
 
-/-- **The integral coboundary on values.** The value at a critical point `p` of the integral
-coboundary `a ∘ ∂` of an integral cochain `a` of index `n` is the sum over the critical points `q`
-of the coefficient of `q` in the boundary of `p` times the value of `a` at `q`. -/
+/-- *The integral coboundary on values.* The value at a critical point {lean}`p` of the integral
+coboundary $`a \circ \partial` of an integral cochain {lean}`a` of index {lean}`n` is the sum over
+the critical points $`q` of the coefficient of $`q` in the boundary of {lean}`p` times the value of
+{lean}`a` at $`q`. -/
 private theorem finsum_signedMorseBoundaryCoeff_smul_cochainValues (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R)
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -158,9 +175,10 @@ private theorem finsum_signedMorseBoundaryCoeff_smul_cochainValues (n : ℕ)
     · rw [signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one (by omega), zero_smul]
     · rw [cochainValues_apply_of_ne a hq, smul_zero]
 
-/-- **The coboundary of the values of an integral cochain.** With constant coefficients, the
-coboundary of the values of an integral cochain `a` of index `n` is the family of values of `a`
-precomposed with `signedMorseBoundaryAt`. For Morse–Smale data this is the coboundary `a ∘ ∂`. -/
+/-- *The coboundary of the values of an integral cochain.* With constant coefficients, the
+coboundary of the values of an integral cochain {lean}`a` of index {lean}`n` is the family of values
+of {lean}`a` precomposed with {name}`signedMorseBoundaryAt`. For Morse–Smale data this is the
+coboundary $`a \circ \partial`. -/
 private theorem twistedMorseCoboundary_cochainValues (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
     hX.twistedMorseCoboundary 𝔬
@@ -174,8 +192,8 @@ private theorem twistedMorseCoboundary_cochainValues (n : ℕ)
       (finsum_signedMorseBoundaryCoeff_smul_cochainValues n a p)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The integral cochain of index `n` with given values: the additive map on the integral chains of
-index `n` taking the value `v p` on each critical point `p` of index `n`. -/
+/-- The integral cochain of index {lean}`n` with given values: the additive map on the integral
+chains of index {lean}`n` taking the value $`v(p)` on each critical point $`p` of index {lean}`n`. -/
 private noncomputable def ofCochainValues (n : ℕ) :
     (criticalPoints 𝓘(ℝ, E) f → R) →ₗ[R]
       (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :=
@@ -189,11 +207,11 @@ private theorem ofCochainValues_apply_single {n : ℕ} (v : criticalPoints 𝓘(
 
 include h in
 variable (𝔬 hf) in
-/-- **The cochains of degree `n` with constant coefficients.** The term of degree `n` of the Morse
-cochain complex with values in the constant local system with fibre `R` is the module
-`Hom_ℤ(CM_n(f; ℤ), R)` of additive maps on the integral Morse chains of index `n`, the term of
-degree `n` of the integral Morse cochain complex: an additive map `a` is sent to the family of its
-values `a(p)` on the critical points `p` of index `n`. -/
+/-- *The cochains of degree {lean}`n` with constant coefficients.* The term of degree {lean}`n` of
+the Morse cochain complex with values in the constant local system with fibre {lean}`R` is the
+module $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)` of additive maps on the integral Morse chains of index {lean}`n`, the
+term of degree {lean}`n` of the integral Morse cochain complex: an additive map $`a` is sent to the
+family of its values $`a(p)` on the critical points $`p` of index {lean}`n`. -/
 noncomputable def twistedMorseCochainComplexConstantXEquiv (n : ℕ) :
     (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) ≃ₗ[R]
       (hX.twistedMorseCochainComplex 𝔬
@@ -224,8 +242,8 @@ noncomputable def twistedMorseCochainComplexConstantXEquiv (n : ℕ) :
             (twistedMorseCochainComplexXEquiv hf _ n x).property p ?_).symm
           exact_mod_cast hp }
 
-/-- Read among all families, the cochain of degree `n` of an integral cochain `a` of index `n` is
-the family of values of `a`. -/
+/-- Read among all families, the cochain of degree {lean}`n` of an integral cochain {lean}`a` of
+index {lean}`n` is the family of values of {lean}`a`. -/
 private theorem twistedMorseCochainComplexXEquiv_constantXEquiv (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
     (twistedMorseCochainComplexXEquiv hf _ n
@@ -238,8 +256,8 @@ private theorem twistedMorseCochainComplexXEquiv_constantXEquiv (n : ℕ)
     LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearEquiv.apply_symm_apply]
   exact LinearMap.codRestrict_apply _ _ a
 
-/-- At a critical point `p` of index `n`, the cochain of degree `n` with constant coefficients of
-an integral cochain `a` of index `n` takes the value `a(p)`. -/
+/-- At a critical point {lean}`p` of index {lean}`n`, the cochain of degree {lean}`n` with constant
+coefficients of an integral cochain {lean}`a` of index {lean}`n` takes the value $`a(p)`. -/
 theorem twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexConstantXEquiv_apply (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n}) :
@@ -252,8 +270,9 @@ theorem twistedMorseCochainComplexXEquiv_twistedMorseCochainComplexConstantXEqui
   rw [twistedMorseCochainComplexXEquiv_constantXEquiv]
   exact cochainValues_apply_val a p
 
-/-- The integral cochain corresponding to a cochain `x` of degree `n` with constant coefficients
-takes on each critical point `p` of index `n` the value of `x` at `p`. -/
+/-- The integral cochain corresponding to a cochain {lean}`x` of degree {lean}`n` with constant
+coefficients takes on each critical point {lean}`p` of index {lean}`n` the value of {lean}`x` at
+{lean}`p`. -/
 @[simp]
 theorem twistedMorseCochainComplexConstantXEquiv_symm_apply_single (n : ℕ)
     (x : (hX.twistedMorseCochainComplex 𝔬
@@ -271,8 +290,8 @@ theorem twistedMorseCochainComplexConstantXEquiv_symm_apply_single (n : ℕ)
 /-! ### The complex and its cohomology -/
 
 variable (𝔬 hf R) in
-/-- The integral Morse cochain complex is the restriction along `ℕ → ℤ` of the Morse cochain
-complex with values in the constant local system `R`. -/
+/-- The integral Morse cochain complex is the restriction along $`\mathbb{N} \to \mathbb{Z}` of the
+Morse cochain complex with values in the constant local system {lean}`R`. -/
 private noncomputable def restrictionIso :
     h.signedMorseCochainComplex 𝔬 hf R ≅
       (hX.twistedMorseCochainComplex 𝔬
@@ -311,11 +330,12 @@ private noncomputable def restrictionIso :
     exact key a
 
 variable (𝔬 hf R) in
-/-- **The Morse cochain complex with constant coefficients is the integral Morse cochain complex.**
+/-- *The Morse cochain complex with constant coefficients is the integral Morse cochain complex.*
 Under the Morse–Smale condition, the Morse cochain complex with values in the constant local system
-with fibre `R`, indexed by `ℤ`, is isomorphic to the integral Morse cochain complex
-`Hom_ℤ(CM_*(f; ℤ), R)`, indexed by `ℕ`, extended along `ℕ → ℤ`. In degree `n` it sends the cochain
-of an integral cochain `a` of index `n` to `a` (`twistedMorseCochainComplexConstantIso_hom_f`). -/
+with fibre {lean}`R`, indexed by $`\mathbb{Z}`, is isomorphic to the integral Morse cochain complex
+$`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`, indexed by $`\mathbb{N}`, extended along $`\mathbb{N} \to \mathbb{Z}`. In
+degree $`n` it sends the cochain of an integral cochain $`a` of index $`n` to $`a`
+({forward}`twistedMorseCochainComplexConstantIso_hom_f`). -/
 noncomputable def twistedMorseCochainComplexConstantIso :
     hX.twistedMorseCochainComplex 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R)) hf
@@ -333,9 +353,10 @@ noncomputable def twistedMorseCochainComplexConstantIso :
   ((ComplexShape.embeddingUpNat.extendFunctor _).mapIso (restrictionIso h 𝔬 hf R) ≪≫
     asIso (HomologicalComplex.ιStupidTrunc _ ComplexShape.embeddingUpNat)).symm
 
-/-- In degree `n`, the inverse of `twistedMorseCochainComplexConstantIso` sends an integral cochain
-`a` of index `n`, in the term of degree `n` of the extended integral Morse cochain complex, to its
-cochain with constant coefficients (`twistedMorseCochainComplexConstantXEquiv`). -/
+/-- In degree {lean}`n`, the inverse of {name}`twistedMorseCochainComplexConstantIso` sends an
+integral cochain {lean}`a` of index {lean}`n`, in the term of degree {lean}`n` of the extended
+integral Morse cochain complex, to its cochain with constant coefficients
+({name}`twistedMorseCochainComplexConstantXEquiv`). -/
 @[simp]
 theorem twistedMorseCochainComplexConstantIso_inv_f (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
@@ -364,9 +385,10 @@ theorem twistedMorseCochainComplexConstantIso_inv_f (n : ℕ)
     exact HomologicalComplex.Hom.isoOfComponents_hom_f _ _ n
   exact congrArg (fun φ ↦ φ.hom a) key
 
-/-- In degree `n`, the isomorphism `twistedMorseCochainComplexConstantIso` sends the cochain of an
-integral cochain `a` of index `n` (`twistedMorseCochainComplexConstantXEquiv`) to `a`, in the term
-of degree `n` of the extended integral Morse cochain complex. -/
+/-- In degree {lean}`n`, the isomorphism {name}`twistedMorseCochainComplexConstantIso` sends the
+cochain of an integral cochain {lean}`a` of index {lean}`n`
+({name}`twistedMorseCochainComplexConstantXEquiv`) to {lean}`a`, in the term of degree {lean}`n` of
+the extended integral Morse cochain complex. -/
 @[simp]
 theorem twistedMorseCochainComplexConstantIso_hom_f (n : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :
@@ -378,10 +400,10 @@ theorem twistedMorseCochainComplexConstantIso_hom_f (n : ℕ)
     ← HomologicalComplex.comp_f, Iso.inv_hom_id, HomologicalComplex.id_f, ModuleCat.id_apply]
 
 variable (𝔬 hf R) in
-/-- **Morse cohomology with constant coefficients.** Under the Morse–Smale condition, the
-cohomology in degree `n` of the Morse cochain complex with values in the constant local system with
-fibre `R` is the integral Morse cohomology of degree `n` with coefficients in `R`, the cohomology of
-`Hom_ℤ(CM_*(f; ℤ), R)`. -/
+/-- *Morse cohomology with constant coefficients.* Under the Morse–Smale condition, the cohomology
+in degree {lean}`n` of the Morse cochain complex with values in the constant local system with fibre
+{lean}`R` is the integral Morse cohomology of degree {lean}`n` with coefficients in {lean}`R`, the
+cohomology of $`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`. -/
 noncomputable def twistedMorseCochainComplexConstantCohomologyIso (n : ℕ) :
     (hX.twistedMorseCochainComplex 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R)) hf

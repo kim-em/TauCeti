@@ -12,81 +12,96 @@ public import TauCeti.Dynamics.Flow.Stable
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.Morse.Trajectory
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The space of trajectories of `cos θ` on the Klein bottle is the connected double cover
+# The space of trajectories of $`\cos \theta` on the Klein bottle is the connected double cover
 
-On the Klein bottle `K = (ℝ × S¹) / ((t + 1, z) ∼ (t, conj z))` (`TauCeti.KleinBottle`), write
-`[t, θ]` for the point `[t, e^{iθ}]` (`TauCeti.KleinBottle.mkAngle`). The height
-`[t, θ] ↦ cos θ` (`TauCeti.KleinBottle.height`) is Morse–Bott, with the maximum circle
-`C₁ = {θ = 0}`, whose negative normal line is the Möbius line, and the minimum circle
-`C₀ = {θ = π}`. Equip `K` with the product metric `h(θ) dθ² + dt²`
-(`TauCeti.KleinBottle.productRiemannianMetric`) for a `C^n` profile `h > 0`, even and
-`2π`-periodic, with `n ≥ 1`. This file identifies the space `𝓜(C₁, C₀)` of unparametrized negative
-gradient trajectories from `C₁` to `C₀` with the circle `ℝ / 2ℤ`, and both of its endpoint maps
-with the connected double cover `ℝ / 2ℤ → ℝ / ℤ` of the critical circles.
+On the Klein bottle $`K = (\mathbb{R} \times S^1) / ((t + 1, z) \sim (t, \operatorname{conj}(z)))`
+({name}`TauCeti.KleinBottle`), write $`[t, \theta]` for the point $`[t, e^{i\theta}]`
+({name}`TauCeti.KleinBottle.mkAngle`). The height $`[t, \theta] \mapsto \cos \theta`
+({name}`TauCeti.KleinBottle.height`) is Morse–Bott, with the maximum circle $`C_1 = \{\theta = 0\}`,
+whose negative normal line is the Möbius line, and the minimum circle $`C_0 = \{\theta = \pi\}`.
+Equip $`K` with the product metric $`h(\theta) \, d\theta^2 + dt^2`
+({name}`TauCeti.KleinBottle.productRiemannianMetric`) for a $`C^n` profile $`h > 0`, even and
+$`2\pi`-periodic, with $`n \ge 1`. This file identifies the space $`\mathcal{M}(C_1, C_0)` of
+unparametrized negative gradient trajectories from $`C_1` to $`C_0` with the circle
+$`\mathbb{R} / 2\mathbb{Z}`, and both of its endpoint maps with the connected double cover
+$`\mathbb{R} / 2\mathbb{Z} \to \mathbb{R} / \mathbb{Z}` of the critical circles.
 
-**The flow.** `K` is compact, so the negative gradient of the height generates a global flow
-(`TauCeti.KleinBottle.heightFlow`). Its flow lines are the images under the angular cover
-`(θ, t) ↦ [t, θ]` of the integral curves of `(sin θ / h θ) ∂_θ` on the plane
-(`TauCeti.KleinBottle.heightFlow_angleCover`), described in
-`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Gradient`.
+*The flow.* $`K` is compact, so the negative gradient of the height generates a global flow
+({forward}`TauCeti.KleinBottle.heightFlow`). Its flow lines are the images under the angular cover
+$`(\theta, t) \mapsto [t, \theta]` of the integral curves of
+$`(\sin \theta / h(\theta)) \, \partial_\theta` on the plane
+({forward}`TauCeti.KleinBottle.heightFlow_angleCover`), described in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Gradient`.
 
-**The connecting set.** The points on trajectories from `C₁` to `C₀` form the set
-`Wᵘ(C₁) ∩ Wˢ(C₀)` (`TauCeti.KleinBottle.connectingSet`). It is exactly the complement of the two
-critical circles, the set where the height lies strictly between `-1` and `1`
-(`TauCeti.KleinBottle.connectingSet_eq`): off the critical circles every trajectory runs from `C₁`
-to `C₀`, while on them the flow is stationary and a point cannot lie on both circles.
+*The connecting set.* The points on trajectories from $`C_1` to $`C_0` form the set
+$`W^u(C_1) \cap W^s(C_0)` ({forward}`TauCeti.KleinBottle.connectingSet`). It is exactly the
+complement of the two critical circles, the set where the height lies strictly between $`-1` and
+$`1` ({forward}`TauCeti.KleinBottle.connectingSet_eq`): off the critical circles every trajectory
+runs from $`C_1` to $`C_0`, while on them the flow is stationary and a point cannot lie on both
+circles.
 
-**The trajectory space.** Along each such trajectory the angle `θ` increases strictly in `(0, π)`,
-so the height decreases strictly (`TauCeti.KleinBottle.strictAnti_height_heightFlow`) and crosses
-the level `0` exactly once. That level is the circle `ℝ / 2ℤ`, embedded by
-`TauCeti.KleinBottle.levelSlice`, `[s] ↦ [s, π / 2]`. Since the quotient of an invariant set by
-time translation is homeomorphic to any level slice (`Flow.orbitQuotientHomeomorphLevelSlice`),
-`𝓜(C₁, C₀)` is homeomorphic to `ℝ / 2ℤ` (`TauCeti.KleinBottle.trajectoryHomeomorph`), the
-trajectory through `[s, π / 2]` corresponding to `[s]`. In particular it is connected
-(`TauCeti.KleinBottle.connectedSpace_quotient_orbitRelOn_connectingSet`).
+*The trajectory space.* Along each such trajectory the angle $`\theta` increases strictly in
+$`(0, \pi)`, so the height decreases strictly
+({forward}`TauCeti.KleinBottle.strictAnti_height_heightFlow`) and crosses the level $`0` exactly
+once. That level is the circle $`\mathbb{R} / 2\mathbb{Z}`, embedded by
+{name}`TauCeti.KleinBottle.levelSlice`, $`[s] \mapsto [s, \pi / 2]`. Since the quotient of an
+invariant set by time translation is homeomorphic to any level slice
+({name}`Flow.orbitQuotientHomeomorphLevelSlice`), $`\mathcal{M}(C_1, C_0)` is homeomorphic to
+$`\mathbb{R} / 2\mathbb{Z}` ({forward}`TauCeti.KleinBottle.trajectoryHomeomorph`), the trajectory
+through $`[s, \pi / 2]` corresponding to $`[s]`. In particular it is connected
+({forward}`TauCeti.KleinBottle.connectedSpace_quotient_orbitRelOn_connectingSet`).
 
-**The endpoint maps.** The trajectory corresponding to `[s] ∈ ℝ / 2ℤ` runs from the point `[s]` of
-`C₁ ≅ ℝ / ℤ` to the point `[s]` of `C₀ ≅ ℝ / ℤ`, the critical circles being parametrized by
-`TauCeti.KleinBottle.criticalCircle`
-(`TauCeti.KleinBottle.tendsto_heightFlow_of_trajectoryHomeomorph_eq`). So both endpoint maps
-are the same covering `ℝ / 2ℤ → ℝ / ℤ`, `[s] ↦ [s]`, of degree two: over each point `[s]` of a
-critical circle lie the two trajectories `[s]` and `[s + 1]`.
+*The endpoint maps.* The trajectory corresponding to $`[s] \in \mathbb{R} / 2\mathbb{Z}` runs from
+the point $`[s]` of $`C_1 \cong \mathbb{R} / \mathbb{Z}` to the point $`[s]` of
+$`C_0 \cong \mathbb{R} / \mathbb{Z}`, the critical circles being parametrized by
+{name}`TauCeti.KleinBottle.criticalCircle`
+({forward}`TauCeti.KleinBottle.tendsto_heightFlow_of_trajectoryHomeomorph_eq`). So both endpoint
+maps are the same covering $`\mathbb{R} / 2\mathbb{Z} \to \mathbb{R} / \mathbb{Z}`,
+$`[s] \mapsto [s]`, of degree two: over each point $`[s]` of a critical circle lie the two
+trajectories $`[s]` and $`[s + 1]`.
 
 The identification is a homeomorphism; the signs of the two sheets over a base arc, which make the
-trajectory correspondence `C_*(C₁; o(ν⁻)) → C_*(C₀)` vanish, are discussed in
-`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Trajectory` but not formalized.
+trajectory correspondence $`C_*(C_1; o(\nu^-)) \to C_*(C_0)` vanish, are discussed in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.KleinBottle.Trajectory` but not formalized.
 
 ## Main definitions
 
-* `TauCeti.KleinBottle.heightFlow`: the negative gradient flow of the height for the product
-  metric.
-* `TauCeti.KleinBottle.connectingSet`: the points on trajectories from `C₁` to `C₀`.
-* `TauCeti.KleinBottle.trajectoryHomeomorph`: the homeomorphism from `𝓜(C₁, C₀)` to `ℝ / 2ℤ`.
+* {forward}`TauCeti.KleinBottle.heightFlow`: the negative gradient flow of the height for the
+  product metric.
+* {forward}`TauCeti.KleinBottle.connectingSet`: the points on trajectories from $`C_1` to $`C_0`.
+* {forward}`TauCeti.KleinBottle.trajectoryHomeomorph`: the homeomorphism from
+  $`\mathcal{M}(C_1, C_0)` to $`\mathbb{R} / 2\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.KleinBottle.connectingSet_eq`: the connecting set is the complement of the critical
-  circles.
-* `TauCeti.KleinBottle.connectingSet_inter_eq_range_levelSlice`: its level slice is `ℝ / 2ℤ`.
-* `TauCeti.KleinBottle.trajectoryHomeomorph_symm_apply`: the trajectory corresponding to a point
-  of `ℝ / 2ℤ`.
-* `TauCeti.KleinBottle.tendsto_heightFlow_of_trajectoryHomeomorph_eq`: both endpoint maps are the
-  double cover `ℝ / 2ℤ → ℝ / ℤ`.
+* {forward}`TauCeti.KleinBottle.connectingSet_eq`: the connecting set is the complement of the
+  critical circles.
+* {forward}`TauCeti.KleinBottle.connectingSet_inter_eq_range_levelSlice`: its level slice is
+  $`\mathbb{R} / 2\mathbb{Z}`.
+* {forward}`TauCeti.KleinBottle.trajectoryHomeomorph_symm_apply`: the trajectory corresponding to a
+  point of $`\mathbb{R} / 2\mathbb{Z}`.
+* {forward}`TauCeti.KleinBottle.tendsto_heightFlow_of_trajectoryHomeomorph_eq`: both endpoint maps
+  are the double cover $`\mathbb{R} / 2\mathbb{Z} \to \mathbb{R} / \mathbb{Z}`.
 
 ## Implementation notes
 
 The construction of the trajectory space (connecting set, level slice, orbit quotient) follows
-`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Trajectory.Space`, whose
-`TauCeti.sphereCircleTrajectoryHomeomorph` is built from `Flow.orbitQuotientHomeomorphLevelSlice`
-in the same way, there with the Klein bottle as the trajectory space.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Trajectory.Space`,
+whose
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Trajectory.Space")}`TauCeti.sphereCircleTrajectoryHomeomorph`
+is built from {name}`Flow.orbitQuotientHomeomorphLevelSlice` in the same way, there with the Klein
+bottle as the trajectory space.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (Morse–Bott homology and its orientation local systems).
-* A. Banyaga and D. Hurtubise, *Lectures on Morse homology*, Kluwer Texts in the Mathematical
+* A. Banyaga and D. Hurtubise, _Lectures on Morse homology_, Kluwer Texts in the Mathematical
   Sciences 29, Springer, 2004, Chapter 6 (trajectory spaces between critical submanifolds).
 -/
 
@@ -110,17 +125,17 @@ variable {n : ℕ∞} {h : ℝ → ℝ} (hh : ContDiff ℝ n h) (hpos : ∀ θ, 
 
 /-! ### The negative gradient flow -/
 
-/-- **The negative gradient flow** of the height `[t, θ] ↦ cos θ` on the Klein bottle, for the
-product metric `h(θ) dθ² + dt²` of a `C^n` profile with `n ≥ 1`. It is defined for all times since
-the Klein bottle is compact. -/
+/-- *The negative gradient flow* of the height $`[t, \theta] \mapsto \cos \theta` on the Klein
+bottle, for the product metric $`h(\theta) \, d\theta^2 + dt^2` of a $`C^n` profile with $`n \ge 1`.
+It is defined for all times since the Klein bottle is compact. -/
 def heightFlow : Flow ℝ KleinBottle :=
   letI := productRiemannianBundle hh hpos heven hhp
   globalFlow _ (contMDiff_neg_mgradient_height hh hpos heven hhp hn)
     (isCompleteVectorField_of_compactSpace
       (contMDiff_neg_mgradient_height hh hpos heven hhp hn))
 
-/-- The flow lines of `TauCeti.KleinBottle.heightFlow` are negative gradient trajectories of the
-height. -/
+/-- The flow lines of {name}`TauCeti.KleinBottle.heightFlow` are negative gradient trajectories of
+the height. -/
 theorem isMIntegralCurve_heightFlow (x : KleinBottle) :
     letI := productRiemannianBundle hh hpos heven hhp
     IsMIntegralCurve (fun σ ↦ heightFlow hh hpos heven hhp hn σ x)
@@ -128,8 +143,9 @@ theorem isMIntegralCurve_heightFlow (x : KleinBottle) :
   let := productRiemannianBundle hh hpos heven hhp
   exact isMIntegralCurve_globalFlow _ _ x
 
-/-- **Flow lines are read off the plane.** If `γ` is an integral curve of `(sin θ / h θ) ∂_θ` on
-the plane of angular coordinates, the flow moves `[γ 0]` along `σ ↦ [γ σ]`. -/
+/-- *Flow lines are read off the plane.* If {lean}`γ` is an integral curve of
+$`(\sin \theta / h(\theta)) \, \partial_\theta` on the plane of angular coordinates, the flow moves
+{lean}`[γ 0]` along $`\sigma \mapsto [\gamma \sigma]`. -/
 theorem heightFlow_angleCover {γ : ℝ → ℝ × ℝ}
     (hγ : ∀ t, HasDerivAt γ (shearedTorusField h 0 (γ t)) t) (σ : ℝ) :
     heightFlow hh hpos heven hhp hn σ (angleCover (γ 0)) = angleCover (γ σ) := by
@@ -139,23 +155,23 @@ theorem heightFlow_angleCover {γ : ℝ → ℝ × ℝ}
 
 /-! ### The connecting set -/
 
-/-- The points of the Klein bottle on negative gradient trajectories of the height from the
-maximum circle `C₁ = {θ = 0}` to the minimum circle `C₀ = {θ = π}`: the intersection
-`Wᵘ(C₁) ∩ Wˢ(C₀)` of the unstable set of `C₁` and the stable set of `C₀` for
-`TauCeti.KleinBottle.heightFlow`. Its quotient by time translation is the space `𝓜(C₁, C₀)` of
-unparametrized trajectories from `C₁` to `C₀`. -/
+/-- The points of the Klein bottle on negative gradient trajectories of the height from the maximum
+circle $`C_1 = \{\theta = 0\}` to the minimum circle $`C_0 = \{\theta = \pi\}`: the intersection
+$`W^u(C_1) \cap W^s(C_0)` of the unstable set of $`C_1` and the stable set of $`C_0` for
+{name}`TauCeti.KleinBottle.heightFlow`. Its quotient by time translation is the space
+$`\mathcal{M}(C_1, C_0)` of unparametrized trajectories from $`C_1` to $`C_0`. -/
 def connectingSet : Set KleinBottle :=
   (⋃ x ∈ range (criticalCircle 1 (.inl rfl)), (heightFlow hh hpos heven hhp hn).unstableSet x) ∩
     ⋃ y ∈ range (criticalCircle (-1) (.inr rfl)), (heightFlow hh hpos heven hhp hn).stableSet y
 
-/-- The set of points on trajectories from `C₁` to `C₀` is invariant under the flow. -/
+/-- The set of points on trajectories from $`C_1` to $`C_0` is invariant under the flow. -/
 theorem isInvariant_connectingSet :
     IsInvariant (heightFlow hh hpos heven hhp hn) (connectingSet hh hpos heven hhp hn) :=
   Flow.isInvariant_biUnion_unstableSet_inter_biUnion_stableSet _ _ _
 
-/-- **The connecting set is the complement of the critical circles.** A point of the Klein bottle
-lies on a trajectory from `C₁` to `C₀` exactly when its height lies strictly between `-1` and
-`1`. -/
+/-- *The connecting set is the complement of the critical circles.* A point of the Klein bottle
+lies on a trajectory from $`C_1` to $`C_0` exactly when its height lies strictly between $`-1` and
+$`1`. -/
 theorem connectingSet_eq : connectingSet hh hpos heven hhp hn = height ⁻¹' Ioo (-1) 1 := by
   let := productRiemannianBundle hh hpos heven hhp
   ext x
@@ -187,7 +203,7 @@ theorem connectingSet_eq : connectingSet hh hpos heven hhp hn = height ⁻¹' Io
     exact ⟨mem_iUnion₂.2 ⟨_, mem_range_self _, Flow.mem_unstableSet.2 hbot⟩,
       mem_iUnion₂.2 ⟨_, mem_range_self _, Flow.mem_stableSet.2 htop⟩⟩
 
-/-- **The height decreases strictly along the trajectories from `C₁` to `C₀`.** -/
+/-- *The height decreases strictly along the trajectories from $`C_1` to $`C_0`.* -/
 theorem strictAnti_height_heightFlow {x : KleinBottle} (hx : height x ∈ Ioo (-1) 1) :
     StrictAnti fun σ ↦ height (heightFlow hh hpos heven hhp hn σ x) := by
   let := productRiemannianBundle hh hpos heven hhp
@@ -197,7 +213,7 @@ theorem strictAnti_height_heightFlow {x : KleinBottle} (hx : height x ∈ Ioo (-
   rw [Flow.map_zero_apply, criticalPoints_height]
   rintro (⟨s, rfl⟩ | ⟨s, rfl⟩) <;> norm_num [height_criticalCircle] at hx
 
-/-- **Every trajectory from `C₁` to `C₀` crosses the level `{height = 0}`.** -/
+/-- *Every trajectory from $`C_1` to $`C_0` crosses the level $`\{\operatorname{height} = 0\}`.* -/
 theorem exists_height_heightFlow_eq_zero {x : KleinBottle} (hx : height x ∈ Ioo (-1) 1) :
     ∃ σ, height (heightFlow hh hpos heven hhp hn σ x) = 0 := by
   let := productRiemannianBundle hh hpos heven hhp
@@ -212,9 +228,9 @@ theorem exists_height_heightFlow_eq_zero {x : KleinBottle} (hx : height x ∈ Io
 
 /-! ### The trajectory space -/
 
-/-- **The level slice of the trajectories from `C₁` to `C₀` is the circle `ℝ / 2ℤ`.** The points on
-trajectories from `C₁` to `C₀` at height `0` are the points `[s, π / 2]` of the image of
-`TauCeti.KleinBottle.levelSlice`. -/
+/-- *The level slice of the trajectories from $`C_1` to $`C_0` is the circle
+$`\mathbb{R} / 2\mathbb{Z}`.* The points on trajectories from $`C_1` to $`C_0` at height $`0` are
+the points $`[s, \pi / 2]` of the image of {name}`TauCeti.KleinBottle.levelSlice`. -/
 theorem connectingSet_inter_eq_range_levelSlice :
     connectingSet hh hpos heven hhp hn ∩ {x | height x = 0} = range levelSlice := by
   rw [connectingSet_eq, range_levelSlice]
@@ -224,16 +240,16 @@ theorem connectingSet_inter_eq_range_levelSlice :
   rw [hx]
   norm_num
 
-/-- Every point `[s, π / 2]` of the level slice lies on a trajectory from `C₁` to `C₀`. -/
+/-- Every point $`[s, \pi / 2]` of the level slice lies on a trajectory from $`C_1` to $`C_0`. -/
 theorem levelSlice_mem_connectingSet (s : AddCircle (2 : ℝ)) :
     levelSlice s ∈ connectingSet hh hpos heven hhp hn :=
   (connectingSet_inter_eq_range_levelSlice hh hpos heven hhp hn ▸ mem_range_self s).1
 
-/-- **The space of trajectories from `C₁` to `C₀` is the circle `ℝ / 2ℤ`.** The quotient
-`𝓜(C₁, C₀)` of the set of points on negative gradient trajectories of the height from the maximum
-circle `C₁` to the minimum circle `C₀` by time translation is homeomorphic to `ℝ / 2ℤ`. The
-trajectory through `[s, π / 2]` corresponds to `[s]`
-(`TauCeti.KleinBottle.trajectoryHomeomorph_symm_apply`). -/
+/-- *The space of trajectories from $`C_1` to $`C_0` is the circle $`\mathbb{R} / 2\mathbb{Z}`.* The
+quotient $`\mathcal{M}(C_1, C_0)` of the set of points on negative gradient trajectories of the
+height from the maximum circle $`C_1` to the minimum circle $`C_0` by time translation is
+homeomorphic to $`\mathbb{R} / 2\mathbb{Z}`. The trajectory through $`[s, \pi / 2]` corresponds to
+$`[s]` ({forward}`TauCeti.KleinBottle.trajectoryHomeomorph_symm_apply`). -/
 def trajectoryHomeomorph :
     Quotient ((heightFlow hh hpos heven hhp hn).orbitRelOn (connectingSet hh hpos heven hhp hn)) ≃ₜ
       AddCircle (2 : ℝ) :=
@@ -246,7 +262,8 @@ def trajectoryHomeomorph :
     ((Homeomorph.setCongr (connectingSet_inter_eq_range_levelSlice hh hpos heven hhp hn)).trans
       isClosedEmbedding_levelSlice.isEmbedding.toHomeomorph.symm)
 
-/-- The point `[s]` of `ℝ / 2ℤ` corresponds to the trajectory through `[s, π / 2]`. -/
+/-- The point $`[s]` of $`\mathbb{R} / 2\mathbb{Z}` corresponds to the trajectory through
+$`[s, \pi / 2]`. -/
 @[simp]
 theorem trajectoryHomeomorph_symm_apply (s : AddCircle (2 : ℝ)) :
     (trajectoryHomeomorph hh hpos heven hhp hn).symm s =
@@ -256,8 +273,8 @@ theorem trajectoryHomeomorph_symm_apply (s : AddCircle (2 : ℝ)) :
   refine congrArg (Quotient.mk _) (Subtype.ext ?_)
   simp [Homeomorph.setCongr_symm_apply]
 
-/-- A trajectory from `C₁` to `C₀` corresponds to `[s]` exactly when it passes through
-`[s, π / 2]`. -/
+/-- A trajectory from $`C_1` to $`C_0` corresponds to $`[s]` exactly when it passes through
+$`[s, \pi / 2]`. -/
 theorem trajectoryHomeomorph_mk_eq_iff (x : connectingSet hh hpos heven hhp hn)
     (s : AddCircle (2 : ℝ)) :
     trajectoryHomeomorph hh hpos heven hhp hn (Quotient.mk _ x) = s ↔
@@ -265,7 +282,7 @@ theorem trajectoryHomeomorph_mk_eq_iff (x : connectingSet hh hpos heven hhp hn)
   rw [← Homeomorph.eq_symm_apply, trajectoryHomeomorph_symm_apply, Quotient.eq,
     Flow.orbitRelOn_apply]
 
-/-- **The space of trajectories from `C₁` to `C₀` is connected**, as a circle. -/
+/-- *The space of trajectories from $`C_1` to $`C_0` is connected*, as a circle. -/
 theorem connectedSpace_quotient_orbitRelOn_connectingSet :
     ConnectedSpace
       (Quotient ((heightFlow hh hpos heven hhp hn).orbitRelOn
@@ -275,8 +292,9 @@ theorem connectedSpace_quotient_orbitRelOn_connectingSet :
 
 /-! ### The endpoint maps -/
 
-/-- **The endpoints of the trajectory through `[s, π / 2]`** are the point `[s]` of the maximum
-circle `C₁ ≅ ℝ / ℤ` (source) and the point `[s]` of the minimum circle `C₀ ≅ ℝ / ℤ` (target). -/
+/-- *The endpoints of the trajectory through $`[s, \pi / 2]`* are the point $`[s]` of the maximum
+circle $`C_1 \cong \mathbb{R} / \mathbb{Z}` (source) and the point $`[s]` of the minimum circle
+$`C_0 \cong \mathbb{R} / \mathbb{Z}` (target). -/
 theorem tendsto_heightFlow_levelSlice (s : ℝ) :
     Tendsto (fun σ ↦ heightFlow hh hpos heven hhp hn σ (levelSlice s)) atBot
         (𝓝 (criticalCircle 1 (.inl rfl) s)) ∧
@@ -287,10 +305,12 @@ theorem tendsto_heightFlow_levelSlice (s : ℝ) :
     (isMIntegralCurve_heightFlow hh hpos heven hhp hn _) (θ := π / 2)
     ⟨pi_div_two_pos, half_lt_self pi_pos⟩ (by rw [Flow.map_zero_apply, levelSlice_coe])
 
-/-- **Both endpoint maps are the double cover.** A trajectory from `C₁` to `C₀` corresponding to
-the point `[s]` of `ℝ / 2ℤ` starts at the point `[s]` of `C₁ ≅ ℝ / ℤ` and ends at the point `[s]`
-of `C₀ ≅ ℝ / ℤ`. So the source map `𝓜(C₁, C₀) → C₁` and the target map `𝓜(C₁, C₀) → C₀` are the
-same covering `ℝ / 2ℤ → ℝ / ℤ`, `[s] ↦ [s]`. -/
+/-- *Both endpoint maps are the double cover.* A trajectory from $`C_1` to $`C_0` corresponding to
+the point $`[s]` of $`\mathbb{R} / 2\mathbb{Z}` starts at the point $`[s]` of
+$`C_1 \cong \mathbb{R} / \mathbb{Z}` and ends at the point $`[s]` of
+$`C_0 \cong \mathbb{R} / \mathbb{Z}`. So the source map $`\mathcal{M}(C_1, C_0) \to C_1` and the
+target map $`\mathcal{M}(C_1, C_0) \to C_0` are the same covering
+$`\mathbb{R} / 2\mathbb{Z} \to \mathbb{R} / \mathbb{Z}`, $`[s] \mapsto [s]`. -/
 theorem tendsto_heightFlow_of_trajectoryHomeomorph_eq
     (x : connectingSet hh hpos heven hhp hn) {s : ℝ}
     (hs : trajectoryHomeomorph hh hpos heven hhp hn (Quotient.mk _ x) = s) :

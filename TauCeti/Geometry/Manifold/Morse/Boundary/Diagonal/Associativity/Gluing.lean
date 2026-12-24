@@ -9,99 +9,115 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Lo
 import TauCeti.Geometry.Manifold.Morse.Gluing.FixedTime
 import TauCeti.Data.Set.Card
 import Mathlib.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing metric flow trees along a long internal edge
 
-Let `f₀`, `f₁`, `f₂`, `f₃` and `g` be Morse functions on a compact boundaryless manifold `M`, with
-Morse–Smale pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃` and `Z` adapted to them, and let the triples
-`(X₀; X₁, Z)` and `(Z; X₂, X₃)` be Morse–Smale. A metric flow tree from a critical point `p` of
-`f₀` to critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃` whose internal edge is a trajectory
-of `Z` of length `T` is recorded by its root vertex
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3` and $`g` be Morse functions on a compact boundaryless manifold
+$`M`, with Morse–Smale pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3` and $`Z` adapted to them, and
+let the triples $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` be Morse–Smale. A metric flow tree from a
+critical point $`p` of $`f_0` to critical points $`q`, $`r` and $`s` of $`f_1`, $`f_2` and $`f_3`
+whose internal edge is a trajectory of $`Z` of length $`T` is recorded by its root vertex
 
-`u ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with `Φ_Z^T(u) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`.
+$`u \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` with $`\Phi_Z^T(u) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)`.
 
-When `ind p = ind q + ind r + ind s` these trees form a one-dimensional family, and as `T → ∞` they
-break along the internal edge into pairs of rigid Y-flow lines meeting at a critical point `e` of
-`g`: a point `v` of the Y-slice of `(X₀; X₁, Z)` from `p` to `q` and `e` and a point `w` of the
-Y-slice of `(Z; X₂, X₃)` from `e` to `r` and `s`, with `ind p = ind q + ind e` and
-`ind e = ind r + ind s`
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.LongEdge`). This file proves the
-converse, the gluing half of the argument.
+When
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+these trees form a one-dimensional family, and as $`T \to \infty` they break along the internal edge
+into pairs of rigid Y-flow lines meeting at a critical point $`e` of $`g`: a point $`v` of the
+Y-slice of $`(X_0; X_1, Z)` from $`p` to $`q` and $`e` and a point $`w` of the Y-slice of
+$`(Z; X_2, X_3)` from $`e` to $`r` and $`s`, with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.LongEdge`). This file
+proves the converse, the gluing half of the argument.
 
-* **Local gluing.** Each such broken tree `(e, v, w)` is glued by exactly one tree of each large
-  length near it: there is a neighbourhood `U` of `(v, w)` in `M × M` such that, for every smaller
-  neighbourhood, for all large `T` exactly one root vertex `u` of a tree of length `T` has
-  `(u, Φ_Z^T(u))` in it
-  (`IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`, like the declarations named below). This is the gluing in a
-  fixed time at the critical point `e`
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`), applied to
-  `W^u_{X₀}(p) ∩ W^s_{X₁}(q)`, which near `v` has dimension `ind e` and is transverse to
-  `W^s_Z(e)`, and to `W^s_{X₂}(r) ∩ W^s_{X₃}(s)`, which near `w` has codimension `ind e` and is
-  transverse to `W^u_Z(e)`. Both come from the Morse–Smale conditions of the two triples
-  (`IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet` and
-  `IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet`).
-  In the same setting the glued trees form a continuous family: there are root vertices `u T`,
-  continuous in `T` for all large `T`, with `u T → v` and `Φ_Z^T(u T) → w`, and neighbourhoods of
-  `v` and `w` in which, for all large `T`, `u T` is the only root vertex of a tree of length `T`
-  (`IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice`). The
-  continuity comes from the fixed-time gluing at `e`, whose glued point is the fixed point of a
+* *Local gluing.* Each such broken tree $`(e, v, w)` is glued by exactly one tree of each large
+  length near it: there is a neighbourhood $`U` of $`(v, w)` in $`M \times M` such that, for every
+  smaller neighbourhood, for all large $`T` exactly one root vertex $`u` of a tree of length $`T`
+  has $`(u, \Phi_Z^T(u))` in it
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice)}`IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, like the declarations named below). This
+  is the gluing in a fixed time at the critical point $`e`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`),
+  applied to $`W^u_{X_0}(p) \cap W^s_{X_1}(q)`, which near $`v` has dimension
+  $`\operatorname{ind}(e)` and is transverse to $`W^s_Z(e)`, and to
+  $`W^s_{X_2}(r) \cap W^s_{X_3}(s)`, which near $`w` has codimension $`\operatorname{ind}(e)` and is
+  transverse to $`W^u_Z(e)`. Both come from the Morse–Smale conditions of the two triples
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet)}`IsMorseSmaleTriple.exists_isSliceChart_unstableSet_inter_stableSet`
+  and
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet)}`IsMorseSmaleTriple.exists_isSliceChart_stableSet_inter_stableSet`).
+  In the same setting the glued trees form a continuous family: there are root vertices $`u(T)`,
+  continuous in $`T` for all large $`T`, with $`u T \to v` and $`\Phi_Z^T(u T) \to w`, and
+  neighbourhoods of $`v` and $`w` in which, for all large $`T`, $`u(T)` is the only root vertex of a
+  tree of length $`T`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice)}`IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice`).
+  The continuity comes from the fixed-time gluing at $`e`, whose glued point is the fixed point of a
   contraction depending continuously on the length
-  (`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`). On the tree slice, every tree
-  broken along its internal edge is thus a limit of trees whose signed length tends to `+∞` or
-  `-∞`, which near it form one point of each large length, depending continuously on the length
-  (`exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet` and
-  `exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet`): near the broken tree,
-  the tree slice is the graph of a continuous function of the length over a half-line.
-* **Counting.** By the compactness of trees with long internal edges
-  (`IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`), for all large `T` every tree
-  of length `T` is near one of the broken trees
-  (`IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet`). Separating the
-  finitely many broken trees by disjoint neighbourhoods, each tree of a large length lies near
-  exactly one of them and is then the one glued at it. So for all large `T` the trees of length
-  `T` are as many as the trees broken along the internal edge, counted by
-  `TauCeti.morseRightBrokenTreeSet`
-  (`IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet`).
+  ({name (scope := "TauCeti.Analysis.Calculus.Morse.Gluing.FixedTime")}`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`).
+  On the tree slice, every tree broken along its internal edge is thus a limit of trees whose signed
+  length tends to $`+\infty` or $`-\infty`, which near it form one point of each large length,
+  depending continuously on the length
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet)}`exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet)}`exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet`):
+  near the broken tree, the tree slice is the graph of a continuous function of the length over a
+  half-line.
+* *Counting.* By the compactness of trees with long internal edges
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le)}`IsMorseSmaleTriple.exists_mem_morseYSlice_of_tendsto_flow_of_le`),
+  for all large $`T` every tree of length $`T` is near one of the broken trees
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet)}`IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet`).
+  Separating the finitely many broken trees by disjoint neighbourhoods, each tree of a large length
+  lies near exactly one of them and is then the one glued at it. So for all large $`T` the trees of
+  length $`T` are as many as the trees broken along the internal edge, counted by
+  {name}`TauCeti.morseRightBrokenTreeSet`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet)}`IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet`).
 
-For the tree slice `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` of the associativity homotopy
-this says that the trees of a large signed length `T` are as many as the trees broken along the
-internal edge of the second shape
-(`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet`), and those of a
-very negative signed length as many as the trees broken along the internal edge of the first shape
-(`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet`). The numbers of
-these broken trees are the coefficients of `a ∪ (b ∪ c)` and of `(a ∪ b) ∪ c` respectively. This is
-the gluing half of the identification of the ends at infinite length of the one-dimensional tree
-slice with the broken trees. The parity count of all the ends of the tree slice, which also involves
-the trees broken at the root and at the leaves, is not treated here.
+For the tree slice {name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice` of the associativity
+homotopy this says that the trees of a large signed length $`T` are as many as the trees broken
+along the internal edge of the second shape
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet)}`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet`),
+and those of a very negative signed length as many as the trees broken along the internal edge of
+the first shape
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet)}`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet`).
+The numbers of these broken trees are the coefficients of $`a \cup (b \cup c)` and of
+$`(a \cup b) \cup c` respectively. This is the gluing half of the identification of the ends at
+infinite length of the one-dimensional tree slice with the broken trees. The parity count of all the
+ends of the tree slice, which also involves the trees broken at the root and at the leaves, is not
+treated here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice`: a tree broken along
-  its internal edge is glued by exactly one tree of each large length near it.
-* `IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice`: the glued
-  trees depend continuously on their length, converge to the broken tree, and are the only trees of
-  their length near it.
-* `IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet`: every tree of a large
-  length is near a broken tree.
-* `IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet`: for
-  large lengths, the trees of a given length are as many as the broken trees.
-* `eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet` and
-  `eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet`: the same for
-  the two ends of the tree slice.
-* `exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet` and
-  `exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet`: every tree broken along
-  its internal edge is a limit of trees of the tree slice, which near it form one point of each
-  large signed length, depending continuously on that length.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice)}`IsMorseSmaleTriple.eventually_existsUnique_flow_mem_of_mem_morseYSlice`:
+  a tree broken along its internal edge is glued by exactly one tree of each large length near it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice)}`IsMorseSmaleTriple.exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice`:
+  the glued trees depend continuously on their length, converge to the broken tree, and are the only
+  trees of their length near it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet)}`IsMorseSmaleTriple.eventually_forall_exists_mem_morseRightBrokenTreeSet`:
+  every tree of a large length is near a broken tree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet)}`IsMorseSmaleTriple.eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet`:
+  for large lengths, the trees of a given length are as many as the broken trees.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet)}`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet)}`eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet`:
+  the same for the two ends of the tree slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet)}`exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet)}`exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet`:
+  every tree broken along its internal edge is a limit of trees of the tree slice, which near it
+  form one point of each large signed length, depending continuously on that length.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§4–5 (compactness and gluing of the moduli spaces of metric trees with three
   leaves, whose ends at infinite internal length are the broken binary products).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -125,14 +141,17 @@ namespace IsAdaptedPseudoGradient
 
 namespace IsMorseSmaleTriple
 
-/-- **Gluing a tree broken along its internal edge.** Let `(X₀; X₁, Z)` and `(Z; X₂, X₃)` be
-Morse–Smale triples of pseudo-gradients adapted to `f₀`, `f₁`, `f₂`, `f₃` and `g`, with `f₀` and
-`g` Morse. Let `v` lie on the Y-slice of `(X₀; X₁, Z)` from `p` to `q` and `e`, and `w` on the
-Y-slice of `(Z; X₂, X₃)` from `e` to `r` and `s`, where `ind p = ind q + ind e` and
-`ind e = ind r + ind s`. Then there is a neighbourhood `U` of `(v, w)` such that for every
-neighbourhood `V` of `(v, w)` and all large `T`, exactly one point `u` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with `Φ_Z^T(u) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)` has
-`(u, Φ_Z^T(u)) ∈ U ∩ V`: the broken tree is glued by exactly one tree of each large length. -/
+/-- *Gluing a tree broken along its internal edge.* Let $`(X_0; X_1, Z)` and $`(Z; X_2, X_3)` be
+Morse–Smale triples of pseudo-gradients adapted to {lean}`f₀`, {lean}`f₁`, {lean}`f₂`, {lean}`f₃`
+and {lean}`g`, with {lean}`f₀` and {lean}`g` Morse. Let {lean}`v` lie on the Y-slice of
+$`(X_0; X_1, Z)` from {lean}`p` to {lean}`q` and {lean}`e`, and {lean}`w` on the Y-slice of
+$`(Z; X_2, X_3)` from {lean}`e` to {lean}`r` and {lean}`s`, where
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`. Then there is a
+neighbourhood $`U` of $`(v, w)` such that for every neighbourhood $`V` of $`(v, w)` and all large
+$`T`, exactly one point $`u` of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with
+$`\Phi_Z^T(u) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` has $`(u, \Phi_Z^T(u)) \in U \cap V`: the broken
+tree is glued by exactly one tree of each large length. -/
 theorem eventually_existsUnique_flow_mem_of_mem_morseYSlice (hA : IsMorseSmaleTriple hX₀ hX₁ hZ)
     (hB : IsMorseSmaleTriple hZ hX₂ hX₃) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg : IsMorse 𝓘(ℝ, E) g)
     {p q r s e v w : M}
@@ -166,15 +185,16 @@ theorem eventually_existsUnique_flow_mem_of_mem_morseYSlice (hA : IsMorseSmaleTr
   exact hT u ⟨⟨hu.1, hu.2.1⟩, huU.1.1⟩ (c T) ⟨hcT.1, hcVT.1.1⟩ ⟨⟨hu.2.2.1, hu.2.2.2⟩, huU.1.2⟩
     ⟨hcT.2, hcVT.1.2⟩
 
-/-- **Gluing two rigid Y-flow lines along a long trajectory.** Let `(X₀; X₁, Z)` and
-`(Z; X₂, X₃)` be Morse–Smale triples, with `f₀` and `g` Morse, and let `e` be a point with
-`ind p = ind q + ind e` and `ind e = ind r + ind s`. Let `v` be a point of the Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_Z(e)` and `w` one of the Y-slice
-`W^u_Z(e) ∩ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`. Then there are points `u t`, depending continuously on
-`t` for all large `t`, with `u t → v` and `Φ_Z^t (u t) → w` as `t → ∞`, and neighbourhoods `Nv` of
-`v` and `Nw` of `w`, such that for all large `t` the points `u'` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ Nv` with `Φ_Z^t u' ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s) ∩ Nw` are exactly
-`u t`. -/
+/-- *Gluing two rigid Y-flow lines along a long trajectory.* Let $`(X_0; X_1, Z)` and
+$`(Z; X_2, X_3)` be Morse–Smale triples, with {lean}`f₀` and {lean}`g` Morse, and let {lean}`e` be a
+point with $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`. Let {lean}`v` be a point
+of the Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_Z(e)` and {lean}`w` one of the Y-slice
+$`W^u_Z(e) \cap W^s_{X_2}(r) \cap W^s_{X_3}(s)`. Then there are points $`u(t)`, depending
+continuously on $`t` for all large $`t`, with $`u t \to v` and $`\Phi_Z^t(u(t)) \to w` as
+$`t \to \infty`, and neighbourhoods $`Nv` of {lean}`v` and $`Nw` of {lean}`w`, such that for all
+large $`t` the points $`u'` of $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap Nv` with
+$`\Phi_Z^t(u') \in W^s_{X_2}(r) \cap W^s_{X_3}(s) \cap Nw` are exactly $`u(t)`. -/
 theorem exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice
     (h : IsMorseSmaleTriple hX₀ hX₁ hZ) (h' : IsMorseSmaleTriple hZ hX₂ hX₃)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg : IsMorse 𝓘(ℝ, E) g) {p q e r s v w : M}
@@ -208,12 +228,15 @@ theorem exists_tendsto_eventually_setOf_eq_singleton_of_mem_morseYSlice
   rintro rfl
   exact ⟨⟨huA, hut⟩, huC, hut'⟩
 
-/-- **Trees of a large length lie near broken trees.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Z` be
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀`, `f₁`, `f₂`, `f₃` and `g`, with
-Morse–Smale triples `(X₀; X₁, Z)` and `(Z; X₂, X₃)`, and `ind p ≤ ind q + ind r + ind s`. Given a
-neighbourhood `W b` of the pair of vertices of each tree `b` broken along its internal edge, for
-all large `T` every point `u ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with
-`Φ_Z^T(u) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)` has `(u, Φ_Z^T(u)) ∈ W b` for some broken tree `b`. -/
+/-- *Trees of a large length lie near broken trees.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`,
+{lean}`X₃` and {lean}`Z` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂`, {lean}`f₃` and {lean}`g`, with Morse–Smale triples $`(X_0; X_1, Z)` and
+$`(Z; X_2, X_3)`, and
+$`\operatorname{ind}(p) \le \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Given a neighbourhood $`W(b)` of the pair of vertices of each tree $`b` broken along its internal
+edge, for all large $`T` every point $`u \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` with
+$`\Phi_Z^T(u) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` has $`(u, \Phi_Z^T(u)) \in W b` for some broken
+tree $`b`. -/
 theorem eventually_forall_exists_mem_morseRightBrokenTreeSet (hA : IsMorseSmaleTriple hX₀ hX₁ hZ)
     (hB : IsMorseSmaleTriple hZ hX₂ hX₃) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (h₂ : hX₂.IsMorseSmale) (h₃ : hX₃.IsMorseSmale) (hZs : hZ.IsMorseSmale)
@@ -250,14 +273,18 @@ theorem eventually_forall_exists_mem_morseRightBrokenTreeSet (hA : IsMorseSmaleT
   obtain ⟨n, hn⟩ := (hlim.eventually (hW _ hb)).exists
   exact hnot (φ n) ⟨_, hb, hn⟩
 
-/-- **Counting trees of a large length by the broken trees.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Z` be
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀`, `f₁`, `f₂`, `f₃` and `g`, with
-Morse–Smale triples `(X₀; X₁, Z)` and `(Z; X₂, X₃)`, and `ind p = ind q + ind r + ind s`. Then for
-all large `T`, the points `u ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with
-`Φ_Z^T(u) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)` are as many as the trees broken along their internal edge:
-the triples `(e, v, w)` of a critical point `e` of `g` with `ind p = ind q + ind e` and
-`ind e = ind r + ind s`, a point `v` of the Y-slice of `(X₀; X₁, Z)` from `p` to `q` and `e` and a
-point `w` of the Y-slice of `(Z; X₂, X₃)` from `e` to `r` and `s`. -/
+/-- *Counting trees of a large length by the broken trees.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`,
+{lean}`X₃` and {lean}`Z` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂`, {lean}`f₃` and {lean}`g`, with Morse–Smale triples $`(X_0; X_1, Z)` and
+$`(Z; X_2, X_3)`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Then for all large $`T`, the points $`u \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` with
+$`\Phi_Z^T(u) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)` are as many as the trees broken along their
+internal edge: the triples $`(e, v, w)` of a critical point $`e` of {lean}`g` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`, a point $`v` of the
+Y-slice of $`(X_0; X_1, Z)` from {lean}`p` to {lean}`q` and $`e` and a point $`w` of the Y-slice of
+$`(Z; X_2, X_3)` from $`e` to {lean}`r` and {lean}`s`. -/
 theorem eventually_encard_setOf_flow_mem_eq_encard_morseRightBrokenTreeSet
     (hA : IsMorseSmaleTriple hX₀ hX₁ hZ) (hB : IsMorseSmaleTriple hZ hX₂ hX₃)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
@@ -316,12 +343,14 @@ end IsMorseSmaleTriple
 variable {g' : M → ℝ} {Y Y' : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {hY : IsAdaptedPseudoGradient g Y} {hY' : IsAdaptedPseudoGradient g' Y'}
 
-/-- **The trees of a large signed length.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Y'` be Morse–Smale
-pseudo-gradients adapted to Morse functions, with Morse–Smale triples `(X₀; X₁, Y')` and
-`(Y'; X₂, X₃)`, and `ind p = ind q + ind r + ind s`. Then for all large `T`, the trees of the tree
-slice from `p` to `q`, `r` and `s` of signed length `T` are as many as the trees broken along the
-internal edge of the second shape, `TauCeti.morseRightBrokenTreeSet` for the Y-slices of
-`(X₀; X₁, Y')` and `(Y'; X₂, X₃)`. -/
+/-- *The trees of a large signed length.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`, {lean}`X₃` and
+{lean}`Y'` be Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples
+$`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Then for all large $`T`, the trees of the tree slice from {lean}`p` to {lean}`q`, {lean}`r` and
+{lean}`s` of signed length $`T` are as many as the trees broken along the internal edge of the
+second shape, {name}`TauCeti.morseRightBrokenTreeSet` for the Y-slices of $`(X_0; X_1, Y')` and
+$`(Y'; X_2, X_3)`. -/
 theorem eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBrokenTreeSet
     (hYᵣ : IsMorseSmaleTriple hX₀ hX₁ hY') (hYᵣ' : IsMorseSmaleTriple hY' hX₂ hX₃)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
@@ -341,12 +370,14 @@ theorem eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseRightBroken
   ext v
   exact hX₀.mk_mem_morseTreeSlice_iff_of_nonneg hX₁ hX₂ hX₃ hY hY' hT₀
 
-/-- **The trees of a very negative signed length.** Let `X₀`, `X₁`, `X₂`, `X₃` and `Y` be
-Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples `(X₀; Y, X₃)` and
-`(Y; X₁, X₂)`, and `ind p = ind q + ind r + ind s`. Then for all sufficiently negative `t`, the
-trees of the tree slice from `p` to `q`, `r` and `s` of signed length `t` are as many as the trees
-broken along the internal edge of the first shape, `TauCeti.morseLeftBrokenTreeSet` for the
-Y-slices of `(X₀; Y, X₃)` and `(Y; X₁, X₂)`. -/
+/-- *The trees of a very negative signed length.* Let {lean}`X₀`, {lean}`X₁`, {lean}`X₂`, {lean}`X₃`
+and {lean}`Y` be Morse–Smale pseudo-gradients adapted to Morse functions, with Morse–Smale triples
+$`(X_0; Y, X_3)` and $`(Y; X_1, X_2)`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+Then for all sufficiently negative $`t`, the trees of the tree slice from {lean}`p` to {lean}`q`,
+{lean}`r` and {lean}`s` of signed length $`t` are as many as the trees broken along the internal
+edge of the first shape, {name}`TauCeti.morseLeftBrokenTreeSet` for the Y-slices of $`(X_0; Y, X_3)`
+and $`(Y; X_1, X_2)`. -/
 theorem eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenTreeSet
     (hYₗ : IsMorseSmaleTriple hX₀ hY hX₃) (hYₗ' : IsMorseSmaleTriple hY hX₁ hX₂)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
@@ -376,14 +407,16 @@ theorem eventually_encard_setOf_mk_mem_morseTreeSlice_eq_encard_morseLeftBrokenT
 
 /-! ### Gluing trees broken along their internal edge -/
 
-/-- **Gluing a tree broken along the internal edge of the second shape.** Let `(X₀; X₁, Y')` and
-`(Y'; X₂, X₃)` be Morse–Smale triples, with `f₀` and `g'` Morse, and let `(e, v, w)` be a tree from
-`p` to `q`, `r` and `s` broken along the internal edge of the second shape: a point of
-`TauCeti.morseRightBrokenTreeSet` for the Y-slices of `(X₀; X₁, Y')` and `(Y'; X₂, X₃)`. Then there
-are points `u t`, depending continuously on `t` for all large `t`, with `u t → v` and
-`Φ_{Y'}^t (u t) → w` as `t → +∞`, and neighbourhoods `Nv` of `v` and `Nw` of `w`, such that for all
-large `t` the trees of the tree slice of signed length `t` with root vertex in `Nv` and inner vertex
-in `Nw` are exactly the tree with root vertex `u t`. -/
+/-- *Gluing a tree broken along the internal edge of the second shape.* Let $`(X_0; X_1, Y')` and
+$`(Y'; X_2, X_3)` be Morse–Smale triples, with {lean}`f₀` and {lean}`g'` Morse, and let $`(e, v, w)`
+be a tree from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken along the internal edge of the
+second shape: a point of {name}`TauCeti.morseRightBrokenTreeSet` for the Y-slices of
+$`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)`. Then there are points $`u(t)`, depending continuously on
+$`t` for all large $`t`, with $`u t \to v` and $`\Phi_{Y'}^t(u(t)) \to w` as $`t \to +\infty`, and
+neighbourhoods $`Nv` of {lean}`v` and $`Nw` of {lean}`w`, such that for all large $`t` the trees of
+the tree slice of signed length $`t` with root vertex in $`Nv` and inner vertex in $`Nw` are exactly
+the tree with root vertex $`u(t)`.
+-/
 theorem exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet
     (hYᵣ : IsMorseSmaleTriple hX₀ hX₁ hY') (hYᵣ' : IsMorseSmaleTriple hY' hX₂ hX₃)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg' : IsMorse 𝓘(ℝ, E) g') {p : criticalPoints 𝓘(ℝ, E) f₀}
@@ -407,14 +440,15 @@ theorem exists_tendsto_eventually_eq_singleton_of_mem_morseRightBrokenTreeSet
     hX₀.mk_mem_morseTreeSlice_iff_of_nonneg hX₁ hX₂ hX₃ hY hY' ht₀]
   tauto
 
-/-- **Gluing a tree broken along the internal edge of the first shape.** Let `(X₀; Y, X₃)` and
-`(Y; X₁, X₂)` be Morse–Smale triples, with `f₀` and `g` Morse, and let `(e, v, w)` be a tree from
-`p` to `q`, `r` and `s` broken along the internal edge of the first shape: a point of
-`TauCeti.morseLeftBrokenTreeSet` for the Y-slices of `(X₀; Y, X₃)` and `(Y; X₁, X₂)`. Then there are
-points `u t`, depending continuously on `t` for all `t` negative enough, with `u t → v` and
-`Φ_Y^{-t} (u t) → w` as `t → -∞`, and neighbourhoods `Nv` of `v` and `Nw` of `w`, such that for all
-`t` negative enough the trees of the tree slice of signed length `t` with root vertex in `Nv` and
-inner vertex in `Nw` are exactly the tree with root vertex `u t`. -/
+/-- *Gluing a tree broken along the internal edge of the first shape.* Let $`(X_0; Y, X_3)` and
+$`(Y; X_1, X_2)` be Morse–Smale triples, with {lean}`f₀` and {lean}`g` Morse, and let $`(e, v, w)`
+be a tree from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken along the internal edge of the
+first shape: a point of {name}`TauCeti.morseLeftBrokenTreeSet` for the Y-slices of $`(X_0; Y, X_3)`
+and $`(Y; X_1, X_2)`. Then there are points $`u(t)`, depending continuously on $`t` for all $`t`
+negative enough, with $`u t \to v` and $`\Phi_Y^{-t} (u t) \to w` as $`t \to -\infty`, and
+neighbourhoods $`Nv` of {lean}`v` and $`Nw` of {lean}`w`, such that for all $`t` negative enough the
+trees of the tree slice of signed length $`t` with root vertex in $`Nv` and inner vertex in $`Nw`
+are exactly the tree with root vertex $`u(t)`. -/
 theorem exists_tendsto_eventually_eq_singleton_of_mem_morseLeftBrokenTreeSet
     (hYₗ : IsMorseSmaleTriple hX₀ hY hX₃) (hYₗ' : IsMorseSmaleTriple hY hX₁ hX₂)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg : IsMorse 𝓘(ℝ, E) g) {p : criticalPoints 𝓘(ℝ, E) f₀}

@@ -11,45 +11,51 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Analysis.Calculus.Morse.Pi
 import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable subspace and the index of a Morse–Bott chart
 
-In a Morse–Bott chart `φ` for `f` at `x` (`TauCeti.MorseBottChart`), `f` is the diagonal quadratic
-form `f x + (1/2) Σᵢ wᵢ zᵢ²` in the coordinates `z`, with weights `wᵢ ∈ {-1, 0, 1}`. The negative
-gradient flow of this normal form, `z ↦ (e^{-wᵢ t} zᵢ)ᵢ`, converges as `t → ∞` exactly from the
-points whose coordinates of negative weight vanish. These points form the **stable subspace** of
-the chart (`TauCeti.MorseBottChart.stableSubspace`), the model of the stable manifold of the
-critical set near `x`: it contains the coordinates of weight `0`, along the critical set, and those
-of weight `1`, the positive normal directions.
+In a Morse–Bott chart $`\varphi` for $`f` at $`x` ({name}`TauCeti.MorseBottChart`), $`f` is the
+diagonal quadratic form $`f x + (1/2) \Sigma_i w_i z_i^2` in the coordinates $`z`, with weights
+$`w_i \in \{-1, 0, 1\}`. The negative gradient flow of this normal form,
+$`z \mapsto (e^{-w_i t} z_i)_i`, converges as $`t \to \infty` exactly from the points whose
+coordinates of negative weight vanish. These points form the *stable subspace* of the chart
+({forward}`TauCeti.MorseBottChart.stableSubspace`), the model of the stable manifold of the critical
+set near $`x`: it contains the coordinates of weight $`0`, along the critical set, and those of
+weight $`1`, the positive normal directions.
 
-The number of coordinates of negative weight is the Morse index of `f` at the centre of the chart
-(`TauCeti.MorseBottChart.manifoldMorseIndex_eq_ncard_weight_neg`): the Hessian of the normal form is
-the diagonal form `Σᵢ wᵢ zᵢ²`, whose negative index is the number of negative weights. So the
-stable subspace has dimension `n - λ`, where `λ` is the Morse index at the centre
-(`TauCeti.MorseBottChart.finrank_stableSubspace_add_manifoldMorseIndex`). For the chart of `-f`
-with the opposite weights (`TauCeti.MorseBottChart.neg`), the stable subspace is the unstable
-subspace of `φ`, of dimension `n` minus the Morse index of `-f`, that is `λ` plus the dimension of
-the critical set.
+The number of coordinates of negative weight is the Morse index of $`f` at the centre of the chart
+({forward}`TauCeti.MorseBottChart.manifoldMorseIndex_eq_ncard_weight_neg`): the Hessian of the
+normal form is the diagonal form $`\Sigma_i w_i z_i^2`, whose negative index is the number of
+negative weights. So the stable subspace has dimension $`n - \lambda`, where $`\lambda` is the Morse
+index at the centre
+({forward}`TauCeti.MorseBottChart.finrank_stableSubspace_add_manifoldMorseIndex`). For the chart of
+$`-f` with the opposite weights ({name}`TauCeti.MorseBottChart.neg`), the stable subspace is the
+unstable subspace of $`\varphi`, of dimension $`n` minus the Morse index of $`-f`, that is
+$`\lambda` plus the dimension of the critical set.
 
-A Morse chart (`TauCeti.MorseChart`) is a Morse–Bott chart with no weight `0`, so the
-statements here apply to Morse charts as well.
+A Morse chart ({name (scope := "TauCeti.Geometry.Manifold.Morse.Lemma")}`TauCeti.MorseChart`) is a
+Morse–Bott chart with no weight $`0`, so the statements here apply to Morse charts as well.
 
 ## Main declarations
 
-* `TauCeti.MorseBottChart.negativeCoord`: the coordinates of negative weight, as a linear map.
-* `TauCeti.MorseBottChart.stableSubspace`: the vectors whose coordinates of negative weight
+* {forward}`TauCeti.MorseBottChart.negativeCoord`: the coordinates of negative weight, as a linear
+  map.
+* {forward}`TauCeti.MorseBottChart.stableSubspace`: the vectors whose coordinates of negative weight
   vanish.
-* `TauCeti.MorseBottChart.finrank_stableSubspace_add_ncard_weight_neg`: the stable subspace has
-  codimension the number of negative weights.
-* `TauCeti.MorseBottChart.manifoldMorseIndex_eq_ncard_weight_neg`: the Morse index at the centre is
-  the number of negative weights.
-* `TauCeti.MorseBottChart.finrank_stableSubspace_add_manifoldMorseIndex`: the stable subspace has
-  dimension `n - λ`.
+* {forward}`TauCeti.MorseBottChart.finrank_stableSubspace_add_ncard_weight_neg`: the stable subspace
+  has codimension the number of negative weights.
+* {forward}`TauCeti.MorseBottChart.manifoldMorseIndex_eq_ncard_weight_neg`: the Morse index at the
+  centre is the number of negative weights.
+* {forward}`TauCeti.MorseBottChart.finrank_stableSubspace_add_manifoldMorseIndex`: the stable
+  subspace has dimension $`n - \lambda`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and their gradient flows).
 -/
@@ -84,7 +90,7 @@ theorem negativeCoord_apply (v : E) (i : {i // φ.weight i < 0}) :
 theorem surjective_negativeCoord : Surjective φ.negativeCoord :=
   (LinearMap.funLeft_surjective_of_injective ℝ ℝ _ Subtype.val_injective).comp φ.coord.surjective
 
-/-- The **stable subspace** of a Morse–Bott chart: the vectors whose coordinates of negative weight
+/-- The *stable subspace* of a Morse–Bott chart: the vectors whose coordinates of negative weight
 vanish. -/
 noncomputable def stableSubspace : Submodule ℝ E :=
   LinearMap.ker φ.negativeCoord
@@ -111,9 +117,9 @@ theorem finrank_stableSubspace_add_ncard_weight_neg :
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, add_comm]
   exact h
 
-/-- **The Morse index at the centre of a Morse–Bott chart** is the number of coordinates of
-negative weight: in the chart, `f` is `f x` plus the diagonal quadratic form `(1/2) Σᵢ wᵢ zᵢ²`,
-whose Hessian has negative index the number of negative weights. -/
+/-- *The Morse index at the centre of a Morse–Bott chart* is the number of coordinates of negative
+weight: in the chart, {lean}`f` is {lean}`f x` plus the diagonal quadratic form
+$`(1/2) \Sigma_i w_i z_i^2`, whose Hessian has negative index the number of negative weights. -/
 theorem manifoldMorseIndex_eq_ncard_weight_neg :
     manifoldMorseIndex 𝓘(ℝ, E) f x = {i | φ.weight i < 0}.ncard := by
   have := φ.finiteDimensional
@@ -151,8 +157,8 @@ theorem manifoldMorseIndex_eq_ncard_weight_neg :
     morseIndex_diagonalQuadratic, ← Set.ncard_coe_finset, Finset.coe_filter]
   simp
 
-/-- The stable subspace of a Morse–Bott chart has dimension `n - λ`, where `λ` is the Morse index
-at the centre. -/
+/-- The stable subspace of a Morse–Bott chart has dimension $`n - \lambda`, where $`\lambda` is the
+Morse index at the centre. -/
 theorem finrank_stableSubspace_add_manifoldMorseIndex :
     Module.finrank ℝ φ.stableSubspace + manifoldMorseIndex 𝓘(ℝ, E) f x = Module.finrank ℝ E := by
   rw [φ.manifoldMorseIndex_eq_ncard_weight_neg, φ.finrank_stableSubspace_add_ncard_weight_neg]

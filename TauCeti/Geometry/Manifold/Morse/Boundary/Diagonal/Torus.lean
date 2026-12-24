@@ -9,71 +9,78 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Circle
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod
 import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse cup product of the two-torus
 
-On the two-torus `T = S¹ × S¹`, with `S¹ = ℝ ⧸ 2πℤ`, this file evaluates the integral Morse cup
-product of the cochains of degree one pulled back from the factors on the cross product `[T]` of
-the fundamental chains of the factors. With `a` pulled back from the first factor and `b` from the
-second,
+On the two-torus $`T = S^1 \times S^1`, with $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, this file
+evaluates the integral Morse cup product of the cochains of degree one pulled back from the factors
+on the cross product $`[T]` of the fundamental chains of the factors. With $`a` pulled back from the
+first factor and $`b` from the second,
 
-`(a ∪ b)[T] = 1`, `(b ∪ a)[T] = -1`, `a ∪ a = 0`, `b ∪ b = 0`.
+$`(a \cup b)[T] = 1`, $`(b \cup a)[T] = -1`, $`a \cup a = 0`, $`b \cup b = 0`.
 
-These are identities of cochains, the first two evaluated on the chain `[T]`. They match the
+These are identities of cochains, the first two evaluated on the chain $`[T]`. They match the
 relations of the integral exterior algebra on two generators of degree one.
 
-The integral Morse cup product of these Morse data descends to Morse cohomology: the Morse
-diagonal is a chain map for the Koszul differential
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_torus`), as the
-product of the chain maps of the two circle factors
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Circle`), and the pseudo-gradients on the
-torus are Morse–Smale, as is every adapted pseudo-gradient on a product of two one-dimensional
-manifolds (`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one` and
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`).
-These are the hypotheses of the cup product on cohomology
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct`. The classes of the cochains above
-in that cohomology ring are computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.Cohomology`; identifying `[T]` with a
-fundamental class of `T` is not done here.
+The integral Morse cup product of these Morse data descends to Morse cohomology: the Morse diagonal
+is a chain map for the Koszul differential
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_torus`),
+as the product of the chain maps of the two circle factors
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Circle`), and the pseudo-gradients on
+the torus are Morse–Smale, as is every adapted pseudo-gradient on a product of two one-dimensional
+manifolds ({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one` and
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`). These are the hypotheses of the cup
+product on cohomology
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology")}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct`.
+The classes of the cochains above in that cohomology ring are computed in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus.Cohomology`; identifying
+$`[T]` with a fundamental class of $`T` is not done here.
 
-**The Morse data.** The integral Morse cup product counts Y-shaped flow lines for three Morse
+*The Morse data.* The integral Morse cup product counts Y-shaped flow lines for three Morse
 functions, one at the root and one at each leaf. On each factor we use the functions
-`f = cos 2θ` and `f' = cos (2θ - π / 2)` (`TauCeti.circleCosTwo 1 0` and
-`TauCeti.circleCosTwo 1 (π / 4)`), whose critical points are disjoint
-(`TauCeti.notMem_criticalPoints_circleCosTwo_of_eq_add_pi_div_four`), with arbitrary adapted
-pseudo-gradients `X` and `X'` and orientation data `𝔬` and `𝔬'`. On `T` the root is the separated
-sum `f ⊞ f`, the first leaf `f ⊞ f'` and the second leaf `f' ⊞ f`, with the product
-pseudo-gradients and orientation data. The two leaves differ on each factor, which makes all the
-Y-slices with a leaf of positive index on that factor empty
-(`TauCeti.IsAdaptedPseudoGradient.morseYSlice_eq_empty_of_finrank_eq_one`), as the unit laws of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit` require, and makes `X` and `X'` a
-Morse–Smale pair (`TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_circleCosTwo`).
+$`f = \cos 2\theta` and $`f' = \cos (2\theta - \pi / 2)` ({lean}`TauCeti.circleCosTwo 1 0` and
+{forward_lean}`TauCeti.circleCosTwo 1 (π / 4)`), whose critical points are disjoint
+({name}`TauCeti.notMem_criticalPoints_circleCosTwo_of_eq_add_pi_div_four`), with arbitrary adapted
+pseudo-gradients $`X` and $`X'` and orientation data $`\mathfrak{o}` and $`\mathfrak{o}'`. On $`T`
+the root is the separated sum $`f \boxplus f`, the first leaf $`f \boxplus f'` and the second leaf
+$`f' \boxplus f`, with the product pseudo-gradients and orientation data. The two leaves differ on
+each factor, which makes all the Y-slices with a leaf of positive index on that factor empty
+({name}`TauCeti.IsAdaptedPseudoGradient.morseYSlice_eq_empty_of_finrank_eq_one`), as the unit laws
+of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Unit` require, and makes $`X` and
+$`X'` a Morse–Smale pair ({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_circleCosTwo`).
 
-**The cochains.** We take cochains `α` of degree one on a circle function with the value `1` on its
-fundamental chain, for instance the dual of a maximum weighted by its fundamental sign
-(`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_self`). The cochain `a` is `α × ε` on each
-leaf, for such a cochain `α` of the first factor of the leaf and the augmentation `ε` of the
-second, and `b` is `ε × β`. By the product formulas of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`, which evaluate such cup products on
-`[T]` through the unit laws on each factor, the two cup products take the values `1` and
-`(-1) ^ (1 * 1) = -1` on `[T]`, and the squares vanish because the cup product of two cochains of
-degree one of a circle vanishes for degree reasons.
+*The cochains.* We take cochains $`\alpha` of degree one on a circle function with the value $`1` on
+its fundamental chain, for instance the dual of a maximum weighted by its fundamental sign
+({name}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_self`). The cochain $`a` is
+$`\alpha \times \varepsilon` on each leaf, for such a cochain $`\alpha` of the first factor of the
+leaf and the augmentation $`\varepsilon` of the second, and $`b` is $`\varepsilon \times \beta`. By
+the product formulas of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`, which
+evaluate such cup products on $`[T]` through the unit laws on each factor, the two cup products take
+the values $`1` and $`(-1)^{1 \cdot 1} = -1` on $`[T]`, and the squares vanish because the cup
+product of two cochains of degree one of a circle vanishes for degree reasons.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`: `(a ∪ b)[T] = 1`.
-* `signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_fst`: `(b ∪ a)[T] = -1`.
-* `signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_fst`: `a ∪ a = 0`.
-* `signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_snd`: `b ∪ b = 0`.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_torus`: the Leibniz rule for the integral Morse
-  diagonal of the torus.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd)}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`:
+  $`(a \cup b)[T] = 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_fst)}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_fst`:
+  $`(b \cup a)[T] = -1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_fst)}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_fst`:
+  $`a \cup a = 0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_snd)}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_snd`:
+  $`b \cup b = 0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_torus)}`signedMorseDiagonalMap_comp_signedMorseBoundary_torus`:
+  the Leibniz rule for the integral Morse diagonal of the torus.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (the cup product from Y-flow lines of three Morse functions).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (the Morse complex of a product).
@@ -104,10 +111,12 @@ variable {𝔬 : MorseOrientation (circleCosTwo 1 0) X}
   {𝔬' : MorseOrientation (circleCosTwo 1 (π / 4)) X'}
   (oS : Manifold.Orientation 𝓘(ℝ) (AddCircle (2 * π)) (Fin (finrank ℝ ℝ))) {R : Type*} [CommRing R]
 
-/-- **`(a ∪ b)[T] = 1` on the two-torus.** Let `α` and `β` be cochains of `cos 2θ` taking the value
-`1` on its fundamental chain, for an orientation `oS` of the circle. Then the cup product of
-`a = α × ε` and `b = ε × β`, for the root `f ⊞ f` and the leaves `f ⊞ f'` and `f' ⊞ f`, takes the
-value `1` on the cross product `[T]` of the fundamental chains of the factors. -/
+/-- *$`(a \cup b)[T] = 1` on the two-torus.* Let {lean}`α` and {lean}`β` be cochains of
+$`\cos 2\theta` taking the value $`1` on its fundamental chain, for an orientation {lean}`oS` of the
+circle. Then the cup product of $`a = \alpha \times \varepsilon` and
+$`b = \varepsilon \times \beta`, for the root $`f \boxplus f` and the leaves $`f \boxplus f'` and
+$`f' \boxplus f`, takes the value $`1` on the cross product $`[T]` of the fundamental chains of the
+factors. -/
 theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd
     (α β : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) →₀ R) →ₗ[R] R)
     (hα : α (hX.signedMorseFundamentalChain 𝔬
@@ -154,12 +163,13 @@ theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd
       (fun p r hpr c hc ↦ (morseYSlice_comm hX hX hX' p r c).trans (hempty p r hpr c hc))
       α β, hα, hβ, mul_one]
 
-/-- **`(b ∪ a)[T] = -1` on the two-torus.** Let `α'` and `β'` be cochains of degree one of
-`cos (2θ - π / 2)` taking the value `1` on its fundamental chain, for an orientation `oS` of the
-circle. Then the cup product of `b = ε × β'` and `a = α' × ε`, for the Morse data of
-`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, takes the value `-1` on the cross
-product `[T]` of the fundamental chains of the factors: exchanging the two cochains of degree one
-costs the sign `(-1) ^ (1 * 1)`. -/
+/-- *$`(b \cup a)[T] = -1` on the two-torus.* Let {lean}`α'` and {lean}`β'` be cochains of degree
+one of $`\cos (2\theta - \pi / 2)` taking the value $`1` on its fundamental chain, for an
+orientation {lean}`oS` of the circle. Then the cup product of $`b = \varepsilon \times \beta'` and
+$`a = \alpha' \times \varepsilon`, for the Morse data of
+{name}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, takes the value $`-1` on the
+cross product $`[T]` of the fundamental chains of the factors: exchanging the two cochains of degree
+one costs the sign $`(-1)^{1 \cdot 1}`. -/
 theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_fst
     (α' β' : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)) →₀ R) →ₗ[R] R)
     (hα' : ∀ r : criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)),
@@ -214,10 +224,11 @@ theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_fst
       β' α' hβ' hα', hα'1, hβ'1]
   norm_num
 
-/-- **`a ∪ a = 0` on the two-torus.** For cochains `α` of `cos 2θ` and `α'` of `cos (2θ - π / 2)`
-of degree one, the cup product of `α × ε` and `α' × ε`, for the Morse data of
-`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, vanishes: its first factor is a cup
-product of degree two on the circle. -/
+/-- *$`a \cup a = 0` on the two-torus.* For cochains {lean}`α` of $`\cos 2\theta` and {lean}`α'` of
+$`\cos (2\theta - \pi / 2)` of degree one, the cup product of $`\alpha \times \varepsilon` and
+$`\alpha' \times \varepsilon`, for the Morse data of
+{name}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, vanishes: its first factor is
+a cup product of degree two on the circle. -/
 theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_fst
     (α : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) →₀ R) →ₗ[R] R)
     (α' : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)) →₀ R) →ₗ[R] R)
@@ -244,10 +255,11 @@ theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_fst
     hf hf hf' hf hf' hf (l := 0) _ _ _ _ hα
     (fun q hq ↦ by simp [𝔬'.augmentationSign_of_morseIndex_ne_zero hq]) hα' (by simp)
 
-/-- **`b ∪ b = 0` on the two-torus.** For cochains `β'` of `cos (2θ - π / 2)` and `β` of `cos 2θ`
-of degree one, the cup product of `ε × β'` and `ε × β`, for the Morse data of
-`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, vanishes: its second factor is a
-cup product of degree two on the circle. -/
+/-- *$`b \cup b = 0` on the two-torus.* For cochains {lean}`β'` of $`\cos (2\theta - \pi / 2)` and
+{lean}`β` of $`\cos 2\theta` of degree one, the cup product of $`\varepsilon \times \beta'` and
+$`\varepsilon \times \beta`, for the Morse data of
+{name}`signedMorseCupProduct_morseCrossProduct_circleCosTwo_fst_snd`, vanishes: its second factor is
+a cup product of degree two on the circle. -/
 theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_snd
     (β' : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 (π / 4)) →₀ R) →ₗ[R] R)
     (β : (criticalPoints 𝓘(ℝ) (circleCosTwo 1 0) →₀ R) →ₗ[R] R)
@@ -277,16 +289,19 @@ theorem signedMorseCupProduct_morseCrossProduct_circleCosTwo_snd_snd
 /-! ### The Leibniz rule and the cup product on Morse cohomology -/
 
 variable (𝔬 𝔬' R) in
-/-- **The Leibniz rule for the integral Morse cup product of the two-torus.** For the root
-`f ⊞ f`, the first leaf `f ⊞ f'` and the second leaf `f' ⊞ f` on `T = S¹ × S¹`, with
-`f = cos 2θ` and `f' = cos (2θ - π / 2)`, arbitrary adapted pseudo-gradients `X` and `X'` and
-arbitrary orientation data `𝔬` and `𝔬'`, with the product pseudo-gradients and orientation data,
-the integral Morse diagonal `Δ` is a chain map for the Koszul differential,
-`Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, with coefficients in every commutative ring `R`. With
-`signedMorseBoundary_comp_signedMorseBoundary_prod_of_finrank_eq_one`, this supplies the
-hypotheses of `TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct`, so the integral
-Morse cup product of these data descends to an `R`-bilinear product on the Morse cohomology of the
-torus. -/
+/-- *The Leibniz rule for the integral Morse cup product of the two-torus.* For the root
+$`f \boxplus f`, the first leaf $`f \boxplus f'` and the second leaf $`f' \boxplus f` on
+$`T = S^1 \times S^1`, with $`f = \cos 2\theta` and $`f' = \cos (2\theta - \pi / 2)`, arbitrary
+adapted pseudo-gradients {lean}`X` and {lean}`X'` and arbitrary orientation data {lean}`𝔬` and
+{lean}`𝔬'`, with the product pseudo-gradients and orientation data, the integral Morse diagonal
+$`\Delta` is a chain map for the Koszul differential,
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+with coefficients in every commutative ring {lean}`R`. With
+{name}`signedMorseBoundary_comp_signedMorseBoundary_prod_of_finrank_eq_one`, this supplies the
+hypotheses of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology")}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCupProduct`,
+so the integral Morse cup product of these data descends to an {lean}`R`-bilinear product on the
+Morse cohomology of the torus. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_torus :
     (hX.prod hX).signedMorseDiagonalMap (hX.prod hX') (hX'.prod hX)
         (𝔬.prod 𝔬 hX.mdifferentiable hX.mdifferentiable)

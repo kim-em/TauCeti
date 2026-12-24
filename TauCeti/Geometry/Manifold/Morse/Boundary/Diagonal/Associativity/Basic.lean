@@ -8,102 +8,119 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The associativity homotopy of the mod-two Morse cup product
 
-Let `f₀`, `f₁`, `f₂` and `f₃` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁`, `X₂` and `X₃` adapted to them. The two ways of bracketing a triple cup
-product `a ∪ b ∪ c` of cochains of `f₁`, `f₂` and `f₃` count two kinds of broken flow trees with one
-root and three leaves. The Morse cup product need not be associative on cochains; this file
-develops the chain homotopy between the two bracketings that counts unbroken trees.
+Let $`f_0`, $`f_1`, $`f_2` and $`f_3` be Morse functions on a compact boundaryless manifold $`M`,
+with pseudo-gradients $`X_0`, $`X_1`, $`X_2` and $`X_3` adapted to them. The two ways of bracketing
+a triple cup product $`a \cup b \cup c` of cochains of $`f_1`, $`f_2` and $`f_3` count two kinds of
+broken flow trees with one root and three leaves. The Morse cup product need not be associative on
+cochains; this file develops the chain homotopy between the two bracketings that counts unbroken
+trees.
 
-**Tree slices.** A *metric flow tree* from a critical point `p` of `f₀` to critical points `q`, `r`
-and `s` of `f₁`, `f₂` and `f₃` has a root half-trajectory of `X₀` from `p`, an internal edge of
-finite length `ℓ ≥ 0`, and three leaf half-trajectories of `X₁`, `X₂` and `X₃` going to `q`, `r`
-and `s`. There are two shapes: the internal edge, a trajectory of a pseudo-gradient `Y` adapted to a
-Morse function `g`, carries the leaves to `q` and `r`, or, a trajectory of a pseudo-gradient `Y'`
-adapted to `g'`, carries the leaves to `r` and `s`. Recording a tree by its signed length `t`, equal
-to `-ℓ` for the first shape and `ℓ` for the second, and by its root vertex `v`, the trees form the
-*tree slice* `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`, a subset of `ℝ × M`:
+*Tree slices.* A _metric flow tree_ from a critical point $`p` of $`f_0` to critical points $`q`,
+$`r` and $`s` of $`f_1`, $`f_2` and $`f_3` has a root half-trajectory of $`X_0` from $`p`, an
+internal edge of finite length $`\mathcal{l} \ge 0`, and three leaf half-trajectories of $`X_1`,
+$`X_2` and $`X_3` going to $`q`, $`r` and $`s`. There are two shapes: the internal edge, a
+trajectory of a pseudo-gradient $`Y` adapted to a Morse function $`g`, carries the leaves to $`q`
+and $`r`, or, a trajectory of a pseudo-gradient $`Y'` adapted to $`g'`, carries the leaves to $`r`
+and $`s`. Recording a tree by its signed length $`t`, equal to $`-\mathcal{l}` for the first shape
+and $`\mathcal{l}` for the second, and by its root vertex $`v`, the trees form the _tree slice_
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`, a subset of $`\mathbb{R} \times M`:
 
-* for `t ≤ 0`, `v ∈ W^u_{X₀}(p) ∩ W^s_{X₃}(s)` and `Φ_Y^{-t}(v) ∈ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`;
-* for `t ≥ 0`, `v ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and `Φ_{Y'}^t(v) ∈ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`.
+* for $`t \le 0`, $`v \in W^u_{X_0}(p) \cap W^s_{X_3}(s)` and
+  $`\Phi_Y^{-t}(v) \in W^s_{X_1}(q) \cap W^s_{X_2}(r)`;
+* for $`t \ge 0`, $`v \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and
+  $`\Phi_{Y'}^t(v) \in W^s_{X_2}(r) \cap W^s_{X_3}(s)`.
 
-At `t = 0` the two shapes are the same four-valent vertex,
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`
-(`TauCeti.IsAdaptedPseudoGradient.mk_zero_mem_morseTreeSlice_iff`), so the two families of trees
-are one family over the line of signed lengths. For generic data the tree slice is a manifold of
-dimension `ind p - ind q - ind r - ind s + 1`, so it is finite when
-`ind p + 1 = ind q + ind r + ind s`.
+At $`t = 0` the two shapes are the same four-valent vertex,
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r) \cap W^s_{X_3}(s)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.mk_zero_mem_morseTreeSlice_iff`), so the two families of
+trees are one family over the line of signed lengths. For generic data the tree slice is a manifold
+of dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) - \operatorname{ind}(r) - \operatorname{ind}(s) + 1`,
+so it is finite when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
 
-**The associativity homotopy.** As for the Morse diagonal
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`), this file develops, for an arbitrary
-tree family `T : M → M → M → M → Set β` and arbitrary slice families `Sₗ`, `Sₗ'`, `Sᵣ` and `Sᵣ'`
-for the two bracketings, the part of the argument that does not depend on what the slices are. The
-**associativity homotopy** `H = TauCeti.morseTreeHomotopy f₀ hf₁ hf₂ hf₃ T` is the trilinear map
-sending linear forms `a`, `b` and `c` on the mod-two Morse chains of `f₁`, `f₂` and `f₃` to the
-linear form on those of `f₀` whose value at `p` is the sum, over the triples `(q, r, s)` with
-`ind q + ind r + ind s = ind p + 1`, of the number of points of `T p q r s` modulo two times
-`a q * b r * c s` (`TauCeti.morseTreeHomotopy_apply_single`). It lowers the total degree by one.
-It is the associativity homotopy `TauCeti.signedMorseTreeHomotopy` of the numbers of points of `T`
-over `ZMod 2`, from `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy`.
+*The associativity homotopy.* As for the Morse diagonal
+({module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Basic`), this file develops, for an
+arbitrary tree family $`T \colon M \to M \to M \to M \to \operatorname{Set}(\beta)` and arbitrary
+slice families $`S_l`, $`S_l'`, $`S_r` and $`S_r'` for the two bracketings, the part of the argument
+that does not depend on what the slices are. The *associativity homotopy* $`H = `
+{forward_lean (ns := TauCeti)}`morseTreeHomotopy f₀ hf₁ hf₂ hf₃ T` is the trilinear map sending
+linear forms $`a`, $`b` and $`c` on the mod-two Morse chains of $`f_1`, $`f_2` and $`f_3` to the
+linear form on those of $`f_0` whose value at $`p` is the sum, over the triples $`(q, r, s)` with
+$`\operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s) = \operatorname{ind}(p) + 1`,
+of the number of points of $`T(p, q, r, s)` modulo two times $`a(q) \cdot b(r) \cdot c(s)`
+({forward}`TauCeti.morseTreeHomotopy_apply_single`). It lowers the total degree by one. It is the
+associativity homotopy {name}`TauCeti.signedMorseTreeHomotopy` of the numbers of points of $`T` over
+{lean}`ZMod 2`, from
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.Homotopy`.
 
-**Broken trees.** For `ind p = ind q + ind r + ind s` the trees form a one-dimensional space, whose
-ends are the trees broken in one of six ways:
+*Broken trees.* For
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)` the
+trees form a one-dimensional space, whose ends are the trees broken in one of six ways:
 
-* along the internal edge of the first shape, as its length tends to `∞`
-  (`TauCeti.morseLeftBrokenTreeSet`): a point of `Sₗ p e s` and a point of `Sₗ' e q r` for a
-  critical point `e` of `g`; they count the coefficients of `(a ∪ b) ∪ c`;
-* along the internal edge of the second shape (`TauCeti.morseRightBrokenTreeSet`): a point of
-  `Sᵣ p q e` and a point of `Sᵣ' e r s` for a critical point `e` of `g'`; they count the
-  coefficients of `a ∪ (b ∪ c)`;
-* at the root (`TauCeti.morseRootBrokenTreeSet`), counting `H(a, b, c) ∘ ∂₀`;
-* at the first, second or third leaf (`TauCeti.morseFirstLeafBrokenTreeSet`,
-  `TauCeti.morseSecondLeafBrokenTreeSet`, `TauCeti.morseThirdLeafBrokenTreeSet`), counting
-  `H(a ∘ ∂₁, b, c)`, `H(a, b ∘ ∂₂, c)` and `H(a, b, c ∘ ∂₃)`.
+* along the internal edge of the first shape, as its length tends to $`\infty`
+  ({forward}`TauCeti.morseLeftBrokenTreeSet`): a point of $`S_l p e s` and a point of $`S_l' e q r`
+  for a critical point $`e` of $`g`; they count the coefficients of $`(a \cup b) \cup c`;
+* along the internal edge of the second shape ({forward}`TauCeti.morseRightBrokenTreeSet`): a point
+  of $`S_r p q e` and a point of $`S_r' e r s` for a critical point $`e` of $`g'`; they count the
+  coefficients of $`a \cup (b \cup c)`;
+* at the root ({forward}`TauCeti.morseRootBrokenTreeSet`), counting $`H(a, b, c) \circ \partial_0`;
+* at the first, second or third leaf ({forward}`TauCeti.morseFirstLeafBrokenTreeSet`,
+  {forward}`TauCeti.morseSecondLeafBrokenTreeSet`, {forward}`TauCeti.morseThirdLeafBrokenTreeSet`),
+  counting $`H(a \circ \partial_1, b, c)`, $`H(a, b \circ \partial_2, c)` and
+  $`H(a, b, c \circ \partial_3)`.
 
 When the slices are finite, these sets count the six terms of the associativity homotopy formula
-(`TauCeti.morseCupProduct_morseCupProduct_left_apply_single`,
-`TauCeti.morseCupProduct_morseCupProduct_right_apply_single`,
-`TauCeti.morseTreeHomotopy_apply_morseBoundary_single` and
-`TauCeti.morseTreeHomotopy_comp_morseBoundary_left_apply_single` with its `middle` and `right`
-analogues). So the associativity homotopy satisfies
+({forward}`TauCeti.morseCupProduct_morseCupProduct_left_apply_single`,
+{forward}`TauCeti.morseCupProduct_morseCupProduct_right_apply_single`,
+{forward}`TauCeti.morseTreeHomotopy_apply_morseBoundary_single`,
+{forward}`TauCeti.morseTreeHomotopy_comp_morseBoundary_left_apply_single`,
+{forward}`TauCeti.morseTreeHomotopy_comp_morseBoundary_middle_apply_single` and
+{forward}`TauCeti.morseTreeHomotopy_comp_morseBoundary_right_apply_single`). So the
+associativity homotopy satisfies
 
-`(a ∪ b) ∪ c + a ∪ (b ∪ c) = δH(a, b, c) + H(δa, b, c) + H(a, δb, c) + H(a, b, δc)`
+$`(a \cup b) \cup c + a \cup (b \cup c) = \delta H(a, b, c) + H(\delta a, b, c) + H(a, \delta b, c) + H(a, b, \delta c)`
 
-for all linear forms `a`, `b` and `c`, with `δa = a ∘ ∂`, exactly when the six kinds of broken trees
-are evenly many in total (`TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`). Over `ZMod 2` the
-signs of the homotopy formula play no role. For the geometric data, `T` is the tree slice and the
-four slice families are the Y-slices `TauCeti.IsAdaptedPseudoGradient.morseYSlice` of
-`(X₀; Y, X₃)`, `(Y; X₁, X₂)`, `(X₀; X₁, Y')` and `(Y'; X₂, X₃)`. The geometric half, that the
-broken trees are then the ends of the compactified one-dimensional spaces of trees and so come in
-pairs, needs the compactness and gluing of tree spaces and is not proved here. Given it, the
-formula makes the two bracketings of the cup products of cocycles `a`, `b` and `c` differ by the
-coboundary of `H(a, b, c)`, which is the associativity of the cup product on cohomology.
+for all linear forms $`a`, $`b` and $`c`, with $`\delta a = a \circ \partial`, exactly when the six
+kinds of broken trees are evenly many in total
+({forward}`TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`). Over {lean}`ZMod 2` the signs of
+the homotopy formula play no role. For the geometric data, $`T` is the tree slice and the four slice
+families are the Y-slices {name}`TauCeti.IsAdaptedPseudoGradient.morseYSlice` of $`(X_0; Y, X_3)`,
+$`(Y; X_1, X_2)`, $`(X_0; X_1, Y')` and $`(Y'; X_2, X_3)`. The geometric half, that the broken trees
+are then the ends of the compactified one-dimensional spaces of trees and so come in pairs, needs
+the compactness and gluing of tree spaces and is not proved here. Given it, the formula makes the
+two bracketings of the cup products of cocycles $`a`, $`b` and $`c` differ by the coboundary of
+$`H(a, b, c)`, which is the associativity of the cup product on cohomology.
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`: the metric flow trees, recorded by their signed
-  internal length and their root vertex.
-* `TauCeti.IsAdaptedPseudoGradient.mk_zero_mem_morseTreeSlice_iff`: at length zero the two shapes
-  are the same four-valent vertex.
-* `TauCeti.morseTreeCoeff`, `TauCeti.morseTreeHomotopy`: the coefficients of the associativity
-  homotopy of a tree family, and the homotopy.
-* `TauCeti.morseLeftBrokenTreeSet`, `TauCeti.morseRightBrokenTreeSet`: the trees broken along their
-  internal edge.
-* `TauCeti.morseRootBrokenTreeSet`, `TauCeti.morseFirstLeafBrokenTreeSet`,
-  `TauCeti.morseSecondLeafBrokenTreeSet`, `TauCeti.morseThirdLeafBrokenTreeSet`: the trees broken
-  at the root and at the leaves.
-* `TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`: the associativity homotopy formula holds
-  exactly when the broken trees are evenly many.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`: the metric flow trees, recorded by
+  their signed internal length and their root vertex.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mk_zero_mem_morseTreeSlice_iff`: at length zero the two
+  shapes are the same four-valent vertex.
+* {forward}`TauCeti.morseTreeCoeff`, {forward}`TauCeti.morseTreeHomotopy`: the coefficients of the
+  associativity homotopy of a tree family, and the homotopy.
+* {forward}`TauCeti.morseLeftBrokenTreeSet`, {forward}`TauCeti.morseRightBrokenTreeSet`: the trees
+  broken along their internal edge.
+* {forward}`TauCeti.morseRootBrokenTreeSet`, {forward}`TauCeti.morseFirstLeafBrokenTreeSet`,
+  {forward}`TauCeti.morseSecondLeafBrokenTreeSet`, {forward}`TauCeti.morseThirdLeafBrokenTreeSet`:
+  the trees broken at the root and at the leaves.
+* {forward}`TauCeti.morseCupProduct_morseCupProduct_add_eq_iff`: the associativity homotopy formula
+  holds exactly when the broken trees are evenly many.
 
 ## References
 
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (products and their associativity by
   counting flow trees for several Morse functions).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 (metric trees with three leaves and the associativity homotopy).
 -/
 
@@ -129,12 +146,14 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (hX₃ : IsAdaptedPseudoGradient f₃ X₃)
   (hY : IsAdaptedPseudoGradient g Y) (hY' : IsAdaptedPseudoGradient g' Y')
 
-/-- The **tree slice** from `p` to `q`, `r` and `s`: the metric flow trees with a root
-half-trajectory of `X₀` from `p`, an internal edge of length `ℓ ≥ 0` and leaf half-trajectories of
-`X₁`, `X₂` and `X₃` to `q`, `r` and `s`, recorded by their signed length `t` and their root vertex
-`v`. For `t ≤ 0` the internal edge is a trajectory of `Y` of length `-t` carrying the leaves to `q`
-and `r`, the leaf to `s` starting at `v`; for `t ≥ 0` it is a trajectory of `Y'` of length `t`
-carrying the leaves to `r` and `s`, the leaf to `q` starting at `v`. -/
+/-- The *tree slice* from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s`: the metric flow trees
+with a root half-trajectory of {lean}`X₀` from {lean}`p`, an internal edge of length
+$`\mathcal{l} \ge 0` and leaf half-trajectories of {lean}`X₁`, {lean}`X₂` and {lean}`X₃` to
+{lean}`q`, {lean}`r` and {lean}`s`, recorded by their signed length $`t` and their root vertex $`v`.
+For $`t \le 0` the internal edge is a trajectory of {lean}`Y` of length $`-t` carrying the leaves to
+{lean}`q` and {lean}`r`, the leaf to {lean}`s` starting at $`v`; for $`t \ge 0` it is a trajectory
+of {lean}`Y'` of length $`t` carrying the leaves to {lean}`r` and {lean}`s`, the leaf to {lean}`q`
+starting at $`v`. -/
 noncomputable def morseTreeSlice (p q r s : M) : Set (ℝ × M) :=
   {x | x.1 ≤ 0 ∧ x.2 ∈ hX₀.flow.unstableSet p ∧ x.2 ∈ hX₃.flow.stableSet s ∧
       hY.flow (-x.1) x.2 ∈ hX₁.flow.stableSet q ∧ hY.flow (-x.1) x.2 ∈ hX₂.flow.stableSet r} ∪
@@ -151,9 +170,9 @@ theorem mem_morseTreeSlice {p q r s : M} {x : ℝ × M} :
         hY'.flow x.1 x.2 ∈ hX₂.flow.stableSet r ∧ hY'.flow x.1 x.2 ∈ hX₃.flow.stableSet s) :=
   Iff.rfl
 
-/-- **Trees of the first shape.** For `t ≤ 0`, a tree of signed length `t` with root vertex `v` is
-a point `v ∈ W^u_{X₀}(p) ∩ W^s_{X₃}(s)` whose image under the flow of `Y` for time `-t` lies in
-`W^s_{X₁}(q) ∩ W^s_{X₂}(r)`. -/
+/-- *Trees of the first shape.* For $`t \le 0`, a tree of signed length {lean}`t` with root vertex
+{lean}`v` is a point $`v \in W^u_{X_0}(p) \cap W^s_{X_3}(s)` whose image under the flow of {lean}`Y`
+for time $`-t` lies in $`W^s_{X_1}(q) \cap W^s_{X_2}(r)`. -/
 theorem mk_mem_morseTreeSlice_iff_of_nonpos {p q r s v : M} {t : ℝ} (ht : t ≤ 0) :
     (t, v) ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' p q r s ↔
       v ∈ hX₀.flow.unstableSet p ∧ v ∈ hX₃.flow.stableSet s ∧
@@ -165,9 +184,9 @@ theorem mk_mem_morseTreeSlice_iff_of_nonpos {p q r s v : M} {t : ℝ} (ht : t �
   simp only [neg_zero, Flow.map_zero_apply] at h ⊢
   exact ⟨h.2.1, h.2.2.2.2, h.2.2.1, h.2.2.2.1⟩
 
-/-- **Trees of the second shape.** For `t ≥ 0`, a tree of signed length `t` with root vertex `v` is
-a point `v ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` whose image under the flow of `Y'` for time `t` lies in
-`W^s_{X₂}(r) ∩ W^s_{X₃}(s)`. -/
+/-- *Trees of the second shape.* For $`t \ge 0`, a tree of signed length {lean}`t` with root vertex
+{lean}`v` is a point $`v \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` whose image under the flow of
+{lean}`Y'` for time {lean}`t` lies in $`W^s_{X_2}(r) \cap W^s_{X_3}(s)`. -/
 theorem mk_mem_morseTreeSlice_iff_of_nonneg {p q r s v : M} {t : ℝ} (ht : 0 ≤ t) :
     (t, v) ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' p q r s ↔
       v ∈ hX₀.flow.unstableSet p ∧ v ∈ hX₁.flow.stableSet q ∧
@@ -179,8 +198,9 @@ theorem mk_mem_morseTreeSlice_iff_of_nonneg {p q r s v : M} {t : ℝ} (ht : 0 �
   simp only [neg_zero, Flow.map_zero_apply] at h ⊢
   exact ⟨h.2.1, h.2.2.2.1, h.2.2.2.2, h.2.2.1⟩
 
-/-- **At length zero the two shapes agree.** A tree of length zero with root vertex `v` is a
-four-valent vertex: a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r) ∩ W^s_{X₃}(s)`. -/
+/-- *At length zero the two shapes agree.* A tree of length zero with root vertex {lean}`v` is a
+four-valent vertex: a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r) \cap W^s_{X_3}(s)`. -/
 theorem mk_zero_mem_morseTreeSlice_iff {p q r s v : M} :
     (0, v) ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' p q r s ↔
       v ∈ hX₀.flow.unstableSet p ∧ v ∈ hX₁.flow.stableSet q ∧ v ∈ hX₂.flow.stableSet r ∧
@@ -199,17 +219,21 @@ variable {f₀ f₁ f₂ f₃ g g' : M → ℝ} {Sₗ Sₗ' Sᵣ Sᵣ' : M → M
   {T : M → M → M → M → Set β}
 
 variable (f₀ f₁ f₂ f₃ T) in
-/-- The coefficient of `(q, r, s)` in the associativity homotopy of the tree family `T` at `p`, for
-critical points `p`, `q`, `r` and `s` of `f₀`, `f₁`, `f₂` and `f₃`: the number of points of
-`T p q r s` modulo two when `ind p + 1 = ind q + ind r + ind s`, and `0` otherwise. It is a count of
-trees only when `T p q r s` is finite; an infinite slice contributes `0`. -/
+/-- The coefficient of $`(q, r, s)` in the associativity homotopy of the tree family {lean}`T` at
+{lean}`p`, for critical points {lean}`p`, {lean}`q`, {lean}`r` and {lean}`s` of {lean}`f₀`,
+{lean}`f₁`, {lean}`f₂` and {lean}`f₃`: the number of points of {lean}`T p q r s` modulo two when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+and $`0` otherwise. It is a count of trees only when {lean}`T p q r s` is finite; an infinite slice
+contributes $`0`. -/
 noncomputable def morseTreeCoeff (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃) : ZMod 2 :=
   signedMorseTreeCoeff (fun (p : criticalPoints 𝓘(ℝ, E) f₀) q r s ↦ ((T p q r s).ncard : ℤ))
     p q r s
 
-/-- When `ind p + 1 = ind q + ind r + ind s`, the coefficient of the associativity homotopy is the
-number of points of the tree slice modulo two. -/
+/-- When
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the coefficient of the associativity homotopy is the number of points of the tree slice modulo two.
+-/
 theorem morseTreeCoeff_eq_ncard {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
     {s : criticalPoints 𝓘(ℝ, E) f₃}
@@ -218,8 +242,9 @@ theorem morseTreeCoeff_eq_ncard {p : criticalPoints 𝓘(ℝ, E) f₀}
     morseTreeCoeff f₀ f₁ f₂ f₃ T p q r s = (T p q r s).ncard := by
   rw [morseTreeCoeff, signedMorseTreeCoeff_of_manifoldMorseIndex_eq hind, Int.cast_natCast]
 
-/-- When `ind p + 1 ≠ ind q + ind r + ind s`, the coefficient of the associativity homotopy
-vanishes. -/
+/-- When
+$`\operatorname{ind}(p) + 1 \ne \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the coefficient of the associativity homotopy vanishes. -/
 @[simp]
 theorem morseTreeCoeff_eq_zero_of_manifoldMorseIndex_ne {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
@@ -232,10 +257,12 @@ theorem morseTreeCoeff_eq_zero_of_manifoldMorseIndex_ne {p : criticalPoints 𝓘
 /-! ### Trees broken along their internal edge -/
 
 variable (f₀ f₁ f₂ f₃ g) in
-/-- The trees from `p` to `q`, `r` and `s` broken along the internal edge of the first shape, which
-carries the leaves to `q` and `r`: triples `(e, y, z)` of a critical point `e` of `g` with
-`ind p = ind e + ind s` and `ind e = ind q + ind r`, a point `y` of the slice `Sₗ p e s` and a point
-`z` of the slice `Sₗ' e q r`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken along the internal edge of
+the first shape, which carries the leaves to {lean}`q` and {lean}`r`: triples $`(e, y, z)` of a
+critical point $`e` of {lean}`g` with
+$`\operatorname{ind}(p) = \operatorname{ind}(e) + \operatorname{ind}(s)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(q) + \operatorname{ind}(r)`, a point $`y` of the slice
+$`S_l p e s` and a point $`z` of the slice $`S_l' e q r`. -/
 def morseLeftBrokenTreeSet (Sₗ Sₗ' : M → M → M → Set α) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃) :
@@ -260,10 +287,12 @@ theorem mem_morseLeftBrokenTreeSet {p : criticalPoints 𝓘(ℝ, E) f₀}
   Iff.rfl
 
 variable (f₀ f₁ f₂ f₃ g') in
-/-- The trees from `p` to `q`, `r` and `s` broken along the internal edge of the second shape,
-which carries the leaves to `r` and `s`: triples `(e, y, z)` of a critical point `e` of `g'` with
-`ind p = ind q + ind e` and `ind e = ind r + ind s`, a point `y` of the slice `Sᵣ p q e` and a point
-`z` of the slice `Sᵣ' e r s`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken along the internal edge of
+the second shape, which carries the leaves to {lean}`r` and {lean}`s`: triples $`(e, y, z)` of a
+critical point $`e` of {lean}`g'` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)`, a point $`y` of the slice
+$`S_r p q e` and a point $`z` of the slice $`S_r' e r s`. -/
 def morseRightBrokenTreeSet (Sᵣ Sᵣ' : M → M → M → Set α) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃) :
@@ -290,11 +319,13 @@ theorem mem_morseRightBrokenTreeSet {p : criticalPoints 𝓘(ℝ, E) f₀}
 variable [CompactSpace M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 variable (f₀) in
-/-- **The associativity homotopy** of a tree family `T`: the trilinear map sending linear forms
-`a`, `b` and `c` on the mod-two Morse chains of `f₁`, `f₂` and `f₃` to the linear form on those of
-`f₀` whose value at a critical point `p` is the sum, over the triples `(q, r, s)` with
-`ind q + ind r + ind s = ind p + 1`, of the number of points of `T p q r s` modulo two times
-`a q * b r * c s` (`TauCeti.morseTreeHomotopy_apply_single`), an infinite slice counting `0`. -/
+/-- *The associativity homotopy* of a tree family {lean}`T`: the trilinear map sending linear forms
+$`a`, $`b` and $`c` on the mod-two Morse chains of {lean}`f₁`, {lean}`f₂` and {lean}`f₃` to the
+linear form on those of {lean}`f₀` whose value at a critical point $`p` is the sum, over the triples
+$`(q, r, s)` with
+$`\operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s) = \operatorname{ind}(p) + 1`,
+of the number of points of $`T(p, q, r, s)` modulo two times $`a(q) \cdot b(r) \cdot c(s)`
+({forward}`TauCeti.morseTreeHomotopy_apply_single`), an infinite slice counting $`0`. -/
 noncomputable def morseTreeHomotopy (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
     (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (T : M → M → M → M → Set β) :
     ((criticalPoints 𝓘(ℝ, E) f₁ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2) →ₗ[ZMod 2]
@@ -304,16 +335,18 @@ noncomputable def morseTreeHomotopy (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ :
   signedMorseTreeHomotopy hf₁ hf₂ hf₃
     (fun (p : criticalPoints 𝓘(ℝ, E) f₀) q r s ↦ ((T p q r s).ncard : ℤ)) (ZMod 2)
 
-/-- The mod-two associativity homotopy of `T` is the associativity homotopy of the numbers of
-points of `T` with coefficients in `ZMod 2`. -/
+/-- The mod-two associativity homotopy of {lean}`T` is the associativity homotopy of the numbers of
+points of {lean}`T` with coefficients in {lean}`ZMod 2`. -/
 theorem morseTreeHomotopy_def (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
     (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (T : M → M → M → M → Set β) :
     morseTreeHomotopy f₀ hf₁ hf₂ hf₃ T = signedMorseTreeHomotopy hf₁ hf₂ hf₃
       (fun (p : criticalPoints 𝓘(ℝ, E) f₀) q r s ↦ ((T p q r s).ncard : ℤ)) (ZMod 2) :=
   (rfl)
 
-/-- **Finitely many trees broken along the internal edge of the first shape**, when the slices
-`Sₗ p e s` with `ind p = ind e + ind s` and `Sₗ' e q r` with `ind e = ind q + ind r` are finite. -/
+/-- *Finitely many trees broken along the internal edge of the first shape*, when the slices
+$`S_l p e s` with $`\operatorname{ind}(p) = \operatorname{ind}(e) + \operatorname{ind}(s)` and
+$`S_l' e q r` with $`\operatorname{ind}(e) = \operatorname{ind}(q) + \operatorname{ind}(r)` are
+finite. -/
 theorem finite_morseLeftBrokenTreeSet (hg : IsMorse 𝓘(ℝ, E) g) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -325,8 +358,10 @@ theorem finite_morseLeftBrokenTreeSet (hg : IsMorse 𝓘(ℝ, E) g) (p : critica
   have := hg.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hS hS'
 
-/-- **Finitely many trees broken along the internal edge of the second shape**, when the slices
-`Sᵣ p q e` with `ind p = ind q + ind e` and `Sᵣ' e r s` with `ind e = ind r + ind s` are finite. -/
+/-- *Finitely many trees broken along the internal edge of the second shape*, when the slices
+$`S_r p q e` with $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(e)` and
+$`S_r' e r s` with $`\operatorname{ind}(e) = \operatorname{ind}(r) + \operatorname{ind}(s)` are
+finite. -/
 theorem finite_morseRightBrokenTreeSet (hg' : IsMorse 𝓘(ℝ, E) g') (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -338,9 +373,10 @@ theorem finite_morseRightBrokenTreeSet (hg' : IsMorse 𝓘(ℝ, E) g') (p : crit
   have := hg'.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hS hS'
 
-/-- **The associativity homotopy on a critical point.** The value of `H(a, b, c)` at a critical
-point `p` of `f₀` is the sum, over the critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃`, of
-the coefficient `morseTreeCoeff` times `a q * b r * c s`. -/
+/-- *The associativity homotopy on a critical point.* The value of $`H(a, b, c)` at a critical point
+{lean}`p` of {lean}`f₀` is the sum, over the critical points $`q`, $`r` and $`s` of {lean}`f₁`,
+{lean}`f₂` and {lean}`f₃`, of the coefficient {name}`morseTreeCoeff` times
+$`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseTreeHomotopy_apply_single [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₂)] [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
@@ -353,9 +389,9 @@ theorem morseTreeHomotopy_apply_single [Fintype (criticalPoints 𝓘(ℝ, E) f�
         (a (Finsupp.single q 1) * b (Finsupp.single r 1) * c (Finsupp.single s 1)) :=
   signedMorseTreeHomotopy_apply_single hf₁ hf₂ hf₃ a b c p
 
-/-- **`(a ∪ b) ∪ c` counts trees broken along the internal edge of the first shape.** When they are
-finitely many, the value of `(a ∪ b) ∪ c` at `p` is the sum over `(q, r, s)` of their number modulo
-two times `a q * b r * c s`. -/
+/-- *$`(a \cup b) \cup c` counts trees broken along the internal edge of the first shape.* When they
+are finitely many, the value of $`(a \cup b) \cup c` at {lean}`p` is the sum over $`(q, r, s)` of
+their number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseCupProduct_morseCupProduct_left_apply_single (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (hg : IsMorse 𝓘(ℝ, E) g)
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
@@ -398,9 +434,9 @@ theorem morseCupProduct_morseCupProduct_left_apply_single (hf₁ : IsMorse 𝓘(
   exact Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦ Fintype.sum_congr _ _ fun _ ↦
     Fintype.sum_congr _ _ fun _ ↦ by ring
 
-/-- **`a ∪ (b ∪ c)` counts trees broken along the internal edge of the second shape.** When they
-are finitely many, the value of `a ∪ (b ∪ c)` at `p` is the sum over `(q, r, s)` of their number
-modulo two times `a q * b r * c s`. -/
+/-- *$`a \cup (b \cup c)` counts trees broken along the internal edge of the second shape.* When
+they are finitely many, the value of $`a \cup (b \cup c)` at {lean}`p` is the sum over $`(q, r, s)`
+of their number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseCupProduct_morseCupProduct_right_apply_single (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃) (hg' : IsMorse 𝓘(ℝ, E) g')
     [Fintype (criticalPoints 𝓘(ℝ, E) f₁)] [Fintype (criticalPoints 𝓘(ℝ, E) f₂)]
@@ -456,10 +492,12 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (hX₂ : IsAdaptedPseudoGradient f₂ X₂) (hX₃ : IsAdaptedPseudoGradient f₃ X₃)
 
 variable (f₁ f₂ f₃ T) in
-/-- The trees from `p` to `q`, `r` and `s` broken at the root: triples `(p', z, y)` of a critical
-point `p'` of `f₀` with `ind p = ind p' + 1` and `ind p' + 1 = ind q + ind r + ind s`, a point `z`
-on the middle-level slice of the trajectories of `X₀` from `p` to `p'`, and a point `y` of the tree
-slice `T p' q r s`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken at the root: triples
+$`(p', z, y)` of a critical point $`p'` of {lean}`f₀` with
+$`\operatorname{ind}(p) = \operatorname{ind}(p') + 1` and
+$`\operatorname{ind}(p') + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+a point $`z` on the middle-level slice of the trajectories of {lean}`X₀` from {lean}`p` to $`p'`,
+and a point $`y` of the tree slice $`T(p', q, r, s)`. -/
 def morseRootBrokenTreeSet (p q r s : M) : Set (criticalPoints 𝓘(ℝ, E) f₀ × M × β) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +
@@ -477,10 +515,12 @@ theorem mem_morseRootBrokenTreeSet {p q r s : M} {x : criticalPoints 𝓘(ℝ, E
   Iff.rfl
 
 variable (f₀ f₂ f₃ T) in
-/-- The trees from `p` to `q`, `r` and `s` broken at the first leaf: triples `(q', y, z)` of a
-critical point `q'` of `f₁` with `ind p + 1 = ind q' + ind r + ind s` and `ind q' = ind q + 1`, a
-point `y` of the tree slice `T p q' r s`, and a point `z` on the middle-level slice of the
-trajectories of `X₁` from `q'` to `q`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken at the first leaf: triples
+$`(q', y, z)` of a critical point $`q'` of {lean}`f₁` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q') + \operatorname{ind}(r) + \operatorname{ind}(s)`
+and $`\operatorname{ind}(q') = \operatorname{ind}(q) + 1`, a point $`y` of the tree slice
+$`T(p, q', r, s)`, and a point $`z` on the middle-level slice of the trajectories of {lean}`X₁` from
+$`q'` to {lean}`q`. -/
 def morseFirstLeafBrokenTreeSet (p q r s : M) : Set (criticalPoints 𝓘(ℝ, E) f₁ × β × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ x.1 +
       manifoldMorseIndex 𝓘(ℝ, E) f₂ r + manifoldMorseIndex 𝓘(ℝ, E) f₃ s ∧
@@ -498,10 +538,12 @@ theorem mem_morseFirstLeafBrokenTreeSet {p q r s : M} {x : criticalPoints 𝓘(�
   Iff.rfl
 
 variable (f₀ f₁ f₃ T) in
-/-- The trees from `p` to `q`, `r` and `s` broken at the second leaf: triples `(r', y, z)` of a
-critical point `r'` of `f₂` with `ind p + 1 = ind q + ind r' + ind s` and `ind r' = ind r + 1`, a
-point `y` of the tree slice `T p q r' s`, and a point `z` on the middle-level slice of the
-trajectories of `X₂` from `r'` to `r`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken at the second leaf:
+triples $`(r', y, z)` of a critical point $`r'` of {lean}`f₂` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r') + \operatorname{ind}(s)`
+and $`\operatorname{ind}(r') = \operatorname{ind}(r) + 1`, a point $`y` of the tree slice
+$`T(p, q, r', s)`, and a point $`z` on the middle-level slice of the trajectories of {lean}`X₂` from
+$`r'` to {lean}`r`. -/
 def morseSecondLeafBrokenTreeSet (p q r s : M) : Set (criticalPoints 𝓘(ℝ, E) f₂ × β × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +
       manifoldMorseIndex 𝓘(ℝ, E) f₂ x.1 + manifoldMorseIndex 𝓘(ℝ, E) f₃ s ∧
@@ -519,10 +561,12 @@ theorem mem_morseSecondLeafBrokenTreeSet {p q r s : M} {x : criticalPoints 𝓘(
   Iff.rfl
 
 variable (f₀ f₁ f₂ T) in
-/-- The trees from `p` to `q`, `r` and `s` broken at the third leaf: triples `(s', y, z)` of a
-critical point `s'` of `f₃` with `ind p + 1 = ind q + ind r + ind s'` and `ind s' = ind s + 1`, a
-point `y` of the tree slice `T p q r s'`, and a point `z` on the middle-level slice of the
-trajectories of `X₃` from `s'` to `s`. -/
+/-- The trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` broken at the third leaf: triples
+$`(s', y, z)` of a critical point $`s'` of {lean}`f₃` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s')`
+and $`\operatorname{ind}(s') = \operatorname{ind}(s) + 1`, a point $`y` of the tree slice
+$`T(p, q, r, s')`, and a point $`z` on the middle-level slice of the trajectories of {lean}`X₃` from
+$`s'` to {lean}`s`. -/
 def morseThirdLeafBrokenTreeSet (p q r s : M) : Set (criticalPoints 𝓘(ℝ, E) f₃ × β × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +
       manifoldMorseIndex 𝓘(ℝ, E) f₂ r + manifoldMorseIndex 𝓘(ℝ, E) f₃ x.1 ∧
@@ -548,8 +592,9 @@ section Finite
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {hX₂ : IsAdaptedPseudoGradient f₂ X₂} {hX₃ : IsAdaptedPseudoGradient f₃ X₃}
 
-/-- **Finitely many trees broken at the root**, when the tree slices `T p' q r s` with
-`ind p' + 1 = ind q + ind r + ind s` are finite. -/
+/-- *Finitely many trees broken at the root*, when the tree slices $`T(p', q, r, s)` with
+$`\operatorname{ind}(p') + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+are finite. -/
 theorem finite_morseRootBrokenTreeSet (h₀ : hX₀.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -560,8 +605,9 @@ theorem finite_morseRootBrokenTreeSet (h₀ : hX₀.IsMorseSmale) (hf₀ : IsMor
   have := hf₀.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem (fun _ ↦ h₀.finite_morseTrajectorySlice hf₀) hT
 
-/-- **Finitely many trees broken at the first leaf**, when the tree slices `T p q' r s` with
-`ind p + 1 = ind q' + ind r + ind s` are finite. -/
+/-- *Finitely many trees broken at the first leaf*, when the tree slices $`T(p, q', r, s)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q') + \operatorname{ind}(r) + \operatorname{ind}(s)`
+are finite. -/
 theorem finite_morseFirstLeafBrokenTreeSet (h₁ : hX₁.IsMorseSmale) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -572,8 +618,9 @@ theorem finite_morseFirstLeafBrokenTreeSet (h₁ : hX₁.IsMorseSmale) (hf₁ : 
   have := hf₁.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hT fun _ ↦ h₁.finite_morseTrajectorySlice hf₁
 
-/-- **Finitely many trees broken at the second leaf**, when the tree slices `T p q r' s` with
-`ind p + 1 = ind q + ind r' + ind s` are finite. -/
+/-- *Finitely many trees broken at the second leaf*, when the tree slices $`T(p, q, r', s)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r') + \operatorname{ind}(s)`
+are finite. -/
 theorem finite_morseSecondLeafBrokenTreeSet (h₂ : hX₂.IsMorseSmale) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -584,8 +631,9 @@ theorem finite_morseSecondLeafBrokenTreeSet (h₂ : hX₂.IsMorseSmale) (hf₂ :
   have := hf₂.finite_criticalPoints.to_subtype
   exact finite_setOf_and_and_mem_and_mem hT fun _ ↦ h₂.finite_morseTrajectorySlice hf₂
 
-/-- **Finitely many trees broken at the third leaf**, when the tree slices `T p q r s'` with
-`ind p + 1 = ind q + ind r + ind s'` are finite. -/
+/-- *Finitely many trees broken at the third leaf*, when the tree slices $`T(p, q, r, s')` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s')`
+are finite. -/
 theorem finite_morseThirdLeafBrokenTreeSet (h₃ : hX₃.IsMorseSmale) (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (r : criticalPoints 𝓘(ℝ, E) f₂) (s : criticalPoints 𝓘(ℝ, E) f₃)
@@ -615,9 +663,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (c : (criticalPoints 𝓘(ℝ, E) f₃ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2)
 
 include h₀ in
-/-- **`H(a, b, c) ∘ ∂₀` counts trees broken at the root.** When they are finitely many, the value
-of `H(a, b, c)` on the Morse boundary of `p` is the sum over `(q, r, s)` of their number modulo two
-times `a q * b r * c s`. -/
+/-- *$`H(a, b, c) \circ \partial_0` counts trees broken at the root.* When they are finitely many,
+the value of $`H(a, b, c)` on the Morse boundary of {lean}`p` is the sum over $`(q, r, s)` of their
+number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseTreeHomotopy_apply_morseBoundary_single (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
       (s : criticalPoints 𝓘(ℝ, E) f₃), (morseRootBrokenTreeSet f₁ f₂ f₃ T hX₀ p q r s).Finite) :
@@ -651,9 +699,9 @@ theorem morseTreeHomotopy_apply_morseBoundary_single (p : criticalPoints 𝓘(�
   simp only [key, morseTreeCoeff]
 
 include h₁ in
-/-- **`H(a ∘ ∂₁, b, c)` counts trees broken at the first leaf.** When they are finitely many, the
-value of `H(a ∘ ∂₁, b, c)` at `p` is the sum over `(q, r, s)` of their number modulo two times
-`a q * b r * c s`. -/
+/-- *$`H(a \circ \partial_1, b, c)` counts trees broken at the first leaf.* When they are finitely
+many, the value of $`H(a \circ \partial_1, b, c)` at {lean}`p` is the sum over $`(q, r, s)` of their
+number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseTreeHomotopy_comp_morseBoundary_left_apply_single (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
       (s : criticalPoints 𝓘(ℝ, E) f₃),
@@ -685,9 +733,9 @@ theorem morseTreeHomotopy_comp_morseBoundary_left_apply_single (p : criticalPoin
   simp only [key, morseTreeCoeff]
 
 include h₂ in
-/-- **`H(a, b ∘ ∂₂, c)` counts trees broken at the second leaf.** When they are finitely many, the
-value of `H(a, b ∘ ∂₂, c)` at `p` is the sum over `(q, r, s)` of their number modulo two times
-`a q * b r * c s`. -/
+/-- *$`H(a, b \circ \partial_2, c)` counts trees broken at the second leaf.* When they are finitely
+many, the value of $`H(a, b \circ \partial_2, c)` at {lean}`p` is the sum over $`(q, r, s)` of their
+number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseTreeHomotopy_comp_morseBoundary_middle_apply_single (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
       (s : criticalPoints 𝓘(ℝ, E) f₃),
@@ -719,9 +767,9 @@ theorem morseTreeHomotopy_comp_morseBoundary_middle_apply_single (p : criticalPo
   simp only [key, morseTreeCoeff]
 
 include h₃ in
-/-- **`H(a, b, c ∘ ∂₃)` counts trees broken at the third leaf.** When they are finitely many, the
-value of `H(a, b, c ∘ ∂₃)` at `p` is the sum over `(q, r, s)` of their number modulo two times
-`a q * b r * c s`. -/
+/-- *$`H(a, b, c \circ \partial_3)` counts trees broken at the third leaf.* When they are finitely
+many, the value of $`H(a, b, c \circ \partial_3)` at {lean}`p` is the sum over $`(q, r, s)` of their
+number modulo two times $`a(q) \cdot b(r) \cdot c(s)`. -/
 theorem morseTreeHomotopy_comp_morseBoundary_right_apply_single (p : criticalPoints 𝓘(ℝ, E) f₀)
     (hfin : ∀ (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
       (s : criticalPoints 𝓘(ℝ, E) f₃),
@@ -766,8 +814,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (h₃ : hX₃.IsMorseSmale) (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
   (hg : IsMorse 𝓘(ℝ, E) g) (hg' : IsMorse 𝓘(ℝ, E) g')
 
-/-- Testing a sum over `(q', r', s')` of coefficients times `a q' * b r' * c s'` against the
-coordinate forms at `q`, `r` and `s` picks out the coefficient of `(q, r, s)`. -/
+/-- Testing a sum over $`(q', r', s')` of coefficients times $`a(q') \cdot b(r') \cdot c(s')`
+against the coordinate forms at {lean}`q`, {lean}`r` and {lean}`s` picks out the coefficient of
+$`(q, r, s)`. -/
 private theorem sum_sum_sum_mul_lapply_single {R ι₁ ι₂ ι₃ : Type*} [CommSemiring R] [Fintype ι₁]
     [Fintype ι₂] [Fintype ι₃] (F : ι₁ → ι₂ → ι₃ → R) (q : ι₁) (r : ι₂) (s : ι₃) :
     ∑ q', ∑ r', ∑ s', F q' r' s' * (FunLike.evalLinearMap R _ q (Finsupp.single q' 1) *
@@ -776,9 +825,9 @@ private theorem sum_sum_sum_mul_lapply_single {R ι₁ ι₂ ι₃ : Type*} [Com
   classical
   simp [Finsupp.single_apply]
 
-/-- The associativity homotopy formula at the coefficient of `(q, r, s)` in the image of `p`: the
-counts of trees broken along the internal edges agree modulo two with the counts of trees broken at
-the root and at the leaves exactly when all broken trees are evenly many, or the indices do not
+/-- The associativity homotopy formula at the coefficient of $`(q, r, s)` in the image of {lean}`p`:
+the counts of trees broken along the internal edges agree modulo two with the counts of trees broken
+at the root and at the leaves exactly when all broken trees are evenly many, or the indices do not
 fit. -/
 private theorem natCast_ncard_add_eq_iff (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
@@ -822,8 +871,8 @@ private theorem natCast_ncard_add_eq_iff (p : criticalPoints 𝓘(ℝ, E) f₀)
     simp [hl, hr, hroot, hfirst, hsecond, hthird, hind]
 
 include h₀ hf₀ h₁ h₂ h₃ in
-/-- Both sides of the associativity homotopy formula, evaluated at a critical point `p`, are sums
-over `(q, r, s)` of counts of broken trees times `a q * b r * c s`. -/
+/-- Both sides of the associativity homotopy formula, evaluated at a critical point {lean}`p`, are
+sums over $`(q, r, s)` of counts of broken trees times $`a(q) \cdot b(r) \cdot c(s)`. -/
 private theorem morseTreeHomotopy_formula_apply_single_iff [Fintype (criticalPoints 𝓘(ℝ, E) f₁)]
     [Fintype (criticalPoints 𝓘(ℝ, E) f₂)] [Fintype (criticalPoints 𝓘(ℝ, E) f₃)]
     (hSₗ : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (e : criticalPoints 𝓘(ℝ, E) g)
@@ -882,18 +931,21 @@ private theorem morseTreeHomotopy_formula_apply_single_iff [Fintype (criticalPoi
     ← Finset.sum_add_distrib, ← add_mul]
 
 include h₀ hf₀ h₁ h₂ h₃ in
-/-- **The associativity homotopy formula holds exactly when the broken trees come in pairs.** Let
-`Sₗ`, `Sₗ'`, `Sᵣ` and `Sᵣ'` be slice families whose slices are finite for fitting indices, defining
-the cup products `(a ∪ b) ∪ c`, through the Morse function `g`, and `a ∪ (b ∪ c)`, through `g'`, and
-let `T` be a tree family whose slices `T p q r s` with `ind p + 1 = ind q + ind r + ind s` are
-finite. Then the associativity homotopy `H` of `T` satisfies
+/-- *The associativity homotopy formula holds exactly when the broken trees come in pairs.* Let
+{lean}`Sₗ`, {lean}`Sₗ'`, {lean}`Sᵣ` and {lean}`Sᵣ'` be slice families whose slices are finite for
+fitting indices, defining the cup products $`(a \cup b) \cup c`, through the Morse function
+{lean}`g`, and $`a \cup (b \cup c)`, through {lean}`g'`, and let {lean}`T` be a tree family whose
+slices $`T(p, q, r, s)` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`
+are finite. Then the associativity homotopy $`H` of {lean}`T` satisfies
 
-`(a ∪ b) ∪ c + a ∪ (b ∪ c) = H(a, b, c) ∘ ∂₀ + H(a ∘ ∂₁, b, c) + H(a, b ∘ ∂₂, c) + H(a, b, c ∘ ∂₃)`
+$`(a \cup b) \cup c + a \cup (b \cup c) = H(a, b, c) \circ \partial_0 + H(a \circ \partial_1, b, c) + H(a, b \circ \partial_2, c) + H(a, b, c \circ \partial_3)`
 
-for all linear forms `a`, `b` and `c` on the Morse chains exactly when, for all critical points
-`p`, `q`, `r` and `s` of `f₀`, `f₁`, `f₂` and `f₃` with `ind p = ind q + ind r + ind s`, the trees
-from `p` to `q`, `r` and `s` broken along either internal edge, at the root and at each leaf are
-evenly many in total. -/
+for all linear forms $`a`, $`b` and $`c` on the Morse chains exactly when, for all critical points
+$`p`, $`q`, $`r` and $`s` of {lean}`f₀`, {lean}`f₁`, {lean}`f₂` and {lean}`f₃` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the trees from $`p` to $`q`, $`r` and $`s` broken along either internal edge, at the root and at
+each leaf are evenly many in total. -/
 theorem morseCupProduct_morseCupProduct_add_eq_iff
     (hSₗ : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (e : criticalPoints 𝓘(ℝ, E) g)
       (s : criticalPoints 𝓘(ℝ, E) f₃), manifoldMorseIndex 𝓘(ℝ, E) f₀ p =

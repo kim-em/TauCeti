@@ -7,61 +7,68 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Complex
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bott complex of a Morse function pulled back to a fibre bundle
 
-Let `π : Z → B` be a smooth fibre bundle with `n`-dimensional fibres over a manifold carrying a
-Morse function `f` with finitely many critical points `ι`, of indices `λ_C`. The pullback `f ∘ π`
-is Morse–Bott with critical components the fibres `Z_C`, all of dimension `n`, of negative-normal
-ranks `λ_C`. For a connection adapted to the data, the trajectories of `f ∘ π` from `Z_C` to `Z_D`
-are the horizontal lifts of the base trajectories, `𝓜_Z(Z_C, Z_D) ≃ 𝓜_B(C, D) × Z_C`, and the
-endpoint pushforward of a chain on `Z_C` is the sum over the base trajectories `u` from `C` to
-`D` of their signs times the parallel transport of the chain along `u`.
+Let $`\pi : Z \to B` be a smooth fibre bundle with $`n`-dimensional fibres over a manifold carrying
+a Morse function $`f` with finitely many critical points $`\iota`, of indices $`\lambda_C`. The
+pullback $`f \circ \pi` is Morse–Bott with critical components the fibres $`Z_C`, all of dimension
+$`n`, of negative-normal ranks $`\lambda_C`. For a connection adapted to the data, the trajectories
+of $`f \circ \pi` from $`Z_C` to $`Z_D` are the horizontal lifts of the base trajectories,
+$`\mathcal{M}_Z(Z_C, Z_D) \simeq \mathcal{M}_B(C, D) \times Z_C`, and the endpoint pushforward of a
+chain on $`Z_C` is the sum over the base trajectories $`u` from $`C` to $`D` of their signs times
+the parallel transport of the chain along $`u`.
 
 This file records the algebraic output of this description and its consequences for the Bott
-complex. The data are, for each critical point `C`, a module `N C` (the chains on the fibre `Z_C`)
-with a square-zero boundary, and *transport* maps `T C D : N C → N D` that are chain maps, vanish
-unless `λ_C = λ_D + 1`, and satisfy the twisted relation `∑_E T E D ∘ T C E = 0`, the counterpart
-of `∂_Morse² = 0` for the signed transports along the broken base trajectories.
-`TauCeti.BottChainData.morseBundle` is the Bott data with these pushforwards: as for the product
-`TauCeti.BottChainData.morseProd`, which is the case of a constant fibre with transports
-`T C D = c C D • id`, the correspondences join components of the same dimension whose ranks differ
-by one, so the chain-degree shift vanishes and every broken face carries the sign `(-1)^(n λ_C)`,
-and the face relation reduces to the twisted relation.
+complex. The data are, for each critical point $`C`, a module $`N C` (the chains on the fibre
+$`Z_C`) with a square-zero boundary, and _transport_ maps $`T C D : N C \to N D` that are chain
+maps, vanish unless $`\lambda_C = \lambda_D + 1`, and satisfy the twisted relation
+$`\sum_E T E D \circ T C E = 0`, the counterpart of $`\partial_{\operatorname{Morse}}^2 = 0` for the
+signed transports along the broken base trajectories. {forward}`TauCeti.BottChainData.morseBundle`
+is the Bott data with these pushforwards: as for the product
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Product")}`TauCeti.BottChainData.morseProd`,
+which is the case of a constant fibre with transports $`T C D = c C D \cdot id`, the correspondences
+join components of the same dimension whose ranks differ by one, so the chain-degree shift vanishes
+and every broken face carries the sign $`(-1)^{n \lambda_C}`, and the face relation reduces to the
+twisted relation.
 
 After reversing the negative-normal orientations of the components with
-`n λ_C (λ_C + 1) / 2` odd (`TauCeti.morseProdTwistSign`), the Bott differential is the twisted
-Morse differential `∑_C T C D x_C + (-1)^λ_D ∂ x_D` (`TauCeti.morseBundleDifferential`,
-`TauCeti.BottChainData.differential_reorient_morseBundle`).
+$`n \lambda_C (\lambda_C + 1) / 2` odd ({forward}`TauCeti.morseProdTwistSign`), the Bott
+differential is the twisted Morse differential $`\sum_C T C D x_C + (-1)^{\lambda_D} \partial x_D`
+({forward}`TauCeti.morseBundleDifferential`,
+{forward}`TauCeti.BottChainData.differential_reorient_morseBundle`).
 
 Every transport strictly lowers the rank
-(`TauCeti.BottChainData.pushforward_morseBundle_eq_zero_of_rank_le`), so the index filtration
-applies; the first page of its spectral sequence is computed in
-`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.IndexFiltration`.
+({forward}`TauCeti.BottChainData.pushforward_morseBundle_eq_zero_of_rank_le`), so the index
+filtration applies; the first page of its spectral sequence is computed in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Bundle.IndexFiltration`.
 
 For a local coefficient system on the base, the components
-`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap` of the Morse boundary with local
-coefficients have the shape of these transports: they are sums of signed parallel transports along
-the base trajectories and vanish unless the index drops by one. Identifying the Bott complex of
-geometric chains of a pullback Bott function with the data here, through the horizontal-lift
-identification of its trajectory spaces, is not part of this file.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient")}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap`
+of the Morse boundary with local coefficients have the shape of these transports: they are sums of
+signed parallel transports along the base trajectories and vanish unless the index drops by one.
+Identifying the Bott complex of geometric chains of a pullback Bott function with the data here,
+through the horizontal-lift identification of its trajectory spaces, is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.BottChainData.morseBundle`: the Bott data of a Morse function pulled back to a bundle,
-  from fibre chains and transports.
-* `TauCeti.morseBundleDifferential`: the twisted Morse differential
-  `∑_C T C D x_C + (-1)^λ_D ∂ x_D`.
+* {forward}`TauCeti.BottChainData.morseBundle`: the Bott data of a Morse function pulled back to a
+  bundle, from fibre chains and transports.
+* {forward}`TauCeti.morseBundleDifferential`: the twisted Morse differential
+  $`\sum_C T C D x_C + (-1)^{\lambda_D} \partial x_D`.
 
 ## Main results
 
-* `TauCeti.BottChainData.correspondence_morseBundle`,
-  `TauCeti.BottChainData.differential_morseBundle_apply`: the correspondences and the Bott
+* {forward}`TauCeti.BottChainData.correspondence_morseBundle`,
+  {forward}`TauCeti.BottChainData.differential_morseBundle_apply`: the correspondences and the Bott
   differential.
-* `TauCeti.BottChainData.differential_reorient_morseBundle`: after the change of orientations, the
-  Bott differential is the twisted Morse differential, which therefore squares to zero
-  (`TauCeti.morseBundleDifferential_comp_morseBundleDifferential`).
+* {forward}`TauCeti.BottChainData.differential_reorient_morseBundle`: after the change of
+  orientations, the Bott differential is the twisted Morse differential, which therefore squares to
+  zero ({forward}`TauCeti.morseBundleDifferential_comp_morseBundleDifferential`).
 
 ## References
 
@@ -88,8 +95,9 @@ variable [Fintype ι] {R : Type*} [Semiring R] {N : ι → Type*} [∀ C, AddCom
 
 omit [Fintype ι] in
 include htransport in
-/-- The composites `T E D ∘ T C E` of transports, with the sign of the broken face through `E` of
-the Bott data with `n`-dimensional fibres, all carry the same sign `(-1)^(n λ_C)`. -/
+/-- The composites $`T E D \circ T C E` of transports, with the sign of the broken face through
+{lean}`E` of the Bott data with {lean}`n`-dimensional fibres, all carry the same sign
+$`(-1)^{n \lambda_C}`. -/
 private theorem negOnePow_smul_transport_comp_eq (C E D : ι) :
     (bottBrokenFaceExponent rank (fun _ ↦ n) C E D).negOnePow •
         (transport E D ∘ₗ transport C E) =
@@ -98,14 +106,14 @@ private theorem negOnePow_smul_transport_comp_eq (C E D : ι) :
   · simp [h]
   · rw [negOnePow_bottBrokenFaceExponent_of_eq_add_one rank _ (htransport C E h) rfl]
 
-/-- **The Bott data of a Morse function pulled back to a fibre bundle.** For a Morse function on
-the base with critical points `ι` of indices `rank`, and a bundle with `n`-dimensional fibres whose
-chains over the critical point `C` form the module `N C` with boundary `∂_C`, the pullback is
-Morse–Bott with critical components the fibres over `ι`, all of dimension `n`. Its endpoint
-pushforward from the fibre over `C` to the fibre over `D` is the transport `T C D`: the sum over
-the base trajectories from `C` to `D` of their signs times the parallel transport along them. The
-transports are chain maps, vanish unless the index drops by one, and satisfy the twisted relation
-`∑_E T E D ∘ T C E = 0`. -/
+/-- *The Bott data of a Morse function pulled back to a fibre bundle.* For a Morse function on the
+base with critical points {lean}`ι` of indices {name}`rank`, and a bundle with {lean}`n`-dimensional
+fibres whose chains over the critical point $`C` form the module $`N C` with boundary $`\partial_C`,
+the pullback is Morse–Bott with critical components the fibres over {lean}`ι`, all of dimension
+{lean}`n`. Its endpoint pushforward from the fibre over $`C` to the fibre over $`D` is the transport
+$`T C D`: the sum over the base trajectories from $`C` to $`D` of their signs times the parallel
+transport along them. The transports are chain maps, vanish unless the index drops by one, and
+satisfy the twisted relation $`\sum_E T E D \circ T C E = 0`. -/
 def morseBundle : BottChainData R ι N where
   rank := rank
   dim _ := n
@@ -148,8 +156,8 @@ theorem morseBundle_pushforward :
       transport :=
   (rfl)
 
-/-- **The signed correspondences of the pulled-back data** are the transports with the sign
-`(-1)^((λ_D + 1) n)`. -/
+/-- *The signed correspondences of the pulled-back data* are the transports with the sign
+$`(-1)^{(\lambda_D + 1) n}`. -/
 @[simp]
 theorem correspondence_morseBundle (C D : ι) :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).correspondence C D =
@@ -161,8 +169,8 @@ theorem correspondence_morseBundle (C D : ι) :
   · rw [morseBundle_rank, morseBundle_dim,
       bottCorrespondenceExponent_of_eq_add_one rank (fun _ ↦ n) (htransport C D h)]
 
-/-- **The Bott differential of the pulled-back data**: its component in `D` is
-`(-1)^λ_D ∂_D x_D + (-1)^((λ_D + 1) n) ∑_C T C D x_C`. -/
+/-- *The Bott differential of the pulled-back data*: its component in {lean}`D` is
+$`(-1)^{\lambda_D} \partial_D x_D + (-1)^{(\lambda_D + 1) n} \sum_C T C D x_C`. -/
 theorem differential_morseBundle_apply (x : ∀ C, N C) (D : ι) :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).differential x D =
       (rank D : ℤ).negOnePow • boundary D (x D) +
@@ -170,8 +178,9 @@ theorem differential_morseBundle_apply (x : ∀ C, N C) (D : ι) :
   simp [differential_apply, Finset.smul_sum]
 
 variable {rank n boundary hboundary transport htransport hchain hcomp} in
-/-- Every nonzero transport strictly lowers the rank: this is the hypothesis of the index
-filtration `TauCeti.BottChainData.indexSpectralSequence`. -/
+/-- Every nonzero transport strictly lowers the rank: this is the hypothesis of the index filtration
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.IndexFiltration")}`TauCeti.BottChainData.indexSpectralSequence`.
+-/
 theorem pushforward_morseBundle_eq_zero_of_rank_le (C D : ι)
     (h : (morseBundle rank n boundary hboundary transport htransport hchain hcomp).rank C ≤
       (morseBundle rank n boundary hboundary transport htransport hchain hcomp).rank D) :
@@ -183,9 +192,9 @@ theorem pushforward_morseBundle_eq_zero_of_rank_le (C D : ι)
   omega
 
 variable {rank n boundary hboundary transport htransport hchain hcomp} in
-/-- **The transports respect a grading of the fibre chains** when they preserve the degree: they
-then shift it by `d_CD`, which vanishes wherever the transport is nonzero. This is the grading
-hypothesis of `TauCeti.BottChainData.chainComplex`. -/
+/-- *The transports respect a grading of the fibre chains* when they preserve the degree: they
+then shift it by $`d_{CD}`, which vanishes wherever the transport is nonzero. This is the grading
+hypothesis of {name}`TauCeti.BottChainData.chainComplex`. -/
 theorem pushforward_morseBundle_mem {S : ∀ C, ℤ → Submodule R (N C)}
     (hS : ∀ C D j, ∀ x ∈ S C j, transport C D x ∈ S D j) (C D : ι) (j : ℤ) (x : N C)
     (hx : x ∈ S C j) :
@@ -199,8 +208,8 @@ theorem pushforward_morseBundle_mem {S : ∀ C, ℤ → Submodule R (N C)}
     exact hS C D j x hx
 
 variable {rank n boundary hboundary transport htransport hchain hcomp} in
-/-- The fibre chains of the pulled-back data have zero boundary when every `∂_C` vanishes, as for
-chains given by the fibre homology itself. -/
+/-- The fibre chains of the pulled-back data have zero boundary when every $`\partial_C` vanishes,
+as for chains given by the fibre homology itself. -/
 theorem morseBundle_boundary_eq_zero (hB : ∀ C, boundary C = 0) (C : ι) :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).boundary C = 0 :=
   hB C
@@ -217,12 +226,12 @@ section TwistSign
 
 variable (rank : ι → ℕ) (n : ℕ)
 
-/-- **The sign `(-1)^(n λ_C (λ_C + 1) / 2)`** of a component `C` of negative-normal rank `λ_C` in
-the pullback of a Morse function to a bundle with `n`-dimensional fibres, such as its product with
-an `n`-dimensional manifold. Over two components whose ranks differ by one these signs multiply to
-`(-1)^((λ_D + 1) n)`, the sign of the correspondences of the pullback, so reversing the
-negative-normal orientations of the components where it is `-1` removes the signs from the
-correspondences. -/
+/-- *The sign $`(-1)^{n \lambda_C (\lambda_C + 1) / 2}`* of a component {lean}`C` of negative-normal
+rank $`\lambda_C` in the pullback of a Morse function to a bundle with {lean}`n`-dimensional fibres,
+such as its product with an {lean}`n`-dimensional manifold. Over two components whose ranks differ
+by one these signs multiply to $`(-1)^{(\lambda_D + 1) n}`, the sign of the correspondences of the
+pullback, so reversing the negative-normal orientations of the components where it is $`-1` removes
+the signs from the correspondences. -/
 def morseProdTwistSign (C : ι) : ℤˣ := ((n : ℤ) * ((rank C : ℤ) * (rank C + 1) / 2)).negOnePow
 
 theorem morseProdTwistSign_def (C : ι) :
@@ -230,7 +239,7 @@ theorem morseProdTwistSign_def (C : ι) :
   (rfl)
 
 /-- Over components whose ranks differ by one, the twist signs multiply to the sign
-`(-1)^((λ_D + 1) n)` of the correspondences of the pullback. -/
+$`(-1)^{(\lambda_D + 1) n}` of the correspondences of the pullback. -/
 theorem morseProdTwistSign_mul_morseProdTwistSign {C D : ι} (h : rank C = rank D + 1) :
     morseProdTwistSign rank n C * morseProdTwistSign rank n D =
       ((rank D + 1 : ℤ) * n).negOnePow := by
@@ -253,9 +262,10 @@ variable [Fintype ι] {R : Type*} [Semiring R] {N : ι → Type*} [∀ C, AddCom
   [∀ C, Module R (N C)] (rank : ι → ℕ) (boundary : ∀ C, N C →ₗ[R] N C)
   (transport : ∀ C D, N C →ₗ[R] N D)
 
-/-- **The twisted Morse differential** `∑_C T C D x_C + (-1)^λ_D ∂_D x_D` on `∀ C, N C`: the
-Morse differential with coefficients in the chains of the fibres, each base trajectory acting by
-transport, together with the boundaries of the fibre chains with the Koszul sign `(-1)^λ_D`. -/
+/-- *The twisted Morse differential* $`\sum_C T C D x_C + (-1)^{\lambda_D} \partial_D x_D` on
+{lean}`∀ C, N C`: the Morse differential with coefficients in the chains of the fibres, each base
+trajectory acting by transport, together with the boundaries of the fibre chains with the Koszul
+sign $`(-1)^{\lambda_D}`. -/
 def morseBundleDifferential : (∀ C, N C) →ₗ[R] (∀ C, N C) :=
   LinearMap.pi fun D ↦ ∑ C, transport C D ∘ₗ LinearMap.proj C +
     (rank D : ℤ).negOnePow • (boundary D ∘ₗ LinearMap.proj D)
@@ -272,11 +282,12 @@ variable (n : ℕ) (hboundary : ∀ C, boundary C ∘ₗ boundary C = 0)
   (hcomp : ∀ C D, ∑ E, transport E D ∘ₗ transport C E = 0)
 
 include htransport in
-/-- **The Bott complex of a pulled-back Morse function is the twisted Morse complex**: after
-reversing the orientations of the negative-normal lines of the components `C` with
-`n λ_C (λ_C + 1) / 2` odd, the Bott differential of `morseBundle` is the twisted Morse
-differential `∑_C T C D x_C + (-1)^λ_D ∂_D x_D`. The Bott chain complexes before and after the
-reversal are isomorphic by `TauCeti.BottChainData.chainComplexReorientIso`. -/
+/-- *The Bott complex of a pulled-back Morse function is the twisted Morse complex*: after reversing
+the orientations of the negative-normal lines of the components $`C` with
+$`n \lambda_C (\lambda_C + 1) / 2` odd, the Bott differential of
+{name (full := TauCeti.BottChainData.morseBundle)}`morseBundle` is the twisted Morse differential
+$`\sum_C T C D x_C + (-1)^{\lambda_D} \partial_D x_D`. The Bott chain complexes before and after the
+reversal are isomorphic by {name}`TauCeti.BottChainData.chainComplexReorientIso`. -/
 theorem BottChainData.differential_reorient_morseBundle :
     ((BottChainData.morseBundle rank n boundary hboundary transport htransport hchain
         hcomp).reorient (morseProdTwistSign rank n)).differential =

@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Bundle.Basic
 public import TauCeti.Geometry.Manifold.Morse.Bott.IndexFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index first page of the Bott complex of a pulled-back Morse function
 
-Every transport of the Bott data `TauCeti.BottChainData.morseBundle` of a Morse function pulled
-back to a fibre bundle strictly lowers the rank, so the index filtration applies
-(`TauCeti.BottChainData.indexSpectralSequence`). Its first page at rank `λ` and fibre
-degree `m` is `⊕_(λ_C = λ) H_m(N C)` (`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIso`),
-and by `TauCeti.BottChainData.indexSpectralSequence_first_page_d_homologyπ` its first differential
-sends the class of a cycle `z` on the components of rank `λ` to the class of the part of its Bott
-differential on those of rank `λ - 1`. For the pulled-back data that part is the chain
-`D ↦ (-1)^((λ_D + 1) n) ∑_C T C D (z C)` of signed transports, the boundary term staying in rank
-`λ` (`TauCeti.BottChainData.restrictProj_differential_morseBundle`). That is, `d₁` is the base
-Morse differential with coefficients in the fibre homology `L_m(C) = H_m(N C)`, each base
-trajectory acting by the map that its transport induces on homology, up to the orientation signs
-`(-1)^((λ_D + 1) n)` removed by `TauCeti.morseProdTwistSign`. When the chains on each fibre have
-zero boundary, as for chains given by the fibre homology itself, the first page is the module of
-chains and `d₁` is the twisted Morse differential on it, up to the signs `(-1)^((λ_D + 1) n)`
-removed by `TauCeti.morseProdTwistSign`
-(`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`).
+Every transport of the Bott data {name}`TauCeti.BottChainData.morseBundle` of a Morse function
+pulled back to a fibre bundle strictly lowers the rank, so the index filtration applies
+({name}`TauCeti.BottChainData.indexSpectralSequence`). Its first page at rank $`\lambda` and fibre
+degree $`m` is $`\bigoplus_{\lambda_C = \lambda} H_m(N(C))`
+({name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIso`), and by
+{name}`TauCeti.BottChainData.indexSpectralSequence_first_page_d_homologyπ` its first differential
+sends the class of a cycle $`z` on the components of rank $`\lambda` to the class of the part of its
+Bott differential on those of rank $`\lambda - 1`. For the pulled-back data that part is the chain
+$`D \mapsto (-1)^{(\lambda_D + 1) n} \sum_C T(C, D, z(C))` of signed transports, the boundary term
+staying in rank $`\lambda` ({forward}`TauCeti.BottChainData.restrictProj_differential_morseBundle`).
+That is, $`d_1` is the base Morse differential with coefficients in the fibre homology
+$`L_m(C) = H_m(N C)`, each base trajectory acting by the map that its transport induces on homology,
+up to the orientation signs $`(-1)^{(\lambda_D + 1) n}` removed by
+{name}`TauCeti.morseProdTwistSign`. When the chains on each fibre have zero boundary, as for chains
+given by the fibre homology itself, the first page is the module of chains and $`d_1` is the twisted
+Morse differential on it, up to the signs $`(-1)^{(\lambda_D + 1) n}` removed by
+{name}`TauCeti.morseProdTwistSign`
+({forward}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`).
 
 ## Main results
 
-* `TauCeti.BottChainData.restrictProj_differential_morseBundle`: one rank down, the Bott
+* {forward}`TauCeti.BottChainData.restrictProj_differential_morseBundle`: one rank down, the Bott
   differential is given by the signed transports, so the first differential of the index spectral
   sequence is induced by them.
-* `TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`: for
-  fibre chains with zero boundary it is the twisted Morse differential on the chains, up to the
-  signs `(-1)^((λ_D + 1) n)`.
+* {forward}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle`:
+  for fibre chains with zero boundary it is the twisted Morse differential on the chains, up to the
+  signs $`(-1)^{(\lambda_D + 1) n}`.
 
 ## References
 
@@ -70,20 +75,21 @@ variable {S : ∀ C, ℤ → Submodule R (N C)}
 variable {rank n boundary hboundary transport htransport hchain hcomp} in
 include hbS in
 /-- The boundaries of the fibre chains lower a grading by one, as
-`TauCeti.BottChainData.chainComplex` requires, when they do so on each fibre. -/
+{name}`TauCeti.BottChainData.chainComplex` requires, when they do so on each fibre. -/
 theorem boundary_morseBundle_mem (C : ι) (j : ℤ) (x : N C) (hx : x ∈ S C j) :
     (morseBundle rank n boundary hboundary transport htransport hchain hcomp).boundary C x ∈
       S C (j - 1) := by
   rw [morseBundle_boundary]
   exact hbS C j x hx
 
-/-- **The part of the Bott differential one rank down.** For a chain `x` vanishing on the fibres
-over the critical points of index `q + 1`, such as a chain on those of index `q + 2`, the part of
-its Bott differential on the fibres over the critical points of index `q + 1` is given by the
-signed transports, `D ↦ (-1)^((λ_D + 1) n) ∑_C T C D (x C)`: the boundary term vanishes there
-with `x`. With `TauCeti.BottChainData.indexSpectralSequence_first_page_d_homologyπ`, this says
-that the first differential of the index spectral sequence sends the class of a cycle `z` to the
-class of `D ↦ (-1)^((λ_D + 1) n) ∑_C T C D (z C)`: it is the base Morse differential with
+/-- *The part of the Bott differential one rank down.* For a chain {lean}`x` vanishing on the fibres
+over the critical points of index $`q + 1`, such as a chain on those of index $`q + 2`, the part of
+its Bott differential on the fibres over the critical points of index $`q + 1` is given by the
+signed transports, $`D \mapsto (-1)^{(\lambda_D + 1) n} \sum_C T(C, D, x(C))`: the boundary term
+vanishes there with {lean}`x`. With
+{name}`TauCeti.BottChainData.indexSpectralSequence_first_page_d_homologyπ`, this says that the first
+differential of the index spectral sequence sends the class of a cycle $`z` to the class of
+$`D \mapsto (-1)^{(\lambda_D + 1) n} \sum_C T(C, D, z(C))`: it is the base Morse differential with
 coefficients in the homology of the fibre chains, each base trajectory acting by the map its
 transport induces on homology. -/
 theorem restrictProj_differential_morseBundle (q : ℤ) (x : ∀ C, N C)
@@ -101,14 +107,14 @@ theorem restrictProj_differential_morseBundle (q : ℤ) (x : ∀ C, N C)
   · rw [hx D hD, map_zero, smul_zero, zero_add]
   · rfl
 
-/-- **The first differential of the index spectral sequence for fibre chains with zero
-boundary**, such as chains given by the fibre homology itself. Under the identifications of the
-first page with the chains of the bands
-(`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`), the differential from `pq` to
-`pq' = pq + (2, -1)` sends a chain `x` on the fibres over the critical points of index `pq.2 + 1`
-to the chain `D ↦ (-1)^((λ_D + 1) n) ∑_C T C D (x C)` on the fibres over those of index
-`pq'.2 + 1`: the twisted Morse differential, up to the signs removed by
-`TauCeti.morseProdTwistSign`. -/
+/-- *The first differential of the index spectral sequence for fibre chains with zero boundary*,
+such as chains given by the fibre homology itself. Under the identifications of the first page with
+the chains of the bands ({name}`TauCeti.BottChainData.indexSpectralSequenceFirstPageXIsoX`), the
+differential from {lean}`pq` to {lean}`pq' = pq + (2, -1)` sends a chain {lean}`x` on the fibres
+over the critical points of index {lean}`pq.2 + 1` to the chain
+$`D \mapsto (-1)^{(\lambda_D + 1) n} \sum_C T(C, D, x(C))` on the fibres over those of index
+{lean}`pq'.2 + 1`: the twisted Morse differential, up to the signs removed by
+{name}`TauCeti.morseProdTwistSign`. -/
 theorem indexSpectralSequenceFirstPageXIsoX_hom_page_two_d_morseBundle
     (hB : ∀ C, boundary C = 0) {pq pq' : ℤ × ℤ} {k k' : ℤ} (hp : pq'.1 = pq.1 + 2)
     (hq : pq.2 = pq'.2 + 1) (hk : pq.1 + pq.2 = -k) (hk' : pq'.1 + pq'.2 = -k')

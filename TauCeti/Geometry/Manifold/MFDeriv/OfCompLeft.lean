@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a manifold derivative through a map with a continuous linear left inverse
 
-Let `φ : N → N'` have derivative `φ'` at `f x`, and let `L` be a continuous linear left inverse of
-`φ'`. If `f` is continuous at `x` within `s` and `φ ∘ f` has derivative `h'` at `x` within `s`,
-then `f` has derivative `L ∘ h'` at `x` within `s`. This is the manifold version of Mathlib's
-`HasFDerivWithinAt.of_comp_of_leftInverse`, the easy half of the inverse function theorem, to which
-it reduces in the extended charts at `x`, `f x` and `φ (f x)`. Only the derivative of `φ` at the
-single point `f x` is used.
+Let $`\varphi : N \to N'` have derivative $`\varphi'` at $`f(x)`, and let $`L` be a continuous
+linear left inverse of $`\varphi'`. If $`f` is continuous at $`x` within $`s` and $`\varphi \circ f`
+has derivative $`h'` at $`x` within $`s`, then $`f` has derivative $`L \circ h'` at $`x` within
+$`s`. This is the manifold version of Mathlib's {name}`HasFDerivWithinAt.of_comp_of_leftInverse`,
+the easy half of the inverse function theorem, to which it reduces in the extended charts at $`x`,
+$`f(x)` and $`\varphi(f(x))`. Only the derivative of $`\varphi` at the single point $`f(x)` is used.
 
-Continuity of `f` cannot be dropped: without it, `f` could jump between points with the same
-image under `φ`.
+Continuity of $`f` cannot be dropped: without it, $`f` could jump between points with the same
+image under $`\varphi`.
 
 ## Main results
 
-* `HasMFDerivWithinAt.of_comp_of_leftInverse`: a map that is continuous at `x` within `s` has
-  derivative `L ∘ h'` there, if its composite with `φ` has derivative `h'` and `L` is a continuous
-  linear left inverse of the derivative of `φ` at the image point.
+* {forward}`HasMFDerivWithinAt.of_comp_of_leftInverse`: a map that is continuous at $`x` within $`s`
+  has derivative $`L \circ h'` there, if its composite with $`\varphi` has derivative $`h'` and $`L`
+  is a continuous linear left inverse of the derivative of $`\varphi` at the image point.
 -/
 
 public section
@@ -42,11 +45,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {J' : ModelWithCorners 𝕜 F' G'} {N' : Type*} [TopologicalSpace N'] [ChartedSpace G' N']
   {f : M → N} {φ : N → N'} {s : Set M} {x : M}
 
-/-- **Lifting a derivative through a map whose differential has a continuous linear left
-inverse.** If `φ` has derivative `φ'` at `f x`, `L` is a continuous linear left inverse of `φ'`,
-`f` is continuous at `x` within `s`, and `φ ∘ f` has derivative `h'` at `x` within `s`, then `f` has
-derivative `L ∘ h'` at `x` within `s`. This is the manifold version of
-`HasFDerivWithinAt.of_comp_of_leftInverse`. -/
+/-- *Lifting a derivative through a map whose differential has a continuous linear left inverse.* If
+{lean}`φ` has derivative {lean}`φ'` at {lean}`f x`, {lean}`L` is a continuous linear left inverse of
+{lean}`φ'`, {lean}`f` is continuous at {lean}`x` within {lean}`s`, and $`\varphi \circ f` has
+derivative {lean}`h'` at {lean}`x` within {lean}`s`, then {lean}`f` has derivative $`L \circ h'` at
+{lean}`x` within {lean}`s`. This is the manifold version of
+{name}`HasFDerivWithinAt.of_comp_of_leftInverse`. -/
 theorem HasMFDerivWithinAt.of_comp_of_leftInverse
     {φ' : TangentSpace J (f x) →L[𝕜] TangentSpace J' (φ (f x))}
     {h' : TangentSpace I x →L[𝕜] TangentSpace J' (φ (f x))}

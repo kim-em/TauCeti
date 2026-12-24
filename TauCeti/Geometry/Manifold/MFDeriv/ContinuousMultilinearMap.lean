@@ -9,19 +9,23 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
+set_option doc.verso true
+
 /-!
 # Applying differentiable families of continuous multilinear maps
 
-Let `g : M → ContinuousMultilinearMap 𝕜 F₁ F₂` be a differentiable family of continuous
-multilinear maps on a manifold `M`, and `f i : M → F₁ i` be differentiable families of vectors.
-Then `x ↦ g x (fun i ↦ f i x)` is differentiable, since evaluation of continuous multilinear maps
-is a continuous polynomial, hence differentiable, function of the map and its arguments.
+Let $`g : M \to \operatorname{ContinuousMultilinearMap}(\Bbbk, F_1, F_2)` be a differentiable family
+of continuous multilinear maps on a manifold $`M`, and $`f i : M \to F_1 i` be differentiable
+families of vectors. Then $`x \mapsto g(x)(i \mapsto f(i)(x))` is differentiable, since evaluation
+of continuous multilinear maps is a continuous polynomial, hence differentiable, function of the map
+and its arguments.
 
-These are the multilinear counterparts of Mathlib's `MDifferentiableWithinAt.clm_apply` and
-`MDifferentiableWithinAt.continuousAlternatingMap_apply`; the versions for sections of the bundle
-of continuous multilinear maps are
-`MDifferentiableWithinAt.continuousMultilinearMap_apply_of_inCoordinates` and
-`MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply`.
+These are the multilinear counterparts of Mathlib's {name}`MDifferentiableWithinAt.clm_apply` and
+{name}`MDifferentiableWithinAt.continuousAlternatingMap_apply`; the versions for sections of the
+bundle of continuous multilinear maps are
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap")}`MDifferentiableWithinAt.continuousMultilinearMap_apply_of_inCoordinates`
+and
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap")}`MDifferentiableWithinAt.continuousMultilinearMap_bundle_apply`.
 -/
 
 public section

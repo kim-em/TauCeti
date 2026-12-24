@@ -8,56 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ChainComplex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Opposite
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for mod-two Morse homology
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `m` and `X` a
-Morse–Smale pseudo-gradient adapted to `f`. Then `-X` is a Morse–Smale pseudo-gradient adapted to
-`-f`, the two functions have the same critical points, and a critical point of index `k` for `f`
-has index `m - k` for `-f` (`TauCeti.IsMorse.criticalPointsIndexNegEquiv`). The mod-two Morse
-boundary of `-f` is the transpose of that of `f`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundary_neg`). This file refines
-it to the graded complexes: identifying the chains of `-f` of index `k` with the cochains of `f`
-of index `m - k`, the differential of the Morse complex of `-f` from degree `j + 1` to degree `j`
-is the dual map of the differential of the Morse complex of `f` from degree `n + 1` to degree `n`,
-where `j + n + 1 = m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundaryAt_neg`). So the Morse
-complex of `-f` is the dual of the Morse complex of `f`, read with the complementary grading. The
-consequence for Morse homology is Poincaré duality for mod-two Morse homology: the mod-two Morse
-homology of `-f` in degree `k ≤ m` has the dimension of the mod-two Morse homology of `f` in
-degree `m - k` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_morseComplex_neg`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`m` and $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`. Then $`-X` is a Morse–Smale pseudo-gradient adapted to
+$`-f`, the two functions have the same critical points, and a critical point of index $`k` for $`f`
+has index $`m - k` for $`-f` ({name}`TauCeti.IsMorse.criticalPointsIndexNegEquiv`). The mod-two
+Morse boundary of $`-f` is the transpose of that of $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundary_neg`). This file
+refines it to the graded complexes: identifying the chains of $`-f` of index $`k` with the cochains
+of $`f` of index $`m - k`, the differential of the Morse complex of $`-f` from degree $`j + 1` to
+degree $`j` is the dual map of the differential of the Morse complex of $`f` from degree $`n + 1` to
+degree $`n`, where $`j + n + 1 = m`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundaryAt_neg`). So the
+Morse complex of $`-f` is the dual of the Morse complex of $`f`, read with the complementary
+grading. The consequence for Morse homology is Poincaré duality for mod-two Morse homology: the
+mod-two Morse homology of $`-f` in degree $`k \le m` has the dimension of the mod-two Morse homology
+of $`f` in degree $`m - k`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_morseComplex_neg`).
 
 The homology statement is linear algebra on the two chain complexes. A linear map and its dual map
-have the same rank, so the differentials of `-f` and `f` exchanged by the identification have the
-same rank (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_range_morseBoundaryAt_neg`). By
-rank–nullity (`ChainComplex.finrank_X`), the dimension of the homology in degree `k` is the number
-of critical points of index `k` minus the ranks of the differentials out of and into degree `k`.
-Under `k ↦ m - k` the numbers of critical points agree (`TauCeti.IsMorse.criticalCount_neg`) and
-the two ranks are exchanged.
+have the same rank, so the differentials of $`-f` and $`f` exchanged by the identification have the
+same rank
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_range_morseBoundaryAt_neg`). By
+rank–nullity ({name}`ChainComplex.finrank_X`), the dimension of the homology in degree $`k` is the
+number of critical points of index $`k` minus the ranks of the differentials out of and into degree
+$`k`. Under $`k \mapsto m - k` the numbers of critical points agree
+({name}`TauCeti.IsMorse.criticalCount_neg`) and the two ranks are exchanged.
 
-Over the integers the corresponding comparison of the Morse complex of `-f` with the dual of the
-integral Morse complex of `f` involves the orientations of the unstable manifolds, and is not
+Over the integers the corresponding comparison of the Morse complex of $`-f` with the dual of the
+integral Morse complex of $`f` involves the orientations of the unstable manifolds, and is not
 treated here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `toDual_comp_morseBoundaryAt_neg`: identifying the chains of `-f` of index `k` with the cochains
-  of `f` of index `m - k`, the graded boundary of `-f` is the dual map of the graded boundary of
-  `f`.
-* `finrank_range_morseBoundaryAt_neg`: the graded boundary of `-f` from index `j + 1` to `j` has
-  the rank of the graded boundary of `f` from index `n + 1` to `n`, when `j + n + 1 = m`.
-* `finrank_homology_morseComplex_neg`: the mod-two Morse homology of `-f` in degree `k ≤ m` has
-  the dimension of the mod-two Morse homology of `f` in degree `m - k`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundaryAt_neg)}`toDual_comp_morseBoundaryAt_neg`:
+  identifying the chains of $`-f` of index $`k` with the cochains of $`f` of index $`m - k`, the
+  graded boundary of $`-f` is the dual map of the graded boundary of $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_range_morseBoundaryAt_neg)}`finrank_range_morseBoundaryAt_neg`:
+  the graded boundary of $`-f` from index $`j + 1` to $`j` has the rank of the graded boundary of
+  $`f` from index $`n + 1` to $`n`, when $`j + n + 1 = m`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_morseComplex_neg)}`finrank_homology_morseComplex_neg`:
+  the mod-two Morse homology of $`-f` in degree $`k \le m` has the dimension of the mod-two Morse
+  homology of $`f` in degree $`m - k`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` is the dual complex
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` is the dual complex
   and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -79,14 +86,15 @@ namespace IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **The graded Morse complex of `-f` is the dual of that of `f`, with the complementary
-grading.** Let `j + n + 1` be the dimension of `M`. The critical points of index `j` and `j + 1`
-for `-f` are those of index `n + 1` and `n` for `f`
-(`TauCeti.IsMorse.criticalPointsIndexNegEquiv`). Identify a mod-two chain of `-f` of index `j`
-(resp. `j + 1`) with a cochain of `f` of index `n + 1` (resp. `n`), sending each critical point to
-the dual basis vector of the same critical point. Under these identifications the graded boundary
-of `-f` from index `j + 1` to index `j` is the dual map of the graded boundary of `f` from index
-`n + 1` to index `n`, that is, the graded Morse coboundary of `f`. -/
+/-- *The graded Morse complex of $`-f` is the dual of that of {lean}`f`, with the complementary
+grading.* Let $`j + n + 1` be the dimension of {lean}`M`. The critical points of index {lean}`j` and
+$`j + 1` for $`-f` are those of index $`n + 1` and {lean}`n` for {lean}`f`
+({name}`TauCeti.IsMorse.criticalPointsIndexNegEquiv`). Identify a mod-two chain of $`-f` of index
+{lean}`j` (resp. $`j + 1`) with a cochain of {lean}`f` of index $`n + 1` (resp. {lean}`n`), sending
+each critical point to the dual basis vector of the same critical point. Under these identifications
+the graded boundary of $`-f` from index $`j + 1` to index {lean}`j` is the dual map of the graded
+boundary of {lean}`f` from index $`n + 1` to index {lean}`n`, that is, the graded Morse coboundary
+of {lean}`f`. -/
 theorem toDual_comp_morseBoundaryAt_neg [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] {j n : ℕ}
     (hjn : j + n + 1 = finrank ℝ E) :
     Finsupp.basisSingleOne.toDual ∘ₗ
@@ -110,9 +118,10 @@ theorem toDual_comp_morseBoundaryAt_neg [DecidableEq (criticalPoints 𝓘(ℝ, E
     morseBoundaryAt_single_apply, one_mul, h.morseBoundaryCoeff_neg hf]
   congr 1 <;> ext <;> simp
 
-/-- **The graded boundaries of `f` and `-f` have the same ranks.** If `j + n + 1` is the dimension
-of `M`, the graded mod-two Morse boundary of `-f` from index `j + 1` to index `j` has the rank of
-the graded boundary of `f` from index `n + 1` to index `n`. -/
+/-- *The graded boundaries of {lean}`f` and $`-f` have the same ranks.* If $`j + n + 1` is the
+dimension of {lean}`M`, the graded mod-two Morse boundary of $`-f` from index $`j + 1` to index
+{lean}`j` has the rank of the graded boundary of {lean}`f` from index $`n + 1` to index {lean}`n`.
+-/
 theorem finrank_range_morseBoundaryAt_neg {j n : ℕ} (hjn : j + n + 1 = finrank ℝ E) :
     finrank (ZMod 2) (LinearMap.range ((h.neg hf).morseBoundaryAt hf.neg j)) =
       finrank (ZMod 2) (LinearMap.range (h.morseBoundaryAt hf n)) := by
@@ -130,8 +139,8 @@ theorem finrank_range_morseBoundaryAt_neg {j n : ℕ} (hjn : j + n + 1 = finrank
     LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _),
     LinearMap.finrank_range_dualMap_eq_finrank_range]
 
-/-- The differential of the Morse chain complex out of degree `n + 1` has the rank of the graded
-boundary `morseBoundaryAt`. -/
+/-- The differential of the Morse chain complex out of degree $`n + 1` has the rank of the graded
+boundary {name}`morseBoundaryAt`. -/
 private theorem finrank_range_morseComplex_d (n : ℕ) :
     finrank (ZMod 2) (LinearMap.range ((h.morseComplex hf).d (n + 1) n).hom) =
       finrank (ZMod 2) (LinearMap.range (h.morseBoundaryAt hf n)) := by
@@ -141,21 +150,21 @@ private theorem finrank_range_morseComplex_d (n : ℕ) :
   -- The two sides differ only in how the codomain of the boundary is written.
   rfl
 
-/-- A differential of the Morse chain complex out of a degree above the dimension of `M` has rank
-zero, since its source vanishes. -/
+/-- A differential of the Morse chain complex out of a degree above the dimension of {lean}`M` has
+rank zero, since its source vanishes. -/
 private theorem finrank_range_morseComplex_d_of_finrank_lt {i j : ℕ} (hi : finrank ℝ E < i) :
     finrank (ZMod 2) (LinearMap.range ((h.morseComplex hf).d i j).hom) = 0 := by
   rw [(h.isZero_morseComplex_X_of_finrank_lt hf hi).eq_of_src ((h.morseComplex hf).d i j) 0,
     ModuleCat.hom_zero, LinearMap.range_zero, finrank_bot]
 
-/-- The differential of the Morse chain complex from degree `0` to degree `0` is zero. -/
+/-- The differential of the Morse chain complex from degree $`0` to degree $`0` is zero. -/
 private theorem finrank_range_morseComplex_d_zero :
     finrank (ZMod 2) (LinearMap.range ((h.morseComplex hf).d 0 0).hom) = 0 := by
   rw [(h.morseComplex hf).shape 0 0 (by simp), ModuleCat.hom_zero, LinearMap.range_zero,
     finrank_bot]
 
-/-- The differential of the Morse complex of `-f` out of degree `k` has the rank of the
-differential of the Morse complex of `f` into degree `m - k`. -/
+/-- The differential of the Morse complex of $`-f` out of degree {lean}`k` has the rank of the
+differential of the Morse complex of {lean}`f` into degree $`m - k`. -/
 private theorem finrank_range_morseComplex_neg_d_succ {k : ℕ} (hk : k ≤ finrank ℝ E) :
     finrank (ZMod 2) (LinearMap.range (((h.neg hf).morseComplex hf.neg).d (k + 1) k).hom) =
       finrank (ZMod 2) (LinearMap.range
@@ -167,8 +176,8 @@ private theorem finrank_range_morseComplex_neg_d_succ {k : ℕ} (hk : k ≤ finr
     rw [hn, Nat.add_sub_cancel, finrank_range_morseComplex_d (h.neg hf) hf.neg,
       finrank_range_morseComplex_d h hf, h.finrank_range_morseBoundaryAt_neg hf (n := n) (by omega)]
 
-/-- The differential of the Morse complex of `-f` into degree `k` has the rank of the
-differential of the Morse complex of `f` out of degree `m - k`. -/
+/-- The differential of the Morse complex of $`-f` into degree {lean}`k` has the rank of the
+differential of the Morse complex of {lean}`f` out of degree $`m - k`. -/
 private theorem finrank_range_morseComplex_neg_d {k : ℕ} (hk : k ≤ finrank ℝ E) :
     finrank (ZMod 2) (LinearMap.range (((h.neg hf).morseComplex hf.neg).d k (k - 1)).hom) =
       finrank (ZMod 2) (LinearMap.range
@@ -182,9 +191,9 @@ private theorem finrank_range_morseComplex_neg_d {k : ℕ} (hk : k ≤ finrank �
       finrank_range_morseComplex_d h hf,
       h.finrank_range_morseBoundaryAt_neg hf (n := finrank ℝ E - (k + 1)) (by omega)]
 
-/-- **Poincaré duality for mod-two Morse homology.** On a compact boundaryless manifold of
-dimension `m`, for `k ≤ m`, the mod-two Morse homology of `-f` and `-X` in degree `k` has the
-dimension of the mod-two Morse homology of `f` and `X` in degree `m - k`. -/
+/-- *Poincaré duality for mod-two Morse homology.* On a compact boundaryless manifold of dimension
+$`m`, for $`k \le m`, the mod-two Morse homology of $`-f` and $`-X` in degree {lean}`k` has the
+dimension of the mod-two Morse homology of {lean}`f` and {lean}`X` in degree $`m - k`. -/
 theorem finrank_homology_morseComplex_neg {k : ℕ} (hk : k ≤ finrank ℝ E) :
     finrank (ZMod 2) (((h.neg hf).morseComplex hf.neg).homology k) =
       finrank (ZMod 2) ((h.morseComplex hf).homology (finrank ℝ E - k)) := by

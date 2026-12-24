@@ -9,25 +9,28 @@ public import TauCeti.Geometry.Manifold.Measure.AEMeasurableMap
 public import TauCeti.Geometry.Manifold.Measure.PositiveDensity
 import TauCeti.Geometry.Manifold.ExtChartAt.PartialHomeomorph
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart almost-everywhere measurability and density measures
 
-For a positive continuous density measure `μ` on a manifold `M`
-(`TauCeti.IsPositiveDensityMeasure`), a map `u : M → N` into a measurable space is chart
-almost-everywhere measurable (`TauCeti.IsChartAEMeasurableMap`) exactly when it is almost
-everywhere measurable for `μ`, provided `M` is Lindelöf
-(`TauCeti.IsPositiveDensityMeasure.isChartAEMeasurableMap_iff`). In
+For a positive continuous density measure $`\mu` on a manifold $`M`
+({name}`TauCeti.IsPositiveDensityMeasure`), a map $`u : M \to N` into a measurable space is chart
+almost-everywhere measurable ({name}`TauCeti.IsChartAEMeasurableMap`) exactly when it is almost
+everywhere measurable for $`\mu`, provided $`M` is Lindelöf
+({forward}`TauCeti.IsPositiveDensityMeasure.isChartAEMeasurableMap_iff`). In
 particular almost everywhere measurability is the same for all such measures, for instance for the
 Riemannian volume measures of all continuous metrics. For maps into a second-countable
 pseudo-metrizable space with its Borel sets, this is almost everywhere strong measurability
-(`TauCeti.IsPositiveDensityMeasure.isChartAEMeasurableMap_iff_aestronglyMeasurable`).
+({forward}`TauCeti.IsPositiveDensityMeasure.isChartAEMeasurableMap_iff_aestronglyMeasurable`).
 
-* By `PartialHomeomorph.aemeasurable_restrict_source_iff`, almost everywhere measurability on the
-  source of a preferred chart transports to the chart target. There the image of `μ` is `volume`
-  weighted by a positive density, which has the same null sets
-  (`TauCeti.IsPositiveDensityMeasure.aemeasurable_restrict_extChartAt_source_iff`).
-* Countably many chart sources cover a Lindelöf `M`, and almost everywhere measurability for `μ`
+* By {name}`PartialHomeomorph.aemeasurable_restrict_source_iff`, almost everywhere measurability on
+  the source of a preferred chart transports to the chart target. There the image of $`\mu` is
+  {name}`MeasureTheory.MeasureSpace.volume` weighted by a positive density, which has the same null
+  sets ({forward}`TauCeti.IsPositiveDensityMeasure.aemeasurable_restrict_extChartAt_source_iff`).
+* Countably many chart sources cover a Lindelöf $`M`, and almost everywhere measurability for $`\mu`
   is almost everywhere measurability on each of them.
 
 Thus almost everywhere measurability of maps out of a manifold needs no choice of measure, as
@@ -52,9 +55,10 @@ variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSp
   [MeasurableSpace N] {u : M → N} [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
   [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
 
-/-- **Almost everywhere measurability in a chart.** For a positive continuous density measure `μ`,
-a map is almost everywhere measurable for `μ` on the source of the preferred chart at `x` exactly
-when its chart representative is almost everywhere measurable on the chart target for `volume`. -/
+/-- *Almost everywhere measurability in a chart.* For a positive continuous density measure
+{lean}`μ`, a map is almost everywhere measurable for {lean}`μ` on the source of the preferred chart
+at {lean}`x` exactly when its chart representative is almost everywhere measurable on the chart
+target for {name}`volume`. -/
 theorem IsPositiveDensityMeasure.aemeasurable_restrict_extChartAt_source_iff
     (hμ : IsPositiveDensityMeasure I μ) (x : M) :
     AEMeasurable u (μ.restrict (extChartAt I x).source) ↔
@@ -74,10 +78,10 @@ theorem IsPositiveDensityMeasure.aemeasurable_restrict_extChartAt_source_iff
       (ae_restrict_of_forall_mem (measurableSet_extChartAt_target x) hwpos)
   exact ⟨fun h ↦ h.mono_ac hac, fun h ↦ h.mono_ac (withDensity_absolutelyContinuous _ _)⟩
 
-/-- **Chart measurability for a density measure.** On a Lindelöf manifold, a map is chart
+/-- *Chart measurability for a density measure.* On a Lindelöf manifold, a map is chart
 almost-everywhere measurable exactly when it is almost everywhere measurable for a positive
-continuous density measure `μ`. In particular almost everywhere measurability is the same for all
-such measures. -/
+continuous density measure {lean}`μ`. In particular almost everywhere measurability is the same for
+all such measures. -/
 theorem IsPositiveDensityMeasure.isChartAEMeasurableMap_iff [LindelofSpace M]
     (hμ : IsPositiveDensityMeasure I μ) : IsChartAEMeasurableMap I u ↔ AEMeasurable u μ := by
   refine TauCeti.isChartAEMeasurableMap_iff.trans ⟨fun hu ↦ ?_, fun hu x ↦

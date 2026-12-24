@@ -6,63 +6,80 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the scalars of maps between tangent spaces
 
-Let `E` and `E'` be normed spaces over two fields `𝕜` and `𝕜'`, compatibly: for instance `𝕜'` is an
-algebra over `𝕜` and the actions form scalar towers. For a boundaryless model `I` over `𝕜'`, the
-tangent spaces `TangentSpace I x` and `TangentSpace (I.restrictScalars 𝕜) x` are both
-definitionally the model space `E`, so their vectors can be compared directly, but their module
-instances are over different fields: the second is only a `𝕜`-module. This file compares maps and
-vectors in the two tangent spaces, fibre by fibre; the derivatives of maps between manifolds are
-compared in `TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars`.
+Let $`E` and $`E'` be normed spaces over two fields $`\mathbb{k}` and $`\mathbb{k}'`, compatibly:
+for instance $`\mathbb{k}'` is an algebra over $`\mathbb{k}` and the actions form scalar towers. For
+a boundaryless model $`I` over $`\mathbb{k}'`, the tangent spaces
+$`\operatorname{TangentSpace}(I, x)` and
+$`\operatorname{TangentSpace}(\operatorname{restrictScalars}_{\mathbb{k}}(I), x)` are both
+definitionally the model space $`E`, so their vectors can be compared directly, but their module
+instances are over different fields: the second is only a $`\mathbb{k}`-module. This file compares
+maps and vectors in the two tangent spaces, fibre by fibre; the derivatives of maps between
+manifolds are compared in {module -checked}`TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars`.
 
-`ContinuousLinearMap.restrictScalarsTangent` turns a `𝕜'`-linear map between tangent spaces for
-boundaryless models `I` and `I'` into the same map, `𝕜`-linear between the tangent spaces for their
-scalar restrictions. Like `ContinuousLinearMap.restrictScalars`, it and its laws assume
-`LinearMap.CompatibleSMul`, which scalar towers provide. The two scalar laws also assume a scalar
-tower `IsScalarTower 𝕜 𝕜' E'` on the target model space, and either an algebra `Algebra 𝕜 𝕜'` (for
-scalars `algebraMap 𝕜 𝕜' c`) or an action of `𝕜` on the `𝕜'`-linear maps factoring through `𝕜'`
-(for scalars `c : 𝕜`).
+{forward}`ContinuousLinearMap.restrictScalarsTangent` turns a $`\mathbb{k}'`-linear map between
+tangent spaces for boundaryless models $`I` and $`I'` into the same map, $`\mathbb{k}`-linear
+between the tangent spaces for their scalar restrictions. Like
+{name}`ContinuousLinearMap.restrictScalars`, it and its laws assume
+{name}`LinearMap.CompatibleSMul`, which scalar towers provide. The two scalar laws also assume a
+scalar tower $`\operatorname{IsScalarTower}(\mathbb{k}, \mathbb{k}', E')` on the target model space,
+and either an algebra $`\operatorname{Algebra}(\mathbb{k}, \mathbb{k}')` (for scalars
+$`\operatorname{algebraMap}(\mathbb{k}, \mathbb{k}', c)`) or an action of $`\mathbb{k}` on the
+$`\mathbb{k}'`-linear maps factoring through $`\mathbb{k}'` (for scalars $`c : \mathbb{k}`).
 
 For the self models, a separate fibrewise linear equivalence identifies the tangent space over the
-larger field, with scalars restricted through `RestrictScalars`, with the native tangent space over
-the smaller field. It needs only an algebra `Algebra R A` (not a normed algebra) and a scalar tower
-`IsScalarTower R A E` on the model space. It intertwines every map between self-model tangent
-spaces with the map's scalar restriction.
+larger field, with scalars restricted through {name}`RestrictScalars`, with the native tangent space
+over the smaller field. It needs only an algebra $`\operatorname{Algebra}(R, A)` (not a normed
+algebra) and a scalar tower $`\operatorname{IsScalarTower}(R, A, E)` on the model space. It
+intertwines every map between self-model tangent spaces with the map's scalar restriction.
 
 ## Main definitions
 
-* `ContinuousLinearMap.restrictScalarsTangent`: the scalar restriction of a map between tangent
-  spaces, as a map between the tangent spaces for the scalar restrictions of the models.
-* `TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv`: the comparison of
-  `RestrictScalars R A (TangentSpace 𝓘(A, E) x)` with the native smaller-field self-model tangent
-  fibre `TangentSpace 𝓘(R, E) x`.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent`: the scalar restriction of a map between
+  tangent spaces, as a map between the tangent spaces for the scalar restrictions of the models.
+* {forward}`TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv`: the comparison of
+  $`\operatorname{RestrictScalars}(R, A, \operatorname{TangentSpace}(\mathcal{I}(A, E), x))` with
+  the native smaller-field self-model tangent fibre
+  $`\operatorname{TangentSpace}(\mathcal{I}(R, E), x)`.
 
 ## Main results
 
-* `ContinuousLinearMap.coe_restrictScalarsTangent`: as a function, the scalar restriction of a map
-  between tangent spaces is the map.
-* `ContinuousLinearMap.restrictScalarsTangent_inj`: restricting the scalars of maps between tangent
-  spaces is injective; `ContinuousLinearMap.restrictScalarsTangent_eq_zero_iff` and
-  `ContinuousLinearMap.restrictScalarsTangent_eq_id_iff` cancel it in equations with the zero map
-  and the identity.
-* `ContinuousLinearMap.tangentSpaceCastModel_comp_restrictScalarsTangent_comp`: read in the model
-  spaces, it is `ContinuousLinearMap.restrictScalars`.
-* `ContinuousLinearMap.restrictScalarsTangent_comp`, `_id`, `_zero`, `_add`, `_neg`, `_sub`: it
-  preserves composition, identities, zero, addition, negation and subtraction.
-* `ContinuousLinearMap.restrictScalarsTangent_algebraMap_smul`: given an algebra `Algebra 𝕜 𝕜'`
-  and a scalar tower `IsScalarTower 𝕜 𝕜' E'` on the target model space, it sends multiplication
-  by `algebraMap 𝕜 𝕜' c` to multiplication by `c : 𝕜`.
-* `ContinuousLinearMap.restrictScalarsTangent_smul`: given an action `SMul 𝕜 𝕜'`, an action of `𝕜`
-  on the `𝕜'`-linear maps factoring through `𝕜'` (`IsScalarTower 𝕜 𝕜'` on the maps) and a scalar
-  tower `IsScalarTower 𝕜 𝕜' E'` on the target model space, it preserves multiplication by `c : 𝕜`.
-* `ContinuousLinearMap.restrictScalarsTangent_modelWithCornersSelf`: for the self models it is
-  `ContinuousLinearMap.restrictScalars`.
-* `ContinuousLinearMap.restrictScalarsTangent_tangentSpaceRestrictScalarsSelfLinearEquiv`: the
-  self-model fibre equivalence intertwines a map between self-model tangent spaces with its scalar
-  restriction.
+* {forward}`ContinuousLinearMap.coe_restrictScalarsTangent`: as a function, the scalar restriction
+  of a map between tangent spaces is the map.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_inj`: restricting the scalars of maps between
+  tangent spaces is injective; {forward}`ContinuousLinearMap.restrictScalarsTangent_eq_zero_iff` and
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_eq_id_iff` cancel it in equations with the
+  zero map and the identity.
+* {forward}`ContinuousLinearMap.tangentSpaceCastModel_comp_restrictScalarsTangent_comp`: read in the
+  model spaces, it is {name}`ContinuousLinearMap.restrictScalars`.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_comp`,
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_id`,
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_zero`,
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_add`,
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_neg` and
+  {forward}`ContinuousLinearMap.restrictScalarsTangent_sub`: it preserves composition, identities,
+  zero, addition, negation and subtraction.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_algebraMap_smul`: given an algebra
+  $`\operatorname{Algebra}(\mathbb{k}, \mathbb{k}')` and a scalar tower
+  $`\operatorname{IsScalarTower}(\mathbb{k}, \mathbb{k}', E')` on the target model space, it sends
+  multiplication by $`\operatorname{algebraMap}(\mathbb{k}, \mathbb{k}', c)` to multiplication by
+  $`c : \mathbb{k}`.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_smul`: given an action
+  {forward_lean}`SMul 𝕜 𝕜'`, an action of $`\mathbb{k}` on the $`\mathbb{k}'`-linear maps factoring
+  through $`\mathbb{k}'` ({forward_lean}`IsScalarTower 𝕜 𝕜'` on the maps) and a scalar tower
+  $`\operatorname{IsScalarTower}(\mathbb{k}, \mathbb{k}', E')` on the target model space, it
+  preserves multiplication by $`c : \mathbb{k}`.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_modelWithCornersSelf`: for the self models it
+  is {name}`ContinuousLinearMap.restrictScalars`.
+* {forward}`ContinuousLinearMap.restrictScalarsTangent_tangentSpaceRestrictScalarsSelfLinearEquiv`:
+  the self-model fibre equivalence intertwines a map between self-model tangent spaces with its
+  scalar restriction.
 -/
 
 public section
@@ -83,11 +100,11 @@ variable (𝕜)
 `𝕜`-scalars to commute with `𝕜'`-linear maps; scalar towers provide this. -/
 variable [LinearMap.CompatibleSMul E E' 𝕜 𝕜']
 
-/-- The scalar restriction to `𝕜` of a `𝕜'`-linear map between tangent spaces for boundaryless
-models over `𝕜'`, as a `𝕜`-linear map between the tangent spaces for their scalar restrictions.
-The tangent spaces for a model and for its scalar restriction are both the model space, and
-`f'.restrictScalarsTangent 𝕜` is `f'` with scalars restricted to `𝕜`
-(`ContinuousLinearMap.restrictScalarsTangent_apply`). -/
+/-- The scalar restriction to {lean}`𝕜` of a {lean}`𝕜'`-linear map between tangent spaces for
+boundaryless models over {lean}`𝕜'`, as a {lean}`𝕜`-linear map between the tangent spaces for their
+scalar restrictions. The tangent spaces for a model and for its scalar restriction are both the
+model space, and {lean}`f'.restrictScalarsTangent 𝕜` is {lean}`f'` with scalars restricted to
+{lean}`𝕜` ({forward}`ContinuousLinearMap.restrictScalarsTangent_apply`). -/
 noncomputable def ContinuousLinearMap.restrictScalarsTangent {y : N}
     (f' : TangentSpace I x →L[𝕜'] TangentSpace I' y) :
     TangentSpace (I.restrictScalars 𝕜) x →L[𝕜] TangentSpace (I'.restrictScalars 𝕜) y :=
@@ -123,7 +140,7 @@ theorem ContinuousLinearMap.injective_restrictScalarsTangent_iff {y : N}
   exact Iff.rfl
 
 /-- Restricting the scalars of maps between tangent spaces is injective. This is the tangent-space
-version of `LinearMap.restrictScalars_injective`. -/
+version of {name}`LinearMap.restrictScalars_injective`. -/
 theorem ContinuousLinearMap.restrictScalarsTangent_injective {y : N} :
     Function.Injective (restrictScalarsTangent 𝕜 :
       (TangentSpace I x →L[𝕜'] TangentSpace I' y) →
@@ -132,16 +149,16 @@ theorem ContinuousLinearMap.restrictScalarsTangent_injective {y : N} :
     ((congrArg DFunLike.coe h).trans (coe_restrictScalarsTangent g')))
 
 /-- Two maps between tangent spaces have the same scalar restriction if and only if they are
-equal. This is the tangent-space version of `LinearMap.restrictScalars_inj`. -/
+equal. This is the tangent-space version of {name}`LinearMap.restrictScalars_inj`. -/
 @[simp]
 theorem ContinuousLinearMap.restrictScalarsTangent_inj {y : N}
     (f' g' : TangentSpace I x →L[𝕜'] TangentSpace I' y) :
     f'.restrictScalarsTangent 𝕜 = g'.restrictScalarsTangent 𝕜 ↔ f' = g' :=
   (restrictScalarsTangent_injective 𝕜).eq_iff
 
-/-- Read in the model spaces through `tangentSpaceCastModel`, the scalar restriction of a map
-between tangent spaces is the ordinary scalar restriction `ContinuousLinearMap.restrictScalars` of
-the map read in the model spaces. -/
+/-- Read in the model spaces through {name}`tangentSpaceCastModel`, the scalar restriction of a map
+between tangent spaces is the ordinary scalar restriction
+{name}`ContinuousLinearMap.restrictScalars` of the map read in the model spaces. -/
 theorem ContinuousLinearMap.tangentSpaceCastModel_comp_restrictScalarsTangent_comp {y : N}
     (f' : TangentSpace I x →L[𝕜'] TangentSpace I' y) :
     (tangentSpaceCastModel (I'.restrictScalars 𝕜) y : _ →L[𝕜] E') ∘L f'.restrictScalarsTangent 𝕜 ∘L
@@ -223,7 +240,8 @@ theorem ContinuousLinearMap.restrictScalarsTangent_sub {y : N}
   DFunLike.coe_injective <| by simp only [coe_restrictScalarsTangent, FunLike.coe_sub]; rfl
 
 /-- Restricting the scalars of maps between tangent spaces turns multiplication by the image
-`algebraMap 𝕜 𝕜' c` of a scalar `c` of the base field into multiplication by `c`. -/
+{lean}`algebraMap 𝕜 𝕜' c` of a scalar {lean}`c` of the base field into multiplication by {lean}`c`.
+-/
 @[simp]
 theorem ContinuousLinearMap.restrictScalarsTangent_algebraMap_smul [Algebra 𝕜 𝕜']
     [IsScalarTower 𝕜 𝕜' E'] {y : N} (c : 𝕜)
@@ -234,8 +252,9 @@ theorem ContinuousLinearMap.restrictScalarsTangent_algebraMap_smul [Algebra 𝕜
     exact algebraMap_smul (M := E') 𝕜' c (f' v)
 
 /-- Restricting the scalars of maps between tangent spaces commutes with multiplication by a scalar
-`c` of the base field, for any action of `𝕜` on the `𝕜'`-linear maps between tangent spaces that
-factors through `𝕜'`. For instance, `ℝ` acts on complex linear maps through `ℂ`. -/
+{lean}`c` of the base field, for any action of {lean}`𝕜` on the {lean}`𝕜'`-linear maps between
+tangent spaces that factors through {lean}`𝕜'`. For instance, $`\mathbb{R}` acts on complex linear
+maps through $`\mathbb{C}`. -/
 @[simp]
 theorem ContinuousLinearMap.restrictScalarsTangent_smul [SMul 𝕜 𝕜'] [IsScalarTower 𝕜 𝕜' E']
     {y : N} [SMul 𝕜 (TangentSpace I x →L[𝕜'] TangentSpace I' y)]
@@ -246,11 +265,13 @@ theorem ContinuousLinearMap.restrictScalarsTangent_smul [SMul 𝕜 𝕜'] [IsSca
     simp only [← smul_one_smul 𝕜' c f', restrictScalarsTangent_apply, _root_.smul_apply]
     exact smul_one_smul (α := E') 𝕜' c (f' v)
 
-/-- For the self models `𝓘(𝕜', E)` and `𝓘(𝕜', E')`, whose tangent spaces are `E` and `E'`, the
-scalar restriction of a map between tangent spaces is its ordinary scalar restriction
-`ContinuousLinearMap.restrictScalars`. This is not a simp lemma: `simp` would leave the
-`restrictScalarsTangent` API, whose composition, identity and cancellation laws have no counterparts
-for `ContinuousLinearMap.restrictScalars`. -/
+/-- For the self models $`\mathcal{I}(\mathbb{k}', E)` and $`\mathcal{I}(\mathbb{k}', E')`, whose
+tangent spaces are {lean}`E` and {lean}`E'`, the scalar restriction of a map between tangent spaces
+is its ordinary scalar restriction {name}`ContinuousLinearMap.restrictScalars`. This is not a simp
+lemma: {tactic}`simp` would leave the
+{name (full := ContinuousLinearMap.restrictScalarsTangent)}`restrictScalarsTangent` API, whose
+composition, identity and cancellation laws have no counterparts for
+{name}`ContinuousLinearMap.restrictScalars`. -/
 theorem ContinuousLinearMap.restrictScalarsTangent_modelWithCornersSelf {M₀ : Type*}
     [TopologicalSpace M₀] [ChartedSpace E M₀] {N₀ : Type*} [TopologicalSpace N₀]
     [ChartedSpace E' N₀] {x₀ : M₀} {y₀ : N₀} (f' : E →L[𝕜'] E') :
@@ -302,10 +323,11 @@ theorem tangentSpaceRestrictScalarsSelfLinearEquiv_symm_apply (x : M) (v : Tange
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace A F] [NormedSpace R F]
   [IsScalarTower R A F] {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
 
-/-- The self-model fibre comparison `TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv`
-intertwines a map `f'` between self-model tangent spaces over `A` with its scalar restriction
-`f'.restrictScalarsTangent R`. The tangent spaces for `𝓘(A, E).restrictScalars R` and `𝓘(R, E)`
-are both `E` with the same `R`-module structure (`modelWithCornersSelf_restrictScalars`). -/
+/-- The self-model fibre comparison {name}`TauCeti.tangentSpaceRestrictScalarsSelfLinearEquiv`
+intertwines a map {lean}`f'` between self-model tangent spaces over {lean}`A` with its scalar
+restriction {lean}`f'.restrictScalarsTangent R`. The tangent spaces for
+{lean}`𝓘(A, E).restrictScalars R` and $`\mathcal{I}(R, E)` are both {lean}`E` with the same
+{lean}`R`-module structure ({name}`modelWithCornersSelf_restrictScalars`). -/
 theorem _root_.ContinuousLinearMap.restrictScalarsTangent_tangentSpaceRestrictScalarsSelfLinearEquiv
     {x : M} {y : N} (f' : TangentSpace 𝓘(A, E) x →L[A] TangentSpace 𝓘(A, F) y)
     (v : RestrictScalars R A (TangentSpace 𝓘(A, E) x)) :

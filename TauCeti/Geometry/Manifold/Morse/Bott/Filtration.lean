@@ -13,71 +13,77 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.OrdConnected
 import TauCeti.Algebra.Homology.Embedding.Restriction.Sequence
 import TauCeti.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value filtration of the Bott complex
 
-A Morse–Bott function `f` gives Bott chain data (`TauCeti.BottChainData`): the critical
-components `C`, with chains `M C` graded by `S C`, and the pushforwards `P_CD` along the Bott
-trajectories from `C` to `D`, out of which the Bott complex is built
-(`TauCeti.BottChainData.chainComplex`). Every nonconstant trajectory strictly lowers `f`, so for
-the values `v C = f(C)` a nonzero pushforward strictly lowers the value:
-`v C ≤ v D → P_CD = 0` (the hypothesis `hv` below, which also excludes self-pushforwards). The
-Bott complex is therefore filtered by critical values. Building on the restriction of the Bott
-complex to sets of components (`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Restrict`), this
-file constructs this filtration and studies its spectral sequence, for any such data.
+A Morse–Bott function $`f` gives Bott chain data ({name}`TauCeti.BottChainData`): the critical
+components $`C`, with chains $`M(C)` graded by $`S(C)`, and the pushforwards $`P_{CD}` along the
+Bott trajectories from $`C` to $`D`, out of which the Bott complex is built
+({name}`TauCeti.BottChainData.chainComplex`). Every nonconstant trajectory strictly lowers $`f`, so
+for the values $`v(C) = f(C)` a nonzero pushforward strictly lowers the value:
+$`v(C) \le v(D) \to P_{CD} = 0` (the hypothesis hv below, which also excludes self-pushforwards).
+The Bott complex is therefore filtered by critical values. Building on the restriction of the Bott
+complex to sets of components ({module}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Restrict`),
+this file constructs this filtration and studies its spectral sequence, for any such data.
 
-* **Values in a set.** For an order-connected set `s` of values, no broken trajectory between two
-  components with value in `s` escapes `s`, which gives the Bott complex
-  `TauCeti.BottChainData.complexOn` of the components with value in `s`. For `a ≤ b` the
-  sublevel `Iic a`, the sublevel `Iic b` and the band `Ioc a b` give the short exact sequence
-  `0 → C(Iic a) → C(Iic b) → C(Ioc a b) → 0` (`TauCeti.BottChainData.bandSequence_shortExact`),
-  and two adjacent bands give the short exact sequence
-  `0 → C(Ioc a b) → C(Ioc a c) → C(Ioc b c) → 0`
-  (`TauCeti.BottChainData.adjacentBandSequence_shortExact`).
-* **The critical-value spectral sequence.** For a monotone sequence `a : ℤ → ℝ` of cut values,
-  the complexes of the sublevels `Iic (a q)` form an increasing filtration of the Bott complex
-  (`TauCeti.BottChainData.filtration`), regraded as a cochain complex along `n ↦ -n`. On the
-  first page of its spectral sequence (`TauCeti.BottChainData.spectralSequence`; numbered `2` in
-  the indexing of `CochainComplex.spectralSequence`), the object at `(p, q)` with `p + q = -n` is
-  the homology in total degree `n` of the band `Ioc (a q) (a (q + 1))`
-  (`TauCeti.BottChainData.spectralSequenceFirstPageXIso`). If some `a q` lies below and some
-  `a q'` above all critical values, the filtration is finite and the spectral sequence converges
-  strongly to the homology of the Bott complex: on late enough pages the object at `(p, q)` is
-  the graded piece of the induced filtration of the homology in total degree `-(p + q)`
-  (`TauCeti.BottChainData.spectralSequencePageXIsoGraded`, with abutment
-  `TauCeti.BottChainData.filtrationAbutmentIso`). The extension data of this filtration of the
-  homology are kept: no splitting is asserted.
+* *Values in a set.* For an order-connected set $`s` of values, no broken trajectory between two
+  components with value in $`s` escapes $`s`, which gives the Bott complex
+  {forward}`TauCeti.BottChainData.complexOn` of the components with value in $`s`. For $`a \le b`
+  the sublevel $`\operatorname{Iic}(a)`, the sublevel $`\operatorname{Iic}(b)` and the band
+  $`\operatorname{Ioc}(a, b)` give the short exact sequence
+  $`0 \to C(\operatorname{Iic}(a)) \to C(\operatorname{Iic}(b)) \to C(\operatorname{Ioc}(a, b)) \to 0`
+  ({forward}`TauCeti.BottChainData.bandSequence_shortExact`), and two adjacent bands give the short
+  exact sequence
+  $`0 \to C(\operatorname{Ioc}(a, b)) \to C(\operatorname{Ioc}(a, c)) \to C(\operatorname{Ioc}(b, c)) \to 0`
+  ({forward}`TauCeti.BottChainData.adjacentBandSequence_shortExact`).
+* *The critical-value spectral sequence.* For a monotone sequence $`a : \mathbb{Z} \to \mathbb{R}`
+  of cut values, the complexes of the sublevels $`\operatorname{Iic}(a(q))` form an increasing
+  filtration of the Bott complex ({forward}`TauCeti.BottChainData.filtration`), regraded as a
+  cochain complex along $`n \mapsto -n`. On the first page of its spectral sequence
+  ({forward}`TauCeti.BottChainData.spectralSequence`; numbered $`2` in the indexing of
+  {name}`CochainComplex.spectralSequence`), the object at $`(p, q)` with $`p + q = -n` is the
+  homology in total degree $`n` of the band $`\operatorname{Ioc}(a(q), a(q + 1))`
+  ({forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`). If some $`a(q)` lies below and
+  some $`a(q')` above all critical values, the filtration is finite and the spectral sequence
+  converges strongly to the homology of the Bott complex: on late enough pages the object at
+  $`(p, q)` is the graded piece of the induced filtration of the homology in total degree
+  $`-(p + q)` ({forward}`TauCeti.BottChainData.spectralSequencePageXIsoGraded`, with abutment
+  {forward}`TauCeti.BottChainData.filtrationAbutmentIso`). The extension data of this filtration of
+  the homology are kept: no splitting is asserted.
 
 The decomposition of bands with a single critical value into their components is in
-`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component`. The same construction for the Morse
-complex, whose components are the critical points, is
-`TauCeti.MorseBoundaryCoeffs.spectralSequence`. Identifying the abutment with the singular homology
-of the manifold, and comparing this spectral sequence with that of the filtration of the manifold
-by sublevel sets, are not attempted here.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component`. The same construction
+for the Morse complex, whose components are the critical points, is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic")}`TauCeti.MorseBoundaryCoeffs.spectralSequence`.
+Identifying the abutment with the singular homology of the manifold, and comparing this spectral
+sequence with that of the filtration of the manifold by sublevel sets, are not attempted here.
 
 ## Main declarations
 
-* `TauCeti.BottChainData.complexOn`: the Bott complex of the components with value in an
+* {forward}`TauCeti.BottChainData.complexOn`: the Bott complex of the components with value in an
   order-connected set.
-* `TauCeti.BottChainData.bandSequence_shortExact`,
-  `TauCeti.BottChainData.adjacentBandSequence_shortExact`: the short exact sequences of two
+* {forward}`TauCeti.BottChainData.bandSequence_shortExact`,
+  {forward}`TauCeti.BottChainData.adjacentBandSequence_shortExact`: the short exact sequences of two
   sublevels and the band between them, and of two adjacent bands.
-* `TauCeti.BottChainData.filtration`, `TauCeti.BottChainData.spectralSequence`: the
-  critical-value filtration of the Bott complex and its spectral sequence.
-* `TauCeti.BottChainData.spectralSequenceFirstPageXIso`: its first page.
-* `TauCeti.BottChainData.isZero_spectralSequence_page_two_X_of_forall_eq_zero`: its first page
-  vanishes in the total degrees in which the Bott complex vanishes.
-* `TauCeti.BottChainData.filtrationAbutmentIso`,
-  `TauCeti.BottChainData.spectralSequencePageXIsoGraded`: its convergence to the homology of the
-  Bott complex.
+* {forward}`TauCeti.BottChainData.filtration`, {forward}`TauCeti.BottChainData.spectralSequence`:
+  the critical-value filtration of the Bott complex and its spectral sequence.
+* {forward}`TauCeti.BottChainData.spectralSequenceFirstPageXIso`: its first page.
+* {forward}`TauCeti.BottChainData.isZero_spectralSequence_page_two_X_of_forall_eq_zero`: its first
+  page vanishes in the total degrees in which the Bott complex vanishes.
+* {forward}`TauCeti.BottChainData.filtrationAbutmentIso`,
+  {forward}`TauCeti.BottChainData.spectralSequencePageXIsoGraded`: its convergence to the homology
+  of the Bott complex.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 (the spectral sequence of a filtered complex).
 -/
 
@@ -101,9 +107,10 @@ open Set
 variable (v : ι → ℝ) (hv : ∀ C D, v C ≤ v D → B.pushforward C D = 0)
 
 include hv in
-/-- **No broken trajectory leaves an order-connected set of values.** If every nonzero pushforward
-strictly lowers the value `v`, a composite of nonzero pushforwards from a component with value in
-the order-connected set `s` to another one passes through a component with value in `s`. -/
+/-- *No broken trajectory leaves an order-connected set of values.* If every nonzero pushforward
+strictly lowers the value {lean}`v`, a composite of nonzero pushforwards from a component with value
+in the order-connected set {lean}`s` to another one passes through a component with value in
+{lean}`s`. -/
 theorem pushforward_comp_pushforward_eq_zero_of_ordConnected (s : Set ℝ) [s.OrdConnected]
     (C E D : ι) (hC : v C ∈ s) (hD : v D ∈ s) (hE : v E ∉ s) :
     B.pushforward E D ∘ₗ B.pushforward C E = 0 := by
@@ -114,8 +121,8 @@ theorem pushforward_comp_pushforward_eq_zero_of_ordConnected (s : Set ℝ) [s.Or
   exact absurd (Set.OrdConnected.out ‹_› hD hC ⟨(not_le.1 h₂).le, (not_le.1 h₁).le⟩) hE
 
 include hv in
-/-- **No pushforward leaves a sublevel**: a pushforward from a component with value at most `b` to
-one with value above `b` vanishes. -/
+/-- *No pushforward leaves a sublevel*: a pushforward from a component with value at most {lean}`b`
+to one with value above {lean}`b` vanishes. -/
 theorem pushforward_eq_zero_of_mem_Iic_of_notMem_Iic {b : ℝ} {C D : ι} (hC : v C ∈ Iic b)
     (hD : v D ∉ Iic b) : B.pushforward C D = 0 :=
   hv C D (le_trans (mem_Iic.1 hC) (not_le.1 hD).le)
@@ -125,17 +132,17 @@ variable {S : ∀ C, ℤ → Submodule R (M C)}
   (hpushforward : ∀ C D j, ∀ x ∈ S C j,
     B.pushforward C D x ∈ S D (j + bottDegreeShift B.rank C D))
 
-/-- **The Bott complex of the critical components with value in `s`**, for an order-connected set
-`s` of values: the Bott complex of the components `C` with `v C ∈ s`. -/
+/-- *The Bott complex of the critical components with value in {lean}`s`*, for an order-connected
+set {lean}`s` of values: the Bott complex of the components $`C` with $`v C \in s`. -/
 noncomputable abbrev complexOn (s : Set ℝ) [s.OrdConnected] [DecidablePred (· ∈ s)] :
     ChainComplex (ModuleCat R) ℤ :=
   B.chainComplexOn (fun C ↦ v C ∈ s)
     (B.pushforward_comp_pushforward_eq_zero_of_ordConnected v hv s) hboundary hpushforward
 
-/-- **The sublevel–band sequence.** For `a ≤ b`, the short complex `C(Iic a) → C(Iic b) →
-C(Ioc a b)` including the Bott complex of the components with value at most `a` into that of the
-components with value at most `b`, and restricting the latter to the components in the band
-between them. -/
+/-- *The sublevel–band sequence.* For $`a \le b`, the short complex
+$`C(\operatorname{Iic}(a)) \to C(\operatorname{Iic}(b)) \to C(\operatorname{Ioc}(a, b))` including
+the Bott complex of the components with value at most {lean}`a` into that of the components with
+value at most {lean}`b`, and restricting the latter to the components in the band between them. -/
 noncomputable abbrev bandSequence {a b : ℝ} (hab : a ≤ b) :
     ShortComplex (ChainComplex (ModuleCat R) ℤ) :=
   B.chainComplexOnShortComplex (fun C ↦ v C ∈ Iic a)
@@ -146,13 +153,13 @@ noncomputable abbrev bandSequence {a b : ℝ} (hab : a ≤ b) :
     (fun _ hC ↦ ⟨fun h ↦ not_le.2 h.1, fun h ↦ ⟨not_le.1 h, hC⟩⟩)
     (fun _ _ hC _ hD ↦ B.pushforward_eq_zero_of_mem_Iic_of_notMem_Iic v hv hC hD)
 
-/-- **The sublevel–band sequence is short exact.** -/
+/-- *The sublevel–band sequence is short exact.* -/
 theorem bandSequence_shortExact {a b : ℝ} (hab : a ≤ b) :
     (B.bandSequence v hv hboundary hpushforward hab).ShortExact :=
   B.chainComplexOnShortComplex_shortExact ..
 
-/-- The inclusion of the Bott complex of the components with value at most `b` into the Bott
-complex, both regraded as cochain complexes along `n ↦ -n`. -/
+/-- The inclusion of the Bott complex of the components with value at most {lean}`b` into the Bott
+complex, both regraded as cochain complexes along $`n \mapsto -n`. -/
 noncomputable def filtrationι (b : ℝ) :
     (B.complexOn v hv hboundary hpushforward (Iic b)).restriction
         ComplexShape.embeddingUpIntDownInt ⟶
@@ -160,8 +167,8 @@ noncomputable def filtrationι (b : ℝ) :
   restrictionMap (B.chainComplexOnι _ _ hboundary hpushforward
     fun _ _ hC hD ↦ B.pushforward_eq_zero_of_mem_Iic_of_notMem_Iic v hv hC hD) _
 
-/-- The regraded inclusion of the components with value at most `b` is the restriction along
-`n ↦ -n` of the inclusion of their Bott complex into the Bott complex. -/
+/-- The regraded inclusion of the components with value at most {lean}`b` is the restriction along
+$`n \mapsto -n` of the inclusion of their Bott complex into the Bott complex. -/
 theorem filtrationι_def (b : ℝ) :
     B.filtrationι v hv hboundary hpushforward b =
       restrictionMap (B.chainComplexOnι _ _ hboundary hpushforward
@@ -172,9 +179,10 @@ instance mono_filtrationι (b : ℝ) : Mono (B.filtrationι v hv hboundary hpush
     inferInstanceAs (Mono ((B.chainComplexOnι _ _ hboundary hpushforward
       fun _ _ hC hD ↦ B.pushforward_eq_zero_of_mem_Iic_of_notMem_Iic v hv hC hD).f (-k)))
 
-/-- **The critical-value filtration of the Bott complex.** For cut values `a : ℤ → ℝ`, the `q`th
-stage is the Bott complex of the components with value at most `a q`, as a subcomplex of the Bott
-complex regraded as a cochain complex along `n ↦ -n`. -/
+/-- *The critical-value filtration of the Bott complex.* For cut values
+$`a : \mathbb{Z} \to \mathbb{R}`, the {lean}`q`th stage is the Bott complex of the components with
+value at most {lean}`a q`, as a subcomplex of the Bott complex regraded as a cochain complex along
+$`n \mapsto -n`. -/
 noncomputable def filtration (a : ℤ → ℝ) (q : ℤ) :
     Subobject ((B.chainComplex hboundary hpushforward).restriction
       ComplexShape.embeddingUpIntDownInt) :=
@@ -185,8 +193,8 @@ theorem filtration_eq_mk (a : ℤ → ℝ) (q : ℤ) :
       Subobject.mk (B.filtrationι v hv hboundary hpushforward (a q)) :=
   (rfl)
 
-/-- The inclusion of the Bott complex of the components with value at most `b` into that of the
-components with value at most `c ≥ b`. -/
+/-- The inclusion of the Bott complex of the components with value at most {lean}`b` into that of
+the components with value at most $`c \ge b`. -/
 noncomputable abbrev sublevelInclusion {b c : ℝ} (hbc : b ≤ c) :
     B.complexOn v hv hboundary hpushforward (Iic b) ⟶
       B.complexOn v hv hboundary hpushforward (Iic c) :=
@@ -194,8 +202,8 @@ noncomputable abbrev sublevelInclusion {b c : ℝ} (hbc : b ≤ c) :
     (fun _ hC ↦ mem_Iic.2 (le_trans (mem_Iic.1 hC) hbc))
     (fun _ _ hC _ hD ↦ B.pushforward_eq_zero_of_mem_Iic_of_notMem_Iic v hv hC hD)
 
-/-- For `b ≤ c`, the regraded inclusion of the components with value at most `b` into the Bott
-complex factors through the components with value at most `c`. -/
+/-- For $`b \le c`, the regraded inclusion of the components with value at most {lean}`b` into the
+Bott complex factors through the components with value at most {lean}`c`. -/
 @[reassoc (attr := simp)]
 theorem restrictionMap_sublevelInclusion_comp_filtrationι {b c : ℝ} (hbc : b ≤ c) :
     restrictionMap (B.sublevelInclusion v hv hboundary hpushforward hbc)
@@ -207,10 +215,11 @@ section AdjacentBands
 
 variable {b₀ b₁ b₂ : ℝ} (h₀₁ : b₀ ≤ b₁) (h₁₂ : b₁ ≤ b₂)
 
-/-- **The sequence of two adjacent bands.** For `b₀ ≤ b₁ ≤ b₂`, the short complex
-`C(Ioc b₀ b₁) → C(Ioc b₀ b₂) → C(Ioc b₁ b₂)` including the Bott complex of the components with
-value in the lower band into that of the components with value in the union of the two bands, and
-restricting the latter to the components with value in the upper band. -/
+/-- *The sequence of two adjacent bands.* For $`b_0 \le b_1 \le b_2`, the short complex
+$`C(\operatorname{Ioc}(b_0, b_1)) \to C(\operatorname{Ioc}(b_0, b_2)) \to C(\operatorname{Ioc}(b_1, b_2))`
+including the Bott complex of the components with value in the lower band into that of the
+components with value in the union of the two bands, and restricting the latter to the components
+with value in the upper band. -/
 noncomputable abbrev adjacentBandSequence :
     ShortComplex (ChainComplex (ModuleCat R) ℤ) :=
   B.chainComplexOnShortComplex (fun C ↦ v C ∈ Ioc b₀ b₁)
@@ -221,13 +230,13 @@ noncomputable abbrev adjacentBandSequence :
     (fun _ hC ↦ ⟨fun h h' ↦ not_le.2 h.1 h'.2, fun h ↦ ⟨not_le.1 fun h' ↦ h ⟨hC.1, h'⟩, hC.2⟩⟩)
     (fun C D hC hD hD' ↦ hv C D (hC.2.trans (not_le.1 fun h ↦ hD' ⟨hD.1, h⟩).le))
 
-/-- **The sequence of two adjacent bands is short exact.** -/
+/-- *The sequence of two adjacent bands is short exact.* -/
 theorem adjacentBandSequence_shortExact :
     (B.adjacentBandSequence v hv hboundary hpushforward h₀₁ h₁₂).ShortExact :=
   B.chainComplexOnShortComplex_shortExact ..
 
-/-- Restricting the chains with value at most `b₁` to the band `Ioc b₀ b₁` and including them into
-the union `Ioc b₀ b₂` of two adjacent bands is restricting them to the union. -/
+/-- Restricting the chains with value at most {lean}`b₁` to the band {lean}`Ioc b₀ b₁` and including
+them into the union {lean}`Ioc b₀ b₂` of two adjacent bands is restricting them to the union. -/
 theorem bandSequence_g_comp_adjacentBandSequence_f :
     (B.bandSequence v hv hboundary hpushforward h₀₁).g ≫
         (B.adjacentBandSequence v hv hboundary hpushforward h₀₁ h₁₂).f =
@@ -246,8 +255,9 @@ theorem bandSequence_g_comp_adjacentBandSequence_f :
   · simp [hC, hC.trans h₁₂]
   · simp [hC, B.apply_eq_zero_of_mem_restrict_totalDegree _ _ x.property hC]
 
-/-- Restricting the chains with value at most `b₂` to the union `Ioc b₀ b₂` of two adjacent bands,
-and then to the upper band `Ioc b₁ b₂`, is restricting them to the upper band. -/
+/-- Restricting the chains with value at most {lean}`b₂` to the union {lean}`Ioc b₀ b₂` of two
+adjacent bands, and then to the upper band {lean}`Ioc b₁ b₂`, is restricting them to the upper band.
+-/
 theorem bandSequence_g_comp_adjacentBandSequence_g :
     (B.bandSequence v hv hboundary hpushforward (h₀₁.trans h₁₂)).g ≫
         (B.adjacentBandSequence v hv hboundary hpushforward h₀₁ h₁₂).g =
@@ -263,8 +273,8 @@ theorem bandSequence_g_comp_adjacentBandSequence_g :
       show v C ∈ Ioc b₀ b₂ from ⟨h₀₁.trans_lt hC.1, hC.2⟩]
   · simp only [restrictProj_apply, hC, ite_false]
 
-/-- Restricting the chains with value at most `b₀` to the union `Ioc b₀ b₂` of two bands above
-`b₀` gives zero. -/
+/-- Restricting the chains with value at most {lean}`b₀` to the union {lean}`Ioc b₀ b₂` of two bands
+above {lean}`b₀` gives zero. -/
 theorem sublevelInclusion_comp_bandSequence_g_eq_zero :
     B.sublevelInclusion v hv hboundary hpushforward h₀₁ ≫
         B.sublevelInclusion v hv hboundary hpushforward h₁₂ ≫
@@ -323,8 +333,8 @@ theorem filtration_eq_top {q : ℤ} (hq : ∀ C, v C ≤ a q) :
   exact Subobject.mk_eq_top_of_isIso -- `filtrationι_def`: `filtrationι` is this image of the iso
     (f := (ComplexShape.embeddingUpIntDownInt.restrictionFunctor (ModuleCat R)).map _)
 
-/-- **Two stages with the same components agree.** If no critical component has value in
-`Ioc (a i) (a j)`, the stages `a i ≤ a j` of the critical-value filtration are equal. -/
+/-- *Two stages with the same components agree.* If no critical component has value in
+{lean}`Ioc (a i) (a j)`, the stages {lean}`a i ≤ a j` of the critical-value filtration are equal. -/
 theorem filtration_eq_of_forall_notMem_Ioc {i j : ℤ} (hij : a i ≤ a j)
     (h : ∀ C, v C ∉ Ioc (a i) (a j)) :
     B.filtration v hv hboundary hpushforward a i = B.filtration v hv hboundary hpushforward a j :=
@@ -341,16 +351,16 @@ theorem filtration_eq_of_forall_notMem_Ioc {i j : ℤ} (hij : a i ≤ a j)
 
 variable (ha : Monotone a)
 
-/-- The stage `m` of the critical-value filtration, as an object of the functor of the filtration,
-is the regraded Bott complex of the components with value at most `a m`. -/
+/-- The stage {lean}`m` of the critical-value filtration, as an object of the functor of the
+filtration, is the regraded Bott complex of the components with value at most {lean}`a m`. -/
 noncomputable abbrev stageIso (m : ℤ) :=
   CochainComplex.filtrationFunctorObjIsoOfEqMk _
     (B.monotone_filtration v hv hboundary hpushforward ha)
     (B.filtrationι v hv hboundary hpushforward (a m))
     (B.filtration_eq_mk v hv hboundary hpushforward a m)
 
-/-- Under `TauCeti.BottChainData.stageIso`, the transition maps of the functor of the filtration are
-the inclusions of sublevel complexes. -/
+/-- Under {name}`TauCeti.BottChainData.stageIso`, the transition maps of the functor of the
+filtration are the inclusions of sublevel complexes. -/
 @[reassoc]
 theorem filtrationFunctor_map_comp_stageIso_hom {i j : ℤ} (hij : i ≤ j) :
     (CochainComplex.filtrationFunctor _ (B.monotone_filtration v hv hboundary hpushforward ha)).map
@@ -362,8 +372,8 @@ theorem filtrationFunctor_map_comp_stageIso_hom {i j : ℤ} (hij : i ≤ j) :
     (B.filtration_eq_mk v hv hboundary hpushforward a) hij _
     (B.restrictionMap_sublevelInclusion_comp_filtrationι v hv hboundary hpushforward _)
 
-/-- If no critical component has value in `Ioc (a i) (a j)`, the transition map from the stage
-`a i` to the stage `a j` of the functor of the filtration is an isomorphism. -/
+/-- If no critical component has value in {lean}`Ioc (a i) (a j)`, the transition map from the stage
+{lean}`a i` to the stage {lean}`a j` of the functor of the filtration is an isomorphism. -/
 theorem isIso_filtrationFunctor_map {i j : ℤ} (hij : i ≤ j) (h : ∀ C, v C ∉ Ioc (a i) (a j)) :
     IsIso ((CochainComplex.filtrationFunctor _
       (B.monotone_filtration v hv hboundary hpushforward ha)).map (eIntHomOfLE hij)) :=
@@ -371,11 +381,11 @@ theorem isIso_filtrationFunctor_map {i j : ℤ} (hij : i ≤ j) (h : ∀ C, v C 
     rw [CochainComplex.filtrationEInt_coe, CochainComplex.filtrationEInt_coe]
     exact B.filtration_eq_of_forall_notMem_Ioc v hv hboundary hpushforward (ha hij) h)
 
-/-- **The quotient of two stages of the critical-value filtration is a band complex.** For `i ≤ j`,
-the quotient of the stage `a j` of the filtration by the stage `a i`, as the cokernel of a
-transition map of the functor `CochainComplex.filtrationFunctor` of the filtration, is the
-regraded Bott complex of the components with value in `Ioc (a i) (a j)`. The isomorphism is
-induced by restricting chains to the band. For `j = i + 1` these are the graded pieces of the
+/-- *The quotient of two stages of the critical-value filtration is a band complex.* For $`i \le j`,
+the quotient of the stage {lean}`a j` of the filtration by the stage {lean}`a i`, as the cokernel of
+a transition map of the functor {name}`CochainComplex.filtrationFunctor` of the filtration, is the
+regraded Bott complex of the components with value in {lean}`Ioc (a i) (a j)`. The isomorphism is
+induced by restricting chains to the band. For $`j = i + 1` these are the graded pieces of the
 filtration. -/
 noncomputable def filtrationCokernelIsoOfLE {i j : ℤ} (hij : i ≤ j) :
     cokernel ((CochainComplex.filtrationFunctor _
@@ -390,8 +400,8 @@ noncomputable def filtrationCokernelIsoOfLE {i j : ℤ} (hij : i ≤ j) :
       ComplexShape.embeddingUpIntDownInt).gIsCokernel
 
 /-- The identification of the quotient of two stages with the band complex restricts chains to the
-band: under the identification of the stage `a j` with the sublevel chains, the cokernel projection
-is the restriction to the band `Ioc (a i) (a j)`. -/
+band: under the identification of the stage {lean}`a j` with the sublevel chains, the cokernel
+projection is the restriction to the band {lean}`Ioc (a i) (a j)`. -/
 @[reassoc (attr := simp)]
 theorem π_filtrationCokernelIsoOfLE_hom {i j : ℤ} (hij : i ≤ j) :
     cokernel.π _ ≫ (B.filtrationCokernelIsoOfLE v hv hboundary hpushforward ha hij).hom =
@@ -400,18 +410,18 @@ theorem π_filtrationCokernelIsoOfLE_hom {i j : ℤ} (hij : i ≤ j) :
           ComplexShape.embeddingUpIntDownInt :=
   CochainComplex.π_cokernelFiltrationFunctorMapIsoOfIsColimit_hom _ _ _ _ _ _ _ _ _ _
 
-/-- **The critical-value spectral sequence of the Bott complex.** For monotone cut values
-`a : ℤ → ℝ`, the spectral sequence of the filtration of the Bott complex by the components with
-value at most `a q`, in the cohomological indexing of `CochainComplex.spectralSequence`: chains of
-total degree `n` sit in degree `-n`. -/
+/-- *The critical-value spectral sequence of the Bott complex.* For monotone cut values
+$`a : \mathbb{Z} \to \mathbb{R}`, the spectral sequence of the filtration of the Bott complex by the
+components with value at most $`a(q)`, in the cohomological indexing of
+{name}`CochainComplex.spectralSequence`: chains of total degree $`n` sit in degree $`-n`. -/
 noncomputable abbrev spectralSequence :=
   CochainComplex.spectralSequence
     (CochainComplex.filtrationFunctor _ (B.monotone_filtration v hv hboundary hpushforward ha))
 
-/-- **The first page of the critical-value spectral sequence.** The object at `(p, q)` on the
-first page (numbered `2`, as in `CochainComplex.spectralSequence`) is the homology in total degree
-`n` of the Bott complex of the components with value in the band `Ioc (a q) (a (q + 1))`, where
-`p + q = -n`. -/
+/-- *The first page of the critical-value spectral sequence.* The object at $`(p, q)` on the first
+page (numbered $`2`, as in {name}`CochainComplex.spectralSequence`) is the homology in total degree
+{lean}`n` of the Bott complex of the components with value in the band
+$`\operatorname{Ioc}(a(q), a(q + 1))`, where $`p + q = -n`. -/
 noncomputable def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1 + pq.2 = -n) :
     ((B.spectralSequence v hv hboundary hpushforward ha).page 2).X pq ≅
       (B.complexOn v hv hboundary hpushforward (Ioc (a pq.2) (a (pq.2 + 1)))).homology n :=
@@ -424,9 +434,9 @@ noncomputable def spectralSequenceFirstPageXIso (pq : ℤ × ℤ) (n : ℤ) (hn 
 
 /-- The identification of the first page of the critical-value spectral sequence with the homology
 of a band is that of the first page of a filtered complex with the homology of its graded piece
-(`CochainComplex.spectralSequenceFirstPageXIsoCokernel`), followed by the identification of the
-graded piece with the band complex (`TauCeti.BottChainData.filtrationCokernelIsoOfLE`) and the
-regrading along `n ↦ -n`. -/
+({name}`CochainComplex.spectralSequenceFirstPageXIsoCokernel`), followed by the identification of
+the graded piece with the band complex ({name}`TauCeti.BottChainData.filtrationCokernelIsoOfLE`) and
+the regrading along $`n \mapsto -n`. -/
 theorem spectralSequenceFirstPageXIso_def (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1 + pq.2 = -n) :
     B.spectralSequenceFirstPageXIso v hv hboundary hpushforward ha pq n hn =
       CochainComplex.spectralSequenceFirstPageXIsoCokernel _ pq pq.2 (pq.2 + 1) rfl rfl _ rfl ≪≫
@@ -438,9 +448,10 @@ theorem spectralSequenceFirstPageXIso_def (pq : ℤ × ℤ) (n : ℤ) (hn : pq.1
           (by simp; omega) (by simp; omega) (by simp) (by simp) :=
   (rfl)
 
-/-- **The first page vanishes where the Bott complex does.** If the only chain of total degree `n`
-is zero, then on the first page of the critical-value spectral sequence the object at every
-`(p, q)` with `p + q = -n` vanishes, since the band complexes are subcomplexes of the Bott complex.
+/-- *The first page vanishes where the Bott complex does.* If the only chain of total degree
+{lean}`n` is zero, then on the first page of the critical-value spectral sequence the object at
+every $`(p, q)` with $`p + q = -n` vanishes, since the band complexes are subcomplexes of the Bott
+complex.
 -/
 theorem isZero_spectralSequence_page_two_X_of_forall_eq_zero (pq : ℤ × ℤ) (n : ℤ)
     (hn : pq.1 + pq.2 = -n) (h : ∀ x ∈ B.totalDegree S n, x = 0) :
@@ -449,8 +460,8 @@ theorem isZero_spectralSequence_page_two_X_of_forall_eq_zero (pq : ℤ × ℤ) (
     fun _ hx ↦ h _ (B.restrict_totalDegree_le_totalDegree _ _ n hx))).of_iso
     (B.spectralSequenceFirstPageXIso v hv hboundary hpushforward ha pq n hn)
 
-/-- **The abutment of the critical-value spectral sequence** in degree `-n` is the homology in
-total degree `n` of the Bott complex. -/
+/-- *The abutment of the critical-value spectral sequence* in degree $`-n` is the homology in
+total degree {lean}`n` of the Bott complex. -/
 noncomputable def filtrationAbutmentIso (n : ℤ) :
     (CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
         (B.monotone_filtration v hv hboundary hpushforward ha))).abutment (-n) ≅
@@ -460,8 +471,8 @@ noncomputable def filtrationAbutmentIso (n : ℤ) :
       (i' := n + 1) (k' := n - 1) (by simp; omega) (by simp) (by simp; omega) (by simp) (by simp)
 
 /-- The identification of the abutment with the homology of the Bott complex is that of the
-abutment of a filtered complex with its cohomology (`CochainComplex.filtrationAbutmentIso`),
-followed by the regrading along `n ↦ -n`. -/
+abutment of a filtered complex with its cohomology ({name}`CochainComplex.filtrationAbutmentIso`),
+followed by the regrading along $`n \mapsto -n`. -/
 theorem filtrationAbutmentIso_def (n : ℤ) :
     B.filtrationAbutmentIso v hv hboundary hpushforward ha n =
       CochainComplex.filtrationAbutmentIso _ _ _ ≪≫
@@ -470,11 +481,11 @@ theorem filtrationAbutmentIso_def (n : ℤ) :
           (by simp) :=
   (rfl)
 
-/-- **Strong convergence of the critical-value spectral sequence.** If `a q₀` lies below and
-`a q₁` above all critical values, then on every page `r ≥ 2` with `q - r + 2 ≤ q₀` and
-`q₁ ≤ q + r - 1`, the object at `(p, q)` is the graded piece `F_{q+1} H / F_q H` of the
-filtration of the abutment in degree `p + q`, which is the homology of the Bott complex in total
-degree `-(p + q)` by `TauCeti.BottChainData.filtrationAbutmentIso`. -/
+/-- *Strong convergence of the critical-value spectral sequence.* If {lean}`a q₀` lies below and
+{lean}`a q₁` above all critical values, then on every page $`r \ge 2` with $`q - r + 2 \le q_0` and
+$`q_1 \le q + r - 1`, the object at $`(p, q)` is the graded piece $`F_{q+1} H / F_q H` of the
+filtration of the abutment in degree $`p + q`, which is the homology of the Bott complex in total
+degree $`-(p + q)` by {name}`TauCeti.BottChainData.filtrationAbutmentIso`. -/
 noncomputable def spectralSequencePageXIsoGraded {q₀ q₁ : ℤ} (h₀ : ∀ C, a q₀ < v C)
     (h₁ : ∀ C, v C ≤ a q₁) (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (hr₀ : pq.2 - r + 2 ≤ q₀)
     (hr₁ : q₁ ≤ pq.2 + r - 1) :

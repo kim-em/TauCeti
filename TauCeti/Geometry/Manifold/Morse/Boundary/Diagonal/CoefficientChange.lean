@@ -8,64 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Bockstein
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Broken
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse cup product under a change of coefficients
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and orientation data `𝔬₀`, `𝔬₁` and `𝔬₂` of
-their unstable manifolds. The integral Morse cochains `C^n_M(f; R) = Hom_ℤ(CM_n(f; ℤ), R)`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`) carry the cup product
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct`, which counts the Y-shaped flow lines
-with signs, for every commutative ring `R`. A ring homomorphism `φ : R →+* S` acts on cochains by
-postcomposition, `a ↦ φ ∘ a`, and induces the change of coefficients
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap` on Morse cohomology.
-This file shows that the change of coefficients is a homomorphism for the cup product and preserves
-its unit. It makes no orientability assumption on `M`.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and orientation data $`\mathfrak{o}_0`,
+$`\mathfrak{o}_1` and $`\mathfrak{o}_2` of their unstable manifolds. The integral Morse cochains
+$`C^n_M(f; R) = \operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`) carry the cup
+product {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct`, which counts the
+Y-shaped flow lines with signs, for every commutative ring $`R`. A ring homomorphism $`\varphi` from
+$`R` to $`S` acts on cochains by postcomposition, $`a \mapsto \varphi \circ a`, and induces the
+change of coefficients
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap` on Morse
+cohomology. This file shows that the change of coefficients is a homomorphism for the cup product
+and preserves its unit. It makes no orientability assumption on $`M`.
 
-* **The chain-map hypothesis.** The cup product descends to cohomology when the integral Morse
-  diagonal `Δ` is a chain map for the Koszul differential, `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`. This
-  holds over a ring exactly when the integer defects
-  `TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect` vanish in it, so it passes from `R`
-  to `S` along `φ`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`).
-  In particular, along `Int.castRingHom`, if it holds over `ℤ` then it holds over every
-  commutative ring.
-* **Cochains.** The coefficients of the cup product are the integer signed counts of Y-flow lines,
-  so `φ ∘ (a ∪ b) = (φ ∘ a) ∪ (φ ∘ b)` for integral cochains `a` and `b`
-  (`TauCeti.IsAdaptedPseudoGradient.toIntLinearMap_comp_signedMorseCochainCupProduct`), and the
-  unit cocycle, whose values are the signs `±1` of the orientations at the critical points of
-  index `0`, is sent to the unit cocycle
-  (`TauCeti.MorseOrientation.toIntLinearMap_comp_signedMorseCochainUnit`).
-* **Cohomology.** Hence the change of coefficients carries the cup product of two classes with
-  coefficients in `R` to the cup product of their images with coefficients in `S`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct`)
+* *The chain-map hypothesis.* The cup product descends to cohomology when the integral Morse
+  diagonal $`\Delta` is a chain map for the Koszul differential,
+  $`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`.
+  This holds over a ring exactly when the integer defects
+  {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalDefect` vanish in it, so it passes from
+  $`R` to $`S` along $`\varphi`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`).
+  In particular, along {name}`Int.castRingHom`, if it holds over $`\mathbb{Z}` then it holds over
+  every commutative ring.
+* *Cochains.* The coefficients of the cup product are the integer signed counts of Y-flow lines, so
+  $`\varphi \circ (a \cup b) = (\varphi \circ a) \cup (\varphi \circ b)` for integral cochains $`a`
+  and $`b`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.toIntLinearMap_comp_signedMorseCochainCupProduct`), and
+  the unit cocycle, whose values are the signs $`\pm1` of the orientations at the critical points of
+  index $`0`, is sent to the unit cocycle
+  ({forward}`TauCeti.MorseOrientation.toIntLinearMap_comp_signedMorseCochainUnit`).
+* *Cohomology.* Hence the change of coefficients carries the cup product of two classes with
+  coefficients in $`R` to the cup product of their images with coefficients in $`S`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct`)
   and the unit class to the unit class
-  (`IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit)}`IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 That the diagonal is a chain map, which needs the oriented ends of the one-dimensional spaces of
 Y-flow lines, remains a hypothesis, as in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology`.
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`: the chain-map hypothesis on the
-  diagonal passes along ring homomorphisms.
-* `toIntLinearMap_comp_signedMorseCochainCupProduct`: change of coefficients is multiplicative on
-  cochains.
-* `signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct`: change of coefficients is
-  multiplicative on cohomology.
-* `IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit`: it preserves the unit
-  class.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom)}`signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`:
+  the chain-map hypothesis on the diagonal passes along ring homomorphisms.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.toIntLinearMap_comp_signedMorseCochainCupProduct)}`toIntLinearMap_comp_signedMorseCochainCupProduct`:
+  change of coefficients is multiplicative on cochains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct)}`signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct`:
+  change of coefficients is multiplicative on cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit)}`IsMorseSmale.signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit`:
+  it preserves the unit class.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.2 (the cup product
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.2 (the cup product
   is natural for coefficient homomorphisms).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (the cup product on Morse
   cohomology induced by the Y-shaped flow trees, and its unit).
 -/
@@ -96,12 +103,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
   {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **The diagonal is a chain map after any change of coefficients.** If the integral Morse
-diagonal with coefficients in `R` satisfies `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, for the Koszul sign
-`ε₁ : q ↦ (-1) ^ ind q • q`, then so does the diagonal with coefficients in `S`, for any ring
-homomorphism `φ : R →+* S`: both identities say that the integer defects
-`signedMorseDiagonalDefect` vanish, in `R` and in `S`. Along `Int.castRingHom`, the identity over
-`ℤ` gives it over every commutative ring. -/
+/-- *The diagonal is a chain map after any change of coefficients.* If the integral Morse diagonal
+with coefficients in {lean}`R` satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+for the Koszul sign $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind} q} \cdot q`, then so does
+the diagonal with coefficients in {lean}`S`, for any ring homomorphism {lean}`φ : R →+* S`: both
+identities say that the integer defects {name}`signedMorseDiagonalDefect` vanish, in {lean}`R` and
+in {lean}`S`. Along {name}`Int.castRingHom`, the identity over $`\mathbb{Z}` gives it over every
+commutative ring. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom (φ : R →+* S)
     (hΔ : hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R ∘ₗ
         hX₀.signedMorseBoundary 𝔬₀ hf₀ R =
@@ -136,10 +145,11 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
   {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
 
-/-- **Change of coefficients is multiplicative on Morse cochains.** For a ring homomorphism
-`φ : R →+* S` and integral Morse cochains `a` of degree `i` of `f₁` and `b` of degree `j` of `f₂`
-with coefficients in `R`, the cochain `φ ∘ (a ∪ b)` is the cup product `(φ ∘ a) ∪ (φ ∘ b)` with
-coefficients in `S`. -/
+/-- *Change of coefficients is multiplicative on Morse cochains.* For a ring homomorphism
+{lean}`φ : R →+* S` and integral Morse cochains {lean}`a` of degree {lean}`i` of {lean}`f₁` and
+{lean}`b` of degree {lean}`j` of {lean}`f₂` with coefficients in {lean}`R`, the cochain
+$`\varphi \circ (a \cup b)` is the cup product $`(\varphi \circ a) \cup (\varphi \circ b)` with
+coefficients in {lean}`S`. -/
 theorem toIntLinearMap_comp_signedMorseCochainCupProduct {i j n : ℕ} (hn : i + j = n)
     (a : ({q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = i} →₀ ℤ) →ₗ[ℤ] R)
     (b : ({r : criticalPoints 𝓘(ℝ, E) f₂ // manifoldMorseIndex 𝓘(ℝ, E) f₂ r = j} →₀ ℤ) →ₗ[ℤ] R) :
@@ -164,9 +174,10 @@ end IsAdaptedPseudoGradient
 namespace MorseOrientation
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **Change of coefficients preserves the unit cocycle.** For a ring homomorphism `φ : R →+* S`,
-the unit cocycle with coefficients in `R`, composed with `φ`, is the unit cocycle with coefficients
-in `S`: both take at each critical point of index `0` its augmentation sign `±1`. -/
+/-- *Change of coefficients preserves the unit cocycle.* For a ring homomorphism
+{lean}`φ : R →+* S`, the unit cocycle with coefficients in {lean}`R`, composed with {lean}`φ`, is
+the unit cocycle with coefficients in {lean}`S`: both take at each critical point of index $`0` its
+augmentation sign $`\pm1`. -/
 -- Not `@[simp]`: `simp` rewrites `φ.toAddMonoidHom` to the coercion of `φ`, the form in which the
 -- change of coefficients `signedMorseCochainComplexCoeffMap` is stated.
 theorem toIntLinearMap_comp_signedMorseCochainUnit {f : M → ℝ}
@@ -198,12 +209,12 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
       hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀ 𝔬₁ 𝔬₂ hf₁ hf₂ R)
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
 
-/-- **Change of coefficients is multiplicative on Morse cohomology.** For a ring homomorphism
-`φ : R →+* S`, the change of coefficients `H^*_M(f; R) → H^*_M(f; S)` carries the integral Morse cup
-product of two classes with coefficients in `R` to the cup product of their images with
-coefficients in `S`. The cup product with coefficients in `S` is taken for the chain-map identity of
-the diagonal transported along `φ`
-(`signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`). -/
+/-- *Change of coefficients is multiplicative on Morse cohomology.* For a ring homomorphism
+{lean}`φ : R →+* S`, the change of coefficients $`H^*_M(f; R) \to H^*_M(f; S)` carries the integral
+Morse cup product of two classes with coefficients in {lean}`R` to the cup product of their images
+with coefficients in {lean}`S`. The cup product with coefficients in {lean}`S` is taken for the
+chain-map identity of the diagonal transported along {lean}`φ`
+({name}`signedMorseDiagonalMap_comp_signedMorseBoundary_of_ringHom`). -/
 @[simp]
 theorem signedMorseCohomologyCoeffMap_signedMorseCohomologyCupProduct {i j n : ℕ} (hn : i + j = n)
     (x : (h₁.signedMorseCochainComplex 𝔬₁ hf₁ R).homology i)
@@ -249,9 +260,9 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {hX : IsA
   (h : hX.IsMorseSmale) {𝔬 : MorseOrientation f X} {hf : IsMorse 𝓘(ℝ, E) f}
   {R S : Type v} [CommRing R] [CommRing S] (φ : R →+* S)
 
-/-- **Change of coefficients preserves the unit class**: for a ring homomorphism `φ : R →+* S`, the
-change of coefficients `H⁰_M(f; R) → H⁰_M(f; S)` sends the unit class with coefficients in `R` to
-the unit class with coefficients in `S`. -/
+/-- *Change of coefficients preserves the unit class*: for a ring homomorphism {lean}`φ : R →+* S`,
+the change of coefficients $`H^0_M(f; R) \to H^0_M(f; S)` sends the unit class with coefficients in
+{lean}`R` to the unit class with coefficients in {lean}`S`. -/
 @[simp]
 theorem signedMorseCohomologyCoeffMap_signedMorseCohomologyUnit :
     h.signedMorseCohomologyCoeffMap 𝔬 hf φ 0 (h.signedMorseCohomologyUnit 𝔬 hf R) =

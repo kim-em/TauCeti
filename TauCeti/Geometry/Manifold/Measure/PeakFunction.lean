@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth peak functions on manifolds
@@ -21,8 +24,8 @@ smooth approximate identities.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`: every neighbourhood of a
-  point carries a nonnegative smooth compactly supported function of unit integral.
+* {forward}`TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`: every neighbourhood of
+  a point carries a nonnegative smooth compactly supported function of unit integral.
 -/
 
 public section
@@ -37,10 +40,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace M]
 
 variable (I : ModelWithCorners ℝ E H) in
-/-- **Smooth peak functions exist.** On a manifold modelled on a finite-dimensional space, with a
-measure positive on nonempty open sets and finite on compact sets, every neighbourhood `U` of a
-point carries a nonnegative smooth compactly supported function of unit integral whose support
-closure lies in `U`: a smooth bump function, normalized by its integral. -/
+/-- *Smooth peak functions exist.* On a manifold modelled on a finite-dimensional space, with a
+measure positive on nonempty open sets and finite on compact sets, every neighbourhood {lean}`U` of
+a point carries a nonnegative smooth compactly supported function of unit integral whose support
+closure lies in {lean}`U`: a smooth bump function, normalized by its integral. -/
 theorem exists_contMDiff_nonneg_tsupport_subset_integral_eq_one [FiniteDimensional ℝ E]
     [T2Space M] [IsManifold I ∞ M] [OpensMeasurableSpace M] (μ : Measure M)
     [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ] {x₀ : M} {U : Set M} (hU : U ∈ 𝓝 x₀) :

@@ -661,3 +661,34 @@
 2026-12-24 14:43:23 batch 19728/52086 in 174s, avail 72 GB, load 285
 2026-12-24 14:45:20 batch 19776/52086 in 117s, avail 69 GB, load 314
 2026-12-24 14:46:49 batch 19824/52086 in 89s, avail 69 GB, load 328
+2026-12-24 14:48:31 batch 19872/52086 in 101s, avail 65 GB, load 292
+2026-12-24 14:49:26 batch 19920/52086 in 55s, avail 65 GB, load 288
+2026-12-24 14:50:19 batch 19968/52086 in 53s, avail 72 GB, load 275
+2026-12-24 14:50:19 pressure (avail 72 GB, load 275): P=6
+2026-12-24 14:50:19 room: P=12
+2026-12-24 14:52:03 batch 20016/52086 in 104s, avail 74 GB, load 272
+2026-12-24 14:52:03 pressure (avail 74 GB, load 272): P=6
+2026-12-24 14:52:03 room: P=12
+2026-12-24 14:55:24 batch 20064/52086 in 201s, avail 73 GB, load 325
+2026-12-24 14:57:06 batch 20112/52086 in 101s, avail 69 GB, load 329
+2026-12-24 14:58:36 batch 20160/52086 in 90s, avail 68 GB, load 323
+2026-12-24 15:00:02 batch 20208/52086 in 86s, avail 66 GB, load 336
+2026-12-24 15:02:18 batch 20256/52086 in 136s, avail 64 GB, load 328
+2026-12-24 15:04:07 batch 20304/52086 in 109s, avail 67 GB, load 360
+2026-12-24 15:05:24 batch 20352/52086 in 77s, avail 64 GB, load 311
+2026-12-24 15:06:47 batch 20400/52086 in 83s, avail 55 GB, load 277
+2026-12-24 15:08:01 batch 20448/52086 in 74s, avail 56 GB, load 310
+2026-12-24 15:08:01 pressure (avail 56 GB, load 310): P=6
+2026-12-24 15:08:01 room: P=12
+2026-12-24 15:09:14 batch 20496/52086 in 73s, avail 60 GB, load 316
+2026-12-24 15:09:14 pressure (avail 60 GB, load 316): P=6
+2026-12-24 15:09:14 room: P=12
+2026-12-24 15:10:52 batch 20544/52086 in 97s, avail 52 GB, load 330
+2026-12-24 15:10:52 pressure (avail 52 GB, load 330): P=6
+2026-12-24 15:10:52 room: P=12
+2026-12-24 15:12:42 batch 20592/52086 in 110s, avail 52 GB, load 382
+2026-12-24 15:12:42 pressure (avail 52 GB, load 382): P=6
+2026-12-24 15:12:42 room: P=12
+2026-12-24 15:14:40 batch 20640/52086 in 118s, avail 52 GB, load 343
+2026-12-24 15:15:59 batch 20688/52086 in 79s, avail 55 GB, load 360
+2026-12-24 15:18:04 batch 20736/52086 in 125s, avail 56 GB, load 384

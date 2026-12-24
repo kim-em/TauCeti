@@ -9,62 +9,66 @@ public import TauCeti.Algebra.DirectSum.Internal
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.OrientationChange
 public import TauCeti.Geometry.Manifold.Morse.Bott.Bundle.SecondPage
 public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of a bundle with coefficients in the fibre homology
 
-Let `π : Z → B` be a fibre bundle with `n`-dimensional closed fibres over a compact manifold `B`
-carrying a Morse function `f` with an adapted Morse–Smale pseudo-gradient `X` and orientations `𝔬`
-of its unstable manifolds. Parallel transport along paths in `B` acts on the homology of the
-fibres, so the fibre homology in each degree `m` is a local coefficient system `L m` on `B`, with
-`(L m)(b) = H_m(Z_b)`. On the fibre over a critical point `p`, the fibre homology is the graded
-module `⨁ m, (L m)(p)`, and a base trajectory from `p` to `q` acts on it by the parallel transport
-along the trajectory in each degree. Summed with the signs of the trajectories, these transports
-are the components of the Morse boundaries with coefficients in the systems `L m`
-(`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap`), taken in every degree at once
-(`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap`).
+Let $`\pi : Z \to B` be a fibre bundle with $`n`-dimensional closed fibres over a compact manifold
+$`B` carrying a Morse function $`f` with an adapted Morse–Smale pseudo-gradient $`X` and
+orientations $`\mathfrak{o}` of its unstable manifolds. Parallel transport along paths in $`B` acts
+on the homology of the fibres, so the fibre homology in each degree $`m` is a local coefficient
+system $`L m` on $`B`, with $`(L m)(b) = H_m(Z_b)`. On the fibre over a critical point $`p`, the
+fibre homology is the graded module $`\bigoplus m, (L m)(p)`, and a base trajectory from $`p` to
+$`q` acts on it by the parallel transport along the trajectory in each degree. Summed with the signs
+of the trajectories, these transports are the components of the Morse boundaries with coefficients
+in the systems $`L m` ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap`), taken in
+every degree at once ({forward}`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap`).
 
-These are the data of `TauCeti.BottChainData.morseBundle` with zero fibre boundary, so the
+These are the data of {name}`TauCeti.BottChainData.morseBundle` with zero fibre boundary, so the
 pulled-back Bott complex built from them carries the index spectral sequence
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequence`). This file identifies
-its first two pages with the Morse complexes of the base with coefficients in the systems `L m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), written in the cohomological
-grading `C^{-l} = C_l`:
+({forward}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequence`). This file
+identifies its first two pages with the Morse complexes of the base with coefficients in the systems
+$`L m` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), written in the
+cohomological grading $`C^{-l} = C_l`:
 
-* the first page at `(p, q)`, in total degree `k` with `p + q = -k`, is the module of Morse
-  chains of index `l = q + 1` of the base with coefficients in `L m`, `m = k - l`
-  (`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), and the first
-  differential is the Morse boundary with coefficients in `L m`
-  (`TauCeti.IsAdaptedPseudoGradient.page_two_d_comp_localCoefficientIndexFirstPageXIso_hom`);
-* the second page at `(p, q)` is the Morse homology of the base in degree `l` with coefficients
-  in `L m` (`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`): in the
-  homological numbering, `E²_(l, m) = H_l(B; L_m)`.
+* the first page at $`(p, q)`, in total degree $`k` with $`p + q = -k`, is the module of Morse
+  chains of index $`l = q + 1` of the base with coefficients in $`L m`, $`m = k - l`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), and the first
+  differential is the Morse boundary with coefficients in $`L m`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.page_two_d_comp_localCoefficientIndexFirstPageXIso_hom`);
+* the second page at $`(p, q)` is the Morse homology of the base in degree $`l` with coefficients
+  in $`L m` ({forward}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`): in the
+  homological numbering, $`E^2_{(l, m)} = H_l(B; L_m)`.
 
-Both rest on the identification of the chains of index `l` with coefficients in the fibre
-homology of degree `m` with the families supported on the critical points of index `l` with values
-in `L m` (`TauCeti.morseBundleChainsEquivTwistedMorseGrading`), and on the twisted relation of
-the graded transports, which is the vanishing of the squares of the Morse boundaries with
-coefficients in the systems `L m`
-(`TauCeti.IsAdaptedPseudoGradient.sum_gradedTwistedMorseBoundaryMap_comp_eq_zero`).
+Both rest on the identification of the chains of index $`l` with coefficients in the fibre homology
+of degree $`m` with the families supported on the critical points of index $`l` with values in
+$`L m` ({forward}`TauCeti.morseBundleChainsEquivTwistedMorseGrading`), and on the twisted relation
+of the graded transports, which is the vanishing of the squares of the Morse boundaries with
+coefficients in the systems $`L m`
+({forward}`TauCeti.IsAdaptedPseudoGradient.sum_gradedTwistedMorseBoundaryMap_comp_eq_zero`).
 
-**Changing the orientations of the critical fibres.** The chains on the fibre over a critical
-point `p` have coefficients in the orientation line of the negative normal bundle of that fibre,
-which is trivialized by the orientation `𝔬` of the unstable manifold of `p` in the base. Reversing
-these orientations at the critical points of a set `S` (`TauCeti.MorseOrientation.reverse`)
-multiplies the graded transport from `p` to `q` by `-1` for each of `p` and `q` in `S`
-(`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap_reverse`), so the pulled-back
-Bott data are reoriented on the fibres over the points of `S` (`TauCeti.BottChainData.reorient`).
-Negating the chains on these fibres is then an isomorphism of the pulled-back Bott complexes
-(`TauCeti.BottChainData.chainComplexReorientIso`) which respects the index filtrations, so it
-induces an isomorphism of the index spectral sequences
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequenceReverseIso`). Under the
-identifications of the pages above, it is on the first page the orientation-change isomorphism of
-the Morse complexes with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`), and on the second
-page the map it induces on Morse homology (the last two results below). So the identification
-`E²_(l, m) = H_l(B; L_m)` is natural under the changes of the orientations of the critical fibres
-in the same Morse charts (any two such orientations differ by a reversal,
-`TauCeti.MorseOrientation.exists_reverse_eq`).
+*Changing the orientations of the critical fibres.* The chains on the fibre over a critical point
+$`p` have coefficients in the orientation line of the negative normal bundle of that fibre, which is
+trivialized by the orientation $`\mathfrak{o}` of the unstable manifold of $`p` in the base.
+Reversing these orientations at the critical points of a set $`S`
+({name}`TauCeti.MorseOrientation.reverse`) multiplies the graded transport from $`p` to $`q` by
+$`-1` for each of $`p` and $`q` in $`S`
+({forward}`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap_reverse`), so the
+pulled-back Bott data are reoriented on the fibres over the points of $`S`
+({name}`TauCeti.BottChainData.reorient`). Negating the chains on these fibres is then an isomorphism
+of the pulled-back Bott complexes ({name}`TauCeti.BottChainData.chainComplexReorientIso`) which
+respects the index filtrations, so it induces an isomorphism of the index spectral sequences
+({forward}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequenceReverseIso`). Under
+the identifications of the pages above, it is on the first page the orientation-change isomorphism
+of the Morse complexes with coefficients in $`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`), and on the
+second page the map it induces on Morse homology (the last two results below). So the identification
+$`E^2_{(l, m)} = H_l(B; L_m)` is natural under the changes of the orientations of the critical
+fibres in the same Morse charts (any two such orientations differ by a reversal,
+{name}`TauCeti.MorseOrientation.exists_reverse_eq`).
 
 That the endpoint pushforwards of the Bott complex of geometric chains of a pulled-back Bott
 function induce these graded transports on the homology of the fibres, through the horizontal-lift
@@ -73,42 +77,50 @@ the Morse homology with local coefficients with singular homology with local coe
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `gradedTwistedMorseBoundaryMap`: the components of the Morse boundaries with coefficients in a
-  family of local systems, acting in every degree of the direct sum.
-* `localCoefficientIndexSpectralSequence`: the index spectral sequence of the pulled-back Bott
-  data with these transports.
-* `localCoefficientIndexFirstPageXIso`, `localCoefficientIndexPageThreeXIso`: its first and second
-  pages as the Morse chains and the Morse homology of the base with local coefficients.
-* `localCoefficientIndexSpectralSequenceReverseIso`: the isomorphism of the index spectral
-  sequences for the orientations `𝔬` and `𝔬.reverse S` of the critical fibres.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap)}`gradedTwistedMorseBoundaryMap`:
+  the components of the Morse boundaries with coefficients in a family of local systems, acting in
+  every degree of the direct sum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequence)}`localCoefficientIndexSpectralSequence`:
+  the index spectral sequence of the pulled-back Bott data with these transports.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso)}`localCoefficientIndexFirstPageXIso`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso)}`localCoefficientIndexPageThreeXIso`:
+  its first and second pages as the Morse chains and the Morse homology of the base with local
+  coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequenceReverseIso)}`localCoefficientIndexSpectralSequenceReverseIso`:
+  the isomorphism of the index spectral sequences for the orientations $`\mathfrak{o}` and
+  $`\mathfrak{o}` reversed at $`S` ({name}`TauCeti.MorseOrientation.reverse`) of the critical
+  fibres.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `morseBundleChainsEquivTwistedMorseGrading`: the chains with coefficients in the fibre homology
-  of a given degree as the Morse chains with coefficients in the local system of that degree.
+* {forward (full := TauCeti.morseBundleChainsEquivTwistedMorseGrading)}`morseBundleChainsEquivTwistedMorseGrading`:
+  the chains with coefficients in the fibre homology of a given degree as the Morse chains with
+  coefficients in the local system of that degree.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.page_two_d_comp_localCoefficientIndexFirstPageXIso_hom`: the
-  first differential is the Morse boundary with local coefficients.
-* `homologyπ_comp_iso_hom_comp_localCoefficientIndexPageThreeXIso_hom`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the identification of the second page on classes.
-* `TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap_reverse`: reversing orientations
-  changes the signs of the graded transports.
-* `localCoefficientIndexSpectralSequenceReverseIso_hom_two_f_comp` and
-  `localCoefficientIndexSpectralSequenceReverseIso_hom_three_f_comp`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: on the first and second pages, the change of orientations is
-  the orientation-change isomorphism of the Morse complexes with local coefficients, and the map it
-  induces on Morse homology.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.page_two_d_comp_localCoefficientIndexFirstPageXIso_hom`:
+  the first differential is the Morse boundary with local coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyπ_comp_iso_hom_comp_localCoefficientIndexPageThreeXIso_hom)}`homologyπ_comp_iso_hom_comp_localCoefficientIndexPageThreeXIso_hom`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the identification of the second page on
+  classes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap_reverse`: reversing
+  orientations changes the signs of the graded transports.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequenceReverseIso_hom_two_f_comp)}`localCoefficientIndexSpectralSequenceReverseIso_hom_two_f_comp`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequenceReverseIso_hom_three_f_comp)}`localCoefficientIndexSpectralSequenceReverseIso_hom_three_f_comp`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: on the first and second pages, the
+  change of orientations is the orientation-change isomorphism of the Morse complexes with local
+  coefficients, and the map it induces on Morse homology.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapter 5 (the second page of the Leray–Serre spectral sequence as the homology of the base with
   local coefficients in the homology of the fibre).
 -/
@@ -136,13 +148,13 @@ omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] 
 
 variable (L : ℤ → LocalCoefficientSystem.{u, v, w} R (TopCat.of M))
 
-/-- **The chains with coefficients in the fibre homology of degree `m` are the Morse chains with
-coefficients in `L m`.** On the fibre over each critical point `p` take the graded module
-`⨁ m, (L m)(p)`, graded by its summands. The chains of index `l` with coefficients of degree `m`
-(`TauCeti.morseBundleChains`), supported on the critical points of index `l` with values in the
-summand of degree `m`, are the families supported on the critical points of index `l` with values
-in `L m`, the term of cohomological degree `-l` of the Morse grading with coefficients in `L m`
-(`TauCeti.twistedMorseGrading`). -/
+/-- *The chains with coefficients in the fibre homology of degree {lean}`m` are the Morse chains
+with coefficients in {lean}`L m`.* On the fibre over each critical point $`p` take the graded module
+$`\bigoplus m, (L m)(p)`, graded by its summands. The chains of index {lean}`l` with coefficients of
+degree {lean}`m` ({name}`TauCeti.morseBundleChains`), supported on the critical points of index
+{lean}`l` with values in the summand of degree {lean}`m`, are the families supported on the critical
+points of index {lean}`l` with values in {lean}`L m`, the term of cohomological degree $`-l` of the
+Morse grading with coefficients in {lean}`L m` ({name}`TauCeti.twistedMorseGrading`). -/
 noncomputable def morseBundleChainsEquivTwistedMorseGrading (l m : ℤ) :
     morseBundleChains (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p)
         (fun p ↦ summand R fun m ↦ (L m).obj (FundamentalGroupoid.mk (p : M))) l m ≃ₗ[R]
@@ -170,8 +182,8 @@ noncomputable def morseBundleChainsEquivTwistedMorseGrading (l m : ℤ) :
 
 variable {L}
 
-/-- The identification of the chains takes the component of degree `m` of the value of a chain at
-each critical point. -/
+/-- The identification of the chains takes the component of degree {lean}`m` of the value of a chain
+at each critical point. -/
 @[simp]
 theorem coe_morseBundleChainsEquivTwistedMorseGrading_apply {l m : ℤ}
     (x : morseBundleChains (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p)
@@ -182,7 +194,7 @@ theorem coe_morseBundleChainsEquivTwistedMorseGrading_apply {l m : ℤ}
   (rfl)
 
 /-- The inverse identification of the chains places the value of a family at each critical point
-in the summand of degree `m`. -/
+in the summand of degree {lean}`m`. -/
 @[simp]
 theorem coe_morseBundleChainsEquivTwistedMorseGrading_symm_apply {l m : ℤ}
     (c : twistedMorseGrading (E := E) f (L m) (-l)) (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -201,13 +213,14 @@ section Transport
 variable (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X)
   (L : ℤ → LocalCoefficientSystem.{u, v, w} R (TopCat.of M))
 
-/-- **The graded transport from `p` to `q`.** For a family of local systems `L m` on the base, the
-map from `⨁ m, (L m)(p)` to `⨁ m, (L m)(q)` acting in each degree `m` by the component from `p`
-to `q` of the Morse boundary with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap`): when `ind p = ind q + 1`, the sum over
-the trajectories from `p` to `q` of their signs times the parallel transports along them. For the
-fibre homology of a bundle, `(L m)(b) = H_m(Z_b)`, it is the signed sum of the maps that parallel
-transport along the base trajectories induces on the homology of the fibres. -/
+/-- *The graded transport from {lean}`p` to {lean}`q`.* For a family of local systems $`L m` on the
+base, the map from $`\bigoplus m, (L m)(p)` to $`\bigoplus m, (L m)(q)` acting in each degree $`m`
+by the component from {lean}`p` to {lean}`q` of the Morse boundary with coefficients in $`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap`): when
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, the sum over the trajectories from {lean}`p`
+to {lean}`q` of their signs times the parallel transports along them. For the fibre homology of a
+bundle, $`(L m)(b) = H_m(Z_b)`, it is the signed sum of the maps that parallel transport along the
+base trajectories induces on the homology of the fibres. -/
 noncomputable def gradedTwistedMorseBoundaryMap (p q : criticalPoints 𝓘(ℝ, E) f) :
     (⨁ m, (L m).obj (FundamentalGroupoid.mk (p : M))) →ₗ[R]
       ⨁ m, (L m).obj (FundamentalGroupoid.mk (q : M)) :=
@@ -215,16 +228,16 @@ noncomputable def gradedTwistedMorseBoundaryMap (p q : criticalPoints 𝓘(ℝ, 
 
 variable {hX 𝔬 L}
 
-/-- The graded transport acts in each degree `m` by the component of the Morse boundary with
-coefficients in `L m`. -/
+/-- The graded transport acts in each degree {lean}`m` by the component of the Morse boundary with
+coefficients in {lean}`L m`. -/
 @[simp]
 theorem gradedTwistedMorseBoundaryMap_apply {p q : criticalPoints 𝓘(ℝ, E) f}
     (x : ⨁ m, (L m).obj (FundamentalGroupoid.mk (p : M))) (m : ℤ) :
     hX.gradedTwistedMorseBoundaryMap 𝔬 L p q x m = hX.twistedMorseBoundaryMap 𝔬 (L m) p q (x m) :=
   (rfl)
 
-/-- The graded transport of an element of the summand of degree `m` is the component of the Morse
-boundary with coefficients in `L m`, placed in the summand of degree `m`. -/
+/-- The graded transport of an element of the summand of degree {lean}`m` is the component of the
+Morse boundary with coefficients in {lean}`L m`, placed in the summand of degree {lean}`m`. -/
 @[simp]
 theorem gradedTwistedMorseBoundaryMap_lof {p q : criticalPoints 𝓘(ℝ, E) f} (m : ℤ)
     (a : (L m).obj (FundamentalGroupoid.mk (p : M))) :
@@ -249,8 +262,8 @@ theorem manifoldMorseIndex_eq_add_one_of_gradedTwistedMorseBoundaryMap_ne_zero
     manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1 :=
   not_not.1 (mt gradedTwistedMorseBoundaryMap_of_not_morseIndex_eq_add_one h)
 
-/-- The graded transport preserves the degree: it sends the summand of degree `m` into the summand
-of degree `m`. -/
+/-- The graded transport preserves the degree: it sends the summand of degree {lean}`m` into the
+summand of degree {lean}`m`. -/
 theorem gradedTwistedMorseBoundaryMap_mem_summand {p q : criticalPoints 𝓘(ℝ, E) f} {m : ℤ}
     {x : ⨁ m, (L m).obj (FundamentalGroupoid.mk (p : M))}
     (hx : x ∈ summand R (fun m ↦ (L m).obj (FundamentalGroupoid.mk (p : M))) m) :
@@ -260,10 +273,10 @@ theorem gradedTwistedMorseBoundaryMap_mem_summand {p q : criticalPoints 𝓘(ℝ
   rw [← lof_eq_of R, gradedTwistedMorseBoundaryMap_lof]
   exact lof_mem_summand m _
 
-/-- **The twisted relation of the graded transports.** For a Morse–Smale pseudo-gradient, the
-Morse boundary with coefficients in every system `L m` squares to zero, so the sum over the
-critical points `q` of the composites of the graded transports from `p` to `q` and from `q` to `r`
-vanishes. -/
+/-- *The twisted relation of the graded transports.* For a Morse–Smale pseudo-gradient, the Morse
+boundary with coefficients in every system $`L m` squares to zero, so the sum over the critical
+points $`q` of the composites of the graded transports from {lean}`p` to $`q` and from $`q` to
+{lean}`r` vanishes. -/
 theorem sum_gradedTwistedMorseBoundaryMap_comp_eq_zero [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (hf : IsMorse 𝓘(ℝ, E) f) (hMS : hX.IsMorseSmale)
     (p r : criticalPoints 𝓘(ℝ, E) f) :
@@ -287,17 +300,17 @@ variable (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X)
   [Fintype (criticalPoints 𝓘(ℝ, E) f)] (hf : IsMorse 𝓘(ℝ, E) f)
   (hMS : hX.IsMorseSmale) (n : ℕ)
 
-/-- **The index spectral sequence of a bundle with coefficients in the fibre homology.** The
-index spectral sequence (`TauCeti.BottChainData.morseBundleIndexSpectralSequence`) of the Bott
-data of a Morse function pulled back to a bundle with `n`-dimensional fibres
-(`TauCeti.BottChainData.morseBundle`), whose chains on the fibre over each critical point `p` are
-the graded module `⨁ m, (L m)(p)` with zero boundary, and whose transports are the graded
-transports `TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap`. For the fibre homology,
-`(L m)(b) = H_m(Z_b)`, these are the data the pulled-back Bott complex is expected to induce on
-the homology of the critical fibres, once its endpoint pushforwards are identified with parallel
-transport; that identification is not proved here. It is indexed as
-`CochainComplex.spectralSequence`: the first page is numbered `2`, and the object at `(p, q)` lies
-over the critical points of index `q + 1` in total degree `-(p + q)`. -/
+/-- *The index spectral sequence of a bundle with coefficients in the fibre homology.* The index
+spectral sequence ({name}`TauCeti.BottChainData.morseBundleIndexSpectralSequence`) of the Bott data
+of a Morse function pulled back to a bundle with {lean}`n`-dimensional fibres
+({name}`TauCeti.BottChainData.morseBundle`), whose chains on the fibre over each critical point $`p`
+are the graded module $`\bigoplus m, (L m)(p)` with zero boundary, and whose transports are the
+graded transports {name}`TauCeti.IsAdaptedPseudoGradient.gradedTwistedMorseBoundaryMap`. For the
+fibre homology, $`(L m)(b) = H_m(Z_b)`, these are the data the pulled-back Bott complex is expected
+to induce on the homology of the critical fibres, once its endpoint pushforwards are identified with
+parallel transport; that identification is not proved here. It is indexed as
+{name}`CochainComplex.spectralSequence`: the first page is numbered $`2`, and the object at
+$`(p, q)` lies over the critical points of index $`q + 1` in total degree $`-(p + q)`. -/
 noncomputable abbrev localCoefficientIndexSpectralSequence :=
   BottChainData.morseBundleIndexSpectralSequence
     (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p) n (fun _ ↦ 0)
@@ -309,8 +322,9 @@ noncomputable abbrev localCoefficientIndexSpectralSequence :=
     (fun _ _ _ _ ↦ by rw [LinearMap.zero_apply]; exact zero_mem _)
     (fun _ _ _ _ ↦ gradedTwistedMorseBoundaryMap_mem_summand)
 
-/-- The base Morse complex with coefficients in the summands of degree `m` of the graded transports
-(`TauCeti.morseBundleCoefficientComplex`), through which the pages are identified. -/
+/-- The base Morse complex with coefficients in the summands of degree {lean}`m` of the graded
+transports ({name}`TauCeti.morseBundleCoefficientComplex`), through which the pages are identified.
+-/
 private noncomputable abbrev coefficientComplex (m : ℤ) :=
   morseBundleCoefficientComplex
     (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p)
@@ -320,16 +334,17 @@ private noncomputable abbrev coefficientComplex (m : ℤ) :=
     (fun _ _ _ _ ↦ gradedTwistedMorseBoundaryMap_mem_summand)
     (sum_gradedTwistedMorseBoundaryMap_comp_eq_zero hf hMS) m
 
-/-- The term of degree `l` of the base Morse complex with coefficients in the summands of degree
-`m` as the term of degree `-l` of the Morse complex with coefficients in `L m`. -/
+/-- The term of degree {lean}`l` of the base Morse complex with coefficients in the summands of
+degree {lean}`m` as the term of degree $`-l` of the Morse complex with coefficients in {lean}`L m`.
+-/
 private noncomputable def coefficientComplexXIso (l m : ℤ) :
     (coefficientComplex hX 𝔬 L hf hMS m).X l ≅ (hMS.twistedMorseComplex hf 𝔬 (L m)).X (-l) :=
   ((morseBundleChainsEquivTwistedMorseGrading L l m).trans
     (hMS.twistedMorseComplexXEquiv hf 𝔬 (L m) (-l)).symm).toModuleIso
 
-/-- The identification of the terms applies the identification of the chains followed by the
-inverse of `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`; this holds by
-the definitions of `LinearEquiv.toModuleIso` and `LinearEquiv.trans`. -/
+/-- The identification of the terms applies the identification of the chains followed by the inverse
+of {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`; this holds by the
+definitions of {name}`LinearEquiv.toModuleIso` and {name}`LinearEquiv.trans`. -/
 private theorem coefficientComplexXIso_hom_apply (l m : ℤ)
     (x : (coefficientComplex hX 𝔬 L hf hMS m).X l) :
     (coefficientComplexXIso hX 𝔬 L hf hMS l m).hom.hom x =
@@ -337,8 +352,8 @@ private theorem coefficientComplexXIso_hom_apply (l m : ℤ)
         (morseBundleChainsEquivTwistedMorseGrading L l m x) :=
   (rfl)
 
-/-- Read through `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`, the
-identification of the terms takes the component of degree `m` of the value of a chain at each
+/-- Read through {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`, the
+identification of the terms takes the component of degree {lean}`m` of the value of a chain at each
 critical point. -/ private theorem twistedMorseComplexXEquiv_coefficientComplexXIso_hom_apply (l m :
     ℤ) (x : (coefficientComplex hX 𝔬 L hf hMS m).X l) (p : criticalPoints 𝓘(ℝ, E) f) :
     (hMS.twistedMorseComplexXEquiv hf 𝔬 (L m) (-l)
@@ -364,12 +379,12 @@ private theorem coefficientComplex_d_comp_coefficientComplexXIso_hom {l l' : ℤ
     morseBundleCoefficientComplex_d_apply, DirectSum.sum_apply, gradedTwistedMorseBoundaryMap_apply,
     twistedMorseComplexXEquiv_coefficientComplexXIso_hom_apply]
 
-/-- **The first page as Morse chains with local coefficients.** The object of the first page
-(numbered `2`) of the index spectral sequence with coefficients in the fibre homology at `(p, q)`,
-in total degree `k` with `p + q = -k`, is the module of Morse chains of index `l = q + 1` of the
-base with coefficients in `L m`, `m = k - l`: the term of cohomological degree `-l` of the Morse
-complex with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`). -/
+/-- *The first page as Morse chains with local coefficients.* The object of the first page (numbered
+$`2`) of the index spectral sequence with coefficients in the fibre homology at $`(p, q)`, in total
+degree {lean}`k` with $`p + q = -k`, is the module of Morse chains of index $`l = q + 1` of the base
+with coefficients in {lean}`L m`, $`m = k - l`: the term of cohomological degree $`-l` of the Morse
+complex with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`). -/
 noncomputable def localCoefficientIndexFirstPageXIso (pq : ℤ × ℤ) (k l m : ℤ)
     (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((hX.localCoefficientIndexSpectralSequence 𝔬 L hf hMS n).page 2).X pq ≅
@@ -377,10 +392,11 @@ noncomputable def localCoefficientIndexFirstPageXIso (pq : ℤ × ℤ) (k l m : 
   BottChainData.morseBundleIndexFirstPageXIso _ n _ _ _ _ _ _ _ _ (fun _ ↦ rfl) pq k l m hk hl hm ≪≫
     coefficientComplexXIso hX 𝔬 L hf hMS l m
 
-/-- Read through `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`, the
-identification of the first page takes the component of degree `m` of the value at each critical
-point of the chain given by the identification of the first page with the base Morse complex with
-coefficients in the fibre chains (`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`). -/
+/-- Read through {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv`, the
+identification of the first page takes the component of degree {lean}`m` of the value at each
+critical point of the chain given by the identification of the first page with the base Morse
+complex with coefficients in the fibre chains
+({name}`TauCeti.BottChainData.morseBundleIndexFirstPageXIso`). -/
 theorem twistedMorseComplexXEquiv_localCoefficientIndexFirstPageXIso_hom_apply (pq : ℤ × ℤ)
     (k l m : ℤ) (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k)
     (x : ((hX.localCoefficientIndexSpectralSequence 𝔬 L hf hMS n).page 2).X pq)
@@ -393,12 +409,12 @@ theorem twistedMorseComplexXEquiv_localCoefficientIndexFirstPageXIso_hom_apply (
   rw [localCoefficientIndexFirstPageXIso, Iso.trans_hom, ModuleCat.hom_comp, LinearMap.comp_apply,
     twistedMorseComplexXEquiv_coefficientComplexXIso_hom_apply]
 
-/-- **The first differential is the Morse boundary with local coefficients.** Under the
-identifications of the first page with the Morse chains with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), the differential of the
-first page from `pq` to `pq' = pq + (2, -1)`, from index `l` to index `l' = l - 1`, is the
-differential of the Morse complex with coefficients in `L m`, from cohomological degree `-l` to
-`-l'`. -/
+/-- *The first differential is the Morse boundary with local coefficients.* Under the
+identifications of the first page with the Morse chains with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), the differential of
+the first page from {lean}`pq` to {lean}`pq' = pq + (2, -1)`, from index {lean}`l` to index
+$`l' = l - 1`, is the differential of the Morse complex with coefficients in {lean}`L m`, from
+cohomological degree $`-l` to $`-l'`. -/
 theorem page_two_d_comp_localCoefficientIndexFirstPageXIso_hom {pq pq' : ℤ × ℤ} {k k' l l' m : ℤ}
     (hp : pq'.1 = pq.1 + 2) (hq : pq.2 = pq'.2 + 1) (hk : pq.1 + pq.2 = -k)
     (hk' : pq'.1 + pq'.2 = -k') (hl : pq.2 + 1 = l) (hl' : pq'.2 + 1 = l') (hm : l + m = k)
@@ -412,12 +428,12 @@ theorem page_two_d_comp_localCoefficientIndexFirstPageXIso_hom {pq pq' : ℤ × 
     _ _ _ _ (fun _ ↦ rfl) hp hq hk hk' hl hl' hm hm', Category.assoc, Category.assoc,
     coefficientComplex_d_comp_coefficientComplexXIso_hom hX 𝔬 L hf hMS m (by omega)]
 
-/-- **The second page is the Morse homology of the base with local coefficients.** The object of
-the second page (numbered `3`) of the index spectral sequence with coefficients in the fibre
-homology at `(p, q)`, in total degree `k` with `p + q = -k`, is the Morse homology of the base in
-degree `l = q + 1` with coefficients in `L m`, `m = k - l`: the cohomology in degree `-l` of the
-Morse complex with coefficients in `L m`. In the homological numbering this is
-`E²_(l, m) = H_l(B; L_m)`; for the fibre homology of a bundle, `L_m(b) = H_m(Z_b)`. -/
+/-- *The second page is the Morse homology of the base with local coefficients.* The object of the
+second page (numbered $`3`) of the index spectral sequence with coefficients in the fibre homology
+at $`(p, q)`, in total degree {lean}`k` with $`p + q = -k`, is the Morse homology of the base in
+degree $`l = q + 1` with coefficients in {lean}`L m`, $`m = k - l`: the cohomology in degree $`-l`
+of the Morse complex with coefficients in {lean}`L m`. In the homological numbering this is
+$`E^2_{(l, m)} = H_l(B; L_m)`; for the fibre homology of a bundle, $`L_m(b) = H_m(Z_b)`. -/
 noncomputable def localCoefficientIndexPageThreeXIso (pq : ℤ × ℤ) (k l m : ℤ)
     (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((hX.localCoefficientIndexSpectralSequence 𝔬 L hf hMS n).page 3).X pq ≅
@@ -439,12 +455,12 @@ noncomputable def localCoefficientIndexPageThreeXIso (pq : ℤ × ℤ) (k l m : 
         (page_two_d_comp_localCoefficientIndexFirstPageXIso_hom hX 𝔬 L hf hMS n (by simp)
           (by simp) _ _ _ _ _ _).symm).hom
 
-/-- **The second page on classes.** The identification of the second page
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`) sends the class of a cycle
-`x` of the first page at `pq`, carried to the second page by `CategoryTheory.SpectralSequence.iso`,
-to the class of the cycle of the Morse complex with coefficients in `L m` that corresponds to `x`
-under the identification of the first page
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`). -/
+/-- *The second page on classes.* The identification of the second page
+({name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`) sends the class of a
+cycle $`x` of the first page at {lean}`pq`, carried to the second page by
+{name}`CategoryTheory.SpectralSequence.iso`, to the class of the cycle of the Morse complex with
+coefficients in {lean}`L m` that corresponds to $`x` under the identification of the first page
+({name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`). -/
 theorem homologyπ_comp_iso_hom_comp_localCoefficientIndexPageThreeXIso_hom (pq : ℤ × ℤ)
     (k l m : ℤ) (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
     ((hX.localCoefficientIndexSpectralSequence 𝔬 L hf hMS n).page 2).homologyπ pq ≫
@@ -474,9 +490,9 @@ variable {hX : IsAdaptedPseudoGradient f X} {𝔬 : MorseOrientation f X}
   {L : ℤ → LocalCoefficientSystem.{u, v, w} R (TopCat.of M)}
   (S : Set (criticalPoints 𝓘(ℝ, E) f)) [DecidablePred (· ∈ S)]
 
-/-- **Reversing orientations changes the signs of the graded transports.** Reversing the
-orientations at the critical points of `S` multiplies the graded transport from `p` to `q` by `-1`
-for each of `p` and `q` that lies in `S`. -/
+/-- *Reversing orientations changes the signs of the graded transports.* Reversing the orientations
+at the critical points of {lean}`S` multiplies the graded transport from {lean}`p` to {lean}`q` by
+$`-1` for each of {lean}`p` and {lean}`q` that lies in {lean}`S`. -/
 theorem gradedTwistedMorseBoundaryMap_reverse (p q : criticalPoints 𝓘(ℝ, E) f) :
     hX.gradedTwistedMorseBoundaryMap (𝔬.reverse S) L p q =
       ((if p ∈ S then -1 else 1) * (if q ∈ S then -1 else 1) : ℤ) •
@@ -490,7 +506,7 @@ variable (hX 𝔬 L) [Fintype (criticalPoints 𝓘(ℝ, E) f)] (hf : IsMorse �
   (hMS : hX.IsMorseSmale) (n : ℕ)
 
 /-- The Bott data of the pulled-back Morse function whose index spectral sequence is
-`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequence`. -/
+{name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexSpectralSequence`. -/
 private noncomputable abbrev bundleData (𝔬 : MorseOrientation f X) :=
   BottChainData.morseBundle (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p) n
     (fun _ ↦ 0) (fun _ ↦ LinearMap.zero_comp 0) (hX.gradedTwistedMorseBoundaryMap 𝔬 L)
@@ -498,7 +514,7 @@ private noncomputable abbrev bundleData (𝔬 : MorseOrientation f X) :=
     (fun _ _ ↦ by rw [LinearMap.zero_comp, LinearMap.comp_zero])
     (sum_gradedTwistedMorseBoundaryMap_comp_eq_zero hf hMS)
 
-/-- The Bott complex of `bundleData`, graded by the degrees of the fibre homology. -/
+/-- The Bott complex of {name}`bundleData`, graded by the degrees of the fibre homology. -/
 private noncomputable abbrev bundleComplex (𝔬 : MorseOrientation f X) :=
   (bundleData hX L hf hMS n 𝔬).chainComplex
     (S := fun p ↦ summand R fun m ↦ (L m).obj (FundamentalGroupoid.mk (p : M)))
@@ -507,8 +523,8 @@ private noncomputable abbrev bundleComplex (𝔬 : MorseOrientation f X) :=
     (BottChainData.pushforward_morseBundle_mem fun _ _ _ _ ↦
       gradedTwistedMorseBoundaryMap_mem_summand)
 
-/-- Reversing the orientations on `S` reorients the pulled-back Bott data on the critical fibres
-over the points of `S` (`TauCeti.BottChainData.reorient`). -/
+/-- Reversing the orientations on {lean}`S` reorients the pulled-back Bott data on the critical
+fibres over the points of {lean}`S` ({name}`TauCeti.BottChainData.reorient`). -/
 private theorem bundleData_reverse :
     bundleData hX L hf hMS n (𝔬.reverse S) =
       (bundleData hX L hf hMS n 𝔬).reorient fun p ↦ if p ∈ S then -1 else 1 := by
@@ -538,9 +554,9 @@ private theorem val_comp_eqToHom_f_apply {ι : Type*} [Fintype ι] {N : ι → T
   subst h
   simp
 
-/-- The isomorphism of Bott complexes negating the chains on the fibres over the points of `S`:
-the orientation-change isomorphism `TauCeti.BottChainData.chainComplexReorientIso`, read through
-`bundleData_reverse`. -/
+/-- The isomorphism of Bott complexes negating the chains on the fibres over the points of
+{lean}`S`: the orientation-change isomorphism {name}`TauCeti.BottChainData.chainComplexReorientIso`,
+read through {name}`bundleData_reverse`. -/
 private noncomputable def bundleComplexReverseIso :
     bundleComplex hX L hf hMS n 𝔬 ≅ bundleComplex hX L hf hMS n (𝔬.reverse S) :=
   (bundleData hX L hf hMS n 𝔬).chainComplexReorientIso (fun p ↦ if p ∈ S then -1 else 1) _ _ ≪≫
@@ -593,13 +609,13 @@ private theorem mapsSublevel_bundleComplexReverseIso_inv (b : ℝ) :
     (bundleComplexReverseIso_inv_f_apply hX 𝔬 L S hf hMS n k x D).trans ?_
   rw [hx D (by simpa using hD), smul_zero]
 
-/-- **The index spectral sequences for two orientations of the critical fibres.** Reversing the
-orientations at the critical points of `S`, and with them the orientations of the negative-normal
-lines of the critical fibres over them, gives isomorphic index spectral sequences of a bundle with
-coefficients in the fibre homology. The isomorphism is induced by the isomorphism of Bott complexes
-which negates the chains on the fibres over the points of `S`
-(`TauCeti.BottChainData.chainComplexReorientIso`) and respects the index filtrations
-(`TauCeti.BottChainData.spectralSequenceIso`). -/
+/-- *The index spectral sequences for two orientations of the critical fibres.* Reversing the
+orientations at the critical points of {lean}`S`, and with them the orientations of the
+negative-normal lines of the critical fibres over them, gives isomorphic index spectral sequences of
+a bundle with coefficients in the fibre homology. The isomorphism is induced by the isomorphism of
+Bott complexes which negates the chains on the fibres over the points of {lean}`S`
+({name}`TauCeti.BottChainData.chainComplexReorientIso`) and respects the index filtrations
+({name}`TauCeti.BottChainData.spectralSequenceIso`). -/
 noncomputable def localCoefficientIndexSpectralSequenceReverseIso :
     hX.localCoefficientIndexSpectralSequence 𝔬 L hf hMS n ≅
       hX.localCoefficientIndexSpectralSequence (𝔬.reverse S) L hf
@@ -609,13 +625,13 @@ noncomputable def localCoefficientIndexSpectralSequenceReverseIso :
     (fun q ↦ mapsSublevel_bundleComplexReverseIso_hom hX 𝔬 L S hf hMS n q)
     (fun q ↦ mapsSublevel_bundleComplexReverseIso_inv hX 𝔬 L S hf hMS n q)
 
-/-- **The change of orientations on the first page.** Under the identifications of the first
-pages with the Morse chains with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), the isomorphism of index
-spectral sequences `localCoefficientIndexSpectralSequenceReverseIso` is the orientation-change
-isomorphism of the Morse complexes with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`), which negates the
-values of a chain at the critical points of `S`. -/
+/-- *The change of orientations on the first page.* Under the identifications of the first pages
+with the Morse chains with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexFirstPageXIso`), the isomorphism of
+index spectral sequences {name}`localCoefficientIndexSpectralSequenceReverseIso` is the
+orientation-change isomorphism of the Morse complexes with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`), which negates
+the values of a chain at the critical points of {lean}`S`. -/
 @[reassoc]
 theorem localCoefficientIndexSpectralSequenceReverseIso_hom_two_f_comp (pq : ℤ × ℤ) (k l m : ℤ)
     (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :
@@ -672,16 +688,16 @@ theorem localCoefficientIndexSpectralSequenceReverseIso_hom_two_f_comp (pq : ℤ
       hp']
     simp
 
-/-- **The second page is natural under changes of orientations.** Under the identifications of
-the second pages with the Morse homology of the base with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`), the isomorphism of index
-spectral sequences `localCoefficientIndexSpectralSequenceReverseIso` induced by reversing the
-orientations at the critical points of `S` is the map induced on Morse homology by the
-orientation-change isomorphism of the Morse complexes with coefficients in `L m`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`). So the
-identification `E²_(l, m) = H_l(B; L_m)` is natural under the changes of the orientations of the
+/-- *The second page is natural under changes of orientations.* Under the identifications of the
+second pages with the Morse homology of the base with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.localCoefficientIndexPageThreeXIso`), the isomorphism of
+index spectral sequences {name}`localCoefficientIndexSpectralSequenceReverseIso` induced by
+reversing the orientations at the critical points of {lean}`S` is the map induced on Morse homology
+by the orientation-change isomorphism of the Morse complexes with coefficients in {lean}`L m`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexReverseIso`). So the
+identification $`E^2_{(l, m)} = H_l(B; L_m)` is natural under the changes of the orientations of the
 critical fibres in the same Morse charts (any two such orientations differ by a reversal,
-`TauCeti.MorseOrientation.exists_reverse_eq`). -/
+{name}`TauCeti.MorseOrientation.exists_reverse_eq`). -/
 @[reassoc]
 theorem localCoefficientIndexSpectralSequenceReverseIso_hom_three_f_comp (pq : ℤ × ℤ)
     (k l m : ℤ) (hk : pq.1 + pq.2 = -k) (hl : pq.2 + 1 = l) (hm : l + m = k) :

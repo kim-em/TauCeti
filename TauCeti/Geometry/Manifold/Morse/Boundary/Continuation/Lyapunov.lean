@@ -12,60 +12,71 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A strict Lyapunov function for a continuation field
 
-Let `V` be a continuation field on `M × ℝ` from a vector field `X₀` to a vector field `X₁` at
-rate `C > 0` (`TauCeti.IsContinuationField`): in the open slab `M × (0, 1)` its time component is
-`C t (1 - t²)`, and its space component is `X₀` near `t = 0` and `X₁` near `t = 1`. Suppose that
-`f₀` does not increase along `X₀` and `f₁` does not increase along `X₁`, as for pseudo-gradients
-adapted to `f₀` and `f₁` (`TauCeti.IsAdaptedPseudoGradient.mvfderiv_apply_nonpos`). This file
-constructs a function on the slab that strictly increases along every trajectory of `V` through
-it, so that `V` is gradient-like on the open slab, even though `f₀` and `f₁` are only assumed
-non-increasing along `X₀` and `X₁`.
+Let $`V` be a continuation field on $`M \times \mathbb{R}` from a vector field $`X_0` to a vector
+field $`X_1` at rate $`C > 0` ({name}`TauCeti.IsContinuationField`): in the open slab
+$`M \times (0, 1)` its time component is $`C t (1 - t^2)`, and its space component is $`X_0` near
+$`t = 0` and $`X_1` near $`t = 1`. Suppose that $`f_0` does not increase along $`X_0` and $`f_1`
+does not increase along $`X_1`, as for pseudo-gradients adapted to $`f_0` and $`f_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.mvfderiv_apply_nonpos`). This file constructs a function on
+the slab that strictly increases along every trajectory of $`V` through it, so that $`V` is
+gradient-like on the open slab, even though $`f_0` and $`f_1` are only assumed non-increasing along
+$`X_0` and $`X_1`.
 
-Let `F` be a `C¹` function on `M × ℝ` interpolating between the two functions in time: equal to
-`f₀ (x)` near `t = 0` and to `f₁ (x)` near `t = 1`, uniformly in `x`. When `f₀` and `f₁` are `C¹`,
-such an interpolation exists, for instance `f₀ (x) + ρ (3 t - 1) (f₁ (x) - f₀ (x))` with `ρ` a
-smooth transition from `0` to `1` (`TauCeti.IsContinuationField.exists_strictMono_mul_snd_sub`).
-For a large constant `K` the function
+Let $`F` be a $`C^1` function on $`M \times \mathbb{R}` interpolating between the two functions in
+time: equal to $`f_0 (x)` near $`t = 0` and to $`f_1 (x)` near $`t = 1`, uniformly in $`x`. When
+$`f_0` and $`f_1` are $`C^1`, such an interpolation exists, for instance
+$`f_0 (x) + \rho (3 t - 1) (f_1 (x) - f_0 (x))` with $`\rho` a smooth transition from $`0` to $`1`
+({forward}`TauCeti.IsContinuationField.exists_strictMono_mul_snd_sub`). For a large constant $`K`
+the function
 
-`L (x, t) = K t - F (x, t)`
+$`L(x, t) = K t - F(x, t)`
 
-is a **strict Lyapunov function** for `V` on the open slab: its derivative
-`K · C t (1 - t²) - dF(V)` along `V` is positive at every point of `M × (0, 1)`
-(`TauCeti.IsContinuationField.eventually_forall_mvfderiv_apply_lt_mul_snd`). Near the two ends
-this holds for every `K > 0`, since there `F` is `f₀` or `f₁`, which do not increase along the
-space component `X₀` or `X₁`, while `t` strictly increases. On the compact middle slab
-`M × [δ, 1 - δ]` the derivative `dF(V)` is bounded by continuity, while the base field
-`t (1 - t²)` is bounded below by `δ² > 0`, so a large `K` dominates it.
+is a *strict Lyapunov function* for $`V` on the open slab: its derivative
+$`K \cdot C(t, 1 - t^2) - \operatorname{dF}(V)` along $`V` is positive at every point of
+$`M \times (0, 1)`
+({forward}`TauCeti.IsContinuationField.eventually_forall_mvfderiv_apply_lt_mul_snd`). Near the two
+ends this holds for every $`K > 0`, since there $`F` is $`f_0` or $`f_1`, which do not increase
+along the space component $`X_0` or $`X_1`, while $`t` strictly increases. On the compact middle
+slab $`M \times [\delta, 1 - \delta]` the derivative $`\operatorname{dF}(V)` is bounded by
+continuity, while the base field $`t (1 - t^2)` is bounded below by $`\delta^2 > 0`, so a large $`K`
+dominates it.
 
-Consequently `L` strictly increases along every integral curve of `V` meeting the open slab
-(`TauCeti.IsContinuationField.eventually_strictMono_mul_snd_sub`). Along a trajectory from
-`(p, 0)` to `(q, 1)` it runs from `-f₀ (p)` to `K - f₁ (q)`, and stays strictly between these
-values (`TauCeti.IsContinuationField.eventually_mul_snd_sub_mem_Ioo`).
+Consequently $`L` strictly increases along every integral curve of $`V` meeting the open slab
+({forward}`TauCeti.IsContinuationField.eventually_strictMono_mul_snd_sub`). Along a trajectory from
+$`(p, 0)` to $`(q, 1)` it runs from $`-f_0 (p)` to $`K - f_1 (q)`, and stays strictly between these
+values ({forward}`TauCeti.IsContinuationField.eventually_mul_snd_sub_mem_Ioo`).
 
 ## Main results
 
-In the namespace `TauCeti.IsContinuationField`:
+In the namespace {name}`TauCeti.IsContinuationField`:
 
-* `eventually_forall_mvfderiv_apply_lt_mul_snd`: for all large `K`, `dF(V) < K C t (1 - t²)` at
-  every point of the open slab, that is, `L = K t - F` has positive derivative along `V` there.
-* `eventually_strictMono_mul_snd_sub`: for all large `K`, `L` strictly increases along every
-  integral curve of `V` meeting the open slab.
-* `eventually_mul_snd_sub_mem_Ioo`: along a trajectory from `(p, 0)` to `(q, 1)`, the values of `L`
-  lie strictly between its limits `-f₀ (p)` and `K - f₁ (q)`.
-* `exists_strictMono_mul_snd_sub`: for `C¹` functions `f₀` and `f₁` there is a `C¹` function `F`,
-  equal to `f₀` for `t ≤ 1 / 3` and to `f₁` for `t ≥ 2 / 3`, such that for all large `K` the
-  function `K t - F` strictly increases along every trajectory of `V` through the slab and stays
-  strictly between its limits along every trajectory from `(p, 0)` to `(q, 1)`.
+* {forward (full := TauCeti.IsContinuationField.eventually_forall_mvfderiv_apply_lt_mul_snd)}`eventually_forall_mvfderiv_apply_lt_mul_snd`:
+  for all large $`K`, $`\operatorname{dF}(V) < K(C, t, 1 - t^2)` at every point of the open slab,
+  that is, $`L = K t - F` has positive derivative along $`V` there.
+* {forward (full := TauCeti.IsContinuationField.eventually_strictMono_mul_snd_sub)}`eventually_strictMono_mul_snd_sub`:
+  for all large $`K`, $`L` strictly increases along every integral curve of $`V` meeting the open
+  slab.
+* {forward (full := TauCeti.IsContinuationField.eventually_mul_snd_sub_mem_Ioo)}`eventually_mul_snd_sub_mem_Ioo`:
+  along a trajectory from $`(p, 0)` to $`(q, 1)`, the values of $`L` lie strictly between its limits
+  $`-f_0 (p)` and $`K - f_1 (q)`.
+* {forward (full := TauCeti.IsContinuationField.exists_strictMono_mul_snd_sub)}`exists_strictMono_mul_snd_sub`:
+  for $`C^1` functions $`f_0` and $`f_1` there is a $`C^1` function $`F`, equal to $`f_0` for
+  $`t \le 1 / 3` and to $`f_1` for $`t \ge 2 / 3`, such that for all large $`K` the function
+  $`K t - F` strictly increases along every trajectory of $`V` through the slab and stays strictly
+  between its limits along every trajectory from $`(p, 0)` to $`(q, 1)`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps from functions on `M × [0, 1]`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps from functions on $`M \times [0, 1]`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -95,11 +106,11 @@ variable (hV : IsContinuationField X₀ X₁ C V) (hC : 0 < C)
   (hX₀ : ∀ x, mvfderiv 𝓘(ℝ, E) f₀ x (X₀ x) ≤ 0) (hX₁ : ∀ x, mvfderiv 𝓘(ℝ, E) f₁ x (X₁ x) ≤ 0)
 include hV hC hVc hF hF₀ hF₁ hX₀ hX₁
 
-/-- **The derivative of the interpolation along a continuation field is dominated by the base
-field.** For all large `K`, the derivative `dF(V)` of the interpolation `F` along the continuation
-field `V` is less than `K` times the time component `C t (1 - t²)` of `V`, at every point of the
-open slab. Equivalently, `K t - F` has positive derivative along `V` there: it is a strict
-Lyapunov function for `V` on `M × (0, 1)`. -/
+/-- *The derivative of the interpolation along a continuation field is dominated by the base field.*
+For all large $`K`, the derivative $`\operatorname{dF}(V)` of the interpolation {lean}`F` along the
+continuation field {lean}`V` is less than $`K` times the time component $`C t (1 - t^2)` of
+{lean}`V`, at every point of the open slab. Equivalently, $`K t - F` has positive derivative along
+{lean}`V` there: it is a strict Lyapunov function for {lean}`V` on $`M \times (0, 1)`. -/
 theorem eventually_forall_mvfderiv_apply_lt_mul_snd :
     ∀ᶠ K in atTop, ∀ z : M × ℝ, z.2 ∈ Ioo 0 1 →
       mvfderiv (𝓘(ℝ, E).prod 𝓘(ℝ)) F z (V z) < K * (V z : E × ℝ).2 := by
@@ -141,8 +152,8 @@ theorem eventually_forall_mvfderiv_apply_lt_mul_snd :
     _ < K * C * (z.2 * (1 - z.2 ^ 2)) := mul_lt_mul_of_pos_right hKC hpos
     _ = K * (V z : E × ℝ).2 := by rw [hV.snd_eq z hz]; ring
 
-/-- **A strict Lyapunov function for a continuation field.** For all large `K`, the function
-`K t - F (x, t)` strictly increases along every integral curve of the continuation field `V`
+/-- *A strict Lyapunov function for a continuation field.* For all large $`K`, the function
+$`K t - F(x, t)` strictly increases along every integral curve of the continuation field {lean}`V`
 meeting the open slab. -/
 theorem eventually_strictMono_mul_snd_sub :
     ∀ᶠ K in atTop, ∀ γ : ℝ → M × ℝ, IsMIntegralCurve γ V → ∀ s₀, (γ s₀).2 ∈ Ioo 0 1 →
@@ -158,10 +169,10 @@ theorem eventually_strictMono_mul_snd_sub :
   exact strictMono_of_hasDerivAt_pos hd fun s ↦
     sub_pos.2 (hK (γ s) (hV.snd_mem_Ioo hγ h₀ hC.ne' s))
 
-/-- **The Lyapunov function along a continuation trajectory.** For all large `K`, along an
-integral curve `γ` of the continuation field `V` from `(p, 0)` at `-∞` to `(q, 1)` at `+∞`, the
-function `K t - F` takes values strictly between its limits `-f₀ (p)` and `K - f₁ (q)`. In
-particular `f₁ (q) - f₀ (p) < K`. -/
+/-- *The Lyapunov function along a continuation trajectory.* For all large $`K`, along an integral
+curve $`\gamma` of the continuation field {lean}`V` from $`(p, 0)` at $`-\infty` to $`(q, 1)` at
+$`+\infty`, the function $`K t - F` takes values strictly between its limits $`-f_0 (p)` and
+$`K - f_1 (q)`. In particular $`f_1 (q) - f_0 (p) < K`. -/
 theorem eventually_mul_snd_sub_mem_Ioo :
     ∀ᶠ K in atTop, ∀ {p q : M} (γ : ℝ → M × ℝ), IsMIntegralCurve γ V →
       Tendsto γ atBot (𝓝 (p, 0)) → Tendsto γ atTop (𝓝 (q, 1)) →
@@ -196,13 +207,14 @@ theorem eventually_mul_snd_sub_mem_Ioo :
 
 end IsContinuationField
 
-/-- **Existence of a strict Lyapunov function for a continuation field.** Let `V` be a continuous
-continuation field from `X₀` to `X₁` at rate `C > 0`, and let `f₀` and `f₁` be `C¹` functions
-that do not increase along `X₀` and `X₁`. Then there is a `C¹` function `F` on `M × ℝ`, equal to
-`f₀` for `t ≤ 1 / 3` and to `f₁` for `t ≥ 2 / 3`, such that for all large `K` the function
-`K t - F (x, t)` strictly increases along every integral curve of `V` meeting the open slab, and
-along every integral curve from `(p, 0)` at `-∞` to `(q, 1)` at `+∞` takes values strictly between
-`-f₀ (p)` and `K - f₁ (q)`. -/
+/-- *Existence of a strict Lyapunov function for a continuation field.* Let {lean}`V` be a
+continuous continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, and let {lean}`f₀` and
+{lean}`f₁` be $`C^1` functions that do not increase along {lean}`X₀` and {lean}`X₁`. Then there is a
+$`C^1` function $`F` on $`M \times \mathbb{R}`, equal to {lean}`f₀` for $`t \le 1 / 3` and to
+{lean}`f₁` for $`t \ge 2 / 3`, such that for all large $`K` the function $`K t - F(x, t)` strictly
+increases along every integral curve of {lean}`V` meeting the open slab, and along every integral
+curve from $`(p, 0)` at $`-\infty` to $`(q, 1)` at $`+\infty` takes values strictly between
+$`-f_0 (p)` and $`K - f_1 (q)`. -/
 theorem IsContinuationField.exists_strictMono_mul_snd_sub [IsManifold 𝓘(ℝ, E) 1 M]
     [CompactSpace M] {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x} {C : ℝ}
     {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z} (hV : IsContinuationField X₀ X₁ C V)

@@ -24,98 +24,112 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Quotie
 import TauCeti.RingTheory.Ideal.Quotient.LinearEquiv
 import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.Topology.VectorBundle.Orientation.ZeroSectionCompl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height function on the Klein bottle is Morse–Bott
 
-On the Klein bottle `K = (ℝ × S¹) / ((t + 1, z) ∼ (t, conj z))` (`TauCeti.KleinBottle`), the
-function `[t, z] ↦ Re z`, that is `[t, e^{iθ}] ↦ cos θ`, is well defined since conjugation
-preserves real parts (`TauCeti.KleinBottle.height`). It is smooth, because on the cylinder it is
-the height function `TauCeti.sphereHeight 1` of the circle, a function of the second factor, and
-the quotient map `(t, z) ↦ [t, z]` is a surjective local diffeomorphism.
+On the Klein bottle $`K = (\mathbb{R} \times S^1) / ((t + 1, z) \sim (t, \operatorname{conj}(z)))`
+({name}`TauCeti.KleinBottle`), the function $`[t, z] \mapsto \operatorname{Re} z`, that is
+$`[t, e^{i\theta}] \mapsto \cos \theta`, is well defined since conjugation preserves real parts
+({forward}`TauCeti.KleinBottle.height`). It is smooth, because on the cylinder it is the height
+function {name}`TauCeti.sphereHeight` at $`1` of the circle, a function of the second factor, and
+the quotient map $`(t, z) \mapsto [t, z]` is a surjective local diffeomorphism.
 
-Its critical set is the union of two circles, the closed orbits `t ↦ [t, 1]` and `t ↦ [t, -1]`
-of the suspension flow through the two fixed points of conjugation
-(`TauCeti.KleinBottle.criticalPoints_height`, `TauCeti.KleinBottle.criticalCircle`). Both are
-Morse–Bott critical submanifolds
-(`TauCeti.KleinBottle.isNondegenerateCriticalSubmanifold_criticalCircle`): on the cylinder the
-kernel of the Hessian of `(t, z) ↦ Re z` at `(t, ±1)` is the `t`-direction, since `±1` are
-nondegenerate critical points of the height of the circle, and the quotient map carries it onto
-the tangent line of the critical circle (`IsLocalDiffeomorphAt.ker_criticalHessian_eq_map`). The
-maximum circle `C₁ = {θ = 0}` has Morse index `1` and the minimum circle `C₀ = {θ = π}` has Morse
-index `0` (`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_one`,
-`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_neg_one`): these are the ranks of their
-negative normal bundles.
-In the angular coordinates `[t, θ] = [t, e^{iθ}]` (`TauCeti.KleinBottle.mkAngle`), the height
-is `cos θ` (`TauCeti.KleinBottle.height_mkAngle`, and `TauCeti.KleinBottle.height_comp_angleCover`
-along the angular cover `(θ, t) ↦ [t, θ]`), the angle `0` is `C₁`
-(`TauCeti.KleinBottle.mkAngle_zero`) and the angles `±π` are `C₀`
-(`TauCeti.KleinBottle.mkAngle_pi`, `TauCeti.KleinBottle.mkAngle_neg_pi`).
+Its critical set is the union of two circles, the closed orbits $`t \mapsto [t, 1]` and
+$`t \mapsto [t, -1]` of the suspension flow through the two fixed points of conjugation
+({forward}`TauCeti.KleinBottle.criticalPoints_height`,
+{forward}`TauCeti.KleinBottle.criticalCircle`). Both are Morse–Bott critical submanifolds
+({forward}`TauCeti.KleinBottle.isNondegenerateCriticalSubmanifold_criticalCircle`): on the cylinder
+the kernel of the Hessian of $`(t, z) \mapsto \operatorname{Re} z` at $`(t, \pm1)` is the
+$`t`-direction, since $`\pm1` are nondegenerate critical points of the height of the circle, and the
+quotient map carries it onto the tangent line of the critical circle
+({name}`IsLocalDiffeomorphAt.ker_criticalHessian_eq_map`). The maximum circle
+$`C_1 = \{\theta = 0\}` has Morse index $`1` and the minimum circle $`C_0 = \{\theta = \pi\}` has
+Morse index $`0` ({forward}`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_one`,
+{forward}`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_neg_one`): these are the ranks of their
+negative normal bundles. In the angular coordinates $`[t, \theta] = [t, e^{i\theta}]`
+({name}`TauCeti.KleinBottle.mkAngle`), the height is $`\cos \theta`
+({forward}`TauCeti.KleinBottle.height_mkAngle`, and
+{forward}`TauCeti.KleinBottle.height_comp_angleCover` along the angular cover
+$`(\theta, t) \mapsto [t, \theta]`), the angle $`0` is $`C_1`
+({forward}`TauCeti.KleinBottle.mkAngle_zero`) and the angles $`\pm\pi` are $`C_0`
+({forward}`TauCeti.KleinBottle.mkAngle_pi`, {forward}`TauCeti.KleinBottle.mkAngle_neg_pi`).
 
 This is the standard example of a Morse–Bott function with a nonorientable negative normal bundle.
-Since `C₁` has codimension `1` and Morse index `1`, its negative normal space is its whole normal
-line, for every fibre metric (`TauCeti.KleinBottle.negativeNormalSpace_criticalCircle_one_eq_top`).
-That line is spanned by the class of the vertical vector `∂_θ` at `[t, 1]`, and the identification
-`[t + 1, z] = [t, conj z]` carries `∂_θ` at `[1, 1]` to `-∂_θ` at `[0, 1]`, because conjugation
-acts by `-1` on the tangent line of the circle at `1` (`TauCeti.mfderiv_conjCircleDiffeomorph_one`).
-So the orientations of the negative normal lines of `C₁` have monodromy `-1` around the circle, and
-the negative normal bundle of `C₁` is not orientable
-(`TauCeti.KleinBottle.isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`). Up
-to isomorphism it is the Möbius line over the circle; that identification is background here, and
+Since $`C_1` has codimension $`1` and Morse index $`1`, its negative normal space is its whole
+normal line, for every fibre metric
+({forward}`TauCeti.KleinBottle.negativeNormalSpace_criticalCircle_one_eq_top`). That line is spanned
+by the class of the vertical vector $`\partial_\theta` at $`[t, 1]`, and the identification
+$`[t + 1, z] = [t, \operatorname{conj}(z)]` carries $`\partial_\theta` at $`[1, 1]` to
+$`-\partial_\theta` at $`[0, 1]`, because conjugation acts by $`-1` on the tangent line of the
+circle at $`1` ({name}`TauCeti.mfderiv_conjCircleDiffeomorph_one`). So the orientations of the
+negative normal lines of $`C_1` have monodromy $`-1` around the circle, and the negative normal
+bundle of $`C_1` is not orientable
+({forward}`TauCeti.KleinBottle.isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`).
+Up to isomorphism it is the Möbius line over the circle; that identification is background here, and
 what is formalized is the non-orientability that twists the coefficients of the homology across the
-top level. The negative normal bundle of `C₀` has rank `0` and carries its canonical orientation
-(`TauCeti.VectorBundleOrientation.positive`).
+top level. The negative normal bundle of $`C_0` has rank $`0` and carries its canonical orientation
+({name}`TauCeti.VectorBundleOrientation.positive`).
 
-The twist is visible in the homology across the top level. Let `-1 < a < 1 < b`, so that the band
-`{a ≤ h ≤ b}` contains `C₁` and no other critical point. Bott's description of a level in the
-degree of its index (`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`) identifies
-`H₁({h ≤ b}, {h ≤ a}; R)` with the zeroth homology `H₀(C₁; o(ν⁻) ⊗ R)` of the circle twisted by the
-orientation local system of its negative normal line, and since that line is not orientable this is
-`R ⧸ 2R` for every commutative ring `R`
-(`nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two` in the same namespace, and
-`TauCeti.KleinBottle.nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two`).
-Constant coefficients would give `H₀(C₁; R) = R` instead. Whenever `2 ≠ 0` in `R`, for instance
-over `ℤ`, where the top level contributes `ℤ/2` and not `ℤ`, the group is not `R`
-(`KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero`),
-and over a ring in which `2` is a unit, such as `ℚ`, it contributes nothing in degree one
-(`TauCeti.KleinBottle.subsingleton_singularHomology_sublevelPair_height_of_isUnit_two`). Below the
-index the relative homology vanishes
-(`TauCeti.KleinBottle.isZero_singularHomology_zero_sublevelPair_height`).
+The twist is visible in the homology across the top level. Let $`-1 < a < 1 < b`, so that the band
+$`\{a \le h \le b\}` contains $`C_1` and no other critical point. Bott's description of a level in
+the degree of its index
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_twistedHomology)}`nonempty_singularHomology_sublevelPair_iso_twistedHomology`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`) identifies
+$`H_1(\{h \le b\}, \{h \le a\}; R)` with the zeroth homology $`H_0(C_1; o(\nu^-) \otimes R)` of the
+circle twisted by the orientation local system of its negative normal line, and since that line is
+not orientable this is $`R / 2R` for every commutative ring $`R`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two)}`nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two`
+in the same namespace, and
+{forward}`TauCeti.KleinBottle.nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two`).
+Constant coefficients would give $`H_0(C_1; R) = R` instead. Whenever $`2 \ne 0` in $`R`, for
+instance over $`\mathbb{Z}`, where the top level contributes $`\mathbb{Z}/2` and not $`\mathbb{Z}`,
+the group is not $`R`
+({forward (full := TauCeti.KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero)}`KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero`),
+and over a ring in which $`2` is a unit, such as $`\mathbb{Q}`, it contributes nothing in degree one
+({forward}`TauCeti.KleinBottle.subsingleton_singularHomology_sublevelPair_height_of_isUnit_two`).
+Below the index the relative homology vanishes
+({forward}`TauCeti.KleinBottle.isZero_singularHomology_zero_sublevelPair_height`).
 
 ## Main definitions
 
-* `TauCeti.KleinBottle.height`: the function `[t, z] ↦ Re z` on the Klein bottle.
-* `TauCeti.KleinBottle.criticalCircle`: the closed orbit `t ↦ [t, z]` through a fixed point
-  `z = ±1` of conjugation, as a smooth embedding of the circle.
+* {forward}`TauCeti.KleinBottle.height`: the function $`[t, z] \mapsto \operatorname{Re} z` on the
+  Klein bottle.
+* {forward}`TauCeti.KleinBottle.criticalCircle`: the closed orbit $`t \mapsto [t, z]` through a
+  fixed point $`z = \pm1` of conjugation, as a smooth embedding of the circle.
 
 ## Main results
 
-* `TauCeti.KleinBottle.contMDiff_height`: the height function is smooth.
-* `TauCeti.KleinBottle.height_mkAngle`, `TauCeti.KleinBottle.mkAngle_zero`,
-  `TauCeti.KleinBottle.mkAngle_pi`: the height and the critical circles in angular coordinates.
-* `TauCeti.KleinBottle.mk_mem_criticalPoints_height_iff`,
-  `TauCeti.KleinBottle.criticalPoints_height`: its critical set is the union of the two critical
-  circles.
-* `TauCeti.KleinBottle.isNondegenerateCriticalSubmanifold_criticalCircle`: both critical circles
-  are Morse–Bott critical submanifolds.
-* `TauCeti.KleinBottle.manifoldMorseIndex_height_mk_one`,
-  `TauCeti.KleinBottle.manifoldMorseIndex_height_mk_neg_one`: their Morse indices are `1` and `0`.
-* `TauCeti.KleinBottle.negativeNormalSpace_criticalCircle_one_eq_top`: along the maximum circle the
-  negative normal space is the whole normal line.
-* `TauCeti.KleinBottle.isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`: the
-  negative normal bundle of the maximum circle is not orientable.
-* `TauCeti.KleinBottle.nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two`:
-  across the top level, `H₁({h ≤ b}, {h ≤ a}; R) ≅ R ⧸ 2R`.
-* `KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero`:
-  when `2 ≠ 0` in `R`, for instance over `ℤ`, this group is not `R`.
+* {forward}`TauCeti.KleinBottle.contMDiff_height`: the height function is smooth.
+* {forward}`TauCeti.KleinBottle.height_mkAngle`, {forward}`TauCeti.KleinBottle.mkAngle_zero`,
+  {forward}`TauCeti.KleinBottle.mkAngle_pi`: the height and the critical circles in angular
+  coordinates.
+* {forward}`TauCeti.KleinBottle.mk_mem_criticalPoints_height_iff`,
+  {forward}`TauCeti.KleinBottle.criticalPoints_height`: its critical set is the union of the two
+  critical circles.
+* {forward}`TauCeti.KleinBottle.isNondegenerateCriticalSubmanifold_criticalCircle`: both critical
+  circles are Morse–Bott critical submanifolds.
+* {forward}`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_one`,
+  {forward}`TauCeti.KleinBottle.manifoldMorseIndex_height_mk_neg_one`: their Morse indices are $`1`
+  and $`0`.
+* {forward}`TauCeti.KleinBottle.negativeNormalSpace_criticalCircle_one_eq_top`: along the maximum
+  circle the negative normal space is the whole normal line.
+* {forward}`TauCeti.KleinBottle.isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`:
+  the negative normal bundle of the maximum circle is not orientable.
+* {forward}`TauCeti.KleinBottle.nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two`:
+  across the top level, $`H_1(\{h \le b\}, \{h \le a\}; R) \cong R / 2R`.
+* {forward (full := TauCeti.KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero)}`KleinBottle.not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero`:
+  when $`2 \ne 0` in $`R`, for instance over $`\mathbb{Z}`, this group is not $`R`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (Morse–Bott homology and its orientation local systems).
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
 -/
 
@@ -132,23 +146,24 @@ namespace KleinBottle
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The **height function** `[t, z] ↦ Re z`, that is `[t, e^{iθ}] ↦ cos θ`, on the Klein bottle.
-It is well defined since conjugation preserves real parts. -/
+/-- The *height function* $`[t, z] \mapsto \operatorname{Re} z`, that is
+$`[t, e^{i\theta}] \mapsto \cos \theta`, on the Klein bottle. It is well defined since conjugation
+preserves real parts. -/
 def height : KleinBottle → ℝ :=
   SmoothMappingTorus.lift conjCircleDiffeomorph (fun _ z ↦ sphereHeight 1 z) fun _ z ↦ by
     simp
 
-/-- The height of `[t, z]` is the real part of `z`. -/
+/-- The height of $`[t, z]` is the real part of {lean}`z`. -/
 @[simp]
 theorem height_mk (t : ℝ) (z : sphere (0 : ℂ) 1) : height (mk t z) = (z : ℂ).re := by
   rw [height, mk, SmoothMappingTorus.lift_mk, sphereHeight_one_apply]
 
-/-- The height of `[t, e^{iθ}]` is `cos θ`. -/
+/-- The height of $`[t, e^{i\theta}]` is $`\cos \theta`. -/
 @[simp]
 theorem height_mkAngle (t θ : ℝ) : height (mkAngle t θ) = Real.cos θ := by
   rw [mkAngle_def, height_mk, Circle.coe_homeomorphSphere_exp_re]
 
-/-- The height function read on the plane of angular coordinates is `cos θ`. -/
+/-- The height function read on the plane of angular coordinates is $`\cos \theta`. -/
 theorem height_comp_angleCover : height ∘ angleCover = fun x : ℝ × ℝ ↦ Real.cos x.1 :=
   funext fun x ↦ by rw [comp_apply, angleCover_apply, height_mkAngle]
 
@@ -164,12 +179,12 @@ theorem contMDiff_height : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ) ∞ hei
   (SmoothMappingTorus.contMDiff_lift_iff _ _ le_rfl).2
     ((contMDiff_sphereHeight (n := 1) 1).comp contMDiff_snd)
 
-/-- The height function is `C^2` at every point, as the critical Hessian requires. -/
+/-- The height function is $`C^2` at every point, as the critical Hessian requires. -/
 private theorem contMDiffAt_height (p : KleinBottle) :
     ContMDiffAt (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ) 2 height p :=
   contMDiff_height.contMDiffAt.of_le (by simp)
 
-/-- **The critical points of the height function** are the points `[t, z]` with `z = ±1`. -/
+/-- *The critical points of the height function* are the points $`[t, z]` with $`z = \pm1`. -/
 theorem mk_mem_criticalPoints_height_iff {t : ℝ} {z : sphere (0 : ℂ) 1} :
     mk t z ∈ criticalPoints (𝓘(ℝ).prod (𝓡 1)) height ↔ z = 1 ∨ z = -1 := by
   have h := (SmoothMappingTorus.isLocalDiffeomorph_uncurry_mk (n := ∞) conjCircleDiffeomorph
@@ -177,14 +192,14 @@ theorem mk_mem_criticalPoints_height_iff {t : ℝ} {z : sphere (0 : ℂ) 1} :
   rw [height_comp_uncurry_mk, mem_criticalPoints_comp_snd_iff, criticalPoints_sphereHeight] at h
   exact h.symm
 
-/-- The points `±1` are fixed by conjugation. -/
+/-- The points $`\pm1` are fixed by conjugation. -/
 private theorem isFixedPt_conjCircleDiffeomorph {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨ z = -1) :
     IsFixedPt conjCircleDiffeomorph z := by
   rcases hz with rfl | rfl <;> simp [IsFixedPt]
 
-/-- The **critical circle** `t ↦ [t, z]` of the height function through a fixed point `z = ±1` of
-conjugation: the closed orbit of the suspension flow through `[0, z]`, a smooth embedding of the
-circle `ℝ / ℤ` into the Klein bottle. -/
+/-- The *critical circle* $`t \mapsto [t, z]` of the height function through a fixed point
+$`z = \pm1` of conjugation: the closed orbit of the suspension flow through $`[0, z]`, a smooth
+embedding of the circle $`\mathbb{R} / \mathbb{Z}` into the Klein bottle. -/
 def criticalCircle (z : sphere (0 : ℂ) 1) (hz : z = 1 ∨ z = -1) :
     SmoothEmbedding 𝓘(ℝ) (𝓘(ℝ).prod (𝓡 1)) ∞ (AddCircle ((1 : ℕ) : ℝ)) KleinBottle :=
   .ofIsSmoothEmbedding _ <|
@@ -192,7 +207,7 @@ def criticalCircle (z : sphere (0 : ℂ) 1) (hz : z = 1 ∨ z = -1) :
       ((isFixedPt_conjCircleDiffeomorph hz).isPeriodicPt 1) (by simp)).2 <|
       minimalPeriod_eq_one_iff_isFixedPt.2 (isFixedPt_conjCircleDiffeomorph hz)
 
-/-- The critical circle through `z` sends `t` to `[t, z]`. -/
+/-- The critical circle through {lean}`z` sends {lean}`t` to $`[t, z]`. -/
 @[simp]
 theorem criticalCircle_coe {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨ z = -1) (t : ℝ) :
     criticalCircle z hz t = mk t z := by
@@ -203,23 +218,23 @@ section Angle
 
 open Real
 
-/-- The angle `0` is the maximum circle `C₁`. -/
+/-- The angle $`0` is the maximum circle $`C_1`. -/
 theorem mkAngle_zero (t : ℝ) : mkAngle t 0 = criticalCircle 1 (.inl rfl) t := by
   rw [criticalCircle_coe, mkAngle_def, Circle.exp_zero, Circle.homeomorphSphere_one]
 
-/-- The angle `π` is the minimum circle `C₀`. -/
+/-- The angle $`\pi` is the minimum circle $`C_0`. -/
 theorem mkAngle_pi (t : ℝ) : mkAngle t π = criticalCircle (-1) (.inr rfl) t := by
   rw [criticalCircle_coe, mkAngle_def]
   congr 1
   exact Subtype.ext (by simp [Circle.coe_exp, Complex.exp_pi_mul_I, Metric.unitSphere.coe_one])
 
-/-- The angle `-π` is the minimum circle `C₀` too. -/
+/-- The angle $`-\pi` is the minimum circle $`C_0` too. -/
 theorem mkAngle_neg_pi (t : ℝ) : mkAngle t (-π) = criticalCircle (-1) (.inr rfl) t := by
   rw [← mkAngle_pi, ← mkAngle_add_two_pi t (-π), show -π + 2 * π = π by ring]
 
 end Angle
 
-/-- The point `[t, y]` lies on the critical circle through `z` exactly when `y = z`. -/
+/-- The point $`[t, y]` lies on the critical circle through {lean}`z` exactly when $`y = z`. -/
 theorem mk_mem_range_criticalCircle_iff {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨ z = -1) {t : ℝ}
     {y : sphere (0 : ℂ) 1} : mk t y ∈ range (criticalCircle z hz) ↔ y = z := by
   rw [criticalCircle, SmoothEmbedding.coe_ofIsSmoothEmbedding, mk,
@@ -227,8 +242,8 @@ theorem mk_mem_range_criticalCircle_iff {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨
   simp only [((isFixedPt_conjCircleDiffeomorph hz).iterate _).eq]
   exact ⟨fun ⟨_, h⟩ ↦ h.symm, fun h ↦ ⟨0, h.symm⟩⟩
 
-/-- **The critical set of the height function** is the union of the critical circles through `1`
-and through `-1`. -/
+/-- *The critical set of the height function* is the union of the critical circles through $`1`
+and through $`-1`. -/
 theorem criticalPoints_height :
     criticalPoints (𝓘(ℝ).prod (𝓡 1)) height =
       range (criticalCircle 1 (.inl rfl)) ∪ range (criticalCircle (-1) (.inr rfl)) := by
@@ -237,15 +252,15 @@ theorem criticalPoints_height :
   rw [uncurry_apply_pair, ← mk, mk_mem_criticalPoints_height_iff, mem_union,
     mk_mem_range_criticalCircle_iff, mk_mem_range_criticalCircle_iff]
 
-/-- The points `±1` are nondegenerate critical points of the height of the circle. -/
+/-- The points $`\pm1` are nondegenerate critical points of the height of the circle. -/
 private theorem isManifoldNondegenerateCriticalPoint_sphereHeight_one {z : sphere (0 : ℂ) 1}
     (hz : z = 1 ∨ z = -1) : IsManifoldNondegenerateCriticalPoint (𝓡 1) (sphereHeight 1) z := by
   rcases hz with rfl | rfl
   · exact isManifoldNondegenerateCriticalPoint_sphereHeight_self 1
   · exact isManifoldNondegenerateCriticalPoint_sphereHeight_neg 1
 
-/-- **The critical circles are Morse–Bott critical submanifolds** of the height function on the
-Klein bottle: at each point of the critical circle through `z = ±1`, the kernel of the critical
+/-- *The critical circles are Morse–Bott critical submanifolds* of the height function on the
+Klein bottle: at each point of the critical circle through $`z = \pm1`, the kernel of the critical
 Hessian of the height function is the tangent line of the circle. -/
 theorem isNondegenerateCriticalSubmanifold_criticalCircle {z : sphere (0 : ℂ) 1}
     (hz : z = 1 ∨ z = -1) : (criticalCircle z hz).IsNondegenerateCriticalSubmanifold height where
@@ -291,8 +306,8 @@ theorem isNondegenerateCriticalSubmanifold_criticalCircle {z : sphere (0 : ℂ) 
     exact (map_smul _ u.1 _).symm.trans
       (DFunLike.congr_arg _ (Prod.ext (mul_one u.1) ((smul_zero u.1).trans hu₂.symm)))
 
-/-- At a point `[t, z]` of a critical circle, the Morse index of the height function is that of
-the height of the circle at `z`. -/
+/-- At a point $`[t, z]` of a critical circle, the Morse index of the height function is that of
+the height of the circle at {lean}`z`. -/
 private theorem manifoldMorseIndex_height_mk {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨ z = -1)
     (t : ℝ) : manifoldMorseIndex (𝓘(ℝ).prod (𝓡 1)) height (mk t z) =
       manifoldMorseIndex (𝓡 1) (sphereHeight 1) z := by
@@ -302,15 +317,16 @@ private theorem manifoldMorseIndex_height_mk {z : sphere (0 : ℂ) 1} (hz : z = 
   rw [height_comp_uncurry_mk, manifoldMorseIndex_comp_snd] at h
   exact h.symm
 
-/-- **The maximum circle has Morse index `1`**: at every point `[t, 1]` of the circle `θ = 0`, where
-the height function `cos θ` attains its maximum, the Morse index is `1`, the rank of the negative
-normal bundle. -/
+/-- *The maximum circle has Morse index $`1`*: at every point $`[t, 1]` of the circle $`\theta = 0`,
+where the height function $`\cos \theta` attains its maximum, the Morse index is $`1`, the rank of
+the negative normal bundle. -/
 theorem manifoldMorseIndex_height_mk_one (t : ℝ) :
     manifoldMorseIndex (𝓘(ℝ).prod (𝓡 1)) height (mk t 1) = 1 := by
   rw [manifoldMorseIndex_height_mk (.inl rfl), manifoldMorseIndex_sphereHeight_self]
 
-/-- **The minimum circle has Morse index `0`**: at every point `[t, -1]` of the circle `θ = π`,
-where the height function `cos θ` attains its minimum, the Morse index is `0`. -/
+/-- *The minimum circle has Morse index $`0`*: at every point $`[t, -1]` of the circle
+$`\theta = \pi`, where the height function $`\cos \theta` attains its minimum, the Morse index is
+$`0`. -/
 theorem manifoldMorseIndex_height_mk_neg_one (t : ℝ) :
     manifoldMorseIndex (𝓘(ℝ).prod (𝓡 1)) height (mk t (-1)) = 0 := by
   rw [manifoldMorseIndex_height_mk (.inr rfl), manifoldMorseIndex_sphereHeight_neg]
@@ -321,14 +337,14 @@ section NegativeNormal
 
 variable (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- The Morse index of the height function along the maximum circle is `1`. -/
+/-- The Morse index of the height function along the maximum circle is $`1`. -/
 private theorem manifoldMorseIndex_height_criticalCircle_one (s : AddCircle ((1 : ℕ) : ℝ)) :
     manifoldMorseIndex (𝓘(ℝ).prod (𝓡 1)) height (criticalCircle 1 (.inl rfl) s) = 1 := by
   induction s using QuotientAddGroup.induction_on with | H t => ?_
   rw [criticalCircle_coe, manifoldMorseIndex_height_mk_one]
 
-/-- **The negative normal space along the maximum circle is its whole normal line**, for every
-fibre metric `g`: the Morse index `1` along the circle is its codimension. -/
+/-- *The negative normal space along the maximum circle is its whole normal line*, for every
+fibre metric {lean}`g`: the Morse index $`1` along the circle is its codimension. -/
 @[simp]
 theorem negativeNormalSpace_criticalCircle_one_eq_top
     (g : RiemannianMetric fun s ↦ (criticalCircle 1 (.inl rfl)).isImmersion.NormalSpace s hn)
@@ -342,8 +358,9 @@ theorem negativeNormalSpace_criticalCircle_one_eq_top
       (isNondegenerateCriticalSubmanifold_criticalCircle (.inl rfl))]
   exact manifoldMorseIndex_height_criticalCircle_one s
 
-/-- **The seam of the maximum circle.** At `[1, 1] = [0, conj 1]` the vertical vector `d[1, ·]₁ w`
-is `-d[0, ·]₁ w`, since conjugation acts by `-1` on the tangent line of the circle at `1`. -/
+/-- *The seam of the maximum circle.* At $`[1, 1] = [0, \operatorname{conj}(1)]` the vertical vector
+$`d[1, \cdot]_1 w` is $`-d[0, \cdot]_1 w`, since conjugation acts by $`-1` on the tangent line of
+the circle at $`1`. -/
 private theorem mfderiv_mk_one_one_eq_neg (w : TangentSpace (𝓡 1) (1 : sphere (0 : ℂ) 1)) :
     mfderiv (𝓡 1) (𝓘(ℝ).prod (𝓡 1)) (mk 1) 1 w =
       -mfderiv (𝓡 1) (𝓘(ℝ).prod (𝓡 1)) (mk 0) 1 w := by
@@ -352,19 +369,23 @@ private theorem mfderiv_mk_one_one_eq_neg (w : TangentSpace (𝓡 1) (1 : sphere
   rw [zero_add, mfderiv_conjCircleDiffeomorph_one] at h1
   exact h1.trans (map_neg _ w)
 
-/-- **The negative normal line of the maximum circle is not orientable.** Let `g` be a fibre
-metric on the normal bundle of the maximum circle `C₁ = {θ = 0}` of the height function
-`[t, e^{iθ}] ↦ cos θ` on the Klein bottle, and suppose that the negative normal spaces relative to
-`g` have continuous local frames of size `1`, so that they form the negative normal bundle `ν⁻`, a
-real line bundle over the circle. Such frames exist for smooth `g`, since the Morse index along
-`C₁` is `1` (`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Then `ν⁻` is not orientable.
+/-- *The negative normal line of the maximum circle is not orientable.* Let {lean}`g` be a fibre
+metric on the normal bundle of the maximum circle $`C_1 = \{\theta = 0\}` of the height function
+$`[t, e^{i\theta}] \mapsto \cos \theta` on the Klein bottle, and suppose that the negative normal
+spaces relative to {lean}`g` have continuous local frames of size $`1`, so that they form the
+negative normal bundle $`\nu^-`, a real line bundle over the circle. Such frames exist for smooth
+{lean}`g`, since the Morse index along $`C_1` is $`1`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace)}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Then $`\nu^-`
+is not orientable.
 
-Its fibres are the whole normal lines of `C₁` (`negativeNormalSpace_criticalCircle_one_eq_top`),
-spanned by the vertical vectors `∂_θ` at the points `[t, 1]`. The identification
-`[t + 1, z] = [t, conj z]` carries `∂_θ` at `[1, 1]` to `-∂_θ` at `[0, 1]`, since conjugation
-reverses the tangent line of the circle at `1` (`TauCeti.mfderiv_conjCircleDiffeomorph_one`): the
-orientation of `ν⁻` has monodromy `-1` around `C₁`, as for the Möbius line. -/
+Its fibres are the whole normal lines of $`C_1`
+({name}`negativeNormalSpace_criticalCircle_one_eq_top`), spanned by the vertical vectors
+$`\partial_\theta` at the points $`[t, 1]`. The identification
+$`[t + 1, z] = [t, \operatorname{conj}(z)]` carries $`\partial_\theta` at $`[1, 1]` to
+$`-\partial_\theta` at $`[0, 1]`, since conjugation reverses the tangent line of the circle at $`1`
+({name}`TauCeti.mfderiv_conjCircleDiffeomorph_one`): the orientation of $`\nu^-` has monodromy $`-1`
+around $`C_1`, as for the Möbius line. -/
 theorem isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     (hdim : finrank ℝ W = finrank ℝ (ℝ × EuclideanSpace ℝ (Fin 1)) - finrank ℝ ℝ)
@@ -434,14 +455,15 @@ end NegativeNormal
 
 section TopLevel
 
-/-- The height function is constant along the critical circle through `z`, equal to `Re z`. -/
+/-- The height function is constant along the critical circle through {lean}`z`, equal to
+$`\operatorname{Re} z`. -/
 @[simp]
 theorem height_criticalCircle {z : sphere (0 : ℂ) 1} (hz : z = 1 ∨ z = -1)
     (s : AddCircle ((1 : ℕ) : ℝ)) : height (criticalCircle z hz s) = (z : ℂ).re := by
   induction s using QuotientAddGroup.induction_on with | H t => ?_
   rw [criticalCircle_coe, height_mk]
 
-/-- A band `[a, b]` of heights with `-1 < a` contains no critical point off the maximum circle. -/
+/-- A band $`[a, b]` of heights with $`-1 < a` contains no critical point off the maximum circle. -/
 private theorem criticalPoints_inter_preimage_Icc_subset {a b : ℝ} (ha : -1 < a) :
     criticalPoints (𝓘(ℝ).prod (𝓡 1)) height ∩ height ⁻¹' Icc a b ⊆
       range (criticalCircle 1 (.inl rfl)) := by
@@ -452,15 +474,17 @@ private theorem criticalPoints_inter_preimage_Icc_subset {a b : ℝ} (ha : -1 < 
   · rw [mem_preimage, height_criticalCircle] at hab
     exact absurd hab.1 (not_le.2 (by simpa using ha))
 
-/-- **The homology across the top level of the Klein bottle is `R ⧸ 2R` in degree one.** Let
-`-1 < a < 1 < b`, so that the band `{a ≤ h ≤ b}` of the height function `h = Re z` on the Klein
-bottle contains the maximum circle `C₁ = {h = 1}` and no other critical point. Then, for every
-commutative ring `R`, `H₁({h ≤ b}, {h ≤ a}; R) ≅ R ⧸ 2R`.
+/-- *The homology across the top level of the Klein bottle is $`R / 2R` in degree one.* Let
+$`-1 < a < 1 < b`, so that the band $`\{a \le h \le b\}` of the height function
+$`h = \operatorname{Re} z` on the Klein bottle contains the maximum circle $`C_1 = \{h = 1\}` and no
+other critical point. Then, for every commutative ring {lean}`R`,
+$`H_1(\{h \le b\}, \{h \le a\}; R) \cong R / 2R`.
 
-Bott's description of the level identifies this group with `H₀(C₁; o(ν⁻) ⊗ R)`, the zeroth homology
-of the circle twisted by the orientation local system of the negative normal line `ν⁻` of `C₁`,
-which is not orientable (`isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`).
-Constant coefficients would give `H₀(C₁; R) = R` instead. -/
+Bott's description of the level identifies this group with $`H_0(C_1; o(\nu^-) \otimes R)`, the
+zeroth homology of the circle twisted by the orientation local system of the negative normal line
+$`\nu^-` of $`C_1`, which is not orientable
+({name}`isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one`). Constant
+coefficients would give $`H_0(C_1; R) = R` instead. -/
 theorem nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two {a b : ℝ}
     (ha : a ∈ Ioo (-1) 1) (hb : 1 < b) (R : Type) [CommRing R] :
     Nonempty (((sublevelPair height (ha.2.trans hb).le).singularHomology (ModuleCat.of R R) 1 :
@@ -495,9 +519,9 @@ theorem nonempty_singularHomology_sublevelPair_height_linearEquiv_quotient_two {
     (isEmpty_vectorBundleOrientation_negativeNormalSpace_criticalCircle_one hn hdim
       g.toRiemannianMetric hV) R
 
-/-- **Below the index the top level contributes nothing.** For `-1 < a < 1 < b`, the relative
-homology `H₀({h ≤ b}, {h ≤ a})` of the height function on the Klein bottle vanishes, with
-coefficients in any abelian category with coproducts: the maximum circle has Morse index `1`. -/
+/-- *Below the index the top level contributes nothing.* For $`-1 < a < 1 < b`, the relative
+homology $`H_0(\{h \le b\}, \{h \le a\})` of the height function on the Klein bottle vanishes, with
+coefficients in any abelian category with coproducts: the maximum circle has Morse index $`1`. -/
 theorem isZero_singularHomology_zero_sublevelPair_height {a b : ℝ} (ha : a ∈ Ioo (-1) 1)
     (hb : 1 < b) {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Abelian C]
     [CategoryTheory.Limits.HasCoproducts.{0} C] (R : C) :
@@ -509,10 +533,11 @@ theorem isZero_singularHomology_zero_sublevelPair_height {a b : ℝ} (ha : a ∈
     (criticalPoints_inter_preimage_Icc_subset ha.1) manifoldMorseIndex_height_criticalCircle_one R
     zero_lt_one
 
-/-- **Unless `2 = 0`, the top level does not contribute `R`.** For `-1 < a < 1 < b` and a
-commutative ring `R` in which `2 ≠ 0`, the group `H₁({h ≤ b}, {h ≤ a}; R)` of the height function on
-the Klein bottle is not isomorphic to `R = H₀(C₁; R)`, the group that constant coefficients on the
-maximum circle `C₁` would give. Over `ℤ` the top level contributes `ℤ/2`, not `ℤ`. -/
+/-- *Unless $`2 = 0`, the top level does not contribute {lean}`R`.* For $`-1 < a < 1 < b` and a
+commutative ring {lean}`R` in which $`2 \ne 0`, the group $`H_1(\{h \le b\}, \{h \le a\}; R)` of the
+height function on the Klein bottle is not isomorphic to $`R = H_0(C_1; R)`, the group that constant
+coefficients on the maximum circle $`C_1` would give. Over $`\mathbb{Z}` the top level contributes
+$`\mathbb{Z}/2`, not $`\mathbb{Z}`. -/
 theorem not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_two_ne_zero {a b : ℝ}
     (ha : a ∈ Ioo (-1) 1) (hb : 1 < b) (R : Type) [CommRing R] (h2 : (2 : R) ≠ 0) :
     ¬Nonempty (((sublevelPair height (ha.2.trans hb).le).singularHomology (ModuleCat.of R R) 1 :
@@ -522,10 +547,10 @@ theorem not_nonempty_singularHomology_sublevelPair_height_linearEquiv_self_of_tw
   exact h2 (Ideal.span_singleton_eq_bot.1
     (Ideal.nonempty_quotient_linearEquiv_self_iff.1 ⟨e.symm ≪≫ₗ φ⟩))
 
-/-- **With `2` invertible the top level contributes nothing in degree one.** For `-1 < a < 1 < b`
-and a commutative ring `R` in which `2` is a unit, for instance `ℚ`, the group
-`H₁({h ≤ b}, {h ≤ a}; R)` of the height function on the Klein bottle is trivial, although
-`H₀(C₁; R) = R` for the maximum circle `C₁`. -/
+/-- *With $`2` invertible the top level contributes nothing in degree one.* For $`-1 < a < 1 < b`
+and a commutative ring {lean}`R` in which $`2` is a unit, for instance $`\mathbb{Q}`, the group
+$`H_1(\{h \le b\}, \{h \le a\}; R)` of the height function on the Klein bottle is trivial, although
+$`H_0(C_1; R) = R` for the maximum circle $`C_1`. -/
 theorem subsingleton_singularHomology_sublevelPair_height_of_isUnit_two {a b : ℝ}
     (ha : a ∈ Ioo (-1) 1) (hb : 1 < b) (R : Type) [CommRing R] (h2 : IsUnit (2 : R)) :
     Subsingleton ((sublevelPair height (ha.2.trans hb).le).singularHomology (ModuleCat.of R R) 1 :

@@ -10,65 +10,75 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Page
 public import TauCeti.Algebra.Homology.Embedding.Restriction.Sequence
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher differentials of the critical-value spectral sequence of the Bott complex
 
-Let `B` be Bott chain data whose pushforwards strictly lower a value `v` of the critical components,
-filtered by the stages `G_i`, the Bott complexes of the components with value at most `a i`, for
-monotone cut values `a` (`TauCeti.BottChainData.filtration`). The first page of its spectral
-sequence is the homology of the bands, and its first differential counts the trajectories between
-adjacent bands (`TauCeti.Geometry.Manifold.Morse.Bott.FirstDifferential`). This file describes every
-later page and differential on representatives in the Bott complex.
+Let $`B` be Bott chain data whose pushforwards strictly lower a value $`v` of the critical
+components, filtered by the stages $`G_i`, the Bott complexes of the components with value at most
+$`a(i)`, for monotone cut values $`a` ({name}`TauCeti.BottChainData.filtration`). The first page of
+its spectral sequence is the homology of the bands, and its first differential counts the
+trajectories between adjacent bands
+({module}`TauCeti.Geometry.Manifold.Morse.Bott.FirstDifferential`). This file describes every later
+page and differential on representatives in the Bott complex.
 
-* **Quotients of stages.** For `i ≤ j` the quotient `G_j/G_i` is the Bott complex of the band
-  `Ioc (a i) (a j)`, by restricting chains to the band
-  (`TauCeti.BottChainData.filtrationCokernelIsoOfLE`). For `i ≤ j ≤ k`, the connecting map of the
-  short exact sequence `G_j/G_i → G_k/G_i → G_k/G_j` is the connecting map of the two adjacent bands
-  `Ioc (a i) (a j)` and `Ioc (a j) (a k)`
-  (`TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`,
-  in `TauCeti.Geometry.Manifold.Morse.Bott.FirstDifferential`).
-* **Representatives.** On page `r ≥ 2`, the object at `(p, q)` is a quotient of the homology of the
-  band `Ioc (a (q - r + 2)) (a (q + 1))` (`TauCeti.BottChainData.toSpectralSequencePageX`, through
-  `CochainComplex.toSpectralSequencePageX`). A cycle of this band is a chain on its components whose
-  Bott differential lies in the stage `a (q - r + 2)`: a leading term together with its corrections
-  in the stages in between, in the classical description of the pages. If no component has value in
-  `Ioc (a (q - r + 2)) (a q)` nor in `Ioc (a (q + 1)) (a (q + r - 1))`, the representatives are
-  faithful and the page object is the homology of the band
-  (`TauCeti.BottChainData.isIso_toSpectralSequencePageX`); on the first page this always holds.
-* **Differentials.** The differential `d_r` from `(p, q)` to `(p + r, q - r + 1)` sends the class
-  represented by a cycle of the band `Ioc (a (q - r + 2)) (a (q + 1))` to the class represented by
-  the part of its Bott differential on the band `Ioc (a (q - 2r + 3)) (a (q - r + 2))` below
-  (`TauCeti.BottChainData.page_d_toSpectralSequencePageX_homologyπ`, and in terms of the connecting
-  map of the two bands `TauCeti.BottChainData.toSpectralSequencePageX_comp_page_d`): the
-  differential reads off the boundary of a representative. For zero internal boundaries and bands
-  of a single value, with faithful representatives at the target, this is the part of the Bott
-  differential of a chain on the lower band
-  (`TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero`).
+* *Quotients of stages.* For $`i \le j` the quotient $`G_j/G_i` is the Bott complex of the band
+  $`\operatorname{Ioc}(a(i), a(j))`, by restricting chains to the band
+  ({name}`TauCeti.BottChainData.filtrationCokernelIsoOfLE`). For $`i \le j \le k`, the connecting
+  map of the short exact sequence $`G_j/G_i \to G_k/G_i \to G_k/G_j` is the connecting map of the
+  two adjacent bands $`\operatorname{Ioc}(a(i), a(j))` and $`\operatorname{Ioc}(a(j), a(k))`
+  ({name}`TauCeti.BottChainData.cokernelCompSequence_δ_comp_homologyMap_filtrationCokernelIsoOfLE_hom`,
+  in {module}`TauCeti.Geometry.Manifold.Morse.Bott.FirstDifferential`).
+* *Representatives.* On page $`r \ge 2`, the object at $`(p, q)` is a quotient of the homology of
+  the band $`\operatorname{Ioc}(a(q - r + 2), a(q + 1))`
+  ({forward}`TauCeti.BottChainData.toSpectralSequencePageX`, through
+  {name}`CochainComplex.toSpectralSequencePageX`). A cycle of this band is a chain on its components
+  whose Bott differential lies in the stage $`a(q - r + 2)`: a leading term together with its
+  corrections in the stages in between, in the classical description of the pages. If no component
+  has value in $`\operatorname{Ioc}(a(q - r + 2), a(q))` nor in
+  $`\operatorname{Ioc}(a(q + 1), a(q + r - 1))`, the representatives are faithful and the page
+  object is the homology of the band
+  ({forward}`TauCeti.BottChainData.isIso_toSpectralSequencePageX`); on the first page this always
+  holds.
+* *Differentials.* The differential $`d_r` from $`(p, q)` to $`(p + r, q - r + 1)` sends the class
+  represented by a cycle of the band $`\operatorname{Ioc}(a(q - r + 2), a(q + 1))` to the class
+  represented by the part of its Bott differential on the band
+  $`\operatorname{Ioc}(a(q - 2r + 3), a(q - r + 2))` below
+  ({forward}`TauCeti.BottChainData.page_d_toSpectralSequencePageX_homologyπ`, and in terms of the
+  connecting map of the two bands
+  {forward}`TauCeti.BottChainData.toSpectralSequencePageX_comp_page_d`): the differential reads off
+  the boundary of a representative. For zero internal boundaries and bands of a single value, with
+  faithful representatives at the target, this is the part of the Bott differential of a chain on
+  the lower band
+  ({forward}`TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero`).
 
 For instance, when a band of the index filtration is empty, two components whose ranks differ by
 two are joined by a second differential computed from the correspondences between them.
 
 ## Main definitions
 
-* `TauCeti.BottChainData.toSpectralSequencePageX`: the representatives of the pages by the
+* {forward}`TauCeti.BottChainData.toSpectralSequencePageX`: the representatives of the pages by the
   homology of bands.
 
 ## Main results
 
-* `TauCeti.BottChainData.isIso_toSpectralSequencePageX`: a criterion for faithful representatives.
-* `TauCeti.BottChainData.toSpectralSequencePageX_comp_page_d`,
-  `TauCeti.BottChainData.page_d_toSpectralSequencePageX_homologyπ`: the differentials on
+* {forward}`TauCeti.BottChainData.isIso_toSpectralSequencePageX`: a criterion for faithful
   representatives.
-* `TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero`: for zero boundary,
-  the differentials on chains of bands of a single value.
+* {forward}`TauCeti.BottChainData.toSpectralSequencePageX_comp_page_d`,
+  {forward}`TauCeti.BottChainData.page_d_toSpectralSequencePageX_homologyπ`: the differentials on
+  representatives.
+* {forward}`TauCeti.BottChainData.page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero`: for zero
+  boundary, the differentials on chains of bands of a single value.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.4 (the filtrations of the Morse–Bott complex and their
   spectral sequences).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   §2.2, proof of Theorem 2.6 (the pages of a filtered complex through representatives).
 -/
 
@@ -92,14 +102,15 @@ variable {a : ℤ → ℝ} (ha : Monotone a)
 
 /-! ### The pages through representatives -/
 
-/-- **Representatives of the pages of the critical-value spectral sequence.** On page `r ≥ 2`,
-the epimorphism onto the object at `(p, q)` from the homology in total degree `n` of the Bott
-complex of the band `Ioc (a i₀) (a i₂)`, where `i₀ = q - r + 2`, `i₂ = q + 1` and the degree
-`m = p + q` of the spectral sequence is `-n`. It is `CochainComplex.toSpectralSequencePageX` read
-through the identification of the quotient of stages `G_{i₂}/G_{i₀}` with the band complex
-(`TauCeti.BottChainData.filtrationCokernelIsoOfLE`) and the regrading along `n ↦ -n`. So the
-elements of the page are represented by the cycles of that band, which are the chains on its
-components whose Bott differential lies in the stage `a i₀`. -/
+/-- *Representatives of the pages of the critical-value spectral sequence.* On page $`r \ge 2`, the
+epimorphism onto the object at $`(p, q)` from the homology in total degree {lean}`n` of the Bott
+complex of the band {lean}`Ioc (a i₀) (a i₂)`, where $`i_0 = q - r + 2`, $`i_2 = q + 1` and the
+degree $`m = p + q` of the spectral sequence is $`-n`. It is
+{name}`CochainComplex.toSpectralSequencePageX` read through the identification of the quotient of
+stages $`G_{i_2}/G_{i_0}` with the band complex
+({name}`TauCeti.BottChainData.filtrationCokernelIsoOfLE`) and the regrading along $`n \mapsto -n`.
+So the elements of the page are represented by the cycles of that band, which are the chains on its
+components whose Bott differential lies in the stage {lean}`a i₀`. -/
 noncomputable def toSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ)
     (h₀ : i₀ = pq.2 - r + 2) (h₂ : i₂ = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℤ)
     (hn : m = -n) :
@@ -119,12 +130,12 @@ instance (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ) (h₀ : i�
   rw [toSpectralSequencePageX]
   infer_instance
 
-/-- **The differentials of the critical-value spectral sequence on representatives.** On page
-`r ≥ 2`, the differential from `(p, q)` to `(p', q') = (p + r, q - r + 1)` sends the element
-represented by a class of the band `Ioc (a i₁) (a i₂)` in total degree `n₁ = n + 1`, where
-`p + q = -n₁`, to the element represented by its image under the connecting map of the two adjacent
-bands `Ioc (a i₀) (a i₁)` and `Ioc (a i₁) (a i₂)`, where `i₀ = q - 2r + 3`, `i₁ = q - r + 2` and
-`i₂ = q + 1`. -/
+/-- *The differentials of the critical-value spectral sequence on representatives.* On page
+$`r \ge 2`, the differential from $`(p, q)` to $`(p', q') = (p + r, q - r + 1)` sends the element
+represented by a class of the band {lean}`Ioc (a i₁) (a i₂)` in total degree $`n_1 = n + 1`, where
+$`p + q = -n_1`, to the element represented by its image under the connecting map of the two
+adjacent bands {lean}`Ioc (a i₀) (a i₁)` and {lean}`Ioc (a i₁) (a i₂)`, where $`i_0 = q - 2r + 3`,
+$`i_1 = q - r + 2` and $`i_2 = q + 1`. -/
 theorem toSpectralSequencePageX_comp_page_d (r : ℤ) (hr : 2 ≤ r) (p q p' q' i₀ i₁ i₂ : ℤ)
     (hp' : p' = p + r) (hq' : q' = q - r + 1) (h₀ : i₀ = q - 2 * r + 3) (h₁ : i₁ = q - r + 2)
     (h₂ : i₂ = q + 1) (m m' : ℤ) (hm : m = p + q) (hm' : m' = m + 1) (n₁ n : ℤ)
@@ -156,11 +167,11 @@ theorem toSpectralSequencePageX_comp_page_d (r : ℤ) (hr : 2 ≤ r) (p q p' q' 
   simp only [Category.assoc]
   rw [hd, reassoc_of% hδ, reassoc_of% hres]
 
-/-- **Faithful representatives.** If no critical component has value in `Ioc (a i₀) (a q)` nor in
-`Ioc (a i₂) (a (q + r - 1))`, where `i₀ = q - r + 2` and `i₂ = q + 1`, the representatives of the
-object at `(p, q)` on page `r` (`TauCeti.BottChainData.toSpectralSequencePageX`) form an
-isomorphism: the object is the homology of the band `Ioc (a i₀) (a i₂)`. For `r = 2` both
-intervals are empty. -/
+/-- *Faithful representatives.* If no critical component has value in
+$`\operatorname{Ioc}(a(i_0), a(q))` nor in $`\operatorname{Ioc}(a(i_2), a(q + r - 1))`, where
+$`i_0 = q - r + 2` and $`i_2 = q + 1`, the representatives of the object at $`(p, q)` on page
+{lean}`r` ({name}`TauCeti.BottChainData.toSpectralSequencePageX`) form an isomorphism: the object is
+the homology of the band {lean}`Ioc (a i₀) (a i₂)`. For $`r = 2` both intervals are empty. -/
 theorem isIso_toSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ) (i₀ i₂ : ℤ)
     (h₀ : i₀ = pq.2 - r + 2) (h₂ : i₂ = pq.2 + 1) (m : ℤ) (hm : m = pq.1 + pq.2) (n : ℤ)
     (hn : m = -n) (h₁ : ∀ C, v C ∉ Ioc (a i₀) (a pq.2))
@@ -200,13 +211,14 @@ theorem isIso_toSpectralSequencePageX (r : ℤ) (hr : 2 ≤ r) (pq : ℤ × ℤ)
   rw [toSpectralSequencePageX]
   exact isIso_of_mono_of_epi _
 
-/-- **The differentials of the critical-value spectral sequence on cycles.** On page `r ≥ 2`, the
-differential from `(p, q)` to `(p', q') = (p + r, q - r + 1)` sends the element represented by the
-class of a cycle `z` of the band `Ioc (a i₁) (a i₂)` in total degree `n₁ = n + 1`, where
-`p + q = -n₁`, to the element represented by the class of the part of its Bott differential on the
-band `Ioc (a i₀) (a i₁)` below, that is of the chain `∑_C F_CD (z C)` over the components `C` of
-the upper band and `D` of the lower one; here `i₀ = q - 2r + 3`, `i₁ = q - r + 2` and `i₂ = q + 1`.
-The cycle `z'` of the lower band is given with this chain as underlying chain. -/
+/-- *The differentials of the critical-value spectral sequence on cycles.* On page $`r \ge 2`, the
+differential from $`(p, q)` to $`(p', q') = (p + r, q - r + 1)` sends the element represented by the
+class of a cycle {lean}`z` of the band {lean}`Ioc (a i₁) (a i₂)` in total degree $`n_1 = n + 1`,
+where $`p + q = -n_1`, to the element represented by the class of the part of its Bott differential
+on the band {lean}`Ioc (a i₀) (a i₁)` below, that is of the chain $`\sum_C F_{CD}(z(C))` over the
+components $`C` of the upper band and $`D` of the lower one; here $`i_0 = q - 2r + 3`,
+$`i_1 = q - r + 2` and $`i_2 = q + 1`. The cycle {lean}`z'` of the lower band is given with this
+chain as underlying chain. -/
 theorem page_d_toSpectralSequencePageX_homologyπ (r : ℤ) (hr : 2 ≤ r) (p q p' q' i₀ i₁ i₂ : ℤ)
     (hp' : p' = p + r) (hq' : q' = q - r + 1) (h₀ : i₀ = q - 2 * r + 3) (h₁ : i₁ = q - r + 2)
     (h₂ : i₂ = q + 1) (m m' : ℤ) (hm : m = p + q) (hm' : m' = m + 1) (n₁ n : ℤ)
@@ -245,14 +257,14 @@ section ZeroBoundary
 variable (hB : ∀ C, B.boundary C = 0)
 
 include hB in
-/-- **The differentials of the critical-value spectral sequence of Bott data with zero boundary on
-chains.** Let the bands `Ioc (a i₀) (a i₁)` and `Ioc (a i₁) (a i₂)` each contain a single critical
-value, where `i₀ = q - 2r + 3`, `i₁ = q - r + 2` and `i₂ = q + 1`, so that their homology is their
-module of chains (`HomologicalComplex.XIsoHomologyOfDEqZero`), and let the representatives of the
-object at `(p', q') = (p + r, q - r + 1)` on page `r ≥ 2` be faithful. Then the differential from
-`(p, q)` to `(p', q')` sends the element represented by a chain `x` of the upper band to the
-element represented by the part of its Bott differential on the lower band, the chain
-`∑_C F_CD (x C)` on the components `D` of the lower band. -/
+/-- *The differentials of the critical-value spectral sequence of Bott data with zero boundary on
+chains.* Let the bands {lean}`Ioc (a i₀) (a i₁)` and {lean}`Ioc (a i₁) (a i₂)` each contain a single
+critical value, where $`i_0 = q - 2r + 3`, $`i_1 = q - r + 2` and $`i_2 = q + 1`, so that their
+homology is their module of chains ({name}`HomologicalComplex.XIsoHomologyOfDEqZero`), and let the
+representatives of the object at $`(p', q') = (p + r, q - r + 1)` on page $`r \ge 2` be faithful.
+Then the differential from $`(p, q)` to $`(p', q')` sends the element represented by a chain
+{lean}`x` of the upper band to the element represented by the part of its Bott differential on the
+lower band, the chain $`\sum_C F_{CD}(x(C))` on the components $`D` of the lower band. -/
 theorem page_d_toSpectralSequencePageX_XIsoHomologyOfDEqZero (r : ℤ) (hr : 2 ≤ r)
     (p q p' q' i₀ i₁ i₂ : ℤ) (hp' : p' = p + r) (hq' : q' = q - r + 1) (h₀ : i₀ = q - 2 * r + 3)
     (h₁ : i₁ = q - r + 2) (h₂ : i₂ = q + 1) (m m' : ℤ) (hm : m = p + q) (hm' : m' = m + 1)

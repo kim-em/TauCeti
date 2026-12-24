@@ -7,57 +7,64 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Hom
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation map on Morse cochains
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them and orientation data `𝔬₀` and `𝔬₁`, and let `Φ` be a diffeomorphism of
-`M`. The integral continuation map along `Φ`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) goes from the Morse chains of `f₀` to
-those of `f₁`. Its transpose goes the other way on the integral Morse cochain complexes
-`C^n_M(f; R) = Hom_ℤ(CM_n(f; ℤ), R)`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`): it sends a cochain `a`
-of `f₁` of degree `n` to `a ∘ Φ_*`, where `Φ_*` is the graded integral continuation map
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt`). When the integral continuation map
-commutes with the integral Morse boundaries, these maps commute with the coboundaries and form the
-**integral continuation cochain map**
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap`), which induces the continuation map
-`H^*(f₁, X₁; R) → H^*(f₀, X₀; R)` on Morse cohomology through `HomologicalComplex.homologyMap`.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1`, and let $`\Phi` be a diffeomorphism of $`M`. The integral continuation map along
+$`\Phi` ({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) goes from the Morse chains
+of $`f_0` to those of $`f_1`. Its transpose goes the other way on the integral Morse cochain
+complexes $`C^n_M(f; R) = \operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`): it sends a cochain
+$`a` of $`f_1` of degree $`n` to $`a \circ \Phi_*`, where $`\Phi_*` is the graded integral
+continuation map ({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMapAt`). When the
+integral continuation map commutes with the integral Morse boundaries, these maps commute with the
+coboundaries and form the *integral continuation cochain map*
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap`), which induces the
+continuation map $`H^*(f_1, X_1; R) \to H^*(f_0, X_0; R)` on Morse cohomology through
+{name}`HomologicalComplex.homologyMap`.
 
-* **The constant path.** Along a flow map of a Morse–Smale pseudo-gradient, with the same
-  orientation data at both ends, it is the identity of the integral Morse cochain complex
-  (`IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
-* **Cochains as linear forms on all Morse chains.** For a commutative ring `R`, integral cochains
-  are read as `R`-linear forms on all Morse chains with coefficients in `R` by extension by zero
-  (`TauCeti.signedMorseCochainExtension`), and forms are read back as cochains of each degree by
-  restriction (`TauCeti.signedMorseCochainRestriction`). Both intertwine the transpose of the graded
-  continuation map with composition with the total integral continuation map with coefficients in
-  `R`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainExtension_comp_signedContinuationMapAt`,
-  `TauCeti.IsAdaptedPseudoGradient.signedMorseCochainRestriction_comp_signedContinuationMapAt`).
+* *The constant path.* Along a flow map of a Morse–Smale pseudo-gradient, with the same orientation
+  data at both ends, it is the identity of the integral Morse cochain complex
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow)}`IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
+* *Cochains as linear forms on all Morse chains.* For a commutative ring $`R`, integral cochains are
+  read as $`R`-linear forms on all Morse chains with coefficients in $`R` by extension by zero
+  ({name}`TauCeti.signedMorseCochainExtension`), and forms are read back as cochains of each degree
+  by restriction ({name}`TauCeti.signedMorseCochainRestriction`). Both intertwine the transpose of
+  the graded continuation map with composition with the total integral continuation map with
+  coefficients in $`R`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainExtension_comp_signedContinuationMapAt`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainRestriction_comp_signedContinuationMapAt`).
   Products of cochains, such as the integral Morse cup product, are built from products of linear
   forms through extension and restriction, so these identities are what compares a product of
   cochains with continuation; see
-  `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Continuation`.
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Continuation`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap`: the integral continuation cochain
-  map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap`: the integral continuation
+  cochain map.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedContinuationCochainMap_f`, `signedContinuationCochainMap_f_apply`: it composes a cochain
-  with the graded continuation map.
-* `signedContinuationCochainMap_congr`: it only depends on the integral continuation map.
-* `IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow`: the constant-path identity.
-* `signedMorseCochainExtension_comp_signedContinuationMapAt`,
-  `signedMorseCochainRestriction_comp_signedContinuationMapAt`: compatibility with cochains read as
-  linear forms on all Morse chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap_f)}`signedContinuationCochainMap_f`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap_f_apply)}`signedContinuationCochainMap_f_apply`:
+  it composes a cochain with the graded continuation map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationCochainMap_congr)}`signedContinuationCochainMap_congr`:
+  it only depends on the integral continuation map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow)}`IsMorseSmale.signedContinuationCochainMap_eq_id_of_coe_eq_flow`:
+  the constant-path identity.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCochainExtension_comp_signedContinuationMapAt)}`signedMorseCochainExtension_comp_signedContinuationMapAt`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCochainRestriction_comp_signedContinuationMapAt)}`signedMorseCochainRestriction_comp_signedContinuationMapAt`:
+  compatibility with cochains read as linear forms on all Morse chains.
 
 ## References
 
@@ -94,14 +101,15 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
     hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ ℤ ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ ℤ)
   (R : Type v) [Ring R]
 
-/-- **The integral continuation cochain map.** An integral continuation map along `Φ` that commutes
-with the integral Morse boundaries, `∂₁ ∘ Φ_* = Φ_* ∘ ∂₀`, induces the morphism from the integral
-Morse cochain complex of `(f₁, X₁)` to that of `(f₀, X₀)`, with coefficients in a ring `R`, which
-sends a cochain `a` of degree `n` to `a ∘ Φ_*`, its composite with the graded integral continuation
-map `signedContinuationMapAt` over `ℤ`. It induces the continuation map on Morse cohomology with
-coefficients in `R`. The commutation holds when `(X₀, Φ^* X₁)` is a Morse–Smale pair of
-Morse–Smale pseudo-gradients
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`).
+/-- *The integral continuation cochain map.* An integral continuation map along {lean}`Φ` that
+commutes with the integral Morse boundaries, $`\partial_1 \circ \Phi_* = \Phi_* \circ \partial_0`,
+induces the morphism from the integral Morse cochain complex of $`(f_1, X_1)` to that of
+$`(f_0, X_0)`, with coefficients in a ring {lean}`R`, which sends a cochain $`a` of degree $`n` to
+$`a \circ \Phi_*`, its composite with the graded integral continuation map
+{name}`signedContinuationMapAt` over $`\mathbb{Z}`. It induces the continuation map on Morse
+cohomology with coefficients in {lean}`R`. The commutation holds when $`(X_0, \Phi^* X_1)` is a
+Morse–Smale pair of Morse–Smale pseudo-gradients
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.ChainMap")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedContinuationMap`).
 -/
 noncomputable def signedContinuationCochainMap :
     h₁.signedMorseCochainComplex 𝔬₁ hf₁ R ⟶ h₀.signedMorseCochainComplex 𝔬₀ hf₀ R where
@@ -120,8 +128,8 @@ noncomputable def signedContinuationCochainMap :
     rw [LinearMap.comp_assoc, LinearMap.comp_assoc,
       signedMorseBoundaryAt_comp_signedContinuationMapAt hf₁ hf₀ hcomm n]
 
-/-- The component of the integral continuation cochain map in degree `n` is the transpose of the
-graded integral continuation map. -/
+/-- The component of the integral continuation cochain map in degree {lean}`n` is the transpose of
+the graded integral continuation map. -/
 theorem signedContinuationCochainMap_f (n : ℕ) :
     (signedContinuationCochainMap h₀ h₁ hcomm R).f n =
       ModuleCat.ofHom (LinearMap.lcomp R R (hX₀.signedContinuationMapAt hX₁ 𝔬₀ 𝔬₁ Φ hf₁ ℤ n)) :=
@@ -136,8 +144,8 @@ theorem signedContinuationCochainMap_f_apply (n : ℕ)
       a ∘ₗ hX₀.signedContinuationMapAt hX₁ 𝔬₀ 𝔬₁ Φ hf₁ ℤ n :=
   (rfl)
 
-/-- **The continuation cochain map only depends on the continuation map**: along two
-diffeomorphisms `Φ` and `Ψ` with the same integral continuation map over `ℤ`, the integral
+/-- *The continuation cochain map only depends on the continuation map*: along two diffeomorphisms
+{lean}`Φ` and {lean}`Ψ` with the same integral continuation map over $`\mathbb{Z}`, the integral
 continuation cochain maps agree. -/
 theorem signedContinuationCochainMap_congr {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
     (hcomm' : hX₁.signedMorseBoundary 𝔬₁ hf₁ ℤ ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Ψ hf₁ ℤ =
@@ -160,7 +168,7 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {hX : IsA
   (h : hX.IsMorseSmale) {hf : IsMorse 𝓘(ℝ, E) f} {𝔬 : MorseOrientation f X} (R : Type v) [Ring R]
 
 include h in
-/-- **The constant-path identity on cochains.** Along a flow map of a Morse–Smale pseudo-gradient,
+/-- *The constant-path identity on cochains.* Along a flow map of a Morse–Smale pseudo-gradient,
 with the same orientation data at both ends, the integral continuation cochain map is the identity
 of the integral Morse cochain complex, so it induces the identity on Morse cohomology. -/
 theorem signedContinuationCochainMap_eq_id_of_coe_eq_flow
@@ -182,9 +190,10 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
   (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {R : Type v} [CommRing R]
 
-/-- **Restriction and continuation.** The restriction to the chains of index `n` of a linear form
-`ψ` on the Morse chains of `f₁`, composed with the graded integral continuation map over `ℤ`, is
-the restriction of `ψ ∘ Φ_*`, for the total integral continuation map with coefficients in `R`. -/
+/-- *Restriction and continuation.* The restriction to the chains of index {lean}`n` of a linear
+form {lean}`ψ` on the Morse chains of {lean}`f₁`, composed with the graded integral continuation map
+over $`\mathbb{Z}`, is the restriction of $`\psi \circ \Phi_*`, for the total integral continuation
+map with coefficients in {lean}`R`. -/
 theorem signedMorseCochainRestriction_comp_signedContinuationMapAt (n : ℕ)
     (ψ : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R) :
     signedMorseCochainRestriction f₁ R n ψ ∘ₗ hX₀.signedContinuationMapAt hX₁ 𝔬₀ 𝔬₁ Φ hf₁ ℤ n =
@@ -195,9 +204,10 @@ theorem signedMorseCochainRestriction_comp_signedContinuationMapAt (n : ℕ)
     signedMorseCochainRestriction_apply, LinearMap.comp_apply, mapRange_signedContinuationMapAt,
     mapDomain_signedContinuationMapAt]
 
-/-- **Extension and continuation.** The extension by zero of the composite `a ∘ Φ_*` of an integral
-cochain `a` of `f₁` of index `n` with the graded integral continuation map over `ℤ` is the extension
-of `a` composed with the total integral continuation map with coefficients in `R`. -/
+/-- *Extension and continuation.* The extension by zero of the composite $`a \circ \Phi_*` of an
+integral cochain {lean}`a` of {lean}`f₁` of index {lean}`n` with the graded integral continuation
+map over $`\mathbb{Z}` is the extension of {lean}`a` composed with the total integral continuation
+map with coefficients in {lean}`R`. -/
 theorem signedMorseCochainExtension_comp_signedContinuationMapAt (n : ℕ)
     (a : ({q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = n} →₀ ℤ) →ₗ[ℤ] R) :
     signedMorseCochainExtension f₀ R n (a ∘ₗ hX₀.signedContinuationMapAt hX₁ 𝔬₀ 𝔬₁ Φ hf₁ ℤ n) =

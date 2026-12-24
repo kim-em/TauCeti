@@ -7,54 +7,67 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients in the integral Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold, `X` a pseudo-gradient adapted to
-`f`, and `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable manifolds. The coefficients
-of the integral Morse boundary `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` are integers,
-the signed counts of trajectories, so for a Morse–Smale pseudo-gradient the Morse chain complexes
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex` with coefficients in different
-rings are determined by a single integral matrix. This file makes this precise.
+Let $`f` be a Morse function on a compact boundaryless manifold, $`X` a pseudo-gradient adapted to
+$`f`, and $`𝔬` orientations of the unstable manifolds (a term of
+{name}`TauCeti.MorseOrientation` for $`f` and $`X`). The
+coefficients of the integral Morse boundary
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` are integers, the signed counts of
+trajectories, so for a Morse–Smale pseudo-gradient the Morse chain complexes
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex` with coefficients in
+different rings are determined by a single integral matrix. This file makes this precise.
 
-* **`∂² = 0` passes along ring homomorphisms.** If the boundary with coefficients in `R` squares to
-  zero, so does the boundary with coefficients in any ring `S` receiving a ring homomorphism from
-  `R` (`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom`). In particular `∂² = 0`
-  over `ℤ` gives `∂² = 0` with coefficients in every ring, along `Int.castRingHom`.
-* **The complex with coefficients in `S` is the extension of scalars of the complex with
-  coefficients in `R`.** For a homomorphism `g : R →+* S` of commutative rings, extending the
-  scalars of the Morse complex with coefficients in `R` along `g` gives the Morse complex with
-  coefficients in `S` (`signedMorseComplexBaseChangeIso`): the term of degree `n` of the first is
-  `S ⊗_R (R-chains of index n)`, and `s ⊗ c` corresponds to `s` times the chain `c` with `g`
-  applied to its coefficients. The ring `S` may be in any universe above that of `R`, so for
-  `R = ℤ` this says that the Morse complex with coefficients in any commutative ring `S` is
-  `S ⊗_ℤ CM_*(f; ℤ)`.
-* **Reduction modulo two.** Extending the scalars of the integral Morse complex to `ZMod 2` gives
-  the mod-two Morse complex `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`, whatever
-  the orientations (`IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex`).
+* *$`\partial^2 = 0` passes along ring homomorphisms.* If the boundary with coefficients in $`R`
+  squares to zero, so does the boundary with coefficients in any ring $`S` receiving a ring
+  homomorphism from $`R`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom)}`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom`).
+  In particular $`\partial^2 = 0` over $`\mathbb{Z}` gives $`\partial^2 = 0` with coefficients in
+  every ring, along {name}`Int.castRingHom`.
+* *The complex with coefficients in $`S` is the extension of scalars of the complex with
+  coefficients in $`R`.* For a homomorphism $`g` from $`R` to $`S` of commutative rings, extending
+  the scalars of the Morse complex with coefficients in $`R` along $`g` gives the Morse complex with
+  coefficients in $`S`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso)}`signedMorseComplexBaseChangeIso`):
+  the term of degree $`n` of the first is $`S \otimes_R (R\text{-chains of index } n)`, and
+  $`s \otimes c` corresponds to $`s` times the chain $`c` with $`g` applied to its coefficients. The
+  ring $`S` may be in any universe above that of $`R`, so for $`R = \mathbb{Z}` this says that the
+  Morse complex with coefficients in any commutative ring $`S` is
+  $`S \otimes_{\mathbb{Z}} CM_*(f; \mathbb{Z})`.
+* *Reduction modulo two.* Extending the scalars of the integral Morse complex to {lean}`ZMod 2`
+  gives the mod-two Morse complex {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`,
+  whatever the orientations
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex)}`IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom`: `∂² = 0` passes along ring
-  homomorphisms.
-* `IsMorseSmale.signedMorseComplexBaseChangeIso`: the extension of scalars of the Morse complex.
-* `IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_tmul`,
-  `IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_one_tmul`,
-  `IsMorseSmale.signedMorseComplexBaseChangeIso_inv_f_single`: its values on `s ⊗ c` and `1 ⊗ c`
-  and, for its inverse, on `s • p`.
-* `IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex`: the reduction modulo two, with
-  values `IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_hom_f_tmul` and
-  `IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_inv_f_single`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom)}`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom`:
+  $`\partial^2 = 0` passes along ring homomorphisms.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso)}`IsMorseSmale.signedMorseComplexBaseChangeIso`:
+  the extension of scalars of the Morse complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_tmul)}`IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_tmul`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_one_tmul)}`IsMorseSmale.signedMorseComplexBaseChangeIso_hom_f_one_tmul`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIso_inv_f_single)}`IsMorseSmale.signedMorseComplexBaseChangeIso_inv_f_single`:
+  its values on $`s \otimes c` and $`1 \otimes c` and, for its inverse, on $`s \cdot p`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex)}`IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex`:
+  the reduction modulo two, with values
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_hom_f_tmul)}`IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_hom_f_tmul`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_inv_f_single)}`IsMorseSmale.signedMorseComplexBaseChangeIsoMorseComplex_inv_f_single`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over `ℤ` and with other
+  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over $`\mathbb{Z}` and with other
   coefficients).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -77,11 +90,12 @@ namespace IsAdaptedPseudoGradient
 variable {hX : IsAdaptedPseudoGradient f X} {𝔬 : MorseOrientation f X}
   {hf : IsMorse 𝓘(ℝ, E) f}
 
-/-- **`∂² = 0` passes along ring homomorphisms.** If the integral Morse boundary with coefficients
-in `R` squares to zero, then so does the boundary with coefficients in `S`, for any ring
-homomorphism `g : R →+* S`. The boundary of the chain `a • p` with coefficients in `S` is `a` times
-the image under `g` of the boundary of `p` with coefficients in `R`. In particular `∂² = 0` over `ℤ`
-gives `∂² = 0` with coefficients in every ring, along `Int.castRingHom`. -/
+/-- *$`\partial^2 = 0` passes along ring homomorphisms.* If the integral Morse boundary with
+coefficients in {lean}`R` squares to zero, then so does the boundary with coefficients in {lean}`S`,
+for any ring homomorphism {lean}`g : R →+* S`. The boundary of the chain $`a \cdot p` with
+coefficients in {lean}`S` is $`a` times the image under {lean}`g` of the boundary of $`p` with
+coefficients in {lean}`R`. In particular $`\partial^2 = 0` over $`\mathbb{Z}` gives
+$`\partial^2 = 0` with coefficients in every ring, along {name}`Int.castRingHom`. -/
 theorem signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_ringHom {R S : Type*} [Ring R]
     [Ring S] (g : R →+* S)
     (hsq : hX.signedMorseBoundary 𝔬 hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R = 0) :
@@ -104,14 +118,15 @@ section BaseChange
 variable {R : Type u} {S : Type (max u v)} [CommRing R] [CommRing S] (g : R →+* S)
 
 variable (𝔬 hf) in
-/-- **Change of coefficients in the Morse complex.** For a homomorphism `g : R →+* S` of
-commutative rings, extending the scalars of the integral Morse complex with coefficients in `R`
-along `g` gives the integral Morse complex with coefficients in `S`. In each degree it is
-`ModuleCat.extendScalarsFinsuppIso`, which sends `s ⊗ c` to `s • g(c)`, where `g(c)` applies `g`
-to the coefficients of the chain `c`; these commute with the differentials, because both
-differentials are given by the same integral matrix. The ring `S` may be in any universe above
-that of `R`, so for `R = ℤ` the Morse complex with coefficients in any commutative ring `S` is
-`S ⊗_ℤ CM_*(f; ℤ)`. -/
+/-- *Change of coefficients in the Morse complex.* For a homomorphism {lean}`g : R →+* S` of
+commutative rings, extending the scalars of the integral Morse complex with coefficients in
+{lean}`R` along {lean}`g` gives the integral Morse complex with coefficients in {lean}`S`. In each
+degree it is {name}`ModuleCat.extendScalarsFinsuppIso`, which sends $`s \otimes c` to
+$`s \cdot g(c)`, where $`g(c)` applies {lean}`g` to the coefficients of the chain $`c`; these
+commute with the differentials, because both differentials are given by the same integral matrix.
+The ring {lean}`S` may be in any universe above that of {lean}`R`, so for $`R = \mathbb{Z}` the
+Morse complex with coefficients in any commutative ring {lean}`S` is
+$`S \otimes_{\mathbb{Z}} CM_*(f; \mathbb{Z})`. -/
 noncomputable def signedMorseComplexBaseChangeIso :
     ((ModuleCat.extendScalars g).mapHomologicalComplex
         (ComplexShape.down ℕ)).obj (h.signedMorseComplex 𝔬 hf R) ≅
@@ -122,8 +137,9 @@ noncomputable def signedMorseComplexBaseChangeIso :
     exact (ModuleCat.extendScalarsFinsuppIso_hom_naturality g
       (mapRange_signedMorseBoundaryAt hf g)).symm
 
-/-- The change of coefficients `signedMorseComplexBaseChangeIso` sends `s ⊗ c` to `s • g(c)`, where
-the chain `g(c)` is obtained by applying `g` to the coefficients of `c`. -/
+/-- The change of coefficients {name}`signedMorseComplexBaseChangeIso` sends $`s \otimes c` to
+$`s \cdot g(c)`, where the chain $`g(c)` is obtained by applying {lean}`g` to the coefficients of
+{lean}`c`. -/
 -- Not `@[simp]`: `simp` rewrites the terms of the extended complex inside the type of the
 -- left-hand side (`Functor.mapHomologicalComplex_obj_X`), so it is not in simp-normal form.
 theorem signedMorseComplexBaseChangeIso_hom_f_tmul (n : ℕ) (s : S)
@@ -132,8 +148,8 @@ theorem signedMorseComplexBaseChangeIso_hom_f_tmul (n : ℕ) (s : S)
       s • Finsupp.mapRange g (map_zero g) c :=
   ModuleCat.extendScalarsFinsuppIso_hom_tmul g s c
 
-/-- The change of coefficients `signedMorseComplexBaseChangeIso` sends `1 ⊗ c` to the chain `g(c)`
-obtained by applying `g` to the coefficients of `c`. -/
+/-- The change of coefficients {name}`signedMorseComplexBaseChangeIso` sends $`1 \otimes c` to the
+chain $`g(c)` obtained by applying {lean}`g` to the coefficients of {lean}`c`. -/
 -- Not `@[simp]`, for the same reason as `signedMorseComplexBaseChangeIso_hom_f_tmul`.
 theorem signedMorseComplexBaseChangeIso_hom_f_one_tmul (n : ℕ)
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :
@@ -141,8 +157,8 @@ theorem signedMorseComplexBaseChangeIso_hom_f_one_tmul (n : ℕ)
       Finsupp.mapRange g (map_zero g) c :=
   ModuleCat.extendScalarsFinsuppIso_hom_one_tmul g c
 
-/-- The inverse of the change of coefficients `signedMorseComplexBaseChangeIso` sends the chain
-`s • p` with coefficients in `S` to `s ⊗ p`. -/
+/-- The inverse of the change of coefficients {name}`signedMorseComplexBaseChangeIso` sends the
+chain $`s \cdot p` with coefficients in {lean}`S` to $`s \otimes p`. -/
 -- Not `@[simp]`, for the same reason as `signedMorseComplexBaseChangeIso_hom_f_tmul`.
 theorem signedMorseComplexBaseChangeIso_inv_f_single (n : ℕ)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n}) (s : S) :
@@ -153,8 +169,8 @@ theorem signedMorseComplexBaseChangeIso_inv_f_single (n : ℕ)
 end BaseChange
 
 variable (𝔬 hf) in
-/-- **The reduction of the integral Morse complex modulo two.** Extending the scalars of the
-integral Morse complex to `ZMod 2` gives the mod-two Morse complex, whatever the orientations:
+/-- *The reduction of the integral Morse complex modulo two.* Extending the scalars of the
+integral Morse complex to {lean}`ZMod 2` gives the mod-two Morse complex, whatever the orientations:
 modulo two the signs of the trajectories disappear, and the signed counts become the numbers of
 trajectories. -/
 noncomputable def signedMorseComplexBaseChangeIsoMorseComplex :
@@ -163,8 +179,8 @@ noncomputable def signedMorseComplexBaseChangeIsoMorseComplex :
   h.signedMorseComplexBaseChangeIso 𝔬 hf (algebraMap ℤ (ZMod 2)) ≪≫
     eqToIso h.signedMorseComplex_zmod_two
 
-/-- The reduction modulo two `signedMorseComplexBaseChangeIsoMorseComplex` sends `s ⊗ c` to `s`
-times the chain `c` reduced modulo two. -/
+/-- The reduction modulo two {name}`signedMorseComplexBaseChangeIsoMorseComplex` sends
+$`s \otimes c` to {lean}`s` times the chain {lean}`c` reduced modulo two. -/
 -- Not `@[simp]`, for the same reason as `signedMorseComplexBaseChangeIso_hom_f_tmul`. The
 -- right-hand side is stated in `_ →₀ ZMod 2`: with the module structure of the term of the
 -- mod-two complex, checking the proof would compare the two complexes, differentials included.
@@ -178,8 +194,8 @@ theorem signedMorseComplexBaseChangeIsoMorseComplex_hom_f_tmul (n : ℕ) (s : ZM
     HomologicalComplex.comp_f, HomologicalComplex.eqToHom_f, ModuleCat.hom_comp]
   exact h.signedMorseComplexBaseChangeIso_hom_f_tmul (algebraMap ℤ (ZMod 2)) n s c
 
-/-- The inverse of the reduction modulo two `signedMorseComplexBaseChangeIsoMorseComplex` sends the
-chain `s • p` with coefficients in `ZMod 2` to `s ⊗ p`. -/
+/-- The inverse of the reduction modulo two {name}`signedMorseComplexBaseChangeIsoMorseComplex`
+sends the chain $`s \cdot p` with coefficients in {lean}`ZMod 2` to $`s \otimes p`. -/
 -- Not `@[simp]`, for the same reason as `signedMorseComplexBaseChangeIso_hom_f_tmul`.
 theorem signedMorseComplexBaseChangeIsoMorseComplex_inv_f_single (n : ℕ)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n}) (s : ZMod 2) :

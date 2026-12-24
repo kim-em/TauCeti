@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Velocity of a curve in a product manifold
 

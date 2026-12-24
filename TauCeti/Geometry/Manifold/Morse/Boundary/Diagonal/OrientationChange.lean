@@ -6,72 +6,79 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse cup product under a change of orientations
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them. The integral Morse diagonal
-`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`, the cup product
-`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct` and its unit depend on orientation data
-`𝔬ᵢ : TauCeti.MorseOrientation fᵢ Xᵢ` orienting the unstable manifolds. This file shows that the cup
-product on integral Morse cohomology does not: the orientation-change isomorphisms of the Morse
-cochain complexes
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexOrientationIso`) carry the
-cup product and the unit class for one choice of orientation data to those for any other. It makes
-no orientability assumption on `M`.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them. The integral Morse diagonal
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap`, the cup product
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct` and its unit depend on orientation
+data $`\mathfrak{o}_i : \operatorname{MorseOrientation}(f_i, X_i)` orienting the unstable manifolds.
+This file shows that the cup product on integral Morse cohomology does not: the orientation-change
+isomorphisms of the Morse cochain complexes
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexOrientationIso`) carry
+the cup product and the unit class for one choice of orientation data to those for any other. It
+makes no orientability assumption on $`M`.
 
-* **The diagonal.** The signed counts of Y-flow lines do not depend on the Morse charts once the
+* *The diagonal.* The signed counts of Y-flow lines do not depend on the Morse charts once the
   orientations are transported along the changes of negative coordinates
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_transport`), and reversing an
-  orientation at the root or at a leaf reverses the sign. So for orientation data `𝔬ᵢ` and `𝔬ᵢ'`
-  the coefficient of `q ⊗ r` in the image of `p` changes by one sign for each of `p`, `q` and `r`
-  in the corresponding reversal set
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_reversalSet`), and the diagonal for
-  `𝔬ᵢ'` is that for `𝔬ᵢ` conjugated by the sign reversals `Finsupp.signReversal` of the chains on
-  the reversal sets (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_eq_signReversal_comp`),
-  and similarly for the cup product of linear forms
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_eq_signReversal_comp`). The sign
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_transport`), and reversing an
+  orientation at the root or at a leaf reverses the sign. So for orientation data $`\mathfrak{o}_i`
+  and $`\mathfrak{o}_i'` the coefficient of $`q \otimes r` in the image of $`p` changes by one sign
+  for each of $`p`, $`q` and $`r` in the corresponding reversal set
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_reversalSet`), and the
+  diagonal for $`\mathfrak{o}_i'` is that for $`\mathfrak{o}_i` conjugated by the sign reversals
+  {name}`Finsupp.signReversal` of the chains on the reversal sets
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_eq_signReversal_comp`), and
+  similarly for the cup product of linear forms
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_eq_signReversal_comp`). The sign
   reversals commute with the Koszul sign, so whether the diagonal is a chain map, the hypothesis
   under which the cup product descends to cohomology, does not depend on the orientation data
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq`).
-* **Cochains and cohomology.** On integral Morse cochains the orientation-change isomorphisms
-  compose with the sign reversals, and they intertwine the two cup products
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct_comp_signReversal`). Hence the
-  maps they induce on cohomology carry the cup product for `𝔬₀`, `𝔬₁` and `𝔬₂` to that for `𝔬₀'`,
-  `𝔬₁'` and `𝔬₂'`
-  (`TauCeti.IsAdaptedPseudoGradient.homologyMap_signedMorseCohomologyCupProduct`).
-* **The unit.** The augmentation for `𝔬'` is that for `𝔬` composed with the sign reversal on the
-  reversal set (`TauCeti.MorseOrientation.signedMorseAugmentation_eq_comp_signReversal`), so the
-  orientation-change isomorphism sends the unit cocycle for `𝔬` to that for `𝔬'`
-  (`TauCeti.MorseOrientation.signedMorseCochainUnit_comp_signReversal`) and the unit class for `𝔬`
-  to that for `𝔬'`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_signedMorseCohomologyUnit`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq`).
+* *Cochains and cohomology.* On integral Morse cochains the orientation-change isomorphisms compose
+  with the sign reversals, and they intertwine the two cup products
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseCochainCupProduct_comp_signReversal`). Hence
+  the maps they induce on cohomology carry the cup product for $`\mathfrak{o}_0`, $`\mathfrak{o}_1`
+  and $`\mathfrak{o}_2` to that for $`\mathfrak{o}_0'`, $`\mathfrak{o}_1'` and $`\mathfrak{o}_2'`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.homologyMap_signedMorseCohomologyCupProduct`).
+* *The unit.* The augmentation for $`\mathfrak{o}'` is that for $`\mathfrak{o}` composed with the
+  sign reversal on the reversal set
+  ({name}`TauCeti.MorseOrientation.signedMorseAugmentation_eq_comp_signReversal`), so the
+  orientation-change isomorphism sends the unit cocycle for $`\mathfrak{o}` to that for
+  $`\mathfrak{o}'` ({forward}`TauCeti.MorseOrientation.signedMorseCochainUnit_comp_signReversal`)
+  and the unit class for $`\mathfrak{o}` to that for $`\mathfrak{o}'`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_signedMorseCohomologyUnit`).
 
 That the diagonal is a chain map, which needs the oriented ends of the one-dimensional spaces of
 Y-flow lines, remains a hypothesis, as in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology`.
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Cohomology`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedMorseDiagonalCoeff_reversalSet`, `signedMorseDiagonalMap_eq_signReversal_comp`,
-  `signedMorseCupProduct_eq_signReversal_comp`: the diagonal and the cup product for two choices
-  of orientation data.
-* `signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq`: whether the diagonal is a chain map
-  does not depend on the orientation data.
-* `homologyMap_signedMorseCohomologyCupProduct`: the orientation-change isomorphisms carry the cup
-  product on cohomology for one choice of orientation data to that for another.
-* `IsMorseSmale.homologyMap_signedMorseCohomologyUnit`: they carry the unit class to the unit
-  class.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalCoeff_reversalSet)}`signedMorseDiagonalCoeff_reversalSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_eq_signReversal_comp)}`signedMorseDiagonalMap_eq_signReversal_comp`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseCupProduct_eq_signReversal_comp)}`signedMorseCupProduct_eq_signReversal_comp`:
+  the diagonal and the cup product for two choices of orientation data.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq)}`signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq`:
+  whether the diagonal is a chain map does not depend on the orientation data.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_signedMorseCohomologyCupProduct)}`homologyMap_signedMorseCohomologyCupProduct`:
+  the orientation-change isomorphisms carry the cup product on cohomology for one choice of
+  orientation data to that for another.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_signedMorseCohomologyUnit)}`IsMorseSmale.homologyMap_signedMorseCohomologyUnit`:
+  they carry the unit class to the unit class.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and signed counts) and §3 (Morse
   cohomology).
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 (the cup product on Morse
   cohomology induced by the Y-shaped flow trees, and its unit).
 -/
@@ -105,7 +112,7 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
 include hf₀
 
-/-- **Transporting orientation data keeps the coefficients of the integral Morse diagonal**: the
+/-- *Transporting orientation data keeps the coefficients of the integral Morse diagonal*: the
 signed counts of Y-flow lines do not depend on the Morse charts, once the orientations are carried
 along the changes of negative coordinates. -/
 @[simp]
@@ -123,10 +130,11 @@ theorem signedMorseDiagonalCoeff_transport (p : criticalPoints 𝓘(ℝ, E) f₀
       (𝔬₂.coord_mfderiv_chart r) (𝔬₂'.coord_mfderiv_chart r) hf₀ _ _ _ hpqr
   · simp [hpqr]
 
-/-- **Changing the orientation data changes the signs of the coefficients of the integral Morse
-diagonal.** For orientation data `𝔬ᵢ` and `𝔬ᵢ'` of `(fᵢ, Xᵢ)`, the coefficient of `q ⊗ r` in the
-image of `p` for `𝔬₀'`, `𝔬₁'` and `𝔬₂'` is the coefficient for `𝔬₀`, `𝔬₁` and `𝔬₂` multiplied by
-`-1` for each of `p`, `q` and `r` in the corresponding reversal set. -/
+/-- *Changing the orientation data changes the signs of the coefficients of the integral Morse
+diagonal.* For orientation data $`\mathfrak{o}_i` and $`\mathfrak{o}_i'` of $`(f_i, X_i)`, the
+coefficient of $`q \otimes r` in the image of {lean}`p` for {lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'`
+is the coefficient for {lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂` multiplied by $`-1` for each of
+{lean}`p`, {lean}`q` and {lean}`r` in the corresponding reversal set. -/
 theorem signedMorseDiagonalCoeff_reversalSet [DecidablePred (· ∈ 𝔬₀.reversalSet 𝔬₀')]
     [DecidablePred (· ∈ 𝔬₁.reversalSet 𝔬₁')] [DecidablePred (· ∈ 𝔬₂.reversalSet 𝔬₂')]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
@@ -145,7 +153,7 @@ theorem signedMorseDiagonalCoeff_reversalSet [DecidablePred (· ∈ 𝔬₀.reve
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (R : Type*) [CommRing R]
 
-/-- **Transporting orientation data keeps the integral Morse diagonal.** -/
+/-- *Transporting orientation data keeps the integral Morse diagonal.* -/
 @[simp]
 theorem signedMorseDiagonalMap_transport :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ (𝔬₀.transport 𝔬₀') (𝔬₁.transport 𝔬₁')
@@ -157,11 +165,12 @@ theorem signedMorseDiagonalMap_transport :
         finsuppTensorFinsupp'_signedMorseDiagonalMap_single_apply,
         signedMorseDiagonalCoeff_transport hf₀]
 
-/-- **Changing the orientation data conjugates the integral Morse diagonal.** For orientation data
-`𝔬ᵢ` and `𝔬ᵢ'` of `(fᵢ, Xᵢ)`, the integral Morse diagonal for `𝔬₀'`, `𝔬₁'` and `𝔬₂'` is the
-diagonal for `𝔬₀`, `𝔬₁` and `𝔬₂` composed with the involution `Finsupp.signReversal` on the
-reversal set of `𝔬₀` and `𝔬₀'` before it, and with the tensor product of the involutions on the
-reversal sets of `𝔬₁` and `𝔬₁'` and of `𝔬₂` and `𝔬₂'` after it. -/
+/-- *Changing the orientation data conjugates the integral Morse diagonal.* For orientation data
+$`\mathfrak{o}_i` and $`\mathfrak{o}_i'` of $`(f_i, X_i)`, the integral Morse diagonal for
+{lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'` is the diagonal for {lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂`
+composed with the involution {name}`Finsupp.signReversal` on the reversal set of {lean}`𝔬₀` and
+{lean}`𝔬₀'` before it, and with the tensor product of the involutions on the reversal sets of
+{lean}`𝔬₁` and {lean}`𝔬₁'` and of {lean}`𝔬₂` and {lean}`𝔬₂'` after it. -/
 theorem signedMorseDiagonalMap_eq_signReversal_comp [DecidablePred (· ∈ 𝔬₀.reversalSet 𝔬₀')]
     [DecidablePred (· ∈ 𝔬₁.reversalSet 𝔬₁')] [DecidablePred (· ∈ 𝔬₂.reversalSet 𝔬₂')] :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀' 𝔬₁' 𝔬₂' hf₁ hf₂ R =
@@ -176,11 +185,12 @@ theorem signedMorseDiagonalMap_eq_signReversal_comp [DecidablePred (· ∈ 𝔬�
     MorseOrientation.transport_reverse_reversalSet, MorseOrientation.transport_reverse_reversalSet,
     signedMorseDiagonalMap_transport hf₀] at h
 
-/-- **Changing the orientation data changes the cup product by sign reversals.** For orientation
-data `𝔬ᵢ` and `𝔬ᵢ'` of `(fᵢ, Xᵢ)`, the cup product of `a` and `b` for `𝔬₀'`, `𝔬₁'` and `𝔬₂'` is the
-cup product, for `𝔬₀`, `𝔬₁` and `𝔬₂`, of `a` and `b` composed with the involutions
-`Finsupp.signReversal` on the reversal sets of `𝔬₁` and `𝔬₁'` and of `𝔬₂` and `𝔬₂'`, composed with
-the involution on the reversal set of `𝔬₀` and `𝔬₀'`. -/
+/-- *Changing the orientation data changes the cup product by sign reversals.* For orientation data
+$`\mathfrak{o}_i` and $`\mathfrak{o}_i'` of $`(f_i, X_i)`, the cup product of {lean}`a` and
+{lean}`b` for {lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'` is the cup product, for {lean}`𝔬₀`,
+{lean}`𝔬₁` and {lean}`𝔬₂`, of {lean}`a` and {lean}`b` composed with the involutions
+{name}`Finsupp.signReversal` on the reversal sets of {lean}`𝔬₁` and {lean}`𝔬₁'` and of {lean}`𝔬₂`
+and {lean}`𝔬₂'`, composed with the involution on the reversal set of {lean}`𝔬₀` and {lean}`𝔬₀'`. -/
 theorem signedMorseCupProduct_eq_signReversal_comp [DecidablePred (· ∈ 𝔬₀.reversalSet 𝔬₀')]
     [DecidablePred (· ∈ 𝔬₁.reversalSet 𝔬₁')] [DecidablePred (· ∈ 𝔬₂.reversalSet 𝔬₂')]
     (a : (criticalPoints 𝓘(ℝ, E) f₁ →₀ R) →ₗ[R] R)
@@ -195,10 +205,12 @@ theorem signedMorseCupProduct_eq_signReversal_comp [DecidablePred (· ∈ 𝔬�
     TensorProduct.map_comp]
   simp only [LinearMap.comp_assoc]
 
-/-- **Whether the integral Morse diagonal is a chain map does not depend on the orientation data.**
-For orientation data `𝔬ᵢ` and `𝔬ᵢ'` of `(fᵢ, Xᵢ)`, the diagonal for `𝔬₀'`, `𝔬₁'` and `𝔬₂'`
-satisfies `Δ ∘ ∂₀ = (∂₁ ⊗ 1 + ε₁ ⊗ ∂₂) ∘ Δ`, for the Koszul sign `ε₁ : q ↦ (-1) ^ ind q • q`,
-exactly when the diagonal for `𝔬₀`, `𝔬₁` and `𝔬₂` does. -/
+/-- *Whether the integral Morse diagonal is a chain map does not depend on the orientation data.*
+For orientation data $`\mathfrak{o}_i` and $`\mathfrak{o}_i'` of $`(f_i, X_i)`, the diagonal for
+{lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'` satisfies
+$`\Delta \circ \partial_0 = (\partial_1 \otimes 1 + \varepsilon_1 \otimes \partial_2) \circ \Delta`,
+for the Koszul sign $`\varepsilon_1 : q \mapsto (-1)^{\operatorname{ind}(q)} \cdot q`, exactly when
+the diagonal for {lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂` does. -/
 theorem signedMorseDiagonalMap_comp_signedMorseBoundary_eq_iff_eq :
     hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀' 𝔬₁' 𝔬₂' hf₁ hf₂ R ∘ₗ
           hX₀.signedMorseBoundary 𝔬₀' hf₀ R =
@@ -269,11 +281,13 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   [DecidablePred (· ∈ 𝔬₁.reversalSet 𝔬₁')] [DecidablePred (· ∈ 𝔬₂.reversalSet 𝔬₂')]
 
 include hf₀ in
-/-- **Changing the orientation data changes the cup product of cochains by sign reversals.** For
-orientation data `𝔬ᵢ` and `𝔬ᵢ'` of `(fᵢ, Xᵢ)`, the cup product for `𝔬₀'`, `𝔬₁'` and `𝔬₂'` of
-integral cochains `a` and `b` composed with the sign reversals of the integral chains on the
-reversal sets of `𝔬₁` and `𝔬₁'` and of `𝔬₂` and `𝔬₂'` is the cup product of `a` and `b` for `𝔬₀`,
-`𝔬₁` and `𝔬₂`, composed with the sign reversal on the reversal set of `𝔬₀` and `𝔬₀'`. -/
+/-- *Changing the orientation data changes the cup product of cochains by sign reversals.* For
+orientation data $`\mathfrak{o}_i` and $`\mathfrak{o}_i'` of $`(f_i, X_i)`, the cup product for
+{lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'` of integral cochains {lean}`a` and {lean}`b` composed with
+the sign reversals of the integral chains on the reversal sets of {lean}`𝔬₁` and {lean}`𝔬₁'` and of
+{lean}`𝔬₂` and {lean}`𝔬₂'` is the cup product of {lean}`a` and {lean}`b` for {lean}`𝔬₀`, {lean}`𝔬₁`
+and {lean}`𝔬₂`, composed with the sign reversal on the reversal set of {lean}`𝔬₀` and {lean}`𝔬₀'`.
+-/
 theorem signedMorseCochainCupProduct_comp_signReversal {i j n : ℕ} (hn : i + j = n)
     (a : ({q : criticalPoints 𝓘(ℝ, E) f₁ // manifoldMorseIndex 𝓘(ℝ, E) f₁ q = i} →₀ ℤ) →ₗ[ℤ] R)
     (b : ({r : criticalPoints 𝓘(ℝ, E) f₂ // manifoldMorseIndex 𝓘(ℝ, E) f₂ r = j} →₀ ℤ) →ₗ[ℤ] R) :
@@ -312,11 +326,11 @@ variable
       hX₀.signedMorseDiagonalMap hX₁ hX₂ 𝔬₀' 𝔬₁' 𝔬₂' hf₁ hf₂ R)
   (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (h₂ : hX₂.IsMorseSmale)
 
-/-- **The integral Morse cup product on cohomology does not depend on the orientation data.** The
+/-- *The integral Morse cup product on cohomology does not depend on the orientation data.* The
 orientation-change isomorphisms of the integral Morse cochain complexes
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexOrientationIso`) induce on
-cohomology maps that carry the cup product for `𝔬₀`, `𝔬₁` and `𝔬₂` to the cup product for `𝔬₀'`,
-`𝔬₁'` and `𝔬₂'`. -/
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplexOrientationIso`)
+induce on cohomology maps that carry the cup product for {lean}`𝔬₀`, {lean}`𝔬₁` and {lean}`𝔬₂` to
+the cup product for {lean}`𝔬₀'`, {lean}`𝔬₁'` and {lean}`𝔬₂'`. -/
 theorem homologyMap_signedMorseCohomologyCupProduct {i j n : ℕ} (hn : i + j = n)
     (α : (h₁.signedMorseCochainComplex 𝔬₁ hf₁ R).homology i)
     (β : (h₂.signedMorseCochainComplex 𝔬₂ hf₂ R).homology j) :
@@ -352,8 +366,8 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} (𝔬 �
   (R : Type v) [CommRing R] [DecidablePred (· ∈ 𝔬.reversalSet 𝔬')]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **Changing the orientation data changes the unit cocycle by the sign reversal** of the integral
-chains of index `0` on the reversal set. -/
+/-- *Changing the orientation data changes the unit cocycle by the sign reversal* of the integral
+chains of index $`0` on the reversal set. -/
 theorem signedMorseCochainUnit_comp_signReversal :
     𝔬.signedMorseCochainUnit R ∘ₗ (Finsupp.signReversal ℤ
         {p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = 0} |
@@ -371,9 +385,9 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {hX : IsA
   (h : hX.IsMorseSmale) {𝔬 𝔬' : MorseOrientation f X} {hf : IsMorse 𝓘(ℝ, E) f}
   {R : Type v} [CommRing R] [DecidablePred (· ∈ 𝔬.reversalSet 𝔬')]
 
-/-- **The unit class does not depend on the orientation data**: the map induced on cohomology by
+/-- *The unit class does not depend on the orientation data*: the map induced on cohomology by
 the orientation-change isomorphism of the integral Morse cochain complexes sends the unit class
-for `𝔬` to the unit class for `𝔬'`. -/
+for {lean}`𝔬` to the unit class for {lean}`𝔬'`. -/
 @[simp]
 theorem homologyMap_signedMorseCohomologyUnit :
     (HomologicalComplex.homologyMap (h.signedMorseCochainComplexOrientationIso 𝔬 𝔬' hf R).hom

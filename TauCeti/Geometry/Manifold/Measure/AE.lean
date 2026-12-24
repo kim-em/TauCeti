@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Geometry.Manifold.Measure
 public import Mathlib.Order.Filter.CountableInter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost-everywhere filter on a manifold
 
-A property holds almost everywhere on a manifold `M` when the set where it fails is chartwise null
-(`TauCeti.IsNullSet`). This file packages these sets as a filter `TauCeti.Manifold.ae I M`, with
-the countable intersection property. Like `TauCeti.IsNullSet`, the filter needs no metric, no
-measurable structure on `M` and no choice of Haar measure on the model.
+A property holds almost everywhere on a manifold $`M` when the set where it fails is chartwise null
+({name}`TauCeti.IsNullSet`). This file packages these sets as a filter
+{forward}`TauCeti.Manifold.ae` for $`I` and $`M`, with the countable intersection property. Like
+{name}`TauCeti.IsNullSet`, the filter needs no metric, no measurable structure on $`M` and no choice
+of Haar measure on the model.
 
 With a finite-dimensional model, sets in the filter are dense, so continuous maps to a Hausdorff
 space that agree almost everywhere are equal. Reading the filter in charts of the maximal atlas is
-in `TauCeti.Geometry.Manifold.Measure.Atlas`.
+in {module -checked}`TauCeti.Geometry.Manifold.Measure.Atlas`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.ae I M`: the filter of subsets of `M` with null complement.
-* `TauCeti.Manifold.ae_eq_iff_forall_measure_eq_zero_iff`: a measure on `M` has
-  `TauCeti.Manifold.ae I M` as its almost-everywhere filter exactly when its null sets are the
-  chartwise null sets.
-* `TauCeti.Manifold.dense_of_mem_ae`, `TauCeti.Manifold.eq_of_ae_eq`: with a finite-dimensional
-  model, sets in the filter are dense, and continuous maps agreeing almost everywhere are equal.
+* {forward}`TauCeti.Manifold.ae` for $`I` and $`M`: the filter of subsets of $`M` with null
+  complement.
+* {forward}`TauCeti.Manifold.ae_eq_iff_forall_measure_eq_zero_iff`: a measure on $`M` has
+  {forward}`TauCeti.Manifold.ae` for $`I` and $`M` as its almost-everywhere filter exactly when its
+  null sets are the chartwise null sets.
+* {forward}`TauCeti.Manifold.dense_of_mem_ae`, {forward}`TauCeti.Manifold.eq_of_ae_eq`: with a
+  finite-dimensional model, sets in the filter are dense, and continuous maps agreeing almost
+  everywhere are equal.
 -/
 
 public section
@@ -88,7 +94,7 @@ theorem eq_of_ae_eq [FiniteDimensional ℝ E] {Y : Type*} [TopologicalSpace Y] [
     {f g : M → Y} (h : f =ᶠ[ae I M] g) (hf : Continuous f) (hg : Continuous g) : f = g :=
   hf.ext_on (dense_of_mem_ae h) hg fun _ hx ↦ hx
 
-/-- A measure on `M` has the manifold almost-everywhere filter as its almost-everywhere filter
+/-- A measure on {lean}`M` has the manifold almost-everywhere filter as its almost-everywhere filter
 exactly when its null sets are the chartwise null sets. -/
 theorem ae_eq_iff_forall_measure_eq_zero_iff [MeasurableSpace M] {μ : MeasureTheory.Measure M} :
     MeasureTheory.ae μ = ae I M ↔ ∀ s : Set M, μ s = 0 ↔ IsNullSet I s := by

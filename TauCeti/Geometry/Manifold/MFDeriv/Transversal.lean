@@ -8,33 +8,37 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedded images meet transverse affine subspaces in isolated points
 
-Let `f : M → E'` be a topological embedding of a real or complex manifold into a
-finite-dimensional normed space, and let `S ⊆ E'` be a linear subspace meeting the image of the
-derivative of `f` at `x` only in `0`, and only through `0`: `df_x(v) ∈ S` forces `v = 0`. Then,
-near `f(x)`, the image of `f` meets the affine subspace `f(x) + S` only at `f(x)`
-(`Topology.IsEmbedding.eventually_eq_of_sub_mem`).
+Let $`f : M \to E'` be a topological embedding of a real or complex manifold into a
+finite-dimensional normed space, and let $`S \subseteq E'` be a linear subspace meeting the image of
+the derivative of $`f` at $`x` only in $`0`, and only through $`0`: $`df_x(v) \in S` forces
+$`v = 0`. Then, near $`f(x)`, the image of $`f` meets the affine subspace $`f(x) + S` only at
+$`f(x)` ({forward}`Topology.IsEmbedding.eventually_eq_of_sub_mem`).
 
-Composed with a linear map `r` with kernel `S`, the map `r ∘ f` has injective derivative at `x`,
-so `x` is isolated in its fibre (`TauCeti.eventually_ne_of_mfderiv_injective`); as `f` is an
-embedding, the points of its image near `f(x)` are images of points near `x`. If `f` is not
-differentiable at `x`, its derivative there is `0` by convention, and the hypothesis on `S` forces
-the model space, hence `M` near `x`, to be a point. The manifold may have boundary or corners.
+Composed with a linear map $`r` with kernel $`S`, the map $`r \circ f` has injective derivative at
+$`x`, so $`x` is isolated in its fibre ({name}`TauCeti.eventually_ne_of_mfderiv_injective`); as $`f`
+is an embedding, the points of its image near $`f(x)` are images of points near $`x`. If $`f` is not
+differentiable at $`x`, its derivative there is $`0` by convention, and the hypothesis on $`S`
+forces the model space, hence $`M` near $`x`, to be a point. The manifold may have boundary or
+corners.
 
 The embedding hypothesis cannot be dropped: an injectively immersed open curve in the plane shaped
-like the digit `6`, whose end runs into a point of its loop along the normal line there, meets that
-normal line at points arbitrarily close to the point. Nor can the finite dimension of `E'`: a
-smooth embedded curve `t ↦ t e₀ + ∑ₖ bₖ(t) eₖ` in `ℓ²`, with bumps `bₖ` supported near points
-`tₖ → 0`, meets the non-closed span `S` of the vectors `f(tₖ) - f(0)` at every `f(tₖ)`, although
-`S` does not contain the velocity `e₀`.
+like the digit $`6`, whose end runs into a point of its loop along the normal line there, meets that
+normal line at points arbitrarily close to the point. Nor can the finite dimension of $`E'`: a
+smooth embedded curve $`t \mapsto t e_0 + \sum_k b_k(t) e_k` in $`\mathcal{l}^2`, with bumps $`b_k`
+supported near points $`t_k \to 0`, meets the non-closed span $`S` of the vectors $`f(t_k) - f(0)`
+at every $`f(t_k)`, although $`S` does not contain the velocity $`e_0`.
 
 ## Main results
 
-* `Topology.IsEmbedding.eventually_eq_of_sub_mem`: an embedded image meets a transverse affine
-  subspace through one of its points only at that point, near it.
+* {forward}`Topology.IsEmbedding.eventually_eq_of_sub_mem`: an embedded image meets a transverse
+  affine subspace through one of its points only at that point, near it.
 -/
 
 public section
@@ -49,10 +53,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜
   [FiniteDimensional 𝕜 E'] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace M] [ChartedSpace H M] {f : M → E'} {x : M}
 
-/-- **An embedded image meets a transverse affine subspace in an isolated point.** Let `f` be a
+/-- *An embedded image meets a transverse affine subspace in an isolated point.* Let {lean}`f` be a
 topological embedding of a real or complex manifold into a finite-dimensional normed space, and let
-`S` be a subspace such that `df_x(v) ∈ S` only for `v = 0`. Then the points `y` of the image of
-`f` near `f x` with `y - f x ∈ S` are just `f x`. -/
+{lean}`S` be a subspace such that $`df_x(v) \in S` only for $`v = 0`. Then the points $`y` of the
+image of {lean}`f` near {lean}`f x` with $`y - f x \in S` are just {lean}`f x`. -/
 theorem eventually_eq_of_sub_mem (hf : IsEmbedding f) {S : Submodule 𝕜 E'}
     (hS : ∀ v, mvfderiv I f x v ∈ S → v = 0) :
     ∀ᶠ y in 𝓝 (f x), y ∈ range f → y - f x ∈ S → y = f x := by

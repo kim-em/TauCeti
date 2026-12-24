@@ -9,50 +9,55 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology
 public import TauCeti.Topology.VectorBundle.Orientation.TwistedHomology.Basic
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology across a Morse–Bott level in the degree of the index
 
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on the level
-`f = c`, with Morse index `r` along it, and let `g` be a smooth fibre metric on its normal bundle.
-The negative normal spaces relative to `g` form a real vector bundle `ν⁻ → S` of rank `r`, the
-negative normal bundle. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all its
-critical points lie on `i`. Bott's theorem identifies the relative homology across the level with
-the homology of `S` shifted by the index and twisted by the orientation local system `o(ν⁻)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`): over every commutative ring `K`,
-`Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K) ≅ Hₚ(S; o(ν⁻) ⊗ K)`
-(`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology`). This file treats the degrees up to
-the index:
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function $`f` on the level
+$`f = c`, with Morse index $`r` along it, and let $`g` be a smooth fibre metric on its normal
+bundle. The negative normal spaces relative to $`g` form a real vector bundle $`\nu^- \to S` of rank
+$`r`, the negative normal bundle. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact
+and all its critical points lie on $`i`. Bott's theorem identifies the relative homology across the
+level with the homology of $`S` shifted by the index and twisted by the orientation local system
+$`o(\nu^-)` ({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`): over every commutative
+ring $`K`, $`H_{r+p}(\{f \le b\}, \{f \le a\}; K) \cong H_p(S; o(\nu^-) \otimes K)`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_twistedHomology)}`nonempty_singularHomology_sublevelPair_iso_twistedHomology`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology`). This file treats the degrees
+up to the index:
 
 * below the index the relative homology vanishes, with coefficients in any abelian category with
-  coproducts (`isZero_singularHomology_sublevelPair_of_lt`), since the homology of the Thom pair
-  `(ν⁻, ν⁻₀)` vanishes below the rank over the compact base `S`
-  (`TauCeti.isZero_singularHomology_thomPair_of_compactSpace`);
-* in the degree of the index the relative homology is `H₀(S; o(ν⁻) ⊗ K)`.
+  coproducts
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isZero_singularHomology_sublevelPair_of_lt)}`isZero_singularHomology_sublevelPair_of_lt`),
+  since the homology of the Thom pair $`(\nu^-, \nu^-_0)` vanishes below the rank over the compact
+  base $`S` ({name}`TauCeti.isZero_singularHomology_thomPair_of_compactSpace`);
+* in the degree of the index the relative homology is $`H_0(S; o(\nu^-) \otimes K)`.
 
-For a connected critical submanifold the group `H₀(S; o(ν⁻) ⊗ K)` is `K` when `ν⁻` is orientable
-and `K ⧸ 2K` when it is not, so the relative homology across the level in the degree of the index
-detects the orientability of the negative normal bundle:
+For a connected critical submanifold the group $`H_0(S; o(\nu^-) \otimes K)` is $`K` when $`\nu^-`
+is orientable and $`K / 2K` when it is not, so the relative homology across the level in the degree
+of the index detects the orientability of the negative normal bundle:
 
-* if `2 ≠ 0` in `K`, `Hᵣ({f ≤ b}, {f ≤ a}; K) ≅ K` exactly when `ν⁻` is orientable
-  (`nonempty_vectorBundleOrientation_iff_nonempty_singularHomology_sublevelPair_linearEquiv`);
-* `Hᵣ({f ≤ b}, {f ≤ a}; K) ≅ K ⧸ 2K` when it is not
-  (`nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two`).
+* if $`2 \ne 0` in $`K`, $`H_r(\{f \le b\}, \{f \le a\}; K) \cong K` exactly when $`\nu^-` is
+  orientable
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_vectorBundleOrientation_iff_nonempty_singularHomology_sublevelPair_linearEquiv)}`nonempty_vectorBundleOrientation_iff_nonempty_singularHomology_sublevelPair_linearEquiv`);
+* $`H_r(\{f \le b\}, \{f \le a\}; K) \cong K / 2K` when it is not
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two)}`nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two`).
 
-For instance, with `K = ℤ`, a critical circle of index one whose negative normal bundle is a
-Möbius line contributes `ℤ/2` in degree one, not the group `H₀(S¹; ℤ) = ℤ` that constant
-coefficients would give.
+For instance, with $`K = \mathbb{Z}`, a critical circle of index one whose negative normal bundle is
+a Möbius line contributes $`\mathbb{Z}/2` in degree one, not the group
+$`H_0(S^1; \mathbb{Z}) = \mathbb{Z}` that constant coefficients would give.
 
 The manifolds and the ring lie in any one universe.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 and §12.
 -/
 
@@ -80,12 +85,12 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hcrit : criticalPoints I f ∩ f ⁻¹' Icc a b ⊆ range i)
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **Across a Morse–Bott level the relative homology vanishes below the index.** Let
-`i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, with `f = c` along `i` and Morse
-index `r` at every point of `i`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and
-all its critical points lie on `i`. Then `Hₖ({f ≤ b}, {f ≤ a}) = 0` for `k < r`, with coefficients
-in any abelian category with coproducts. -/
+/-- *Across a Morse–Bott level the relative homology vanishes below the index.* Let $`i : S \to M`
+be a nondegenerate critical submanifold of a smooth function {lean}`f` on a Hausdorff,
+second-countable, finite-dimensional, boundaryless manifold, with $`f = c` along {lean}`i` and Morse
+index {lean}`r` at every point of {lean}`i`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]`
+is compact and all its critical points lie on {lean}`i`. Then $`H_k(\{f \le b\}, \{f \le a\}) = 0`
+for $`k < r`, with coefficients in any abelian category with coproducts. -/
 theorem isZero_singularHomology_sublevelPair_of_lt {r : ℕ}
     (hr : ∀ s, manifoldMorseIndex I f (i s) = r)
     {C : Type*} [Category C] [Abelian C] [HasCoproducts.{u} C] (R : C) {k : ℕ} (hk : k < r) :
@@ -128,12 +133,13 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
     ContMDiffRiemannianMetric J ∞ P fun s ↦ i.isImmersion.NormalSpace s hn)
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **The homology across a connected Morse–Bott level detects the orientability of the negative
-normal bundle.** Under the hypotheses of
-`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, with `S` connected and the negative
-normal bundle `ν⁻` of rank `r`, let `K` be a commutative ring in which `2 ≠ 0`, for instance `ℤ`.
-Then the relative homology `Hᵣ({f ≤ b}, {f ≤ a}; K)` in the degree of the index is isomorphic to
-`K` exactly when `ν⁻` is orientable. -/
+/-- *The homology across a connected Morse–Bott level detects the orientability of the negative
+normal bundle.* Under the hypotheses of
+{name}`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, with {lean}`S` connected and the
+negative normal bundle $`\nu^-` of rank {lean}`r`, let {lean}`K` be a commutative ring in which
+$`2 \ne 0`, for instance $`\mathbb{Z}`. Then the relative homology
+$`H_r(\{f \le b\}, \{f \le a\}; K)` in the degree of the index is isomorphic to {lean}`K` exactly
+when $`\nu^-` is orientable. -/
 theorem nonempty_vectorBundleOrientation_iff_nonempty_singularHomology_sublevelPair_linearEquiv
     [ConnectedSpace S] {r : ℕ}
     (hV : letI := i.normalSpaceFiberBundle hn hdim
@@ -162,11 +168,12 @@ theorem nonempty_vectorBundleOrientation_iff_nonempty_singularHomology_sublevelP
   exact ⟨fun ⟨φ⟩ ↦ ⟨e.toLinearEquiv ≪≫ₗ φ⟩, fun ⟨φ⟩ ↦ ⟨e.symm.toLinearEquiv ≪≫ₗ φ⟩⟩
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **Across a connected Morse–Bott level with non-orientable negative normal bundle the homology
-in the degree of the index is `K ⧸ 2K`.** Under the hypotheses of
-`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, with `S` connected and the negative
-normal bundle `ν⁻` of rank `r` not orientable, `Hᵣ({f ≤ b}, {f ≤ a}; K) ≅ K ⧸ 2K` for every
-commutative ring `K`; for `K = ℤ` this is `ℤ/2`. -/
+/-- *Across a connected Morse–Bott level with non-orientable negative normal bundle the homology in
+the degree of the index is $`K / 2K`.* Under the hypotheses of
+{name}`nonempty_singularHomology_sublevelPair_iso_twistedHomology`, with {lean}`S` connected and the
+negative normal bundle $`\nu^-` of rank {lean}`r` not orientable,
+$`H_r(\{f \le b\}, \{f \le a\}; K) \cong K / 2K` for every commutative ring {lean}`K`; for
+$`K = \mathbb{Z}` this is $`\mathbb{Z}/2`. -/
 theorem nonempty_singularHomology_sublevelPair_linearEquiv_quotient_two [ConnectedSpace S]
     {r : ℕ}
     (hV : letI := i.normalSpaceFiberBundle hn hdim

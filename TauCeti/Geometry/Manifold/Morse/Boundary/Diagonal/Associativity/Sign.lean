@@ -11,116 +11,135 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 public import TauCeti.LinearAlgebra.Orientation.LinearMapSign
 public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of rigid metric flow trees
 
-Let `f₀`, `f₁`, `f₂`, `f₃`, `g` and `g'` be Morse functions on a compact boundaryless manifold
-`M`, with pseudo-gradients `X₀`, `X₁`, `X₂`, `X₃`, `Y` and `Y'` adapted to them. The associativity
-homotopy of the Morse cup product counts the metric flow trees with one root and three leaves from
-a critical point `p` of `f₀` to critical points `q`, `r` and `s` of `f₁`, `f₂` and `f₃`, recorded
-by their signed internal length `t` and their root vertex `v`: the points `(t, v)` of the tree
-slice `TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`. For `t < 0` the internal edge is a
-trajectory of `Y` carrying the leaves to `q` and `r`, and for `t > 0` a trajectory of `Y'` carrying
-the leaves to `r` and `s`. The mod-two associativity homotopy (`TauCeti.morseTreeHomotopy`) counts
-the rigid trees, those with `ind p + 1 = ind q + ind r + ind s`, modulo two. This file counts them
-with signs, which is what the associativity homotopy over `ℤ`
-(`TauCeti.signedMorseTreeHomotopy`) needs.
+Let $`f_0`, $`f_1`, $`f_2`, $`f_3`, $`g` and $`g'` be Morse functions on a compact boundaryless
+manifold $`M`, with pseudo-gradients $`X_0`, $`X_1`, $`X_2`, $`X_3`, $`Y` and $`Y'` adapted to them.
+The associativity homotopy of the Morse cup product counts the metric flow trees with one root and
+three leaves from a critical point $`p` of $`f_0` to critical points $`q`, $`r` and $`s` of $`f_1`,
+$`f_2` and $`f_3`, recorded by their signed internal length $`t` and their root vertex $`v`: the
+points $`(t, v)` of the tree slice {name}`TauCeti.IsAdaptedPseudoGradient.morseTreeSlice`. For
+$`t < 0` the internal edge is a trajectory of $`Y` carrying the leaves to $`q` and $`r`, and for
+$`t > 0` a trajectory of $`Y'` carrying the leaves to $`r` and $`s`. The mod-two associativity
+homotopy ({name}`TauCeti.morseTreeHomotopy`) counts the rigid trees, those with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+modulo two. This file counts them with signs, which is what the associativity homotopy over
+$`\mathbb{Z}` ({name}`TauCeti.signedMorseTreeHomotopy`) needs.
 
 The signs come from orientations of the unstable manifolds at the four critical points, as for the
-Y-flow lines of the integral Morse diagonal (`TauCeti.IsAdaptedPseudoGradient.morseYSign`) and the
-rigid points of a one-parameter family of pairs
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`). Fix Morse charts `φp`, `φq`, `φr` and
-`φs` at `p`, `q`, `r` and `s`, in which the pseudo-gradients are linear, and orientations `o₀`,
-`o₁`, `o₂` and `o₃` of their spaces `Vp`, `Vq`, `Vr` and `Vs` of coordinates of negative weight.
-Write `Fp = hX₀.unstableFrame φp v` for the unstable frame of `W^u_{X₀}(p)` at the root vertex, and
-`Nq`, `Nr`, `Ns` for the normal coordinates of the stable manifolds of the leaves, each taken at the
-vertex at which its leaf starts. The tree map `Φ` carries the root vertex to the inner vertex:
-`Φ (t, v) = Φ_Y^{-t}(v)` for the first shape and `Φ (t, v) = Φ_{Y'}^t(v)` for the second. The
-**comparison map** (`TauCeti.IsAdaptedPseudoGradient.morseTreeComparison`)
+Y-flow lines of the integral Morse diagonal
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Signed.Basic")}`TauCeti.IsAdaptedPseudoGradient.morseYSign`)
+and the rigid points of a one-parameter family of pairs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedDigonHomotopy")}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`).
+Fix Morse charts $`\varphi_p`, $`\varphi_q`, $`\varphi_r` and $`\varphi_s` at $`p`, $`q`, $`r` and
+$`s`, in which the pseudo-gradients are linear, and orientations $`o_0`, $`o_1`, $`o_2` and $`o_3`
+of their spaces $`V_p`, $`V_q`, $`V_r` and $`V_s` of coordinates of negative weight. Write
+$`F_p = \operatorname{unstableFrame}(\varphi_p, v)` (the unstable frame of $`X_0`) for the unstable
+frame of $`W^u_{X_0}(p)` at the root vertex, and $`N_q`, $`N_r`, $`N_s` for the normal coordinates
+of the stable manifolds of the leaves, each taken at the vertex at which its leaf starts. The tree
+map $`\Phi` carries the root vertex to the inner vertex: $`\Phi (t, v) = \Phi_Y^{-t}(v)` for the
+first shape and $`\Phi (t, v) = \Phi_{Y'}^t(v)` for the second. The *comparison map*
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseTreeComparison`)
 
-`ℝ × Vp → Vq × Vr × Vs`
+$`\mathbb{R} \times V_p \to V_q \times V_r \times V_s`
 
-sends a velocity `τ` of the signed length and a vector `w` of `Vp` to the normal coordinates of the
-three leaves of the variation `(τ, Fp w)` of the tree:
+sends a velocity $`\tau` of the signed length and a vector $`w` of $`V_p` to the normal coordinates
+of the three leaves of the variation $`(\tau, F_p(w))` of the tree:
 
-* for `t < 0`, `(Nq (dΦ (τ, Fp w)), Nr (dΦ (τ, Fp w)), Ns (Fp w))`, with `Nq` and `Nr` at the inner
-  vertex `Φ_Y^{-t}(v)` and `Ns` at the root vertex `v`;
-* for `t ≥ 0`, `(Nq (Fp w), Nr (dΦ (τ, Fp w)), Ns (dΦ (τ, Fp w)))`, with `Nq` at the root vertex
-  `v` and `Nr` and `Ns` at the inner vertex `Φ_{Y'}^t(v)`.
+* for $`t < 0`, $`(N_q(d\Phi(\tau, F_p(w))), N_r(d\Phi(\tau, F_p(w))), N_s(F_p(w)))`, with $`N_q`
+  and $`N_r` at the inner vertex $`\Phi_Y^{-t}(v)` and $`N_s` at the root vertex $`v`;
+* for $`t \ge 0`, $`(N_q(F_p(w)), N_r(d\Phi(\tau, F_p(w))), N_s(d\Phi(\tau, F_p(w))))`, with $`N_q`
+  at the root vertex $`v` and $`N_r` and $`N_s` at the inner vertex $`\Phi_{Y'}^t(v)`.
 
 The signed length is the coordinate of the tree slice along both shapes, so the parameter direction
-has the same meaning on both sides of `t = 0`. When the data are Morse–Smale for trees
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`), the comparison map is onto at every tree of
-nonzero length (`IsMorseSmaleTree.surjective_morseTreeComparison`), and so an isomorphism at every
-rigid tree (`IsMorseSmaleTree.bijective_morseTreeComparison`), since rigid trees have nonzero
-length.
+has the same meaning on both sides of $`t = 0`. When the data are Morse–Smale for trees
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree`), the comparison map is onto at every tree
+of nonzero length
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.surjective_morseTreeComparison)}`IsMorseSmaleTree.surjective_morseTreeComparison`),
+and so an isomorphism at every rigid tree
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.bijective_morseTreeComparison)}`IsMorseSmaleTree.bijective_morseTreeComparison`),
+since rigid trees have nonzero length.
 
-The **sign** of a tree (`TauCeti.IsAdaptedPseudoGradient.morseTreeSign`) is the sign
-`Orientation.linearMapSign` of the comparison map, from the standard orientation of the line of
-signed lengths followed by `o₀`, to the ordered product orientation `o₁ × o₂ × o₃`: the parameter
-direction comes first, as for `TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`, and the
-leaves follow their order. The **signed count**
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeCount`) sums the signs over the tree slice. With
-this convention:
+The *sign* of a tree ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTreeSign`) is the sign
+{name}`Orientation.linearMapSign` of the comparison map, from the standard orientation of the line
+of signed lengths followed by $`o_0`, to the ordered product orientation
+$`o_1 \times o_2 \times o_3`: the parameter direction comes first, as for
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedDigonHomotopy")}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`,
+and the leaves follow their order. The *signed count*
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeCount`) sums the signs over the tree
+slice. With this convention:
 
-* every rigid tree of Morse–Smale data has sign `±1`
-  (`IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one`);
+* every rigid tree of Morse–Smale data has sign $`\pm1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one)}`IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one`);
 * reversing any one of the four orientations reverses every sign
-  (`TauCeti.IsAdaptedPseudoGradient.morseTreeSign_neg_root` and its analogues for the three
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTreeSign_neg_root` and its analogues for the three
   leaves);
 * on a finite rigid tree slice, the signed count is the number of trees modulo two
-  (`IsMorseSmaleTree.intCast_signedMorseTreeCount`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.intCast_signedMorseTreeCount)}`IsMorseSmaleTree.intCast_signedMorseTreeCount`).
 
-**The integral associativity homotopy.** Given orientation data `𝔬₀`, `𝔬₁`, `𝔬₂` and `𝔬₃`
-(`TauCeti.MorseOrientation`), the signed counts of the rigid tree slices
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeSliceCount`) are the tree counts `τ` of the
-associativity homotopy `TauCeti.signedMorseTreeHomotopy` over a commutative ring. With coefficients
-in `ZMod 2` it is the mod-two associativity homotopy of the tree slices, whatever the orientations,
-when the data are Morse–Smale for trees and the rigid tree slices are finite
-(`IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two`). Reversing the orientations at sets of
-critical points multiplies its coefficients by the corresponding signs
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeSliceCount_reverse`).
+*The integral associativity homotopy.* Given orientation data $`\mathfrak{o}_0`, $`\mathfrak{o}_1`,
+$`\mathfrak{o}_2` and $`\mathfrak{o}_3` ({name}`TauCeti.MorseOrientation`), the signed counts of the
+rigid tree slices ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeSliceCount`) are the
+tree counts $`\tau` of the associativity homotopy {name}`TauCeti.signedMorseTreeHomotopy` over a
+commutative ring. With coefficients in {lean}`ZMod 2` it is the mod-two associativity homotopy of
+the tree slices, whatever the orientations, when the data are Morse–Smale for trees and the rigid
+tree slices are finite
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two)}`IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two`).
+Reversing the orientations at sets of critical points multiplies its coefficients by the
+corresponding signs ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeSliceCount_reverse`).
 
-That these signed counts satisfy the associativity homotopy formula,
-`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect = 0`, is the oriented count of the ends of
-the one-dimensional tree slices; it needs the orientation of those slices and the gluing of trees
+That these signed counts satisfy the associativity homotopy formula, the vanishing of
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeDefect`, is the oriented count of the ends
+of the one-dimensional tree slices; it needs the orientation of those slices and the gluing of trees
 with long internal edges, and is not treated here. The finiteness of the rigid tree slices is a
 hypothesis here; when, in addition to the tree transversality
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree` assumed here, the functions are Morse, the
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree` assumed here, the functions are Morse, the
 pseudo-gradients are Morse–Smale and the triples of both bracketings are Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`), it holds by
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice`.
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Transverse")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTriple`),
+it holds by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Associativity.LongEdge")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.finite_morseTreeSlice`.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseTreeComparison`: the comparison map of a tree.
-* `morseTreeSign`: the sign of a tree.
-* `signedMorseTreeCount`: the number of trees counted with their signs.
-* `signedMorseTreeSliceCount`: the signed counts of the rigid tree slices for orientation data.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTreeComparison)}`morseTreeComparison`: the
+  comparison map of a tree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTreeSign)}`morseTreeSign`: the sign of a
+  tree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseTreeCount)}`signedMorseTreeCount`:
+  the number of trees counted with their signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseTreeSliceCount)}`signedMorseTreeSliceCount`:
+  the signed counts of the rigid tree slices for orientation data.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmaleTree.bijective_morseTreeComparison`: the comparison map is an isomorphism at every
-  rigid tree of Morse–Smale data.
-* `exists_morseTreeSign_eq_and_map_eq`, `morseTreeSign_eq_of_map_eq`: where the comparison map is
-  an isomorphism, the sign is the unit by which it carries one orientation to the other.
-* `IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one`: rigid trees have sign `±1`.
-* `IsMorseSmaleTree.intCast_signedMorseTreeCount`: the signed count of a finite rigid tree slice
-  reduces modulo two to its number of points.
-* `IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two`: the integral associativity homotopy reduces
-  modulo two to the mod-two one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.bijective_morseTreeComparison)}`IsMorseSmaleTree.bijective_morseTreeComparison`:
+  the comparison map is an isomorphism at every rigid tree of Morse–Smale data.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseTreeSign_eq_and_map_eq)}`exists_morseTreeSign_eq_and_map_eq`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTreeSign_eq_of_map_eq)}`morseTreeSign_eq_of_map_eq`:
+  where the comparison map is an isomorphism, the sign is the unit by which it carries one
+  orientation to the other.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one)}`IsMorseSmaleTree.morseTreeSign_eq_one_or_eq_neg_one`:
+  rigid trees have sign $`\pm1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.intCast_signedMorseTreeCount)}`IsMorseSmaleTree.intCast_signedMorseTreeCount`:
+  the signed count of a finite rigid tree slice reduces modulo two to its number of points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two)}`IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two`:
+  the integral associativity homotopy reduces modulo two to the mod-two one.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   arXiv:1611.07916, §§1–5 and Appendix A (moduli spaces of metric trees with three leaves, their
   orientations and the associativity homotopy of the cup product).
-* K. Fukaya, *Morse homotopy, A∞-category, and Floer homologies*, Proceedings of GARC Workshop on
+* K. Fukaya, _Morse homotopy, A∞-category, and Floer homologies_, Proceedings of GARC Workshop on
   Geometry and Topology '93, Seoul National University, 1993 (products and their associativity by
   counting flow trees for several Morse functions).
 -/
@@ -137,12 +156,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Transverse tree maps have onto comparison maps -/
 
-/-- **The comparison map of a transverse tree map is onto.** Let the tree map
-`(t, v) ↦ (v, v, Φ (t, v), Φ (t, v))` be transverse at `x` to `A × B × C × C'`, with a moving
-length. Let `F` be a linear map onto a space containing the tangent space of `A` at `x.2`, and let
-`N₁`, `N₂` and `N₃` be linear maps onto three spaces, vanishing on the tangent spaces of `B` at
-`x.2` and of `C` and `C'` at `Φ x`. Then `(τ, w) ↦ (N₁ (F w), N₂ (dΦ (τ, F w)), N₃ (dΦ (τ, F w)))`
-is onto. -/
+/-- *The comparison map of a transverse tree map is onto.* Let the tree map
+$`(t, v) \mapsto (v, v, \Phi (t, v), \Phi (t, v))` be transverse at {lean}`x` to
+$`A \times B \times C \times C'`, with a moving length. Let {lean}`F` be a linear map onto a space
+containing the tangent space of {lean}`A` at {lean}`x.2`, and let {lean}`N₁`, {lean}`N₂` and
+{lean}`N₃` be linear maps onto three spaces, vanishing on the tangent spaces of {lean}`B` at
+{lean}`x.2` and of {lean}`C` and {lean}`C'` at {lean}`Φ x`. Then
+$`(\tau, w) \mapsto (N_1(F(w)), N_2(d\Phi(\tau, F(w))), N_3(d\Phi(\tau, F(w))))` is onto. -/
 private theorem surjective_of_isTreeTransverseAt {Φ : ℝ × M → M} {A B C C' : Set M}
     {x : ℝ × M} (htr : IsTreeTransverseAt E Φ ⊤ A B C C' x) {V W₁ W₂ W₃ : Type*}
     [AddCommGroup V] [Module ℝ V] [AddCommGroup W₁] [Module ℝ W₁] [AddCommGroup W₂] [Module ℝ W₂]
@@ -204,14 +224,15 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (φp : MorseChart E f₀ p) (φq : MorseChart E f₁ q) (φr : MorseChart E f₂ r)
   (φs : MorseChart E f₃ s)
 
-/-- The **comparison map** of a metric flow tree `x = (t, v)`: it sends a velocity `τ` of the signed
-length and a vector `w` of coordinates of negative weight of the Morse chart `φp` of `f₀` to the
-normal coordinates of the stable manifolds of the three leaves, read in the Morse charts `φq`, `φr`
-and `φs`, of the variation `(τ, Fp w)` of the tree, where `Fp` is the unstable frame of
-`W^u_{X₀}(p)` at the root vertex `v`. Each leaf reads the variation at the vertex where it starts:
-for `t < 0` the first two leaves start at the inner vertex `Φ_Y^{-t}(v)`, where the variation is
-the derivative of `(t, v) ↦ Φ_Y^{-t}(v)` on `(τ, Fp w)`, and the third at `v`; for `t ≥ 0` the first
-leaf starts at `v` and the last two at the inner vertex `Φ_{Y'}^t(v)`. -/
+/-- The *comparison map* of a metric flow tree $`x = (t, v)`: it sends a velocity $`\tau` of the
+signed length and a vector $`w` of coordinates of negative weight of the Morse chart {lean}`φp` of
+{lean}`f₀` to the normal coordinates of the stable manifolds of the three leaves, read in the Morse
+charts {lean}`φq`, {lean}`φr` and {lean}`φs`, of the variation $`(\tau, F_p(w))` of the tree, where
+$`F_p` is the unstable frame of $`W^u_{X_0}(p)` at the root vertex $`v`. Each leaf reads the
+variation at the vertex where it starts: for $`t < 0` the first two leaves start at the inner vertex
+$`\Phi_Y^{-t}(v)`, where the variation is the derivative of $`(t, v) \mapsto \Phi_Y^{-t}(v)` on
+$`(\tau, F_p(w))`, and the third at $`v`; for $`t \ge 0` the first leaf starts at $`v` and the last
+two at the inner vertex $`\Phi_{Y'}^t(v)`. -/
 noncomputable def morseTreeComparison (x : ℝ × M) :
     ℝ × ({i // φp.weight i < 0} → ℝ) →L[ℝ]
       ({i // φq.weight i < 0} → ℝ) × ({i // φr.weight i < 0} → ℝ) ×
@@ -235,9 +256,9 @@ noncomputable def morseTreeComparison (x : ℝ × M) :
           ((mfderiv (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) (fun y : ℝ × M ↦ hY'.flow y.1 y.2) x).comp
             ((ContinuousLinearMap.id ℝ ℝ).prodMap (hX₀.unstableFrame φp x.2)))))
 
-/-- **The comparison map of a tree of the first shape.** For `t < 0`, the first two leaves read the
-derivative of `(t, v) ↦ Φ_Y^{-t}(v)` on `(τ, Fp w)` at the inner vertex, and the third leaf reads
-`Fp w` at the root vertex. -/
+/-- *The comparison map of a tree of the first shape.* For $`t < 0`, the first two leaves read the
+derivative of $`(t, v) \mapsto \Phi_Y^{-t}(v)` on $`(\tau, F_p(w))` at the inner vertex, and the
+third leaf reads $`F_p(w)` at the root vertex. -/
 theorem morseTreeComparison_apply_of_neg {x : ℝ × M} (hx : x.1 < 0)
     (z : ℝ × ({i // φp.weight i < 0} → ℝ)) :
     hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x z =
@@ -253,9 +274,9 @@ theorem morseTreeComparison_apply_of_neg {x : ℝ × M} (hx : x.1 < 0)
   -- rewrite the composites through the tangent spaces, which are the model spaces by definition.
   rfl
 
-/-- **The comparison map of a tree of the second shape.** For `t ≥ 0`, the first leaf reads `Fp w`
-at the root vertex, and the last two leaves read the derivative of `(t, v) ↦ Φ_{Y'}^t(v)` on
-`(τ, Fp w)` at the inner vertex. -/
+/-- *The comparison map of a tree of the second shape.* For $`t \ge 0`, the first leaf reads
+$`F_p(w)` at the root vertex, and the last two leaves read the derivative of
+$`(t, v) \mapsto \Phi_{Y'}^t(v)` on $`(\tau, F_p(w))` at the inner vertex. -/
 theorem morseTreeComparison_apply_of_nonneg {x : ℝ × M} (hx : 0 ≤ x.1)
     (z : ℝ × ({i // φp.weight i < 0} → ℝ)) :
     hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x z =
@@ -271,15 +292,17 @@ theorem morseTreeComparison_apply_of_nonneg {x : ℝ × M} (hx : 0 ≤ x.1)
   -- rewrite the composites through the tangent spaces, which are the model spaces by definition.
   rfl
 
-/-- The **sign of a tree** `x` from `p` to `q`, `r` and `s`, where `ind p + 1 = ind q + ind r +
-ind s`, for orientations `o₀`, `o₁`, `o₂` and `o₃` of the unstable manifolds of `X₀` at `p`, of
-`X₁` at `q`, of `X₂` at `r` and of `X₃` at `s`: the sign `Orientation.linearMapSign` of the
-comparison map, from the orientation of `ℝ × Vp` given by the standard orientation of the line of
-signed lengths followed by `o₀`, to the ordered product orientation `o₁ × o₂ × o₃`, reindexed. It
-is `1` when the comparison map is an isomorphism carrying the first orientation to the second, `-1`
-when it is an isomorphism reversing them, and `0` when it is not an isomorphism. The last case does
-not happen on the rigid tree slices of data that are Morse–Smale for trees
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.bijective_morseTreeComparison`). -/
+/-- The *sign of a tree* {lean}`x` from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s`, where
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+for orientations {lean}`o₀`, {lean}`o₁`, {lean}`o₂` and {lean}`o₃` of the unstable manifolds of
+{lean}`X₀` at {lean}`p`, of {lean}`X₁` at {lean}`q`, of {lean}`X₂` at {lean}`r` and of {lean}`X₃` at
+{lean}`s`: the sign {name}`Orientation.linearMapSign` of the comparison map, from the orientation of
+$`\mathbb{R} \times V_p` given by the standard orientation of the line of signed lengths followed by
+{lean}`o₀`, to the ordered product orientation $`o_1 \times o_2 \times o_3`, reindexed. It is $`1`
+when the comparison map is an isomorphism carrying the first orientation to the second, $`-1` when
+it is an isomorphism reversing them, and $`0` when it is not an isomorphism. The last case does not
+happen on the rigid tree slices of data that are Morse–Smale for trees
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.bijective_morseTreeComparison`). -/
 noncomputable def morseTreeSign
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (o₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -313,8 +336,8 @@ theorem morseTreeSign_def
         (hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x).toLinearMap :=
   (rfl)
 
-/-- The number of trees from `p` to `q`, `r` and `s` counted with their signs. When infinitely many
-trees have nonzero sign, this is the junk value `0`. -/
+/-- The number of trees from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` counted with their
+signs. When infinitely many trees have nonzero sign, this is the junk value $`0`. -/
 noncomputable def signedMorseTreeCount
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (o₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -347,7 +370,8 @@ variable {hX₀ hX₁ hX₂ hX₃ hY hY' φp φq φr φs}
     manifoldMorseIndex 𝓘(ℝ, E) f₂ r + manifoldMorseIndex 𝓘(ℝ, E) f₃ s} {x : ℝ × M}
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The index `1 + ind p` of the orientations of `ℝ × Vp` is the dimension of `Vq × Vr × Vs`. -/
+/-- The index $`1 + \operatorname{ind}(p)` of the orientations of $`\mathbb{R} \times V_p` is the
+dimension of $`V_q \times V_r \times V_s`. -/
 private theorem card_fin_eq_finrank_prod (φq : MorseChart E f₁ q) (φr : MorseChart E f₂ r)
     (φs : MorseChart E f₃ s)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +
@@ -359,14 +383,14 @@ private theorem card_fin_eq_finrank_prod (φq : MorseChart E f₁ q) (φr : Mors
     φr.finrank_negativeWeight_fun_prod φs]
   omega
 
-/-- **The sign of a tree is `±1`** wherever the comparison map is an isomorphism. -/
+/-- *The sign of a tree is $`\pm1`* wherever the comparison map is an isomorphism. -/
 theorem morseTreeSign_eq_one_or_eq_neg_one_of_bijective
     (h : Bijective (hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x)) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x = 1 ∨
       hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x = -1 :=
   Orientation.linearMapSign_eq_one_or_eq_neg_one_of_bijective h
 
-/-- Where the comparison map is not an isomorphism, the sign is `0`. -/
+/-- Where the comparison map is not an isomorphism, the sign is $`0`. -/
 theorem morseTreeSign_of_not_bijective
     (h : ¬Bijective (hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x)) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x = 0 :=
@@ -374,8 +398,8 @@ theorem morseTreeSign_of_not_bijective
 
 open scoped Classical in
 /-- Where the comparison map is an isomorphism, the sign compares the orientation it carries the
-standard orientation of the line of signed lengths followed by `o₀` to with the ordered product
-orientation `o₁ × o₂ × o₃`, reindexed. -/
+standard orientation of the line of signed lengths followed by {lean}`o₀` to with the ordered
+product orientation $`o_1 \times o_2 \times o_3`, reindexed. -/
 theorem morseTreeSign_of_bijective
     (h : Bijective (hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x)) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x =
@@ -390,9 +414,10 @@ theorem morseTreeSign_of_bijective
       else -1 :=
   Orientation.linearMapSign_of_bijective h
 
-/-- **The sign as a unit.** Where the comparison map is an isomorphism, it carries the standard
-orientation of the line of signed lengths followed by `o₀` to the ordered product orientation
-`o₁ × o₂ × o₃`, reindexed, scaled by a unit sign `u`, and the sign of the tree is `u`. -/
+/-- *The sign as a unit.* Where the comparison map is an isomorphism, it carries the standard
+orientation of the line of signed lengths followed by {lean}`o₀` to the ordered product orientation
+$`o_1 \times o_2 \times o_3`, reindexed, scaled by a unit sign $`u`, and the sign of the tree is
+$`u`. -/
 theorem exists_morseTreeSign_eq_and_map_eq
     (h : Bijective (hX₀.morseTreeComparison hX₁ hX₂ hX₃ hY hY' φp φq φr φs x)) :
     ∃ u : ℤˣ, hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x = u ∧
@@ -407,10 +432,10 @@ theorem exists_morseTreeSign_eq_and_map_eq
               φq.finrank_negativeWeight_fun (φr.finrank_negativeWeight_fun_prod φs)) :=
   Orientation.exists_linearMapSign_eq_and_map_eq (card_fin_eq_finrank_prod φq φr φs hind) h
 
-/-- **Reading off the sign.** If a linear equivalence `L` agrees with the comparison map and
-carries the standard orientation of the line of signed lengths followed by `o₀` to the ordered
-product orientation `o₁ × o₂ × o₃`, reindexed, scaled by a unit sign `u`, the sign of the tree is
-`u`. -/
+/-- *Reading off the sign.* If a linear equivalence {lean}`L` agrees with the comparison map and
+carries the standard orientation of the line of signed lengths followed by {lean}`o₀` to the ordered
+product orientation $`o_1 \times o_2 \times o_3`, reindexed, scaled by a unit sign {lean}`u`, the
+sign of the tree is {lean}`u`. -/
 theorem morseTreeSign_eq_of_map_eq
     (L : (ℝ × ({i // φp.weight i < 0} → ℝ)) ≃ₗ[ℝ]
       ({i // φq.weight i < 0} → ℝ) × ({i // φr.weight i < 0} → ℝ) ×
@@ -426,7 +451,7 @@ theorem morseTreeSign_eq_of_map_eq
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind x = u :=
   Orientation.linearMapSign_eq_of_map_eq L hL hu
 
-/-- **Reversing the orientation of the root reverses the sign.** -/
+/-- *Reversing the orientation of the root reverses the sign.* -/
 @[simp]
 theorem morseTreeSign_neg_root (x : ℝ × M) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs (-o₀) o₁ o₂ o₃ hind x =
@@ -434,7 +459,7 @@ theorem morseTreeSign_neg_root (x : ℝ × M) :
   rw [morseTreeSign_def, morseTreeSign_def, Orientation.prod_neg_right]
   exact Orientation.linearMapSign_neg_left (card_fin_eq_finrank_prod φq φr φs hind)
 
-/-- **Reversing the orientation of the first leaf reverses the sign.** -/
+/-- *Reversing the orientation of the first leaf reverses the sign.* -/
 @[simp]
 theorem morseTreeSign_neg_firstLeaf (x : ℝ × M) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ (-o₁) o₂ o₃ hind x =
@@ -442,7 +467,7 @@ theorem morseTreeSign_neg_firstLeaf (x : ℝ × M) :
   rw [morseTreeSign_def, morseTreeSign_def, Orientation.prod_neg_left, Orientation.reindex_neg]
   exact Orientation.linearMapSign_neg_right (card_fin_eq_finrank_prod φq φr φs hind)
 
-/-- **Reversing the orientation of the second leaf reverses the sign.** -/
+/-- *Reversing the orientation of the second leaf reverses the sign.* -/
 @[simp]
 theorem morseTreeSign_neg_secondLeaf (x : ℝ × M) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ (-o₂) o₃ hind x =
@@ -451,7 +476,7 @@ theorem morseTreeSign_neg_secondLeaf (x : ℝ × M) :
     Orientation.reindex_neg]
   exact Orientation.linearMapSign_neg_right (card_fin_eq_finrank_prod φq φr φs hind)
 
-/-- **Reversing the orientation of the third leaf reverses the sign.** -/
+/-- *Reversing the orientation of the third leaf reverses the sign.* -/
 @[simp]
 theorem morseTreeSign_neg_thirdLeaf (x : ℝ × M) :
     hX₀.morseTreeSign hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ (-o₃) hind x =
@@ -488,7 +513,7 @@ theorem signedMorseTreeCount_neg_thirdLeaf :
       -hX₀.signedMorseTreeCount hX₁ hX₂ hX₃ hY hY' φp φq φr φs o₀ o₁ o₂ o₃ hind := by
   simp only [signedMorseTreeCount_def, morseTreeSign_neg_thirdLeaf, finsum_neg_distrib]
 
-/-- **The signed count reduces to the number of trees modulo two** on a finite tree slice at each
+/-- *The signed count reduces to the number of trees modulo two* on a finite tree slice at each
 of whose trees the comparison map is an isomorphism. -/
 theorem intCast_signedMorseTreeCount_of_bijective
     (hfin : (hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' p q r s).Finite)
@@ -526,10 +551,10 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φs.weight i * φs.coord (φs.toChart y) i))
 include hφp hφq hφr hφs
 
-/-- **The comparison map of a tree of nonzero length is onto.** For data that are Morse–Smale for
-trees, with `f₀` Morse and the pseudo-gradients linear in the Morse charts, at every tree `x` from
-`p` to `q`, `r` and `s` of nonzero length, the comparison map `ℝ × Vp → Vq × Vr × Vs` is
-surjective. -/
+/-- *The comparison map of a tree of nonzero length is onto.* For data that are Morse–Smale for
+trees, with {lean}`f₀` Morse and the pseudo-gradients linear in the Morse charts, at every tree
+{lean}`x` from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` of nonzero length, the comparison map
+$`\mathbb{R} \times V_p \to V_q \times V_r \times V_s` is surjective. -/
 theorem surjective_morseTreeComparison (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hx : x ∈ hX₀.morseTreeSlice hX₁ hX₂ hX₃ hY hY' p q r s)
     (hx₀ : x.1 ≠ 0) :
@@ -576,12 +601,13 @@ theorem surjective_morseTreeComparison (h : IsMorseSmaleTree hX₀ hX₁ hX₂ h
     obtain ⟨z, hz⟩ := hsurj w
     exact ⟨z, (morseTreeComparison_apply_of_nonneg _ _ _ _ _ _ _ _ _ _ ht.le z).trans hz⟩
 
-/-- **The comparison map is an isomorphism at a rigid tree.** For data that are Morse–Smale for
-trees, with `f₀` Morse and the pseudo-gradients linear in the Morse charts, if
-`ind p + 1 = ind q + ind r + ind s`, then at every tree from `p` to `q`, `r` and `s` the comparison
-map `ℝ × Vp → Vq × Vr × Vs` is bijective: the tree has nonzero length
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`), so the map
-is onto between spaces of the same dimension `1 + ind p`. -/
+/-- *The comparison map is an isomorphism at a rigid tree.* For data that are Morse–Smale for trees,
+with {lean}`f₀` Morse and the pseudo-gradients linear in the Morse charts, if
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+then at every tree from {lean}`p` to {lean}`q`, {lean}`r` and {lean}`s` the comparison map
+$`\mathbb{R} \times V_p \to V_q \times V_r \times V_s` is bijective: the tree has nonzero length
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleTree.fst_ne_zero_of_mem_morseTreeSlice`), so the
+map is onto between spaces of the same dimension $`1 + \operatorname{ind}(p)`. -/
 theorem bijective_morseTreeComparison (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ q +
@@ -595,8 +621,8 @@ theorem bijective_morseTreeComparison (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX
     φr.finrank_negativeWeight_fun_prod φs]
   omega
 
-/-- **The sign of a rigid tree is `±1`**, for data that are Morse–Smale for trees and a Morse
-function `f₀`. -/
+/-- *The sign of a rigid tree is $`\pm1`*, for data that are Morse–Smale for trees and a Morse
+function {lean}`f₀`. -/
 theorem morseTreeSign_eq_one_or_eq_neg_one (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p))}
@@ -611,8 +637,8 @@ theorem morseTreeSign_eq_one_or_eq_neg_one (h : IsMorseSmaleTree hX₀ hX₁ hX�
   morseTreeSign_eq_one_or_eq_neg_one_of_bijective
     (bijective_morseTreeComparison hφp hφq hφr hφs h hf₀ hind hx)
 
-/-- **The signed count of a finite rigid tree slice reduces to its number of trees modulo two**,
-for data that are Morse–Smale for trees and a Morse function `f₀`, whatever the orientations. -/
+/-- *The signed count of a finite rigid tree slice reduces to its number of trees modulo two*, for
+data that are Morse–Smale for trees and a Morse function {lean}`f₀`, whatever the orientations. -/
 theorem intCast_signedMorseTreeCount (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY')
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (o₀ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
@@ -639,11 +665,14 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) (𝔬₂ : MorseOrientation f₂ X₂)
   (𝔬₃ : MorseOrientation f₃ X₃)
 
-/-- The **signed count of the rigid trees** from a critical point `p` of `f₀` to critical points
-`q`, `r` and `s` of `f₁`, `f₂` and `f₃`, for orientation data `𝔬₀`, `𝔬₁`, `𝔬₂` and `𝔬₃`:
-`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeCount` in their Morse charts and orientations when
-`ind p + 1 = ind q + ind r + ind s`, and `0` otherwise. These are the tree counts of the integral
-associativity homotopy `TauCeti.signedMorseTreeHomotopy`. -/
+/-- The *signed count of the rigid trees* from a critical point {lean}`p` of {lean}`f₀` to critical
+points {lean}`q`, {lean}`r` and {lean}`s` of {lean}`f₁`, {lean}`f₂` and {lean}`f₃`, for orientation
+data {lean}`𝔬₀`, {lean}`𝔬₁`, {lean}`𝔬₂` and {lean}`𝔬₃`:
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseTreeCount` in their Morse charts and orientations
+when
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+and $`0` otherwise. These are the tree counts of the integral associativity homotopy
+{name}`TauCeti.signedMorseTreeHomotopy`. -/
 noncomputable def signedMorseTreeSliceCount (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (r : criticalPoints 𝓘(ℝ, E) f₂)
     (s : criticalPoints 𝓘(ℝ, E) f₃) : ℤ :=
@@ -656,8 +685,10 @@ noncomputable def signedMorseTreeSliceCount (p : criticalPoints 𝓘(ℝ, E) f�
 
 variable {hX₀ hX₁ hX₂ hX₃ hY hY' 𝔬₀ 𝔬₁ 𝔬₂ 𝔬₃}
 
-/-- When `ind p + 1 = ind q + ind r + ind s`, the count is the signed count of the tree slice in the
-Morse charts and orientations of the orientation data. -/
+/-- When
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+the count is the signed count of the tree slice in the Morse charts and orientations of the
+orientation data. -/
 theorem signedMorseTreeSliceCount_eq_signedMorseTreeCount {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {r : criticalPoints 𝓘(ℝ, E) f₂}
     {s : criticalPoints 𝓘(ℝ, E) f₃}
@@ -669,7 +700,9 @@ theorem signedMorseTreeSliceCount_eq_signedMorseTreeCount {p : criticalPoints �
         (𝔬₃.orientation s) hind :=
   dite_eq_left hind
 
-/-- The count vanishes unless `ind p + 1 = ind q + ind r + ind s`. -/
+/-- The count vanishes unless
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`.
+-/
 @[simp]
 theorem signedMorseTreeSliceCount_eq_zero_of_manifoldMorseIndex_ne
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
@@ -679,10 +712,10 @@ theorem signedMorseTreeSliceCount_eq_zero_of_manifoldMorseIndex_ne
     hX₀.signedMorseTreeSliceCount hX₁ hX₂ hX₃ hY hY' 𝔬₀ 𝔬₁ 𝔬₂ 𝔬₃ p q r s = 0 :=
   dite_eq_right hind
 
-/-- **Reversing orientations changes the signs of the counts.** Reversing the orientations of `𝔬₀`,
-`𝔬₁`, `𝔬₂` and `𝔬₃` at the critical points of `S₀`, `S₁`, `S₂` and `S₃` multiplies the count of
-the trees from `p` to `q`, `r` and `s` by `-1` for each of `p ∈ S₀`, `q ∈ S₁`, `r ∈ S₂` and
-`s ∈ S₃`. -/
+/-- *Reversing orientations changes the signs of the counts.* Reversing the orientations of
+{lean}`𝔬₀`, {lean}`𝔬₁`, {lean}`𝔬₂` and {lean}`𝔬₃` at the critical points of {lean}`S₀`, {lean}`S₁`,
+{lean}`S₂` and {lean}`S₃` multiplies the count of the trees from {lean}`p` to {lean}`q`, {lean}`r`
+and {lean}`s` by $`-1` for each of $`p \in S_0`, $`q \in S_1`, $`r \in S_2` and $`s \in S_3`. -/
 theorem signedMorseTreeSliceCount_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)]
     (S₂ : Set (criticalPoints 𝓘(ℝ, E) f₂)) [DecidablePred (· ∈ S₂)]
@@ -706,12 +739,13 @@ theorem signedMorseTreeSliceCount_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, 
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) (hf₃ : IsMorse 𝓘(ℝ, E) f₃)
 
-/-- **The integral associativity homotopy modulo two is the mod-two associativity homotopy of the
-tree slices.** For data that are Morse–Smale for trees and Morse functions, if every rigid tree
-slice, from `p` to `q`, `r` and `s` with `ind p + 1 = ind q + ind r + ind s`, is finite, then the
-associativity homotopy of the signed counts of the rigid trees with coefficients in `ZMod 2` is the
-mod-two associativity homotopy `TauCeti.morseTreeHomotopy` of the tree slices, whatever the
-orientations. -/
+/-- *The integral associativity homotopy modulo two is the mod-two associativity homotopy of the
+tree slices.* For data that are Morse–Smale for trees and Morse functions, if every rigid tree
+slice, from $`p` to $`q`, $`r` and $`s` with
+$`\operatorname{ind}(p) + 1 = \operatorname{ind}(q) + \operatorname{ind}(r) + \operatorname{ind}(s)`,
+is finite, then the associativity homotopy of the signed counts of the rigid trees with coefficients
+in {lean}`ZMod 2` is the mod-two associativity homotopy {name}`TauCeti.morseTreeHomotopy` of the
+tree slices, whatever the orientations. -/
 theorem IsMorseSmaleTree.signedMorseTreeHomotopy_zmod_two
     (h : IsMorseSmaleTree hX₀ hX₁ hX₂ hX₃ hY hY') (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hfin : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)

@@ -9,167 +9,179 @@ public import TauCeti.AlgebraicTopology.Singular.FilteredSpace.Homological
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Class
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology
 import TauCeti.Algebra.Homology.SpectralSequence.Degeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first page of the critical-band spectral sequence of a Morse–Bott function
 
-Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`)
-on a compact boundaryless manifold `M`, and let `a : ℤ → ℝ` be monotone. The sublevels
-`M_{a q} = {f ≤ a q}` filter `M`, and the spectral sequence of this filtered space
-(`TauCeti.filteredSpaceSpectralSequence`) has on its first page (numbered `2` in the cohomological
-indexing used there) at `(p, q)` the relative homology `Hₙ(M_{a (q + 1)}, M_{a q})` of the `q`th
-band, where `p + q = -n`. Such a function has finitely many critical values
-(`TauCeti.IsMorseBottFamily.finite_image_criticalPoints`), so it has a critical-band cut
-(`TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints`): a sequence `a` whose bands
-each contain at most one critical value, starting below and ending above all values of `f`, so
-that the filtration is finite and its spectral sequence converges to the singular homology of `M`
-(`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`). Over any ring `K`, in the
-homological indexing, the objects of every late page are the graded pieces
-`F_p Hₙ(M; K) / F_{p-1} Hₙ(M; K)` of the filtration of the homology of `M` by the images of the
-homologies of the sublevels `{f ≤ a p}`
-(`TauCeti.nonempty_filteredSpaceHomologicalSpectralSequence_page_X_iso_quotient_sublevel`).
+Let the family $`i j : S j \to M` exhibit $`f` as a Morse–Bott function
+({name}`TauCeti.IsMorseBottFamily`) on a compact boundaryless manifold $`M`, and let
+$`a : \mathbb{Z} \to \mathbb{R}` be monotone. The sublevels $`M_{a(q)} = \{f \le a(q)\}` filter
+$`M`, and the spectral sequence of this filtered space
+({name}`TauCeti.filteredSpaceSpectralSequence`) has on its first page (numbered $`2` in the
+cohomological indexing used there) at $`(p, q)` the relative homology $`H_n(M_{a (q + 1)}, M_{a q})`
+of the $`q`th band, where $`p + q = -n`. Such a function has finitely many critical values
+({name}`TauCeti.IsMorseBottFamily.finite_image_criticalPoints`), so it has a critical-band cut
+({name}`TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints`): a sequence $`a` whose
+bands each contain at most one critical value, starting below and ending above all values of $`f`,
+so that the filtration is finite and its spectral sequence converges to the singular homology of
+$`M` ({name}`TauCeti.filteredSpaceSpectralSequencePageXIsoGradedOfFinite`). Over any ring $`K`, in
+the homological indexing, the objects of every late page are the graded pieces
+$`F_p H_n(M; K) / F_{p-1} H_n(M; K)` of the filtration of the homology of $`M` by the images of the
+homologies of the sublevels $`\{f \le a(p)\}`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.nonempty_filteredSpaceHomologicalSpectralSequence_page_X_iso_quotient_sublevel`).
 
 This file identifies the first page with the attachments of Bott's theorem. If every critical value
-of `f` in `[a q, a (q + 1)]` equals `c`, with `a q < c < a (q + 1)`, then crossing the level `c`
-attaches the negative disc bundles `D j ε` of the critical submanifolds on that level, through
-Morse–Bott normal forms `Θ j` of `f` on their normal bundles
-(`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`). So the
-object at `(p, q)` is the relative homology
-`Hₙ(M_{c - ε} ∪ ⋃ j, Θ j (D j ε), M_{c - ε})` of the lower sublevel with these disc bundles
-attached, for all small `ε > 0`
-(`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`, in the
-namespace `TauCeti.IsMorseBottFamily`). In the homological indexing
-(`TauCeti.filteredSpaceHomologicalSpectralSequence`), where the band `f⁻¹[a (p - 1), a p]` sits at
-the position `p`, this reads: the relative homology of the attachment across `c` in degree `n` is
-`E¹_{p,q}` with `p + q = n`
-(`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`, in
-the same namespace). When the band contains no critical value there are no
-pieces on the level `c`, nothing is attached, and the object is zero, as for any smooth function
-(`TauCeti.isZero_filteredSpaceSpectralSequence_page_two_X_of_forall_notMem`). When every piece is
-a point, each disc bundle is a disc of dimension the Morse index, as in Milnor's cell attachment
-theorem, through which the first page of a Morse function is free on its critical points
-(`TauCeti.IsMorse.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma`).
+of $`f` in $`[a(q), a(q + 1)]` equals $`c`, with $`a(q) < c < a(q + 1)`, then crossing the level
+$`c` attaches the negative disc bundles $`D j \varepsilon` of the critical submanifolds on that
+level, through Morse–Bott normal forms $`\Theta j` of $`f` on their normal bundles
+({name}`TauCeti.IsMorseBottFamily.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`). So
+the object at $`(p, q)` is the relative homology
+$`H_n(M_{c - \varepsilon} \cup \bigcup_j \Theta j(D j \varepsilon), M_{c - \varepsilon})` of the
+lower sublevel with these disc bundles attached, for all small $`\varepsilon > 0`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`). In the homological indexing
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), where the band $`f^{-1}[a (p - 1), a p]`
+sits at the position $`p`, this reads: the relative homology of the attachment across $`c` in degree
+$`n` is $`E^1_{p,q}` with $`p + q = n`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`,
+in the same namespace). When the band contains no critical value there are no pieces on the level
+$`c`, nothing is attached, and the object is zero, as for any smooth function
+({name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.isZero_filteredSpaceSpectralSequence_page_two_X_of_forall_notMem`).
+When every piece is a point, each disc bundle is a disc of dimension the Morse index, as in Milnor's
+cell attachment theorem, through which the first page of a Morse function is free on its critical
+points
+({name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.IsMorse.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma`).
 
 The attachments split over the critical submanifolds, and each contributes the homology of the Thom
-pair of its negative normal bundle. If the pieces `i j` have Morse indices `r j`, so that their
-negative normal spaces form vector bundles `ν⁻ j` of rank `r j`, the object at `(p, q)` is the
-coproduct of the groups `Hₙ(ν⁻ j, (ν⁻ j)₀)` over the pieces on the level `c`
-(`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair`, in the namespace
-`TauCeti.IsMorseBottFamily`). This is the form in which the Thom isomorphism computes the first
-page from the homology of the critical submanifolds, shifted by their indices. When each `ν⁻ j`
-has a Thom class with coefficients in a commutative ring `K`, for instance when it is oriented, the
-object at `(p, q)` with coefficients in `K` is `∐ H_{n - r j}(S j; K)` over the pieces on the level
-`c` with `r j ≤ n` (`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass`,
-in the namespace `TauCeti.IsMorseBottFamily`). An oriented bundle has a Thom class over every `K`
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`), so for oriented negative normal bundles
-this computes the first page over `ℤ`, as in Cohen, Iga and Norbury, Theorem 15.6. Over every
-commutative ring `K`, `ℤ` included, and with no orientation of the negative normal bundles, the
-twisted Thom isomorphism does so: the object at `(p, q)` is the coproduct of the groups
-`H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces on the level `c` of index `r j ≤ n`, with
-coefficients in the orientation local systems `o(ν⁻ j)` of their negative normal bundles
-(`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology`, in the namespace
-`TauCeti.IsMorseBottFamily`). In the homological indexing
-(`TauCeti.filteredSpaceHomologicalSpectralSequence`), when `f⁻¹[a (p - 1), a p]` is a critical
-band, the object `E¹_{p,q}` is the coproduct of the groups `H_{p + q - r j}(S j; o(ν⁻ j) ⊗ K)`
-over the pieces with values in `(a (p - 1), a p]` of index `r j ≤ p + q`
-(`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_sigma_twistedHomology`, in the
-namespace `TauCeti.IsMorseBottFamily`): the relative homology of the attachment across the `p`th
-critical level is `E¹` at the position `p` of its band, and its total degree is the degree of the
-homology.
+pair of its negative normal bundle. If the pieces $`i j` have Morse indices $`r j`, so that their
+negative normal spaces form vector bundles $`\nu^- j` of rank $`r j`, the object at $`(p, q)` is the
+coproduct of the groups $`H_n(\nu^- j, (\nu^- j)_0)` over the pieces on the level $`c`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`). This is the form in which the Thom isomorphism
+computes the first page from the homology of the critical submanifolds, shifted by their indices.
+When each $`\nu^- j` has a Thom class with coefficients in a commutative ring $`K`, for instance
+when it is oriented, the object at $`(p, q)` with coefficients in $`K` is
+$`\coprod H_{n - r j}(S j; K)` over the pieces on the level $`c` with $`r j \le n`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`). An oriented bundle has a Thom class over every
+$`K` ({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`), so for oriented negative normal
+bundles this computes the first page over $`\mathbb{Z}`, as in Cohen, Iga and Norbury, Theorem 15.6.
+Over every commutative ring $`K`, $`\mathbb{Z}` included, and with no orientation of the negative
+normal bundles, the twisted Thom isomorphism does so: the object at $`(p, q)` is the coproduct of
+the groups $`H_{n - r j}(S j; o(\nu^- j) \otimes K)` over the pieces on the level $`c` of index
+$`r j \le n`, with coefficients in the orientation local systems $`o(\nu^- j)` of their negative
+normal bundles
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`). In the homological indexing
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), when $`f^{-1}[a (p - 1), a p]` is a
+critical band, the object $`E^1_{p,q}` is the coproduct of the groups
+$`H_{p + q - r j}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(p - 1), a(p)]` of
+index $`r j \le p + q`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_sigma_twistedHomology)}`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_sigma_twistedHomology`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`): the relative homology of the attachment across
+the $`p`th critical level is $`E^1` at the position $`p` of its band, and its total degree is the
+degree of the homology.
 
-Over every commutative ring `K` this first page bounds the homology of `M`, with no hypothesis on
-the differentials. Filter `Hₙ(M; K)` by the images `F_q Hₙ(M; K)` of the homology of the
-sublevels `{f ≤ a q}` of a critical-band cut `a`. Then every graded piece
-`F_{q+1} Hₙ(M; K) / F_q Hₙ(M; K)` is a subquotient of the coproduct of the groups
-`H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces with values in `(a q, a (q + 1)]` of index at most
-`n`
-(`nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap`, in the
-namespace `TauCeti.IsMorseBottFamily`), since each graded piece of the abutment of a spectral
-sequence is a subquotient of the first page
-(`nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`, in the namespace
-`CategoryTheory.Abelian.SpectralObject`).
-When `a` starts below and ends above all values of `f`, so that `M` is compact, this filtration
-runs from `0` to `Hₙ(M; K)`.
+Over every commutative ring $`K` this first page bounds the homology of $`M`, with no hypothesis on
+the differentials. Filter $`H_n(M; K)` by the images $`F_q H_n(M; K)` of the homology of the
+sublevels $`\{f \le a(q)\}` of a critical-band cut $`a`. Then every graded piece
+$`F_{q+1} H_n(M; K) / F_q H_n(M; K)` is a subquotient of the coproduct of the groups
+$`H_{n - r j}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(q), a(q + 1)]` of
+index at most $`n`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap)}`nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap`,
+in the namespace {name}`TauCeti.IsMorseBottFamily`), since each graded piece of the abutment of a
+spectral sequence is a subquotient of the first page
+({name (full := CategoryTheory.Abelian.SpectralObject.nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap)}`nonempty_subquotientPresentation_page_two_X_cokernel_abutmentFiltrationMap`,
+in the namespace {name}`CategoryTheory.Abelian.SpectralObject`). When $`a` starts below and ends
+above all values of $`f`, so that $`M` is compact, this filtration runs from $`0` to $`H_n(M; K)`.
 
 The identification of one band needs no compact manifold: for a Morse–Bott function it holds at
-every compact band `f⁻¹[a q, a (q + 1)]` with a single critical value, and more generally whenever
-the critical points of a compact band lie on finitely many disjoint compact nondegenerate critical
-submanifolds on a level `c` inside it, with no global Morse–Bott family
-(`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle` and its
-homological form
-`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`, in
-the namespace `TauCeti.SmoothEmbedding`).
+every compact band $`f^{-1}[a q, a (q + 1)]` with a single critical value, and more generally
+whenever the critical points of a compact band lie on finitely many disjoint compact nondegenerate
+critical submanifolds on a level $`c` inside it, with no global Morse–Bott family
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`
+and its homological form
+{forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`,
+in the namespace {name}`TauCeti.SmoothEmbedding`).
 
 The field-valued dimension formulas for these pages and their graded pieces, and the rank formulas
-over noetherian rings such as `ℤ` that follow from the lacunary principle below, are in
-`TauCeti.Geometry.Manifold.Morse.Bott.SpectralSequence.Dimension`.
+over noetherian rings such as $`\mathbb{Z}` that follow from the lacunary principle below, are in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.SpectralSequence.Dimension`.
 
-Over any commutative ring `K`, `ℤ` included, the lacunary principle holds for the twisted homology
-groups themselves, not only for their dimensions. Suppose that for every `n`, either
-`H_{n - r j}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n`, or
-`H_{n + 1 - r j}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n + 1`. Then, in the
-namespace `TauCeti.IsMorseBottFamily`, the spectral sequence of a critical-band cut degenerates
-(`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero`),
-and the graded piece `F_{q+1} Hₙ(M; K) / F_q Hₙ(M; K)` is the coproduct of the groups
-`H_{n - r j}(S j; o(ν⁻ j) ⊗ K)` over the pieces with values in `(a q, a (q + 1)]` of index at
-most `n`
-(`nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`).
-Over `ℤ` the hypothesis asks for the vanishing of groups, so a piece whose twisted homology is a
-nonzero torsion group, such as `H₀(S¹; o(ν⁻)) ≅ ℤ/2` for a Möbius negative normal line, counts as
-present even though its twisted Betti numbers over `ℚ` vanish. This is the Morse–Bott counterpart
-of `TauCeti.IsMorse.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_of_forall_ne_add_one`, in
-which every piece is a point.
+Over any commutative ring $`K`, $`\mathbb{Z}` included, the lacunary principle holds for the twisted
+homology groups themselves, not only for their dimensions. Suppose that for every $`n`, either
+$`H_{n - r j}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most $`n`, or
+$`H_{n + 1 - r j}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most $`n + 1`. Then,
+in the namespace {name}`TauCeti.IsMorseBottFamily`, the spectral sequence of a critical-band cut
+degenerates
+({forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero`),
+and the graded piece $`F_{q+1} H_n(M; K) / F_q H_n(M; K)` is the coproduct of the groups
+$`H_{n - r j}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(q), a(q + 1)]` of
+index at most $`n`
+({forward (full := TauCeti.IsMorseBottFamily.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero)}`nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`).
+Over $`\mathbb{Z}` the hypothesis asks for the vanishing of groups, so a piece whose twisted
+homology is a nonzero torsion group, such as $`H_0(S^1; o(\nu^-)) \cong \mathbb{Z}/2` for a Möbius
+negative normal line, counts as present even though its twisted Betti numbers over $`\mathbb{Q}`
+vanish. This is the Morse–Bott counterpart of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.SpectralSequence")}`TauCeti.IsMorse.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_of_forall_ne_add_one`,
+in which every piece is a point.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`: at a compact
-  band whose critical points lie on finitely many compact Morse–Bott submanifolds on one level, the
-  first page of the spectral sequence of the sublevel filtration is the relative homology of the
-  lower sublevel with their negative disc bundles attached.
-* `nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`:
-  the same in the homological indexing, with this relative homology in degree `p + q` as `E¹_{p,q}`
-  for the band at the position `p`.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`:
+  at a compact band whose critical points lie on finitely many compact Morse–Bott submanifolds on
+  one level, the first page of the spectral sequence of the sublevel filtration is the relative
+  homology of the lower sublevel with their negative disc bundles attached.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`:
+  the same in the homological indexing, with this relative homology in degree $`p + q` as
+  $`E^1_{p,q}` for the band at the position $`p`.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`: at a compact
-  band of a Morse–Bott function with one critical value `c`, the first page of the spectral
-  sequence of the sublevel filtration is the relative homology of the lower sublevel with the
-  negative disc bundles of the critical submanifolds on the level `c` attached.
-* `nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`:
-  the same in the homological indexing, with this relative homology in degree `p + q` as `E¹_{p,q}`
-  for the band at the position `p`.
-* `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair`: at such a band, the first
-  page is the coproduct over the critical submanifolds on the level `c` of the homologies of the
-  Thom pairs of their negative normal bundles.
-* `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass`: when the negative
-  normal bundles have Thom classes over a commutative ring `K`, the first page with coefficients in
-  `K` is the coproduct of the homologies `H_{n - r j}(S j; K)` of the pieces on the level `c`.
-* `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology`: at such a band,
-  with coefficients in any commutative ring, `ℤ` included, the first page is the
-  coproduct over the critical submanifolds on the level `c` of index at most `n` of their
-  homologies in degree `n - r j` with coefficients in the orientation local systems of their
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle`:
+  at a compact band of a Morse–Bott function with one critical value $`c`, the first page of the
+  spectral sequence of the sublevel filtration is the relative homology of the lower sublevel with
+  the negative disc bundles of the critical submanifolds on the level $`c` attached.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle)}`nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle`:
+  the same in the homological indexing, with this relative homology in degree $`p + q` as
+  $`E^1_{p,q}` for the band at the position $`p`.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair`:
+  at such a band, the first page is the coproduct over the critical submanifolds on the level $`c`
+  of the homologies of the Thom pairs of their negative normal bundles.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass`:
+  when the negative normal bundles have Thom classes over a commutative ring $`K`, the first page
+  with coefficients in $`K` is the coproduct of the homologies $`H_{n - r j}(S j; K)` of the pieces
+  on the level $`c`.
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology`:
+  at such a band, with coefficients in any commutative ring, $`\mathbb{Z}` included, the first page
+  is the coproduct over the critical submanifolds on the level $`c` of index at most $`n` of their
+  homologies in degree $`n - r j` with coefficients in the orientation local systems of their
   negative normal bundles.
-* The same for the `q`th band of a critical-band cut, indexed by the pieces with values in
-  `(a q, a (q + 1)]`, is
-  `nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology_of_isCriticalBandCut`
-* `nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap`: with
-  coefficients in any commutative ring, each graded piece of the homology of `M` for the sublevels
-  of a critical-band cut is a subquotient of the twisted homology of the pieces in that band.
-* `filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero` and
-  `nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`:
-  over any commutative ring, degeneration and the graded pieces of the homology of `M` as
+* The same for the $`q`th band of a critical-band cut, indexed by the pieces with values in
+  $`(a(q), a(q + 1)]`, is
+  {forward (full := TauCeti.IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology_of_isCriticalBandCut)}`nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology_of_isCriticalBandCut`
+* {forward (full := TauCeti.IsMorseBottFamily.nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap)}`nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap`:
+  with coefficients in any commutative ring, each graded piece of the homology of $`M` for the
+  sublevels of a critical-band cut is a subquotient of the twisted homology of the pieces in that
+  band.
+* {forward (full := TauCeti.IsMorseBottFamily.filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero)}`filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero)}`nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero`:
+  over any commutative ring, degeneration and the graded pieces of the homology of $`M` as
   coproducts of twisted homology groups, when in each pair of consecutive total degrees the twisted
   homology of the pieces vanishes in one of them.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorems 15.4 and 15.6.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331–358, Section 1.
 -/
 
@@ -197,22 +209,25 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 
 namespace SmoothEmbedding
 
-/-- **The first page of the critical-band spectral sequence at a band of finitely many compact
-Morse–Bott submanifolds.** Let `i j : S j → M`, for `j` in a finite index type, be nondegenerate
-critical submanifolds of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, each modelled on its own boundaryless model, with `S j`
-compact and nonempty, pairwise disjoint images and `f = c` along each of them. Let `g j` be a
-smooth fibre metric on the normal bundle of `i j`. Let `a : ℤ → ℝ` be monotone, with
-`a q < c < a (q + 1)`, such that the band `f⁻¹[a q, a (q + 1)]` is compact and all its critical
-points lie on the submanifolds.
+/-- *The first page of the critical-band spectral sequence at a band of finitely many compact
+Morse–Bott submanifolds.* Let $`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate
+critical submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, each modelled on its own boundaryless model, with $`S j`
+compact and nonempty, pairwise disjoint images and $`f = c` along each of them. Let $`g j` be a
+smooth fibre metric on the normal bundle of $`i j`. Let $`a : \mathbb{Z} \to \mathbb{R}` be
+monotone, with $`a(q) < c < a(q + 1)`, such that the band $`f^{-1}[a q, a (q + 1)]` is compact and
+all its critical points lie on the submanifolds.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. For every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the
-source of `Θ j`, and on the first page of the spectral sequence of the filtration
-`q ↦ {f ≤ a q}`, the object at `(p, q)` with `p + q = -n` is the relative singular homology
-`Hₙ({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, for every coefficient object. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j v) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. For every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle
+$`D j \varepsilon` relative to $`g j` lies in the source of $`\Theta j`, and on the first page of
+the spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}`, the object at $`(p, q)` with
+$`p + q = -n` is the relative singular homology
+$`H_n(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon), \{f \le c - \varepsilon\})`,
+for every coefficient object. -/
 theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -257,23 +272,27 @@ theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDis
   exact ⟨filteredSpaceSpectralSequenceFirstPageXIso (Y := TopCat.of M) R
     ((sublevel_mono f).comp ha) pq pq.2 (pq.2 + 1) rfl rfl _ rfl n hpq ≪≫ e⟩
 
-/-- **The homological first page at a band of finitely many compact Morse–Bott submanifolds.**
-Let `i j : S j → M`, for `j` in a finite index type, be nondegenerate critical submanifolds of a
-smooth function `f` on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold,
-each modelled on its own boundaryless model, with `S j` compact and nonempty, pairwise disjoint
-images and `f = c` along each of them. Let `g j` be a smooth fibre metric on the normal bundle of
-`i j`. Let `a : ℤ → ℝ` be monotone, with `a (p - 1) < c < a p`, such that the band
-`f⁻¹[a (p - 1), a p]` is compact and all its critical points lie on the submanifolds.
+/-- *The homological first page at a band of finitely many compact Morse–Bott submanifolds.* Let
+$`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate critical submanifolds of a
+smooth function {lean}`f` on a Hausdorff, second-countable, finite-dimensional, boundaryless
+manifold, each modelled on its own boundaryless model, with $`S j` compact and nonempty, pairwise
+disjoint images and $`f = c` along each of them. Let $`g j` be a smooth fibre metric on the normal
+bundle of $`i j`. Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone, with $`a(p - 1) < c < a(p)`,
+such that the band $`f^{-1}[a (p - 1), a p]` is compact and all its critical points lie on the
+submanifolds.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. For every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the
-source of `Θ j`, and in the homological spectral sequence of the filtration `p ↦ {f ≤ a p}`
-(`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object `E¹_{p,q}` is the relative
-singular homology `H_{p+q}({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, for every coefficient
-object. So the relative homology of the attachment across the level `c` is `E¹` at the position
-`p` of its band, and its degree is the total degree `p + q`. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j v) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. For every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle
+$`D j \varepsilon` relative to $`g j` lies in the source of $`\Theta j`, and in the homological
+spectral sequence of the filtration $`p \mapsto \{f \le a(p)\}`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object $`E^1_{p,q}` is the relative
+singular homology
+$`H_{p+q}(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon), \{f \le c - \varepsilon\})`,
+for every coefficient object. So the relative homology of the attachment across the level {lean}`c`
+is $`E^1` at the position {lean}`p` of its band, and its degree is the total degree $`p + q`. -/
 theorem nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -321,21 +340,24 @@ end SmoothEmbedding
 
 namespace IsMorseBottFamily
 
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a
-Hausdorff second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
-boundaryless models, and let `g j` be a smooth fibre metric on the normal bundle of `i j`. Let
-`a : ℤ → ℝ` be monotone, and let `a q < c < a (q + 1)` be such that the band `f⁻¹[a q, a (q + 1)]`
-is compact and every critical point of `f` in it lies on the level `c`. Index the pieces on that
-level by `{j // ∀ s, f (i j s) = c}`.
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on
+a Hausdorff second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
+boundaryless models, and let $`g j` be a smooth fibre metric on the normal bundle of $`i j`. Let
+$`a : \mathbb{Z} \to \mathbb{R}` be monotone, and let $`a(q) < c < a(q + 1)` be such that the band
+$`f^{-1}[a q, a (q + 1)]` is compact and every critical point of {lean}`f` in it lies on the level
+{lean}`c`. Index the pieces on that level by {lean}`{j // ∀ s, f (i j s) = c}`.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i j`,
-which put `f` in the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with
-the following property. For every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j`
-lies in the source of `Θ j`, and on the first page of the spectral sequence of the filtration
-`q ↦ {f ≤ a q}`, the object at `(p, q)` with `p + q = -n` is the relative singular homology
-`Hₙ({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, for every coefficient object. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i j`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j v) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. For every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle
+$`D j \varepsilon` relative to $`g j` lies in the source of $`\Theta j`, and on the first page of
+the spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}`, the object at $`(p, q)` with
+$`p + q = -n` is the relative singular homology
+$`H_n(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon), \{f \le c - \varepsilon\})`,
+for every coefficient object. -/
 theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a : ℤ → ℝ} (ha : Monotone a) {q : ℤ} {c : ℝ}
@@ -382,23 +404,27 @@ theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_iUnion_negativeDis
   exact ⟨filteredSpaceSpectralSequenceFirstPageXIso (Y := TopCat.of M) R
     ((sublevel_mono f).comp ha) pq pq.2 (pq.2 + 1) rfl rfl _ rfl n hpq ≪≫ e⟩
 
-/-- **The homological first page of the critical-band spectral sequence of a Morse–Bott
-function.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function
-(`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold, not
-necessarily compact, with pieces modelled on boundaryless models, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Let `a : ℤ → ℝ` be monotone, and let `a (p - 1) < c < a p` be
-such that the band `f⁻¹[a (p - 1), a p]` is compact and every critical point of `f` in it lies on
-the level `c`. Index the pieces on that level by `{j // ∀ s, f (i j s) = c}`.
+/-- *The homological first page of the critical-band spectral sequence of a Morse–Bott function.*
+Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function
+({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold, not
+necessarily compact, with pieces modelled on boundaryless models, and let $`g j` be a smooth fibre
+metric on the normal bundle of $`i j`. Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone, and let
+$`a(p - 1) < c < a(p)` be such that the band $`f^{-1}[a (p - 1), a p]` is compact and every critical
+point of {lean}`f` in it lies on the level {lean}`c`. Index the pieces on that level by
+{lean}`{j // ∀ s, f (i j s) = c}`.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i j`,
-which put `f` in the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with
-the following property. For every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j`
-lies in the source of `Θ j`, and in the homological spectral sequence of the filtration
-`p ↦ {f ≤ a p}` (`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object `E¹_{p,q}` is the
-relative singular homology `H_{p+q}({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, for every
-coefficient object. So the relative homology of the attachment across the level `c` is `E¹` at the
-position `p` of its band, and its degree is the total degree `p + q`. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i j`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j v) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. For every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle
+$`D j \varepsilon` relative to $`g j` lies in the source of $`\Theta j`, and in the homological
+spectral sequence of the filtration $`p \mapsto \{f \le a(p)\}`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object $`E^1_{p,q}` is the relative
+singular homology
+$`H_{p+q}(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon), \{f \le c - \varepsilon\})`,
+for every coefficient object. So the relative homology of the attachment across the level {lean}`c`
+is $`E^1` at the position {lean}`p` of its band, and its degree is the total degree $`p + q`. -/
 theorem nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a : ℤ → ℝ} (ha : Monotone a) {p : ℤ} {c : ℝ}
@@ -460,19 +486,22 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function is the sum of
-the homologies of the Thom pairs of the negative normal bundles.** Let the family `i j : S j → M`
-exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable
-boundaryless manifold, not necessarily compact, with pieces modelled on boundaryless models and
-Morse index `r j` at every point of `i j`, and let `g j` be a smooth fibre metric on the normal
-bundle of `i j`. Give the total space of the negative normal spaces relative to `g j` the topology
-of a subspace of the normal bundle, so that they form a vector bundle `ν⁻ j` of rank `r j` over
-`S j`. Let `a : ℤ → ℝ` be monotone, and let `a q < c < a (q + 1)` be such that the band
-`f⁻¹[a q, a (q + 1)]` is compact and every critical point of `f` in it lies on the level `c`.
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function is the sum of
+the homologies of the Thom pairs of the negative normal bundles.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff
+second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
+boundaryless models and Morse index $`r j` at every point of $`i j`, and let $`g j` be a smooth
+fibre metric on the normal bundle of $`i j`. Give the total space of the negative normal spaces
+relative to $`g j` the topology of a subspace of the normal bundle, so that they form a vector
+bundle $`\nu^- j` of rank $`r j` over $`S j`. Let $`a : \mathbb{Z} \to \mathbb{R}` be monotone, and
+let $`a(q) < c < a(q + 1)` be such that the band $`f^{-1}[a q, a (q + 1)]` is compact and every
+critical point of {lean}`f` in it lies on the level {lean}`c`.
 
-Then on the first page of the spectral sequence of the filtration `q ↦ {f ≤ a q}`, the object at
-`(p, q)` with `p + q = -n` is the coproduct, over the pieces on the level `c`, of the relative
-homologies `Hₙ(ν⁻ j, (ν⁻ j)₀)` of their Thom pairs, for every coefficient object. -/
+Then on the first page of the spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}`, the
+object at $`(p, q)` with $`p + q = -n` is the coproduct, over the pieces on the level {lean}`c`, of
+the relative homologies $`H_n(\nu^- j, (\nu^- j)_0)` of their Thom pairs, for every coefficient
+object.
+-/
 theorem IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_thomPair
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a : ℤ → ℝ} (ha : Monotone a) {q : ℤ} {c : ℝ}
@@ -523,20 +552,21 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function from Thom
-classes of the negative normal bundles.** Let the family `i j : S j → M` exhibit `f` as a
-Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless
-manifold, not necessarily compact, with pieces modelled on boundaryless models, and let `K` be a
-commutative ring. Suppose that for each piece `S j` the negative normal bundle, relative to some
-smooth fibre metric on the normal bundle, has rank `r j` and a Thom class with coefficients in `K`,
-as it does over every `K`, for instance `ℤ`, when it is oriented
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`). Let `a : ℤ → ℝ` be monotone, and let
-`a q < c < a (q + 1)` be such that the band `f⁻¹[a q, a (q + 1)]` is compact and every critical
-point of `f` in it lies on the level `c`.
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function from Thom
+classes of the negative normal bundles.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
+Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless
+manifold, not necessarily compact, with pieces modelled on boundaryless models, and let {lean}`K` be
+a commutative ring. Suppose that for each piece $`S j` the negative normal bundle, relative to some
+smooth fibre metric on the normal bundle, has rank $`r j` and a Thom class with coefficients in
+{lean}`K`, as it does over every {lean}`K`, for instance $`\mathbb{Z}`, when it is oriented
+({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`). Let $`a : \mathbb{Z} \to \mathbb{R}`
+be monotone, and let $`a(q) < c < a(q + 1)` be such that the band $`f^{-1}[a q, a (q + 1)]` is
+compact and every critical point of {lean}`f` in it lies on the level {lean}`c`.
 
-Then on the first page of the spectral sequence of the filtration `q ↦ {f ≤ a q}` with
-coefficients in `K`, the object at `(p, q)` with `p + q = -n` is `∐ H_{n - r j}(S j; K)`, the
-coproduct running over the pieces on the level `c` with `r j ≤ n`. -/
+Then on the first page of the spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}` with
+coefficients in {lean}`K`, the object at $`(p, q)` with $`p + q = -n` is
+$`\coprod H_{n - r j}(S j; K)`, the coproduct running over the pieces on the level {lean}`c` with
+$`r j \le n`. -/
 theorem
     IsMorseBottFamily.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_of_isThomClass
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
@@ -589,22 +619,23 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsMorseBottFamily
 
-/-- **The first page of the critical-band spectral sequence of a Morse–Bott function, with
-orientation-twisted coefficients.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott
-function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold, not
-necessarily compact, with pieces modelled on boundaryless models, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Suppose that the negative normal spaces relative to `g j` have
-continuous local frames indexed by a finite type `κ j`, so that they form the negative normal bundle
-`ν⁻ j` of rank `|κ j|`, the index of the piece. Let `a : ℤ → ℝ` be monotone, let
-`a q < c < a (q + 1)` be such that the band `f⁻¹[a q, a (q + 1)]` is compact and every critical
-point of `f` in it lies on the level `c`, and let `K` be a commutative ring, for instance `ℤ`. The
-manifolds, the frame index types and the ring lie in one universe.
+/-- *The first page of the critical-band spectral sequence of a Morse–Bott function, with
+orientation-twisted coefficients.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
+Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless
+manifold, not necessarily compact, with pieces modelled on boundaryless models, and let $`g j` be a
+smooth fibre metric on the normal bundle of $`i j`. Suppose that the negative normal spaces relative
+to $`g j` have continuous local frames indexed by a finite type $`\kappa j`, so that they form the
+negative normal bundle $`\nu^- j` of rank $`|\kappa j|`, the index of the piece. Let
+$`a : \mathbb{Z} \to \mathbb{R}` be monotone, let $`a(q) < c < a(q + 1)` be such that the band
+$`f^{-1}[a q, a (q + 1)]` is compact and every critical point of {lean}`f` in it lies on the level
+{lean}`c`, and let {lean}`K` be a commutative ring, for instance $`\mathbb{Z}`. The manifolds, the
+frame index types and the ring lie in one universe.
 
-Then on the first page of the spectral sequence of the filtration `q ↦ {f ≤ a q}` with
-coefficients in `K`, the object at `(p, q)` with `p + q = -n` is the coproduct, over the pieces on
-the level `c` of index `|κ j| ≤ n`, of the homologies `H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)` with
-coefficients in the orientation local systems `o(ν⁻ j)`. No orientation of the bundles `ν⁻ j` is
-assumed. -/
+Then on the first page of the spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}` with
+coefficients in {lean}`K`, the object at $`(p, q)` with $`p + q = -n` is the coproduct, over the
+pieces on the level {lean}`c` of index $`|\kappa j| \le n`, of the homologies
+$`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)` with coefficients in the orientation local systems
+$`o(\nu^- j)`. No orientation of the bundles $`\nu^- j` is assumed. -/
 theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a : ℤ → ℝ} (ha : Monotone a) {q : ℤ} {c : ℝ}
@@ -639,7 +670,7 @@ theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomol
   exact ⟨filteredSpaceSpectralSequenceFirstPageXIso (Y := TopCat.of M) (ModuleCat.of K K)
     ((sublevel_mono f).comp ha) pq pq.2 (pq.2 + 1) rfl rfl _ rfl n hpq ≪≫ e⟩
 
-/-! #### Convergence over any ring -/
+/-! ### Convergence over any ring -/
 
 section CriticalBandCut
 
@@ -660,16 +691,17 @@ variable [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
       ((h.isNondegenerateCriticalSubmanifold j).negativeNormalSpace hn (g j).toRiemannianMetric))
   (K : Type u) [CommRing K] {a : ℤ → ℝ}
 
-/-- **The first page of a critical-band cut over any ring.** Let the family `i j : S j → M` exhibit
-`f` as a Morse–Bott function on a Hausdorff second-countable boundaryless manifold, with pieces
-modelled on boundaryless models, let `g j` be smooth fibre metrics on the normal bundles of the
-pieces, and let the negative normal spaces relative to `g j` have continuous local frames indexed
-by a finite type `κ j`, so that they form the negative normal bundle `ν⁻ j` of rank `|κ j|`. Let
-`K` be a commutative ring and `a : ℤ → ℝ` a critical-band cut of `f`. Then on the first page of the
-spectral sequence of the filtration `q ↦ {f ≤ a q}` with coefficients in `K`, the object at
-`(p, q)` with `p + q = -n` is the coproduct of the twisted homologies
-`H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)` over the pieces with values in `(a q, a (q + 1)]` of index at
-most `n`. -/
+/-- *The first page of a critical-band cut over any ring.* Let the family $`i j : S j \to M` exhibit
+{lean}`f` as a Morse–Bott function on a Hausdorff second-countable boundaryless manifold, with
+pieces modelled on boundaryless models, let $`g j` be smooth fibre metrics on the normal bundles of
+the pieces, and let the negative normal spaces relative to $`g j` have continuous local frames
+indexed by a finite type $`\kappa j`, so that they form the negative normal bundle $`\nu^- j` of
+rank $`|\kappa j|`. Let {lean}`K` be a commutative ring and $`a : \mathbb{Z} \to \mathbb{R}` a
+critical-band cut of {lean}`f`. Then on the first page of the spectral sequence of the filtration
+$`q \mapsto \{f \le a(q)\}` with coefficients in {lean}`K`, the object at $`(p, q)` with
+$`p + q = -n` is the coproduct of the twisted homologies
+$`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(q), a(q + 1)]`
+of index at most {lean}`n`. -/
 theorem
     nonempty_filteredSpaceSpectralSequence_page_two_X_iso_sigma_twistedHomology_of_isCriticalBandCut
     (ha : IsCriticalBandCut I f a) (pq : ℤ × ℤ) (n : ℕ) (hpq : pq.1 + pq.2 = -n) :
@@ -690,17 +722,18 @@ theorem
   exact ⟨filteredSpaceSpectralSequenceFirstPageXIso (Y := TopCat.of M) (ModuleCat.of K K)
     ((sublevel_mono f).comp ha.monotone) pq pq.2 (pq.2 + 1) rfl rfl _ rfl n hpq ≪≫ e⟩
 
-/-- **The homological first page of a critical band over any ring.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a Hausdorff second-countable boundaryless
-manifold, with pieces modelled on boundaryless models, let `g j` be smooth fibre metrics on the
-normal bundles of the pieces, and let the negative normal spaces relative to `g j` have continuous
-local frames indexed by a finite type `κ j`, so that they form the negative normal bundle `ν⁻ j` of
-rank `|κ j|`. Let `K` be a commutative ring, `a : ℤ → ℝ` monotone and `f⁻¹[a (p - 1), a p]` a
-critical band of `f`. Then in the homological spectral sequence of the filtration `p ↦ {f ≤ a p}`
-with coefficients in `K` (`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object
-`E¹_{p,q}` is the coproduct of the twisted homologies `H_{p + q - |κ j|}(S j; o(ν⁻ j) ⊗ K)` over
-the pieces with values in `(a (p - 1), a p]` of index at most `p + q`. So the first index `p` is
-the position of the band in the filtration, not the index of the pieces. -/
+/-- *The homological first page of a critical band over any ring.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a Hausdorff second-countable boundaryless manifold,
+with pieces modelled on boundaryless models, let $`g j` be smooth fibre metrics on the normal
+bundles of the pieces, and let the negative normal spaces relative to $`g j` have continuous local
+frames indexed by a finite type $`\kappa j`, so that they form the negative normal bundle $`\nu^- j`
+of rank $`|\kappa j|`. Let {lean}`K` be a commutative ring, $`a : \mathbb{Z} \to \mathbb{R}`
+monotone and $`f^{-1}[a (p - 1), a p]` a critical band of {lean}`f`. Then in the homological
+spectral sequence of the filtration $`p \mapsto \{f \le a(p)\}` with coefficients in {lean}`K`
+({name}`TauCeti.filteredSpaceHomologicalSpectralSequence`), the object $`E^1_{p,q}` is the coproduct
+of the twisted homologies $`H_{p + q - |\kappa j|}(S j; o(\nu^- j) \otimes K)` over the pieces with
+values in $`(a(p - 1), a(p)]` of index at most $`p + q`. So the first index {lean}`p` is the
+position of the band in the filtration, not the index of the pieces. -/
 theorem nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_sigma_twistedHomology
     (ha : Monotone a) {p : ℤ} (hband : IsCriticalBand I f (a (p - 1)) (a p)) (q : ℤ) (n : ℕ)
     (hpq : p + q = n) :
@@ -719,22 +752,23 @@ theorem nonempty_filteredSpaceHomologicalSpectralSequence_page_one_X_iso_sigma_t
     (ModuleCat.of K K) ((sublevel_mono f).comp ha) p q (p - 1) p rfl rfl n hpq ≪≫ e⟩
 
 open Abelian in
-/-- **The graded homology of a Morse–Bott function over any ring.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a Hausdorff second-countable boundaryless
-manifold, with pieces modelled on boundaryless models, let `g j` be smooth fibre metrics on the
-normal bundles of the pieces, and let the negative normal spaces relative to `g j` have continuous
-local frames indexed by a finite type `κ j`, so that they form the negative normal bundle `ν⁻ j` of
-rank `|κ j|`, the index of the piece. Let `K` be a commutative ring, for instance `ℤ`, and let
-`a : ℤ → ℝ` be a critical-band cut of `f`. Filter `Hₙ(M; K)` by the images `F_q Hₙ` of the
-homology of the sublevels `{f ≤ a q}`. Then each graded piece `F_{q+1} Hₙ / F_q Hₙ` is a
-subquotient of the coproduct of the twisted homologies `H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)` over the
-pieces with values in `(a q, a (q + 1)]` of index at most `n`. No orientation of the bundles `ν⁻ j`
-is assumed. The graded piece is written as the cokernel of the inclusion `F_q Hₙ ⟶ F_{q+1} Hₙ` of
-the filtration of the abutment of the spectral sequence, which is `Hₙ(M)` in total degree
-`p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). When `a` starts below and ends above all
-values of `f`, the filtration runs from `0` to `Hₙ(M; K)`
-(`CochainComplex.isZero_filtrationAbutmentFiltration` and
-`CochainComplex.isIso_filtrationAbutmentFiltrationι`). -/
+/-- *The graded homology of a Morse–Bott function over any ring.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a Hausdorff second-countable boundaryless manifold,
+with pieces modelled on boundaryless models, let $`g j` be smooth fibre metrics on the normal
+bundles of the pieces, and let the negative normal spaces relative to $`g j` have continuous local
+frames indexed by a finite type $`\kappa j`, so that they form the negative normal bundle $`\nu^- j`
+of rank $`|\kappa j|`, the index of the piece. Let {lean}`K` be a commutative ring, for instance
+$`\mathbb{Z}`, and let $`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f`. Filter
+$`H_n(M; K)` by the images $`F_q H_n` of the homology of the sublevels $`\{f \le a(q)\}`. Then each
+graded piece $`F_{q+1} H_n / F_q H_n` is a subquotient of the coproduct of the twisted homologies
+$`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(q), a(q + 1)]`
+of index at most {lean}`n`. No orientation of the bundles $`\nu^- j` is assumed. The graded piece is
+written as the cokernel of the inclusion $`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of
+the abutment of the spectral sequence, which is $`H_n(M)` in total degree $`p + q = -n`
+({name}`TauCeti.chainFiltrationAbutmentIso`). When {lean}`a` starts below and ends above all values
+of {lean}`f`, the filtration runs from $`0` to $`H_n(M; K)`
+({name}`CochainComplex.isZero_filtrationAbutmentFiltration` and
+{name}`CochainComplex.isIso_filtrationAbutmentFiltrationι`). -/
 theorem nonempty_subquotientPresentation_sigma_twistedHomology_cokernel_abutmentFiltrationMap
     (ha : IsCriticalBandCut I f a) (pq : ℤ × ℤ) (n : ℕ) (hpq : pq.1 + pq.2 = -n) :
     -- The pieces in the compact band are finitely many, so the coproduct exists.
@@ -773,8 +807,8 @@ variable (hlac : ∀ n : ℕ,
 
 include hV hlac
 
-/-- If in each total degree `n` either every piece of index at most `n` or every piece of index at
-most `n + 1` has vanishing twisted homology in the complementary degree, then of two positions of
+/-- If in each total degree $`n` either every piece of index at most $`n` or every piece of index at
+most $`n + 1` has vanishing twisted homology in the complementary degree, then of two positions of
 the first page whose total degrees differ by one, at least one carries the zero object. -/
 private theorem isZero_or_isZero_page_two_X_twistedHomology (ha : IsCriticalBandCut I f a)
     {pq pq' : ℤ × ℤ} (hdeg : pq.1 + pq.2 + 1 = pq'.1 + pq'.2) :
@@ -808,16 +842,17 @@ private theorem isZero_or_isZero_page_two_X_twistedHomology (ha : IsCriticalBand
     exact (IsZero.iff_id_eq_zero _).2
       (Sigma.hom_ext _ _ fun j ↦ (hz j.val j.property.2).eq_of_src _ _)
 
-/-- **Lacunary degeneration over any ring.** Let the family `i j : S j → M` exhibit `f` as a
+/-- *Lacunary degeneration over any ring.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
 Morse–Bott function on a Hausdorff second-countable boundaryless manifold, with pieces modelled on
-boundaryless models, let `g j` be smooth fibre metrics on the normal bundles of the pieces, and let
-the negative normal spaces relative to `g j` have continuous local frames indexed by a finite type
-`κ j`, so that they form the negative normal bundle `ν⁻ j` of rank `|κ j|`, the index of the piece.
-Let `K` be a commutative ring, for instance `ℤ`, and let `a : ℤ → ℝ` be a critical-band cut of `f`.
-Suppose that for every `n`, either `H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index
-at most `n`, or `H_{n + 1 - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at most `n + 1`.
-Then every differential on every page of the spectral sequence of the filtration `q ↦ {f ≤ a q}`
-with coefficients in `K` vanishes. -/
+boundaryless models, let $`g j` be smooth fibre metrics on the normal bundles of the pieces, and let
+the negative normal spaces relative to $`g j` have continuous local frames indexed by a finite type
+$`\kappa j`, so that they form the negative normal bundle $`\nu^- j` of rank $`|\kappa j|`, the
+index of the piece. Let {lean}`K` be a commutative ring, for instance $`\mathbb{Z}`, and let
+$`a : \mathbb{Z} \to \mathbb{R}` be a critical-band cut of {lean}`f`. Suppose that for every $`n`,
+either $`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most $`n`,
+or $`H_{n + 1 - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most
+$`n + 1`. Then every differential on every page of the spectral sequence of the filtration
+$`q \mapsto \{f \le a(q)\}` with coefficients in {lean}`K` vanishes. -/
 theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHomology_or_isZero
     (ha : IsCriticalBandCut I f a) (r : ℤ) (hr : 2 ≤ r) (pq pq' : ℤ × ℤ) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of M) (ModuleCat.of K K)
@@ -825,21 +860,24 @@ theorem filteredSpaceSpectralSequence_page_d_eq_zero_of_forall_isZero_twistedHom
   SpectralSequence.page_d_eq_zero_of_isZero_or_isZero _
     (fun _ _ ↦ h.isZero_or_isZero_page_two_X_twistedHomology hn hdim g hV K hlac ha) r hr pq pq'
 
-/-- **The graded homology of a lacunary Morse–Bott function over any ring.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a Hausdorff second-countable boundaryless
-manifold, with pieces modelled on boundaryless models, let `g j` be smooth fibre metrics on the
-normal bundles of the pieces, and let the negative normal spaces relative to `g j` have continuous
-local frames indexed by a finite type `κ j`, so that they form the negative normal bundle `ν⁻ j` of
-rank `|κ j|`, the index of the piece. Let `K` be a commutative ring, for instance `ℤ`, and let
-`a : ℤ → ℝ` be a critical-band cut of `f` starting below and ending above all values of `f`; then
-`M` is compact. Filter `Hₙ(M; K)` by the images `F_q Hₙ` of the homology of the sublevels
-`{f ≤ a q}`. Suppose that for every `n`, either `H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every
-piece of index at most `n`, or `H_{n + 1 - |κ j|}(S j; o(ν⁻ j) ⊗ K) = 0` for every piece of index at
-most `n + 1`. Then the graded piece `F_{q+1} Hₙ / F_q Hₙ` is the coproduct of the twisted homologies
-`H_{n - |κ j|}(S j; o(ν⁻ j) ⊗ K)` over the pieces with values in `(a q, a (q + 1)]` of index at most
-`n`. No orientation of the bundles `ν⁻ j` is assumed. The graded piece is written as the cokernel of
-the inclusion `F_q Hₙ ⟶ F_{q+1} Hₙ` of the filtration of the abutment of the spectral sequence,
-which is `Hₙ(M)` in total degree `p + q = -n` (`TauCeti.chainFiltrationAbutmentIso`). -/
+/-- *The graded homology of a lacunary Morse–Bott function over any ring.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a Hausdorff second-countable
+boundaryless manifold, with pieces modelled on boundaryless models, let $`g j` be smooth fibre
+metrics on the normal bundles of the pieces, and let the negative normal spaces relative to $`g j`
+have continuous local frames indexed by a finite type $`\kappa j`, so that they form the negative
+normal bundle $`\nu^- j` of rank $`|\kappa j|`, the index of the piece. Let {lean}`K` be a
+commutative ring, for instance $`\mathbb{Z}`, and let $`a : \mathbb{Z} \to \mathbb{R}` be a
+critical-band cut of {lean}`f` starting below and ending above all values of {lean}`f`; then
+{lean}`M` is compact. Filter $`H_n(M; K)` by the images $`F_q H_n` of the homology of the sublevels
+$`\{f \le a(q)\}`. Suppose that for every {lean}`n`, either
+$`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most {lean}`n`, or
+$`H_{n + 1 - |\kappa j|}(S j; o(\nu^- j) \otimes K) = 0` for every piece of index at most $`n + 1`.
+Then the graded piece $`F_{q+1} H_n / F_q H_n` is the coproduct of the twisted homologies
+$`H_{n - |\kappa j|}(S j; o(\nu^- j) \otimes K)` over the pieces with values in $`(a(q), a(q + 1)]`
+of index at most {lean}`n`. No orientation of the bundles $`\nu^- j` is assumed. The graded piece is
+written as the cokernel of the inclusion $`F_q H_n \longrightarrow F_{q+1} H_n` of the filtration of
+the abutment of the spectral sequence, which is $`H_n(M)` in total degree $`p + q = -n`
+({name}`TauCeti.chainFiltrationAbutmentIso`). -/
 theorem nonempty_cokernel_abutmentFiltrationMap_iso_sigma_twistedHomology_of_forall_isZero_or_isZero
     (ha : IsCriticalBandCut I f a) {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁)
     (pq : ℤ × ℤ) (n : ℕ) (hpq : pq.1 + pq.2 = -n) :

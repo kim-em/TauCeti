@@ -16,15 +16,15 @@ set_option doc.verso true
 /-!
 # Chart slices
 
-For a point $`x` of a manifold $`M` modelled on $`E` and a continuous linear map `L : E' →L[𝕜] E`,
-the _chart slice_ through $`x` in the direction of $`L` is the map
+For a point $`x` of a manifold $`M` modelled on $`E` and a continuous linear map $`L` from $`E'` to
+$`E`, linear over $`\Bbbk`, the _chart slice_ through $`x` in the direction of $`L` is the map
 $`v \mapsto \varphi^{-1}(\varphi x + L v)`, where $`\varphi` is the preferred extended chart at
 $`x`. Slices are the local curves and surfaces along which inverse-function-theorem arguments on
 manifolds are run.
 
-The map `I.extChartAtSymmAdd x` is the slice in the identity direction.
-By {forward}`TauCeti.extChartAtSymmAdd_comp`, composition with any displacement function gives
-the corresponding parametrization, including linear and curved slices.
+The map {forward}`TauCeti.ModelWithCorners.extChartAtSymmAdd` of $`I` at $`x` is the slice in the
+identity direction. By {forward}`TauCeti.extChartAtSymmAdd_comp`, composition with any displacement
+function gives the corresponding parametrization, including linear and curved slices.
 
 ## Main results
 
@@ -188,7 +188,7 @@ theorem hasMFDerivAt_extChartAt_symm_add [I.Boundaryless] (x : M) (L : E' →L[�
 /-- The slice $`z \mapsto \varphi^{-1}(c + (z + g z))` around a point {lean}`c` of the model space,
 such as $`\varphi x`, in the preferred extended chart $`\varphi` at {lean}`x`, along the graph of a
 map {lean}`g` valued in the kernel of a projection {lean}`Q`, is injective on a set {lean}`D` of
-points of the range of {lean}`Q` on which `c + (z + g z)` lies in the chart target. -/
+points of the range of {lean}`Q` on which $`c + (z + g(z))` lies in the chart target. -/
 theorem injOn_extChartAt_symm_add_add {x : M} {c : E} {Q : E →L[𝕜] E} (hQ : IsIdempotentElem Q)
     {g : E → E} (hQg : ∀ z, Q (g z) = 0) {D : Set E} (hD : D ⊆ Set.range Q)
     (hDt : ∀ z ∈ D, c + (z + g z) ∈ (extChartAt I x).target) :
@@ -205,7 +205,7 @@ theorem injOn_extChartAt_symm_add_add {x : M} {c : E} {Q : E →L[𝕜] E} (hQ :
 /-- Where the slice $`z \mapsto \varphi^{-1}(\varphi x + (z + g z))` through {lean}`x`, in the
 preferred extended chart $`\varphi` at {lean}`x`, along the graph of a map {lean}`g` valued in the
 kernel of a projection {lean}`Q`, lands in the chart target, {lean}`Q` reads its parameter
-`z ∈ range Q` back from the chart. -/
+{lean}`z ∈ Set.range Q` back from the chart. -/
 theorem apply_extChartAt_extChartAt_symm_add_add_sub {x : M} {Q : E →L[𝕜] E}
     (hQ : IsIdempotentElem Q) {g : E → E} (hQg : ∀ z, Q (g z) = 0) {z : E} (hz : z ∈ Set.range Q)
     (ht : extChartAt I x x + (z + g z) ∈ (extChartAt I x).target) :

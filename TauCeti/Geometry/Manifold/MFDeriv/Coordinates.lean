@@ -12,13 +12,16 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the differential in fixed tangent charts
 
-The differential of a `C^n` map `f`, read in the fixed source tangent chart at `x₀`
-and target tangent chart at `f x₀`, is `C^m` throughout their overlap when `m + 1 ≤ n`.
-The source and target manifolds are `C^(m+1)`; boundary and corners are allowed.
+The differential of a $`C^n` map $`f`, read in the fixed source tangent chart at $`x_0`
+and target tangent chart at $`f x_0`, is $`C^m` throughout their overlap when $`m + 1 \le n`.
+The source and target manifolds are $`C^{m+1}`; boundary and corners are allowed.
 Smooth and analytic orders are included, without shrinking separately for each finite
 differentiability order.
 
@@ -26,25 +29,26 @@ These operator families give the ranges whose quotients are the intrinsic normal
 fibres of an embedding. Their regularity on one chart overlap permits a single
 smooth family of fixed complementary coordinates for that normal bundle.
 
-Pointwise, `MDifferentiableAt.trivializationAt_mfderiv_apply` reads the differential at `x`
-in the target tangent trivialization at `f x₀` as the Fréchet derivative of the coordinate
-expression `writtenInExtChartAt I I' x₀ f` at the chart image of `x`, and
-`MDifferentiableAt.fderiv_writtenInExtChartAt_trivializationAt_snd` says the same with the source
-vector also given in the tangent trivialization at `x₀`.
+Pointwise, {forward}`MDifferentiableAt.trivializationAt_mfderiv_apply` reads the differential at
+$`x` in the target tangent trivialization at $`f x_0` as the Fréchet derivative of the coordinate
+expression $`\operatorname{writtenInExtChartAt}(I, I', x_0, f)` at the chart image of $`x`, and
+{forward}`MDifferentiableAt.fderiv_writtenInExtChartAt_trivializationAt_snd` says the same with the
+source vector also given in the tangent trivialization at $`x_0`.
 
 On a boundaryless source this operator family is the derivative of the coordinate expression of
-`f` in the charts at `x₀` and `f x₀`, at every point of the chart overlap
-(`MDifferentiableAt.fderiv_writtenInExtChartAt_eq_inTangentCoordinates`).
+$`f` in the charts at $`x_0` and $`f x_0`, at every point of the chart overlap
+({forward}`MDifferentiableAt.fderiv_writtenInExtChartAt_eq_inTangentCoordinates`).
 
-For a diffeomorphism `h`, conjugating an endomorphism of `T_(h y) M'` by the differential of `h` at
-`y` reads, in the tangent charts at `x₀` and `h x₀`, as composition with the differentials of `h`
-and of `h⁻¹` in these charts (`Diffeomorph.inCoordinates_inverse_mfderiv_comp`). When `h` is
-`C^(m+1)` this composition is a `C^m` family of linear maps on the chart overlap
-(`Diffeomorph.contMDiffOn_compL_inTangentCoordinates`).
+For a diffeomorphism $`h`, conjugating an endomorphism of $`T_{h y} M'` by the differential of $`h`
+at $`y` reads, in the tangent charts at $`x_0` and $`h x_0`, as composition with the differentials
+of $`h` and of $`h^{-1}` in these charts
+({forward}`Diffeomorph.inCoordinates_inverse_mfderiv_comp`). When $`h` is $`C^{m+1}` this
+composition is a $`C^m` family of linear maps on the chart overlap
+({forward}`Diffeomorph.contMDiffOn_compL_inTangentCoordinates`).
 
-Reuse Mathlib's `ContMDiffAt.mfderiv_const` for regularity in charts centred at
+Reuse Mathlib's {name}`ContMDiffAt.mfderiv_const` for regularity in charts centred at
 the evaluation point, and its smooth tangent-bundle transitions to change centres.
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the
 normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -63,9 +67,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {m n : ℕ∞ω} [IsManifold I (m + 1) M] [IsManifold I' (m + 1) M']
   {f : M → M'} {s : Set M} {x₀ x : M}
 
-/-- A `C^n` map `f` at `x` has a `C^m` differential in the fixed source tangent chart
-at `x₀` and target tangent chart at `f x₀`, provided they contain `x` and `f x`,
-respectively, and `m + 1 ≤ n`. The source chart centre `x₀` need not be `x`. -/
+/-- A $`C^n` map {lean}`f` at {lean}`x` has a $`C^m` differential in the fixed source tangent chart
+at {lean}`x₀` and target tangent chart at {lean}`f x₀`, provided they contain {lean}`x` and
+{lean}`f x`, respectively, and $`m + 1 \le n`. The source chart centre {lean}`x₀` need not be
+{lean}`x`. -/
 theorem ContMDiffAt.mfderiv_inTangentCoordinates (hf : ContMDiffAt I I' n f x)
     (hmn : m + 1 ≤ n) (hx : x ∈ (chartAt H x₀).source)
     (hy : f x ∈ (chartAt H' (f x₀)).source) :
@@ -97,8 +102,8 @@ theorem ContMDiffAt.mfderiv_inTangentCoordinates (hf : ContMDiffAt I I' n f x)
     (F := E) (F' := E') (x₀ := x₀) (x₁ := x) (y₀ := f x₀) (y₁ := f x)
     (mfderiv I I' f y) hy₀ hy hy₀' hy')
 
-/-- On an open domain, a `C^n` map `f` has a `C^m` coordinate differential on the
-overlap of the fixed source tangent chart at `x₀` and target tangent chart at `f x₀`. -/
+/-- On an open domain, a $`C^n` map {lean}`f` has a $`C^m` coordinate differential on the
+overlap of the fixed source tangent chart at {lean}`x₀` and target tangent chart at {lean}`f x₀`. -/
 theorem ContMDiffOn.mfderiv_inTangentCoordinates (hf : ContMDiffOn I I' n f s)
     (hmn : m + 1 ≤ n) (hs : IsOpen s) (x₀ : M) :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
@@ -110,9 +115,9 @@ theorem ContMDiffOn.mfderiv_inTangentCoordinates (hf : ContMDiffOn I I' n f s)
   exact ((hf.contMDiffAt (hs.mem_nhds hxs)).mfderiv_inTangentCoordinates
     hmn hx hy).contMDiffWithinAt
 
-/-- A globally `C^n` map `f` has a `C^m` differential on the overlap of the fixed source
-tangent chart at `x₀` and target tangent chart at `f x₀`, including at smooth and analytic
-orders. -/
+/-- A globally $`C^n` map {lean}`f` has a $`C^m` differential on the overlap of the fixed source
+tangent chart at {lean}`x₀` and target tangent chart at {lean}`f x₀`, including at smooth and
+analytic orders. -/
 theorem ContMDiff.mfderiv_inTangentCoordinates (hf : ContMDiff I I' n f)
     (hmn : m + 1 ≤ n) (x₀ : M) :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
@@ -122,10 +127,11 @@ theorem ContMDiff.mfderiv_inTangentCoordinates (hf : ContMDiff I I' n f)
       ((chartAt H x₀).source ∩ f ⁻¹' (chartAt H' (f x₀)).source) := by
   simpa using hf.contMDiffOn.mfderiv_inTangentCoordinates hmn isOpen_univ x₀
 
-/-- Away from the chart centre `x₀`, the tangent trivialization at `f x₀` reads `mfderiv f x w`
-as the Fréchet derivative of the coordinate expression `writtenInExtChartAt I I' x₀ f` at the chart
-image of `x`, applied to the chart image of `w`. At `x = x₀` on a boundaryless manifold this is
-`MDifferentiableAt.fderiv_writtenInExtChartAt`. -/
+/-- Away from the chart centre {lean}`x₀`, the tangent trivialization at {lean}`f x₀` reads
+$`\operatorname{mfderiv}(f, x, w)` as the Fréchet derivative of the coordinate expression
+{lean}`writtenInExtChartAt I I' x₀ f` at the chart image of {lean}`x`, applied to the chart image of
+{lean}`w`. At $`x = x_0` on a boundaryless manifold this is
+{name}`MDifferentiableAt.fderiv_writtenInExtChartAt`. -/
 theorem MDifferentiableAt.trivializationAt_mfderiv_apply [IsManifold I 1 M] [IsManifold I' 1 M']
     (hf : MDifferentiableAt I I' f x) (hx : x ∈ (extChartAt I x₀).source)
     (hfx : f x ∈ (chartAt H' (f x₀)).source)
@@ -142,9 +148,10 @@ theorem MDifferentiableAt.trivializationAt_mfderiv_apply [IsManifold I 1 M] [IsM
     (DFunLike.congr_fun
       (TauCeti.mfderiv_eq_fderiv_comp_mfderiv_extChartAt (f := extChartAt I' (f x₀) ∘ f) hx hd) w)
 
-/-- The derivative of the coordinate expression `writtenInExtChartAt I I' x₀ f` at the chart image
-of `x` sends the coordinates of a tangent vector `w` at `x` in the tangent trivialization at `x₀`
-to the coordinates of `mfderiv f x w` in the tangent trivialization at `f x₀`. -/
+/-- The derivative of the coordinate expression {lean}`writtenInExtChartAt I I' x₀ f` at the chart
+image of {lean}`x` sends the coordinates of a tangent vector {lean}`w` at {lean}`x` in the tangent
+trivialization at {lean}`x₀` to the coordinates of $`\operatorname{mfderiv}(f, x, w)` in the tangent
+trivialization at {lean}`f x₀`. -/
 theorem MDifferentiableAt.fderiv_writtenInExtChartAt_trivializationAt_snd [IsManifold I 1 M]
     [IsManifold I' 1 M'] (hf : MDifferentiableAt I I' f x) (hx : x ∈ (extChartAt I x₀).source)
     (hfx : f x ∈ (chartAt H' (f x₀)).source)
@@ -165,9 +172,10 @@ section Chart
 
 variable [IsManifold I 1 M] [IsManifold I' 1 M'] [I.Boundaryless]
 
-/-- On a boundaryless source, the derivative of the coordinate expression of `f` in the extended
-charts at `x₀` and `f x₀`, at the chart image of a point `x` of the source chart with `f x` in the
-target chart, is the derivative of `f` at `x` in the tangent coordinates at `x₀` and `f x₀`. -/
+/-- On a boundaryless source, the derivative of the coordinate expression of {lean}`f` in the
+extended charts at {lean}`x₀` and {lean}`f x₀`, at the chart image of a point {lean}`x` of the
+source chart with {lean}`f x` in the target chart, is the derivative of {lean}`f` at {lean}`x` in
+the tangent coordinates at {lean}`x₀` and {lean}`f x₀`. -/
 theorem MDifferentiableAt.fderiv_writtenInExtChartAt_eq_inTangentCoordinates
     (hf : MDifferentiableAt I I' f x) (hx : x ∈ (chartAt H x₀).source)
     (hy : f x ∈ (chartAt H' (f x₀)).source) :
@@ -205,9 +213,10 @@ end Chart
 
 namespace Diffeomorph
 
-/-- Read in the tangent charts at `x₀` and `h x₀`, the conjugate `(dh_y)⁻¹ ∘ S ∘ dh_y` of an
-endomorphism `S` of `T_(h y) M'` is `C ∘ S' ∘ B`, where `S'` is `S` read in the chart at `h x₀` and
-`B`, `C` are the differentials of `h` at `y` and of `h⁻¹` at `h y` read in these charts. -/
+/-- Read in the tangent charts at {lean}`x₀` and {lean}`h x₀`, the conjugate
+$`(dh_y)^{-1} \circ S \circ dh_y` of an endomorphism {lean}`S` of $`T_{h y} M'` is
+$`C \circ S' \circ B`, where $`S'` is {lean}`S` read in the chart at {lean}`h x₀` and $`B`, $`C` are
+the differentials of {lean}`h` at {lean}`y` and of $`h^{-1}` at {lean}`h y` read in these charts. -/
 theorem inCoordinates_inverse_mfderiv_comp [IsManifold I 1 M] [IsManifold I' 1 M']
     (h : M ≃ₘ^n⟮I, I'⟯ M') (hn : n ≠ 0) {y : M}
     (hy : h y ∈ (trivializationAt E' (TangentSpace I') (h x₀)).baseSet)
@@ -229,9 +238,11 @@ theorem inCoordinates_inverse_mfderiv_comp [IsManifold I 1 M] [IsManifold I' 1 M
   -- The remaining base point `h⁻¹ (h y)` indexes the tangent space of the vector it acts on.
   rw [h.symm_apply_apply]
 
-/-- The family `y ↦ (T ↦ C y ∘ T ∘ B y)` of linear maps `End(E') → End(E)`, where `B y` and `C y`
-are the differentials of `h` at `y` and of `h⁻¹` at `h y` read in the tangent charts at `x₀` and
-`h x₀`, is `C^m` on the overlap of these charts when `h` is `C^n` with `m + 1 ≤ n`. -/
+/-- The family $`y \mapsto (T \mapsto C y \circ T \circ B y)` of linear maps
+$`\operatorname{End}(E') \to \operatorname{End}(E)`, where $`B y` and $`C y` are the differentials
+of {lean}`h` at $`y` and of $`h^{-1}` at $`h(y)` read in the tangent charts at {lean}`x₀` and
+{lean}`h x₀`, is $`C^m` on the overlap of these charts when {lean}`h` is $`C^n` with $`m + 1 \le n`.
+-/
 theorem contMDiffOn_compL_inTangentCoordinates (h : M ≃ₘ^n⟮I, I'⟯ M') (hmn : m + 1 ≤ n)
     (x₀ : M) :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self

@@ -12,53 +12,62 @@ import Mathlib.Topology.Order.IsLocallyClosed
 import TauCeti.Geometry.Manifold.Boundary.LocalModels
 import TauCeti.Geometry.Manifold.Morse.Bott.LevelCrossing
 import TauCeti.Topology.LocallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken index-two trajectories are limits of unbroken ones
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition, and `p`, `r` critical points with
-`ind p = ind r + 2`. Record trajectories from `p` to `r` by their points on two levels `c₁` and
-`c₂`, as in `TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The compactified space of
-these trajectories is the closure of the unbroken pairs in `M × M`. When the two levels separate
-the intermediate critical values from the endpoint values,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryPairs_subset` shows that it
-adds only broken pairs. This file proves the converse: every trajectory broken once, at a
-critical point `q` of intermediate index, is a limit of unbroken trajectories. So the points the
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f` satisfying the Morse–Smale condition, and $`p`, $`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`. Record trajectories from $`p` to $`r` by their
+points on two levels $`c_1` and $`c_2`, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The compactified space of these
+trajectories is the closure of the unbroken pairs in $`M \times M`. When the two levels separate the
+intermediate critical values from the endpoint values,
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryPairs_subset` shows that
+it adds only broken pairs. This file proves the converse: every trajectory broken once, at a
+critical point $`q` of intermediate index, is a limit of unbroken trajectories. So the points the
 compactification adds are exactly the broken trajectories.
 
 The converse is the gluing theorem at a broken trajectory,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet`,
-restated for the sets `morseTrajectoryPairs` and `morseBrokenTrajectoryPairs`.
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet`,
+restated for the sets {forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs` and
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryPairs`.
 
-The half-open gluing arc of `IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet`
-gives each broken pair a neighbourhood in the compactified space homeomorphic to `[0, δ)`. This
-local chart works for any recording levels at which the broken pair occurs. For separating levels,
-the charts at the unbroken pairs complete a compact space modelled on the half-line with boundary
-the broken pairs, so the broken pairs have a collar.
+The half-open gluing arc of
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet)}`IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet`
+gives each broken pair a neighbourhood in the compactified space homeomorphic to $`[0, \delta)`.
+This local chart works for any recording levels at which the broken pair occurs. For separating
+levels, the charts at the unbroken pairs complete a compact space modelled on the half-line with
+boundary the broken pairs, so the broken pairs have a collar.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `morseBrokenTrajectoryPairs_subset_closure`: every broken pair is a limit of unbroken pairs.
-* `closure_morseTrajectoryPairs`: the compactified space is the union of the unbroken and the
-  broken pairs.
-* `closure_diff_morseTrajectoryPairs`: the points the compactification adds are exactly the
-  broken pairs.
-* `exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet`: a half-open chart among the
-  trajectory pairs and a specified broken pair.
-* `exists_path_of_mem_unstableSet_inter_stableSet`: the same half-open chart read as a continuous
-  path of trajectory pairs, injective on `[0, s₁]` and starting at the broken pair, with an open
-  window whose only points among the broken pair and the unbroken pairs lie on the path.
-* `exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs`: every broken pair has a
-  neighbourhood in the compactified space homeomorphic to a half-open interval `[0, δ)`.
-* `isCollared_closure_diff_morseTrajectoryPairs`: the broken pairs have a collar in the
-  compactified space.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectoryPairs_subset_closure)}`morseBrokenTrajectoryPairs_subset_closure`:
+  every broken pair is a limit of unbroken pairs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryPairs)}`closure_morseTrajectoryPairs`:
+  the compactified space is the union of the unbroken and the broken pairs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_diff_morseTrajectoryPairs)}`closure_diff_morseTrajectoryPairs`:
+  the points the compactification adds are exactly the broken pairs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet)}`exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet`:
+  a half-open chart among the trajectory pairs and a specified broken pair.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_path_of_mem_unstableSet_inter_stableSet)}`exists_path_of_mem_unstableSet_inter_stableSet`:
+  the same half-open chart read as a continuous path of trajectory pairs, injective on $`[0, s_1]`
+  and starting at the broken pair, with an open window whose only points among the broken pair and
+  the unbroken pairs lie on the path.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs)}`exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs`:
+  every broken pair has a neighbourhood in the compactified space homeomorphic to a half-open
+  interval $`[0, \delta)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_closure_diff_morseTrajectoryPairs)}`isCollared_closure_diff_morseTrajectoryPairs`:
+  the broken pairs have a collar in the compactified space.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -82,10 +91,11 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
 include h hf in
-/-- **Broken trajectories are limits of unbroken ones.** Let `p` and `r` be critical points whose
-Morse indices differ by two. Every pair of points on the levels `c₁` and `c₂` of a trajectory from
-`p` to `r` broken once, at a critical point of intermediate index, is a limit of pairs of points
-on these levels of unbroken trajectories from `p` to `r`. -/
+/-- *Broken trajectories are limits of unbroken ones.* Let {lean}`p` and {lean}`r` be critical
+points whose Morse indices differ by two. Every pair of points on the levels {lean}`c₁` and
+{lean}`c₂` of a trajectory from {lean}`p` to {lean}`r` broken once, at a critical point of
+intermediate index, is a limit of pairs of points on these levels of unbroken trajectories from
+{lean}`p` to {lean}`r`. -/
 theorem morseBrokenTrajectoryPairs_subset_closure (p r : M) (c₁ c₂ : ℝ) :
     hX.morseBrokenTrajectoryPairs p r c₁ c₂ ⊆ closure (hX.morseTrajectoryPairs p r c₁ c₂) := by
   rintro ⟨y₁, y₂⟩ hw
@@ -96,11 +106,12 @@ theorem morseBrokenTrajectoryPairs_subset_closure (p r : M) (c₁ c₂ : ℝ) :
       (by rintro rfl; omega) hy₁ hy₂)
 
 include h hf in
-/-- **The compactified space of index-two trajectories.** Let `p` and `r` be critical points with
-`ind p = ind r + 2`, and let the levels `f r < c₂ < c₁ < f p` separate every critical value
-strictly between `f r` and `f p` from `f r` and `f p`. The closure of the pairs of points on these
-levels of trajectories from `p` to `r` consists of these pairs together with the pairs of points
-of trajectories broken once, at a critical point of intermediate index. -/
+/-- *The compactified space of index-two trajectories.* Let {lean}`p` and {lean}`r` be critical
+points with $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and let the levels
+$`f r < c_2 < c_1 < f p` separate every critical value strictly between {lean}`f r` and {lean}`f p`
+from {lean}`f r` and {lean}`f p`. The closure of the pairs of points on these levels of trajectories
+from {lean}`p` to {lean}`r` consists of these pairs together with the pairs of points of
+trajectories broken once, at a critical point of intermediate index. -/
 theorem closure_morseTrajectoryPairs {p r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2) {c₁ c₂ : ℝ}
     (hr₂ : f r < c₂) (h₂₁ : c₂ < c₁) (h₁p : c₁ < f p)
@@ -111,9 +122,9 @@ theorem closure_morseTrajectoryPairs {p r : M}
     (union_subset subset_closure (h.morseBrokenTrajectoryPairs_subset_closure hf p r c₁ c₂))
 
 include h hf in
-/-- **The compactification adds exactly the broken trajectories.** Under the hypotheses of
-`closure_morseTrajectoryPairs`, the points of the closure of the unbroken trajectory pairs that are
-not unbroken pairs are the broken trajectory pairs. -/
+/-- *The compactification adds exactly the broken trajectories.* Under the hypotheses of
+{name}`closure_morseTrajectoryPairs`, the points of the closure of the unbroken trajectory pairs
+that are not unbroken pairs are the broken trajectory pairs. -/
 theorem closure_diff_morseTrajectoryPairs {p r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2) {c₁ c₂ : ℝ}
     (hr₂ : f r < c₂) (h₂₁ : c₂ < c₁) (h₁p : c₁ < f p)
@@ -123,10 +134,11 @@ theorem closure_diff_morseTrajectoryPairs {p r : M}
   rw [h.closure_morseTrajectoryPairs hf hind hr₂ h₂₁ h₁p hgap, union_sdiff_left,
     (hX.disjoint_morseTrajectoryPairs_morseBrokenTrajectoryPairs p r c₁ c₂).symm.sdiff_eq_left]
 
-/-- **The level cut of a stable manifold at a broken trajectory.** For a point `a₂` of a
-trajectory from `q` to `r`, with `ind q = ind r + 1`, the level cut `W^s(r) ∩ {f = f a₂}` is
-flattened near `a₂` by a chart of the maximal atlas onto a subspace of dimension `n - ind q`, and
-is transverse to `W^u(q)` there whenever the two invariant manifolds meet transversely at `a₂`. -/
+/-- *The level cut of a stable manifold at a broken trajectory.* For a point {lean}`a₂` of a
+trajectory from {lean}`q` to {lean}`r`, with $`\operatorname{ind}(q) = \operatorname{ind}(r) + 1`,
+the level cut $`W^s(r) \cap \{f = f(a_2)\}` is flattened near {lean}`a₂` by a chart of the maximal
+atlas onto a subspace of dimension $`n - \operatorname{ind}(q)`, and is transverse to $`W^u(q)`
+there whenever the two invariant manifolds meet transversely at {lean}`a₂`. -/
 private theorem exists_isSliceChart_stableSet_inter_level
     (hfs : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     {q r a₂ : M}
@@ -180,19 +192,21 @@ private theorem exists_isSliceChart_stableSet_inter_level
     _ ≤ T ⊓ K ⊔ U := sup_le (hVU.trans le_sup_right) (by rw [inf_comm K T]; exact le_sup_left)
 
 include h hf in
-/-- **Gluing at a broken trajectory.** Let `X` be a Morse–Smale adapted pseudo-gradient for a
-Morse function `f` on a compact manifold, and `p`, `q`, `r` critical points of consecutive indices
-`ind p = ind q + 1 = ind r + 2`. Record trajectories from `p` to `r` by their points on two levels:
-take a point `a₁` of a trajectory from `p` to `q` and a point `a₂` of a trajectory from `q` to `r`,
-and let `S` be the set of pairs `(w₁, w₂)` of points of one trajectory from `p` to `r` with
-`f w₁ = f a₁` and `f w₂ = f a₂`. Then the broken trajectory `(a₁, a₂)` has a neighbourhood `N` in
-`S ∪ {(a₁, a₂)}` homeomorphic to a half-open interval `[0, δ)`, with `(a₁, a₂)` corresponding to
-`0`.
+/-- *Gluing at a broken trajectory.* Let {lean}`X` be a Morse–Smale adapted pseudo-gradient for a
+Morse function {lean}`f` on a compact manifold, and {lean}`p`, {lean}`q`, {lean}`r` critical points
+of consecutive indices
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1 = \operatorname{ind}(r) + 2`. Record
+trajectories from {lean}`p` to {lean}`r` by their points on two levels: take a point {lean}`a₁` of a
+trajectory from {lean}`p` to {lean}`q` and a point {lean}`a₂` of a trajectory from {lean}`q` to
+{lean}`r`, and let $`S` be the set of pairs $`(w_1, w_2)` of points of one trajectory from {lean}`p`
+to {lean}`r` with $`f w_1 = f a_1` and $`f w_2 = f a_2`. Then the broken trajectory $`(a_1, a_2)`
+has a neighbourhood $`N` in $`S \cup \{(a_1, a_2)\}` homeomorphic to a half-open interval
+$`[0, \delta)`, with $`(a_1, a_2)` corresponding to $`0`.
 
 So the broken trajectories are endpoints of the compactified space of index-two trajectories
-recorded on two levels, and every broken trajectory is a limit of unbroken ones. This is the case
-of `IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart` in which the transverse set is the level
-cut `W^s(r) ∩ {f = f a₂}`. -/
+recorded on two levels, and every broken trajectory is a limit of unbroken ones. This is the case of
+{name}`IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart` in which the transverse set is the level
+cut $`W^s(r) \cap \{f = f(a_2)\}`. -/
 theorem exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet
     {p q r a₁ a₂ : M}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
@@ -230,12 +244,12 @@ theorem exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet
   exact ⟨N, δ, hδ, e, he₀, hN, hNw⟩
 
 include h hf in
-/-- **The gluing arc at a broken trajectory, as a path.** For a trajectory broken once, at `q`,
-through the points `a₁` and `a₂`, the half-open gluing arc of
-`IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet` is read here as a continuous
-path `γ` of trajectory pairs, injective on `[0, s₁]` and starting at the broken pair, together with
-an open set `W` around the broken pair whose only points among the broken pair `(a₁, a₂)` and the
-unbroken trajectory pairs are those of the arc on `[0, s₁)`. -/
+/-- *The gluing arc at a broken trajectory, as a path.* For a trajectory broken once, at {lean}`q`,
+through the points {lean}`a₁` and {lean}`a₂`, the half-open gluing arc of
+{name}`IsMorseSmale.exists_homeomorph_Ico_of_mem_unstableSet_inter_stableSet` is read here as a
+continuous path $`\gamma` of trajectory pairs, injective on $`[0, s_1]` and starting at the broken
+pair, together with an open set $`W` around the broken pair whose only points among the broken pair
+$`(a_1, a_2)` and the unbroken trajectory pairs are those of the arc on $`[0, s_1)`. -/
 theorem exists_path_of_mem_unstableSet_inter_stableSet {p q r a₁ a₂ : M}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
     (hqr : manifoldMorseIndex 𝓘(ℝ, E) f q = manifoldMorseIndex 𝓘(ℝ, E) f r + 1)
@@ -295,7 +309,7 @@ theorem exists_path_of_mem_unstableSet_inter_stableSet {p q r a₁ a₂ : M}
     exact congrArg Subtype.val hsw
 
 include h hf in
-/-- **A broken trajectory is an endpoint of the compactified space.** A broken pair has a
+/-- *A broken trajectory is an endpoint of the compactified space.* A broken pair has a
 neighbourhood in the closure of the unbroken pairs homeomorphic to a half-open interval, with the
 broken pair corresponding to its endpoint. -/
 theorem exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs {p r : M} {c₁ c₂ : ℝ}
@@ -334,12 +348,12 @@ theorem exists_homeomorph_Ico_of_mem_morseBrokenTrajectoryPairs {p r : M} {c₁ 
     Subtype.ext he₀⟩
 
 include h hf in
-/-- **The boundary of the compactified space of index-two trajectory pairs is collared.** Under the
-hypotheses of `closure_morseTrajectoryPairs`, the points of the closure of the unbroken pairs that
-are not unbroken pairs, which are the broken pairs, have a collar: an open embedding of their set
-times `[0, 1)` into the closure which is the inclusion at depth `0`. The closure is a compact space
-modelled on the half-line whose boundary is the set of broken pairs, so this boundary is collared
-(`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
+/-- *The boundary of the compactified space of index-two trajectory pairs is collared.* Under the
+hypotheses of {name}`closure_morseTrajectoryPairs`, the points of the closure of the unbroken pairs
+that are not unbroken pairs, which are the broken pairs, have a collar: an open embedding of their
+set times $`[0, 1)` into the closure which is the inclusion at depth $`0`. The closure is a compact
+space modelled on the half-line whose boundary is the set of broken pairs, so this boundary is
+collared ({name}`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
 theorem isCollared_closure_diff_morseTrajectoryPairs {p r : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f r + 2) {c₁ c₂ : ℝ}
     (hr₂ : f r < c₂) (h₂₁ : c₂ < c₁) (h₁p : c₁ < f p)

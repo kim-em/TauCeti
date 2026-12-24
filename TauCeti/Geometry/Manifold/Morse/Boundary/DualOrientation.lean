@@ -8,71 +8,81 @@ module
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ReversedSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse boundary of the opposite function
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, oriented by `oM`, and `X` a
-Morse–Smale pseudo-gradient adapted to `f`. Then `-X` is a Morse–Smale pseudo-gradient adapted to
-`-f`, with the same critical points and the trajectories of `X` run backwards. Over `ℤ` the Morse
-boundary of `-f` is the dual of that of `f` up to signs, once orientation data for `-f` are chosen
-compatibly with those of `f`. This file makes that choice and computes the signs.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, oriented by $`o_M`, and $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`. Then $`-X` is a Morse–Smale pseudo-gradient adapted to
+$`-f`, with the same critical points and the trajectories of $`X` run backwards. Over $`\mathbb{Z}`
+the Morse boundary of $`-f` is the dual of that of $`f` up to signs, once orientation data for $`-f`
+are chosen compatibly with those of $`f`. This file makes that choice and computes the signs.
 
-At a critical point `x`, a Morse chart splits the coordinates into those of negative weight, the
-unstable directions `V⁻` of `X`, and those of positive weight, the unstable directions `V⁺` of
-`-X`. Given an orientation `op` of `V⁻`, there is exactly one orientation of `V⁺` such that `op`
-followed by it is the orientation of `M` at `x`
-(`TauCeti.IsAdaptedPseudoGradient.complementaryOrientation`, read through the exact sequence
-`0 → V⁻ → T_x M → V⁺ → 0` of `TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`). Doing
-this at every critical point turns orientation data `𝔬` for `X` into **dual orientation data**
-`𝔬.dual hX hf oM` for `-X` (`TauCeti.MorseOrientation.dual`), in the negated Morse charts.
+At a critical point $`x`, a Morse chart splits the coordinates into those of negative weight, the
+unstable directions $`V^-` of $`X`, and those of positive weight, the unstable directions $`V^+` of
+$`-X`. Given an orientation $`\operatorname{op}` of $`V^-`, there is exactly one orientation of
+$`V^+` such that $`\operatorname{op}` followed by it is the orientation of $`M` at $`x`
+({name}`TauCeti.IsAdaptedPseudoGradient.complementaryOrientation`, read through the exact sequence
+$`0 \to V^- \to T_x M \to V^+ \to 0` of
+{name}`TauCeti.IsAdaptedPseudoGradient.unstableFrameOrientation`). Doing this at every critical
+point turns orientation data $`\mathfrak{o}` for $`X` into *dual orientation data*
+$`\mathfrak{o}.\operatorname{dual}(hX, hf, oM)` for $`-X`
+({forward}`TauCeti.MorseOrientation.dual`), in the negated Morse charts.
 
-With these orientations each trajectory of `X` from `p` to `q`, with `ind p = ind q + 1`, counts
-for `-f` with `(-1) ^ ind_f p` times its sign for `f`
-(`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). So the
-coefficient of `p` in the integral Morse boundary of `q` for `-f` is `(-1) ^ ind_f p` times the
-coefficient of `q` in the boundary of `p` for `f`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual`). Identifying the
-chains of `-f` with the cochains of `f` through the basis of critical points, the boundary of `-f`
-is the dual map of the boundary of `f` precomposed with the sign change `p ↦ (-1) ^ ind_f p • p`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_signedMorseBoundary_dual`). Since a
-critical point of index `k` for `-f` has index `n - k` for `f`, this matches the integral chains
-of `-f` in degree `k` with the integral cochains of `f` in degree `n - k`. This is the integral
-form, on an oriented manifold, of the comparison of boundary maps that underlies the Morse-theoretic
-proof of Poincaré duality; its mod-two form is
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundary_neg`. The results here are
-identities of boundary maps only. In particular the coefficients of `∂ ∘ ∂` for `-f` are those of
-`∂ ∘ ∂` for `f`, transposed and negated (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmale.signedMorseBoundary_dual_signedMorseBoundary_dual_single_apply`), so the relation
-`∂ ∘ ∂ = 0` holds for `-f` exactly when it holds for `f`. The integral relation `∂ ∘ ∂ = 0` itself
-is `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`.
+With these orientations each trajectory of $`X` from $`p` to $`q`, with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, counts for $`-f` with
+$`(-1)^{\operatorname{ind}_f(p)}` times its sign for $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). So the
+coefficient of $`p` in the integral Morse boundary of $`q` for $`-f` is
+$`(-1)^{\operatorname{ind}_f(p)}` times the coefficient of $`q` in the boundary of $`p` for $`f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual`). Identifying
+the chains of $`-f` with the cochains of $`f` through the basis of critical points, the boundary of
+$`-f` is the dual map of the boundary of $`f` precomposed with the sign change
+$`p \mapsto (-1)^{\operatorname{ind}_f(p)} \cdot p`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_signedMorseBoundary_dual`).
+Since a critical point of index $`k` for $`-f` has index $`n - k` for $`f`, this matches the
+integral chains of $`-f` in degree $`k` with the integral cochains of $`f` in degree $`n - k`. This
+is the integral form, on an oriented manifold, of the comparison of boundary maps that underlies the
+Morse-theoretic proof of Poincaré duality; its mod-two form is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Opposite")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundary_neg`.
+The results here are identities of boundary maps only. In particular the coefficients of
+$`\partial \circ \partial` for $`-f` are those of $`\partial \circ \partial` for $`f`, transposed
+and negated (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_dual_signedMorseBoundary_dual_single_apply)}`IsMorseSmale.signedMorseBoundary_dual_signedMorseBoundary_dual_single_apply`),
+so the relation $`\partial \circ \partial = 0` holds for $`-f` exactly when it holds for $`f`. The
+integral relation $`\partial \circ \partial = 0` itself is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential`.
 
 ## Main definitions
 
-* `TauCeti.MorseOrientation.neg`: orientation data for `-X` in the negated Morse charts of `𝔬`, with
-  chosen orientations.
-* `TauCeti.MorseOrientation.dual`: orientation data for `-X` dual to orientation data for `X`, the
-  case of `TauCeti.MorseOrientation.neg` at the complementary orientations.
+* {forward}`TauCeti.MorseOrientation.neg`: orientation data for $`-X` in the negated Morse charts of
+  $`\mathfrak{o}`, with chosen orientations.
+* {forward}`TauCeti.MorseOrientation.dual`: orientation data for $`-X` dual to orientation data for
+  $`X`, the case of {forward}`TauCeti.MorseOrientation.neg` at the complementary orientations.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.signedMorseBoundaryCoeff_dual`,
-  `IsMorseSmale.signedMorseBoundary_dual_single_apply`: the boundary coefficients of `-f` are those
-  of `f`, transposed, times `(-1) ^ ind_f p`.
-* `IsMorseSmale.toDual_comp_signedMorseBoundary_dual`: the boundary of `-f` is the signed dual
-  map of the boundary of `f`.
-* `IsMorseSmale.signedMorseBoundary_dual_comp_signedMorseBoundary_dual_eq_zero_iff`: the Morse
-  boundary of `-f` squares to zero exactly when that of `f` does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual)}`IsMorseSmale.signedMorseBoundaryCoeff_dual`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_dual_single_apply)}`IsMorseSmale.signedMorseBoundary_dual_single_apply`:
+  the boundary coefficients of $`-f` are those of $`f`, transposed, times
+  $`(-1)^{\operatorname{ind}_f(p)}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_signedMorseBoundary_dual)}`IsMorseSmale.toDual_comp_signedMorseBoundary_dual`:
+  the boundary of $`-f` is the signed dual map of the boundary of $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_dual_comp_signedMorseBoundary_dual_eq_zero_iff)}`IsMorseSmale.signedMorseBoundary_dual_comp_signedMorseBoundary_dual_eq_zero_iff`:
+  the Morse boundary of $`-f` squares to zero exactly when that of $`f` does.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations) and §3, Exercise 5 (the Morse complex of
-  `-f` and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  $`-f` and Poincaré duality).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -94,11 +104,12 @@ section Neg
 
 variable (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **Orientation data for `-X` with chosen orientations.** The negated Morse charts of `𝔬`, in
-which `-X` is linear, with the orientations `o' p` of their coordinates of negative weight, the
-unstable directions of `-X`. On an oriented manifold, choosing for `o' p` the orientation that
-completes `𝔬.orientation p` to the orientation of `M` gives the dual orientation data
-(`TauCeti.MorseOrientation.dual`); without an orientation there is no preferred choice. -/
+/-- *Orientation data for $`-X` with chosen orientations.* The negated Morse charts of {lean}`𝔬`, in
+which $`-X` is linear, with the orientations $`o'(p)` of their coordinates of negative weight, the
+unstable directions of $`-X`. On an oriented manifold, choosing for $`o'(p)` the orientation that
+completes $`\mathfrak{o}`'s orientation at $`p` to the orientation of {lean}`M` gives the dual
+orientation data ({forward}`TauCeti.MorseOrientation.dual`); without an orientation there is no
+preferred choice. -/
 -- The body is exposed: the type of `orientation` depends on `chart`, and stating
 -- `neg_orientation` needs `(𝔬.neg hf o').chart` to reduce to the negated chart.
 @[expose]
@@ -121,7 +132,7 @@ variable (o' : ∀ p : criticalPoints 𝓘(ℝ, E) (-f),
     (Fin (manifoldMorseIndex 𝓘(ℝ, E) (-f) p)))
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The charts of `𝔬.neg hf o'` are the negated charts of `𝔬`. -/
+/-- The charts of {lean}`𝔬.neg hf o'` are the negated charts of {lean}`𝔬`. -/
 @[simp]
 theorem neg_chart (p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (𝔬.neg hf o').chart p = (𝔬.chart (Set.equivOfEq criticalPoints_neg p)).neg
@@ -130,7 +141,7 @@ theorem neg_chart (p : criticalPoints 𝓘(ℝ, E) (-f)) :
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The orientations of `𝔬.neg hf o'` are the chosen orientations `o'`. -/
+/-- The orientations of {lean}`𝔬.neg hf o'` are the chosen orientations {lean}`o'`. -/
 @[simp]
 theorem neg_orientation (p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (𝔬.neg hf o').orientation p = o' p :=
@@ -141,11 +152,12 @@ end Neg
 variable (𝔬 : MorseOrientation f X) (hX : IsAdaptedPseudoGradient f X) (hf : IsMorse 𝓘(ℝ, E) f)
   (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
 
-/-- **Dual orientation data.** Orientation data for `-X`, built from orientation data `𝔬` for `X`
-and an orientation `oM` of `M`: at each critical point, the negated Morse chart of `𝔬`, in which
-`-X` is linear, and the complementary orientation of its coordinates of negative weight, so that
-the orientation of the unstable manifold of `X` followed by that of the unstable manifold of `-X`
-is the orientation of `M`. It is `𝔬.neg hf` at these complementary orientations. -/
+/-- *Dual orientation data.* Orientation data for $`-X`, built from orientation data {lean}`𝔬` for
+{lean}`X` and an orientation {lean}`oM` of {lean}`M`: at each critical point, the negated Morse
+chart of {lean}`𝔬`, in which $`-X` is linear, and the complementary orientation of its coordinates
+of negative weight, so that the orientation of the unstable manifold of {lean}`X` followed by that
+of the unstable manifold of $`-X` is the orientation of {lean}`M`. It is {lean}`𝔬.neg hf` at these
+complementary orientations. -/
 -- The body is exposed: the type of `orientation` depends on `chart`, and stating `dual_orientation`
 -- needs `(𝔬.dual hX hf oM).chart` to reduce to the negated charts of `𝔬`.
 @[expose]
@@ -180,9 +192,10 @@ namespace IsAdaptedPseudoGradient
 variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f)
   (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
 
-/-- **The boundary coefficients of the opposite function.** For the dual orientation data, the
-coefficient of `p` in the integral Morse boundary of `q` for `-f` is `(-1) ^ ind_f p` times the
-coefficient of `q` in the integral Morse boundary of `p` for `f`. -/
+/-- *The boundary coefficients of the opposite function.* For the dual orientation data, the
+coefficient of {lean}`p` in the integral Morse boundary of {lean}`q` for $`-f` is
+$`(-1)^{\operatorname{ind}_f(p)}` times the coefficient of {lean}`q` in the integral Morse boundary
+of {lean}`p` for {lean}`f`. -/
 theorem IsMorseSmale.signedMorseBoundaryCoeff_dual (hMS : hX.IsMorseSmale)
     (q p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (hX.neg hf).signedMorseBoundaryCoeff (𝔬.dual hX hf oM) q p =
@@ -212,9 +225,10 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- **The boundary of the opposite function on a critical point.** For the dual orientation data,
-the coefficient of `p` in the boundary of `a • q` for `-f` is `(-1) ^ ind_f p` times the coefficient
-of `q` in the boundary of `a • p` for `f`. -/
+/-- *The boundary of the opposite function on a critical point.* For the dual orientation data, the
+coefficient of {lean}`p` in the boundary of $`a \cdot q` for $`-f` is
+$`(-1)^{\operatorname{ind}_f(p)}` times the coefficient of {lean}`q` in the boundary of $`a \cdot p`
+for {lean}`f`. -/
 theorem IsMorseSmale.signedMorseBoundary_dual_single_apply (hMS : hX.IsMorseSmale)
     (q p : criticalPoints 𝓘(ℝ, E) (-f)) (a : R) :
     (hX.neg hf).signedMorseBoundary (𝔬.dual hX hf oM) hf.neg R (Finsupp.single q a) p =
@@ -226,10 +240,12 @@ theorem IsMorseSmale.signedMorseBoundary_dual_single_apply (hMS : hX.IsMorseSmal
   push_cast
   rw [← mul_assoc, ← mul_assoc, ((Commute.neg_one_right a).pow_right _).eq]
 
-/-- **`∂ ∘ ∂` for the opposite function.** For the dual orientation data, the coefficient of `p` in
-the boundary of the boundary of `r` for `-f` is minus the coefficient of `r` in the boundary of the
-boundary of `p` for `f`. Each intermediate critical point `q` contributes the product of the signs
-`(-1) ^ ind_f q` and `(-1) ^ ind_f p`, which is `-1` since `ind_f p = ind_f q + 1`. -/
+/-- *$`\partial \circ \partial` for the opposite function.* For the dual orientation data, the
+coefficient of {lean}`p` in the boundary of the boundary of {lean}`r` for $`-f` is minus the
+coefficient of {lean}`r` in the boundary of the boundary of {lean}`p` for {lean}`f`. Each
+intermediate critical point $`q` contributes the product of the signs
+$`(-1)^{\operatorname{ind}_f(q)}` and $`(-1)^{\operatorname{ind}_f(p)}`, which is $`-1` since
+$`\operatorname{ind}_f(p) = \operatorname{ind}_f(q) + 1`. -/
 theorem IsMorseSmale.signedMorseBoundary_dual_signedMorseBoundary_dual_single_apply
     (hMS : hX.IsMorseSmale) (r p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (hX.neg hf).signedMorseBoundary (𝔬.dual hX hf oM) hf.neg R
@@ -255,10 +271,10 @@ theorem IsMorseSmale.signedMorseBoundary_dual_signedMorseBoundary_dual_single_ap
       (q := Set.equivOfEq _ q) (by simpa using hpq)]
     simp
 
-/-- **`∂² = 0` for `-f` exactly when `∂² = 0` for `f`.** For the dual orientation data, the Morse
-boundary of `-f` with coefficients in a ring `R` squares to zero exactly when the Morse boundary of
-`f` with coefficients in `R` does. In particular, the integral Morse complex of `-f` is defined
-whenever that of `f` is. -/
+/-- *$`\partial^2 = 0` for $`-f` exactly when $`\partial^2 = 0` for {lean}`f`.* For the dual
+orientation data, the Morse boundary of $`-f` with coefficients in a ring {lean}`R` squares to zero
+exactly when the Morse boundary of {lean}`f` with coefficients in {lean}`R` does. In particular, the
+integral Morse complex of $`-f` is defined whenever that of {lean}`f` is. -/
 theorem IsMorseSmale.signedMorseBoundary_dual_comp_signedMorseBoundary_dual_eq_zero_iff
     (hMS : hX.IsMorseSmale) :
     (hX.neg hf).signedMorseBoundary (𝔬.dual hX hf oM) hf.neg R ∘ₗ
@@ -277,13 +293,14 @@ theorem IsMorseSmale.signedMorseBoundary_dual_comp_signedMorseBoundary_dual_eq_z
 
 end Ring
 
-/-- **The boundary of the opposite function is the signed dual map.** Identify a chain of `-f`
-with a cochain of `f`, sending each critical point to the dual basis vector of the same critical
-point (`Module.Basis.toDual` for the standard basis of finitely supported functions). For the dual
-orientation data, the integral Morse boundary of `-f` for `-X` is then the dual map of the boundary
-of `f` for `X` precomposed with the sign change `p ↦ (-1) ^ ind_f p • p` (`Finsupp.signEquiv`). A
-critical point of index `k` for `-f` has index `n - k` for `f`, where `n` is the dimension, so this
-matches the chains of `-f` in index `k` with the cochains of `f` in index `n - k`. -/
+/-- *The boundary of the opposite function is the signed dual map.* Identify a chain of $`-f` with a
+cochain of {lean}`f`, sending each critical point to the dual basis vector of the same critical
+point ({name}`Module.Basis.toDual` for the standard basis of finitely supported functions). For the
+dual orientation data, the integral Morse boundary of $`-f` for $`-X` is then the dual map of the
+boundary of {lean}`f` for {lean}`X` precomposed with the sign change
+$`p \mapsto (-1)^{\operatorname{ind}_f(p)} \cdot p` ({name}`Finsupp.signEquiv`). A critical point of
+index $`k` for $`-f` has index $`n - k` for {lean}`f`, where $`n` is the dimension, so this matches
+the chains of $`-f` in index $`k` with the cochains of {lean}`f` in index $`n - k`. -/
 theorem IsMorseSmale.toDual_comp_signedMorseBoundary_dual {R : Type*} [CommRing R]
     (hMS : hX.IsMorseSmale) [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] :
     Finsupp.basisSingleOne.toDual ∘ₗ

@@ -12,58 +12,66 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric families of functions on a manifold
 
-Let `F : 𝕜 → M → F'` be a one-parameter family of functions from a manifold `M` to a normed space,
-jointly smooth on `𝕜 × M`. This file proves the two facts needed to differentiate expressions
-built from `F` and its manifold differentials in the parameter:
+Let $`F : \mathbb{k} \to M \to F'` be a one-parameter family of functions from a manifold $`M` to a
+normed space, jointly smooth on $`\mathbb{k} \times M`. This file proves the two facts needed to
+differentiate expressions built from $`F` and its manifold differentials in the parameter:
 
-* the parameter derivative `y ↦ ∂ᵣ F (t, y)` at a fixed parameter `t` loses one derivative of
-  joint regularity, and so does the field of velocities of the curves of a two-parameter family
-  of points of `M`;
-* for a jointly `C²` family, the parameter derivative and the manifold differential commute:
-  `∂ₜ (d (F t) x v) = d (∂ₜ F t) x v`.
+* the parameter derivative $`y \mapsto \partial_r F(t, y)` at a fixed parameter $`t` loses one
+  derivative of joint regularity, and so does the field of velocities of the curves of a
+  two-parameter family of points of $`M`;
+* for a jointly $`C^2` family, the parameter derivative and the manifold differential commute:
+  $`\partial_t (d(F(t))(x, v)) = d(\partial_t F(t))(x, v)`.
 
-More generally, for a family `G : P → M → F'` parametrized by a manifold `P` and jointly `C^n`,
-the differential `d (G r) x` at a fixed point `x`, as a covector-valued function of the parameter
-`r`, loses one derivative of joint regularity. This is the regularity input for mixed second
-derivatives of functions on a product of manifolds.
+More generally, for a family $`G : P \to M \to F'` parametrized by a manifold $`P` and jointly
+$`C^n`, the differential $`d(G(r))(x)` at a fixed point $`x`, as a covector-valued function of the
+parameter $`r`, loses one derivative of joint regularity. This is the regularity input for mixed
+second derivatives of functions on a product of manifolds.
 
 The second fact is the manifold form of the symmetry of mixed partial derivatives. It is read in
-the extended chart at `x`, within the range of the model with corners, so it also holds at
+the extended chart at $`x`, within the range of the model with corners, so it also holds at
 boundary points.
 
 ## Main results
 
-* `TauCeti.Manifold.contDiffWithinAt_extChartAt_symm_prod_of_contMDiffAt_uncurry`:
+* {forward}`TauCeti.Manifold.contDiffWithinAt_extChartAt_symm_prod_of_contMDiffAt_uncurry`:
   joint smoothness of a family
   in the extended charts of both the parameter and spatial manifolds.
-* `TauCeti.Manifold.contDiffAt_extChartAt_family`: a jointly `C^n` family of maps of `M` fixing
-  `x` is jointly `C^n` when read in the chart at `x`.
-* `TauCeti.Manifold.eventuallyEq_extChartAt_family_of_eq_id`: a family of maps which is the
-  identity near `x` at time `t` is, read in the chart at `x`, the identity near the image of `x`.
-* `TauCeti.Manifold.contMDiffAt_deriv_of_contMDiffAt_uncurry`: the parameter derivative of a
-  jointly `C^n` family is `C^m` for `m + 1 ≤ n`.
-* `TauCeti.Manifold.contMDiffAt_deriv_fst_of_contMDiffAt`: the partial derivative in the parameter
-  of a `C^n` function on `𝕜 × M` is `C^m` for `m + 1 ≤ n`.
-* `ContMDiffAt.contMDiffAt_curveVelocity_snd`: for a jointly `C^n` map `f : 𝕜 → 𝕜 → M`, the
-  velocities of the curves `f q`, as a map of both parameters to the tangent bundle, are `C^m`
-  for `m + 1 ≤ n`. `ContMDiffAt.contMDiffAt_curveVelocity_fst` is the same statement for the
-  curves `q ↦ f q r`. `ContMDiffAt.contMDiffAt_curveVelocity_snd_slice` and
-  `ContMDiffAt.contMDiffAt_curveVelocity_fst_slice` restrict these fields to a fixed time and
-  a fixed first parameter, respectively.
-* `ContMDiffAt.contMDiffAt_variationField`: the variation field of a jointly `C^n` family
-  is a `C^m` field along its central curve for `m + 1 ≤ n`.
-* `TauCeti.Manifold.hasDerivAt_mvfderiv_apply`: the parameter derivative of the differential of a
-  jointly `C²` family is the differential of its parameter derivative.
-  `TauCeti.Manifold.mvfderiv_deriv_apply_of_mvfderiv_eq` restates it for a family of primitives of
-  given one-forms: the parameter derivative is a primitive of the parameter derivative of the forms.
-* `TauCeti.Manifold.contMDiffAt_mvfderiv_of_contMDiffAt_uncurry`: the differential at a fixed point
-  of a jointly `C^n` family parametrized by a manifold is `C^m` in the parameter for `m + 1 ≤ n`.
-* `TauCeti.Manifold.contMDiff_mfderiv_apply_one_zero`: the velocity `q ↦ dΓ_q (1, 0)` of a `C^n`
-  map `Γ` out of `𝕜 × M` is a `C^m` section along it for `m + 1 ≤ n`.
+* {forward}`TauCeti.Manifold.contDiffAt_extChartAt_family`: a jointly $`C^n` family of maps of $`M`
+  fixing $`x` is jointly $`C^n` when read in the chart at $`x`.
+* {forward}`TauCeti.Manifold.eventuallyEq_extChartAt_family_of_eq_id`: a family of maps which is the
+  identity near $`x` at time $`t` is, read in the chart at $`x`, the identity near the image of
+  $`x`.
+* {forward}`TauCeti.Manifold.contMDiffAt_deriv_of_contMDiffAt_uncurry`: the parameter derivative of
+  a jointly $`C^n` family is $`C^m` for $`m + 1 \le n`.
+* {forward}`TauCeti.Manifold.contMDiffAt_deriv_fst_of_contMDiffAt`: the partial derivative in the
+  parameter of a $`C^n` function on $`\mathbb{k} \times M` is $`C^m` for $`m + 1 \le n`.
+* {forward}`ContMDiffAt.contMDiffAt_curveVelocity_snd`: for a jointly $`C^n` map
+  $`f : \mathbb{k} \to \mathbb{k} \to M`, the velocities of the curves $`f(q)`, as a map of both
+  parameters to the tangent bundle, are $`C^m` for $`m + 1 \le n`.
+  {forward}`ContMDiffAt.contMDiffAt_curveVelocity_fst` is the same statement for the curves
+  $`q \mapsto f q r`. {forward}`ContMDiffAt.contMDiffAt_curveVelocity_snd_slice` and
+  {forward}`ContMDiffAt.contMDiffAt_curveVelocity_fst_slice` restrict these fields to a fixed time
+  and a fixed first parameter, respectively.
+* {forward}`ContMDiffAt.contMDiffAt_variationField`: the variation field of a jointly $`C^n` family
+  is a $`C^m` field along its central curve for $`m + 1 \le n`.
+* {forward}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply`: the parameter derivative of the
+  differential of a jointly $`C^2` family is the differential of its parameter derivative.
+  {forward}`TauCeti.Manifold.mvfderiv_deriv_apply_of_mvfderiv_eq` restates it for a family of
+  primitives of given one-forms: the parameter derivative is a primitive of the parameter derivative
+  of the forms.
+* {forward}`TauCeti.Manifold.contMDiffAt_mvfderiv_of_contMDiffAt_uncurry`: the differential at a
+  fixed point of a jointly $`C^n` family parametrized by a manifold is $`C^m` in the parameter for
+  $`m + 1 \le n`.
+* {forward}`TauCeti.Manifold.contMDiff_mfderiv_apply_one_zero`: the velocity
+  $`q \mapsto d\Gamma_q(1, 0)` of a $`C^n` map $`\Gamma` out of $`\mathbb{k} \times M` is a $`C^m`
+  section along it for $`m + 1 \le n`.
 -/
 
 public section
@@ -97,8 +105,9 @@ theorem contDiffWithinAt_extChartAt_symm_prod_of_contMDiffAt_uncurry
     extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.comp_def, id_eq,
     uncurry_apply_pair, Prod.fst, Prod.snd] using h
 
-/-- A family of maps `ψᵤ` of `M` which is jointly `C^n` at `(t, x)` and fixes `x` at time `t` is,
-read in the chart at `x`, a jointly `C^n` map of `𝕜 × E` at `(t, extChartAt I x x)`. -/
+/-- A family of maps $`\psi_u` of {lean}`M` which is jointly $`C^n` at $`(t, x)` and fixes {lean}`x`
+at time {lean}`t` is, read in the chart at {lean}`x`, a jointly $`C^n` map of $`\mathbb{k} \times E`
+at {lean}`(t, extChartAt I x x)`. -/
 theorem contDiffAt_extChartAt_family [I.Boundaryless] {ψ : 𝕜 → M → M} (hid : ψ t x = x)
     (hψ : ContMDiffAt (𝓘(𝕜).prod I) I n (uncurry ψ) (t, x)) :
     ContDiffAt 𝕜 n (fun p : 𝕜 × E ↦ extChartAt I x (ψ p.1 ((extChartAt I x).symm p.2)))
@@ -116,8 +125,8 @@ theorem contDiffAt_extChartAt_family [I.Boundaryless] {ψ : 𝕜 → M → M} (h
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod, contMDiffAt_iff_contDiffAt] at hcomp
   exact hcomp
 
-/-- A family of maps which is the identity near `x` at time `t`, read in the chart at `x`, is the
-identity near the image of `x` at time `t`. -/
+/-- A family of maps which is the identity near {lean}`x` at time {lean}`t`, read in the chart at
+{lean}`x`, is the identity near the image of {lean}`x` at time {lean}`t`. -/
 theorem eventuallyEq_extChartAt_family_of_eq_id [I.Boundaryless] {ψ : 𝕜 → M → M}
     (hid : ∀ᶠ y in 𝓝 x, ψ t y = y) :
     (fun z ↦ extChartAt I x (ψ t ((extChartAt I x).symm z))) =ᶠ[𝓝 (extChartAt I x x)] id := by
@@ -130,7 +139,7 @@ theorem eventuallyEq_extChartAt_family_of_eq_id [I.Boundaryless] {ψ : 𝕜 → 
   exact (extChartAt I x).right_inv hz
 
 /-- For a scalar parameter the parameter chart is the identity and its model range is all of
-`𝕜`, so only the spatial variable needs to be expressed in coordinates. -/
+{lean}`𝕜`, so only the spatial variable needs to be expressed in coordinates. -/
 private theorem contDiffWithinAt_extChartAt_symm_of_contMDiffAt_uncurry
     (hF : ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') n (uncurry F) (t, x)) :
     ContDiffWithinAt 𝕜 n (fun p : 𝕜 × E ↦ F p.1 ((extChartAt I x).symm p.2))
@@ -139,9 +148,9 @@ private theorem contDiffWithinAt_extChartAt_symm_of_contMDiffAt_uncurry
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, id_eq] using
     contDiffWithinAt_extChartAt_symm_prod_of_contMDiffAt_uncurry hF
 
-/-- **Regularity of the parameter derivative.** If a family `F : 𝕜 → M → F'` is jointly `C^n` at
-`(t, x)`, then its parameter derivative `y ↦ ∂ᵣ F (r, y)` at `r = t` is `C^m` at `x` for every
-`m` with `m + 1 ≤ n`. -/
+/-- *Regularity of the parameter derivative.* If a family $`F : \mathbb{k} \to M \to F'` is jointly
+$`C^n` at $`(t, x)`, then its parameter derivative $`y \mapsto \partial_r F(r, y)` at $`r = t` is
+$`C^m` at {lean}`x` for every {lean}`m` with $`m + 1 \le n`. -/
 theorem contMDiffAt_deriv_of_contMDiffAt_uncurry
     (hF : ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') n (uncurry F) (t, x)) (hmn : m + 1 ≤ n) :
     ContMDiffAt I 𝓘(𝕜, F') m (fun y ↦ deriv (fun r ↦ F r y) t) x := by
@@ -152,9 +161,9 @@ theorem contMDiffAt_deriv_of_contMDiffAt_uncurry
     (contDiffWithinAt_extChartAt_symm_of_contMDiffAt_uncurry hF) (hrange x) hmn
   exact contMDiffAt_iff_source.2 (contMDiffWithinAt_iff_contDiffWithinAt.2 hD')
 
-/-- **Regularity of the partial derivative in the parameter.** If `G : 𝕜 × M → F'` is `C^n` at
-`p`, then its partial derivative `q ↦ ∂ᵣ G (r, q.2)` at `r = q.1` is `C^m` at `p` for every `m`
-with `m + 1 ≤ n`. -/
+/-- *Regularity of the partial derivative in the parameter.* If $`G : \mathbb{k} \times M \to F'` is
+$`C^n` at {lean}`p`, then its partial derivative $`q \mapsto \partial_r G(r, q_2)` at $`r = q_1` is
+$`C^m` at {lean}`p` for every {lean}`m` with $`m + 1 \le n`. -/
 theorem contMDiffAt_deriv_fst_of_contMDiffAt {G : 𝕜 × M → F'} {p : 𝕜 × M}
     (hG : ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') n G p) (hmn : m + 1 ≤ n) :
     ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') m (fun q ↦ deriv (fun r ↦ G (r, q.2)) q.1) p := by
@@ -170,9 +179,10 @@ theorem contMDiffAt_deriv_fst_of_contMDiffAt {G : 𝕜 × M → F'} {p : 𝕜 ×
 
 variable [IsManifold I 1 M]
 
-/-- **Regularity of the velocity field of a two-parameter family.** If `f : 𝕜 → 𝕜 → M` is jointly
-`C^n` at `(u, v)`, then the velocities of its curves `f q`, as a map of both parameters to the
-tangent bundle, are `C^m` at `(u, v)` for every `m` with `m + 1 ≤ n`. -/
+/-- *Regularity of the velocity field of a two-parameter family.* If
+$`f : \mathbb{k} \to \mathbb{k} \to M` is jointly $`C^n` at $`(u, v)`, then the velocities of its
+curves $`f(q)`, as a map of both parameters to the tangent bundle, are $`C^m` at $`(u, v)` for every
+{lean}`m` with $`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_snd {f : 𝕜 → 𝕜 → M} {u v : 𝕜}
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v)) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I.tangent m
@@ -194,10 +204,10 @@ theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_snd {f : 𝕜 → 𝕜 → 
   filter_upwards [hnear] with z hz
   simp only [Function.comp_apply, ι, tangentMap, curveVelocity_eq_mfderiv_snd hz]
 
-/-- **Regularity of the transverse velocity field of a two-parameter family.** If
-`f : 𝕜 → 𝕜 → M` is jointly `C^n` at `(u, v)`, then the velocities of the curves `q ↦ f q r`, as a
-map of both parameters to the tangent bundle, are `C^m` at `(u, v)` for every `m` with
-`m + 1 ≤ n`. -/
+/-- *Regularity of the transverse velocity field of a two-parameter family.* If
+$`f : \mathbb{k} \to \mathbb{k} \to M` is jointly $`C^n` at $`(u, v)`, then the velocities of the
+curves $`q \mapsto f q r`, as a map of both parameters to the tangent bundle, are $`C^m` at
+$`(u, v)` for every {lean}`m` with $`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_fst {f : 𝕜 → 𝕜 → M} {u v : 𝕜}
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v)) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I.tangent m
@@ -208,37 +218,38 @@ theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_fst {f : 𝕜 → 𝕜 → 
   exact (hswap.contMDiffAt_curveVelocity_snd (f := fun q r ↦ f r q) hmn).comp (u, v)
     (contDiff_snd.prodMk contDiff_fst).contMDiff.contMDiffAt
 
-/-- At a fixed time `t`, the velocities at `t` of the curves `f s` of a family which is jointly
-`C^n` at `(u, t)` form a `C^m` map `s ↦ (f s t, ∂ₜ f (s, t))` to the tangent bundle at `u`, for
-every `m` with `m + 1 ≤ n`. -/
+/-- At a fixed time {lean}`t`, the velocities at {lean}`t` of the curves $`f(s)` of a family which
+is jointly $`C^n` at $`(u, t)` form a $`C^m` map $`s \mapsto (f(s, t), \partial_t f(s, t))` to the
+tangent bundle at {lean}`u`, for every {lean}`m` with $`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_snd_slice {f : 𝕜 → 𝕜 → M} {u t : 𝕜}
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, t)) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜) I.tangent m
       (fun s ↦ TotalSpace.mk' E (f s t) (curveVelocity I (f s) t)) u :=
   (hf.contMDiffAt_curveVelocity_snd hmn).comp u (contDiff_prodMk_left t).contMDiff.contMDiffAt
 
-/-- At a fixed first parameter `u`, the transverse velocities of a family `f : 𝕜 → 𝕜 → M`
-which is jointly `C^n` at `(u, v)` form a `C^m` map along `f u` at `v`, for every `m` with
-`m + 1 ≤ n`. -/
+/-- At a fixed first parameter {lean}`u`, the transverse velocities of a family
+$`f : \mathbb{k} \to \mathbb{k} \to M` which is jointly $`C^n` at $`(u, v)` form a $`C^m` map along
+{lean}`f u` at {lean}`v`, for every {lean}`m` with $`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_curveVelocity_fst_slice {f : 𝕜 → 𝕜 → M} {u v : 𝕜}
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (u, v)) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜) I.tangent m
       (fun r ↦ TotalSpace.mk' E (f u r) (curveVelocity I (fun q ↦ f q r) u)) v :=
   (hf.contMDiffAt_curveVelocity_fst hmn).comp v (contDiff_prodMk_right u).contMDiff.contMDiffAt
 
-/-- **Regularity of the variation field.** The variation field of a family `f : 𝕜 → 𝕜 → M` which
-is jointly `C^n` at `(0, v)` is a `C^m` field along the central curve `f 0` at `v`, for every `m`
-with `m + 1 ≤ n`. -/
+/-- *Regularity of the variation field.* The variation field of a family
+$`f : \mathbb{k} \to \mathbb{k} \to M` which is jointly $`C^n` at $`(0, v)` is a $`C^m` field along
+the central curve {lean}`f 0` at {lean}`v`, for every {lean}`m` with $`m + 1 \le n`. -/
 theorem _root_.ContMDiffAt.contMDiffAt_variationField {f : 𝕜 → 𝕜 → M} {v : 𝕜}
     (hf : ContMDiffAt 𝓘(𝕜, 𝕜 × 𝕜) I n (fun z : 𝕜 × 𝕜 ↦ f z.1 z.2) (0, v)) (hmn : m + 1 ≤ n) :
     ContMDiffAt 𝓘(𝕜, 𝕜) I.tangent m
       (fun r ↦ TotalSpace.mk' E (f 0 r) (variationField I f r)) v := by
   simpa only [variationField_apply] using hf.contMDiffAt_curveVelocity_fst_slice hmn
 
-/-- **Mixed derivatives on a manifold.** If a family `F : 𝕜 → M → F'` is jointly `C²` at `(t, x)`
-(analytic, over a field other than `ℝ` or `ℂ`), then the parameter derivative at `t` of the
-differential of `F r` at `x`, applied to `v`, is the differential at `x` of the parameter
-derivative `y ↦ ∂ᵣ F (r, y)` at `r = t`, applied to `v`. -/
+/-- *Mixed derivatives on a manifold.* If a family $`F : \mathbb{k} \to M \to F'` is jointly $`C^2`
+at $`(t, x)` (analytic, over a field other than $`\mathbb{R}` or $`\mathbb{C}`), then the parameter
+derivative at {lean}`t` of the differential of $`F(r)` at {lean}`x`, applied to {lean}`v`, is the
+differential at {lean}`x` of the parameter derivative $`y \mapsto \partial_r F(r, y)` at $`r = t`,
+applied to {lean}`v`. -/
 theorem hasDerivAt_mvfderiv_apply
     (hF : ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') (minSmoothness 𝕜 2) (uncurry F) (t, x))
     (v : TangentSpace I x) :
@@ -270,10 +281,11 @@ theorem hasDerivAt_mvfderiv_apply
   -- `tangentSpaceCastModel I x` is the identity of `E`, the tangent space at `x`.
   rfl
 
-/-- **Parameter derivatives of primitives.** If a family `F : 𝕜 → M → F'` is jointly `C²` at
-`(t, x)` (analytic, over a field other than `ℝ` or `ℂ`), and for `r` near `t` the differential of
-`F r` at `x`, applied to `v`, is `β r`, then the differential at `x` of the parameter derivative
-`y ↦ ∂ᵣ F (r, y)` at `r = t`, applied to `v`, is `β' t`. So the parameter derivative of a family of
+/-- *Parameter derivatives of primitives.* If a family $`F : \mathbb{k} \to M \to F'` is jointly
+$`C^2` at $`(t, x)` (analytic, over a field other than $`\mathbb{R}` or $`\mathbb{C}`), and for $`r`
+near {lean}`t` the differential of $`F(r)` at {lean}`x`, applied to {lean}`v`, is $`\beta r`, then
+the differential at {lean}`x` of the parameter derivative $`y \mapsto \partial_r F(r, y)` at
+$`r = t`, applied to {lean}`v`, is $`\beta' t`. So the parameter derivative of a family of
 primitives of one-forms is a primitive of the parameter derivative of the forms. -/
 theorem mvfderiv_deriv_apply_of_mvfderiv_eq
     (hF : ContMDiffAt (𝓘(𝕜).prod I) 𝓘(𝕜, F') (minSmoothness 𝕜 2) (uncurry F) (t, x))
@@ -288,8 +300,8 @@ variable {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
   {M₀ : Type*} [TopologicalSpace M₀] [ChartedSpace H₀ M₀]
   {f : ℝ → M₀ → ℝ} {t₀ : ℝ} {x₀ : M₀}
 
-/-- Differentiating a jointly `C^n` scalar family along a `C^m` direction field gives
-a jointly `C^m` family on a `C^(m+1)` manifold when `m + 1 ≤ n`. -/
+/-- Differentiating a jointly $`C^n` scalar family along a $`C^m` direction field gives
+a jointly $`C^m` family on a $`C^{m+1}` manifold when $`m + 1 \le n`. -/
 theorem contMDiffAt_mvfderiv_family_apply
     {n m : ℕ∞ω} [IsManifold I₀ (m + 1) M₀] (hmn : m + 1 ≤ n)
     (hf : ContMDiffAt (𝓘(ℝ).prod I₀) 𝓘(ℝ) n (uncurry f) (t₀, x₀))
@@ -324,7 +336,7 @@ theorem contMDiffAt_mvfderiv_family_apply
 
 variable [IsManifold I₀ ∞ M₀] in
 /-- The time derivative commutes with two spatial directional derivatives for a jointly
-`C³` family and a fixed `C²` inner direction field. -/
+$`C^3` family and a fixed $`C^2` inner direction field. -/
 theorem hasDerivAt_mvfderiv_mvfderiv_family_apply
     (hf : ContMDiffAt (𝓘(ℝ).prod I₀) 𝓘(ℝ) 3 (uncurry f) (t₀, x₀))
     {W : (y : M₀) → TangentSpace I₀ y} (hW : ContMDiffAt I₀ I₀.tangent 2 (T% W) x₀)
@@ -356,10 +368,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
   {J : ModelWithCorners 𝕜 E' H'} {P : Type*} [TopologicalSpace P] [ChartedSpace H' P]
   [IsManifold J 1 P] {G : P → M → F'} {p : P}
 
-/-- **Regularity of the differential in a manifold parameter.** If a family `G : P → M → F'` is
-jointly `C^n` at `(p, x)`, then the differential `d (G r) x`, as a function of `r` with values in
-the covectors `E →L[𝕜] F'` on the model space of `T_x M`, is `C^m` at `p` for every `m` with
-`m + 1 ≤ n`. -/
+/-- *Regularity of the differential in a manifold parameter.* If a family $`G : P \to M \to F'` is
+jointly $`C^n` at $`(p, x)`, then the differential $`d(G(r))(x)`, as a function of $`r` with values
+in the covectors {lean}`E →L[𝕜] F'` on the model space of $`T_x M`, is $`C^m` at {lean}`p` for every
+{lean}`m` with $`m + 1 \le n`. -/
 theorem contMDiffAt_mvfderiv_of_contMDiffAt_uncurry
     (hG : ContMDiffAt (J.prod I) 𝓘(𝕜, F') n (uncurry G) (p, x)) (hmn : m + 1 ≤ n) :
     ContMDiffAt (M' := E →L[𝕜] F') J 𝓘(𝕜, E →L[𝕜] F') m (fun r ↦ mvfderiv I (G r) x) p := by
@@ -383,8 +395,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
   {J : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J 1 N] {Γ : 𝕜 × M → N}
 
-/-- The velocity `q ↦ dΓ_q (1, 0)` of a `C^n` map out of `𝕜 × M` is a `C^m` section along it when
-`m + 1 ≤ n`. -/
+/-- The velocity $`q \mapsto d\Gamma_q(1, 0)` of a $`C^n` map out of $`\mathbb{k} \times M` is a
+$`C^m` section along it when $`m + 1 \le n`. -/
 theorem contMDiff_mfderiv_apply_one_zero
     (hΓ : ContMDiff (𝓘(𝕜, 𝕜).prod I) J n Γ) (hmn : m + 1 ≤ n) :
     ContMDiff (𝓘(𝕜, 𝕜).prod I) J.tangent m fun q =>

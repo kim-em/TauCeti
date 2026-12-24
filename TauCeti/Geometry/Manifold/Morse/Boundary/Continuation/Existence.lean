@@ -10,64 +10,71 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.OrderedFlow
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Window
 import TauCeti.Geometry.Manifold.VectorField.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse continuation fields exist
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with adapted
-pseudo-gradients `X₀` and `X₁`. This file constructs a smooth continuation field from `X₀` to `X₁`
-at any rate `C > 0` (`TauCeti.IsContinuationField`) which satisfies the transversality condition
-for continuations (`TauCeti.IsTransverseContinuation`)
-(`TauCeti.IsAdaptedPseudoGradient.exists_isTransverseContinuation`). The pair `(X₀, X₁)` itself
-need not be a Morse–Smale pair, so the field cannot simply interpolate between `X₀` and `X₁`.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with adapted
+pseudo-gradients $`X_0` and $`X_1`. This file constructs a smooth continuation field from $`X_0` to
+$`X_1` at any rate $`C > 0` ({name}`TauCeti.IsContinuationField`) which satisfies the transversality
+condition for continuations ({name}`TauCeti.IsTransverseContinuation`)
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_isTransverseContinuation`). The pair $`(X_0, X_1)`
+itself need not be a Morse–Smale pair, so the field cannot simply interpolate between $`X_0` and
+$`X_1`.
 
-**Transversality is unchanged by the end flows.** The continuation along a field is transverse
-when, for very negative `a` and very positive `b`, the pair `(X₀, Φ^* X₁)` is Morse–Smale, for the
-transition diffeomorphism `Φ` of the slab from `a` to `b`
-(`TauCeti.isTransverseContinuation_iff_eventually_isMorseSmalePair`). If
-`Ψ = Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}` is `Φ` preceded and followed by time maps of the flows of `X₀` and
-`X₁`, the pair `(X₀, Ψ^* X₁)` is Morse–Smale exactly when `(X₀, Φ^* X₁)` is
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_mpullback_iff_of_apply_eq_flow`): the time map
-`Φ_s^{X₀}` preserves the unstable manifolds of `X₀` and carries
-`W^u_{X₀}(a) ∩ Ψ⁻¹ (W^s_{X₁}(b))` onto `W^u_{X₀}(a) ∩ Φ⁻¹ (W^s_{X₁}(b))` together with their
-tangent spaces, while `Φ_t^{X₁}` preserves the stable manifolds of `X₁`.
+*Transversality is unchanged by the end flows.* The continuation along a field is transverse when,
+for very negative $`a` and very positive $`b`, the pair $`(X_0, \Phi^* X_1)` is Morse–Smale, for the
+transition diffeomorphism $`\Phi` of the slab from $`a` to $`b`
+({name}`TauCeti.isTransverseContinuation_iff_eventually_isMorseSmalePair`). If
+$`\Psi = \Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}` is $`\Phi` preceded and followed by time maps
+of the flows of $`X_0` and $`X_1`, the pair $`(X_0, \Psi^* X_1)` is Morse–Smale exactly when
+$`(X_0, \Phi^* X_1)` is
+({name}`TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_mpullback_iff_of_apply_eq_flow`): the time
+map $`\Phi_s^{X_0}` preserves the unstable manifolds of $`X_0` and carries
+$`W^u_{X_0}(a) \cap \Psi^{-1} (W^s_{X_1}(b))` onto $`W^u_{X_0}(a) \cap \Phi^{-1} (W^s_{X_1}(b))`
+together with their tangent spaces, while $`\Phi_t^{X_1}` preserves the stable manifolds of $`X_1`.
 
-**The field.** Ordered flows `ψ_τ` of finitely many smooth fields `G 0, …, G (k - 1)` give
-Morse–Smale pairs `(X₀, ψ_τ^* X₁)` for some times `τ` (by
-`exists_frequently_isMorseSmalePair_mpullback_orderedFlowDiffeomorph` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-The slab `0 < t < 1` is cut into `k + 2` disjoint windows, separated by gaps. Write `h_j` for the
-smooth step rising from `0` to `1` across the window `j`, and `q` for the base trajectory
-`TauCeti.intervalBaseOrbit C`, along which `q' = C q (1 - q²)`. The space component of the field
-at `(x, t)` is
+*The field.* Ordered flows $`\psi_{\tau}` of finitely many smooth fields $`G 0, \ldots, G (k - 1)`
+give Morse–Smale pairs $`(X_0, \psi_{\tau}^* X_1)` for some times $`\tau` (by
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_frequently_isMorseSmalePair_mpullback_orderedFlowDiffeomorph)}`exists_frequently_isMorseSmalePair_mpullback_orderedFlowDiffeomorph`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The slab $`0 < t < 1` is cut into
+$`k + 2` disjoint windows, separated by gaps. Write $`h_j` for the smooth step rising from $`0` to
+$`1` across the window $`j`, and $`q` for the base trajectory
+{forward_lean}`TauCeti.intervalBaseOrbit C`, along which $`q' = C q (1 - q^2)`. The space component
+of the field at $`(x, t)` is
 
-`(1 - h_0 t) • X₀ x + ∑ i, τ i • (C t (1 - t²) h_(k-i)' t) • G i x + h_(k+1) t • X₁ x`,
+$`(1 - h_0(t)) \cdot X_0(x) + \sum_i \tau(i) \cdot (C t (1 - t^2) h_{k-i}'(t)) \cdot G(i)(x) + h_{k+1}(t) \cdot X_1(x)`,
 
-and its time component is `C t (1 - t²)`. Below the first window it is `X₀`, and above the last one
-`X₁`. Along `q`, the coefficient of `G i` is the derivative of `τ i • h_(k-i) ∘ q`, which increases
-by exactly `τ i` across the window `k - i`. So the time-dependent flow across that window is the
-time-`τ i` map of the flow of `G i` (`TauCeti.timeDependentFlowOf_eq_of_eq_smul`), across all the
-windows of the fields `G i` it is `ψ_τ` (`TauCeti.timeDependentFlowOf_eq_orderedFlowOf`), and the
-transition diffeomorphism of the slab is `Φ_t^{X₁} ∘ ψ_τ ∘ Φ_s^{X₀}` for some times `s` and `t`.
-By the invariance above, the continuation is transverse.
+and its time component is $`C t (1 - t^2)`. Below the first window it is $`X_0`, and above the last
+one $`X_1`. Along $`q`, the coefficient of $`G(i)` is the derivative of
+$`\tau i \cdot h_{k-i} \circ q`, which increases by exactly $`\tau i` across the window $`k - i`. So
+the time-dependent flow across that window is the time-$`\tau i` map of the flow of $`G(i)`
+({name}`TauCeti.timeDependentFlowOf_eq_of_eq_smul`), across all the windows of the fields $`G(i)` it
+is $`\psi_{\tau}` ({name}`TauCeti.timeDependentFlowOf_eq_orderedFlowOf`), and the transition
+diffeomorphism of the slab is $`\Phi_t^{X_1} \circ \psi_{\tau} \circ \Phi_s^{X_0}` for some times
+$`s` and $`t`. By the invariance above, the continuation is transverse.
 
-This is the existence half of the continuation maps of Morse homology: the transversality
-hypotheses under which they are defined
-(`TauCeti.IsTransverseContinuation.finite_morseContinuationSlice` and the chain-map theorem
-`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`) can always be met.
+This is the existence half of the continuation maps of Morse homology: the transversality hypotheses
+under which they are defined ({name}`TauCeti.IsTransverseContinuation.finite_morseContinuationSlice`
+and the chain-map theorem
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ChainMap")}`TauCeti.IsTransverseContinuation.morseBoundary_comp_morseContinuationMap`)
+can always be met.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_isTransverseContinuation`: between pseudo-gradients
-  adapted to Morse functions on a compact manifold, there is a smooth transverse continuation
-  field at every rate `C > 0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_isTransverseContinuation`: between
+  pseudo-gradients adapted to Morse functions on a compact manifold, there is a smooth transverse
+  continuation field at every rate $`C > 0`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1 (continuation maps, defined by a generic time-dependent
   pseudo-gradient which agrees with the two ends outside a compact time interval).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -84,13 +91,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The windows of the slab -/
 
-/-- The smooth step of the window `j` of the slab cut at the scale `L`: it is `0` for
-`L t ≤ 2 j + 1` and `1` for `L t ≥ 2 j + 2`. -/
+/-- The smooth step of the window {lean}`j` of the slab cut at the scale {lean}`L`: it is $`0` for
+$`L t \le 2 j + 1` and $`1` for $`L t \ge 2 j + 2`. -/
 private noncomputable def windowStep (L : ℝ) (j : ℕ) (t : ℝ) : ℝ :=
   Real.smoothTransition (L * t - (2 * j + 1))
 
-/-- The rate of the window `j`: along the base trajectory, the derivative of the step `h_j` of the
-window, `C t (1 - t²) h_j' t`. -/
+/-- The rate of the window {lean}`j`: along the base trajectory, the derivative of the step $`h_j`
+of the window, $`C t (1 - t^2) h_j' t`. -/
 private noncomputable def windowRate (C L : ℝ) (j : ℕ) (t : ℝ) : ℝ :=
   C * t * (1 - t ^ 2) * (L * deriv Real.smoothTransition (L * t - (2 * j + 1)))
 
@@ -127,7 +134,7 @@ private theorem hasDerivAt_windowStep_intervalBaseOrbit (C L : ℝ) (j : ℕ) (u
   · simp only [windowRate]
     ring
 
-/-- Every level `0 < c < L` of the scaled base trajectory `L q` is reached. -/
+/-- Every level $`0 < c < L` of the scaled base trajectory $`L q` is reached. -/
 private theorem exists_mul_intervalBaseOrbit_eq {C : ℝ} (hC : 0 < C) {L c : ℝ} (hL : 0 < L)
     (hc0 : 0 < c) (hcL : c < L) : ∃ s, L * intervalBaseOrbit C s = c := by
   obtain ⟨s, hs⟩ := exists_intervalBaseOrbit_eq hC.ne' (t := c / L)
@@ -146,11 +153,11 @@ private theorem lt_of_mul_intervalBaseOrbit_lt {C : ℝ} (hC : 0 < C) {L s t : �
 
 /-! ### The windowed continuation field -/
 
-/-- The **windowed continuation field** from `X₀` to `X₁` through the ordered flow of the fields
-`G i` for the times `τ i`, at the rate `C`: its time component is `C t (1 - t²)`, and its space
-component is `X₀` below the first window, rescaled by `τ i` times the rate of the window `k - i`
-times `G i` across that window, and `X₁` above the last window `k + 1`. The slab is cut at the
-scale `L = 2 k + 6`. -/
+/-- The *windowed continuation field* from {lean}`X₀` to {lean}`X₁` through the ordered flow of the
+fields $`G(i)` for the times $`\tau i`, at the rate {lean}`C`: its time component is
+$`C t (1 - t^2)`, and its space component is {lean}`X₀` below the first window, rescaled by
+$`\tau i` times the rate of the window $`k - i` times $`G(i)` across that window, and {lean}`X₁`
+above the last window $`k + 1`. The slab is cut at the scale $`L = 2 k + 6`. -/
 private noncomputable def windowField (X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x) {k : ℕ}
     (G : Fin k → (x : M) → TangentSpace 𝓘(ℝ, E) x) (τ : Fin k → ℝ) (C : ℝ) :
     (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(ℝ)) z := fun z ↦
@@ -192,7 +199,7 @@ private theorem windowField_snd (z : M × ℝ) :
   rw [Manifold.tangentSpaceProdEquiv_apply] at h
   exact congrArg Prod.snd h
 
-/-- The window `k - i` of the field `G i` lies between the windows `0` and `k + 1`. -/
+/-- The window $`k - i` of the field $`G(i)` lies between the windows $`0` and $`k + 1`. -/
 private theorem one_le_sub_cast (i : Fin k) :
     (1 : ℝ) ≤ ((k - i : ℕ) : ℝ) ∧ ((k - i : ℕ) : ℝ) ≤ k := by
   have hi := i.is_lt
@@ -200,7 +207,7 @@ private theorem one_le_sub_cast (i : Fin k) :
   · exact_mod_cast (by omega : 1 ≤ k - (i : ℕ))
   · exact_mod_cast Nat.sub_le k i
 
-/-- Below the window `1` the space component is the rescaled `X₀`. -/
+/-- Below the window $`1` the space component is the rescaled {lean}`X₀`. -/
 private theorem windowField_fst_of_lt (z : M × ℝ) (hz : (2 * k + 6) * z.2 < 3) :
     (windowField X₀ X₁ G τ C z : E × ℝ).1 = (1 - windowStep (2 * k + 6) 0 z.2) • X₀ z.1 := by
   rw [windowField_fst, windowStep_eq_zero (j := k + 1)
@@ -209,7 +216,7 @@ private theorem windowField_fst_of_lt (z : M × ℝ) (hz : (2 * k + 6) * z.2 < 3
       rw [windowRate_eq_zero (.inl (by linarith [(one_le_sub_cast i).1])), mul_zero, zero_smul],
     add_zero]
 
-/-- Above the window `k` the space component is the rescaled `X₁`. -/
+/-- Above the window {lean}`k` the space component is the rescaled {lean}`X₁`. -/
 private theorem windowField_fst_of_gt (z : M × ℝ) (hz : 2 * k + 2 < (2 * k + 6) * z.2) :
     (windowField X₀ X₁ G τ C z : E × ℝ).1 = windowStep (2 * k + 6) (k + 1) z.2 • X₁ z.1 := by
   rw [windowField_fst, windowStep_eq_one (j := 0)
@@ -218,7 +225,7 @@ private theorem windowField_fst_of_gt (z : M × ℝ) (hz : 2 * k + 2 < (2 * k + 
       rw [windowRate_eq_zero (.inr (by linarith [(one_le_sub_cast i).2])), mul_zero, zero_smul],
     zero_add]
 
-/-- Around the window `k - i` the space component is the rescaled `G i`. -/
+/-- Around the window $`k - i` the space component is the rescaled {lean}`G i`. -/
 private theorem windowField_fst_of_mem (i : Fin k) (z : M × ℝ)
     (hz : (2 * k + 6) * z.2 ∈ Ioo (2 * (k - i : ℕ) : ℝ) (2 * (k - i : ℕ) + 3)) :
     (windowField X₀ X₁ G τ C z : E × ℝ).1 =
@@ -241,7 +248,7 @@ private theorem windowField_fst_of_mem (i : Fin k) (z : M × ℝ)
         right
         linarith) (by simp)]
 
-/-- **The windowed field is smooth** when `X₀`, `X₁` and the `G i` are. -/
+/-- *The windowed field is smooth* when {lean}`X₀`, {lean}`X₁` and the $`G(i)` are. -/
 private theorem contMDiff_windowField [IsManifold 𝓘(ℝ, E) ∞ M]
     (hX₀ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ fun x ↦ (⟨x, X₀ x⟩ : TangentBundle 𝓘(ℝ, E) M))
     (hX₁ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ fun x ↦ (⟨x, X₁ x⟩ : TangentBundle 𝓘(ℝ, E) M))
@@ -271,7 +278,7 @@ private theorem contMDiff_windowField [IsManifold 𝓘(ℝ, E) ∞ M]
         (Manifold.contMDiff_prodVectorField hX₁ h0))).add_section
     (Manifold.contMDiff_prodVectorField hz hv)
 
-/-- **The windowed field is a continuation field** from `X₀` to `X₁`. -/
+/-- *The windowed field is a continuation field* from {lean}`X₀` to {lean}`X₁`. -/
 private theorem isContinuationField_windowField :
     IsContinuationField X₀ X₁ C (windowField X₀ X₁ G τ C) where
   snd_eq z _ := windowField_snd z
@@ -299,8 +306,8 @@ section Transition
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- The window of `G i` lies between the gaps `k - i - 1` and `k - i`, which are the gaps
-`Fin.rev i.succ` and `Fin.rev i.castSucc` of `Fin (k + 1)`. -/
+/-- The window of $`G(i)` lies between the gaps $`k - i - 1` and $`k - i`, which are the gaps
+{lean}`Fin.rev i.succ` and {lean}`Fin.rev i.castSucc` of {lean}`Fin (k + 1)`. -/
 private theorem cast_rev_succ_add_one_and_cast_rev_castSucc (i : Fin k) :
     ((Fin.rev i.succ : Fin (k + 1)) : ℝ) + 1 = ((k - i : ℕ) : ℝ) ∧
       ((Fin.rev i.castSucc : Fin (k + 1)) : ℝ) = ((k - i : ℕ) : ℝ) := by
@@ -309,7 +316,7 @@ private theorem cast_rev_succ_add_one_and_cast_rev_castSucc (i : Fin k) :
   constructor <;> norm_cast <;> omega
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] in
-/-- The space component of the windowed field along the base trajectory is `C¹`. -/
+/-- The space component of the windowed field along the base trajectory is $`C^1`. -/
 private theorem contMDiff_continuationSpaceField_windowField
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, windowField X₀ X₁ G τ C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ))) :
@@ -318,8 +325,9 @@ private theorem contMDiff_continuationSpaceField_windowField
         TangentBundle 𝓘(ℝ, E) M) :=
   (contMDiff_continuationSpaceField hVs).of_le (by simp : (1 : ℕ∞ω) ≤ ∞)
 
-/-- **Across the window of `X₀`**, below the level `3` of the slab cut at the scale
-`L = 2 k + 6`, the time-dependent flow of the windowed field is a time map of the flow of `X₀`. -/
+/-- *Across the window of {lean}`X₀`*, below the level $`3` of the slab cut at the scale
+$`L = 2 k + 6`, the time-dependent flow of the windowed field is a time map of the flow of
+{lean}`X₀`. -/
 private theorem exists_timeDependentFlowOf_windowField_eq_flow_left
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, windowField X₀ X₁ G τ C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
@@ -341,8 +349,9 @@ private theorem exists_timeDependentFlowOf_windowField_eq_flow_left
         (by have := (mul_intervalBaseOrbit_mem_Ioo hC hL hu).2; linarith)])
     ⟨by linarith, has.trans_lt hs⟩ ⟨by linarith, hs⟩⟩
 
-/-- **Across the window of `X₁`**, above the level `2 k + 2` of the slab cut at the scale
-`L = 2 k + 6`, the time-dependent flow of the windowed field is a time map of the flow of `X₁`. -/
+/-- *Across the window of {lean}`X₁`*, above the level $`2 k + 2` of the slab cut at the scale
+$`L = 2 k + 6`, the time-dependent flow of the windowed field is a time map of the flow of
+{lean}`X₁`. -/
 private theorem exists_timeDependentFlowOf_windowField_eq_flow_right
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, windowField X₀ X₁ G τ C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
@@ -363,10 +372,10 @@ private theorem exists_timeDependentFlowOf_windowField_eq_flow_right
         (by have := (mul_intervalBaseOrbit_mem_Ioo hC hL hu).1; linarith)])
     ⟨hs, hsb.trans_lt (by linarith)⟩ ⟨hs.trans_le hsb, by linarith⟩⟩
 
-/-- **Across the windows of the fields `G i`**, from the gap `0` to the gap `k`, the
-time-dependent flow of the windowed field is the ordered flow of the `G i` for the times `τ i`.
-Here `σ g` is a time at which the slab, cut at the scale `L = 2 k + 6`, is at the level
-`2 g + 5 / 2` in the middle of the gap `g`. -/
+/-- *Across the windows of the fields $`G(i)`*, from the gap $`0` to the gap {lean}`k`, the
+time-dependent flow of the windowed field is the ordered flow of the $`G(i)` for the times
+$`\tau i`. Here $`\sigma g` is a time at which the slab, cut at the scale $`L = 2 k + 6`, is at the
+level $`2 g + 5 / 2` in the middle of the gap $`g`. -/
 private theorem timeDependentFlowOf_windowField_eq_orderedFlowOf
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, windowField X₀ X₁ G τ C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
@@ -415,9 +424,10 @@ private theorem timeDependentFlowOf_windowField_eq_orderedFlowOf
   rw [windowStep_eq_one (by rw [hσ, h₀]; linarith), windowStep_eq_zero (by rw [hσ]; linarith),
     mul_one, mul_zero, sub_zero]
 
-/-- **The transition diffeomorphism of the windowed field** from a time `a` before the first gap
-to a time `b` after the last one is the ordered flow of the fields `G i` for the times `τ i`,
-preceded by a time map of the flow of `X₀` and followed by a time map of the flow of `X₁`. -/
+/-- *The transition diffeomorphism of the windowed field* from a time $`a` before the first gap to a
+time $`b` after the last one is the ordered flow of the fields $`G(i)` for the times $`\tau i`,
+preceded by a time map of the flow of {lean}`X₀` and followed by a time map of the flow of
+{lean}`X₁`. -/
 private theorem exists_continuationTransition_windowField_eq
     (hVs : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent ∞ fun z ↦
       (⟨z, windowField X₀ X₁ G τ C z⟩ : TangentBundle (𝓘(ℝ, E).prod 𝓘(ℝ)) (M × ℝ)))
@@ -463,11 +473,12 @@ namespace IsAdaptedPseudoGradient
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **Transverse continuation fields exist.** Let `X₀` and `X₁` be pseudo-gradients adapted to
-Morse functions `f₀` and `f₁` on a compact boundaryless manifold. For every rate `C > 0` there is a
-smooth continuation field from `X₀` to `X₁` at rate `C` whose continuation is transverse: for very
-negative `a` and very positive `b`, the pair `(X₀, Φ^* X₁)` is Morse–Smale for the transition
-diffeomorphism `Φ` of the slab from `a` to `b`. -/
+/-- *Transverse continuation fields exist.* Let {lean}`X₀` and {lean}`X₁` be pseudo-gradients
+adapted to Morse functions {lean}`f₀` and {lean}`f₁` on a compact boundaryless manifold. For every
+rate $`C > 0` there is a smooth continuation field from {lean}`X₀` to {lean}`X₁` at rate {lean}`C`
+whose continuation is transverse: for very negative $`a` and very positive $`b`, the pair
+$`(X_0, \Phi^* X_1)` is Morse–Smale for the transition diffeomorphism $`\Phi` of the slab from $`a`
+to $`b`. -/
 theorem exists_isTransverseContinuation (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     {C : ℝ} (hC : 0 < C) :

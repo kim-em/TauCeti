@@ -8,40 +8,43 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent images on open submanifolds
 
-Restriction to an open source preserves the tangent image at each point. Inclusion of an open
-target maps the tangent image by the canonical tangent-space equivalence. These identities let
-pointwise conditions on tangent images be checked in open submanifolds. Since the differential of
-the inclusion of an open subset is the identity of the model space, restricting a map to an open
-source, or following a map into an open target by the inclusion, does not change its differential
-applied to a tangent vector. Differentiability itself is local, so a map and its restriction to
-an open source have vanishing differentials at the same points, with no differentiability
-assumption. The same holds for the differential `mvfderiv` of a vector-valued function
-(`TauCeti.Manifold.mvfderiv_comp_subtype_val`). Conversely, extending a map on an open subset to
-the whole manifold, by arbitrary values off the subset, changes neither its smoothness nor its
-differential at the points of the subset (`TauCeti.contMDiffAt_extend_subtypeVal_iff`,
-`TauCeti.Manifold.mvfderiv_extend_subtype_val`). The differential of a `C¹` map on an open
-subset of a normed space depends continuously on the point
-(`TauCeti.Manifold.continuous_mfderiv_of_contMDiff_opens`). Likewise the restriction
-`f⁻¹(U) → U` of a map to the preimage of an open subset has the differential of the map
-(`TauCeti.Manifold.mfderiv_restrictPreimage`), and so the same tangent image
-(`TauCeti.Manifold.mem_range_mfderiv_restrictPreimage_iff`). This restriction also preserves
-manifold differentiability (`TauCeti.Manifold.mdifferentiable_restrictPreimage`).
-Precomposing a linear map with the
-differential of the inclusion of an open subset leaves it unchanged
-(`ContinuousLinearMap.comp_mfderiv_subtype_val`), and the restriction of a continuous linear map
-to an open subset of its domain has that map as its differential
-(`ContinuousLinearMap.mvfderiv_comp_subtype_val`).
+Restriction to an open source preserves the tangent image at each point. Inclusion of an open target
+maps the tangent image by the canonical tangent-space equivalence. These identities let pointwise
+conditions on tangent images be checked in open submanifolds. Since the differential of the
+inclusion of an open subset is the identity of the model space, restricting a map to an open source,
+or following a map into an open target by the inclusion, does not change its differential applied to
+a tangent vector. Differentiability itself is local, so a map and its restriction to an open source
+have vanishing differentials at the same points, with no differentiability assumption. The same
+holds for the differential {name}`mvfderiv` of a vector-valued function
+({forward}`TauCeti.Manifold.mvfderiv_comp_subtype_val`). Conversely, extending a map on an open
+subset to the whole manifold, by arbitrary values off the subset, changes neither its smoothness nor
+its differential at the points of the subset
+({name (scope := "TauCeti.Geometry.Manifold.ContMDiff.Subtype")}`TauCeti.contMDiffAt_extend_subtypeVal_iff`,
+{forward}`TauCeti.Manifold.mvfderiv_extend_subtype_val`). The differential of a $`C^1` map on an
+open subset of a normed space depends continuously on the point
+({forward}`TauCeti.Manifold.continuous_mfderiv_of_contMDiff_opens`). Likewise the restriction
+$`f^{-1}(U) \to U` of a map to the preimage of an open subset has the differential of the map
+({forward}`TauCeti.Manifold.mfderiv_restrictPreimage`), and so the same tangent image
+({forward}`TauCeti.Manifold.mem_range_mfderiv_restrictPreimage_iff`). This restriction also
+preserves manifold differentiability ({forward}`TauCeti.Manifold.mdifferentiable_restrictPreimage`).
+Precomposing a linear map with the differential of the inclusion of an open subset leaves it
+unchanged ({forward}`ContinuousLinearMap.comp_mfderiv_subtype_val`), and the restriction of a
+continuous linear map to an open subset of its domain has that map as its differential
+({forward}`ContinuousLinearMap.mvfderiv_comp_subtype_val`).
 
-A map read in the coordinate of a chart of the maximal atlas, `x ↦ g (e x)`, is differentiable on
-every open subset of the chart's source where `g` is differentiable at the chart image
-(`TauCeti.Manifold.mdifferentiable_restrict_comp_chart`).
+A map read in the coordinate of a chart of the maximal atlas, $`x \mapsto g(e(x))`, is
+differentiable on every open subset of the chart's source where $`g` is differentiable at the chart
+image ({forward}`TauCeti.Manifold.mdifferentiable_restrict_comp_chart`).
 
-The inverse of a preferred extended chart of an open subset has the derivative of the inverse of
-the ambient preferred extended chart (`TopologicalSpace.Opens.mfderivWithin_extChartAt_symm`).
+The inverse of a preferred extended chart of an open subset has the derivative of the inverse of the
+ambient preferred extended chart ({forward}`TopologicalSpace.Opens.mfderivWithin_extChartAt_symm`).
 -/
 
 public section
@@ -115,8 +118,8 @@ theorem mvfderiv_comp_subtype_val {F : Type*} [NormedAddCommGroup F] [NormedSpac
   -- `fromTangentSpace` is the identity of it at either base point.
   rfl
 
-/-- The differential of the restriction of a continuous linear map `φ` on a normed space to an
-open subset is `φ` itself at every point. -/
+/-- The differential of the restriction of a continuous linear map {lean}`φ` on a normed space to an
+open subset is {lean}`φ` itself at every point. -/
 theorem _root_.ContinuousLinearMap.mvfderiv_comp_subtype_val {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] (φ : E →L[𝕜] F) {U : Opens E} (x : U) :
     mvfderiv 𝓘(𝕜, E) (φ ∘ (Subtype.val : U → E)) x = φ := by
@@ -127,25 +130,25 @@ theorem _root_.ContinuousLinearMap.mvfderiv_comp_subtype_val {F : Type*} [Normed
   rw [φ.fderiv]
   rfl
 
-/-- Precomposing a continuous linear map on the tangent space at a point `x` of an open subset `U`
-with the differential at `x` of the inclusion of `U` does not change it: that differential is the
-identity of the model space. -/
+/-- Precomposing a continuous linear map on the tangent space at a point {lean}`x` of an open subset
+{lean}`U` with the differential at {lean}`x` of the inclusion of {lean}`U` does not change it: that
+differential is the identity of the model space. -/
 theorem _root_.ContinuousLinearMap.comp_mfderiv_subtype_val {G : Type*} [TopologicalSpace G]
     [AddCommMonoid G] [Module 𝕜 G] {U : Opens N} {x : U} (α : TangentSpace J (x : N) →L[𝕜] G) :
     α.comp (mfderiv J J (Subtype.val : U → N) x) = α :=
   ContinuousLinearMap.ext fun v ↦ congrArg α (mfderiv_subtype_val_apply x v)
 
-/-- Extending a vector-valued function `f` on an open subset `U` to the whole manifold, by any
-values `g` off `U`, does not change its differential at the points of `U`. No differentiability is
-assumed. -/
+/-- Extending a vector-valued function {lean}`f` on an open subset {lean}`U` to the whole manifold,
+by any values {lean}`g` off {lean}`U`, does not change its differential at the points of {lean}`U`.
+No differentiability is assumed. -/
 theorem mvfderiv_extend_subtype_val {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {U : Opens N} (f : U → F) (g : N → F) (x : U) :
     mvfderiv J (Function.extend Subtype.val f g) (x : N) = mvfderiv J f x := by
   rw [← mvfderiv_comp_subtype_val]
   exact congrArg (mvfderiv J · x) (funext (Subtype.val_injective.extend_apply f g))
 
-/-- The differential of a `C¹` map `a` on an open subset `U` of a normed space depends
-continuously on the point of `U`, as a continuous linear map `E →L[𝕜] F`. -/
+/-- The differential of a $`C^1` map {lean}`a` on an open subset {lean}`U` of a normed space depends
+continuously on the point of {lean}`U`, as a continuous linear map {lean}`E →L[𝕜] F`. -/
 theorem continuous_mfderiv_of_contMDiff_opens {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {U : Opens E} {a : U → F} {n : WithTop ℕ∞}
     (ha : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, F) n a) (hn : n ≠ 0) :
@@ -163,8 +166,8 @@ theorem continuous_mfderiv_of_contMDiff_opens {F : Type*} [NormedAddCommGroup F]
     ((contMDiffAt_iff_contDiffAt.1 (contMDiffAt_subtype_iff.1 (hãa ▸ ha x))).continuousAt_fderiv
       hn) continuous_subtypeVal.continuousAt
 
-/-- Restricting a map `f : N → M` to the preimage `f⁻¹(U) → U` of an open subset `U` does not
-change its differential. No differentiability is assumed. -/
+/-- Restricting a map $`f : N \to M` to the preimage $`f^{-1}(U) \to U` of an open subset {lean}`U`
+does not change its differential. No differentiability is assumed. -/
 theorem mfderiv_restrictPreimage_apply {f : N → M} (hf : Continuous f) (U : Opens M)
     {x : (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)} (v : TangentSpace J x) :
     mfderiv (M := (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)) (M' := U) J I
@@ -178,7 +181,7 @@ theorem mfderiv_restrictPreimage {f : N → M} (hf : Continuous f) (U : Opens M)
       ((U : Set M).restrictPreimage f) x = mfderiv J I f x :=
   ContinuousLinearMap.ext (mfderiv_restrictPreimage_apply hf U)
 
-/-- Restricting a manifold-differentiable map `f` to `f⁻¹(U) → U` for `U` open
+/-- Restricting a manifold-differentiable map {lean}`f` to $`f^{-1}(U) \to U` for {lean}`U` open
 preserves manifold differentiability. -/
 theorem mdifferentiable_restrictPreimage {f : N → M} (hf : MDifferentiable J I f) (U : Opens M) :
     MDifferentiable (M := Opens.comap ⟨f, hf.continuous⟩ U) (M' := U) J I
@@ -192,8 +195,8 @@ theorem mdifferentiable_restrictPreimage {f : N → M} (hf : MDifferentiable J I
   exact mdifferentiableAt_subtype_val_comp_iff.mp
     (Eq.mpr (congrArg (fun g : V → M ↦ MDifferentiableAt J I g x) hcomp) hx)
 
-/-- The restriction `f⁻¹(U) → U` of a map `f` to the preimage of an open subset `U` has injective
-differential at a point exactly when `f` does. -/
+/-- The restriction $`f^{-1}(U) \to U` of a map {lean}`f` to the preimage of an open subset
+{lean}`U` has injective differential at a point exactly when {lean}`f` does. -/
 theorem injective_mfderiv_restrictPreimage_iff {f : N → M} (hf : Continuous f) (U : Opens M)
     {x : (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)} :
     Function.Injective (mfderiv (M := (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)) (M' := U) J I
@@ -202,8 +205,8 @@ theorem injective_mfderiv_restrictPreimage_iff {f : N → M} (hf : Continuous f)
   -- The tangent spaces at `x` in `f⁻¹(U)` and at `(x : N)` in `N` are both the model space `E'`.
   exact Iff.rfl
 
-/-- The restriction `f⁻¹(U) → U` of a map `f` to the preimage of an open subset `U` has the same
-tangent image at a point as `f`. -/
+/-- The restriction $`f^{-1}(U) \to U` of a map {lean}`f` to the preimage of an open subset
+{lean}`U` has the same tangent image at a point as {lean}`f`. -/
 theorem mem_range_mfderiv_restrictPreimage_iff {f : N → M} (hf : Continuous f) (U : Opens M)
     {x : (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)} {v : TangentSpace I (f x)} :
     v ∈ (mfderiv (M := (⟨f ⁻¹' U, U.isOpen.preimage hf⟩ : Opens N)) (M' := U) J I
@@ -212,9 +215,9 @@ theorem mem_range_mfderiv_restrictPreimage_iff {f : N → M} (hf : Continuous f)
   -- and in `M` are both the model space `E`.
   exact exists_congr fun w ↦ iff_of_eq (congrArg (· = v) (mfderiv_restrictPreimage_apply hf U w))
 
-/-- A map read in the coordinate of a chart `e` of the maximal atlas, `x ↦ g (e x)`, is
-differentiable on every open subset `W` of the chart's source on which `g` is differentiable at the
-chart image of each point. -/
+/-- A map read in the coordinate of a chart {lean}`e` of the maximal atlas, $`x \mapsto g(e(x))`, is
+differentiable on every open subset {lean}`W` of the chart's source on which {lean}`g` is
+differentiable at the chart image of each point. -/
 theorem mdifferentiable_restrict_comp_chart {e : OpenPartialHomeomorph N H'}
     (he : e ∈ IsManifold.maximalAtlas J 1 N) {W : Opens N} (hW : (W : Set N) ⊆ e.source)
     {g : H' → M} (hg : ∀ x ∈ W, MDifferentiableAt J I g (e x)) :
@@ -231,9 +234,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The inverse of the preferred extended chart of an open subset `U` at `x` has the same derivative
-as the inverse of the preferred extended chart of `M` at `x`, at every point of its target. Both
-are maps from the model space to the common tangent space. -/
+/-- The inverse of the preferred extended chart of an open subset {lean}`U` at {lean}`x` has the
+same derivative as the inverse of the preferred extended chart of {lean}`M` at {lean}`x`, at every
+point of its target. Both are maps from the model space to the common tangent space. -/
 theorem mfderivWithin_extChartAt_symm [IsManifold I 1 M] (U : Opens M) (x : U) {z : E}
     (hz : z ∈ (extChartAt I x).target) :
     mfderivWithin 𝓘(𝕜, E) I (extChartAt I x).symm (Set.range I) z =

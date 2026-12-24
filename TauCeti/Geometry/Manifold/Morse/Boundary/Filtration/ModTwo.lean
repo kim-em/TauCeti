@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ChainComplex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-value filtration of the mod-two Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a Morse–Smale
-pseudo-gradient adapted to `f`. The numbers of trajectories between critical points modulo two
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`. The numbers of trajectories between critical points modulo two
 lower the Morse index by one, strictly lower the critical value and square to zero, so they form
-boundary coefficients `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs` in the
-sense of `TauCeti.MorseBoundaryCoeffs`. The general construction of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic` then filters the mod-two Morse complex
-by critical values: its complex with all critical values is the mod-two Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffsComplexOnUnivIso`), so the
-critical-value spectral sequence converges to mod-two Morse homology
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseFiltrationAbutmentIso`).
+boundary coefficients {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs` in
+the sense of {name}`TauCeti.MorseBoundaryCoeffs`. The general construction of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Filtration.Basic` then filters the mod-two Morse
+complex by critical values: its complex with all critical values is the mod-two Morse complex
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffsComplexOnUnivIso`), so
+the critical-value spectral sequence converges to mod-two Morse homology
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseFiltrationAbutmentIso`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `morseBoundaryCoeffs`: the mod-two trajectory counts as boundary coefficients.
-* `morseBoundaryCoeffsComplexOnUnivIso`: their complex with all critical values is the mod-two
-  Morse complex.
-* `morseFiltrationAbutmentIso`: the abutment of their critical-value spectral sequence is mod-two
-  Morse homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffs)}`morseBoundaryCoeffs`:
+  the mod-two trajectory counts as boundary coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeffsComplexOnUnivIso)}`morseBoundaryCoeffsComplexOnUnivIso`:
+  their complex with all critical values is the mod-two Morse complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseFiltrationAbutmentIso)}`morseFiltrationAbutmentIso`:
+  the abutment of their critical-value spectral sequence is mod-two Morse homology.
 
 ## References
 
@@ -58,9 +62,9 @@ namespace IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **The mod-two trajectory counts as boundary coefficients.** The coefficient of `q` in the
-boundary of `p` is the number of trajectories from `p` to `q` modulo two
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff`). -/
+/-- *The mod-two trajectory counts as boundary coefficients.* The coefficient of $`q` in the
+boundary of $`p` is the number of trajectories from $`p` to $`q` modulo two
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff`). -/
 def morseBoundaryCoeffs : MorseBoundaryCoeffs E f (ZMod 2) where
   coeff := h.morseBoundaryCoeff hf
   finite_criticalPoints := hf.finite_criticalPoints
@@ -76,7 +80,7 @@ def morseBoundaryCoeffs : MorseBoundaryCoeffs E f (ZMod 2) where
 theorem morseBoundaryCoeffs_coeff : (h.morseBoundaryCoeffs hf).coeff = h.morseBoundaryCoeff hf :=
   (rfl)
 
-/-- **The mod-two Morse complex with all critical values is the mod-two Morse complex.** -/
+/-- *The mod-two Morse complex with all critical values is the mod-two Morse complex.* -/
 def morseBoundaryCoeffsComplexOnUnivIso :
     (h.morseBoundaryCoeffs hf).complexOn univ ≅ h.morseComplex hf :=
   (h.morseBoundaryCoeffs hf).complexOnUnivIso (h.morseBoundaryAt hf)
@@ -103,8 +107,8 @@ theorem morseBoundaryCoeffsComplexOnUnivIso_inv_f_apply (n : ℕ)
 
 variable {a : ℤ → ℝ} (ha : Monotone a)
 
-/-- **The abutment of the critical-value spectral sequence of the mod-two Morse complex** in
-degree `-n` is the mod-two Morse homology in degree `n`. -/
+/-- *The abutment of the critical-value spectral sequence of the mod-two Morse complex* in
+degree $`-n` is the mod-two Morse homology in degree {lean}`n`. -/
 def morseFiltrationAbutmentIso (n : ℕ) :
     (CochainComplex.spectralObject (CochainComplex.filtrationFunctor _
         ((h.morseBoundaryCoeffs hf).monotone_filtration ha))).abutment (-n) ≅

@@ -13,140 +13,160 @@ public import TauCeti.Geometry.Manifold.Morse.Deformation.Homology
 public import TauCeti.Topology.VectorBundle.Attachment
 public import TauCeti.Topology.VectorBundle.Thom.LineBundle
 import TauCeti.Topology.VectorBundle.Thom.Attachment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology across the level of compact Morse–Bott submanifolds
 
-Let `i : S → M` be a compact nondegenerate critical submanifold of a smooth function `f`, on the
-level `f = c`, and let `g` be a smooth fibre metric on its normal bundle. Write `M_t = {f ≤ t}`.
-Crossing the level attaches the negative disc bundle: for a Morse–Bott normal form `Θ` near the
-zero section of the normal bundle and all small `ε > 0` such that the band `f⁻¹[c-ε, c+ε]` is
-compact and all its critical points lie on `i`, the sublevel `M_{c+ε}` strong deformation
-retracts onto `M_{c-ε} ∪ Θ(D_ε)`, where `D_ε` is the negative disc bundle of size `ε`
-(`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`, in
-the namespace `TauCeti.SmoothEmbedding`).
+Let $`i : S \to M` be a compact nondegenerate critical submanifold of a smooth function $`f`, on the
+level $`f = c`, and let $`g` be a smooth fibre metric on its normal bundle. Write
+$`M_t = \{f \le t\}`. Crossing the level attaches the negative disc bundle: for a Morse–Bott normal
+form $`\Theta` near the zero section of the normal bundle and all small $`\varepsilon > 0` such that
+the band $`f^{-1}[c-\varepsilon, c+\varepsilon]` is compact and all its critical points lie on $`i`,
+the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto
+$`M_{c-\varepsilon} \cup \Theta(D_{\varepsilon})`, where $`D_{\varepsilon}` is the negative disc
+bundle of size $`\varepsilon`
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation)}`IsNondegenerateCriticalSubmanifold.exists_sublevel_union_negativeDiscBundle_deformation`,
+in the namespace {name}`TauCeti.SmoothEmbedding`).
 
-This file reads that attachment in relative singular homology. The image `Θ(D_ε)` lies in the
-critical sublevel `M_c`, since the normal Hessian is negative on the negative normal spaces, and
-the deformation fixes `M_{c-ε} ∪ Θ(D_ε)`. So, for the same `ε`, the inclusion of pairs
+This file reads that attachment in relative singular homology. The image $`\Theta(D_{\varepsilon})`
+lies in the critical sublevel $`M_c`, since the normal Hessian is negative on the negative normal
+spaces, and the deformation fixes $`M_{c-\varepsilon} \cup \Theta(D_{\varepsilon})`. So, for the
+same $`\varepsilon`, the inclusion of pairs
 
-`(M_{c-ε} ∪ Θ(D_ε), M_{c-ε}) ⟶ (M_{c+ε}, M_{c-ε})`
+$`(M_{c-\varepsilon} \cup \Theta(D_{\varepsilon}), M_{c-\varepsilon}) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})`
 
 induces isomorphisms on relative singular homology, with coefficients in any preadditive category
-with coproducts and homology (`exists_isIso_singularHomologyMap_negativeDiscBundle`). This holds for
-every Morse–Bott normal form `Θ`, not only for the one the Morse–Bott lemma produces
-(`exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm`), so the attachment can be
-read through any normal form, for instance one transported along a diffeomorphism.
+with coproducts and homology
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle)}`exists_isIso_singularHomologyMap_negativeDiscBundle`).
+This holds for every Morse–Bott normal form $`\Theta`, not only for the one the Morse–Bott lemma
+produces
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm)}`exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm`),
+so the attachment can be read through any normal form, for instance one transported along a
+diffeomorphism.
 
-The width `ε` can be replaced by arbitrary regular levels: if `a < c < b`, the band `f⁻¹[a, b]` is
-compact and its critical points lie on the submanifold, then `c` is its only critical value, so
-`Hₙ(M_b, M_a)` is isomorphic to `Hₙ(M_{c+ε}, M_{c-ε})`
-(`TauCeti.singularHomologySublevelPairIsoOfCriticalValue`), hence to the relative homology of the
-lower sublevel with the negative disc bundle attached
-(`nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`). Groups `Hₙ(M_b, M_a)` of this
-kind, between consecutive regular levels, are the first-page terms of the spectral sequence of the
-filtration of a manifold by the sublevels of `f`; this identifies the contribution of a compact
-Morse–Bott critical submanifold through its negative disc bundle. For an isolated nondegenerate
-critical point the base is a point and the disc bundle is a cell of dimension the Morse index.
+The width $`\varepsilon` can be replaced by arbitrary regular levels: if $`a < c < b`, the band
+$`f^{-1}[a, b]` is compact and its critical points lie on the submanifold, then $`c` is its only
+critical value, so $`H_n(M_b, M_a)` is isomorphic to $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon})`
+({name}`TauCeti.singularHomologySublevelPairIsoOfCriticalValue`), hence to the relative homology of
+the lower sublevel with the negative disc bundle attached
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`).
+Groups $`H_n(M_b, M_a)` of this kind, between consecutive regular levels, are the first-page terms
+of the spectral sequence of the filtration of a manifold by the sublevels of $`f`; this identifies
+the contribution of a compact Morse–Bott critical submanifold through its negative disc bundle. For
+an isolated nondegenerate critical point the base is a point and the disc bundle is a cell of
+dimension the Morse index.
 
 A level of a Morse–Bott function generally carries several critical submanifolds, of different
-dimensions and indices. For finitely many compact ones `i j : S j → M` with pairwise disjoint
-images on the level `c`, crossing the level attaches all their negative disc bundles at once
-(`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`), and the
-same argument identifies `Hₙ(M_{c+ε}, M_{c-ε})`, and `Hₙ(M_b, M_a)` for regular levels
-`a < c < b`, with `Hₙ(M_{c-ε} ∪ ⋃ j, Θ j (D j ε), M_{c-ε})`. For a Morse–Bott function
-(`TauCeti.IsMorseBottFamily`) the pieces on a level inside a compact band are finite in number,
-compact and disjoint, so this applies to every compact band `[a, b]` whose only critical value is
-`c`, with the pieces on the level `c` as the family. The manifold need not be compact.
+dimensions and indices. For finitely many compact ones $`i j : S j \to M` with pairwise disjoint
+images on the level $`c`, crossing the level attaches all their negative disc bundles at once
+({name}`TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation`), and
+the same argument identifies $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon})`, and $`H_n(M_b, M_a)` for
+regular levels $`a < c < b`, with
+$`H_n(M_{c-\varepsilon} \cup \bigcup_j \Theta j (D j \varepsilon), M_{c-\varepsilon})`. For a
+Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) the pieces on a level inside a compact band
+are finite in number, compact and disjoint, so this applies to every compact band $`[a, b]` whose
+only critical value is $`c`, with the pieces on the level $`c` as the family. The manifold need not
+be compact.
 
-This relative homology splits over the submanifolds. For small `ε` the sets `Θ j (D j ε)` are
-compact and pairwise disjoint, since the disc bundles shrink to the zero sections
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`)
+This relative homology splits over the submanifolds. For small $`\varepsilon` the sets
+$`\Theta j (D j \varepsilon)` are compact and pairwise disjoint, since the disc bundles shrink to
+the zero sections
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`)
 and the submanifolds have disjoint neighbourhoods. The relative homology of a union of disjoint
 closed sets is the coproduct of the contributions of the sets
-(`TopPair.isColimitCofanSingularHomologyOfDisjointClosed`), so `Hₙ(M_b, M_a)` is the coproduct over
-`j` of `Hₙ(M_{c-ε} ∪ Θ j (D j ε), M_{c-ε})`, the relative homology of attaching the negative disc
-bundle of `i j` alone
-(`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`).
+({name}`TopPair.isColimitCofanSingularHomologyOfDisjointClosed`), so $`H_n(M_b, M_a)` is the
+coproduct over $`j` of $`H_n(M_{c-\varepsilon} \cup \Theta j (D j \varepsilon), M_{c-\varepsilon})`,
+the relative homology of attaching the negative disc bundle of $`i j` alone
+({forward}`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`).
 For a Morse–Bott function this splits each compact band with a single critical value over the
 critical submanifolds on that level
-(`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`).
+({forward}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`).
 
 The relative homology across the critical level can also be read off a parametrization of the
-negative disc bundle. Write the normal form as `f = c - s + t` on a tube `W`, and suppose that the
-negative disc bundle `{x ∈ W | t x = 0, s x ≤ ε}` is parametrized by the disc bundle `D_ρ(V)` of a
-fibre gauge `ρ` on a real vector bundle `V → B`, for instance the negative normal bundle with a
-fibre metric: a map `g` restricting to a closed embedding of `D_ρ(V)` onto the negative disc bundle,
-and of the sphere bundle `S_ρ(V)` onto its boundary `{t = 0, s = ε}`. Then `g` induces a map of
-pairs `(D_ρ(V), S_ρ(V)) ⟶ (M_{c+ε}, M_{c-ε})` which is an isomorphism on relative singular
-homology in every degree
-(`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`), so
-`Hₙ(M_{c+ε}, M_{c-ε})` is the relative homology `Hₙ(V, V₀)` of the Thom pair of `V`
-(`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`). The Thom isomorphism identifies
-the homology of the Thom pair with the homology of the base `B`, shifted by the rank of `V` and
-with coefficients twisted by the orientation of `V`. In index one, where `V` is a line bundle, and
-with coefficients in a ring of characteristic two, such as `ZMod 2`, the twist disappears
-(`TauCeti.thomPairSingularHomologySuccIsoSingularHomology`), so crossing the level shifts the
-homology of the base by one: `Hₙ₊₁(M_{c+ε}, M_{c-ε}; R) ≅ Hₙ(B; R)`
-(`TauCeti.nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one`).
-`TauCeti.Geometry.Manifold.Morse.Bott.Cohomology` proves the cohomological forms of the
-sublevel-pair and Thom-pair isomorphisms above and applies the Thom isomorphism in cohomology. The
-elementary facts about the parametrization shared by both files are in
-`TauCeti.Geometry.Manifold.Morse.Bott.GaugeDiscBundle`.
+negative disc bundle. Write the normal form as $`f = c - s + t` on a tube $`W`, and suppose that the
+negative disc bundle $`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}` is parametrized by the disc
+bundle $`D_{\rho}(V)` of a fibre gauge $`\rho` on a real vector bundle $`V \to B`, for instance the
+negative normal bundle with a fibre metric: a map $`g` restricting to a closed embedding of
+$`D_{\rho}(V)` onto the negative disc bundle, and of the sphere bundle $`S_{\rho}(V)` onto its
+boundary $`\{t = 0,\ s = \varepsilon\}`. Then $`g` induces a map of pairs
+$`(D_{\rho}(V), S_{\rho}(V)) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})` which is an
+isomorphism on relative singular homology in every degree
+({forward}`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`), so
+$`H_n(M_{c+\varepsilon}, M_{c-\varepsilon})` is the relative homology $`H_n(V, V_0)` of the Thom
+pair of $`V` ({forward}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`). The Thom
+isomorphism identifies the homology of the Thom pair with the homology of the base $`B`, shifted by
+the rank of $`V` and with coefficients twisted by the orientation of $`V`. In index one, where $`V`
+is a line bundle, and with coefficients in a ring of characteristic two, such as {lean}`ZMod 2`, the
+twist disappears ({name}`TauCeti.thomPairSingularHomologySuccIsoSingularHomology`), so crossing the
+level shifts the homology of the base by one:
+$`H_{n+1}(M_{c+\varepsilon}, M_{c-\varepsilon}; R) \cong H_n(B; R)`
+({forward}`TauCeti.nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one`).
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Cohomology` proves the cohomological forms of
+the sublevel-pair and Thom-pair isomorphisms above and applies the Thom isomorphism in cohomology.
+The elementary facts about the parametrization shared by both files are in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.GaugeDiscBundle`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm`: for every Morse–Bott normal
-  form, the inclusion of the lower sublevel with the negative disc bundle attached into the upper
-  sublevel, relative to the lower sublevel, induces isomorphisms on relative singular homology.
-* `exists_isIso_singularHomologyMap_negativeDiscBundle`: the same for a normal form given by the
-  Morse–Bott lemma.
-* `nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`: the relative homology of the
-  sublevels at two regular levels around the critical level is the relative homology of the lower
-  sublevel with the negative disc bundle attached.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm)}`exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm`:
+  for every Morse–Bott normal form, the inclusion of the lower sublevel with the negative disc
+  bundle attached into the upper sublevel, relative to the lower sublevel, induces isomorphisms on
+  relative singular homology.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscBundle)}`exists_isIso_singularHomologyMap_negativeDiscBundle`:
+  the same for a normal form given by the Morse–Bott lemma.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle`:
+  the relative homology of the sublevels at two regular levels around the critical level is the
+  relative homology of the lower sublevel with the negative disc bundle attached.
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle_of_normalForm`,
-  `exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle` and
-  `nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle`: the same for finitely
-  many disjoint compact Morse–Bott submanifolds on one level, each with its own model, with all
-  their negative disc bundles attached.
+* {forward (full := TauCeti.SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle_of_normalForm)}`exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle_of_normalForm`,
+  {forward (full := TauCeti.SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle)}`exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle`:
+  the same for finitely many disjoint compact Morse–Bott submanifolds on one level, each with its
+  own model, with all their negative disc bundles attached.
 
-* `nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`: this relative homology is
-  the coproduct over the submanifolds of the relative homology of attaching each negative disc
-  bundle alone.
-* `isZero_singularHomology_sublevelPair_of_isEmpty`: if the critical points of a compact band lie
-  on an empty submanifold, then the band has no critical points and its relative homology
-  vanishes.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`:
+  this relative homology is the coproduct over the submanifolds of the relative homology of
+  attaching each negative disc bundle alone.
+* {forward (full := TauCeti.SmoothEmbedding.isZero_singularHomology_sublevelPair_of_isEmpty)}`isZero_singularHomology_sublevelPair_of_isEmpty`:
+  if the critical points of a compact band lie on an empty submanifold, then the band has no
+  critical points and its relative homology vanishes.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle`: the relative homology of
-  a compact band of a Morse–Bott function with a single critical value `c` is that of the lower
-  sublevel with the negative disc bundles of all the critical submanifolds on the level `c`
-  attached.
-* `nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`: it is the coproduct over
-  the critical submanifolds on the level `c` of the relative homology of attaching each negative
-  disc bundle alone.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle`:
+  the relative homology of a compact band of a Morse–Bott function with a single critical value $`c`
+  is that of the lower sublevel with the negative disc bundles of all the critical submanifolds on
+  the level $`c` attached.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle)}`nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle`:
+  it is the coproduct over the critical submanifolds on the level $`c` of the relative homology of
+  attaching each negative disc bundle alone.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`: a parametrization of
-  the negative disc bundle induces isomorphisms `Hₙ(D_ρ(V), S_ρ(V)) ≅ Hₙ(M_{c+ε}, M_{c-ε})`.
-* `nonempty_singularHomology_sublevelPair_iso_thomPair`: the relative homology across the
-  critical level is that of the Thom pair, `Hₙ(M_{c+ε}, M_{c-ε}) ≅ Hₙ(V, V₀)`.
-* `nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one`: in index
-  one and characteristic two, `Hₙ₊₁(M_{c+ε}, M_{c-ε}; R) ≅ Hₙ(B; R)`.
+* {forward (full := TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle)}`exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`:
+  a parametrization of the negative disc bundle induces isomorphisms
+  $`H_n(D_{\rho}(V), S_{\rho}(V)) \cong H_n(M_{c+\varepsilon}, M_{c-\varepsilon})`.
+* {forward (full := TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair)}`nonempty_singularHomology_sublevelPair_iso_thomPair`:
+  the relative homology across the critical level is that of the Thom pair,
+  $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon}) \cong H_n(V, V_0)`.
+* {forward (full := TauCeti.nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one)}`nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one`:
+  in index one and characteristic two,
+  $`H_{n+1}(M_{c+\varepsilon}, M_{c-\varepsilon}; R) \cong H_n(B; R)`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2.
 -/
 
@@ -172,21 +192,24 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **Every Morse–Bott normal form carries the relative homology across a level of finitely many
-Morse–Bott submanifolds.** Let `i j : S j → M`, for `j` in a finite index type, be nondegenerate
-critical submanifolds of a smooth function `f` on a Hausdorff, finite-dimensional, boundaryless
-manifold, each modelled on its own space, with `S j` compact and pairwise disjoint images. Let
-`g j` be a smooth fibre metric on the normal bundle of `i j`, and let `Θ j` be any smooth partial
-diffeomorphism from the total space of the normal bundle of `i j` to `M`, defined on the zero
-section and sending it to `i j`, which puts `f` in the Morse–Bott normal form
-`f (Θ j v) = c + ½ Hessₛ (v, v)` on its source.
+/-- *Every Morse–Bott normal form carries the relative homology across a level of finitely many
+Morse–Bott submanifolds.* Let $`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate
+critical submanifolds of a smooth function {lean}`f` on a Hausdorff, finite-dimensional,
+boundaryless manifold, each modelled on its own space, with $`S j` compact and pairwise disjoint
+images. Let $`g j` be a smooth fibre metric on the normal bundle of $`i j`, and let $`\Theta j` be
+any smooth partial diffeomorphism from the total space of the normal bundle of $`i j` to {lean}`M`,
+defined on the zero section and sending it to $`i j`, which puts {lean}`f` in the Morse–Bott normal
+form $`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on the submanifolds. Then each
-negative disc bundle `D j ε` relative to `g j` lies in the source of `Θ j`, the set
-`{f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε)` lies in `{f ≤ c + ε}`, and the inclusion of pairs
-`({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms
-on relative singular homology, in every degree and for every coefficient object. -/
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on the submanifolds. Then each negative disc bundle
+$`D j \varepsilon` relative to $`g j` lies in the source of $`\Theta j`, the set
+$`\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon)` lies in
+$`\{f \le c + \varepsilon\}`, and the inclusion of pairs
+$`(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon), \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induces isomorphisms on relative singular homology, in every degree and for every coefficient
+object. -/
 theorem SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle_of_normalForm
     [T2Space M] [Finite ι] [∀ j, CompactSpace (S j)]
     (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -253,22 +276,26 @@ theorem SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBund
       subset_union_left hA ((ContinuousMap.inclusion inter_subset_right).comp r)
       (G.cast (ContinuousMap.ext fun _ ↦ rfl) rfl) R n⟩
 
-/-- **The relative homology across a level of finitely many Morse–Bott submanifolds is carried by
-their negative disc bundles.** Let `i j : S j → M`, for `j` in a finite index type, be
-nondegenerate critical submanifolds of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, each modelled on its own space, with `S j` compact and
-nonempty, pairwise disjoint images and `f = c` along each of them. Let `g j` be a smooth fibre
-metric on the normal bundle of `i j`.
+/-- *The relative homology across a level of finitely many Morse–Bott submanifolds is carried by
+their negative disc bundles.* Let $`i j : S j \to M`, for $`j` in a finite index type, be
+nondegenerate critical submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, each modelled on its own space, with $`S j` compact and
+nonempty, pairwise disjoint images and $`f = c` along each of them. Let $`g j` be a smooth fibre
+metric on the normal bundle of $`i j`.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. Let `0 < ε < ε₀` be such that the band `f⁻¹[c - ε, c + ε]` is compact and all its
-critical points lie on the submanifolds. Then each negative disc bundle `D j ε` relative to `g j`
-lies in the source of `Θ j`, the set `{f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε)` lies in `{f ≤ c + ε}`, and
-the inclusion of pairs `({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε}) ⟶
-({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms on relative singular homology, in every degree
-and for every coefficient object. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with
+the following property. Let $`0 < \varepsilon < \varepsilon_0` be such that the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and all its critical points lie on the
+submanifolds. Then each negative disc bundle $`D j \varepsilon` relative to $`g j` lies in the
+source of $`\Theta j`, the set
+$`\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon)` lies in
+$`\{f \le c + \varepsilon\}`, and the inclusion of pairs
+$`(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon), \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induces isomorphisms on relative singular homology, in every degree and for every coefficient
+object. -/
 theorem SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle [T2Space M]
     [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless] [∀ j, CompactSpace (S j)]
     [∀ j, Nonempty (S j)] (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f)
@@ -313,21 +340,24 @@ theorem SmoothEmbedding.exists_isIso_singularHomologyMap_iUnion_negativeDiscBund
     exists_isIso_singularHomologyMap_iUnion_negativeDiscBundle_of_normalForm hn h hfs hd hdim g Θ
       hΘz hΘi hΘf⟩
 
-/-- **The relative homology of a critical band of finitely many Morse–Bott submanifolds.** Let
-`i j : S j → M`, for `j` in a finite index type, be nondegenerate critical submanifolds of a
-smooth function `f` on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold,
-each modelled on its own space, with `S j` compact and nonempty, pairwise disjoint images and
-`f = c` along each of them, and let `g j` be a smooth fibre metric on the normal bundle of `i j`.
-Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all its critical points lie on
-the submanifolds.
+/-- *The relative homology of a critical band of finitely many Morse–Bott submanifolds.* Let
+$`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate critical submanifolds of a
+smooth function {lean}`f` on a Hausdorff, second-countable, finite-dimensional, boundaryless
+manifold, each modelled on its own space, with $`S j` compact and nonempty, pairwise disjoint images
+and $`f = c` along each of them, and let $`g j` be a smooth fibre metric on the normal bundle of
+$`i j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and all its critical
+points lie on the submanifolds.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such that for every
-`0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the source of `Θ j` and
-the relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to
-`Hₙ({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, in every degree and for every coefficient
-object. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D j \varepsilon`
+relative to $`g j` lies in the source of $`\Theta j` and the relative singular homology
+$`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to
+$`H_n(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon), \{f \le c - \varepsilon\})`,
+in every degree and for every coefficient object.
+-/
 theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -379,23 +409,25 @@ theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_iUnion_negati
     hcompact hlev hε0 (hεm.trans_le (min_le_right _ _)).le R n ≪≫
       (@asIso _ _ _ _ _ (hiso R n)).symm⟩⟩
 
-/-- **The relative homology across a critical level of a Morse–Bott function is carried by the
-negative disc bundles of its critical submanifolds on that level.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff
+/-- *The relative homology across a critical level of a Morse–Bott function is carried by the
+negative disc bundles of its critical submanifolds on that level.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff
 second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
-boundaryless models, and let `g j` be a smooth fibre metric on the normal bundle of `i j`. Let
-`a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is its only critical value, and
-index the pieces on the level `f = c` by `{j // ∀ s, f (i j s) = c}`; they lie in the band, so they
-are finitely many and compact.
+boundaryless models, and let $`g j` be a smooth fibre metric on the normal bundle of $`i j`. Let
+$`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and {lean}`c` is its only critical
+value, and index the pieces on the level $`f = c` by {lean}`{j // ∀ s, f (i j s) = c}`; they lie in
+the band, so they are finitely many and compact.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i j`,
-which put `f` in the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such
-that for every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the source
-of `Θ j` and the relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to
-`Hₙ({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})`, in every degree and for every coefficient
-object. If `c` is not a critical value there are no such pieces, and the second pair is
-`({f ≤ c - ε}, {f ≤ c - ε})`. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i j`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D j \varepsilon`
+relative to $`g j` lies in the source of $`\Theta j` and the relative singular homology
+$`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to
+$`H_n(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j (D j \varepsilon), \{f \le c - \varepsilon\})`,
+in every degree and for every coefficient object. If {lean}`c` is not a critical value there are no
+such pieces, and the second pair is $`(\{f \le c - \varepsilon\}, \{f \le c - \varepsilon\})`. -/
 theorem IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_iUnion_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a b c : ℝ} (hac : a < c) (hcb : c < b)
@@ -444,9 +476,9 @@ theorem IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_iUnion_nega
   -- A critical point in the band has value `c`, so its piece lies on the level `c`.
   exact h.mem_iUnion_range_of_apply_eq hn hx (hcrit _ hx hfx)
 
-/-- For finitely many disjoint compact Morse–Bott submanifolds with Morse–Bott normal forms `Θ j`
-defined near their zero sections, the images `Θ j (D j ε)` of small negative disc bundles are
-pairwise disjoint. -/
+/-- For finitely many disjoint compact Morse–Bott submanifolds with Morse–Bott normal forms
+$`\Theta j` defined near their zero sections, the images $`\Theta j (D j \varepsilon)` of small
+negative disc bundles are pairwise disjoint. -/
 private theorem exists_pos_pairwise_disjoint_image_negativeDiscBundle [T2Space M] [Finite ι]
     [∀ j, CompactSpace (S j)] (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f)
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hd : Pairwise (Disjoint on fun j ↦ range (i j)))
@@ -498,23 +530,25 @@ private theorem exists_pos_pairwise_disjoint_image_negativeDiscBundle [T2Space M
       (hδU j)).trans interior_subset
   exact ⟨δ₀, hδ₀, fun ε hε j k hjk ↦ (hUd hjk).mono (hsub j hε) (hsub k hε)⟩
 
-/-- **The relative homology across a level of finitely many Morse–Bott submanifolds splits over
-the submanifolds.** Let `i j : S j → M`, for `j` in a finite index type, be nondegenerate critical
-submanifolds of a smooth function `f` on a Hausdorff, second-countable, finite-dimensional,
-boundaryless manifold, each modelled on its own space, with `S j` compact and nonempty, pairwise
-disjoint images and `f = c` along each of them, and let `g j` be a smooth fibre metric on the
-normal bundle of `i j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all its
-critical points lie on the submanifolds.
+/-- *The relative homology across a level of finitely many Morse–Bott submanifolds splits over the
+submanifolds.* Let $`i j : S j \to M`, for $`j` in a finite index type, be nondegenerate critical
+submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable, finite-dimensional,
+boundaryless manifold, each modelled on its own space, with $`S j` compact and nonempty, pairwise
+disjoint images and $`f = c` along each of them, and let $`g j` be a smooth fibre metric on the
+normal bundle of $`i j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and all
+its critical points lie on the submanifolds.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles to
-`M`, each defined on a neighbourhood of the zero section and sending it to `i j`, which put `f` in
-the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such that for every
-`0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the source of `Θ j`, the
-sets `Θ j (D j ε)` are pairwise disjoint, and the relative singular homology
-`Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to the coproduct over `j` of the groups
-`Hₙ({f ≤ c - ε} ∪ Θ j (D j ε), {f ≤ c - ε})`, in every degree and for every coefficient object.
-Each summand is the contribution of one submanifold, the relative homology of attaching its
-negative disc bundle alone. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles to {lean}`M`, each defined on a neighbourhood of the zero section and sending it to $`i j`,
+which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D j \varepsilon`
+relative to $`g j` lies in the source of $`\Theta j`, the sets $`\Theta j (D j \varepsilon)` are
+pairwise disjoint, and the relative singular homology $`H_n(\{f \le b\}, \{f \le a\})` is isomorphic
+to the coproduct over $`j` of the groups
+$`H_n(\{f \le c - \varepsilon\} \cup \Theta j (D j \varepsilon), \{f \le c - \varepsilon\})`, in
+every degree and for every coefficient object. Each summand is the contribution of one submanifold,
+the relative homology of attaching its negative disc bundle alone. -/
 theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -570,22 +604,25 @@ theorem SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_negativ
   exact ⟨e ≪≫ (TopPair.isColimitCofanSingularHomologyOfDisjointClosed (Y := TopCat.of M) R
     hclosed hdisj n).coconePointUniqueUpToIso (colimit.isColimit _)⟩
 
-/-- **The relative homology across a critical level of a Morse–Bott function splits over its
-critical submanifolds on that level.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott
-function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold, not
-necessarily compact, with pieces modelled on boundaryless models, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact
-and `c` is its only critical value, and index the pieces on the level `f = c` by
-`{j // ∀ s, f (i j s) = c}`; they lie in the band, so they are finitely many and compact.
+/-- *The relative homology across a critical level of a Morse–Bott function splits over its critical
+submanifolds on that level.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott
+function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold,
+not necessarily compact, with pieces modelled on boundaryless models, and let $`g j` be a smooth
+fibre metric on the normal bundle of $`i j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]`
+is compact and {lean}`c` is its only critical value, and index the pieces on the level $`f = c` by
+{lean}`{j // ∀ s, f (i j s) = c}`; they lie in the band, so they are finitely many and compact.
 
-Then there are smooth partial diffeomorphisms `Θ j` from the total spaces of the normal bundles of
-these pieces to `M`, each defined on a neighbourhood of the zero section and sending it to `i j`,
-which put `f` in the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such
-that for every `0 < ε < ε₀` each negative disc bundle `D j ε` relative to `g j` lies in the source
-of `Θ j`, the sets `Θ j (D j ε)` are pairwise disjoint, and the relative singular homology
-`Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to the coproduct over the pieces on the level of the groups
-`Hₙ({f ≤ c - ε} ∪ Θ j (D j ε), {f ≤ c - ε})`, in every degree and for every coefficient object.
-If `c` is not a critical value there are no such pieces, and the coproduct is zero. -/
+Then there are smooth partial diffeomorphisms $`\Theta j` from the total spaces of the normal
+bundles of these pieces to {lean}`M`, each defined on a neighbourhood of the zero section and
+sending it to $`i j`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j (v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such
+that for every $`0 < \varepsilon < \varepsilon_0` each negative disc bundle $`D j \varepsilon`
+relative to $`g j` lies in the source of $`\Theta j`, the sets $`\Theta j (D j \varepsilon)` are
+pairwise disjoint, and the relative singular homology $`H_n(\{f \le b\}, \{f \le a\})` is isomorphic
+to the coproduct over the pieces on the level of the groups
+$`H_n(\{f \le c - \varepsilon\} \cup \Theta j (D j \varepsilon), \{f \le c - \varepsilon\})`, in
+every degree and for every coefficient object. If {lean}`c` is not a critical value there are no
+such pieces, and the coproduct is zero. -/
 theorem IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_negativeDiscBundle
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a b c : ℝ} (hac : a < c) (hcb : c < b)
@@ -656,21 +693,24 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 
 namespace IsNondegenerateCriticalSubmanifold
 
-/-- **Every Morse–Bott normal form carries the relative homology across the level of a Morse–Bott
-submanifold.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on
-a Hausdorff, finite-dimensional, boundaryless manifold, and let `g` be a smooth fibre metric on its
-normal bundle. Let `Θ` be any smooth partial diffeomorphism from the total space of the normal
-bundle to `M`, defined on the zero section and sending it to `i`, which puts `f` in the Morse–Bott
-normal form `f (Θ v) = c + ½ Hessₛ (v, v)` on its source.
+/-- *Every Morse–Bott normal form carries the relative homology across the level of a Morse–Bott
+submanifold.* Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function
+{lean}`f` on a Hausdorff, finite-dimensional, boundaryless manifold, and let {lean}`g` be a smooth
+fibre metric on its normal bundle. Let {lean}`Θ` be any smooth partial diffeomorphism from the total
+space of the normal bundle to {lean}`M`, defined on the zero section and sending it to {lean}`i`,
+which puts {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on `i`. Then the negative disc
-bundle `D_ε` relative to `g` lies in the source of `Θ`, the set `{f ≤ c - ε} ∪ Θ(D_ε)` lies in
-`{f ≤ c + ε}`, and the inclusion of pairs
-`({f ≤ c - ε} ∪ Θ(D_ε), {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms on
-relative singular homology, in every degree and for every coefficient object. Such an `ε` exists
-only when `S` is compact, since the image of `i` is then the closed set of critical points of the
-compact band. -/
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on {lean}`i`. Then the negative disc bundle
+$`D_{\varepsilon}` relative to {lean}`g` lies in the source of {lean}`Θ`, the set
+$`\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})` lies in $`\{f \le c + \varepsilon\}`, and
+the inclusion of pairs
+$`(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induces isomorphisms on relative singular homology, in every degree and for every coefficient
+object. Such an $`\varepsilon` exists only when {lean}`S` is compact, since the image of {lean}`i`
+is then the closed set of critical points of the compact band. -/
 theorem exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm [T2Space M]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     {c : ℝ} (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E')
@@ -719,21 +759,25 @@ theorem exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm [T2Spa
     Θ '' h.negativeDiscBundle hn P g.toRiemannianMetric ε from iUnion_const _] at hmain
   exact ⟨hmain.1 (), hmain.2⟩
 
-/-- **The relative homology across the level of a Morse–Bott submanifold is carried by its
-negative disc bundle.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth
-function `f` on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with `S`
-nonempty and `f = c` along `i`, and let `g` be a smooth fibre metric on its normal bundle.
+/-- *The relative homology across the level of a Morse–Bott submanifold is carried by its negative
+disc bundle.* Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function
+{lean}`f` on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with
+{lean}`S` nonempty and $`f = c` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on its
+normal bundle.
 
-Then there is a smooth partial diffeomorphism `Θ` from the total space of the normal bundle to
-`M`, defined on a neighbourhood of the zero section and sending it to `i`, which puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` with the following
-property. Let `0 < ε < ε₀` be such that the band `f⁻¹[c - ε, c + ε]` is compact and all its
-critical points lie on `i`. Then the negative disc bundle `D_ε` relative to `g` lies in the source
-of `Θ`, the set `{f ≤ c - ε} ∪ Θ(D_ε)` lies in `{f ≤ c + ε}`, and the inclusion of pairs
-`({f ≤ c - ε} ∪ Θ(D_ε), {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms on
-relative singular homology, in every degree and for every coefficient object. Such an `ε` exists
-only when `S` is compact, since the image of `i` is then the closed set of critical points of the
-compact band. -/
+Then there is a smooth partial diffeomorphism $`\Theta` from the total space of the normal bundle to
+{lean}`M`, defined on a neighbourhood of the zero section and sending it to {lean}`i`, which puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` with the
+following property. Let $`0 < \varepsilon < \varepsilon_0` be such that the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and all its critical points lie on {lean}`i`.
+Then the negative disc bundle $`D_{\varepsilon}` relative to {lean}`g` lies in the source of
+$`\Theta`, the set $`\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon})` lies in
+$`\{f \le c + \varepsilon\}`, and the inclusion of pairs
+$`(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induces isomorphisms on relative singular homology, in every degree and for every coefficient
+object. Such an $`\varepsilon` exists only when {lean}`S` is compact, since the image of {lean}`i`
+is then the closed set of critical points of the compact band. -/
 theorem exists_isIso_singularHomologyMap_negativeDiscBundle [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -768,18 +812,21 @@ theorem exists_isIso_singularHomologyMap_negativeDiscBundle [T2Space M]
     h.exists_isIso_singularHomologyMap_negativeDiscBundle_of_normalForm hn hfs hdim g Θ hΘz hΘi
       hΘf⟩
 
-/-- **The relative homology of a critical band of a Morse–Bott submanifold.** Let `i : S → M` be
-a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, with `S` nonempty and `f = c` along `i`, and let `g`
-be a smooth fibre metric on its normal bundle. Let `a < c < b` be such that the band `f⁻¹[a, b]`
-is compact and all its critical points lie on `i`; then `S` is compact.
+/-- *The relative homology of a critical band of a Morse–Bott submanifold.* Let $`i : S \to M` be a
+nondegenerate critical submanifold of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, with {lean}`S` nonempty and $`f = c` along {lean}`i`, and
+let {lean}`g` be a smooth fibre metric on its normal bundle. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and all its critical points lie on {lean}`i`; then {lean}`S` is compact.
 
-Then there is a smooth partial diffeomorphism `Θ` from the total space of the normal bundle to
-`M`, defined on a neighbourhood of the zero section and sending it to `i`, which puts `f` in the
-Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`, and an `ε₀ > 0` such that for every
-`0 < ε < ε₀` the negative disc bundle `D_ε` relative to `g` lies in the source of `Θ` and the
-relative singular homology `Hₙ({f ≤ b}, {f ≤ a})` is isomorphic to
-`Hₙ({f ≤ c - ε} ∪ Θ(D_ε), {f ≤ c - ε})`, in every degree and for every coefficient object. -/
+Then there is a smooth partial diffeomorphism $`\Theta` from the total space of the normal bundle to
+{lean}`M`, defined on a neighbourhood of the zero section and sending it to {lean}`i`, which puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)`, and an $`\varepsilon_0 > 0` such that
+for every $`0 < \varepsilon < \varepsilon_0` the negative disc bundle $`D_{\varepsilon}` relative to
+{lean}`g` lies in the source of $`\Theta` and the relative singular homology
+$`H_n(\{f \le b\}, \{f \le a\})` is isomorphic to
+$`H_n(\{f \le c - \varepsilon\} \cup \Theta(D_{\varepsilon}), \{f \le c - \varepsilon\})`, in every
+degree and for every coefficient object. -/
 theorem nonempty_singularHomology_sublevelPair_iso_negativeDiscBundle [T2Space M]
     [SecondCountableTopology M] [J.Boundaryless] [Nonempty S]
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b c : ℝ}
@@ -834,11 +881,11 @@ variable {E H E' H' S : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace 
   [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S]
   [ChartedSpace H' S] {f : M → ℝ}
 
-/-- **A band whose critical points lie on an empty submanifold carries no relative homology.** If
-`a ≤ b`, the band `f⁻¹[a, b]` of a smooth function `f` is compact and all its critical points
-lie on the image of an embedding of an empty manifold `S`, then the band has no critical points, so
-`Hₖ({f ≤ b}, {f ≤ a})` vanishes in every degree, with coefficients in any preadditive category
-with homology and coproducts. -/
+/-- *A band whose critical points lie on an empty submanifold carries no relative homology.* If
+$`a \le b`, the band $`f^{-1}[a, b]` of a smooth function {lean}`f` is compact and all its critical
+points lie on the image of an embedding of an empty manifold {lean}`S`, then the band has no
+critical points, so $`H_k(\{f \le b\}, \{f \le a\})` vanishes in every degree, with coefficients in
+any preadditive category with homology and coproducts. -/
 theorem isZero_singularHomology_sublevelPair_of_isEmpty [IsEmpty S] {i : SmoothEmbedding J I ∞ S M}
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (hcrit : criticalPoints I f ∩ f ⁻¹' Icc a b ⊆ range i)
@@ -865,16 +912,18 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   {ρ : TotalSpace F V → ℝ} {g : TotalSpace F V → M}
 
-/-- **The relative homology across a Morse–Bott critical level is that of the disc-sphere pair of
-the negative bundle.** Let `f` be smooth, with the quadratic normal form `f = c - s + t` on a tube
-`W` and the scaling `φ` of the positive directions of
-`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`, whose hypotheses are repeated here.
-Let `ρ` be a fibre gauge on a real vector bundle `V → B`, for instance a fibre norm which is
-continuous on the total space, and let `g` restrict to a closed embedding of the disc bundle
-`D_ρ(V)` onto the negative disc bundle `{x ∈ W | t x = 0, s x ≤ ε}`, carrying the sphere bundle
-`S_ρ(V)` onto `{x ∈ W | t x = 0, s x = ε}`. Then `g` induces a map of pairs
-`(D_ρ(V), S_ρ(V)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` which is an isomorphism on relative singular
-homology, with coefficients in any abelian category with coproducts, in every degree. -/
+/-- *The relative homology across a Morse–Bott critical level is that of the disc-sphere pair of the
+negative bundle.* Let {lean}`f` be smooth, with the quadratic normal form $`f = c - s + t` on a tube
+{lean}`W` and the scaling {lean}`φ` of the positive directions of
+{name}`TauCeti.exists_sublevel_union_negativeDiscBundle_deformation`, whose hypotheses are repeated
+here. Let {lean}`ρ` be a fibre gauge on a real vector bundle $`V \to B`, for instance a fibre norm
+which is continuous on the total space, and let {lean}`g` restrict to a closed embedding of the disc
+bundle $`D_{\rho}(V)` onto the negative disc bundle
+$`\{x \in W \mid t(x) = 0,\ s(x) \le \varepsilon\}`, carrying the sphere bundle $`S_{\rho}(V)` onto
+$`\{x \in W \mid t(x) = 0,\ s(x) = \varepsilon\}`. Then {lean}`g` induces a map of pairs
+$`(D_{\rho}(V), S_{\rho}(V)) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+which is an isomorphism on relative singular homology, with coefficients in any abelian category
+with coproducts, in every degree. -/
 theorem exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -903,12 +952,12 @@ theorem exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle
     (fun v hv ↦ apply_le_sub_iff_mem_gaugeSphereBundle hf (injOn_iff_injective.2 hg.injective) hgD
       hgS hv) r G
 
-/-- **The relative homology across a Morse–Bott critical level is that of the Thom pair of the
-negative bundle.** Under the hypotheses of
-`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`, the relative singular
-homology `Hₙ({f ≤ c + ε}, {f ≤ c - ε}; R)` is isomorphic to the relative homology `Hₙ(V, V₀; R)`
-of the Thom pair of `V`, `V₀` the complement of the zero section, for coefficients in any abelian
-category with coproducts. -/
+/-- *The relative homology across a Morse–Bott critical level is that of the Thom pair of the
+negative bundle.* Under the hypotheses of
+{name}`TauCeti.exists_isIso_singularHomologyMap_sublevelPair_of_negativeDiscBundle`, the relative
+singular homology $`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)` is isomorphic to
+the relative homology $`H_n(V, V_0; R)` of the Thom pair of {lean}`V`, $`V_0` the complement of the
+zero section, for coefficients in any abelian category with coproducts. -/
 theorem nonempty_singularHomology_sublevelPair_iso_thomPair
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)
@@ -947,13 +996,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   {ρ : TotalSpace F V → ℝ} {g : TotalSpace F V → M}
 
-/-- **Crossing a Morse–Bott level of index one shifts the homology of the base by one, in
-characteristic two.** Under the hypotheses of
-`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, suppose that the vector bundle
-`V → B` parametrizing the negative disc bundle has rank one, and that its fibre norm is continuous
-on the total space. Then for every ring `R` of characteristic two, such as `ZMod 2`,
-`Hₙ₊₁({f ≤ c + ε}, {f ≤ c - ε}; R) ≅ Hₙ(B; R)` in every degree `n`, with no orientation
-hypothesis on `V`. -/
+/-- *Crossing a Morse–Bott level of index one shifts the homology of the base by one, in
+characteristic two.* Under the hypotheses of
+{name}`TauCeti.nonempty_singularHomology_sublevelPair_iso_thomPair`, suppose that the vector bundle
+$`V \to B` parametrizing the negative disc bundle has rank one, and that its fibre norm is
+continuous on the total space. Then for every ring {lean}`R` of characteristic two, such as
+{lean}`ZMod 2`, $`H_{n+1}(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R) \cong H_n(B; R)`
+in every degree {lean}`n`, with no orientation hypothesis on {lean}`V`. -/
 theorem nonempty_singularHomology_sublevelPair_succ_iso_singularHomology_of_finrank_eq_one
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hW : IsOpen W) (hs : ContMDiffOn I 𝓘(ℝ) ∞ s W)
     (ht : ContMDiffOn I 𝓘(ℝ) ∞ t W) (hs₀ : ∀ x ∈ W, 0 ≤ s x) (ht₀ : ∀ x ∈ W, 0 ≤ t x)

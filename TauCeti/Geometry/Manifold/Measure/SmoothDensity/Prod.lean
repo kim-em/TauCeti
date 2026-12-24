@@ -11,48 +11,55 @@ public import TauCeti.Geometry.Manifold.Measure.SmoothDensity
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace.Prod
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of measures with smooth positive densities
 
-Let `M` and `N` be second countable Hausdorff manifolds without boundary, modelled on `ℝⁿ` and
-`ℝᵐ`, and chart `M × N` on `ℝⁿ⁺ᵐ` by the product charts followed by the identification
-`EuclideanSpace.finAddEquivProd` of `ℝⁿ⁺ᵐ` with `ℝⁿ × ℝᵐ` (`TauCeti.prodEuclideanChartedSpace`), as
-theories stated for manifolds modelled on `ℝᵈ` require; for instance the classical
-pseudodifferential operators between bundles and their realizations in `L²`. This file shows that
-if measures `μ` on `M` and `ν` on `N`, finite on compact sets, have smooth positive densities
-(`TauCeti.HasSmoothPositiveDensity`), then so has the product measure `μ ⊗ ν` on `M × N` for these
-charts (`TauCeti.HasSmoothPositiveDensity.prod`). So the analysis on `M × N` that is stated for a
-measure with a smooth positive density, such as formal adjoints and `L²` realizations of operators
-on the external tensor product of two bundles, applies to `μ ⊗ ν`, the measure for which `L²` of
-the external tensor product is the completed tensor product of the two `L²` spaces.
+Let $`M` and $`N` be second countable Hausdorff manifolds without boundary, modelled on
+$`\mathbb{R}^n` and $`\mathbb{R}^m`, and chart $`M \times N` on $`\mathbb{R}^{n+m}` by the product
+charts followed by the identification {name}`EuclideanSpace.finAddEquivProd` of $`\mathbb{R}^{n+m}`
+with $`\mathbb{R}^n \times \mathbb{R}^m` ({name}`TauCeti.prodEuclideanChartedSpace`), as theories
+stated for manifolds modelled on $`\mathbb{R}^d` require; for instance the classical
+pseudodifferential operators between bundles and their realizations in $`L^2`. This file shows that
+if measures $`\mu` on $`M` and $`\nu` on $`N`, finite on compact sets, have smooth positive
+densities ({name}`TauCeti.HasSmoothPositiveDensity`), then so has the product measure
+$`\mu \otimes \nu` on $`M \times N` for these charts
+({forward}`TauCeti.HasSmoothPositiveDensity.prod`). So the analysis on $`M \times N` that is stated
+for a measure with a smooth positive density, such as formal adjoints and $`L^2` realizations of
+operators on the external tensor product of two bundles, applies to $`\mu \otimes \nu`, the measure
+for which $`L^2` of the external tensor product is the completed tensor product of the two $`L^2`
+spaces.
 
 ## The argument
 
-In the preferred chart at `(x, y)`, the product of the charts `e₁` at `x` and `e₂` at `y` followed
-by `ℝⁿ × ℝᵐ ≃ ℝⁿ⁺ᵐ`, the measure `μ ⊗ ν` reads as
+In the preferred chart at $`(x, y)`, the product of the charts $`e_1` at $`x` and $`e_2` at $`y`
+followed by $`\mathbb{R}^n \times \mathbb{R}^m \simeq \mathbb{R}^{n+m}`, the measure
+$`\mu \otimes \nu` reads as
 
-`w(z) dz`, where `w(z) = w₁(z₁) w₂(z₂)` for `(z₁, z₂) = finAddEquivProd z`,
+$`w(z) dz`, where $`w(z) = w_1(z_1) w_2(z_2)` for $`(z_1, z_2) = \operatorname{finAddEquivProd}(z)`,
 
-with `w₁ (z₁) dz₁` and `w₂ (z₂) dz₂` the readings of `μ` and `ν` in `e₁` and `e₂`
-(`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`): the reading of a
-product measure in a product chart is the product of the readings, a product of weighted measures
-is weighted by the product of the weights (`MeasureTheory.prod_withDensity₀`), and the
-identification `ℝⁿ⁺ᵐ ≃ ℝⁿ × ℝᵐ` preserves volume
-(`EuclideanSpace.volume_preserving_finAddEquivProd`). The weight `w` is smooth and positive on the
-chart target. The charts of the maximal atlas of `M × N` are not products, but a measure with a
-smooth positive density in every preferred chart has one in every chart of the maximal atlas
-(`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`).
+with $`w_1 (z_1) dz_1` and $`w_2 (z_2) dz_2` the readings of $`\mu` and $`\nu` in $`e_1` and $`e_2`
+({name}`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`): the reading of
+a product measure in a product chart is the product of the readings, a product of weighted measures
+is weighted by the product of the weights ({name}`MeasureTheory.prod_withDensity₀`), and the
+identification $`\mathbb{R}^{n+m} \simeq \mathbb{R}^n \times \mathbb{R}^m` preserves volume
+({name}`EuclideanSpace.volume_preserving_finAddEquivProd`). The weight $`w` is smooth and positive
+on the chart target. The charts of the maximal atlas of $`M \times N` are not products, but a
+measure with a smooth positive density in every preferred chart has one in every chart of the
+maximal atlas ({name}`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`).
 
 ## Main results
 
-* `TauCeti.HasSmoothPositiveDensity.prod`: the product of two measures with smooth positive
+* {forward}`TauCeti.HasSmoothPositiveDensity.prod`: the product of two measures with smooth positive
   densities, finite on compact sets, has a smooth positive density for the Euclidean product
-  charts `TauCeti.prodEuclideanChartedSpace`.
+  charts {name}`TauCeti.prodEuclideanChartedSpace`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16,
   the section on densities.
 -/
 
@@ -68,11 +75,12 @@ namespace TauCeti
 variable {n m : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] [MeasurableSpace M]
   [MeasurableSpace N] [BorelSpace M] [BorelSpace N] {μ : Measure M} {ν : Measure N}
 
-/-- **A product measure in a Euclidean product chart.** Let `e₁` and `e₂` be charts of `M` and `N`
-in which `μ` and `ν` read as `w₁(z₁) dz₁` and `w₂(z₂) dz₂` on the chart targets, with `w₁` and
-`w₂` continuous there and `w₁` nonnegative. Then `μ ⊗ ν` reads in the chart `Φ⁻¹ ∘ (e₁ × e₂)` of
-`M × N` on `ℝⁿ⁺ᵐ`, where `Φ = EuclideanSpace.finAddEquivProd`, as `w₁(z₁) w₂(z₂) dz` with
-`(z₁, z₂) = Φ z`. -/
+/-- *A product measure in a Euclidean product chart.* Let {lean}`e₁` and {lean}`e₂` be charts of
+{lean}`M` and {lean}`N` in which {lean}`μ` and {lean}`ν` read as $`w_1(z_1) dz_1` and
+$`w_2(z_2) dz_2` on the chart targets, with {lean}`w₁` and {lean}`w₂` continuous there and
+{lean}`w₁` nonnegative. Then $`\mu \otimes \nu` reads in the chart
+$`\Phi^{-1} \circ (e_1 \times e_2)` of $`M \times N` on $`\mathbb{R}^{n+m}`, where $`\Phi` is
+{name}`EuclideanSpace.finAddEquivProd`, as $`w_1(z_1) w_2(z_2) dz` with $`(z_1, z_2) = \Phi z`. -/
 private theorem map_restrict_prod_eq_withDensity [SFinite μ] [SFinite ν]
     {e₁ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {e₂ : OpenPartialHomeomorph N (EuclideanSpace ℝ (Fin m))} {w₁ : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -126,10 +134,11 @@ variable [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [ChartedSpace (EuclideanS
   [T2Space M] [T2Space N] [SecondCountableTopology M] [SecondCountableTopology N]
   [IsFiniteMeasureOnCompacts μ] [IsFiniteMeasureOnCompacts ν]
 
-/-- **Products of smooth positive densities.** Let `μ` and `ν` be measures with smooth positive
-densities, finite on compact sets, on second countable Hausdorff manifolds `M` and `N` without
-boundary, modelled on `ℝⁿ` and `ℝᵐ`. Then the product measure `μ ⊗ ν` has a smooth positive
-density on `M × N`, charted on `ℝⁿ⁺ᵐ` by `TauCeti.prodEuclideanChartedSpace`. -/
+/-- *Products of smooth positive densities.* Let {lean}`μ` and {lean}`ν` be measures with smooth
+positive densities, finite on compact sets, on second countable Hausdorff manifolds {lean}`M` and
+{lean}`N` without boundary, modelled on $`\mathbb{R}^n` and $`\mathbb{R}^m`. Then the product
+measure $`\mu \otimes \nu` has a smooth positive density on $`M \times N`, charted on
+$`\mathbb{R}^{n+m}` by {name}`TauCeti.prodEuclideanChartedSpace`. -/
 theorem HasSmoothPositiveDensity.prod (hμ : HasSmoothPositiveDensity (EuclideanSpace ℝ (Fin n)) μ)
     (hν : HasSmoothPositiveDensity (EuclideanSpace ℝ (Fin m)) ν) :
     letI := prodEuclideanChartedSpace (𝕜 := ℝ) (n := n) (m := m) (M := M) (N := N)

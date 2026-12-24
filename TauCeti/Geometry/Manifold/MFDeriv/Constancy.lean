@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constancy from a vanishing manifold differential
 
-A differentiable map with zero differential on an open subset of a real manifold is locally
-constant there. Both manifolds may have boundary or corners, and neither needs to be finite
-dimensional. On a preconnected source, or on a preconnected open set, the map is constant.
-Conversely, a locally constant map is smooth (`IsLocallyConstant.contMDiff`), and a locally
-constant vector-valued function has zero differential (`IsLocallyConstant.mvfderiv_eq_zero`).
-A compactly supported function whose differential vanishes outside a closed set `L`, all of whose
-complementary components have noncompact closure, vanishes outside `L`
-(`MDifferentiable.eqOn_zero_compl_of_hasCompactSupport`).
+A differentiable map with zero differential on an open subset of a real manifold is locally constant
+there. Both manifolds may have boundary or corners, and neither needs to be finite dimensional. On a
+preconnected source, or on a preconnected open set, the map is constant. Conversely, a locally
+constant map is smooth ({forward}`IsLocallyConstant.contMDiff`), and a locally constant
+vector-valued function has zero differential ({forward}`IsLocallyConstant.mvfderiv_eq_zero`). A
+compactly supported function whose differential vanishes outside a closed set $`L`, all of whose
+complementary components have noncompact closure, vanishes outside $`L`
+({forward}`MDifferentiable.eqOn_zero_compl_of_hasCompactSupport`).
 
 These results turn infinitesimal independence of a parameter into independence of that
 parameter itself, for example when separating the factors of a product isometry.
-The argument applies Mathlib's `Convex.is_const_of_fderivWithin_eq_zero` in source and target
+The argument applies Mathlib's {name}`Convex.is_const_of_fderivWithin_eq_zero` in source and target
 charts, on a ball intersected with the convex range of the source model.
 -/
 
@@ -149,8 +152,9 @@ theorem apply_eq_of_mfderiv_eq_zero [PreconnectedSpace M] (hf : MDifferentiable 
   (hf.isLocallyConstant_of_mfderiv_eq_zero hzero).apply_eq_of_preconnectedSpace x y
 
 /-- A compactly supported differentiable function whose differential vanishes outside a closed set
-`L`, all of whose complementary components have noncompact closure, vanishes outside `L`: on each
-such component it is constant, and the component is not contained in its support. -/
+{lean}`L`, all of whose complementary components have noncompact closure, vanishes outside
+{lean}`L`: on each such component it is constant, and the component is not contained in its support.
+-/
 theorem eqOn_zero_compl_of_hasCompactSupport [LocallyConnectedSpace M] {g : M → F}
     (hg : MDifferentiable I 𝓘(ℝ, F) g) (hc : HasCompactSupport g) {L : Set M} (hL : IsClosed L)
     (hLc : ∀ x ∈ Lᶜ, ¬IsCompact (closure (connectedComponentIn Lᶜ x)))
@@ -170,8 +174,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N] {f : M → N}
 
-/-- Conversely, a locally constant map between manifolds is `C^n` for every `n`: near each point it
-agrees with a constant map. -/
+/-- Conversely, a locally constant map between manifolds is $`C^n` for every {lean}`n`: near each
+point it agrees with a constant map. -/
 theorem contMDiff (hf : IsLocallyConstant f) {n : WithTop ℕ∞} : ContMDiff I J n f := fun x ↦
   contMDiffAt_const.congr_of_eventuallyEq ((IsLocallyConstant.iff_eventually_eq f).mp hf x)
 

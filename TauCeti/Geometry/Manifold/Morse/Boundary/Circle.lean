@@ -16,106 +16,138 @@ import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Algebra.AddCircle
 import TauCeti.Geometry.Manifold.Morse.Boundary.AddCircle
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Morse complex of `δ cos (2 (θ - r))` on the circle
+# The Morse complex of $`\delta \cos (2 (\theta - r))` on the circle
 
-On the circle `ℝ ⧸ 2πℤ`, the function `f_r(θ) = δ cos (2 (θ - r))` with `δ > 0`
-(`TauCeti.circleCosTwo δ r`) has the two maxima `p_j = r + j π` (`TauCeti.circleCosTwoMax r j`),
-of index `1`, and the two minima `q_j = r + π / 2 + j π` (`TauCeti.circleCosTwoMin r j`), of index
-`0`. This file computes its Morse boundary for every adapted pseudo-gradient `X`, which is
-automatically Morse–Smale in dimension one.
+On the circle $`\mathbb{R} / 2\pi\mathbb{Z}`, the function
+$`f_r(\theta) = \delta \cos (2 (\theta - r))` with $`\delta > 0`
+({forward_lean}`TauCeti.circleCosTwo δ r`) has the two maxima $`p_j = r + j \pi`
+({forward_lean}`TauCeti.circleCosTwoMax r j`), of index $`1`, and the two minima
+$`q_j = r + \pi / 2 + j \pi` ({forward_lean}`TauCeti.circleCosTwoMin r j`), of index $`0`. This file
+computes its Morse boundary for every adapted pseudo-gradient $`X`, which is automatically
+Morse–Smale in dimension one.
 
-Since `f` has a second maximum, the two trajectories leaving a maximum end at two different
-minima, which are therefore `q_0` and `q_1`
-(`TauCeti.IsAdaptedPseudoGradient.exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one`). So:
+Since $`f` has a second maximum, the two trajectories leaving a maximum end at two different
+minima, which are therefore $`q_0` and $`q_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one`). So:
 
-* the mod-two Morse boundary of each maximum is `q_0 + q_1`, the sum of all the minima
-  (`IsMorseSmale.morseBoundary_single_apply_circleCosTwo`), and the mod-two differential is the
-  matrix with all entries `1`;
+* the mod-two Morse boundary of each maximum is $`q_0 + q_1`, the sum of all the minima
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_single_apply_circleCosTwo)}`IsMorseSmale.morseBoundary_single_apply_circleCosTwo`),
+  and the mod-two differential is the matrix with all entries $`1`;
 * with integer coefficients and any orientations of the unstable manifolds, the coefficients of
-  `p_j` at `q_0` and `q_1`, weighted by the augmentation signs, are `ε_j` and `-ε_j` for a sign
-  `ε_j = ±1` (`exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq` in the
-  namespace `TauCeti.IsAdaptedPseudoGradient`).
+  $`p_j` at $`q_0` and $`q_1`, weighted by the augmentation signs, are $`\varepsilon_j` and
+  $`-\varepsilon_j` for a sign $`\varepsilon_j = \pm1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq)}`exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq`
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 These signs are determined by the orientations. For every adapted pseudo-gradient, the stable
-manifold of the minimum `q_j` is the open arc `(r + j π, r + j π + π)` between its two neighbouring
-maxima (`mem_stableSet_circleCosTwoMin_iff`), and the unstable manifold of the maximum `p_j` is the
-open arc `(r + j π - π / 2, r + j π + π / 2)` between its two neighbouring minima
-(`mem_unstableSet_circleCosTwoMax_iff`): an orbit cannot cross a maximum forward in time, nor a
-minimum backward, since `f` is monotone along it and takes its extreme values only there
-(`coe_mem_stableSet_circleCosTwo_of_mem_Ioo`, `coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`, for
-any lifts of the critical points). In particular the point `r + j π + π / 4`, where `f = 0`, lies
-on the trajectory from `p_j` to `q_j` (`coe_mem_unstableSet_circleCosTwoMax`,
-`coe_mem_stableSet_circleCosTwoMin`). That trajectory leaves `p_j` in the direction `+∂_θ`, along
-which `f` decreases, and its sign is read off the orientation of the circle
-(`trajectorySign_coe_of_mvfderiv_eq`). With `ε_j` the fundamental sign of `p_j`
-for the positive orientation `AddCircle.orientation` of the circle, `1` exactly when `W^u(p_j)` is
-oriented by `+∂_θ`, and `η_i` the augmentation sign of `q_i`, the coefficient of `q_i` in the
-integral Morse boundary of `p_j` is `-ε_j η_i` for `i = j` and `ε_j η_i` otherwise
-(`signedMorseBoundaryCoeff_circleCosTwo`).
+manifold of the minimum $`q_j` is the open arc $`(r + j \pi, r + j \pi + \pi)` between its two
+neighbouring maxima
+({forward (full := TauCeti.IsAdaptedPseudoGradient.mem_stableSet_circleCosTwoMin_iff)}`mem_stableSet_circleCosTwoMin_iff`),
+and the unstable manifold of the maximum $`p_j` is the open arc
+$`(r + j \pi - \pi / 2, r + j \pi + \pi / 2)` between its two neighbouring minima
+({forward (full := TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_circleCosTwoMax_iff)}`mem_unstableSet_circleCosTwoMax_iff`):
+an orbit cannot cross a maximum forward in time, nor a minimum backward, since $`f` is monotone
+along it and takes its extreme values only there
+({forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo)}`coe_mem_stableSet_circleCosTwo_of_mem_Ioo`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwo_of_mem_Ioo)}`coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`,
+for any lifts of the critical points). In particular the point $`r + j \pi + \pi / 4`, where
+$`f = 0`, lies on the trajectory from $`p_j` to $`q_j`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwoMax)}`coe_mem_unstableSet_circleCosTwoMax`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwoMin)}`coe_mem_stableSet_circleCosTwoMin`).
+That trajectory leaves $`p_j` in the direction $`+\partial_\theta`, along which $`f` decreases, and
+its sign is read off the orientation of the circle
+({name (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_coe_of_mvfderiv_eq)}`trajectorySign_coe_of_mvfderiv_eq`).
+With $`\varepsilon_j` the fundamental sign of $`p_j` for the positive orientation
+{name}`AddCircle.orientation` of the circle, $`1` exactly when $`W^u(p_j)` is oriented by
+$`+\partial_\theta`, and $`\eta_i` the augmentation sign of $`q_i`, the coefficient of $`q_i` in the
+integral Morse boundary of $`p_j` is $`-\varepsilon_j \eta_i` for $`i = j` and
+$`\varepsilon_j \eta_i` otherwise
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo)}`signedMorseBoundaryCoeff_circleCosTwo`).
 
-So when the unstable manifolds of both maxima are oriented by `+∂_θ` and both minima negatively,
-the integral Morse differential, in the ordered bases `(p_0, p_1)` and `(q_0, q_1)`, is
-`D = I - S = [[1, -1], [-1, 1]]`, where `S` exchanges the two generators
-(`signedMorseBoundaryCoeff_circleCosTwo_eq_ite`); such orientations exist
-(`exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one`). With the positive orientations
-at the minima the differential is `S - I`: the trajectory signs measure `T W^u(p)` against the
-direction `-X` of the flow followed by `T W^u(q)`.
+So when the unstable manifolds of both maxima are oriented by $`+\partial_\theta` and both minima
+negatively, the integral Morse differential, in the ordered bases $`(p_0, p_1)` and $`(q_0, q_1)`,
+is $`D = I - S = [[1, -1], [-1, 1]]`, where $`S` exchanges the two generators
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite)}`signedMorseBoundaryCoeff_circleCosTwo_eq_ite`);
+such orientations exist
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one)}`exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one`).
+With the positive orientations at the minima the differential is $`S - I`: the trajectory signs
+measure $`T W^u(p)` against the direction $`-X` of the flow followed by $`T W^u(q)`.
 
-The integral Morse homology `H₀ = H₁ = R` of this complex, and the chain homotopy `K = -I`
-from the exchange `S` of the critical points to the identity, are in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Homology`.
+The integral Morse homology $`H_0 = H_1 = R` of this complex, and the chain homotopy $`K = -I`
+from the exchange $`S` of the critical points to the identity, are in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Circle.Homology`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isMorseSmale_circleCosTwo`: every pseudo-gradient adapted to `f_r` is Morse–Smale.
-* `isMorseSmalePair_circleCosTwo`: pseudo-gradients adapted to `f_r` and to `f_{r + π / 4}` form a
-  Morse–Smale pair.
-* `IsMorseSmale.morseBoundary_single_apply_circleCosTwo`: the mod-two Morse boundary of a maximum
-  is the sum of the two minima.
-* `exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq`: the weighted integral
-  boundary coefficients of `p_j` at `q_0` and `q_1` are `ε_j` and `-ε_j`.
-* `coe_mem_stableSet_circleCosTwo_of_mem_Ioo`, `coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`: the
-  open arc between two consecutive maxima flows to the minimum between them, and the open arc
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmale_circleCosTwo)}`isMorseSmale_circleCosTwo`:
+  every pseudo-gradient adapted to $`f_r` is Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmalePair_circleCosTwo)}`isMorseSmalePair_circleCosTwo`:
+  pseudo-gradients adapted to $`f_r` and to $`f_{r + \pi / 4}` form a Morse–Smale pair.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_single_apply_circleCosTwo)}`IsMorseSmale.morseBoundary_single_apply_circleCosTwo`:
+  the mod-two Morse boundary of a maximum is the sum of the two minima.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq)}`exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq`:
+  the weighted integral boundary coefficients of $`p_j` at $`q_0` and $`q_1` are $`\varepsilon_j`
+  and $`-\varepsilon_j`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwo_of_mem_Ioo)}`coe_mem_stableSet_circleCosTwo_of_mem_Ioo`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwo_of_mem_Ioo)}`coe_mem_unstableSet_circleCosTwo_of_mem_Ioo`:
+  the open arc between two consecutive maxima flows to the minimum between them, and the open arc
   between two consecutive minima flows from the maximum between them.
-* `mem_stableSet_circleCosTwoMin_iff`, `mem_unstableSet_circleCosTwoMax_iff`: the stable manifold
-  of `q_j` and the unstable manifold of `p_j` are exactly these open arcs.
-* `coe_mem_stableSet_circleCosTwoMin`, `coe_mem_unstableSet_circleCosTwoMax`: the point
-  `r + j π + π / 4` lies on a trajectory from `p_j` to `q_j`.
-* `eq_of_mem_stableSet_circleCosTwoMin`, `eq_of_mem_unstableSet_circleCosTwoMax`: a point lies on
-  the stable manifold of at most one minimum and the unstable manifold of at most one maximum.
-* `morseTrajectorySlice_circleCosTwo_eq`: it is the only trajectory from `p_j` to `q_j`.
-* `signedMorseBoundaryCoeff_circleCosTwo`: the integral Morse differential for any orientations,
-  in terms of the fundamental signs of the maxima and the augmentation signs of the minima.
-* `signedMorseBoundaryCoeff_circleCosTwo_eq_ite`: for the orientations `+∂_θ` of the maxima and
-  the negative orientations of the minima, the integral Morse differential is `I - S`.
-* `exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one`: these orientations exist.
-* `signedMorseBoundary_single_circleCosTwoMaxCrit_of_eq_ite`: for the differential `I - S`, the
-  boundary of `p_j` is `q_j - q_{j + 1}`.
-* `signedMorseFundamentalChain_circleCosTwo`: the fundamental chain is `σ₀ p₀ + σ₁ p₁`, for the
-  fundamental signs `σⱼ` of the maxima.
-* `signedMorseBoundaryCoeff_mul_self_circleCosTwo`: the boundary coefficients from the maxima to
-  the minima are signs.
-* `fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo`: the coefficient
-  `σ₀ c₀ + σ₁ c₁` of `q₀` in the boundary of the fundamental chain vanishes.
-* `signedMorseBoundary_single_circleCosTwoMaxCrit`: the integral Morse boundary of a maximum is
-  the combination of the two minima with its boundary coefficients.
-* `signedMorseBoundaryAt_single_circleCosTwoMaxEquiv`: the graded integral Morse boundary of
-  `p_j` is `-ε_j η_j q_j + ε_j η_{j + 1} q_{j + 1}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_stableSet_circleCosTwoMin_iff)}`mem_stableSet_circleCosTwoMin_iff`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_circleCosTwoMax_iff)}`mem_unstableSet_circleCosTwoMax_iff`:
+  the stable manifold of $`q_j` and the unstable manifold of $`p_j` are exactly these open arcs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_stableSet_circleCosTwoMin)}`coe_mem_stableSet_circleCosTwoMin`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_mem_unstableSet_circleCosTwoMax)}`coe_mem_unstableSet_circleCosTwoMax`:
+  the point $`r + j \pi + \pi / 4` lies on a trajectory from $`p_j` to $`q_j`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_of_mem_stableSet_circleCosTwoMin)}`eq_of_mem_stableSet_circleCosTwoMin`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_of_mem_unstableSet_circleCosTwoMax)}`eq_of_mem_unstableSet_circleCosTwoMax`:
+  a point lies on the stable manifold of at most one minimum and the unstable manifold of at most
+  one maximum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_circleCosTwo_eq)}`morseTrajectorySlice_circleCosTwo_eq`:
+  it is the only trajectory from $`p_j` to $`q_j`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo)}`signedMorseBoundaryCoeff_circleCosTwo`:
+  the integral Morse differential for any orientations, in terms of the fundamental signs of the
+  maxima and the augmentation signs of the minima.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_circleCosTwo_eq_ite)}`signedMorseBoundaryCoeff_circleCosTwo_eq_ite`:
+  for the orientations $`+\partial_\theta` of the maxima and the negative orientations of the
+  minima, the integral Morse differential is $`I - S`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one)}`exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one`:
+  these orientations exist.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_single_circleCosTwoMaxCrit_of_eq_ite)}`signedMorseBoundary_single_circleCosTwoMaxCrit_of_eq_ite`:
+  for the differential $`I - S`, the boundary of $`p_j` is $`q_j - q_{j + 1}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain_circleCosTwo)}`signedMorseFundamentalChain_circleCosTwo`:
+  the fundamental chain is $`\sigma_0 p_0 + \sigma_1 p_1`, for the fundamental signs $`\sigma_j` of
+  the maxima.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_mul_self_circleCosTwo)}`signedMorseBoundaryCoeff_mul_self_circleCosTwo`:
+  the boundary coefficients from the maxima to the minima are signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo)}`fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo`:
+  the coefficient $`\sigma_0 c_0 + \sigma_1 c_1` of $`q_0` in the boundary of the fundamental chain
+  vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_single_circleCosTwoMaxCrit)}`signedMorseBoundary_single_circleCosTwoMaxCrit`:
+  the integral Morse boundary of a maximum is the combination of the two minima with its boundary
+  coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt_single_circleCosTwoMaxEquiv)}`signedMorseBoundaryAt_single_circleCosTwoMaxEquiv`:
+  the graded integral Morse boundary of $`p_j` is
+  $`-\varepsilon_j \eta_j q_j + \varepsilon_j \eta_{j + 1} q_{j + 1}`.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `circleCosTwoMaxEquiv`, `circleCosTwoMinEquiv`: the maxima and the minima enumerate the critical
-  points of index `1` and `0`.
-* `coe_add_mul_pi_eq_circleCosTwoMaxEquiv`: the real number `r + j π` lifts the maximum `p_j`.
+* {forward (full := TauCeti.circleCosTwoMaxEquiv)}`circleCosTwoMaxEquiv`,
+  {forward (full := TauCeti.circleCosTwoMinEquiv)}`circleCosTwoMinEquiv`: the maxima and the minima
+  enumerate the critical points of index $`1` and $`0`.
+* {forward (full := TauCeti.coe_add_mul_pi_eq_circleCosTwoMaxEquiv)}`coe_add_mul_pi_eq_circleCosTwoMaxEquiv`:
+  the real number $`r + j \pi` lifts the maximum $`p_j`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over `ℤ`) and
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and the Morse complex over $`\mathbb{Z}`) and
   §4.1–4.2 (continuation maps).
 -/
 
@@ -130,13 +162,13 @@ local instance morseBoundaryCircleTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi
 
 variable {δ r : ℝ} {X : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x}
 
-/-- The other maximum `p_{j + 1}` is not `p_j`. -/
+/-- The other maximum $`p_{j + 1}` is not $`p_j`. -/
 private theorem circleCosTwoMaxCrit_add_one_ne (δ r : ℝ) (j : Fin 2) :
     circleCosTwoMaxCrit δ r (j + 1) ≠ circleCosTwoMaxCrit δ r j := by
   fin_cases j <;> simp
 
-/-- Two distinct critical points of index `0` are the two minima, so every critical point of
-index `0` is one of them. -/
+/-- Two distinct critical points of index $`0` are the two minima, so every critical point of
+index $`0` is one of them. -/
 private theorem eq_or_eq_of_manifoldMorseIndex_eq_zero (hδ : 0 < δ)
     {q q₀ q₁ : criticalPoints 𝓘(ℝ) (circleCosTwo δ r)} (hne : q₀ ≠ q₁)
     (hq₀ : manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) q₀ = 0)
@@ -152,7 +184,7 @@ private theorem eq_or_eq_of_manifoldMorseIndex_eq_zero (hδ : 0 < δ)
     | exact Or.inl (Subtype.ext (hi.trans hi₀.symm))
     | exact Or.inr (Subtype.ext (hi.trans hi₁.symm))
 
-/-- **The maxima have top index**: the Morse index `1` of a maximum is the dimension of the
+/-- *The maxima have top index*: the Morse index $`1` of a maximum is the dimension of the
 circle. -/
 theorem manifoldMorseIndex_circleCosTwoMaxCrit_eq_finrank (hδ : 0 < δ) (r : ℝ) (j : Fin 2) :
     manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) (circleCosTwoMaxCrit δ r j) = finrank ℝ ℝ :=
@@ -160,15 +192,15 @@ theorem manifoldMorseIndex_circleCosTwoMaxCrit_eq_finrank (hδ : 0 < δ) (r : �
 
 namespace IsAdaptedPseudoGradient
 
-/-- **Every pseudo-gradient adapted to `θ ↦ δ cos (2 (θ - r))` is Morse–Smale**, as on every
-one-dimensional manifold. -/
+/-- *Every pseudo-gradient adapted to $`\theta \mapsto \delta \cos (2 (\theta - r))` is
+Morse–Smale*, as on every one-dimensional manifold. -/
 theorem isMorseSmale_circleCosTwo (hδ : δ ≠ 0)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) : hX.IsMorseSmale :=
   hX.isMorseSmale_of_finrank_eq_one (isMorse_circleCosTwo hδ r) (finrank_self ℝ)
 
-/-- **Pseudo-gradients of `θ ↦ δ cos (2 (θ - r))` and of its rotation by `π / 4` form a
-Morse–Smale pair**, as on every one-dimensional manifold for two functions without common critical
-points. -/
+/-- *Pseudo-gradients of $`\theta \mapsto \delta \cos (2 (\theta - r))` and of its rotation by
+$`\pi / 4` form a Morse–Smale pair*, as on every one-dimensional manifold for two functions without
+common critical points. -/
 theorem isMorseSmalePair_circleCosTwo {δ' r' : ℝ}
     {X' : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x} (hδ : δ ≠ 0) (hδ' : δ' ≠ 0)
     (hr : r' = r + π / 4)
@@ -183,9 +215,10 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X} (h : hX.IsMorseSmale)
   (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r))
 
-/-- **The mod-two Morse boundary of a maximum is the sum of the two minima.** For `δ > 0` and every
-adapted pseudo-gradient, the coefficient of a critical point `q` in the mod-two Morse boundary of a
-maximum of `θ ↦ δ cos (2 (θ - r))` is `1` when `q` is a minimum and `0` otherwise. -/
+/-- *The mod-two Morse boundary of a maximum is the sum of the two minima.* For $`\delta > 0` and
+every adapted pseudo-gradient, the coefficient of a critical point {lean}`q` in the mod-two Morse
+boundary of a maximum of $`\theta \mapsto \delta \cos (2 (\theta - r))` is $`1` when {lean}`q` is a
+minimum and $`0` otherwise. -/
 theorem morseBoundary_single_apply_circleCosTwo (hδ : 0 < δ)
     {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r)}
     (hp : manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1)
@@ -210,11 +243,11 @@ theorem morseBoundary_single_apply_circleCosTwo (hδ : 0 < δ)
 
 end IsMorseSmale
 
-/-- **The integral Morse boundary of the circle, up to orientations.** For `δ > 0`, every adapted
-pseudo-gradient and every choice of orientations of the unstable manifolds, the coefficients of the
-integral Morse boundary of the maximum `p_j = r + j π` at the minima `q_0 = r + π / 2` and
-`q_1 = r + 3π / 2`, weighted by the augmentation signs, are `ε_j` and `-ε_j` for a sign
-`ε_j = ±1`. -/
+/-- *The integral Morse boundary of the circle, up to orientations.* For $`\delta > 0`, every
+adapted pseudo-gradient and every choice of orientations of the unstable manifolds, the coefficients
+of the integral Morse boundary of the maximum $`p_j = r + j \pi` at the minima $`q_0 = r + \pi / 2`
+and $`q_1 = r + 3\pi / 2`, weighted by the augmentation signs, are $`\varepsilon_j` and
+$`-\varepsilon_j` for a sign $`\varepsilon_j = \pm1`. -/
 theorem exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) :
@@ -255,8 +288,8 @@ theorem exists_augmentationSign_mul_signedMorseBoundaryCoeff_circleCosTwo_eq (h�
 
 /-! ### The trajectories from a maximum to the next minimum -/
 
-/-- The orbit of `a` under the flow of `X`, lifted to a continuous real function starting at `a`
-through the covering map `ℝ → S¹`. -/
+/-- The orbit of {lean}`a` under the flow of {lean}`X`, lifted to a continuous real function
+starting at {lean}`a` through the covering map $`\mathbb{R} \to S^1`. -/
 private theorem exists_continuous_lift_flow (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (a : ℝ) : ∃ Γ : ℝ → ℝ, Continuous Γ ∧ Γ 0 = a ∧
       ∀ t, (Γ t : AddCircle (2 * π)) = hX.flow t a := by
@@ -265,10 +298,11 @@ private theorem exists_continuous_lift_flow (hX : IsAdaptedPseudoGradient (circl
     0 a (by simp)
   exact ⟨Γ, Γ.continuous, hΓ0, fun t ↦ congrFun hΓ t⟩
 
-/-- Let the orbit of `a` under the flow of `X` meet neither the class of `u` nor that of `v` at the
-times of `T`, a set of times which contains, with every `t`, all times between `0` and `t`, and let
-`a ∈ [u, v]`. Then the lift of the orbit through `a` stays in `[u, v]` at these times, so a limit
-of the orbit along a filter containing `T` has a lift in `[u, v]`. -/
+/-- Let the orbit of {lean}`a` under the flow of {lean}`X` meet neither the class of {lean}`u` nor
+that of {lean}`v` at the times of {lean}`T`, a set of times which contains, with every $`t`, all
+times between $`0` and $`t`, and let $`a \in [u, v]`. Then the lift of the orbit through {lean}`a`
+stays in $`[u, v]` at these times, so a limit of the orbit along a filter containing {lean}`T` has a
+lift in $`[u, v]`. -/
 private theorem exists_mem_Icc_coe_eq_of_tendsto
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) {a u v : ℝ} (ha : a ∈ Icc u v)
     {T : Set ℝ} (hT : ∀ t ∈ T, uIcc 0 t ⊆ T)
@@ -287,38 +321,40 @@ private theorem exists_mem_Icc_coe_eq_of_tendsto
     (isCompact_Icc.image (AddCircle.continuous_mk' (2 * π))).isClosed
   exact hK.mem_of_tendsto hc (mem_of_superset hl fun t ht ↦ ⟨Γ t, hlift t ht, hΓt t⟩)
 
-/-- The point `r + j π + π / 4`, halfway between `p_j` and `q_j`, lies on the level `f = 0`. -/
+/-- The point $`r + j \pi + \pi / 4`, halfway between $`p_j` and $`q_j`, lies on the level $`f = 0`.
+-/
 private theorem circleCosTwo_coe_add_pi_div_four (δ r : ℝ) (j : ℕ) :
     circleCosTwo δ r ((r + j * π + π / 4 : ℝ) : AddCircle (2 * π)) = 0 := by
   rw [circleCosTwo_coe, show 2 * (r + j * π + π / 4 - r) = π / 2 + (j : ℝ) * (2 * π) by ring,
     Real.cos_add_nat_mul_two_pi, Real.cos_pi_div_two, mul_zero]
 
-/-- At the maxima `r + n π`, `n ∈ ℤ`, `f = δ`. -/
+/-- At the maxima $`r + n \pi`, $`n \in \mathbb{Z}`, $`f = \delta`. -/
 private theorem circleCosTwo_coe_add_int_mul_pi (δ r : ℝ) (n : ℤ) :
     circleCosTwo δ r ((r + n * π : ℝ) : AddCircle (2 * π)) = δ := by
   rw [circleCosTwo_coe, show 2 * (r + n * π - r) = (n : ℝ) * (2 * π) by ring,
     Real.cos_int_mul_two_pi, mul_one]
 
-/-- At the minima `r + n π + π / 2`, `n ∈ ℤ`, `f = -δ`. -/
+/-- At the minima $`r + n \pi + \pi / 2`, $`n \in \mathbb{Z}`, $`f = -\delta`. -/
 private theorem circleCosTwo_coe_add_int_mul_pi_add_pi_div_two (δ r : ℝ) (n : ℤ) :
     circleCosTwo δ r ((r + n * π + π / 2 : ℝ) : AddCircle (2 * π)) = -δ := by
   rw [circleCosTwo_coe, show 2 * (r + n * π + π / 2 - r) = π + (n : ℝ) * (2 * π) by ring,
     Real.cos_add_int_mul_two_pi, Real.cos_pi, mul_neg_one]
 
-/-- At the point `r + j π + π / 4`, the sine `sin (2 (θ - r))` is `1`. -/
+/-- At the point $`r + j \pi + \pi / 4`, the sine $`\sin (2 (\theta - r))` is $`1`. -/
 private theorem sin_two_mul_add_pi_div_four_sub (r : ℝ) (j : ℕ) :
     Real.sin (2 * (r + j * π + π / 4 - r)) = 1 := by
   rw [show 2 * (r + j * π + π / 4 - r) = π / 2 + (j : ℝ) * (2 * π) by ring,
     Real.sin_add_nat_mul_two_pi, Real.sin_pi_div_two]
 
-/-- Within `π` of `r + n π`, `cos (2 (y - r)) = 1` only at `y = r + n π`. -/
+/-- Within $`\pi` of $`r + n \pi`, {lean}`Real.cos (2 * (y - r)) = 1` only at $`y = r + n \pi`. -/
 private theorem cos_two_mul_sub_eq_one_iff {n : ℤ} {y : ℝ} (h₁ : r + n * π - π < y)
     (h₂ : y < r + n * π + π) : Real.cos (2 * (y - r)) = 1 ↔ y = r + n * π := by
   rw [← Real.cos_sub_int_mul_two_pi _ n,
     Real.cos_eq_one_iff_of_lt_of_lt (by linarith) (by linarith)]
   constructor <;> intro h <;> linarith
 
-/-- Within `π` of `r + n π + π / 2`, `cos (2 (y - r)) = -1` only at `y = r + n π + π / 2`. -/
+/-- Within $`\pi` of $`r + n \pi + \pi / 2`, {lean}`Real.cos (2 * (y - r)) = -1` only at
+$`y = r + n \pi + \pi / 2`. -/
 private theorem cos_two_mul_sub_eq_neg_one_iff {n : ℤ} {y : ℝ} (h₁ : r + n * π - π / 2 < y)
     (h₂ : y < r + n * π + 3 * π / 2) :
     Real.cos (2 * (y - r)) = -1 ↔ y = r + n * π + π / 2 := by
@@ -326,7 +362,8 @@ private theorem cos_two_mul_sub_eq_neg_one_iff {n : ℤ} {y : ℝ} (h₁ : r + n
     cos_two_mul_sub_eq_one_iff (n := n) (by linarith) (by linarith)]
   constructor <;> intro h <;> linarith
 
-/-- On the open arc `(r + n π, r + n π + π)` between two consecutive maxima, `f < δ`. -/
+/-- On the open arc $`(r + n \pi, r + n \pi + \pi)` between two consecutive maxima, $`f < \delta`.
+-/
 private theorem circleCosTwo_coe_lt (hδ : 0 < δ) {n : ℤ} {y : ℝ}
     (hy : y ∈ Ioo (r + n * π) (r + n * π + π)) :
     circleCosTwo δ r (y : AddCircle (2 * π)) < δ := by
@@ -336,8 +373,8 @@ private theorem circleCosTwo_coe_lt (hδ : 0 < δ) {n : ℤ} {y : ℝ}
   have := (cos_two_mul_sub_eq_one_iff (n := n) (by linarith [hy.1]) hy.2).1 h
   linarith [hy.1]
 
-/-- On the open arc `(r + n π - π / 2, r + n π + π / 2)` between two consecutive minima,
-`-δ < f`. -/
+/-- On the open arc $`(r + n \pi - \pi / 2, r + n \pi + \pi / 2)` between two consecutive minima,
+$`-\delta < f`. -/
 private theorem lt_circleCosTwo_coe (hδ : 0 < δ) {n : ℤ} {y : ℝ}
     (hy : y ∈ Ioo (r + n * π - π / 2) (r + n * π + π / 2)) :
     -δ < circleCosTwo δ r (y : AddCircle (2 * π)) := by
@@ -349,8 +386,8 @@ private theorem lt_circleCosTwo_coe (hδ : 0 < δ) {n : ℤ} {y : ℝ}
   push_cast at this
   linarith [hy.1]
 
-/-- A lift in `[r + n π, r + n π + π]` of a point where `f = -δ` is the minimum
-`r + n π + π / 2`. -/
+/-- A lift in $`[r + n \pi, r + n \pi + \pi]` of a point where $`f = -\delta` is the minimum
+$`r + n \pi + \pi / 2`. -/
 private theorem eq_of_mem_Icc_of_circleCosTwo_eq_neg (hδ : δ ≠ 0) {n : ℤ} {x : ℝ}
     (hx : x ∈ Icc (r + n * π) (r + n * π + π))
     (h : circleCosTwo δ r (x : AddCircle (2 * π)) = -δ) : x = r + n * π + π / 2 := by
@@ -359,8 +396,8 @@ private theorem eq_of_mem_Icc_of_circleCosTwo_eq_neg (hδ : δ ≠ 0) {n : ℤ} 
   exact (cos_two_mul_sub_eq_neg_one_iff (by linarith [hx.1]) (by linarith [hx.2])).1
     (mul_left_cancel₀ hδ h)
 
-/-- A lift in `[r + n π - π / 2, r + n π + π / 2]` of a point where `f = δ` is the maximum
-`r + n π`. -/
+/-- A lift in $`[r + n \pi - \pi / 2, r + n \pi + \pi / 2]` of a point where $`f = \delta` is the
+maximum $`r + n \pi`. -/
 private theorem eq_of_mem_Icc_of_circleCosTwo_eq (hδ : δ ≠ 0) {n : ℤ} {x : ℝ}
     (hx : x ∈ Icc (r + n * π - π / 2) (r + n * π + π / 2))
     (h : circleCosTwo δ r (x : AddCircle (2 * π)) = δ) : x = r + n * π := by
@@ -369,9 +406,9 @@ private theorem eq_of_mem_Icc_of_circleCosTwo_eq (hδ : δ ≠ 0) {n : ℤ} {x :
   exact (cos_two_mul_sub_eq_one_iff (by linarith [hx.1]) (by linarith [hx.2])).1
     (mul_left_cancel₀ hδ (h.trans (mul_one δ).symm))
 
-/-- **The open arc between two consecutive maxima flows to the minimum between them.** For
-`δ > 0`, every adapted pseudo-gradient and every integer `n`, the points of the arc
-`(r + n π, r + n π + π)` lie on the stable manifold of the minimum `r + n π + π / 2`. -/
+/-- *The open arc between two consecutive maxima flows to the minimum between them.* For
+$`\delta > 0`, every adapted pseudo-gradient and every integer {lean}`n`, the points of the arc
+$`(r + n \pi, r + n \pi + \pi)` lie on the stable manifold of the minimum $`r + n \pi + \pi / 2`. -/
 theorem coe_mem_stableSet_circleCosTwo_of_mem_Ioo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) {n : ℤ} {y : ℝ}
     (hy : y ∈ Ioo (r + n * π) (r + n * π + π)) :
@@ -405,9 +442,10 @@ theorem coe_mem_stableSet_circleCosTwo_of_mem_Ioo (hδ : 0 < δ)
       rw [hxc, hi, circleCosTwo_circleCosTwoMin]
     rwa [← eq_of_mem_Icc_of_circleCosTwo_eq_neg hδ.ne' hx hfx, hxc]
 
-/-- **The open arc between two consecutive minima flows from the maximum between them.** For
-`δ > 0`, every adapted pseudo-gradient and every integer `n`, the points of the arc
-`(r + n π - π / 2, r + n π + π / 2)` lie on the unstable manifold of the maximum `r + n π`. -/
+/-- *The open arc between two consecutive minima flows from the maximum between them.* For
+$`\delta > 0`, every adapted pseudo-gradient and every integer {lean}`n`, the points of the arc
+$`(r + n \pi - \pi / 2, r + n \pi + \pi / 2)` lie on the unstable manifold of the maximum
+$`r + n \pi`. -/
 theorem coe_mem_unstableSet_circleCosTwo_of_mem_Ioo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) {n : ℤ} {y : ℝ}
     (hy : y ∈ Ioo (r + n * π - π / 2) (r + n * π + π / 2)) :
@@ -442,7 +480,7 @@ theorem coe_mem_unstableSet_circleCosTwo_of_mem_Ioo (hδ : 0 < δ)
   · rw [hi, circleCosTwo_circleCosTwoMin] at hfc
     exact absurd hfc (lt_irrefl _)
 
-/-- The minimum `q_j` is the class of `r + j π + π / 2`, with `j` read as an integer. -/
+/-- The minimum $`q_j` is the class of $`r + j \pi + \pi / 2`, with {lean}`j` read as an integer. -/
 private theorem circleCosTwoMin_eq_coe_int (r : ℝ) (j : Fin 2) :
     circleCosTwoMin r j = ((r + ((j : ℕ) : ℤ) * π + π / 2 : ℝ) : AddCircle (2 * π)) := by
   rw [circleCosTwoMin_def]
@@ -450,14 +488,15 @@ private theorem circleCosTwoMin_eq_coe_int (r : ℝ) (j : Fin 2) :
   push_cast
   ring
 
-/-- The maximum `p_j` is the class of `r + j π`, with `j` read as an integer. -/
+/-- The maximum $`p_j` is the class of $`r + j \pi`, with {lean}`j` read as an integer. -/
 private theorem circleCosTwoMax_eq_coe_int (r : ℝ) (j : Fin 2) :
     circleCosTwoMax r j = ((r + ((j : ℕ) : ℤ) * π : ℝ) : AddCircle (2 * π)) := by
   rw [circleCosTwoMax_def, Int.cast_natCast]
 
-/-- **The stable manifold of a minimum is the open arc between its two neighbouring maxima.** For
-`δ > 0` and every adapted pseudo-gradient, a point lies on the stable manifold of the minimum
-`q_j = r + π / 2 + j π` exactly when it is the class of a point of `(r + j π, r + j π + π)`. -/
+/-- *The stable manifold of a minimum is the open arc between its two neighbouring maxima.* For
+$`\delta > 0` and every adapted pseudo-gradient, a point lies on the stable manifold of the minimum
+$`q_j = r + \pi / 2 + j \pi` exactly when it is the class of a point of
+$`(r + j \pi, r + j \pi + \pi)`. -/
 theorem mem_stableSet_circleCosTwoMin_iff (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) (j : Fin 2) {x : AddCircle (2 * π)} :
     x ∈ hX.flow.stableSet (circleCosTwoMin r j) ↔
@@ -494,10 +533,10 @@ theorem mem_stableSet_circleCosTwoMin_iff (hδ : 0 < δ)
   intro he
   linarith
 
-/-- **The unstable manifold of a maximum is the open arc between its two neighbouring minima.**
-For `δ > 0` and every adapted pseudo-gradient, a point lies on the unstable manifold of the
-maximum `p_j = r + j π` exactly when it is the class of a point of
-`(r + j π - π / 2, r + j π + π / 2)`. -/
+/-- *The unstable manifold of a maximum is the open arc between its two neighbouring minima.*
+For $`\delta > 0` and every adapted pseudo-gradient, a point lies on the unstable manifold of the
+maximum $`p_j = r + j \pi` exactly when it is the class of a point of
+$`(r + j \pi - \pi / 2, r + j \pi + \pi / 2)`. -/
 theorem mem_unstableSet_circleCosTwoMax_iff (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) (j : Fin 2) {x : AddCircle (2 * π)} :
     x ∈ hX.flow.unstableSet (circleCosTwoMax r j) ↔
@@ -537,18 +576,18 @@ theorem mem_unstableSet_circleCosTwoMax_iff (hδ : 0 < δ)
   intro he
   linarith
 
-/-- **The point `r + j π + π / 4` flows to the minimum `q_j`.** For `δ > 0` and every adapted
-pseudo-gradient, the point halfway between the maximum `p_j = r + j π` and the minimum
-`q_j = r + π / 2 + j π` lies on the stable manifold of `q_j`. -/
+/-- *The point $`r + j \pi + \pi / 4` flows to the minimum $`q_j`.* For $`\delta > 0` and every
+adapted pseudo-gradient, the point halfway between the maximum $`p_j = r + j \pi` and the minimum
+$`q_j = r + \pi / 2 + j \pi` lies on the stable manifold of $`q_j`. -/
 theorem coe_mem_stableSet_circleCosTwoMin (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) (j : Fin 2) :
     ((r + j * π + π / 4 : ℝ) : AddCircle (2 * π)) ∈ hX.flow.stableSet (circleCosTwoMin r j) :=
   have hπ := Real.pi_pos
   (mem_stableSet_circleCosTwoMin_iff hδ hX j).2 ⟨_, ⟨by linarith, by linarith⟩, rfl⟩
 
-/-- **The point `r + j π + π / 4` comes from the maximum `p_j`.** For `δ > 0` and every adapted
-pseudo-gradient, the point halfway between the maximum `p_j = r + j π` and the minimum
-`q_j = r + π / 2 + j π` lies on the unstable manifold of `p_j`. -/
+/-- *The point $`r + j \pi + \pi / 4` comes from the maximum $`p_j`.* For $`\delta > 0` and every
+adapted pseudo-gradient, the point halfway between the maximum $`p_j = r + j \pi` and the minimum
+$`q_j = r + \pi / 2 + j \pi` lies on the unstable manifold of $`p_j`. -/
 theorem coe_mem_unstableSet_circleCosTwoMax (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) (j : Fin 2) :
     ((r + j * π + π / 4 : ℝ) : AddCircle (2 * π)) ∈
@@ -556,9 +595,9 @@ theorem coe_mem_unstableSet_circleCosTwoMax (hδ : 0 < δ)
   have hπ := Real.pi_pos
   (mem_unstableSet_circleCosTwoMax_iff hδ hX j).2 ⟨_, ⟨by linarith, by linarith⟩, rfl⟩
 
-/-- **A point flows to at most one minimum.** For every pseudo-gradient `X` adapted to a function on
-the circle, a point on the stable manifolds of the minima `q_i` and `q_l` of `cos (2 (θ - r))` has
-`l = i`. -/
+/-- *A point flows to at most one minimum.* For every pseudo-gradient {lean}`X` adapted to a
+function on the circle, a point on the stable manifolds of the minima $`q_i` and $`q_l` of
+$`\cos (2 (\theta - r))` has $`l = i`. -/
 theorem eq_of_mem_stableSet_circleCosTwoMin {f : AddCircle (2 * π) → ℝ}
     (hX : IsAdaptedPseudoGradient f X) {i l : Fin 2} {x : AddCircle (2 * π)}
     (hi : x ∈ hX.flow.stableSet (circleCosTwoMin r i))
@@ -566,9 +605,9 @@ theorem eq_of_mem_stableSet_circleCosTwoMin {f : AddCircle (2 * π) → ℝ}
   (circleCosTwoMin_inj r).1
     (tendsto_nhds_unique (Flow.mem_stableSet.1 hl) (Flow.mem_stableSet.1 hi))
 
-/-- **A point comes from at most one maximum.** For every pseudo-gradient `X` adapted to a function
-on the circle, a point on the unstable manifolds of the maxima `p_i` and `p_l` of `cos (2 (θ - r))`
-has `l = i`. -/
+/-- *A point comes from at most one maximum.* For every pseudo-gradient {lean}`X` adapted to a
+function on the circle, a point on the unstable manifolds of the maxima $`p_i` and $`p_l` of
+$`\cos (2 (\theta - r))` has $`l = i`. -/
 theorem eq_of_mem_unstableSet_circleCosTwoMax {f : AddCircle (2 * π) → ℝ}
     (hX : IsAdaptedPseudoGradient f X) {i l : Fin 2} {x : AddCircle (2 * π)}
     (hi : x ∈ hX.flow.unstableSet (circleCosTwoMax r i))
@@ -578,9 +617,9 @@ theorem eq_of_mem_unstableSet_circleCosTwoMax {f : AddCircle (2 * π) → ℝ}
 
 /-! ### The integral Morse differential for the orientation of the circle -/
 
-/-- **The trajectory from `p_j` to `q_j`.** For `δ > 0` and every adapted pseudo-gradient, there is
-exactly one trajectory from the maximum `p_j = r + j π` to the minimum `q_j = r + π / 2 + j π`, and
-it crosses the middle level `f = 0` at `r + j π + π / 4`. -/
+/-- *The trajectory from $`p_j` to $`q_j`.* For $`\delta > 0` and every adapted pseudo-gradient,
+there is exactly one trajectory from the maximum $`p_j = r + j \pi` to the minimum
+$`q_j = r + \pi / 2 + j \pi`, and it crosses the middle level $`f = 0` at $`r + j \pi + \pi / 4`. -/
 theorem morseTrajectorySlice_circleCosTwo_eq (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) (j : Fin 2) :
     hX.morseTrajectorySlice (circleCosTwoMax r j) (circleCosTwoMin r j) =
@@ -609,8 +648,8 @@ theorem morseTrajectorySlice_circleCosTwo_eq (hδ : 0 < δ)
   rw [hempty _ (circleCosTwoMin_ne_circleCosTwoMax r j j) h₀ h₁] at hz
   exact hz.elim
 
-/-- The coefficient of `q_j` in the integral Morse boundary of `p_j` is the sign of the
-trajectory through `z = r + j π + π / 4`, where `f` decreases in the direction `+∂_θ`. -/
+/-- The coefficient of $`q_j` in the integral Morse boundary of $`p_j` is the sign of the trajectory
+through $`z = r + j \pi + \pi / 4`, where $`f` decreases in the direction $`+\partial_\theta`. -/
 private theorem signedMorseBoundaryCoeff_circleCosTwo_self (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (j : Fin 2) :
@@ -638,13 +677,14 @@ private theorem signedMorseBoundaryCoeff_circleCosTwo_self (hδ : 0 < δ)
         (by rw [sin_two_mul_add_pi_div_four_sub, mul_one])), sign_neg (by linarith)]
   simp
 
-/-- **The integral Morse differential of the circle.** For `δ > 0`, every adapted pseudo-gradient
-and every choice of orientations of the unstable manifolds, the coefficient of the minimum
-`q_i = r + π / 2 + i π` in the integral Morse boundary of the maximum `p_j = r + j π` is
-`-ε_j η_i` for `i = j` and `ε_j η_i` otherwise. Here `ε_j` is the fundamental sign of `p_j` for the
-positive orientation of the circle, `1` when the unstable manifold of `p_j` is oriented by `+∂_θ`,
-and `η_i` is the augmentation sign of `q_i`. The trajectory from `p_j` to `q_j` runs in the
-direction `+∂_θ`, along which `f` decreases. -/
+/-- *The integral Morse differential of the circle.* For $`\delta > 0`, every adapted
+pseudo-gradient and every choice of orientations of the unstable manifolds, the coefficient of the
+minimum $`q_i = r + \pi / 2 + i \pi` in the integral Morse boundary of the maximum
+$`p_j = r + j \pi` is $`-\varepsilon_j \eta_i` for $`i = j` and $`\varepsilon_j \eta_i` otherwise.
+Here $`\varepsilon_j` is the fundamental sign of $`p_j` for the positive orientation of the circle,
+$`1` when the unstable manifold of $`p_j` is oriented by $`+\partial_\theta`, and $`\eta_i` is the
+augmentation sign of $`q_i`. The trajectory from $`p_j` to $`q_j` runs in the direction
+$`+\partial_\theta`, along which $`f` decreases. -/
 theorem signedMorseBoundaryCoeff_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (i j : Fin 2) :
@@ -681,13 +721,14 @@ theorem signedMorseBoundaryCoeff_circleCosTwo (hδ : 0 < δ)
   rw [ite_eq_right hij]
   linear_combination (-C) * hA + A * hopp + ε * A * hB
 
-/-- **The circle differential `I - S`.** Orient the unstable manifolds of both maxima by `+∂_θ`,
-that is with fundamental sign `1` for the positive orientation of the circle, and both minima
-negatively, with augmentation sign `-1`. Then the integral Morse differential of
-`θ ↦ δ cos (2 (θ - r))`, in the ordered bases `(p_0, p_1)` and `(q_0, q_1)`, is
-`I - S = [[1, -1], [-1, 1]]`, where `S` exchanges the two generators: the coefficient of `q_i` in
-the boundary of `p_j` is `1` when `i = j` and `-1` otherwise. With the positive orientations at the
-minima it is `S - I` (`signedMorseBoundaryCoeff_circleCosTwo`). -/
+/-- *The circle differential $`I - S`.* Orient the unstable manifolds of both maxima by
+$`+\partial_\theta`, that is with fundamental sign $`1` for the positive orientation of the circle,
+and both minima negatively, with augmentation sign $`-1`. Then the integral Morse differential of
+$`\theta \mapsto \delta \cos (2 (\theta - r))`, in the ordered bases $`(p_0, p_1)` and
+$`(q_0, q_1)`, is $`I - S = [[1, -1], [-1, 1]]`, where $`S` exchanges the two generators: the
+coefficient of $`q_i` in the boundary of $`p_j` is $`1` when $`i = j` and $`-1` otherwise. With the
+positive orientations at the minima it is $`S - I` ({name}`signedMorseBoundaryCoeff_circleCosTwo`).
+-/
 theorem signedMorseBoundaryCoeff_circleCosTwo_eq_ite (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     {𝔬 : MorseOrientation (circleCosTwo δ r) X}
@@ -700,10 +741,10 @@ theorem signedMorseBoundaryCoeff_circleCosTwo_eq_ite (hδ : 0 < δ)
   rw [signedMorseBoundaryCoeff_circleCosTwo hδ hX 𝔬 i j, hmax, hmin]
   split_ifs <;> norm_num
 
-/-- **The boundary of a maximum for the differential `I - S`.** For `δ > 0` and orientations for
-which the coefficient of `q_i` in the integral Morse boundary of `p_j` is `1` when `i = j` and `-1`
-otherwise, the integral Morse boundary of `a • p_j`, with coefficients in any ring, is
-`a • q_j - a • q_{j + 1}`. -/
+/-- *The boundary of a maximum for the differential $`I - S`.* For $`\delta > 0` and orientations
+for which the coefficient of $`q_i` in the integral Morse boundary of $`p_j` is $`1` when $`i = j`
+and $`-1` otherwise, the integral Morse boundary of $`a \cdot p_j`, with coefficients in any ring,
+is $`a \cdot q_j - a \cdot q_{j + 1}`. -/
 theorem signedMorseBoundary_single_circleCosTwoMaxCrit_of_eq_ite (hδ : 0 < δ)
     {hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X}
     {𝔬 : MorseOrientation (circleCosTwo δ r) X}
@@ -725,11 +766,11 @@ theorem signedMorseBoundary_single_circleCosTwoMaxCrit_of_eq_ite (hδ : 0 < δ)
   · simp only [hD, circleCosTwoMinCrit_inj]
     fin_cases i <;> fin_cases j <;> simp
 
-/-- **Orientations `+∂_θ` exist.** For `δ > 0` and every pseudo-gradient adapted to
-`θ ↦ δ cos (2 (θ - r))`, there are orientations of the unstable manifolds orienting both maxima by
-`+∂_θ` (fundamental sign `1` for the positive orientation of the circle) and both minima
-negatively (augmentation sign `-1`); for these the integral Morse differential is `I - S`
-(`signedMorseBoundaryCoeff_circleCosTwo_eq_ite`). -/
+/-- *Orientations $`+\partial_\theta` exist.* For $`\delta > 0` and every pseudo-gradient adapted to
+$`\theta \mapsto \delta \cos (2 (\theta - r))`, there are orientations of the unstable manifolds
+orienting both maxima by $`+\partial_\theta` (fundamental sign $`1` for the positive orientation of
+the circle) and both minima negatively (augmentation sign $`-1`); for these the integral Morse
+differential is $`I - S` ({name}`signedMorseBoundaryCoeff_circleCosTwo_eq_ite`). -/
 theorem exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X) :
     ∃ 𝔬 : MorseOrientation (circleCosTwo δ r) X,
@@ -756,10 +797,10 @@ theorem exists_morseOrientation_fundamentalSign_circleCosTwo_eq_one (hδ : 0 < �
     rcases 𝔬₀.augmentationSign_eq_one_or_eq_neg_one
       (manifoldMorseIndex_circleCosTwoMinCrit hδ r i) with h | h <;> simp [h, hfund]
 
-/-- **The fundamental chain of the circle.** For `δ > 0`, every adapted pseudo-gradient, all
-orientation data and every orientation `oS` of the circle, the fundamental chain is
-`σ₀ p₀ + σ₁ p₁`, for the fundamental signs `σⱼ` of the two maxima `pⱼ`: the minima have
-index `0`. -/
+/-- *The fundamental chain of the circle.* For $`\delta > 0`, every adapted pseudo-gradient, all
+orientation data and every orientation {lean}`oS` of the circle, the fundamental chain is
+$`\sigma_0 p_0 + \sigma_1 p_1`, for the fundamental signs $`\sigma_j` of the two maxima $`p_j`: the
+minima have index $`0`. -/
 theorem signedMorseFundamentalChain_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X)
@@ -777,9 +818,9 @@ theorem signedMorseFundamentalChain_circleCosTwo (hδ : 0 < δ)
       rw [manifoldMorseIndex_circleCosTwoMinCrit hδ, finrank_self]; exact zero_ne_one)]
     simp
 
-/-- **The boundary coefficients of the circle are signs.** For `δ > 0`, every adapted
+/-- *The boundary coefficients of the circle are signs.* For $`\delta > 0`, every adapted
 pseudo-gradient and all orientation data, the integral Morse boundary coefficient from either
-maximum to either minimum squares to `1` in every commutative ring. -/
+maximum to either minimum squares to $`1` in every commutative ring. -/
 theorem signedMorseBoundaryCoeff_mul_self_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) {R : Type*} [CommRing R] (i j : Fin 2) :
@@ -794,11 +835,11 @@ theorem signedMorseBoundaryCoeff_mul_self_circleCosTwo (hδ : 0 < δ)
   split_ifs <;> push_cast <;>
     linear_combination hη + (𝔬.augmentationSign (circleCosTwoMinCrit δ r i) : R) ^ 2 * hε
 
-/-- **The fundamental chain of the circle is a cycle at `q₀`.** For `δ > 0`, every adapted
-pseudo-gradient, all orientation data and every orientation `oS` of the circle, the boundary
-coefficients `cⱼ` from the two maxima `pⱼ` to the minimum `q₀` satisfy `σ₀ c₀ + σ₁ c₁ = 0`, for
-the fundamental signs `σⱼ`: this is the coefficient of `q₀` in the boundary of the fundamental
-cycle. -/
+/-- *The fundamental chain of the circle is a cycle at $`q_0`.* For $`\delta > 0`, every adapted
+pseudo-gradient, all orientation data and every orientation {lean}`oS` of the circle, the boundary
+coefficients $`c_j` from the two maxima $`p_j` to the minimum $`q_0` satisfy
+$`\sigma_0 c_0 + \sigma_1 c_1 = 0`, for the fundamental signs $`\sigma_j`: this is the coefficient
+of $`q_0` in the boundary of the fundamental cycle. -/
 theorem fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X)
@@ -815,9 +856,9 @@ theorem fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo (hδ : 0 <
   simpa [signedMorseFundamentalChain_circleCosTwo hδ hX 𝔬 oS hf R,
     signedMorseBoundary_single_apply] using h
 
-/-- **The boundary of a maximum of the circle.** For `δ > 0`, every adapted pseudo-gradient and
-all orientation data, the integral Morse boundary of the maximum `p_j` is the combination of the two
-minima `q_0` and `q_1` with the boundary coefficients from `p_j`. -/
+/-- *The boundary of a maximum of the circle.* For $`\delta > 0`, every adapted pseudo-gradient and
+all orientation data, the integral Morse boundary of the maximum $`p_j` is the combination of the
+two minima $`q_0` and $`q_1` with the boundary coefficients from $`p_j`. -/
 theorem signedMorseBoundary_single_circleCosTwoMaxCrit (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r))
@@ -841,7 +882,7 @@ end IsAdaptedPseudoGradient
 
 /-! ### Enumerating the critical points -/
 
-/-- The maxima `p_0` and `p_1` enumerate the critical points of index `1`. -/
+/-- The maxima $`p_0` and $`p_1` enumerate the critical points of index $`1`. -/
 noncomputable def circleCosTwoMaxEquiv (hδ : 0 < δ) (r : ℝ) :
     Fin 2 ≃ {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 1} :=
@@ -852,7 +893,7 @@ noncomputable def circleCosTwoMaxEquiv (hδ : 0 < δ) (r : ℝ) :
         exists_eq_circleCosTwoMax_of_manifoldMorseIndex_eq_one hδ r p.val.property p.property
       exact ⟨j, Subtype.ext (Subtype.ext (by rw [coe_circleCosTwoMaxCrit, hj]))⟩⟩
 
-/-- The minima `q_0` and `q_1` enumerate the critical points of index `0`. -/
+/-- The minima $`q_0` and $`q_1` enumerate the critical points of index $`0`. -/
 noncomputable def circleCosTwoMinEquiv (hδ : 0 < δ) (r : ℝ) :
     Fin 2 ≃ {p : criticalPoints 𝓘(ℝ) (circleCosTwo δ r) //
       manifoldMorseIndex 𝓘(ℝ) (circleCosTwo δ r) p = 0} :=
@@ -863,30 +904,31 @@ noncomputable def circleCosTwoMinEquiv (hδ : 0 < δ) (r : ℝ) :
         exists_eq_circleCosTwoMin_of_manifoldMorseIndex_eq_zero hδ r p.val.property p.property
       exact ⟨j, Subtype.ext (Subtype.ext (by rw [coe_circleCosTwoMinCrit, hj]))⟩⟩
 
-/-- The enumeration `TauCeti.circleCosTwoMaxEquiv` sends `j` to the maximum `p_j`. -/
+/-- The enumeration {name}`TauCeti.circleCosTwoMaxEquiv` sends {lean}`j` to the maximum $`p_j`. -/
 theorem circleCosTwoMaxEquiv_apply (hδ : 0 < δ) (j : Fin 2) :
     circleCosTwoMaxEquiv hδ r j =
       ⟨circleCosTwoMaxCrit δ r j, manifoldMorseIndex_circleCosTwoMaxCrit hδ r j⟩ :=
   (rfl)
 
-/-- The enumeration `TauCeti.circleCosTwoMinEquiv` sends `i` to the minimum `q_i`. -/
+/-- The enumeration {name}`TauCeti.circleCosTwoMinEquiv` sends {lean}`i` to the minimum $`q_i`. -/
 theorem circleCosTwoMinEquiv_apply (hδ : 0 < δ) (i : Fin 2) :
     circleCosTwoMinEquiv hδ r i =
       ⟨circleCosTwoMinCrit δ r i, manifoldMorseIndex_circleCosTwoMinCrit hδ r i⟩ :=
   (rfl)
 
-/-- The real number `r + j π` lifts the maximum `p_j`. -/
+/-- The real number $`r + j \pi` lifts the maximum $`p_j`. -/
 theorem coe_add_mul_pi_eq_circleCosTwoMaxEquiv (hδ : 0 < δ) (j : Fin 2) :
     ((r + (j : ℕ) * π : ℝ) : AddCircle (2 * π)) = (circleCosTwoMaxEquiv hδ r j).val.val := by
   rw [circleCosTwoMaxEquiv_apply, coe_circleCosTwoMaxCrit, circleCosTwoMax_def]
 
 namespace IsAdaptedPseudoGradient
 
-/-- **The graded boundary of a maximum of the circle.** For `δ > 0`, every adapted pseudo-gradient
-and all orientation data, the graded integral Morse boundary of the maximum `p_j`, with
-coefficients in any ring, is `-ε_j η_j q_j + ε_j η_{j + 1} q_{j + 1}`, where `ε_j` is the
-fundamental sign of `p_j` for the positive orientation of the circle and `η_i` is the augmentation
-sign of `q_i`. -/
+/-- *The graded boundary of a maximum of the circle.* For $`\delta > 0`, every adapted
+pseudo-gradient and all orientation data, the graded integral Morse boundary of the maximum $`p_j`,
+with coefficients in any ring, is
+$`-\varepsilon_j \eta_j q_j + \varepsilon_j \eta_{j + 1} q_{j + 1}`, where $`\varepsilon_j` is the
+fundamental sign of $`p_j` for the positive orientation of the circle and $`\eta_i` is the
+augmentation sign of $`q_i`. -/
 theorem signedMorseBoundaryAt_single_circleCosTwoMaxEquiv (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r))

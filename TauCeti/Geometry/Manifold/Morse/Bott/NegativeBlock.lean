@@ -10,58 +10,74 @@ public import Mathlib.Topology.UnitInterval
 public import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
 public import TauCeti.Topology.VectorBundle.Section
 public import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative block of a fibrewise linear map and the contraction of its positive component
 
-Let `i : S → M` be a nondegenerate critical submanifold of `f`, with a fibre metric `g` on its
-normal bundle `ν`, which splits `ν` into the negative normal bundle `ν⁻`, on which the normal
-Hessian `Hessₛ` is negative definite, and the positive normal bundle `ν⁺`; write `P⁻` for the
-projection onto `ν⁻` along `ν⁺`. Let `L` be a fibrewise linear map of `ν`.
+Let $`i : S \to M` be a nondegenerate critical submanifold of $`f`, with a fibre metric $`g` on its
+normal bundle $`\nu`, which splits $`\nu` into the negative normal bundle $`\nu^-`, on which the
+normal Hessian $`\operatorname{Hess}_s` is negative definite, and the positive normal bundle
+$`\nu^+`; write $`P^-` for the projection onto $`\nu^-` along $`\nu^+`. Let $`L` be a fibrewise
+linear map of $`\nu`.
 
-When two Morse–Bott normal forms `Θ₀` and `Θ₁` of `f` along `i` are compared, as Milnor compares
-the cells attached by two Morse charts, the map `Θ₁` of the negative disc bundle can first be
-deformed to `Θ₀ ∘ L` for a fibrewise linear `L` preserving `Hessₛ`, the linearization of the
-transition `Θ₀⁻¹ ∘ Θ₁` along the zero section. This file carries out the next step: the positive
-component of `L` is contracted. The negative block `P⁻ ∘ L` restricted to `ν⁻`
-(`IsNondegenerateCriticalSubmanifold.negativeBlock`) is the part of `L` that survives.
+When two Morse–Bott normal forms $`\Theta_0` and $`\Theta_1` of $`f` along $`i` are compared, as
+Milnor compares the cells attached by two Morse charts, the map $`\Theta_1` of the negative disc
+bundle can first be deformed to $`\Theta_0 \circ L` for a fibrewise linear $`L` preserving
+$`\operatorname{Hess}_s`, the linearization of the transition $`\Theta_0^{-1} \circ \Theta_1` along
+the zero section. This file carries out the next step: the positive component of $`L` is contracted.
+The negative block $`P^- \circ L` restricted to $`\nu^-`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlock)}`IsNondegenerateCriticalSubmanifold.negativeBlock`)
+is the part of $`L` that survives.
 
-* Since `ν⁻` and `ν⁺` are orthogonal for `Hessₛ`, which is nonnegative on `ν⁺`, the vectors
-  `P⁻ w + τ (w - P⁻ w)` with `|τ| ≤ 1` have `Hessₛ` at most `Hessₛ (w, w)`; for `τ = 0`,
-  projecting onto `ν⁻` only lowers `Hessₛ`. These bounds
-  (`normalHessian_negativeNormalProjection_add_smul_apply_self_le` and
-  `normalHessian_negativeNormalProjection_apply_self_le`) are proved with the splitting, in
-  `TauCeti.Geometry.Manifold.Morse.Bott.Splitting`.
-* If `L` keeps `Hessₛ` negative on the nonzero vectors of `ν⁻`, its negative block is injective,
-  hence a linear automorphism of each fibre of `ν⁻` (`negativeBlockEquiv`); if `L` does not raise
-  `Hessₛ` on `ν⁻`, neither does its negative block (`normalHessian_negativeBlock_apply_self_le`).
-  So the negative block of a linear map preserving `Hessₛ` is a linear automorphism of each fibre
-  of `ν⁻` which expands the norm `√(-Hessₛ)`. For a family `L`, the negative blocks are continuous
-  linear automorphisms (`negativeBlockContinuousLinearEquiv`). For a smooth fibre metric, `f`
-  smooth along `i` and the normal bundle of the expected rank, they are continuous on the total
-  space of `ν⁻` when `L` is continuous on that of the normal bundle
-  (`continuous_negativeBlockContinuousLinearEquiv`).
-* For a continuous function `Θ` in the normal form `f (Θ x) = c + ½ Hessₛ (x, x)` on an open
-  neighbourhood `O` of the zero section, and `L` continuous on the total space, the straight-line
-  homotopy `t ↦ Θ (P⁻ (L v) + (1 - t) (L v - P⁻ (L v)))` runs from `Θ ∘ L` to `Θ ∘ P⁻ ∘ L` on an
-  open neighbourhood `W` of the zero section, and along it `f` never exceeds `f (Θ (L v))`
-  (`exists_homotopy_negativeNormalProjection_comp`). No compactness is needed.
-* Over a compact submanifold the small negative disc bundles `D_ε` lie in `W`; if `L` does not
-  raise `Hessₛ` on `ν⁻`, then on `D_ε` the homotopy stays in `{f ≤ c + ½ Hessₛ (v, v)}`, so it
-  keeps the negative sphere bundle `S_ε` in the sublevel `{f ≤ c - ε}`
-  (`exists_homotopy_negativeDiscBundle_negativeNormalProjection_comp`). It is therefore a homotopy
-  of the maps of pairs `(D_ε, S_ε) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` given by `Θ ∘ L` and by `Θ`
-  composed with the negative block of `L`.
+* Since $`\nu^-` and $`\nu^+` are orthogonal for $`\operatorname{Hess}_s`, which is nonnegative on
+  $`\nu^+`, the vectors $`P^- w + \tau (w - P^- w)` with $`|\tau| \le 1` have
+  $`\operatorname{Hess}_s` at most $`\operatorname{Hess}_s(w, w)`; for $`\tau = 0`, projecting onto
+  $`\nu^-` only lowers $`\operatorname{Hess}_s`. These bounds
+  ({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_negativeNormalProjection_add_smul_apply_self_le)}`normalHessian_negativeNormalProjection_add_smul_apply_self_le`
+  and
+  {name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_negativeNormalProjection_apply_self_le)}`normalHessian_negativeNormalProjection_apply_self_le`)
+  are proved with the splitting, in {module}`TauCeti.Geometry.Manifold.Morse.Bott.Splitting`.
+* If $`L` keeps $`\operatorname{Hess}_s` negative on the nonzero vectors of $`\nu^-`, its negative
+  block is injective, hence a linear automorphism of each fibre of $`\nu^-`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockEquiv)}`negativeBlockEquiv`);
+  if $`L` does not raise $`\operatorname{Hess}_s` on $`\nu^-`, neither does its negative block
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_negativeBlock_apply_self_le)}`normalHessian_negativeBlock_apply_self_le`).
+  So the negative block of a linear map preserving $`\operatorname{Hess}_s` is a linear automorphism
+  of each fibre of $`\nu^-` which expands the norm $`\sqrt{-\operatorname{Hess}_s}`. For a family
+  $`L`, the negative blocks are continuous linear automorphisms
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeBlockContinuousLinearEquiv)}`negativeBlockContinuousLinearEquiv`).
+  For a smooth fibre metric, $`f` smooth along $`i` and the normal bundle of the expected rank, they
+  are continuous on the total space of $`\nu^-` when $`L` is continuous on that of the normal bundle
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeBlockContinuousLinearEquiv)}`continuous_negativeBlockContinuousLinearEquiv`).
+* For a continuous function $`\Theta` in the normal form
+  $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on an open neighbourhood $`O` of
+  the zero section, and $`L` continuous on the total space, the straight-line homotopy
+  $`t \mapsto \Theta (P^- (L v) + (1 - t) (L v - P^- (L v)))` runs from $`\Theta \circ L` to
+  $`\Theta \circ P^- \circ L` on an open neighbourhood $`W` of the zero section, and along it $`f`
+  never exceeds $`f(\Theta(L(v)))`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeNormalProjection_comp)}`exists_homotopy_negativeNormalProjection_comp`).
+  No compactness is needed.
+* Over a compact submanifold the small negative disc bundles $`D_{\varepsilon}` lie in $`W`; if $`L`
+  does not raise $`\operatorname{Hess}_s` on $`\nu^-`, then on $`D_{\varepsilon}` the homotopy stays
+  in $`\{f \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)\}`, so it keeps the negative sphere
+  bundle $`S_{\varepsilon}` in the sublevel $`\{f \le c - \varepsilon\}`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscBundle_negativeNormalProjection_comp)}`exists_homotopy_negativeDiscBundle_negativeNormalProjection_comp`).
+  It is therefore a homotopy of the maps of pairs
+  $`(D_{\varepsilon}, S_{\varepsilon}) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+  given by $`\Theta \circ L` and by $`\Theta` composed with the negative block of $`L`.
 
 These are the bundle counterparts of the second stage of the coordinate comparison
-`HasFDerivAt.exists_negativeDisc_homotopy`, where the positive component of the derivative of the
-transition is contracted.
+{name (scope := "TauCeti.Analysis.Calculus.Morse.NegativeDisc")}`HasFDerivAt.exists_negativeDisc_homotopy`,
+where the positive component of the derivative of the transition is contracted.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -84,9 +100,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (h : i.IsNondegenerateCriticalSubmanifold f)
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {s : S}
 
-/-- The **negative block** of a linear map `L` of the normal space at `s`: the restriction of
-`P⁻ ∘ L` to the negative normal space, as an endomorphism of it, where `P⁻` is the projection onto
-the negative normal space along the positive one, relative to the fibre metric `g`. -/
+/-- The *negative block* of a linear map {lean}`L` of the normal space at {lean}`s`: the restriction
+of $`P^- \circ L` to the negative normal space, as an endomorphism of it, where $`P^-` is the
+projection onto the negative normal space along the positive one, relative to the fibre metric
+{lean}`g`. -/
 def negativeBlock (L : i.isImmersion.NormalSpace s hn →ₗ[ℝ] i.isImmersion.NormalSpace s hn) :
     h.negativeNormalSpace hn g s →ₗ[ℝ] h.negativeNormalSpace hn g s :=
   (h.negativeNormalProjection hn g s ∘ₗ L ∘ₗ (h.negativeNormalSpace hn g s).subtype).codRestrict _
@@ -102,10 +119,10 @@ theorem coe_negativeBlock_apply
   (rfl)
 
 variable {h g} in
-/-- **The negative block of a map keeping the normal Hessian negative is injective.** If
-`Hessₛ (L v, L v) < 0` for every nonzero `v` of the negative normal space, the negative block of
-`L` is injective: its kernel would be sent by `L` into the positive normal space, where the normal
-Hessian is nonnegative. -/
+/-- *The negative block of a map keeping the normal Hessian negative is injective.* If
+$`\operatorname{Hess}_s(L(v), L(v)) < 0` for every nonzero $`v` of the negative normal space, the
+negative block of {lean}`L` is injective: its kernel would be sent by {lean}`L` into the positive
+normal space, where the normal Hessian is nonnegative. -/
 theorem injective_negativeBlock
     {L : i.isImmersion.NormalSpace s hn →ₗ[ℝ] i.isImmersion.NormalSpace s hn}
     (hL : ∀ v ∈ h.negativeNormalSpace hn g s, v ≠ 0 → h.normalHessian hn s (L v) (L v) < 0) :
@@ -119,7 +136,7 @@ theorem injective_negativeBlock
 
 /-- The negative block of a linear map keeping the normal Hessian negative on the nonzero negative
 normal vectors, as a linear automorphism of the negative normal space
-(`injective_negativeBlock`). -/
+({name}`injective_negativeBlock`). -/
 def negativeBlockEquiv {L : i.isImmersion.NormalSpace s hn →ₗ[ℝ] i.isImmersion.NormalSpace s hn}
     (hL : ∀ v ∈ h.negativeNormalSpace hn g s, v ≠ 0 → h.normalHessian hn s (L v) (L v) < 0) :
     h.negativeNormalSpace hn g s ≃ₗ[ℝ] h.negativeNormalSpace hn g s :=
@@ -134,9 +151,9 @@ theorem coe_negativeBlockEquiv
   LinearEquiv.coe_ofInjectiveEndo (h.negativeBlock hn g L) _
 
 variable {h g} in
-/-- **The negative block does not raise the normal Hessian when `L` does not.** If
-`Hessₛ (L v, L v) ≤ Hessₛ (v, v)` for `v` in the negative normal space, the same holds for the
-negative block of `L`. -/
+/-- *The negative block does not raise the normal Hessian when {lean}`L` does not.* If
+$`\operatorname{Hess}_s(L(v), L(v)) \le \operatorname{Hess}_s(v, v)` for {lean}`v` in the negative
+normal space, the same holds for the negative block of {lean}`L`. -/
 theorem normalHessian_negativeBlock_apply_self_le
     {L : i.isImmersion.NormalSpace s hn →ₗ[ℝ] i.isImmersion.NormalSpace s hn}
     {v : h.negativeNormalSpace hn g s}
@@ -160,13 +177,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
   {L : ∀ s, i.isImmersion.NormalSpace s hn →L[ℝ] i.isImmersion.NormalSpace s hn}
 
-/-- The **negative blocks of a family of linear maps** of the normal spaces which keep the normal
+/-- The *negative blocks of a family of linear maps* of the normal spaces which keep the normal
 Hessian negative on the nonzero negative normal vectors, as a family of continuous linear
-automorphisms of the negative normal spaces: at each `s` it is `negativeBlockEquiv`, which is
-continuous since the fibres are finite-dimensional. On the total space of `ν⁻` it is continuous
-when `L` is continuous, `f` is smooth along `i` and `g` is a smooth fibre metric
-(`continuous_negativeBlockContinuousLinearEquiv`), so it then induces a map of Thom pairs of `ν⁻`
-(`TauCeti.thomPairMapOfFiberwise`). -/
+automorphisms of the negative normal spaces: at each {lean}`s` it is {name}`negativeBlockEquiv`,
+which is continuous since the fibres are finite-dimensional. On the total space of $`\nu^-` it is
+continuous when {lean}`L` is continuous, {lean}`f` is smooth along {lean}`i` and {lean}`g` is a
+smooth fibre metric ({forward}`continuous_negativeBlockContinuousLinearEquiv`), so it then induces a
+map of Thom pairs of $`\nu^-`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.FiberwiseEquiv")}`TauCeti.thomPairMapOfFiberwise`).
+-/
 def negativeBlockContinuousLinearEquiv
     (hL : ∀ s, ∀ v ∈ h.negativeNormalSpace hn g s, v ≠ 0 →
       h.normalHessian hn s (L s v) (L s v) < 0) (s : S) :
@@ -194,8 +213,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : M → ℝ}
   {i : SmoothEmbedding J I ∞ S M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- The straight-line homotopy from a fibrewise linear map `L` to `P⁻ ∘ L`, contracting the
-positive component, is continuous on `[0, 1]` times the total space. -/
+/-- The straight-line homotopy from a fibrewise linear map {lean}`L` to $`P^- \circ L`, contracting
+the positive component, is continuous on $`[0, 1]` times the total space. -/
 private theorem continuous_negativeNormalProjection_add_smul
     (h : i.IsNondegenerateCriticalSubmanifold f) (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) ∞ f (i s))
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -226,15 +245,15 @@ private theorem continuous_negativeNormalProjection_add_smul
     (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul_totalSpace
       ((hL.comp continuous_snd).sub_totalSpace ℝ hPL)
 
-/-- **The negative blocks of a continuous fibrewise linear map are continuous.** Let `f` be smooth
-along the nondegenerate critical submanifold `i`, whose normal bundle has rank
-`dim P = dim M - dim S` (`hdim`), and let `g` be a smooth fibre metric on it, so that the projection
-`P⁻` onto `ν⁻` is continuous. Let `L` be a fibrewise linear map of the normal bundle, continuous on
-the total space, which keeps the normal Hessian negative on the nonzero negative normal vectors.
-Then its negative blocks
-(`negativeBlockContinuousLinearEquiv`) form a continuous map of the total space of the negative
-normal bundle `ν⁻`, with the topology of a subspace of the normal bundle
-(`TauCeti.subbundleTopology`), whatever model fibre `F''` labels it. -/
+/-- *The negative blocks of a continuous fibrewise linear map are continuous.* Let {lean}`f` be
+smooth along the nondegenerate critical submanifold {lean}`i`, whose normal bundle has rank
+$`\dim P = \dim M - \dim S` ({lean}`hdim`), and let {lean}`g` be a smooth fibre metric on it, so
+that the projection $`P^-` onto $`\nu^-` is continuous. Let {lean}`L` be a fibrewise linear map of
+the normal bundle, continuous on the total space, which keeps the normal Hessian negative on the
+nonzero negative normal vectors. Then its negative blocks
+({name}`negativeBlockContinuousLinearEquiv`) form a continuous map of the total space of the
+negative normal bundle $`\nu^-`, with the topology of a subspace of the normal bundle
+({name}`TauCeti.subbundleTopology`), whatever model fibre {lean}`F''` labels it. -/
 theorem continuous_negativeBlockContinuousLinearEquiv (h : i.IsNondegenerateCriticalSubmanifold f)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) ∞ f (i s))
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -265,16 +284,17 @@ theorem continuous_negativeBlockContinuousLinearEquiv (h : i.IsNondegenerateCrit
       fun v ↦ ?_)
   simp [TotalSpace.mk']
 
-/-- **Contracting the positive component of a fibrewise linear map, read through a normal form.**
-Let `i` be a nondegenerate critical submanifold of `f`, with `f` smooth along it, and let `g` be a
-smooth fibre metric on its normal bundle. Let `Θ` be a map from the total space of the normal
-bundle to `M`, continuous on an open neighbourhood `O` of the zero section, with
-`f (Θ x) = c + ½ Hessₛ (x, x)` on `O`, and let `L` be a fibrewise linear map of the normal bundle,
-continuous on the total space.
+/-- *Contracting the positive component of a fibrewise linear map, read through a normal form.* Let
+{lean}`i` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`f` smooth along it, and
+let {lean}`g` be a smooth fibre metric on its normal bundle. Let {lean}`Θ` be a map from the total
+space of the normal bundle to {lean}`M`, continuous on an open neighbourhood {lean}`O` of the zero
+section, with $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on {lean}`O`, and let
+{lean}`L` be a fibrewise linear map of the normal bundle, continuous on the total space.
 
-Then on some open neighbourhood `W` of the zero section, on which `L` and `P⁻ ∘ L` take values in
-`O`, there is a homotopy `H` from `v ↦ Θ (L v)` to `v ↦ Θ (P⁻ (L v))`, where `P⁻` is the projection
-onto the negative normal bundle along the positive one, such that `f (H (t, v)) ≤ f (Θ (L v))`. -/
+Then on some open neighbourhood $`W` of the zero section, on which {lean}`L` and $`P^- \circ L` take
+values in {lean}`O`, there is a homotopy {lean}`H` from $`v \mapsto \Theta(L(v))` to
+$`v \mapsto \Theta (P^- (L v))`, where $`P^-` is the projection onto the negative normal bundle
+along the positive one, such that $`f(H(t, v)) \le f(\Theta(L(v)))`. -/
 theorem exists_homotopy_negativeNormalProjection_comp (h : i.IsNondegenerateCriticalSubmanifold f)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) ∞ f (i s))
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -354,18 +374,21 @@ theorem exists_homotopy_negativeNormalProjection_comp (h : i.IsNondegenerateCrit
 
 variable [T2Space S] [CompactSpace S]
 
-/-- **Contracting the positive component on a small negative disc bundle.** Let `i` be a compact
-nondegenerate critical submanifold of a smooth function `f` on a boundaryless manifold, with a
-smooth fibre metric `g` on its normal bundle. Let `Θ` be a map from the total space of the normal
-bundle to `M`, continuous on an open neighbourhood `O` of the zero section, with
-`f (Θ x) = c + ½ Hessₛ (x, x)` on `O`, and let `L` be a fibrewise linear map of the normal bundle,
-continuous on the total space, with `Hessₛ (L v, L v) ≤ Hessₛ (v, v)` for `v` in the negative
-normal bundle.
+/-- *Contracting the positive component on a small negative disc bundle.* Let {lean}`i` be a compact
+nondegenerate critical submanifold of a smooth function {lean}`f` on a boundaryless manifold, with a
+smooth fibre metric {lean}`g` on its normal bundle. Let {lean}`Θ` be a map from the total space of
+the normal bundle to {lean}`M`, continuous on an open neighbourhood {lean}`O` of the zero section,
+with $`f(\Theta(x)) = c + \tfrac{1}{2} \operatorname{Hess}_s(x, x)` on {lean}`O`, and let {lean}`L`
+be a fibrewise linear map of the normal bundle, continuous on the total space, with
+$`\operatorname{Hess}_s(L(v), L(v)) \le \operatorname{Hess}_s(v, v)` for $`v` in the negative normal
+bundle.
 
-Then there is a `δ > 0` such that for every `ε ≤ δ`, on the negative disc bundle `D_ε` there is a
-homotopy `H` from `v ↦ Θ (L v)` to `v ↦ Θ (P⁻ (L v))` with `f (H (t, v)) ≤ c + ½ Hessₛ (v, v)`.
-In particular `H` keeps the negative sphere bundle `S_ε`, where `-½ Hessₛ (v, v) = ε`, in the
-sublevel `{f ≤ c - ε}`, and `D_ε` in `{f ≤ c}`. -/
+Then there is a $`\delta > 0` such that for every $`\varepsilon \le \delta`, on the negative disc
+bundle $`D_{\varepsilon}` there is a homotopy {lean}`H` from $`v \mapsto \Theta(L(v))` to
+$`v \mapsto \Theta (P^- (L v))` with $`f(H(t, v)) \le c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`.
+In particular {lean}`H` keeps the negative sphere bundle $`S_{\varepsilon}`, where
+$`-\tfrac{1}{2} \operatorname{Hess}_s(v, v) = \varepsilon`, in the sublevel
+$`\{f \le c - \varepsilon\}`, and $`D_{\varepsilon}` in $`\{f \le c\}`. -/
 theorem exists_homotopy_negativeDiscBundle_negativeNormalProjection_comp
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')

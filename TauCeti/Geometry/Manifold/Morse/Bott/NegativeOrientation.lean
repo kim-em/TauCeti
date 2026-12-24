@@ -7,60 +7,68 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system of the negative normal bundle
 
-Let `i : S → M` be a nondegenerate critical submanifold of a function `f` on a boundaryless
-manifold, of constant Morse index `r`, and let `g` be a `C^k` fibre metric on its normal bundle.
-The metric selects the negative normal spaces `ν⁻_g`, on which the normal Hessian is negative
-definite, and these form a vector bundle of rank `r` over `S`, the negative normal bundle
-(`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`, in
-the namespace `TauCeti.SmoothEmbedding`). Crossing the critical level of `S` attaches its disc
-bundle, and the relative homology across the level is the homology of `S` shifted by `r` and
-twisted by the orientation local system `o(ν⁻_g)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`).
+Let $`i : S \to M` be a nondegenerate critical submanifold of a function $`f` on a boundaryless
+manifold, of constant Morse index $`r`, and let $`g` be a $`C^k` fibre metric on its normal bundle.
+The metric selects the negative normal spaces $`\nu^-_g`, on which the normal Hessian is negative
+definite, and these form a vector bundle of rank $`r` over $`S`, the negative normal bundle
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace)}`IsNondegenerateCriticalSubmanifold.hasLocalContMDiffSubbundleFrames_negativeNormalSpace`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). Crossing the critical level of $`S` attaches its
+disc bundle, and the relative homology across the level is the homology of $`S` shifted by $`r` and
+twisted by the orientation local system $`o(\nu^-_g)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`).
 
-The subspaces `ν⁻_g` depend on `g`, but this file shows that the twisting coefficients do not. For
-a second `C^k` fibre metric `g'`, projecting along the positive normal spaces of `g` is a
-fibrewise linear isomorphism `ν⁻_{g'} ≃ ν⁻_g` which is continuous on total spaces
-(`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquiv`), and isomorphic
-bundles have isomorphic orientation local systems
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). So
-`o(ν⁻_g) ≅ o(ν⁻_{g'})` (`negativeNormalSpaceSignLocalSystemIso`, in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and homology or cohomology with
-coefficients in the orientation local system of the negative normal bundle does not depend on the
-fibre metric. Likewise, the negative normal bundle relative to `g` is orientable if and only if
-the one relative to `g'` is
-(`nonempty_vectorBundleOrientation_negativeNormalSpace_iff`), so whether the untwisted
-identification of the homology across the level applies is independent of the metric too.
+The subspaces $`\nu^-_g` depend on $`g`, but this file shows that the twisting coefficients do not.
+For a second $`C^k` fibre metric $`g'`, projecting along the positive normal spaces of $`g` is a
+fibrewise linear isomorphism $`\nu^-_{g'} \simeq \nu^-_g` which is continuous on total spaces
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquiv)}`IsNondegenerateCriticalSubmanifold.continuous_negativeNormalSpaceEquiv`),
+and isomorphic bundles have isomorphic orientation local systems
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). So
+$`o(\nu^-_g) \cong o(\nu^-_{g'})`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIso)}`negativeNormalSpaceSignLocalSystemIso`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`), and homology
+or cohomology with coefficients in the orientation local system of the negative normal bundle does
+not depend on the fibre metric. Likewise, the negative normal bundle relative to $`g` is orientable
+if and only if the one relative to $`g'` is
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_vectorBundleOrientation_negativeNormalSpace_iff)}`nonempty_vectorBundleOrientation_negativeNormalSpace_iff`),
+so whether the untwisted identification of the homology across the level applies is independent of
+the metric too.
 
 The computation of the homology across a level gives the negative normal spaces the bundle
 structures of arbitrary local frames, indexed by any finite type, so the isomorphism
-`o(ν⁻_g) ≅ o(ν⁻_{g'})` is stated for any such frames. It induces
-`Hₚ(S; o(ν⁻_g) ⊗ R) ≅ Hₚ(S; o(ν⁻_{g'}) ⊗ R)`, in every degree and over every ring `R`, `ℤ`
-included (`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientIso`).
+$`o(\nu^-_g) \cong o(\nu^-_{g'})` is stated for any such frames. It induces
+$`H_p(S; o(\nu^-_g) \otimes R) \cong H_p(S; o(\nu^-_{g'}) \otimes R)`, in every degree and over
+every ring $`R`, $`\mathbb{Z}` included
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients")}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientIso`).
 
 ## Main definitions
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `negativeNormalSpaceSignLocalSystemIso`: the isomorphism between the orientation local systems
-  of the negative normal bundles of two fibre metrics, for any local frames.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIso)}`negativeNormalSpaceSignLocalSystemIso`:
+  the isomorphism between the orientation local systems of the negative normal bundles of two fibre
+  metrics, for any local frames.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `negativeNormalSpaceSignLocalSystemIso_def`: the isomorphism of orientation local systems is the
-  one induced by projecting along the positive normal spaces of `g`.
-* `nonempty_vectorBundleOrientation_negativeNormalSpace_iff`: the negative normal bundles of two
-  fibre metrics are orientable together.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpaceSignLocalSystemIso_def)}`negativeNormalSpaceSignLocalSystemIso_def`:
+  the isomorphism of orientation local systems is the one induced by projecting along the positive
+  normal spaces of $`g`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_vectorBundleOrientation_negativeNormalSpace_iff)}`nonempty_vectorBundleOrientation_negativeNormalSpace_iff`:
+  the negative normal bundles of two fibre metrics are orientable together.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover and twisted coefficients).
 -/
 
@@ -86,13 +94,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable (R : Type u) [Ring R]
 
-/-- **The orientation local system of the negative normal bundle does not depend on the fibre
-metric.** Let `i` be a nondegenerate critical submanifold of `f`, with `f` of class `C^{k+2}` along
-it and `i` of class `C^{k+1}`, and let `g` and `g'` be two `C^k` fibre metrics on its normal bundle.
-Give the negative normal spaces relative to `g` and to `g'` the vector bundle structures of any
-local frames `hV` and `hV'` indexed by a finite type `κ`. The orientation local systems of these
-two negative normal bundles are isomorphic: projecting along the positive normal spaces of `g` is
-an isomorphism of these vector bundles, which transports orientations of fibres. -/
+/-- *The orientation local system of the negative normal bundle does not depend on the fibre
+metric.* Let {lean}`i` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`f` of class
+$`C^{k+2}` along it and {lean}`i` of class $`C^{k+1}`, and let {lean}`g` and {lean}`g'` be two
+$`C^k` fibre metrics on its normal bundle. Give the negative normal spaces relative to {lean}`g` and
+to {lean}`g'` the vector bundle structures of any local frames {lean}`hV` and {lean}`hV'` indexed by
+a finite type {lean}`κ`. The orientation local systems of these two negative normal bundles are
+isomorphic: projecting along the positive normal spaces of {lean}`g` is an isomorphism of these
+vector bundles, which transports orientations of fibres. -/
 def negativeNormalSpaceSignLocalSystemIso
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
@@ -151,8 +160,8 @@ def negativeNormalSpaceSignLocalSystemIso
       (h.manifoldMorseIndex_eq_card_of_hasLocalSubbundleFrames hn _ hV))
 
 /-- The isomorphism between the orientation local systems of the negative normal bundles of two
-fibre metrics is the one induced by projecting along the positive normal spaces of `g`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
+fibre metrics is the one induced by projecting along the positive normal spaces of {lean}`g`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystemIsoOfFiberwise`). -/
 @[simp]
 theorem negativeNormalSpaceSignLocalSystemIso_def
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
@@ -196,13 +205,13 @@ theorem negativeNormalSpaceSignLocalSystemIso_def
           (h.manifoldMorseIndex_eq_card_of_hasLocalSubbundleFrames hn _ hV)) :=
   (rfl)
 
-/-- **The negative normal bundles of two fibre metrics are orientable together.** Let `i` be a
-nondegenerate critical submanifold of `f` of constant Morse index `r`, with `f` of class
-`C^{k+2}` along it and `i` of class `C^{k+1}`, and let `g` and `g'` be two `C^k` fibre metrics on
-its normal bundle. Give the negative normal spaces relative to `g` and to `g'` the vector bundle
-structures with model fibre `Fin r → ℝ` from `hasLocalContMDiffSubbundleFrames_negativeNormalSpace`.
-Then the negative normal bundle relative to `g` is orientable if and only if the one relative to
-`g'` is. -/
+/-- *The negative normal bundles of two fibre metrics are orientable together.* Let {lean}`i` be a
+nondegenerate critical submanifold of {lean}`f` of constant Morse index {lean}`r`, with {lean}`f` of
+class $`C^{k+2}` along it and {lean}`i` of class $`C^{k+1}`, and let {lean}`g` and {lean}`g'` be two
+$`C^k` fibre metrics on its normal bundle. Give the negative normal spaces relative to {lean}`g` and
+to {lean}`g'` the vector bundle structures with model fibre {lean}`Fin r → ℝ` from
+{name}`hasLocalContMDiffSubbundleFrames_negativeNormalSpace`. Then the negative normal bundle
+relative to {lean}`g` is orientable if and only if the one relative to {lean}`g'` is. -/
 theorem nonempty_vectorBundleOrientation_negativeNormalSpace_iff
     (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))

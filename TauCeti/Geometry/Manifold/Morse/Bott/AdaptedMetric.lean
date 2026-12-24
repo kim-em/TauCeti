@@ -9,63 +9,80 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.NormalSubbundle
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Geometry.Manifold.Morse.Bott.Coordinates
 import TauCeti.Topology.VectorBundle.Riemannian.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre metric adapted to the normal Hessian of a Morse–Bott submanifold
 
-Let `i : S → M` be a nondegenerate critical submanifold of `f`, and let `g` be a fibre metric on
-its normal bundle. The normal space at `s` splits as `ν⁻ s ⊕ ν⁺ s` into the negative and positive
-normal spaces relative to `g`, on which the normal Hessian `Hess` is negative and positive
-definite, and which are `Hess`-orthogonal. Write `v = v⁻ + v⁺` for this splitting, with `v⁻ = P v`
-for the projection `P` along `ν⁺`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection`).
-The **adapted metric** is
+Let $`i : S \to M` be a nondegenerate critical submanifold of $`f`, and let $`g` be a fibre metric
+on its normal bundle. The normal space at $`s` splits as $`\nu^- s \oplus \nu^+ s` into the negative
+and positive normal spaces relative to $`g`, on which the normal Hessian $`\operatorname{Hess}` is
+negative and positive definite, and which are $`\operatorname{Hess}`-orthogonal. Write
+$`v = v^- + v^+` for this splitting, with $`v^- = P v` for the projection $`P` along $`\nu^+`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection`). The
+*adapted metric* is
 
-`g' (v, w) = (Hess (v⁺, w⁺) - Hess (v⁻, w⁻)) / 2`
+$`g'(v, w) = (\operatorname{Hess}(v^+, w^+) - \operatorname{Hess}(v^-, w^-)) / 2`
 
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric`). It is a fibre metric
-in which the two spaces are still orthogonal, and in which the normal Hessian is twice the
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric`). It is a fibre
+metric in which the two spaces are still orthogonal, and in which the normal Hessian is twice the
 difference of the squared norms of the two components:
 
-`Hess (v, v) / 2 = ‖v⁺‖² - ‖v⁻‖²`.
+$`\operatorname{Hess}(v, v) / 2 = \|v^+\|^2 - \|v^-\|^2`.
 
-So if, near the critical submanifold, `f` is its critical value plus half the normal Hessian of the
-normal coordinate, as in the parametric Morse lemma, then in the norm of `g'` it takes the form
-`c - ‖u‖² + ‖v‖²` on `ν⁻ ⊕ ν⁺`. This is the quadratic model in which Milnor's handle retraction
-runs fibrewise (`TauCeti.bundleQuadraticHandleRetraction`), and its disc bundle of radius `√ε` in
-`ν⁻` is the one attached when the critical level is crossed. The metric `g'` is the analogue of the
-normalized Morse chart, in which the Hessian is diagonal with entries `±2`, without a choice of
-basis.
+So if, near the critical submanifold, $`f` is its critical value plus half the normal Hessian of the
+normal coordinate, as in the parametric Morse lemma, then in the norm of $`g'` it takes the form
+$`c - \|u\|^2 + \|v\|^2` on $`\nu^- \oplus \nu^+`. This is the quadratic model in which Milnor's
+handle retraction runs fibrewise
+({name (scope := "TauCeti.Analysis.Calculus.Morse.HandleRetraction.Bundle")}`TauCeti.bundleQuadraticHandleRetraction`),
+and its disc bundle of radius $`\sqrt{\varepsilon}` in $`\nu^-` is the one attached when the
+critical level is crossed. The metric $`g'` is the analogue of the normalized Morse chart, in which
+the Hessian is diagonal with entries $`\pm2`, without a choice of basis.
 
-The negative and positive normal spaces relative to `g'` are those relative to `g`
-(`IsNondegenerateCriticalSubmanifold.negativeNormalSpace_adaptedMetric`): in `g'` the normal
-Hessian acts as `-2` on `ν⁻` and as `2` on `ν⁺`. When `g` is a `C^k` fibre metric, `f` is
-`C^{k+2}` along the submanifold and the embedding is `C^{k+1}`, `g'` is again `C^k`
-(`IsNondegenerateCriticalSubmanifold.contMDiffAdaptedMetric`): read in a normal-bundle
-trivialization, it is `(u, v) ↦ (Q (u - p u) (v - p v) - Q (p u) (p v)) / 2` for the `C^k` families
-`Q` of the normal Hessian and `p` of the projections onto `ν⁻`.
+The negative and positive normal spaces relative to $`g'` are those relative to $`g`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpace_adaptedMetric)}`IsNondegenerateCriticalSubmanifold.negativeNormalSpace_adaptedMetric`):
+in $`g'` the normal Hessian acts as $`-2` on $`\nu^-` and as $`2` on $`\nu^+`. When $`g` is a $`C^k`
+fibre metric, $`f` is $`C^{k+2}` along the submanifold and the embedding is $`C^{k+1}`, $`g'` is
+again $`C^k`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiffAdaptedMetric)}`IsNondegenerateCriticalSubmanifold.contMDiffAdaptedMetric`):
+read in a normal-bundle trivialization, it is
+$`(u, v) \mapsto (Q(u - p(u), v - p(v)) - Q(p(u), p(v))) / 2` for the $`C^k` families $`Q` of the
+normal Hessian and $`p` of the projections onto $`\nu^-`.
 
 ## Main declarations
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `adaptedMetric`: the fibre metric adapted to the normal Hessian, with `adaptedMetric_inner`.
-* `adaptedMetric_inner_of_mem_negativeNormalSpace` and
-  `adaptedMetric_inner_of_mem_positiveNormalSpace`: on `ν⁻` it is `-Hess / 2` and on `ν⁺` it is
-  `Hess / 2`. As for any fibre metric, `ν⁻` and `ν⁺` are orthogonal for it
-  (`IsCriticalSubmanifold.inner_eq_zero_of_mem_negativeNormalSpace`, with
-  `negativeNormalSpace_adaptedMetric` and `positiveNormalSpace_adaptedMetric`).
-* `normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub`:
-  `Hess (v, w) = 2 (g' (v⁺, w⁺) - g' (v⁻, w⁻))`, so in particular `Hess (v, v) = 2 (‖v⁺‖² - ‖v⁻‖²)`
-  in `g'`.
-* `negativeNormalSpace_adaptedMetric`, `positiveNormalSpace_adaptedMetric` and
-  `negativeNormalProjection_adaptedMetric`: the splitting is the same for `g'` as for `g`.
-* `contMDiffAdaptedMetric`: the adapted metric of a `C^k` fibre metric as a `C^k` fibre metric.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric)}`adaptedMetric`:
+  the fibre metric adapted to the normal Hessian, with
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric_inner)}`adaptedMetric_inner`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_of_mem_negativeNormalSpace)}`adaptedMetric_inner_of_mem_negativeNormalSpace`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric_inner_of_mem_positiveNormalSpace)}`adaptedMetric_inner_of_mem_positiveNormalSpace`:
+  on $`\nu^-` it is $`-\operatorname{Hess} / 2` and on $`\nu^+` it is $`\operatorname{Hess} / 2`. As
+  for any fibre metric, $`\nu^-` and $`\nu^+` are orthogonal for it
+  ({name (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.inner_eq_zero_of_mem_negativeNormalSpace)}`IsCriticalSubmanifold.inner_eq_zero_of_mem_negativeNormalSpace`,
+  with
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpace_adaptedMetric)}`negativeNormalSpace_adaptedMetric`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalSpace_adaptedMetric)}`positiveNormalSpace_adaptedMetric`).
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub)}`normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub`:
+  $`\operatorname{Hess}(v, w) = 2 (g'(v^+, w^+) - g'(v^-, w^-))`, so in particular
+  $`\operatorname{Hess}(v, v) = 2 (\|v^+\|^2 - \|v^-\|^2)` in $`g'`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalSpace_adaptedMetric)}`negativeNormalSpace_adaptedMetric`,
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalSpace_adaptedMetric)}`positiveNormalSpace_adaptedMetric`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalProjection_adaptedMetric)}`negativeNormalProjection_adaptedMetric`:
+  the splitting is the same for $`g'` as for $`g`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.contMDiffAdaptedMetric)}`contMDiffAdaptedMetric`:
+  the adapted metric of a $`C^k` fibre metric as a $`C^k` fibre metric.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 2.2.
 -/
 
@@ -90,9 +107,10 @@ section Pointwise
 variable [IsManifold I 2 M] (h : i.IsNondegenerateCriticalSubmanifold f)
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
 
-/-- The bilinear form `(v, w) ↦ (Hess (v⁺, w⁺) - Hess (v⁻, w⁻)) / 2` on the normal space, where
-`v⁻` and `v⁺` are the components of `v` in the negative and positive normal spaces relative to
-`g`. -/
+/-- The bilinear form
+$`(v, w) \mapsto (\operatorname{Hess}(v^+, w^+) - \operatorname{Hess}(v^-, w^-)) / 2` on the normal
+space, where $`v^-` and $`v^+` are the components of $`v` in the negative and positive normal spaces
+relative to {lean}`g`. -/
 private def adaptedForm (s : S) : LinearMap.BilinForm ℝ (i.isImmersion.NormalSpace s hn) :=
   (2⁻¹ : ℝ) • ((h.normalHessian hn s).compl₁₂ (1 - h.negativeNormalProjection hn g s)
       (1 - h.negativeNormalProjection hn g s) -
@@ -130,17 +148,19 @@ private theorem adaptedForm_pos {s : S} {v : i.isImmersion.NormalSpace s hn} (hv
       (h.negativeNormalProjection_apply_mem hn g v) h0
     linarith
 
-/-- **The fibre metric adapted to the normal Hessian.** For a Morse–Bott submanifold with a fibre
-metric `g` on its normal bundle, the fibre metric `(v, w) ↦ (Hess (v⁺, w⁺) - Hess (v⁻, w⁻)) / 2`,
-where `v⁻` and `v⁺` are the components of `v` in the negative and positive normal spaces relative
-to `g`. In it the normal Hessian is `2 (‖v⁺‖² - ‖v⁻‖²)`
-(`normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub`). -/
+/-- *The fibre metric adapted to the normal Hessian.* For a Morse–Bott submanifold with a fibre
+metric {lean}`g` on its normal bundle, the fibre metric
+$`(v, w) \mapsto (\operatorname{Hess}(v^+, w^+) - \operatorname{Hess}(v^-, w^-)) / 2`, where $`v^-`
+and $`v^+` are the components of $`v` in the negative and positive normal spaces relative to
+{lean}`g`. In it the normal Hessian is $`2 (\|v^+\|^2 - \|v^-\|^2)`
+({forward}`normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub`). -/
 def adaptedMetric : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn :=
   .ofFiniteDimensional (h.adaptedForm hn g) (fun _ ↦ ⟨h.adaptedForm_symm hn g⟩)
     (fun _ _ hv ↦ h.adaptedForm_pos hn g hv)
 
-/-- The adapted metric is `(Hess (v⁺, w⁺) - Hess (v⁻, w⁻)) / 2`, with `v⁻ = P v` and
-`v⁺ = v - P v` for the projection `P` onto the negative normal space along the positive one. -/
+/-- The adapted metric is $`(\operatorname{Hess}(v^+, w^+) - \operatorname{Hess}(v^-, w^-)) / 2`,
+with $`v^- = P v` and $`v^+ = v - P v` for the projection $`P` onto the negative normal space along
+the positive one. -/
 theorem adaptedMetric_inner {s : S} (v w : i.isImmersion.NormalSpace s hn) :
     (h.adaptedMetric hn g).inner s v w =
       (h.normalHessian hn s (v - h.negativeNormalProjection hn g s v)
@@ -149,7 +169,7 @@ theorem adaptedMetric_inner {s : S} (v w : i.isImmersion.NormalSpace s hn) :
           (h.negativeNormalProjection hn g s w)) / 2 := by
   simp only [adaptedMetric, RiemannianMetric.ofFiniteDimensional_inner, adaptedForm_apply]
 
-/-- **On the negative normal space the adapted metric is `-Hess / 2`.** -/
+/-- *On the negative normal space the adapted metric is $`-\operatorname{Hess} / 2`.* -/
 theorem adaptedMetric_inner_of_mem_negativeNormalSpace {s : S} {v : i.isImmersion.NormalSpace s hn}
     (hv : v ∈ h.negativeNormalSpace hn g s) (w : i.isImmersion.NormalSpace s hn) :
     (h.adaptedMetric hn g).inner s v w = -h.normalHessian hn s v w / 2 := by
@@ -158,7 +178,7 @@ theorem adaptedMetric_inner_of_mem_negativeNormalSpace {s : S} {v : i.isImmersio
     h.negativeNormalProjection_apply_of_mem hn g hv, sub_self]
   simp
 
-/-- **On the positive normal space the adapted metric is `Hess / 2`.** -/
+/-- *On the positive normal space the adapted metric is $`\operatorname{Hess} / 2`.* -/
 theorem adaptedMetric_inner_of_mem_positiveNormalSpace {s : S} {v : i.isImmersion.NormalSpace s hn}
     (hv : v ∈ h.positiveNormalSpace hn g s) (w : i.isImmersion.NormalSpace s hn) :
     (h.adaptedMetric hn g).inner s v w = h.normalHessian hn s v w / 2 := by
@@ -168,10 +188,10 @@ theorem adaptedMetric_inner_of_mem_positiveNormalSpace {s : S} {v : i.isImmersio
     h.normalHessian_apply_eq_normalHessian_negativeNormalProjection_add hn g v w, hP]
   simp
 
-/-- **The normal Hessian in the adapted metric.** The normal Hessian of `v` and `w` is twice the
-adapted inner product of their positive components minus twice that of their negative components.
-For `w = v` it is twice the squared norm of the positive component minus twice the squared norm of
-the negative component, both taken in the adapted metric. -/
+/-- *The normal Hessian in the adapted metric.* The normal Hessian of {lean}`v` and {lean}`w` is
+twice the adapted inner product of their positive components minus twice that of their negative
+components. For $`w = v` it is twice the squared norm of the positive component minus twice the
+squared norm of the negative component, both taken in the adapted metric. -/
 theorem normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub {s : S}
     (v w : i.isImmersion.NormalSpace s hn) :
     h.normalHessian hn s v w =
@@ -186,7 +206,7 @@ theorem normalHessian_apply_eq_two_mul_adaptedMetric_inner_sub {s : S}
     h.normalHessian_apply_eq_normalHessian_negativeNormalProjection_add hn g v w]
   ring
 
-/-- The normal Hessian acts as `-2` times the adapted metric on the negative normal space. -/
+/-- The normal Hessian acts as $`-2` times the adapted metric on the negative normal space. -/
 private theorem negativeNormalSpace_le_adaptedMetric (s : S) :
     h.negativeNormalSpace hn g s ≤ h.negativeNormalSpace hn (h.adaptedMetric hn g) s := by
   intro v hv
@@ -200,7 +220,7 @@ private theorem negativeNormalSpace_le_adaptedMetric (s : S) :
   exact LinearMap.BilinForm.relativeEigenspace_le_relativeSpectralSubspace
     (by norm_num) hv'
 
-/-- The normal Hessian acts as `2` times the adapted metric on the positive normal space. -/
+/-- The normal Hessian acts as $`2` times the adapted metric on the positive normal space. -/
 private theorem positiveNormalSpace_le_adaptedMetric (s : S) :
     h.positiveNormalSpace hn g s ≤ h.positiveNormalSpace hn (h.adaptedMetric hn g) s := by
   intro v hv
@@ -214,7 +234,7 @@ private theorem positiveNormalSpace_le_adaptedMetric (s : S) :
   exact LinearMap.BilinForm.relativeEigenspace_le_relativeSpectralSubspace
     (by norm_num) hv'
 
-/-- **The adapted metric has the same negative normal spaces as `g`.** -/
+/-- *The adapted metric has the same negative normal spaces as {lean}`g`.* -/
 @[simp]
 theorem negativeNormalSpace_adaptedMetric :
     h.negativeNormalSpace hn (h.adaptedMetric hn g) = h.negativeNormalSpace hn g := by
@@ -222,7 +242,7 @@ theorem negativeNormalSpace_adaptedMetric :
   exact (Submodule.eq_of_le_of_finrank_eq (h.negativeNormalSpace_le_adaptedMetric hn g s) (by
     rw [h.finrank_negativeNormalSpace hn, h.finrank_negativeNormalSpace hn])).symm
 
-/-- **The adapted metric has the same positive normal spaces as `g`.** -/
+/-- *The adapted metric has the same positive normal spaces as {lean}`g`.* -/
 @[simp]
 theorem positiveNormalSpace_adaptedMetric :
     h.positiveNormalSpace hn (h.adaptedMetric hn g) = h.positiveNormalSpace hn g := by
@@ -230,7 +250,7 @@ theorem positiveNormalSpace_adaptedMetric :
   exact (Submodule.eq_of_le_of_finrank_eq (h.positiveNormalSpace_le_adaptedMetric hn g s) (by
     rw [h.finrank_positiveNormalSpace hn, h.finrank_positiveNormalSpace hn])).symm
 
-/-- **The adapted metric has the same projections onto the negative normal spaces as `g`.** -/
+/-- *The adapted metric has the same projections onto the negative normal spaces as {lean}`g`.* -/
 @[simp]
 theorem negativeNormalProjection_adaptedMetric :
     h.negativeNormalProjection hn (h.adaptedMetric hn g) = h.negativeNormalProjection hn g := by
@@ -250,10 +270,11 @@ section Smooth
 variable [FiniteDimensional ℝ E'] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] {k : ℕ∞ω} [IsManifold I (k + 2) M] [IsManifold J (k + 1) S]
 
-/-- **The adapted metric of a `C^k` fibre metric is `C^k`.** Let `i` be a nondegenerate critical
-submanifold of `f`, with `f` of class `C^{k+2}` along it and `i` of class `C^{k+1}`, and let `g` be
-a `C^k` fibre metric on the normal bundle, with fibre model `P`. Then the adapted metric of `g` is a
-`C^k` section of the bundle of bilinear forms on the normal bundle. -/
+/-- *The adapted metric of a $`C^k` fibre metric is $`C^k`.* Let {lean}`i` be a nondegenerate
+critical submanifold of {lean}`f`, with {lean}`f` of class $`C^{k+2}` along it and {lean}`i` of
+class $`C^{k+1}`, and let {lean}`g` be a $`C^k` fibre metric on the normal bundle, with fibre model
+{lean}`P`. Then the adapted metric of {lean}`g` is a $`C^k` section of the bundle of bilinear forms
+on the normal bundle. -/
 theorem contMDiff_adaptedMetric (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -325,10 +346,11 @@ theorem contMDiff_adaptedMetric (h : i.IsNondegenerateCriticalSubmanifold f) (hk
   simp only [normalSpaceFiberBundle_trivializationAt]
   simpa using (heq hs u v).symm
 
-/-- **The adapted metric as a `C^k` fibre metric.** For a `C^k` fibre metric `g` on the normal
-bundle of a Morse–Bott submanifold, with `f` of class `C^{k+2}` along it and `i` of class
-`C^{k+1}`, the fibre metric adapted to the normal Hessian
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric`) is again `C^k`. -/
+/-- *The adapted metric as a $`C^k` fibre metric.* For a $`C^k` fibre metric {lean}`g` on the normal
+bundle of a Morse–Bott submanifold, with {lean}`f` of class $`C^{k+2}` along it and {lean}`i` of
+class $`C^{k+1}`, the fibre metric adapted to the normal Hessian
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.adaptedMetric`) is again $`C^k`.
+-/
 def contMDiffAdaptedMetric (h : i.IsNondegenerateCriticalSubmanifold f) (hk : k + 1 ≤ n)
     (hf : ∀ s, ContMDiffAt I 𝓘(ℝ) (k + 2) f (i s))
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')

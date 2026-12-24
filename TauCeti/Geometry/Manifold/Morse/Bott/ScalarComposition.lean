@@ -9,41 +9,46 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.Basic
 public import TauCeti.Geometry.Manifold.Morse.ScalarComposition
 public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Level
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott levels of a scalar reparametrization
 
-Let `g` be a real function on a boundaryless finite-dimensional manifold `M` and `φ : ℝ → ℝ` a
-change of values with a nondegenerate critical point at `c`: `φ'(c) = 0` and `φ''(c) ≠ 0`. A
-hypersurface on which `g = c` and along which `g` has no critical points then consists of
-critical points of `φ ∘ g`, and it is a nondegenerate (Morse–Bott) critical submanifold of
-`φ ∘ g` (`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_scalar_comp`).
+Let $`g` be a real function on a boundaryless finite-dimensional manifold $`M` and
+$`\varphi : \mathbb{R} \to \mathbb{R}` a change of values with a nondegenerate critical point at
+$`c`: $`\varphi'(c) = 0` and $`\varphi''(c) \ne 0`. A hypersurface on which $`g = c` and along which
+$`g` has no critical points then consists of critical points of $`\varphi \circ g`, and it is a
+nondegenerate (Morse–Bott) critical submanifold of $`\varphi \circ g`
+({forward}`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_scalar_comp`).
 
-The reason is the second-order chain rule: since `φ'(g x) = 0`, the critical Hessian of `φ ∘ g`
-at a point `x` of the hypersurface is `φ''(c) dg ⊗ dg`
-(`TauCeti.criticalHessian_scalar_comp_apply_of_deriv_eq_zero`). Its kernel is the kernel of the
-nonzero covector `dg_x` (`TauCeti.ker_criticalHessian_scalar_comp_of_deriv_eq_zero`), which is
-the tangent space of the hypersurface, a regular piece of a level of `g` of the right dimension
-(`TauCeti.SmoothEmbedding.tangentRange_eq_ker_mfderiv`). The normal
-space is a line on which the Hessian has the sign of `φ''(c)`, so the Morse index along the
-hypersurface is `0` when `φ''(c) > 0`
-(`TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`) and `1` when
-`φ''(c) < 0` (`TauCeti.manifoldMorseIndex_scalar_comp_eq_one_of_iteratedDeriv_two_neg`); both
-hold pointwise.
+The reason is the second-order chain rule: since $`\varphi'(g x) = 0`, the critical Hessian of
+$`\varphi \circ g` at a point $`x` of the hypersurface is $`\varphi''(c) dg \otimes dg`
+({name}`TauCeti.criticalHessian_scalar_comp_apply_of_deriv_eq_zero`). Its kernel is the kernel of
+the nonzero covector $`dg_x` ({name}`TauCeti.ker_criticalHessian_scalar_comp_of_deriv_eq_zero`),
+which is the tangent space of the hypersurface, a regular piece of a level of $`g` of the right
+dimension ({name}`TauCeti.SmoothEmbedding.tangentRange_eq_ker_mfderiv`). The normal space is a line
+on which the Hessian has the sign of $`\varphi''(c)`, so the Morse index along the hypersurface is
+$`0` when $`\varphi''(c) > 0`
+({name}`TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`) and $`1` when
+$`\varphi''(c) < 0`
+({name}`TauCeti.manifoldMorseIndex_scalar_comp_eq_one_of_iteratedDeriv_two_neg`); both hold
+pointwise.
 
 This produces Morse–Bott functions with critical submanifolds of positive dimension from Morse
-functions: for the height `h` on a round sphere, the critical latitudes of `φ ∘ h` are of this
-kind (`TauCeti.Geometry.Manifold.Morse.Sphere.Bott`).
+functions: for the height $`h` on a round sphere, the critical latitudes of $`\varphi \circ h` are
+of this kind ({module -checked}`TauCeti.Geometry.Manifold.Morse.Sphere.Bott`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_scalar_comp`: a regular hypersurface
-  in a level `g = c` is a Morse–Bott critical submanifold of `φ ∘ g` when `φ'(c) = 0` and
-  `φ''(c) ≠ 0`.
+* {forward}`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_scalar_comp`: a regular
+  hypersurface in a level $`g = c` is a Morse–Bott critical submanifold of $`\varphi \circ g` when
+  $`\varphi'(c) = 0` and $`\varphi''(c) \ne 0`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -65,11 +70,11 @@ variable (hn : n ≠ 0) (hg : ∀ s, ContMDiffAt I 𝓘(ℝ) 2 g (i s)) (hgi : �
   (hφ : ContDiffAt ℝ 2 φ c) (hφ' : deriv φ c = 0)
 include hn hg hgi hreg hdim hφ hφ'
 
-/-- **A regular hypersurface in a level is a critical submanifold of a scalar reparametrization
-which is critical at that level.** If `i` embeds a hypersurface on which `g = c` and along which
-`g` has no critical points, and `φ'(c) = 0`, then the kernel of the critical Hessian of `φ ∘ g`
-at each point of the hypersurface contains no vector outside its tangent space as soon as
-`φ''(c) ≠ 0`. -/
+/-- *A regular hypersurface in a level is a critical submanifold of a scalar reparametrization which
+is critical at that level.* If {lean}`i` embeds a hypersurface on which $`g = c` and along which
+{lean}`g` has no critical points, and $`\varphi'(c) = 0`, then the kernel of the critical Hessian of
+$`\varphi \circ g` at each point of the hypersurface contains no vector outside its tangent space as
+soon as $`\varphi''(c) \ne 0`. -/
 theorem isNondegenerateCriticalSubmanifold_scalar_comp (hφ'' : iteratedDeriv 2 φ c ≠ 0) :
     i.IsNondegenerateCriticalSubmanifold (φ ∘ g) := by
   have : FiniteDimensional ℝ E := .of_finrank_pos (by omega)

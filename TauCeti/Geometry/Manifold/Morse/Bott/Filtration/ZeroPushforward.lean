@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of the Bott complex when every correspondence vanishes
 
 If every trajectory correspondence of Bott data vanishes, the Bott differential is the internal
-boundary `(-1)^λ_C ∂` of each component
-(`TauCeti.BottChainData.differential_apply_of_forall_pushforward_eq_zero`), and the boundary `∂`
-itself on each component `C` whose negative-normal rank `λ_C` is even
-(`TauCeti.BottChainData.differential_apply_of_forall_pushforward_eq_zero_of_even`). The homology of
-the Bott complex is then the direct sum of the homologies of the components, shifted by their
-negative-normal ranks:
+boundary $`(-1)^{\lambda_C} \partial` of each component
+({name}`TauCeti.BottChainData.differential_apply_of_forall_pushforward_eq_zero`), and the boundary
+$`\partial` itself on each component $`C` whose negative-normal rank $`\lambda_C` is even
+({name}`TauCeti.BottChainData.differential_apply_of_forall_pushforward_eq_zero_of_even`). The
+homology of the Bott complex is then the direct sum of the homologies of the components, shifted by
+their negative-normal ranks:
 
-`H_n(Bott complex) ≅ ⨁_C H_(n - λ_C)(C)`
+$`H_n(\text{Bott complex}) \cong \bigoplus_C H_{n - \lambda_C}(C)`
 
-(`TauCeti.BottChainData.homologyIsoBiproductOfForallPushforwardEqZero`), where `H_j(C)` is the
-homology in degree `j` of the chains on `C` with the boundary `∂`
-(`TauCeti.BottChainData.componentChains`). The identification holds over any ring, `ℤ` included,
-and is an isomorphism of modules, not a statement about ranks: no extension problem arises, so
-torsion is retained.
+({forward}`TauCeti.BottChainData.homologyIsoBiproductOfForallPushforwardEqZero`), where $`H_j(C)` is
+the homology in degree $`j` of the chains on $`C` with the boundary $`\partial`
+({name}`TauCeti.BottChainData.componentChains`). The identification holds over any ring,
+$`\mathbb{Z}` included, and is an isomorphism of modules, not a statement about ranks: no extension
+problem arises, so torsion is retained.
 
 This is the situation of a moment map of a circle action for a suitable invariant metric: there
 the circle direction forces every correspondence between distinct critical components to drop
 rank, so that all of them vanish in a current presentation of the chains, and the complex
-orientations of the negative normal bundles make every `λ_C` even. The vanishing of the
+orientations of the negative normal bundles make every $`\lambda_C` even. The vanishing of the
 correspondences is a hypothesis here; this file supplies the algebraic consequence.
 
 The proof assigns the same value to every component, so the whole Bott complex is a band with a
 single critical value. Such a band splits into its components
-(`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`), and the Bott complex of a single
+({name}`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`), and the Bott complex of a single
 component has the homology of its chains, shifted by its rank
-(`TauCeti.BottChainData.componentComplexHomologyIso`). The Bott complex of the band of all
-components is the Bott complex itself (`TauCeti.BottChainData.isIso_chainComplexOnι_of_forall`).
+({name}`TauCeti.BottChainData.componentComplexHomologyIso`). The Bott complex of the band of all
+components is the Bott complex itself
+({name}`TauCeti.BottChainData.isIso_chainComplexOnι_of_forall`).
 
 ## Main results
 
-* `TauCeti.BottChainData.homologyIsoBiproductOfForallPushforwardEqZero`: if every pushforward
-  vanishes, the homology of the Bott complex in total degree `n` is `⨁_C H_(n - λ_C)(C)`.
+* {forward}`TauCeti.BottChainData.homologyIsoBiproductOfForallPushforwardEqZero`: if every
+  pushforward vanishes, the homology of the Bott complex in total degree $`n` is
+  $`\bigoplus_C H_{n - \lambda_C}(C)`.
 
 ## References
 
@@ -66,12 +71,12 @@ variable {S : ∀ C, ℤ → Submodule R (M C)}
 
 variable [DecidableEq ι] (h : ∀ C D, B.pushforward C D = 0)
 
-/-- **The homology of the Bott complex when every correspondence vanishes.** If every pushforward
-vanishes, the homology of the Bott complex in total degree `n` is the direct sum over the
-components `C` of the homologies `H_(n - λ_C)(C)` of the chains on `C`
-(`TauCeti.BottChainData.componentChains`), lifted to the universe of the Bott complex. The
+/-- *The homology of the Bott complex when every correspondence vanishes.* If every pushforward
+vanishes, the homology of the Bott complex in total degree {lean}`n` is the direct sum over the
+components $`C` of the homologies $`H_{n - \lambda_C}(C)` of the chains on $`C`
+({name}`TauCeti.BottChainData.componentChains`), lifted to the universe of the Bott complex. The
 identification is integral: no extension problem arises, so torsion is retained. The sign
-`(-1)^λ_C` of the internal boundary does not change the homology of a component. -/
+$`(-1)^{\lambda_C}` of the internal boundary does not change the homology of a component. -/
 noncomputable def homologyIsoBiproductOfForallPushforwardEqZero (n : ℤ) :
     (B.chainComplex hboundary hpushforward).homology n ≅
       ⨁ fun C ↦ (ModuleCat.uliftFunctor R).obj
@@ -94,8 +99,8 @@ noncomputable def homologyIsoBiproductOfForallPushforwardEqZero (n : ℤ) :
 /-- The identification of the homology of the Bott complex with the direct sum of the homologies of
 the components, when every pushforward vanishes, is the inverse of the inclusion of the band of
 all components, followed by the splitting of that band
-(`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`), the homology of each component
-(`TauCeti.BottChainData.componentComplexHomologyIso`) and the reindexing of the components. -/
+({name}`TauCeti.BottChainData.homologyComplexOnIsoBiproduct`), the homology of each component
+({name}`TauCeti.BottChainData.componentComplexHomologyIso`) and the reindexing of the components. -/
 theorem homologyIsoBiproductOfForallPushforwardEqZero_def (n : ℤ) :
     B.homologyIsoBiproductOfForallPushforwardEqZero hboundary hpushforward h n =
       haveI := B.isIso_chainComplexOnι_of_forall (fun _ ↦ (0 : ℝ) ∈ univ)

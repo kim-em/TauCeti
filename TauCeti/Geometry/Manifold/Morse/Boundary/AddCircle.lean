@@ -7,17 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 public import TauCeti.Geometry.Manifold.Orientation.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory signs of Morse functions on the circle
 
-On the circle `AddCircle p`, oriented by `AddCircle.orientation p`, the sign of a trajectory from a
-critical point of index `1` to one of index `0` is read off the derivative of the function at any
-point of the trajectory (`TauCeti.IsAdaptedPseudoGradient.trajectorySign_coe_of_mvfderiv_eq`):
-if the differential at the class of `t` is multiplication by `d`, the tangent line being read as
-`ℝ` through the local real lifts, the sign is `ε η sgn d`, where `ε` is the fundamental sign of the
-source for the positive orientation of the circle and `η` the augmentation sign of the target.
-This is `fundamentalSign_mul_trajectorySign_of_finrank_eq_one` for the positive tangent vector `1`.
+On the circle {name}`AddCircle` $`p`, oriented by {forward}`AddCircle.orientation` of $`p`, the sign
+of a trajectory from a critical point of index $`1` to one of index $`0` is read off the derivative
+of the function at any point of the trajectory
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_coe_of_mvfderiv_eq`): if the differential
+at the class of $`t` is multiplication by $`d`, the tangent line being read as $`\mathbb{R}` through
+the local real lifts, the sign is $`\varepsilon \eta \operatorname{sgn} d`, where $`\varepsilon` is
+the fundamental sign of the source for the positive orientation of the circle and $`\eta` the
+augmentation sign of the target. This is
+{name (full := TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_trajectorySign_of_finrank_eq_one)}`fundamentalSign_mul_trajectorySign_of_finrank_eq_one`
+for the positive tangent vector $`1`.
 -/
 
 public section
@@ -32,11 +38,13 @@ namespace IsAdaptedPseudoGradient
 variable {p : ℝ} [Fact (0 < p)] {f : AddCircle p → ℝ}
   {X : (x : AddCircle p) → TangentSpace 𝓘(ℝ) x} (hX : IsAdaptedPseudoGradient f X)
 
-/-- **The sign of a trajectory on the circle.** Let `a` and `b` be critical points of a Morse
-function `f` on `AddCircle p` with `ind a = ind b + 1`, and let the class of `t` lie on a
-trajectory from `a` to `b`. If the differential of `f` there is multiplication by `d`, the sign of
-the trajectory is `ε η sgn d`, where `ε` is the fundamental sign of `a` for the positive
-orientation of the circle and `η` the augmentation sign of `b`. -/
+/-- *The sign of a trajectory on the circle.* Let {lean}`a` and {lean}`b` be critical points of a
+Morse function {lean}`f` on {lean}`AddCircle p` with
+$`\operatorname{ind}(a) = \operatorname{ind}(b) + 1`, and let the class of {lean}`t` lie on a
+trajectory from {lean}`a` to {lean}`b`. If the differential of {lean}`f` there is multiplication by
+{lean}`d`, the sign of the trajectory is $`\varepsilon \eta \operatorname{sgn} d`, where
+$`\varepsilon` is the fundamental sign of {lean}`a` for the positive orientation of the circle and
+$`\eta` the augmentation sign of {lean}`b`. -/
 theorem trajectorySign_coe_of_mvfderiv_eq (hf : IsMorse 𝓘(ℝ) f) (𝔬 : MorseOrientation f X)
     {a b : criticalPoints 𝓘(ℝ) f}
     (hab : manifoldMorseIndex 𝓘(ℝ) f a = manifoldMorseIndex 𝓘(ℝ) f b + 1) {t d : ℝ}

@@ -15,7 +15,7 @@ set_option doc.verso true
 # Where the derivative of a map into a manifold vanishes, read in a chart
 
 Let $`f : F \to M` be a map from a normed space into a manifold. In an extended chart whose source
-contains `f x`, the derivative of the coordinate expression
+contains $`f(x)`, the derivative of the coordinate expression
 $`\operatorname{extChartAt}(I, \alpha) \circ f` is the manifold derivative of $`f` followed by the
 invertible derivative of the chart ({name}`ContinuousAt.fderiv_extChartAt_comp_apply`), so the two
 vanish on the same vectors ({forward}`ContinuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff`). The

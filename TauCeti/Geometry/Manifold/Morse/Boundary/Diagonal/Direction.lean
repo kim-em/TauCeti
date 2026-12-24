@@ -8,88 +8,102 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken
 import TauCeti.Analysis.Normed.Operator.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direction of the orientation at the broken ends of a one-dimensional Y-slice
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them, linear in Morse charts and forming a
-Morse–Smale triple, and `p`, `q`, `r` critical points of `f₀`, `f₁`, `f₂` with
-`ind p = ind q + ind r + 1`. The Y-slice `S = W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` is
-one-dimensional, oriented at each of its points by
-`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`, and its arcs end at Y-flow lines broken
-at the root, at the first leaf or at the second leaf. The chain-map identity of the integral Morse
-diagonal, and with it the Leibniz rule of the integral Morse cup product, compares the signs of
-these broken Y-flow lines with the direction in which the orientation of the arcs points at them:
-towards the broken Y-flow line or away from it. The sign criteria of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
-`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken` evaluate a derivative at the broken
-Y-flow line itself. This file reads them at the points of `S` near it instead: near each broken
-Y-flow line, the orientation is the one along which a function read through the flow increases,
-up to the sign of the broken Y-flow line. It is the Y-slice analogue of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction`, which does the same for the
-intersections of a Morse–Smale pair.
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them, linear in Morse charts and forming a
+Morse–Smale triple, and $`p`, $`q`, $`r` critical points of $`f_0`, $`f_1`, $`f_2` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(r) + 1`. The Y-slice
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` is one-dimensional, oriented at each of its
+points by {name}`TauCeti.IsAdaptedPseudoGradient.morseYSliceOrientation`, and its arcs end at Y-flow
+lines broken at the root, at the first leaf or at the second leaf. The chain-map identity of the
+integral Morse diagonal, and with it the Leibniz rule of the integral Morse cup product, compares
+the signs of these broken Y-flow lines with the direction in which the orientation of the arcs
+points at them: towards the broken Y-flow line or away from it. The sign criteria of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.RootBroken` and
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.LeafBroken` evaluate a derivative at the
+broken Y-flow line itself. This file reads them at the points of $`S` near it instead: near each
+broken Y-flow line, the orientation is the one along which a function read through the flow
+increases, up to the sign of the broken Y-flow line. It is the Y-slice analogue of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction`, which does the same for
+the intersections of a Morse–Smale pair.
 
-**At the root.** Near a Y-flow line broken at the root, through a point `y₀` of a trajectory of `X₀`
-from `p` to `a` and a point `z₀` of the rigid Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the
-points `w` of `S` tending to `z₀` lie on `X₀`-orbits passing near `y₀`: `Φ_{-T} w` tends to `y₀` for
-times `T`, `Φ` being the flow of `X₀`, and these times tend to `+∞`
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`, since `Φ_{-T} w`
-tends to `y₀ ∈ W^s_{X₀}(a)` and `w` to `z₀ ∈ W^u_{X₀}(a)`). At such a point `w`, the derivative of
-`f₀ ∘ Φ_{-T}` along a positively oriented tangent vector of `S` has the sign of `ε(y₀) ε(z₀)`, where
-`ε(y₀)` is the sign of the trajectory and `ε(z₀)` that of the rigid Y-flow line
-(`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). Since `f₀` decreases along the orbits of `X₀`, a point `x`
-crosses the level of `f₀ (Φ_{-T} w)` later than `w` exactly when `f₀ (Φ_{-T} x)` lies above that
-level (`Flow.lt_levelCrossingTime_iff`), so the orientation points towards later crossing times,
-away from the broken Y-flow line, exactly when `ε(y₀) ε(z₀) = 1`.
+*At the root.* Near a Y-flow line broken at the root, through a point $`y_0` of a trajectory of
+$`X_0` from $`p` to $`a` and a point $`z_0` of the rigid Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the points $`w` of $`S` tending to $`z_0` lie
+on $`X_0`-orbits passing near $`y_0`: $`\Phi_{-T} w` tends to $`y_0` for times $`T`, $`\Phi` being
+the flow of $`X_0`, and these times tend to $`+\infty`
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`, since
+$`\Phi_{-T} w` tends to $`y_0 \in W^s_{X_0}(a)` and $`w` to $`z_0 \in W^u_{X_0}(a)`). At such a
+point $`w`, the derivative of $`f_0 \circ \Phi_{-T}` along a positively oriented tangent vector of
+$`S` has the sign of $`\varepsilon(y_0) \varepsilon(z_0)`, where $`\varepsilon(y_0)` is the sign of
+the trajectory and $`\varepsilon(z_0)` that of the rigid Y-flow line
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). Since $`f_0` decreases along the orbits
+of $`X_0`, a point $`x` crosses the level of $`f_0 (\Phi_{-T} w)` later than $`w` exactly when
+$`f_0 (\Phi_{-T} x)` lies above that level ({name}`Flow.lt_levelCrossingTime_iff`), so the
+orientation points towards later crossing times, away from the broken Y-flow line, exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) = 1`.
 
-**At the leaves.** Near a Y-flow line broken at the first leaf, through a point `y₀` of the rigid
-Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(r)` and a point `z₀` of a trajectory of `X₁` from `b`
-to `q`, the points `w` of `S` tending to `y₀` reach points tending to `z₀` along their `X₁`-orbits,
-at times `T` which tend to `+∞` by the same lemma for `X₁`. The derivative of `f₁ ∘ Ψ_T`, for the
-flow `Ψ` of `X₁`, along a positively oriented tangent vector of `S` has the sign of `ε(y₀) ε(z₀)`,
-where now `ε(y₀)` is the sign of the rigid Y-flow line and `ε(z₀)` that of the trajectory
-(`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken`, in the same
-namespace). So the orientation points towards later crossing times, towards the broken Y-flow line,
-exactly when `ε(y₀) ε(z₀) = 1`. At the second leaf the same holds for the flow of `X₂` and a
-trajectory of `X₂` from `c` to `r`, with the Koszul sign `(-1) ^ ind q` in front
-(`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken`, in the same
-namespace).
+*At the leaves.* Near a Y-flow line broken at the first leaf, through a point $`y_0` of the rigid
+Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(b) \cap W^s_{X_2}(r)` and a point $`z_0` of a trajectory of
+$`X_1` from $`b` to $`q`, the points $`w` of $`S` tending to $`y_0` reach points tending to $`z_0`
+along their $`X_1`-orbits, at times $`T` which tend to $`+\infty` by the same lemma for $`X_1`. The
+derivative of $`f_1 \circ \Psi_T`, for the flow $`\Psi` of $`X_1`, along a positively oriented
+tangent vector of $`S` has the sign of $`\varepsilon(y_0) \varepsilon(z_0)`, where now
+$`\varepsilon(y_0)` is the sign of the rigid Y-flow line and $`\varepsilon(z_0)` that of the
+trajectory
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken`,
+in the same namespace). So the orientation points towards later crossing times, towards the broken
+Y-flow line, exactly when $`\varepsilon(y_0) \varepsilon(z_0) = 1`. At the second leaf the same
+holds for the flow of $`X_2` and a trajectory of $`X_2` from $`c` to $`r`, with the Koszul sign
+$`(-1)^{\operatorname{ind}(q)}` in front
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken`,
+in the same namespace).
 
 The proofs compare the derivatives with their limits, as in the pair case. Read back along the flow,
-the derivative of `f₀ ∘ Φ_{-T}` along the unstable frame at `w` is `e^{-T}` times the derivative of
-`f₀` along the unstable frame at `Φ_{-T} w`, which tends to `df₀_{y₀} ∘ F_p(y₀)`
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_neg_comp_unstableFrame`). At
-the first leaf, by the λ-lemma on frames
-(`tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`), the derivatives of `f₁ ∘ Ψ_T` along the unstable frame, rescaled
-by `e^{-T}`, tend to `df₁_{z₀} ∘ F_b(z₀) ∘ C_{pb}(y₀)`; at the second leaf symmetrically. On a
-vector spanning the kernel of the limit of the comparison maps these limits do not vanish (in the
-same namespace, `mvfderiv_unstableFrame_ne_zero_of_rootBroken`,
-`mvfderiv_unstableFrame_pairComparison_ne_zero_of_firstLeafBroken` and
-`mvfderiv_unstableFrame_pairComparison_ne_zero_of_secondLeafBroken`), because the comparison maps of
-the trajectory and of the rigid Y-flow line are isomorphisms. So the derivatives eventually have the
-sign of the limit (`TauCeti.eventually_pos_mul_apply_iff_of_tendsto_smul`), which is the one of the
-sign criteria at the broken Y-flow lines.
+the derivative of $`f_0 \circ \Phi_{-T}` along the unstable frame at $`w` is $`e^{-T}` times the
+derivative of $`f_0` along the unstable frame at $`\Phi_{-T} w`, which tends to
+$`{df_0}_{y_0} \circ F_p(y_0)`
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_neg_comp_unstableFrame`).
+At the first leaf, by the λ-lemma on frames
+({name (full := TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken)}`tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), the derivatives of $`f_1 \circ \Psi_T`
+along the unstable frame, rescaled by $`e^{-T}`, tend to
+$`{df_1}_{z_0} \circ F_b(z_0) \circ C_{pb}(y_0)`; at the second leaf symmetrically. On a vector
+spanning the kernel of the limit of the comparison maps these limits do not vanish (in the same
+namespace,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.mvfderiv_unstableFrame_ne_zero_of_rootBroken)}`mvfderiv_unstableFrame_ne_zero_of_rootBroken`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.mvfderiv_unstableFrame_pairComparison_ne_zero_of_firstLeafBroken)}`mvfderiv_unstableFrame_pairComparison_ne_zero_of_firstLeafBroken`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.mvfderiv_unstableFrame_pairComparison_ne_zero_of_secondLeafBroken)}`mvfderiv_unstableFrame_pairComparison_ne_zero_of_secondLeafBroken`),
+because the comparison maps of the trajectory and of the rigid Y-flow line are isomorphisms. So the
+derivatives eventually have the sign of the limit
+({name}`TauCeti.eventually_pos_mul_apply_iff_of_tendsto_smul`), which is the one of the sign
+criteria at the broken Y-flow lines.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken`: near a Y-flow
-  line broken at the root, the orientation of the Y-slice is the one along which `f₀ ∘ Φ_{-T}`
-  increases exactly when `ε(y₀) ε(z₀) = 1`.
-* `eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken`: near a Y-flow
-  line broken at the first leaf, it is the one along which `f₁ ∘ Ψ_T` increases exactly when
-  `ε(y₀) ε(z₀) = 1`.
-* `eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken`: near a Y-flow
-  line broken at the second leaf, it is the one along which `f₂ ∘ Ψ_T` increases exactly when
-  `(-1) ^ ind q ε(y₀) ε(z₀) = 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken`:
+  near a Y-flow line broken at the root, the orientation of the Y-slice is the one along which
+  $`f_0 \circ \Phi_{-T}` increases exactly when $`\varepsilon(y_0) \varepsilon(z_0) = 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken`:
+  near a Y-flow line broken at the first leaf, it is the one along which $`f_1 \circ \Psi_T`
+  increases exactly when $`\varepsilon(y_0) \varepsilon(z_0) = 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken)}`eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken`:
+  near a Y-flow line broken at the second leaf, it is the one along which $`f_2 \circ \Psi_T`
+  increases exactly when $`(-1)^{\operatorname{ind}(q)} \varepsilon(y_0) \varepsilon(z_0) = 1`.
 
 ## References
 
-* S. Mescher, *Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology*,
+* S. Mescher, _Perturbed gradient flow trees and A∞-algebra structures in Morse cohomology_,
   [arXiv:1611.07916](https://arxiv.org/abs/1611.07916), §§1–5 and Appendix A (Y-flow lines, the
   boundary of their one-dimensional moduli spaces and its orientation).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -134,12 +148,14 @@ variable {a : M} {φa : MorseChart E f₀ a}
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφa hφq hφr
 
-/-- **The derivative of `f₀` on the limiting kernel at the root does not vanish.** For
-`ind p = ind a + 1` and `ind a = ind q + ind r`, at points `y₀` of a trajectory of `X₀` from `p` to
-`a` and `z₀` of the rigid Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, the derivative of
-`f₀` at `y₀` does not vanish on the unstable frame of a nonzero vector `g` of the kernel of the
-limit `C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)` of the comparison maps: `C_{pa}(y₀) g` is
-`(df₀ (F_p g), 0)`, and `C_{pa}(y₀)` is injective. -/
+/-- *The derivative of {lean}`f₀` on the limiting kernel at the root does not vanish.* For
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)`, at points {lean}`y₀` of a
+trajectory of {lean}`X₀` from {lean}`p` to {lean}`a` and {lean}`z₀` of the rigid Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, the derivative of {lean}`f₀` at {lean}`y₀` does
+not vanish on the unstable frame of a nonzero vector {lean}`g` of the kernel of the limit
+$`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)` of the comparison maps: $`C_{pa}(y_0) g`
+is $`(df_0(F_p(g)), 0)`, and $`C_{pa}(y_0)` is injective. -/
 theorem mvfderiv_unstableFrame_ne_zero_of_rootBroken (h₀ : hX₀.IsMorseSmale)
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -159,18 +175,22 @@ theorem mvfderiv_unstableFrame_ne_zero_of_rootBroken (h₀ : hX₀.IsMorseSmale)
   rw [map_zero]
   exact Prod.ext (by rw [trajectoryComparison_apply]; exact h0) h2
 
-/-- **The orientation of a Y-slice near a Y-flow line broken at the root, read through the
-flow.** Let `X₀` be Morse–Smale, forming a Morse–Smale triple with `X₁` and `X₂`, and `p`, `a`
-critical points of `f₀`, `q` of `f₁` and `r` of `f₂` with `ind p = ind a + 1` and
-`ind a = ind q + ind r`. Let `y₀` be a point of a trajectory of `X₀` from `p` to `a`, `z₀` a point
-of the rigid Y-slice `W^u_{X₀}(a) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)`, and `wₙ` points of the
-one-dimensional Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending to `z₀` with
-`Φ_{-Tₙ} wₙ → y₀` for times `Tₙ → ∞` and the flow `Φ` of `X₀`. Let `vₙ ∈ Vp` tend to a vector
-spanning the kernel of the limit `C_{a,qr}(z₀) ∘ snd ∘ C_{pa}(y₀)`. Then eventually, whenever `vₙ`
-spans the tangent line of the Y-slice at `wₙ`, read through the unstable frame, it is positive for
-the orientation of the Y-slice exactly when `ε(y₀) ε(z₀) d(f₀ ∘ Φ_{-Tₙ})_{wₙ} (F_p vₙ) > 0`, where
-`ε(y₀)` is the sign of the trajectory, `ε(z₀)` that of the rigid Y-flow line, and `F_p` the
-unstable frame of `W^u_{X₀}(p)` at `wₙ`. -/
+/-- *The orientation of a Y-slice near a Y-flow line broken at the root, read through the flow.* Let
+{lean}`X₀` be Morse–Smale, forming a Morse–Smale triple with {lean}`X₁` and {lean}`X₂`, and
+{lean}`p`, {lean}`a` critical points of {lean}`f₀`, {lean}`q` of {lean}`f₁` and {lean}`r` of
+{lean}`f₂` with $`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(q) + \operatorname{ind}(r)`. Let {lean}`y₀` be a point
+of a trajectory of {lean}`X₀` from {lean}`p` to {lean}`a`, {lean}`z₀` a point of the rigid Y-slice
+$`W^u_{X_0}(a) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)`, and $`w_n` points of the one-dimensional
+Y-slice $`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to {lean}`z₀` with
+$`\Phi_{-T_n} w_n \to y_0` for times $`T_n \to \infty` and the flow $`\Phi` of {lean}`X₀`. Let
+$`v_n \in V_p` tend to a vector spanning the kernel of the limit
+$`C_{a,qr}(z_0) \circ \operatorname{snd} \circ C_{pa}(y_0)`. Then eventually, whenever $`v_n` spans
+the tangent line of the Y-slice at $`w_n`, read through the unstable frame, it is positive for the
+orientation of the Y-slice exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) d(f_0 \circ \Phi_{-T_n})_{w_n} (F_p v_n) > 0`, where
+$`\varepsilon(y_0)` is the sign of the trajectory, $`\varepsilon(z_0)` that of the rigid Y-flow
+line, and $`F_p` the unstable frame of $`W^u_{X_0}(p)` at $`w_n`. -/
 theorem eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_neg_of_rootBroken
     (h₀ : hX₀.IsMorseSmale) (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -235,14 +255,16 @@ variable {b : M} {φb : MorseChart E f₁ b}
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφb hφq hφr
 
-/-- **The derivative of `f₁` on the limiting kernel at the first leaf does not vanish.** For
-`ind p = ind b + ind r` and `ind b = ind q + 1`, at points `y₀` of the rigid Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(r)` and `z₀` of a trajectory of `X₁` from `b` to `q`, the
-derivative of `f₁` at `z₀` does not vanish on the unstable frame of `W^u_{X₁}(b)` applied to
-`C_{pb}(y₀) e`, for a nonzero vector `e` of the kernel of the limit of the comparison maps, the
-pair of `snd ∘ C_{bq}(z₀) ∘ C_{pb}(y₀)` and `C_{pr}(y₀)`: otherwise `C_{bq}(z₀) (C_{pb}(y₀) e)`
-vanishes, and both the comparison map of the trajectory and that of the rigid Y-flow line are
-injective. -/
+/-- *The derivative of {lean}`f₁` on the limiting kernel at the first leaf does not vanish.* For
+$`\operatorname{ind}(p) = \operatorname{ind}(b) + \operatorname{ind}(r)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(q) + 1`, at points {lean}`y₀` of the rigid Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b) \cap W^s_{X_2}(r)` and {lean}`z₀` of a trajectory of {lean}`X₁`
+from {lean}`b` to {lean}`q`, the derivative of {lean}`f₁` at {lean}`z₀` does not vanish on the
+unstable frame of $`W^u_{X_1}(b)` applied to $`C_{pb}(y_0) e`, for a nonzero vector {lean}`e` of the
+kernel of the limit of the comparison maps, the pair of
+$`\operatorname{snd} \circ C_{bq}(z_0) \circ C_{pb}(y_0)` and $`C_{pr}(y_0)`: otherwise
+$`C_{bq}(z_0) (C_{pb}(y_0) e)` vanishes, and both the comparison map of the trajectory and that of
+the rigid Y-flow line are injective. -/
 theorem mvfderiv_unstableFrame_pairComparison_ne_zero_of_firstLeafBroken (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpbr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p =
@@ -267,19 +289,22 @@ theorem mvfderiv_unstableFrame_pairComparison_ne_zero_of_firstLeafBroken (h₁ :
   rw [map_zero, morseYComparison_eq_prod, ContinuousLinearMap.prod_apply, hb, hker.2,
     Prod.mk_zero_zero]
 
-/-- **The orientation of a Y-slice near a Y-flow line broken at the first leaf, read through the
-flow.** Let `X₁` be Morse–Smale, forming a Morse–Smale triple with `X₀` and `X₂`, and `p` a
-critical point of `f₀`, `b`, `q` of `f₁` and `r` of `f₂` with `ind p = ind b + ind r` and
-`ind b = ind q + 1`. Let `y₀` be a point of the rigid Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b) ∩ W^s_{X₂}(r)`, `z₀` a point of a trajectory of `X₁` from `b` to `q`,
-and `wₙ` points of the one-dimensional Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending
-to `y₀` with `Ψ_{Tₙ} wₙ → z₀` for times `Tₙ → ∞` and the flow `Ψ` of `X₁`. Let `vₙ ∈ Vp` tend to a
-vector spanning the kernel of the limit of the comparison maps, the pair of
-`snd ∘ C_{bq}(z₀) ∘ C_{pb}(y₀)` and `C_{pr}(y₀)`. Then eventually, whenever `vₙ` spans the tangent
-line of the Y-slice at `wₙ`, read through the unstable frame, it is positive for the orientation
-of the Y-slice exactly when `ε(y₀) ε(z₀) d(f₁ ∘ Ψ_{Tₙ})_{wₙ} (F_p vₙ) > 0`, where `ε(y₀)` is the
-sign of the rigid Y-flow line, `ε(z₀)` that of the trajectory, and `F_p` the unstable frame of
-`W^u_{X₀}(p)` at `wₙ`. -/
+/-- *The orientation of a Y-slice near a Y-flow line broken at the first leaf, read through the
+flow.* Let {lean}`X₁` be Morse–Smale, forming a Morse–Smale triple with {lean}`X₀` and {lean}`X₂`,
+and {lean}`p` a critical point of {lean}`f₀`, {lean}`b`, {lean}`q` of {lean}`f₁` and {lean}`r` of
+{lean}`f₂` with $`\operatorname{ind}(p) = \operatorname{ind}(b) + \operatorname{ind}(r)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(q) + 1`. Let {lean}`y₀` be a point of the rigid Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b) \cap W^s_{X_2}(r)`, {lean}`z₀` a point of a trajectory of
+{lean}`X₁` from {lean}`b` to {lean}`q`, and $`w_n` points of the one-dimensional Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to {lean}`y₀` with
+$`\Psi_{T_n} w_n \to z_0` for times $`T_n \to \infty` and the flow $`\Psi` of {lean}`X₁`. Let
+$`v_n \in V_p` tend to a vector spanning the kernel of the limit of the comparison maps, the pair of
+$`\operatorname{snd} \circ C_{bq}(z_0) \circ C_{pb}(y_0)` and $`C_{pr}(y_0)`. Then eventually,
+whenever $`v_n` spans the tangent line of the Y-slice at $`w_n`, read through the unstable frame, it
+is positive for the orientation of the Y-slice exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) d(f_1 \circ \Psi_{T_n})_{w_n} (F_p v_n) > 0`, where
+$`\varepsilon(y_0)` is the sign of the rigid Y-flow line, $`\varepsilon(z_0)` that of the
+trajectory, and $`F_p` the unstable frame of $`W^u_{X_0}(p)` at $`w_n`. -/
 theorem eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_firstLeafBroken
     (h₁ : hX₁.IsMorseSmale) (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -347,12 +372,14 @@ variable {c : M} {φc : MorseChart E f₂ c}
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφq hφc hφr
 
-/-- **The derivative of `f₂` on the limiting kernel at the second leaf does not vanish.** For
-`ind p = ind q + ind c` and `ind c = ind r + 1`, at points `y₀` of the rigid Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(c)` and `z₀` of a trajectory of `X₂` from `c` to `r`, the
-derivative of `f₂` at `z₀` does not vanish on the unstable frame of `W^u_{X₂}(c)` applied to
-`C_{pc}(y₀) e`, for a nonzero vector `e` of the kernel of the limit of the comparison maps, the
-pair of `C_{pq}(y₀)` and `snd ∘ C_{cr}(z₀) ∘ C_{pc}(y₀)`: otherwise `C_{cr}(z₀) (C_{pc}(y₀) e)`
+/-- *The derivative of {lean}`f₂` on the limiting kernel at the second leaf does not vanish.* For
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(c)` and
+$`\operatorname{ind}(c) = \operatorname{ind}(r) + 1`, at points {lean}`y₀` of the rigid Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(c)` and {lean}`z₀` of a trajectory of {lean}`X₂`
+from {lean}`c` to {lean}`r`, the derivative of {lean}`f₂` at {lean}`z₀` does not vanish on the
+unstable frame of $`W^u_{X_2}(c)` applied to $`C_{pc}(y_0) e`, for a nonzero vector {lean}`e` of the
+kernel of the limit of the comparison maps, the pair of $`C_{pq}(y_0)` and
+$`\operatorname{snd} \circ C_{cr}(z_0) \circ C_{pc}(y_0)`: otherwise $`C_{cr}(z_0) (C_{pc}(y_0) e)`
 vanishes, and both the comparison map of the trajectory and that of the rigid Y-flow line are
 injective. -/
 theorem mvfderiv_unstableFrame_pairComparison_ne_zero_of_secondLeafBroken
@@ -380,19 +407,22 @@ theorem mvfderiv_unstableFrame_pairComparison_ne_zero_of_secondLeafBroken
   rw [map_zero, morseYComparison_eq_prod, ContinuousLinearMap.prod_apply, hc, hker.1,
     Prod.mk_zero_zero]
 
-/-- **The orientation of a Y-slice near a Y-flow line broken at the second leaf, read through the
-flow.** Let `X₂` be Morse–Smale, forming a Morse–Smale triple with `X₀` and `X₁`, and `p` a
-critical point of `f₀`, `q` of `f₁` and `c`, `r` of `f₂` with `ind p = ind q + ind c` and
-`ind c = ind r + 1`. Let `y₀` be a point of the rigid Y-slice
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(c)`, `z₀` a point of a trajectory of `X₂` from `c` to `r`,
-and `wₙ` points of the one-dimensional Y-slice `W^u_{X₀}(p) ∩ W^s_{X₁}(q) ∩ W^s_{X₂}(r)` tending
-to `y₀` with `Ψ_{Tₙ} wₙ → z₀` for times `Tₙ → ∞` and the flow `Ψ` of `X₂`. Let `vₙ ∈ Vp` tend to a
-vector spanning the kernel of the limit of the comparison maps, the pair of `C_{pq}(y₀)` and
-`snd ∘ C_{cr}(z₀) ∘ C_{pc}(y₀)`. Then eventually, whenever `vₙ` spans the tangent line of the
-Y-slice at `wₙ`, read through the unstable frame, it is positive for the orientation of the
-Y-slice exactly when `(-1) ^ ind q ε(y₀) ε(z₀) d(f₂ ∘ Ψ_{Tₙ})_{wₙ} (F_p vₙ) > 0`, where `ε(y₀)`
-is the sign of the rigid Y-flow line, `ε(z₀)` that of the trajectory, and `F_p` the unstable frame
-of `W^u_{X₀}(p)` at `wₙ`. -/
+/-- *The orientation of a Y-slice near a Y-flow line broken at the second leaf, read through the
+flow.* Let {lean}`X₂` be Morse–Smale, forming a Morse–Smale triple with {lean}`X₀` and {lean}`X₁`,
+and {lean}`p` a critical point of {lean}`f₀`, {lean}`q` of {lean}`f₁` and {lean}`c`, {lean}`r` of
+{lean}`f₂` with $`\operatorname{ind}(p) = \operatorname{ind}(q) + \operatorname{ind}(c)` and
+$`\operatorname{ind}(c) = \operatorname{ind}(r) + 1`. Let {lean}`y₀` be a point of the rigid Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(c)`, {lean}`z₀` a point of a trajectory of
+{lean}`X₂` from {lean}`c` to {lean}`r`, and $`w_n` points of the one-dimensional Y-slice
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q) \cap W^s_{X_2}(r)` tending to {lean}`y₀` with
+$`\Psi_{T_n} w_n \to z_0` for times $`T_n \to \infty` and the flow $`\Psi` of {lean}`X₂`. Let
+$`v_n \in V_p` tend to a vector spanning the kernel of the limit of the comparison maps, the pair of
+$`C_{pq}(y_0)` and $`\operatorname{snd} \circ C_{cr}(z_0) \circ C_{pc}(y_0)`. Then eventually,
+whenever $`v_n` spans the tangent line of the Y-slice at $`w_n`, read through the unstable frame, it
+is positive for the orientation of the Y-slice exactly when
+$`(-1)^{\operatorname{ind}(q)} \varepsilon(y_0) \varepsilon(z_0) d(f_2 \circ \Psi_{T_n})_{w_n} (F_p v_n) > 0`,
+where $`\varepsilon(y_0)` is the sign of the rigid Y-flow line, $`\varepsilon(z_0)` that of the
+trajectory, and $`F_p` the unstable frame of $`W^u_{X_0}(p)` at $`w_n`. -/
 theorem eventually_morseYSliceOrientation_eq_iff_mvfderiv_comp_flow_of_secondLeafBroken
     (h₂ : hX₂.IsMorseSmale) (h : IsMorseSmaleTriple hX₀ hX₁ hX₂) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₂ : IsMorse 𝓘(ℝ, E) f₂)

@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 
+set_option doc.verso true
+
 /-!
 # Restricting scalars in boundaryless models
 
@@ -15,11 +17,11 @@ A boundaryless model can be regarded over a smaller scalar field without changin
 coordinate maps or the carrier of its charts. This operation commutes with binary and finite
 products, so the product comparison requires no new atlas.
 
-The construction uses Mathlib's `ModelWithCorners.ofTargetUniv`; no scalar structure is
+The construction uses Mathlib's {name}`ModelWithCorners.ofTargetUniv`; no scalar structure is
 replaced on the model vector space.
 
-For the underlying real model of a complex manifold, see Huybrechts, *Complex Geometry*,
-Chapter 1, and Kobayashi--Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
+For the underlying real model of a complex manifold, see Huybrechts, _Complex Geometry_,
+Chapter 1, and Kobayashi--Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
 -/
 
 public section

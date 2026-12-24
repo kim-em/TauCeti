@@ -22,13 +22,14 @@ Let $`F : \mathbb{R} \to \mathbb{R} \to M` be a two-parameter family of curves,
 $`\sigma : \mathbb{R} \to M` a curve with $`\sigma 0 = F 0 a`,
 $`\psi = \operatorname{extChartAt}(I, x_0)` an extended chart and
 $`\beta : \mathbb{R} \to \mathbb{R}` a profile. The *chart endpoint correction*
-`TauCeti.Manifold.chartEndpointCorrection I F σ a x₀ β` is the family equal to `F s t` where
-$`\beta t = 0` and to `ψ⁻¹ (ψ (F s t) + β t • (ψ (σ s) - ψ (F s a)))` elsewhere; the two agree where
-`F s t` lies in the chart. Its central curve is `F 0` when the central curve lies in the chart on
-the support of $`\beta`, and when $`\beta a = 1` its curve at $`s` passes through $`\sigma s` at
-$`a` whenever $`\sigma s` lies in the chart. On a manifold without boundary it is as regular as
-$`F`, $`\sigma` and $`\beta` along the central curve. If the velocity of $`\sigma` at $`0` is the
-variation field of $`F` at $`a`, the correction has the same variation field as $`F`.
+$`\operatorname{chartEndpointCorrection}(I, F, \sigma, a, x_0, \beta)` is the family equal to
+$`F(s, t)` where $`\beta t = 0` and to
+$`\psi^{-1}(\psi(F(s, t)) + \beta(t) \cdot (\psi(\sigma(s)) - \psi(F(s, a))))` elsewhere; the two
+agree where $`F(s, t)` lies in the chart. Its central curve is $`F(0)` when the central curve lies
+in the chart on the support of $`\beta`, and when $`\beta a = 1` its curve at $`s` passes through
+$`\sigma s` at $`a` whenever $`\sigma s` lies in the chart. On a manifold without boundary it is as
+regular as $`F`, $`\sigma` and $`\beta` along the central curve. If the velocity of $`\sigma` at
+$`0` is the variation field of $`F` at $`a`, the correction has the same variation field as $`F`.
 
 Applied to the constant family at a curve $`\gamma`, with a bump profile around $`a` vanishing at
 $`b \ne a`, this realizes every curve $`\sigma` through $`\gamma a` as the moving endpoint at $`a`
@@ -44,11 +45,11 @@ diffeomorphism $`e` onto an open subset of a real normed space identifies $`D` w
 under translation by a convex cone, for instance a translated convex cone or a half-space near a
 corner or a smooth boundary point of $`D`, the endpoint variations of
 {name}`TauCeti.exists_contDiffAt_endpointVariation_of_add_mem` read through $`e` give variations of
-a curve $`\gamma` in `D ∩ e.source` with prescribed moving endpoint $`\sigma` at $`a` and fixed
-endpoint at $`b \ne a`. Given a filter $`l \le \mathcal{N} 0`, such as $`\mathcal{N}[\ge] 0`, along
-which the displacement `e (σ s) - e (σ 0)` of the endpoint lies in the cone, the curves of the
-variation lie in $`D` for all $`s` eventually along $`l`. These are the competitors of a curve
-constrained to $`D`.
+a curve $`\gamma` in $`D \cap \operatorname{source}(e)` with prescribed moving endpoint $`\sigma` at
+$`a` and fixed endpoint at $`b \ne a`. Given a filter $`l \le \mathcal{N} 0`, such as
+$`\mathcal{N}[\ge] 0`, along which the displacement $`e(\sigma(s)) - e(\sigma(0))` of the endpoint
+lies in the cone, the curves of the variation lie in $`D` for all $`s` eventually along $`l`. These
+are the competitors of a curve constrained to $`D`.
 
 ## Main definitions and results
 
@@ -93,10 +94,11 @@ variable
 
 variable (I) in
 /-- The correction of the family {lean}`F` which, in the extended chart $`\psi` at {lean}`x₀`, moves
-{lean}`F s t` by {lean}`β t` times the displacement `ψ (σ s) - ψ (F s a)` of the value {lean}`F s a`
-at {lean}`a` to {lean}`σ s`. It is defined piecewise: where {lean}`β t = 0` it is {lean}`F s t`, and
-elsewhere it is `ψ⁻¹ (ψ (F s t) + β t • (ψ (σ s) - ψ (F s a)))`. The two descriptions agree where
-{lean}`F s t` lies in the chart ({forward}`chartEndpointCorrection_eq_chart`). -/
+{lean}`F s t` by {lean}`β t` times the displacement $`\psi(\sigma(s)) - \psi(F(s, a))` of the value
+{lean}`F s a` at {lean}`a` to {lean}`σ s`. It is defined piecewise: where {lean}`β t = 0` it is
+{lean}`F s t`, and elsewhere it is
+$`\psi^{-1}(\psi(F(s, t)) + \beta(t) \cdot (\psi(\sigma(s)) - \psi(F(s, a))))`. The two descriptions
+agree where {lean}`F s t` lies in the chart ({forward}`chartEndpointCorrection_eq_chart`). -/
 def chartEndpointCorrection (F : ℝ → ℝ → M) (σ : ℝ → M) (a : ℝ) (x₀ : M) (β : ℝ → ℝ)
     (s t : ℝ) : M :=
   if β t = 0 then F s t else (extChartAt I x₀).symm
@@ -241,7 +243,7 @@ theorem variationField_chartEndpointCorrection [IsManifold I 1 M] {t : ℝ}
 /-- *Correcting the moving endpoint of a variation.* On a $`C^n` manifold without boundary, let
 {lean}`F 0` be continuous at {lean}`a`, let the slice $`s \mapsto F s a` and {lean}`σ` be $`C^n` at
 $`0`, and assume {lean}`σ 0 = F 0 a` and $`a \ne b`. There is a family with the same central curve,
-whose curves pass through $`\sigma s` at {lean}`a` for $`s` near $`0` and through `F s b` at
+whose curves pass through $`\sigma s` at {lean}`a` for $`s` near $`0` and through $`F(s, b)` at
 {lean}`b`. It preserves joint $`C^n` regularity at each $`(0, t)`. If $`1 \le n` and the endpoint
 velocities match, it also preserves the variation field at every parameter where the original
 transverse curve is differentiable. -/
@@ -309,10 +311,11 @@ omit [I.Boundaryless] in
 diffeomorphism from {lean}`M` to a real normed space {lean}`V`, reading a set $`D \subseteq M` on
 its target as a set $`S \subseteq V` stable under translation by a convex cone {lean}`C`. Let
 {lean}`γ` be $`C^n` on {lean}`uIcc a b`, with $`a \ne b` and values in {lean}`D ∩ e.source`, and let
-{lean}`σ` be $`C^n` at $`0` with {lean}`σ 0 = γ a`. If `e (σ s) - e (σ 0) ∈ C` for $`s` along a
-filter {lean}`l ≤ 𝓝 0`, there is a variation $`G` of {lean}`γ`, $`C^n` along `{0} × uIcc a b`, whose
-curves pass through $`\sigma s` at {lean}`a` for $`s` near $`0` and through {lean}`γ b` at
-{lean}`b`, and map {lean}`uIcc a b` into {lean}`D` for $`s` along {lean}`l`. -/
+{lean}`σ` be $`C^n` at $`0` with {lean}`σ 0 = γ a`. If $`e(\sigma(s)) - e(\sigma(0)) \in C` for $`s`
+along a filter {lean}`l ≤ 𝓝 0`, there is a variation $`G` of {lean}`γ`, $`C^n` along
+{lean}`({0} : Set ℝ) ×ˢ uIcc a b`, whose curves pass through $`\sigma s` at {lean}`a` for $`s` near
+$`0` and through {lean}`γ b` at {lean}`b`, and map {lean}`uIcc a b` into {lean}`D` for $`s` along
+{lean}`l`. -/
 theorem exists_contMDiffAt_endpointVariation_of_add_mem (hl : l ≤ 𝓝 0) (hab : a ≠ b)
     (e : PartialDiffeomorph I 𝓘(ℝ, V) M V n) {S : Set V} (hS : ∀ x ∈ S, ∀ v ∈ C, x + v ∈ S)
     (hD : ∀ z ∈ e.target, e.symm z ∈ D ↔ z ∈ S)
@@ -372,9 +375,9 @@ diffeomorphism from {lean}`M` to a real normed space {lean}`V`, reading a set $`
 its target as the translated convex cone {lean}`{z | z - e (σ 0) ∈ C}`. Let {lean}`γ` be $`C^n` on
 {lean}`uIcc a b`, with $`a \ne b` and values in {lean}`D ∩ e.source`, and let {lean}`σ` be $`C^n` at
 $`0` with {lean}`σ 0 = γ a`. If $`\sigma s \in D` for $`s` along a filter {lean}`l ≤ 𝓝 0`, there is
-a variation $`G` of {lean}`γ`, $`C^n` along `{0} × uIcc a b`, whose curves pass through $`\sigma s`
-at {lean}`a` for $`s` near $`0` and through {lean}`γ b` at {lean}`b`, and map {lean}`uIcc a b` into
-{lean}`D` for $`s` along {lean}`l`. -/
+a variation $`G` of {lean}`γ`, $`C^n` along {lean}`({0} : Set ℝ) ×ˢ uIcc a b`, whose curves pass
+through $`\sigma s` at {lean}`a` for $`s` near $`0` and through {lean}`γ b` at {lean}`b`, and map
+{lean}`uIcc a b` into {lean}`D` for $`s` along {lean}`l`. -/
 theorem exists_contMDiffAt_coneEndpointVariation (hl : l ≤ 𝓝 0) (hab : a ≠ b)
     (e : PartialDiffeomorph I 𝓘(ℝ, V) M V n) (hD : ∀ z ∈ e.target, e.symm z ∈ D ↔ z - e (σ 0) ∈ C)
     (hγ : ∀ t ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ t) (hσ : ContMDiffAt 𝓘(ℝ, ℝ) I n σ 0)

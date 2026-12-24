@@ -11,33 +11,36 @@ public import TauCeti.Analysis.Matrix.Normed
 public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's formula on a manifold
 
-Let `A` be a square-matrix-valued function on a manifold whose entries are differentiable at `x`,
-with `A x` invertible. Then the determinant of `A` is differentiable at `x`, and along a tangent
-vector `v` its derivative is given by Jacobi's formula
+Let $`A` be a square-matrix-valued function on a manifold whose entries are differentiable at $`x`,
+with $`A(x)` invertible. Then the determinant of $`A` is differentiable at $`x`, and along a tangent
+vector $`v` its derivative is given by Jacobi's formula
 
-`d (det A) (v) = det (A x) * trace ((A x)⁻¹ * dA (v))`,
+$`d(\det A)(v) = \det(A(x)) \cdot \operatorname{trace}(A(x)^{-1} \cdot \operatorname{dA}(v))`,
 
-where `dA (v)` is the matrix of the derivatives of the entries of `A` along `v`. The statement
-only involves derivatives of scalar functions, so no normed structure on matrices appears in it;
-the proof reads `A` as a map into the product space of its entries and applies the flat formula
-`Matrix.fderiv_det_apply`.
+where $`\operatorname{dA}(v)` is the matrix of the derivatives of the entries of $`A` along $`v`.
+The statement only involves derivatives of scalar functions, so no normed structure on matrices
+appears in it; the proof reads $`A` as a map into the product space of its entries and applies the
+flat formula {name}`Matrix.fderiv_det_apply`.
 
 The determinant has every nonzero scalar as a regular value for a nonempty matrix index.
 At the identity its model-valued derivative is the trace, with no completeness assumption.
 
 ## Main declarations
 
-* `TauCeti.mvfderiv_det_apply`: Jacobi's formula along a manifold-valued map.
-* `Matrix.mvfderiv_det_one`: the trace formula at the identity.
-* `Matrix.isRegularValue_det`: nonzero values of the determinant are regular.
+* {forward}`TauCeti.mvfderiv_det_apply`: Jacobi's formula along a manifold-valued map.
+* {forward}`Matrix.mvfderiv_det_one`: the trace formula at the identity.
+* {forward}`Matrix.isRegularValue_det`: nonzero values of the determinant are regular.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 7, Example 7.18(c),(e).
 -/
 
@@ -54,10 +57,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : Type*} [Fintype n] [DecidableEq n]
 
 open scoped Matrix.Norms.Operator in
-/-- **Jacobi's formula on a manifold.** If the entries of a matrix-valued function `A` are
-differentiable at `x` and `A x` has invertible determinant, then along a tangent vector `v` the
-derivative of `det A` is `det (A x) * trace ((A x)⁻¹ * dA (v))`, where `dA (v)` is the matrix of
-the derivatives of the entries of `A` along `v`. -/
+/-- *Jacobi's formula on a manifold.* If the entries of a matrix-valued function {lean}`A` are
+differentiable at {lean}`x` and {lean}`A x` has invertible determinant, then along a tangent vector
+{lean}`v` the derivative of $`\det A` is
+$`\det(A(x)) \cdot \operatorname{trace}(A(x)^{-1} \cdot \operatorname{dA}(v))`, where
+$`\operatorname{dA}(v)` is the matrix of the derivatives of the entries of {lean}`A` along
+{lean}`v`. -/
 theorem mvfderiv_det_apply {A : M → Matrix n n 𝕜} {x : M}
     (hA : ∀ i j, MDifferentiableAt I 𝓘(𝕜) (fun y ↦ A y i j) x) (hdet : IsUnit (A x).det)
     (v : TangentSpace I x) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Coordinates
 public import TauCeti.Analysis.Calculus.QuotientRange
 public import TauCeti.Topology.VectorBundle.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Changes of complementary normal coordinates
 
@@ -20,15 +22,15 @@ between the complementary representative and the new quotient-coordinate operato
 
 These transitions are invertible on chart overlaps and inherit the differentiability
 of the differential, losing one derivative from the original map. Together with
-`ContinuousLinearMap.quotientRangeCoordinate_comp_cocycle`, these are the compatibility
+{name}`ContinuousLinearMap.quotientRangeCoordinate_comp_cocycle`, these are the compatibility
 conditions for assembling the smooth normal-bundle atlas. They require neither a metric
 nor finite-dimensionality; all choices of charts and complementary parametrizations
 are explicit.
 
 Reuse Mathlib's smooth tangent-bundle transitions, the fixed-chart differential
-regularity theorem, and `ContinuousLinearMap.quotientRangeCoordinate`.
-References: M. Hirsch, *Differential Topology*, Chapter 4, §5 (normal bundles);
-J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24
+regularity theorem, and {name}`ContinuousLinearMap.quotientRangeCoordinate`.
+References: M. Hirsch, _Differential Topology_, Chapter 4, §5 (normal bundles);
+J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24
 (tubular neighbourhoods).
 -/
 
@@ -78,8 +80,8 @@ variable {Q Q' : Type*}
   {m n : ℕ∞ω} [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
   {f : M → N} {s : Set M}
 
-/-- Changes between fixed complementary normal coordinates are `C^m` on an open overlap
-for a `C^n` map with `m + 1 ≤ n`. Smooth and analytic orders are included. Only the new
+/-- Changes between fixed complementary normal coordinates are $`C^m` on an open overlap
+for a $`C^n` map with $`m + 1 \le n`. Smooth and analytic orders are included. Only the new
 complement must be valid to establish regularity of the operator formula. -/
 theorem ContMDiffOn.normalQuotientCoordinateChange [CompleteSpace (E × Q')]
     (hf : ContMDiffOn I J n f s) (hmn : m + 1 ≤ n) (hs : IsOpen s)

@@ -9,41 +9,48 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import TauCeti.Geometry.Manifold.Morse.Bott.Chart.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Morse–Bott charts
 
-Let `φ` be a Morse–Bott chart (`TauCeti.MorseBottChart`) for `f` at `x ∈ M` and `ψ` one for `g`
-at `y ∈ N`. The product chart `φ × ψ` of `M × N`, with the coordinates and weights of `φ` followed
-by those of `ψ`, is a Morse–Bott chart for the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` at
-`(x, y)` (`TauCeti.MorseBottChart.prod`): the two normal forms add up. If a vector field `X` is
-the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in `φ` and `Y` is the linear field in `ψ`, then the product field
-`(X, Y)` is the linear field in `φ × ψ` (`TauCeti.MorseBottChart.coord_mfderiv_prod`).
+Let $`\varphi` be a Morse–Bott chart ({name}`TauCeti.MorseBottChart`) for $`f` at $`x \in M` and
+$`\psi` one for $`g` at $`y \in N`. The product chart $`\varphi \times \psi` of $`M \times N`, with
+the coordinates and weights of $`\varphi` followed by those of $`\psi`, is a Morse–Bott chart for
+the separated sum $`f` composed with {name}`Prod.fst` plus $`g` composed with {name}`Prod.snd` at
+$`(x, y)` ({forward}`TauCeti.MorseBottChart.prod`): the two normal forms add up. If a vector field
+$`X` is the linear field $`z \mapsto (-w_i z_i)_i` in $`\varphi` and $`Y` is the linear field in
+$`\psi`, then the product field $`(X, Y)` is the linear field in $`\varphi \times \psi`
+({forward}`TauCeti.MorseBottChart.coord_mfderiv_prod`).
 
-Taking the product of a Morse–Bott chart of `f` with a Morse–Bott chart of a constant function on
-`N` (`TauCeti.MorseBottChart.const`, all of whose weights are `0`) gives the Morse–Bott charts of
-`f ∘ Prod.fst` on `M × N` along the critical submanifolds `C × N`, whose coordinates along `N` all
-have weight `0`.
+Taking the product of a Morse–Bott chart of $`f` with a Morse–Bott chart of a constant function on
+$`N` ({name}`TauCeti.MorseBottChart.const`, all of whose weights are $`0`) gives the Morse–Bott
+charts of {forward_lean}`f ∘ Prod.fst` on $`M \times N` along the critical submanifolds
+$`C \times N`, whose coordinates along $`N` all have weight $`0`.
 
-Products of Morse charts (`TauCeti.MorseChart.prod`) are the products of their underlying
-Morse–Bott charts.
+Products of Morse charts
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Prod")}`TauCeti.MorseChart.prod`) are the products
+of their underlying Morse–Bott charts.
 
-Morse–Bott charts for the model `𝓘(ℝ, E × E')` are read in the product charts of `M × N` with
-values in the normed space `E × E'` (`TauCeti.chartedSpaceProd`, a local instance).
+Morse–Bott charts for the model $`\mathcal{I}(\mathbb{R}, E \times E')` are read in the product
+charts of $`M \times N` with values in the normed space $`E \times E'`
+({name}`TauCeti.chartedSpaceProd`, a local instance).
 
 ## Main declarations
 
-* `TauCeti.MorseBottChart.prodIndexEquiv`: the coordinates of `E × E'` are those of `E` followed
-  by those of `E'`.
-* `TauCeti.MorseBottChart.prod`: the product of Morse–Bott charts, a Morse–Bott chart for the
-  separated sum.
-* `TauCeti.MorseBottChart.coord_mfderiv_prod` and
-  `TauCeti.MorseBottChart.forall_coord_mfderiv_prod`: the product of linear fields is linear in the
-  product chart.
+* {forward}`TauCeti.MorseBottChart.prodIndexEquiv`: the coordinates of $`E \times E'` are those of
+  $`E` followed by those of $`E'`.
+* {forward}`TauCeti.MorseBottChart.prod`: the product of Morse–Bott charts, a Morse–Bott chart for
+  the separated sum.
+* {forward}`TauCeti.MorseBottChart.coord_mfderiv_prod` and
+  {forward}`TauCeti.MorseBottChart.forall_coord_mfderiv_prod`: the product of linear fields is
+  linear in the product chart.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and their gradient flows).
 -/
@@ -64,8 +71,9 @@ attribute [local instance low] chartedSpaceProd
 attribute [local instance] isManifold_chartedSpaceProd
 
 variable (E E') in
-/-- The coordinates of `E × E'` in a product of Morse–Bott charts (`TauCeti.MorseBottChart.prod`)
-are indexed by those of `E` followed by those of `E'`. -/
+/-- The coordinates of $`E \times E'` in a product of Morse–Bott charts
+({forward}`TauCeti.MorseBottChart.prod`) are indexed by those of {lean}`E` followed by those of
+{lean}`E'`. -/
 noncomputable def MorseBottChart.prodIndexEquiv [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] :
     Fin (Module.finrank ℝ (E × E')) ≃ Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ E') :=
   (finCongr Module.finrank_prod).trans finSumFinEquiv.symm
@@ -76,27 +84,27 @@ section prodIndexEquiv
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
 
-/-- The coordinates of `E` come first among those of `E × E'`. -/
+/-- The coordinates of {lean}`E` come first among those of $`E \times E'`. -/
 @[simp]
 theorem prodIndexEquiv_symm_inl (j : Fin (Module.finrank ℝ E)) :
     (prodIndexEquiv E E').symm (Sum.inl j) =
       Fin.cast Module.finrank_prod.symm (Fin.castAdd _ j) := by
   simp [prodIndexEquiv]
 
-/-- The coordinates of `E'` come last among those of `E × E'`. -/
+/-- The coordinates of {lean}`E'` come last among those of $`E \times E'`. -/
 @[simp]
 theorem prodIndexEquiv_symm_inr (j : Fin (Module.finrank ℝ E')) :
     (prodIndexEquiv E E').symm (Sum.inr j) =
       Fin.cast Module.finrank_prod.symm (Fin.natAdd _ j) := by
   simp [prodIndexEquiv]
 
-/-- The first coordinates of `E × E'` are those of `E`. -/
+/-- The first coordinates of $`E \times E'` are those of {lean}`E`. -/
 @[simp]
 theorem prodIndexEquiv_cast_castAdd (j : Fin (Module.finrank ℝ E)) :
     prodIndexEquiv E E' (Fin.cast Module.finrank_prod.symm (Fin.castAdd _ j)) = Sum.inl j := by
   rw [← prodIndexEquiv_symm_inl, Equiv.apply_symm_apply]
 
-/-- The last coordinates of `E × E'` are those of `E'`. -/
+/-- The last coordinates of $`E \times E'` are those of {lean}`E'`. -/
 @[simp]
 theorem prodIndexEquiv_cast_natAdd (j : Fin (Module.finrank ℝ E')) :
     prodIndexEquiv E E' (Fin.cast Module.finrank_prod.symm (Fin.natAdd _ j)) = Sum.inr j := by
@@ -110,10 +118,11 @@ section Prod
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] {x : M} {y : N}
 
-/-- **The product of two Morse–Bott charts.** If `φ` is a Morse–Bott chart for `f` at `x` and `ψ`
-one for `g` at `y`, then the product chart `φ × ψ`, with the coordinates and weights of `φ`
-followed by those of `ψ`, is a Morse–Bott chart for the separated sum
-`f ∘ Prod.fst + g ∘ Prod.snd` at `(x, y)`. -/
+/-- *The product of two Morse–Bott charts.* If {lean}`φ` is a Morse–Bott chart for {lean}`f` at
+{lean}`x` and {lean}`ψ` one for {lean}`g` at {lean}`y`, then the product chart
+$`\varphi \times \psi`, with the coordinates and weights of {lean}`φ` followed by those of
+{lean}`ψ`, is a Morse–Bott chart for the separated sum {lean}`f ∘ Prod.fst + g ∘ Prod.snd` at
+$`(x, y)`. -/
 noncomputable def prod (φ : MorseBottChart E f x) (ψ : MorseBottChart E' g y) :
     MorseBottChart (E × E') (f ∘ Prod.fst + g ∘ Prod.snd) (x, y) :=
   haveI := φ.finiteDimensional
@@ -155,8 +164,8 @@ theorem prod_coord_apply (v : E × E') (i : Fin (Module.finrank ℝ (E × E'))) 
     (φ.prod ψ).coord v i = Sum.elim (φ.coord v.1) (ψ.coord v.2) (prodIndexEquiv E E' i) := by
   rcases h : prodIndexEquiv E E' i with j | j <;> simp [prod, h]
 
-/-- A vector of `E × E'` with given coordinates in a product of Morse–Bott charts: its components
-have the coordinates of `E` and of `E'` respectively. -/
+/-- A vector of $`E \times E'` with given coordinates in a product of Morse–Bott charts: its
+components have the coordinates of {lean}`E` and of {lean}`E'` respectively. -/
 @[simp]
 theorem prod_coord_symm_apply (c : Fin (Module.finrank ℝ (E × E')) → ℝ) :
     (φ.prod ψ).coord.symm c =
@@ -176,10 +185,10 @@ theorem prod_weight_apply (i : Fin (Module.finrank ℝ (E × E'))) :
   rw [prod]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- **The product of linear fields is linear in the product of Morse–Bott charts.** If, at `p.1`,
-`X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse–Bott chart `φ`, and `Y` is the linear field
-in the Morse–Bott chart `ψ` at `p.2`, then the product field `(X, Y)` is the linear field in the
-product chart at `p`. -/
+/-- *The product of linear fields is linear in the product of Morse–Bott charts.* If, at
+{lean}`p.1`, {lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart
+{lean}`φ`, and {lean}`Y` is the linear field in the Morse–Bott chart {lean}`ψ` at {lean}`p.2`, then
+the product field $`(X, Y)` is the linear field in the product chart at {lean}`p`. -/
 theorem coord_mfderiv_prod {X : (z : M) → TangentSpace 𝓘(ℝ, E) z}
     {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z} {p : M × N} (hp : p ∈ (φ.prod ψ).toChart.source)
     (hφ : φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart p.1 (X p.1)) =
@@ -210,9 +219,9 @@ theorem coord_mfderiv_prod {X : (z : M) → TangentSpace 𝓘(ℝ, E) z}
   · exact congrFun hψ j
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- **The product of linear fields is linear in the product of Morse–Bott charts**, at every point
-of its source, when `X` is the linear field in `φ` and `Y` the linear field in `ψ` at every point
-of their sources. -/
+/-- *The product of linear fields is linear in the product of Morse–Bott charts*, at every point of
+its source, when {lean}`X` is the linear field in {lean}`φ` and {lean}`Y` the linear field in
+{lean}`ψ` at every point of their sources. -/
 theorem forall_coord_mfderiv_prod {X : (z : M) → TangentSpace 𝓘(ℝ, E) z}
     {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
     (hφ : ∀ z ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart z (X z)) =

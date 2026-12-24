@@ -11,60 +11,68 @@ import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Slice
 import TauCeti.Topology.Order.OrderClosed
 import TauCeti.Topology.PathSpace.Moore.Comparison.Homotopic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse boundary with local coefficients squares to zero
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable
-manifolds, and `L` a local coefficient system on `M`. This file proves that the Morse boundary with
-coefficients in `L`, `TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`, squares to zero
-(`IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`). The manifold need not be
-orientable, and `L` is arbitrary.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable
+manifolds, and $`L` a local coefficient system on $`M`. This file proves that the Morse boundary
+with coefficients in $`L`, {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`, squares to
+zero
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary)}`IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
+The manifold need not be orientable, and $`L` is arbitrary.
 
-By `IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff` this amounts to the
-vanishing, between critical points `p` and `r`, of the sum over the broken index-two trajectories
-of their signs times the transports along their paths
-(`IsMorseSmale.finsum_brokenTrajectorySign_smul_transport_eq_zero`). It suffices that, for every
-homotopy class `γ` of paths from `p` to `r`, the signs of the broken trajectories whose paths lie
-in `γ` sum to zero. This refines the integral statement
-`IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero`, whose proof counts the oriented endpoints of
-the compactified space of index-two trajectories, recorded by pairs of points on two levels. The
-count holds in each class of a locally constant labelling of that space
-(`IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`), so it remains to
-label each point of the compactified space by a path class, locally constantly, and to check that
-a broken trajectory is labelled by the class of its path.
+By
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff)}`IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff`
+this amounts to the vanishing, between critical points $`p` and $`r`, of the sum over the broken
+index-two trajectories of their signs times the transports along their paths
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_brokenTrajectorySign_smul_transport_eq_zero)}`IsMorseSmale.finsum_brokenTrajectorySign_smul_transport_eq_zero`).
+It suffices that, for every homotopy class $`\gamma` of paths from $`p` to $`r`, the signs of the
+broken trajectories whose paths lie in $`\gamma` sum to zero. This refines the integral statement
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero)}`IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero`,
+whose proof counts the oriented endpoints of the compactified space of index-two trajectories,
+recorded by pairs of points on two levels. The count holds in each class of a locally constant
+labelling of that space
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant)}`IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`),
+so it remains to label each point of the compactified space by a path class, locally constantly, and
+to check that a broken trajectory is labelled by the class of its path.
 
-* **The labelling.** Record the broken trajectories from `p` to `r` on countably many levels
-  avoiding the critical values and dense in `ℝ`; the record of a broken trajectory carries a Moore
-  path from `p` to `r` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`), continuous in the record.
-  Reading two separating levels identifies the space of these records with the compactified space
-  of pairs (`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`), which is locally path
-  connected, being modelled on the half-line. A path of records is a path of Moore paths between
-  fixed ends, so their reparametrizations are homotopic
-  (`TauCeti.MoorePathBetween.homotopic_toPath_of_joined`): the class of the Moore path is locally
-  constant.
-* **Broken trajectories.** The record of a broken trajectory through `q` is the concatenation of the
+* *The labelling.* Record the broken trajectories from $`p` to $`r` on countably many levels
+  avoiding the critical values and dense in $`\mathbb{R}`; the record of a broken trajectory carries
+  a Moore path from $`p` to $`r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`),
+  continuous in the record. Reading two separating levels identifies the space of these records with
+  the compactified space of pairs
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs)}`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`),
+  which is locally path connected, being modelled on the half-line. A path of records is a path of
+  Moore paths between fixed ends, so their reparametrizations are homotopic
+  ({name}`TauCeti.MoorePathBetween.homotopic_toPath_of_joined`): the class of the Moore path is
+  locally constant.
+* *Broken trajectories.* The record of a broken trajectory through $`q` is the concatenation of the
   records of its two components, so its Moore path is the concatenation of their Moore paths
-  (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseRecordsConcat`), each homotopic to the path
-  traced by its trajectory (`TauCeti.IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath`).
+  ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseRecordsConcat`), each homotopic to the
+  path traced by its trajectory
+  ({name}`TauCeti.IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `finsum_brokenTrajectorySign_smul_transport_eq_zero`: the signed transports along the broken
-  index-two trajectories between two critical points cancel.
-* `twistedMorseBoundary_comp_twistedMorseBoundary`: the Morse boundary with coefficients in a local
-  system squares to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_brokenTrajectorySign_smul_transport_eq_zero)}`finsum_brokenTrajectorySign_smul_transport_eq_zero`:
+  the signed transports along the broken index-two trajectories between two critical points cancel.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary)}`twistedMorseBoundary_comp_twistedMorseBoundary`:
+  the Morse boundary with coefficients in a local system squares to zero.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and `∂² = 0` over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and `∂² = 0` over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (the compactified spaces of trajectories of index difference two).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, §2, where broken trajectories are evaluated into Moore paths, so that
   the moduli spaces carry the classes of their paths.
 -/
@@ -95,7 +103,7 @@ variable (hf : IsMorse 𝓘(ℝ, E) f) {ι : Type*} {c : ι → ℝ}
   (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
 
 variable (hX) in
-/-- The Moore path from `p` to `r` of a recorded broken trajectory. -/
+/-- The Moore path from {lean}`p` to {lean}`r` of a recorded broken trajectory. -/
 private noncomputable def recordMoorePath (p r : criticalPoints 𝓘(ℝ, E) f) :
     C(hX.morseBrokenTrajectorySpace c p r, MoorePathBetween M p r) where
   toFun w := ⟨hX.morseLevelPath hf (subset_closure_range_domRestrict_preimage isOpen_Ioo
@@ -126,13 +134,13 @@ private theorem toPath_recordMoorePath {p r : criticalPoints 𝓘(ℝ, E) f}
     MoorePath.toPath_apply]
 
 variable (hX) in
-/-- The homotopy class of the path of a recorded broken trajectory from `p` to `r`: the class of its
-Moore path. -/
+/-- The homotopy class of the path of a recorded broken trajectory from {lean}`p` to {lean}`r`: the
+class of its Moore path. -/
 private noncomputable def recordPathClass {p r : criticalPoints 𝓘(ℝ, E) f}
     (w : hX.morseBrokenTrajectorySpace c p r) : Path.Homotopic.Quotient (p : M) r :=
   .mk (hX.recordMoorePath hf hdense p r w).toPath
 
-/-- **The labelling is locally constant** on a locally path connected space of records: records
+/-- *The labelling is locally constant* on a locally path connected space of records: records
 joined by a path have Moore paths joined by a path of Moore paths between the same ends, whose
 reparametrizations are homotopic. -/
 private theorem isLocallyConstant_recordPathClass {p r : criticalPoints 𝓘(ℝ, E) f}
@@ -146,7 +154,7 @@ private theorem isLocallyConstant_recordPathClass {p r : criticalPoints 𝓘(ℝ
 variable (h : hX.IsMorseSmale)
 
 include h in
-/-- **A trajectory of index difference one is labelled by the class of its path.** -/
+/-- *A trajectory of index difference one is labelled by the class of its path.* -/
 private theorem recordPathClass_eq_trajectoryPathClass {x y : criticalPoints 𝓘(ℝ, E) f}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f y + 1)
     (w : hX.morseBrokenTrajectorySpace c x y) :
@@ -165,7 +173,7 @@ private theorem recordPathClass_eq_trajectoryPathClass {x y : criticalPoints �
 
 variable (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **A concatenation is labelled by the concatenation of the classes.** -/
+/-- *A concatenation is labelled by the concatenation of the classes.* -/
 private theorem recordPathClass_morseBrokenTrajectorySpaceComp (x y z : criticalPoints 𝓘(ℝ, E) f)
     (w : hX.morseBrokenTrajectorySpace c x y × hX.morseBrokenTrajectorySpace c y z) :
     hX.recordPathClass hf hdense (hX.morseBrokenTrajectorySpaceComp hc x y z w) =
@@ -182,9 +190,9 @@ private theorem recordPathClass_morseBrokenTrajectorySpaceComp (x y z : critical
   exact Path.Homotopic.Quotient.eq.2 (MoorePathBetween.homotopic_toPath_trans _ _)
 
 include h in
-/-- **A broken trajectory is labelled by the class of its path.** The record of a broken
-index-two trajectory `b = (q, z₁, z₂)`, the concatenation at `q` of the records of the trajectories
-through `z₁` and `z₂`, is labelled by the class of the concatenated path of `b`. -/
+/-- *A broken trajectory is labelled by the class of its path.* The record of a broken index-two
+trajectory $`b = (q, z_1, z_2)`, the concatenation at $`q` of the records of the trajectories
+through $`z_1` and $`z_2`, is labelled by the class of the concatenated path of {lean}`b`. -/
 private theorem recordPathClass_morseBrokenTrajectorySpaceComp_symm
     {p r : criticalPoints 𝓘(ℝ, E) f} (b : criticalPoints 𝓘(ℝ, E) f × M × M)
     (hb : b ∈ hX.morseBrokenTrajectorySet p r) :
@@ -215,7 +223,7 @@ variable (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p r : criticalPoin
   (hgap : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f, f x ∈ Ioo (f r) (f p) → f x ∈ Ioo c₂ c₁)
 include h hf hind hr₂ h₂₁ h₁p hgap
 
-/-- **The compactified space of index-two trajectories is locally path connected**, being
+/-- *The compactified space of index-two trajectories is locally path connected*, being
 modelled on the half-line. -/
 private theorem locallyPathConnectedSpace_closure :
     LocallyPathConnectedSpace (closure (hX.morseTrajectoryPairs p r c₁ c₂)) := by
@@ -229,9 +237,10 @@ private theorem locallyPathConnectedSpace_closure :
       x.property (not_not.1 hx))
   exact ChartedSpace.locallyPathConnectedSpace (EuclideanHalfSpace 1) _
 
-/-- **Broken trajectories cancel with signs in each homotopy class of paths.** Between critical
-points `p` and `r` with `ind p = ind r + 2`, for any homotopy class `γ` of paths from `p` to `r`,
-the signs of the broken index-two trajectories whose concatenated paths lie in `γ` sum to zero. -/
+/-- *Broken trajectories cancel with signs in each homotopy class of paths.* Between critical points
+{lean}`p` and {lean}`r` with $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, for any homotopy
+class {lean}`γ` of paths from {lean}`p` to {lean}`r`, the signs of the broken index-two trajectories
+whose concatenated paths lie in {lean}`γ` sum to zero. -/
 private theorem finsum_mem_brokenTrajectorySign_eq_zero_of_levels (𝔬 : MorseOrientation f X)
     (ℓ : criticalPoints 𝓘(ℝ, E) f × M × M → Path.Homotopic.Quotient (p : M) r)
     (hℓ : ∀ x : hX.morseBrokenTrajectorySet p r, ℓ x = hX.brokenTrajectoryPathClass x)
@@ -294,12 +303,13 @@ variable (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrient
   {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, v, w} R (TopCat.of M))
 include h hf
 
-/-- **The signed transports along broken index-two trajectories cancel.** Let `X` be a Morse–Smale
-pseudo-gradient adapted to a Morse function on a compact boundaryless manifold, with orientation
-data `𝔬`, and `L` a local coefficient system. Between any two critical points `p` and `r`, the sum
-over the broken index-two trajectories from `p` to `r` of their signs times the transports of
-`a ∈ L(p)` along their concatenated paths vanishes. Indeed, within each homotopy class of paths the
-signs of the broken trajectories sum to zero. -/
+/-- *The signed transports along broken index-two trajectories cancel.* Let {lean}`X` be a
+Morse–Smale pseudo-gradient adapted to a Morse function on a compact boundaryless manifold, with
+orientation data {lean}`𝔬`, and {lean}`L` a local coefficient system. Between any two critical
+points {lean}`p` and {lean}`r`, the sum over the broken index-two trajectories from {lean}`p` to
+{lean}`r` of their signs times the transports of $`a \in L(p)` along their concatenated paths
+vanishes. Indeed, within each homotopy class of paths the signs of the broken trajectories sum to
+zero. -/
 theorem finsum_brokenTrajectorySign_smul_transport_eq_zero (p r : criticalPoints 𝓘(ℝ, E) f)
     (a : L.obj (FundamentalGroupoid.mk (p : M))) :
     ∑ᶠ x : hX.morseBrokenTrajectorySet p r,
@@ -336,16 +346,16 @@ theorem finsum_brokenTrajectorySign_smul_transport_eq_zero (p r : criticalPoints
   simp only [Set.Finite.mem_toFinset]
   rw [hsum, zero_smul]
 
-/-- **The Morse boundary with local coefficients squares to zero.** For a Morse function on a
-compact boundaryless manifold, a Morse–Smale adapted pseudo-gradient, any orientations of the
-unstable manifolds and any local coefficient system `L`, the Morse boundary with coefficients in
-`L` satisfies `∂ ∘ ∂ = 0`. The manifold need not be orientable. -/
+/-- *The Morse boundary with local coefficients squares to zero.* For a Morse function on a compact
+boundaryless manifold, a Morse–Smale adapted pseudo-gradient, any orientations of the unstable
+manifolds and any local coefficient system {lean}`L`, the Morse boundary with coefficients in
+{lean}`L` satisfies $`\partial \circ \partial = 0`. The manifold need not be orientable. -/
 theorem twistedMorseBoundary_comp_twistedMorseBoundary :
     hX.twistedMorseBoundary 𝔬 L hf ∘ₗ hX.twistedMorseBoundary 𝔬 L hf = 0 :=
   (h.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff hf).2
     (h.finsum_brokenTrajectorySign_smul_transport_eq_zero hf 𝔬 L)
 
-/-- **The Morse boundary with local coefficients squares to zero**, applied to a chain. -/
+/-- *The Morse boundary with local coefficients squares to zero*, applied to a chain. -/
 @[simp]
 theorem twistedMorseBoundary_twistedMorseBoundary
     (x : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) :

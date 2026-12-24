@@ -6,81 +6,86 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral continuation map does not depend on the endpoints of the slab
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and orientation data `𝔬₀` and `𝔬₁` orienting their unstable
-manifolds. The integral continuation map
-`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap` along a diffeomorphism `Φ` of `M` counts
-the points of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` with signs. For a continuation field `V` from `X₀`
-to `X₁`, it is evaluated along the transition diffeomorphism
-`TauCeti.continuationTransition C hVs a b` of the slab, for very negative `a` and very positive `b`.
-This file shows that the result does not depend on `a` and `b`, so that a continuation field has a
-single integral continuation map.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1` orienting their unstable manifolds. The integral continuation map
+{name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap` along a diffeomorphism $`\Phi` of $`M`
+counts the points of $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` with signs. For a continuation
+field $`V` from $`X_0` to $`X_1`, it is evaluated along the transition diffeomorphism
+{name}`TauCeti.continuationTransition` with rate $`C`, hypothesis hVs and endpoints $`a` and $`b` of
+the slab, for very negative $`a` and very positive $`b`. This file shows that the result does not
+depend on $`a` and $`b`, so that a continuation field has a single integral continuation map.
 
-* **Invariance under the end flows.** If `Ψ = Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}` is `Φ` preceded and followed
-  by time maps of the flows of `X₀` and `X₁`, the continuation coefficients along `Ψ` and along `Φ`
-  agree (`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_of_apply_eq_flow`), and so
+* *Invariance under the end flows.* If $`\Psi = \Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}` is
+  $`\Phi` preceded and followed by time maps of the flows of $`X_0` and $`X_1`, the continuation
+  coefficients along $`\Psi` and along $`\Phi` agree
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_of_apply_eq_flow`), and so
   do the continuation maps
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_of_apply_eq_flow`).
-  The flow of `X₀` preserves `W^u_{X₀}(p)` and the flow of `X₁` preserves `W^s_{X₁}(q)`, so
-  `Φ_s^{X₀}` carries `W^u_{X₀}(p) ∩ Ψ⁻¹ (W^s_{X₁}(q))` bijectively onto
-  `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`
-  (`TauCeti.IsAdaptedPseudoGradient.image_flow_unstableSet_inter_preimage_stableSet`).
-  The sign of a point `y` is that of the comparison map
-  `N_q ∘ dΨ_y ∘ F_p` of the unstable frame `F_p` of `p` and the normal coordinates `N_q` of
-  `W^s_{X₁}(q)`. Along the flows the unstable frame is multiplied by `e^{s}` and the normal
-  coordinates by `e^{t}` (`TauCeti.IsAdaptedPseudoGradient.unstableFrame_flow`,
-  `TauCeti.IsAdaptedPseudoGradient.stableNormal_mfderiv_flow`), so the comparison map at `y` is
-  `e^{s + t}` times the comparison map of `Φ` at `Φ_s^{X₀} y`, and has the same sign
-  (`Orientation.linearMapSign_smul_of_pos`).
-* **Flow maps alone.** Along the identity of `M` the integral continuation map is the signed pair
-  map of `(X₀, X₁)` (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_refl`), so by the
-  invariance it is that map along every composite `Φ_t^{X₁} ∘ Φ_s^{X₀}` of time maps of the two
-  flows
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_signedPairMap_of_apply_eq_flow`). For
-  a single Morse–Smale pseudo-gradient with the same orientation data at both ends this is the
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_of_apply_eq_flow`). The flow
+  of $`X_0` preserves $`W^u_{X_0}(p)` and the flow of $`X_1` preserves $`W^s_{X_1}(q)`, so
+  $`\Phi_s^{X_0}` carries $`W^u_{X_0}(p) \cap \Psi^{-1} (W^s_{X_1}(q))` bijectively onto
+  $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.image_flow_unstableSet_inter_preimage_stableSet`). The
+  sign of a point $`y` is that of the comparison map $`N_q \circ d\Psi_y \circ F_p` of the unstable
+  frame $`F_p` of $`p` and the normal coordinates $`N_q` of $`W^s_{X_1}(q)`. Along the flows the
+  unstable frame is multiplied by $`e^s` and the normal coordinates by $`e^t`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_flow`,
+  {name}`TauCeti.IsAdaptedPseudoGradient.stableNormal_mfderiv_flow`), so the comparison map at $`y`
+  is $`e^{s + t}` times the comparison map of $`\Phi` at $`\Phi_s^{X_0} y`, and has the same sign
+  ({name}`Orientation.linearMapSign_smul_of_pos`).
+* *Flow maps alone.* Along the identity of $`M` the integral continuation map is the signed pair map
+  of $`(X_0, X_1)` ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_refl`), so by
+  the invariance it is that map along every composite $`\Phi_t^{X_1} \circ \Phi_s^{X_0}` of time
+  maps of the two flows
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_signedPairMap_of_apply_eq_flow`).
+  For a single Morse–Smale pseudo-gradient with the same orientation data at both ends this is the
   identity
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`), the
-  input of the constant-path identity in
-  `TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Constant`.
-* **Independence of the endpoints.** For a smooth continuation field at rate `C > 0`, moving the
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`),
+  the input of the constant-path identity in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Constant`.
+* *Independence of the endpoints.* For a smooth continuation field at rate $`C > 0`, moving the
   endpoints of the slab further out composes the transition diffeomorphism with the end flows
-  (`TauCeti.IsContinuationField.eventually_continuationTransition_apply_eq_flow`). So for all
-  sufficiently negative `a₀` and sufficiently positive `b₀`, the integral continuation map along the
-  transition diffeomorphism from `a` to `b` is the one from `a₀` to `b₀` whenever `a ≤ a₀` and
-  `b₀ ≤ b`
-  (`TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`).
+  ({name}`TauCeti.IsContinuationField.eventually_continuationTransition_apply_eq_flow`). So for all
+  sufficiently negative $`a_0` and sufficiently positive $`b_0`, the integral continuation map along
+  the transition diffeomorphism from $`a` to $`b` is the one from $`a_0` to $`b_0` whenever
+  $`a \le a_0` and $`b_0 \le b`
+  ({forward}`TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`).
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq`: the integral
-  continuation coefficients count the points of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` with the signs of
-  the maps `N_q ∘ dΦ_y ∘ F_p`, read in the charts of `𝔬₀` at `p` and of `𝔬₁` at `q`.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_of_apply_eq_flow`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_of_apply_eq_flow`: the integral
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_of_morseIndex_eq`: the integral
+  continuation coefficients count the points of $`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` with
+  the signs of the maps $`N_q \circ d\Phi_y \circ F_p`, read in the charts of $`\mathfrak{o}_0` at
+  $`p` and of $`\mathfrak{o}_1` at $`q`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_of_apply_eq_flow`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_of_apply_eq_flow`: the integral
   continuation coefficients and maps are invariant under the end flows.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_refl`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_refl`: along the identity, they are the
-  signed pair coefficients and map.
-* `TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_signedPairCoeff_of_apply_eq_flow`,
-  `TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_signedPairMap_of_apply_eq_flow`: the
-  same along composites of time maps of the two flows.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`: along
-  a flow map of a Morse–Smale pseudo-gradient, the integral continuation map is the identity.
-* `TauCeti.IsContinuationField.eventually_signedContinuationCoeff_continuationTransition_eq`,
-  `TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`: for a
-  continuation field, they do not depend on the endpoints of the slab once these are far enough
-  out.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_refl`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_refl`: along the identity, they
+  are the signed pair coefficients and map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationCoeff_eq_signedPairCoeff_of_apply_eq_flow`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_signedPairMap_of_apply_eq_flow`:
+  the same along composites of time maps of the two flows.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`:
+  along a flow map of a Morse–Smale pseudo-gradient, the integral continuation map is the identity.
+* {forward}`TauCeti.IsContinuationField.eventually_signedContinuationCoeff_continuationTransition_eq`,
+  {forward}`TauCeti.IsContinuationField.eventually_signedContinuationMap_continuationTransition_eq`:
+  for a continuation field, they do not depend on the endpoints of the slab once these are far
+  enough out.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1 (continuation maps, defined by a time-dependent
   pseudo-gradient which agrees with the two ends outside a compact time interval).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -98,23 +103,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-! ### Signed counts read in the charts at `q` -/
+/-! ### Signed counts read in the charts at $`q` -/
 
 section Transported
 
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
-/-- The comparison map at `y` along a map `Θ` of `M`: the normal coordinates of `W^s_{X₁}(q)` at
-`Θ y`, in the chart of `𝔬₁` at `q`, of the image under `dΘ_y` of the unstable frame of `p` at `y`,
-in the chart of `𝔬₀` at `p`. -/
+/-- The comparison map at {lean}`y` along a map {lean}`Θ` of {lean}`M`: the normal coordinates of
+$`W^s_{X_1}(q)` at {lean}`Θ y`, in the chart of {lean}`𝔬₁` at {lean}`q`, of the image under
+$`d\Theta_y` of the unstable frame of {lean}`p` at {lean}`y`, in the chart of {lean}`𝔬₀` at
+{lean}`p`. -/
 private noncomputable def transportedComparison (Θ : M → M) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (y : M) :
     ({i // (𝔬₀.chart p).weight i < 0} → ℝ) →L[ℝ] ({i // (𝔬₁.chart q).weight i < 0} → ℝ) :=
   (hX₁.stableNormal (𝔬₁.chart q) (Θ y)).comp
     ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Θ y).comp (hX₀.unstableFrame (𝔬₀.chart p) y))
 
-/-- The comparison map along `Θ` applied to a vector. -/
+/-- The comparison map along {lean}`Θ` applied to a vector. -/
 private theorem transportedComparison_apply (Θ : M → M) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (y : M) (c : {i // (𝔬₀.chart p).weight i < 0} → ℝ) :
     transportedComparison hX₀ hX₁ 𝔬₀ 𝔬₁ Θ p q y c =
@@ -122,10 +128,11 @@ private theorem transportedComparison_apply (Θ : M → M) (p : criticalPoints �
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Θ y (hX₀.unstableFrame (𝔬₀.chart p) y c)) :=
   rfl
 
-/-- The number of points `y` of `W^u_{X₀}(p) ∩ Θ⁻¹ (W^s_{X₁}(q))` counted with the signs of their
-comparison maps `transportedComparison`. For a diffeomorphism `Θ` and `ind p = ind q` it is the
-continuation coefficient along `Θ`, read in the chart of `𝔬₁` at `q` rather than in its pullback
-along `Θ` at `Θ⁻¹ q`. -/
+/-- The number of points $`y` of $`W^u_{X_0}(p) \cap \Theta^{-1} (W^s_{X_1}(q))` counted with the
+signs of their comparison maps {name}`transportedComparison`. For a diffeomorphism {lean}`Θ` and
+$`\operatorname{ind}(p) = \operatorname{ind}(q)` it is the continuation coefficient along {lean}`Θ`,
+read in the chart of {lean}`𝔬₁` at {lean}`q` rather than in its pullback along {lean}`Θ` at
+$`\Theta^{-1} q`. -/
 private noncomputable def transportedCount (Θ : M → M) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q) : ℤ :=
@@ -134,7 +141,7 @@ private noncomputable def transportedCount (Θ : M → M) (p : criticalPoints �
       (Orientation.reindex ℝ _ (finCongr hpq.symm) (𝔬₁.orientation q))
       (transportedComparison hX₀ hX₁ 𝔬₀ 𝔬₁ Θ p q y).toLinearMap
 
-/-- The count along `Θ`, with its comparison maps written out. -/
+/-- The count along {lean}`Θ`, with its comparison maps written out. -/
 private theorem transportedCount_eq (Θ : M → M) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q) :
@@ -147,13 +154,15 @@ private theorem transportedCount_eq (Θ : M → M) (p : criticalPoints 𝓘(ℝ,
               (hX₀.unstableFrame (𝔬₀.chart p) y))).toLinearMap :=
   rfl
 
-/-- **The integral continuation coefficients read in the charts at `q`.** Between critical points
-of the same index, the coefficient of `q` in the image of `p` under the integral continuation map
-along a diffeomorphism `Φ` is the number of points `y` of `W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))`
-counted with the signs of the maps `N_q ∘ dΦ_y ∘ F_p`, from the orientation of `𝔬₀` at `p` to that
-of `𝔬₁` at `q`, where `F_p` is the unstable frame of `p` at `y` in the chart of `𝔬₀` at `p` and
-`N_q` the normal coordinates of `W^s_{X₁}(q)` at `Φ y` in the chart of `𝔬₁` at `q`. The definition
-reads these signs in the charts at `Φ⁻¹ q` pulled back along `Φ`. -/
+/-- *The integral continuation coefficients read in the charts at {lean}`q`.* Between critical
+points of the same index, the coefficient of {lean}`q` in the image of {lean}`p` under the integral
+continuation map along a diffeomorphism {lean}`Φ` is the number of points $`y` of
+$`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` counted with the signs of the maps
+$`N_q \circ d\Phi_y \circ F_p`, from the orientation of {lean}`𝔬₀` at {lean}`p` to that of
+{lean}`𝔬₁` at {lean}`q`, where $`F_p` is the unstable frame of {lean}`p` at $`y` in the chart of
+{lean}`𝔬₀` at {lean}`p` and $`N_q` the normal coordinates of $`W^s_{X_1}(q)` at $`\Phi y` in the
+chart of {lean}`𝔬₁` at {lean}`q`. The definition reads these signs in the charts at {lean}`Φ⁻¹ q`
+pulled back along {lean}`Φ`. -/
 theorem signedContinuationCoeff_of_morseIndex_eq (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q) :
@@ -201,10 +210,11 @@ theorem signedContinuationCoeff_of_morseIndex_eq (Φ : M ≃ₘ^∞⟮𝓘(ℝ, 
     rfl
   rw [key' _ (Equiv.apply_symm_apply _ _), transportedCount_eq]
 
-/-- **The comparison maps along the end flows.** At a point `y` of `W^u_{X₀}(p)` with
-`Φ (Φ_s^{X₀} y) ∈ W^s_{X₁}(q)`, the comparison map along `Ψ = Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}` is
-`e^{s + t}` times the comparison map along `Φ` at `Φ_s^{X₀} y`: the flows multiply the unstable
-frame by `e^{s}` and the normal coordinates by `e^{t}`. -/
+/-- *The comparison maps along the end flows.* At a point {lean}`y` of $`W^u_{X_0}(p)` with
+$`\Phi (\Phi_s^{X_0} y) \in W^s_{X_1}(q)`, the comparison map along
+$`\Psi = \Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}` is $`e^{s + t}` times the comparison map along
+{lean}`Φ` at $`\Phi_s^{X_0} y`: the flows multiply the unstable frame by $`e^s` and the normal
+coordinates by $`e^t`. -/
 private theorem transportedComparison_flow_comp (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) (s t : ℝ) {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} {y : M} (hy : y ∈ hX₀.flow.unstableSet p)
@@ -235,8 +245,8 @@ private theorem transportedComparison_flow_comp (hf₀ : IsMorse 𝓘(ℝ, E) f�
   rw [hF, stableNormal_mfderiv_flow (𝔬₁.coord_mfderiv_chart q) hTq]
   simp [smul_smul, ← Real.exp_add, add_comm]
 
-/-- **The signed count is invariant under the end flows**: it is the same along
-`Φ_t^{X₁} ∘ Φ ∘ Φ_s^{X₀}` as along `Φ`. -/
+/-- *The signed count is invariant under the end flows*: it is the same along
+$`\Phi_t^{X_1} \circ \Phi \circ \Phi_s^{X_0}` as along {lean}`Φ`. -/
 private theorem transportedCount_flow_comp (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (Φ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) (s t : ℝ) (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁)
@@ -252,9 +262,9 @@ private theorem transportedCount_flow_comp (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
       ((Flow.apply_mem_stableSet_iff _ _).1 hy.2), ContinuousLinearMap.toLinearMap_smul,
     Orientation.linearMapSign_smul_of_pos (Real.exp_pos _)]
 
-/-- **Along the identity, the signed count is that of the pair.** Read along the identity of `M`,
-the comparison maps are those of the pair `(X₀, X₁)`, so the signed count in the chart of `𝔬₁` at
-`q` is the signed count of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)`. -/
+/-- *Along the identity, the signed count is that of the pair.* Read along the identity of
+{lean}`M`, the comparison maps are those of the pair $`(X_0, X_1)`, so the signed count in the chart
+of {lean}`𝔬₁` at {lean}`q` is the signed count of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)`. -/
 private theorem transportedCount_id (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q) :
@@ -276,10 +286,10 @@ section Flow
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
-/-- **The integral continuation coefficients are invariant under the end flows.** If the
-diffeomorphism `Ψ` is `Φ` preceded by the time-`s` map of the flow of `X₀` and followed by the
-time-`t` map of the flow of `X₁`, then the coefficients of the integral continuation maps along `Ψ`
-and along `Φ` agree. -/
+/-- *The integral continuation coefficients are invariant under the end flows.* If the
+diffeomorphism {lean}`Ψ` is {lean}`Φ` preceded by the time-{lean}`s` map of the flow of {lean}`X₀`
+and followed by the time-{lean}`t` map of the flow of {lean}`X₁`, then the coefficients of the
+integral continuation maps along {lean}`Ψ` and along {lean}`Φ` agree. -/
 theorem signedContinuationCoeff_eq_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t : ℝ}
     (hΨ : ∀ x, Ψ x = hX₁.flow t (Φ (hX₀.flow s x))) (p : criticalPoints 𝓘(ℝ, E) f₀)
@@ -294,10 +304,10 @@ theorem signedContinuationCoeff_eq_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E
   · rw [signedContinuationCoeff_eq_zero_of_morseIndex_ne 𝔬₀ 𝔬₁ hpq,
       signedContinuationCoeff_eq_zero_of_morseIndex_ne 𝔬₀ 𝔬₁ hpq]
 
-/-- **The integral continuation map is invariant under the end flows.** If the diffeomorphism `Ψ`
-is `Φ` preceded by the time-`s` map of the flow of `X₀` and followed by the time-`t` map of the
-flow of `X₁`, then the integral continuation maps along `Ψ` and along `Φ` agree, with coefficients
-in any ring. -/
+/-- *The integral continuation map is invariant under the end flows.* If the diffeomorphism
+{lean}`Ψ` is {lean}`Φ` preceded by the time-{lean}`s` map of the flow of {lean}`X₀` and followed by
+the time-{lean}`t` map of the flow of {lean}`X₁`, then the integral continuation maps along
+{lean}`Ψ` and along {lean}`Φ` agree, with coefficients in any ring. -/
 theorem signedContinuationMap_eq_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t : ℝ}
     (hΨ : ∀ x, Ψ x = hX₁.flow t (Φ (hX₀.flow s x))) (R : Type*) [Ring R] :
@@ -305,9 +315,9 @@ theorem signedContinuationMap_eq_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E) 
   Finsupp.lhom_ext fun p a ↦ Finsupp.ext fun q ↦ by
     simp [signedContinuationCoeff_eq_of_apply_eq_flow 𝔬₀ 𝔬₁ hf₀ hΨ]
 
-/-- **Along the identity, the integral continuation coefficients are the signed pair counts**: the
-coefficient of `q` in the image of `p` counts the points of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with their
-signs. -/
+/-- *Along the identity, the integral continuation coefficients are the signed pair counts*: the
+coefficient of {lean}`q` in the image of {lean}`p` counts the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with their signs. -/
 @[simp]
 theorem signedContinuationCoeff_refl (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) :
@@ -320,7 +330,7 @@ theorem signedContinuationCoeff_refl (p : criticalPoints 𝓘(ℝ, E) f₀)
   · rw [signedContinuationCoeff_eq_zero_of_morseIndex_ne 𝔬₀ 𝔬₁ hpq,
       signedPairCoeff_eq_zero_of_morseIndex_ne hpq]
 
-/-- **Along the identity, the integral continuation map is the signed pair map** of `(X₀, X₁)`,
+/-- *Along the identity, the integral continuation map is the signed pair map* of $`(X_0, X_1)`,
 with coefficients in any ring. -/
 @[simp]
 theorem signedContinuationMap_refl (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R : Type*) [Ring R] :
@@ -328,10 +338,10 @@ theorem signedContinuationMap_refl (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R : Type
       hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R :=
   Finsupp.lhom_ext fun p a ↦ Finsupp.ext fun q ↦ by simp
 
-/-- **Along the end flows alone, the integral continuation coefficients are the signed pair
-counts.** If the diffeomorphism `Ψ` is the time-`s` map of the flow of `X₀` followed by the
-time-`t` map of the flow of `X₁`, the coefficient of `q` in the image of `p` along `Ψ` counts the
-points of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with their signs. -/
+/-- *Along the end flows alone, the integral continuation coefficients are the signed pair counts.*
+If the diffeomorphism {lean}`Ψ` is the time-{lean}`s` map of the flow of {lean}`X₀` followed by the
+time-{lean}`t` map of the flow of {lean}`X₁`, the coefficient of {lean}`q` in the image of {lean}`p`
+along {lean}`Ψ` counts the points of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with their signs. -/
 theorem signedContinuationCoeff_eq_signedPairCoeff_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t : ℝ} (hΨ : ∀ x, Ψ x = hX₁.flow t (hX₀.flow s x))
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁) :
@@ -339,10 +349,10 @@ theorem signedContinuationCoeff_eq_signedPairCoeff_of_apply_eq_flow (hf₀ : IsM
   rw [signedContinuationCoeff_eq_of_apply_eq_flow 𝔬₀ 𝔬₁ hf₀ (Φ := Diffeomorph.refl 𝓘(ℝ, E) M ∞)
     hΨ, signedContinuationCoeff_refl]
 
-/-- **Along the end flows alone, the integral continuation map is the signed pair map.** If the
-diffeomorphism `Ψ` is the time-`s` map of the flow of `X₀` followed by the time-`t` map of the
-flow of `X₁`, the integral continuation map along `Ψ` is the signed pair map of `(X₀, X₁)`, with
-coefficients in any ring. -/
+/-- *Along the end flows alone, the integral continuation map is the signed pair map.* If the
+diffeomorphism {lean}`Ψ` is the time-{lean}`s` map of the flow of {lean}`X₀` followed by the
+time-{lean}`t` map of the flow of {lean}`X₁`, the integral continuation map along {lean}`Ψ` is the
+signed pair map of $`(X_0, X_1)`, with coefficients in any ring. -/
 theorem signedContinuationMap_eq_signedPairMap_of_apply_eq_flow (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t : ℝ}
     (hΨ : ∀ x, Ψ x = hX₁.flow t (hX₀.flow s x)) (R : Type*) [Ring R] :
@@ -350,8 +360,8 @@ theorem signedContinuationMap_eq_signedPairMap_of_apply_eq_flow (hf₀ : IsMorse
   rw [signedContinuationMap_eq_of_apply_eq_flow 𝔬₀ 𝔬₁ hf₀ hf₁
     (Φ := Diffeomorph.refl 𝓘(ℝ, E) M ∞) hΨ, signedContinuationMap_refl]
 
-/-- **Along a flow map of a Morse–Smale pseudo-gradient, the integral continuation map is the
-identity**, with the same orientation data at both ends and coefficients in any ring: a critical
+/-- *Along a flow map of a Morse–Smale pseudo-gradient, the integral continuation map is the
+identity*, with the same orientation data at both ends and coefficients in any ring: a critical
 point counts once in its own image, and not at all in the image of another critical point. -/
 theorem IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow
     {X : (x : M) → TangentSpace 𝓘(ℝ, E) x} {f : M → ℝ} {hX : IsAdaptedPseudoGradient f X}
@@ -377,11 +387,11 @@ variable {C : ℝ} {V : (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).prod 𝓘(
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 include hV hC
 
-/-- **The integral continuation coefficients do not depend on the endpoints of the slab.** For a
-smooth continuation field from `X₀` to `X₁` at rate `C > 0`, with `f₀` Morse, and any orientation
-data, for all sufficiently negative `a₀` and sufficiently positive `b₀` the coefficients of the
-integral continuation map along the transition diffeomorphism from `a` to `b` are those from `a₀`
-to `b₀`, for all `a ≤ a₀` and `b ≥ b₀`. -/
+/-- *The integral continuation coefficients do not depend on the endpoints of the slab.* For a
+smooth continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, with {lean}`f₀` Morse, and
+any orientation data, for all sufficiently negative $`a_0` and sufficiently positive $`b_0` the
+coefficients of the integral continuation map along the transition diffeomorphism from $`a` to $`b`
+are those from $`a_0` to $`b_0`, for all $`a \le a_0` and $`b \ge b_0`. -/
 theorem eventually_signedContinuationCoeff_continuationTransition_eq
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) :
     ∀ᶠ a₀ in atBot, ∀ᶠ b₀ in atTop, ∀ a ≤ a₀, ∀ b, b₀ ≤ b →
@@ -392,11 +402,12 @@ theorem eventually_signedContinuationCoeff_continuationTransition_eq
   exact IsAdaptedPseudoGradient.signedContinuationCoeff_eq_of_apply_eq_flow 𝔬₀ 𝔬₁ hf₀
     (hb₀ a ha b hb) p q
 
-/-- **The integral continuation map does not depend on the endpoints of the slab.** For a smooth
-continuation field from `X₀` to `X₁` at rate `C > 0`, between pseudo-gradients adapted to Morse
-functions, and any orientation data, for all sufficiently negative `a₀` and sufficiently positive
-`b₀` the integral continuation map along the transition diffeomorphism from `a` to `b`, with
-coefficients in any ring, is the one from `a₀` to `b₀`, for all `a ≤ a₀` and `b ≥ b₀`. -/
+/-- *The integral continuation map does not depend on the endpoints of the slab.* For a smooth
+continuation field from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, between pseudo-gradients adapted
+to Morse functions, and any orientation data, for all sufficiently negative $`a_0` and sufficiently
+positive $`b_0` the integral continuation map along the transition diffeomorphism from $`a` to $`b`,
+with coefficients in any ring, is the one from $`a_0` to $`b_0`, for all $`a \le a_0` and
+$`b \ge b_0`. -/
 theorem eventually_signedContinuationMap_continuationTransition_eq (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (R : Type*) [Ring R] :
     ∀ᶠ a₀ in atBot, ∀ᶠ b₀ in atTop, ∀ a ≤ a₀, ∀ b, b₀ ≤ b →

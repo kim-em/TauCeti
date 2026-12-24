@@ -11,79 +11,88 @@ public import TauCeti.Geometry.Manifold.LinearSlice
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable manifolds of a critical submanifold of a Morse–Bott function
 
-Let `X` be a pseudo-gradient field adapted to `f` in the Morse–Bott sense
-(`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold `M` of dimension `n`.
-Its critical points are not isolated, but every orbit converges to a single critical point
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`). This file shows that the points
-flowing into a piece `S` of the critical set form a smooth submanifold `W^s(S)` of `M`, and that
-the endpoint map `W^s(S) → S`, sending a point to the limit of its orbit, is smooth.
+Let $`X` be a pseudo-gradient field adapted to $`f` in the Morse–Bott sense
+({name}`TauCeti.IsBottAdaptedPseudoGradient`) on a compact boundaryless manifold $`M` of dimension
+$`n`. Its critical points are not isolated, but every orbit converges to a single critical point
+({name}`TauCeti.IsBottAdaptedPseudoGradient.exists_tendsto_atTop`). This file shows that the points
+flowing into a piece $`S` of the critical set form a smooth submanifold $`W^s(S)` of $`M`, and that
+the endpoint map $`W^s(S) \to S`, sending a point to the limit of its orbit, is smooth.
 
-The pieces `S` are sets of critical points on a single level `c` of `f` which contain every critical
-point near each of their points: the critical points in some open subset of `M` on the level `c`.
-For a Morse–Bott function these are, for instance, the connected components of the critical set and
-their unions at one level. The stable set of `S` is `⋃ p ∈ S, W^s(p)`.
+The pieces $`S` are sets of critical points on a single level $`c` of $`f` which contain every
+critical point near each of their points: the critical points in some open subset of $`M` on the
+level $`c`. For a Morse–Bott function these are, for instance, the connected components of the
+critical set and their unions at one level. The stable set of $`S` is $`\bigcup p \in S, W^s(p)`.
 
-**The local picture.** In a Morse–Bott chart `φ` centred at a point of `S`, in which `X` is the
-linear field `z ↦ (-wᵢ zᵢ)ᵢ`, a point near the centre lies in `W^s(S)` exactly when its coordinates
-of negative weight vanish, that is, when it lies in the stable subspace of the chart
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_biUnion_stableSet_iff`). One direction is
-the energy barrier of `TauCeti.Geometry.Manifold.Morse.Bott.Flow`: an orbit converging to a point of
-`S` never goes below the level `c`, so it starts on the stable slice. Conversely, a point of the
-stable slice converges along the linear flow to its projection onto the coordinates of weight `0`,
-a critical point near the centre, which lies in `S`.
+*The local picture.* In a Morse–Bott chart $`\varphi` centred at a point of $`S`, in which $`X` is
+the linear field $`z \mapsto (-w_i z_i)_i`, a point near the centre lies in $`W^s(S)` exactly when
+its coordinates of negative weight vanish, that is, when it lies in the stable subspace of the chart
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_biUnion_stableSet_iff`). One
+direction is the energy barrier of {module}`TauCeti.Geometry.Manifold.Morse.Bott.Flow`: an orbit
+converging to a point of $`S` never goes below the level $`c`, so it starts on the stable slice.
+Conversely, a point of the stable slice converges along the linear flow to its projection onto the
+coordinates of weight $`0`, a critical point near the centre, which lies in $`S`.
 
-**Slice charts.** A point `y` of `W^s(p)`, `p ∈ S`, reaches the neighbourhood of `p` on which this
-picture holds at some time `T`. The Morse–Bott chart at `p` composed with the time-`T` map of the
-flow is then a slice chart at `y` flattening `W^s(S)` onto the stable subspace of the chart, of
-dimension `n - λ`, where `λ` is the Morse index at `p`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_biUnion_stableSet`). When the Morse
-index is constant on `S`, these charts make `W^s(S)` an embedded submanifold of dimension `n - λ`
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_stableSet`).
-Near `y` the endpoint map `TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint` is the projection
-of the chart onto the coordinates of weight `0`, composed with the time-`T` map, so it is smooth
-(`TauCeti.IsBottAdaptedPseudoGradient.exists_contMDiffOn_eqOn_stableEndpoint`).
+*Slice charts.* A point $`y` of $`W^s(p)`, $`p \in S`, reaches the neighbourhood of $`p` on which
+this picture holds at some time $`T`. The Morse–Bott chart at $`p` composed with the time-$`T` map
+of the flow is then a slice chart at $`y` flattening $`W^s(S)` onto the stable subspace of the
+chart, of dimension $`n - \lambda`, where $`\lambda` is the Morse index at $`p`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_biUnion_stableSet`). When the
+Morse index is constant on $`S`, these charts make $`W^s(S)` an embedded submanifold of dimension
+$`n - \lambda`
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_stableSet`).
+Near $`y` the endpoint map {name}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint` is the
+projection of the chart onto the coordinates of weight $`0`, composed with the time-$`T` map, so it
+is smooth ({forward}`TauCeti.IsBottAdaptedPseudoGradient.exists_contMDiffOn_eqOn_stableEndpoint`).
 
-The unstable side follows by reversing time: `-X` is adapted to `-f`, its flow is the reversed flow,
-and the Morse index of `-f` at a point of `S` is the dimension of the positive normal bundle. So
-`W^u(S)` has dimension `n` minus the Morse index of `-f`, that is `λ + dim S`.
+The unstable side follows by reversing time: $`-X` is adapted to $`-f`, its flow is the reversed
+flow, and the Morse index of $`-f` at a point of $`S` is the dimension of the positive normal
+bundle. So $`W^u(S)` has dimension $`n` minus the Morse index of $`-f`, that is $`\lambda + \dim S`.
 
 These are the stable and unstable manifolds of the critical submanifolds that enter the trajectory
 spaces of a Morse–Bott function, with the endpoint maps to the critical submanifolds. For a Morse
-function the critical points are isolated, and the statements for `S = {x}` are those of
-`TauCeti.Geometry.Manifold.Morse.Stable.Manifold`.
+function the critical points are isolated, and the statements for $`S = \{x\}` are those of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Manifold`.
 
 ## Main results
 
-* `TauCeti.IsMorse.eventually_mem_singleton_of_mfderiv_eq_zero`: a critical point of a Morse
-  function is a piece of its critical set.
+* {forward}`TauCeti.IsMorse.eventually_mem_singleton_of_mfderiv_eq_zero`: a critical point of a
+  Morse function is a piece of its critical set.
 
-In the namespace `TauCeti.IsBottAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsBottAdaptedPseudoGradient`:
 
-* `exists_forall_mem_biUnion_stableSet_iff`: near a point of `S`, `W^s(S)` is the stable slice of
-  a Morse–Bott chart.
-* `exists_isSliceChart_biUnion_stableSet`, `exists_isSliceChart_biUnion_unstableSet`: slice charts
-  for `W^s(S)` and `W^u(S)`, onto subspaces of dimensions `n - λ` and `n - λ⁻`, where `λ⁻` is the
-  Morse index of `-f`.
-* `exists_isManifold_isSmoothEmbedding_biUnion_stableSet`,
-  `exists_isManifold_isSmoothEmbedding_biUnion_unstableSet`: when the indices are constant on `S`,
-  `W^s(S)` and `W^u(S)` are embedded submanifolds.
-* `exists_contMDiffOn_eqOn_stableEndpoint`, `exists_contMDiffOn_eqOn_unstableEndpoint`: the
-  endpoint maps `stableEndpoint : W^s(S) → S` and `unstableEndpoint : W^u(S) → S` of
-  `TauCeti.Geometry.Manifold.Morse.Bott.Flow` are smooth.
-* `continuousOn_stableEndpoint`, `continuousOn_unstableEndpoint`,
-  `contMDiff_stableEndpoint_comp`, `contMDiff_unstableEndpoint_comp`: in particular the endpoint
-  maps are continuous on `W^s(S)` and `W^u(S)`, and smooth after every smooth map into them, such as
-  the inclusion of an embedded submanifold of `W^s(S)` or `W^u(S)`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_forall_mem_biUnion_stableSet_iff)}`exists_forall_mem_biUnion_stableSet_iff`:
+  near a point of $`S`, $`W^s(S)` is the stable slice of a Morse–Bott chart.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_biUnion_stableSet)}`exists_isSliceChart_biUnion_stableSet`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isSliceChart_biUnion_unstableSet)}`exists_isSliceChart_biUnion_unstableSet`:
+  slice charts for $`W^s(S)` and $`W^u(S)`, onto subspaces of dimensions $`n - \lambda` and
+  $`n - \lambda^-`, where $`\lambda^-` is the Morse index of $`-f`.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_stableSet)}`exists_isManifold_isSmoothEmbedding_biUnion_stableSet`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_isManifold_isSmoothEmbedding_biUnion_unstableSet)}`exists_isManifold_isSmoothEmbedding_biUnion_unstableSet`:
+  when the indices are constant on $`S`, $`W^s(S)` and $`W^u(S)` are embedded submanifolds.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_contMDiffOn_eqOn_stableEndpoint)}`exists_contMDiffOn_eqOn_stableEndpoint`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.exists_contMDiffOn_eqOn_unstableEndpoint)}`exists_contMDiffOn_eqOn_unstableEndpoint`:
+  the endpoint maps {name}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`, a map
+  $`W^s(S) \to S` and {name}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`, a map
+  $`W^u(S) \to S` of {module}`TauCeti.Geometry.Manifold.Morse.Bott.Flow` are smooth.
+* {forward (full := TauCeti.IsBottAdaptedPseudoGradient.continuousOn_stableEndpoint)}`continuousOn_stableEndpoint`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.continuousOn_unstableEndpoint)}`continuousOn_unstableEndpoint`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.contMDiff_stableEndpoint_comp)}`contMDiff_stableEndpoint_comp`,
+  {forward (full := TauCeti.IsBottAdaptedPseudoGradient.contMDiff_unstableEndpoint_comp)}`contMDiff_unstableEndpoint_comp`:
+  in particular the endpoint maps are continuous on $`W^s(S)` and $`W^u(S)`, and smooth after every
+  smooth map into them, such as the inclusion of an embedded submanifold of $`W^s(S)` or $`W^u(S)`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (Morse–Bott functions and their gradient flows).
-* A. Banyaga and D. E. Hurtubise, *Lectures on Morse Homology*, Kluwer, 2004, Section 3.5
+* A. Banyaga and D. E. Hurtubise, _Lectures on Morse Homology_, Kluwer, 2004, Section 3.5
   (Morse–Bott functions).
 -/
 
@@ -98,9 +107,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   {f : M → ℝ} {x : M} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
-/-- **A critical point of a Morse function is a piece of its critical set.** Near a point `x`,
-every zero of the manifold derivative of a Morse function `g` lies in `{x}`, since the critical
-points of `g` are isolated. So `S = {x}` satisfies the hypothesis on `S` of this file. -/
+/-- *A critical point of a Morse function is a piece of its critical set.* Near a point {lean}`x`,
+every zero of the manifold derivative of a Morse function {lean}`g` lies in {lean}`({x} : Set N)`,
+since the critical points of {lean}`g` are isolated. So $`S = \{x\}` satisfies the hypothesis on
+$`S` of this file. -/
 theorem IsMorse.eventually_mem_singleton_of_mfderiv_eq_zero {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I 1 N] {g : N → ℝ} (hg : IsMorse I g) (x : N) :
@@ -111,8 +121,8 @@ theorem IsMorse.eventually_mem_singleton_of_mfderiv_eq_zero {H : Type*} [Topolog
 
 namespace IsBottAdaptedPseudoGradient
 
-/-- The cube of half the radius `r` in the coordinates of a Morse–Bott chart, as an open subset of
-the chart source. -/
+/-- The cube of half the radius {lean}`r` in the coordinates of a Morse–Bott chart, as an open
+subset of the chart source. -/
 private theorem isOpen_halfCube (φ : MorseBottChart E f x) (r : ℝ) :
     IsOpen (φ.toChart.source ∩ φ.toChart ⁻¹' {v : E | ‖φ.coord v‖ < r / 2}) :=
   φ.toChart.continuousOn.isOpen_inter_preimage φ.toChart.open_source
@@ -121,11 +131,12 @@ private theorem isOpen_halfCube (φ : MorseBottChart E f x) (r : ℝ) :
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
   (hX : IsBottAdaptedPseudoGradient f X) {S : Set M} {c : ℝ}
 
-/-- **The stable set of a piece of the critical set, in a Morse–Bott chart.** Let `S` be a set of
-points on the level `c` of `f` containing every critical point near each of its points, and let `X`
-be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in a Morse–Bott chart `φ` centred at a point `x` of `S`. On a
-small coordinate cube around `x`, a point lies in `⋃ p ∈ S, W^s(p)` exactly when it lies in the
-stable subspace of the chart, where its coordinates of negative weight vanish. -/
+/-- *The stable set of a piece of the critical set, in a Morse–Bott chart.* Let {lean}`S` be a set
+of points on the level {lean}`c` of {lean}`f` containing every critical point near each of its
+points, and let {lean}`X` be the linear field $`z \mapsto (-w_i z_i)_i` in a Morse–Bott chart
+{lean}`φ` centred at a point {lean}`x` of {lean}`S`. On a small coordinate cube around {lean}`x`, a
+point lies in $`\bigcup p \in S, W^s(p)` exactly when it lies in the stable subspace of the chart,
+where its coordinates of negative weight vanish. -/
 theorem exists_forall_mem_biUnion_stableSet_iff (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -168,8 +179,8 @@ theorem exists_forall_mem_biUnion_stableSet_iff (φ : MorseBottChart E f x)
     refine ⟨_, hδS (by rw [dist_zero_right]; exact hw.trans_le (min_le_right _ _)) hcrit,
       Flow.mem_stableSet.2 (hX.tendsto_flow_of_forall_coord_eq_zero φ hφ hrT hy hyr2 hu)⟩
 
-/-- A version of `exists_forall_mem_biUnion_stableSet_iff` on the cube of half a radius `r` of
-coordinates inside the chart, as used for the slice charts and the endpoint maps. -/
+/-- A version of {name}`exists_forall_mem_biUnion_stableSet_iff` on the cube of half a radius $`r`
+of coordinates inside the chart, as used for the slice charts and the endpoint maps. -/
 private theorem exists_forall_mem_biUnion_stableSet_iff_half (φ : MorseBottChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -184,8 +195,8 @@ private theorem exists_forall_mem_biUnion_stableSet_iff_half (φ : MorseBottChar
     fun z hz ↦ hrT z (hz.trans_le (min_le_right _ _)), fun y hy hyr ↦ hloc y hy ?_⟩
   exact hyr.trans_le (by linarith [min_le_left (2 * ε) r])
 
-/-- A point of the stable set of `p ∈ S` lies in the source of a slice chart for `W^s(S)` built
-from a Morse–Bott chart at `p`, together with the data needed for its endpoint map. -/
+/-- A point of the stable set of $`p \in S` lies in the source of a slice chart for $`W^s(S)` built
+from a Morse–Bott chart at {lean}`p`, together with the data needed for its endpoint map. -/
 private theorem exists_slice_data (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     {p y : M} (hp : p ∈ S) (hy : y ∈ hX.flow.stableSet p) :
@@ -204,11 +215,11 @@ private theorem exists_slice_data (hc : ∀ p ∈ S, f p = c)
     ((isOpen_halfCube φ r).mem_nhds hpD)).exists
   exact ⟨φ, r, T, hφ, hrT, hloc, hT⟩
 
-/-- **Slice charts for the stable manifold of a piece of the critical set.** Let `S` be a set of
-points on the level `c` of `f` containing every critical point near each of its points. Every point
-of the stable set `W^s(p)` of a point `p ∈ S` lies in the source of a chart of the maximal atlas
-that flattens `⋃ p ∈ S, W^s(p)` onto a subspace of dimension `n - λ`, where `λ` is the Morse index
-of `f` at `p`. -/
+/-- *Slice charts for the stable manifold of a piece of the critical set.* Let {lean}`S` be a set of
+points on the level {lean}`c` of {lean}`f` containing every critical point near each of its points.
+Every point of the stable set $`W^s(p)` of a point $`p \in S` lies in the source of a chart of the
+maximal atlas that flattens $`\bigcup p \in S, W^s(p)` onto a subspace of dimension $`n - \lambda`,
+where $`\lambda` is the Morse index of {lean}`f` at {lean}`p`. -/
 theorem exists_isSliceChart_biUnion_stableSet (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     {p y : M} (hp : p ∈ S) (hy : y ∈ hX.flow.stableSet p) :
@@ -224,12 +235,13 @@ theorem exists_isSliceChart_biUnion_stableSet (hc : ∀ p ∈ S, f p = c)
       (isOpen_halfCube φ r) (fun y hy ↦ hloc y hy.1 hy.2) T) hT
   exact ⟨φ.stableSubspace, q, φ.finrank_stableSubspace_add_manifoldMorseIndex, hyq, hq, hs⟩
 
-/-- **The endpoint map of the stable manifold is smooth.** Let `S` be a set of points on the level
-`c` of `f` containing every critical point near each of its points. Near every point `y` of the
-stable set of a point of `S`, the forward endpoint map
-`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`, which sends `⋃ p ∈ S, W^s(p)` to `S`
-(`TauCeti.IsBottAdaptedPseudoGradient.mem_biUnion_stableSet_iff`), agrees on
-`⋃ p ∈ S, W^s(p)` with a map `g` that is smooth on a neighbourhood of `y` in `M`. -/
+/-- *The endpoint map of the stable manifold is smooth.* Let {lean}`S` be a set of points on the
+level {lean}`c` of {lean}`f` containing every critical point near each of its points. Near every
+point {lean}`y` of the stable set of a point of {lean}`S`, the forward endpoint map
+{name}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`, which sends $`\bigcup p \in S, W^s(p)`
+to {lean}`S` ({name}`TauCeti.IsBottAdaptedPseudoGradient.mem_biUnion_stableSet_iff`), agrees on
+$`\bigcup p \in S, W^s(p)` with a map $`g` that is smooth on a neighbourhood of {lean}`y` in
+{lean}`M`. -/
 theorem exists_contMDiffOn_eqOn_stableEndpoint (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     {p y : M} (hp : p ∈ S) (hy : y ∈ hX.flow.stableSet p) :
@@ -274,11 +286,12 @@ theorem exists_contMDiffOn_eqOn_stableEndpoint (hc : ∀ p ∈ S, f p = c)
       rw [← Flow.map_add, sub_add_cancel]).2 (Flow.mem_stableSet.2 hlim)
   exact (hX.stableEndpoint_eq_iff_mem_stableSet.2 (Flow.mem_stableSet.2 hlim')).symm
 
-/-- **The stable manifold of a piece of the critical set.** Let `S` be a set of points on the level
-`c` of `f` containing every critical point near each of its points, on which the Morse index of `f`
-is `k`. Then `⋃ p ∈ S, W^s(p)` is an embedded submanifold of `M` of dimension `n - k`: it carries a
-smooth manifold structure modelled on any subspace `L` of dimension `n - k`, with its subspace
-topology, for which the inclusion into `M` is a smooth embedding. -/
+/-- *The stable manifold of a piece of the critical set.* Let {lean}`S` be a set of points on the
+level {lean}`c` of {lean}`f` containing every critical point near each of its points, on which the
+Morse index of {lean}`f` is {lean}`k`. Then $`\bigcup p \in S, W^s(p)` is an embedded submanifold of
+{lean}`M` of dimension $`n - k`: it carries a smooth manifold structure modelled on any subspace
+{lean}`L` of dimension $`n - k`, with its subspace topology, for which the inclusion into {lean}`M`
+is a smooth embedding. -/
 theorem exists_isManifold_isSmoothEmbedding_biUnion_stableSet (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S) {k : ℕ}
     (hk : ∀ p ∈ S, manifoldMorseIndex 𝓘(ℝ, E) f p = k) {L : Submodule ℝ E}
@@ -296,13 +309,13 @@ theorem exists_isManifold_isSmoothEmbedding_biUnion_stableSet (hc : ∀ p ∈ S,
 
 /-! ### Unstable manifolds -/
 
-/-- The unstable sets of the flow of `X` are the stable sets of the flow of `-X`. -/
+/-- The unstable sets of the flow of {lean}`X` are the stable sets of the flow of $`-X`. -/
 private theorem biUnion_stableSet_neg :
     ⋃ p ∈ S, hX.neg.flow.stableSet p = ⋃ p ∈ S, hX.flow.unstableSet p := by
   simp only [hX.neg_flow, Flow.stableSet_reverse]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The hypotheses on `S` for `f` give the same hypotheses for `-f`. -/
+/-- The hypotheses on {lean}`S` for {lean}`f` give the same hypotheses for $`-f`. -/
 private theorem neg_hyps (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S) :
     (∀ p ∈ S, (-f) p = -c) ∧
@@ -310,12 +323,12 @@ private theorem neg_hyps (hc : ∀ p ∈ S, f p = c)
   ⟨fun p hp ↦ by simp [hc p hp], fun p hp ↦ (hSo p hp).mono fun q hq h ↦
     hq (mfderiv_neg_eq_zero_iff.1 h)⟩
 
-/-- **Slice charts for the unstable manifold of a piece of the critical set.** Let `S` be a set of
-points on the level `c` of `f` containing every critical point near each of its points. Every point
-of the unstable set `W^u(p)` of a point `p ∈ S` lies in the source of a chart of the maximal atlas
-that flattens `⋃ p ∈ S, W^u(p)` onto a subspace of dimension `n - λ⁻`, where `λ⁻` is the Morse
-index of `-f` at `p`. These are the slice charts of the stable manifold for `-X`, adapted to
-`-f`. -/
+/-- *Slice charts for the unstable manifold of a piece of the critical set.* Let {lean}`S` be a set
+of points on the level {lean}`c` of {lean}`f` containing every critical point near each of its
+points. Every point of the unstable set $`W^u(p)` of a point $`p \in S` lies in the source of a
+chart of the maximal atlas that flattens $`\bigcup p \in S, W^u(p)` onto a subspace of dimension
+$`n - \lambda^-`, where $`\lambda^-` is the Morse index of $`-f` at {lean}`p`. These are the slice
+charts of the stable manifold for $`-X`, adapted to $`-f`. -/
 theorem exists_isSliceChart_biUnion_unstableSet (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     {p y : M} (hp : p ∈ S) (hy : y ∈ hX.flow.unstableSet p) :
@@ -328,12 +341,13 @@ theorem exists_isSliceChart_biUnion_unstableSet (hc : ∀ p ∈ S, f p = c)
   obtain ⟨hc', hSo'⟩ := neg_hyps hc hSo
   exact hX.neg.exists_isSliceChart_biUnion_stableSet hc' hSo' hp hy
 
-/-- **The endpoint map of the unstable manifold is smooth.** Let `S` be a set of points on the
-level `c` of `f` containing every critical point near each of its points. Near every point `y` of
-the unstable set of a point of `S`, the backward endpoint map
-`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`, which sends `⋃ p ∈ S, W^u(p)` to `S`
-(`TauCeti.IsBottAdaptedPseudoGradient.mem_biUnion_unstableSet_iff`), agrees on
-`⋃ p ∈ S, W^u(p)` with a map `g` that is smooth on a neighbourhood of `y` in `M`. -/
+/-- *The endpoint map of the unstable manifold is smooth.* Let {lean}`S` be a set of points on the
+level {lean}`c` of {lean}`f` containing every critical point near each of its points. Near every
+point {lean}`y` of the unstable set of a point of {lean}`S`, the backward endpoint map
+{name}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`, which sends $`\bigcup p \in S, W^u(p)`
+to {lean}`S` ({name}`TauCeti.IsBottAdaptedPseudoGradient.mem_biUnion_unstableSet_iff`), agrees on
+$`\bigcup p \in S, W^u(p)` with a map $`g` that is smooth on a neighbourhood of {lean}`y` in
+{lean}`M`. -/
 theorem exists_contMDiffOn_eqOn_unstableEndpoint (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     {p y : M} (hp : p ∈ S) (hy : y ∈ hX.flow.unstableSet p) :
@@ -344,11 +358,12 @@ theorem exists_contMDiffOn_eqOn_unstableEndpoint (hc : ∀ p ∈ S, f p = c)
   rw [← hX.biUnion_stableSet_neg, ← hX.neg_stableEndpoint]
   exact hX.neg.exists_contMDiffOn_eqOn_stableEndpoint hc' hSo' hp hy
 
-/-- **The unstable manifold of a piece of the critical set.** Let `S` be a set of points on the
-level `c` of `f` containing every critical point near each of its points, on which the Morse index
-of `-f` is `k`. Then `⋃ p ∈ S, W^u(p)` is an embedded submanifold of `M` of dimension `n - k`: it
-carries a smooth manifold structure modelled on any subspace `L` of dimension `n - k`, with its
-subspace topology, for which the inclusion into `M` is a smooth embedding. -/
+/-- *The unstable manifold of a piece of the critical set.* Let {lean}`S` be a set of points on the
+level {lean}`c` of {lean}`f` containing every critical point near each of its points, on which the
+Morse index of $`-f` is {lean}`k`. Then $`\bigcup p \in S, W^u(p)` is an embedded submanifold of
+{lean}`M` of dimension $`n - k`: it carries a smooth manifold structure modelled on any subspace
+{lean}`L` of dimension $`n - k`, with its subspace topology, for which the inclusion into {lean}`M`
+is a smooth embedding. -/
 theorem exists_isManifold_isSmoothEmbedding_biUnion_unstableSet (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S) {k : ℕ}
     (hk : ∀ p ∈ S, manifoldMorseIndex 𝓘(ℝ, E) (-f) p = k) {L : Submodule ℝ E}
@@ -368,10 +383,11 @@ section Endpoint
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N] {g : N → M}
 
-/-- **The forward endpoint map is continuous on the stable manifold.** Let `S` be a set of points on
-the level `c` of `f` containing every critical point near each of its points. The map
-`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`, sending a point of `⋃ p ∈ S, W^s(p)` to the
-limit of its orbit, is continuous on `⋃ p ∈ S, W^s(p)`. -/
+/-- *The forward endpoint map is continuous on the stable manifold.* Let {lean}`S` be a set of
+points on the level {lean}`c` of {lean}`f` containing every critical point near each of its points.
+The map {name}`TauCeti.IsBottAdaptedPseudoGradient.stableEndpoint`, sending a point of
+$`\bigcup p \in S, W^s(p)` to the limit of its orbit, is continuous on $`\bigcup p \in S, W^s(p)`.
+-/
 theorem continuousOn_stableEndpoint (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S) :
     ContinuousOn hX.stableEndpoint (⋃ p ∈ S, hX.flow.stableSet p) := fun y hy ↦ by
@@ -381,10 +397,10 @@ theorem continuousOn_stableEndpoint (hc : ∀ p ∈ S, f p = c)
     (mem_of_superset (inter_mem_nhdsWithin _ (hU.mem_nhds hyU)) fun z hz ↦
       (heq ⟨hz.2, hz.1⟩).symm) (heq ⟨hyU, hy⟩).symm
 
-/-- **The forward endpoint map is smooth on smooth families in the stable manifold.** Let `S` be a
-set of points on the level `c` of `f` containing every critical point near each of its points. If
-`g : N → M` is a smooth map with values in `⋃ p ∈ S, W^s(p)`, then sending `z` to the forward
-endpoint of `g z` is smooth. -/
+/-- *The forward endpoint map is smooth on smooth families in the stable manifold.* Let {lean}`S` be
+a set of points on the level {lean}`c` of {lean}`f` containing every critical point near each of its
+points. If $`g : N \to M` is a smooth map with values in $`\bigcup p \in S, W^s(p)`, then sending
+$`z` to the forward endpoint of $`g(z)` is smooth. -/
 theorem contMDiff_stableEndpoint_comp (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     (hg : ContMDiff J 𝓘(ℝ, E) ∞ g) (hgS : ∀ z, g z ∈ ⋃ p ∈ S, hX.flow.stableSet p) :
@@ -395,10 +411,11 @@ theorem contMDiff_stableEndpoint_comp (hc : ∀ p ∈ S, f p = c)
   filter_upwards [hg.continuous.continuousAt.preimage_mem_nhds (hU.mem_nhds hzU)] with w hw
   exact (heq ⟨hw, hgS w⟩).symm
 
-/-- **The backward endpoint map is continuous on the unstable manifold.** Let `S` be a set of points
-on the level `c` of `f` containing every critical point near each of its points. The map
-`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`, sending a point of `⋃ p ∈ S, W^u(p)` to the
-limit of its orbit in backward time, is continuous on `⋃ p ∈ S, W^u(p)`. -/
+/-- *The backward endpoint map is continuous on the unstable manifold.* Let {lean}`S` be a set of
+points on the level {lean}`c` of {lean}`f` containing every critical point near each of its points.
+The map {name}`TauCeti.IsBottAdaptedPseudoGradient.unstableEndpoint`, sending a point of
+$`\bigcup p \in S, W^u(p)` to the limit of its orbit in backward time, is continuous on
+$`\bigcup p \in S, W^u(p)`. -/
 theorem continuousOn_unstableEndpoint (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S) :
     ContinuousOn hX.unstableEndpoint (⋃ p ∈ S, hX.flow.unstableSet p) := by
@@ -406,10 +423,10 @@ theorem continuousOn_unstableEndpoint (hc : ∀ p ∈ S, f p = c)
   rw [← hX.biUnion_stableSet_neg, ← hX.neg_stableEndpoint]
   exact hX.neg.continuousOn_stableEndpoint hc' hSo'
 
-/-- **The backward endpoint map is smooth on smooth families in the unstable manifold.** Let `S` be
-a set of points on the level `c` of `f` containing every critical point near each of its points. If
-`g : N → M` is a smooth map with values in `⋃ p ∈ S, W^u(p)`, then sending `z` to the backward
-endpoint of `g z` is smooth. -/
+/-- *The backward endpoint map is smooth on smooth families in the unstable manifold.* Let {lean}`S`
+be a set of points on the level {lean}`c` of {lean}`f` containing every critical point near each of
+its points. If $`g : N \to M` is a smooth map with values in $`\bigcup p \in S, W^u(p)`, then
+sending $`z` to the backward endpoint of $`g(z)` is smooth. -/
 theorem contMDiff_unstableEndpoint_comp (hc : ∀ p ∈ S, f p = c)
     (hSo : ∀ p ∈ S, ∀ᶠ q in 𝓝 p, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0 → q ∈ S)
     (hg : ContMDiff J 𝓘(ℝ, E) ∞ g) (hgS : ∀ z, g z ∈ ⋃ p ∈ S, hX.flow.unstableSet p) :

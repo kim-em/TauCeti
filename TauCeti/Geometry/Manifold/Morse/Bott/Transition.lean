@@ -8,56 +8,64 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Bott.Coordinates
 public import TauCeti.Geometry.Manifold.VectorBundle.VerticalLinearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transition between two Morse–Bott normal forms
 
-Let `i : S → M` be a critical submanifold of a function `f`, with normal bundle `ν` and normal
-Hessian `Hessₛ`. A Morse–Bott normal form of `f` along `i` is a partial diffeomorphism `Θ` from a
-neighbourhood of the zero section of `ν` to `M`, sending `0_s` to `i s`, in which
-`f (Θ v) = c + ½ Hessₛ (v, v)`. Crossing the level `c`, such a normal form attaches the negative
-disc bundle of `ν` to the lower sublevel. This file compares the maps of two normal forms `Θ₀` and
-`Θ₁` of the same submanifold, as Milnor's comparison of the cells attached by two Morse charts
-does for a critical point.
+Let $`i : S \to M` be a critical submanifold of a function $`f`, with normal bundle $`\nu` and
+normal Hessian $`\operatorname{Hess}_s`. A Morse–Bott normal form of $`f` along $`i` is a partial
+diffeomorphism $`\Theta` from a neighbourhood of the zero section of $`\nu` to $`M`, sending $`0_s`
+to $`i(s)`, in which $`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. Crossing the
+level $`c`, such a normal form attaches the negative disc bundle of $`\nu` to the lower sublevel.
+This file compares the maps of two normal forms $`\Theta_0` and $`\Theta_1` of the same submanifold,
+as Milnor's comparison of the cells attached by two Morse charts does for a critical point.
 
-The transition `T = Θ₀⁻¹ ∘ Θ₁` fixes the zero section and preserves the fibre quadratic form
-`v ↦ ½ Hessₛ (v, v)`, since both normal forms put `f` in the same normal form. Its rescalings
-`t⁻¹ • T (t • v)` therefore preserve that form as well, and as `t → 0` they tend to the vertical
-linearization `L = TauCeti.verticalLinearization T` of `T` along the zero section, a continuous
-linear endomorphism of each normal space (`TauCeti.tendsto_verticalRescale`). Read through `Θ₀`,
-this rescaling is a homotopy from `Θ₁` to `Θ₀ ∘ L` on a neighbourhood `W` of the zero section,
-along which `f` is constant at each point:
-`f (H (t, v)) = f (Θ₁ v)` for all `t`
-(`exists_homotopy_normalForm_verticalLinearization`, in the namespace
-`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`). In particular the negative sphere bundle stays on
-the level `c - ε` and the negative disc bundle stays below the level `c`. The consequence for the
-attaching maps needs further hypotheses: when the submanifold is compact and nondegenerate, `f` is
-smooth and the normal bundle carries a fibre metric, the small negative disc bundles lie in `W`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`),
+The transition $`T = \Theta_0^{-1} \circ \Theta_1` fixes the zero section and preserves the fibre
+quadratic form $`v \mapsto \tfrac{1}{2} \operatorname{Hess}_s(v, v)`, since both normal forms put
+$`f` in the same normal form. Its rescalings $`t^{-1} \cdot T (t \cdot v)` therefore preserve that
+form as well, and as $`t \to 0` they tend to the vertical linearization $`L` =
+{name}`TauCeti.verticalLinearization` $`T` of $`T` along the zero section, a continuous linear
+endomorphism of each normal space ({name}`TauCeti.tendsto_verticalRescale`). Read through
+$`\Theta_0`, this rescaling is a homotopy from $`\Theta_1` to $`\Theta_0 \circ L` on a neighbourhood
+$`W` of the zero section, along which $`f` is constant at each point: $`f(H(t, v)) = f(\Theta_1(v))`
+for all $`t`
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_homotopy_normalForm_verticalLinearization)}`exists_homotopy_normalForm_verticalLinearization`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`). In particular the negative
+sphere bundle stays on the level $`c - \varepsilon` and the negative disc bundle stays below the
+level $`c`. The consequence for the attaching maps needs further hypotheses: when the submanifold is
+compact and nondegenerate, $`f` is smooth and the normal bundle carries a fibre metric, the small
+negative disc bundles lie in $`W`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_pos_negativeDiscBundle_subset`),
 so the homotopy restricts to a homotopy of the maps of pairs
-`(D_ε(ν⁻), S_ε(ν⁻)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` through which `Θ₁` and `Θ₀ ∘ L` attach the
-negative disc bundle (`exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`, in the
-namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Transition`). The vertical linearization preserves the
-normal Hessian (`normalHessian_verticalLinearization`, in the namespace
-`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`), so it maps the negative normal spaces to
-subspaces on which the normal Hessian is negative definite.
+$`(D_\varepsilon(\nu^-), S_\varepsilon(\nu^-)) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+through which $`\Theta_1` and $`\Theta_0 \circ L` attach the negative disc bundle
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.Transition")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopy_negativeDiscCharacteristicMap_verticalLinearization`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Transition`). The vertical linearization
+preserves the normal Hessian
+({forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_verticalLinearization)}`normalHessian_verticalLinearization`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`), so it maps the negative
+normal spaces to subspaces on which the normal Hessian is negative definite.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold`:
 
-* `exists_homotopy_normalForm_verticalLinearization`: for two normal forms `Θ₀` and `Θ₁` of the
-  same critical submanifold, `Θ₁` is homotopic, near the zero section and through maps along which
-  `f` is constant, to `Θ₀` composed with the vertical linearization of `Θ₀⁻¹ ∘ Θ₁`.
-* `normalHessian_verticalLinearization`: the vertical linearization of `Θ₀⁻¹ ∘ Θ₁` preserves the
-  normal Hessian.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.exists_homotopy_normalForm_verticalLinearization)}`exists_homotopy_normalForm_verticalLinearization`:
+  for two normal forms $`\Theta_0` and $`\Theta_1` of the same critical submanifold, $`\Theta_1` is
+  homotopic, near the zero section and through maps along which $`f` is constant, to $`\Theta_0`
+  composed with the vertical linearization of $`\Theta_0^{-1} \circ \Theta_1`.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.normalHessian_verticalLinearization)}`normalHessian_verticalLinearization`:
+  the vertical linearization of $`\Theta_0^{-1} \circ \Theta_1` preserves the normal Hessian.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -77,16 +85,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H' S] [IsManifold J 1 S] [NormedAddCommGroup P] [NormedSpace ℝ P]
   [FiniteDimensional ℝ P] {f : M → ℝ} {n k : ℕ∞ω} {i : SmoothEmbedding J I n S M} (hn : n ≠ 0)
 
-/-- Rescaling a quadratic value: if `c + ½ x = c + ½ t² y` with `t ≠ 0`, then
-`c + ½ t⁻² x = c + ½ y`. -/
+/-- Rescaling a quadratic value: if $`c + \tfrac{1}{2} x = c + \tfrac{1}{2} t^2 y` with $`t \ne 0`,
+then $`c + \tfrac{1}{2} t^{-2} x = c + \tfrac{1}{2} y`. -/
 private theorem rescale_quadratic {c t x y : ℝ} (ht : t ≠ 0)
     (h : c + 2⁻¹ * (t * (t * y)) = c + 2⁻¹ * x) : c + 2⁻¹ * (t⁻¹ * (t⁻¹ * x)) = c + 2⁻¹ * y := by
   obtain rfl : x = t * (t * y) := by linarith
   field_simp
 
-/-- The rescalings of the transition `Θ₀⁻¹ ∘ Θ₁` between two normal forms, on a neighbourhood `W`
-of the zero section: they are jointly continuous for `t ∈ [0, 1]`, stay in the source of `Θ₀`,
-and read through `Θ₀` they keep the value of `f`. -/
+/-- The rescalings of the transition $`\Theta_0^{-1} \circ \Theta_1` between two normal forms, on a
+neighbourhood $`W` of the zero section: they are jointly continuous for $`t \in [0, 1]`, stay in the
+source of {lean}`Θ₀`, and read through {lean}`Θ₀` they keep the value of {lean}`f`. -/
 private theorem exists_verticalRescale_normalForm (h : i.IsCriticalSubmanifold f) {c : ℝ}
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hk : 1 ≤ k)
     (Θ₀ Θ₁ : letI := i.normalSpaceFiberBundle hn hdim
@@ -156,14 +164,16 @@ private theorem exists_verticalRescale_normalForm (h : i.IsCriticalSubmanifold f
     Ioc_subset_Icc_self ?_ ht
   rw [closure_Ioc zero_ne_one]
 
-/-- **Two Morse–Bott normal forms differ, near the zero section, by the vertical linearization of
-their transition.** Let `i : S → M` be a critical submanifold of a function `f`, and let
-`Θ₀` and `Θ₁` be `C^k` partial diffeomorphisms (`k ≥ 1`) from the total space of its normal bundle
-to `M`, each defined on a neighbourhood of the zero section and sending `0_s` to `i s`, which put
-`f` in the Morse–Bott normal form `f (Θ v) = c + ½ Hessₛ (v, v)`. Let `L` be the vertical
-linearization of the transition `Θ₀⁻¹ ∘ Θ₁` along the zero section. Then on some open
-neighbourhood `W` of the zero section there is a homotopy `H` from `Θ₁` to `v ↦ Θ₀ (L v)` along
-which `f` is constant at each point: `f (H (t, v)) = f (Θ₁ v)`. -/
+/-- *Two Morse–Bott normal forms differ, near the zero section, by the vertical linearization of
+their transition.* Let $`i : S \to M` be a critical submanifold of a function {lean}`f`, and let
+{lean}`Θ₀` and {lean}`Θ₁` be $`C^k` partial diffeomorphisms ($`k \ge 1`) from the total space of its
+normal bundle to {lean}`M`, each defined on a neighbourhood of the zero section and sending $`0_s`
+to $`i(s)`, which put {lean}`f` in the Morse–Bott normal form
+$`f(\Theta(v)) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)`. Let $`L` be the vertical
+linearization of the transition $`\Theta_0^{-1} \circ \Theta_1` along the zero section. Then on some
+open neighbourhood $`W` of the zero section there is a homotopy {lean}`H` from {lean}`Θ₁` to
+$`v \mapsto \Theta_0(L(v))` along which {lean}`f` is constant at each point:
+$`f(H(t, v)) = f(\Theta_1(v))`. -/
 theorem exists_homotopy_normalForm_verticalLinearization (h : i.IsCriticalSubmanifold f) {c : ℝ}
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hk : 1 ≤ k)
     (Θ₀ Θ₁ : letI := i.normalSpaceFiberBundle hn hdim
@@ -203,11 +213,11 @@ theorem exists_homotopy_normalForm_verticalLinearization (h : i.IsCriticalSubman
   · intro v
     simp only [ContinuousMap.coe_mk, unitInterval.symm_one, Set.Icc.coe_zero, verticalRescale_zero]
 
-/-- **The vertical linearization of the transition between two Morse–Bott normal forms preserves
-the normal Hessian.** Under the hypotheses of
-`exists_homotopy_normalForm_verticalLinearization`, the vertical linearization `L` of
-`Θ₀⁻¹ ∘ Θ₁` along the zero section satisfies `Hessₛ (L u, L u) = Hessₛ (u, u)` for every normal
-vector `u` at every point `s`. -/
+/-- *The vertical linearization of the transition between two Morse–Bott normal forms preserves the
+normal Hessian.* Under the hypotheses of {name}`exists_homotopy_normalForm_verticalLinearization`,
+the vertical linearization $`L` of $`\Theta_0^{-1} \circ \Theta_1` along the zero section satisfies
+$`\operatorname{Hess}_s(L(u), L(u)) = \operatorname{Hess}_s(u, u)` for every normal vector {lean}`u`
+at every point {lean}`s`. -/
 theorem normalHessian_verticalLinearization (h : i.IsCriticalSubmanifold f) {c : ℝ}
     (hdim : Module.finrank ℝ P = Module.finrank ℝ E - Module.finrank ℝ E') (hk : 1 ≤ k)
     (Θ₀ Θ₁ : letI := i.normalSpaceFiberBundle hn hdim

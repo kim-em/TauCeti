@@ -11,34 +11,40 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.VectorField.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott pseudo-gradients descend along local diffeomorphisms
 
-Let `p : N → M` be a smooth surjective local diffeomorphism, such as the projection of a covering
-space, `f` a function on `M`, and `Y` a vector field on `N` which is a pseudo-gradient adapted to
-`f ∘ p` in the Morse–Bott sense (`TauCeti.IsBottAdaptedPseudoGradient`). If a vector field `X` on
-`M` is `p`-related to `Y`, that is `dp_z (Y z) = X (p z)` for every `z`, then `X` is adapted to
-`f` in the Morse–Bott sense (`TauCeti.IsBottAdaptedPseudoGradient.descend`). All three conditions
-are local, and `p` identifies a neighbourhood of each point `z` with a neighbourhood of `p z`:
+Let $`p : N \to M` be a smooth surjective local diffeomorphism, such as the projection of a covering
+space, $`f` a function on $`M`, and $`Y` a vector field on $`N` which is a pseudo-gradient adapted
+to $`f \circ p` in the Morse–Bott sense ({name}`TauCeti.IsBottAdaptedPseudoGradient`). If a vector
+field $`X` on $`M` is $`p`-related to $`Y`, that is $`dp_z(Y(z)) = X(p(z))` for every $`z`, then
+$`X` is adapted to $`f` in the Morse–Bott sense
+({forward}`TauCeti.IsBottAdaptedPseudoGradient.descend`). All three conditions are local, and $`p`
+identifies a neighbourhood of each point $`z` with a neighbourhood of $`p(z)`:
 
-* **Smoothness.** Near `p z`, the section `y ↦ X y` is the image of the section `Y` under the
-  tangent map of `p`, read through a local inverse `σ` of `p`: `X y = dp (Y (σ y))`.
-* **Decrease.** The differential of `f ∘ p` at `z` is that of `f` at `p z` composed with the
-  invertible `dp_z`, so it vanishes exactly when that of `f` does, and
-  `d(f ∘ p)_z (Y z) = df_{p z} (X (p z))`.
-* **Morse–Bott charts.** A Morse–Bott chart `φ` of `f ∘ p` at `z`, in which `Y` is linear, gives
-  the Morse–Bott chart `L ∘ φ ∘ σ` of `f` at `p z` (`TauCeti.MorseBottChart.descend`), for the
-  isomorphism `L = dp_z` between the model spaces of `N` and `M`. It has the same weights, and
-  `X` is linear in it, since `σ` carries `X` to `Y`.
+* *Smoothness.* Near $`p(z)`, the section $`y \mapsto X y` is the image of the section $`Y` under
+  the tangent map of $`p`, read through a local inverse $`\sigma` of $`p`:
+  $`X(y) = dp(Y(\sigma(y)))`.
+* *Decrease.* The differential of $`f \circ p` at $`z` is that of $`f` at $`p(z)` composed with the
+  invertible $`dp_z`, so it vanishes exactly when that of $`f` does, and
+  $`d(f \circ p)_z(Y(z)) = df_{p(z)}(X(p(z)))`.
+* *Morse–Bott charts.* A Morse–Bott chart $`\varphi` of $`f \circ p` at $`z`, in which $`Y` is
+  linear, gives the Morse–Bott chart $`L \circ \varphi \circ \sigma` of $`f` at $`p(z)`
+  ({name}`TauCeti.MorseBottChart.descend`), for the isomorphism $`L = dp_z` between the model spaces
+  of $`N` and $`M`. It has the same weights, and $`X` is linear in it, since $`\sigma` carries $`X`
+  to $`Y`.
 
-The model spaces of `N` and `M` may differ, as for the projection of a torus onto a Klein bottle
+The model spaces of $`N` and $`M` may differ, as for the projection of a torus onto a Klein bottle
 whose charts take values in different normed spaces.
 
 ## Main declarations
 
-* `TauCeti.IsBottAdaptedPseudoGradient.descend`: adapted pseudo-gradients descend along smooth
-  surjective local diffeomorphisms.
+* {forward}`TauCeti.IsBottAdaptedPseudoGradient.descend`: adapted pseudo-gradients descend along
+  smooth surjective local diffeomorphisms.
 -/
 
 public section
@@ -59,13 +65,13 @@ namespace IsBottAdaptedPseudoGradient
 
 variable {X : (y : M) → TangentSpace 𝓘(ℝ, E) y} {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
 
-/-- **Morse–Bott pseudo-gradients descend along local diffeomorphisms.** Let `p : N → M` be a
-smooth surjective local diffeomorphism and `Y` a pseudo-gradient adapted to `f ∘ p` in the
-Morse–Bott sense. A vector field `X` on `M` which is `p`-related to `Y`, `dp_z (Y z) = X (p z)`, is
-a pseudo-gradient adapted to `f` in the Morse–Bott sense: it is smooth
-(`IsLocalDiffeomorph.contMDiff_of_related`), `f` decreases along it away from its critical points,
-and the Morse–Bott charts of `f ∘ p` descend to Morse–Bott charts of `f` in which it is linear
-(`TauCeti.MorseBottChart.coord_mfderiv_descend`). -/
+/-- *Morse–Bott pseudo-gradients descend along local diffeomorphisms.* Let $`p : N \to M` be a
+smooth surjective local diffeomorphism and {lean}`Y` a pseudo-gradient adapted to $`f \circ p` in
+the Morse–Bott sense. A vector field {lean}`X` on {lean}`M` which is {lean}`p`-related to {lean}`Y`,
+$`dp_z(Y(z)) = X(p(z))`, is a pseudo-gradient adapted to {lean}`f` in the Morse–Bott sense: it is
+smooth ({name}`IsLocalDiffeomorph.contMDiff_of_related`), {lean}`f` decreases along it away from its
+critical points, and the Morse–Bott charts of $`f \circ p` descend to Morse–Bott charts of {lean}`f`
+in which it is linear ({name}`TauCeti.MorseBottChart.coord_mfderiv_descend`). -/
 theorem descend (hY : IsBottAdaptedPseudoGradient (f ∘ p) Y)
     (hp : IsLocalDiffeomorph 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ p) (hsurj : Surjective p)
     (hXY : ∀ z, mfderiv 𝓘(ℝ, E') 𝓘(ℝ, E) p z (Y z) = X (p z)) :

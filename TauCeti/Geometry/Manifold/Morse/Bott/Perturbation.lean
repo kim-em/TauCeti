@@ -15,90 +15,110 @@ import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbing a Morse–Bott function by a function on a critical submanifold
 
-Let `i : S → M` be a nondegenerate (Morse–Bott) critical submanifold of a function `f` on a
-boundaryless manifold, and let `Θ` be a partial diffeomorphism from the total space of a vector
-bundle over `S` to `M` which sends each zero vector `0_s` to `i s`, such as a tubular neighbourhood,
-or the Morse–Bott tubular neighbourhood (`exists_morseBott_partialDiffeomorph_normalBundle`, in the
-namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Then `p = proj ∘ Θ⁻¹` is a
-retraction of a neighbourhood of `i(S)` onto `S`, and a function `φ` on `S` extends to the function
-`φ ∘ p`, constant along the fibres of `Θ`. This file proves that, near `i(S)`, the critical points
-of `f + φ ∘ p` are exactly the points `i s` with `s` critical for `φ`; that `i s` is nondegenerate
-for `f + φ ∘ p` exactly when `s` is nondegenerate for `φ`; and that the Morse index there is
-`ind_φ(s) + ind_f(i s)`, the index of `φ` plus the rank of the negative normal bundle. The
-neighbourhood depends only on `f`, `i` and `Θ`, not on `φ`. So when `φ` is a Morse function on `S`,
-every critical point of `f + φ ∘ p` near `i(S)` is nondegenerate, and there is one of index `j + λ`
-for each critical point of `φ` of index `j`, where `λ` is the index of the critical submanifold.
-This is the local step in perturbing a Morse–Bott function into a Morse function by Morse functions
-on its critical submanifolds.
+Let $`i : S \to M` be a nondegenerate (Morse–Bott) critical submanifold of a function $`f` on a
+boundaryless manifold, and let $`\Theta` be a partial diffeomorphism from the total space of a
+vector bundle over $`S` to $`M` which sends each zero vector $`0_s` to $`i(s)`, such as a tubular
+neighbourhood, or the Morse–Bott tubular neighbourhood
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Tubular")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_morseBott_partialDiffeomorph_normalBundle`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). Then
+$`p = \operatorname{proj} \circ \Theta^{-1}` is a retraction of a neighbourhood of $`i(S)` onto
+$`S`, and a function $`\varphi` on $`S` extends to the function $`\varphi \circ p`, constant along
+the fibres of $`\Theta`. This file proves that, near $`i(S)`, the critical points of
+$`f + \varphi \circ p` are exactly the points $`i(s)` with $`s` critical for $`\varphi`; that
+$`i(s)` is nondegenerate for $`f + \varphi \circ p` exactly when $`s` is nondegenerate for
+$`\varphi`; and that the Morse index there is
+$`\operatorname{ind}_\varphi(s) + \operatorname{ind}_f(i(s))`, the index of $`\varphi` plus the rank
+of the negative normal bundle. The neighbourhood depends only on $`f`, $`i` and $`\Theta`, not on
+$`\varphi`. So when $`\varphi` is a Morse function on $`S`, every critical point of
+$`f + \varphi \circ p` near $`i(S)` is nondegenerate, and there is one of index $`j + \lambda` for
+each critical point of $`\varphi` of index $`j`, where $`\lambda` is the index of the critical
+submanifold. This is the local step in perturbing a Morse–Bott function into a Morse function by
+Morse functions on its critical submanifolds.
 
-Globally, `φ ∘ p` is cut off away from `i(S)` and multiplied by a small constant. Let the critical
-points of `f` lie on a family of Morse–Bott critical submanifolds `i a`, with partial
-diffeomorphisms `Θ a` as above, let `φ a` be functions on their sources, and let `g` be a
-compactly supported `C¹` function equal near each `i a` to `φ a ∘ proj ∘ (Θ a)⁻¹`. Near the images
-the local step applies to `f + ε • g` for every `ε ≠ 0`, with the same neighbourhood for all `ε`.
-Away from them `f` has no critical points, and on the compact remaining part of the support of `g`
-neither has `f + ε • g` for small `ε`, by the stability of regular points
-(`IsCompact.eventually_disjoint_criticalPoints_add_smul`). So for small `ε ≠ 0` the critical
-points of `f + ε • g` are the points `i a s` with `s` critical for `φ a`, nondegenerate when `φ a`
-is Morse, and for `ε > 0` of index `ind_{φ a}(s) + λ_a`. Such a `g`, namely
-`∑ a, ρ a • (φ a ∘ proj ∘ (Θ a)⁻¹)` for smooth cutoffs `ρ a`, exists for finitely many compact
-critical submanifolds with disjoint images.
+Globally, $`\varphi \circ p` is cut off away from $`i(S)` and multiplied by a small constant. Let
+the critical points of $`f` lie on a family of Morse–Bott critical submanifolds $`i(a)`, with
+partial diffeomorphisms $`\Theta a` as above, let $`\varphi a` be functions on their sources, and
+let $`g` be a compactly supported $`C^1` function equal near each $`i(a)` to
+$`\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1}`. Near the images the local step applies
+to $`f + \varepsilon \cdot g` for every $`\varepsilon \ne 0`, with the same neighbourhood for all
+$`\varepsilon`. Away from them $`f` has no critical points, and on the compact remaining part of the
+support of $`g` neither has $`f + \varepsilon \cdot g` for small $`\varepsilon`, by the stability of
+regular points ({name}`IsCompact.eventually_disjoint_criticalPoints_add_smul`). So for small
+$`\varepsilon \ne 0` the critical points of $`f + \varepsilon \cdot g` are the points $`i(a)(s)`
+with $`s` critical for $`\varphi a`, nondegenerate when $`\varphi a` is Morse, and for
+$`\varepsilon > 0` of index $`\operatorname{ind}_{\varphi(a)}(s) + \lambda_a`. Such a $`g`, namely
+$`\sum_a \rho(a) \cdot (\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1})` for smooth
+cutoffs $`\rho a`, exists for finitely many compact critical submanifolds with disjoint images.
 
-The statement is first proved on the total space of a vector bundle `E → B` for a function `g`
-whose zero section is a nondegenerate critical submanifold: at each zero vector `0_b`, `g` is `C²`
-and critical, and the kernel of its critical Hessian is the tangent space of the zero section.
-In the chart of the total space at `0_a`, which is a chart of `B` times a trivialization of `E`,
-the function `x ↦ g x + φ x.proj` reads `(y, w) ↦ G (y, w) + Φ y`, where `G` and `Φ` are the
-coordinate expressions of `g` and `φ`. This is the Euclidean situation of
-`TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`, `TauCeti.morseIndex_add_comp_fst` and
-`TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`: the zero section of `G` is critical and
-its Hessian has kernel the base directions, because the differential of the zero section is the
-first summand inclusion (`TauCeti.Bundle.mfderiv_zeroSection`).
+The statement is first proved on the total space of a vector bundle $`E \to B` for a function $`g`
+whose zero section is a nondegenerate critical submanifold: at each zero vector $`0_b`, $`g` is
+$`C^2` and critical, and the kernel of its critical Hessian is the tangent space of the zero
+section. In the chart of the total space at $`0_a`, which is a chart of $`B` times a trivialization
+of $`E`, the function $`x \mapsto g(x) + \varphi(\operatorname{proj}(x))` reads
+$`(y, w) \mapsto G (y, w) + \Phi y`, where $`G` and $`\Phi` are the coordinate expressions of $`g`
+and $`\varphi`. This is the Euclidean situation of
+{name}`TauCeti.eventually_forall_fderiv_add_comp_fst_eq_zero_iff`,
+{name}`TauCeti.morseIndex_add_comp_fst` and
+{name}`TauCeti.isNondegenerateCriticalPoint_add_comp_fst_iff`: the zero section of $`G` is critical
+and its Hessian has kernel the base directions, because the differential of the zero section is the
+first summand inclusion ({name}`TauCeti.Bundle.mfderiv_zeroSection`).
 
-For a Morse–Bott critical submanifold, `g = f ∘ Θ`. Its zero section is a nondegenerate critical
-submanifold because `Θ` is a local diffeomorphism sending it to `i`: the differential of `Θ`
-carries the kernel of the critical Hessian of `f ∘ Θ` at `0_s` into that of `f` at `i s`, which is
-the tangent space of `i`, the image under `dΘ` of the tangent space of the zero section. Critical
-points, nondegeneracy and Morse indices are then carried across `Θ`
-(`IsLocalDiffeomorphAt.mem_criticalPoints_comp_iff`,
-`IsLocalDiffeomorphAt.isManifoldNondegenerateCriticalPoint_comp_iff`,
-`IsLocalDiffeomorphAt.manifoldMorseIndex_comp`).
+For a Morse–Bott critical submanifold, $`g = f \circ \Theta`. Its zero section is a nondegenerate
+critical submanifold because $`\Theta` is a local diffeomorphism sending it to $`i`: the
+differential of $`\Theta` carries the kernel of the critical Hessian of $`f \circ \Theta` at $`0_s`
+into that of $`f` at $`i(s)`, which is the tangent space of $`i`, the image under $`d\Theta` of the
+tangent space of the zero section. Critical points, nondegeneracy and Morse indices are then carried
+across $`\Theta` ({name}`IsLocalDiffeomorphAt.mem_criticalPoints_comp_iff`,
+{name}`IsLocalDiffeomorphAt.isManifoldNondegenerateCriticalPoint_comp_iff`,
+{name}`IsLocalDiffeomorphAt.manifoldMorseIndex_comp`).
 
 ## Main results
 
-* `TauCeti.exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff`: on a vector bundle, near a
-  Morse–Bott zero section, the critical points of `x ↦ g x + φ x.proj` are the zero vectors over
-  the critical points of `φ`.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_add_comp_proj_zeroSection_iff` and
-  `TauCeti.manifoldMorseIndex_add_comp_proj_zeroSection`: their nondegeneracy and Morse indices.
+* {forward}`TauCeti.exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff`: on a vector bundle,
+  near a Morse–Bott zero section, the critical points of
+  $`x \mapsto g(x) + \varphi(\operatorname{proj}(x))` are the zero vectors over the critical points
+  of $`\varphi`.
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_add_comp_proj_zeroSection_iff` and
+  {forward}`TauCeti.manifoldMorseIndex_add_comp_proj_zeroSection`: their nondegeneracy and Morse
+  indices.
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `exists_isOpen_forall_mem_criticalPoints_add_comp_iff`: near a Morse–Bott critical submanifold
-  `i`, the critical points of `f + φ ∘ proj ∘ Θ⁻¹` are the points `i s` with `s` critical for `φ`.
-* `isManifoldNondegenerateCriticalPoint_add_comp_iff` and `manifoldMorseIndex_add_comp`: their
-  nondegeneracy and Morse indices.
-* `exists_isOpen_inter_criticalPoints_add_smul_eq`,
-  `isManifoldNondegenerateCriticalPoint_add_smul_iff` and `manifoldMorseIndex_add_smul`: the same
-  for `f + ε • g`, where `g` agrees with `φ ∘ proj ∘ Θ⁻¹` near `i`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isOpen_forall_mem_criticalPoints_add_comp_iff)}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`:
+  near a Morse–Bott critical submanifold $`i`, the critical points of
+  $`f + \varphi \circ \operatorname{proj} \circ \Theta^{-1}` are the points $`i(s)` with $`s`
+  critical for $`\varphi`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isManifoldNondegenerateCriticalPoint_add_comp_iff)}`isManifoldNondegenerateCriticalPoint_add_comp_iff`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_comp)}`manifoldMorseIndex_add_comp`:
+  their nondegeneracy and Morse indices.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isOpen_inter_criticalPoints_add_smul_eq)}`exists_isOpen_inter_criticalPoints_add_smul_eq`,
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.isManifoldNondegenerateCriticalPoint_add_smul_iff)}`isManifoldNondegenerateCriticalPoint_add_smul_iff`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_smul)}`manifoldMorseIndex_add_smul`:
+  the same for $`f + \varepsilon \cdot g`, where $`g` agrees with
+  $`\varphi \circ \operatorname{proj} \circ \Theta^{-1}` near $`i`.
 
 Globally:
 
-* `TauCeti.eventually_criticalPoints_add_smul_eq`: for small `ε ≠ 0`, the critical points of a
-  cutoff perturbation `f + ε • g` of a Morse–Bott function are the points `i a s` with `s` critical
-  for `φ a`.
-* `TauCeti.eventually_isMorse_add_smul`: when every `φ a` is a Morse function, `f + ε • g` is a
-  Morse function for small `ε ≠ 0`.
-* `TauCeti.exists_contMDiff_hasCompactSupport_eventuallyEq_comp_proj`: the cutoff perturbation `g`
-  exists for finitely many compact critical submanifolds with disjoint images.
+* {forward}`TauCeti.eventually_criticalPoints_add_smul_eq`: for small $`\varepsilon \ne 0`, the
+  critical points of a cutoff perturbation $`f + \varepsilon \cdot g` of a Morse–Bott function are
+  the points $`i(a)(s)` with $`s` critical for $`\varphi a`.
+* {forward}`TauCeti.eventually_isMorse_add_smul`: when every $`\varphi a` is a Morse function,
+  $`f + \varepsilon \cdot g` is a Morse function for small $`\varepsilon \ne 0`.
+* {forward}`TauCeti.exists_contMDiff_hasCompactSupport_eventuallyEq_comp_proj`: the cutoff
+  perturbation $`g` exists for finitely many compact critical submanifolds with disjoint images.
 
 ## References
 
-* A. Banyaga and D. E. Hurtubise, *Morse–Bott homology*, Transactions of the American
+* A. Banyaga and D. E. Hurtubise, _Morse–Bott homology_, Transactions of the American
   Mathematical Society 362 (2010), 3997–4043 (perturbing a Morse–Bott function by Morse functions
   on its critical submanifolds).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -126,9 +146,10 @@ variable {EB HB B F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topol
 
 omit [IB.Boundaryless] [∀ b, Module ℝ (E b)] [VectorBundle ℝ F E] [IsManifold IB 2 B]
   [ContMDiffVectorBundle 2 F E IB] in
-/-- In the chart of the total space at `0_a`, the function `x ↦ g x + φ x.proj` reads
-`z ↦ G z + Φ z.1` near every point over the base set of the trivialization at `a`, where `G` and
-`Φ` are the coordinate expressions of `g` in that chart and of `φ` in the chart of the base. -/
+/-- In the chart of the total space at $`0_a`, the function
+$`x \mapsto g(x) + \varphi(\operatorname{proj}(x))` reads $`z \mapsto G(z) + \Phi(z_1)` near every
+point over the base set of the trivialization at {lean}`a`, where $`G` and $`\Phi` are the
+coordinate expressions of {lean}`g` in that chart and of {lean}`φ` in the chart of the base. -/
 private theorem comp_extChartAt_symm_eventuallyEq (a : B) (φ : B → ℝ) {z₀ : EB × F}
     (hz₀ : z₀.1 ∈ (extChartAt IB a).target)
     (hz₀' : (extChartAt IB a).symm z₀.1 ∈ (trivializationAt F E a).baseSet) :
@@ -148,8 +169,8 @@ private theorem comp_extChartAt_symm_eventuallyEq (a : B) (φ : B → ℝ) {z₀
 
 omit [IB.Boundaryless] [∀ b, Module ℝ (E b)] [VectorBundle ℝ F E] [IsManifold IB 2 B]
   [ContMDiffVectorBundle 2 F E IB] in
-/-- The case of `comp_extChartAt_symm_eventuallyEq` at the image `(b', 0)` of the zero vector `0_b`
-in the chart of the total space at `0_b`. -/
+/-- The case of {name}`comp_extChartAt_symm_eventuallyEq` at the image $`(b', 0)` of the zero vector
+$`0_b` in the chart of the total space at $`0_b`. -/
 private theorem comp_extChartAt_symm_eventuallyEq_self (b : B) (φ : B → ℝ) :
     (fun x : TotalSpace F E ↦ g x + φ x.proj) ∘
         (extChartAt (IB.prod 𝓘(ℝ, F)) (zeroSection F E b)).symm =ᶠ[𝓝 (extChartAt IB b b, 0)]
@@ -159,8 +180,8 @@ private theorem comp_extChartAt_symm_eventuallyEq_self (b : B) (φ : B → ℝ) 
     (by rw [extChartAt_to_inv]; exact mem_baseSet_trivializationAt F E b)
 
 omit [IsManifold IB 2 B] [ContMDiffVectorBundle 2 F E IB] in
-/-- The coordinate expression of a function which is `C²` at the zero vector `0_a`, in the chart of
-the total space at `0_a`, is `C²` at the image `(a', 0)` of `0_a`. -/
+/-- The coordinate expression of a function which is $`C^2` at the zero vector $`0_a`, in the chart
+of the total space at $`0_a`, is $`C^2` at the image $`(a', 0)` of $`0_a`. -/
 private theorem chart_contDiffAt (a : B)
     (hg : ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 g (zeroSection F E a)) :
     ContDiffAt ℝ 2 (g ∘ (extChartAt (IB.prod 𝓘(ℝ, F)) (zeroSection F E a)).symm)
@@ -168,8 +189,9 @@ private theorem chart_contDiffAt (a : B)
   Bundle.extChartAt_zeroSection_self (IB := IB) (F := F) (V := E) a ▸
     hg.contDiffAt_comp_extChartAt_symm
 
-/-- If every zero vector is a critical point of `g`, then the coordinate expression of `g` in the
-chart of the total space at `0_a` is critical along the zero section near the image of `0_a`. -/
+/-- If every zero vector is a critical point of {lean}`g`, then the coordinate expression of
+{lean}`g` in the chart of the total space at $`0_a` is critical along the zero section near the
+image of $`0_a`. -/
 private theorem chart_eventually_fderiv_eq_zero (a : B)
     (hcrit : ∀ b, zeroSection F E b ∈ criticalPoints (IB.prod 𝓘(ℝ, F)) g) :
     ∀ᶠ y in 𝓝 (extChartAt IB a a),
@@ -193,9 +215,9 @@ private theorem chart_eventually_fderiv_eq_zero (a : B)
   exact mem_criticalPoints.1 (hcrit b)
 
 omit [IB.Boundaryless] [IsManifold IB 2 B] [ContMDiffVectorBundle 2 F E IB] in
-/-- If the kernel of the critical Hessian of `g` at `0_a` is the tangent space of the zero section,
-then the kernel of the Hessian of the coordinate expression of `g` in the chart of the total space
-at `0_a`, at the image of `0_a`, consists of base directions. -/
+/-- If the kernel of the critical Hessian of {lean}`g` at $`0_a` is the tangent space of the zero
+section, then the kernel of the Hessian of the coordinate expression of {lean}`g` in the chart of
+the total space at $`0_a`, at the image of $`0_a`, consists of base directions. -/
 private theorem chart_ker_le (a : B)
     (hker : (criticalHessian (IB.prod 𝓘(ℝ, F)) g (zeroSection F E a)).ker ≤
       (mfderiv IB (IB.prod 𝓘(ℝ, F)) (zeroSection F E) a).toLinearMap.range) :
@@ -210,8 +232,9 @@ private theorem chart_ker_le (a : B)
 
 variable [FiniteDimensional ℝ F]
 
-/-- Near each zero vector `0_a`, the critical points of `x ↦ g x + φ x.proj` are the zero vectors
-over the critical points of `φ`, for every `φ`. -/
+/-- Near each zero vector $`0_a`, the critical points of
+$`x \mapsto g(x) + \varphi(\operatorname{proj}(x))` are the zero vectors over the critical points of
+$`\varphi`, for every $`\varphi`. -/
 private theorem eventually_forall_mem_criticalPoints_add_comp_proj_iff (a : B)
     (hg : ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 g (zeroSection F E a))
     (hcrit : ∀ b, zeroSection F E b ∈ criticalPoints (IB.prod 𝓘(ℝ, F)) g)
@@ -255,14 +278,15 @@ private theorem eventually_forall_mem_criticalPoints_add_comp_proj_iff (a : B)
     mvfderiv_eq_zero_iff_fderiv_comp_extChartAt_symm_eq_zero hxc', hτx]
   simp only [(trivializationAt F E a).snd_apply_eq_zero_iff ℝ hxe, hx0]
 
-/-- **Critical points of a perturbation by a function on the base, near a Morse–Bott zero
-section.** Let `g` be a function on the total space of a `C²` vector bundle `E → B` with
-finite-dimensional fibres over a boundaryless manifold, whose zero section is a
-nondegenerate critical submanifold: at every zero vector `0_b`, `g` is `C²` and critical, and the
-kernel of its critical Hessian is the tangent space of the zero section. Then there is an open
-neighbourhood `N` of the zero section, depending only on `g`, such that for every function `φ` on
-`B` and every `x ∈ N` at whose base point `φ` is differentiable, `x` is a critical point of
-`y ↦ g y + φ y.proj` exactly when `x` is a zero vector over a critical point of `φ`. -/
+/-- *Critical points of a perturbation by a function on the base, near a Morse–Bott zero section.*
+Let {lean}`g` be a function on the total space of a $`C^2` vector bundle $`E \to B` with
+finite-dimensional fibres over a boundaryless manifold, whose zero section is a nondegenerate
+critical submanifold: at every zero vector $`0_b`, {lean}`g` is $`C^2` and critical, and the kernel
+of its critical Hessian is the tangent space of the zero section. Then there is an open
+neighbourhood $`N` of the zero section, depending only on {lean}`g`, such that for every function
+$`\varphi` on {lean}`B` and every $`x \in N` at whose base point $`\varphi` is differentiable, $`x`
+is a critical point of $`y \mapsto g(y) + \varphi(\operatorname{proj}(y))` exactly when $`x` is a
+zero vector over a critical point of $`\varphi`. -/
 theorem exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff
     (hg : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 g (zeroSection F E b))
     (hcrit : ∀ b, zeroSection F E b ∈ criticalPoints (IB.prod 𝓘(ℝ, F)) g)
@@ -280,11 +304,12 @@ theorem exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff
   exact mem_interior_iff_mem_nhds.2
     (eventually_forall_mem_criticalPoints_add_comp_proj_iff a (hg a) hcrit (hker a))
 
-/-- **Nondegenerate critical points of a perturbation by a function on the base, at a Morse–Bott
-zero section.** If the zero section of `g` is a nondegenerate critical submanifold, as in
-`TauCeti.exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff`, and `φ` is `C²` at `b`, then
-the zero vector `0_b` is a nondegenerate critical point of `y ↦ g y + φ y.proj` exactly when `b` is
-a nondegenerate critical point of `φ`. -/
+/-- *Nondegenerate critical points of a perturbation by a function on the base, at a Morse–Bott zero
+section.* If the zero section of {lean}`g` is a nondegenerate critical submanifold, as in
+{name}`TauCeti.exists_isOpen_forall_mem_criticalPoints_add_comp_proj_iff`, and {lean}`φ` is $`C^2`
+at {lean}`b`, then the zero vector $`0_b` is a nondegenerate critical point of
+$`y \mapsto g(y) + \varphi(\operatorname{proj}(y))` exactly when {lean}`b` is a nondegenerate
+critical point of {lean}`φ`. -/
 theorem isManifoldNondegenerateCriticalPoint_add_comp_proj_zeroSection_iff
     [FiniteDimensional ℝ EB] {b : B}
     (hg : ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 g (zeroSection F E b))
@@ -302,10 +327,11 @@ theorem isManifoldNondegenerateCriticalPoint_add_comp_proj_zeroSection_iff
       hφ.contDiffAt_comp_extChartAt_symm]
   exact heq.isNondegenerateCriticalPoint_iff
 
-/-- **The Morse index of a perturbation by a function on the base, at a critical zero section.**
-If `g` is `C²` at `0_b`, every zero vector is a critical point of `g`, and `φ` is `C²` at `b`, then
-the Morse index of `y ↦ g y + φ y.proj` at the zero vector `0_b` is the Morse index of `φ` at `b`
-plus that of `g` at `0_b`. -/
+/-- *The Morse index of a perturbation by a function on the base, at a critical zero section.* If
+{lean}`g` is $`C^2` at $`0_b`, every zero vector is a critical point of {lean}`g`, and {lean}`φ` is
+$`C^2` at {lean}`b`, then the Morse index of $`y \mapsto g(y) + \varphi(\operatorname{proj}(y))` at
+the zero vector $`0_b` is the Morse index of {lean}`φ` at {lean}`b` plus that of {lean}`g` at
+$`0_b`. -/
 theorem manifoldMorseIndex_add_comp_proj_zeroSection [FiniteDimensional ℝ EB] {b : B}
     (hg : ContMDiffAt (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 g (zeroSection F E b))
     (hcrit : ∀ b, zeroSection F E b ∈ criticalPoints (IB.prod 𝓘(ℝ, F)) g)
@@ -339,8 +365,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 omit [I.Boundaryless] [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J 2 S]
   [FiniteDimensional ℝ F] [∀ s, AddCommGroup (V s)] [∀ s, Module ℝ (V s)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle 2 F V J] in
-/-- Near `Θ 0_s = i s`, the function `f + φ ∘ proj ∘ Θ⁻¹` pulls back along `Θ` to
-`x ↦ (f ∘ Θ) x + φ x.proj`. -/
+/-- Near $`\Theta 0_s = i s`, the function
+$`f + \varphi \circ \operatorname{proj} \circ \Theta^{-1}` pulls back along {lean}`Θ` to
+{lean}`fun x ↦ (f ∘ Θ) x + φ x.proj`. -/
 private theorem add_comp_eventuallyEq (φ : S → ℝ) {x : TotalSpace F V} (hx : x ∈ Θ.source) :
     (fun y ↦ f y + φ (Θ.symm y).proj) ∘ Θ =ᶠ[𝓝 x] fun y ↦ (f ∘ Θ) y + φ y.proj := by
   filter_upwards [Θ.open_source.mem_nhds hx] with y hy
@@ -351,8 +378,9 @@ private theorem add_comp_eventuallyEq (φ : S → ℝ) {x : TotalSpace F V} (hx 
 omit [I.Boundaryless] [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J 2 S]
   [FiniteDimensional ℝ F] [∀ s, AddCommGroup (V s)] [∀ s, Module ℝ (V s)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle 2 F V J] in
-/-- Where `g` agrees with `φ ∘ proj ∘ Θ⁻¹`, the perturbation `f + ε • g` agrees with
-`f + (ε • φ) ∘ proj ∘ Θ⁻¹`. -/
+/-- Where {lean}`g` agrees with $`\varphi \circ \operatorname{proj} \circ \Theta^{-1}`, the
+perturbation $`f + \varepsilon \cdot g` agrees with
+$`f + (\varepsilon \cdot \varphi) \circ \operatorname{proj} \circ \Theta^{-1}`. -/
 private theorem add_smul_eventuallyEq {φ : S → ℝ} {g : M → ℝ} {x : M}
     (hg : g =ᶠ[𝓝 x] fun y ↦ φ (Θ.symm y).proj) (ε : ℝ) :
     f + ε • g =ᶠ[𝓝 x] fun y ↦ f y + (ε • φ) (Θ.symm y).proj := by
@@ -368,10 +396,11 @@ include h hm hΘ hΘi
 
 omit [FiniteDimensional ℝ E'] [IsManifold J 2 S] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle 2 F V J] in
-/-- Pulled back along a partial diffeomorphism `Θ` from the total space of a vector bundle which
-sends the zero section to `i`, a Morse–Bott critical submanifold `i` of `f` becomes a Morse–Bott
-zero section of `f ∘ Θ`: at every zero vector `f ∘ Θ` is `C²` and critical, and the kernel of its
-critical Hessian is the tangent space of the zero section. -/
+/-- Pulled back along a partial diffeomorphism {lean}`Θ` from the total space of a vector bundle
+which sends the zero section to {lean}`i`, a Morse–Bott critical submanifold {lean}`i` of {lean}`f`
+becomes a Morse–Bott zero section of $`f \circ \Theta`: at every zero vector $`f \circ \Theta` is
+$`C^2` and critical, and the kernel of its critical Hessian is the tangent space of the zero
+section. -/
 private theorem zeroSection_hypotheses :
     (∀ s, ContMDiffAt (J.prod 𝓘(ℝ, F)) 𝓘(ℝ) 2 (f ∘ Θ) (zeroSection F V s)) ∧
       (∀ s, zeroSection F V s ∈ criticalPoints (J.prod 𝓘(ℝ, F)) (f ∘ Θ)) ∧
@@ -412,14 +441,16 @@ private theorem zeroSection_hypotheses :
   exact hu
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Critical points of a perturbation by a function on a Morse–Bott critical submanifold.** Let
-`i : S → M` be a nondegenerate critical submanifold of `f`, with `S` boundaryless, and let `Θ` be
-a `C^m` partial diffeomorphism, `m ≥ 2`, from the total space of a `C²` vector bundle over `S` with
-finite-dimensional fibres to `M`, sending each zero vector `0_s` to `i s`, such as a tubular
-neighbourhood. Then there is an open neighbourhood `U` of the image of
-`i`, depending only on `f`, `i` and `Θ`, with the following property. For every function `φ` on
-`S` and every `x ∈ U` at whose image `(Θ⁻¹ x).proj` the function `φ` is differentiable, `x` is a
-critical point of `f + φ ∘ proj ∘ Θ⁻¹` exactly when `x = i s` for a critical point `s` of `φ`. -/
+/-- *Critical points of a perturbation by a function on a Morse–Bott critical submanifold.* Let
+$`i : S \to M` be a nondegenerate critical submanifold of {lean}`f`, with {lean}`S` boundaryless,
+and let {lean}`Θ` be a $`C^m` partial diffeomorphism, $`m \ge 2`, from the total space of a $`C^2`
+vector bundle over {lean}`S` with finite-dimensional fibres to {lean}`M`, sending each zero vector
+$`0_s` to $`i(s)`, such as a tubular neighbourhood. Then there is an open neighbourhood $`U` of the
+image of {lean}`i`, depending only on {lean}`f`, {lean}`i` and {lean}`Θ`, with the following
+property. For every function $`\varphi` on {lean}`S` and every $`x \in U` at whose image
+$`\operatorname{proj}(\Theta^{-1}(x))` the function $`\varphi` is differentiable, $`x` is a critical
+point of $`f + \varphi \circ \operatorname{proj} \circ \Theta^{-1}` exactly when $`x = i(s)` for a
+critical point $`s` of $`\varphi`. -/
 theorem exists_isOpen_forall_mem_criticalPoints_add_comp_iff :
     ∃ U : Set M, IsOpen U ∧ range i ⊆ U ∧ U ⊆ Θ.target ∧
       ∀ x ∈ U, ∀ φ : S → ℝ, MDifferentiableAt J 𝓘(ℝ) φ (Θ.symm x).proj →
@@ -452,11 +483,12 @@ theorem exists_isOpen_forall_mem_criticalPoints_add_comp_iff :
     rw [hys, zeroSection_proj]
     exact ⟨rfl, hs⟩
 
-/-- **Nondegenerate critical points of a perturbation by a function on a Morse–Bott critical
-submanifold.** With `i` and `Θ` as in
-`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`,
-if `φ` is `C²` at `s`, then `i s` is a nondegenerate critical point of `f + φ ∘ proj ∘ Θ⁻¹` exactly
-when `s` is a nondegenerate critical point of `φ`. -/
+/-- *Nondegenerate critical points of a perturbation by a function on a Morse–Bott critical
+submanifold.* With {lean}`i` and {lean}`Θ` as in
+{name}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if {lean}`φ` is $`C^2` at {lean}`s`,
+then {lean}`i s` is a nondegenerate critical point of
+$`f + \varphi \circ \operatorname{proj} \circ \Theta^{-1}` exactly when {lean}`s` is a nondegenerate
+critical point of {lean}`φ`. -/
 theorem isManifoldNondegenerateCriticalPoint_add_comp_iff (s : S) {φ : S → ℝ}
     (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ s) :
     IsManifoldNondegenerateCriticalPoint I (fun y ↦ f y + φ (Θ.symm y).proj) (i s) ↔
@@ -468,12 +500,12 @@ theorem isManifoldNondegenerateCriticalPoint_add_comp_iff (s : S) {φ : S → �
   exact heq.isManifoldNondegenerateCriticalPoint_iff.trans
     (isManifoldNondegenerateCriticalPoint_add_comp_proj_zeroSection_iff (hg s) hcrit (hker s) hφ)
 
-/-- **The Morse index of a perturbation by a function on a Morse–Bott critical submanifold.** With
-`i` and `Θ` as in
-`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`,
-if `s` is a critical point of a function `φ` which is `C²` there, then the Morse index of
-`f + φ ∘ proj ∘ Θ⁻¹` at `i s` is the Morse index of `φ` at `s` plus that of `f` at `i s`, the rank
-of the negative normal bundle of the critical submanifold. -/
+/-- *The Morse index of a perturbation by a function on a Morse–Bott critical submanifold.* With
+{lean}`i` and {lean}`Θ` as in {name}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if
+{lean}`s` is a critical point of a function {lean}`φ` which is $`C^2` there, then the Morse index of
+$`f + \varphi \circ \operatorname{proj} \circ \Theta^{-1}` at {lean}`i s` is the Morse index of
+{lean}`φ` at {lean}`s` plus that of {lean}`f` at {lean}`i s`, the rank of the negative normal bundle
+of the critical submanifold. -/
 theorem manifoldMorseIndex_add_comp (s : S) {φ : S → ℝ} (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ s)
     (hs : s ∈ criticalPoints J φ) :
     manifoldMorseIndex I (fun y ↦ f y + φ (Θ.symm y).proj) (i s) =
@@ -496,12 +528,13 @@ theorem manifoldMorseIndex_add_comp (s : S) {φ : S → ℝ} (hφ : ContMDiffAt 
       (hΘi s ▸ h.mem_criticalPoints s)]
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Critical points of a cutoff perturbation near a Morse–Bott critical submanifold.** With `i`
-and `Θ` as in `exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, let `φ` be a differentiable
-function on `S` and `g` a function on `M` which near the image of `i` is the extension
-`φ ∘ proj ∘ Θ⁻¹` of `φ` constant along the fibres of `Θ`. Then there is an open neighbourhood `U`
-of the image of `i` in which, for every `ε ≠ 0`, the critical points of `f + ε • g` are exactly
-the points `i s` with `s` critical for `φ`. -/
+/-- *Critical points of a cutoff perturbation near a Morse–Bott critical submanifold.* With
+{lean}`i` and {lean}`Θ` as in {name}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, let
+{lean}`φ` be a differentiable function on {lean}`S` and {lean}`g` a function on {lean}`M` which near
+the image of {lean}`i` is the extension $`\varphi \circ \operatorname{proj} \circ \Theta^{-1}` of
+{lean}`φ` constant along the fibres of {lean}`Θ`. Then there is an open neighbourhood $`U` of the
+image of {lean}`i` in which, for every $`\varepsilon \ne 0`, the critical points of
+$`f + \varepsilon \cdot g` are exactly the points $`i(s)` with $`s` critical for {lean}`φ`. -/
 theorem exists_isOpen_inter_criticalPoints_add_smul_eq {φ : S → ℝ}
     (hφ : MDifferentiable J 𝓘(ℝ) φ) {g : M → ℝ}
     (hg : g =ᶠ[𝓝ˢ (range i)] fun y ↦ φ (Θ.symm y).proj) :
@@ -522,10 +555,11 @@ theorem exists_isOpen_inter_criticalPoints_add_smul_eq {φ : S → ℝ}
   have hr := image_subset_range _ _ hx
   exact ⟨⟨hiU₀ hr, hiW hr⟩, (hcrit ⟨hiU₀ hr, hiW hr⟩).2 hx⟩
 
-/-- **Nondegenerate critical points of a cutoff perturbation.** With `i` and `Θ` as in
-`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if `φ` is `C²` at `s` and `g` agrees near
-`i s` with `φ ∘ proj ∘ Θ⁻¹`, then for every `ε ≠ 0` the point `i s` is a nondegenerate critical
-point of `f + ε • g` exactly when `s` is a nondegenerate critical point of `φ`. -/
+/-- *Nondegenerate critical points of a cutoff perturbation.* With {lean}`i` and {lean}`Θ` as in
+{name}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if {lean}`φ` is $`C^2` at {lean}`s`
+and {lean}`g` agrees near {lean}`i s` with $`\varphi \circ \operatorname{proj} \circ \Theta^{-1}`,
+then for every $`\varepsilon \ne 0` the point {lean}`i s` is a nondegenerate critical point of
+$`f + \varepsilon \cdot g` exactly when {lean}`s` is a nondegenerate critical point of {lean}`φ`. -/
 theorem isManifoldNondegenerateCriticalPoint_add_smul_iff (s : S) {φ : S → ℝ}
     (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ s) {g : M → ℝ}
     (hg : g =ᶠ[𝓝 (i s)] fun y ↦ φ (Θ.symm y).proj) {ε : ℝ} (hε : ε ≠ 0) :
@@ -537,11 +571,13 @@ theorem isManifoldNondegenerateCriticalPoint_add_smul_iff (s : S) {φ : S → �
     isManifoldNondegenerateCriticalPoint_add_comp_iff h hm hΘ hΘi s hεφ,
     isManifoldNondegenerateCriticalPoint_const_smul_iff hε]
 
-/-- **The Morse index of a cutoff perturbation.** With `i` and `Θ` as in
-`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if `s` is a critical point of a function
-`φ` which is `C²` there, and `g` agrees near `i s` with `φ ∘ proj ∘ Θ⁻¹`, then for every `ε > 0`
-the Morse index of `f + ε • g` at `i s` is the Morse index of `φ` at `s` plus that of `f` at `i s`,
-the rank of the negative normal bundle of the critical submanifold. -/
+/-- *The Morse index of a cutoff perturbation.* With {lean}`i` and {lean}`Θ` as in
+{name}`exists_isOpen_forall_mem_criticalPoints_add_comp_iff`, if {lean}`s` is a critical point of a
+function {lean}`φ` which is $`C^2` there, and {lean}`g` agrees near {lean}`i s` with
+$`\varphi \circ \operatorname{proj} \circ \Theta^{-1}`, then for every $`\varepsilon > 0` the Morse
+index of $`f + \varepsilon \cdot g` at {lean}`i s` is the Morse index of {lean}`φ` at {lean}`s` plus
+that of {lean}`f` at {lean}`i s`, the rank of the negative normal bundle of the critical
+submanifold. -/
 theorem manifoldMorseIndex_add_smul (s : S) {φ : S → ℝ} (hφ : ContMDiffAt J 𝓘(ℝ) 2 φ s)
     (hs : s ∈ criticalPoints J φ) {g : M → ℝ} (hg : g =ᶠ[𝓝 (i s)] fun y ↦ φ (Θ.symm y).proj)
     {ε : ℝ} (hε : 0 < ε) :
@@ -578,15 +614,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Θ : ∀ a, PartialDiffeomorph ((J a).prod 𝓘(ℝ, F a)) I (TotalSpace (F a) (V a)) M m}
   {φ : ∀ a, S a → ℝ}
 
-/-- **Critical points of a small cutoff perturbation of a Morse–Bott function.** Let `f` be a `C¹`
-function on a boundaryless manifold whose critical points all lie on a family of nondegenerate
-critical submanifolds `i a : S a → M`, each with a `C^m` partial diffeomorphism `Θ a`, `m ≥ 2`,
-from the total space of a vector bundle over `S a` sending each zero vector `0_s` to `i a s`, such
-as a tubular neighbourhood. Let `φ a` be differentiable functions on the `S a`, and let `g` be a
-compactly supported `C¹` function which near each `i a` is the extension `φ a ∘ proj ∘ (Θ a)⁻¹`
-of `φ a` constant along the fibres of `Θ a`, such as `∑ a, ρ a • (φ a ∘ proj ∘ (Θ a)⁻¹)` for cutoff
-functions `ρ a` equal to `1` near the image of `i a`. Then for every small enough `ε ≠ 0` the
-critical points of `f + ε • g` are exactly the points `i a s` with `s` critical for `φ a`. -/
+/-- *Critical points of a small cutoff perturbation of a Morse–Bott function.* Let {lean}`f` be a
+$`C^1` function on a boundaryless manifold whose critical points all lie on a family of
+nondegenerate critical submanifolds $`i a : S a \to M`, each with a $`C^m` partial diffeomorphism
+$`\Theta a`, $`m \ge 2`, from the total space of a vector bundle over $`S(a)` sending each zero
+vector $`0_s` to $`i(a)(s)`, such as a tubular neighbourhood. Let $`\varphi a` be differentiable
+functions on the $`S(a)`, and let {lean}`g` be a compactly supported $`C^1` function which near each
+$`i(a)` is the extension $`\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1}` of
+$`\varphi a` constant along the fibres of $`\Theta a`, such as
+$`\sum_a \rho(a) \cdot (\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1})` for cutoff
+functions $`\rho a` equal to $`1` near the image of $`i(a)`. Then for every small enough
+$`\varepsilon \ne 0` the critical points of $`f + \varepsilon \cdot g` are exactly the points
+$`i(a)(s)` with $`s` critical for $`\varphi a`. -/
 theorem eventually_criticalPoints_add_smul_eq
     (h : ∀ a, (i a).IsNondegenerateCriticalSubmanifold f) (hm : 2 ≤ m)
     (hΘ : ∀ a s, zeroSection (F a) (V a) s ∈ (Θ a).source)
@@ -623,13 +662,15 @@ theorem eventually_criticalPoints_add_smul_eq
     rintro ⟨a, hx⟩
     exact (hU a ε hε ▸ hx).2
 
-/-- **A small cutoff perturbation of a Morse–Bott function by Morse functions is Morse.** With
-`f`, `i`, `Θ` and `g` as in `TauCeti.eventually_criticalPoints_add_smul_eq`, if `f` and `g` are
-smooth and each `φ a` is a Morse function on `S a`, then `f + ε • g` is a Morse function for every
-small enough `ε ≠ 0`. Its critical points are the points `i a s` with `s` critical for `φ a`
-(`TauCeti.eventually_criticalPoints_add_smul_eq`), and for `ε > 0` the Morse index at `i a s` is the
-Morse index of `φ a` at `s` plus that of `f`, the rank of the negative normal bundle of `i a`
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_smul`). -/
+/-- *A small cutoff perturbation of a Morse–Bott function by Morse functions is Morse.* With
+{lean}`f`, {lean}`i`, {lean}`Θ` and {lean}`g` as in
+{name}`TauCeti.eventually_criticalPoints_add_smul_eq`, if {lean}`f` and {lean}`g` are smooth and
+each $`\varphi a` is a Morse function on $`S(a)`, then $`f + \varepsilon \cdot g` is a Morse
+function for every small enough $`\varepsilon \ne 0`. Its critical points are the points $`i(a)(s)`
+with $`s` critical for $`\varphi a` ({name}`TauCeti.eventually_criticalPoints_add_smul_eq`), and for
+$`\varepsilon > 0` the Morse index at $`i(a)(s)` is the Morse index of $`\varphi a` at $`s` plus
+that of {lean}`f`, the rank of the negative normal bundle of $`i(a)`
+({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.manifoldMorseIndex_add_smul`). -/
 theorem eventually_isMorse_add_smul [∀ a, FiniteDimensional ℝ (E' a)]
     (h : ∀ a, (i a).IsNondegenerateCriticalSubmanifold f) (hm : 2 ≤ m)
     (hΘ : ∀ a s, zeroSection (F a) (V a) s ∈ (Θ a).source)
@@ -657,15 +698,18 @@ theorem eventually_isMorse_add_smul [∀ a, FiniteDimensional ℝ (E' a)]
 omit [I.Boundaryless] [IsManifold I 1 M] [∀ a, (J a).Boundaryless] [∀ a, IsManifold (J a) 2 (S a)]
   [∀ a, FiniteDimensional ℝ (F a)] [∀ a (s : S a), Module ℝ (V a s)]
   [∀ a, VectorBundle ℝ (F a) (V a)] [∀ a, ContMDiffVectorBundle 2 (F a) (V a) (J a)] in
-/-- **Cutoff perturbations exist.** Let `i a : S a → M` be finitely many embeddings of compact
+/-- *Cutoff perturbations exist.* Let $`i a : S a \to M` be finitely many embeddings of compact
 manifolds with pairwise disjoint images in a Hausdorff manifold modelled on a finite-dimensional
-space, each with a smooth partial diffeomorphism `Θ a` from the total space of a vector bundle over
-`S a` sending each zero vector `0_s` to `i a s`. For smooth functions `φ a` on the `S a` there is
-a smooth compactly supported function `g` on `M` which near each `i a` is the extension
-`φ a ∘ proj ∘ (Θ a)⁻¹` of `φ a` constant along the fibres of `Θ a`: namely
-`∑ a, ρ a • (φ a ∘ proj ∘ (Θ a)⁻¹)` for smooth cutoffs `ρ a` equal to `1` near the image of `i a`
-and supported in the target of `Θ a`, away from the other images. This is the perturbation of
-`TauCeti.eventually_criticalPoints_add_smul_eq` and `TauCeti.eventually_isMorse_add_smul`. -/
+space, each with a smooth partial diffeomorphism $`\Theta a` from the total space of a vector bundle
+over $`S(a)` sending each zero vector $`0_s` to $`i(a)(s)`. For smooth functions $`\varphi a` on the
+$`S(a)` there is a smooth compactly supported function $`g` on {lean}`M` which near each $`i(a)` is
+the extension $`\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1}` of $`\varphi a` constant
+along the fibres of $`\Theta a`: namely
+$`\sum_a \rho(a) \cdot (\varphi(a) \circ \operatorname{proj} \circ \Theta(a)^{-1})` for smooth
+cutoffs $`\rho a` equal to $`1` near the image of $`i(a)` and supported in the target of
+$`\Theta a`, away from the other images. This is the perturbation of
+{name}`TauCeti.eventually_criticalPoints_add_smul_eq` and
+{name}`TauCeti.eventually_isMorse_add_smul`. -/
 theorem exists_contMDiff_hasCompactSupport_eventuallyEq_comp_proj [Finite ι] [T2Space M]
     [FiniteDimensional ℝ E] [IsManifold I ∞ M] [∀ a, CompactSpace (S a)] (hm : ∞ ≤ m)
     (hΘ : ∀ a s, zeroSection (F a) (V a) s ∈ (Θ a).source)

@@ -6,25 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Bott.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott charts of a positive multiple of a function
 
-Let `φ` be a Morse–Bott chart of `f` at `x` (`TauCeti.MorseBottChart`), in which
-`f y = f x + (1/2) Σᵢ wᵢ zᵢ²` for the coordinates `z = L (ψ y)`. For a constant `c > 0` the
-function `c • f` is `c f x + (1/2) Σᵢ wᵢ (√c zᵢ)²`, so the same chart with the coordinates
-`√c • L` and the same weights is a Morse–Bott chart of `c • f` at `x`
-(`TauCeti.MorseBottChart.smul`). The linear field `z ↦ (-wᵢ zᵢ)ᵢ` is homogeneous of degree one in
-the coordinates, so a vector field which is linear in `φ` is linear in the rescaled chart as well
-(`TauCeti.MorseBottChart.coord_mfderiv_smul`). This is how an adapted pseudo-gradient of `f` is
-one of `c • f` (`TauCeti.IsBottAdaptedPseudoGradient.smul`), as for the height `ε cos θ` of a
-circle, whose standard metric is `ε` times that of `cos θ`.
+Let $`\varphi` be a Morse–Bott chart of $`f` at $`x` ({name}`TauCeti.MorseBottChart`), in which
+$`f y = f x + (1/2) \Sigma_i w_i z_i^2` for the coordinates $`z = L(\psi(y))`. For a constant
+$`c > 0` the function $`c \cdot f` is $`c f x + (1/2) \Sigma_i w_i (\sqrt{c} z_i)^2`, so the same
+chart with the coordinates $`\sqrt{c} \cdot L` and the same weights is a Morse–Bott chart of
+$`c \cdot f` at $`x` ({forward}`TauCeti.MorseBottChart.smul`). The linear field
+$`z \mapsto (-w_i z_i)_i` is homogeneous of degree one in the coordinates, so a vector field which
+is linear in $`\varphi` is linear in the rescaled chart as well
+({forward}`TauCeti.MorseBottChart.coord_mfderiv_smul`). This is how an adapted pseudo-gradient of
+$`f` is one of $`c \cdot f`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient.Smul")}`TauCeti.IsBottAdaptedPseudoGradient.smul`),
+as for the height $`\varepsilon \cos \theta` of a circle, whose standard metric is $`\varepsilon`
+times that of $`\cos \theta`.
 
 ## Main declarations
 
-* `TauCeti.MorseBottChart.smul`: the Morse–Bott chart of `c • f`, for `c > 0`, with the same chart
-  and weights and the coordinates scaled by `√c`.
-* `TauCeti.MorseBottChart.coord_mfderiv_smul`: a field linear in `φ` is linear in `φ.smul hc`.
+* {forward}`TauCeti.MorseBottChart.smul`: the Morse–Bott chart of $`c \cdot f`, for $`c > 0`, with
+  the same chart and weights and the coordinates scaled by $`\sqrt{c}`.
+* {forward}`TauCeti.MorseBottChart.coord_mfderiv_smul`: a field linear in $`\varphi` is linear in
+  the rescaled chart {forward}`TauCeti.MorseBottChart.smul` of $`\varphi` and $`hc`.
 -/
 
 public section
@@ -44,8 +51,9 @@ namespace MorseBottChart
 
 variable (φ : MorseBottChart E f x) (hc : 0 < c)
 
-/-- A Morse–Bott chart for `f` is a Morse–Bott chart for `c • f`, for a constant `c > 0`: the
-chart and the weights are those of `φ`, and the coordinates are `√c` times those of `φ`. -/
+/-- A Morse–Bott chart for {lean}`f` is a Morse–Bott chart for $`c \cdot f`, for a constant
+$`c > 0`: the chart and the weights are those of {lean}`φ`, and the coordinates are $`\sqrt{c}`
+times those of {lean}`φ`. -/
 -- The body is exposed and reducible: the types of the orientations and frames of the rescaled
 -- chart depend on its weights, which must reduce to those of `φ`, also during rewriting, for the
 -- rescaling lemmas of `TauCeti.Geometry.Manifold.Morse.Boundary.Smul` to be stated and used.
@@ -70,7 +78,7 @@ def smul : MorseBottChart E (c • f) x where
 theorem smul_toChart : (φ.smul hc).toChart = φ.toChart :=
   rfl
 
-/-- The rescaled Morse–Bott chart has the coordinates of `φ` multiplied by `√c`. -/
+/-- The rescaled Morse–Bott chart has the coordinates of {lean}`φ` multiplied by $`\sqrt{c}`. -/
 -- Not `@[simp]`: `simp` unfolds the reducible rescaled chart and reaches the right-hand side.
 theorem smul_coord_apply (z : E) : (φ.smul hc).coord z = √c • φ.coord z :=
   rfl
@@ -83,9 +91,10 @@ theorem smul_weight : (φ.smul hc).weight = φ.weight :=
 variable [IsManifold 𝓘(ℝ, E) ∞ M] {X : (y : M) → TangentSpace 𝓘(ℝ, E) y}
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **Linear fields stay linear after rescaling.** If `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in
-the Morse–Bott chart `φ` of `f`, then it is the linear field of the rescaled chart of `c • f`: both
-sides of the equation are multiplied by `√c`. -/
+/-- *Linear fields stay linear after rescaling.* If {lean}`X` is the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse–Bott chart {lean}`φ` of {lean}`f`, then it is the linear
+field of the rescaled chart of $`c \cdot f`: both sides of the equation are multiplied by
+$`\sqrt{c}`. -/
 theorem coord_mfderiv_smul
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i)) :

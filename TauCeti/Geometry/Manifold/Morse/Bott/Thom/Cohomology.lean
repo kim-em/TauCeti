@@ -11,113 +11,129 @@ public import TauCeti.Topology.VectorBundle.Orientation.ThomClass
 public import TauCeti.Topology.VectorBundle.Thom.Isomorphism
 public import TauCeti.Topology.VectorBundle.Thom.Orientation.Cover.Descent
 import TauCeti.Geometry.Manifold.Morse.Deformation.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology across a Morse–Bott level from the Thom isomorphism of the negative normal bundle
 
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a Hausdorff,
-second-countable, finite-dimensional, boundaryless manifold, on the level `f = c`, and let `g` be a
-smooth fibre metric on its normal bundle. When the negative normal spaces relative to `g` have
-continuous local frames of size `r`, they form a vector bundle `ν⁻ → S` of rank `r`, the negative
-normal bundle, and `r` is the Morse index of `f` along `i`. Let `a < c < b` be such that the band
-`f⁻¹[a, b]` is compact and all its critical points lie on `i`. Then the relative cohomology
-`Hⁿ({f ≤ b}, {f ≤ a})` is that of the Thom pair `(ν⁻, ν⁻₀)`, with arbitrary coefficients
-(`nonempty_singularCohomology_sublevelPair_iso_thomPair` in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair`). This file applies the cohomology Thom
-isomorphism `a ↦ π^*a ⌣ u` over the compact base `S` (`TauCeti.thomEquivOfCompactSpace`) to it,
-which gives Bott's description of the contribution of a critical submanifold of index `r`: the
-cohomology of `S`, shifted up by the index.
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function $`f` on a Hausdorff,
+second-countable, finite-dimensional, boundaryless manifold, on the level $`f = c`, and let $`g` be
+a smooth fibre metric on its normal bundle. When the negative normal spaces relative to $`g` have
+continuous local frames of size $`r`, they form a vector bundle $`\nu^- \to S` of rank $`r`, the
+negative normal bundle, and $`r` is the Morse index of $`f` along $`i`. Let $`a < c < b` be such
+that the band $`f^{-1}[a, b]` is compact and all its critical points lie on $`i`. Then the relative
+cohomology $`H^n(\{f \le b\}, \{f \le a\})` is that of the Thom pair $`(\nu^-, \nu^-_0)`, with
+arbitrary coefficients
+({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_thomPair)}`nonempty_singularCohomology_sublevelPair_iso_thomPair`
+in {module}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair`). This file applies the cohomology Thom
+isomorphism $`a \mapsto \pi^* a \smile u` over the compact base $`S`
+({name}`TauCeti.thomEquivOfCompactSpace`) to it, which gives Bott's description of the contribution
+of a critical submanifold of index $`r`: the cohomology of $`S`, shifted up by the index.
 
-* Given a Thom class `u` of `ν⁻` with coefficients in a commutative ring `K`,
-  `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; K, N)` for every `K`-module `N` and every degree `p`
-  (`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`).
-* Such a Thom class exists for every commutative ring `K` when `ν⁻` is oriented
-  (`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation`), for instance
-  `K = ℤ`, and with no orientation when `2 = 0` in `K`, as for `K = ZMod 2`
-  (`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`).
-* For a non-orientable negative normal bundle the cohomology of `S` must be twisted by the
-  orientation local system `o(ν⁻)`. For every commutative ring `K` and every `K`-module `N`, for
-  instance `K = N = ℤ`, `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; o(ν⁻) ⊗ K, N)` with no orientation
-  of `ν⁻` (`nonempty_singularCohomology_sublevelPair_iso_twistedCohomology`), by the
-  twisted Thom isomorphism in cohomology
-  (`nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem`, in the namespace
-  `TauCeti.VectorBundleOrientationCover`).
+* Given a Thom class $`u` of $`\nu^-` with coefficients in a commutative ring $`K`,
+  $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; K, N)` for every $`K`-module $`N` and every
+  degree $`p`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`).
+* Such a Thom class exists for every commutative ring $`K` when $`\nu^-` is oriented
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation`),
+  for instance $`K = \mathbb{Z}`, and with no orientation when $`2 = 0` in $`K`, as for
+  {forward_lean}`K = ZMod 2`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`).
+* For a non-orientable negative normal bundle the cohomology of $`S` must be twisted by the
+  orientation local system $`o(\nu^-)`. For every commutative ring $`K` and every $`K`-module $`N`,
+  for instance $`K = N = \mathbb{Z}`,
+  $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; o(\nu^-) \otimes K, N)` with no orientation
+  of $`\nu^-`
+  ({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_twistedCohomology)}`nonempty_singularCohomology_sublevelPair_iso_twistedCohomology`),
+  by the twisted Thom isomorphism in cohomology
+  ({name (full := TauCeti.VectorBundleOrientationCover.nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem)}`nonempty_singularCohomology_thomPair_iso_twistedCohomology_signLocalSystem`,
+  in the namespace {name}`TauCeti.VectorBundleOrientationCover`).
 
-A level generally carries several critical submanifolds, and crossing it attaches all their
-negative disc bundles at once. For finitely many compact pieces `i j : S j → M` on the level `c`,
-with pairwise disjoint images and negative normal bundles `ν⁻ j` of ranks `r j`, the relative
+A level generally carries several critical submanifolds, and crossing it attaches all their negative
+disc bundles at once. For finitely many compact pieces $`i j : S j \to M` on the level $`c`, with
+pairwise disjoint images and negative normal bundles $`\nu^- j` of ranks $`r j`, the relative
 cohomology across the level is the product of the cohomologies of the Thom pairs,
-`Hⁿ({f ≤ b}, {f ≤ a}) ≅ ∏ j, Hⁿ(ν⁻ j, (ν⁻ j)₀)`, with arbitrary coefficients
-(`TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair`): the
+$`H^n(\{f \le b\}, \{f \le a\}) \cong \prod_j H^n(\nu^- j, (\nu^- j)_0)`, with arbitrary
+coefficients
+({forward}`TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair`): the
 attachments split the cohomology of the lower sublevel with the disc bundles attached
-(`nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair`, in the namespace
-`TauCeti.SmoothEmbedding`).
-The twisted Thom isomorphism then gives, for every commutative ring `K`, `ℤ` included, and every
-`K`-module `N`, with no orientation of the bundles `ν⁻ j`,
+({forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair)}`nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair`,
+in the namespace {name}`TauCeti.SmoothEmbedding`). The twisted Thom isomorphism then gives, for
+every commutative ring $`K`, $`\mathbb{Z}` included, and every $`K`-module $`N`, with no orientation
+of the bundles $`\nu^- j`,
 
-`Hⁿ({f ≤ b}, {f ≤ a}; K, N) ≅ ∏_{r j ≤ n} H^{n - r j}(S j; o(ν⁻ j) ⊗ K, N)`
+$`H^n(\{f \le b\}, \{f \le a\}; K, N) \cong \prod_{r j \le n} H^{n - r j}(S j; o(\nu^- j) \otimes K, N)`
 
-(`TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`). For a
-Morse–Bott function (`TauCeti.IsMorseBottFamily`) these hold at every compact band with a single
-critical value `c`, with the pieces on the level `c` as the family, on a manifold that need not be
-compact (`TauCeti.IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair` and
-`TauCeti.IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`).
+({forward}`TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`).
+For a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) these hold at every compact band with
+a single critical value $`c`, with the pieces on the level $`c` as the family, on a manifold that
+need not be compact
+({forward}`TauCeti.IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair` and
+{forward}`TauCeti.IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`).
 These are the cohomology forms of Bott's description of a critical level in homology,
-`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology` in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology`.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology")}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology`
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology`.
 
 The statements about one submanifold are the cohomology forms of the homology statements in
-`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Class`, and the actual-negative-bundle forms of
-`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass` and its
-corollaries, which assume that `f` is already in a quadratic normal form on a tube and that the
-negative disc bundle is parametrized by the disc bundle of some vector bundle.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Thom.Class`, and the actual-negative-bundle
+forms of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Cohomology")}`TauCeti.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`
+and its corollaries, which assume that $`f` is already in a quadratic normal form on a tube and that
+the negative disc bundle is parametrized by the disc bundle of some vector bundle.
 
 In the statements with a Thom class, the manifolds, their models and the coefficient ring live in
-`Type`. The cohomology Thom isomorphism `TauCeti.thomEquivOfCompactSpace` takes a model fibre in
-any universe, but the existence of Thom classes for an oriented `ν⁻` or in characteristic two
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`,
-`TauCeti.exists_isThomClass_of_two_eq_zero`) still needs the model fibre `Fin r → ℝ` of `ν⁻` in the
-universe of its base. The twisted statements hold with the manifolds and the ring in any one
-universe.
+{lean}`Type`. The cohomology Thom isomorphism {name}`TauCeti.thomEquivOfCompactSpace` takes a model
+fibre in any universe, but the existence of Thom classes for an oriented $`\nu^-` or in
+characteristic two ({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`,
+{name}`TauCeti.exists_isThomClass_of_two_eq_zero`) still needs the model fibre
+{forward_lean}`Fin r → ℝ` of $`\nu^-` in the universe of its base. The twisted statements hold with
+the manifolds and the ring in any one universe.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
+In the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`:
 
-* `nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`: a Thom class of
-  `ν⁻` identifies `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N)` with `Hᵖ(S; K, N)`.
-* `nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation`: the same for an
-  oriented `ν⁻` and every commutative ring `K`.
-* `nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`: the same for
-  every `ν⁻` when `2 = 0` in `K`.
-* `nonempty_singularCohomology_sublevelPair_iso_twistedCohomology`: for every `ν⁻`, oriented or
-  not, `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; o(ν⁻) ⊗ K, N)` for every commutative ring `K` and
-  every `K`-module `N`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`:
+  a Thom class of $`\nu^-` identifies $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N)` with
+  $`H^p(S; K, N)`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation`:
+  the same for an oriented $`\nu^-` and every commutative ring $`K`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero)}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero`:
+  the same for every $`\nu^-` when $`2 = 0` in $`K`.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularCohomology_sublevelPair_iso_twistedCohomology)}`nonempty_singularCohomology_sublevelPair_iso_twistedCohomology`:
+  for every $`\nu^-`, oriented or not,
+  $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; o(\nu^-) \otimes K, N)` for every
+  commutative ring $`K` and every $`K`-module $`N`.
 
-In the namespace `TauCeti.SmoothEmbedding`, for finitely many disjoint compact submanifolds on one
-level:
+In the namespace {name}`TauCeti.SmoothEmbedding`, for finitely many disjoint compact submanifolds on
+one level:
 
-* `nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair`: attaching their
-  negative disc bundles through normal forms gives the product of the cohomologies of their Thom
-  pairs.
-* `nonempty_singularCohomology_sublevelPair_iso_pi_thomPair`: `Hⁿ({f ≤ b}, {f ≤ a})` is the product
-  of the cohomologies `Hⁿ(ν⁻ j, (ν⁻ j)₀)` of the Thom pairs.
-* `nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`: it is the product of the
-  groups `H^{n - r j}(S j; o(ν⁻ j) ⊗ K, N)` over the submanifolds of index `r j ≤ n`.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair)}`nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair`:
+  attaching their negative disc bundles through normal forms gives the product of the cohomologies
+  of their Thom pairs.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair)}`nonempty_singularCohomology_sublevelPair_iso_pi_thomPair`:
+  $`H^n(\{f \le b\}, \{f \le a\})` is the product of the cohomologies $`H^n(\nu^- j, (\nu^- j)_0)`
+  of the Thom pairs.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology)}`nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`:
+  it is the product of the groups $`H^{n - r j}(S j; o(\nu^- j) \otimes K, N)` over the submanifolds
+  of index $`r j \le n`.
 
-In the namespace `TauCeti.IsMorseBottFamily`, for a compact band of a Morse–Bott function with a
-single critical value `c`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`, for a compact band of a Morse–Bott function with
+a single critical value $`c`:
 
-* `nonempty_singularCohomology_sublevelPair_iso_pi_thomPair` and
-  `nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`: the same over the critical
-  submanifolds on the level `c`.
+* {forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair)}`nonempty_singularCohomology_sublevelPair_iso_pi_thomPair`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology)}`nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology`:
+  the same over the critical submanifolds on the level $`c`.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Theorem 10.4.
 -/
 
@@ -156,16 +172,18 @@ variable {E : Type} {H : Type*} {M : Type} [NormedAddCommGroup E] [NormedSpace �
     HasLocalSubbundleFrames P (Fin r) (h.negativeNormalSpace hn g.toRiemannianMetric))
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **A Thom class of the negative normal bundle computes the cohomology across a Morse–Bott
-level.** Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f` on a
-Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with `S` nonempty and
-`f = c` along `i`, and let `g` be a smooth fibre metric on its normal bundle. Let `a < c < b` be
-such that the band `f⁻¹[a, b]` is compact and all its critical points lie on `i`. Suppose that the
-negative normal spaces relative to `g` have continuous local frames of size `r`, so that they form
-the negative normal bundle `ν⁻` of rank `r`, and let `u` be a Thom class of `ν⁻` with coefficients
-in a commutative ring `K`. Then `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; K, N)` for every `K`-module
-`N` and every degree `p`. This is the cohomology form of
-`nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`. -/
+/-- *A Thom class of the negative normal bundle computes the cohomology across a Morse–Bott level.*
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function {lean}`f` on a
+Hausdorff, second-countable, finite-dimensional, boundaryless manifold, with {lean}`S` nonempty and
+$`f = c` along {lean}`i`, and let {lean}`g` be a smooth fibre metric on its normal bundle. Let
+$`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and all its critical points lie on
+{lean}`i`. Suppose that the negative normal spaces relative to {lean}`g` have continuous local
+frames of size {lean}`r`, so that they form the negative normal bundle $`\nu^-` of rank {lean}`r`,
+and let {lean}`u` be a Thom class of $`\nu^-` with coefficients in a commutative ring {lean}`K`.
+Then $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; K, N)` for every {lean}`K`-module
+{lean}`N` and every degree {lean}`p`. This is the cohomology form of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.Class")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_sublevelPair_iso_singularHomology_of_isThomClass`.
+-/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass
     {K : Type} [CommRing K]
     (u : letI := i.normalSpaceFiberBundle hn hdim
@@ -199,12 +217,12 @@ theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isTho
     hu).toModuleIso.symm⟩
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **The cohomology across the level of a Morse–Bott submanifold with an oriented negative normal
-bundle.** Under the hypotheses of
-`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`, suppose that the
-negative normal bundle `ν⁻` of rank `r` is oriented. Then for every commutative ring `K`, for
-instance `ℤ`, and every `K`-module `N`, `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; K, N)` in every
-degree `p`. -/
+/-- *The cohomology across the level of a Morse–Bott submanifold with an oriented negative normal
+bundle.* Under the hypotheses of
+{name}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`, suppose that
+the negative normal bundle $`\nu^-` of rank {lean}`r` is oriented. Then for every commutative ring
+{lean}`K`, for instance $`\mathbb{Z}`, and every {lean}`K`-module {lean}`N`,
+$`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; K, N)` in every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orientation
     (o : letI := i.normalSpaceFiberBundle hn hdim
       haveI := i.normalSpaceVectorBundle hn hdim
@@ -226,13 +244,14 @@ theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_orien
     hac hcb hcompact hcrit hdim g hV u hu N hm
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **The cohomology across a Morse–Bott level in characteristic two.** Let `i : S → M` be a
-nondegenerate critical submanifold of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, with `S` nonempty, `f = c` along `i` and Morse index `r`
-at every point of `i`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all its
-critical points lie on `i`, and let `K` be a commutative ring in which `2 = 0`, such as `ZMod 2`.
-Then with no orientation of the negative normal bundle, `Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; K, N)`
-for every `K`-module `N` and every degree `p`. -/
+/-- *The cohomology across a Morse–Bott level in characteristic two.* Let $`i : S \to M` be a
+nondegenerate critical submanifold of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, with {lean}`S` nonempty, $`f = c` along {lean}`i` and
+Morse index {lean}`r` at every point of {lean}`i`. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and all its critical points lie on {lean}`i`, and let {lean}`K` be a
+commutative ring in which $`2 = 0`, such as {lean}`ZMod 2`. Then with no orientation of the negative
+normal bundle, $`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; K, N)` for every
+{lean}`K`-module {lean}`N` and every degree {lean}`p`. -/
 theorem nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_two_eq_zero
     (hr : ∀ s, manifoldMorseIndex I f (i s) = r) (K : Type) [CommRing K] (h2 : (2 : K) = 0)
     (N : ModuleCat.{0} K) {p m : ℕ} (hm : r + p = m) :
@@ -290,14 +309,16 @@ variable {E M S : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     HasLocalSubbundleFrames P (Fin r) (h.negativeNormalSpace hn g.toRiemannianMetric))
 
 include h hfs hc hac hcb hcompact hcrit in
-/-- **The cohomology across a Morse–Bott level with coefficients twisted by the orientation of the
-negative normal bundle.** Under the hypotheses of
-`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`, with the
-manifolds and the ring in any one universe, let the negative normal bundle `ν⁻` of rank `r` be
-orientable or not, with orientation local system `o(ν⁻)`
-(`TauCeti.VectorBundleOrientationCover.signLocalSystem`). Then
-`Hᵣ₊ₚ({f ≤ b}, {f ≤ a}; K, N) ≅ Hᵖ(S; o(ν⁻) ⊗ K, N)` in every degree `p`, for every commutative
-ring `K` and every `K`-module `N`, for instance `K = N = ℤ`. -/
+/-- *The cohomology across a Morse–Bott level with coefficients twisted by the orientation of the
+negative normal bundle.* Under the hypotheses of
+{name}`nonempty_singularCohomology_sublevelPair_iso_singularCohomology_of_isThomClass`, with the
+manifolds and the ring in any one universe, let the negative normal bundle $`\nu^-` of rank
+{lean}`r` be orientable or not, with orientation local system $`o(\nu^-)`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`). Then
+$`H_{r+p}(\{f \le b\}, \{f \le a\}; K, N) \cong H^p(S; o(\nu^-) \otimes K, N)` in every degree
+{lean}`p`, for every commutative ring {lean}`K` and every {lean}`K`-module {lean}`N`, for instance
+$`K = N = \mathbb{Z}`.
+-/
 theorem nonempty_singularCohomology_sublevelPair_iso_twistedCohomology
     (K : Type u) [CommRing K] (N : ModuleCat.{u} K) {p m : ℕ} (hm : r + p = m) :
     letI := i.normalSpaceFiberBundle hn hdim
@@ -386,12 +407,13 @@ variable [T2Space M] [∀ j, CompactSpace (S j)]
       Θ j '' (h j).negativeDiscBundle hn (P j) (g j).toRiemannianMetric ε))
 
 include hfs hΘc hΘi hΘf hdisj in
-/-- The maps `Θ j` attach the negative disc bundles `D j ε` to the lower sublevel `{f ≤ c - ε}`,
-giving `Z = {f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε)`: they induce maps of pairs
-`(D j ε, S j ε) ⟶ (Z, {f ≤ c - ε})` which are closed embeddings of `D j ε`, meet the lower sublevel
-only along the sphere bundles, have pairwise disjoint images outside it and cover `Z` together with
-it. These are the hypotheses of
-`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_negativeDiscBundles`. -/
+/-- The maps $`\Theta j` attach the negative disc bundles $`D j \varepsilon` to the lower sublevel
+$`\{f \le c - \varepsilon\}`, giving
+$`Z = \{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon)`: they induce maps of pairs
+$`(D j \varepsilon, S j \varepsilon) \longrightarrow (Z, \{f \le c - \varepsilon\})` which are
+closed embeddings of $`D j \varepsilon`, meet the lower sublevel only along the sphere bundles, have
+pairwise disjoint images outside it and cover $`Z` together with it. These are the hypotheses of
+{name}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_attach_negativeDiscBundles`. -/
 private theorem exists_attach_union_iUnion_negativeDiscBundle :
     letI : ∀ j, FiberBundle (P j) fun s ↦ (i j).isImmersion.NormalSpace s hn :=
       fun j ↦ (i j).normalSpaceFiberBundle hn (hdim j)
@@ -449,22 +471,25 @@ private theorem exists_attach_union_iUnion_negativeDiscBundle :
     exact mem_iUnion.2 ⟨j, ⟨x, hx⟩, Subtype.ext hxy⟩
 
 include hfs hΘc hΘi hΘf hdisj in
-/-- **Attaching the negative disc bundles of finitely many Morse–Bott submanifolds through normal
-forms gives the product of the cohomologies of their Thom pairs.** Let `i j : S j → M`, for `j` in
-a finite index type, be compact nondegenerate critical submanifolds of a smooth function `f` on a
-Hausdorff manifold, with Morse index `r j` at every point of `i j`, let `g j` be a smooth fibre
-metric on the normal bundle of `i j` and `ε > 0`, and let `Θ j` be maps from the total spaces of the
-normal bundles to `M`, each continuous and injective on the negative disc bundle `D j ε` and putting
-`f` in the Morse–Bott normal form `f (Θ j v) = c + ½ Hessₛ (v, v)` there, with pairwise disjoint
-images `Θ j (D j ε)`. Give the total space of the negative normal spaces relative to `g j` the
-topology of a subspace of the normal bundle, so that they form a vector bundle `ν⁻ j` of rank `r j`.
+/-- *Attaching the negative disc bundles of finitely many Morse–Bott submanifolds through normal
+forms gives the product of the cohomologies of their Thom pairs.* Let $`i j : S j \to M`, for $`j`
+in a finite index type, be compact nondegenerate critical submanifolds of a smooth function
+{lean}`f` on a Hausdorff manifold, with Morse index $`r j` at every point of $`i j`, let $`g j` be a
+smooth fibre metric on the normal bundle of $`i j` and $`\varepsilon > 0`, and let $`\Theta j` be
+maps from the total spaces of the normal bundles to {lean}`M`, each continuous and injective on the
+negative disc bundle $`D j \varepsilon` and putting {lean}`f` in the Morse–Bott normal form
+$`f(\Theta j v) = c + \tfrac{1}{2} \operatorname{Hess}_s(v, v)` there, with pairwise disjoint images
+$`\Theta j(D j \varepsilon)`. Give the total space of the negative normal spaces relative to $`g j`
+the topology of a subspace of the normal bundle, so that they form a vector bundle $`\nu^- j` of
+rank $`r j`.
 
-Then the relative cohomology `Hⁿ({f ≤ c - ε} ∪ ⋃ j, Θ j (D j ε), {f ≤ c - ε})` of the lower
-sublevel with the disc bundles attached is isomorphic to the product over `j` of the relative
-cohomologies `Hⁿ(ν⁻ j, (ν⁻ j)₀)` of the Thom pairs, with arbitrary coefficients and in every degree.
-This is the cohomology form, for several submanifolds, of
-`nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair` (in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). -/
+Then the relative cohomology
+$`H^n(\{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D j \varepsilon), \{f \le c - \varepsilon\})`
+of the lower sublevel with the disc bundles attached is isomorphic to the product over $`j` of the
+relative cohomologies $`H^n(\nu^- j, (\nu^- j)_0)` of the Thom pairs, with arbitrary coefficients
+and in every degree. This is the cohomology form, for several submanifolds, of
+{name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair)}`nonempty_singularHomology_union_image_negativeDiscBundle_iso_thomPair`
+(in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`). -/
 theorem SmoothEmbedding.nonempty_singularCohomology_union_iUnion_negativeDiscBundle_iso_pi_thomPair
     [Finite ι] {r : ι → ℕ} (hr : ∀ j s, manifoldMorseIndex I f (i j s) = r j) (hε : 0 < ε)
     {C : Type w} [Category.{v} C] [Abelian C] [HasCoproducts.{u} C] (R : C) (k : Type*) [Ring k]
@@ -516,21 +541,21 @@ theorem SmoothEmbedding.nonempty_singularCohomology_union_iUnion_negativeDiscBun
 
 end Attach
 
-/-- **The relative cohomology across a level of finitely many Morse–Bott submanifolds is the
-product of the cohomologies of the Thom pairs of their negative normal bundles.** Let
-`i j : S j → M`, for `j` in a finite index type, be nondegenerate critical submanifolds of a smooth
-function `f` on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, each
-modelled on its own boundaryless model, with `S j` compact and nonempty, pairwise disjoint images,
-`f = c` along each of them and Morse index `r j` at every point of `i j`. Let `g j` be a smooth
-fibre metric on the normal bundle of `i j`, and give the total space of the negative normal spaces
-relative to `g j` the topology of a subspace of the normal bundle, so that they form a vector
-bundle `ν⁻ j` of rank `r j` over `S j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is
-compact and all its critical points lie on the submanifolds.
+/-- *The relative cohomology across a level of finitely many Morse–Bott submanifolds is the product
+of the cohomologies of the Thom pairs of their negative normal bundles.* Let $`i j : S j \to M`, for
+$`j` in a finite index type, be nondegenerate critical submanifolds of a smooth function {lean}`f`
+on a Hausdorff, second-countable, finite-dimensional, boundaryless manifold, each modelled on its
+own boundaryless model, with $`S j` compact and nonempty, pairwise disjoint images, $`f = c` along
+each of them and Morse index $`r j` at every point of $`i j`. Let $`g j` be a smooth fibre metric on
+the normal bundle of $`i j`, and give the total space of the negative normal spaces relative to
+$`g j` the topology of a subspace of the normal bundle, so that they form a vector bundle
+$`\nu^- j` of rank $`r j` over $`S j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]`
+is compact and all its critical points lie on the submanifolds.
 
-Then the relative singular cohomology `Hⁿ({f ≤ b}, {f ≤ a})` is isomorphic to the product over `j`
-of the relative cohomologies `Hⁿ(ν⁻ j, (ν⁻ j)₀)` of the Thom pairs, with arbitrary coefficients and
-in every degree. This is the cohomology form of
-`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`. -/
+Then the relative singular cohomology $`H^n(\{f \le b\}, \{f \le a\})` is isomorphic to the product
+over $`j` of the relative cohomologies $`H^n(\nu^- j, (\nu^- j)_0)` of the Thom pairs, with
+arbitrary coefficients and in every degree. This is the cohomology form of
+{name}`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`. -/
 theorem SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -603,22 +628,23 @@ theorem SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair
       hdim g (fun j ↦ (Θ j).contMDiffOn_toFun.continuousOn.mono (hD j))
       (fun j ↦ (Θ j).injOn.mono (hD j)) hΘD hdisj hr hε R k N n).some⟩
 
-/-- **The relative cohomology across a critical level of a Morse–Bott function is the product of
-the cohomologies of the Thom pairs of the negative normal bundles on that level.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily`) on a Hausdorff
-second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
-boundaryless models and Morse index `r j` at every point of `i j`, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Give the total space of the negative normal spaces relative to
-`g j` the topology of a subspace of the normal bundle, so that they form a vector bundle `ν⁻ j` of
-rank `r j` over `S j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is its
-only critical value, and index the pieces on the level `f = c` by `{j // ∀ s, f (i j s) = c}`; they
-lie in the band, so they are finitely many and compact.
+/-- *The relative cohomology across a critical level of a Morse–Bott function is the product of the
+cohomologies of the Thom pairs of the negative normal bundles on that level.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on
+a Hausdorff second-countable boundaryless manifold, not necessarily compact, with pieces modelled on
+boundaryless models and Morse index $`r j` at every point of $`i j`, and let $`g j` be a smooth
+fibre metric on the normal bundle of $`i j`. Give the total space of the negative normal spaces
+relative to $`g j` the topology of a subspace of the normal bundle, so that they form a vector
+bundle $`\nu^- j` of rank $`r j` over $`S j`. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and {lean}`c` is its only critical value, and index the pieces on the
+level $`f = c` by {lean}`{j // ∀ s, f (i j s) = c}`; they lie in the band, so they are finitely many
+and compact.
 
-Then the relative singular cohomology `Hⁿ({f ≤ b}, {f ≤ a})` is isomorphic to the product over the
-pieces on the level `c` of the relative cohomologies `Hⁿ(ν⁻ j, (ν⁻ j)₀)` of their Thom pairs, with
-arbitrary coefficients and in every degree. If `c` is not a critical value there are no such
-pieces, and the product is zero. This is the cohomology form of
-`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`. -/
+Then the relative singular cohomology $`H^n(\{f \le b\}, \{f \le a\})` is isomorphic to the product
+over the pieces on the level {lean}`c` of the relative cohomologies $`H^n(\nu^- j, (\nu^- j)_0)` of
+their Thom pairs, with arbitrary coefficients and in every degree. If {lean}`c` is not a critical
+value there are no such pieces, and the product is zero. This is the cohomology form of
+{name}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`. -/
 theorem IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_thomPair
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a b c : ℝ} (hac : a < c) (hcb : c < b)
@@ -662,11 +688,12 @@ theorem IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_thomPa
   -- A critical point in the band has value `c`, so its piece lies on the level `c`.
   exact h.mem_iUnion_range_of_apply_eq hn hx (hcrit _ hx hfx)
 
-/-- **The Thom pairs of finitely many bundles, with orientation-twisted coefficients, in
-cohomology.** For finitely many vector bundles `V j` over bases `S j`, of ranks `r j`, a
-commutative ring `K` and a `K`-module `N`, the product of the cohomologies `Hⁿ(V j, (V j)₀; K, N)`
-of the Thom pairs is the product, over the bundles of rank `r j ≤ n`, of the cohomologies
-`H^{n - r j}(S j; o(V j) ⊗ K, N)` with coefficients in the orientation local systems. -/
+/-- *The Thom pairs of finitely many bundles, with orientation-twisted coefficients, in cohomology.*
+For finitely many vector bundles $`V j` over bases $`S j`, of ranks $`r j`, a commutative ring
+{lean}`K` and a {lean}`K`-module {lean}`N`, the product of the cohomologies
+$`H^n(V j, (V j)_0; K, N)` of the Thom pairs is the product, over the bundles of rank $`r j \le n`,
+of the cohomologies $`H^{n - r j}(S j; o(V j) \otimes K, N)` with coefficients in the orientation
+local systems. -/
 private theorem nonempty_pi_singularCohomology_thomPair_iso_pi_twistedCohomology
     {ι : Type*} [Finite ι] {S : ι → Type u} [∀ j, TopologicalSpace (S j)] {r : ι → ℕ}
     {V : ∀ j, S j → Type u} [∀ j, TopologicalSpace (TotalSpace (Fin (r j) → ℝ) (V j))]
@@ -694,22 +721,24 @@ private theorem nonempty_pi_singularCohomology_thomPair_iso_pi_twistedCohomology
     (biproductSubtypeIsoOfIsZero W (fun j ↦ r j ≤ n) hW).symm ≪≫
     biproduct.mapIso T ≪≫ biproduct.isoProduct _⟩
 
-/-- **The relative cohomology across a level of finitely many Morse–Bott submanifolds, with
-orientation-twisted coefficients.** Let `i j : S j → M`, for `j` in a finite index type, be
-nondegenerate critical submanifolds of a smooth function `f` on a Hausdorff, second-countable,
-finite-dimensional, boundaryless manifold, each modelled on its own boundaryless model, with `S j`
-compact and nonempty, pairwise disjoint images and `f = c` along each of them. Let `g j` be a
-smooth fibre metric on the normal bundle of `i j`, and suppose that the negative normal spaces
-relative to `g j` have continuous local frames of size `r j`, so that they form the negative normal
-bundle `ν⁻ j` of rank `r j`. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and all
-its critical points lie on the submanifolds, let `K` be a commutative ring, for instance `ℤ`, and
-`N` a `K`-module. The manifolds and the ring lie in one universe.
+/-- *The relative cohomology across a level of finitely many Morse–Bott submanifolds, with
+orientation-twisted coefficients.* Let $`i j : S j \to M`, for $`j` in a finite index type, be
+nondegenerate critical submanifolds of a smooth function {lean}`f` on a Hausdorff, second-countable,
+finite-dimensional, boundaryless manifold, each modelled on its own boundaryless model, with $`S j`
+compact and nonempty, pairwise disjoint images and $`f = c` along each of them. Let $`g j` be a
+smooth fibre metric on the normal bundle of $`i j`, and suppose that the negative normal spaces
+relative to $`g j` have continuous local frames of size $`r j`, so that they form the negative
+normal bundle $`\nu^- j` of rank $`r j`. Let $`a < c < b` be such that the band $`f^{-1}[a, b]` is
+compact and all its critical points lie on the submanifolds, let {lean}`K` be a commutative ring,
+for instance $`\mathbb{Z}`, and {lean}`N` a {lean}`K`-module. The manifolds and the ring lie in one
+universe.
 
-Then `Hⁿ({f ≤ b}, {f ≤ a}; K, N)` is isomorphic to the product, over the submanifolds of index
-`r j ≤ n`, of the cohomologies `H^{n - r j}(S j; o(ν⁻ j) ⊗ K, N)` with coefficients in the
-orientation local systems `o(ν⁻ j)`. No orientation of the bundles `ν⁻ j` is assumed. This is the
-cohomology form of
-`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology`. -/
+Then $`H^n(\{f \le b\}, \{f \le a\}; K, N)` is isomorphic to the product, over the submanifolds of
+index $`r j \le n`, of the cohomologies $`H^{n - r j}(S j; o(\nu^- j) \otimes K, N)` with
+coefficients in the orientation local systems $`o(\nu^- j)`. No orientation of the bundles
+$`\nu^- j` is assumed. This is the cohomology form of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology")}`TauCeti.SmoothEmbedding.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology`.
+-/
 theorem SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology
     [T2Space M] [SecondCountableTopology M] [Finite ι] [∀ j, (J j).Boundaryless]
     [∀ j, CompactSpace (S j)] [∀ j, Nonempty (S j)]
@@ -769,22 +798,24 @@ theorem SmoothEmbedding.nonempty_singularCohomology_sublevelPair_iso_pi_twistedC
     (ModuleCat.of K K) K N n
   exact ⟨e ≪≫ (nonempty_pi_singularCohomology_thomPair_iso_pi_twistedCohomology K N n).some⟩
 
-/-- **The relative cohomology across a critical level of a Morse–Bott function, with
-orientation-twisted coefficients.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott
-function (`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless manifold, not
-necessarily compact, with pieces modelled on boundaryless models, and let `g j` be a smooth fibre
-metric on the normal bundle of `i j`. Suppose that the negative normal spaces relative to `g j` have
-continuous local frames of size `r j`, so that they form the negative normal bundle `ν⁻ j` of rank
-`r j`, the index of the piece. Let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c`
-is its only critical value, let `K` be a commutative ring, for instance `ℤ`, and `N` a `K`-module.
-The manifolds and the ring lie in one universe.
+/-- *The relative cohomology across a critical level of a Morse–Bott function, with
+orientation-twisted coefficients.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
+Morse–Bott function ({name}`TauCeti.IsMorseBottFamily`) on a Hausdorff second-countable boundaryless
+manifold, not necessarily compact, with pieces modelled on boundaryless models, and let $`g j` be a
+smooth fibre metric on the normal bundle of $`i j`. Suppose that the negative normal spaces relative
+to $`g j` have continuous local frames of size $`r j`, so that they form the negative normal bundle
+$`\nu^- j` of rank $`r j`, the index of the piece. Let $`a < c < b` be such that the band
+$`f^{-1}[a, b]` is compact and {lean}`c` is its only critical value, let {lean}`K` be a commutative
+ring, for instance $`\mathbb{Z}`, and {lean}`N` a {lean}`K`-module. The manifolds and the ring lie
+in one universe.
 
-Then `Hⁿ({f ≤ b}, {f ≤ a}; K, N)` is isomorphic to the product, over the pieces on the level
-`f = c` of index `r j ≤ n`, of the cohomologies `H^{n - r j}(S j; o(ν⁻ j) ⊗ K, N)` with
-coefficients in the orientation local systems `o(ν⁻ j)`. No orientation of the bundles `ν⁻ j` is
-assumed. If `c` is not a critical value there are no such pieces, and the product is zero. This is
-the cohomology form of
-`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology`. -/
+Then $`H^n(\{f \le b\}, \{f \le a\}; K, N)` is isomorphic to the product, over the pieces on the
+level $`f = c` of index $`r j \le n`, of the cohomologies
+$`H^{n - r j}(S j; o(\nu^- j) \otimes K, N)` with coefficients in the orientation local systems
+$`o(\nu^- j)`. No orientation of the bundles $`\nu^- j` is assumed. If {lean}`c` is not a critical
+value there are no such pieces, and the product is zero. This is the cohomology form of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.TwistedHomology")}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_twistedHomology`.
+-/
 theorem IsMorseBottFamily.nonempty_singularCohomology_sublevelPair_iso_pi_twistedCohomology
     [T2Space M] [SecondCountableTopology M] [∀ j, (J j).Boundaryless]
     (h : IsMorseBottFamily i f) {a b c : ℝ} (hac : a < c) (hcb : c < b)

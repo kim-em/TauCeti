@@ -21,10 +21,11 @@ set_option doc.verso true
 
 A map $`f : M \to M'` with manifold derivative $`f'` at $`x'` becomes, in the extended charts
 centred at any $`x` and $`y` whose sources contain $`x'` and $`f(x')`, a map between model vector
-spaces. Its Fréchet derivative within $`\operatorname{range}(I)` is $`f'` conjugated by the derivatives of the two
-charts. Mathlib's {name}`mdifferentiableAt_iff_of_mem_source` records differentiability in such
-charts, but not the value of the derivative. Change-of-variables arguments on a manifold need that
-value, because they integrate the absolute Jacobian determinant of $`f` read in fixed charts.
+spaces. Its Fréchet derivative within $`\operatorname{range}(I)` is $`f'` conjugated by the
+derivatives of the two charts. Mathlib's {name}`mdifferentiableAt_iff_of_mem_source` records
+differentiability in such charts, but not the value of the derivative. Change-of-variables arguments
+on a manifold need that value, because they integrate the absolute Jacobian determinant of $`f` read
+in fixed charts.
 
 The preferred-chart identifications used here are in
 {module}`TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred`.
@@ -59,8 +60,8 @@ The preferred-chart identifications used here are in
     {forward}`MDifferentiableAt.fderivWithin_extChartAt_target_apply`,
     {forward}`ContinuousAt.fderivWithin_extChartAt_comp_extChartAt_symm_eq_zero_iff`, and
     {forward}`MDifferentiableAt.differentiableWithinAt_and_fderivWithin_extChartAt_comp_eq_zero`:
-    coordinate derivatives within $`\operatorname{range}(I)` and zero-differential transfer for maps between $`C^1`
-    manifolds.
+    coordinate derivatives within $`\operatorname{range}(I)` and zero-differential transfer for maps
+    between $`C^1` manifolds.
   - {forward}`ContMDiffAt.contDiffAt_extChartAt_comp_extChartAt_symm`,
     {forward}`ContMDiffOn.contDiffOn_extChartAt_comp`,
     {forward}`ContMDiff.contDiffOn_extChartAt_comp`, {forward}`TauCeti.contDiffAt_ext_coord_change`,
@@ -219,13 +220,14 @@ theorem mvfderiv_eq_iff_fderiv_comp_extChartAt_symm_eq {g : M → F} {f' g' : E 
   exact LinearMap.cancel_right (g := L.toLinearEquiv.toLinearMap) L.surjective
 
 open Filter in
-/-- Transfer of local uniqueness of critical points to the manifold. Suppose that $`\eta(q_1)` lies in
-the target of the extended chart at {lean}`x` for $`q_1` near {lean}`p`, and that near
-{lean}`(p, extChartAt I x x)` the coordinate expression $`v \mapsto f(q_1, (\operatorname{extChartAt}(I, x))^{-1}(v))`
-is differentiable in $`v` and its Fréchet derivative at $`q_2` vanishes exactly when $`\eta(q_1) = q_2`.
-Then near $`(p, x)` the manifold derivative of $`y \mapsto f(q_1, y)` at $`q_2` vanishes exactly when
-$`(\operatorname{extChartAt}(I, x))^{-1}(\eta(q_1)) = q_2`. This transfers the equivalence only: it does not assert that
-a critical point exists. -/
+/-- Transfer of local uniqueness of critical points to the manifold. Suppose that $`\eta(q_1)` lies
+in the target of the extended chart at {lean}`x` for $`q_1` near {lean}`p`, and that near
+{lean}`(p, extChartAt I x x)` the coordinate expression
+$`v \mapsto f(q_1, (\operatorname{extChartAt}(I, x))^{-1}(v))` is differentiable in $`v` and its
+Fréchet derivative at $`q_2` vanishes exactly when $`\eta(q_1) = q_2`. Then near $`(p, x)` the
+manifold derivative of $`y \mapsto f(q_1, y)` at $`q_2` vanishes exactly when
+$`(\operatorname{extChartAt}(I, x))^{-1}(\eta(q_1)) = q_2`. This transfers the equivalence only: it
+does not assert that a critical point exists. -/
 theorem eventually_mfderiv_eq_zero_iff_extChartAt_symm {P : Type*} [TopologicalSpace P]
     {f : P × M → F} {p : P} {x : M} {η : P → E}
     (hslice : ∀ᶠ q in 𝓝 (p, extChartAt I x x),
@@ -382,8 +384,8 @@ theorem ContinuousAt.fderiv_extChartAt_comp_apply {Q : F → M} {z : F} {α : M}
     exact (map_zero _).symm
 
 /-- In the tangent coordinates of a preferred chart, the derivative of the coordinate expression of
-a map from a normed space is its manifold derivative: the inverse tangent coordinates {name}`Bundle.Trivialization.symmL`
-recover {name}`mfderiv` from the coordinate derivative. -/
+a map from a normed space is its manifold derivative: the inverse tangent coordinates
+{name}`Bundle.Trivialization.symmL` recover {name}`mfderiv` from the coordinate derivative. -/
 theorem ContinuousAt.symmL_fderiv_extChartAt_comp_apply {Q : F → M} {z : F} {α : M}
     (hQc : ContinuousAt Q z) (hz : Q z ∈ (extChartAt I α).source) (v : F) :
     (trivializationAt E (TangentSpace I) α).symmL 𝕜 (Q z)
@@ -396,11 +398,11 @@ theorem ContinuousAt.symmL_fderiv_extChartAt_comp_apply {Q : F → M} {z : F} {�
 
 /-- *Variations of a family of maps in tangent coordinates.* Let $`\Phi t`, $`t \in F`, be maps
 $`M' \to M` such that {lean}`Φ t₀` is continuous at {lean}`x` and, for $`y` near {lean}`x`,
-$`t \mapsto \Phi t y` is continuous at {lean}`t₀`. Near {lean}`x`, the variation $`\partial_t \Phi(t)(y)` at
-$`t = t_0` in the direction {lean}`v` is the tangent vector at $`\Phi t_0 y` whose coordinates in
-the tangent trivialization at {lean}`Φ t₀ x` are the $`t`-derivative of the family read in the chart
-at {lean}`Φ t₀ x`. Both sides are $`0` where $`t \mapsto \Phi t y` is not differentiable, so no
-differentiability is assumed. -/
+$`t \mapsto \Phi t y` is continuous at {lean}`t₀`. Near {lean}`x`, the variation
+$`\partial_t \Phi(t)(y)` at $`t = t_0` in the direction {lean}`v` is the tangent vector at
+$`\Phi t_0 y` whose coordinates in the tangent trivialization at {lean}`Φ t₀ x` are the
+$`t`-derivative of the family read in the chart at {lean}`Φ t₀ x`. Both sides are $`0` where
+$`t \mapsto \Phi t y` is not differentiable, so no differentiability is assumed. -/
 theorem ContinuousAt.eventually_trivializationAt_symm_fderiv_extChartAt_comp_eq_mfderiv
     {Φ : F → M' → M} {t₀ : F} {x : M'} (hg : ContinuousAt (Φ t₀) x)
     (hΦ : ∀ᶠ y in 𝓝 x, ContinuousAt (fun t ↦ Φ t y) t₀) (v : F) :
@@ -416,11 +418,11 @@ namespace TauCeti
 
 open Filter in
 /-- *Convergence of derivatives in the tangent bundle from their coordinate expressions.* Let maps
-$`Q(i)` from a normed space, evaluated at points $`z(i)`, converge to {lean}`Q₀ z₀`, where {lean}`Q₀` is
-continuous at {lean}`z₀` with {lean}`Q₀ z₀` in the source of the chart at {lean}`α`, and each $`Q(i)`
-is eventually continuous at $`z(i)`. If the derivatives at $`z(i)` of the coordinate expressions
-$`\operatorname{extChartAt}(I, \alpha) \circ Q(i)`, applied to {lean}`v`, converge to that of
-{lean}`extChartAt I α ∘ Q₀` at {lean}`z₀`, then the tangent vectors
+$`Q(i)` from a normed space, evaluated at points $`z(i)`, converge to {lean}`Q₀ z₀`, where
+{lean}`Q₀` is continuous at {lean}`z₀` with {lean}`Q₀ z₀` in the source of the chart at {lean}`α`,
+and each $`Q(i)` is eventually continuous at $`z(i)`. If the derivatives at $`z(i)` of the
+coordinate expressions $`\operatorname{extChartAt}(I, \alpha) \circ Q(i)`, applied to {lean}`v`,
+converge to that of {lean}`extChartAt I α ∘ Q₀` at {lean}`z₀`, then the tangent vectors
 $`\operatorname{mfderiv}(Q(i), z(i), v)` converge to $`\operatorname{mfderiv}(Q_0, z_0, v)` in the
 tangent bundle. The evaluation point may be fixed, $`z i = z_0`, or move with the index. -/
 theorem tendsto_tangentBundle_mfderiv_of_tendsto_fderiv_extChartAt_comp {ι : Type*}
@@ -648,8 +650,9 @@ theorem contDiffAt_ext_coord_change_extChartAt [I.Boundaryless] {x x' y : M}
 
 /-- *The coordinate domain of a map read in charts.* For a $`C^n` map {lean}`ι` out of a
 boundaryless manifold and the extended charts $`\varphi` at {lean}`x₀` and $`\chi` at {lean}`ι x₀`,
-the chart points $`z` with $`\varphi^{-1}(z) \in \iota^{-1}(\operatorname{source}(\chi))` form an open neighbourhood of $`\varphi x_0` on
-which $`\chi \circ \iota \circ \varphi^{-1}` is $`C^n` with values in the target of $`\chi`. -/
+the chart points $`z` with $`\varphi^{-1}(z) \in \iota^{-1}(\operatorname{source}(\chi))` form an
+open neighbourhood of $`\varphi x_0` on which $`\chi \circ \iota \circ \varphi^{-1}` is $`C^n` with
+values in the target of $`\chi`. -/
 theorem isOpen_mem_contDiffOn_mapsTo_writtenInExtChartAt [I.Boundaryless] [IsManifold I' n M']
     {ι : M → M'} (hι : ContMDiff I I' n ι) (x₀ : M) :
     IsOpen ((extChartAt I x₀).target ∩
@@ -903,10 +906,11 @@ theorem fderiv_comp_extChartAt_symm_apply_zero_one {z : M × 𝕜} {x : M} {s : 
   exact ((hf.hasFDerivAt.comp_hasDerivAt s h).deriv).symm
 
 /-- *The derivative along {lean}`𝕜` near a point, in coordinates.* If the preferred-chart coordinate
-expression of $`f : M \times \mathbb{k} \to F` at {lean}`z₀` is $`C^1` ({name}`ContDiffAt` over {lean}`𝕜` with order $`1`) on the
-ambient model space at {lean}`(extChartAt I z₀.1 z₀.1, z₀.2)`, then near {lean}`z₀` the derivative
-of {lean}`f` along {lean}`𝕜` at $`(x, t)` is the Fréchet derivative of that coordinate expression in
-the direction $`(0, 1)` at the chart image $`(\operatorname{extChartAt}(I, z_{0,1})(x), t)`. -/
+expression of $`f : M \times \mathbb{k} \to F` at {lean}`z₀` is $`C^1` ({name}`ContDiffAt` over
+{lean}`𝕜` with order $`1`) on the ambient model space at {lean}`(extChartAt I z₀.1 z₀.1, z₀.2)`,
+then near {lean}`z₀` the derivative of {lean}`f` along {lean}`𝕜` at $`(x, t)` is the Fréchet
+derivative of that coordinate expression in the direction $`(0, 1)` at the chart image
+$`(\operatorname{extChartAt}(I, z_{0,1})(x), t)`. -/
 theorem deriv_prodMk_eventuallyEq_fderiv {z₀ : M × 𝕜}
     (hf : ContDiffAt 𝕜 1 (f ∘ (extChartAt (I.prod 𝓘(𝕜)) z₀).symm)
       (extChartAt I z₀.1 z₀.1, z₀.2)) :
@@ -924,9 +928,9 @@ end TauCeti
 variable [I.Boundaryless]
 
 /-- *The derivative along {lean}`𝕜` of a $`C^{n + 1}` function on $`M \times \mathbb{k}` is $`C^n`.*
-On a boundaryless manifold {lean}`M`, the map $`(x, t) \mapsto \partial_t f(x, t)` is $`C^n`; near each point it
-is the derivative of the coordinate expression of {lean}`f` in the direction of the last factor,
-which is unchanged by the charts.
+On a boundaryless manifold {lean}`M`, the map $`(x, t) \mapsto \partial_t f(x, t)` is $`C^n`; near
+each point it is the derivative of the coordinate expression of {lean}`f` in the direction of the
+last factor, which is unchanged by the charts.
 -/
 theorem ContMDiff.contMDiff_deriv_prodMk {n : WithTop ℕ∞}
     (hf : ContMDiff (I.prod 𝓘(𝕜)) 𝓘(𝕜, F) (n + 1) f) :
@@ -945,9 +949,9 @@ theorem ContMDiff.contMDiff_deriv_prodMk {n : WithTop ℕ∞}
   exact ((hG₀.fderiv_right le_rfl).clm_apply contDiffAt_const).contMDiffAt.comp z₀ hφ
 
 /-- *The derivative along {lean}`𝕜` of a $`C^1` function on $`M \times \mathbb{k}` is continuous.*
-On a boundaryless manifold {lean}`M`, the map $`(x, t) \mapsto \partial_t f(x, t)` is continuous; near each point
-it is the derivative of the coordinate expression of {lean}`f` in the direction of the last factor,
-which is unchanged by the charts. -/
+On a boundaryless manifold {lean}`M`, the map $`(x, t) \mapsto \partial_t f(x, t)` is continuous;
+near each point it is the derivative of the coordinate expression of {lean}`f` in the direction of
+the last factor, which is unchanged by the charts. -/
 theorem ContMDiff.continuous_deriv_prodMk (hf : ContMDiff (I.prod 𝓘(𝕜)) 𝓘(𝕜, F) 1 f) :
     Continuous fun z : M × 𝕜 ↦ deriv (fun s ↦ f (z.1, s)) z.2 :=
   (hf.contMDiff_deriv_prodMk (n := 0)).continuous

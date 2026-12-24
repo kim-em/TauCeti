@@ -9,47 +9,53 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
 import TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation and the fundamental cycle of the mod-two Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, and `X` an
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, and $`X` an
 adapted pseudo-gradient satisfying the Morse–Smale condition. This file computes the mod-two Morse
-boundary `∂` in its lowest and highest degrees.
+boundary $`\partial` in its lowest and highest degrees.
 
-* **The augmentation.** The augmentation `ε` of the mod-two Morse chains adds up the coefficients
-  of the critical points of index `0`. It vanishes on boundaries: `ε ∘ ∂ = 0`. Indeed, the unstable
-  manifold of a critical point of index `1` consists of two trajectories, and under the Morse–Smale
-  condition each of them ends at a critical point of index `0`; so the boundary of an index-one
-  critical point has an even number of terms, counted with multiplicity.
-* **The fundamental cycle.** The mod-two fundamental chain `[M]`, the sum of the critical points
-  of index `n`, is a cycle: `∂ [M] = 0`. Dually, the stable manifold of a critical point of index
-  `n - 1` consists of two trajectories, each starting at a critical point of index `n`.
+* *The augmentation.* The augmentation $`\varepsilon` of the mod-two Morse chains adds up the
+  coefficients of the critical points of index $`0`. It vanishes on boundaries:
+  $`\varepsilon \circ \partial = 0`. Indeed, the unstable manifold of a critical point of index $`1`
+  consists of two trajectories, and under the Morse–Smale condition each of them ends at a critical
+  point of index $`0`; so the boundary of an index-one critical point has an even number of terms,
+  counted with multiplicity.
+* *The fundamental cycle.* The mod-two fundamental chain $`[M]`, the sum of the critical points of
+  index $`n`, is a cycle: $`\partial [M] = 0`. Dually, the stable manifold of a critical point of
+  index $`n - 1` consists of two trajectories, each starting at a critical point of index $`n`.
 
-The special case of a single critical point of index `0` or of index `n`, and the resulting
-vanishing of the mod-two Morse boundary on a closed surface with one minimum and one maximum, is
-in `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_eq_zero_of_finrank_eq_two`.
+The special case of a single critical point of index $`0` or of index $`n`, and the resulting
+vanishing of the mod-two Morse boundary on a closed surface with one minimum and one maximum, is in
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_eq_zero_of_finrank_eq_two`.
 
-These identities do not use `∂ ∘ ∂ = 0`, which needs the gluing of index-two trajectories.
+These identities do not use $`\partial \circ \partial = 0`, which needs the gluing of index-two
+trajectories.
 
 ## Main declarations
 
-* `TauCeti.morseAugmentation`: the augmentation of the mod-two Morse chains.
-* `TauCeti.morseFundamentalChain`: the sum of the critical points of top index.
-* In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
-  `exists_morseTrajectorySlice_eq_image_of_morseIndex_eq_one`: the trajectories leaving a critical
-  point of index `1` are the crossings of two orbits, and dually
-  `exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank` for the trajectories reaching a
-  critical point of index `n - 1`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseAugmentation_comp_morseBoundary`:
-  `ε ∘ ∂ = 0`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseFundamentalChain`:
-  `∂ [M] = 0`.
+* {forward}`TauCeti.morseAugmentation`: the augmentation of the mod-two Morse chains.
+* {forward}`TauCeti.morseFundamentalChain`: the sum of the critical points of top index.
+* In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseTrajectorySlice_eq_image_of_morseIndex_eq_one)}`exists_morseTrajectorySlice_eq_image_of_morseIndex_eq_one`:
+  the trajectories leaving a critical point of index $`1` are the crossings of two orbits, and
+  dually
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank)}`exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank`
+  for the trajectories reaching a critical point of index $`n - 1`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseAugmentation_comp_morseBoundary`:
+  $`\varepsilon \circ \partial = 0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseFundamentalChain`:
+  $`\partial [M] = 0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Chapter 4 (the Morse complex, its homology in degree `0`, and its computation for the torus).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
+  Chapter 4 (the Morse complex, its homology in degree $`0`, and its computation for the torus).
 -/
 
 public section
@@ -63,28 +69,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ}
 
 variable (f) in
-/-- The **augmentation** of the mod-two Morse chains of `f`: the sum of the coefficients of the
-critical points of Morse index `0`. -/
+/-- The *augmentation* of the mod-two Morse chains of {lean}`f`: the sum of the coefficients of the
+critical points of Morse index $`0`. -/
 noncomputable def morseAugmentation : (criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun p ↦
     if manifoldMorseIndex 𝓘(ℝ, E) f p = 0 then 1 else 0
 
-/-- The augmentation of a chain `c` is the sum of its coefficients at the critical points of
-index `0`. -/
+/-- The augmentation of a chain {lean}`c` is the sum of its coefficients at the critical points of
+index $`0`. -/
 theorem morseAugmentation_apply (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) :
     morseAugmentation f c =
       c.sum fun p a ↦ if manifoldMorseIndex 𝓘(ℝ, E) f p = 0 then a else 0 := by
   simp [morseAugmentation, Finsupp.linearCombination_apply]
 
-/-- The augmentation of `a • p` is `a` when `p` has index `0`, and `0` otherwise. -/
+/-- The augmentation of $`a \cdot p` is {lean}`a` when {lean}`p` has index $`0`, and $`0` otherwise.
+-/
 @[simp]
 theorem morseAugmentation_single (p : criticalPoints 𝓘(ℝ, E) f) (a : ZMod 2) :
     morseAugmentation f (Finsupp.single p a) =
       if manifoldMorseIndex 𝓘(ℝ, E) f p = 0 then a else 0 := by
   simp [morseAugmentation]
 
-/-- A point of `M` lies in the image of the finite set of critical points of index `k` exactly when
-it is a critical point of index `k`. -/
+/-- A point of {lean}`M` lies in the image of the finite set of critical points of index {lean}`k`
+exactly when it is a critical point of index {lean}`k`. -/
 private theorem mem_map_filter_manifoldMorseIndex_iff [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     {k : ℕ} {x : M} :
     x ∈ (Finset.univ.filter fun p : criticalPoints 𝓘(ℝ, E) f ↦
@@ -95,8 +102,8 @@ private theorem mem_map_filter_manifoldMorseIndex_iff [Fintype (criticalPoints �
   rintro ⟨p, hp, rfl⟩
   exact ⟨mem_criticalPoints_iff_mfderiv_eq_zero.1 p.property, hp⟩
 
-/-- A sum of mod-two coefficients over a finite set `S` of critical points vanishes when each
-coefficient counts a set `s p` and these counts add up to `2`. -/
+/-- A sum of mod-two coefficients over a finite set {lean}`S` of critical points vanishes when each
+coefficient counts a set $`s(p)` and these counts add up to $`2`. -/
 private theorem sum_eq_zero_of_sum_ncard_eq_two {S : Finset (criticalPoints 𝓘(ℝ, E) f)}
     {c : criticalPoints 𝓘(ℝ, E) f → ZMod 2} {s : M → Set M}
     (hc : ∀ p ∈ S, c p = (s p).ncard)
@@ -107,8 +114,9 @@ private theorem sum_eq_zero_of_sum_ncard_eq_two {S : Finset (criticalPoints 𝓘
   rw [Finset.sum_congr rfl hc, ← Nat.cast_sum, hcount]
   exact ZMod.natCast_self 2
 
-/-- If the sets `s x` for `x ∈ T` are the images under an injective `w : Fin 2 → β` of the
-fibres of a labelling `a : Fin 2 → α` with values in `T`, their sizes add up to `2`. -/
+/-- If the sets $`s(x)` for $`x \in T` are the images under an injective {lean}`w : Fin 2 → β` of
+the fibres of a labelling {lean}`a : Fin 2 → α` with values in {lean}`T`, their sizes add up to
+$`2`. -/
 private theorem sum_ncard_eq_two_of_eq_image {α β : Type*} {T : Finset α} {s : α → Set β}
     {w : Fin 2 → β} {a : Fin 2 → α}
     (hwinj : Injective w) (ha : ∀ i, a i ∈ T) (hs : ∀ x ∈ T, s x = w '' {i | a i = x}) :
@@ -125,23 +133,24 @@ private theorem sum_ncard_eq_two_of_eq_image {α β : Type*} {T : Finset α} {s 
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M]
 
-/-- The **mod-two fundamental chain** of a Morse function on a compact manifold of dimension `n`:
-the sum of its critical points of Morse index `n`. -/
+/-- The *mod-two fundamental chain* of a Morse function on a compact manifold of dimension $`n`:
+the sum of its critical points of Morse index $`n`. -/
 noncomputable def morseFundamentalChain (hf : IsMorse 𝓘(ℝ, E) f) :
     criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2 :=
   haveI := hf.finite_criticalPoints.to_subtype
   Finsupp.ofSupportFinite
     (fun p ↦ if manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E then 1 else 0) (toFinite _)
 
-/-- The coefficient of a critical point in the fundamental chain is `1` when it has top index, and
-`0` otherwise. -/
+/-- The coefficient of a critical point in the fundamental chain is $`1` when it has top index, and
+$`0` otherwise. -/
 @[simp]
 theorem morseFundamentalChain_apply (hf : IsMorse 𝓘(ℝ, E) f) (p : criticalPoints 𝓘(ℝ, E) f) :
     morseFundamentalChain hf p = if manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E then 1 else 0 := by
   rw [morseFundamentalChain, Finsupp.ofSupportFinite_coe]
 
-/-- The mod-two fundamental chain vanishes at the critical points whose index, read in `ℤ`, is not
-the dimension. This is the support condition in the form used by complexes graded by `ℤ`. -/
+/-- The mod-two fundamental chain vanishes at the critical points whose index, read in
+$`\mathbb{Z}`, is not the dimension. This is the support condition in the form used by complexes
+graded by $`\mathbb{Z}`. -/
 theorem morseFundamentalChain_eq_zero_of_natCast_ne (hf : IsMorse 𝓘(ℝ, E) f)
     (x : criticalPoints 𝓘(ℝ, E) f)
     (hx : (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ) ≠ (finrank ℝ E : ℤ)) :
@@ -158,10 +167,10 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 include h hf
 
-/-- **The trajectories reaching a critical point of index `n - 1`.** If `q` is a critical point of
-index `n - 1`, there are two points `w 0` and `w 1` on different orbits, on trajectories to `q` from
-critical points `a 0` and `a 1` of index `n`, such that for every point `p ≠ q` the trajectories
-from `p` to `q` are the points `w i` with `a i = p`. -/
+/-- *The trajectories reaching a critical point of index $`n - 1`.* If {lean}`q` is a critical point
+of index $`n - 1`, there are two points $`w(0)` and $`w(1)` on different orbits, on trajectories to
+{lean}`q` from critical points $`a(0)` and $`a(1)` of index $`n`, such that for every point
+$`p \ne q` the trajectories from $`p` to {lean}`q` are the points $`w(i)` with $`a(i) = p`. -/
 theorem exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank {q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = finrank ℝ E) :
@@ -207,10 +216,10 @@ theorem exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank {q : M}
   -- The trajectories from `p` to `q` are the crossings of the orbits starting at `p`.
   exact hX.morseTrajectorySlice_eq_image_of_stableSet_subset hpq hW'.subset hmem hτ
 
-/-- **The trajectories leaving a critical point of index `1`.** If `p` is a critical point of index
-`1`, there are two points `w 0` and `w 1` on different orbits, on trajectories from `p` to critical
-points `b 0` and `b 1` of index `0`, such that for every point `q ≠ p` the trajectories from `p`
-to `q` are the points `w i` with `b i = q`. -/
+/-- *The trajectories leaving a critical point of index $`1`.* If {lean}`p` is a critical point of
+index $`1`, there are two points $`w(0)` and $`w(1)` on different orbits, on trajectories from
+{lean}`p` to critical points $`b(0)` and $`b(1)` of index $`0`, such that for every point $`q \ne p`
+the trajectories from {lean}`p` to $`q` are the points $`w(i)` with $`b(i) = q`. -/
 theorem exists_morseTrajectorySlice_eq_image_of_morseIndex_eq_one {p : M}
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) :
     ∃ w b : Fin 2 → M,
@@ -234,9 +243,9 @@ theorem exists_morseTrajectorySlice_eq_image_of_morseIndex_eq_one {p : M}
   · simpa only [hX.neg_flow hf, Flow.orbit_reverse] using hw1
   · rw [← hX.neg_morseTrajectorySlice hf, hslice q hpq.symm]
 
-/-- **Two trajectories reach a critical point of index `n - 1`.** Summed over the critical points
-`p` of index `n`, the numbers of trajectories from `p` to a critical point `q` of index `n - 1` add
-up to `2`. Here `T` is the finite set of critical points of index `n`. -/
+/-- *Two trajectories reach a critical point of index $`n - 1`.* Summed over the critical points
+$`p` of index $`n`, the numbers of trajectories from $`p` to a critical point {lean}`q` of index
+$`n - 1` add up to $`2`. Here {lean}`T` is the finite set of critical points of index $`n`. -/
 private theorem sum_ncard_morseTrajectorySlice_of_add_one_eq_finrank {q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = finrank ℝ E) {T : Finset M}
@@ -248,9 +257,9 @@ private theorem sum_ncard_morseTrajectorySlice_of_add_one_eq_finrank {q : M}
   refine sum_ncard_eq_two_of_eq_image hwinj (fun i ↦ (hT _).2 (ha i)) fun p hp ↦ hslice p ?_
   exact ne_of_apply_ne (manifoldMorseIndex 𝓘(ℝ, E) f) (by have := ((hT p).1 hp).2; omega)
 
-/-- **Two trajectories leave a critical point of index `1`.** Summed over the critical points `q`
-of index `0`, the numbers of trajectories from a critical point `p` of index `1` to `q` add up to
-`2`. Here `T` is the finite set of critical points of index `0`. -/
+/-- *Two trajectories leave a critical point of index $`1`.* Summed over the critical points $`q` of
+index $`0`, the numbers of trajectories from a critical point {lean}`p` of index $`1` to $`q` add up
+to $`2`. Here {lean}`T` is the finite set of critical points of index $`0`. -/
 private theorem sum_ncard_morseTrajectorySlice_of_eq_one {p : M}
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = 1)
     {T : Finset M}
@@ -261,8 +270,8 @@ private theorem sum_ncard_morseTrajectorySlice_of_eq_one {p : M}
   refine sum_ncard_eq_two_of_eq_image hwinj (fun i ↦ (hT _).2 (hb i)) fun q hq ↦ hslice q ?_
   exact ne_of_apply_ne (manifoldMorseIndex 𝓘(ℝ, E) f) (by rw [hind, ((hT q).1 hq).2]; omega)
 
-/-- The coefficients of the boundary of the critical points of index `n` at a critical point `q`
-add up to zero. -/
+/-- The coefficients of the boundary of the critical points of index $`n` at a critical point
+{lean}`q` add up to zero. -/
 private theorem sum_morseBoundaryCoeff_of_eq_finrank [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (q : criticalPoints 𝓘(ℝ, E) f) :
     ∑ p ∈ Finset.univ.filter (fun p : criticalPoints 𝓘(ℝ, E) f ↦
@@ -277,8 +286,8 @@ private theorem sum_morseBoundaryCoeff_of_eq_finrank [Fintype (criticalPoints �
   · exact Finset.sum_eq_zero fun p hp ↦ h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf
       (by rw [(Finset.mem_filter.1 hp).2]; omega)
 
-/-- The coefficients of the boundary of a critical point `p` at the critical points of index `0`
-add up to zero. -/
+/-- The coefficients of the boundary of a critical point {lean}`p` at the critical points of index
+$`0` add up to zero. -/
 private theorem sum_morseBoundaryCoeff_of_eq_zero [Fintype (criticalPoints 𝓘(ℝ, E) f)]
     (p : criticalPoints 𝓘(ℝ, E) f) :
     ∑ q ∈ Finset.univ.filter (fun q : criticalPoints 𝓘(ℝ, E) f ↦
@@ -293,8 +302,8 @@ private theorem sum_morseBoundaryCoeff_of_eq_zero [Fintype (criticalPoints 𝓘(
   · exact Finset.sum_eq_zero fun q hq ↦ h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf
       (by rw [(Finset.mem_filter.1 hq).2]; exact hp)
 
-/-- **The augmentation vanishes on boundaries.** For a Morse–Smale pseudo-gradient, the
-augmentation of the mod-two Morse boundary of every chain is zero: `ε ∘ ∂ = 0`. -/
+/-- *The augmentation vanishes on boundaries.* For a Morse–Smale pseudo-gradient, the augmentation
+of the mod-two Morse boundary of every chain is zero: $`\varepsilon \circ \partial = 0`. -/
 theorem morseAugmentation_comp_morseBoundary :
     morseAugmentation f ∘ₗ h.morseBoundary hf = 0 := by
   classical
@@ -305,14 +314,15 @@ theorem morseAugmentation_comp_morseBoundary :
   simp only [morseBoundary_single_apply, ← Finset.sum_filter, ← Finset.mul_sum,
     sum_morseBoundaryCoeff_of_eq_zero h hf p, mul_zero]
 
-/-- **The augmentation of a boundary is zero.** The applied form of `ε ∘ ∂ = 0`. -/
+/-- *The augmentation of a boundary is zero.* The applied form of $`\varepsilon \circ \partial = 0`.
+-/
 @[simp]
 theorem morseAugmentation_morseBoundary (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) :
     morseAugmentation f (h.morseBoundary hf c) = 0 := by
   rw [← LinearMap.comp_apply, h.morseAugmentation_comp_morseBoundary hf, LinearMap.zero_apply]
 
-/-- **The fundamental chain is a cycle.** For a Morse–Smale pseudo-gradient, the mod-two Morse
-boundary of the sum of the critical points of top index is zero: `∂ [M] = 0`. -/
+/-- *The fundamental chain is a cycle.* For a Morse–Smale pseudo-gradient, the mod-two Morse
+boundary of the sum of the critical points of top index is zero: $`\partial [M] = 0`. -/
 @[simp]
 theorem morseBoundary_morseFundamentalChain :
     h.morseBoundary hf (morseFundamentalChain hf) = 0 := by

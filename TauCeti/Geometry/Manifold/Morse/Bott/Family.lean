@@ -14,98 +14,104 @@ import TauCeti.Geometry.Manifold.Morse.Bott.Lemma
 import TauCeti.Geometry.Manifold.Morse.Prod
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott functions
 
-A function `f` on a manifold `M` is **Morse–Bott** when its critical set is a disjoint union of
+A function $`f` on a manifold $`M` is *Morse–Bott* when its critical set is a disjoint union of
 nondegenerate critical submanifolds. Different components of the critical set may have different
-dimensions, so the critical set is presented by a family of smooth embeddings `i a : S a → M`,
-each modelled on its own space. The family **exhibits `f` as a Morse–Bott function**
-(`TauCeti.IsMorseBottFamily`) when
+dimensions, so the critical set is presented by a family of smooth embeddings $`i a : S a \to M`,
+each modelled on its own space. The family *exhibits $`f` as a Morse–Bott function*
+({forward}`TauCeti.IsMorseBottFamily`) when
 
-* `f` is smooth, as for Morse functions (`TauCeti.IsMorse`);
-* each `i a` is a nondegenerate critical submanifold of `f`
-  (`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`): along its image the kernel of
-  the critical Hessian is exactly the tangent space of the image;
-* each piece `S a` is a nonempty manifold without boundary, as in Bott's definition; a critical
+* $`f` is smooth, as for Morse functions ({name}`TauCeti.IsMorse`);
+* each $`i(a)` is a nondegenerate critical submanifold of $`f`
+  ({name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`): along its image the kernel
+  of the critical Hessian is exactly the tangent space of the image;
+* each piece $`S(a)` is a nonempty manifold without boundary, as in Bott's definition; a critical
   half-line, say, is not a Morse–Bott critical submanifold;
-* the images `range (i a)` are exactly the connected components of the critical set, each
-  occurring for exactly one index;
+* the images $`\operatorname{range}(i(a))` are exactly the connected components of the critical set,
+  each occurring for exactly one index;
 * the family of images is locally finite.
 
 The index set is what the Morse–Bott inequalities sum over: each critical component contributes
 the Poincaré polynomial of its piece, with coefficients twisted by the orientation of its negative
-normal bundle, multiplied by `t` to the power of its index.
+normal bundle, multiplied by $`t` to the power of its index.
 
 So the images of the pieces are the family of connected components of the critical set
-(`TauCeti.IsMorseBottFamily.isComponentFamily`, see `TauCeti.IsComponentFamily`): the pieces are
-pairwise disjoint and cover the critical set
-(`TauCeti.IsMorseBottFamily.pairwise_disjoint_range`, `TauCeti.IsMorseBottFamily.iUnion_range`),
-each critical point lies on exactly one of them
-(`TauCeti.IsMorseBottFamily.existsUnique_mem_range`), so pieces through a common point have the
-same index (`TauCeti.IsMorseBottFamily.eq_of_apply_eq`), only finitely many of them meet a compact
-set (by `LocallyFinite.finite_nonempty_inter_compact`), so only finitely many lie in it
-(`TauCeti.IsMorseBottFamily.finite_setOf_range_subset`), and on a compact manifold there are
-finitely many (`TauCeti.IsMorseBottFamily.finite`). Each piece is closed
-(`TauCeti.IsMorseBottFamily.isClosed_range`) and preconnected
-(`TauCeti.IsMorseBottFamily.preconnectedSpace`), so a piece lying in a compact set is compact
-(`TauCeti.IsMorseBottFamily.compactSpace_of_range_subset`). In particular the pieces on a level
-`f = c` inside a compact band `f⁻¹[a, b]` are finitely many
-(`TauCeti.IsMorseBottFamily.finite_subtype_of_forall_apply_eq`) and compact
-(`TauCeti.IsMorseBottFamily.compactSpace_of_forall_apply_eq`), on a manifold which need not be
-compact; this is what lets a band of a Morse–Bott function be crossed with finitely many
-attachments. The function takes a single value on
-each piece (`TauCeti.IsMorseBottFamily.subsingleton_image_range`), so a critical point on a level
-lies on a piece on that level (`TauCeti.IsMorseBottFamily.mem_iUnion_range_of_apply_eq`), it takes
-finitely many critical values on a compact set
-(`TauCeti.IsMorseBottFamily.finite_image_criticalPoints_inter`), and on a compact manifold it has
-finitely many critical values
-(`TauCeti.IsMorseBottFamily.finite_image_criticalPoints`). The same family
-exhibits `-f` as a Morse–Bott function (`TauCeti.IsMorseBottFamily.neg`). The conditions only
-involve the underlying maps of the embeddings, so a family with the same maps and possibly another
-order of smoothness is again Morse–Bott (`TauCeti.IsMorseBottFamily.congr`).
+({forward}`TauCeti.IsMorseBottFamily.isComponentFamily`, see {name}`TauCeti.IsComponentFamily`): the
+pieces are pairwise disjoint and cover the critical set
+({forward}`TauCeti.IsMorseBottFamily.pairwise_disjoint_range`,
+{forward}`TauCeti.IsMorseBottFamily.iUnion_range`), each critical point lies on exactly one of them
+({forward}`TauCeti.IsMorseBottFamily.existsUnique_mem_range`), so pieces through a common point have
+the same index ({forward}`TauCeti.IsMorseBottFamily.eq_of_apply_eq`), only finitely many of them
+meet a compact set (by {name}`LocallyFinite.finite_nonempty_inter_compact`), so only finitely many
+lie in it ({forward}`TauCeti.IsMorseBottFamily.finite_setOf_range_subset`), and on a compact
+manifold there are finitely many ({forward}`TauCeti.IsMorseBottFamily.finite`). Each piece is closed
+({forward}`TauCeti.IsMorseBottFamily.isClosed_range`) and preconnected
+({forward}`TauCeti.IsMorseBottFamily.preconnectedSpace`), so a piece lying in a compact set is
+compact ({forward}`TauCeti.IsMorseBottFamily.compactSpace_of_range_subset`). In particular the
+pieces on a level $`f = c` inside a compact band $`f^{-1}[a, b]` are finitely many
+({forward}`TauCeti.IsMorseBottFamily.finite_subtype_of_forall_apply_eq`) and compact
+({forward}`TauCeti.IsMorseBottFamily.compactSpace_of_forall_apply_eq`), on a manifold which need not
+be compact; this is what lets a band of a Morse–Bott function be crossed with finitely many
+attachments. The function takes a single value on each piece
+({forward}`TauCeti.IsMorseBottFamily.subsingleton_image_range`), so a critical point on a level lies
+on a piece on that level ({forward}`TauCeti.IsMorseBottFamily.mem_iUnion_range_of_apply_eq`), it
+takes finitely many critical values on a compact set
+({forward}`TauCeti.IsMorseBottFamily.finite_image_criticalPoints_inter`), and on a compact manifold
+it has finitely many critical values
+({forward}`TauCeti.IsMorseBottFamily.finite_image_criticalPoints`). The same family exhibits $`-f`
+as a Morse–Bott function ({forward}`TauCeti.IsMorseBottFamily.neg`). The conditions only involve the
+underlying maps of the embeddings, so a family with the same maps and possibly another order of
+smoothness is again Morse–Bott ({forward}`TauCeti.IsMorseBottFamily.congr`).
 
 Conversely, the last two conditions follow from the first three once the pieces are known to
-partition the critical set. A Morse–Bott critical submanifold is isolated in the critical set, so
-if `f` is smooth and the images of `C²` nondegenerate critical submanifolds with nonempty
-preconnected sources are pairwise disjoint and cover the critical set, each image is closed, hence
-a connected component of the critical set, and the family is locally finite
-(`TauCeti.IsMorseBottFamily.of_pairwise_disjoint`). This is how a Morse–Bott family is built from
-a description of the critical set as a disjoint union of nondegenerate critical submanifolds.
-When the pieces are the orbits of a connected group, distinct orbits are disjoint and each orbit is
-connected, so it suffices that distinct indices give distinct orbits and that the orbits cover the
-critical set (`TauCeti.IsMorseBottFamily.of_forall_eq_orbit`); this is the case of the critical
-orbits of a height on a coadjoint orbit under the adjoint stabilizer of the height.
+partition the critical set. A Morse–Bott critical submanifold is isolated in the critical set, so if
+$`f` is smooth and the images of $`C^2` nondegenerate critical submanifolds with nonempty
+preconnected sources are pairwise disjoint and cover the critical set, each image is closed, hence a
+connected component of the critical set, and the family is locally finite
+({forward}`TauCeti.IsMorseBottFamily.of_pairwise_disjoint`). This is how a Morse–Bott family is
+built from a description of the critical set as a disjoint union of nondegenerate critical
+submanifolds. When the pieces are the orbits of a connected group, distinct orbits are disjoint and
+each orbit is connected, so it suffices that distinct indices give distinct orbits and that the
+orbits cover the critical set ({forward}`TauCeti.IsMorseBottFamily.of_forall_eq_orbit`); this is the
+case of the critical orbits of a height on a coadjoint orbit under the adjoint stabilizer of the
+height.
 
 Morse functions are the zero-dimensional case. On a boundaryless finite-dimensional manifold, a
 critical point is nondegenerate exactly when the piece through it is modelled on a trivial space
-(`TauCeti.IsMorseBottFamily.isManifoldNondegenerateCriticalPoint_iff`); so a function with a
-Morse–Bott family of zero-dimensional pieces is Morse
-(`TauCeti.IsMorseBottFamily.isMorse_of_subsingleton`), and conversely the critical points of a
-Morse function, each included as a point, form a Morse–Bott family
-(`TauCeti.IsMorse.exists_isMorseBottFamily`). For a Morse function, every piece of every Morse–Bott
-family is a single point (`TauCeti.IsMorseBottFamily.range_eq_singleton_of_isMorse`,
-`TauCeti.IsMorseBottFamily.subsingleton_of_isMorse`), since its critical points are isolated.
-At the other extreme, a constant function on a nonempty connected manifold without boundary is
-Morse–Bott with the whole manifold as its only critical submanifold
-(`TauCeti.isMorseBottFamily_const`). Without connectedness, on a locally connected manifold without
-boundary, a constant function is Morse–Bott with one critical submanifold for each connected
-component, embedded as an open subset (`TauCeti.isMorseBottFamily_ofOpens_const`). Each of these
-pieces has full dimension, so its normal spaces are zero
-(`TauCeti.SmoothEmbedding.subsingleton_normalSpace_ofOpens`).
+({forward}`TauCeti.IsMorseBottFamily.isManifoldNondegenerateCriticalPoint_iff`); so a function with
+a Morse–Bott family of zero-dimensional pieces is Morse
+({forward}`TauCeti.IsMorseBottFamily.isMorse_of_subsingleton`), and conversely the critical points
+of a Morse function, each included as a point, form a Morse–Bott family
+({forward}`TauCeti.IsMorse.exists_isMorseBottFamily`). For a Morse function, every piece of every
+Morse–Bott family is a single point
+({forward}`TauCeti.IsMorseBottFamily.range_eq_singleton_of_isMorse`,
+{forward}`TauCeti.IsMorseBottFamily.subsingleton_of_isMorse`), since its critical points are
+isolated. At the other extreme, a constant function on a nonempty connected manifold without
+boundary is Morse–Bott with the whole manifold as its only critical submanifold
+({forward}`TauCeti.isMorseBottFamily_const`). Without connectedness, on a locally connected manifold
+without boundary, a constant function is Morse–Bott with one critical submanifold for each connected
+component, embedded as an open subset ({forward}`TauCeti.isMorseBottFamily_ofOpens_const`). Each of
+these pieces has full dimension, so its normal spaces are zero
+({name}`TauCeti.SmoothEmbedding.subsingleton_normalSpace_ofOpens`).
 
-On a product `M × V`, with `M` nonempty, preconnected and boundaryless, a function `(x, v) ↦ q v`
-whose fibre function `q` has `0` as its only critical point, a nondegenerate one, is Morse–Bott with
-the slice `M × {0}` as its only critical submanifold (`TauCeti.isMorseBottFamily_comp_snd`). If
-instead `q` has an isolated degenerate critical point, no family exhibits `(x, v) ↦ q v` as a
-Morse–Bott function (`TauCeti.not_isMorseBottFamily_comp_snd`): the critical set alone does not
-decide the Morse–Bott property, which is a condition on the Hessian along it.
+On a product $`M \times V`, with $`M` nonempty, preconnected and boundaryless, a function
+$`(x, v) \mapsto q v` whose fibre function $`q` has $`0` as its only critical point, a nondegenerate
+one, is Morse–Bott with the slice $`M \times \{0\}` as its only critical submanifold
+({forward}`TauCeti.isMorseBottFamily_comp_snd`). If instead $`q` has an isolated degenerate critical
+point, no family exhibits $`(x, v) \mapsto q v` as a Morse–Bott function
+({forward}`TauCeti.not_isMorseBottFamily_comp_snd`): the critical set alone does not decide the
+Morse–Bott property, which is a condition on the Hessian along it.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. E. Hurtubise, *A proof of the Morse–Bott lemma*, Expositiones Mathematicae 22
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. E. Hurtubise, _A proof of the Morse–Bott lemma_, Expositiones Mathematicae 22
   (2004), 365–373.
 -/
 
@@ -123,11 +129,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {S : ι → Type*} [∀ a, TopologicalSpace (S a)] [∀ a, ChartedSpace (H' a) (S a)]
   {n : ℕ∞ω} {i : ∀ a, SmoothEmbedding (J a) I n (S a) M} {f : M → ℝ} {x : M}
 
-/-- A family of smooth embeddings `i a : S a → M`, each modelled on its own space, **exhibits `f`
-as a Morse–Bott function** when `f` is smooth, each `i a` is a nondegenerate critical submanifold
-of `f` whose source is a nonempty manifold without boundary, the images of the `i a` are exactly
-the connected components of the critical set of `f`, each occurring for exactly one index, and the
-family of images is locally finite. -/
+/-- A family of smooth embeddings $`i a : S a \to M`, each modelled on its own space, *exhibits
+{lean}`f` as a Morse–Bott function* when {lean}`f` is smooth, each $`i(a)` is a nondegenerate
+critical submanifold of {lean}`f` whose source is a nonempty manifold without boundary, the images
+of the $`i(a)` are exactly the connected components of the critical set of {lean}`f`, each occurring
+for exactly one index, and the family of images is locally finite. -/
 structure IsMorseBottFamily (i : ∀ a, SmoothEmbedding (J a) I n (S a) M) (f : M → ℝ) : Prop where
   /-- The function is smooth. -/
   contMDiff : ContMDiff I 𝓘(ℝ) ∞ f
@@ -237,22 +243,22 @@ theorem finite_setOf_range_subset {K : Set M} (hK : IsCompact K) :
     have := h.nonempty a
     (range_nonempty (i a)).mono (subset_inter subset_rfl ha)
 
-/-- Only finitely many pieces lie inside a compact band `f⁻¹[a, b]`. So only finitely many indices
-satisfy a condition `p` which puts the piece in that band. -/
+/-- Only finitely many pieces lie inside a compact band $`f^{-1}[a, b]`. So only finitely many
+indices satisfy a condition {lean}`p` which puts the piece in that band. -/
 theorem finite_subtype_of_forall_mem_Icc {a b : ℝ} (hK : IsCompact (f ⁻¹' Icc a b))
     {p : ι → Prop} (hp : ∀ j, p j → ∀ s, f (i j s) ∈ Icc a b) : Finite {j // p j} :=
   ((h.finite_setOf_range_subset hK).subset (t := {j | p j}) fun j hj ↦
     range_subset_iff.2 (hp j hj)).to_subtype
 
-/-- Only finitely many pieces lie on a level `f = c` inside a compact band `f⁻¹[a, b]`, since they
-all lie in the band. So only finitely many indices satisfy a condition `p` which puts the piece on
-that level. -/
+/-- Only finitely many pieces lie on a level $`f = c` inside a compact band $`f^{-1}[a, b]`, since
+they all lie in the band. So only finitely many indices satisfy a condition {lean}`p` which puts the
+piece on that level. -/
 theorem finite_subtype_of_forall_apply_eq {a b c : ℝ} (hK : IsCompact (f ⁻¹' Icc a b))
     (hc : c ∈ Icc a b) {p : ι → Prop} (hp : ∀ j, p j → ∀ s, f (i j s) = c) : Finite {j // p j} :=
   h.finite_subtype_of_forall_mem_Icc hK fun j hj s ↦ hp j hj s ▸ hc
 
-/-- A piece on a level `f = c` inside a compact band `f⁻¹[a, b]` is compact, since it lies in the
-band. -/
+/-- A piece on a level $`f = c` inside a compact band $`f^{-1}[a, b]` is compact, since it lies in
+the band. -/
 theorem compactSpace_of_forall_apply_eq [IsManifold I 1 M] {a b c : ℝ}
     (hK : IsCompact (f ⁻¹' Icc a b)) (hc : c ∈ Icc a b) {j : ι} (hj : ∀ s, f (i j s) = c) :
     CompactSpace (S j) :=
@@ -260,8 +266,8 @@ theorem compactSpace_of_forall_apply_eq [IsManifold I 1 M] {a b c : ℝ}
     rw [mem_preimage, hj s]
     exact hc
 
-/-- **A Morse–Bott function takes a single value on each piece**, its critical value: `f ∘ i a` is
-locally constant, and the piece is connected because its image is a connected component of the
+/-- *A Morse–Bott function takes a single value on each piece*, its critical value: {lean}`f ∘ i a`
+is locally constant, and the piece is connected because its image is a connected component of the
 critical set. -/
 theorem subsingleton_image_range [∀ a, IsManifold (J a) 1 (S a)] (hn : n ≠ 0) (a : ι) :
     (f '' range (i a)).Subsingleton := by
@@ -271,7 +277,7 @@ theorem subsingleton_image_range [∀ a, IsManifold (J a) 1 (S a)] (hn : n ≠ 0
   rintro _ ⟨_, ⟨s, rfl⟩, rfl⟩ _ ⟨_, ⟨s', rfl⟩, rfl⟩
   exact hloc.apply_eq_of_preconnectedSpace s s'
 
-/-- A critical point on the level `f = c` lies on a piece on that level, since a Morse–Bott
+/-- A critical point on the level $`f = c` lies on a piece on that level, since a Morse–Bott
 function takes a single value on each piece. -/
 theorem mem_iUnion_range_of_apply_eq [∀ a, IsManifold (J a) 1 (S a)] (hn : n ≠ 0)
     (hx : x ∈ criticalPoints I f) {c : ℝ} (hfx : f x = c) :
@@ -280,7 +286,7 @@ theorem mem_iUnion_range_of_apply_eq [∀ a, IsManifold (J a) 1 (S a)] (hn : n �
   exact mem_iUnion.2 ⟨⟨a, fun s' ↦ (h.subsingleton_image_range hn a (mem_image_of_mem f
     (mem_range_self s')) (mem_image_of_mem f (mem_range_self s))).trans hfx⟩, s, rfl⟩
 
-/-- **A Morse–Bott function takes finitely many critical values on a compact set**: only finitely
+/-- *A Morse–Bott function takes finitely many critical values on a compact set*: only finitely
 many pieces meet the set, and the function takes a single value on each. -/
 theorem finite_image_criticalPoints_inter [∀ a, IsManifold (J a) 1 (S a)] (hn : n ≠ 0)
     {K : Set M} (hK : IsCompact K) : (f '' (criticalPoints I f ∩ K)).Finite := by
@@ -290,13 +296,13 @@ theorem finite_image_criticalPoints_inter [∀ a, IsManifold (J a) 1 (S a)] (hn 
   obtain ⟨a, hxa⟩ := h.mem_criticalPoints_iff.1 hx
   exact mem_biUnion ⟨x, hxa, hxK⟩ (mem_image_of_mem f hxa)
 
-/-- **A Morse–Bott function on a compact manifold has finitely many critical values**: it has
+/-- *A Morse–Bott function on a compact manifold has finitely many critical values*: it has
 finitely many pieces and takes a single value on each. -/
 theorem finite_image_criticalPoints [CompactSpace M] [∀ a, IsManifold (J a) 1 (S a)]
     (hn : n ≠ 0) : (f '' criticalPoints I f).Finite := by
   simpa using h.finite_image_criticalPoints_inter hn isCompact_univ
 
-/-- A Morse–Bott family of `f` is also a Morse–Bott family of `-f`. -/
+/-- A Morse–Bott family of {lean}`f` is also a Morse–Bott family of $`-f`. -/
 theorem neg : IsMorseBottFamily i (-f) where
   contMDiff := contDiff_neg.contMDiff.comp h.contMDiff
   isNondegenerateCriticalSubmanifold a := (h.isNondegenerateCriticalSubmanifold a).neg
@@ -328,7 +334,7 @@ theorem congr {n' : ℕ∞ω} {i' : ∀ a, SmoothEmbedding (J a) I n' (S a) M}
   locallyFinite_range := by simpa only [hi] using h.locallyFinite_range
 
 omit h in
-/-- A family exhibits `-f` as a Morse–Bott function exactly when it exhibits `f` as one. -/
+/-- A family exhibits $`-f` as a Morse–Bott function exactly when it exhibits {lean}`f` as one. -/
 @[simp]
 theorem _root_.TauCeti.isMorseBottFamily_neg_iff :
     IsMorseBottFamily i (-f) ↔ IsMorseBottFamily i f :=
@@ -349,7 +355,7 @@ theorem isManifoldNondegenerateCriticalPoint_iff (hn : n ≠ 0) {a : ι} (hx : x
   · exact SmoothEmbedding.isNondegenerateCriticalSubmanifold_iff_of_subsingleton.1
       (h.isNondegenerateCriticalSubmanifold a) s
 
-/-- **Zero-dimensional Morse–Bott functions are Morse.** A function with a Morse–Bott family whose
+/-- *Zero-dimensional Morse–Bott functions are Morse.* A function with a Morse–Bott family whose
 pieces are all modelled on trivial spaces is a Morse function. -/
 theorem isMorse_of_subsingleton [∀ a, Subsingleton (E' a)] (hn : n ≠ 0) : IsMorse I f := by
   refine isMorseOn_univ.1
@@ -376,12 +382,12 @@ theorem subsingleton_of_isMorse [IsManifold I 1 M] (hf : IsMorse I f) (a : ι) :
 
 end IsMorseBottFamily
 
-/-- **Morse–Bott critical submanifolds partitioning the critical set form a Morse–Bott family.**
-Let `f` be smooth and let each `i a` be a `C²` nondegenerate critical submanifold of `f`, with a
-nonempty preconnected source modelled without boundary. If the images of the `i a` are pairwise
-disjoint and cover the critical set, then they are exactly the connected components of the
-critical set and form a locally finite family, so the family exhibits `f` as a Morse–Bott
-function. -/
+/-- *Morse–Bott critical submanifolds partitioning the critical set form a Morse–Bott family.* Let
+{lean}`f` be smooth and let each $`i(a)` be a $`C^2` nondegenerate critical submanifold of
+{lean}`f`, with a nonempty preconnected source modelled without boundary. If the images of the
+$`i(a)` are pairwise disjoint and cover the critical set, then they are exactly the connected
+components of the critical set and form a locally finite family, so the family exhibits {lean}`f` as
+a Morse–Bott function. -/
 theorem IsMorseBottFamily.of_pairwise_disjoint [I.Boundaryless] [FiniteDimensional ℝ E]
     [IsManifold I 2 M] [∀ a, (J a).Boundaryless] [∀ a, Nonempty (S a)]
     [∀ a, PreconnectedSpace (S a)] (hn : 2 ≤ n) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -439,13 +445,13 @@ theorem IsMorseBottFamily.of_pairwise_disjoint [I.Boundaryless] [FiniteDimension
     · exact ⟨(criticalPoints I f)ᶜ, hcrit.isOpen_compl.mem_nhds hx,
         finite_empty.subset fun b ⟨_, hyb, hy⟩ ↦ hy (hrange b hyb)⟩
 
-/-- **Orbits of a connected group partitioning the critical set form a Morse–Bott family.** Let a
-connected group `Z` act on `M` with continuous orbit maps `k ↦ k • x`, and let `f` be smooth. Let
-each `ψ a` be the inclusion of a set `P a` that is the `Z`-orbit of a point `x a`, a `C²`
-nondegenerate critical submanifold of `f` with source modelled without boundary. If distinct
-indices give distinct orbits and the orbits cover the critical set, then the family exhibits `f` as
-a Morse–Bott function: the orbits are connected and pairwise disjoint, so
-`TauCeti.IsMorseBottFamily.of_pairwise_disjoint` applies. -/
+/-- *Orbits of a connected group partitioning the critical set form a Morse–Bott family.* Let a
+connected group {lean}`Z` act on {lean}`M` with continuous orbit maps $`k \mapsto k \cdot x`, and
+let {lean}`f` be smooth. Let each $`\psi a` be the inclusion of a set $`P(a)` that is the
+{lean}`Z`-orbit of a point $`x(a)`, a $`C^2` nondegenerate critical submanifold of {lean}`f` with
+source modelled without boundary. If distinct indices give distinct orbits and the orbits cover the
+critical set, then the family exhibits {lean}`f` as a Morse–Bott function: the orbits are connected
+and pairwise disjoint, so {name}`TauCeti.IsMorseBottFamily.of_pairwise_disjoint` applies. -/
 theorem IsMorseBottFamily.of_forall_eq_orbit [I.Boundaryless] [FiniteDimensional ℝ E]
     [IsManifold I 2 M] [∀ a, (J a).Boundaryless] {Z : Type*} [Group Z] [TopologicalSpace Z]
     [ConnectedSpace Z] [MulAction Z M] (hZ : ∀ x : M, Continuous fun k : Z ↦ k • x)
@@ -465,7 +471,7 @@ theorem IsMorseBottFamily.of_forall_eq_orbit [I.Boundaryless] [FiniteDimensional
   exact (MulAction.orbit.eq_or_disjoint (x a) (x b)).resolve_left fun h ↦
     hab (hinj (by rw [hP, hP, h]))
 
-/-- **Morse functions are Morse–Bott.** On a boundaryless finite-dimensional manifold, the
+/-- *Morse functions are Morse–Bott.* On a boundaryless finite-dimensional manifold, the
 critical points of a Morse function, each included as a point from a trivial model space, form a
 Morse–Bott family. -/
 theorem IsMorse.exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensional ℝ E]
@@ -501,7 +507,7 @@ theorem IsMorse.exists_isMorseBottFamily [I.Boundaryless] [FiniteDimensional ℝ
     subst hya hzb
     exact Subtype.ext ((hxt _ hyt a.property).trans (hxt _ hzt b.property).symm)
 
-/-- **A constant function is Morse–Bott.** On a nonempty connected manifold without boundary, the
+/-- *A constant function is Morse–Bott.* On a nonempty connected manifold without boundary, the
 identity embedding exhibits a constant function as a Morse–Bott function, with the whole manifold
 as its only critical submanifold. -/
 theorem isMorseBottFamily_const [IsManifold I n M] [BoundarylessManifold I M] [ConnectedSpace M]
@@ -518,7 +524,7 @@ theorem isMorseBottFamily_const [IsManifold I n M] [BoundarylessManifold I M] [C
   · rw [criticalPoints_const]
     exact subset_iUnion_of_subset () hrange.ge
 
-/-- **A constant function is Morse–Bott, with one piece for each connected component.** On a
+/-- *A constant function is Morse–Bott, with one piece for each connected component.* On a
 locally connected manifold without boundary, the inclusions of the connected components, each an
 open subset, exhibit a constant function as a Morse–Bott function. Every point is critical, so the
 critical set is the whole manifold and its connected components are those of the manifold. No
@@ -561,10 +567,10 @@ open Filter Topology
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {q : V → ℝ}
 
-/-- **The model Morse–Bott function on a product.** Let `M` be a nonempty preconnected manifold
-without boundary and let `q` be a smooth function on a finite-dimensional space `V` whose only
-critical point is `0`, where it is nondegenerate. Then the slice `M × {0}` alone exhibits
-`(x, v) ↦ q v` as a Morse–Bott function on `M × V`. -/
+/-- *The model Morse–Bott function on a product.* Let {lean}`M` be a nonempty preconnected manifold
+without boundary and let {lean}`q` be a smooth function on a finite-dimensional space {lean}`V`
+whose only critical point is $`0`, where it is nondegenerate. Then the slice $`M \times \{0\}` alone
+exhibits $`(x, v) \mapsto q v` as a Morse–Bott function on $`M \times V`. -/
 theorem isMorseBottFamily_comp_snd [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I n M]
     [Nonempty M] [PreconnectedSpace M] (hn : 2 ≤ n) (hq : ContDiff ℝ ∞ q)
     (hcrit : criticalPoints 𝓘(ℝ, V) q = {0}) (h0 : IsNondegenerateCriticalPoint q 0) :
@@ -579,12 +585,12 @@ theorem isMorseBottFamily_comp_snd [I.Boundaryless] [FiniteDimensional ℝ E] [I
   rintro ⟨x, v⟩ ⟨-, rfl : v = 0⟩
   exact mem_iUnion.2 ⟨(), x, SmoothEmbedding.ofIsSmoothEmbedding_apply _ _ x⟩
 
-/-- **An isolated degenerate critical point of the fibre function obstructs Morse–Bott.** Let `q`
-be a function on a finite-dimensional space `V` with an isolated critical point `y` at which it is
-degenerate, that is, at which `q` is not a nondegenerate critical point. Then for nonempty `M` no
-family of smooth embeddings exhibits `(x, v) ↦ q v` as a Morse–Bott function on `M × V`: along
-the critical slice `M × {y}` the kernel of the critical Hessian is larger than the tangent space of
-any piece through it. -/
+/-- *An isolated degenerate critical point of the fibre function obstructs Morse–Bott.* Let
+{lean}`q` be a function on a finite-dimensional space {lean}`V` with an isolated critical point
+{lean}`y` at which it is degenerate, that is, at which {lean}`q` is not a nondegenerate critical
+point. Then for nonempty {lean}`M` no family of smooth embeddings exhibits $`(x, v) \mapsto q v` as
+a Morse–Bott function on $`M \times V`: along the critical slice $`M \times \{y\}` the kernel of the
+critical Hessian is larger than the tangent space of any piece through it. -/
 theorem not_isMorseBottFamily_comp_snd [Nonempty M] {y : V}
     (hy : y ∈ criticalPoints 𝓘(ℝ, V) q)
     (hiso : ∀ᶠ z in 𝓝 y, z ∈ criticalPoints 𝓘(ℝ, V) q → z = y)

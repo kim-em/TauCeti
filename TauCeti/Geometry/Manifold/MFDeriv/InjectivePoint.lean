@@ -8,49 +8,55 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Immersion.Family
 import TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective points and somewhere injective maps
 
-A point `x` is an **injective point** of a map `f : M → N` between manifolds when the manifold
-derivative `mfderiv I I' f x` is injective and no other point of `M` has the image `f x`
-(`TauCeti.IsInjectivePoint`). A map is **somewhere injective** when it has an injective point
-(`TauCeti.IsSomewhereInjective`). This is the notion of Wendl's *Lectures on holomorphic curves*,
-Definition 4.5, for maps from Riemann surfaces into almost complex manifolds, where it
-characterizes the simple curves among the nonconstant closed pseudoholomorphic curves and is the
-condition under which the transversality theory of moduli spaces of curves applies.
+A point $`x` is an *injective point* of a map $`f : M \to N` between manifolds when the manifold
+derivative $`\operatorname{mfderiv}(I, I', f, x)` is injective and no other point of $`M` has the
+image $`f(x)` ({forward}`TauCeti.IsInjectivePoint`). A map is *somewhere injective* when it has an
+injective point ({forward}`TauCeti.IsSomewhereInjective`). This is the notion of Wendl's _Lectures
+on holomorphic curves_, Definition 4.5, for maps from Riemann surfaces into almost complex
+manifolds, where it characterizes the simple curves among the nonconstant closed pseudoholomorphic
+curves and is the condition under which the transversality theory of moduli spaces of curves
+applies.
 
 An injective point is always a point of differentiability
-(`TauCeti.IsInjectivePoint.mdifferentiableAt`), as the definition intends. For an injective map
-the injective points are exactly the points with injective derivative
-(`Function.Injective.isInjectivePoint_iff`).
+({forward}`TauCeti.IsInjectivePoint.mdifferentiableAt`), as the definition intends. For an injective
+map the injective points are exactly the points with injective derivative
+({forward}`Function.Injective.isInjectivePoint_iff`).
 
-Injective points compose: if `x` is an injective point of `f` and `f x` one of `g`, then `x` is
-an injective point of `g ∘ f` (`TauCeti.IsInjectivePoint.comp`). Every point is an injective point
-of a `C^n` diffeomorphism, `n ≠ 0` (`Diffeomorph.isInjectivePoint`), so composing with a
-diffeomorphism on either side preserves injective points and somewhere injectivity
-(`Diffeomorph.isInjectivePoint_comp_diffeomorph_iff`,
-`Diffeomorph.isInjectivePoint_diffeomorph_comp_iff`,
-`Diffeomorph.isSomewhereInjective_comp_diffeomorph_iff`,
-`Diffeomorph.isSomewhereInjective_diffeomorph_comp_iff`). For curves these are the
+Injective points compose: if $`x` is an injective point of $`f` and $`f(x)` one of $`g`, then $`x`
+is an injective point of $`g \circ f` ({forward}`TauCeti.IsInjectivePoint.comp`). Every point is an
+injective point of a $`C^n` diffeomorphism, $`n \ne 0` ({forward}`Diffeomorph.isInjectivePoint`), so
+composing with a diffeomorphism on either side preserves injective points and somewhere injectivity
+({forward}`Diffeomorph.isInjectivePoint_comp_diffeomorph_iff`,
+{forward}`Diffeomorph.isInjectivePoint_diffeomorph_comp_iff`,
+{forward}`Diffeomorph.isSomewhereInjective_comp_diffeomorph_iff`,
+{forward}`Diffeomorph.isSomewhereInjective_diffeomorph_comp_iff`). For curves these are the
 reparametrization by a biholomorphism of the source and the transport by a diffeomorphism of the
 target intertwining the almost complex structures.
 
-For a `C^n` map, `1 ≤ n`, from a compact manifold modelled on a finite-dimensional space over `ℝ`
-or `ℂ` to a Hausdorff manifold, the injective points form an open set
-(`TauCeti.isOpen_setOf_isInjectivePoint`). This is the open half of the statement that the
+For a $`C^n` map, $`1 \le n`, from a compact manifold modelled on a finite-dimensional space over
+$`\mathbb{R}` or $`\mathbb{C}` to a Hausdorff manifold, the injective points form an open set
+({forward}`TauCeti.isOpen_setOf_isInjectivePoint`). This is the open half of the statement that the
 injective points of a simple curve are open and dense.
 
 ## Main definitions
 
-* `TauCeti.IsInjectivePoint I I' f x`: `x` is an injective point of `f`.
-* `TauCeti.IsSomewhereInjective I I' f`: `f` has an injective point.
+* {forward}`TauCeti.IsInjectivePoint` applied to $`I`, $`I'`, $`f` and $`x`: $`x` is an injective
+  point of $`f`.
+* {forward}`TauCeti.IsSomewhereInjective` applied to $`I`, $`I'` and $`f`: $`f` has an injective
+  point.
 
 ## References
 
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*,
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_,
   arXiv:1011.1690, Definition 4.5.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, §2.5.
 -/
 
@@ -70,9 +76,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 namespace TauCeti
 
 variable (I I') in
-/-- A point `x` is an **injective point** of `f : M → N` when the manifold derivative of `f` at `x`
-is injective and `x` is the only point of `M` with image `f x`. An injective point is always a point
-of differentiability (`TauCeti.IsInjectivePoint.mdifferentiableAt`). -/
+/-- A point {lean}`x` is an *injective point* of $`f : M \to N` when the manifold derivative of
+{lean}`f` at {lean}`x` is injective and {lean}`x` is the only point of {lean}`M` with image
+{lean}`f x`. An injective point is always a point of differentiability
+({forward}`TauCeti.IsInjectivePoint.mdifferentiableAt`). -/
 structure IsInjectivePoint (f : M → N) (x : M) : Prop where
   /-- The manifold derivative at an injective point is injective. -/
   injective_mfderiv : Injective (mfderiv I I' f x)
@@ -80,8 +87,8 @@ structure IsInjectivePoint (f : M → N) (x : M) : Prop where
   eq_of_apply_eq ⦃y : M⦄ : f y = f x → y = x
 
 variable (I I') in
-/-- A map `f : M → N` is **somewhere injective** when it has an injective point: a point `x` at
-which the manifold derivative is injective and which is the only point with image `f x`. -/
+/-- A map $`f : M \to N` is *somewhere injective* when it has an injective point: a point $`x` at
+which the manifold derivative is injective and which is the only point with image $`f(x)`. -/
 def IsSomewhereInjective (f : M → N) : Prop :=
   ∃ x, IsInjectivePoint I I' f x
 
@@ -107,11 +114,11 @@ theorem isSomewhereInjective_iff :
 
 namespace IsInjectivePoint
 
-/-- The fibre of `f` through an injective point `x` is `{x}`. -/
+/-- The fibre of {lean}`f` through an injective point {lean}`x` is {lean}`({x} : Set M)`. -/
 theorem preimage_singleton (h : IsInjectivePoint I I' f x) : f ⁻¹' {f x} = {x} :=
   (isInjectivePoint_iff.1 h).2
 
-/-- A point other than an injective point `x` has an image different from `f x`. -/
+/-- A point other than an injective point {lean}`x` has an image different from {lean}`f x`. -/
 theorem apply_ne (h : IsInjectivePoint I I' f x) {y : M} (hy : y ≠ x) : f y ≠ f x :=
   fun hxy ↦ hy (h.eq_of_apply_eq hxy)
 
@@ -123,8 +130,8 @@ theorem mdifferentiableAt (h : IsInjectivePoint I I' f x) : MDifferentiableAt I 
 theorem isSomewhereInjective (h : IsInjectivePoint I I' f x) : IsSomewhereInjective I I' f :=
   ⟨x, h⟩
 
-/-- **Injective points compose.** If `x` is an injective point of `f` and `f x` is an injective
-point of `g`, then `x` is an injective point of `g ∘ f`. -/
+/-- *Injective points compose.* If {lean}`x` is an injective point of {lean}`f` and {lean}`f x` is
+an injective point of {lean}`g`, then {lean}`x` is an injective point of $`g \circ f`. -/
 theorem comp {g : N → N'} (hg : IsInjectivePoint I' I'' g (f x)) (hf : IsInjectivePoint I I' f x) :
     IsInjectivePoint I I'' (g ∘ f) x where
   injective_mfderiv := by
@@ -134,9 +141,9 @@ theorem comp {g : N → N'} (hg : IsInjectivePoint I' I'' g (f x)) (hf : IsInjec
 
 end IsInjectivePoint
 
-/-- **The injective points of a map from a compact manifold form an open set.** For a `C^n` map,
-`1 ≤ n`, from a compact manifold modelled on a finite-dimensional space over `ℝ` or `ℂ` to a
-Hausdorff manifold, the set of injective points is open. -/
+/-- *The injective points of a map from a compact manifold form an open set.* For a $`C^n` map,
+$`1 \le n`, from a compact manifold modelled on a finite-dimensional space over $`\mathbb{R}` or
+$`\mathbb{C}` to a Hausdorff manifold, the set of injective points is open. -/
 theorem isOpen_setOf_isInjectivePoint [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E]
     [IsManifold I 1 M] [IsManifold I' 1 N] [CompactSpace M] [T2Space N] {n : WithTop ℕ∞}
     (hf : ContMDiff I I' n f) (hn : 1 ≤ n) : IsOpen {x | IsInjectivePoint I I' f x} := by
@@ -162,14 +169,14 @@ open TauCeti
 
 variable {n : WithTop ℕ∞}
 
-/-- Every point is an injective point of a `C^n` diffeomorphism, `n ≠ 0`. -/
+/-- Every point is an injective point of a $`C^n` diffeomorphism, $`n \ne 0`. -/
 theorem isInjectivePoint (Φ : M ≃ₘ^n⟮I, I'⟯ N) (hn : n ≠ 0) (x : M) :
     IsInjectivePoint I I' Φ x where
   injective_mfderiv := (Φ.isInvertible_mfderiv hn).injective
   eq_of_apply_eq _ hy := Φ.injective hy
 
-/-- Precomposing with a `C^n` diffeomorphism `Φ`, `n ≠ 0`, carries the injective points of `f`
-at `Φ x` to injective points of `f ∘ Φ` at `x`, and conversely. -/
+/-- Precomposing with a $`C^n` diffeomorphism {lean}`Φ`, $`n \ne 0`, carries the injective points of
+{lean}`f` at {lean}`Φ x` to injective points of $`f \circ \Phi` at {lean}`x`, and conversely. -/
 @[simp]
 theorem isInjectivePoint_comp_diffeomorph_iff (Φ : M ≃ₘ^n⟮I, I'⟯ N) (hn : n ≠ 0) {f : N → N'}
     {x : M} : IsInjectivePoint I I'' (f ∘ Φ) x ↔ IsInjectivePoint I' I'' f (Φ x) := by
@@ -178,8 +185,8 @@ theorem isInjectivePoint_comp_diffeomorph_iff (Φ : M ≃ₘ^n⟮I, I'⟯ N) (hn
   have h' := h₀.comp (Φ.symm.isInjectivePoint hn (Φ x))
   rwa [comp_assoc, show ⇑Φ ∘ Φ.symm = id from funext Φ.apply_symm_apply, comp_id] at h'
 
-/-- Postcomposing with a `C^n` diffeomorphism `Ψ`, `n ≠ 0`, does not change the injective points
-of a map. -/
+/-- Postcomposing with a $`C^n` diffeomorphism {lean}`Ψ`, $`n \ne 0`, does not change the injective
+points of a map. -/
 @[simp]
 theorem isInjectivePoint_diffeomorph_comp_iff (Ψ : N ≃ₘ^n⟮I', I''⟯ N') (hn : n ≠ 0) {f : M → N}
     {x : M} : IsInjectivePoint I I'' (Ψ ∘ f) x ↔ IsInjectivePoint I I' f x := by
@@ -187,7 +194,7 @@ theorem isInjectivePoint_diffeomorph_comp_iff (Ψ : N ≃ₘ^n⟮I', I''⟯ N') 
   have h' := (Ψ.symm.isInjectivePoint hn ((Ψ ∘ f) x)).comp h
   rwa [← comp_assoc, show Ψ.symm ∘ ⇑Ψ = id from funext Ψ.symm_apply_apply, id_comp] at h'
 
-/-- Precomposing with a `C^n` diffeomorphism, `n ≠ 0`, preserves somewhere injectivity. -/
+/-- Precomposing with a $`C^n` diffeomorphism, $`n \ne 0`, preserves somewhere injectivity. -/
 @[simp]
 theorem isSomewhereInjective_comp_diffeomorph_iff (Φ : M ≃ₘ^n⟮I, I'⟯ N) (hn : n ≠ 0)
     {f : N → N'} : IsSomewhereInjective I I'' (f ∘ Φ) ↔ IsSomewhereInjective I' I'' f := by
@@ -195,7 +202,7 @@ theorem isSomewhereInjective_comp_diffeomorph_iff (Φ : M ≃ₘ^n⟮I, I'⟯ N)
     fun ⟨y, hy⟩ ↦ ⟨Φ.symm y, (Φ.isInjectivePoint_comp_diffeomorph_iff hn).2 ?_⟩⟩
   rwa [Φ.apply_symm_apply]
 
-/-- Postcomposing with a `C^n` diffeomorphism, `n ≠ 0`, preserves somewhere injectivity. -/
+/-- Postcomposing with a $`C^n` diffeomorphism, $`n \ne 0`, preserves somewhere injectivity. -/
 @[simp]
 theorem isSomewhereInjective_diffeomorph_comp_iff (Ψ : N ≃ₘ^n⟮I', I''⟯ N') (hn : n ≠ 0)
     {f : M → N} : IsSomewhereInjective I I'' (Ψ ∘ f) ↔ IsSomewhereInjective I I' f :=

@@ -11,60 +11,67 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.LinearAlgebra.Pi.RestrictProj
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the Bott complex to a set of components
 
-Given Bott chain data `B` (`TauCeti.BottChainData`) on critical components `ι`, with chains `M C`
-graded by `S C`, this file constructs the Bott complex restricted to a subset `p : ι → Prop` of
-components, together with the inclusions of lower parts, projections to upper parts, and the short
-exact sequence of a lower part and its complement.
+Given Bott chain data $`B` ({name}`TauCeti.BottChainData`) on critical components $`\iota`, with
+chains $`M(C)` graded by $`S(C)`, this file constructs the Bott complex restricted to a subset
+$`p : \iota \to \operatorname{Prop}` of components, together with the inclusions of lower parts,
+projections to upper parts, and the short exact sequence of a lower part and its complement.
 
-* **The Bott complex of a set of components.** For a set `p` of components through which no broken
-  trajectory between two components of `p` escapes, keeping the boundaries of the components of `p`
-  and the pushforwards between them gives Bott data (`TauCeti.BottChainData.restrict`), whose Bott
-  complex on the chains of the components of `p` (graded by
-  `TauCeti.BottChainData.restrictGrading`) is `TauCeti.BottChainData.chainComplexOn`.
-* **Inclusions and restrictions.** If no pushforward leaves a part `p` of `q` within `q`, the
-  complex of `p` is a subcomplex of that of `q` (`TauCeti.BottChainData.chainComplexOnInclusion`,
-  and `TauCeti.BottChainData.chainComplexOnι` into the whole Bott complex); if none enters it,
-  projecting to `p` (`TauCeti.restrictProj`) is a chain map
-  (`TauCeti.BottChainData.chainComplexOnRestriction`).
-* **Short exact sequence and connecting map.** For a lower part `p` of `q` and its complement `r`,
+* *The Bott complex of a set of components.* For a set $`p` of components through which no broken
+  trajectory between two components of $`p` escapes, keeping the boundaries of the components of
+  $`p` and the pushforwards between them gives Bott data
+  ({forward}`TauCeti.BottChainData.restrict`), whose Bott complex on the chains of the components of
+  $`p` (graded by {forward}`TauCeti.BottChainData.restrictGrading`) is
+  {forward}`TauCeti.BottChainData.chainComplexOn`.
+* *Inclusions and restrictions.* If no pushforward leaves a part $`p` of $`q` within $`q`, the
+  complex of $`p` is a subcomplex of that of $`q`
+  ({forward}`TauCeti.BottChainData.chainComplexOnInclusion`, and
+  {forward}`TauCeti.BottChainData.chainComplexOnι` into the whole Bott complex); if none enters it,
+  projecting to $`p` ({name}`TauCeti.restrictProj`) is a chain map
+  ({forward}`TauCeti.BottChainData.chainComplexOnRestriction`).
+* *Short exact sequence and connecting map.* For a lower part $`p` of $`q` and its complement $`r`,
   the inclusion and restriction form a short exact sequence
-  (`TauCeti.BottChainData.chainComplexOnShortComplex_shortExact`). Its connecting map sends the
-  class of a cycle `x` of `r` to the class of the part on `p` of its Bott differential, the
-  correspondences `F_CD (x C)` from `r` to `p`
-  (`TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`).
-* **Single-component total-degree chains.** The chains of total degree `n` supported on a single
-  component `C` are the chains of degree `n - λ_C` on `C`
-  (`TauCeti.BottChainData.componentTotalDegreeEquiv`,
-  `TauCeti.BottChainData.restrictTotalDegreeEquiv`).
+  ({forward}`TauCeti.BottChainData.chainComplexOnShortComplex_shortExact`). Its connecting map sends
+  the class of a cycle $`x` of $`r` to the class of the part on $`p` of its Bott differential, the
+  correspondences $`F_{CD}(x(C))` from $`r` to $`p`
+  ({forward}`TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`).
+* *Single-component total-degree chains.* The chains of total degree $`n` supported on a single
+  component $`C` are the chains of degree $`n - \lambda_C` on $`C`
+  ({forward}`TauCeti.BottChainData.componentTotalDegreeEquiv`,
+  {forward}`TauCeti.BottChainData.restrictTotalDegreeEquiv`).
 
 The critical-value filtration and spectral sequence built from these complexes are in
-`TauCeti.Geometry.Manifold.Morse.Bott.Filtration`, single-value bands and component decompositions
-are in `TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component`, and the specialization to
-chains graded by coordinates is in `TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Coordinate`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration`, single-value bands and component
+decompositions are in {module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Component`,
+and the specialization to chains graded by coordinates is in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Filtration.Coordinate`.
 
 ## Main declarations
 
-* `TauCeti.BottChainData.restrictGrading`: the grading of the chains of a set of components,
-  onto which `TauCeti.restrictProj` projects.
-* `TauCeti.BottChainData.restrict`, `TauCeti.BottChainData.chainComplexOn`: the Bott data and the
-  Bott complex of a set of components.
-* `TauCeti.BottChainData.isZero_chainComplexOn_X`: the Bott complex of a set of components vanishes
-  in a total degree in which its components have no nonzero chains.
-* `TauCeti.BottChainData.chainComplexOnInclusion`, `TauCeti.BottChainData.chainComplexOnι`,
-  `TauCeti.BottChainData.chainComplexOnRestriction`: inclusions of lower parts and restrictions to
-  upper parts.
-* `TauCeti.BottChainData.chainComplexOnShortComplex_shortExact`: the short exact sequence of a
-  lower part and its complement.
-* `TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`: the connecting map of a lower
-  part and its complement sends the class of a cycle of the complement to the class of its
+* {forward}`TauCeti.BottChainData.restrictGrading`: the grading of the chains of a set of
+  components, onto which {name}`TauCeti.restrictProj` projects.
+* {forward}`TauCeti.BottChainData.restrict`, {forward}`TauCeti.BottChainData.chainComplexOn`: the
+  Bott data and the Bott complex of a set of components.
+* {forward}`TauCeti.BottChainData.isZero_chainComplexOn_X`: the Bott complex of a set of components
+  vanishes in a total degree in which its components have no nonzero chains.
+* {forward}`TauCeti.BottChainData.chainComplexOnInclusion`,
+  {forward}`TauCeti.BottChainData.chainComplexOnι`,
+  {forward}`TauCeti.BottChainData.chainComplexOnRestriction`: inclusions of lower parts and
+  restrictions to upper parts.
+* {forward}`TauCeti.BottChainData.chainComplexOnShortComplex_shortExact`: the short exact sequence
+  of a lower part and its complement.
+* {forward}`TauCeti.BottChainData.chainComplexOnShortComplex_δ_homologyπ`: the connecting map of a
+  lower part and its complement sends the class of a cycle of the complement to the class of its
   correspondences to the lower part.
-* `TauCeti.BottChainData.componentTotalDegreeEquiv`,
-  `TauCeti.BottChainData.restrictTotalDegreeEquiv`: the chains of a single component in a given
-  total degree are its chains of the shifted degree.
+* {forward}`TauCeti.BottChainData.componentTotalDegreeEquiv`,
+  {forward}`TauCeti.BottChainData.restrictTotalDegreeEquiv`: the chains of a single component in a
+  given total degree are its chains of the shifted degree.
 
 ## References
 
@@ -90,8 +97,8 @@ section Grading
 
 variable (p : ι → Prop) [DecidablePred p]
 
-/-- **The grading of chains on the components in `p`**: the chains of degree `j` on a component
-of `p`, and only the zero chain on a component outside `p`. -/
+/-- *The grading of chains on the components in {lean}`p`*: the chains of degree {lean}`j` on a
+component of {lean}`p`, and only the zero chain on a component outside {lean}`p`. -/
 def restrictGrading (S : ∀ C, ℤ → Submodule R (M C)) (C : ι) (j : ℤ) : Submodule R (M C) :=
   if p C then S C j else ⊥
 
@@ -114,13 +121,13 @@ theorem restrictGrading_mono {q : ι → Prop} [DecidablePred q] (hpq : ∀ C, p
   · simp [hC, hpq C hC]
   · simp [hC]
 
-/-- A chain graded by `restrictGrading p S` vanishes on the components outside `p`. -/
+/-- A chain graded by {lean}`restrictGrading p S` vanishes on the components outside {lean}`p`. -/
 theorem eq_zero_of_mem_restrictGrading {C : ι} {j : ℤ} {x : M C}
     (hx : x ∈ restrictGrading p S C j) (hC : ¬p C) : x = 0 := by
   simpa [hC] using hx
 
-/-- The projection onto the chains of `p` sends chains graded by `restrictGrading q S` to chains
-graded by `restrictGrading p S`. -/
+/-- The projection onto the chains of {lean}`p` sends chains graded by {lean}`restrictGrading q S`
+to chains graded by {lean}`restrictGrading p S`. -/
 theorem restrictProj_apply_mem_restrictGrading {q : ι → Prop} [DecidablePred q] {x : ∀ C, M C}
     {C : ι} {j : ℤ} (hx : x C ∈ restrictGrading q S C j) (hpq : ∀ C, p C → q C) :
     restrictProj R p x C ∈ restrictGrading p S C j := by
@@ -136,11 +143,12 @@ section Restrict
 
 variable (p : ι → Prop) [DecidablePred p]
 
-/-- **The Bott data of a set of components.** The components in `p` keep their chains, their
+/-- *The Bott data of a set of components.* The components in {lean}`p` keep their chains, their
 boundaries and the pushforwards between them; every pushforward into or out of a component outside
-`p` is replaced by zero. The face relation survives when no broken trajectory between two
-components of `p` passes through a component outside `p`, which is the hypothesis `hp`. Chains on
-the components outside `p` are discarded by the grading `TauCeti.BottChainData.restrictGrading`. -/
+{lean}`p` is replaced by zero. The face relation survives when no broken trajectory between two
+components of {lean}`p` passes through a component outside {lean}`p`, which is the hypothesis
+{lean}`hp`. Chains on the components outside {lean}`p` are discarded by the grading
+{name}`TauCeti.BottChainData.restrictGrading`. -/
 def restrict (hp : ∀ C E D, p C → p D → ¬p E → B.pushforward E D ∘ₗ B.pushforward C E = 0) :
     BottChainData R ι M where
   rank := B.rank
@@ -175,8 +183,8 @@ theorem restrict_boundary : (B.restrict p hp).boundary = B.boundary := (rfl)
 theorem restrict_pushforward (C D : ι) :
     (B.restrict p hp).pushforward C D = if p C ∧ p D then B.pushforward C D else 0 := (rfl)
 
-/-- The signed correspondences of the Bott data of `p` are those of `B` between components of `p`,
-and zero otherwise. -/
+/-- The signed correspondences of the Bott data of {lean}`p` are those of {lean}`B` between
+components of {lean}`p`, and zero otherwise. -/
 theorem restrict_correspondence (C D : ι) :
     (B.restrict p hp).correspondence C D = if p C ∧ p D then B.correspondence C D else 0 := by
   ext x
@@ -187,8 +195,8 @@ theorem restrict_totalDegree : (B.restrict p hp).totalDegree = B.totalDegree := 
   ext S k x
   simp [mem_totalDegree_iff]
 
-/-- The Bott differential of the components in `p`: the internal boundary of every component and
-the correspondences between components of `p`. -/
+/-- The Bott differential of the components in {lean}`p`: the internal boundary of every component
+and the correspondences between components of {lean}`p`. -/
 theorem restrict_differential_apply (x : ∀ C, M C) (D : ι) :
     (B.restrict p hp).differential x D =
       (B.rank D : ℤ).negOnePow • B.boundary D (x D) +
@@ -198,9 +206,9 @@ theorem restrict_differential_apply (x : ∀ C, M C) (D : ι) :
   refine Finset.sum_congr rfl fun C _ ↦ ?_
   split_ifs <;> simp
 
-/-- **The Bott differential on a lower part.** Let `p` be a part of `q` which no pushforward from a
-component of `p` leaves within `q`. On chains supported on `p`, the Bott differentials of `p` and
-of `q` agree. -/
+/-- *The Bott differential on a lower part.* Let {lean}`p` be a part of {lean}`q` which no
+pushforward from a component of {lean}`p` leaves within {lean}`q`. On chains supported on {lean}`p`,
+the Bott differentials of {lean}`p` and of {lean}`q` agree. -/
 theorem restrict_differential_eq_of_lower {q : ι → Prop} [DecidablePred q]
     (hq : ∀ C E D, q C → q D → ¬q E → B.pushforward E D ∘ₗ B.pushforward C E = 0)
     (hpq : ∀ C, p C → q C) (hlow : ∀ C D, p C → q D → ¬p D → B.pushforward C D = 0)
@@ -218,8 +226,8 @@ theorem restrict_differential_eq_of_lower {q : ι → Prop} [DecidablePred q]
       · simp [hD, hqD]
   · simp [hx C hC]
 
-/-- **The Bott differential on a lower set.** If no pushforward leaves `p`, then on chains
-supported on `p` the Bott differential of `p` is that of all components. -/
+/-- *The Bott differential on a lower set.* If no pushforward leaves {lean}`p`, then on chains
+supported on {lean}`p` the Bott differential of {lean}`p` is that of all components. -/
 theorem differential_eq_restrict_differential_of_lower
     (hlow : ∀ C D, p C → ¬p D → B.pushforward C D = 0) {x : ∀ C, M C}
     (hx : ∀ C, ¬p C → x C = 0) :
@@ -234,9 +242,10 @@ theorem differential_eq_restrict_differential_of_lower
     · simp [hD, correspondence_apply, hlow C D hC hD]
   · simp [hx C hC]
 
-/-- **The Bott differential on an upper part.** Let `p` be a part of `q` which no pushforward from
-a component of `q` enters from outside `p`. On chains supported on `q`, projecting onto the chains
-of `p` intertwines the Bott differentials of `q` and of `p`. -/
+/-- *The Bott differential on an upper part.* Let {lean}`p` be a part of {lean}`q` which no
+pushforward from a component of {lean}`q` enters from outside {lean}`p`. On chains supported on
+{lean}`q`, projecting onto the chains of {lean}`p` intertwines the Bott differentials of {lean}`q`
+and of {lean}`p`. -/
 theorem restrict_differential_restrictProj_of_upper {q : ι → Prop} [DecidablePred q]
     (hq : ∀ C E D, q C → q D → ¬q E → B.pushforward E D ∘ₗ B.pushforward C E = 0)
     (hpq : ∀ C, p C → q C) (hup : ∀ C D, q C → p D → ¬p C → B.pushforward C D = 0)
@@ -264,8 +273,8 @@ variable {S : ∀ C, ℤ → Submodule R (M C)}
     B.pushforward C D x ∈ S D (j + bottDegreeShift B.rank C D))
 
 include hboundary in
-/-- The boundary of the Bott data of `p` lowers the degree of chains on the components of `p` by
-one. -/
+/-- The boundary of the Bott data of {lean}`p` lowers the degree of chains on the components of
+{lean}`p` by one. -/
 theorem restrict_boundary_mem_restrictGrading (C : ι) (j : ℤ) (x : M C)
     (hx : x ∈ restrictGrading p S C j) :
     (B.restrict p hp).boundary C x ∈ restrictGrading p S C (j - 1) := by
@@ -275,8 +284,8 @@ theorem restrict_boundary_mem_restrictGrading (C : ι) (j : ℤ) (x : M C)
   · simp [eq_zero_of_mem_restrictGrading S hx hC]
 
 include hpushforward in
-/-- The pushforwards of the Bott data of `p` shift the degree of chains on the components of `p` by
-`d_CD`. -/
+/-- The pushforwards of the Bott data of {lean}`p` shift the degree of chains on the components of
+{lean}`p` by $`d_{CD}`. -/
 theorem restrict_pushforward_mem_restrictGrading (C D : ι) (j : ℤ) (x : M C)
     (hx : x ∈ restrictGrading p S C j) :
     (B.restrict p hp).pushforward C D x ∈
@@ -288,8 +297,8 @@ theorem restrict_pushforward_mem_restrictGrading (C D : ι) (j : ℤ) (x : M C)
     exact hpushforward C D j x hx
   · simp
 
-/-- **The Bott complex of the components in `p`**: the Bott complex of the Bott data of `p`, on
-the chains of the components of `p`. -/
+/-- *The Bott complex of the components in {lean}`p`*: the Bott complex of the Bott data of
+{lean}`p`, on the chains of the components of {lean}`p`. -/
 -- The body is exposed so that the terms of the complex compute to the total-degree pieces, which
 -- the chain maps below are built on.
 @[expose]
@@ -298,21 +307,21 @@ noncomputable def chainComplexOn : ChainComplex (ModuleCat R) ℤ :=
     (B.restrict_boundary_mem_restrictGrading p hp hboundary)
     (B.restrict_pushforward_mem_restrictGrading p hp hpushforward)
 
-/-- The term of the Bott complex of `p` in total degree `k` consists of the chains on the
-components of `p` of total degree `k`. -/
+/-- The term of the Bott complex of {lean}`p` in total degree {lean}`k` consists of the chains on
+the components of {lean}`p` of total degree {lean}`k`. -/
 theorem chainComplexOn_X (k : ℤ) :
     (B.chainComplexOn p hp hboundary hpushforward).X k =
       ModuleCat.of R ((B.restrict p hp).totalDegree (restrictGrading p S) k) := (rfl)
 
-/-- A chain of total degree `k` on the components of `p` vanishes on the components outside
-`p`. -/
+/-- A chain of total degree {lean}`k` on the components of {lean}`p` vanishes on the components
+outside {lean}`p`. -/
 theorem apply_eq_zero_of_mem_restrict_totalDegree {k : ℤ} {x : ∀ C, M C}
     (hx : x ∈ (B.restrict p hp).totalDegree (restrictGrading p S) k) {C : ι} (hC : ¬p C) :
     x C = 0 :=
   eq_zero_of_mem_restrictGrading S ((mem_totalDegree_iff _ _).1 hx C) hC
 
-/-- A chain of total degree `k` on the components of `p` vanishes when every component `C` of `p`
-has no nonzero chains of degree `k - λ_C`. -/
+/-- A chain of total degree {lean}`k` on the components of {lean}`p` vanishes when every component
+$`C` of {lean}`p` has no nonzero chains of degree $`k - \lambda_C`. -/
 theorem eq_zero_of_mem_restrict_totalDegree {k : ℤ} {x : ∀ C, M C}
     (hx : x ∈ (B.restrict p hp).totalDegree (restrictGrading p S) k)
     (h : ∀ C, p C → S C (k - B.rank C) = ⊥) : x = 0 := by
@@ -323,13 +332,15 @@ theorem eq_zero_of_mem_restrict_totalDegree {k : ℤ} {x : ∀ C, M C}
     exact (Submodule.mem_bot R).1 hxC
   · exact B.apply_eq_zero_of_mem_restrict_totalDegree p hp hx hC
 
-/-- **The Bott complex of `p` vanishes off the degrees of its chains.** It is zero in total degree
-`k` when every component `C` of `p` has no nonzero chains of degree `k - λ_C`. -/
+/-- *The Bott complex of {lean}`p` vanishes off the degrees of its chains.* It is zero in total
+degree {lean}`k` when every component $`C` of {lean}`p` has no nonzero chains of degree
+$`k - \lambda_C`.
+-/
 theorem isZero_chainComplexOn_X {k : ℤ} (h : ∀ C, p C → S C (k - B.rank C) = ⊥) :
     IsZero ((B.chainComplexOn p hp hboundary hpushforward).X k) :=
   ModuleCat.isZero_of_forall_mem_eq_zero fun _ hx ↦ B.eq_zero_of_mem_restrict_totalDegree p hp hx h
 
-/-- The differential of the Bott complex of `p` is the Bott differential of `p`. -/
+/-- The differential of the Bott complex of {lean}`p` is the Bott differential of {lean}`p`. -/
 @[simp]
 theorem chainComplexOn_d_apply (k : ℤ)
     (x : (B.restrict p hp).totalDegree (restrictGrading p S) (k + 1)) :
@@ -338,8 +349,8 @@ theorem chainComplexOn_d_apply (k : ℤ)
       (B.restrict p hp).differential x.val :=
   chainComplex_d_apply _ _ _ k x
 
-/-- The chains of total degree `k` on the components of `p` are chains of total degree `k` on the
-components of `q ⊇ p`. -/
+/-- The chains of total degree {lean}`k` on the components of {lean}`p` are chains of total degree
+{lean}`k` on the components of $`q \supseteq p`. -/
 theorem restrict_totalDegree_le {q : ι → Prop} [DecidablePred q]
     (hq : ∀ C E D, q C → q D → ¬q E → B.pushforward E D ∘ₗ B.pushforward C E = 0)
     (hpq : ∀ C, p C → q C) (k : ℤ) :
@@ -348,8 +359,8 @@ theorem restrict_totalDegree_le {q : ι → Prop} [DecidablePred q]
   rw [mem_totalDegree_iff] at hx ⊢
   exact fun C ↦ restrictGrading_mono S hpq C _ (hx C)
 
-/-- The chains of total degree `k` on the single component `C` are the chains of degree `k - λ_C`
-on `C`. -/
+/-- The chains of total degree {lean}`k` on the single component {lean}`C` are the chains of degree
+$`k - \lambda_C` on {lean}`C`. -/
 theorem mem_totalDegree_restrictGrading_eq_iff [DecidableEq ι] (C : ι) {k : ℤ}
     {x : ∀ D, M D} :
     x ∈ B.totalDegree (restrictGrading (· = C) S) k ↔
@@ -361,8 +372,8 @@ theorem mem_totalDegree_restrictGrading_eq_iff [DecidableEq ι] (C : ι) {k : �
     simpa using h.1
   · simp [hD, h.2 D hD]
 
-/-- The chains of total degree `k` on the components of `p` are chains of total degree `k` of the
-Bott complex. -/
+/-- The chains of total degree {lean}`k` on the components of {lean}`p` are chains of total degree
+{lean}`k` of the Bott complex. -/
 theorem restrict_totalDegree_le_totalDegree (k : ℤ) :
     (B.restrict p hp).totalDegree (restrictGrading p S) k ≤ B.totalDegree S k := fun x hx ↦ by
   rw [mem_totalDegree_iff] at hx ⊢
@@ -371,8 +382,9 @@ theorem restrict_totalDegree_le_totalDegree (k : ℤ) :
 variable {q : ι → Prop} [DecidablePred q]
   (hq : ∀ C E D, q C → q D → ¬q E → B.pushforward E D ∘ₗ B.pushforward C E = 0)
 
-/-- **The inclusion of a lower part.** If `p` is a part of `q` which no pushforward from a
-component of `p` leaves within `q`, the Bott complex of `p` is a subcomplex of that of `q`. -/
+/-- *The inclusion of a lower part.* If {lean}`p` is a part of {lean}`q` which no pushforward from a
+component of {lean}`p` leaves within {lean}`q`, the Bott complex of {lean}`p` is a subcomplex of
+that of {lean}`q`. -/
 noncomputable def chainComplexOnInclusion (hpq : ∀ C, p C → q C)
     (hlow : ∀ C D, p C → q D → ¬p D → B.pushforward C D = 0) :
     B.chainComplexOn p hp hboundary hpushforward ⟶ B.chainComplexOn q hq hboundary hpushforward
@@ -417,9 +429,9 @@ instance mono_chainComplexOnInclusion (hpq : ∀ C, p C → q C)
   mono_of_mono_f _ fun k ↦ (ModuleCat.mono_iff_injective _).2
     (Submodule.inclusion_injective (B.restrict_totalDegree_le p hp hq hpq k))
 
-/-- **The restriction to an upper part.** If `p` is a part of `q` which no pushforward from a
-component of `q` enters from outside `p`, projecting onto the chains of `p` is a chain map from the
-Bott complex of `q` to that of `p`. -/
+/-- *The restriction to an upper part.* If {lean}`p` is a part of {lean}`q` which no pushforward
+from a component of {lean}`q` enters from outside {lean}`p`, projecting onto the chains of {lean}`p`
+is a chain map from the Bott complex of {lean}`q` to that of {lean}`p`. -/
 noncomputable def chainComplexOnRestriction (hpq : ∀ C, p C → q C)
     (hup : ∀ C D, q C → p D → ¬p C → B.pushforward C D = 0) :
     B.chainComplexOn q hq hboundary hpushforward ⟶ B.chainComplexOn p hp hboundary hpushforward
@@ -443,7 +455,7 @@ noncomputable def chainComplexOnRestriction (hpq : ∀ C, p C → q C)
         (congrArg _ (chainComplexOn_d_apply B q hq hboundary hpushforward k x).symm)
     exact B.apply_eq_zero_of_mem_restrict_totalDegree _ _ x.property hC
 
-/-- The restriction to an upper part projects a chain onto the chains of `p`. -/
+/-- The restriction to an upper part projects a chain onto the chains of {lean}`p`. -/
 @[simp]
 theorem chainComplexOnRestriction_f_apply_coe (hpq : ∀ C, p C → q C)
     (hup : ∀ C D, q C → p D → ¬p C → B.pushforward C D = 0) (k : ℤ)
@@ -452,8 +464,8 @@ theorem chainComplexOnRestriction_f_apply_coe (hpq : ∀ C, p C → q C)
         (B.restrict p hp).totalDegree (restrictGrading p S) k).val =
       restrictProj R p x.val := (rfl)
 
-/-- A chain on the components of `p ⊆ q` is the projection of itself, seen as a chain on the
-components of `q`. -/
+/-- A chain on the components of $`p \subseteq q` is the projection of itself, seen as a chain on
+the components of $`q`. -/
 theorem restrictProj_eq_self {k : ℤ} {x : ∀ C, M C}
     (hx : x ∈ (B.restrict p hp).totalDegree (restrictGrading p S) k) : restrictProj R p x = x := by
   funext C
@@ -468,8 +480,8 @@ instance epi_chainComplexOnRestriction (hpq : ∀ C, p C → q C)
     ⟨Submodule.inclusion (B.restrict_totalDegree_le p hp hq hpq k) x, Subtype.ext <|
       (chainComplexOnRestriction_f_apply_coe ..).trans (B.restrictProj_eq_self p hp x.property)⟩
 
-/-- **The inclusion of a lower set into the Bott complex.** If no pushforward leaves `p`, the Bott
-complex of `p` is a subcomplex of the Bott complex. -/
+/-- *The inclusion of a lower set into the Bott complex.* If no pushforward leaves {lean}`p`, the
+Bott complex of {lean}`p` is a subcomplex of the Bott complex. -/
 noncomputable def chainComplexOnι (hlow : ∀ C D, p C → ¬p D → B.pushforward C D = 0) :
     B.chainComplexOn p hp hboundary hpushforward ⟶ B.chainComplex hboundary hpushforward where
   f k := ModuleCat.ofHom (Submodule.inclusion (B.restrict_totalDegree_le_totalDegree p hp k))
@@ -501,7 +513,8 @@ instance mono_chainComplexOnι (hlow : ∀ C D, p C → ¬p D → B.pushforward 
   mono_of_mono_f _ fun k ↦ (ModuleCat.mono_iff_injective _).2
     (Submodule.inclusion_injective (B.restrict_totalDegree_le_totalDegree p hp k))
 
-/-- If every component is in `p`, the inclusion of the Bott complex of `p` is an isomorphism. -/
+/-- If every component is in {lean}`p`, the inclusion of the Bott complex of {lean}`p` is an
+isomorphism. -/
 theorem isIso_chainComplexOnι_of_forall (hall : ∀ C, p C) :
     IsIso (B.chainComplexOnι p hp hboundary hpushforward fun _ D _ hD ↦ absurd (hall D) hD) := by
   have hS (k : ℤ) : (B.restrict p hp).totalDegree (restrictGrading p S) k = B.totalDegree S k :=
@@ -530,15 +543,16 @@ variable {r : ι → Prop} [DecidablePred r]
 
 omit [DecidablePred p] [DecidablePred q] [DecidablePred r] in
 include hrq hpr hlow in
-/-- If `q` is the disjoint union of a lower part `p` and its complement `r`, no pushforward enters
-`r` from `p`. -/
+/-- If {lean}`q` is the disjoint union of a lower part {lean}`p` and its complement {lean}`r`, no
+pushforward enters {lean}`r` from {lean}`p`. -/
 theorem pushforward_eq_zero_of_compl (C D : ι) (hC : q C) (hD : r D) (hC' : ¬r C) :
     B.pushforward C D = 0 :=
   hlow C D (not_not.1 fun h ↦ hC' ((hpr C hC).2 h)) (hrq D hD) ((hpr D (hrq D hD)).1 hD)
 
-/-- **The sequence of a lower part and its complement.** If `q` is the disjoint union of a lower
-part `p` and its complement `r`, the short complex `C(p) → C(q) → C(r)` of the inclusion of the
-Bott complex of `p` into that of `q` and the restriction of the latter to `r`. -/
+/-- *The sequence of a lower part and its complement.* If {lean}`q` is the disjoint union of a lower
+part {lean}`p` and its complement {lean}`r`, the short complex $`C(p) \to C(q) \to C(r)` of the
+inclusion of the Bott complex of {lean}`p` into that of {lean}`q` and the restriction of the latter
+to {lean}`r`. -/
 -- This is an abbreviation so that the terms of the sequence reduce to the Bott complexes of `p`,
 -- `q` and `r`, which the band sequences are composed with, and its maps compute to the inclusion
 -- and the restriction, which `chainComplexOnShortComplex_shortExact` unfolds.
@@ -569,8 +583,9 @@ theorem chainComplexOnShortComplex_g :
       B.chainComplexOnRestriction r hr hboundary hpushforward hq hrq
         (B.pushforward_eq_zero_of_compl p hrq hpr hlow) := (rfl)
 
-/-- **The sequence of a lower part and its complement is short exact**: the chains on the
-components of `q` whose projection to `r` vanishes are the chains on the components of `p`. -/
+/-- *The sequence of a lower part and its complement is short exact*: the chains on the components
+of {lean}`q` whose projection to {lean}`r` vanishes are the chains on the components of {lean}`p`.
+-/
 theorem chainComplexOnShortComplex_shortExact :
     (B.chainComplexOnShortComplex p hp hboundary hpushforward hq hr hpq hrq hpr hlow).ShortExact
     := by
@@ -606,10 +621,11 @@ theorem chainComplexOnShortComplex_shortExact :
     exact ShortComplex.moduleCat_zero_apply _ y
 
 include hpq hrq hpr in
-/-- **The Bott differential of a cycle of the complement.** Let `q` be the disjoint union of a
-lower part `p` and its complement `r`, and let `x` be a chain on the components of `r` whose Bott
-differential in `r` vanishes. Then the Bott differential of `x` in `q` is the part on `p` of its
-Bott differential: the correspondences from the components of `r` to those of `p`. -/
+/-- *The Bott differential of a cycle of the complement.* Let {lean}`q` be the disjoint union of a
+lower part {lean}`p` and its complement {lean}`r`, and let {lean}`x` be a chain on the components of
+{lean}`r` whose Bott differential in {lean}`r` vanishes. Then the Bott differential of {lean}`x` in
+{lean}`q` is the part on {lean}`p` of its Bott differential: the correspondences from the components
+of {lean}`r` to those of {lean}`p`. -/
 theorem restrict_differential_eq_restrictProj_differential {x : ∀ C, M C}
     (hx : ∀ C, ¬r C → x C = 0) (hdx : (B.restrict r hr).differential x = 0) :
     (B.restrict q hq).differential x = restrictProj R p (B.differential x) := by
@@ -639,8 +655,8 @@ theorem restrict_differential_eq_restrictProj_differential {x : ∀ C, M C}
 
 omit [DecidablePred q] in
 include hq hpq hrq hpr hlow in
-/-- The part on the lower part `p` of the Bott differential of a cycle of the complement `r` is a
-cycle of `p`. -/
+/-- The part on the lower part {lean}`p` of the Bott differential of a cycle of the complement
+{lean}`r` is a cycle of {lean}`p`. -/
 theorem restrict_differential_restrictProj_differential_eq_zero {x : ∀ C, M C}
     (hx : ∀ C, ¬r C → x C = 0) (hdx : (B.restrict r hr).differential x = 0) :
     (B.restrict p hp).differential (restrictProj R p (B.differential x)) = 0 := by
@@ -649,12 +665,13 @@ theorem restrict_differential_restrictProj_differential_eq_zero {x : ∀ C, M C}
     ← B.restrict_differential_eq_restrictProj_differential p hq hr hpq hrq hpr hx hdx]
   exact (B.restrict q hq).differential_differential x
 
-/-- **The connecting map of a lower part and its complement.** Let `q` be the disjoint union of a
-lower part `p` and its complement `r`. The connecting map `H_(k+1)(C(r)) → H_k(C(p))` of the short
-exact sequence `C(p) → C(q) → C(r)` sends the class of a cycle `x` of `r` to the class of the part
-on `p` of its Bott differential, that is of the chain `∑_C F_CD (x C)` on the components `D` of
-`p`, summed over the components `C` of `r`. The cycle `z'` of `p` is given with this chain as
-underlying chain. -/
+/-- *The connecting map of a lower part and its complement.* Let {lean}`q` be the disjoint union of
+a lower part {lean}`p` and its complement {lean}`r`. The connecting map
+$`H_{k+1}(C(r)) \to H_k(C(p))` of the short exact sequence $`C(p) \to C(q) \to C(r)` sends the class
+of a cycle $`x` of {lean}`r` to the class of the part on {lean}`p` of its Bott differential, that is
+of the chain $`\sum_C F_{CD}(x(C))` on the components $`D` of {lean}`p`, summed over the components
+$`C` of {lean}`r`. The cycle {lean}`z'` of {lean}`p` is given with this chain as underlying chain.
+-/
 theorem chainComplexOnShortComplex_δ_homologyπ (k : ℤ)
     (z : (B.chainComplexOn r hr hboundary hpushforward).cycles (k + 1))
     (z' : (B.chainComplexOn p hp hboundary hpushforward).cycles k)
@@ -698,8 +715,9 @@ section SingleComponent
 
 variable {S : ∀ C, ℤ → Submodule R (M C)} [DecidableEq ι]
 
-/-- **The chains of total degree `m` on a single component** `C` are, by evaluation at `C`, the
-chains of degree `j = m - λ_C` on `C`. The evaluation is multiplied by a sign `u`. -/
+/-- *The chains of total degree {lean}`m` on a single component* {lean}`C` are, by evaluation at
+{lean}`C`, the chains of degree $`j = m - \lambda_C` on {lean}`C`. The evaluation is multiplied by a
+sign {lean}`u`. -/
 noncomputable def componentTotalDegreeEquiv (B : BottChainData R ι M) (C : ι) (u : ℤˣ) {m j : ℤ}
     (h : m - B.rank C = j) : B.totalDegree (restrictGrading (· = C) S) m ≃ₗ[R] S C j where
   toFun x := ⟨u • x.val C, by
@@ -728,9 +746,10 @@ theorem componentTotalDegreeEquiv_apply_coe (B : BottChainData R ι M) (C : ι) 
 
 variable (p : ι → Prop) [DecidablePred p]
 
-/-- **The chains of a single component.** If `p` holds exactly at the component `C`, the chains of
-total degree `n` on the components of `p` are, by evaluation at `C`, the chains of degree
-`j = n - λ_C` on `C` (`TauCeti.BottChainData.componentTotalDegreeEquiv`). -/
+/-- *The chains of a single component.* If {lean}`p` holds exactly at the component {lean}`C`, the
+chains of total degree {lean}`n` on the components of {lean}`p` are, by evaluation at {lean}`C`, the
+chains of degree $`j = n - \lambda_C` on {lean}`C`
+({name}`TauCeti.BottChainData.componentTotalDegreeEquiv`). -/
 noncomputable def restrictTotalDegreeEquiv
     (hp : ∀ C E D, p C → p D → ¬p E → B.pushforward E D ∘ₗ B.pushforward C E = 0) {C : ι}
     (hC : ∀ D, p D ↔ D = C) {n j : ℤ} (hn : n - B.rank C = j) :

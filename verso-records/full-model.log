@@ -3875,3 +3875,5 @@
 2026-12-24 13:40:19 chunk 142: 500 files from TauCeti/Geometry/Manifold/DifferentialForm/Pullback/WeakWhitney.lean to TauCeti/Geometry/Manifold/Immersion/NormalSpace/AlmostComplexStructure.lean
 2026-12-24 14:19:06 chunk 142 done in 2327s: 500 files, chunk cost $34.55, escalated 85, errors 0; total 38551 files, $2458.17
 2026-12-24 14:19:08 chunk 143: 500 files from TauCeti/Geometry/Manifold/Immersion/NormalSpace/Basic.lean to TauCeti/Geometry/Manifold/Morse/Bott/Examples/ShearedTorus/Homology.lean
+2026-12-24 14:59:12 chunk 143 done in 2404s: 500 files, chunk cost $37.26, escalated 100, errors 0; total 39051 files, $2495.44
+2026-12-24 14:59:13 chunk 144: 500 files from TauCeti/Geometry/Manifold/Morse/Bott/Examples/ShearedTorus/PseudoGradient.lean to TauCeti/Geometry/Manifold/Morse/Lojasiewicz/Retraction.lean

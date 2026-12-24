@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import TauCeti.Analysis.Calculus.Morse.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse functions on smooth manifolds
@@ -16,14 +19,15 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 This file lifts nondegenerate critical points and Morse functions from normed spaces to smooth
 manifolds without boundary. A critical point is nondegenerate when the coordinate expression of
 the function in the preferred extended chart has a nondegenerate critical point in the sense of
-`TauCeti.IsNondegenerateCriticalPoint`. The latter notion is invariant under smooth changes of
+{name}`TauCeti.IsNondegenerateCriticalPoint`. The latter notion is invariant under smooth changes of
 coordinates, so this is the usual intrinsic definition.
 
-`IsMorseOn I f s` additionally requires `f` to be smooth on `s` and every critical point in `s`
-to be nondegenerate. The smoothness condition is what distinguishes a Morse function from the
-weaker normed-space predicate `HasNondegenerateCriticalPointsOn`, which deliberately imposes no
-regularity away from critical points. On a normed vector space, the manifold definitions reduce
-exactly to the existing calculus definitions.
+{forward}`TauCeti.IsMorseOn` applied to $`I`, $`f` and $`s` additionally requires $`f` to be smooth
+on $`s` and every critical point in $`s` to be nondegenerate. The smoothness condition is what
+distinguishes a Morse function from the weaker normed-space predicate
+{name}`TauCeti.HasNondegenerateCriticalPointsOn`, which deliberately imposes no regularity away from
+critical points. On a normed vector space, the manifold definitions reduce exactly to the existing
+calculus definitions.
 
 This is the manifold-level starting point for Morse homology: stable and unstable manifolds,
 Morse--Smale trajectory spaces, and the Morse differential are attached to a Morse function on a
@@ -31,17 +35,18 @@ manifold, rather than to a function on one global coordinate space.
 
 ## Main declarations
 
-* `TauCeti.IsManifoldNondegenerateCriticalPoint`: a nondegenerate critical point of a
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint`: a nondegenerate critical point of a
   real-valued function on a smooth manifold.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.contMDiffAt`: such a function is `C²` at the point.
-* `Filter.EventuallyEq.isManifoldNondegenerateCriticalPoint_iff`: nondegeneracy at a point depends
-  only on the germ of the function there.
-* `TauCeti.IsMorseOn`: a smooth function whose critical points in a set are nondegenerate.
-* `TauCeti.IsMorse`: a Morse function on the whole manifold.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_modelSpace_iff` and
-  `TauCeti.isMorseOn_modelSpace_iff`: comparison with the normed-space definitions.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.contMDiffAt`: such a function is $`C^2` at
+  the point.
+* {forward}`Filter.EventuallyEq.isManifoldNondegenerateCriticalPoint_iff`: nondegeneracy at a point
+  depends only on the germ of the function there.
+* {forward}`TauCeti.IsMorseOn`: a smooth function whose critical points in a set are nondegenerate.
+* {forward}`TauCeti.IsMorse`: a Morse function on the whole manifold.
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_modelSpace_iff` and
+  {forward}`TauCeti.isMorseOn_modelSpace_iff`: comparison with the normed-space definitions.
 
-The definition follows Audin--Damian, *Morse Theory and Floer Homology*, Chapter 1.
+The definition follows Audin--Damian, _Morse Theory and Floer Homology_, Chapter 1.
 -/
 
 public section
@@ -55,12 +60,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 variable [TopologicalSpace M] [ChartedSpace H M]
 variable {f g : M → ℝ} {s t : Set M} {x : M}
 
-/-- A point `x` is a nondegenerate critical point of `f` when, in the preferred extended chart at
-`x`, the coordinate expression of `f` has a nondegenerate critical point. As with `mfderiv` and
-`ContMDiff`, the definition carries no smoothness or boundary hypotheses; it is the intended
-chart-independent notion when `I.Boundaryless` and `IsManifold I ∞ M` hold, and results relying on
-intrinsic meaning assume these. For models with boundary the unconstrained Hessian is not the
-boundary Morse condition, which is a different theory. -/
+/-- A point {lean}`x` is a nondegenerate critical point of {lean}`f` when, in the preferred extended
+chart at {lean}`x`, the coordinate expression of {lean}`f` has a nondegenerate critical point. As
+with {name}`mfderiv` and {name}`ContMDiff`, the definition carries no smoothness or boundary
+hypotheses; it is the intended chart-independent notion when {lean}`I.Boundaryless` and
+{lean}`IsManifold I ∞ M` hold, and results relying on intrinsic meaning assume these. For models
+with boundary the unconstrained Hessian is not the boundary Morse condition, which is a different
+theory. -/
 def IsManifoldNondegenerateCriticalPoint (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) :
     Prop :=
   IsNondegenerateCriticalPoint (f ∘ (extChartAt I x).symm) (extChartAt I x x)
@@ -71,7 +77,7 @@ theorem isManifoldNondegenerateCriticalPoint_iff (I : ModelWithCorners ℝ E H) 
       IsNondegenerateCriticalPoint (f ∘ (extChartAt I x).symm) (extChartAt I x x) :=
   Iff.rfl
 
-/-- A function with a nondegenerate critical point is `C²` there. -/
+/-- A function with a nondegenerate critical point is $`C^2` there. -/
 theorem IsManifoldNondegenerateCriticalPoint.contMDiffAt {I : ModelWithCorners ℝ E H}
     (h : IsManifoldNondegenerateCriticalPoint I f x) : ContMDiffAt I 𝓘(ℝ) 2 f x :=
   contMDiffAt_iff_source.2 <| contMDiffWithinAt_iff_contDiffWithinAt.2
@@ -113,7 +119,8 @@ theorem IsManifoldNondegenerateCriticalPoint.congr_of_eventuallyEq {I : ModelWit
   rw [extChartAt_to_inv] at ht
   exact h.congr_of_eventuallyEq (hfg.comp_tendsto ht)
 
-/-- Whether `x` is a nondegenerate critical point depends only on the germ of the function at `x`.
+/-- Whether {lean}`x` is a nondegenerate critical point depends only on the germ of the function at
+{lean}`x`.
 -/
 theorem _root_.Filter.EventuallyEq.isManifoldNondegenerateCriticalPoint_iff
     {I : ModelWithCorners ℝ E H} (hfg : f =ᶠ[𝓝 x] g) :
@@ -130,9 +137,10 @@ theorem isManifoldNondegenerateCriticalPoint_modelSpace_iff {V : Type*} [NormedA
   simp only [IsManifoldNondegenerateCriticalPoint, extChartAt_model_space_eq_id,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, Function.comp_id, id_eq]
 
-/-- A function is Morse on `s` when it is smooth there and every critical point in `s` is a
-nondegenerate critical point. Criticality is tested in the same preferred coordinates used by
-`IsManifoldNondegenerateCriticalPoint`; on a vector space this is exactly `fderiv ℝ f x = 0`. -/
+/-- A function is Morse on {lean}`s` when it is smooth there and every critical point in {lean}`s`
+is a nondegenerate critical point. Criticality is tested in the same preferred coordinates used by
+{name}`IsManifoldNondegenerateCriticalPoint`; on a vector space this is exactly
+$`\operatorname{fderiv}(\mathbb{R}, f, x) = 0`. -/
 def IsMorseOn (I : ModelWithCorners ℝ E H) (f : M → ℝ) (s : Set M) : Prop :=
   ContMDiffOn I (modelWithCornersSelf ℝ ℝ) ∞ f s ∧
     ∀ x, x ∈ s →
@@ -153,17 +161,18 @@ theorem IsMorseOn.contMDiffOn {I : ModelWithCorners ℝ E H}
     (h : IsMorseOn I f s) : ContMDiffOn I (modelWithCornersSelf ℝ ℝ) ∞ f s :=
   h.1
 
-/-- Every critical point of a function which is Morse on `s` is a nondegenerate critical point. -/
+/-- Every critical point of a function which is Morse on {lean}`s` is a nondegenerate critical
+point. -/
 theorem IsMorseOn.isManifoldNondegenerateCriticalPoint {I : ModelWithCorners ℝ E H}
     (h : IsMorseOn I f s) (hx : x ∈ s)
     (hcrit : fderiv ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x) = 0) :
     IsManifoldNondegenerateCriticalPoint I f x :=
   h.2 x hx hcrit
 
-/-- The coordinate expression of a function which is Morse on `s` is differentiable at the chart
-image of every point of `s`: either the point is not critical, so the derivative is nonzero, or it
-is a nondegenerate critical point, where the coordinate expression is twice continuously
-differentiable. -/
+/-- The coordinate expression of a function which is Morse on {lean}`s` is differentiable at the
+chart image of every point of {lean}`s`: either the point is not critical, so the derivative is
+nonzero, or it is a nondegenerate critical point, where the coordinate expression is twice
+continuously differentiable. -/
 theorem IsMorseOn.differentiableAt_comp_extChartAt_symm {I : ModelWithCorners ℝ E H}
     (h : IsMorseOn I f s) (hx : x ∈ s) :
     DifferentiableAt ℝ (f ∘ (extChartAt I x).symm) (extChartAt I x x) := by
@@ -177,8 +186,8 @@ theorem IsMorseOn.mono {I : ModelWithCorners ℝ E H}
     (h : IsMorseOn I f t) (hst : s ⊆ t) : IsMorseOn I f s :=
   ⟨h.contMDiffOn.mono hst, fun _ hx ↦ h.isManifoldNondegenerateCriticalPoint (hst hx)⟩
 
-/-- Being Morse is a local property: a function is Morse on `s` if each point of `s` has a
-neighbourhood on which it is Morse. -/
+/-- Being Morse is a local property: a function is Morse on {lean}`s` if each point of {lean}`s` has
+a neighbourhood on which it is Morse. -/
 theorem isMorseOn_of_forall_exists_mem_nhds {I : ModelWithCorners ℝ E H}
     (h : ∀ x ∈ s, ∃ t ∈ 𝓝 x, IsMorseOn I f t) : IsMorseOn I f s := by
   refine ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩
@@ -222,7 +231,7 @@ theorem isMorseOn_neg_iff {I : ModelWithCorners ℝ E H} :
     IsMorseOn I (-f) s ↔ IsMorseOn I f s :=
   ⟨fun h ↦ by simpa using h.neg, IsMorseOn.neg⟩
 
-/-- On a normed vector space, being Morse on `s` means being smooth on `s` and having
+/-- On a normed vector space, being Morse on $`s` means being smooth on $`s` and having
 nondegenerate critical points there in the existing calculus sense. -/
 @[simp]
 theorem isMorseOn_modelSpace_iff {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

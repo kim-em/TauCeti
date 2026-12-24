@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundaryless models with corners
 
 A model with corners on a zero-dimensional vector space has no boundary
-(`ModelWithCorners.boundaryless_of_subsingleton`): its range is the whole one-point space.
+({forward}`ModelWithCorners.boundaryless_of_subsingleton`): its range is the whole one-point space.
 -/
 
 public section

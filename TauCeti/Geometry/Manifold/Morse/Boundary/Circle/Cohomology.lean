@@ -8,50 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Circle
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
 import TauCeti.Geometry.Manifold.Morse.Boundary.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms of degree zero and one on the Morse chains of the circle
 
-On the circle `S¹ = ℝ ⧸ 2πℤ`, let `f = δ cos (2 (θ - r))` with `δ > 0` (`TauCeti.circleCosTwo`),
-with an arbitrary adapted pseudo-gradient and orientation data, and let `[S¹]` be the fundamental
-chain for an orientation of the circle. This file shows that a linear form `α` of degree one on
-the Morse chains with coefficients in a commutative ring `R` that vanishes on `[S¹]` is a
-coboundary `η ∘ ∂` with `η` of degree zero
-(`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`). The two
-maxima `p₀`, `p₁` are joined to the minimum `q₀` by trajectories whose signs `c₀`, `c₁` satisfy
-`σ₀ c₀ + σ₁ c₁ = 0`, the coefficient of `q₀` in `∂ [S¹] = 0`, where `σⱼ` are the fundamental signs
-(`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo`);
-so `η` can be taken to be a multiple of the dual form of `q₀`.
+On the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, let $`f = \delta \cos (2 (\theta - r))` with
+$`\delta > 0` ({name}`TauCeti.circleCosTwo`), with an arbitrary adapted pseudo-gradient and
+orientation data, and let $`[S^1]` be the fundamental chain for an orientation of the circle. This
+file shows that a linear form $`\alpha` of degree one on the Morse chains with coefficients in a
+commutative ring $`R` that vanishes on $`[S^1]` is a coboundary $`\eta \circ \partial` with $`\eta`
+of degree zero
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo`). The
+two maxima $`p_0`, $`p_1` are joined to the minimum $`q_0` by trajectories whose signs $`c_0`,
+$`c_1` satisfy $`\sigma_0 c_0 + \sigma_1 c_1 = 0`, the coefficient of $`q_0` in
+$`\partial [S^1] = 0`, where $`\sigma_j` are the fundamental signs
+({name}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_mul_signedMorseBoundaryCoeff_add_circleCosTwo`);
+so $`\eta` can be taken to be a multiple of the dual form of $`q_0`.
 
 It also provides a linear form of degree one, and an integral Morse cochain of degree one, taking
-the value `1` on `[S¹]`: the dual form of the maximum `p₀` weighted by its fundamental sign.
+the value $`1` on $`[S^1]`: the dual form of the maximum $`p_0` weighted by its fundamental sign.
 
-For integral Morse cochains, a cochain `b` of degree one is a coboundary `a ∘ ∂` exactly when its
-value `σ₀ b(p₀) + σ₁ b(p₁)` on `[S¹]` vanishes
-(`IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo`).
+For integral Morse cochains, a cochain $`b` of degree one is a coboundary $`a \circ \partial`
+exactly when its value $`\sigma_0 b(p_0) + \sigma_1 b(p_1)` on $`[S^1]` vanishes
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo)}`IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo`).
 
-In degree zero, a linear form `η` of degree zero with `η ∘ ∂ = 0` is a multiple of the
-augmentation, `(ε(q₀) η(q₀)) • ε`
-(`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_circleCosTwo`). This is the case
-of the circle of the same statement for every Morse function on a compact connected
+In degree zero, a linear form $`\eta` of degree zero with $`\eta \circ \partial = 0` is a multiple
+of the augmentation, $`(\varepsilon(q_0) \eta(q_0)) \cdot \varepsilon`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_circleCosTwo`). This is
+the case of the circle of the same statement for every Morse function on a compact connected
 one-dimensional manifold
-(`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`).
+({name}`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`).
 
 ## Main results
 
-* `TauCeti.lapply_circleCosTwoMaxCrit_single_eq_zero`: the dual form of a maximum has degree one.
+* {forward}`TauCeti.lapply_circleCosTwoMaxCrit_single_eq_zero`: the dual form of a maximum has
+  degree one.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_eq_comp_signedMorseBoundary_circleCosTwo`: a form of degree one vanishing on `[S¹]` is a
-  coboundary.
-* `eq_smul_signedMorseAugmentation_circleCosTwo`: a form of degree zero killing boundaries is a
-  multiple of the augmentation.
-* `exists_apply_signedMorseFundamentalChain_eq_one_circleCosTwo`,
-  `exists_signedMorseCochainExtension_apply_eq_one_circleCosTwo`: a form, and an integral cochain,
-  of degree one taking the value `1` on `[S¹]`.
-* `exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo`: an integral cochain of
-  degree one is a coboundary exactly when its value on `[S¹]` vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundary_circleCosTwo)}`exists_eq_comp_signedMorseBoundary_circleCosTwo`:
+  a form of degree one vanishing on $`[S^1]` is a coboundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_circleCosTwo)}`eq_smul_signedMorseAugmentation_circleCosTwo`:
+  a form of degree zero killing boundaries is a multiple of the augmentation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_apply_signedMorseFundamentalChain_eq_one_circleCosTwo)}`exists_apply_signedMorseFundamentalChain_eq_one_circleCosTwo`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_signedMorseCochainExtension_apply_eq_one_circleCosTwo)}`exists_signedMorseCochainExtension_apply_eq_one_circleCosTwo`:
+  a form, and an integral cochain, of degree one taking the value $`1` on $`[S^1]`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo)}`exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo`:
+  an integral cochain of degree one is a coboundary exactly when its value on $`[S^1]` vanishes.
 
 ## References
 
@@ -82,11 +88,12 @@ theorem lapply_circleCosTwoMaxCrit_single_eq_zero (hδ : 0 < δ) {R : Type*} [Co
 
 namespace IsAdaptedPseudoGradient
 
-/-- **Forms of degree one vanishing on the fundamental chain are coboundaries on the circle.** For
-`δ > 0`, every adapted pseudo-gradient of `θ ↦ δ cos (2 (θ - r))`, all orientation data and every
-orientation `oS` of the circle, a linear form `α` of degree one on the Morse chains with
-coefficients in a commutative ring `R`, vanishing on the fundamental chain `[S¹]`, is the
-coboundary `η ∘ ∂` of a linear form `η` of degree zero. -/
+/-- *Forms of degree one vanishing on the fundamental chain are coboundaries on the circle.* For
+$`\delta > 0`, every adapted pseudo-gradient of $`\theta \mapsto \delta \cos (2 (\theta - r))`, all
+orientation data and every orientation {lean}`oS` of the circle, a linear form {lean}`α` of degree
+one on the Morse chains with coefficients in a commutative ring {lean}`R`, vanishing on the
+fundamental chain $`[S^1]`, is the coboundary $`\eta \circ \partial` of a linear form $`\eta` of
+degree zero. -/
 theorem exists_eq_comp_signedMorseBoundary_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X)
@@ -142,11 +149,12 @@ theorem exists_eq_comp_signedMorseBoundary_circleCosTwo (hδ : 0 < δ)
     simp [hα _ (by rw [hx]; exact zero_ne_one), hcoeff]
 
 
-/-- **Forms of degree zero killing boundaries are multiples of the augmentation on the circle.**
-For `δ > 0`, every adapted pseudo-gradient of `θ ↦ δ cos (2 (θ - r))` and all orientation data, a
-linear form `η` of degree zero on the Morse chains with coefficients in a commutative ring `R` and
-with `η ∘ ∂ = 0` is the multiple `(ε(q₀) η(q₀)) • ε` of the augmentation `ε`, where `ε(q₀) = ±1` is
-the augmentation sign of the minimum `q₀`. -/
+/-- *Forms of degree zero killing boundaries are multiples of the augmentation on the circle.* For
+$`\delta > 0`, every adapted pseudo-gradient of $`\theta \mapsto \delta \cos (2 (\theta - r))` and
+all orientation data, a linear form {lean}`η` of degree zero on the Morse chains with coefficients
+in a commutative ring {lean}`R` and with $`\eta \circ \partial = 0` is the multiple
+$`(\varepsilon(q_0) \eta(q_0)) \cdot \varepsilon` of the augmentation $`\varepsilon`, where
+$`\varepsilon(q_0) = \pm1` is the augmentation sign of the minimum $`q_0`. -/
 theorem eq_smul_signedMorseAugmentation_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X) (hf : IsMorse 𝓘(ℝ) (circleCosTwo δ r))
@@ -159,8 +167,8 @@ theorem eq_smul_signedMorseAugmentation_circleCosTwo (hδ : 0 < δ)
   hX.eq_smul_signedMorseAugmentation_of_finrank_eq_one hf (finrank_self ℝ) 𝔬 hη hη₀
     (manifoldMorseIndex_circleCosTwoMinCrit hδ r 0)
 
-/-- The circle carries a linear form of degree one taking the value `1` on the fundamental chain:
-the dual of the maximum `p₀` weighted by its fundamental sign. -/
+/-- The circle carries a linear form of degree one taking the value $`1` on the fundamental chain:
+the dual of the maximum $`p_0` weighted by its fundamental sign. -/
 theorem exists_apply_signedMorseFundamentalChain_eq_one_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X)
@@ -175,7 +183,7 @@ theorem exists_apply_signedMorseFundamentalChain_eq_one_circleCosTwo (hδ : 0 < 
   · rw [LinearMap.smul_apply, lapply_circleCosTwoMaxCrit_single_eq_zero hδ 0 hp, smul_zero]
   · simp [fundamentalSign_mul_self (manifoldMorseIndex_circleCosTwoMaxCrit_eq_finrank hδ r 0)]
 
-/-- The circle carries an integral Morse cochain of degree one whose extension takes the value `1`
+/-- The circle carries an integral Morse cochain of degree one whose extension takes the value $`1`
 on the fundamental chain. -/
 theorem exists_signedMorseCochainExtension_apply_eq_one_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
@@ -190,11 +198,12 @@ theorem exists_signedMorseCochainExtension_apply_eq_one_circleCosTwo (hδ : 0 < 
   exact ⟨signedMorseCochainRestriction _ R 1 u, by
     rw [signedMorseCochainExtension_signedMorseCochainRestriction 1 hu, hu₁]⟩
 
-/-- **Coboundaries of degree one on the circle.** For `δ > 0`, every adapted pseudo-gradient of
-`θ ↦ δ cos (2 (θ - r))`, all orientation data, every orientation `oS` of the circle and every
-commutative ring `R`, an integral Morse cochain `b` of degree one is a coboundary `a ∘ ∂` exactly
-when `σ₀ b(p₀) + σ₁ b(p₁) = 0`, its value on the fundamental cycle, where `σⱼ` is the fundamental
-sign of the maximum `p_j` for `oS`. -/
+/-- *Coboundaries of degree one on the circle.* For $`\delta > 0`, every adapted pseudo-gradient of
+$`\theta \mapsto \delta \cos (2 (\theta - r))`, all orientation data, every orientation {lean}`oS`
+of the circle and every commutative ring {lean}`R`, an integral Morse cochain {lean}`b` of degree
+one is a coboundary $`a \circ \partial` exactly when $`\sigma_0 b(p_0) + \sigma_1 b(p_1) = 0`, its
+value on the fundamental cycle, where $`\sigma_j` is the fundamental sign of the maximum $`p_j` for
+{lean}`oS`. -/
 theorem exists_eq_comp_signedMorseBoundaryAt_iff_sum_eq_zero_circleCosTwo (hδ : 0 < δ)
     (hX : IsAdaptedPseudoGradient (circleCosTwo δ r) X)
     (𝔬 : MorseOrientation (circleCosTwo δ r) X)

@@ -15,141 +15,169 @@ import TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 import TauCeti.Topology.VectorBundle.MayerVietoris.DirectedUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse–Bott inequalities
 
-Let `f` be a Morse–Bott function on a compact boundaryless manifold `M`, exhibited by a family
-`i a : S a → M` of critical submanifolds (`TauCeti.IsMorseBottFamily`), and let `K` be a field.
-Suppose that the negative normal bundle of each piece `S a`, relative to some smooth fibre metric
-on its normal bundle, has rank `r a` (the index of the piece) and a Thom class with coefficients
-in `K`. This holds for every field when the negative normal bundles are oriented
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`), and for every bundle when `K` has
-characteristic two, for instance over `𝔽₂` (`TauCeti.exists_isThomClass_of_two_eq_zero`). Write
-`bⱼ = dim Hⱼ(M; K)` and let
+Let $`f` be a Morse–Bott function on a compact boundaryless manifold $`M`, exhibited by a family
+$`i a : S a \to M` of critical submanifolds ({name}`TauCeti.IsMorseBottFamily`), and let $`K` be a
+field. Suppose that the negative normal bundle of each piece $`S a`, relative to some smooth fibre
+metric on its normal bundle, has rank $`r a` (the index of the piece) and a Thom class with
+coefficients in $`K`. This holds for every field when the negative normal bundles are oriented
+({name}`TauCeti.VectorBundleOrientation.exists_isThomClass`), and for every bundle when $`K` has
+characteristic two, for instance over $`\mathbb{F}_2`
+({name}`TauCeti.exists_isThomClass_of_two_eq_zero`). Write $`b_j = \dim H_j(M; K)` and let
 
-`cⱼ = ∑ₐ b_{j - r a}(S a; K)`,
+$`c_j = \sum_a b_{j - r a}(S a; K)`,
 
-the sum running over the pieces with `r a ≤ j`: `cⱼ` is the coefficient of `tʲ` in the
-Morse–Bott polynomial `∑ₐ t^{r a} P_{S a}(t)`. This file proves the **Morse–Bott inequalities**
-for `b` and `c`: the weak inequalities `bⱼ ≤ cⱼ`, the strong inequalities
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`, Euler's equality in degrees at least `dim M`, and the
-polynomial identity `∑ⱼ cⱼ tʲ = ∑ⱼ bⱼ tʲ + (1 + t) Q(t)` with `Q` having natural number
-coefficients. Over a field of characteristic two they hold for every Morse–Bott function, the index
-of each piece being given as its Morse index. Over every field `K`, for instance `ℚ`, they hold when
-the negative normal bundles of the pieces relative to given smooth fibre metrics are oriented (the
-`_of_orientation` versions), as for a Morse–Bott function whose negative normal bundles carry
-complex structures, and when the pieces are simply connected, over which every vector bundle is
-orientable (the `_of_simplyConnectedSpace` versions). In characteristic two, when no two
-consecutive `cⱼ` are both nonzero the inequalities force `bⱼ = cⱼ`, the lacunary principle: the
-function is perfect over `K`. This happens when every piece has even index and vanishing odd Betti
-numbers over `K`, for then `cⱼ` vanishes in odd degrees; the same holds over every field when the
-pieces are moreover simply connected. For a Morse function every piece is a point of index the
-Morse index, so `cⱼ` is the number of critical points of index `j`
-(`TauCeti.IsMorseBottFamily.morseBottCount_eq_criticalCount`). A point is simply connected, so the
-`_of_simplyConnectedSpace` versions apply to the family of critical points of a Morse function
-(`TauCeti.IsMorse.exists_isMorseBottFamily`) over every field, where they are the Morse
-inequalities.
+the sum running over the pieces with $`r a \le j`: $`c_j` is the coefficient of $`t^j` in the
+Morse–Bott polynomial $`\sum_a t^{r a} P_{S a}(t)`. This file proves the *Morse–Bott inequalities*
+for $`b` and $`c`: the weak inequalities $`b_j \le c_j`, the strong inequalities
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`, Euler's equality in degrees at
+least $`\dim M`, and the polynomial identity $`\sum_j c_j t^j = \sum_j b_j t^j + (1 + t) Q(t)` with
+$`Q` having natural number coefficients. Over a field of characteristic two they hold for every
+Morse–Bott function, the index of each piece being given as its Morse index. Over every field $`K`,
+for instance $`\mathbb{Q}`, they hold when the negative normal bundles of the pieces relative to
+given smooth fibre metrics are oriented, as for a Morse–Bott function whose negative normal bundles
+carry complex structures (for instance
+{forward}`TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_orientation` and
+{forward}`TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul_of_orientation`), and
+when the pieces are simply connected, over which every vector bundle is orientable (for instance
+{forward}`TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_simplyConnectedSpace` and
+{forward}`TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace`).
+In characteristic two, when no two consecutive $`c_j` are both nonzero the inequalities force
+$`b_j = c_j`, the lacunary principle: the function is perfect over $`K`. This happens when every
+piece has even index and vanishing odd Betti numbers over $`K`, for then $`c_j` vanishes in odd
+degrees; the same holds over every field when the pieces are moreover simply connected. For a Morse
+function every piece is a point of index the Morse index, so $`c_j` is the number of critical points
+of index $`j`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Count")}`TauCeti.IsMorseBottFamily.morseBottCount_eq_criticalCount`).
+A point is simply connected, so the simply connected versions (for instance
+{forward}`TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_simplyConnectedSpace`) apply to the family
+of critical points of a Morse function ({name}`TauCeti.IsMorse.exists_isMorseBottFamily`) over
+every field, where they are the Morse inequalities.
 
 Without a Thom class the untwisted statement can fail: over a field of characteristic other than
-`2`, the contribution of a piece whose negative normal bundle is not orientable is its homology
+$`2`, the contribution of a piece whose negative normal bundle is not orientable is its homology
 twisted by the orientation local system of that bundle, not its ordinary homology. Those
-inequalities, over every field, are in `TauCeti.Geometry.Manifold.Morse.Bott.TwistedInequalities`.
+inequalities, over every field, are in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.TwistedInequalities`.
 
-The proof follows Bott. Cut the values of `f` at regular values `s 0 < ⋯ < s (N + 1)` so that each
-band `f⁻¹[s j, s (j + 1)]` contains at most one critical value. The Morse–Bott inequalities are then
-the inequalities of this filtration by sublevels
-(`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_le_sum_sublevelPair_of_contMDiff` and
-its companions), once the homology of each band is computed:
+The proof follows Bott. Cut the values of $`f` at regular values $`s 0 < \cdots < s (N + 1)` so that
+each band $`f^{-1}[s j, s (j + 1)]` contains at most one critical value. The Morse–Bott inequalities
+are then the inequalities of this filtration by sublevels
+({name}`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_le_sum_sublevelPair_of_contMDiff`
+and its companions), once the homology of each band is computed:
 
-* crossing a critical level `c` deformation retracts the upper sublevel onto the lower one with the
+* crossing a critical level $`c` deformation retracts the upper sublevel onto the lower one with the
   negative disc bundles of the pieces on that level attached, so the homology of the band is the
-  direct sum of the homologies of the Thom pairs of the negative normal bundles `ν⁻ a` of those
-  pieces, vector bundles of ranks `r a`
-  (`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`). So over
-  any field `K`, `dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ dim Hₙ(ν⁻ a, (ν⁻ a)₀; K)` over the pieces on the
-  only critical level `c ∈ (a, b)` of the band
-  (`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`), and
-  if `dim H_{r a + p}(ν⁻ a, (ν⁻ a)₀; K) = d a p` for every `p`, this is `∑ d a (n - r a)` over
-  those pieces with `r a ≤ n`
-  (`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair`);
-* when `ν⁻ a` has a Thom class with coefficients in `K`, its Thom pair has the homology of `S a`
-  shifted by `r a` (`TauCeti.homologyThomIso`), so
-  `dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ b_{n - r a}(S a; K)` over those pieces with `r a ≤ n`
-  (`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass`).
+  direct sum of the homologies of the Thom pairs of the negative normal bundles $`\nu^- a` of those
+  pieces, vector bundles of ranks $`r a`
+  ({name}`TauCeti.IsMorseBottFamily.nonempty_singularHomology_sublevelPair_iso_sigma_thomPair`). So
+  over any field $`K`,
+  $`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum \dim H_n(\nu^- a, (\nu^- a)_0; K)` over the pieces
+  on the only critical level $`c \in (a, b)` of the band
+  ({forward}`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`),
+  and if $`\dim H_{r a + p}(\nu^- a, (\nu^- a)_0; K) = d(a, p)` for every $`p`, this is
+  $`\sum d(a, n - r a)` over those pieces with $`r a \le n`
+  ({forward}`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair`);
+* when $`\nu^- a` has a Thom class with coefficients in $`K`, its Thom pair has the homology of
+  $`S a` shifted by $`r a` ({name}`TauCeti.homologyThomIso`), so
+  $`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum b_{n - r a}(S a; K)` over those pieces with
+  $`r a \le n`
+  ({forward}`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass`).
 
 Summing over the bands counts every piece once.
 
-The statements hold in every universe `u` containing the manifolds, their models and the
-coefficient field, although the model fibre `Fin r → ℝ` of the negative normal bundle lies in
-`Type`: the homology Thom isomorphism (`TauCeti.homologyThomIso`) and the existence of Thom classes
-accept a model fibre in any universe.
+The statements hold in every universe $`u` containing the manifolds, their models and the
+coefficient field, although the model fibre {forward_lean}`Fin r → ℝ` of the negative normal bundle
+lies in {lean}`Type`: the homology Thom isomorphism ({name}`TauCeti.homologyThomIso`) and the
+existence of Thom classes accept a model fibre in any universe.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `IsCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair_of_isThomClass`: if the
-  negative normal bundle has rank `r` and a Thom class over a nontrivial commutative ring `K`, then
-  `dim Hₙ(D_ε, S_ε; K) = b_{n - r}(S; K)` if `r ≤ n`, and `0` otherwise.
-* `IsNondegenerateCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair`: the same
-  over a field of characteristic two for a Morse–Bott submanifold of index `r`.
+* {forward (full := TauCeti.SmoothEmbedding.IsCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair_of_isThomClass)}`IsCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair_of_isThomClass`:
+  if the negative normal bundle has rank $`r` and a Thom class over a nontrivial commutative ring
+  $`K`, then $`\dim H_n(D_{\varepsilon}, S_{\varepsilon}; K) = b_{n - r}(S; K)` if $`r \le n`, and
+  $`0` otherwise.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair)}`IsNondegenerateCriticalSubmanifold.finrank_singularHomology_negativeDiscSpherePair`:
+  the same over a field of characteristic two for a Morse–Bott submanifold of index $`r`.
 
-In the namespace `TauCeti.IsMorseBottFamily`:
+In the namespace {name}`TauCeti.IsMorseBottFamily`:
 
-* `exists_cut_sum_finrank_sublevelPair_eq_sum`: a cut of the values of `f` whose bands, summed,
-  count the contribution of every piece once, for any coefficient field and any contributions of
-  the pieces that compute the homology of the bands.
-* `finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`: over any field, the dimension of
-  the homology of a band with a single critical value is the sum of the dimensions of the homology
-  of the Thom pairs of the pieces on its level.
-* `finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair`: the same dimension from the
-  dimensions of the homology of those Thom pairs in degrees at least their ranks.
-* `finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass`: the dimension of the homology of
-  a band with a single critical value, when the negative normal bundles have Thom classes over `K`.
-* `bettiNumber_le_sum_of_isThomClass`,
-  `sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`,
-  `sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass` and
-  `exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass`: the weak and strong Morse–Bott
-  inequalities, Euler's equality and the Morse–Bott polynomial identity over `K`, under the same
-  hypothesis.
-* `finrank_singularHomology_sublevelPair_eq_sum`, `bettiNumber_le_sum`,
-  `sum_range_neg_one_pow_mul_bettiNumber_le_sum`, `sum_range_neg_one_pow_mul_bettiNumber_eq_sum` and
-  `exists_sum_range_monomial_sum_eq_add_mul`: the same over a field of characteristic two, such as
-  `𝔽₂`, for every Morse–Bott function.
-* `bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero`: the lacunary principle in characteristic two,
-  `bₙ = cₙ` when no two consecutive `cₙ` are both nonzero.
-* `bettiNumber_eq_sum_of_even` and `bettiNumber_eq_zero_of_odd_of_even`: if every piece has even
-  index and vanishing odd Betti numbers over a field `K` of characteristic two, then `cₙ = 0` for
-  odd `n`, so the Morse–Bott function is perfect over `K` and the odd Betti numbers of `M` vanish.
-* `finrank_singularHomology_sublevelPair_eq_sum_of_orientation`,
-  `bettiNumber_le_sum_of_orientation`,
-  `sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`,
-  `sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_orientation` and
-  `exists_sum_range_monomial_sum_eq_add_mul_of_orientation`: the same over every field, when the
-  negative normal bundles are oriented
-  (`SmoothEmbedding.IsNondegenerateCriticalSubmanifold.NegativeNormalBundleOrientation`).
-* `bettiNumber_eq_sum_of_orientation_of_even` and
-  `bettiNumber_eq_zero_of_odd_of_orientation_of_even`: perfection over every field, and vanishing
-  of the odd Betti numbers of `M`, when the negative normal bundles are oriented and the pieces
-  have even index and vanishing odd Betti numbers.
-* `finrank_singularHomology_sublevelPair_eq_sum_of_simplyConnectedSpace`,
-  `bettiNumber_le_sum_of_simplyConnectedSpace`,
-  `sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
-  `sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_simplyConnectedSpace` and
-  `exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace`: the same over every field,
-  when the pieces are simply connected, for instance points.
-* `bettiNumber_eq_sum_of_simplyConnectedSpace_of_even` and
-  `bettiNumber_eq_zero_of_odd_of_simplyConnectedSpace_of_even`: perfection over every field, and
-  vanishing of the odd Betti numbers of `M`, when the pieces are simply connected of even index and
-  have vanishing odd Betti numbers.
+* {forward (full := TauCeti.IsMorseBottFamily.exists_cut_sum_finrank_sublevelPair_eq_sum)}`exists_cut_sum_finrank_sublevelPair_eq_sum`:
+  a cut of the values of $`f` whose bands, summed, count the contribution of every piece once, for
+  any coefficient field and any contributions of the pieces that compute the homology of the bands.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair)}`finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`:
+  over any field, the dimension of the homology of a band with a single critical value is the sum of
+  the dimensions of the homology of the Thom pairs of the pieces on its level.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair)}`finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair`:
+  the same dimension from the dimensions of the homology of those Thom pairs in degrees at least
+  their ranks.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass)}`finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass`:
+  the dimension of the homology of a band with a single critical value, when the negative normal
+  bundles have Thom classes over $`K`.
+* {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_isThomClass)}`bettiNumber_le_sum_of_isThomClass`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass)}`sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass)}`sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass)}`exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass`:
+  the weak and strong Morse–Bott inequalities, Euler's equality and the Morse–Bott polynomial
+  identity over $`K`, under the same hypothesis.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum)}`finrank_singularHomology_sublevelPair_eq_sum`,
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_le_sum)}`bettiNumber_le_sum`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum)}`sum_range_neg_one_pow_mul_bettiNumber_le_sum`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_eq_sum)}`sum_range_neg_one_pow_mul_bettiNumber_eq_sum`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul)}`exists_sum_range_monomial_sum_eq_add_mul`:
+  the same over a field of characteristic two, such as $`\mathbb{F}_2`, for every Morse–Bott
+  function.
+* {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero)}`bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero`:
+  the lacunary principle in characteristic two, $`b_n = c_n` when no two consecutive $`c_n` are both
+  nonzero.
+* {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_even)}`bettiNumber_eq_sum_of_even`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_zero_of_odd_of_even)}`bettiNumber_eq_zero_of_odd_of_even`:
+  if every piece has even index and vanishing odd Betti numbers over a field $`K` of characteristic
+  two, then $`c_n = 0` for odd $`n`, so the Morse–Bott function is perfect over $`K` and the odd
+  Betti numbers of $`M` vanish.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_orientation)}`finrank_singularHomology_sublevelPair_eq_sum_of_orientation`,
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_orientation)}`bettiNumber_le_sum_of_orientation`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation)}`sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_orientation)}`sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_orientation`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul_of_orientation)}`exists_sum_range_monomial_sum_eq_add_mul_of_orientation`:
+  the same over every field, when the negative normal bundles are oriented
+  ({name (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.NegativeNormalBundleOrientation)}`SmoothEmbedding.IsNondegenerateCriticalSubmanifold.NegativeNormalBundleOrientation`).
+* {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_orientation_of_even)}`bettiNumber_eq_sum_of_orientation_of_even`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_zero_of_odd_of_orientation_of_even)}`bettiNumber_eq_zero_of_odd_of_orientation_of_even`:
+  perfection over every field, and vanishing of the odd Betti numbers of $`M`, when the negative
+  normal bundles are oriented and the pieces have even index and vanishing odd Betti numbers.
+* {forward (full := TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_of_simplyConnectedSpace)}`finrank_singularHomology_sublevelPair_eq_sum_of_simplyConnectedSpace`,
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_simplyConnectedSpace)}`bettiNumber_le_sum_of_simplyConnectedSpace`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace)}`sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
+  {forward (full := TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_simplyConnectedSpace)}`sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_simplyConnectedSpace`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace)}`exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace`:
+  the same over every field, when the pieces are simply connected, for instance points.
+* {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_sum_of_simplyConnectedSpace_of_even)}`bettiNumber_eq_sum_of_simplyConnectedSpace_of_even`
+  and
+  {forward (full := TauCeti.IsMorseBottFamily.bettiNumber_eq_zero_of_odd_of_simplyConnectedSpace_of_even)}`bettiNumber_eq_zero_of_odd_of_simplyConnectedSpace_of_even`:
+  perfection over every field, and vanishing of the odd Betti numbers of $`M`, when the pieces are
+  simply connected of even index and have vanishing odd Betti numbers.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331–358, Section 1.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorems 15.4 and 15.6.
 -/
 
@@ -179,13 +207,14 @@ variable {E : Type u} {H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn)
   (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E') {r : ℕ}
 
-/-- **The homology of the negative disc bundle from a Thom class, in dimensions.** Let `i` be a
-critical submanifold of `f` and `g` a fibre metric on its normal bundle, and suppose that the
-negative normal spaces have continuous local frames of size `r`, so that they form a vector bundle
-`ν⁻` of rank `r`. If `ν⁻` has a Thom class with coefficients in a nontrivial commutative ring
-`K`, then for `ε > 0` the
-negative disc bundle `D_ε`, relative to the negative sphere bundle `S_ε`, has
-`dim Hₖ(D_ε, S_ε; K) = b_{k - r}(S; K)` when `r ≤ k`, and `0` when `k < r`. -/
+/-- *The homology of the negative disc bundle from a Thom class, in dimensions.* Let {lean}`i` be a
+critical submanifold of {lean}`f` and {lean}`g` a fibre metric on its normal bundle, and suppose
+that the negative normal spaces have continuous local frames of size {lean}`r`, so that they form a
+vector bundle $`\nu^-` of rank {lean}`r`. If $`\nu^-` has a Thom class with coefficients in a
+nontrivial commutative ring {lean}`K`, then for $`\varepsilon > 0` the negative disc bundle
+$`D_{\varepsilon}`, relative to the negative sphere bundle $`S_{\varepsilon}`, has
+$`\dim H_k(D_{\varepsilon}, S_{\varepsilon}; K) = b_{k - r}(S; K)` when $`r \le k`, and $`0` when
+$`k < r`. -/
 theorem finrank_singularHomology_negativeDiscSpherePair_of_isThomClass
     (hV : letI := i.normalSpaceFiberBundle hn hdim
       HasLocalSubbundleFrames P (Fin r) (h.negativeNormalSpace hn g))
@@ -229,14 +258,15 @@ variable {E : Type u} {H M E' H' P : Type*} {S : Type u} [NormedAddCommGroup E] 
   [NormedSpace ℝ P] [FiniteDimensional ℝ P] {f : M → ℝ} {i : SmoothEmbedding J I ∞ S M}
   (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- **The homology in characteristic two of the negative disc bundle of a Morse–Bott
-submanifold.** Let `i` be a nondegenerate critical submanifold of a smooth function `f`, with Morse
-index `r` at every point, and let `g` be a smooth fibre metric on its normal bundle. Let `K` be a
-nontrivial commutative ring of characteristic two, such as `ZMod 2`. For `ε > 0`, the negative disc
-bundle `D_ε` relative to `g`, taken relative to its boundary `S_ε`, has
-`dim Hₙ(D_ε, S_ε; K) = b_{n - r}(S; K)` when `r ≤ n`, and `0` when `n < r`: it has the homology
-of the Thom pair of the negative normal bundle, a vector bundle of rank `r`, which has a Thom
-class over `K` with no orientation needed. -/
+/-- *The homology in characteristic two of the negative disc bundle of a Morse–Bott submanifold.*
+Let {lean}`i` be a nondegenerate critical submanifold of a smooth function {lean}`f`, with Morse
+index {lean}`r` at every point, and let {lean}`g` be a smooth fibre metric on its normal bundle. Let
+{lean}`K` be a nontrivial commutative ring of characteristic two, such as {lean}`ZMod 2`. For
+$`\varepsilon > 0`, the negative disc bundle $`D_{\varepsilon}` relative to {lean}`g`, taken
+relative to its boundary $`S_{\varepsilon}`, has
+$`\dim H_n(D_{\varepsilon}, S_{\varepsilon}; K) = b_{n - r}(S; K)` when $`r \le n`, and $`0` when
+$`n < r`: it has the homology of the Thom pair of the negative normal bundle, a vector bundle of
+rank {lean}`r`, which has a Thom class over {lean}`K` with no orientation needed. -/
 theorem finrank_singularHomology_negativeDiscSpherePair
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -261,9 +291,9 @@ theorem finrank_singularHomology_negativeDiscSpherePair
   exact h.finrank_singularHomology_negativeDiscSpherePair_of_isThomClass hn
     g.toRiemannianMetric hdim hV hε u hu n
 
-/-- For a Morse–Bott submanifold of constant index `r` and a field `K` of characteristic two, the
-negative normal bundle relative to some smooth fibre metric has a Thom class with coefficients in
-`K`. -/
+/-- For a Morse–Bott submanifold of constant index {lean}`r` and a field {lean}`K` of characteristic
+two, the negative normal bundle relative to some smooth fibre metric has a Thom class with
+coefficients in {lean}`K`. -/
 private theorem exists_isThomClass_negativeNormalSpace_of_two_eq_zero
     (h : i.IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     [T2Space M] [SigmaCompactSpace S] (hdim : finrank ℝ P = finrank ℝ E - finrank ℝ E')
@@ -305,14 +335,16 @@ variable (h : IsMorseBottFamily i f) {r : ι → ℕ} (K : Type u) [Field K]
 
 include h in
 open scoped Classical in
-/-- **A cut of the values of a Morse–Bott function.** Let the family `i j : S j → M` exhibit `f`
-as a Morse–Bott function on a compact boundaryless manifold, and let `K` be a field. Suppose that
-the piece `S j` contributes `d j (n - r j)` to the dimension of the relative homology in degree `n`
-of a band with a single critical value, for the pieces on that level with `r j ≤ n`. Then the
-values of `f` can be cut at values `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)`, regular from `s 1` on, with
-`s 0 < f ≤ s (N + 1)`, such that summing the dimensions of the relative homologies of the bands
-`[s j, s (j + 1)]` counts the contribution of every piece once:
-`∑ⱼ dim Hₙ({f ≤ s (j + 1)}, {f ≤ s j}; K) = ∑ d p (n - r p)` over the pieces with `r p ≤ n`. -/
+/-- *A cut of the values of a Morse–Bott function.* Let the family $`i j : S j \to M` exhibit
+{lean}`f` as a Morse–Bott function on a compact boundaryless manifold, and let {lean}`K` be a field.
+Suppose that the piece $`S j` contributes $`d(j, n - r j)` to the dimension of the relative homology
+in degree $`n` of a band with a single critical value, for the pieces on that level with
+$`r j \le n`. Then the values of {lean}`f` can be cut at values
+$`s 0 \le s 1 \le \cdots \le s (N + 1)`, regular from $`s 1` on, with $`s 0 < f \le s (N + 1)`, such
+that summing the dimensions of the relative homologies of the bands $`[s j, s (j + 1)]` counts the
+contribution of every piece once:
+$`\sum_j \dim H_n(\{f \le s (j + 1)\}, \{f \le s j\}; K) = \sum d(p, n - r p)` over the pieces with
+$`r p \le n`. -/
 theorem exists_cut_sum_finrank_sublevelPair_eq_sum (d : ι → ℕ → ℕ)
     (hband : ∀ {a b c : ℝ} (hac : a < c) (hcb : c < b),
       (∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) → ∀ n,
@@ -392,14 +424,15 @@ variable (hdim : ∀ j, finrank ℝ (P j) = finrank ℝ E - finrank ℝ (E' j))
 include h
 
 open scoped Classical in
-/-- **The dimension of the homology of a critical band of a Morse–Bott function is the sum over the
-pieces on its level of the dimensions of the homology of their Thom pairs.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, with Morse
-index `r j` along the piece `S j`, let `g j` be smooth fibre metrics on the normal bundles of the
-pieces, and let `ν⁻ j` be the negative normal bundle of `S j` relative to `g j`. Let `K` be a field
-and let `a < c < b` be such that `c` is the only critical value of `f` in `[a, b]`. Then
-`dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ dim Hₙ(ν⁻ j, (ν⁻ j)₀; K)`, the sum running over the pieces on the
-level `f = c`. -/
+/-- *The dimension of the homology of a critical band of a Morse–Bott function is the sum over the
+pieces on its level of the dimensions of the homology of their Thom pairs.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+with Morse index $`r j` along the piece $`S j`, let $`g j` be smooth fibre metrics on the normal
+bundles of the pieces, and let $`\nu^- j` be the negative normal bundle of $`S j` relative to
+$`g j`. Let {lean}`K` be a field and let $`a < c < b` be such that {lean}`c` is the only critical
+value of {lean}`f` in $`[a, b]`. Then
+$`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum \dim H_n(\nu^- j, (\nu^- j)_0; K)`, the sum running
+over the pieces on the level $`f = c`. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair
     (hr : ∀ j s, manifoldMorseIndex I f (i j s) = r j) {a b c : ℝ} (hac : a < c)
     (hcb : c < b) (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) (n : ℕ) :
@@ -446,13 +479,13 @@ variable (hV : letI : ∀ j, FiberBundle (P j) fun s ↦ (i j).isImmersion.Norma
 
 include hV in
 open scoped Classical in
-/-- **The homology of a critical band from the homology of the Thom pairs of its pieces.** Under
-the hypotheses of
-`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`, with the
-negative normal bundles `ν⁻ j` of ranks `r j` given by the local frames `hV j`, suppose
-`dim H_{r j + p}(ν⁻ j, (ν⁻ j)₀; K) = d j p` for every piece `j` and every `p`. Then
-`dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ d j (n - r j)`, the sum running over the pieces on the level
-`f = c` of index at most `n`. -/
+/-- *The homology of a critical band from the homology of the Thom pairs of its pieces.* Under the
+hypotheses of
+{name}`TauCeti.IsMorseBottFamily.finrank_singularHomology_sublevelPair_eq_sum_finrank_thomPair`,
+with the negative normal bundles $`\nu^- j` of ranks $`r j` given by the local frames
+$`\operatorname{hV}(j)`, suppose $`\dim H_{r j + p}(\nu^- j, (\nu^- j)_0; K) = d(j, p)` for every
+piece $`j` and every $`p`. Then $`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum d(j, n - r j)`, the
+sum running over the pieces on the level $`f = c` of index at most {lean}`n`. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum_of_finrank_thomPair (d : ι → ℕ → ℕ)
     (hd : letI : ∀ j, FiberBundle (P j) fun s ↦ (i j).isImmersion.NormalSpace s hn :=
         fun j ↦ (i j).normalSpaceFiberBundle hn (hdim j)
@@ -517,13 +550,13 @@ variable (hdim : ∀ j, finrank ℝ (P j) = finrank ℝ E - finrank ℝ (E' j))
 include h hK
 
 open scoped Classical in
-/-- **The homology of a critical band of a Morse–Bott function.** Let the family `i j : S j → M`
-exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, and let `K` be a field.
-Suppose that for each piece `S j` the negative normal bundle, relative to some smooth fibre metric,
-has rank `r j` and a Thom class with coefficients in `K`. Let `a < c < b` be such that `c` is the
-only critical value of `f` in `[a, b]`. Then `dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ b_{n - r j}(S j; K)`,
-the sum running over the pieces on the level `f = c` with `r j ≤ n`. If `c` is not a critical
-value, the sum is empty. -/
+/-- *The homology of a critical band of a Morse–Bott function.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold, and let {lean}`K` be
+a field. Suppose that for each piece $`S j` the negative normal bundle, relative to some smooth
+fibre metric, has rank $`r j` and a Thom class with coefficients in {lean}`K`. Let $`a < c < b` be
+such that {lean}`c` is the only critical value of {lean}`f` in $`[a, b]`. Then
+$`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum b_{n - r j}(S j; K)`, the sum running over the pieces
+on the level $`f = c` with $`r j \le n`. If {lean}`c` is not a critical value, the sum is empty. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass {a b c : ℝ} (hac : a < c)
     (hcb : c < b) (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) (n : ℕ) :
     finrank K ((sublevelPair f (hac.trans hcb).le).singularHomology (ModuleCat.of K K) n :
@@ -542,10 +575,10 @@ theorem finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass {a b c : ℝ
     (fun j ↦ bettiNumber K (S j)) (fun j p ↦ ?_) hac hcb hcrit n
   exact finrank_singularHomology_thomPair_of_isThomClass _ _ p _ (by rw [finrank_fin_fun]) (hu j)
 
-/-- **A cut of the values of a Morse–Bott function.** When the negative normal bundles have Thom
-classes with coefficients in `K`, the cut of `exists_cut_sum_finrank_sublevelPair_eq_sum` counts,
-summing over the bands the dimensions of their homology, the shifted Betti numbers of every piece
-once. -/
+/-- *A cut of the values of a Morse–Bott function.* When the negative normal bundles have Thom
+classes with coefficients in {lean}`K`, the cut of
+{name}`exists_cut_sum_finrank_sublevelPair_eq_sum` counts, summing over the bands the dimensions of
+their homology, the shifted Betti numbers of every piece once. -/
 private theorem exists_cut_sum_finrank_sublevelPair :
     ∃ (s : ℕ → ℝ) (hs : Monotone s) (N : ℕ), (∀ x, s 0 < f x) ∧ (∀ x, f x ≤ s (N + 1)) ∧
       (∀ j ≤ N, IsRegularValue I 𝓘(ℝ) f (s (j + 1))) ∧
@@ -556,11 +589,11 @@ private theorem exists_cut_sum_finrank_sublevelPair :
   h.exists_cut_sum_finrank_sublevelPair_eq_sum K (fun j ↦ bettiNumber K (S j))
     (h.finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass hn K hdim hK)
 
-/-- **The weak Morse–Bott inequalities.** Let the family `i j : S j → M` exhibit `f` as a
-Morse–Bott function on a compact boundaryless manifold, and let `K` be a field. Suppose that for
-each piece `S j` the negative normal bundle, relative to some smooth fibre metric, has rank `r j`
-and a Thom class with coefficients in `K`, as it does when it is oriented. Then
-`bₙ(M; K) ≤ ∑ b_{n - r j}(S j; K)`, the sum running over the pieces with `r j ≤ n`. -/
+/-- *The weak Morse–Bott inequalities.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
+Morse–Bott function on a compact boundaryless manifold, and let {lean}`K` be a field. Suppose that
+for each piece $`S j` the negative normal bundle, relative to some smooth fibre metric, has rank
+$`r j` and a Thom class with coefficients in {lean}`K`, as it does when it is oriented. Then
+$`b_n(M; K) \le \sum b_{n - r j}(S j; K)`, the sum running over the pieces with $`r j \le n`. -/
 theorem bettiNumber_le_sum_of_isThomClass (n : ℕ) :
     bettiNumber K M n ≤ ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) := by
   obtain ⟨s, hs, N, hs₀, hsN, hreg, hsum⟩ := h.exists_cut_sum_finrank_sublevelPair hn K hdim hK
@@ -568,12 +601,13 @@ theorem bettiNumber_le_sum_of_isThomClass (n : ℕ) :
   exact finrank_singularHomology_le_sum_sublevelPair_of_contMDiff (ModuleCat.of K K) h.contMDiff
     hs hs₀ hsN hreg n
 
-/-- **The strong Morse–Bott inequalities.** Let the family `i j : S j → M` exhibit `f` as a
-Morse–Bott function on a compact boundaryless manifold, and let `K` be a field. Suppose that for
-each piece `S j` the negative normal bundle, relative to some smooth fibre metric, has rank `r j`
-and a Thom class with coefficients in `K`, as it does when it is oriented. Write `bₖ = bₖ(M; K)`
-and `cₖ = ∑ b_{k - r j}(S j; K)` over the pieces with `r j ≤ k`, the coefficient of `tᵏ` in the
-Morse–Bott polynomial `∑ⱼ t^{r j} P_{S j}(t)`. Then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`. -/
+/-- *The strong Morse–Bott inequalities.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a
+Morse–Bott function on a compact boundaryless manifold, and let {lean}`K` be a field. Suppose that
+for each piece $`S j` the negative normal bundle, relative to some smooth fibre metric, has rank
+$`r j` and a Thom class with coefficients in {lean}`K`, as it does when it is oriented. Write
+$`b_k = b_k(M; K)` and $`c_k = \sum b_{k - r j}(S j; K)` over the pieces with $`r j \le k`, the
+coefficient of $`t^k` in the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) * bettiNumber K M k ≤
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) *
@@ -583,9 +617,10 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass (n : ℕ) :
     sum_range_neg_one_pow_mul_finrank_singularHomology_le_sum_sublevelPair_of_contMDiff
       (ModuleCat.of K K) h.contMDiff hs hs₀ hsN hreg n
 
-/-- **Euler's equality for a Morse–Bott function.** Under the hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`, for every
-`n` at least the dimension of `M`, `∑ₖ₌₀ⁿ (-1)ᵏ bₖ = ∑ₖ₌₀ⁿ (-1)ᵏ cₖ`. -/
+/-- *Euler's equality for a Morse–Bott function.* Under the hypotheses of
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`, for
+every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} (-1)^k b_k = \sum_{k=0}^{n} (-1)^k c_k`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k * bettiNumber K M k =
@@ -596,11 +631,12 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass {n : ℕ}
     sum_range_neg_one_pow_mul_finrank_singularHomology_eq_sum_sublevelPair_of_contMDiff
       (ModuleCat.of K K) h.contMDiff hs hs₀ hsN hreg hdimn
 
-/-- **The Morse–Bott polynomial identity.** Under the hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`, for every
-`n` at least the dimension of `M`, `∑ₖ₌₀ⁿ cₖ tᵏ = ∑ₖ₌₀ⁿ bₖ tᵏ + (1 + t) Q(t)` for a polynomial `Q`
-with natural number coefficients: the Morse–Bott polynomial `∑ⱼ t^{r j} P_{S j}(t)` exceeds the
-Poincaré polynomial of `M` by `(1 + t) Q(t)`. -/
+/-- *The Morse–Bott polynomial identity.* Under the hypotheses of
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass`, for
+every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} c_k t^k = \sum_{k=0}^{n} b_k t^k + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients: the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)` exceeds the Poincaré
+polynomial of {lean}`M` by $`(1 + t) Q(t)`. -/
 theorem exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∃ Q : ℕ[X], ∑ k ∈ Finset.range (n + 1),
@@ -622,9 +658,9 @@ variable (heven : ∀ j, Even (r j)) (hodd : ∀ j m, Odd m → bettiNumber K (S
 
 include heven hodd
 
-/-- If every piece `S j` of a Morse–Bott family has even index `r j` and vanishing odd Betti numbers
-over `K`, then the Morse–Bott count `cₖ = ∑ b_{k - r j}(S j; K)`, over the pieces of index at most
-`k`, vanishes for every odd `k`. -/
+/-- If every piece $`S j` of a Morse–Bott family has even index $`r j` and vanishing odd Betti
+numbers over {lean}`K`, then the Morse–Bott count $`c_k = \sum b_{k - r j}(S j; K)`, over the pieces
+of index at most {lean}`k`, vanishes for every odd {lean}`k`. -/
 private theorem sum_bettiNumber_eq_zero_of_odd {k : ℕ} (hk : Odd k) :
     ∑ p with r p ≤ k, bettiNumber K (S p) (k - r p) = 0 := by
   rw [← finsum_mem_coe_finset]
@@ -632,8 +668,9 @@ private theorem sum_bettiNumber_eq_zero_of_odd {k : ℕ} (hk : Odd k) :
     finsum_bettiNumber_eq_zero_of_odd (p := fun _ ↦ True) K (fun j _ ↦ heven j)
       (fun j _ ↦ hodd j) hk
 
-/-- If every piece `S j` of a Morse–Bott family has even index `r j` and vanishing odd Betti numbers
-over `K`, then of any two consecutive Morse–Bott counts `cₖ` and `cₖ₊₁` one vanishes. -/
+/-- If every piece $`S j` of a Morse–Bott family has even index $`r j` and vanishing odd Betti
+numbers over {lean}`K`, then of any two consecutive Morse–Bott counts $`c_k` and $`c_{k+1}` one
+vanishes. -/
 private theorem sum_bettiNumber_eq_zero_or_eq_zero_of_even (k : ℕ) :
     ∑ p with r p ≤ k, bettiNumber K (S p) (k - r p) = 0 ∨
       ∑ p with r p ≤ k + 1, bettiNumber K (S p) (k + 1 - r p) = 0 := by
@@ -677,12 +714,13 @@ private theorem exists_isThomClass_of_two_eq_zero (j : ι) :
   hN.exists_isThomClass_negativeNormalSpace_of_two_eq_zero hn h.contMDiff _ (hr j) K h2
 
 open scoped Classical in
-/-- **The homology in characteristic two of a critical band of a Morse–Bott function.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the
-piece `S j` having index `r j`, and let `K` be a field of characteristic two, such as `ZMod 2`. Let
-`a < c < b` be such that `c` is the only critical value of `f` in `[a, b]`. Then
-`dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ b_{n - r j}(S j; K)`, the sum running over the pieces on the
-level `f = c` of index at most `n`. If `c` is not a critical value, the sum is empty. -/
+/-- *The homology in characteristic two of a critical band of a Morse–Bott function.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` having index $`r j`, and let {lean}`K` be a field of characteristic two, such as
+{lean}`ZMod 2`. Let $`a < c < b` be such that {lean}`c` is the only critical value of {lean}`f` in
+$`[a, b]`. Then $`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum b_{n - r j}(S j; K)`, the sum running
+over the pieces on the level $`f = c` of index at most {lean}`n`. If {lean}`c` is not a critical
+value, the sum is empty. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum {a b c : ℝ} (hac : a < c) (hcb : c < b)
     (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) (n : ℕ) :
     finrank K ((sublevelPair f (hac.trans hcb).le).singularHomology (ModuleCat.of K K) n :
@@ -692,21 +730,22 @@ theorem finrank_singularHomology_sublevelPair_eq_sum {a b c : ℝ} (hac : a < c)
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_two_eq_zero _ K h2 hr) hac
     hcb hcrit n
 
-/-- **The weak Morse–Bott inequalities in characteristic two.** Let the family `i j : S j → M`
-exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece `S j` having
-index `r j`, and let `K` be a field of characteristic two, such as `ZMod 2`. Then
-`bₙ(M; K) ≤ ∑ b_{n - r j}(S j; K)`, the sum running over the pieces of index at most `n`. -/
+/-- *The weak Morse–Bott inequalities in characteristic two.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold, the piece $`S j`
+having index $`r j`, and let {lean}`K` be a field of characteristic two, such as {lean}`ZMod 2`.
+Then $`b_n(M; K) \le \sum b_{n - r j}(S j; K)`, the sum running over the pieces of index at most
+{lean}`n`. -/
 theorem bettiNumber_le_sum (n : ℕ) :
     bettiNumber K M n ≤ ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
   h.bettiNumber_le_sum_of_isThomClass (by simp) K (fun _ ↦ finrank_euclideanSpace_fin)
     (h.exists_isThomClass_of_two_eq_zero _ K h2 hr) n
 
-/-- **The strong Morse–Bott inequalities in characteristic two.** Let the family `i j : S j → M`
-exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece `S j` having
-index `r j`, and let `K` be a field of characteristic two, such as `ZMod 2`. Write
-`bₖ = bₖ(M; K)` and `cₖ = ∑ b_{k - r j}(S j; K)` over the pieces of index at most `k`, the
-coefficient of `tᵏ` in the Morse–Bott polynomial `∑ⱼ t^{r j} P_{S j}(t)`. Then
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`. -/
+/-- *The strong Morse–Bott inequalities in characteristic two.* Let the family $`i j : S j \to M`
+exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold, the piece $`S j`
+having index $`r j`, and let {lean}`K` be a field of characteristic two, such as {lean}`ZMod 2`.
+Write $`b_k = b_k(M; K)` and $`c_k = \sum b_{k - r j}(S j; K)` over the pieces of index at most
+$`k`, the coefficient of $`t^k` in the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) * bettiNumber K M k ≤
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) *
@@ -714,9 +753,9 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum (n : ℕ) :
   h.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass (by simp) K
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_two_eq_zero _ K h2 hr) n
 
-/-- **Euler's equality for a Morse–Bott function in characteristic two.** Under the hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, for every `n` at least the
-dimension of `M`, `∑ₖ₌₀ⁿ (-1)ᵏ bₖ = ∑ₖ₌₀ⁿ (-1)ᵏ cₖ`. -/
+/-- *Euler's equality for a Morse–Bott function in characteristic two.* Under the hypotheses of
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, for every {lean}`n`
+at least the dimension of {lean}`M`, $`\sum_{k=0}^{n} (-1)^k b_k = \sum_{k=0}^{n} (-1)^k c_k`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum {n : ℕ} (hdimn : finrank ℝ E ≤ n) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k * bettiNumber K M k =
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k *
@@ -724,11 +763,12 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum {n : ℕ} (hdimn : finrank 
   h.sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass (by simp) K
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_two_eq_zero _ K h2 hr) hdimn
 
-/-- **The Morse–Bott polynomial identity in characteristic two.** Under the hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, for every `n` at least the
-dimension of `M`, `∑ₖ₌₀ⁿ cₖ tᵏ = ∑ₖ₌₀ⁿ bₖ tᵏ + (1 + t) Q(t)` for a polynomial `Q` with natural
-number coefficients: the Morse–Bott polynomial `∑ⱼ t^{r j} P_{S j}(t)` exceeds the Poincaré
-polynomial of `M` by `(1 + t) Q(t)`. -/
+/-- *The Morse–Bott polynomial identity in characteristic two.* Under the hypotheses of
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, for every {lean}`n`
+at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} c_k t^k = \sum_{k=0}^{n} b_k t^k + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients: the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)` exceeds the Poincaré
+polynomial of {lean}`M` by $`(1 + t) Q(t)`. -/
 theorem exists_sum_range_monomial_sum_eq_add_mul {n : ℕ} (hdimn : finrank ℝ E ≤ n) :
     ∃ Q : ℕ[X], ∑ k ∈ Finset.range (n + 1),
         monomial k (∑ p with r p ≤ k, bettiNumber K (S p) (k - r p)) =
@@ -736,11 +776,11 @@ theorem exists_sum_range_monomial_sum_eq_add_mul {n : ℕ} (hdimn : finrank ℝ 
   h.exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass (by simp) K
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_two_eq_zero _ K h2 hr) hdimn
 
-/-- **The lacunary principle for a Morse–Bott function in characteristic two.** Under the
-hypotheses of `TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, write
-`cₖ = ∑ b_{k - r j}(S j; K)` over the pieces of index at most `k`. If of any two consecutive counts
-`cₖ` and `cₖ₊₁` one vanishes, then `bₙ(M; K) = cₙ` for every `n`: the Morse–Bott function is
-perfect over `K`. -/
+/-- *The lacunary principle for a Morse–Bott function in characteristic two.* Under the hypotheses
+of {name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum`, write
+$`c_k = \sum b_{k - r j}(S j; K)` over the pieces of index at most $`k`. If of any two consecutive
+counts $`c_k` and $`c_{k+1}` one vanishes, then $`b_n(M; K) = c_n` for every {lean}`n`: the
+Morse–Bott function is perfect over {lean}`K`. -/
 theorem bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero
     (hlac : ∀ k, ∑ p with r p ≤ k, bettiNumber K (S p) (k - r p) = 0 ∨
       ∑ p with r p ≤ k + 1, bettiNumber K (S p) (k + 1 - r p) = 0) (n : ℕ) :
@@ -748,11 +788,12 @@ theorem bettiNumber_eq_sum_of_forall_eq_zero_or_eq_zero
   congrFun (eq_of_forall_sum_range_neg_one_pow_mul_le
     (h.sum_range_neg_one_pow_mul_bettiNumber_le_sum K h2 hr) hlac) n
 
-/-- **A Morse–Bott function with pieces of even index is perfect in characteristic two.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the
-piece `S j` having even index `r j`, and let `K` be a field of characteristic two, such as
-`ZMod 2`. If the odd Betti numbers of every piece over `K` vanish, then
-`bₙ(M; K) = ∑ b_{n - r j}(S j; K)`, the sum running over the pieces of index at most `n`. -/
+/-- *A Morse–Bott function with pieces of even index is perfect in characteristic two.* Let the
+family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless
+manifold, the piece $`S j` having even index $`r j`, and let {lean}`K` be a field of characteristic
+two, such as {lean}`ZMod 2`. If the odd Betti numbers of every piece over {lean}`K` vanish, then
+$`b_n(M; K) = \sum b_{n - r j}(S j; K)`, the sum running over the pieces of index at most {lean}`n`.
+-/
 theorem bettiNumber_eq_sum_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) (n : ℕ) :
     bettiNumber K M n = ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
@@ -760,10 +801,10 @@ theorem bettiNumber_eq_sum_of_even (heven : ∀ j, Even (r j))
     (sum_bettiNumber_eq_zero_or_eq_zero_of_even K heven hodd) n
 
 omit [Fintype ι] in
-/-- **Odd Betti numbers in characteristic two vanish for pieces of even index.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece
-`S j` having even index `r j`, and let `K` be a field of characteristic two. If the odd Betti
-numbers of every piece over `K` vanish, so do those of `M`. -/
+/-- *Odd Betti numbers in characteristic two vanish for pieces of even index.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` having even index $`r j`, and let {lean}`K` be a field of characteristic two. If
+the odd Betti numbers of every piece over {lean}`K` vanish, so do those of {lean}`M`. -/
 theorem bettiNumber_eq_zero_of_odd_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) {n : ℕ} (hn' : Odd n) :
     bettiNumber K M n = 0 := by
@@ -791,13 +832,14 @@ variable (hdim : ∀ j, finrank ℝ (P j) = finrank ℝ E - finrank ℝ (E' j))
 include h o
 
 open scoped Classical in
-/-- **The homology of a critical band of a Morse–Bott function with oriented negative normal
-bundles.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact
-boundaryless manifold, the piece `S j` having index `r j`, let `g j` be smooth fibre metrics on the
-normal bundles of the pieces, and suppose that the negative normal bundle of every piece relative
-to `g j` is oriented. Let `K` be any field, such as `ℚ`. Let `a < c < b` be such that `c` is the
-only critical value of `f` in `[a, b]`. Then `dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ b_{n - r j}(S j; K)`,
-the sum running over the pieces on the level `f = c` of index at most `n`. -/
+/-- *The homology of a critical band of a Morse–Bott function with oriented negative normal
+bundles.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact
+boundaryless manifold, the piece $`S j` having index $`r j`, let $`g j` be smooth fibre metrics on
+the normal bundles of the pieces, and suppose that the negative normal bundle of every piece
+relative to $`g j` is oriented. Let {lean}`K` be any field, such as $`\mathbb{Q}`. Let $`a < c < b`
+be such that {lean}`c` is the only critical value of {lean}`f` in $`[a, b]`. Then
+$`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum b_{n - r j}(S j; K)`, the sum running over the pieces
+on the level $`f = c` of index at most {lean}`n`. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum_of_orientation {a b c : ℝ} (hac : a < c)
     (hcb : c < b) (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) (n : ℕ) :
     finrank K ((sublevelPair f (hac.trans hcb).le).singularHomology (ModuleCat.of K K) n :
@@ -806,24 +848,26 @@ theorem finrank_singularHomology_sublevelPair_eq_sum_of_orientation {a b c : ℝ
   h.finrank_singularHomology_sublevelPair_eq_sum_of_isThomClass hn K hdim
     (h.exists_isThomClass_of_orientation hn K hdim g hr o) hac hcb hcrit n
 
-/-- **The weak Morse–Bott inequalities with oriented negative normal bundles.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece
-`S j` having index `r j`, let `g j` be smooth fibre metrics on the normal bundles of the pieces,
-and suppose that the negative normal bundle of every piece relative to `g j` is oriented. Then for
-every field `K`, such as `ℚ`, `bₙ(M; K) ≤ ∑ b_{n - r j}(S j; K)`, the sum running over the pieces
-of index at most `n`. -/
+/-- *The weak Morse–Bott inequalities with oriented negative normal bundles.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` having index $`r j`, let $`g j` be smooth fibre metrics on the normal bundles of
+the pieces, and suppose that the negative normal bundle of every piece relative to $`g j` is
+oriented. Then for every field {lean}`K`, such as $`\mathbb{Q}`,
+$`b_n(M; K) \le \sum b_{n - r j}(S j; K)`, the sum running over the pieces of index at most
+{lean}`n`. -/
 theorem bettiNumber_le_sum_of_orientation (n : ℕ) :
     bettiNumber K M n ≤ ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
   h.bettiNumber_le_sum_of_isThomClass hn K hdim
     (h.exists_isThomClass_of_orientation hn K hdim g hr o) n
 
-/-- **The strong Morse–Bott inequalities with oriented negative normal bundles.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece
-`S j` having index `r j`, let `g j` be smooth fibre metrics on the normal bundles of the pieces,
-and suppose that the negative normal bundle of every piece relative to `g j` is oriented. Let `K`
-be any field, such as `ℚ`. Write `bₖ = bₖ(M; K)` and `cₖ = ∑ b_{k - r j}(S j; K)` over the pieces
-of index at most `k`, the coefficient of `tᵏ` in the Morse–Bott polynomial
-`∑ⱼ t^{r j} P_{S j}(t)`. Then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`. -/
+/-- *The strong Morse–Bott inequalities with oriented negative normal bundles.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` having index $`r j`, let $`g j` be smooth fibre metrics on the normal bundles of
+the pieces, and suppose that the negative normal bundle of every piece relative to $`g j` is
+oriented. Let {lean}`K` be any field, such as $`\mathbb{Q}`. Write $`b_k = b_k(M; K)` and
+$`c_k = \sum b_{k - r j}(S j; K)` over the pieces of index at most $`k`, the coefficient of $`t^k`
+in the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) * bettiNumber K M k ≤
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) *
@@ -831,10 +875,11 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation (n : ℕ) :
   h.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass hn K hdim
     (h.exists_isThomClass_of_orientation hn K hdim g hr o) n
 
-/-- **Euler's equality for a Morse–Bott function with oriented negative normal bundles.** Under the
+/-- *Euler's equality for a Morse–Bott function with oriented negative normal bundles.* Under the
 hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`, for every
-`n` at least the dimension of `M`, `∑ₖ₌₀ⁿ (-1)ᵏ bₖ = ∑ₖ₌₀ⁿ (-1)ᵏ cₖ`. -/
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`, for
+every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} (-1)^k b_k = \sum_{k=0}^{n} (-1)^k c_k`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_orientation {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k * bettiNumber K M k =
@@ -843,12 +888,12 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_orientation {n : ℕ}
   h.sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_isThomClass hn K hdim
     (h.exists_isThomClass_of_orientation hn K hdim g hr o) hdimn
 
-/-- **The Morse–Bott polynomial identity with oriented negative normal bundles.** Under the
-hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`, for every
-`n` at least the dimension of `M`, `∑ₖ₌₀ⁿ cₖ tᵏ = ∑ₖ₌₀ⁿ bₖ tᵏ + (1 + t) Q(t)` for a polynomial `Q`
-with natural number coefficients: over every field, the Morse–Bott polynomial
-`∑ⱼ t^{r j} P_{S j}(t)` exceeds the Poincaré polynomial of `M` by `(1 + t) Q(t)`. -/
+/-- *The Morse–Bott polynomial identity with oriented negative normal bundles.* Under the hypotheses
+of {name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_orientation`,
+for every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} c_k t^k = \sum_{k=0}^{n} b_k t^k + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients: over every field, the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)`
+exceeds the Poincaré polynomial of {lean}`M` by $`(1 + t) Q(t)`. -/
 theorem exists_sum_range_monomial_sum_eq_add_mul_of_orientation {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∃ Q : ℕ[X], ∑ k ∈ Finset.range (n + 1),
@@ -857,13 +902,13 @@ theorem exists_sum_range_monomial_sum_eq_add_mul_of_orientation {n : ℕ}
   h.exists_sum_range_monomial_sum_eq_add_mul_of_isThomClass hn K hdim
     (h.exists_isThomClass_of_orientation hn K hdim g hr o) hdimn
 
-/-- **A Morse–Bott function with oriented negative normal bundles and pieces of even index is
-perfect.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact
-boundaryless manifold, the piece `S j` having even index `r j`, let `g j` be smooth fibre metrics on
-the normal bundles of the pieces, and suppose that the negative normal bundle of every piece
-relative to `g j` is oriented. Let `K` be any field, such as `ℚ`. If the odd Betti numbers of every
-piece over `K` vanish, then `bₙ(M; K) = ∑ b_{n - r j}(S j; K)`, the sum running over the pieces of
-index at most `n`. -/
+/-- *A Morse–Bott function with oriented negative normal bundles and pieces of even index is
+perfect.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact
+boundaryless manifold, the piece $`S j` having even index $`r j`, let $`g j` be smooth fibre metrics
+on the normal bundles of the pieces, and suppose that the negative normal bundle of every piece
+relative to $`g j` is oriented. Let {lean}`K` be any field, such as $`\mathbb{Q}`. If the odd Betti
+numbers of every piece over {lean}`K` vanish, then $`b_n(M; K) = \sum b_{n - r j}(S j; K)`, the sum
+running over the pieces of index at most {lean}`n`. -/
 theorem bettiNumber_eq_sum_of_orientation_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) (n : ℕ) :
     bettiNumber K M n = ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
@@ -872,11 +917,11 @@ theorem bettiNumber_eq_sum_of_orientation_of_even (heven : ∀ j, Even (r j))
     (sum_bettiNumber_eq_zero_or_eq_zero_of_even K heven hodd)) n
 
 omit [Fintype ι] in
-/-- **Odd Betti numbers vanish for oriented negative normal bundles and pieces of even index.**
-Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless
-manifold, the piece `S j` having even index `r j`, and suppose that the negative normal bundle of
-every piece relative to smooth fibre metrics `g j` is oriented. Let `K` be any field. If the odd
-Betti numbers of every piece over `K` vanish, so do those of `M`. -/
+/-- *Odd Betti numbers vanish for oriented negative normal bundles and pieces of even index.* Let
+the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless
+manifold, the piece $`S j` having even index $`r j`, and suppose that the negative normal bundle of
+every piece relative to smooth fibre metrics $`g j` is oriented. Let {lean}`K` be any field. If the
+odd Betti numbers of every piece over {lean}`K` vanish, so do those of {lean}`M`. -/
 theorem bettiNumber_eq_zero_of_odd_of_orientation_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) {n : ℕ} (hn' : Odd n) :
     bettiNumber K M n = 0 := by
@@ -926,12 +971,13 @@ private theorem exists_isThomClass_of_simplyConnectedSpace (j : ι) :
     (hN.hasNegativeNormalThomClass_of_simplyConnectedSpace hn h.contMDiff hdim g (hr j) K)⟩
 
 open scoped Classical in
-/-- **The homology of a critical band of a Morse–Bott function with simply connected critical
-submanifolds.** Let the family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact
-boundaryless manifold, the piece `S j` being simply connected of index `r j`, and let `K` be any
-field, such as `ℚ`. Let `a < c < b` be such that `c` is the only critical value of `f` in `[a, b]`.
-Then `dim Hₙ({f ≤ b}, {f ≤ a}; K) = ∑ b_{n - r j}(S j; K)`, the sum running over the pieces on the
-level `f = c` of index at most `n`. -/
+/-- *The homology of a critical band of a Morse–Bott function with simply connected critical
+submanifolds.* Let the family $`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a
+compact boundaryless manifold, the piece $`S j` being simply connected of index $`r j`, and let
+{lean}`K` be any field, such as $`\mathbb{Q}`. Let $`a < c < b` be such that {lean}`c` is the only
+critical value of {lean}`f` in $`[a, b]`. Then
+$`\dim H_n(\{f \le b\}, \{f \le a\}; K) = \sum b_{n - r j}(S j; K)`, the sum running over the pieces
+on the level $`f = c` of index at most {lean}`n`. -/
 theorem finrank_singularHomology_sublevelPair_eq_sum_of_simplyConnectedSpace {a b c : ℝ}
     (hac : a < c) (hcb : c < b) (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c)
     (n : ℕ) :
@@ -942,21 +988,23 @@ theorem finrank_singularHomology_sublevelPair_eq_sum_of_simplyConnectedSpace {a 
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_simplyConnectedSpace _ K hr)
     hac hcb hcrit n
 
-/-- **The weak Morse–Bott inequalities with simply connected critical submanifolds.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the
-piece `S j` being simply connected of index `r j`. Then for every field `K`, such as `ℚ`,
-`bₙ(M; K) ≤ ∑ b_{n - r j}(S j; K)`, the sum running over the pieces of index at most `n`. -/
+/-- *The weak Morse–Bott inequalities with simply connected critical submanifolds.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` being simply connected of index $`r j`. Then for every field {lean}`K`, such as
+$`\mathbb{Q}`, $`b_n(M; K) \le \sum b_{n - r j}(S j; K)`, the sum running over the pieces of index
+at most {lean}`n`. -/
 theorem bettiNumber_le_sum_of_simplyConnectedSpace (n : ℕ) :
     bettiNumber K M n ≤ ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
   h.bettiNumber_le_sum_of_isThomClass (by simp) K (fun _ ↦ finrank_euclideanSpace_fin)
     (h.exists_isThomClass_of_simplyConnectedSpace _ K hr) n
 
-/-- **The strong Morse–Bott inequalities with simply connected critical submanifolds.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the
-piece `S j` being simply connected of index `r j`, and let `K` be any field, such as `ℚ`. Write
-`bₖ = bₖ(M; K)` and `cₖ = ∑ b_{k - r j}(S j; K)` over the pieces of index at most `k`, the
-coefficient of `tᵏ` in the Morse–Bott polynomial `∑ⱼ t^{r j} P_{S j}(t)`. Then
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ cₙ - cₙ₋₁ + ⋯ ± c₀`. -/
+/-- *The strong Morse–Bott inequalities with simply connected critical submanifolds.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` being simply connected of index $`r j`, and let {lean}`K` be any field, such as
+$`\mathbb{Q}`. Write $`b_k = b_k(M; K)` and $`c_k = \sum b_{k - r j}(S j; K)` over the pieces of
+index at most $`k`, the coefficient of $`t^k` in the Morse–Bott polynomial
+$`\sum_j t^{r j} P_{S j}(t)`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le c_n - c_{n-1} + \cdots \pm c_0`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) * bettiNumber K M k ≤
       ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - k) *
@@ -964,10 +1012,11 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace (n 
   h.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_isThomClass (by simp) K
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_simplyConnectedSpace _ K hr) n
 
-/-- **Euler's equality for a Morse–Bott function with simply connected critical submanifolds.**
-Under the hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
-for every `n` at least the dimension of `M`, `∑ₖ₌₀ⁿ (-1)ᵏ bₖ = ∑ₖ₌₀ⁿ (-1)ᵏ cₖ`. -/
+/-- *Euler's equality for a Morse–Bott function with simply connected critical submanifolds.* Under
+the hypotheses of
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
+for every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} (-1)^k b_k = \sum_{k=0}^{n} (-1)^k c_k`. -/
 theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_simplyConnectedSpace {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∑ k ∈ Finset.range (n + 1), (-1 : ℤ) ^ k * bettiNumber K M k =
@@ -977,12 +1026,13 @@ theorem sum_range_neg_one_pow_mul_bettiNumber_eq_sum_of_simplyConnectedSpace {n 
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_simplyConnectedSpace _ K hr)
     hdimn
 
-/-- **The Morse–Bott polynomial identity with simply connected critical submanifolds.** Under the
+/-- *The Morse–Bott polynomial identity with simply connected critical submanifolds.* Under the
 hypotheses of
-`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
-for every `n` at least the dimension of `M`, `∑ₖ₌₀ⁿ cₖ tᵏ = ∑ₖ₌₀ⁿ bₖ tᵏ + (1 + t) Q(t)` for a
-polynomial `Q` with natural number coefficients: over every field, the Morse–Bott polynomial
-`∑ⱼ t^{r j} P_{S j}(t)` exceeds the Poincaré polynomial of `M` by `(1 + t) Q(t)`. -/
+{name}`TauCeti.IsMorseBottFamily.sum_range_neg_one_pow_mul_bettiNumber_le_sum_of_simplyConnectedSpace`,
+for every {lean}`n` at least the dimension of {lean}`M`,
+$`\sum_{k=0}^{n} c_k t^k = \sum_{k=0}^{n} b_k t^k + (1 + t) Q(t)` for a polynomial $`Q` with natural
+number coefficients: over every field, the Morse–Bott polynomial $`\sum_j t^{r j} P_{S j}(t)`
+exceeds the Poincaré polynomial of {lean}`M` by $`(1 + t) Q(t)`. -/
 theorem exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace {n : ℕ}
     (hdimn : finrank ℝ E ≤ n) :
     ∃ Q : ℕ[X], ∑ k ∈ Finset.range (n + 1),
@@ -992,11 +1042,12 @@ theorem exists_sum_range_monomial_sum_eq_add_mul_of_simplyConnectedSpace {n : �
     (fun _ ↦ finrank_euclideanSpace_fin) (h.exists_isThomClass_of_simplyConnectedSpace _ K hr)
     hdimn
 
-/-- **A Morse–Bott function with simply connected pieces of even index is perfect.** Let the
-family `i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the
-piece `S j` being simply connected of even index `r j`, and let `K` be any field, such as `ℚ`. If
-the odd Betti numbers of every piece over `K` vanish, then `bₙ(M; K) = ∑ b_{n - r j}(S j; K)`, the
-sum running over the pieces of index at most `n`. -/
+/-- *A Morse–Bott function with simply connected pieces of even index is perfect.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` being simply connected of even index $`r j`, and let {lean}`K` be any field, such
+as $`\mathbb{Q}`. If the odd Betti numbers of every piece over {lean}`K` vanish, then
+$`b_n(M; K) = \sum b_{n - r j}(S j; K)`, the sum running over the pieces of index at most {lean}`n`.
+-/
 theorem bettiNumber_eq_sum_of_simplyConnectedSpace_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) (n : ℕ) :
     bettiNumber K M n = ∑ p with r p ≤ n, bettiNumber K (S p) (n - r p) :=
@@ -1005,10 +1056,10 @@ theorem bettiNumber_eq_sum_of_simplyConnectedSpace_of_even (heven : ∀ j, Even 
     (sum_bettiNumber_eq_zero_or_eq_zero_of_even K heven hodd)) n
 
 omit [Fintype ι] in
-/-- **Odd Betti numbers vanish for simply connected pieces of even index.** Let the family
-`i j : S j → M` exhibit `f` as a Morse–Bott function on a compact boundaryless manifold, the piece
-`S j` being simply connected of even index `r j`, and let `K` be any field. If the odd Betti
-numbers of every piece over `K` vanish, so do those of `M`. -/
+/-- *Odd Betti numbers vanish for simply connected pieces of even index.* Let the family
+$`i j : S j \to M` exhibit {lean}`f` as a Morse–Bott function on a compact boundaryless manifold,
+the piece $`S j` being simply connected of even index $`r j`, and let {lean}`K` be any field. If the
+odd Betti numbers of every piece over {lean}`K` vanish, so do those of {lean}`M`. -/
 theorem bettiNumber_eq_zero_of_odd_of_simplyConnectedSpace_of_even (heven : ∀ j, Even (r j))
     (hodd : ∀ j m, Odd m → bettiNumber K (S j) m = 0) {n : ℕ} (hn' : Odd n) :
     bettiNumber K M n = 0 := by

@@ -8,13 +8,17 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the exponential of a function on a manifold
 
-For a real function `g` on a manifold, differentiable at `x`, the chain rule gives
-`d(e^g)_x = e^{g x} dg_x` (`TauCeti.mvfderiv_exp`). This is the manifold analogue of
-Mathlib's `fderiv_exp`; it computes `X(e^φ) = e^φ X(φ)` for weighted densities `e^φ dV`.
+For a real function $`g` on a manifold, differentiable at $`x`, the chain rule gives
+$`d(e^g)_x = e^{g x} dg_x` ({forward}`TauCeti.mvfderiv_exp`). This is the manifold analogue of
+Mathlib's {name}`fderiv_exp`; it computes $`X(e^{\varphi}) = e^{\varphi} X(\varphi)` for weighted
+densities $`e^{\varphi} \, dV`.
 -/
 
 public section
@@ -27,8 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The chain rule for the exponential.** For a real function `g` differentiable at `x`, the
-derivative of `e^g` at `x` is `e^{g x} dg_x`. -/
+/-- *The chain rule for the exponential.* For a real function {lean}`g` differentiable at {lean}`x`,
+the derivative of $`e^g` at {lean}`x` is $`e^{g x} dg_x`. -/
 theorem mvfderiv_exp {g : M → ℝ} {x : M} (hg : MDifferentiableAt I 𝓘(ℝ) g x) :
     mvfderiv I (fun y ↦ Real.exp (g y)) x = Real.exp (g x) • mvfderiv I g x := by
   rw [← Function.comp_def, mvfderiv_scalar_comp hg Real.differentiable_exp.differentiableAt,

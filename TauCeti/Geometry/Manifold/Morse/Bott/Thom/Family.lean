@@ -8,30 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Bott.DiscBundle
 public import TauCeti.Geometry.Manifold.Morse.Bott.Thom.CharacteristicMap
 public import TauCeti.Topology.VectorBundle.Thom.Attachment.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic maps of several Morse–Bott submanifolds on one level
 
-Let `i j : S j → M`, for `j` in a finite index type, be compact nondegenerate critical
-submanifolds with pairwise disjoint images of a smooth function `f` on a Hausdorff,
-finite-dimensional, boundaryless manifold, all on the level `f = c`, with Morse index `r j` along
-`i j`. Choose a smooth fibre metric `g j` on the normal bundle of `i j` and any Morse–Bott normal
-form `Θ j` of `f` along `i j`: a smooth partial diffeomorphism from the total space of the normal
-bundle to `M`, defined on the zero section and sending it to `i j`, with
-`f (Θ j v) = c + ½ Hessₛ (v, v)` on its source. For `ε > 0` the characteristic map of `Θ j`
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`) is a map of pairs
-`(D_ε(ν⁻ j), S_ε(ν⁻ j)) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` from the disc-sphere pair of the negative
-normal bundle `ν⁻ j` of `i j`.
+Let $`i j : S j \to M`, for $`j` in a finite index type, be compact nondegenerate critical
+submanifolds with pairwise disjoint images of a smooth function $`f` on a Hausdorff,
+finite-dimensional, boundaryless manifold, all on the level $`f = c`, with Morse index $`r j` along
+$`i j`. Choose a smooth fibre metric $`g j` on the normal bundle of $`i j` and any Morse–Bott normal
+form $`\Theta j` of $`f` along $`i j`: a smooth partial diffeomorphism from the total space of the
+normal bundle to $`M`, defined on the zero section and sending it to $`i j`, with
+$`f(\Theta j(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source. For
+$`\varepsilon > 0` the characteristic map of $`\Theta j`
+({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscCharacteristicMap`) is a map of
+pairs
+$`(D_{\varepsilon}(\nu^- j), S_{\varepsilon}(\nu^- j)) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+from the disc-sphere pair of the negative normal bundle $`\nu^- j` of $`i j`.
 
-This file proves that for all small `ε` with the band `f⁻¹[c - ε, c + ε]` compact and all its
-critical points on the submanifolds, these characteristic maps together induce isomorphisms
+This file proves that for all small $`\varepsilon` with the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and all its critical points on the submanifolds,
+these characteristic maps together induce isomorphisms
 
-`⨁ j, Hₙ(D_ε(ν⁻ j), S_ε(ν⁻ j)) ≅ Hₙ({f ≤ c + ε}, {f ≤ c - ε})` and
-`Hⁿ({f ≤ c + ε}, {f ≤ c - ε}) ≅ ⨁ j, Hⁿ(D_ε(ν⁻ j), S_ε(ν⁻ j))`
+$`\bigoplus_j H_n(D_{\varepsilon}(\nu^- j), S_{\varepsilon}(\nu^- j)) \cong H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+and
+$`H^n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}) \cong \bigoplus_j H^n(D_{\varepsilon}(\nu^- j), S_{\varepsilon}(\nu^- j))`
 
 on relative singular homology and cohomology, with arbitrary coefficients, in every degree. For a
-single submanifold this is `exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`, in
-the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
+single submanifold this is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Thom.Pair")}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_isIso_singularHomologyMap_negativeDiscCharacteristicMap`,
+in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
 
 The normal forms are arbitrary, so the decomposition of the relative homology across the level
 is given by explicit maps, one for each critical submanifold, read through any choice of normal
@@ -40,27 +48,27 @@ carrying the normal forms of one function to normal forms of another, or between
 normal forms of the same function.
 
 The proof attaches the negative disc bundles through the normal forms
-(`exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm`, in the namespace
-`TauCeti.SmoothEmbedding`), reads the characteristic maps with values in the attached space
-(`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscAttachingMap`) and applies the
-decomposition of a finite disc-bundle attachment inside a strong deformation retract
-(`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles` and
-`TauCeti.isIso_biproductLift_singularCohomologyMap_of_homotopyRel_attach_gaugeDiscBundles`).
+({name (full := TauCeti.SmoothEmbedding.exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm)}`exists_sublevel_union_iUnion_negativeDiscBundle_deformation_of_normalForm`,
+in the namespace {name}`TauCeti.SmoothEmbedding`), reads the characteristic maps with values in the
+attached space ({name}`TauCeti.SmoothEmbedding.IsCriticalSubmanifold.negativeDiscAttachingMap`) and
+applies the decomposition of a finite disc-bundle attachment inside a strong deformation retract
+({name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles` and
+{name}`TauCeti.isIso_biproductLift_singularCohomologyMap_of_homotopyRel_attach_gaugeDiscBundles`).
 
 ## Main results
 
-In the namespace `TauCeti.SmoothEmbedding`:
+In the namespace {name}`TauCeti.SmoothEmbedding`:
 
-* `exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`: the
-  characteristic maps of the normal forms induce
-  `⨁ j, Hₙ(D_ε(ν⁻ j), S_ε(ν⁻ j)) ≅ Hₙ({f ≤ c + ε}, {f ≤ c - ε})`.
-* `exists_isIso_biproductLift_singularCohomologyMap_negativeDiscCharacteristicMap`: the same in
-  cohomology.
+* {forward (full := TauCeti.SmoothEmbedding.exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap)}`exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`:
+  the characteristic maps of the normal forms induce
+  $`\bigoplus_j H_n(D_{\varepsilon}(\nu^- j), S_{\varepsilon}(\nu^- j)) \cong H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`.
+* {forward (full := TauCeti.SmoothEmbedding.exists_isIso_biproductLift_singularCohomologyMap_negativeDiscCharacteristicMap)}`exists_isIso_biproductLift_singularCohomologyMap_negativeDiscCharacteristicMap`:
+  the same in cohomology.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse theory: lecture notes*, 2006,
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse theory: lecture notes_, 2006,
   Theorem 15.4.
 -/
 
@@ -89,16 +97,18 @@ variable {E M : Type u} {H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ j, NormedAddCommGroup (P j)] [∀ j, NormedSpace ℝ (P j)] [∀ j, FiniteDimensional ℝ (P j)]
   {f : M → ℝ} {i : ∀ j, SmoothEmbedding (J j) I ∞ (S j) M} (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- Let `Θ j` be normal forms along finitely many compact Morse–Bott submanifolds whose negative
-disc bundles `D_ε j` lie in their sources and have pairwise disjoint images, and let `{f ≤ c + ε}`
-strong deformation retract onto `U = {f ≤ c - ε} ∪ ⋃ j, Θ j (D_ε j)`. Then the characteristic maps
-of the `Θ j` with values in `U` (`IsCriticalSubmanifold.negativeDiscAttachingMap`) satisfy the
-hypotheses of
-`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`: the
-gauges are fibre gauges, `{f ≤ c - ε}` is closed in `U`, the maps are closed embeddings of the disc
-bundles which meet `{f ≤ c - ε}` only along the sphere bundles, have pairwise disjoint images
-outside it and cover `U` together with it, and `U ⊆ {f ≤ c + ε}` carries the deformation. Followed
-by the inclusion of `U` into `{f ≤ c + ε}` they are the characteristic maps of the `Θ j`. -/
+/-- Let $`\Theta j` be normal forms along finitely many compact Morse–Bott submanifolds whose
+negative disc bundles $`D_{\varepsilon} j` lie in their sources and have pairwise disjoint images,
+and let $`\{f \le c + \varepsilon\}` strong deformation retract onto
+$`U = \{f \le c - \varepsilon\} \cup \bigcup_j \Theta j(D_{\varepsilon} j)`. Then the characteristic
+maps of the $`\Theta j` with values in $`U` ({name}`IsCriticalSubmanifold.negativeDiscAttachingMap`)
+satisfy the hypotheses of
+{name}`TauCeti.isIso_biproductDesc_singularHomologyMap_of_homotopyRel_attach_gaugeDiscBundles`: the
+gauges are fibre gauges, $`\{f \le c - \varepsilon\}` is closed in $`U`, the maps are closed
+embeddings of the disc bundles which meet $`\{f \le c - \varepsilon\}` only along the sphere
+bundles, have pairwise disjoint images outside it and cover $`U` together with it, and
+$`U \subseteq \{f \le c + \varepsilon\}` carries the deformation. Followed by the inclusion of $`U`
+into $`\{f \le c + \varepsilon\}` they are the characteristic maps of the $`\Theta j`. -/
 private theorem attach_negativeDiscAttachingMap [T2Space M] [∀ j, CompactSpace (S j)]
     (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     {c ε : ℝ} (hε : 0 < ε)
@@ -207,26 +217,30 @@ private theorem attach_negativeDiscAttachingMap [T2Space M] [∀ j, CompactSpace
     exact (h j).eq_negativeDiscCharacteristicMap hn _ _ hε _ _ _
       ((h j).coe_negativeDiscAttachingMap_fst_apply hn _ _ hε _ _ _ _)
 
-/-- **The characteristic maps of any Morse–Bott normal forms decompose the relative homology
-across a level of finitely many Morse–Bott submanifolds.** Let `i j : S j → M`, for `j` in a
-finite index type, be nondegenerate critical submanifolds of a smooth function `f` on a Hausdorff,
-finite-dimensional, boundaryless manifold, each modelled on its own space, with `S j` compact,
-pairwise disjoint images and Morse index `r j` at every point of `i j`. Let `g j` be a smooth
-fibre metric on the normal bundle of `i j`, and give the total space of the negative normal spaces
-relative to `g j`, labelled by any model fibre `F'' j`, the topology of a subspace of the normal
-bundle. Let `Θ j` be any smooth partial diffeomorphism from the total space of the normal bundle of
-`i j` to `M`, defined on the zero section and sending it to `i j`, which puts `f` in the Morse–Bott
-normal form `f (Θ j v) = c + ½ Hessₛ (v, v)` on its source.
+/-- *The characteristic maps of any Morse–Bott normal forms decompose the relative homology across a
+level of finitely many Morse–Bott submanifolds.* Let $`i j : S j \to M`, for $`j` in a finite index
+type, be nondegenerate critical submanifolds of a smooth function {lean}`f` on a Hausdorff,
+finite-dimensional, boundaryless manifold, each modelled on its own space, with $`S j` compact,
+pairwise disjoint images and Morse index $`r j` at every point of $`i j`. Let $`g j` be a smooth
+fibre metric on the normal bundle of $`i j`, and give the total space of the negative normal spaces
+relative to $`g j`, labelled by any model fibre $`F'' j`, the topology of a subspace of the normal
+bundle. Let $`\Theta j` be any smooth partial diffeomorphism from the total space of the normal
+bundle of $`i j` to {lean}`M`, defined on the zero section and sending it to $`i j`, which puts
+{lean}`f` in the Morse–Bott normal form
+$`f(\Theta j(v)) = c + \frac{1}{2} \operatorname{Hess}_s(v, v)` on its source.
 
-Then there is an `ε₀ > 0` with the following property. Let `0 < ε < ε₀` be such that the band
-`f⁻¹[c - ε, c + ε]` is compact and all its critical points lie on the submanifolds. Then each
-negative disc bundle `D_ε j` lies in the source of `Θ j`, and the characteristic maps
-`(D_ε j, S_ε j) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of the `Θ j`
-(`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) induce an isomorphism
-`⨁ j, Hₖ(D_ε j, S_ε j) ≅ Hₖ({f ≤ c + ε}, {f ≤ c - ε})` on relative singular homology, with
-coefficients in any abelian category with coproducts, in every degree. The label `F'' j` only
-names the total space, for instance `Fin (r j) → ℝ`, or a model fibre in the universe of `M` as
-the orientation-twisted homology of disc-sphere pairs requires. -/
+Then there is an $`\varepsilon_0 > 0` with the following property. Let
+$`0 < \varepsilon < \varepsilon_0` be such that the band $`f^{-1}[c - \varepsilon, c + \varepsilon]`
+is compact and all its critical points lie on the submanifolds. Then each negative disc bundle
+$`D_{\varepsilon} j` lies in the source of $`\Theta j`, and the characteristic maps
+$`(D_{\varepsilon} j, S_{\varepsilon} j) \to (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+of the $`\Theta j` ({name}`IsCriticalSubmanifold.negativeDiscCharacteristicMap`) induce an
+isomorphism
+$`\bigoplus_j H_k(D_{\varepsilon} j, S_{\varepsilon} j) \cong H_k(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+on relative singular homology, with coefficients in any abelian category with coproducts, in every
+degree. The label $`F'' j` only names the total space, for instance
+$`\operatorname{Fin}(r j) \to \mathbb{R}`, or a model fibre in the universe of {lean}`M` as the
+orientation-twisted homology of disc-sphere pairs requires. -/
 theorem exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap
     [T2Space M] [Finite ι] [∀ j, CompactSpace (S j)]
     (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}
@@ -299,13 +313,14 @@ theorem exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristi
   rw [← biproduct.map_desc, ← biproduct.mapIso_hom]
   infer_instance
 
-/-- **The characteristic maps of any Morse–Bott normal forms decompose the relative cohomology
-across a level of finitely many Morse–Bott submanifolds.** Under the hypotheses of
-`exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`, there is an
-`ε₀ > 0` such that for `0 < ε < ε₀` with the band `f⁻¹[c - ε, c + ε]` compact and all its
-critical points on the submanifolds, the characteristic maps of the `Θ j` induce an isomorphism
-`Hᵏ({f ≤ c + ε}, {f ≤ c - ε}) ≅ ⨁ j, Hᵏ(D_ε j, S_ε j)` on relative singular cohomology, with
-arbitrary coefficients, in every degree. -/
+/-- *The characteristic maps of any Morse–Bott normal forms decompose the relative cohomology across
+a level of finitely many Morse–Bott submanifolds.* Under the hypotheses of
+{name}`exists_isIso_biproductDesc_singularHomologyMap_negativeDiscCharacteristicMap`, there is an
+$`\varepsilon_0 > 0` such that for $`0 < \varepsilon < \varepsilon_0` with the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` compact and all its critical points on the submanifolds,
+the characteristic maps of the $`\Theta j` induce an isomorphism
+$`H^k(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}) \cong \bigoplus_j H^k(D_{\varepsilon} j, S_{\varepsilon} j)`
+on relative singular cohomology, with arbitrary coefficients, in every degree. -/
 theorem exists_isIso_biproductLift_singularCohomologyMap_negativeDiscCharacteristicMap
     [T2Space M] [Finite ι] [∀ j, CompactSpace (S j)]
     (h : ∀ j, (i j).IsNondegenerateCriticalSubmanifold f) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) {c : ℝ}

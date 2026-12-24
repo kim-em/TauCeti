@@ -19,94 +19,104 @@ import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.MeasureTheory.Integral.ComapSubtype
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
 import TauCeti.Topology.OpenPartialHomeomorph.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measures with a smooth positive density on a manifold
 
-A measure `μ` on a manifold `M` modelled on a real normed space `E` has a **smooth positive
-density** when in every chart `e` of the maximal smooth atlas it is `ρ(y) dy` for a function `ρ`
-smooth and positive on the chart target (`TauCeti.HasSmoothPositiveDensity`): the integral against
-`μ` of a continuous complex-valued function `f` with compact support in the chart source is
-`∫_{e.target} ρ(y) f(e⁻¹ y) dy`. Here `dy` is the measure `volume` of the `MeasureSpace E`
-instance on the model space, which is Lebesgue measure for `CoordinateSpace n`. These are the
-measures for which formal adjoints and transposes of differential and pseudodifferential operators
-on `M` are taken. The Riemannian volume of a smooth metric is one
-(`TauCeti.hasSmoothPositiveDensity_riemannianVolume`).
+A measure $`\mu` on a manifold $`M` modelled on a real normed space $`E` has a *smooth positive
+density* when in every chart $`e` of the maximal smooth atlas it is $`\rho(y) dy` for a function
+$`\rho` smooth and positive on the chart target ({forward}`TauCeti.HasSmoothPositiveDensity`): the
+integral against $`\mu` of a continuous complex-valued function $`f` with compact support in the
+chart source is $`\int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy`. Here $`dy` is the
+measure {name}`MeasureTheory.MeasureSpace.volume` of the {name}`MeasureTheory.MeasureSpace` $`E`
+instance on the model space, which is Lebesgue measure for $`\operatorname{CoordinateSpace}(n)`.
+These are the measures for which formal adjoints and transposes of differential and
+pseudodifferential operators on $`M` are taken. The Riemannian volume of a smooth metric is one
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity")}`TauCeti.hasSmoothPositiveDensity_riemannianVolume`).
 
-The measure `volume` on `E` itself is one when it is an additive Haar measure, such as Lebesgue
-measure (`TauCeti.hasSmoothPositiveDensity_volume`): in a chart `e` of the maximal atlas of `E`,
-its density is the absolute Jacobian determinant `|det D(e⁻¹)(y)|`, by the change of variables
-formula.
+The measure {name}`MeasureTheory.MeasureSpace.volume` on $`E` itself is one when it is an additive
+Haar measure, such as Lebesgue measure ({forward}`TauCeti.hasSmoothPositiveDensity_volume`): in a
+chart $`e` of the maximal atlas of $`E`, its density is the absolute Jacobian determinant
+$`|\det D(e^{-1})(y)|`, by the change of variables formula.
 
-The restriction `μ.comap Subtype.val` of such a measure to an open subset `U ⊆ M` again has a
-smooth positive density (`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): a chart of the
-maximal atlas of `U` extends to one of `M` with the same target, and a continuous compactly
-supported function on `U` extends by zero to one on `M`, so `μ.comap Subtype.val` has, in each
-chart of `U`, the density of `μ` in the extended chart. Formal adjoints and transposes taken with
-respect to `μ` therefore restrict to open subsets, such as chart domains, within the same class of
-measures.
+The restriction of such a measure to an open subset $`U \subseteq M`, its pullback
+{name}`MeasureTheory.Measure.comap` along {name}`Subtype.val`, again has a smooth positive density
+({forward}`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`): a chart of the maximal atlas of
+$`U` extends to one of $`M` with the same target, and a continuous compactly supported function on
+$`U` extends by zero to one on $`M`, so the restricted measure has, in each chart of $`U`,
+the density of $`\mu` in the extended chart. Formal adjoints and transposes taken with respect to
+$`\mu` therefore restrict to open subsets, such as chart domains, within the same
+class of measures.
 
 Conversely, a measure that has a smooth positive density and is finite on compact sets reads in
-every chart of the maximal atlas as the measure `ρ(y) dy` on the chart target:
-`(μ|_{e.source}).map e = ρ(y) dy|_{e.target}`
-(`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`). The defining
-identity only tests continuous compactly supported functions, and these determine a measure that
-is finite on compact sets, by the uniqueness part of the Riesz–Markov–Kakutani theorem on the
-chart target (`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`). So such
-a measure is a positive continuous density measure
-(`TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`), and in particular positive on
-nonempty open sets.
+every chart of the maximal atlas as the measure $`\rho(y) dy` on the chart target:
+$`\operatorname{map}(e, \mu|_{\operatorname{source}(e)}) = \rho(y)\, dy|_{\operatorname{target}(e)}`
+({forward}`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`). The
+defining identity only tests continuous compactly supported functions, and these determine a measure
+that is finite on compact sets, by the uniqueness part of the Riesz–Markov–Kakutani theorem on the
+chart target ({name}`MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported_of_isOpen`). So
+such a measure is a positive continuous density measure
+({forward}`TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`), and in particular positive
+on nonempty open sets.
 
-Two such measures `μ`, `μ'` on a second countable manifold differ by a smooth positive weight:
-`μ' = ρ μ` with `ρ` smooth and positive (`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`).
-This is the smooth counterpart of `TauCeti.IsPositiveDensityMeasure.exists_eq_withDensity`, which
-supplies a continuous weight. In a chart `e` of the maximal atlas the two measures read as
-`w(y) dy` and `w'(y) dy`, while `ρ μ` reads as `ρ(e⁻¹ y) w(y) dy`. Two continuous densities of the
-same measure on an open set agree everywhere there, so `ρ ∘ e⁻¹ = w' / w` on the chart target, and
-`ρ` is smooth. Weighting by such a `ρ` compares a smooth positive density with a reference one, for
-instance with the Riemannian volume of an auxiliary metric. Only the preferred charts of `μ'` enter
-this argument (`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`).
+Two such measures $`\mu`, $`\mu'` on a second countable manifold differ by a smooth positive weight:
+$`\mu' = \rho \mu` with $`\rho` smooth and positive
+({forward}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). This is the smooth counterpart
+of {name}`TauCeti.IsPositiveDensityMeasure.exists_eq_withDensity`, which supplies a continuous
+weight. In a chart $`e` of the maximal atlas the two measures read as $`w(y)\, dy` and
+$`w'(y)\, dy`, while $`\rho \mu` reads as $`\rho(e^{-1} y) w(y) dy`. Two continuous densities of the
+same measure on an open set agree everywhere there, so $`\rho \circ e^{-1} = w' / w` on the chart
+target, and $`\rho` is smooth. Weighting by such a $`\rho` compares a smooth positive density with a
+reference one, for instance with the Riemannian volume of an auxiliary metric. Only the preferred
+charts of $`\mu'` enter this argument
+({forward}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`).
 
 ## Main definitions
 
-* `TauCeti.HasSmoothPositiveDensity E μ`: the measure `μ` on a manifold modelled on `E` is given in
-  every chart of the maximal atlas by a smooth positive density with respect to the measure
-  `volume` of the `MeasureSpace E` instance (Lebesgue measure for `CoordinateSpace n`).
+* {forward}`TauCeti.HasSmoothPositiveDensity` (applied to $`E` and $`\mu`): the measure $`\mu` on a
+  manifold modelled on $`E` is given in every chart of the maximal atlas by a smooth positive
+  density with respect to the measure
+  {name}`MeasureTheory.MeasureSpace.volume` of the {name}`MeasureTheory.MeasureSpace` $`E` instance
+  (Lebesgue measure for $`\operatorname{CoordinateSpace}(n)`).
 
 ## Main results
 
-* `TauCeti.hasSmoothPositiveDensity_iff`: unfolding the definition.
-* `TauCeti.HasSmoothPositiveDensity.exists_integral_real_eq`: the same chart formula for
+* {forward}`TauCeti.hasSmoothPositiveDensity_iff`: unfolding the definition.
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_integral_real_eq`: the same chart formula for
   real-valued functions.
-* `TauCeti.HasSmoothPositiveDensity.exists_contDiffOn_integral_eq`: the chart formula without
-  the positivity of the density.
-* `TauCeti.hasSmoothPositiveDensity_volume`: the measure `volume` on a finite-dimensional real
-  normed space, when it is an additive Haar measure, has a smooth positive density for the maximal
-  atlas.
-* `TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`: the restriction of a measure with a smooth
-  positive density to an open subset has a smooth positive density.
-* `TauCeti.HasSmoothPositiveDensity.withDensity`: weighting a measure with a smooth positive density
-  by a smooth positive function gives a measure with a smooth positive density.
-* `TauCeti.integral_eq_setIntegral_target_of_eqOn_symm`: the chart formula for a density passes to
-  a subchart with the same inverse.
-* `TauCeti.map_restrict_source_eq_withDensity_of_forall_integral_eq`: a measure finite on compact
-  sets whose integrals of continuous functions with compact support in a chart source are
-  `∫_{e.target} ρ(y) f(e⁻¹ y) dy` reads in the chart as `ρ(y) dy`.
-* `TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`: hence a measure
-  with a smooth positive density that is finite on compact sets reads in every chart of the
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_contDiffOn_integral_eq`: the chart formula
+  without the positivity of the density.
+* {forward}`TauCeti.hasSmoothPositiveDensity_volume`: the measure
+  {name}`MeasureTheory.MeasureSpace.volume` on a finite-dimensional real normed space, when it is an
+  additive Haar measure, has a smooth positive density for the maximal atlas.
+* {forward}`TauCeti.HasSmoothPositiveDensity.comap_subtypeVal`: the restriction of a measure with a
+  smooth positive density to an open subset has a smooth positive density.
+* {forward}`TauCeti.HasSmoothPositiveDensity.withDensity`: weighting a measure with a smooth
+  positive density by a smooth positive function gives a measure with a smooth positive density.
+* {forward}`TauCeti.integral_eq_setIntegral_target_of_eqOn_symm`: the chart formula for a density
+  passes to a subchart with the same inverse.
+* {forward}`TauCeti.map_restrict_source_eq_withDensity_of_forall_integral_eq`: a measure finite on
+  compact sets whose integrals of continuous functions with compact support in a chart source are
+  $`\int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy` reads in the chart as $`\rho(y) dy`.
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity`: hence a
+  measure with a smooth positive density that is finite on compact sets reads in every chart of the
   maximal atlas as a measure with a smooth positive density on the chart target.
-* `TauCeti.HasSmoothPositiveDensity.exists_measure_le_smul`: on a compact subset of a chart
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_measure_le_smul`: on a compact subset of a chart
   target, such a measure read in the chart and Lebesgue measure bound each other up to constants.
-* `TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`: such a measure is a positive
+* {forward}`TauCeti.HasSmoothPositiveDensity.isPositiveDensityMeasure`: such a measure is a positive
   continuous density measure.
-* `TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`: two measures with smooth positive
-  densities that are finite on compact sets differ by a smooth positive weight.
-* `TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`: the same, when the
-  second measure is only known to read as a smooth positive density in the preferred charts.
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`: two measures with smooth
+  positive densities that are finite on compact sets differ by a smooth positive weight.
+* {forward}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`: the same,
+  when the second measure is only known to read as a smooth positive density in the preferred
+  charts.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16,
   the section on densities.
 -/
 
@@ -123,20 +133,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSpace E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [MeasurableSpace M]
 
 variable (E) in
-/-- A measure `μ` on a manifold `M` modelled on a real normed space `E` **has a smooth positive
-density** when in every chart `e` of the maximal smooth atlas it is `ρ(y) dy` for a function `ρ`
-smooth and positive on the chart target: the integral against `μ` of every continuous
-complex-valued function `f` with compact support in the chart source is
-`∫_{e.target} ρ(y) f(e⁻¹ y) dy`, where `dy` is the measure `volume` of the `MeasureSpace E` instance
-(Lebesgue measure for `CoordinateSpace n`). -/
+/-- A measure {lean}`μ` on a manifold {lean}`M` modelled on a real normed space {lean}`E` *has a
+smooth positive density* when in every chart $`e` of the maximal smooth atlas it is $`\rho(y) dy`
+for a function $`\rho` smooth and positive on the chart target: the integral against {lean}`μ` of
+every continuous complex-valued function $`f` with compact support in the chart source is
+$`\int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy`, where $`dy` is the measure
+{name}`volume` of the {lean}`MeasureSpace E` instance (Lebesgue measure for
+$`\operatorname{CoordinateSpace}(n)`). -/
 def HasSmoothPositiveDensity (μ : Measure M) : Prop :=
   ∀ e : OpenPartialHomeomorph M E, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M →
     ∃ ρ : E → ℝ, ContDiffOn ℝ ∞ ρ e.target ∧ (∀ y ∈ e.target, 0 < ρ y) ∧
       ∀ f : M → ℂ, Continuous f → HasCompactSupport f → tsupport f ⊆ e.source →
         ∫ x, f x ∂μ = ∫ y in e.target, (ρ y : ℂ) * f (e.symm y)
 
-/-- Unfolding `TauCeti.HasSmoothPositiveDensity`: in every chart of the maximal atlas, integration
-against `μ` is integration in coordinates against a smooth positive density. -/
+/-- Unfolding {name}`TauCeti.HasSmoothPositiveDensity`: in every chart of the maximal atlas,
+integration against {lean}`μ` is integration in coordinates against a smooth positive density. -/
 theorem hasSmoothPositiveDensity_iff {μ : Measure M} :
     HasSmoothPositiveDensity E μ ↔
       ∀ e : OpenPartialHomeomorph M E, e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M →
@@ -145,10 +156,10 @@ theorem hasSmoothPositiveDensity_iff {μ : Measure M} :
             ∫ x, f x ∂μ = ∫ y in e.target, (ρ y : ℂ) * f (e.symm y) :=
   Iff.rfl
 
-/-- The chart formula of `TauCeti.HasSmoothPositiveDensity` for real-valued functions: in every
-chart `e` of the maximal atlas there is a smooth positive density `ρ` with
-`∫ f dμ = ∫_{e.target} ρ(y) f(e⁻¹ y) dy` for every continuous real function `f` with compact
-support in the chart source. -/
+/-- The chart formula of {name}`TauCeti.HasSmoothPositiveDensity` for real-valued functions: in
+every chart {lean}`e` of the maximal atlas there is a smooth positive density $`\rho` with
+$`\int f\, d\mu = \int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy` for every continuous
+real function $`f` with compact support in the chart source. -/
 theorem HasSmoothPositiveDensity.exists_integral_real_eq {μ : Measure M}
     (hμ : HasSmoothPositiveDensity E μ) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
@@ -161,11 +172,11 @@ theorem HasSmoothPositiveDensity.exists_integral_real_eq {μ : Measure M}
     ((tsupport_comp_subset Complex.ofReal_zero f).trans hfs)
   exact_mod_cast h
 
-/-- The chart formula of `TauCeti.HasSmoothPositiveDensity` without the positivity of the density:
-in every chart `e` of the maximal atlas there is a smooth `ρ` with
-`∫ f dμ = ∫_{e.target} ρ(y) f(e⁻¹ y) dy` for every continuous complex function `f` with compact
-support in the chart source. This is the form of the hypothesis taken by operators with smooth
-kernels. -/
+/-- The chart formula of {name}`TauCeti.HasSmoothPositiveDensity` without the positivity of the
+density: in every chart {lean}`e` of the maximal atlas there is a smooth $`\rho` with
+$`\int f\, d\mu = \int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy` for every continuous
+complex function $`f` with compact support in the chart source. This is the form of the hypothesis
+taken by operators with smooth kernels. -/
 theorem HasSmoothPositiveDensity.exists_contDiffOn_integral_eq {μ : Measure M}
     (hμ : HasSmoothPositiveDensity E μ) {e : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) :
@@ -174,10 +185,10 @@ theorem HasSmoothPositiveDensity.exists_contDiffOn_integral_eq {μ : Measure M}
         ∫ x, f x ∂μ = ∫ y in e.target, (ρ y : ℂ) * f (e.symm y) :=
   (hμ e he).imp fun _ h ↦ ⟨h.1, h.2.2⟩
 
-/-- **Lebesgue measure has a smooth positive density.** In a chart `e` of the maximal atlas of a
-finite-dimensional real normed space `E`, the density of `volume` (assumed to be an additive Haar
-measure) is the absolute Jacobian determinant `|det D(e⁻¹)(y)|`, by the change of variables
-formula. -/
+/-- *Lebesgue measure has a smooth positive density.* In a chart {lean}`e` of the maximal atlas of a
+finite-dimensional real normed space {lean}`E`, the density of {name}`volume` (assumed to be an
+additive Haar measure) is the absolute Jacobian determinant $`|\det D(e^{-1})(y)|`, by the change of
+variables formula. -/
 theorem hasSmoothPositiveDensity_volume [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] :
     HasSmoothPositiveDensity E (volume : Measure E) := by
@@ -198,10 +209,10 @@ theorem hasSmoothPositiveDensity_volume [FiniteDimensional ℝ E] [BorelSpace E]
     ← e.symm_target, integral_target_eq_integral_abs_det_fderiv_smul volume hd]
   simp [Complex.real_smul]
 
-/-- **Smooth positive densities restrict to open subsets.** If `μ` has a smooth positive density
-on `M`, then so has its restriction `μ.comap Subtype.val` to an open subset `U`, for the charts of
-the maximal atlas of `U`: in a chart `e` of `U`, it has the density of `μ` in the chart of `M`
-extending `e`. -/
+/-- *Smooth positive densities restrict to open subsets.* If {lean}`μ` has a smooth positive density
+on {lean}`M`, then so has its restriction {lean}`μ.comap Subtype.val` to an open subset {lean}`U`,
+for the charts of the maximal atlas of {lean}`U`: in a chart {lean}`e` of {lean}`U`, it has the
+density of {lean}`μ` in the chart of {lean}`M` extending {lean}`e`. -/
 theorem HasSmoothPositiveDensity.comap_subtypeVal [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
     [OpensMeasurableSpace M] {μ : Measure M} (hμ : HasSmoothPositiveDensity E μ)
     (U : TopologicalSpace.Opens M) :
@@ -229,10 +240,11 @@ theorem HasSmoothPositiveDensity.comap_subtypeVal [IsManifold 𝓘(ℝ, E) ∞ M
 
 /-! ### Densities read in a chart -/
 
-/-- **Smooth positive weights preserve smooth positive densities.** If `μ` has a smooth positive
-density and `w` is a smooth positive function, then `w μ` has a smooth positive density: in a chart
-`e` it is `ρ(y) w(e⁻¹ y)` for the density `ρ` of `μ`. Conversely any two smooth positive densities
-differ by such a weight (`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). -/
+/-- *Smooth positive weights preserve smooth positive densities.* If {lean}`μ` has a smooth positive
+density and {lean}`w` is a smooth positive function, then $`w \mu` has a smooth positive density: in
+a chart {lean}`e` it is $`\rho(y) w(e^{-1} y)` for the density $`\rho` of {lean}`μ`. Conversely any
+two smooth positive densities differ by such a weight
+({forward}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). -/
 theorem HasSmoothPositiveDensity.withDensity [OpensMeasurableSpace M]
     {μ : Measure M} (hμ : HasSmoothPositiveDensity E μ) {w : M → ℝ}
     (hw : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ w) (hwpos : ∀ x, 0 < w x) :
@@ -256,10 +268,11 @@ theorem HasSmoothPositiveDensity.withDensity [OpensMeasurableSpace M]
   ring
 
 omit [NormedSpace ℝ E] [ChartedSpace E M] in
-/-- **The chart formula in a subchart.** Let integration against `μ` of every continuous
-complex-valued function with compact support in the source of `e₁` read in `e₁` with the density
-`ρ`. If a partial homeomorphism `e` has the same inverse as `e₁` on its target, which is contained
-in the target of `e₁`, then integration against `μ` reads in `e` with the same density `ρ`. -/
+/-- *The chart formula in a subchart.* Let integration against {lean}`μ` of every continuous
+complex-valued function with compact support in the source of {lean}`e₁` read in {lean}`e₁` with the
+density {lean}`ρ`. If a partial homeomorphism {lean}`e` has the same inverse as {lean}`e₁` on its
+target, which is contained in the target of {lean}`e₁`, then integration against {lean}`μ` reads in
+{lean}`e` with the same density {lean}`ρ`. -/
 theorem integral_eq_setIntegral_target_of_eqOn_symm [OpensMeasurableSpace E] {μ : Measure M}
     {e e₁ : OpenPartialHomeomorph M E} (hee₁ : EqOn e.symm e₁.symm e.target)
     (het : e.target ⊆ e₁.target) {ρ : E → ℝ}
@@ -286,11 +299,14 @@ variable [FiniteDimensional ℝ E] [BorelSpace E] [T2Space M] [OpensMeasurableSp
   {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
 
 omit [ChartedSpace E M] in
-/-- **A density determines the measure in a chart.** Let `μ` be finite on compact sets, and let
-integration against `μ` of every continuous complex-valued function `f` with compact support in the
-source of the chart `e` be `∫_{e.target} ρ(y) f(e⁻¹ y) dy`, for a function `ρ` continuous and
-nonnegative on the chart target. Then `μ` reads in the chart as the measure `ρ(y) dy` on the chart
-target: `(μ|_{e.source}).map e = ρ(y) dy|_{e.target}`. -/
+/-- *A density determines the measure in a chart.* Let {lean}`μ` be finite on compact sets, and let
+integration against {lean}`μ` of every continuous complex-valued function $`f` with compact support
+in the source of the chart {lean}`e` be
+$`\int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y))\, dy`, for a function {lean}`ρ` continuous
+and nonnegative on the chart target. Then {lean}`μ` reads in the chart as the measure $`\rho(y) dy`
+on the chart target:
+$`\operatorname{map}(e, \mu|_{\operatorname{source}(e)}) = \rho(y)\, dy|_{\operatorname{target}(e)}`.
+-/
 theorem map_restrict_source_eq_withDensity_of_forall_integral_eq
     [IsFiniteMeasureOnCompacts (volume : Measure E)] {e : OpenPartialHomeomorph M E} {ρ : E → ℝ}
     (hρ : ContinuousOn ρ e.target) (hρ0 : ∀ y ∈ e.target, 0 ≤ ρ y)
@@ -344,9 +360,10 @@ theorem map_restrict_source_eq_withDensity_of_forall_integral_eq
     simp [F, e.map_target hy, e.right_inv hy, ENNReal.toReal_ofReal (hρ0 y hy)]
   exact_mod_cast hL.symm.trans (key.trans hR)
 
-/-- **A smooth positive density in every chart.** A measure with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets reads in every chart `e` of the
-maximal atlas as `ρ(y) dy` on the chart target, for a function `ρ` smooth and positive there. -/
+/-- *A smooth positive density in every chart.* A measure with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`) that is finite on compact sets reads in every chart
+{lean}`e` of the maximal atlas as $`\rho(y) dy` on the chart target, for a function $`\rho` smooth
+and positive there. -/
 theorem HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity
     [IsFiniteMeasureOnCompacts (volume : Measure E)]
     (hμ : HasSmoothPositiveDensity E μ) {e : OpenPartialHomeomorph M E}
@@ -358,11 +375,11 @@ theorem HasSmoothPositiveDensity.exists_map_restrict_source_eq_withDensity
   exact ⟨ρ, hρ, hρ0, map_restrict_source_eq_withDensity_of_forall_integral_eq hρ.continuousOn
     (fun y hy ↦ (hρ0 y hy).le) hint⟩
 
-/-- **Lebesgue measure and a smooth positive density bound each other on compacts.** Let `μ` have a
-smooth positive density and be finite on compact sets. On a compact subset `K` of the target of a
-chart `e` of the maximal atlas, the measure `volume` and the reading `ρ(y) dy` of `μ` in the chart
-dominate each other up to finite constants, because the density `ρ` is continuous and positive on
-`K`. -/
+/-- *Lebesgue measure and a smooth positive density bound each other on compacts.* Let {lean}`μ`
+have a smooth positive density and be finite on compact sets. On a compact subset {lean}`K` of the
+target of a chart {lean}`e` of the maximal atlas, the measure {name}`volume` and the reading
+$`\rho(y) dy` of {lean}`μ` in the chart dominate each other up to finite constants, because the
+density $`\rho` is continuous and positive on {lean}`K`. -/
 theorem HasSmoothPositiveDensity.exists_measure_le_smul
     [IsFiniteMeasureOnCompacts (volume : Measure E)]
     (hμ : HasSmoothPositiveDensity E μ) {e : OpenPartialHomeomorph M E}
@@ -410,10 +427,10 @@ theorem HasSmoothPositiveDensity.exists_measure_le_smul
           gcongr
           exact Measure.restrict_le_self
 
-/-- A measure with a smooth positive density (`TauCeti.HasSmoothPositiveDensity`) that is finite on
-compact sets is a positive continuous density measure (`TauCeti.IsPositiveDensityMeasure`); in
-particular it is positive on nonempty open sets
-(`TauCeti.IsPositiveDensityMeasure.isOpenPosMeasure`). -/
+/-- A measure with a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`) that is
+finite on compact sets is a positive continuous density measure
+({name}`TauCeti.IsPositiveDensityMeasure`); in particular it is positive on nonempty open sets
+({name}`TauCeti.IsPositiveDensityMeasure.isOpenPosMeasure`). -/
 theorem HasSmoothPositiveDensity.isPositiveDensityMeasure
     [IsManifold 𝓘(ℝ, E) ∞ M] [(volume : Measure E).IsAddHaarMeasure]
     (hμ : HasSmoothPositiveDensity E μ) : IsPositiveDensityMeasure 𝓘(ℝ, E) μ := by
@@ -423,12 +440,14 @@ theorem HasSmoothPositiveDensity.isPositiveDensityMeasure
   exact ⟨ρ, by simpa using hρ.continuousOn, by simpa using hρ0, by simpa using h⟩
 
 omit [OpensMeasurableSpace M] in
-/-- **Smooth chart densities give a smooth weight.** On a second countable manifold, let `μ` have a
-smooth positive density and be finite on compact sets, and let `μ'` read in the preferred chart at
-every point as `w'(y) dy` on the chart target, for a function `w'` smooth and positive there. Then
-`μ'` is `μ` weighted by a smooth positive function: `μ' = ρ μ`. Only the preferred charts of `μ'`
-are tested, so this also shows that `μ'` has a smooth positive density
-(`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`). -/
+/-- *Smooth chart densities give a smooth weight.* On a second countable manifold, let {lean}`μ`
+have a smooth positive density and be finite on compact sets, and let {lean}`μ'` read in the
+preferred chart at every point as $`w'(y)\, dy` on the chart target, for a function $`w'` smooth and
+positive there. Then {lean}`μ'` is {lean}`μ` weighted by a smooth positive function:
+$`\mu' = \rho \mu`. Only the preferred charts of {lean}`μ'` are tested, so this also shows that
+{lean}`μ'` has a smooth positive density
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity")}`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`).
+-/
 theorem HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt
     [IsManifold 𝓘(ℝ, E) ∞ M] [(volume : Measure E).IsAddHaarMeasure] [BorelSpace M]
     [SecondCountableTopology M] {μ' : Measure M} (hμ : HasSmoothPositiveDensity E μ)
@@ -487,9 +506,9 @@ theorem HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt
   exact h
 
 omit [OpensMeasurableSpace M] in
-/-- **Comparison of smooth densities.** On a second countable manifold, two measures with smooth
+/-- *Comparison of smooth densities.* On a second countable manifold, two measures with smooth
 positive densities that are finite on compact sets differ by a smooth positive weight:
-`μ' = ρ μ`. -/
+$`\mu' = \rho \mu`. -/
 theorem HasSmoothPositiveDensity.exists_eq_withDensity [IsManifold 𝓘(ℝ, E) ∞ M]
     [(volume : Measure E).IsAddHaarMeasure] [BorelSpace M] [SecondCountableTopology M]
     {μ' : Measure M} [IsFiniteMeasureOnCompacts μ'] (hμ : HasSmoothPositiveDensity E μ)
